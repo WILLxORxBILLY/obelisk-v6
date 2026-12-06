@@ -28,6 +28,8 @@ LAYERS = [
     ("Tables",   True),   # tables, totals, permanents
     ("Cited",    True),   # facts taken from papers, as `def ... : Prop`; never an axiom
     ("Bridges",  True),   # statements that join layers; may take a Cited fact as a hypothesis
+    ("Analysis", False),  # real analysis on Mathlib (logarithms, the Bethe permanent); may import
+                          # Mathlib, Physlib, `Obelisk` and every layer above
 ]
 # The library of the primitives. Core-only; imports nothing from the root.
 PRIM = "Obelisk"
@@ -36,7 +38,7 @@ PRIM = "Obelisk"
 READINGS = "Readings"
 # Layers of the root that may import PRIM. Each such module says what it chooses in order to
 # join the two libraries.
-MAY_IMPORT_PRIM = {"Bridges"}
+MAY_IMPORT_PRIM = {"Bridges", "Analysis"}
 # Not layers: nothing in a layer may import these.
 OUTSIDE = {"Smoke"}        # dependency smoke test; may import Physlib and Mathlib
 CORE = ("Init", "Std", "Lean")

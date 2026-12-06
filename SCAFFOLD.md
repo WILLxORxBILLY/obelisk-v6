@@ -19,12 +19,13 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 ## Layout
 - `Obelisk.lean`, `Obelisk/…`: the library of the primitives. `Primitives.lean` is hash-locked (`scripts/check_primitives.sh`). Every module imports only `Obelisk.*` and Lean core. `Obelisk/Readings/` holds the modules that add something the primitives do not give; nothing else in `Obelisk/` may import them.
 - `ObeliskV6.lean`: the import root of the layers.
-- `ObeliskV6/<Layer>/…`: the layers, in import order `Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges`. A module imports only its own layer and earlier layers.
+- `ObeliskV6/<Layer>/…`: the layers, in import order `Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges → Analysis`. A module imports only its own layer and earlier layers.
   - `ObeliskV6/Sums.lean`: finite sums over `Nat` and `Fin n`.
   - `ObeliskV6/Cocycles/`: `Loop.lean` (coboundary, loop sum), `Cyclic.lean` (Lemma 8: the 3-cocycle on ℤ/n), `Z3.lean` (Lemma 0), `Z2xZ2.lean` (Lemma 4: a 4-cocycle), `BraidedZ2.lean` (Lemma 5), `Hexagon.lean` (Lemma 10).
   - `ObeliskV6/Forms/`: `Enum.lean` (shared enumeration), `Hyperbolic.lean` (Lemma 9, and Lemma 2's counts), `Bilinear.lean` (Lemma 2's table), `PrimeSquare.lean` (ℤ/p²), `Mu4.lean` (Lemma 6), `Orthogonal.lean` (Lemma 3, part 4).
   - `ObeliskV6/Fusion/`: `Ising.lean` (Lemma 3, parts 1–3), `Convolution.lean` (Lemma 7), `TermCount.lean` (Lemma 11).
   - `ObeliskV6/Cited/`: facts taken from papers. `ENO.lean` (arXiv:0909.3140v2).
+  - `ObeliskV6/Analysis/` (empty so far): real analysis on Mathlib, such as logarithms and the Bethe permanent. The only layer that may import Mathlib and Physlib; it may also import `Obelisk`.
   - `ObeliskV6/Bridges/`: `IsingExchange.lean` (Lemma 3, part 5); `Meridian.lean` and `Exchange.lean`, the two modules that import `Obelisk` (only this layer may).
   - `ObeliskV6/Tables.lean`: Lemma 1.
 - `ObeliskV6/Smoke/Wick.lean`: dependency smoke test, not a result and not a layer.
@@ -35,9 +36,10 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 - `lemmas/`: no Lean files. `README.md` (index by lemma number), `DEFINITIONS.md` (sourced vocabulary), `WORDS.md` (words with more than one meaning here).
 
 ## Layers
-- **Core-only.** All seven layers are marked core-only: they import nothing but Lean core and earlier layers. `scripts/layers.py` fails on a Mathlib or Physlib import there. To let a layer use Mathlib, change its flag in `LAYERS`; that edit is the decision.
+- **Core-only.** The first seven layers are marked core-only; `Analysis` is not: they import nothing but Lean core and earlier layers. `scripts/layers.py` fails on a Mathlib or Physlib import there. To let a layer use Mathlib, change its flag in `LAYERS`; that edit is the decision.
 - **Guard coverage.** Every module under `ObeliskV6/` must be imported by `ObeliskV6.lean` and by its layer's guard file; every module under `Obelisk/` by `Obelisk.lean` and by `Guardrails/Obelisk.lean`. An unbuilt or unguarded module fails the check.
 - **Cited.** A fact taken from a paper is a `def … : Prop` in `ObeliskV6/Cited/`, with the quotation and its location, and a note on what the Lean statement does not capture. It is never an `axiom`. A theorem that uses it takes it as a hypothesis, so the hypothesis shows in the statement that `Guardrails/` locks. Read the paper before you write the `def`.
+- **Adding a Mathlib result.** Put the module in `ObeliskV6/Analysis/`, import it from `ObeliskV6.lean`, and lock its results in `Guardrails/Analysis.lean` (create it with `import ObeliskV6.Analysis.<Module>` and, for each theorem, a `#guard_msgs in #print axioms …` and a `#guard_msgs in #check …` entry with the exact output Lean prints), then add `import Guardrails.Analysis` to `Guardrails.lean`. Mathlib is the version Physlib pins (`fc4f59e5…`, Lean v4.36.0). Run `bash scripts/check.sh`.
 - **Adding a result.** Put it in its layer, add its entries to `Guardrails/<Layer>.lean`, add its blueprint node, and add it to `lemmas/README.md` if it has a lemma number. Do not add a Lean file under `lemmas/`.
 
 ## Beside the root (never imported)
