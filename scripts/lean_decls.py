@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate blueprint/lean_decls from every \lean{...} in blueprint/src/*.tex.
+r"""Regenerate blueprint/lean_decls from every \lean{...} in blueprint/src/*.tex.
 LaTeX comments are dropped first, as plasTeX does. `leanblueprint web` writes the same
 file in CI; this keeps local checks in sync without leanblueprint installed."""
 import re, pathlib

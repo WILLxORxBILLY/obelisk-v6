@@ -1,6 +1,6 @@
 # Obelisk v6 CI.
 # Three jobs:
-#   build      lake build (incl. Guardrails), source audit, checkdecls
+#   build      layer order, lake build (incl. Guardrails), source audit, checkdecls
 #   kernel     lake check: export + replay through the kernel, standard axioms only (needs Linux bwrap)
 #   blueprint  leanblueprint web + checkdecls; uploads the site as an artifact (no Pages deploy)
 name: v6 CI
@@ -30,6 +30,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Layer order (imports, core-only layers, guard coverage)
+        run: python3 scripts/layers.py
+
       - name: Build (Mathlib cache, lake build incl. Guardrails)
         uses: leanprover/lean-action@v1.7.1
         with:
@@ -42,7 +45,9 @@ jobs:
         run: python3 scripts/audit.py
 
       - name: Blueprint names exist (checkdecls)
-        run: lake exe checkdecls blueprint/lean_decls
+        run: |
+          python3 scripts/lean_decls.py
+          lake exe checkdecls blueprint/lean_decls
 
       - name: Lean-core lemmas compile on this toolchain
         run: for f in lemmas/*.lean; do echo "== $f"; lake env lean "$f"; done

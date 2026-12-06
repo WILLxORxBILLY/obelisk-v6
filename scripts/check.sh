@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# One command for the v6 scaffold: build (incl. Guardrails), source audit, blueprint name check.
+# One command for v6: layer order, build (incl. Guardrails), source audit, blueprint name check.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"
+python3 scripts/layers.py
 lake build
 python3 scripts/audit.py
 python3 scripts/lean_decls.py

@@ -24,3 +24,148 @@ This chapter only shows that the pinned dependencies resolve. It holds no Obelis
   \leanok
   Mathlib's \texttt{Real.exp\_pos}.
 \end{proof}
+
+% Chapters follow the Lean layers for now. The six pairs become the chapters later; a chapter
+% can cite any layer.
+
+\chapter{Sums}
+
+Finite sums over $\mathbb{Z}/n$, with values in a commutative ring $R$. Lean core only.
+
+\begin{definition}[Sum over $\mathbb{Z}/n$]
+  \label{def:fsum}
+  \lean{ObeliskV6.Sums.fsum}
+  \leanok
+  For $f : \mathbb{Z}/n \to R$, write $\sum_{b} f(b)$ for the sum of $f$ over all $n$ labels.
+\end{definition}
+
+\begin{lemma}[Reindexing]
+  \label{lem:fsum-shift}
+  \lean{ObeliskV6.Sums.fsum_shift}
+  \leanok
+  \uses{def:fsum}
+  For every $k \in \mathbb{Z}/n$, $\sum_{b} f(b + k) = \sum_{b} f(b)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Rotate the index one step at a time.
+\end{proof}
+
+\chapter{Cocycles}
+
+Labels are $a \in D = \mathbb{Z}/n$. Lean core only. This chapter is Lemma 8; Lemma 0 is its case $n = 3$.
+
+\begin{definition}[Coboundary]
+  \label{def:cob}
+  \lean{ObeliskV6.Cocycles.cob}
+  \leanok
+  For $\beta : D^2 \to R$, $\delta\beta(a,b,c) = \beta(b,c) - \beta(a+b,c) + \beta(a,b+c) - \beta(a,b)$.
+\end{definition}
+
+\begin{definition}[Loop sum]
+  \label{def:loop}
+  \lean{ObeliskV6.Cocycles.loop}
+  \leanok
+  \uses{def:fsum}
+  For $f : D^3 \to R$, $I_f(a,c) = \sum_{b} f(a,b,c)$. This invariant is the repository's own; no source defines it.
+\end{definition}
+
+\begin{lemma}[The loop sum kills coboundaries]
+  \label{lem:loop-kills-coboundary}
+  \lean{ObeliskV6.Cocycles.loop_kills_coboundary}
+  \leanok
+  \uses{def:cob, def:loop, lem:fsum-shift}
+  For every $n$, every $\beta$ and every $a, c$: $I_{\delta\beta}(a,c) = 0$, exactly.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The four terms cancel in pairs after reindexing (Lemma~\ref{lem:fsum-shift}).
+\end{proof}
+
+\begin{definition}[The 3-cochain $h$]
+  \label{def:h}
+  \lean{ObeliskV6.Cocycles.Cyclic.h}
+  \leanok
+  In units of $1/n$: $h(a,b,c) = -a \cdot \lfloor (b+c)/n \rfloor$, with $a, b, c$ taken in $\{0, \dots, n-1\}$.
+\end{definition}
+
+\begin{lemma}[Pentagon, exact form]
+  \label{lem:h-pentagon-exact}
+  \lean{ObeliskV6.Cocycles.Cyclic.h_pentagon_exact}
+  \leanok
+  \uses{def:h}
+  $h(b,c,d) - h(a+b,c,d) + h(a,b+c,d) - h(a,b,c+d) + h(a,b,c) = -n \lfloor (a+b)/n \rfloor \lfloor (c+d)/n \rfloor$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  From the carry identity $\lfloor (b+c)/n \rfloor + \lfloor ((b+c) \bmod n + d)/n \rfloor = \lfloor (c+d)/n \rfloor + \lfloor (b + (c+d) \bmod n)/n \rfloor$.
+\end{proof}
+
+\begin{theorem}[$h$ is a 3-cocycle]
+  \label{thm:h-pentagon}
+  \lean{ObeliskV6.Cocycles.Cyclic.h_pentagon}
+  \leanok
+  \uses{lem:h-pentagon-exact}
+  For every $n \ge 1$ the pentagon sum of $h$ is $0$ modulo $n$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The exact form is a multiple of $n$.
+\end{proof}
+
+\begin{lemma}[Loop value]
+  \label{lem:loop-value}
+  \lean{ObeliskV6.Cocycles.Cyclic.loop_value}
+  \leanok
+  \uses{def:h, def:loop}
+  For every $n \ge 1$: $I_h(a,c) = -a c$, exactly, in units of $1/n$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Exactly $c$ of the $n$ labels $b$ have $b + c \ge n$.
+\end{proof}
+
+\begin{theorem}[$h$ is not a coboundary, integer cochains]
+  \label{thm:h-not-coboundary}
+  \lean{ObeliskV6.Cocycles.Cyclic.h_not_coboundary}
+  \leanok
+  \uses{lem:loop-kills-coboundary, lem:loop-value}
+  For every $n \ge 2$ there is no $\beta : D^2 \to \mathbb{Z}$ with $h \equiv \delta\beta \pmod n$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Read the loop sum at $a = c = 1$: it is $0$ on $\delta\beta$ and $-1$ on $h$, and $n \nmid 1$.
+\end{proof}
+
+\begin{theorem}[$h$ is not a coboundary over $\mathbb{Q}/\mathbb{Z}$]
+  \label{thm:h-not-coboundary-Q}
+  \lean{ObeliskV6.Cocycles.Cyclic.h_not_coboundary_Q}
+  \leanok
+  \uses{lem:loop-kills-coboundary, lem:loop-value}
+  For every $n \ge 2$ there is no $\beta : D^2 \to \mathbb{Q}$ with $h/n - \delta\beta$ integer-valued.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Sum over $b$ at $a = c = 1$: $n$ times an integer would equal $-1$.
+\end{proof}
+
+\begin{corollary}[Lemma 0: the case $n = 3$]
+  \label{cor:lemma0}
+  \lean{ObeliskV6.Cocycles.Cyclic.lemma0_h, ObeliskV6.Cocycles.Cyclic.lemma0_pentagon, ObeliskV6.Cocycles.Cyclic.lemma0_loop, ObeliskV6.Cocycles.Cyclic.lemma0_not_coboundary, ObeliskV6.Cocycles.Z3.not_coboundary_QZ}
+  \leanok
+  \uses{thm:h-pentagon, thm:h-not-coboundary, thm:h-not-coboundary-Q}
+  On $\mathbb{Z}/3$, $h(a,b,c) = -a \cdot [b + c \ge 3]$ is a 3-cocycle with loop sum $-ac$ modulo $3$, and it is not a coboundary over $\mathbb{Q}/\mathbb{Z}$.
+  Cited, not proved: this $h$ is the boundary associator of Kapustin and Saulina (arXiv:1008.0654v2, §5.3).
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  Take $n = 3$.
+\end{proof}

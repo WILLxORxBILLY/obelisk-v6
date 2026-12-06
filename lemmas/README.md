@@ -11,6 +11,11 @@ marked *reading* (physical interpretation, not defined or proved). Words only Wi
 candidate meanings in [`OPEN-ITEMS.md`](OPEN-ITEMS.md); none is chosen. Lean identifier names are
 historical; the header text is authoritative.
 
+**Moved into the root.** Lemma 8 is no longer a file here. It is part of the Lean root, built by
+`lake build` and locked by `Guardrails/`: `ObeliskV6/Sums.lean` (its sums), `ObeliskV6/Cocycles/Loop.lean`
+(§1) and `ObeliskV6/Cocycles/Cyclic.lean` (§2–§5). Proofs are unchanged and it stays Lean core only;
+`scripts/layers.py` checks that.
+
 | Lemma | What it says | Kind | Proved | Cited, not proved |
 |---|---|---|---|---|
 | 0 | A 3-cocycle on ℤ/3 that is not a coboundary over ℚ/ℤ (loop sum `−ac/3`); KS's boundary associator (*reading*) | invertible | the cocycle, the invariant, non-triviality | the example (Kapustin–Saulina §5.3) |

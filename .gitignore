@@ -5,3 +5,5 @@ blueprint/src/*.aux
 blueprint/src/*.log
 blueprint/src/*.pdf
 blueprint/src/*.paux
+blueprint/lean_decls
+__pycache__/
