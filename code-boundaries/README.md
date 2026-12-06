@@ -22,6 +22,10 @@ python3 code-boundaries/replay.py 4
 python3 code-boundaries/n4_test.py
 ```
 
+```bash
+python3 code-boundaries/witten_index.py
+```
+
 Two blocks take less than a second. Four blocks take about four minutes on four cores and about
 2 GB of memory. The script needs numpy. It uses exact integer arithmetic and no sampling.
 `replay_output.txt` is the saved output. `four_block_orbits.tsv` is the four-block catalogue.
@@ -133,6 +137,40 @@ not a product, different left and right matchings, and small N=(4,4) on both sid
   The spectral-flow field is the product of the two raising operators, so it is in the theory.
 - Not done: which geometry orbit 475 is. Its Ramond–Ramond index would be the first check
   (GTVW ⊗ GTVW gives 24 × 24 = 576).
+
+## Witten index of the seven supersymmetric orbits
+
+`witten_index.py`, output in `witten_index_output.txt`. It computes the Ramond–Ramond partition
+function `Z₁₁ = |η|^{−6d} Σ_{c∈C} (−1)^{f(c)} Π_i Θ_{(c+ν)_i}` (eq. (2.9), (2.10), (3.3)) as an
+exact integer series in `q` and `q̄`, and tests whether it is constant. The paper lists `Z₁₁` as
+the Witten index only when it is constant (Table 4).
+
+**Gate (passed before the four-block run):** GTVW gives 24 and Enriques gives 12, constant, as
+in Table 4.
+
+| Orbit | Size | Small N=(4,4) | Product? | `Z₁₁` |
+|---:|---:|---|---|---:|
+| 92 | 3 | yes | GTVW ⊗ GTVW | 576 |
+| 402 | 48 | no | GTVW ⊗ Enriques | 288 |
+| 468 | 96 | no | not a product | 288 |
+| **475** | 6 | **yes** | not a product | **288** |
+| 824 | 192 | no | Enriques ⊗ Enriques | 144 |
+| 864 | 192 | no | not a product | 144 |
+| 931 | 192 | no | not a product | 144 |
+
+The three products give 24 × 24, 24 × 12 and 12 × 12, which is a second check.
+
+**Limits:**
+
+- "Constant" means constant for all terms up to weight 3 on each side (the truncation box). It
+  is not proved for all weights.
+- The sign of `Z₁₁` uses the paper's Ramond parity (eq. (2.8)). An Arf phase on one boundary
+  reverses it.
+- Orbit 475 has small N=(4,4) at c = 12 and index 288. For a sigma model on a compact
+  hyperkähler 4-fold the index is the Euler number. 288 is not the Euler number of any of the
+  four known deformation types (576, 324, 108, 1920; quoted from memory, not checked here).
+  So orbit 475 is either not a smooth hyperkähler sigma model (an orbifold or a non-geometric
+  point), or the "yes" in the small N=4 test is wrong. This is the next thing to settle.
 
 ## FORMAL CANDIDATE BRIDGE
 
