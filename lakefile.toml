@@ -20,6 +20,14 @@ rev = "3d425859e73fcfbef85b9638c2a91708ef4a22d4"
 [[lean_lib]]
 name = "ObeliskV6"
 
+# Will's primitives and derived geometry (Lean core only). Imported by the root.
+[[lean_lib]]
+name = "Obelisk"
+
+# The lemmas (Lean core only), modules lemmas.Lemma0 … lemmas.Lemma11. Imported by the root.
+[[lean_lib]]
+name = "lemmas"
+
 # Kernel-level guard: built by default, imports the root, never imported by it.
 [[lean_lib]]
 name = "Guardrails"

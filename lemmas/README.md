@@ -2,14 +2,24 @@
 
 Lean 4 core (toolchain 4.34.0), no Mathlib, no `sorry`, no `native_decide`. Axioms at most
 `propext`, `Classical.choice`, `Quot.sound`. Check any file with `lean lemmas/LemmaN.lean`.
-All are counting only (CORE): no metric, no measurement.
+All are CORE. CORE means metric-free: no distance, no angle, no Hamiltonian, no reading
+(measurement). It does **not** mean "no geometry": Will's primitives are CORE and use `+`, `−`
+and order only.
 
 **Foundation.** Obelisk's primitives (apex `A`, the 45° cone `Γ`, the two fields meeting along
-`Γ`, the two-setpoint rule; the cylinder `r ≤ 1` derived) are unchanged and live in
-`Obelisk/Primitives.lean` and `Obelisk/Geometry.lean` (see the top-level README). **No lemma
-below imports them yet.** Each lemma is standard mathematics whose link to the two fields and
-their boundary is stated only as a *reading*. Making each one a theorem about the primitives
-is the open work.
+`Γ`, the two-setpoint rule; the cylinder `r ≤ 1` derived) live in `Obelisk/Primitives.lean`
+(hash-locked) and `Obelisk/Geometry.lean`. The lemma files themselves still import nothing.
+The **bridges** in `ObeliskV6/Bridge/` import both the primitives and the lemmas, and state
+lemmas as theorems about the primitives:
+
+| Bridge | What is proved | Kind |
+|---|---|---|
+| `Table.lean` | On one meridian with `n` ordered depth levels: upper triangle (with diagonal) = exterior cells, diagonal = cone `Γ`, lower triangle = interior, transpose = Geometry's swap, last column = the derived cylinder `r = 1`. Lemma 1's split on the meridian; the swap maps the split to itself (hidden part ↔ transposed hidden part, row totals ↔ column totals). | proved, every `n` |
+| `Slope.lean` | For a cone of any slope `m > 0`: the swap (same units on both arms) exchanges the two setpoints ⇔ `m = 1`; fixes the surface ⇔ `m = 1`; exchanges strict exterior and strict interior ⇔ `m = 1`. A rescaled swap works for every `m` (v5 `partner_exchanges`). Uses `Obelisk/SlopeFamily.lean`, byte-identical from obelisk-v5. | proved |
+| `Exchange.lean` | Under the map `ι(a,b)` = table entry `(a,b)`: Lemma 3's exchange is Geometry's swap; its fixed points are the `Γ` points. `Γ` is the diagonal; at `n = 2` that is Lemma 2's fermion subgroup `{0,(1,1)}`, not a Lagrangian; for every `n ≥ 2` the diagonal is not isotropic. The swap sends Lemma 9's `L_d` to `L_{n/d}`; it fixes `L_d` ⇔ `d = n/d`. | proved; `ι` is a chosen labelling (*reading*) |
+
+Open: no positive link "Lagrangian subgroup = a way the fields meet at `Γ`". It needs a group law
+on meridian points that comes from the primitives; the primitives give order only.
 
 Vocabulary: every technical term is used in the sense of [`DEFINITIONS.md`](DEFINITIONS.md), which
 quotes a primary source with location for each. Terms it marks UNSOURCED appear only in passages
