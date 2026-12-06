@@ -23,8 +23,8 @@ Proved for every `n` (c): with `Q t` = sum of all 2×2 permanents,
   is `≤ 0` (`Q_totals_nonpos`, via counting Cauchy–Schwarz `cauchy`).
 So the pairing directions and the endpoint directions have opposite sign under one count.
 
-Checked by the kernel at `n = 2, 3, 4` only (d): one square of size `s` raises the permanent of the
-all-ones table by `2·(n−2)!·s²` (`perm_square_2/3/4`).
+Proved for every `n ≥ 2` (d): one square of size `s` raises the permanent of the all-ones table
+by `2·(n−2)!·s²` (`perm_square`; kernel sanity checks at `n = 2, 3, 4`: `perm_square_2/3/4`).
 
 Source: Will's "matrix and submatrix" and "we measure by 2s" (side chat, 5 Dec 2026); the split
 by the sum of 2×2 permanents is the referee's amendment. Tags: all of it is CORE (counting only).
@@ -627,6 +627,162 @@ theorem perm_square_3 (s : Int) : perm 3 (onesPlusSquare s) = 6 + 2 * 1 * s * s 
 theorem perm_square_4 (s : Int) : perm 4 (onesPlusSquare s) = 24 + 2 * 2 * s * s := by
   simp [perm, permAux, onesPlusSquare, List.range, List.range.loop]; grind
 
+/-! ### (d) for every `n` -/
+
+/-- `n!`. -/
+def fact : Nat → Nat
+  | 0 => 1
+  | k + 1 => (k + 1) * fact k
+
+/-- Sum over a list of columns: the fold that `permAux` uses. -/
+def lsum (l : List Nat) (g : Nat → Int) : Int := l.foldr (fun c acc => g c + acc) 0
+
+theorem lsum_cons (x : Nat) (l : List Nat) (g : Nat → Int) : lsum (x :: l) g = g x + lsum l g := rfl
+
+theorem lsum_congr {l : List Nat} {f g : Nat → Int} (h : ∀ c, c ∈ l → f c = g c) :
+    lsum l f = lsum l g := by
+  induction l with
+  | nil => rfl
+  | cons x l ih =>
+    rw [lsum_cons, lsum_cons, h x (by simp), ih (fun c hc => h c (by simp [hc]))]
+
+theorem lsum_const (l : List Nat) (v : Int) : lsum l (fun _ => v) = l.length * v := by
+  induction l with
+  | nil => simp [lsum]
+  | cons x l ih => rw [lsum_cons, ih, List.length_cons]; push_cast; grind
+
+theorem lsum_mul_right (l : List Nat) (g : Nat → Int) (k : Int) :
+    lsum l (fun c => g c * k) = lsum l g * k := by
+  induction l with
+  | nil => simp [lsum]
+  | cons x l ih => simp only [lsum_cons, ih]; grind
+
+theorem lsum_erase {l : List Nat} {c : Nat} (g : Nat → Int) (hc : c ∈ l) :
+    lsum l g = g c + lsum (l.erase c) g := by
+  induction l with
+  | nil => simp at hc
+  | cons x l ih =>
+    by_cases hx : x = c
+    · subst hx
+      rw [List.erase_cons_head, lsum_cons]
+    · have hcl : c ∈ l := by
+        rcases List.mem_cons.mp hc with h | h
+        · exact absurd h.symm hx
+        · exact h
+      rw [List.erase_cons_tail (by simpa using hx), lsum_cons, lsum_cons, ih hcl]
+      omega
+
+theorem lsum_append1 (l : List Nat) (x : Nat) (g : Nat → Int) :
+    lsum (l ++ [x]) g = lsum l g + g x := by
+  induction l with
+  | nil => simp [lsum]
+  | cons y l ih => rw [List.cons_append, lsum_cons, lsum_cons, ih]; omega
+
+theorem lsum_range (n : Nat) (g : Nat → Int) : lsum (List.range n) g = S n g := by
+  induction n with
+  | zero => rfl
+  | succ n ih => rw [List.range_succ, lsum_append1, ih]; rfl
+
+theorem lsum_pairs (l : List Nat) (f g : Nat → Int) (k B : Int) :
+    lsum l (fun c => f c * (k * (B - g c))) = k * (lsum l f * B - lsum l (fun c => f c * g c)) := by
+  induction l with
+  | nil => simp [lsum]
+  | cons x l ih => simp only [lsum_cons, ih]; grind
+
+/-- Rows from `row` on are all ones: `k` of them over `k` columns give `k!`. -/
+theorem ones_perm (t : Nat → Nat → Int) : ∀ k row (cols : List Nat),
+    (∀ r c, row ≤ r → t r c = 1) → cols.length = k → permAux t k row cols = (fact k : Int) := by
+  intro k
+  induction k with
+  | zero => intro _ _ _ _; rfl
+  | succ k ih =>
+    intro row cols ht hl
+    have e : lsum cols (fun c => t row c * permAux t k (row + 1) (cols.erase c)) =
+        lsum cols (fun _ => (fact k : Int)) :=
+      lsum_congr (fun c hc => by
+        show t row c * permAux t k (row + 1) (cols.erase c) = (fact k : Int)
+        rw [ht row c (Nat.le_refl _), ih (row + 1) (cols.erase c) (fun r c' h => ht r c' (by omega))
+          (by rw [List.length_erase_of_mem hc, hl]; omega)]
+        exact Int.one_mul _)
+    show lsum cols (fun c => t row c * permAux t k (row + 1) (cols.erase c)) = _
+    rw [e, lsum_const, hl]
+    show _ = (((k + 1) * fact k : Nat) : Int)
+    push_cast
+    grind
+
+/-- **Two-row reduction.** If rows `2, 3, …` are all ones, the permanent is
+`(n−2)! · (Σ_{c0 ≠ c1} t 0 c0 · t 1 c1) = (n−2)! · ((Σ t 0)(Σ t 1) − Σ t 0 c · t 1 c)`. -/
+theorem perm_two_rows (m : Nat) (t : Nat → Nat → Int) (ht : ∀ r c, 2 ≤ r → t r c = 1) :
+    perm (m + 2) t = (fact m : Int) *
+      (lsum (List.range (m + 2)) (t 0) * lsum (List.range (m + 2)) (t 1)
+        - lsum (List.range (m + 2)) (fun c => t 0 c * t 1 c)) := by
+  have inner : ∀ c0, c0 ∈ List.range (m + 2) →
+      permAux t (m + 1) 1 ((List.range (m + 2)).erase c0) =
+        (fact m : Int) * (lsum (List.range (m + 2)) (t 1) - t 1 c0) := by
+    intro c0 hc0
+    have e : lsum ((List.range (m + 2)).erase c0)
+          (fun c1 => t 1 c1 * permAux t m 2 (((List.range (m + 2)).erase c0).erase c1)) =
+        lsum ((List.range (m + 2)).erase c0) (fun c1 => t 1 c1 * (fact m : Int)) :=
+      lsum_congr (fun c1 hc1 => by
+        show t 1 c1 * permAux t m 2 (((List.range (m + 2)).erase c0).erase c1) =
+          t 1 c1 * (fact m : Int)
+        rw [ones_perm t m 2 _ ht (by
+          rw [List.length_erase_of_mem hc1, List.length_erase_of_mem hc0, List.length_range]
+          omega)])
+    show lsum ((List.range (m + 2)).erase c0)
+        (fun c1 => t 1 c1 * permAux t m 2 (((List.range (m + 2)).erase c0).erase c1)) = _
+    rw [e, lsum_mul_right]
+    have h1 := lsum_erase (t 1) hc0
+    grind
+  have e : lsum (List.range (m + 2))
+      (fun c0 => t 0 c0 * permAux t (m + 1) 1 ((List.range (m + 2)).erase c0)) =
+      lsum (List.range (m + 2))
+        (fun c0 => t 0 c0 * ((fact m : Int) * (lsum (List.range (m + 2)) (t 1) - t 1 c0))) :=
+    lsum_congr (fun c0 hc0 => by
+      show t 0 c0 * permAux t (m + 1) 1 ((List.range (m + 2)).erase c0) = _
+      rw [inner c0 hc0])
+  show lsum (List.range (m + 2))
+      (fun c0 => t 0 c0 * permAux t (m + 1) 1 ((List.range (m + 2)).erase c0)) = _
+  rw [e, lsum_pairs]
+
+theorem S_tail2 (m : Nat) (f : Nat → Int) (h : ∀ j, 2 ≤ j → f j = 1) :
+    S (m + 2) f = f 0 + f 1 + m := by
+  induction m with
+  | zero => show S 0 f + f 0 + f 1 = _; simp [S]
+  | succ m ih =>
+    show S (m + 2) f + f (m + 2) = _
+    rw [ih, h (m + 2) (by omega)]
+    push_cast
+    omega
+
+theorem ops_far (s : Int) (r c : Nat) (h : 2 ≤ r ∨ 2 ≤ c) : onesPlusSquare s r c = 1 := by
+  unfold onesPlusSquare
+  rw [if_neg (by omega), if_neg (by omega)]
+  omega
+
+/-- **(d) for every `n ≥ 2`:** `perm n (ones + square s) = n! + 2·(n−2)!·s²`. -/
+theorem perm_square (n : Nat) (hn : 2 ≤ n) (s : Int) :
+    perm n (onesPlusSquare s) = (fact n : Int) + 2 * (fact (n - 2) : Int) * s * s := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+  rw [Nat.add_sub_cancel, perm_two_rows m _ (fun r c h => ops_far s r c (Or.inl h)),
+    lsum_range, lsum_range, lsum_range,
+    S_tail2 m (onesPlusSquare s 0) (fun j h => ops_far s 0 j (Or.inr h)),
+    S_tail2 m (onesPlusSquare s 1) (fun j h => ops_far s 1 j (Or.inr h)),
+    S_tail2 m (fun c => onesPlusSquare s 0 c * onesPlusSquare s 1 c) (fun j h => by
+      show onesPlusSquare s 0 j * onesPlusSquare s 1 j = 1
+      rw [ops_far s 0 j (Or.inr h), ops_far s 1 j (Or.inr h)]
+      rfl)]
+  have v00 : onesPlusSquare s 0 0 = 1 + s := by simp [onesPlusSquare]
+  have v01 : onesPlusSquare s 0 1 = 1 - s := by simp [onesPlusSquare]
+  have v10 : onesPlusSquare s 1 0 = 1 - s := by simp [onesPlusSquare]
+  have v11 : onesPlusSquare s 1 1 = 1 + s := by simp [onesPlusSquare]
+  have f2 : (fact (m + 2) : Int) = ((m : Int) + 2) * (((m : Int) + 1) * (fact m : Int)) := by
+    show (((m + 1 + 1) * ((m + 1) * fact m) : Nat) : Int) = _
+    push_cast
+    grind
+  rw [v00, v01, v10, v11, f2]
+  grind
+
 /-! ## v5's write pair is one square -/
 
 /-- Pairing I (cells (0,0), (1,1)) minus Pairing II (cells (0,1), (1,0)) on two rows and two
@@ -653,4 +809,5 @@ end Obelisk.Lemma1
 #print axioms Obelisk.Lemma1.cauchy
 #print axioms Obelisk.Lemma1.Q_totals_nonpos
 #print axioms Obelisk.Lemma1.perm_square_4
+#print axioms Obelisk.Lemma1.perm_square
 #print axioms Obelisk.Lemma1.write_pair_is_square
