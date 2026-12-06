@@ -33,6 +33,9 @@ jobs:
       - name: Layer order (imports, core-only layers, guard coverage)
         run: python3 scripts/layers.py
 
+      - name: WALL.md is up to date with Guardrails/
+        run: python3 scripts/wall.py --check
+
       - name: Build (Mathlib cache, lake build incl. Guardrails)
         uses: leanprover/lean-action@v1.7.1
         with:

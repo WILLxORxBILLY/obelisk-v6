@@ -29,6 +29,7 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 - `ObeliskV6/Smoke/Wick.lean`: dependency smoke test, not a result and not a layer.
 - `Guardrails.lean`, `Guardrails/<Layer>.lean`: the one list of results. `lake build` fails if a registered definition, statement or axiom footprint changes.
 - `scripts/layers.py`: import-order check, no build needed. The declared order and the core-only flags are at the top of the script.
+- `WALL.md`: what is proved, for a person to read. `scripts/wall.py` generates it from `Guardrails/`; `scripts/wall.py --check` (in `scripts/check.sh` and CI) fails if it is out of date. "Not built" goes in `lemmas/OPEN-ITEMS.md`.
 - `scripts/audit.py`: source-level guard, no build needed.
 - `lemmas/`: no Lean files. `README.md` (index by lemma number), `DEFINITIONS.md` (sourced vocabulary), `OPEN-ITEMS.md`.
 - `Obelisk/Primitives.lean`, `Obelisk/Geometry.lean`: Will's locked primitives and their geometry, byte-identical to obelisk-v5; hash-locked and compiled by `scripts/check_primitives.sh`.
