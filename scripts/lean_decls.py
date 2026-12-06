@@ -6,7 +6,7 @@ import re, pathlib
 bp = pathlib.Path(__file__).resolve().parent.parent / "blueprint"
 names = []
 for tex in sorted((bp / "src").rglob("*.tex")):
-    if tex.parent.name == "macros":
+    if tex.name.startswith("macros_"):
         continue  # macro definitions, e.g. the dummy \lean in macros/print.tex
     text = re.sub(r"(?<!\\)%.*", "", tex.read_text())
     for m in re.finditer(r"\\lean\{([^}]*)\}", text):
