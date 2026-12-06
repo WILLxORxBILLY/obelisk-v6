@@ -26,8 +26,18 @@ of `.arkenos/research/zhang-sierra-molina/paper.txt` in obelisk-v5); and the Isi
 only one gapped phase (one Lagrangian algebra, paper eq. 4.14), against two for plain ℤ/2
 (Lemma 2).
 
-From memory, not checked: that `N` is exactly the boundary end of the bulk exchange in (4)
-(TY(ℤ₂) as the ℤ₂-extension of ℤ₂ by the e–m duality of the toric code).
+5. **`N` sits at the bulk exchange** (`N_sits_at_exchange`). Two facts from Etingof–Nikshych–Ostrik,
+   *Fusion categories and homotopy theory*, arXiv:0909.3140, enter as hypotheses:
+   (a) Cor. 1.2: the invertible bimodule categories over `Vec_A` form `O(A ⊕ A*)`, the relabellings
+       of the bulk preserving `q(a,f) = f(a)`. For `A = ℤ/2` these are the two in (4).
+   (b) Thm. 1.3 and §6: in a `G`-graded fusion category each component `C_g` is an invertible
+       bimodule category over `C_e`, and `g ↦ C_g` is a homomorphism into that group, so the unit
+       goes to `C_e` itself. Ex. 9.4 recovers Tambara–Yamagami (Ising is TY(ℤ₂)) this way.
+   Proved here: the only non-trivial ℤ/2 grading of the rules puts `N` alone in grade 1
+   (`grading_unique`); grade 0 has two lines and grade 1 has one (`grade_counts`). Equivalent
+   bimodule categories have the same number of simple lines, so `N`'s component is not the unit;
+   the only other element is the exchange. So the non-invertible line is the bulk exchange that
+   swaps the two ways the fields meet (Lemma 2).
 -/
 namespace Obelisk.Lemma3
 
@@ -147,6 +157,63 @@ theorem exchange_swaps_boundaries : bdryA.map exch = bdryB ∧ bdryB.map exch = 
 theorem exchange_fixes_none : bdryA.map exch ≠ bdryA ∧ bdryB.map exch ≠ bdryB := by
   decide
 
+/-! ## `N` sits at the bulk exchange -/
+
+def allL (f : L → Bool) : Bool := f one && f eta && f N
+
+def mkDeg (a b c : Bool) : L → Bool
+  | one => a
+  | eta => b
+  | N => c
+
+/-- `deg` grades the rules by ℤ/2: every outcome of `x ⊗ y` has degree `deg x + deg y`. -/
+def respects (deg : L → Bool) : Bool :=
+  allL fun x => allL fun y => allL fun z => fus x y z == 0 || deg z == xor (deg x) (deg y)
+
+/-- **The only non-trivial ℤ/2 grading puts `N` alone in grade 1.** -/
+theorem grading_unique (a b c : Bool) (h : respects (mkDeg a b c) = true) :
+    (a, b, c) = (false, false, false) ∨ (a, b, c) = (false, false, true) := by
+  revert h; cases a <;> cases b <;> cases c <;> decide
+
+def deg : L → Bool := mkDeg false false true
+
+theorem deg_respects : respects deg = true := by decide
+
+def grade (g : Bool) : List L := [one, eta, N].filter (fun x => deg x == g)
+
+theorem grade_counts : grade false = [one, eta] ∧ grade true = [N] := by decide
+
+def symmetries : List ((Nat × Nat) × (Nat × Nat)) :=
+  (allPairs.flatMap (fun u => allPairs.map (fun v => (u, v)))).filter
+    (fun p => isSymmetry p.1 p.2)
+
+def identityRel : (Nat × Nat) × (Nat × Nat) := ((1, 0), (0, 1))
+def exchangeRel : (Nat × Nat) × (Nat × Nat) := ((0, 1), (1, 0))
+
+/-- **`N` sits at the bulk exchange.** `cN` is the class of the grade-1 component (ENO (b)), an
+element of the bulk relabellings preserving `q` (ENO (a)); `simples` counts simple lines of a
+class, and the unit class is grade 0 itself (ENO (b)). Then `cN` is the exchange. -/
+theorem N_sits_at_exchange
+    (simples : (Nat × Nat) × (Nat × Nat) → Nat)
+    (cN : (Nat × Nat) × (Nat × Nat))
+    (h_in : cN ∈ symmetries)
+    (h_unit : simples identityRel = (grade false).length)
+    (h_comp : simples cN = (grade true).length) :
+    cN = exchangeRel := by
+  have hs : symmetries = [exchangeRel, identityRel] := bulk_symmetries
+  rw [hs] at h_in
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at h_in
+  rcases h_in with h | h
+  · exact h
+  · subst h
+    have h1 : (grade false).length = 2 := by decide
+    have h2 : (grade true).length = 1 := by decide
+    omega
+
+/-- The exchange is the relabelling that swaps the two boundaries (Lemma 2). -/
+theorem exchangeRel_is_exch :
+    allPairs.all (fun x => exch x == lin exchangeRel.1 exchangeRel.2 x) = true := by decide
+
 end Obelisk.Lemma3
 
 #print axioms Obelisk.Lemma3.fus_comm
@@ -158,3 +225,7 @@ end Obelisk.Lemma3
 #print axioms Obelisk.Lemma3.bulk_symmetries
 #print axioms Obelisk.Lemma3.exchange_swaps_boundaries
 #print axioms Obelisk.Lemma3.exchange_fixes_none
+#print axioms Obelisk.Lemma3.grading_unique
+#print axioms Obelisk.Lemma3.grade_counts
+#print axioms Obelisk.Lemma3.N_sits_at_exchange
+#print axioms Obelisk.Lemma3.exchangeRel_is_exch
