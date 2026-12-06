@@ -21,10 +21,19 @@ Proved for every `n` (c): with `Q t` = sum of all 2×2 permanents,
 * the cross term between a hidden table and any totals-form table is zero (`cross_zero`);
 * on the totals part with total zero `2Q = −(n−1)·(n·Σr² + n·Σs² − 2(Σr)²)` (`Q_totals`), and this
   is `≤ 0` (`Q_totals_nonpos`, via counting Cauchy–Schwarz `cauchy`).
-So the pairing directions and the endpoint directions have opposite sign under one count.
+So on the total-zero slice, the pairing directions and the endpoint directions have opposite sign
+under one count. Off that slice it is not so: the constant table is totals-form and has `Q > 0`
+(`Q = 18` at `n = 3`, `ones_positive`). On the whole space `Q` is positive on the `(n−1)²` hidden
+directions and the one constant direction, and non-positive on the `2(n−1)` total-zero totals
+directions: argued, not proved (it also needs the constant table to be `B`-orthogonal to the
+total-zero totals tables, checked numerically in review only).
+`Q` is a chosen probe (the referee's amendment), not derived: the plain sum of squares would
+make both parts positive. At `n = 1`, `Q = 0` for every table.
 
-Proved for every `n ≥ 2` (d): one square of size `s` raises the permanent of the all-ones table
-by `2·(n−2)!·s²` (`perm_square`; kernel sanity checks at `n = 2, 3, 4`: `perm_square_2/3/4`).
+Proved for every `n ≥ 2` (d): the square of size `s` on rows 0, 1 and columns 0, 1 raises the
+permanent of the all-ones table by `2·(n−2)!·s²` (`perm_square`; sanity checks at `n = 2, 3, 4`:
+`perm_square_2/3/4`). Other positions follow from permutation invariance of the permanent, which
+is not proved here; other base tables are not covered.
 
 Source: Will's "matrix and submatrix" and "we measure by 2s" (side chat, 5 Dec 2026); the split
 by the sum of 2×2 permanents is the referee's amendment. Tags: all of it is CORE (counting only).
@@ -265,7 +274,7 @@ theorem totals_meet_hidden (n : Nat) (hn : 0 < n) (r s : Nat → Int)
   · exact absurd h hn'
   · exact h
 
-/-! ## (c) the sum of 2×2 permanents — kernel-checked at n = 2, 3, 4 -/
+/-! ## (c) the sum of 2×2 permanents (proved for every n below) -/
 
 /-- Sum over all row pairs `i < k` and column pairs `j < l` of the 2×2 permanent. -/
 def Q (n : Nat) (t : Nat → Nat → Int) : Int :=
@@ -786,13 +795,16 @@ theorem perm_square (n : Nat) (hn : 2 ≤ n) (s : Int) :
 /-! ## v5's write pair is one square -/
 
 /-- Pairing I (cells (0,0), (1,1)) minus Pairing II (cells (0,1), (1,0)) on two rows and two
-columns is the square `sq 1 0 0` — the 13/24 vs 14/23 writes of v5's write/reset test, with rows
-= depths 1, 2 and columns = depths 3, 4. -/
+columns is the square `sq 1 0 0`. Reading it as the 13/24 vs 14/23 writes of v5's write/reset test,
+with rows = depths 1, 2 and columns = depths 3, 4, is an interpretation; the arithmetic is checked. -/
 theorem write_pair_is_square : ∀ a b : Fin 2,
     ((if (a.val = 0 ∧ b.val = 0) ∨ (a.val = 1 ∧ b.val = 1) then 1 else 0)
       - (if (a.val = 0 ∧ b.val = 1) ∨ (a.val = 1 ∧ b.val = 0) then 1 else 0) : Int)
       = sq 1 0 0 a.val b.val := by
   decide
+
+/-- The constant table is totals-form with `Q > 0`: the sign split needs total zero. -/
+theorem ones_positive : Q 3 (totals (fun _ => 1) (fun _ => 0)) = 18 := by decide +kernel
 
 end Obelisk.Lemma1
 
@@ -811,3 +823,4 @@ end Obelisk.Lemma1
 #print axioms Obelisk.Lemma1.perm_square_4
 #print axioms Obelisk.Lemma1.perm_square
 #print axioms Obelisk.Lemma1.write_pair_is_square
+#print axioms Obelisk.Lemma1.ones_positive
