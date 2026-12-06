@@ -5,7 +5,7 @@ Lean core only. This module was `lemmas/Lemma6.lean`. The definitions and proofs
 five names changed (table below).
 
 `q` is stored by its values `(q(1,0), q(0,1), q(1,1))` in ℤ/4, with `q(0,0) = 0`, and
-`Bil(q)(x,y) = q(x+y) − q(x) − q(y)` must be bilinear. Kernel-checked, by counting only:
+`Bil(q)(x,y) = q(x+y) − q(x) − q(y)` must be bilinear. Kernel-checked:
 1. exactly **32** such `q` (`count_quadratic`);
 2. exactly **16** with `Bil(q)((1,0),(0,1)) = 2` (that is `−1`, the nondegenerate pairing on ℤ/2)
    (`count_nondegenerate`);

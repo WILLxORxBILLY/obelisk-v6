@@ -34,7 +34,7 @@ The cocycle `π` is a chosen example, not one taken from the paper. The "of the 
 `Mod(A) ⊠ 2Vect_G^π`" sentence is the remark right after Cor. 4.3, which points to Example 1.6.
 
 `JQ` is zero on every coboundary and odd on `π`, so `π/2` is not a coboundary over ℚ/ℤ.
-*Reading:* the mechanism of Lemma 0, one categorical level up. Counting only: CORE.
+*Reading:* the mechanism of Lemma 0, one categorical level up.
 
 From source, not proved here: that `π` enters a fusion 2-category as above (Theorem A, Cor. 4.3).
 From memory, not checked: the slant product is the physical "put the 3+1D theory on a circle
@@ -106,7 +106,7 @@ theorem pi_not_coboundary :
 /-! ## Over ℚ/ℤ: no rational relabelling removes `π/2` either
 
 The integer statement above is weaker than the claim: a mod-2 cocycle that is not a mod-2
-coboundary can still be removable over `ℚ/ℤ` (Megatron's review: `x₁⁴ = a₁b₁c₁d₁` is one, removed
+coboundary can still be removable over `ℚ/ℤ` (for example `x₁⁴ = a₁b₁c₁d₁` is one, removed
 by `δ(a₁b₁c₁/4)`). Here `β` takes any rational values and `π` is read as `π/2 ∈ ℚ/ℤ`. -/
 
 def cobQ (β : G → G → G → Rat) (a b c d : G) : Rat :=

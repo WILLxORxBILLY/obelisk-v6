@@ -31,6 +31,9 @@ LAYERS = [
 ]
 # The library of the primitives. Core-only; imports nothing from the root.
 PRIM = "Obelisk"
+# Under PRIM, modules in this folder add something the primitives do not give (a distance, a
+# Hamiltonian) and say so. Nothing else in PRIM may import them.
+READINGS = "Readings"
 # Layers of the root that may import PRIM. Each such module says what it chooses in order to
 # join the two libraries.
 MAY_IMPORT_PRIM = {"Bridges"}
@@ -101,6 +104,8 @@ def main(repo: pathlib.Path) -> int:
         for imp in imports:
             if top(imp) != PRIM and top(imp) not in CORE:
                 bad.append(f"{mod}: {PRIM} is core-only and self-contained; it imports {imp}")
+            if imp.startswith(f"{PRIM}.{READINGS}.") and not mod.startswith(f"{PRIM}.{READINGS}.") and mod != PRIM:
+                bad.append(f"{mod}: imports the reading {imp}; only {PRIM}.lean and other readings may")
     pseen, ptodo = set(), [PRIM]
     while ptodo:
         m = ptodo.pop()

@@ -16,7 +16,8 @@ Lean core only. Uses plus, minus, times and order; no distance or angle.
 
 Source: obelisk-v5 `Obelisk/SlopeFamily.lean` (main, cfbdb4f): lines up to `canonical_cells_iff`
 and `partner_depths` to `partner_exchanges`, with `partner` renamed `slopeSwap`. Proofs unchanged.
-The squared-distance, reflection and slice-duality theorems of that file are not in v6.
+`setpoint_ratio` (squared distance) is in `Obelisk/Readings/Distance.lean`. The isometry,
+reflection and slice-duality theorems of that file are not in v6.
 -/
 namespace Obelisk.Slope
 open Lean.Grind
@@ -57,14 +58,6 @@ omit [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing 
 theorem slopeSwap_involution (m k : α) (inv : m*k=1) (p : Pt α Θ) :
     slopeSwap m k (slopeSwap m k p) = p := by
   cases p; simp only [slopeSwap, Pt.mk.injEq]; grind
-
-omit [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] in
-/-- The ratio x/y of the setpoint depths is the ratio of their apex
-distances: each squared distance is (1+m²) times the squared depth. -/
-theorem setpoint_ratio (m k : α) (inv : m*k=1) (p : Pt α Θ) :
-    sqDistApex (radial m p) = (1+m^2)*(1-p.h)^2 ∧
-    sqDistApex (vertical k p) = (1+m^2)*(k*p.r)^2 := by
-  simp only [sqDistApex, radial, vertical]; grind
 
 omit [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] in
 theorem arm_ratio (m k : α) (inv : m*k=1) (p : Pt α Θ) :

@@ -27,7 +27,7 @@ Proved for every `n` (general proofs, no case enumeration):
 
 Cited, not proved: the `n = 3` setting is Kapustin–Saulina's boundary example (arXiv:1008.0654,
 §5.3); that `h/n` generates `H³(ℤ/n, U(1)) ≅ ℤ/n` is standard group cohomology and is not proved
-here (only that it is a nontrivial class). Tag: CORE.
+here (only that it is a nontrivial class).
 -/
 namespace ObeliskV6.Cocycles.Cyclic
 open ObeliskV6.Sums ObeliskV6.Cocycles

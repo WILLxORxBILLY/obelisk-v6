@@ -11,6 +11,7 @@ import Obelisk.BandInversion
 import Obelisk.SwapFields
 import Obelisk.SlopeFamily
 import Obelisk.SlopeOne
+import Obelisk.Readings.Distance
 import Obelisk.Readings.Locality
 
 /-! # Guardrails for the library `Obelisk`. See `Guardrails.lean` for the rules. -/
@@ -164,7 +165,7 @@ info: Obelisk.strictInterior_nonempty : ∃ (p : Obelisk.Pt Rat Unit), Obelisk.I
 #guard_msgs in
 #check Obelisk.strictInterior_nonempty
 
-/-! ## v5's derived geometry — `Obelisk/Geometry.lean` -/
+/-! ## Geometry derived from the primitives — `Obelisk/Geometry.lean` -/
 
 /--
 info: def Obelisk.InCellDomain : {α Θ : Type} → [Lean.Grind.CommRing α] → [LE α] → [LT α] → Obelisk.Pt α Θ → Prop :=
@@ -211,13 +212,6 @@ fun {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) => p.h - (Obe
 #print Obelisk.verticalArm
 
 /--
-info: def Obelisk.sqDistApex : {α Θ : Type} → [Lean.Grind.CommRing α] → Obelisk.Pt α Θ → α :=
-fun {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) => p.r ^ 2 + (1 - p.h) ^ 2
--/
-#guard_msgs in
-#print Obelisk.sqDistApex
-
-/--
 info: 'Obelisk.radialArm_eq_departure' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
@@ -255,21 +249,6 @@ info: Obelisk.arms_equal {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt
 -/
 #guard_msgs in
 #check Obelisk.arms_equal
-
-/--
-info: 'Obelisk.arms_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.arms_orthogonal
-
-/--
-info: Obelisk.arms_orthogonal {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-  (p.r - (Obelisk.radialSetpoint p).r) * (p.r - (Obelisk.verticalSetpoint p).r) +
-      (p.h - (Obelisk.radialSetpoint p).h) * (p.h - (Obelisk.verticalSetpoint p).h) =
-    0
--/
-#guard_msgs in
-#check Obelisk.arms_orthogonal
 
 /--
 info: 'Obelisk.departure_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -310,20 +289,6 @@ info: Obelisk.swap_departure {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelis
 #check Obelisk.swap_departure
 
 /--
-info: 'Obelisk.swap_meridional_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.swap_meridional_isometry
-
-/--
-info: Obelisk.swap_meridional_isometry {α Θ : Type} [Lean.Grind.CommRing α] (p q : Obelisk.Pt α Θ) :
-  ((Obelisk.swap p).r - (Obelisk.swap q).r) ^ 2 + ((Obelisk.swap p).h - (Obelisk.swap q).h) ^ 2 =
-    (p.r - q.r) ^ 2 + (p.h - q.h) ^ 2
--/
-#guard_msgs in
-#check Obelisk.swap_meridional_isometry
-
-/--
 info: 'Obelisk.meridian_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
@@ -342,62 +307,6 @@ info: Obelisk.meridian_square {α Θ : Type} [Lean.Grind.CommRing α] (p : Obeli
 -/
 #guard_msgs in
 #check Obelisk.meridian_square
-
-/--
-info: 'Obelisk.axle_perp_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.axle_perp_interface
-
-/--
-info: Obelisk.axle_perp_interface {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-  (p.r - (Obelisk.swap p).r) * ((Obelisk.verticalSetpoint p).r - (Obelisk.radialSetpoint p).r) +
-      (p.h - (Obelisk.swap p).h) * ((Obelisk.verticalSetpoint p).h - (Obelisk.radialSetpoint p).h) =
-    0
--/
-#guard_msgs in
-#check Obelisk.axle_perp_interface
-
-/--
-info: 'Obelisk.sqDistApex_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.sqDistApex_swap
-
-/--
-info: Obelisk.sqDistApex_swap {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-  Obelisk.sqDistApex (Obelisk.swap p) = Obelisk.sqDistApex p
--/
-#guard_msgs in
-#check Obelisk.sqDistApex_swap
-
-/--
-info: 'Obelisk.sqDistApex_setpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.sqDistApex_setpoints
-
-/--
-info: Obelisk.sqDistApex_setpoints {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-  Obelisk.sqDistApex (Obelisk.radialSetpoint p) = 2 * (1 - p.h) ^ 2 ∧
-    Obelisk.sqDistApex (Obelisk.verticalSetpoint p) = 2 * p.r ^ 2
--/
-#guard_msgs in
-#check Obelisk.sqDistApex_setpoints
-
-/--
-info: 'Obelisk.sqDistApex_setpoint_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.sqDistApex_setpoint_diff
-
-/--
-info: Obelisk.sqDistApex_setpoint_diff {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-  Obelisk.sqDistApex (Obelisk.verticalSetpoint p) - Obelisk.sqDistApex (Obelisk.radialSetpoint p) =
-    2 * Obelisk.departure p * (p.r + 1 - p.h)
--/
-#guard_msgs in
-#check Obelisk.sqDistApex_setpoint_diff
 
 /--
 info: 'Obelisk.verticalSetpoint_valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -471,19 +380,18 @@ info: Obelisk.swap_exchanges_strict_domains {α Θ : Type} [Lean.Grind.CommRing 
 #check Obelisk.swap_exchanges_strict_domains
 
 /--
-info: 'Obelisk.strict_exterior_apex_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'Obelisk.strict_exterior_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
-#print axioms Obelisk.strict_exterior_apex_order
+#print axioms Obelisk.strict_exterior_order
 
 /--
-info: Obelisk.strict_exterior_apex_order {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+info: Obelisk.strict_exterior_order {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
   [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) (hp : Obelisk.InStrictExterior p) :
-  0 < 1 - p.h ∧
-    1 - p.h < p.r ∧ Obelisk.sqDistApex (Obelisk.radialSetpoint p) < Obelisk.sqDistApex (Obelisk.verticalSetpoint p)
+  0 < 1 - p.h ∧ 1 - p.h < p.r
 -/
 #guard_msgs in
-#check Obelisk.strict_exterior_apex_order
+#check Obelisk.strict_exterior_order
 
 /--
 info: 'Obelisk.strictExterior_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -511,19 +419,6 @@ info: Obelisk.cell_off_axis {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT 
 #check Obelisk.cell_off_axis
 
 /--
-info: 'Obelisk.sqDistApex_eq_dist_to_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.sqDistApex_eq_dist_to_apex
-
-/--
-info: Obelisk.sqDistApex_eq_dist_to_apex {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-  Obelisk.sqDistApex p = (p.r - (Obelisk.apex p.θ).r) ^ 2 + ((Obelisk.apex p.θ).h - p.h) ^ 2
--/
-#guard_msgs in
-#check Obelisk.sqDistApex_eq_dist_to_apex
-
-/--
 info: 'Obelisk.apex_in_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
@@ -531,7 +426,7 @@ info: 'Obelisk.apex_in_cone' depends on axioms: [propext, Classical.choice, Quot
 
 /--
 info: Obelisk.apex_in_cone {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
-  [Lean.Grind.OrderedRing α] (θ : Θ) : Obelisk.InCone (Obelisk.apex θ) ∧ Obelisk.sqDistApex (Obelisk.apex θ) = 0
+  [Lean.Grind.OrderedRing α] (θ : Θ) : Obelisk.InCone (Obelisk.apex θ)
 -/
 #guard_msgs in
 #check Obelisk.apex_in_cone
@@ -994,27 +889,6 @@ info: Obelisk.centerline_in_no_domain {α Θ : Type} [Lean.Grind.CommRing α] [L
 -/
 #guard_msgs in
 #check Obelisk.centerline_in_no_domain
-
-/--
-info: 'Obelisk.apex_limit_of_both_domains' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.apex_limit_of_both_domains
-
-/--
-info: Obelisk.apex_limit_of_both_domains {Θ : Type} (θ : Θ) (ε : Rat) (pos : 0 < ε) :
-  ∃ (p : Obelisk.Pt Rat Θ),
-    ∃ (q : Obelisk.Pt Rat Θ),
-      p.θ = θ ∧
-        q.θ = θ ∧
-          Obelisk.InInterior p ∧
-            Obelisk.IsCell q ∧
-              Obelisk.InStrictExterior q ∧
-                0 < Obelisk.sqDistApex p ∧
-                  Obelisk.sqDistApex p < ε ^ 2 ∧ 0 < Obelisk.sqDistApex q ∧ Obelisk.sqDistApex q < ε ^ 2
--/
-#guard_msgs in
-#check Obelisk.apex_limit_of_both_domains
 
 /-! ## Contraction toward A — `Obelisk/Contraction.lean` -/
 
@@ -2652,20 +2526,6 @@ info: Obelisk.Slope.slopeSwap_involution {α Θ : Type} [Lean.Grind.CommRing α]
 #check Obelisk.Slope.slopeSwap_involution
 
 /--
-info: 'Obelisk.Slope.setpoint_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.Slope.setpoint_ratio
-
-/--
-info: Obelisk.Slope.setpoint_ratio {α Θ : Type} [Lean.Grind.CommRing α] (m k : α) (inv : m * k = 1) (p : Obelisk.Pt α Θ) :
-  Obelisk.sqDistApex (Obelisk.Slope.radial m p) = (1 + m ^ 2) * (1 - p.h) ^ 2 ∧
-    Obelisk.sqDistApex (Obelisk.Slope.vertical k p) = (1 + m ^ 2) * (k * p.r) ^ 2
--/
-#guard_msgs in
-#check Obelisk.Slope.setpoint_ratio
-
-/--
 info: 'Obelisk.Slope.arm_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
@@ -2851,6 +2711,203 @@ info: Obelisk.Slope.slope_one_cells {α Θ : Type} [Lean.Grind.CommRing α] [LE 
 -/
 #guard_msgs in
 #check Obelisk.Slope.slope_one_cells
+
+/-! ## Reading: Euclidean distance in a meridian (adds a squared distance) — `Obelisk/Readings/Distance.lean` -/
+
+/--
+info: def Obelisk.sqDistApex : {α Θ : Type} → [Lean.Grind.CommRing α] → Obelisk.Pt α Θ → α :=
+fun {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) => p.r ^ 2 + (1 - p.h) ^ 2
+-/
+#guard_msgs in
+#print Obelisk.sqDistApex
+
+/--
+info: 'Obelisk.arms_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.arms_orthogonal
+
+/--
+info: Obelisk.arms_orthogonal {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+  (p.r - (Obelisk.radialSetpoint p).r) * (p.r - (Obelisk.verticalSetpoint p).r) +
+      (p.h - (Obelisk.radialSetpoint p).h) * (p.h - (Obelisk.verticalSetpoint p).h) =
+    0
+-/
+#guard_msgs in
+#check Obelisk.arms_orthogonal
+
+/--
+info: 'Obelisk.swap_meridional_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.swap_meridional_isometry
+
+/--
+info: Obelisk.swap_meridional_isometry {α Θ : Type} [Lean.Grind.CommRing α] (p q : Obelisk.Pt α Θ) :
+  ((Obelisk.swap p).r - (Obelisk.swap q).r) ^ 2 + ((Obelisk.swap p).h - (Obelisk.swap q).h) ^ 2 =
+    (p.r - q.r) ^ 2 + (p.h - q.h) ^ 2
+-/
+#guard_msgs in
+#check Obelisk.swap_meridional_isometry
+
+/--
+info: 'Obelisk.axle_perp_interface' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.axle_perp_interface
+
+/--
+info: Obelisk.axle_perp_interface {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+  (p.r - (Obelisk.swap p).r) * ((Obelisk.verticalSetpoint p).r - (Obelisk.radialSetpoint p).r) +
+      (p.h - (Obelisk.swap p).h) * ((Obelisk.verticalSetpoint p).h - (Obelisk.radialSetpoint p).h) =
+    0
+-/
+#guard_msgs in
+#check Obelisk.axle_perp_interface
+
+/--
+info: 'Obelisk.sqDistApex_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.sqDistApex_swap
+
+/--
+info: Obelisk.sqDistApex_swap {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+  Obelisk.sqDistApex (Obelisk.swap p) = Obelisk.sqDistApex p
+-/
+#guard_msgs in
+#check Obelisk.sqDistApex_swap
+
+/--
+info: 'Obelisk.sqDistApex_setpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.sqDistApex_setpoints
+
+/--
+info: Obelisk.sqDistApex_setpoints {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+  Obelisk.sqDistApex (Obelisk.radialSetpoint p) = 2 * (1 - p.h) ^ 2 ∧
+    Obelisk.sqDistApex (Obelisk.verticalSetpoint p) = 2 * p.r ^ 2
+-/
+#guard_msgs in
+#check Obelisk.sqDistApex_setpoints
+
+/--
+info: 'Obelisk.sqDistApex_setpoint_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.sqDistApex_setpoint_diff
+
+/--
+info: Obelisk.sqDistApex_setpoint_diff {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+  Obelisk.sqDistApex (Obelisk.verticalSetpoint p) - Obelisk.sqDistApex (Obelisk.radialSetpoint p) =
+    2 * Obelisk.departure p * (p.r + 1 - p.h)
+-/
+#guard_msgs in
+#check Obelisk.sqDistApex_setpoint_diff
+
+/--
+info: 'Obelisk.sqDistApex_eq_dist_to_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.sqDistApex_eq_dist_to_apex
+
+/--
+info: Obelisk.sqDistApex_eq_dist_to_apex {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+  Obelisk.sqDistApex p = (p.r - (Obelisk.apex p.θ).r) ^ 2 + ((Obelisk.apex p.θ).h - p.h) ^ 2
+-/
+#guard_msgs in
+#check Obelisk.sqDistApex_eq_dist_to_apex
+
+/--
+info: 'Obelisk.apex_sqDist_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.apex_sqDist_zero
+
+/--
+info: Obelisk.apex_sqDist_zero {α Θ : Type} [Lean.Grind.CommRing α] (θ : Θ) : Obelisk.sqDistApex (Obelisk.apex θ) = 0
+-/
+#guard_msgs in
+#check Obelisk.apex_sqDist_zero
+
+/--
+info: 'Obelisk.contract_scales_sq_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.contract_scales_sq_dist
+
+/--
+info: Obelisk.contract_scales_sq_dist {α Θ : Type} [Lean.Grind.CommRing α] (c : α) (p q : Obelisk.Pt α Θ) :
+  ((Obelisk.contract c p).r - (Obelisk.contract c q).r) ^ 2 +
+      ((Obelisk.contract c p).h - (Obelisk.contract c q).h) ^ 2 =
+    c ^ 2 * ((p.r - q.r) ^ 2 + (p.h - q.h) ^ 2)
+-/
+#guard_msgs in
+#check Obelisk.contract_scales_sq_dist
+
+/--
+info: 'Obelisk.contract_scales_sq_dist_to_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.contract_scales_sq_dist_to_apex
+
+/--
+info: Obelisk.contract_scales_sq_dist_to_apex {α Θ : Type} [Lean.Grind.CommRing α] (c : α) (p : Obelisk.Pt α Θ) :
+  (Obelisk.contract c p).r ^ 2 + (1 - (Obelisk.contract c p).h) ^ 2 = c ^ 2 * (p.r ^ 2 + (1 - p.h) ^ 2)
+-/
+#guard_msgs in
+#check Obelisk.contract_scales_sq_dist_to_apex
+
+/--
+info: 'Obelisk.strict_exterior_apex_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.strict_exterior_apex_order
+
+/--
+info: Obelisk.strict_exterior_apex_order {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+  [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) (hp : Obelisk.InStrictExterior p) :
+  0 < 1 - p.h ∧
+    1 - p.h < p.r ∧ Obelisk.sqDistApex (Obelisk.radialSetpoint p) < Obelisk.sqDistApex (Obelisk.verticalSetpoint p)
+-/
+#guard_msgs in
+#check Obelisk.strict_exterior_apex_order
+
+/--
+info: 'Obelisk.apex_limit_of_both_domains' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.apex_limit_of_both_domains
+
+/--
+info: Obelisk.apex_limit_of_both_domains {Θ : Type} (θ : Θ) (ε : Rat) (pos : 0 < ε) :
+  ∃ (p : Obelisk.Pt Rat Θ),
+    ∃ (q : Obelisk.Pt Rat Θ),
+      p.θ = θ ∧
+        q.θ = θ ∧
+          Obelisk.InInterior p ∧
+            Obelisk.IsCell q ∧
+              Obelisk.InStrictExterior q ∧
+                0 < Obelisk.sqDistApex p ∧
+                  Obelisk.sqDistApex p < ε ^ 2 ∧ 0 < Obelisk.sqDistApex q ∧ Obelisk.sqDistApex q < ε ^ 2
+-/
+#guard_msgs in
+#check Obelisk.apex_limit_of_both_domains
+
+/--
+info: 'Obelisk.Slope.setpoint_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Slope.setpoint_ratio
+
+/--
+info: Obelisk.Slope.setpoint_ratio {α Θ : Type} [Lean.Grind.CommRing α] (m k : α) (inv : m * k = 1) (p : Obelisk.Pt α Θ) :
+  Obelisk.sqDistApex (Obelisk.Slope.radial m p) = (1 + m ^ 2) * (1 - p.h) ^ 2 ∧
+    Obelisk.sqDistApex (Obelisk.Slope.vertical k p) = (1 + m ^ 2) * (k * p.r) ^ 2
+-/
+#guard_msgs in
+#check Obelisk.Slope.setpoint_ratio
 
 /-! ## Reading: a local Hamiltonian (adds a Hamiltonian and a touching relation) — `Obelisk/Readings/Locality.lean` -/
 

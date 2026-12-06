@@ -5,8 +5,8 @@ import Obelisk.DomainBoundary
 Lean core only. Uses plus, minus, times and order.
 
 Source: obelisk-v5 `Obelisk/Contraction.lean` (main, cfbdb4f), unchanged except that its two
-squared-distance lemmas (`contract_scales_sq_dist`, `contract_scales_sq_dist_to_apex`) are not
-in v6.
+squared-distance lemmas (`contract_scales_sq_dist`, `contract_scales_sq_dist_to_apex`) are in
+`Obelisk/Readings/Distance.lean`.
 
 Section numbers marked “reference” refer to the retired v3 `canon/reference.md`.
 Their use here follows [the v3 source at 60077f1](https://github.com/WILLxORxBILLY/obelisk-v3/blob/60077f138e0fb75b26fc4d6f2fd8c9fb764306e5/lean/Canon/Obelisk/Contraction.lean). -/

@@ -21,12 +21,12 @@ interpretations, not defined or proved in this module.
 *Reading* (not proved): objects that braid can be moved past each other in a plane; objects
 that cannot braid are confined to a boundary or need a bulk.
 
-Proved here, by counting only (CORE):
+Proved here:
 1. **No braiding exists** for Lemma 0's associator, with `c` taking **any rational values** modulo
    integers (`no_braiding`). The proof is a certificate: five hexagon equations, added with integer
    weights `−1, −1, 2, −1, 1`, cancel every value of `c` and leave `2/3`, which is not an integer.
-   The certificate was found by exact linear algebra (`.arkenos/runs/lemmas9-11/certificate.py` in
-   obelisk-v5) and is checked here by the kernel.
+   The certificate was found by exact linear algebra outside this repository and is checked here
+   by the kernel.
 2. **Contrast, ℤ/2:** Lemma 5's twisted associator `ω = abc/2` does admit braidings (`q(1) = ±i`),
    re-checked here with `c(a,b) = ±ab/4` (`z2_twisted_braids`).
 3. **Within the ansatz** `ω = w·a·⌊(b+c)/n⌋/n`, `c = t·ab/(2n²)` (the same hexagon equations as

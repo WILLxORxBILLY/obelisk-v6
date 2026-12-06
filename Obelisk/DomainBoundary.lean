@@ -4,7 +4,8 @@ import Obelisk.Geometry
 
 Lean core only. Uses plus, minus and order.
 
-Source: obelisk-v5 `Obelisk/DomainBoundary.lean` (main, cfbdb4f), unchanged below this header.
+Source: obelisk-v5 `Obelisk/DomainBoundary.lean` (main, cfbdb4f), unchanged below this header,
+except that `apex_limit_of_both_domains` (squared distance) is in `Obelisk/Readings/Distance.lean`.
 
 Section numbers marked “fields” refer to the retired v3 `canon/fields.md`.
 Their use here follows [the v3 source at 60077f1](https://github.com/WILLxORxBILLY/obelisk-v3/blob/60077f138e0fb75b26fc4d6f2fd8c9fb764306e5/lean/Canon/Obelisk/Fields.lean). -/
@@ -99,30 +100,4 @@ theorem centerline_in_no_domain (p : Pt α Θ) (hr : p.r = 0) (h1 : p.h < 1) :
     ¬ InStrictExterior p ∧ ¬ InStrictInterior p ∧ ¬ OnLateralInterface p := by
   simp only [InStrictExterior, InStrictInterior, OnLateralInterface]; grind
 
-/-- Every rational meridional ball of positive radius about the apex contains
-a distinct interior point and a strict exterior cell at the specified azimuth. Squared apex distance is the
-actual 3D distance squared, including on the axis. -/
-theorem apex_limit_of_both_domains (θ : Θ) (ε : Rat) (pos : 0 < ε) :
-    ∃ p q : Pt Rat Θ, p.θ = θ ∧ q.θ = θ ∧ InInterior p ∧ IsCell q ∧ InStrictExterior q ∧
-      0 < sqDistApex p ∧ sqDistApex p < ε^2 ∧ 0 < sqDistApex q ∧ sqDistApex q < ε^2 := by
-  let t := min (ε/3) (1/2 : Rat)
-  have epsThird : 0 < ε/3 := (Rat.lt_div_iff (by decide +kernel)).2 (by grind)
-  have halfPos : (0 : Rat)<1/2 := by decide +kernel
-  have twiceHalf : (2 : Rat)*(1/2)=1 := by decide +kernel
-  have ht : 0<t := by unfold t; grind
-  have half : t≤1/2 := Std.min_le_right
-  have double : 2*t ≤ 1 := by grind
-  have ht1 : t≤1 := by grind
-  have le : t≤ε/3 := Std.min_le_left
-  have div := Rat.div_mul_cancel (a := ε) (b := 3) (by decide +kernel)
-  have small : 3*t≤ε := by grind
-  have e1 := Rat.mul_le_mul_of_nonneg_right small (show 0≤3*t by grind)
-  have e2 := Rat.mul_le_mul_of_nonneg_left small (show 0≤ε by grind)
-  have t2 := Lean.Grind.OrderedRing.sq_pos (a := t) (by grind)
-  let q : Pt Rat Θ := ⟨2*t,θ,1-t⟩
-  have exterior : InStrictExterior q := by simp only [InStrictExterior,q]; grind
-  have admissible : IsCell q := (isCell_iff_inCellDomain q).2 (by simp only [InCellDomain,q]; grind)
-  refine ⟨⟨0,θ,1-t⟩, q, rfl, rfl, interior_points_near_apex θ t ht ht1, admissible, exterior, ?_⟩
-  simp only [sqDistApex,q]
-  grind
 end Obelisk

@@ -14,4 +14,5 @@ import Obelisk.SwapFields
 import Obelisk.SlopeFamily
 import Obelisk.SlopeOne
 -- Readings: each names what it adds to the primitives.
+import Obelisk.Readings.Distance
 import Obelisk.Readings.Locality

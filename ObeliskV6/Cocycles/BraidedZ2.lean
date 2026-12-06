@@ -25,7 +25,7 @@ boundary in two ways, `A₁ = (1 ⊕ m)₁` (smooth) and `A₂ = (1 ⊕ m)₂` (
 with a braiding `β_{m,m}` on the end point: `±1` for `A₁`, `±i` for `A₂`; `A₂` also has the
 associator `α_{m,m,m} = −1`.
 
-Proved here, by counting only (CORE). Labels ℤ/2; associator `ω(a,b,c) = 4w·abc` and braiding
+Proved here. Labels ℤ/2; associator `ω(a,b,c) = 4w·abc` and braiding
 `c(a,b) = t·ab`, both in units of 1/8 (so `q(1) = e^{2πi t/8}`):
 1. Both hexagons hold for exactly **four** `(w, t)`: `(0,0), (0,4), (1,2), (1,6)`, i.e.
    `q(1) ∈ {1, −1, i, −i}` (`braidings`).

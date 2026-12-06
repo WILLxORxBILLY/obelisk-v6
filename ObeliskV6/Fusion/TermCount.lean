@@ -16,7 +16,7 @@ orientable. Then `H₂(M₃, ℤ_N) ≅ H¹(M₃, ℤ_N) ≅ Hom(H₁(M₃), ℤ
 **cited, not proved**). Write `H₁ = ℤ^b ⊕ ℤ/t₁ ⊕ … ⊕ ℤ/t_k`.
 Then the number of terms is `N^b · Π gcd(tᵢ, N)`.
 
-Proved here (CORE, counting only):
+Proved here:
 1. `#Hom(ℤ/m, ℤ/N) = #{x < N : N ∣ m·x} = gcd(m, N)`, kernel-checked for all `1 ≤ m, N ≤ 12`
    (`hom_count_gcd`). `#Hom(ℤ, ℤ/N) = N` (standard; each map is where `1` goes).
 2. Term counts for `N = 2` (the ℤ/2 duality defect of `ObeliskV6.Forms.Mu4`, Lemma 6), via the product formula
@@ -33,8 +33,8 @@ Proved here (CORE, counting only):
    product formula, argued, not proved). It fails at `N = 1`, where every space has one term.
 
 So, on the spaces checked, `N × N̄` restricted to `M₃` has more than one term exactly when the
-first homology of `M₃` sees `ℤ_N`; on `S³` and on `L(3,1)` with `N = 2` it is a single term. The term count is a count:
-CORE. Reading it as the defect's "size" (`d² = terms / |H⁰|`) would be a ratio: EXTERIOR, not claimed.
+first homology of `M₃` sees `ℤ_N`; on `S³` and on `L(3,1)` with `N = 2` it is a single term. Reading the term
+count as the defect's "size" (`d² = terms / |H⁰|`) is not claimed.
 -/
 namespace ObeliskV6.Fusion.TermCount
 

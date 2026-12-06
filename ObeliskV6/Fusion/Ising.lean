@@ -10,7 +10,7 @@ Basis elements `1, η, N` ("topological lines" in the source) with the Ising fus
 equations differently; the category TY(ℤ₂)):  `η ⊗ η = 1`, `η ⊗ N = N`, `N ⊗ N = 1 ⊕ η`.
 (Elsewhere written `1, ψ, σ`.)
 
-Proved here, by counting only:
+Proved here:
 1. The rules are the structure constants of a **fusion ring** in the sense of EGNO Def. 3.1.7 (a
    unital based ring of finite rank): non-negative integer structure constants, unit `1`
    (`fus_unit`), commutative (`fus_comm`), associative (`fus_assoc`), and based with every label

@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 333 theorems, 200 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 337 theorems, 200 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -34,9 +34,9 @@ Definitions locked: `Pt`, `apex`, `InCone`, `InInterior`, `InStrictInterior`, `O
   Obelisk.strictInterior_nonempty : ∃ (p : Obelisk.Pt Rat Unit), Obelisk.InStrictInterior p
   ```
 
-### v5's derived geometry
+### Geometry derived from the primitives
 `Obelisk/Geometry.lean`
-Definitions locked: `InCellDomain`, `InStrictExterior`, `swap`, `departure`, `radialArm`, `verticalArm`, `sqDistApex`.
+Definitions locked: `InCellDomain`, `InStrictExterior`, `swap`, `departure`, `radialArm`, `verticalArm`.
 - `Obelisk.radialArm_eq_departure` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -55,14 +55,6 @@ Definitions locked: `InCellDomain`, `InStrictExterior`, `swap`, `departure`, `ra
   Obelisk.arms_equal {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
     Obelisk.radialArm p = Obelisk.verticalArm p
   ```
-- `Obelisk.arms_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.arms_orthogonal {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-    (p.r - (Obelisk.radialSetpoint p).r) * (p.r - (Obelisk.verticalSetpoint p).r) +
-        (p.h - (Obelisk.radialSetpoint p).h) * (p.h - (Obelisk.verticalSetpoint p).h) =
-      0
-  ```
 - `Obelisk.departure_eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -80,13 +72,6 @@ Definitions locked: `InCellDomain`, `InStrictExterior`, `swap`, `departure`, `ra
   Obelisk.swap_departure {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
     Obelisk.departure (Obelisk.swap p) = -Obelisk.departure p
   ```
-- `Obelisk.swap_meridional_isometry` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.swap_meridional_isometry {α Θ : Type} [Lean.Grind.CommRing α] (p q : Obelisk.Pt α Θ) :
-    ((Obelisk.swap p).r - (Obelisk.swap q).r) ^ 2 + ((Obelisk.swap p).h - (Obelisk.swap q).h) ^ 2 =
-      (p.r - q.r) ^ 2 + (p.h - q.h) ^ 2
-  ```
 - `Obelisk.meridian_square` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -99,34 +84,6 @@ Definitions locked: `InCellDomain`, `InStrictExterior`, `swap`, `departure`, `ra
               (Obelisk.radialSetpoint p).h - (Obelisk.swap p).h = Obelisk.departure p ∧
                 (Obelisk.verticalSetpoint p).r - (Obelisk.swap p).r = Obelisk.departure p ∧
                   (Obelisk.verticalSetpoint p).h - (Obelisk.swap p).h = 0
-  ```
-- `Obelisk.axle_perp_interface` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.axle_perp_interface {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-    (p.r - (Obelisk.swap p).r) * ((Obelisk.verticalSetpoint p).r - (Obelisk.radialSetpoint p).r) +
-        (p.h - (Obelisk.swap p).h) * ((Obelisk.verticalSetpoint p).h - (Obelisk.radialSetpoint p).h) =
-      0
-  ```
-- `Obelisk.sqDistApex_swap` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.sqDistApex_swap {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-    Obelisk.sqDistApex (Obelisk.swap p) = Obelisk.sqDistApex p
-  ```
-- `Obelisk.sqDistApex_setpoints` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.sqDistApex_setpoints {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-    Obelisk.sqDistApex (Obelisk.radialSetpoint p) = 2 * (1 - p.h) ^ 2 ∧
-      Obelisk.sqDistApex (Obelisk.verticalSetpoint p) = 2 * p.r ^ 2
-  ```
-- `Obelisk.sqDistApex_setpoint_diff` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.sqDistApex_setpoint_diff {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-    Obelisk.sqDistApex (Obelisk.verticalSetpoint p) - Obelisk.sqDistApex (Obelisk.radialSetpoint p) =
-      2 * Obelisk.departure p * (p.r + 1 - p.h)
   ```
 - `Obelisk.verticalSetpoint_valid_iff` (axioms: propext, Classical.choice, Quot.sound)
 
@@ -164,13 +121,12 @@ Definitions locked: `InCellDomain`, `InStrictExterior`, `swap`, `departure`, `ra
       (Obelisk.InStrictExterior p ↔ Obelisk.InStrictInterior (Obelisk.swap p)) ∧
         (Obelisk.InStrictInterior p ↔ Obelisk.InStrictExterior (Obelisk.swap p))
   ```
-- `Obelisk.strict_exterior_apex_order` (axioms: propext, Classical.choice, Quot.sound)
+- `Obelisk.strict_exterior_order` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  Obelisk.strict_exterior_apex_order {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+  Obelisk.strict_exterior_order {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
     [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) (hp : Obelisk.InStrictExterior p) :
-    0 < 1 - p.h ∧
-      1 - p.h < p.r ∧ Obelisk.sqDistApex (Obelisk.radialSetpoint p) < Obelisk.sqDistApex (Obelisk.verticalSetpoint p)
+    0 < 1 - p.h ∧ 1 - p.h < p.r
   ```
 - `Obelisk.strictExterior_nonempty` (axioms: propext, Classical.choice, Quot.sound)
 
@@ -183,17 +139,11 @@ Definitions locked: `InCellDomain`, `InStrictExterior`, `swap`, `departure`, `ra
   Obelisk.cell_off_axis {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
     [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) (hp : Obelisk.IsCell p) : 0 < 1 - p.h ∧ 1 - p.h ≤ p.r ∧ 0 < p.r
   ```
-- `Obelisk.sqDistApex_eq_dist_to_apex` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.sqDistApex_eq_dist_to_apex {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
-    Obelisk.sqDistApex p = (p.r - (Obelisk.apex p.θ).r) ^ 2 + ((Obelisk.apex p.θ).h - p.h) ^ 2
-  ```
 - `Obelisk.apex_in_cone` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   Obelisk.apex_in_cone {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α]
-    [Lean.Grind.OrderedRing α] (θ : Θ) : Obelisk.InCone (Obelisk.apex θ) ∧ Obelisk.sqDistApex (Obelisk.apex θ) = 0
+    [Lean.Grind.OrderedRing α] (θ : Θ) : Obelisk.InCone (Obelisk.apex θ)
   ```
 - `Obelisk.interior_domain` (axioms: propext, Classical.choice, Quot.sound)
 
@@ -421,20 +371,6 @@ Definitions locked: `InGamma`.
   Obelisk.centerline_in_no_domain {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
     [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) (hr : p.r = 0) (h1 : p.h < 1) :
     ¬Obelisk.InStrictExterior p ∧ ¬Obelisk.InStrictInterior p ∧ ¬Obelisk.OnLateralInterface p
-  ```
-- `Obelisk.apex_limit_of_both_domains` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.apex_limit_of_both_domains {Θ : Type} (θ : Θ) (ε : Rat) (pos : 0 < ε) :
-    ∃ (p : Obelisk.Pt Rat Θ),
-      ∃ (q : Obelisk.Pt Rat Θ),
-        p.θ = θ ∧
-          q.θ = θ ∧
-            Obelisk.InInterior p ∧
-              Obelisk.IsCell q ∧
-                Obelisk.InStrictExterior q ∧
-                  0 < Obelisk.sqDistApex p ∧
-                    Obelisk.sqDistApex p < ε ^ 2 ∧ 0 < Obelisk.sqDistApex q ∧ Obelisk.sqDistApex q < ε ^ 2
   ```
 
 ### Contraction toward A
@@ -1116,13 +1052,6 @@ Definitions locked: `radial`, `vertical`, `cone`, `cell`, `slopeSwap`, `fromDept
   Obelisk.Slope.slopeSwap_involution {α Θ : Type} [Lean.Grind.CommRing α] (m k : α) (inv : m * k = 1)
     (p : Obelisk.Pt α Θ) : Obelisk.Slope.slopeSwap m k (Obelisk.Slope.slopeSwap m k p) = p
   ```
-- `Obelisk.Slope.setpoint_ratio` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.Slope.setpoint_ratio {α Θ : Type} [Lean.Grind.CommRing α] (m k : α) (inv : m * k = 1) (p : Obelisk.Pt α Θ) :
-    Obelisk.sqDistApex (Obelisk.Slope.radial m p) = (1 + m ^ 2) * (1 - p.h) ^ 2 ∧
-      Obelisk.sqDistApex (Obelisk.Slope.vertical k p) = (1 + m ^ 2) * (k * p.r) ^ 2
-  ```
 - `Obelisk.Slope.arm_ratio` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -1209,6 +1138,107 @@ Definitions locked: `surface`.
   Obelisk.Slope.slope_one_cells {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
     [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (θ : Θ) (p : Obelisk.Pt α Θ) :
     Obelisk.Slope.cell 1 1 p ↔ Obelisk.IsCell p
+  ```
+
+### Reading: Euclidean distance in a meridian (adds a squared distance)
+`Obelisk/Readings/Distance.lean`
+Definitions locked: `sqDistApex`.
+- `Obelisk.arms_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.arms_orthogonal {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+    (p.r - (Obelisk.radialSetpoint p).r) * (p.r - (Obelisk.verticalSetpoint p).r) +
+        (p.h - (Obelisk.radialSetpoint p).h) * (p.h - (Obelisk.verticalSetpoint p).h) =
+      0
+  ```
+- `Obelisk.swap_meridional_isometry` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.swap_meridional_isometry {α Θ : Type} [Lean.Grind.CommRing α] (p q : Obelisk.Pt α Θ) :
+    ((Obelisk.swap p).r - (Obelisk.swap q).r) ^ 2 + ((Obelisk.swap p).h - (Obelisk.swap q).h) ^ 2 =
+      (p.r - q.r) ^ 2 + (p.h - q.h) ^ 2
+  ```
+- `Obelisk.axle_perp_interface` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.axle_perp_interface {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+    (p.r - (Obelisk.swap p).r) * ((Obelisk.verticalSetpoint p).r - (Obelisk.radialSetpoint p).r) +
+        (p.h - (Obelisk.swap p).h) * ((Obelisk.verticalSetpoint p).h - (Obelisk.radialSetpoint p).h) =
+      0
+  ```
+- `Obelisk.sqDistApex_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.sqDistApex_swap {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.sqDistApex (Obelisk.swap p) = Obelisk.sqDistApex p
+  ```
+- `Obelisk.sqDistApex_setpoints` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.sqDistApex_setpoints {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.sqDistApex (Obelisk.radialSetpoint p) = 2 * (1 - p.h) ^ 2 ∧
+      Obelisk.sqDistApex (Obelisk.verticalSetpoint p) = 2 * p.r ^ 2
+  ```
+- `Obelisk.sqDistApex_setpoint_diff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.sqDistApex_setpoint_diff {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.sqDistApex (Obelisk.verticalSetpoint p) - Obelisk.sqDistApex (Obelisk.radialSetpoint p) =
+      2 * Obelisk.departure p * (p.r + 1 - p.h)
+  ```
+- `Obelisk.sqDistApex_eq_dist_to_apex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.sqDistApex_eq_dist_to_apex {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.sqDistApex p = (p.r - (Obelisk.apex p.θ).r) ^ 2 + ((Obelisk.apex p.θ).h - p.h) ^ 2
+  ```
+- `Obelisk.apex_sqDist_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.apex_sqDist_zero {α Θ : Type} [Lean.Grind.CommRing α] (θ : Θ) : Obelisk.sqDistApex (Obelisk.apex θ) = 0
+  ```
+- `Obelisk.contract_scales_sq_dist` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.contract_scales_sq_dist {α Θ : Type} [Lean.Grind.CommRing α] (c : α) (p q : Obelisk.Pt α Θ) :
+    ((Obelisk.contract c p).r - (Obelisk.contract c q).r) ^ 2 +
+        ((Obelisk.contract c p).h - (Obelisk.contract c q).h) ^ 2 =
+      c ^ 2 * ((p.r - q.r) ^ 2 + (p.h - q.h) ^ 2)
+  ```
+- `Obelisk.contract_scales_sq_dist_to_apex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.contract_scales_sq_dist_to_apex {α Θ : Type} [Lean.Grind.CommRing α] (c : α) (p : Obelisk.Pt α Θ) :
+    (Obelisk.contract c p).r ^ 2 + (1 - (Obelisk.contract c p).h) ^ 2 = c ^ 2 * (p.r ^ 2 + (1 - p.h) ^ 2)
+  ```
+- `Obelisk.strict_exterior_apex_order` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.strict_exterior_apex_order {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) (hp : Obelisk.InStrictExterior p) :
+    0 < 1 - p.h ∧
+      1 - p.h < p.r ∧ Obelisk.sqDistApex (Obelisk.radialSetpoint p) < Obelisk.sqDistApex (Obelisk.verticalSetpoint p)
+  ```
+- `Obelisk.apex_limit_of_both_domains` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.apex_limit_of_both_domains {Θ : Type} (θ : Θ) (ε : Rat) (pos : 0 < ε) :
+    ∃ (p : Obelisk.Pt Rat Θ),
+      ∃ (q : Obelisk.Pt Rat Θ),
+        p.θ = θ ∧
+          q.θ = θ ∧
+            Obelisk.InInterior p ∧
+              Obelisk.IsCell q ∧
+                Obelisk.InStrictExterior q ∧
+                  0 < Obelisk.sqDistApex p ∧
+                    Obelisk.sqDistApex p < ε ^ 2 ∧ 0 < Obelisk.sqDistApex q ∧ Obelisk.sqDistApex q < ε ^ 2
+  ```
+- `Obelisk.Slope.setpoint_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Slope.setpoint_ratio {α Θ : Type} [Lean.Grind.CommRing α] (m k : α) (inv : m * k = 1) (p : Obelisk.Pt α Θ) :
+    Obelisk.sqDistApex (Obelisk.Slope.radial m p) = (1 + m ^ 2) * (1 - p.h) ^ 2 ∧
+      Obelisk.sqDistApex (Obelisk.Slope.vertical k p) = (1 + m ^ 2) * (k * p.r) ^ 2
   ```
 
 ### Reading: a local Hamiltonian (adds a Hamiltonian and a touching relation)

@@ -45,9 +45,10 @@ Cited, not proved:
   "argue that boundary conditions correspond to Lagrangian subgroups in the finite abelian group
   classifying bulk line operators". For `ℤ/2` the two subgroups of `list_Z2` are read as the `e`
   and `m` boundaries of the toric code.
-* *Reading* (Will's language): each Lagrangian subgroup is a way the two fields can meet. The two
-  fields and their boundary are Will's primitives (`Obelisk/Primitives.lean`). This module does
-  not import them, so the identification is not proved here.
+* *Reading* (not proved): a Lagrangian subgroup as a way the two fields of
+  `Obelisk/Primitives.lean` meet. This module does not import the primitives. What holds under one
+  chosen labelling of meridian points is in `Bridges/Exchange.lean`: there the boundary is the
+  diagonal, and the diagonal is not a Lagrangian subgroup.
 -/
 namespace ObeliskV6.Forms.Hyperbolic
 
