@@ -32,6 +32,13 @@ Lean core only, no Mathlib.
   - `Pairs.lean`, `EndpointKernel.lean`, `BandInversion.lean`: totals taken at the two setpoints
     do not fix how weight is paired between them. What they miss is spanned by
     `(n − 1)(n − 2) / 2` unit squares (from obelisk-v5).
+  - `ScaleGauge.lean`: a boundary that no rescaling toward `A` can tell apart from itself is a
+    ray from `A`; its slope is a choice of unit, and in its own unit every cone has the locked
+    cells and the locked swap; the whole system is one copy of itself inside the cells with
+    `y ≤ c`, for every `0 < c ≤ 1`.
+  - `Plaquette.lean`: a reading on cells is zero around every unit square of cells exactly when
+    it is a function of the radial setpoint plus a function of the vertical setpoint, which is
+    exactly when the totals at the two setpoints fix it.
   - `SlopeFamily.lean`, `SlopeOne.lean`: the same construction at every slope `m`. The exchange
     of the two fields by the swap of setpoint depths holds at every slope. Equal arms, and the
     swap done in the same units on both arms, hold only at `m = 1`.

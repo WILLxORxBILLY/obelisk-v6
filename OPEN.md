@@ -24,7 +24,14 @@ header says the same.
   open.
 - `Obelisk.SwapFields` is stated for fields on all points. It is not restricted to the cone and
   the cells, and says nothing about which fields occur.
-- Nothing here uses the reference `A` beyond locating it (`Obelisk.Apex`).
+- `Obelisk.ScaleGauge` derives the ray shape of the boundary from invariance under rescaling about
+  `A`. It takes the boundary as a graph `r = φ(d)` over depth, one per meridian. It does not
+  derive why there is a boundary, nor the invariance itself: that is the reading of `A` as the
+  centre of a scale gauge.
+- The rescalings form a continuous family (`contract c`, `0 < c ≤ 1`). A fixed factor (for
+  example `1/2`) gives shells by powers of that factor. One factor gives self-similarity, not a
+  fractal with a non-integer dimension; that would need two or more contractions. Nothing here
+  chooses between a fixed factor and the continuous family.
 - `Obelisk.Symmetry` shows every relabelling of `θ` preserves every predicate and commutes with
   the swap. No theorem relates different meridians beyond that.
 - Still in obelisk-v5 and not ported: the measure and volume files, the dynamics files, and the

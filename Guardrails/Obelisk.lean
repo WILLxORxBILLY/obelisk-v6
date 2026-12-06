@@ -12,6 +12,8 @@ import Obelisk.BandInversion
 import Obelisk.SwapFields
 import Obelisk.SlopeFamily
 import Obelisk.SlopeOne
+import Obelisk.ScaleGauge
+import Obelisk.Plaquette
 import Obelisk.Readings.Distance
 import Obelisk.Readings.Locality
 import Obelisk.Readings.CellTouching
@@ -2864,6 +2866,182 @@ info: Obelisk.Slope.slope_one_cells {α Θ : Type} [Lean.Grind.CommRing α] [LE 
 -/
 #guard_msgs in
 #check Obelisk.Slope.slope_one_cells
+
+/-! ## A as the centre of a scale gauge: the cone, its slope and the cylinder — `Obelisk/ScaleGauge.lean` -/
+
+/--
+info: def Obelisk.ScaleGauge.bdryPt : {α Θ : Type} → [Lean.Grind.CommRing α] → (α → α) → Θ → α → Obelisk.Pt α Θ :=
+fun {α Θ : Type} [Lean.Grind.CommRing α] (φ : α → α) (θ : Θ) (d : α) => { r := φ d, θ := θ, h := 1 - d }
+-/
+#guard_msgs in
+#print Obelisk.ScaleGauge.bdryPt
+
+/--
+info: def Obelisk.ScaleGauge.ContractionInvariant : {α : Type} → [Lean.Grind.CommRing α] → [LE α] → [LT α] → (α → α) → Prop :=
+fun {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] (φ : α → α) =>
+  ∀ (c d : α), 0 < c → c ≤ 1 → 0 ≤ d → d ≤ 1 → φ (c * d) = c * φ d
+-/
+#guard_msgs in
+#print Obelisk.ScaleGauge.ContractionInvariant
+
+/--
+info: 'Obelisk.ScaleGauge.contractionInvariant_iff_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.ScaleGauge.contractionInvariant_iff_points
+
+/--
+info: Obelisk.ScaleGauge.contractionInvariant_iff_points {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] (φ : α → α)
+  (θ : Θ) :
+  Obelisk.ScaleGauge.ContractionInvariant φ ↔
+    ∀ (c d : α),
+      0 < c →
+        c ≤ 1 →
+          0 ≤ d → d ≤ 1 → Obelisk.contract c (Obelisk.ScaleGauge.bdryPt φ θ d) = Obelisk.ScaleGauge.bdryPt φ θ (c * d)
+-/
+#guard_msgs in
+#check Obelisk.ScaleGauge.contractionInvariant_iff_points
+
+/--
+info: 'Obelisk.ScaleGauge.contraction_invariant_is_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.ScaleGauge.contraction_invariant_is_cone
+
+/--
+info: Obelisk.ScaleGauge.contraction_invariant_is_cone {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+  [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (φ : α → α) (h : Obelisk.ScaleGauge.ContractionInvariant φ) (d : α) :
+  0 < d → d ≤ 1 → φ d = φ 1 * d
+-/
+#guard_msgs in
+#check Obelisk.ScaleGauge.contraction_invariant_is_cone
+
+/--
+info: 'Obelisk.ScaleGauge.contraction_invariant_at_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.ScaleGauge.contraction_invariant_at_A
+
+/--
+info: Obelisk.ScaleGauge.contraction_invariant_at_A {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+  [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (φ : α → α) (h : Obelisk.ScaleGauge.ContractionInvariant φ) (c : α)
+  (c0 : 0 < c) (c1 : c < 1) : φ 0 = 0
+-/
+#guard_msgs in
+#check Obelisk.ScaleGauge.contraction_invariant_at_A
+
+/--
+info: 'Obelisk.ScaleGauge.cone_is_contraction_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.ScaleGauge.cone_is_contraction_invariant
+
+/--
+info: Obelisk.ScaleGauge.cone_is_contraction_invariant {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] (m : α) :
+  Obelisk.ScaleGauge.ContractionInvariant fun (d : α) => m * d
+-/
+#guard_msgs in
+#check Obelisk.ScaleGauge.cone_is_contraction_invariant
+
+/--
+info: def Obelisk.ScaleGauge.unitChange : {α Θ : Type} → [Lean.Grind.CommRing α] → α → Obelisk.Pt α Θ → Obelisk.Pt α Θ :=
+fun {α Θ : Type} [Lean.Grind.CommRing α] (k : α) (p : Obelisk.Pt α Θ) => { r := k * p.r, θ := p.θ, h := p.h }
+-/
+#guard_msgs in
+#print Obelisk.ScaleGauge.unitChange
+
+/--
+info: 'Obelisk.ScaleGauge.unitChange_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.ScaleGauge.unitChange_cell
+
+/--
+info: Obelisk.ScaleGauge.unitChange_cell {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+  [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (m k : α) (hm : 0 < m) (hk : 0 < k) (inv : m * k = 1)
+  (p : Obelisk.Pt α Θ) : Obelisk.Slope.cell m k p ↔ Obelisk.IsCell (Obelisk.ScaleGauge.unitChange k p)
+-/
+#guard_msgs in
+#check Obelisk.ScaleGauge.unitChange_cell
+
+/--
+info: 'Obelisk.ScaleGauge.unitChange_slopeSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.ScaleGauge.unitChange_slopeSwap
+
+/--
+info: Obelisk.ScaleGauge.unitChange_slopeSwap {α Θ : Type} [Lean.Grind.CommRing α] (m k : α) (inv : m * k = 1)
+  (p : Obelisk.Pt α Θ) :
+  Obelisk.ScaleGauge.unitChange k (Obelisk.Slope.slopeSwap m k p) = Obelisk.swap (Obelisk.ScaleGauge.unitChange k p)
+-/
+#guard_msgs in
+#check Obelisk.ScaleGauge.unitChange_slopeSwap
+
+/--
+info: 'Obelisk.ScaleGauge.contract_cell_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.ScaleGauge.contract_cell_iff
+
+/--
+info: Obelisk.ScaleGauge.contract_cell_iff {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+  [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (c c' : α) (c0 : 0 < c) (c1 : c ≤ 1) (hc : c * c' = 1)
+  (q : Obelisk.Pt α Θ) :
+  (∃ (p : Obelisk.Pt α Θ), Obelisk.IsCell p ∧ Obelisk.contract c p = q) ↔ Obelisk.IsCell q ∧ Obelisk.ThreeOrders.y q ≤ c
+-/
+#guard_msgs in
+#check Obelisk.ScaleGauge.contract_cell_iff
+
+/-! ## Pure gauge iff zero around every plaquette of cells — `Obelisk/Plaquette.lean` -/
+
+/--
+info: def Obelisk.Plaquette.Flat : Nat → Obelisk.EndpointKernel.Grid → Prop :=
+fun (n : Nat) (f : Obelisk.EndpointKernel.Grid) =>
+  ∀ (a b : Nat), a + 1 ≤ b → b + 1 < n → Obelisk.EndpointKernel.squareSum f a b = 0
+-/
+#guard_msgs in
+#print Obelisk.Plaquette.Flat
+
+/--
+info: 'Obelisk.Plaquette.flat_iff_endpoint_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Plaquette.flat_iff_endpoint_sum
+
+/--
+info: Obelisk.Plaquette.flat_iff_endpoint_sum (n : Nat) (f : Obelisk.EndpointKernel.Grid) :
+  Obelisk.Plaquette.Flat n f ↔ ∃ (F : Nat → Rat), ∃ (G : Nat → Rat), ∀ (a b : Nat), a ≤ b → b < n → f a b = F a + G b
+-/
+#guard_msgs in
+#check Obelisk.Plaquette.flat_iff_endpoint_sum
+
+/--
+info: 'Obelisk.Plaquette.flat_iff_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Plaquette.flat_iff_determined
+
+/--
+info: Obelisk.Plaquette.flat_iff_determined (n : Nat) (f : Obelisk.EndpointKernel.Grid) :
+  Obelisk.Plaquette.Flat n f ↔ Obelisk.EndpointKernel.determined n f
+-/
+#guard_msgs in
+#check Obelisk.Plaquette.flat_iff_determined
+
+/--
+info: 'Obelisk.Plaquette.flat_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Plaquette.flat_count
+
+/--
+info: Obelisk.Plaquette.flat_count (n : Nat) :
+  (∀ (a b : Nat), (a, b) ∈ Obelisk.EndpointKernel.corners n ↔ 0 < a ∧ a < b ∧ b < n) ∧
+    2 * (Obelisk.EndpointKernel.corners n).length = (n - 1) * (n - 2)
+-/
+#guard_msgs in
+#check Obelisk.Plaquette.flat_count
 
 /-! ## Reading: Euclidean distance in a meridian (adds a squared distance) — `Obelisk/Readings/Distance.lean` -/
 
