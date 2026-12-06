@@ -52,11 +52,11 @@ theorem radialArm_eq_departure (p : Pt α Θ) : radialArm p = departure p := by
 theorem verticalArm_eq_departure (p : Pt α Θ) : verticalArm p = departure p := by
   simp only [verticalArm, verticalSetpoint, departure]; grind
 
-/-- Every site has equal horizontal and vertical displacement to the 45° line. -/
+/-- Every site has equal horizontal and vertical displacement to the boundary line `r = 1 - h`. -/
 theorem arms_equal (p : Pt α Θ) : radialArm p = verticalArm p := by
   rw [radialArm_eq_departure, verticalArm_eq_departure]
 
-/-- Departure vanishes iff the point lies on the 45° line `r = 1 - h`. -/
+/-- Departure vanishes iff the point lies on the boundary line `r = 1 - h`. -/
 theorem departure_eq_zero_iff (p : Pt α Θ) : departure p = 0 ↔ p.r = 1 - p.h := by
   simp only [departure]; grind
 
@@ -167,7 +167,7 @@ end ApexAndDomains
 section PathLength
 variable {α : Type} {Θ : Type} [CommRing α]
 
-/-- Moving down by `a` and inward by `b` lowers the departure by `a + b`: on the 45° cone both
+/-- Moving down by `a` and inward by `b` lowers the departure by `a + b`: on the cone, written in its own unit, both
 kinds of step cost the same. -/
 theorem departure_after_moves (p : Pt α Θ) (a b : α) :
     departure (⟨p.r - b, p.θ, p.h - a⟩ : Pt α Θ) = departure p - (a + b) := by

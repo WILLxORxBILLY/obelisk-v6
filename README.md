@@ -13,7 +13,8 @@ Lean core only, no Mathlib.
 - **`Primitives.lean`** is the locked file, byte-identical to obelisk-v5's (SHA-256 `8a2bfb28…`,
   checked by `scripts/check_primitives.sh` on every run; changing it is the owner's decision).
   It defines a point `(r, θ, h)`, the reference `A` at `r = 0`, `h = 1`, the cone, the interior,
-  the boundary `r = 1 − h`, the exterior sites, the two setpoints of a point, and the
+  the boundary `r = 1 − h` (the boundary written in its own unit; its header's "unit 45°" says
+  the same, and no angle is imposed: see `ScaleGauge.lean` and `BaseNorm.lean`), the exterior sites, the two setpoints of a point, and the
   two-setpoint rule for a cell. It uses plus, minus and order.
 - **Theorems about the primitives.** These use plus, minus, times and order. None mentions a
   distance, an angle or a measure.
@@ -37,15 +38,16 @@ Lean core only, no Mathlib.
     and the swap of setpoint depths preserves it, at every slope. (v5 PR 69's hand proofs, now in
     Lean.)
   - `ScaleGauge.lean`: a boundary that no rescaling toward `A` can tell apart from itself is a
-    ray from `A`; its slope is a choice of unit, and in its own unit every cone has the locked
-    cells and the locked swap; the whole system is one copy of itself inside the cells with
+    ray from `A`: the shape emerges. No slope and no angle is a property of it: in its own unit
+    every cone has the locked cells and the locked swap; the whole system is one copy of itself inside the cells with
     `y ≤ c`, for every `0 < c ≤ 1`.
   - `Plaquette.lean`: a reading on cells is zero around every unit square of cells exactly when
     it is a function of the radial setpoint plus a function of the vertical setpoint, which is
     exactly when the totals at the two setpoints fix it.
   - `SlopeFamily.lean`, `SlopeOne.lean`: the same construction at every slope `m`. The exchange
-    of the two fields by the swap of setpoint depths holds at every slope. Equal arms, and the
-    swap done in the same units on both arms, hold only at `m = 1`.
+    of the two fields by the swap of setpoint depths holds at every slope. The statements that
+    hold only at `m = 1` compare radius and depth in one shared unit, so they are about the unit,
+    not the geometry.
 - **`Readings/`**: each file adds one thing the primitives do not give and says so in its first
   lines. Nothing else in `Obelisk/` may import them (`scripts/layers.py` checks this).
   - `Readings/Distance.lean` adds a squared distance in a meridian.

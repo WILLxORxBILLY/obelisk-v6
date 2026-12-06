@@ -6,12 +6,15 @@ import Obelisk.Geometry
 Lean core only. Uses plus, minus, times and order; no distance or angle.
 
 `m` is radius per unit depth and `k` its reciprocal (`m * k = 1`), so no division is needed.
-`m = 1` is the cone of `Obelisk/Primitives.lean`.
+`m = 1` is the cone of `Obelisk/Primitives.lean`, which writes the boundary in its own unit.
+No slope is a property of the geometry (`Obelisk.ScaleGauge`, `Obelisk.BaseNorm`).
 
 * `cell_depths`: at every slope the cells are `0 < x ≤ y ≤ 1` in the two setpoint depths.
 * `slopeSwap_involution`, `slopeSwap_exchanges`: at every slope the swap of the two depths is an
   involution exchanging the strict exterior and the strict interior.
-* `equal_arms_iff`: the two arms of every cell are equal exactly when `m = 1`.
+* `equal_arms_iff`: measured in one shared unit for radius and depth, the two arms of every cell are
+  equal exactly when `m = 1`. In the cone's own norm they are equal at every slope
+  (`Obelisk.BaseNorm.arms_equal_baseNorm`).
 * `canonical_cells_iff`: the slope-`m` cells are the locked file's cells exactly when `m = 1`.
 
 Source: obelisk-v5 `Obelisk/SlopeFamily.lean` (main, cfbdb4f): lines up to `canonical_cells_iff`

@@ -24,8 +24,9 @@ A boundary in one meridian is given as radius `φ d` at depth `d` below `A`.
   in the new unit.
 * `unitChange_slopeSwap`: the swap of setpoint depths at slope `m` becomes the swap `Φ` of
   `Obelisk/Geometry.lean`.
-So every cone has slope 1 in its own unit. Which unit makes the two arms equal is
-`equal_arms_iff` (`Obelisk/SlopeFamily.lean`): only that one.
+So no slope and no angle is a property of the geometry: every cone is the locked cone in its own
+unit, and in its own norm its arms are equal at every slope (`Obelisk/BaseNorm.lean`). The locked
+file's `r = 1 − h` is the cone written in its own unit.
 
 **3. The cylinder is where the unit is fixed.** For `0 < c ≤ 1` with `c · c' = 1`:
 * `contract_cell_iff`: a point is the image of a cell under `contract c` exactly when it is a

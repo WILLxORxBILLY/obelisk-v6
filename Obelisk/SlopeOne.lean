@@ -1,7 +1,7 @@
 import Obelisk.SlopeFamily
 
 /-!
-# What singles out slope 1, and what does not
+# Slope 1 is a choice of unit, not a property of the geometry
 
 Lean core only. Uses plus, minus, times and order; no distance or angle.
 
@@ -9,7 +9,12 @@ Setup from `Obelisk/SlopeFamily.lean`: a cone of slope `m > 0` with the same ape
 `r = m * (1 - h)`, and `k` with `m * k = 1`. `swap` is `Φ(r, h) = (1 - h, 1 - r)` of
 `Obelisk/Geometry.lean`, which treats radius and depth in the same units.
 
-Slope 1 is singled out by each of these, for every ordered ring and every `m > 0`:
+No angle is imposed (`Obelisk.ScaleGauge`, `Obelisk.BaseNorm`). The five statements below compare a
+horizontal amount with a vertical one in one shared unit. Each holds exactly when radius and depth
+are measured in the cone's own unit, `m = 1`. They are statements about the unit, not about the
+cone: in its own unit every cone satisfies all five (`ScaleGauge.unitChange_cell`,
+`unitChange_slopeSwap`), and in its own norm its arms are equal at every slope
+(`BaseNorm.arms_equal_baseNorm`). For every ordered ring and every `m > 0`:
 
 1. `swap_exchanges_setpoints_iff`: `Φ` exchanges the two setpoints of every point ⇔ `m = 1`.
 2. `swap_fixes_surface_iff`: `Φ` fixes every point of the surface ⇔ `m = 1`.
@@ -17,10 +22,9 @@ Slope 1 is singled out by each of these, for every ordered ring and every `m > 0
 4. `equal_arms_iff` (SlopeFamily): the two arms of every cell are equal ⇔ `m = 1`.
 5. `slope_one_cells`: at `m = 1` the cells are those of the locked file.
 
-Slope 1 is not singled out by this (`slopeSwap_exchanges`, SlopeFamily): the swap of the two
-setpoint depths, `slopeSwap m k (r, h) = (m * (1 - h), 1 - k * r)`, exchanges the strict domains at
-every slope. So the exchange of the two fields holds at every slope; what holds only at slope 1
-is that it can be done with the same units on both arms.
+What holds at every slope, in any unit (`slopeSwap_exchanges`, SlopeFamily): the swap of the two
+setpoint depths, `slopeSwap m k (r, h) = (m * (1 - h), 1 - k * r)`, exchanges the strict domains.
+The exchange of the two fields does not depend on any angle.
 
 Source: obelisk-v6 branch `claude/project-thread-o5s02g`, `ObeliskV6/Bridge/Slope.lean`; proofs
 unchanged, `partner` renamed `slopeSwap`.

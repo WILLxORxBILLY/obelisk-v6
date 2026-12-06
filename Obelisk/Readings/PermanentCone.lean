@@ -30,8 +30,9 @@ Lean core only. **This file adds two things the primitives do not give:** the pe
 *Reading (not proved):* the apex `A` is `J`, the boundary is the level set `perm = 2`, the
 interior is where the square (the swap of pairings) dominates, the exterior is where the totals
 dominate. For `n` levels the same split holds at second order, `σ₂ = ½(|Z|² − (n − 1)|W|²)`
-(`ObeliskV6.Tables.Q_formula`), with slope `√(n − 1)`; `Obelisk.ScaleGauge` shows the slope is a
-choice of unit. Nothing here reaches the terms of degree 3 and up.
+(`ObeliskV6.Tables.Q_formula`). Its slope, `√(n − 1)` when table entries are counted in units of 1,
+is not a property of the cone: `Obelisk.ScaleGauge` shows every slope is the same cone in another
+unit. Nothing here reaches the terms of degree 3 and up.
 -/
 namespace Obelisk.Readings.PermanentCone
 
