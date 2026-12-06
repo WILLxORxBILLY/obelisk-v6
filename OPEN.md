@@ -41,6 +41,9 @@ header says the same.
   chooses between a fixed factor and the continuous family.
 - `Obelisk.Symmetry` shows every relabelling of `θ` preserves every predicate and commutes with
   the swap. No theorem relates different meridians beyond that.
+- v5 PR 69's `metric-free-core.md`: statements 1 to 5 are in Lean (`Obelisk.BaseNorm`,
+  `Obelisk.ScaleGauge`). Statements 6 (volume ratios) and 7 (a Euclidean metric from the
+  log-barrier) need measure and calculus and are not.
 - Still in obelisk-v5 and not ported: the measure and volume files, the dynamics files, and the
   remaining distance statements of `SlopeFamily` (isometry, reflection, slice duality).
 

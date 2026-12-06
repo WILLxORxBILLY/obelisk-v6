@@ -32,6 +32,10 @@ Lean core only, no Mathlib.
   - `Pairs.lean`, `EndpointKernel.lean`, `BandInversion.lean`: totals taken at the two setpoints
     do not fix how weight is paired between them. What they miss is spanned by
     `(n − 1)(n − 2) / 2` unit squares (from obelisk-v5).
+  - `BaseNorm.lean`: the cone's own norm, built from the cone and depth alone, is
+    `max(|D|, |v|/m)`. The two-setpoint rule cuts out its unit ball, the two arms have equal norm,
+    and the swap of setpoint depths preserves it, at every slope. (v5 PR 69's hand proofs, now in
+    Lean.)
   - `ScaleGauge.lean`: a boundary that no rescaling toward `A` can tell apart from itself is a
     ray from `A`; its slope is a choice of unit, and in its own unit every cone has the locked
     cells and the locked swap; the whole system is one copy of itself inside the cells with

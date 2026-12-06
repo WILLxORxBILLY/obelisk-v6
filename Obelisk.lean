@@ -14,6 +14,7 @@ import Obelisk.BandInversion
 import Obelisk.SwapFields
 import Obelisk.SlopeFamily
 import Obelisk.SlopeOne
+import Obelisk.BaseNorm
 import Obelisk.ScaleGauge
 import Obelisk.Plaquette
 -- Readings: each names what it adds to the primitives.
