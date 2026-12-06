@@ -22,3 +22,4 @@ import Obelisk.Readings.Locality
 import Obelisk.Readings.CellTouching
 import Obelisk.Readings.ScaleCone
 import Obelisk.Readings.CellPermanent
+import Obelisk.Readings.PermanentCone

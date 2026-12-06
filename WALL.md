@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 405 theorems, 221 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 413 theorems, 224 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -1743,6 +1743,74 @@ Definitions locked: `onCells`, `G`, `pair`, `total`, `rowOf`, `colOf`, `hook`, `
 
   ```lean
   Obelisk.Readings.CellPermanent.hook_ne_zero (k : Nat) : Obelisk.Readings.CellPermanent.hook k 0 0 = 1
+  ```
+
+### Reading: the 2 × 2 permanent puts the two fields on either side of the cone
+`Obelisk/Readings/PermanentCone.lean`
+Definitions locked: `perm2`, `table2`, `permAt`.
+- `Obelisk.Readings.PermanentCone.perm_table2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.PermanentCone.perm_table2 {α : Type} [Lean.Grind.CommRing α] (s p q : α) :
+    Obelisk.Readings.PermanentCone.perm2 (1 + (Obelisk.Readings.PermanentCone.table2 s p q).fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 s p q).snd.fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 s p q).snd.snd.fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 s p q).snd.snd.snd) =
+      2 + 2 * (s ^ 2 - p ^ 2 - q ^ 2)
+  ```
+- `Obelisk.Readings.PermanentCone.perm_axis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.PermanentCone.perm_axis {α : Type} [Lean.Grind.CommRing α] (s : α) :
+    Obelisk.Readings.PermanentCone.perm2 (1 + (Obelisk.Readings.PermanentCone.table2 s 0 0).fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 s 0 0).snd.fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 s 0 0).snd.snd.fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 s 0 0).snd.snd.snd) =
+      2 + 2 * s ^ 2
+  ```
+- `Obelisk.Readings.PermanentCone.perm_eq_permAt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.PermanentCone.perm_eq_permAt {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) (p q : α)
+    (hr : p ^ 2 + q ^ 2 = pt.r ^ 2) :
+    Obelisk.Readings.PermanentCone.perm2 (1 + (Obelisk.Readings.PermanentCone.table2 (1 - pt.h) p q).fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 (1 - pt.h) p q).snd.fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 (1 - pt.h) p q).snd.snd.fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 (1 - pt.h) p q).snd.snd.snd) =
+      Obelisk.Readings.PermanentCone.permAt pt
+  ```
+- `Obelisk.Readings.PermanentCone.permAt_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.PermanentCone.permAt_swap {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.PermanentCone.permAt (Obelisk.swap pt) - 2 = -(Obelisk.Readings.PermanentCone.permAt pt - 2)
+  ```
+- `Obelisk.Readings.PermanentCone.permAt_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.PermanentCone.permAt_odd {α Θ : Type} [Lean.Grind.CommRing α] :
+    Obelisk.SwapFields.Odd fun (pt : Obelisk.Pt α Θ) => Obelisk.Readings.PermanentCone.permAt pt - 2
+  ```
+- `Obelisk.Readings.PermanentCone.perm_interior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.PermanentCone.perm_interior {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) (hh : pt.h ≤ 1) :
+    2 < Obelisk.Readings.PermanentCone.permAt pt ↔ pt.r < 1 - pt.h
+  ```
+- `Obelisk.Readings.PermanentCone.perm_exterior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.PermanentCone.perm_exterior {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) (hh : pt.h ≤ 1) :
+    Obelisk.Readings.PermanentCone.permAt pt < 2 ↔ 1 - pt.h < pt.r
+  ```
+- `Obelisk.Readings.PermanentCone.perm_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.PermanentCone.perm_boundary {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) (hh : pt.h ≤ 1) :
+    Obelisk.Readings.PermanentCone.permAt pt = 2 ↔ pt.r = 1 - pt.h
   ```
 
 ## Sums
