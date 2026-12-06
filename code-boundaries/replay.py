@@ -1,8 +1,8 @@
-"""Lemma 8 replay: odd self-dual codes in (Z/4)^(2d), d = 2 and d = 4.
+"""Replay: odd self-dual codes in (Z/4)^(2d), d = 2 and d = 4.
 
-Not kernel-checked. Exact integer arithmetic, no sampling. Needs numpy.
-Run:  python3 lemmas/lemma8_replay.py 2      (seconds)
-      python3 lemmas/lemma8_replay.py 4      (minutes, about 2 GB of memory)
+Exact integer arithmetic, no sampling. Needs numpy.
+Run:  python3 code-boundaries/replay.py 2      (seconds)
+      python3 code-boundaries/replay.py 4      (minutes, about 2 GB of memory)
 
 A word is (a_1..a_d, b_1..b_d) with digits in Z/4, q(a,b) = a.b mod 4,
 beta(x,y) = q(x+y) - q(x) - q(y). A code is a subgroup C = C^perp for beta.
@@ -398,7 +398,7 @@ if d == 4:
     for o in fo:
         print('  supersymmetric orbit', int(o) + 1, 'vs witness orbit:',
               {2 ** k: int(c) for k, c in enumerate(profile[int(o)][0][wo]) if c})
-    with open(__file__.replace('lemma8_replay.py', 'lemma8_four_block_orbits.tsv'), 'w') as f:
+    with open(__file__.replace('replay.py', 'four_block_orbits.tsv'), 'w') as f:
         f.write('orbit\tresidue_rank\torbit_size\tZ4_generators_of_representative\t'
                 'left_supports\tright_supports\n')
         for o in range(norb):
@@ -415,4 +415,4 @@ if d == 4:
             fmt = lambda e: ' '.join('%d-%d' % p for p in e)
             f.write('%d\t%d\t%d\t%s\t%s\t%s\n' % (o + 1, rank[rep[o]], orbit_size[o],
                     ' '.join(show(w) for w in gens), fmt(sup[o][0]), fmt(sup[o][1])))
-    print('wrote lemma8_four_block_orbits.tsv')
+    print('wrote four_block_orbits.tsv')

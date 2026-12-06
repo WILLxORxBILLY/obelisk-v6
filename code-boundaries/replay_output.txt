@@ -1,4 +1,4 @@
-$ python3 lemmas/lemma8_replay.py 2
+$ python3 code-boundaries/replay.py 2
 singular r-spaces n_r: [1, 9, 6]
 self-dual, even, odd: 67 22 45
 odd codes: 45 orbits: 9 group order: 32
@@ -21,7 +21,7 @@ GTVW = M2|T: orbit size 1  Enriques = F1|M1: orbit size 8
   I = <1313, 0022>: ['0000', '2200', '3131', '1331', '0022', '2222', '3113', '1313'] q values Counter({0: 4, 2: 4})
   x = 0011 in Enriques, z = 0202 in GTVW, beta(x,z) = 2: the two labels anticommute.
 
-$ python3 lemmas/lemma8_replay.py 4
+$ python3 code-boundaries/replay.py 4
 singular r-spaces n_r: [1, 135, 1575, 2025, 270]
 self-dual, even, odd: 418951 36766 382185
 odd codes: 382185 orbits: 935 group order: 6144
@@ -54,4 +54,4 @@ witness code: orbit 478 rank 4 size 64 separates all: True
   supersymmetric orbit 824 vs witness orbit: {1: 16, 2: 16, 4: 20, 8: 8, 16: 4}
   supersymmetric orbit 864 vs witness orbit: {1: 16, 2: 16, 4: 28, 8: 4}
   supersymmetric orbit 931 vs witness orbit: {1: 32, 2: 16, 4: 16}
-wrote lemma8_four_block_orbits.tsv
+wrote four_block_orbits.tsv

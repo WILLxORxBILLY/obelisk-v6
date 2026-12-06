@@ -14,13 +14,12 @@ All are counting only (CORE): no metric, no measurement.
 | 5 | Four braided structures on ℤ/2 (q = ±1, ±i); the twisted pair carries a non-removable associator; a swap exchanges the pairs | invertible; computation is 2+1D data | counts, twist over ℚ/ℤ, pair-level swap | the 3+1D string-end reading and the wall φ (2208.07865 §3.2–3.4) |
 | 6 | Duality symmetry data for ℤ/2 in 3+1D: 32 → 16 → 4 | 3+1D; non-invertible by citation | the three counts | the identification and criteria (2408.13302 Lemmas 4.2.4–4.2.5, Ex. 4.2.6) |
 | 7 | A constant element of a group ring of size > 1 is not a unit; `C·C = n·C` | supports 3+1D non-invertibility | the algebra, for any law `op` | `N × N̄ = c·Σ η(σ)` (2209.11062 eq. 5.13–5.14) |
-| 8 | Two spin boundaries of the (ℤ/4)⁴ bulk: 45 odd codes in 9 orbits; `\|C ∩ D\|` over all 2025 pairs; GTVW–Enriques share 8 words and two labels anticommute; the Ramond sign separates what the count ties | pair of boundaries; squared junction size 2 by citation | all counts at two blocks, the perfect pairing, the sign rule | annulus and junction readings (1607.08422 Cor. 5.18; 1306.4254 §V; 2612.06187 Thm. 3.2, 4.2, 5.3); four-block numbers are computed by `lemma8_replay.py`, not kernel-checked |
+| 8 | Lemma 0 for every n: the ℤ/n boundary associator is a cocycle, its loop sum is −ac/n, and no rational relabelling removes it | invertible, one rung below | all of it, every n (Alpha Trion) | that it generates H³(ℤ/n, U(1)) |
+| 9 | Ways the ℤ/n bulk can end: one isotropic subgroup L_d per divisor, every n; exactly d(n) Lagrangians for n ≤ 7; the ℤ/p² bulk has exactly one (p = 3, 5, 7) | invertible | L_d isotropic, closed, distinct for every n; counts kernel-checked | every Lagrangian is an L_d (ENO 0909.3140 Prop. 10.3) |
+| 10 | Lemma 0's ℤ/3 lines cannot braid, over ℚ/ℤ (5-equation integer certificate); twisted ℤ/2 can; ansatz parameter counts 2, 4, 3, 8, 5 for n = 1..5 (1 distinct structure at n = 1) | invertible, boundary-bound | no braiding for ℤ/3; counts | odd n in general (standard); the planar-braiding reading |
+| 11 | N × N̄ on a closed orientable M₃ has gcd/power-of-N many terms: 1 on S³ and L(3,1), 2 on ℝP³ and S¹×S², 8 on T³ (N = 2) | supports 3+1D non-invertibility | Hom counts = gcd for m, N ≤ 12; term counts; rule on 8 spaces | H₂(M₃, ℤ_N) ≅ Hom(H₁, ℤ_N); KOZ 5.13–5.14 |
 
-Review: an independent adversarial review of Lemmas 2–7 (Megatron, 6 Dec) found no wrong proof
-and every checked quote accurate; its overclaims were fixed in the commit "Lemmas 3–7: fixes from
-independent review".
-
-Lemma 8 was added after that review and is not covered by it. Its four-block part
-(`lemma8_replay.py`, `lemma8_four_block_orbits.tsv`, `lemma8_replay_output.txt`) is an exact
-computation in Python, not a Lean proof: 935 orbits of 382,185 odd codes, seven of them
-supersymmetric.
+Review: every lemma has had an independent adversarial review (Megatron, 6 Dec: Lemmas 2–7, then
+0–1, then 8–11). None found a wrong proof; every checked quote was accurate; each overclaim it found
+was fixed before or in the commit that added the lemma. Review notes are kept in the obelisk-v5
+workspace under `.arkenos/research/v6-review/`.

@@ -32,6 +32,9 @@ Cited, not proved:
   underlying `B` has order at most two in the Witt group (Lemma 4.2.5), which is not counted here;
 * the further labels: `τ ∈ H⁵(ℤ/2[0]; ℂ×) = ℤ/2`, "analogous to the Frobenius–Schur indicator"
   (Ex. 4.2.6);
+* the four are not four physically different choices: "Applying the twists allows us to relate
+  the four bimodules", with twist group `Aut(3Vec(ℤ/2[1])) ≃ H⁴(ℤ/2[2]; ℂ×) = ℤ/4` (Ex. 4.2.6). They
+  become a label `σ` in a ℤ/4-torsor in `3TY^w_{τ,σ}(ℤ/2[1])` (eq. 4.19);
 * **non-invertibility**: the duality defect `N` of the resulting theory fuses as
   `N × N̄ = (1/|H⁰(M₃, ℤ_N)|) Σ_{σ ∈ H₂(M₃, ℤ_N)} η(σ)` — a condensation defect, not one invertible
   defect — which Kaidi–Ohmori–Zheng (arXiv:2209.11062, eq. 5.13–5.14) call "the
