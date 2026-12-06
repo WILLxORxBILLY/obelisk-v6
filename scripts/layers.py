@@ -24,7 +24,8 @@ LAYERS = [
     ("Forms",    True),   # quadratic forms, Lagrangian subgroups
     ("Fusion",   True),   # fusion rings, units, gradings, group rings
     ("Tables",   True),   # tables, totals, permanents
-    ("Bridges",  True),   # statements that join layers
+    ("Cited",    True),   # facts taken from papers, as `def ... : Prop`; never an axiom
+    ("Bridges",  True),   # statements that join layers; may take a Cited fact as a hypothesis
 ]
 # Not layers: nothing in a layer may import these.
 OUTSIDE = {"Smoke"}        # dependency smoke test; may import Physlib and Mathlib

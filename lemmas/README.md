@@ -18,7 +18,7 @@ marked *reading* (physical interpretation, not defined or proved). Words only Wi
 candidate meanings in [`OPEN-ITEMS.md`](OPEN-ITEMS.md); none is chosen. Lean identifier names are
 historical; the header text is authoritative.
 
-**Moved into the root.** Lemmas 0, 2, 6, 8 and 9 are no longer files here. They are part of the
+**Moved into the root.** Lemmas 0, 2, 3, 6, 7, 8, 9 and 11 are no longer files here. They are part of the
 Lean root, built by `lake build` and locked by `Guardrails/`:
 - Lemma 8: `ObeliskV6/Sums.lean` (its sums), `ObeliskV6/Cocycles/Loop.lean` (§1) and
   `ObeliskV6/Cocycles/Cyclic.lean` (§2–§5). Proofs are unchanged.
@@ -33,6 +33,18 @@ Lean root, built by `lake build` and locked by `Guardrails/`:
 - Lemma 6: `ObeliskV6/Forms/Mu4.lean`. Five names changed to say what is counted
   (`count_invertible` → `count_nondegenerate`, `count_order_two` → `count_symmetric`; the module
   header has the table).
+- Lemma 3: `ObeliskV6/Fusion/Ising.lean` (parts 1–3 and the grading; proofs unchanged),
+  `ObeliskV6/Forms/Orthogonal.lean` (part 4, now stated on the Lagrangian subgroups of
+  `Forms/Hyperbolic.lean`) and `ObeliskV6/Bridges/IsingExchange.lean` (part 5). Part 5 changed:
+  `N_sits_at_exchange` took three hypotheses, two of them values of an unspecified function
+  `simples`. ENO Prop. 10.8 gives that function as a kernel size, which Lean computes. One
+  hypothesis is left, `ObeliskV6.Cited.ENO.GradeOneClass`, with its quotations in
+  `ObeliskV6/Cited/ENO.lean`.
+- Lemma 7: `ObeliskV6/Fusion/Convolution.lean`. Proofs are unchanged.
+- Lemma 11: `ObeliskV6/Fusion/TermCount.lean`. Proofs are unchanged.
+- The ENO statements that Lemmas 3 and 9 cite were read from the paper (arXiv:0909.3140v2) on
+  6 Dec and are quoted in `ObeliskV6/Cited/ENO.lean`. Prop. 10.3 is there as a Lean statement,
+  kernel-checked for `n ≤ 7`, cited for general `n`.
 - `subs`, `choose` and `allPairs`, which Lemmas 2 and 9 each copied, are once in
   `ObeliskV6/Forms/Enum.lean`.
 

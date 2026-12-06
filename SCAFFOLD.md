@@ -18,11 +18,14 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 
 ## Layout
 - `ObeliskV6.lean`: the one import root.
-- `ObeliskV6/<Layer>/…`: the layers, in import order `Sums → Cocycles → Forms → Fusion → Tables → Bridges`. A module imports only its own layer and earlier layers.
+- `ObeliskV6/<Layer>/…`: the layers, in import order `Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges`. A module imports only its own layer and earlier layers.
   - `ObeliskV6/Sums.lean`: finite sums over `Nat` and `Fin n`.
   - `ObeliskV6/Cocycles/`: `Loop.lean` (coboundary, loop sum), `Cyclic.lean` (Lemma 8: the 3-cocycle on ℤ/n), `Z3.lean` (Lemma 0).
-  - `ObeliskV6/Forms/`: `Enum.lean` (shared enumeration), `Hyperbolic.lean` (Lemma 9, and Lemma 2's counts), `Bilinear.lean` (Lemma 2's table), `PrimeSquare.lean` (ℤ/p²), `Mu4.lean` (Lemma 6).
-  - `Fusion`, `Tables`, `Bridges`: declared, empty. The lemmas in `lemmas/` move there.
+  - `ObeliskV6/Forms/`: `Enum.lean` (shared enumeration), `Hyperbolic.lean` (Lemma 9, and Lemma 2's counts), `Bilinear.lean` (Lemma 2's table), `PrimeSquare.lean` (ℤ/p²), `Mu4.lean` (Lemma 6), `Orthogonal.lean` (Lemma 3, part 4).
+  - `ObeliskV6/Fusion/`: `Ising.lean` (Lemma 3, parts 1–3), `Convolution.lean` (Lemma 7), `TermCount.lean` (Lemma 11).
+  - `ObeliskV6/Cited/`: facts taken from papers. `ENO.lean` (arXiv:0909.3140v2).
+  - `ObeliskV6/Bridges/`: `IsingExchange.lean` (Lemma 3, part 5).
+  - `Tables`: declared, empty. Lemma 1 moves there.
 - `ObeliskV6/Smoke/Wick.lean`: dependency smoke test, not a result and not a layer.
 - `Guardrails.lean`, `Guardrails/<Layer>.lean`: the one list of results. `lake build` fails if a registered definition, statement or axiom footprint changes.
 - `scripts/layers.py`: import-order check, no build needed. The declared order and the core-only flags are at the top of the script.
@@ -31,8 +34,9 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 - `Obelisk/Primitives.lean`, `Obelisk/Geometry.lean`: Will's locked primitives and their geometry, byte-identical to obelisk-v5; hash-locked and compiled by `scripts/check_primitives.sh`.
 
 ## Layers
-- **Core-only.** All six layers are marked core-only: they import nothing but Lean core and earlier layers. `scripts/layers.py` fails on a Mathlib or Physlib import there. To let a layer use Mathlib, change its flag in `LAYERS`; that edit is the decision.
+- **Core-only.** All seven layers are marked core-only: they import nothing but Lean core and earlier layers. `scripts/layers.py` fails on a Mathlib or Physlib import there. To let a layer use Mathlib, change its flag in `LAYERS`; that edit is the decision.
 - **Guard coverage.** Every module under `ObeliskV6/` must be imported by `ObeliskV6.lean` and by its layer's guard file. An unbuilt or unguarded module fails the check.
+- **Cited.** A fact taken from a paper is a `def … : Prop` in `ObeliskV6/Cited/`, with the quotation and its location, and a note on what the Lean statement does not capture. It is never an `axiom`. A theorem that uses it takes it as a hypothesis, so the hypothesis shows in the statement that `Guardrails/` locks. Read the paper before you write the `def`.
 - **Moving a lemma in.** Put it in its layer, add its entries to `Guardrails/<Layer>.lean`, add its blueprint node, delete the `lemmas/` file and its `#print axioms` list, and update `lemmas/README.md`.
 
 ## Beside the root (never imported)

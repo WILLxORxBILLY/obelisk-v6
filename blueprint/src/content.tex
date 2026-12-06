@@ -295,3 +295,155 @@ A metric group is a finite abelian group $E$ with a nondegenerate quadratic form
   \leanok
   Kernel evaluation.
 \end{proof}
+
+\begin{theorem}[Lemma 3, part 4: $O(\mathbb{Z}/2 \oplus \mathbb{Z}/2, q)$ is the identity and the exchange]
+  \label{thm:bulk-symmetries}
+  \lean{ObeliskV6.Forms.Orthogonal.bulk_symmetries, ObeliskV6.Forms.Orthogonal.exchange_swaps_lagrangians, ObeliskV6.Forms.Orthogonal.exchange_fixes_none}
+  \leanok
+  \uses{cor:lemma2-counts}
+  Exactly two automorphisms of $\mathbb{Z}/2 \oplus \mathbb{Z}/2$ preserve $q(a,b) = ab/2$: the identity and the exchange $(a,b) \mapsto (b,a)$. The exchange swaps the two Lagrangian subgroups and fixes neither.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Kernel evaluation over the $16$ pairs of images.
+\end{proof}
+
+\begin{lemma}[The kernel count $|K|$]
+  \label{lem:kercount}
+  \lean{ObeliskV6.Forms.Orthogonal.kerCount, ObeliskV6.Forms.Orthogonal.kerCount_values, ObeliskV6.Forms.Orthogonal.kerCount_one_iff}
+  \leanok
+  \uses{thm:bulk-symmetries}
+  For $g \in O(\mathbb{Z}/2 \oplus \mathbb{Z}/2, q)$ let $K$ be the kernel of $P \circ g$ on the second summand, $P$ the projection to the first. Then $|K| = 2$ for the identity and $|K| = 1$ for the exchange.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Kernel evaluation.
+\end{proof}
+
+\chapter{Fusion}
+
+Fusion rings, units and gradings, by counting. Lean core only. This chapter is Lemmas 3 (parts 1 to 3), 7 and 11.
+
+\begin{definition}[The Ising fusion rules]
+  \label{def:ising}
+  \lean{ObeliskV6.Fusion.Ising.fus}
+  \leanok
+  Basis $1, \eta, N$ with $\eta \otimes \eta = 1$, $\eta \otimes N = N$, $N \otimes N = 1 \oplus \eta$.
+\end{definition}
+
+\begin{lemma}[A fusion ring]
+  \label{lem:ising-ring}
+  \lean{ObeliskV6.Fusion.Ising.fus_unit, ObeliskV6.Fusion.Ising.fus_comm, ObeliskV6.Fusion.Ising.fus_assoc, ObeliskV6.Fusion.Ising.based_selfdual}
+  \leanok
+  \uses{def:ising}
+  The rules have unit $1$, are commutative and associative, and $1$ appears in $x \otimes y$ exactly when $x = y$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Case check.
+\end{proof}
+
+\begin{theorem}[$N$ has no inverse]
+  \label{thm:N-no-inverse}
+  \lean{ObeliskV6.Fusion.Ising.N_no_inverse, ObeliskV6.Fusion.Ising.N_N_two, ObeliskV6.Fusion.Ising.eta_inverse}
+  \leanok
+  \uses{def:ising}
+  No basis element $y$ has $N \otimes y = 1$. $N \otimes N$ has two outcomes. $\eta \otimes \eta = 1$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Case check.
+\end{proof}
+
+\begin{theorem}[No whole-number size]
+  \label{thm:no-nat-size}
+  \lean{ObeliskV6.Fusion.Ising.no_nat_size, ObeliskV6.Fusion.Ising.total_four}
+  \leanok
+  \uses{def:ising}
+  There is no $d : \{1, \eta, N\} \to \mathbb{N}$ with $d(1) = 1$ and $d(x) d(y) = \sum_z N_{xy}^z d(z)$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The rules force $d(N)^2 = 2$.
+\end{proof}
+
+\begin{theorem}[The grading]
+  \label{thm:grading-unique}
+  \lean{ObeliskV6.Fusion.Ising.grading_unique, ObeliskV6.Fusion.Ising.grade_counts}
+  \leanok
+  \uses{def:ising}
+  The only non-trivial $\mathbb{Z}/2$ grading of the rules has grade $0 = \{1, \eta\}$ and grade $1 = \{N\}$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Case check over the $8$ assignments.
+\end{proof}
+
+\begin{theorem}[Lemma 7: a constant element under convolution is not a unit]
+  \label{thm:conv-no-inverse}
+  \lean{ObeliskV6.Fusion.Convolution.no_inverse, ObeliskV6.Fusion.Convolution.C_sq, ObeliskV6.Fusion.Convolution.C_absorbs, ObeliskV6.Fusion.Convolution.C_annihilates}
+  \leanok
+  For any law $\mathrm{op}$ on $\{0, \dots, n-1\}$ with $n > 1$, any scalars with $1 \ne 0$ and any $c$: the constant element $c \cdot C$ has no inverse under $(f * g)(k) = \sum_i f(\mathrm{op}(k, i)) g(i)$. Also $C * C = n C$, $C * \delta_h = C$ and $C * (C - n \delta_0) = 0$.
+  Cited, not proved: that the duality defect fuses as such a sum (Kaidi, Ohmori and Zheng, arXiv:2209.11062, eq.~5.13 and 5.14).
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A constant element convolved with anything is constant, and $\delta_0$ is not.
+\end{proof}
+
+\begin{theorem}[Lemma 11: term counts]
+  \label{thm:term-counts}
+  \lean{ObeliskV6.Fusion.TermCount.hom_count_gcd, ObeliskV6.Fusion.TermCount.terms_N2, ObeliskV6.Fusion.TermCount.one_term_iff}
+  \leanok
+  $\#\mathrm{Hom}(\mathbb{Z}/m, \mathbb{Z}/N) = \gcd(m, N)$ for $1 \le m, N \le 12$. For $N = 2$ the term counts for $H_1$ of $S^3$, $L(3,1)$, $\mathbb{RP}^3$, $S^1 \times S^2$, $T^3$ are $1, 1, 2, 2, 8$.
+  Cited, not proved: $H_2(M; \mathbb{Z}_N) \cong \mathrm{Hom}(H_1(M), \mathbb{Z}_N)$ for closed orientable $M$ (Hatcher, Thm.~3.30 and Thm.~3.2), and the homology of each space.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Kernel evaluation.
+\end{proof}
+
+\chapter{Cited}
+
+Facts taken from papers, as Lean statements. A cited fact is a definition of a proposition. It is not an axiom. A theorem that uses it takes it as a hypothesis.
+
+\begin{definition}[Etingof, Nikshych and Ostrik, Prop.~10.3, cyclic case]
+  \label{def:eno-10-3}
+  \lean{ObeliskV6.Cited.ENO.Prop_10_3_cyclic, ObeliskV6.Cited.ENO.Prop_10_3_cyclic_checked}
+  \leanok
+  \uses{def:lagrangians, def:Ld}
+  Every Lagrangian subgroup of hyperbolic $\mathbb{Z}/n \oplus \mathbb{Z}/n$ is an $L_d$ (arXiv:0909.3140v2, Prop.~10.3). Cited for general $n$. The kernel checks $n = 1, \dots, 7$.
+\end{definition}
+
+\begin{definition}[Etingof, Nikshych and Ostrik: the class of the grade-1 component]
+  \label{def:eno-grade-one}
+  \lean{ObeliskV6.Cited.ENO.GradeOneClass}
+  \leanok
+  \uses{thm:bulk-symmetries, lem:kercount}
+  For a faithful $\mathbb{Z}/2$-extension of $\mathrm{Vec}_{\mathbb{Z}/2}$ whose grade-1 component has $k$ simple objects: the class $c_1$ of that component is in $O(\mathbb{Z}/2 \oplus \mathbb{Z}/2, q)$ (arXiv:0909.3140v2, Cor.~1.2 and Section 6) and $|K|(c_1) = k$ (Prop.~10.8).
+\end{definition}
+
+\chapter{Bridges}
+
+Statements that join layers.
+
+\begin{theorem}[Lemma 3, part 5: $N$ sits at the exchange]
+  \label{thm:N-sits-at-exchange}
+  \lean{ObeliskV6.Bridges.IsingExchange.N_sits_at_exchange, ObeliskV6.Bridges.IsingExchange.exchange_satisfies}
+  \leanok
+  \uses{def:eno-grade-one, thm:grading-unique, lem:kercount}
+  If $c_1$ satisfies Definition~\ref{def:eno-grade-one} with $k$ the number of basis elements in grade $1$ of the Ising ring, then $c_1$ is the exchange. The exchange satisfies the hypothesis.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  $k = 1$, and $|K| = 1$ only for the exchange.
+\end{proof}
