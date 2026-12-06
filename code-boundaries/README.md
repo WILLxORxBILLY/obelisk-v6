@@ -18,6 +18,10 @@ python3 code-boundaries/replay.py 2
 python3 code-boundaries/replay.py 4
 ```
 
+```bash
+python3 code-boundaries/n4_test.py
+```
+
 Two blocks take less than a second. Four blocks take about four minutes on four cores and about
 2 GB of memory. The script needs numpy. It uses exact integer arithmetic and no sampling.
 `replay_output.txt` is the saved output. `four_block_orbits.tsv` is the four-block catalogue.
@@ -81,6 +85,54 @@ to `G₄`.
 
 Orbit numbers in `four_block_orbits.tsv` come from this script's search order. They differ from
 the obelisk-v5 run. The orbit sizes, ranks and supports agree.
+
+## Small N=4 on the seven supersymmetric orbits
+
+`n4_test.py`, output in `n4_test_output.txt`. This answers the second half of the paper's
+open question for the N=2 structures that Theorem 4.2 builds.
+
+**What the test uses (all from arXiv:2612.06187v1):**
+
+- A weight-one chiral current needs the word `(2e_j; 2e_j)` in the code (proof of Prop. 6.5).
+  Such a word gives su(2)₁ on each of the three coordinates of block `j` (Prop. 4.3,
+  "Currents"). Without it, block `j` has only u(1)³.
+- Theorem 4.2's N=2 current on one side is `J = Σ_pairs i√2 ∂φ_k`, with one coordinate `k`
+  chosen in each matched pair (§4.5 and the proof of Theorem 4.2).
+
+**The test.** `J/2` is the Cartan of an su(2)_{d/2} R-symmetry, the diagonal of one su(2)₁ per
+pair, for some choice of `k` exactly when every matched pair holds a block with `(2e_j; 2e_j)`.
+
+**Gate (passed before the four-block run):** at two blocks the test accepts GTVW and rejects
+Enriques, as the paper states (Prop. 4.3; §5 item (i)). It also confirms Prop. 6.5: the `B₄` code
+has an abelian weight-one algebra.
+
+**Result: 2 of the 7 orbits extend to small N=(4,4).**
+
+| Orbit | Rank | Size | Blocks with su(2)₁³ | Left matching | Right matching | Small N=(4,4) | Product? |
+|---:|---:|---:|---|---|---|---|---|
+| 92 | 2 | 3 | 1, 2, 3, 4 | 12, 34 | 12, 34 | **yes** | GTVW ⊗ GTVW |
+| 402 | 3 | 48 | 3, 4 | 12, 34 | 12, 34 | no | GTVW ⊗ Enriques |
+| 468 | 3 | 96 | none | 12, 34 | 12, 34 | no | not a product |
+| 475 | 3 | 6 | 1, 2, 3, 4 | 12, 34 | 13, 24 | **yes** | not a product |
+| 824 | 4 | 192 | none | 12, 34 | 12, 34 | no | Enriques ⊗ Enriques |
+| 864 | 4 | 192 | none | 12, 34 | 12, 34 | no | not a product |
+| 931 | 4 | 192 | none | 12, 34 | 13, 24 | no | not a product (holds `B₄`) |
+
+The products behave factor by factor, which is a second check. **Orbit 475 is the new case:**
+not a product, different left and right matchings, and small N=(4,4) on both sides.
+
+**Limits of this result:**
+
+- It covers only the N=2 structures of Theorem 4.2. Another supercurrent could give another N=2
+  structure. The test says nothing about those.
+- "No" is solid within that family: the only weight-one currents of J-charge 2 are the su(2)₁
+  raising operators on the chosen coordinates, so a pair with no `(2e_j; 2e_j)` blocks the
+  R-symmetry.
+- "Yes" uses a standard step that the script does not compute. The zero modes of the su(2)
+  currents are symmetries of the theory, so they rotate `G^±` into the other two supercurrents.
+  The spectral-flow field is the product of the two raising operators, so it is in the theory.
+- Not done: which geometry orbit 475 is. Its Ramond–Ramond index would be the first check
+  (GTVW ⊗ GTVW gives 24 × 24 = 576).
 
 ## FORMAL CANDIDATE BRIDGE
 
