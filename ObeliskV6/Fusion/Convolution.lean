@@ -1,7 +1,10 @@
 /-!
-# Lemma 7 — a constant element under convolution is not a unit (any law `op`); the group-ring case
+# Fusion — a constant element under convolution is not a unit, for any law `op` (Lemma 7)
 
-Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma7.lean`.
+Lean core only. This module was `lemmas/Lemma7.lean`. Definitions and proofs are unchanged.
+
+`S` here is not `ObeliskV6.Sums.S`. `Sums.S` needs a commutative ring. This `S` needs only `+` and
+`0`, so that `no_inverse` holds for any scalars with `+`, `0`, `*`, `1` and `1 ≠ 0`.
 
 Source (cited, not proved): Kaidi–Ohmori–Zheng, *Symmetry TFTs for Non-Invertible Defects*,
 arXiv:2209.11062, eq. (5.13)–(5.14): the 3+1D duality defect fuses as
@@ -11,19 +14,19 @@ codimension-one submanifold M₃", which they call "the higher-dimensional analo
 rules for the Tambara-Yamagami category". The sum runs over the group `H = H₂(M₃, ℤ_N)`
 (homology), with prefactor `1/|H⁰(M₃, ℤ_N)|` (`= 1/N` for connected `M₃`).
 
-Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
-(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
-marked *reading*: physical interpretations, not defined or proved in this file.
+Vocabulary: technical terms are used in the sense of `lemmas/DEFINITIONS.md` (each with a quoted
+source and location). Terms it marks UNSOURCED appear only in passages marked *reading*: physical
+interpretations, not defined or proved in this module.
 
 Here `conv op n f g (k) = Σ_{i<n} f(op k i) · g(i)` for an **arbitrary** `op : ℕ → ℕ → ℕ`. It is
 the product of the group ring `α[H]` exactly when `op k i = k − i` in a group `H` on `{0, …, n−1}`
 (instances `zmod`, `z2cube`). `C` is the all-ones element (the sum of all `η(σ)`), `δ_h` a
 single element, and `δ_0` the unit.
 
-Proved, by counting only (CORE):
-1. **Absorbs:** `C * δ_h = C` for every `h` (`C_absorbs`).
+Proved:
+1. **Absorbs:** `C * δ_h = C` for every `h < n` (`C_absorbs`).
 2. **Squares to a multiple:** `C * C = n · C` (`C_sq`). For `n = 2` this is `(1 + η)² = 2(1 + η)`
-   (`rule_n2`); `1 + η` is Lemma 3's `N ⊗ N`.
+   (`rule_n2`); `1 + η` is `N ⊗ N` of `ObeliskV6.Fusion.Ising`.
 3. **Zero divisor:** `C * (C − n·δ_0) = 0` (`C_annihilates`) with both factors non-zero when
    `n > 1` (`factors_nonzero`).
 4. **A constant element is not a unit, whatever the scalar and coefficients:** for `n > 1`, no constant element `c·C`
@@ -46,10 +49,10 @@ symmetry surfaces).
 When it is invertible. Read from the formula: on `M₃ = S³`, `H₂ = 0`, so the sum has one term
 and `N × N̄ = (1/N) · 1`, a multiple of the identity. The obstruction is the size of
 `H₂(M₃, ℤ_N)`, not "having a loop": for closed orientable `M₃`, `H₂(M₃, ℤ_N) ≅ Hom(H₁(M₃), ℤ_N)`
-(standard topology, from memory), so a lens space `L(3,1)` has loops but trivial `H₂(·, ℤ/2)`.
+(Hatcher Thm. 3.30 and Thm. 3.2; see `ObeliskV6.Fusion.TermCount`), so a lens space `L(3,1)` has loops but trivial `H₂(·, ℤ/2)`.
 For `M₃ = T³`, `H₂(T³, ℤ/2) = (ℤ/2)³` (standard), 8 terms.
 -/
-namespace Obelisk.Lemma7
+namespace ObeliskV6.Fusion.Convolution
 
 def S {α : Type} [Add α] [Zero α] : Nat → (Nat → α) → α
   | 0, _ => 0
@@ -181,18 +184,4 @@ theorem T3_square (k : Nat) : conv z2cube 8 C C k = 8 * C k := C_sq z2cube 8 k
 theorem T3_no_inverse : ¬ ∃ u : Nat → Int, ∀ k, k < 8 → conv z2cube 8 C u k = delta 0 k :=
   C_no_inverse z2cube 8 (by decide)
 
-end Obelisk.Lemma7
-
-#print axioms Obelisk.Lemma7.C_absorbs
-#print axioms Obelisk.Lemma7.C_sq
-#print axioms Obelisk.Lemma7.C_annihilates
-#print axioms Obelisk.Lemma7.factors_nonzero
-#print axioms Obelisk.Lemma7.no_inverse
-#print axioms Obelisk.Lemma7.C_no_inverse
-#print axioms Obelisk.Lemma7.trivial_H_invertible
-#print axioms Obelisk.Lemma7.delta0_unit
-#print axioms Obelisk.Lemma7.zmod_unit
-#print axioms Obelisk.Lemma7.z2cube_unit
-#print axioms Obelisk.Lemma7.rule_n2
-#print axioms Obelisk.Lemma7.small_cases
-#print axioms Obelisk.Lemma7.T3_no_inverse
+end ObeliskV6.Fusion.Convolution

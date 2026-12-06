@@ -1,11 +1,15 @@
 /-!
-# Lemma 4 — a 4-cocycle on ℤ/2 × ℤ/2 that is not a coboundary over ℚ/ℤ
+# Cocycles — a 4-cocycle on ℤ/2 × ℤ/2 that is not a coboundary over ℚ/ℤ (Lemma 4)
 
-Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma4.lean`.
+Lean core only. This module was `lemmas/Lemma4.lean`. Definitions and proofs are unchanged.
 
-Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
-(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
-marked *reading*: physical interpretations, not defined or proved in this file.
+`cob` here is the coboundary of a 3-cochain on `ℤ/2 × ℤ/2` (a 4-cochain). It is not
+`ObeliskV6.Cocycles.cob`, the coboundary of a 2-cochain on `ℤ/n`. "Lemma 0" below is
+`ObeliskV6.Cocycles.Z3`, and its loop sum is `ObeliskV6.Cocycles.loop`.
+
+Vocabulary: technical terms are used in the sense of `lemmas/DEFINITIONS.md` (each with a quoted
+source and location). Terms it marks UNSOURCED appear only in passages marked *reading*: physical
+interpretations, not defined or proved in this module.
 
 Lemma 0 was a 3-cocycle. A class in `H⁴(BG, ℂ×)` is one of the data of a fusion 2-category
 (cited below). Theorem A of Décoppet–Huston–Johnson-Freyd–Nikshych–
@@ -30,14 +34,14 @@ The cocycle `π` is a chosen example, not one taken from the paper. The "of the 
 `Mod(A) ⊠ 2Vect_G^π`" sentence is the remark right after Cor. 4.3, which points to Example 1.6.
 
 `JQ` is zero on every coboundary and odd on `π`, so `π/2` is not a coboundary over ℚ/ℤ.
-*Reading:* the mechanism of Lemma 0, one categorical level up. Counting only: CORE.
+*Reading:* the mechanism of Lemma 0, one categorical level up.
 
 From source, not proved here: that `π` enters a fusion 2-category as above (Theorem A, Cor. 4.3).
 From memory, not checked: the slant product is the physical "put the 3+1D theory on a circle
 with holonomy g"; `H⁴(ℤ/n, U(1)) = 0`, so a product of two groups is the first place a
 non-trivial `π` can live.
 -/
-namespace Obelisk.Lemma4
+namespace ObeliskV6.Cocycles.Z2xZ2
 
 abbrev G := Bool × Bool
 
@@ -102,7 +106,7 @@ theorem pi_not_coboundary :
 /-! ## Over ℚ/ℤ: no rational relabelling removes `π/2` either
 
 The integer statement above is weaker than the claim: a mod-2 cocycle that is not a mod-2
-coboundary can still be removable over `ℚ/ℤ` (Megatron's review: `x₁⁴ = a₁b₁c₁d₁` is one, removed
+coboundary can still be removable over `ℚ/ℤ` (for example `x₁⁴ = a₁b₁c₁d₁` is one, removed
 by `δ(a₁b₁c₁/4)`). Here `β` takes any rational values and `π` is read as `π/2 ∈ ℚ/ℤ`. -/
 
 def cobQ (β : G → G → G → Rat) (a b c d : G) : Rat :=
@@ -145,12 +149,4 @@ theorem pi_not_coboundary_Q :
   have : (2 * (m1 - m2 + m3 - m4 + m5 - m6 + m7 - m8) : Int) = 1 := by exact_mod_cast e
   omega
 
-end Obelisk.Lemma4
-
-#print axioms Obelisk.Lemma4.pi_cocycle
-#print axioms Obelisk.Lemma4.J_kills_coboundary
-#print axioms Obelisk.Lemma4.J_mod
-#print axioms Obelisk.Lemma4.J_pi
-#print axioms Obelisk.Lemma4.pi_not_coboundary
-#print axioms Obelisk.Lemma4.JQ_kills_coboundary
-#print axioms Obelisk.Lemma4.pi_not_coboundary_Q
+end ObeliskV6.Cocycles.Z2xZ2

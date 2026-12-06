@@ -1,6 +1,6 @@
 # v6 scaffold: libraries and tools
 
-One Lean root (`ObeliskV6`) on Physlib and its Mathlib. The Lean-core lemmas in `lemmas/` are untouched; CI compiles each of them on this toolchain.
+Two Lean libraries. `Obelisk` holds the locked primitives and the theorems about them, Lean core only. `ObeliskV6` holds Lemmas 0–11 in layers, Lean core only, plus a dependency smoke test on Physlib and its Mathlib.
 
 ## Pins
 - Toolchain `leanprover/lean4:v4.36.0` (Physlib's).
@@ -12,40 +12,59 @@ One Lean root (`ObeliskV6`) on Physlib and its Mathlib. The Lean-core lemmas in 
 ```
 export PATH=$HOME/.elan/bin:$PATH
 lake exe cache get        # prebuilt Mathlib (~9k files, ~1 GB in ~/.cache/mathlib)
-lake build                # builds ObeliskV6 (+ needed Physlib modules)
+lake build                # builds Obelisk, ObeliskV6 (+ needed Physlib modules) and Guardrails
 python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/implemented_by/extern
 ```
 
 ## Layout
-- `ObeliskV6.lean`: the one import root.
-- `ObeliskV6/Smoke/Wick.lean`: smoke test, not a result.
-- `ObeliskV6/Guardrails.lean`: kernel-level guard; `lake build` fails if a headline's axiom footprint changes.
-- `scripts/audit.py`: source-level guard, no build needed.
-- `lemmas/`: Lean-core lemmas, compiled by CI but not imported by the root.
-- `Obelisk/Primitives.lean`, `Obelisk/Geometry.lean`: Will's locked primitives and their geometry, byte-identical to obelisk-v5; hash-locked and compiled by `scripts/check_primitives.sh`.
+- `Obelisk.lean`, `Obelisk/…`: the library of the primitives. `Primitives.lean` is hash-locked (`scripts/check_primitives.sh`). Every module imports only `Obelisk.*` and Lean core. `Obelisk/Readings/` holds the modules that add something the primitives do not give; nothing else in `Obelisk/` may import them.
+- `ObeliskV6.lean`: the import root of the layers.
+- `ObeliskV6/<Layer>/…`: the layers, in import order `Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges → Analysis`. A module imports only its own layer and earlier layers.
+  - `ObeliskV6/Sums.lean`: finite sums over `Nat` and `Fin n`.
+  - `ObeliskV6/Cocycles/`: `Loop.lean` (coboundary, loop sum), `Cyclic.lean` (Lemma 8: the 3-cocycle on ℤ/n), `Z3.lean` (Lemma 0), `Z2xZ2.lean` (Lemma 4: a 4-cocycle), `BraidedZ2.lean` (Lemma 5), `Hexagon.lean` (Lemma 10).
+  - `ObeliskV6/Forms/`: `Enum.lean` (shared enumeration), `Hyperbolic.lean` (Lemma 9, and Lemma 2's counts), `Bilinear.lean` (Lemma 2's table), `PrimeSquare.lean` (ℤ/p²), `Mu4.lean` (Lemma 6), `Orthogonal.lean` (Lemma 3, part 4).
+  - `ObeliskV6/Fusion/`: `Ising.lean` (Lemma 3, parts 1–3), `Convolution.lean` (Lemma 7), `TermCount.lean` (Lemma 11).
+  - `ObeliskV6/Cited/`: facts taken from papers. `ENO.lean` (arXiv:0909.3140v2).
+  - `ObeliskV6/Analysis/` (empty so far): real analysis on Mathlib, such as logarithms and the Bethe permanent. The only layer that may import Mathlib and Physlib; it may also import `Obelisk`.
+  - `ObeliskV6/Bridges/`: `IsingExchange.lean` (Lemma 3, part 5); `Meridian.lean` and `Exchange.lean`, the two modules that import `Obelisk` (only this layer may).
+  - `ObeliskV6/Tables.lean`: Lemma 1.
+- `ObeliskV6/Smoke/Wick.lean`: dependency smoke test, not a result and not a layer.
+- `Guardrails.lean`, `Guardrails/Obelisk.lean`, `Guardrails/<Layer>.lean`: the one list of results. `lake build` fails if a registered definition, statement or axiom footprint changes.
+- `scripts/layers.py`: import-order check, no build needed. The declared order and the core-only flags are at the top of the script.
+- `WALL.md`: what is proved, for a person to read. `scripts/wall.py` generates it from `Guardrails/`; `scripts/wall.py --check` (in `scripts/check.sh` and CI) fails if it is out of date. "Not built" goes in `OPEN.md`.
+- `scripts/audit.py`: source-level guard over `Obelisk/` and `ObeliskV6/`, no build needed.
+- `lemmas/`: no Lean files. `README.md` (index by lemma number), `DEFINITIONS.md` (sourced vocabulary), `WORDS.md` (words with more than one meaning here).
+
+## Layers
+- **Core-only.** The first seven layers are marked core-only; `Analysis` is not: they import nothing but Lean core and earlier layers. `scripts/layers.py` fails on a Mathlib or Physlib import there. To let a layer use Mathlib, change its flag in `LAYERS`; that edit is the decision.
+- **Guard coverage.** Every module under `ObeliskV6/` must be imported by `ObeliskV6.lean` and by its layer's guard file; every module under `Obelisk/` by `Obelisk.lean` and by `Guardrails/Obelisk.lean`. An unbuilt or unguarded module fails the check.
+- **Cited.** A fact taken from a paper is a `def … : Prop` in `ObeliskV6/Cited/`, with the quotation and its location, and a note on what the Lean statement does not capture. It is never an `axiom`. A theorem that uses it takes it as a hypothesis, so the hypothesis shows in the statement that `Guardrails/` locks. Read the paper before you write the `def`.
+- **Adding a Mathlib result.** Put the module in `ObeliskV6/Analysis/`, import it from `ObeliskV6.lean`, and lock its results in `Guardrails/Analysis.lean` (create it with `import ObeliskV6.Analysis.<Module>` and, for each theorem, a `#guard_msgs in #print axioms …` and a `#guard_msgs in #check …` entry with the exact output Lean prints), then add `import Guardrails.Analysis` to `Guardrails.lean`. Mathlib is the version Physlib pins (`fc4f59e5…`, Lean v4.36.0). Run `bash scripts/check.sh`.
+- **Adding a result.** Put it in its layer, add its entries to `Guardrails/<Layer>.lean`, add its blueprint node, and add it to `lemmas/README.md` if it has a lemma number. Do not add a Lean file under `lemmas/`.
 
 ## Beside the root (never imported)
 Blueprint, arena/certificates, paper. See "Tools" below for status.
 
-## Tools and their status (checked 2026-12-06 on this Mac)
+## Tools and their status (checked 2026-12-06 on macOS)
 | Tool | Status | Evidence |
 |---|---|---|
-| `lake build` + `ObeliskV6/Guardrails.lean` | works | `#guard_msgs` on `#print axioms` and `#check`; a planted wrong axiom list fails with exit 1 |
+| `lake build` + `Guardrails/` | works | `#guard_msgs` on `#print`, `#print axioms` and `#check`; a weakened statement or a planted `sorry` fails the build |
+| `scripts/layers.py` | works | backward import, Mathlib in a core-only layer, unbuilt module, unguarded module → exit 2; clean tree → exit 0 |
 | `scripts/audit.py` | works | planted `sorry` → exit 2; clean tree → exit 0 |
 | `checkdecls` (`blueprint/lean_decls`) | works | real names → exit 0; a missing name → exit 1 |
 | `lake check` / `lake comparator` (Lean core since v4.35, replaces standalone comparator) | **blocked on macOS** | needs `bwrap` (Linux namespaces). Run in Linux CI or a Linux VM |
-| `leanblueprint` (blueprint PDF/web + dependency graph) | **not installed** | pip build of `pygraphviz` fails: no Graphviz, no Homebrew. Needs `brew install graphviz` (your call) or Linux CI |
+| `leanblueprint` (blueprint PDF/web + dependency graph) | **not installed** | pip build of `pygraphviz` fails: no Graphviz on the machine used. Runs in Linux CI |
 
-`scripts/check.sh` runs build + audit + checkdecls in one go.
+`scripts/check.sh` runs layer order + hash lock + build + audit + checkdecls in one go.
 
 ## Notes
 - Lake warns that Mathlib modules are built for the module system; new v6 files should start with `module` (Physlib does). Harmless now.
-- To add a headline: add it to `Guardrails.lean` with the exact `#print axioms` and `#check` output, and its name to `blueprint/lean_decls`.
+- To add a headline: add it to `Guardrails/<Layer>.lean` with the exact output Lean prints, and a `\lean{...}` node to `blueprint/src/content.tex`. `blueprint/lean_decls` is generated, not committed.
 - To bump: move the Physlib rev, copy its `lean-toolchain`, `lake update`, `lake exe cache get`, `scripts/check.sh`.
 
 ## CI
 `.github/workflows/ci.yml`. Three jobs on `ubuntu-latest`:
-- **build**: `leanprover/lean-action@v1.7.1` (Mathlib cache + `lake build`, so Guardrails run), then `scripts/audit.py` and `checkdecls`.
+- **build**: `scripts/layers.py`, `scripts/wall.py --check`, `scripts/check_primitives.sh` (hash lock), then `leanprover/lean-action@v1.7.1` (Mathlib cache + `lake build`, so Guardrails run), then `scripts/audit.py` and `checkdecls`.
 - **kernel**: installs `bubblewrap`, lifts Ubuntu 24.04's AppArmor block on unprivileged user namespaces, runs `lake check` (manual runs can set `paranoid` for `lake check --paranoid`).
 - **blueprint**: installs Graphviz + `leanblueprint`, runs `leanblueprint web` and `leanblueprint checkdecls`, uploads the site as an artifact. No GitHub Pages deploy.
 

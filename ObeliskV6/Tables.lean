@@ -1,7 +1,14 @@
-/-!
-# Lemma 1 — the totals part and the hidden part
+import ObeliskV6.Sums
 
-Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma1.lean`.
+/-!
+# Tables — the totals part and the hidden part (Lemma 1)
+
+Lean core only. This module was `lemmas/Lemma1.lean`. Definitions and proofs are unchanged, but
+for one binder: `S_outer` used an auto-bound `n'`; the root turns auto-bound variables off, so it
+is now written `{n' : Int}`. The statement is the same.
+
+`S` here is not `ObeliskV6.Sums.S`: it is the same sum, over `Int` only, with its own lemmas.
+The two are not yet joined; `S_eq_Sums` states that they are equal.
 
 A table `t : Nat → Nat → Int` on `n = m + 1` rows and columns. Its **totals** are its row sums
 and column sums. A table is **hidden** when every row sum and every column sum is zero: the totals
@@ -27,18 +34,15 @@ directions vs "endpoint" directions). Off that slice it is not so: the constant 
 directions and the one constant direction, and non-positive on the `2(n−1)` total-zero totals
 directions: argued, not proved (it also needs the constant table to be `B`-orthogonal to the
 total-zero totals tables, checked numerically in review only).
-`Q` is a chosen probe (the referee's amendment), not derived: the plain sum of squares would
+`Q` is a chosen probe, not derived: the plain sum of squares would
 make both parts positive. At `n = 1`, `Q = 0` for every table.
 
 `perm` is the row-expansion formula of the permanent. Proved for every `n ≥ 2` (d): the square of size `s` on rows 0, 1 and columns 0, 1 raises the
 permanent of the all-ones table by `2·(n−2)!·s²` (`perm_square`; sanity checks at `n = 2, 3, 4`:
 `perm_square_2/3/4`). Other positions follow from permutation invariance of the permanent, which
 is not proved here; other base tables are not covered.
-
-Source: Will's "matrix and submatrix" and "we measure by 2s" (side chat, 5 Dec 2026); the split
-by the sum of 2×2 permanents is the referee's amendment. Tags: all of it is CORE (counting only).
 -/
-namespace Obelisk.Lemma1
+namespace ObeliskV6.Tables
 
 /-! ## Sums -/
 
@@ -46,6 +50,12 @@ namespace Obelisk.Lemma1
 def S : Nat → (Nat → Int) → Int
   | 0, _ => 0
   | k + 1, f => S k f + f k
+
+/-- This `S` is `ObeliskV6.Sums.S` at `Int`. -/
+theorem S_eq_Sums (k : Nat) (f : Nat → Int) : S k f = ObeliskV6.Sums.S k f := by
+  induction k with
+  | zero => rfl
+  | succ k ih => show S k f + f k = ObeliskV6.Sums.S k f + f k; rw [ih]
 
 theorem S_ext {k : Nat} {f g : Nat → Int} (h : ∀ i, i < k → f i = g i) : S k f = S k g := by
   induction k with
@@ -546,7 +556,7 @@ theorem S_inner_sq (k : Nat) (x : Int) (s : Nat → Int) :
   | zero => simp [S]
   | succ k ih => simp only [S, ih]; push_cast; grind
 
-theorem S_outer (k : Nat) (A B : Int) (r : Nat → Int) :
+theorem S_outer {n' : Int} (k : Nat) (A B : Int) (r : Nat → Int) :
     S k (fun a => A + 2 * r a * B + n' * r a * r a) = k * A + 2 * B * S k r + n' * S k (fun a => r a * r a) := by
   induction k with
   | zero => simp [S]
@@ -806,21 +816,4 @@ theorem write_pair_is_square : ∀ a b : Fin 2,
 /-- The constant table is totals-form with `Q > 0`: the sign split needs total zero. -/
 theorem ones_positive : Q 3 (totals (fun _ => 1) (fun _ => 0)) = 18 := by decide +kernel
 
-end Obelisk.Lemma1
-
-#print axioms Obelisk.Lemma1.comb_eval_inner
-#print axioms Obelisk.Lemma1.sq_hidden
-#print axioms Obelisk.Lemma1.hidden_spanned
-#print axioms Obelisk.Lemma1.split
-#print axioms Obelisk.Lemma1.totals_meet_hidden
-#print axioms Obelisk.Lemma1.Q_formula
-#print axioms Obelisk.Lemma1.Q_hidden
-#print axioms Obelisk.Lemma1.cross_zero
-#print axioms Obelisk.Lemma1.Q_hidden_all
-#print axioms Obelisk.Lemma1.Q_totals
-#print axioms Obelisk.Lemma1.cauchy
-#print axioms Obelisk.Lemma1.Q_totals_nonpos
-#print axioms Obelisk.Lemma1.perm_square_4
-#print axioms Obelisk.Lemma1.perm_square
-#print axioms Obelisk.Lemma1.write_pair_is_square
-#print axioms Obelisk.Lemma1.ones_positive
+end ObeliskV6.Tables

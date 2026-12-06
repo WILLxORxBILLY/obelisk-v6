@@ -1,7 +1,13 @@
-/-!
-# Lemma 10 — Lemma 0's 3-cocycle on ℤ/3 admits no braiding
+import ObeliskV6.Cocycles.Cyclic
 
-Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma10.lean`.
+/-!
+# Cocycles — the 3-cocycle `h` on ℤ/3 admits no braiding (Lemma 10)
+
+Lean core only. This module was `lemmas/Lemma10.lean`. Lemma 10 had its own copy of `h`. It is
+gone: `w` is now `ObeliskV6.Cocycles.Cyclic.h` at `n = 3`, divided by 3, and the proof of
+`no_braiding` reads `h` through `Cyclic.lemma0_h`. The other definitions and proofs are
+unchanged. "Lemma 0" below is `ObeliskV6.Cocycles.Z3`; "Lemma 5" is `ObeliskV6.Cocycles.BraidedZ2`;
+"Lemma 2" is `ObeliskV6.Forms.PrimeSquare`.
 
 Lemma 0's associator on `D = ℤ/3`, `h(a,b,c) = −a·⌊(b+c)/3⌋` (units of 1/3), is a non-trivial
 3-cocycle. A **braiding** on `Vec^h_D` is a function `c : D × D → ℚ/ℤ` satisfying both hexagon
@@ -9,18 +15,18 @@ equations `H1`, `H2` below, a scalar form of the hexagon axioms for `Vec^h_D` (h
 DGNO arXiv:0906.0620 §1.1, citing Joyal–Street; the scalar reduction is not cited). The form is
 checked inside this file: the same equations accept the trivial ℤ/3 cocycle and
 the twisted ℤ/2 one (`ansatz_table`, `z2_twisted_braids`).
-Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
-(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
-marked *reading*: physical interpretations, not defined or proved in this file.
+Vocabulary: technical terms are used in the sense of `lemmas/DEFINITIONS.md` (each with a quoted
+source and location). Terms it marks UNSOURCED appear only in passages marked *reading*: physical
+interpretations, not defined or proved in this module.
 *Reading* (not proved): objects that braid can be moved past each other in a plane; objects
 that cannot braid are confined to a boundary or need a bulk.
 
-Proved here, by counting only (CORE):
+Proved here:
 1. **No braiding exists** for Lemma 0's associator, with `c` taking **any rational values** modulo
    integers (`no_braiding`). The proof is a certificate: five hexagon equations, added with integer
    weights `−1, −1, 2, −1, 1`, cancel every value of `c` and leave `2/3`, which is not an integer.
-   The certificate was found by exact linear algebra (`.arkenos/runs/lemmas9-11/certificate.py` in
-   obelisk-v5) and is checked here by the kernel.
+   The certificate was found by exact linear algebra outside this repository and is checked here
+   by the kernel.
 2. **Contrast, ℤ/2:** Lemma 5's twisted associator `ω = abc/2` does admit braidings (`q(1) = ±i`),
    re-checked here with `c(a,b) = ±ab/4` (`z2_twisted_braids`).
 3. **Within the ansatz** `ω = w·a·⌊(b+c)/n⌋/n`, `c = t·ab/(2n²)` (the same hexagon equations as
@@ -38,11 +44,11 @@ Reading (not proved): Lemma 0's ℤ/3 lines are boundary lines that cannot be li
 anomalous symmetries have no braided/symmetric realisation is standard (cited as background:
 Kapustin–Saulina arXiv:1008.0654 §5.3; Zhang–Sierra–Molina-Vilaplana JHEP06(2026)083 §3.2).
 -/
-namespace Obelisk.Lemma10
+namespace ObeliskV6.Cocycles.Hexagon
 
-/-- Lemma 0's associator, in units of 1/3. -/
-def h (a b c : Fin 3) : Int := -((a.val : Int) * (if b.val + c.val ≥ 3 then 1 else 0))
+open ObeliskV6.Cocycles.Cyclic
 
+/-- The associator `h` on `ℤ/3` (`Cocycles.Cyclic.h`), as a rational number: `h/3`. -/
 def w (a b c : Fin 3) : Rat := (h a b c : Rat) / 3
 
 /-- First hexagon, value in ℚ (must be an integer). -/
@@ -63,7 +69,7 @@ theorem no_braiding :
   obtain ⟨m3, e3⟩ := h2 1 1 1
   obtain ⟨m4, e4⟩ := h1 1 1 2
   obtain ⟨m5, e5⟩ := h2 2 2 1
-  simp only [H1, H2, w, h] at e1 e2 e3 e4 e5
+  simp only [H1, H2, w, lemma0_h] at e1 e2 e3 e4 e5
   have s1 : (0 : Fin 3) + 0 = 0 := by decide
   have s2 : (1 : Fin 3) + 1 = 2 := by decide
   have s3 : (1 : Fin 3) + 2 = 0 := by decide
@@ -112,8 +118,4 @@ theorem ansatz_table :
     ((ansatz 4).filter (fun p => p.1 == 2)).length = 4 := by
   decide +kernel
 
-end Obelisk.Lemma10
-
-#print axioms Obelisk.Lemma10.no_braiding
-#print axioms Obelisk.Lemma10.z2_twisted_braids
-#print axioms Obelisk.Lemma10.ansatz_table
+end ObeliskV6.Cocycles.Hexagon

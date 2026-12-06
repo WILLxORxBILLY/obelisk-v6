@@ -1,6 +1,6 @@
-# Definitions ledger for the Obelisk v6 lemmas (Skyfire, 2026-12-06)
+# Definitions ledger for the Obelisk v6 lemmas (6 Dec 2026)
 
-**Scope.** The terms come from `.arkenos/v6-repo/README.md`, `lemmas/README.md`, the comment and docstring text of `lemmas/Lemma0.lean`–`Lemma11.lean`, a keyword grep across those files, and the list in the commission.
+**Scope.** The literature terms used in the lemmas. This ledger was compiled by an AI agent on 6 Dec 2026; "I" below is that compiler. "Lemma N" follows the numbering of `lemmas/README.md`, which maps each lemma to its module under `ObeliskV6/`; line numbers such as "Lemma 2:31" refer to the lemma files as they were on 6 Dec, before they moved. Words of the primitives (two fields, boundary, interior, exterior) are defined in `Obelisk/Primitives.lean` and are not in this ledger. The terms come from the top-level `README.md`, `lemmas/README.md`, the comment and docstring text of `lemmas/Lemma0.lean`–`Lemma11.lean`, a keyword grep across those files, and the list in the commission.
 
 **Opened, not recalled.** I opened every source quoted below in this session. Quotes are verbatim from the text I extracted. PDF extraction loses typesetting, so subscripts, superscripts and arrows have been put back into plain notation. Where the extraction lost a symbol and I had to reconstruct it, the entry says so.
 
@@ -112,14 +112,6 @@
 60. homology H₂(M₃, ℤ_N), Hom(H₁, ℤ_N), lens space L(p,q)
 61. permanent
 62. group ring, unit, zero divisor
-
-**G. Will's words**
-63. two fields
-64. field boundary
-65. interior
-66. exterior
-67. fermions (Will's usage)
-68. asymptotic: conformal boundary, boundary at infinity, null infinity, asymptotic symmetry, asymptotic limit
 
 ---
 
@@ -319,7 +311,7 @@ DGNO §6.1 (p. 64).
 ### 23. Lagrangian subgroup — SOURCED
 > "Let (E,q) be a metric group. We say that a subgroup L of E is isotropic if q(a)=1 for any a∈L. This implies that b_q(L)⊂(E/L)*, which implies that |L|²≤|E|. We say that an isotropic subgroup L of E is Lagrangian if |L|²=|E|."
 
-ENO §2.4, last paragraph. **Megatron's quotation is verbatim.**
+ENO §2.4, last paragraph.
 
 Context in the same subsection:
 > "If b is nondegenerate, then N^⟂ is identified with E/N, so |N|⋅|N^⟂|=|E|."
@@ -357,7 +349,7 @@ KS App. A "Braided monoidal categories", eqs. (35)–(36) (p. 40–41). The two 
 - **Lemma 10** `H1 c a b d = w b d a + c a (b+d) + w a b d − c a b − w b a d − c a d`. This is KS (35) with (X,Y,Z) = (a,b,d), s = c, h = w, written as LHS − RHS, which must be 0 in ℚ/ℤ, i.e. an integer.
 - **Lemma 10** `H2 = −w d a b + c (a+b) d − w a b d − c a d + w a d b − c b d`. This is KS (36), same substitution.
 - Lemma 5's `hexOK` has the same two expressions mod 8.
-- **Correction for the lemma headers** (from Megatron's review, `megatron-review-rewrite.md` §3; I have not edited the lemmas). Lemma 10:12–13 cites "DGNO §2.11" for these equations, but DGNO contains no such equations. Replace the citation with **KS (arXiv:1008.0654v2) App. A, eqs. (35)–(36)**, which also fixes the coboundary convention (eq. 37) used in Lemmas 0 and 8.
+- **Citation note.** DGNO contains no such scalar equations. The source that matches them is **KS (arXiv:1008.0654v2) App. A, eqs. (35)–(36)**, which also fixes the coboundary convention (eq. 37) used in Lemmas 0 and 8. `ObeliskV6/Cocycles/Hexagon.lean` cites DGNO §1.1 for the hexagon axioms; `OPEN.md` records that the scalar form has no citation there.
 
 Supporting, descriptive:
 > "These relations can be expressed by two commutative diagrams called the hexagon equations" Ki App. E.3.
@@ -607,7 +599,7 @@ Ki §8 "Non-Abelian anyons", Table 1 (the Ising-type theory).
 
 DGNO §2.11.5 (p. 18).
 
-*Correction for the lemma headers* (Megatron's review; I have not edited the lemmas). DGNO eq. (26) says only θ_g = q(g). DGNO never uses the word "fermion": 0 hits in the 100 of 102 pages I extracted. So Lemma 2:31 and Lemma 5:45, which cite DGNO (26) for "θ = −1 is a fermion", need a two-part citation:
+*Citation note.* DGNO eq. (26) says only θ_g = q(g). DGNO never uses the word "fermion": 0 hits in the 100 of 102 pages I extracted. So "θ = −1 is a fermion" needs a two-part citation, which the module headers for Lemmas 2 and 5 now give:
 - DGNO (26) for θ_g = q(g);
 - GKu §3 ("anyon f of topological spin −1") or Ki Table 1 ("ε (fermion) … θ_ε = −1") for the word "fermion".
 
@@ -726,71 +718,18 @@ WP "Zero divisor", definition. The bracketed parts were lost in the HTML math ma
 
 ---
 
-## G. Will's words
-
-The terms below are Will's own. The repository uses them, but no source I opened defines them as he does. I list how the lemmas use each one and do not choose a meaning for him.
-
-### 63. "Two fields" — DEFINED in `Obelisk/Primitives.lean` (Will's primitive 3)
-The interior domain (`InInterior`, `0 ≤ r < 1 − h`) and the exterior sites (`IsExteriorSite`, `r ≥ 1 − h`), meeting along the cone `Γ`. The interior is topological; the exterior may have emergent dynamics; the interior field itself is deliberately left undefined. Reading Lagrangian subgroups (Lemma 2) as ways the fields meet is a *reading*.
-
-### 64. "Field boundary" — DEFINED in `Obelisk/Primitives.lean` (Will's primitive 2)
-The 45° conical interface `Γ`, `r = 1 − h` (`OnLateralInterface`). Boundary condition (39) and domain wall or interface (41, 46) are *readings* of it.
-
-### 65. "Interior" — DEFINED as a domain in `Obelisk/Primitives.lean` (`InInterior`); the interior field is left undefined (Will)
-It does not appear in the lemma files. A possible standard counterpart is "bulk" (50), which is itself unsourced as a definition.
-
-### 66. "Exterior" — DEFINED as a domain in `Obelisk/Primitives.lean` (`IsExteriorSite`); the project label EXTERIOR below is a separate, local convention
-In the repository, "EXTERIOR" is a project label for claims that are ratios rather than counts. Lemma 11: "Reading it as the defect's "size" (`d² = terms / |H⁰|`) would be a ratio: EXTERIOR, not claimed." This is a local convention, not a literature term. The companion label CORE ("counting only … no metric, no measurement", lemmas/README) is also local.
-
-### 67. "Fermions" (Will's usage) — UNSOURCED as Will means it
-The three sourced meanings are in 55. Which one Will intends is his decision.
-
-### 68. "Asymptotic": standard meanings, quoted so that Will can choose
-
-**Conformal boundary / conformal compactification:**
-> "This is why the conformal compactification M_d of Minkowski space is the boundary of AdS_{d+1}."
-
-W §2.
-
-**Boundary at infinity:**
-> "Thus, from this point of view, the boundary of AdS_{d+1} is a conformal compactification of R^d obtained by adding in a point P at infinity; this of course gives a sphere S^d."
-
-W §2.
-
-**Null infinity:**
-> "BMS showed that infinite-dimensional subgroups BMS± of the diffeomorphism group act nontrivially at future and past null infinity I±, transforming one set of Cauchy data to a physically inequivalent one."
-
-S §1.
-
-**Asymptotic symmetry:**
-> "An asymptotic symmetry group (ASG) is defined as ASG = allowed gauge symmetries / trivial gauge symmetries. (2.10.1)"
-
-S §2.10. S §1 also says: "Soft theorems, memory effects, and asymptotic symmetries are three different ways of characterizing the behavior of the universe around us at very long distance scales."
-
-**Asymptotic limit** (limit as a parameter → ∞, e.g. system size): UNSOURCED. I opened no source for it.
-
-These are four distinct notions:
-- a boundary attached by conformal rescaling (W);
-- a single point added at infinity (W, Euclidean case);
-- light-like infinity of flat spacetime (S);
-- the symmetries that act there (S).
-
-None of them is used in the v6 lemmas.
-
----
-
 ## Tally
 
-68 entries (updated in the follow-up pass, 2026-12-06):
+62 entries:
 - **SOURCED: 48.** Items 1–12, 14–27, 29–34, 36, 37, 40, 42, 43, 45, 47, 51, 52, 54–57, 60–62.
   - Sourced with a stated limit: 9, 10, 11, 40, 51, 55, 56, 57 (as before).
   - Tertiary source only (Wikipedia) for the general definition: 17, 61, 62.
   - 25: EGNO Def. 8.1.1 still unopened. The hexagons are quoted from KS App. A instead.
   - 60: one gap, H₁(S¹×S²); the isomorphism H₂ ≅ Hom(H₁, ℤ_N) is assembled from quoted theorems.
-- **PARTIAL: 10.** Items 13, 28, 35, 39, 41, 44, 46, 48, 49, 68.
-- **UNSOURCED: 10.** Items 38, 50, 53, 58, 59, 63–67.
+- **PARTIAL: 9.** Items 13, 28, 35, 39, 41, 44, 46, 48, 49.
+- **UNSOURCED: 5.** Items 38, 50, 53, 58, 59.
 
-**Changes in this pass:**
+**Changes in the follow-up pass of 6 Dec:**
 - 17 UNSOURCED → SOURCED.
 - 18 PARTIAL → SOURCED.
 - 23 PARTIAL → SOURCED (ENO §2.4 verbatim).

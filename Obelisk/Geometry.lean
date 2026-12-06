@@ -1,10 +1,18 @@
 import Obelisk.Primitives
 
 /-!
-# Core Cone Geometry
+# Geometry derived from the primitives
 
-Immediate algebraic and order consequences of the four primitives (`Obelisk.Primitives`),
-using Lean core ordered-ring arithmetic alone (`0 sorry`, zero external dependencies).
+Lean core only. Uses plus, minus, times and order; no distance, angle or measure.
+
+Consequences of `Obelisk/Primitives.lean`: the swap `Φ` of the two setpoints, the departure
+`d = r + h - 1`, equal arms, the cell domain `0 ≤ h < 1`, `1 - h ≤ r ≤ 1`, and the exchange of
+the strict exterior and strict interior by `Φ`.
+
+Source: obelisk-v5 `Obelisk/Geometry.lean` (main, cfbdb4f). Statements and proofs unchanged,
+except: the statements about squared distance are now in `Obelisk/Readings/Distance.lean`;
+`strict_exterior_order` and `apex_in_cone` keep only their order parts here; three comment lines
+are reworded.
 -/
 namespace Obelisk
 
@@ -31,9 +39,6 @@ def radialArm (p : Pt α Θ) : α := p.r - (radialSetpoint p).r
 /-- Vertical displacement `h - h(P_v)` from the vertical setpoint. -/
 def verticalArm (p : Pt α Θ) : α := p.h - (verticalSetpoint p).h
 
-/-- Squared 3D Euclidean distance `ρ² = r² + (1 - h)²` to the apex `(r = 0, h = 1)`. -/
-def sqDistApex (p : Pt α Θ) : α := p.r ^ 2 + (1 - p.h) ^ 2
-
 end DerivedDefinitions
 
 section Algebra
@@ -47,17 +52,11 @@ theorem radialArm_eq_departure (p : Pt α Θ) : radialArm p = departure p := by
 theorem verticalArm_eq_departure (p : Pt α Θ) : verticalArm p = departure p := by
   simp only [verticalArm, verticalSetpoint, departure]; grind
 
-/-- Every site has equal horizontal and vertical displacement to the 45° line. -/
+/-- Every site has equal horizontal and vertical displacement to the boundary line `r = 1 - h`. -/
 theorem arms_equal (p : Pt α Θ) : radialArm p = verticalArm p := by
   rw [radialArm_eq_departure, verticalArm_eq_departure]
 
-/-- Horizontal and vertical arm vectors have zero meridional Euclidean dot product. -/
-theorem arms_orthogonal (p : Pt α Θ) :
-    (p.r - (radialSetpoint p).r) * (p.r - (verticalSetpoint p).r) +
-      (p.h - (radialSetpoint p).h) * (p.h - (verticalSetpoint p).h) = 0 := by
-  simp only [radialSetpoint, verticalSetpoint]; grind
-
-/-- Departure vanishes iff the point lies on the 45° line `r = 1 - h`. -/
+/-- Departure vanishes iff the point lies on the boundary line `r = 1 - h`. -/
 theorem departure_eq_zero_iff (p : Pt α Θ) : departure p = 0 ↔ p.r = 1 - p.h := by
   simp only [departure]; grind
 
@@ -68,12 +67,6 @@ theorem swap_involutive (p : Pt α Θ) : swap (swap p) = p := by
 /-- Meridional reflection `Φ` negates signed departure `d`. -/
 theorem swap_departure (p : Pt α Θ) : departure (swap p) = -departure p := by
   simp only [swap, departure]; grind
-
-/-- Meridional reflection `Φ` is an exact 2D Euclidean isometry in each constant-`θ` half-plane. -/
-theorem swap_meridional_isometry (p q : Pt α Θ) :
-    ((swap p).r - (swap q).r) ^ 2 + ((swap p).h - (swap q).h) ^ 2 =
-      (p.r - q.r) ^ 2 + (p.h - q.h) ^ 2 := by
-  simp only [swap]; grind
 
 /-- `(P, P_r, Φ(P), P_v)` forms an axis-aligned meridional square of side `d`, with `Φ` exchanging setpoints. -/
 theorem meridian_square (p : Pt α Θ) :
@@ -87,35 +80,13 @@ theorem meridian_square (p : Pt α Θ) :
     (verticalSetpoint p).h - (swap p).h = 0 := by
   simp only [swap, radialSetpoint, verticalSetpoint, departure, Pt.mk.injEq]; grind
 
-/-- The partner diagonal `P - Φ(P)` is perpendicular to the setpoint chord `P_v - P_r`. -/
-theorem axle_perp_interface (p : Pt α Θ) :
-    (p.r - (swap p).r) * ((verticalSetpoint p).r - (radialSetpoint p).r) +
-      (p.h - (swap p).h) * ((verticalSetpoint p).h - (radialSetpoint p).h) = 0 := by
-  simp only [swap, radialSetpoint, verticalSetpoint]; grind
-
-/-- `P` and its interior partner `Φ(P)` lie at equal squared 3D Euclidean distance from the apex. -/
-theorem sqDistApex_swap (p : Pt α Θ) : sqDistApex (swap p) = sqDistApex p := by
-  simp only [sqDistApex, swap]; grind
-
-/-- Squared 3D apex distances at the setpoints equal `2(1 - h)²` at `P_r` and `2r²` at `P_v`. -/
-theorem sqDistApex_setpoints (p : Pt α Θ) :
-    sqDistApex (radialSetpoint p) = 2 * (1 - p.h) ^ 2 ∧
-    sqDistApex (verticalSetpoint p) = 2 * p.r ^ 2 := by
-  simp only [sqDistApex, radialSetpoint, verticalSetpoint]; grind
-
-/-- Difference of squared 3D apex distances across a cell's two setpoints equals `2 d (r + 1 - h)`. -/
-theorem sqDistApex_setpoint_diff (p : Pt α Θ) :
-    sqDistApex (verticalSetpoint p) - sqDistApex (radialSetpoint p) =
-      2 * departure p * (p.r + 1 - p.h) := by
-  simp only [sqDistApex, radialSetpoint, verticalSetpoint, departure]; grind
-
 end Algebra
 
 section Order
 variable {α : Type} {Θ : Type}
   [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- Vertical setpoint lands on the unit cone iff `0 ≤ r ≤ 1` (deriving the outer wall `r ≤ 1`). -/
+/-- Vertical setpoint lands on the unit cone iff `0 ≤ r ≤ 1` (deriving the implied cylinder `r ≤ 1`). -/
 theorem verticalSetpoint_valid_iff (p : Pt α Θ) :
     InCone (verticalSetpoint p) ↔ (0 ≤ p.r ∧ p.r ≤ 1) := by
   simp only [InCone, verticalSetpoint]; grind
@@ -146,19 +117,11 @@ theorem swap_exchanges_strict_domains (p : Pt α Θ) :
   · intro hp; cases p; simp only [OnLateralInterface, swap, Pt.mk.injEq] at *; grind
   · simp only [InStrictExterior, InStrictInterior, swap]; grind
 
-/-- For every off-interface cell, `0 < 1 - h < r` (volume ratio `(1 - h)/r ∈ (0, 1)`) and `ρ²(P_r) < ρ²(P_v)`. -/
-theorem strict_exterior_apex_order (p : Pt α Θ) (hp : InStrictExterior p) :
-    0 < 1 - p.h ∧ 1 - p.h < p.r ∧
-    sqDistApex (radialSetpoint p) < sqDistApex (verticalSetpoint p) := by
-  have hdiff := sqDistApex_setpoint_diff p
-  simp only [InStrictExterior, departure] at *
-  refine ⟨by grind, by grind, ?_⟩
-  have hd : 0 < p.r + p.h - 1 := by grind
-  have hsum : 0 < p.r + 1 - p.h := by grind
-  have hprod : 0 < 2 * (p.r + p.h - 1) * (p.r + 1 - p.h) := by
-    have h2 : (0 : α) < 2 := by grind
-    exact OrderedRing.mul_pos (OrderedRing.mul_pos h2 hd) hsum
-  grind
+/-- For every off-interface cell, `0 < 1 - h < r`. -/
+theorem strict_exterior_order (p : Pt α Θ) (hp : InStrictExterior p) :
+    0 < 1 - p.h ∧ 1 - p.h < p.r := by
+  simp only [InStrictExterior] at hp
+  exact ⟨by grind, by grind⟩
 
 /-- Strict-exterior cells exist (`(3/4, 1/2)` has positive departure `1/4`). -/
 theorem strictExterior_nonempty : ∃ p : Pt Rat Unit, InStrictExterior p :=
@@ -174,23 +137,13 @@ theorem cell_off_axis (p : Pt α Θ) (hp : IsCell p) :
 
 end Order
 
-section ApexDistance
-variable {α : Type} {Θ : Type} [CommRing α]
-
-/-- `sqDistApex` is the squared meridional distance to the point `apex`. -/
-theorem sqDistApex_eq_dist_to_apex (p : Pt α Θ) :
-    sqDistApex p = (p.r - (apex p.θ : Pt α Θ).r) ^ 2 + ((apex p.θ : Pt α Θ).h - p.h) ^ 2 := by
-  simp only [sqDistApex, apex]; grind
-
-end ApexDistance
-
 section ApexAndDomains
 variable {α : Type} {Θ : Type}
   [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- The apex is at distance zero from itself and lies in the closed cone. -/
-theorem apex_in_cone (θ : Θ) : InCone (apex θ : Pt α Θ) ∧ sqDistApex (apex θ : Pt α Θ) = 0 := by
-  simp only [InCone, sqDistApex, apex]; grind
+/-- The apex lies in the closed cone. -/
+theorem apex_in_cone (θ : Θ) : InCone (apex θ : Pt α Θ) := by
+  simp only [InCone, apex]; grind
 
 /-- The interior field domain lies in the cone, contains the off-axis interior, and shares no
 point with the exterior sites. The two field domains are distinct. -/
@@ -214,7 +167,7 @@ end ApexAndDomains
 section PathLength
 variable {α : Type} {Θ : Type} [CommRing α]
 
-/-- Moving down by `a` and inward by `b` lowers the departure by `a + b`: on the 45° cone both
+/-- Moving down by `a` and inward by `b` lowers the departure by `a + b`: on the cone, written in its own unit, both
 kinds of step cost the same. -/
 theorem departure_after_moves (p : Pt α Θ) (a b : α) :
     departure (⟨p.r - b, p.θ, p.h - a⟩ : Pt α Θ) = departure p - (a + b) := by

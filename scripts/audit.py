@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Source-level audit of the v6 root (no build needed).
 
-Scans every .lean file under ObeliskV6/ (comments and strings stripped) for
+Scans every .lean file under Obelisk/ and ObeliskV6/ (comments and strings stripped) for
 declarations or escape hatches that would let something be called "proved"
 without the kernel standing behind it. Exit 0 = clean, 2 = violation.
-The kernel-level check is ObeliskV6/Guardrails.lean, which fails `lake build`
-if a headline's axiom footprint or statement changes.
+The kernel-level check is Guardrails/, which fails `lake build` if a guarded
+result's axiom footprint or statement changes.
 """
 import re, sys, pathlib
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent / "ObeliskV6"
+REPO = pathlib.Path(__file__).resolve().parent.parent
+ROOTS = [REPO / "Obelisk", REPO / "ObeliskV6"]
 FORBIDDEN = {
     "axiom":          r"(?<![\w.])axiom\s",
     "sorry":          r"(?<![\w.])sorry(?![\w])",
@@ -42,14 +43,14 @@ def strip(src: str) -> str:
 
 def main() -> int:
     bad = []
-    files = sorted(ROOT.rglob("*.lean"))
+    files = sorted(f for r in ROOTS for f in r.rglob("*.lean"))
     for f in files:
         text = strip(f.read_text())
         for ln, line in enumerate(text.splitlines(), 1):
             for name, pat in FORBIDDEN.items():
                 if re.search(pat, line):
-                    bad.append(f"{f.relative_to(ROOT.parent)}:{ln}: {name}: {line.strip()}")
-    print(f"audit: scanned {len(files)} files under {ROOT.name}/")
+                    bad.append(f"{f.relative_to(REPO)}:{ln}: {name}: {line.strip()}")
+    print(f"audit: scanned {len(files)} files under " + ", ".join(r.name + "/" for r in ROOTS))
     for b in bad:
         print("  VIOLATION", b)
     print("audit: CLEAN" if not bad else f"audit: {len(bad)} violation(s)")

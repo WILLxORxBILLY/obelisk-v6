@@ -1,21 +1,103 @@
 # obelisk-v6
-Obelisk v6. The next formal research program after obelisk-v5.
 
-## Foundation: Obelisk's primitives (unchanged)
+Lean 4 formalization for Obelisk. Every statement listed in [`WALL.md`](WALL.md) is checked by
+the Lean kernel with at most the three standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`). What is not built is in [`OPEN.md`](OPEN.md).
 
-v6 rests on Will's primitives. They have not changed. They are in `Obelisk/Primitives.lean`,
-byte-identical to obelisk-v5's locked file (SHA-256 `8a2bfb28…`, checked by
-`scripts/check_primitives.sh` and CI; any edit needs Will's sign-off):
+## What is here
 
-1. The fixed reference `A` at the apex `(r = 0, h = 1)`.
-2. The 45° conical interface `Γ`: `r = 1 − h`, `0 ≤ h ≤ 1`.
-3. Two fields: the interior domain `I` (`r < 1 − h`) and the exterior sites (`r ≥ 1 − h`),
-   meeting along `Γ`. The interior is topological; the exterior may have emergent dynamics.
-   (The interior field itself is deliberately left undefined; fermions are about the boundary.)
-4. The two-setpoint rule (`IsCell`): both projections of a site land on the cone.
+### `Obelisk/`: the primitives and theorems about them
 
-`Obelisk/Geometry.lean` (also from v5, unchanged) derives from these, among others: the outer
-cylinder `r ≤ 1` (`isCell_iff_inCellDomain`), equal arms, and the meridional swap
-`(r, h) ↦ (1 − h, 1 − r)` that exchanges the strict interior and strict exterior.
+Lean core only, no Mathlib.
 
-The lemmas in `lemmas/` do not yet import the primitives; see `lemmas/README.md`.
+- **`Primitives.lean`** is the locked file, byte-identical to obelisk-v5's (SHA-256 `8a2bfb28…`,
+  checked by `scripts/check_primitives.sh` on every run; changing it is the owner's decision).
+  It defines a point `(r, θ, h)`, the reference `A` at `r = 0`, `h = 1`, the cone, the interior,
+  the boundary `r = 1 − h` (the boundary written in its own unit; its header's "unit 45°" says
+  the same, and no angle is imposed: see `ScaleGauge.lean` and `BaseNorm.lean`), the exterior sites, the two setpoints of a point, and the
+  two-setpoint rule for a cell. It uses plus, minus and order.
+- **Theorems about the primitives.** These use plus, minus, times and order. None mentions a
+  distance, an angle or a measure.
+  - `ThreeOrders.lean`: read through its two setpoints `(x, y)`, a point is an exterior cell
+    exactly when `0 < x ≤ y ≤ 1`, on the boundary when `0 < x = y ≤ 1`, in the interior when
+    `0 ≤ y < x ≤ 1`.
+  - `ImpliedBoundary.lean`: no cylinder is typed in. The two-setpoint rule gives `r ≤ 1` for
+    every cell, and every point with `r = 1`, `0 ≤ h < 1` is a cell.
+  - `Apex.lean`: `A` is the one point of each meridian of the cone that lies in neither field.
+  - `Symmetry.lean`: any relabelling of `θ` keeps every predicate and commutes with the swap.
+  - `Geometry.lean`, `DomainBoundary.lean`, `Contraction.lean`: the swap `Φ` of the two
+    setpoints, the two domains and their boundary, and contraction toward `A` (from obelisk-v5).
+  - `SwapFields.lean`: fields on points under `Φ`. Any field splits into an even and an odd
+    part; an odd field is zero on the boundary; two fields on the two sides glue freely; an even
+    field is one field on the exterior side.
+  - `Pairs.lean`, `EndpointKernel.lean`, `BandInversion.lean`: totals taken at the two setpoints
+    do not fix how weight is paired between them. What they miss is spanned by
+    `(n − 1)(n − 2) / 2` unit squares (from obelisk-v5).
+  - `BaseNorm.lean`: the cone's own norm, built from the cone and depth alone, is
+    `max(|D|, |v|/m)`. The two-setpoint rule cuts out its unit ball, the two arms have equal norm,
+    and the swap of setpoint depths preserves it, at every slope. (v5 PR 69's hand proofs, now in
+    Lean.)
+  - `ScaleGauge.lean`: a boundary that no rescaling toward `A` can tell apart from itself is a
+    ray from `A`: the shape emerges. No slope and no angle is a property of it: in its own unit
+    every cone has the locked cells and the locked swap; the whole system is one copy of itself inside the cells with
+    `y ≤ c`, for every `0 < c ≤ 1`.
+  - `Plaquette.lean`: a reading on cells is zero around every unit square of cells exactly when
+    it is a function of the radial setpoint plus a function of the vertical setpoint, which is
+    exactly when the totals at the two setpoints fix it.
+  - `SlopeFamily.lean`, `SlopeOne.lean`: the same construction at every slope `m`. The exchange
+    of the two fields by the swap of setpoint depths holds at every slope. The statements that
+    hold only at `m = 1` compare radius and depth in one shared unit, so they are about the unit,
+    not the geometry.
+- **`Readings/`**: each file adds one thing the primitives do not give and says so in its first
+  lines. Nothing else in `Obelisk/` may import them (`scripts/layers.py` checks this).
+  - `Readings/Distance.lean` adds a squared distance in a meridian.
+  - `Readings/Locality.lean` adds a Hamiltonian and a relation saying which sites touch. It
+    proves that `k` commutators with a local Hamiltonian reach at most `k` steps, the exact core
+    of the Lieb–Robinson bound.
+  - `Readings/CellTouching.lean` applies it to cells. If cells touch when their setpoint
+    intervals meet, or when they share a setpoint depth, every two cells are two steps apart and
+    the cone says nothing after two commutators. With a chosen scale (grid levels) the cone is
+    real: one level per commutator.
+  - `Readings/ScaleCone.lean`: if cells touch when their setpoint depths are within a fixed
+    ratio `ρ`, the rule is unchanged by every rescaling toward `A`, and `k` commutators reach at
+    most a factor `ρ ^ k` in depth. A cone in scale; `A` is infinitely many steps away.
+  - `Readings/PermanentCone.lean` adds the 2 × 2 permanent: `perm(J + t) = 2 + 2(s² − p² − q²)`
+    for the unit square `s` and the two profiles `p, q`. Read on a point, it is above 2 exactly in
+    the interior, equal to 2 exactly on the boundary, below 2 exactly outside, and `perm − 2` is
+    odd under the swap.
+  - `Readings/CellPermanent.lean` adds the permanent. On the cells, the second-order term of
+    `perm(J + t)` has a null direction for every `n ≥ 3`: it lives on the row of cells nearest
+    `A` and the column on the cylinder, with `+1` and `−1` at the two ends of the boundary.
+
+### `ObeliskV6/`: mathematics from the cited papers
+
+Layers `Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges`, Lean core only. These are
+finite computations and counts taken from the literature on topological field theories:
+cocycles that are not coboundaries, Lagrangian subgroups of small metric groups, the Ising
+fusion ring, and others. [`lemmas/README.md`](lemmas/README.md) indexes them by lemma number and
+[`lemmas/DEFINITIONS.md`](lemmas/DEFINITIONS.md) quotes a source for each technical term.
+
+**These layers are not statements about the primitives.** Only three files join the two libraries,
+and each states the choice it makes to do so:
+
+- `Bridges/Meridian.lean` chooses `n` setpoint levels on one meridian. On that grid the exterior
+  cells are the pairs `a ≤ b`, the boundary is `a = b`, the interior is `b < a`, and the swap is
+  the transpose.
+- `Bridges/CellKernel.lean` uses the same grid. On its cells, what the totals at the two
+  setpoints miss is a sum of `(n − 1)(n − 2) / 2` unit squares, against `(n − 1)²` on the full
+  square without the cell rule.
+- `Bridges/Exchange.lean` chooses a labelling of those grid points by `ℤ/n ⊕ ℤ/n`. Under it the
+  exchange of `Forms/Orthogonal.lean` is the swap, and the boundary is the diagonal, which is
+  not a Lagrangian subgroup. The primitives give order only and no group law, so this labelling
+  is a choice.
+
+## Checking it
+
+```
+export PATH=$HOME/.elan/bin:$PATH
+lake exe cache get      # prebuilt Mathlib, used only by the dependency smoke test
+bash scripts/check.sh   # hash lock, layer order, build with Guardrails, source audit
+```
+
+`Guardrails/` holds the exact statement and axiom list of every result; `lake build` fails if
+one changes. `WALL.md` is generated from it. [`SCAFFOLD.md`](SCAFFOLD.md) describes the tools.

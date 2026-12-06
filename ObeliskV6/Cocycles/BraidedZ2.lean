@@ -1,11 +1,17 @@
+import ObeliskV6.Cocycles.Cyclic
+
 /-!
-# Lemma 5 — the four braided structures on Vec_ℤ₂ in the ansatz, and the pair swap
+# Cocycles — the four braided structures on Vec_ℤ₂ in the ansatz, and the pair swap (Lemma 5)
 
-Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma5.lean`.
+Lean core only. This module was `lemmas/Lemma5.lean`. Parts 1, 2 and 4 are unchanged. Part 3
+changed: Lemma 5 had its own coboundary, loop sum and two proofs for ℤ/2. They are gone.
+`omega_not_coboundary` and `omega_not_coboundary_Q` keep their statements, now on
+`ObeliskV6.Cocycles.cob`, and are the case `n = 2` of `Cocycles.Cyclic` (`h = −ω`).
+"Lemma 0" below is `ObeliskV6.Cocycles.Z3`; "Lemma 10" is `ObeliskV6.Cocycles.Hexagon`.
 
-Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
-(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
-marked *reading*: physical interpretations, not defined or proved in this file.
+Vocabulary: technical terms are used in the sense of `lemmas/DEFINITIONS.md` (each with a quoted
+source and location). Terms it marks UNSOURCED appear only in passages marked *reading*: physical
+interpretations, not defined or proved in this module.
 
 Within the ansatz `ω = 4w·abc`, `c = t·ab` (units 1/8) the two equations of `hexOK` (a scalar form of the hexagon axioms; see Lemma 10)
 have four solutions;
@@ -19,7 +25,7 @@ boundary in two ways, `A₁ = (1 ⊕ m)₁` (smooth) and `A₂ = (1 ⊕ m)₂` (
 with a braiding `β_{m,m}` on the end point: `±1` for `A₁`, `±i` for `A₂`; `A₂` also has the
 associator `α_{m,m,m} = −1`.
 
-Proved here, by counting only (CORE). Labels ℤ/2; associator `ω(a,b,c) = 4w·abc` and braiding
+Proved here. Labels ℤ/2; associator `ω(a,b,c) = 4w·abc` and braiding
 `c(a,b) = t·ab`, both in units of 1/8 (so `q(1) = e^{2πi t/8}`):
 1. Both hexagons hold for exactly **four** `(w, t)`: `(0,0), (0,4), (1,2), (1,6)`, i.e.
    `q(1) ∈ {1, −1, i, −i}` (`braidings`).
@@ -61,7 +67,9 @@ computation is one dimension lower. *Reading:* matching them to the end-point ch
 
 Invertible or not: **invertible**. ℤ/2 is a group and `φ` is an invertible wall (ZLZHKT §3.4, cited).
 -/
-namespace Obelisk.Lemma5
+namespace ObeliskV6.Cocycles.BraidedZ2
+
+open ObeliskV6.Cocycles ObeliskV6.Cocycles.Cyclic
 
 /-! ## 1–2. The four braided structures on ℤ/2 -/
 
@@ -103,49 +111,31 @@ theorem omega_cocycle : ∀ a b c d : Fin 2,
     (ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c) % 2 = 0 := by
   decide
 
-def cob (β : Fin 2 → Fin 2 → Int) (a b c : Fin 2) : Int :=
-  β b c - β (a + b) c + β a (b + c) - β a b
+/-- `h` on `ℤ/2` is `−ω`. -/
+theorem h_eq_neg_omega (a b c : Fin 2) : h a b c = -ω a b c := lemma5_h a b c
 
-def loop (f : Fin 2 → Fin 2 → Fin 2 → Int) (a c : Fin 2) : Int := f a 0 c + f a 1 c
-
-theorem loop_kills_coboundary (β : Fin 2 → Fin 2 → Int) (a c : Fin 2) : loop (cob β) a c = 0 := by
-  match a, c with
-  | 0, 0 => simp [loop, cob] <;> omega
-  | 0, 1 => simp [loop, cob] <;> omega
-  | 1, 0 => simp [loop, cob] <;> omega
-  | 1, 1 => simp [loop, cob] <;> omega
-
-theorem loop_omega : loop ω 1 1 = 1 := by decide
-
-/-- **No relabelling removes the twist.** -/
+/-- **No relabelling removes the twist.** The case `n = 2` of `Cyclic.h_not_coboundary`. -/
 theorem omega_not_coboundary :
     ¬ ∃ β : Fin 2 → Fin 2 → Int, ∀ a b c, (ω a b c - cob β a b c) % 2 = 0 := by
   rintro ⟨β, hβ⟩
-  have h0 := hβ 1 0 1
-  have h1 := hβ 1 1 1
-  have hz := loop_kills_coboundary β 1 1
-  have hv := loop_omega
-  simp only [loop] at hz hv
+  refine h_not_coboundary (n := 2) (by decide) ⟨fun a b => -β a b, fun a b c => ?_⟩
+  have e := hβ a b c
+  have hc : cob (fun a b => -β a b) a b c = -cob β a b c := by simp only [cob]; omega
+  rw [h_eq_neg_omega, hc]
+  show (-ω a b c - -cob β a b c) % 2 = 0
   omega
 
-/-- **Over ℚ/ℤ:** no relabelling with rational values removes `ω/2` modulo integers. -/
-def cobQ (β : Fin 2 → Fin 2 → Rat) (a b c : Fin 2) : Rat :=
-  β b c - β (a + b) c + β a (b + c) - β a b
-
+/-- **Over ℚ/ℤ:** no relabelling with rational values removes `ω/2` modulo integers.
+The case `n = 2` of `Cyclic.h_not_coboundary_Q`. -/
 theorem omega_not_coboundary_Q :
-    ¬ ∃ β : Fin 2 → Fin 2 → Rat, ∀ a b c, ∃ m : Int, (ω a b c : Rat) / 2 - cobQ β a b c = m := by
+    ¬ ∃ β : Fin 2 → Fin 2 → Rat, ∀ a b c, ∃ m : Int, (ω a b c : Rat) / 2 - cob β a b c = m := by
   rintro ⟨β, hβ⟩
-  obtain ⟨m0, h0⟩ := hβ 1 0 1
-  obtain ⟨m1, h1⟩ := hβ 1 1 1
-  have z : cobQ β 1 0 1 + cobQ β 1 1 1 = 0 := by
-    simp only [cobQ]
-    have : (1 : Fin 2) + 1 = 0 := by decide
-    rw [this]; simp; grind
-  have p0 : (ω 1 0 1 : Rat) = 0 := by simp [ω]
-  have p1 : (ω 1 1 1 : Rat) = 1 := by simp [ω]
-  have e : ((2 * (m0 + m1) : Int) : Rat) = 1 := by push_cast; grind
-  have : (2 * (m0 + m1) : Int) = 1 := by exact_mod_cast e
-  omega
+  refine lemma5_not_coboundary_Q ⟨β, fun a b c => ?_⟩
+  obtain ⟨m, hm⟩ := hβ a b c
+  refine ⟨m - ω a b c, ?_⟩
+  rw [h_eq_neg_omega]
+  push_cast
+  grind
 
 /-! ## 4. The swap exchanges the plain pair with the twisted pair -/
 
@@ -168,17 +158,4 @@ def swap6 (p : Nat × Nat) : Nat × Nat := ((p.1 + 1) % 2, (p.2 + 6) % 8)
 theorem swap6_exchanges : sols.all (fun p => sols.contains (swap6 p) && plain (swap6 p) == !plain p)
     = true := by decide +kernel
 
-end Obelisk.Lemma5
-
-#print axioms Obelisk.Lemma5.braidings
-#print axioms Obelisk.Lemma5.twist_is_q_sq
-#print axioms Obelisk.Lemma5.two_plain_two_twisted
-#print axioms Obelisk.Lemma5.omega_cocycle
-#print axioms Obelisk.Lemma5.loop_kills_coboundary
-#print axioms Obelisk.Lemma5.omega_not_coboundary
-#print axioms Obelisk.Lemma5.swap_closed
-#print axioms Obelisk.Lemma5.swap_exchanges
-#print axioms Obelisk.Lemma5.swap_twice
-#print axioms Obelisk.Lemma5.swap_sq_not_id
-#print axioms Obelisk.Lemma5.swap6_exchanges
-#print axioms Obelisk.Lemma5.omega_not_coboundary_Q
+end ObeliskV6.Cocycles.BraidedZ2

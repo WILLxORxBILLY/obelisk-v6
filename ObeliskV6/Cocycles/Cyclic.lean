@@ -1,19 +1,19 @@
+import ObeliskV6.Cocycles.Loop
+
 /-!
-# Lemma 8 — Lemma 0 for every `n`
+# Cocycles — the 3-cocycle `h` on `ℤ/n`, every `n`
 
-Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma8.lean`.
+Layer `Cocycles`: Lean core only. This is Lemma 8, moved from `lemmas/Lemma8.lean` (§2–§5),
+proofs unchanged. The instances are Lemma 0 (`n = 3`) and Lemma 5 §3 (`n = 2`).
 
-Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
+Vocabulary: technical terms are used in the sense of `lemmas/DEFINITIONS.md` in this repository
 (each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
 marked *reading*: physical interpretations, not defined or proved in this file.
 
 Labels `a ∈ D = ℤ/n` (`Fin n`). The 3-cochain, in units of `1/n`, is `h(a,b,c) = −a·⌊(b+c)/n⌋`
-(associativity data of `Vec^h_{ℤ/n}`, EGNO Ex. 2.3.8). A 2-cochain `β : D² → ℚ/ℤ` changes it by the coboundary
-`δβ(a,b,c) = β(b,c) − β(a+b,c) + β(a,b+c) − β(a,b)`. The loop sum is `I_f(a,c) = Σ_{b ∈ D} f(a,b,c)`.
+(associativity data of `Vec^h_{ℤ/n}`, EGNO Ex. 2.3.8).
 
 Proved for every `n` (general proofs, no case enumeration):
-1. `loop_kills_coboundary`: `Σ_b δβ(a,b,c) = 0` exactly, for `β` with values in any commutative
-   ring (used for `Int` and `Rat`). Engine: `fsum_shift`, `Σ_b f(b+k) = Σ_b f(b)` over `Fin n`.
 2. `loop_value`: `Σ_b h(a,b,c) = −a·c` exactly (`n ≥ 1`), from `#{b < n : b + c ≥ n} = c`.
 3. `h_not_coboundary_at`, `h_not_coboundary` (`n ≥ 2`, integer `β`, compared mod `n`), and
    `h_not_coboundary_Q` (`n ≥ 2`, rational `β`, `h/n − δβ` integer-valued): `h` is not a coboundary.
@@ -27,146 +27,14 @@ Proved for every `n` (general proofs, no case enumeration):
 
 Cited, not proved: the `n = 3` setting is Kapustin–Saulina's boundary example (arXiv:1008.0654,
 §5.3); that `h/n` generates `H³(ℤ/n, U(1)) ≅ ℤ/n` is standard group cohomology and is not proved
-here (only that it is a nontrivial class). Tag: CORE.
+here (only that it is a nontrivial class).
 -/
-namespace Obelisk.Lemma8
-
-/-! ## Sums -/
-
-section Sums
-variable {α : Type} [Lean.Grind.CommRing α]
-
-/-- `S k f = f 0 + … + f (k−1)`. -/
-def S : Nat → (Nat → α) → α
-  | 0, _ => 0
-  | k + 1, f => S k f + f k
-
-theorem S_succ (k : Nat) (f : Nat → α) : S (k + 1) f = S k f + f k := rfl
-
-theorem S_ext {k : Nat} {f g : Nat → α} (h : ∀ i, i < k → f i = g i) : S k f = S k g := by
-  induction k with
-  | zero => rfl
-  | succ k ih =>
-    rw [S_succ, S_succ, ih (fun i hi => h i (by omega)), h k (by omega)]
-
-theorem S_add (k : Nat) (f g : Nat → α) : S k (fun i => f i + g i) = S k f + S k g := by
-  induction k with
-  | zero => show (0 : α) = 0 + 0; grind
-  | succ k ih =>
-    show S k (fun i => f i + g i) + (f k + g k) = (S k f + f k) + (S k g + g k)
-    rw [ih]; grind
-
-theorem S_sub (k : Nat) (f g : Nat → α) : S k (fun i => f i - g i) = S k f - S k g := by
-  induction k with
-  | zero => show (0 : α) = 0 - 0; grind
-  | succ k ih =>
-    show S k (fun i => f i - g i) + (f k - g k) = (S k f + f k) - (S k g + g k)
-    rw [ih]; grind
-
-theorem S_mul (k : Nat) (c : α) (f : Nat → α) : S k (fun i => c * f i) = c * S k f := by
-  induction k with
-  | zero => show (0 : α) = c * 0; grind
-  | succ k ih =>
-    show S k (fun i => c * f i) + c * f k = c * (S k f + f k)
-    rw [ih]; grind
-
-theorem S_succ_left (m : Nat) (f : Nat → α) : S (m + 1) f = f 0 + S m (fun i => f (i + 1)) := by
-  induction m with
-  | zero => show (0 : α) + f 0 = f 0 + 0; grind
-  | succ m ih =>
-    show S (m + 1) f + f (m + 1) = f 0 + (S m (fun i => f (i + 1)) + f (m + 1))
-    rw [ih]; grind
-
-/-- Rotating the index by one step mod `m+1` does not change the sum. -/
-theorem S_rot1 (m : Nat) (f : Nat → α) :
-    S (m + 1) (fun i => f ((i + 1) % (m + 1))) = S (m + 1) f := by
-  have e : S m (fun i => f ((i + 1) % (m + 1))) = S m (fun i => f (i + 1)) :=
-    S_ext (fun i hi => by rw [Nat.mod_eq_of_lt (by omega)])
-  show S m (fun i => f ((i + 1) % (m + 1))) + f ((m + 1) % (m + 1)) = S (m + 1) f
-  rw [S_succ_left m f, e, Nat.mod_self]
-  grind
-
-/-- **Reindexing.** `Σ_{i<n} f((i+k) mod n) = Σ_{i<n} f(i)`. -/
-theorem S_rot (n : Nat) (hn : 0 < n) (f : Nat → α) (k : Nat) :
-    S n (fun i => f ((i + k) % n)) = S n f := by
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  induction k with
-  | zero => exact S_ext (fun i hi => by rw [Nat.add_zero, Nat.mod_eq_of_lt hi])
-  | succ k ih =>
-    have e : S (m + 1) (fun i => f ((i + (k + 1)) % (m + 1))) =
-        S (m + 1) (fun i => (fun x => f ((x + k) % (m + 1))) ((i + 1) % (m + 1))) :=
-      S_ext (fun i _ => by
-        show f ((i + (k + 1)) % (m + 1)) = f (((i + 1) % (m + 1) + k) % (m + 1))
-        rw [Nat.mod_add_mod, show i + (k + 1) = i + 1 + k by omega])
-    rw [e, S_rot1 m (fun x => f ((x + k) % (m + 1)))]
-    exact ih
-
-/-! Sums over `Fin n`. -/
+namespace ObeliskV6.Cocycles.Cyclic
+open ObeliskV6.Sums ObeliskV6.Cocycles
 
 variable {n : Nat}
-
-def lift (n : Nat) (f : Fin n → α) (i : Nat) : α := if h : i < n then f ⟨i, h⟩ else 0
-
-theorem lift_pt (f : Fin n → α) (i : Nat) (hi : i < n) : lift n f i = f ⟨i, hi⟩ := dif_pos hi
-
-/-- `Σ_{b ∈ Fin n} f b`. -/
-def fsum (n : Nat) (f : Fin n → α) : α := S n (lift n f)
-
-theorem fsum_add (f g : Fin n → α) : fsum n (fun b => f b + g b) = fsum n f + fsum n g := by
-  unfold fsum
-  rw [← S_add]
-  exact S_ext (fun i hi => by rw [lift_pt _ i hi, lift_pt _ i hi, lift_pt _ i hi])
-
-theorem fsum_sub (f g : Fin n → α) : fsum n (fun b => f b - g b) = fsum n f - fsum n g := by
-  unfold fsum
-  rw [← S_sub]
-  exact S_ext (fun i hi => by rw [lift_pt _ i hi, lift_pt _ i hi, lift_pt _ i hi])
-
-theorem fsum_mul (c : α) (f : Fin n → α) : fsum n (fun b => c * f b) = c * fsum n f := by
-  unfold fsum
-  rw [← S_mul]
-  exact S_ext (fun i hi => by rw [lift_pt _ i hi, lift_pt _ i hi])
-
-theorem fadd_comm (a b : Fin n) : a + b = b + a :=
-  Fin.ext (by rw [Fin.val_add, Fin.val_add, Nat.add_comm])
-
-/-- **Reindexing over `ℤ/n`.** `Σ_b f(b + k) = Σ_b f(b)`. -/
-theorem fsum_shift (f : Fin n → α) (k : Fin n) : fsum n (fun b => f (b + k)) = fsum n f := by
-  have hn : 0 < n := Nat.lt_of_le_of_lt (Nat.zero_le _) k.isLt
-  unfold fsum
-  rw [← S_rot n hn (lift n f) k.val]
-  exact S_ext (fun i hi => by
-    show lift n (fun b => f (b + k)) i = lift n f ((i + k.val) % n)
-    rw [lift_pt _ i hi, lift_pt f _ (Nat.mod_lt _ hn)]
-    show f (⟨i, hi⟩ + k) = f ⟨(i + k.val) % n, Nat.mod_lt _ hn⟩
-    exact congrArg f (Fin.ext (Fin.val_add _ _)))
-
-/-! ## 1. Coboundaries have zero loop sum -/
-
-/-- The coboundary of a relabelling `β` (in units of `1/n` when `α = Int`). -/
-def cob (β : Fin n → Fin n → α) (a b c : Fin n) : α := β b c - β (a + b) c + β a (b + c) - β a b
-
-/-- The loop sum over the middle label. -/
-def loop (f : Fin n → Fin n → Fin n → α) (a c : Fin n) : α := fsum n (fun b => f a b c)
-
-/-- **1. Invariance, every `n`.** Every coboundary has zero loop sum, exactly. -/
-theorem loop_kills_coboundary (β : Fin n → Fin n → α) (a c : Fin n) : loop (cob β) a c = 0 := by
-  unfold loop cob
-  have e1 : fsum n (fun b => β (a + b) c) = fsum n (fun b => β b c) := by
-    rw [← fsum_shift (fun b => β b c) a]
-    congr 1
-    funext b
-    show β (a + b) c = β (b + a) c
-    rw [fadd_comm a b]
-  have e2 : fsum n (fun b => β a (b + c)) = fsum n (fun b => β a b) := fsum_shift (fun b => β a b) c
-  rw [fsum_sub, fsum_add, fsum_sub, e1, e2]
-  grind
-
-end Sums
 
 /-! ## 2. The loop value -/
-
-variable {n : Nat}
 
 /-- `⌊(x+y)/n⌋`. -/
 def Q (n x y : Nat) : Nat := (x + y) / n
@@ -216,18 +84,6 @@ theorem loop_value (a c : Fin n) : loop h a c = -((a.val : Int) * c.val) := by
 
 /-! ## 3. Not a coboundary -/
 
-theorem fsum_dvd (k : Int) (f : Fin n → Int) (hf : ∀ b, k ∣ f b) : k ∣ fsum n f := by
-  unfold fsum
-  suffices ∀ m, m ≤ n → k ∣ S m (lift n f) from this n (Nat.le_refl n)
-  intro m
-  induction m with
-  | zero => intro _; exact Int.dvd_zero k
-  | succ m ih =>
-    intro hm
-    show k ∣ S m (lift n f) + lift n f m
-    rw [lift_pt f m (by omega)]
-    exact Int.dvd_add (ih (by omega)) (hf _)
-
 /-- **3a. Not a coboundary**, read at any `(a,c)` with `n ∤ a·c`. -/
 theorem h_not_coboundary_at (a c : Fin n) (hac : ¬ ((n : Int) ∣ (a.val : Int) * c.val)) :
     ¬ ∃ β : Fin n → Fin n → Int, ∀ b, (h a b c - cob β a b c) % (n : Int) = 0 := by
@@ -254,25 +110,6 @@ theorem h_not_coboundary (hn : 2 ≤ n) :
   rw [e] at hd
   have := Int.le_of_dvd (by decide) hd
   omega
-
-theorem fsum_cast (f : Fin n → Int) :
-    ((fsum n f : Int) : Rat) = fsum n (fun b => ((f b : Int) : Rat)) := by
-  unfold fsum
-  suffices ∀ m, ((S m (lift n f) : Int) : Rat) = S m (lift n (fun b => ((f b : Int) : Rat))) from
-    this n
-  intro m
-  induction m with
-  | zero => show ((0 : Int) : Rat) = (0 : Rat); simp
-  | succ m ih =>
-    show ((S m (lift n f) + lift n f m : Int) : Rat) =
-      S m (lift n (fun b => ((f b : Int) : Rat))) + lift n (fun b => ((f b : Int) : Rat)) m
-    push_cast
-    rw [ih]
-    by_cases hm : m < n
-    · rw [lift_pt _ m hm, lift_pt _ m hm]
-    · unfold lift
-      rw [dif_neg hm, dif_neg hm]
-      simp
 
 /-- **3c. Over ℚ/ℤ, every `n ≥ 2`:** no relabelling with rational values removes `h/n` modulo
 integers. -/
@@ -395,23 +232,4 @@ theorem lemma5_not_coboundary_Q :
     ¬ ∃ β : Fin 2 → Fin 2 → Rat, ∀ a b c, ∃ m : Int, (h a b c : Rat) / 2 - cob β a b c = m :=
   h_not_coboundary_Q (by decide)
 
-end Obelisk.Lemma8
-
-#print axioms Obelisk.Lemma8.S_rot
-#print axioms Obelisk.Lemma8.fsum_shift
-#print axioms Obelisk.Lemma8.loop_kills_coboundary
-#print axioms Obelisk.Lemma8.count_wrap
-#print axioms Obelisk.Lemma8.loop_value
-#print axioms Obelisk.Lemma8.h_not_coboundary_at
-#print axioms Obelisk.Lemma8.h_not_coboundary
-#print axioms Obelisk.Lemma8.h_not_coboundary_Q
-#print axioms Obelisk.Lemma8.q_assoc
-#print axioms Obelisk.Lemma8.h_pentagon_exact
-#print axioms Obelisk.Lemma8.h_pentagon
-#print axioms Obelisk.Lemma8.lemma0_h
-#print axioms Obelisk.Lemma8.lemma0_pentagon
-#print axioms Obelisk.Lemma8.lemma0_loop
-#print axioms Obelisk.Lemma8.lemma0_not_coboundary
-#print axioms Obelisk.Lemma8.lemma5_h
-#print axioms Obelisk.Lemma8.lemma5_omega_mod2
-#print axioms Obelisk.Lemma8.lemma5_not_coboundary_Q
+end ObeliskV6.Cocycles.Cyclic

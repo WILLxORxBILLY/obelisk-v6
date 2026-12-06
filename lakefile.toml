@@ -1,5 +1,5 @@
 name = "obelisk_v6"
-defaultTargets = ["ObeliskV6", "Guardrails"]
+defaultTargets = ["Obelisk", "ObeliskV6", "Guardrails"]
 
 [leanOptions]
 autoImplicit = false
@@ -17,10 +17,16 @@ name = "checkdecls"
 git = "https://github.com/PatrickMassot/checkdecls.git"
 rev = "3d425859e73fcfbef85b9638c2a91708ef4a22d4"
 
+# The locked primitives, v5's geometry, and the theorems about them. Lean core only
+# (scripts/layers.py checks that). Root: Obelisk.lean.
+[[lean_lib]]
+name = "Obelisk"
+
+# Mathematics from the cited papers, in layers. Its Bridges layer may import Obelisk.
 [[lean_lib]]
 name = "ObeliskV6"
 
-# Kernel-level guard: built by default, imports the root, never imported by it.
+# Kernel-level guard: built by default. Guardrails.lean and Guardrails/<Layer>.lean
+# import the root's layers; nothing in the root imports them.
 [[lean_lib]]
 name = "Guardrails"
-roots = ["ObeliskV6.Guardrails"]
