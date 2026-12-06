@@ -6,7 +6,7 @@ Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean le
 Lemma 0 was one rung below the target: a 3-cocycle (an associator on boundary lines). The next
 rung is the data of a fusion 2-category. Theorem A of Décoppet–Huston–Johnson-Freyd–Nikshych–
 Penneys–Plavnik–Reutter–Yu, *The Classification of Fusion 2-Categories* (arXiv:2411.05907),
-lists among its data a class `π ∈ H⁴(BG, ℂ×)`; and their Cor. 4.3 says the fusion 2-categories
+lists among its data a class `π ∈ H⁴(BG, ℂ×)`; and the remark after their Cor. 4.3 says the fusion 2-categories
 with non-degenerate `ΩC` are `Mod(A) ⊠ 2Vect_G^π`. So a non-trivial 4-cocycle `π` is the first
 new datum one dimension up from Lemma 0.
 
