@@ -1,9 +1,13 @@
 /-!
-# Lemma 9 — the ways the fields meet, for every n
+# Lemma 9 — isotropic and Lagrangian subgroups of hyperbolic ℤ/n ⊕ ℤ/n, every n
 
 Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma9.lean`.
 
-Lemma 2 counted the Lagrangian subgroups (gapped boundaries) of the plain ℤ/n bulk `ℤ/n ⊕ ℤ/n`
+Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
+(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
+marked *reading*: physical interpretations, not defined or proved in this file.
+
+Lemma 2 counted the Lagrangian subgroups (ENO §2.4) of the hyperbolic metric group `ℤ/n ⊕ ℤ/n`
 with `q(a,b) = ab/n` for `n = 2, 3, 4`. Here, for every `n` and every divisor `d ∣ n`:
 
   `L_d = { (a,b) : d ∣ a and (n/d) ∣ b }`   (i.e. `dℤ/n ⊕ (n/d)ℤ/n`).
@@ -13,15 +17,15 @@ Proved for every `n` (CORE, counting only):
 2. `L_d` contains 0 and is closed under addition mod `n` (`Ld_zero`, `Ld_closed`);
 3. for divisors `d, d'` of `n`, if `L_d` and `L_{d'}` have the same elements below `n` then
    `d = d'` (`Ld_distinct`).
-So for every `n` the plain ℤ/n bulk has **at least as many isotropic subgroups as `n` has divisors**.
-That each `L_d` has exactly `n` elements (so is Lagrangian, a way to end) is kernel-checked below
+So for every `n` the hyperbolic metric group has **at least as many isotropic subgroups as `n` has divisors**.
+That each `L_d` has exactly `n` elements (so is Lagrangian) is kernel-checked below
 for `n ≤ 7` only (`Ld_size`), not proved for every `n`.
 
 Kernel-checked for `n = 1, …, 7`: each `L_d` has exactly `n` elements, and the Lagrangian subgroups
-are **exactly** the `L_d` — the number of ways is the number of divisors of `n`: 1, 2, 2, 3, 2, 4, 2
+are **exactly** the `L_d` — their number is the number of divisors of `n`: 1, 2, 2, 3, 2, 4, 2
 (`count_eq_divisors`, `all_are_Ld`).
 
-The ℤ/p² bulk (`q = k·x²/p²`, `k` prime to `p`): `pℤ/p²` is isotropic for every `p` (`pZ_isotropic`),
+The metric group `(ℤ/p², k·x²/p²)` (`k` prime to `p`): `pℤ/p²` is isotropic for every `p` (`pZ_isotropic`),
 and it is the **only** Lagrangian, kernel-checked for `p = 3, 5, 7` and every allowed `k`
 (`p2_unique`); Lemma 2's ℤ/9 case is `p = 3`. The uniqueness is cheap: for `k` prime to `p` the
 isotropic set is exactly `pℤ/p²` (`p² ∣ kx²` forces `p ∣ x`), so only one subset of size `p` exists.
@@ -106,7 +110,7 @@ theorem all_are_Ld : [1, 2, 3, 4, 5, 6, 7].all
     (fun n => (lagrangians n).all (fun L => (divisors n).any (fun d => Ldlist n d == L))) = true := by
   decide +kernel
 
-/-! ## The ℤ/p² bulk: one way only -/
+/-! ## The metric group ℤ/p²: one Lagrangian subgroup -/
 
 /-- `pℤ/p²` is isotropic for `q(x) = k·x²/p²`, every `k` and `p`: `q(p·i) = k·i²`. -/
 theorem pZ_isotropic (p k i : Nat) : (p * p) ∣ k * ((p * i) * (p * i)) :=

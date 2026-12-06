@@ -1,9 +1,19 @@
 /-!
-# Lemma 5 — how a string ends in the 3+1D ℤ/2 bulk: two plain, two twisted
+# Lemma 5 — the four braided structures on Vec_ℤ₂ in the ansatz, and the pair swap
 
 Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma5.lean`.
 
-Source: Zhao–Lou–Zhang–Hung–Kong–Tian, *String Condensations in 3+1D and Lagrangian Algebras*,
+Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
+(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
+marked *reading*: physical interpretations, not defined or proved in this file.
+
+Within the ansatz `ω = 4w·abc`, `c = t·ab` (units 1/8) the two equations of `hexOK` (a scalar form of the hexagon axioms; see Lemma 10)
+have four solutions;
+that every braided structure on `Vec_ℤ₂` is, up to braided equivalence, one of these four is DGNO arXiv:0906.0620 Prop. 2.41
+(pointed braided categories ↔ pre-metric groups), cited. *Reading* via the source below: these are
+the end-point data of the `m`-string at a boundary of the 3+1D ℤ/2 topological order.
+
+Source of the reading: Zhao–Lou–Zhang–Hung–Kong–Tian, *String Condensations in 3+1D and Lagrangian Algebras*,
 arXiv:2208.07865v2, §3.2–3.4. In the 3+1D ℤ/2 topological order the `m`-string can end on a
 boundary in two ways, `A₁ = (1 ⊕ m)₁` (smooth) and `A₂ = (1 ⊕ m)₂` (twisted smooth). Each comes
 with a braiding `β_{m,m}` on the end point: `±1` for `A₁`, `±i` for `A₂`; `A₂` also has the
@@ -15,9 +25,9 @@ Proved here, by counting only (CORE). Labels ℤ/2; associator `ω(a,b,c) = 4w·
    `q(1) ∈ {1, −1, i, −i}` (`braidings`).
 2. On all four, the associator is the square of the braiding: `ω(1,1,1) = q(1)²` (`twist_is_q_sq`).
    So `q = ±1` have trivial associator (plain pair) and `q = ±i` have `ω(1,1,1) = −1` (twisted pair).
-3. The twisted associator `ω(a,b,c) = abc/2` cannot be removed by any relabelling: Lemma 0's loop
+3. The twisted associator `ω(a,b,c) = abc/2` is not a coboundary for any 2-cochain `β`: Lemma 0's loop
    sum, now over ℤ/2, kills every coboundary and reads `1/2` on `ω` (`omega_not_coboundary`).
-   This is the ℤ/2 twin of Lemma 0. Also over `ℚ/ℤ`, with rational relabellings
+   This is the ℤ/2 twin of Lemma 0. Also over `ℚ/ℤ`, with rational `β`
    (`omega_not_coboundary_Q`).
 4. The swap `(w,t) ↦ (w+1, t+2)` (flip the associator; the hexagon then forces `q ↦ q·i`) maps the
    four structures onto themselves and exchanges the plain pair with the twisted pair
@@ -33,11 +43,10 @@ From the source, not proved here:
   moving an `e` particle to the end changes one into the other (§3.2): one boundary, with a boson
   end and a fermion end that convert into each other; at an `A₂` end, a semion or anti-semion (§3.3);
 * "The algebra A₂ does not have an analogue in 2 + 1D" (§3.3);
-* the fermion: `q(1) = +1` is a boson and `q(1) = −1` a fermion (self-statistics). Johnson-Freyd,
-  arXiv:2011.11165 (abstract): "There is exactly one bosonic (3+1)-dimensional topological order
-  whose only nontrivial particle is an emergent boson" and "exactly two … whose only nontrivial
-  particle is an emergent fermion" (spin-ℤ₂ gauge theory and an anomalous version). Reading
-  `q = −1` here as that emergent fermion is my reading, not proved;
+* fermion: the twist is `θ = q` (DGNO §2.11.5, eq. (26)), and a simple object of twist −1 is
+  called a fermion (Gaiotto–Kulp arXiv:2008.05960 §3, "one anyon f of topological spin −1");
+  so `q(1) = −1` is a fermion of the braided structure. In the source this is the "fermionic f
+  charge" carried by an end point **at the boundary**; nothing here places a fermion away from the boundary;
 * the invertible wall `φ` (`φ² ≃ Id`) exchanges `A₁` and `A₂`; it is the identity on objects with
   `φ_{m,m,m} = −1`, i.e. it flips the associator (§3.4). On the two pairs `{A₁, A₂}` the swap in (4)
   is the involution exchanging them, as `φ` is; no structure-level reading of `φ` is claimed;
@@ -46,10 +55,11 @@ From the source, not proved here:
 
 Encoding: the paper's 2-associator `α_{m,m,m}` and 2-commutator `β_{m,m}` are modelled as an
 abelian 3-cocycle `(ω, c)` on ℤ/2. The four solutions are the four braided structures on `Vec_ℤ₂`
-(boson, fermion, semion, anti-semion), which is 2+1D data: the 3+1D bulk is cited, and the
-computation is one dimension lower. Matching them to the end-point charges is this encoding.
+(boson, fermion, semion, anti-semion), which is 2+1D data: the 3+1D ℤ/2 topological order is cited (ZLZHKT), and the
+computation is one dimension lower. *Reading:* matching them to the end-point charges of ZLZHKT
+§3.2–3.3.
 
-Invertible or not: **invertible**. ℤ/2 is a group and `φ` is an invertible wall.
+Invertible or not: **invertible**. ℤ/2 is a group and `φ` is an invertible wall (ZLZHKT §3.4, cited).
 -/
 namespace Obelisk.Lemma5
 

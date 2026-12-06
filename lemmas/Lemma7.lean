@@ -1,5 +1,5 @@
 /-!
-# Lemma 7 — the sum over a group absorbs, so it has no inverse
+# Lemma 7 — a constant element under convolution is not a unit (any law `op`); the group-ring case
 
 Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma7.lean`.
 
@@ -11,9 +11,13 @@ codimension-one submanifold M₃", which they call "the higher-dimensional analo
 rules for the Tambara-Yamagami category". The sum runs over the group `H = H₂(M₃, ℤ_N)`
 (homology), with prefactor `1/|H⁰(M₃, ℤ_N)|` (`= 1/N` for connected `M₃`).
 
-Here a finite group `H` of order `n` has elements `0, …, n−1`, any law given by `op k i` ("k minus i"),
-and group-ring elements are functions `Nat → α`, multiplied by convolution
-`(f * g)(k) = Σ_i f(op k i) · g(i)`. `C` is the all-ones element (the sum of all `η(σ)`), `δ_h` a
+Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
+(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
+marked *reading*: physical interpretations, not defined or proved in this file.
+
+Here `conv op n f g (k) = Σ_{i<n} f(op k i) · g(i)` for an **arbitrary** `op : ℕ → ℕ → ℕ`. It is
+the product of the group ring `α[H]` exactly when `op k i = k − i` in a group `H` on `{0, …, n−1}`
+(instances `zmod`, `z2cube`). `C` is the all-ones element (the sum of all `η(σ)`), `δ_h` a
 single element, and `δ_0` the unit.
 
 Proved, by counting only (CORE):
