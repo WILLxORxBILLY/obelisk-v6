@@ -1,0 +1,131 @@
+/-!
+# Lemma 5 — how a string ends in the 3+1D ℤ/2 bulk: two plain, two twisted
+
+Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma5.lean`.
+
+Source: Zhao–Lou–Zhang–Hung–Kong–Tian, *String Condensations in 3+1D and Lagrangian Algebras*,
+arXiv:2208.07865v2, §3.2–3.4. In the 3+1D ℤ/2 topological order the `m`-string can end on a
+boundary in two ways, `A₁ = (1 ⊕ m)₁` (smooth) and `A₂ = (1 ⊕ m)₂` (twisted smooth). Each comes
+with a braiding `β_{m,m}` on the end point: `±1` for `A₁`, `±i` for `A₂`; `A₂` also has the
+associator `α_{m,m,m} = −1`.
+
+Proved here, by counting only (CORE). Labels ℤ/2; associator `ω(a,b,c) = 4w·abc` and braiding
+`c(a,b) = t·ab`, both in units of 1/8 (so `q(1) = e^{2πi t/8}`):
+1. Both hexagons hold for exactly **four** `(w, t)`: `(0,0), (0,4), (1,2), (1,6)`, i.e.
+   `q(1) ∈ {1, −1, i, −i}` (`braidings`).
+2. On all four, the associator is the square of the braiding: `ω(1,1,1) = q(1)²` (`twist_is_q_sq`).
+   So `q = ±1` have trivial associator (plain pair) and `q = ±i` have `ω(1,1,1) = −1` (twisted pair).
+3. The twisted associator `ω(a,b,c) = abc/2` cannot be removed by any relabelling: Lemma 0's loop
+   sum, now over ℤ/2, kills every coboundary and reads `1/2` on `ω` (`omega_not_coboundary`).
+   This is the ℤ/2 twin of Lemma 0.
+4. The swap `(w,t) ↦ (w+1, t+2)` (flip the associator; the hexagon then forces `q ↦ q·i`) maps the
+   four structures onto themselves, exchanges the plain pair with the twisted pair, and done twice
+   returns every structure to its own pair (`swap_closed`, `swap_exchanges`, `swap_twice`).
+
+From the source, not proved here:
+* within each pair the two structures are isomorphic algebras ("two commutative algebra
+  structures that are isomorphic to each other", §3.2; same for `±i`, §3.3), so the four
+  structures give **two** ways to end, `A₁` and `A₂`, not four;
+* at an `A₁` end the end point carries "either a bosonic m charge or a fermionic f charge", and
+  moving an `e` particle to the end changes one into the other (§3.2): one boundary, with a boson
+  end and a fermion end that convert into each other; at an `A₂` end, a semion or anti-semion (§3.3);
+* "The algebra A₂ does not have an analogue in 2 + 1D" (§3.3);
+* the invertible wall `φ` (`φ² ≃ Id`) exchanges `A₁` and `A₂`; it is the identity on objects with
+  `φ_{m,m,m} = −1`, i.e. it flips the associator (§3.4). That `φ` acts on the four structures as the
+  swap in (4) is my reading, not the paper's statement;
+* the paper names three boundaries (`A_e`, `A₁`, `A₂`) and says every 3+1D topological order has
+  infinitely many; nothing here says these are all.
+
+Invertible or not: **invertible**. ℤ/2 is a group and `φ` is an invertible wall. This lemma is at
+the right dimension (3+1D bulk) but is not yet non-invertible.
+-/
+namespace Obelisk.Lemma5
+
+/-! ## 1–2. The four braided structures on ℤ/2 -/
+
+def om (w a b c : Nat) : Int := 4 * w * a * b * c
+def br (t a b : Nat) : Int := t * a * b
+
+def bits : List Nat := [0, 1]
+
+def hexOK (w t : Nat) : Bool :=
+  bits.all fun a => bits.all fun b => bits.all fun d =>
+    (om w b d a + br t a ((b + d) % 2) + om w a b d - (br t a b + om w b a d + br t a d)) % 8 == 0 &&
+    (-om w d a b + br t ((a + b) % 2) d - om w a b d - (br t a d - om w a d b + br t b d)) % 8 == 0
+
+def candidates : List (Nat × Nat) :=
+  (List.range 2).flatMap fun w => (List.range 8).map fun t => (w, t)
+
+def sols : List (Nat × Nat) := candidates.filter fun p => hexOK p.1 p.2
+
+/-- **Exactly four braided structures:** `q(1) ∈ {1, −1, i, −i}`. -/
+theorem braidings : sols = [(0, 0), (0, 4), (1, 2), (1, 6)] := by decide +kernel
+
+/-- **The associator is the square of the braiding**, `ω(1,1,1) = q(1)²` (units of 1/8). -/
+theorem twist_is_q_sq : sols.all (fun p => 4 * p.1 % 8 == 2 * p.2 % 8) = true := by decide +kernel
+
+/-- Plain pair: `q(1) = ±1`. -/
+def plain (p : Nat × Nat) : Bool := p.2 % 4 == 0
+
+theorem two_plain_two_twisted :
+    sols.filter plain = [(0, 0), (0, 4)] ∧ sols.filter (fun p => !plain p) = [(1, 2), (1, 6)] ∧
+    (sols.filter plain).all (fun p => p.1 == 0) = true ∧
+    (sols.filter (fun p => !plain p)).all (fun p => p.1 == 1) = true := by decide +kernel
+
+/-! ## 3. The twisted associator is not a coboundary (Lemma 0 over ℤ/2) -/
+
+/-- `ω(a,b,c) = abc/2`, in units of 1/2. -/
+def ω (a b c : Fin 2) : Int := a.val * b.val * c.val
+
+theorem omega_cocycle : ∀ a b c d : Fin 2,
+    (ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c) % 2 = 0 := by
+  decide
+
+def cob (β : Fin 2 → Fin 2 → Int) (a b c : Fin 2) : Int :=
+  β b c - β (a + b) c + β a (b + c) - β a b
+
+def loop (f : Fin 2 → Fin 2 → Fin 2 → Int) (a c : Fin 2) : Int := f a 0 c + f a 1 c
+
+theorem loop_kills_coboundary (β : Fin 2 → Fin 2 → Int) (a c : Fin 2) : loop (cob β) a c = 0 := by
+  match a, c with
+  | 0, 0 => simp [loop, cob] <;> omega
+  | 0, 1 => simp [loop, cob] <;> omega
+  | 1, 0 => simp [loop, cob] <;> omega
+  | 1, 1 => simp [loop, cob] <;> omega
+
+theorem loop_omega : loop ω 1 1 = 1 := by decide
+
+/-- **No relabelling removes the twist.** -/
+theorem omega_not_coboundary :
+    ¬ ∃ β : Fin 2 → Fin 2 → Int, ∀ a b c, (ω a b c - cob β a b c) % 2 = 0 := by
+  rintro ⟨β, hβ⟩
+  have h0 := hβ 1 0 1
+  have h1 := hβ 1 1 1
+  have hz := loop_kills_coboundary β 1 1
+  have hv := loop_omega
+  simp only [loop] at hz hv
+  omega
+
+/-! ## 4. The swap exchanges the plain pair with the twisted pair -/
+
+def swap (p : Nat × Nat) : Nat × Nat := ((p.1 + 1) % 2, (p.2 + 2) % 8)
+
+theorem swap_closed : sols.map swap = [(1, 2), (1, 6), (0, 4), (0, 0)] ∧
+    (sols.map swap).all (fun p => sols.contains p) = true := by decide +kernel
+
+theorem swap_exchanges : sols.all (fun p => plain (swap p) == !plain p) = true := by decide +kernel
+
+theorem swap_twice : sols.all (fun p => plain (swap (swap p)) == plain p) = true := by
+  decide +kernel
+
+end Obelisk.Lemma5
+
+#print axioms Obelisk.Lemma5.braidings
+#print axioms Obelisk.Lemma5.twist_is_q_sq
+#print axioms Obelisk.Lemma5.two_plain_two_twisted
+#print axioms Obelisk.Lemma5.omega_cocycle
+#print axioms Obelisk.Lemma5.loop_kills_coboundary
+#print axioms Obelisk.Lemma5.omega_not_coboundary
+#print axioms Obelisk.Lemma5.swap_closed
+#print axioms Obelisk.Lemma5.swap_exchanges
+#print axioms Obelisk.Lemma5.swap_twice
