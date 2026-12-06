@@ -4,3 +4,4 @@ blueprint/print/
 blueprint/src/*.aux
 blueprint/src/*.log
 blueprint/src/*.pdf
+blueprint/src/*.paux
