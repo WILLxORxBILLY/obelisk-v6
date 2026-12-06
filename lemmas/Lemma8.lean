@@ -17,8 +17,9 @@ Proved for every `n` (general proofs, no case enumeration):
    `h_pentagon`: it vanishes mod `n` (cocycle condition), every `n ≥ 1`.
 5. Instances: `n = 3` recovers Lemma 0 (`lemma0_h`, `lemma0_pentagon`, `lemma0_loop`,
    `lemma0_not_coboundary`); `n = 2` gives `h = −ω` with Lemma 5's `ω = abc` (`lemma5_h`,
-   `lemma5_omega_mod2`, `lemma5_not_coboundary_Q`). No case enumeration is used in the general proofs (`decide` appears there only for small integer
-facts); the instance identities are checked by `decide`.
+   `lemma5_omega_mod2`, `lemma5_not_coboundary_Q`). No case enumeration is used in the general
+   proofs (`decide` appears there only for small integer facts); the instance identities are
+   checked by `decide`.
 
 Cited, not proved: the `n = 3` setting is Kapustin–Saulina's boundary example (arXiv:1008.0654,
 §5.3); that `h/n` generates `H³(ℤ/n, U(1)) ≅ ℤ/n` is standard group cohomology and is not proved

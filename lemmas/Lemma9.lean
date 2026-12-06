@@ -23,7 +23,9 @@ are **exactly** the `L_d` — the number of ways is the number of divisors of `n
 
 The ℤ/p² bulk (`q = k·x²/p²`, `k` prime to `p`): `pℤ/p²` is isotropic for every `p` (`pZ_isotropic`),
 and it is the **only** Lagrangian, kernel-checked for `p = 3, 5, 7` and every allowed `k`
-(`p2_unique`); Lemma 2's ℤ/9 case is `p = 3`. Contrast: ℤ/4 with `q = k·x²/8`, `k` odd, has none
+(`p2_unique`); Lemma 2's ℤ/9 case is `p = 3`. The uniqueness is cheap: for `k` prime to `p` the
+isotropic set is exactly `pℤ/p²` (`p² ∣ kx²` forces `p ∣ x`), so only one subset of size `p` exists.
+`q` is well defined mod `p²` (it shifts by integers); likewise `k·x²/8` on ℤ/4. Contrast: ℤ/4 with `q = k·x²/8`, `k` odd, has none
 (`z4_none`).
 
 Cited, not proved for general `n`: that every Lagrangian subgroup is some `L_d`. Etingof–

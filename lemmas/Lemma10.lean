@@ -17,7 +17,9 @@ Proved here, by counting only (CORE):
 2. **Contrast, ℤ/2:** Lemma 5's twisted associator `ω = abc/2` does admit braidings (`q(1) = ±i`),
    re-checked here with `c(a,b) = ±ab/4` (`z2_twisted_braids`).
 3. **Within the ansatz** `ω = w·a·⌊(b+c)/n⌋/n`, `c = t·ab/(2n²)` (the same hexagon equations as
-   (1) and Lemma 5, in integer units): for `n = 1, …, 5` there are exactly 2, 4, 3, 8, 5 solutions;
+   (1) and Lemma 5, in integer units): for `n = 1, …, 5` there are exactly 2, 4, 3, 8, 5 parameter
+   pairs `(w, t)` (at `n = 1` the two pairs give the same braiding, so 1 structure; for `n = 2..5`
+   pairs and structures agree);
    for `n = 1, 3, 5` all have `w = 0`; on ℤ/4 half have `w = 2` (`ansatz_table`). These are also
    controls: the same equations accept the trivial ℤ/3 associator and the twisted ℤ/2 one, so
    (1) is not a convention artefact. That for every odd `n` only the trivial associator braids
