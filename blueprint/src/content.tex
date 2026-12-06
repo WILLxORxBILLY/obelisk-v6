@@ -1,0 +1,26 @@
+% Blueprint content, shared by the web and print versions.
+% Every \lean{...} name here must exist in the build; CI checks this with checkdecls.
+
+\chapter{Scaffold}
+
+This chapter only shows that the pinned dependencies resolve. It holds no Obelisk result.
+
+\begin{definition}[Wick contraction]
+  \label{def:wick-contraction}
+  \lean{WickContraction}
+  \mathlibok
+  A Wick contraction of $n$ fields is a set of disjoint pairs drawn from $\{0,\dots,n-1\}$.
+  Provided by Physlib.
+\end{definition}
+
+\begin{lemma}[Smoke test]
+  \label{lem:exp-pos-smoke}
+  \lean{ObeliskV6.Smoke.exp_pos_smoke}
+  \leanok
+  For every real $x$, $0 < e^{x}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Mathlib's \texttt{Real.exp\_pos}.
+\end{proof}
