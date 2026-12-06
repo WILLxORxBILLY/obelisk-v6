@@ -34,19 +34,8 @@ Date: 6 Dec 2026. Source of the candidate meanings: `DEFINITIONS.md` in this fol
   - Zhao et al.: the "fermionic f charge" sits at a string end on the boundary.
 - **Question:** which of (a)–(c) is meant at the boundary?
 
-## 5. "Asymptotic" [68]
-**Candidate meanings:** five standard ones, four of them sourced.
-- (a) **conformal boundary:** a boundary attached by conformal rescaling (Witten, AdS §2);
-- (b) **boundary at infinity:** one point added at infinity, giving a sphere (Witten §2);
-- (c) **null infinity I±:** light-like infinity of flat spacetime (Strominger §1);
-- (d) **asymptotic symmetry group:** allowed gauge symmetries modulo trivial ones, acting at infinity (Strominger §2.10);
-- (e) **asymptotic limit:** a limit as a parameter, such as system size, goes to infinity (unsourced).
-
-**Caution:**
-- (a)–(c) need a spacetime with a metric or conformal structure, so they would be EXTERIOR under the CORE rule.
-- (d) and (e) can be stated without a metric, but (e) needs a parameter to send to infinity.
-
-**Question:** asymptotic in what? A boundary at infinity, a symmetry at infinity, or a limit over size?
+## 5. "Asymptotic"
+Will (6 Dec): used figuratively, not as a technical term. Nothing to define; no lemma uses it.
 
 ## 6. "Swap" [standing instruction]
 - **Will's v5 meaning:** two different writes on the same four depths, Pairing I (13,24) vs II (14,23), with equal endpoint totals. Not an exchange between cells and not a time step. Lemma 1 proves the difference is one 2×2 square; the identification is labelled an interpretation.
