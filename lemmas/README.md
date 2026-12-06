@@ -21,5 +21,5 @@ All are counting only (CORE): no metric, no measurement.
 
 Review: every lemma has had an independent adversarial review (Megatron, 6 Dec: Lemmas 2–7, then
 0–1, then 8–11). None found a wrong proof; every checked quote was accurate; each overclaim it found
-was fixed before or in the commit that added the lemma. Notes in obelisk-v5
-.
+was fixed before or in the commit that added the lemma. Review notes are kept in the obelisk-v5
+workspace under `.arkenos/research/v6-review/`.
