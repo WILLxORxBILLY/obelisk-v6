@@ -4,6 +4,13 @@ Lean 4 core (toolchain 4.34.0), no Mathlib, no `sorry`, no `native_decide`. Axio
 `propext`, `Classical.choice`, `Quot.sound`. Check any file with `lean lemmas/LemmaN.lean`.
 All are counting only (CORE): no metric, no measurement.
 
+**Foundation.** Obelisk's primitives (apex `A`, the 45° cone `Γ`, the two fields meeting along
+`Γ`, the two-setpoint rule; the cylinder `r ≤ 1` derived) are unchanged and live in
+`Obelisk/Primitives.lean` and `Obelisk/Geometry.lean` (see the top-level README). **No lemma
+below imports them yet.** Each lemma is standard mathematics whose link to the two fields and
+their boundary is stated only as a *reading*. Making each one a theorem about the primitives
+is the open work.
+
 Vocabulary: every technical term is used in the sense of [`DEFINITIONS.md`](DEFINITIONS.md), which
 quotes a primary source with location for each. Terms it marks UNSOURCED appear only in passages
 marked *reading* (physical interpretation, not defined or proved). Words only Will can define

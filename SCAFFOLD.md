@@ -27,6 +27,7 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 - `scripts/layers.py`: import-order check, no build needed. The declared order and the core-only flags are at the top of the script.
 - `scripts/audit.py`: source-level guard, no build needed.
 - `lemmas/`: Lean-core lemmas that have not moved yet. CI compiles each; the root does not import them.
+- `Obelisk/Primitives.lean`, `Obelisk/Geometry.lean`: Will's locked primitives and their geometry, byte-identical to obelisk-v5; hash-locked and compiled by `scripts/check_primitives.sh`.
 
 ## Layers
 - **Core-only.** All six layers are marked core-only: they import nothing but Lean core and earlier layers. `scripts/layers.py` fails on a Mathlib or Physlib import there. To let a layer use Mathlib, change its flag in `LAYERS`; that edit is the decision.
