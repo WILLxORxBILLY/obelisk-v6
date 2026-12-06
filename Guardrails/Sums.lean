@@ -8,12 +8,14 @@ set_option pp.coercions.types true
 /-! ## Sums — `ObeliskV6/Sums.lean` -/
 
 /--
-info: def ObeliskV6.Sums.S : {α : Type} → [Lean.Grind.CommRing α] → Nat → (Nat → α) → α :=
-fun {α : Type} [Lean.Grind.CommRing α] (x : Nat) (x_1 : Nat → α) =>
-  Nat.brecOn (motive := fun (x : Nat) => (Nat → α) → α) x ObeliskV6.Sums.S._f x_1
+info: equations:
+@[backward_defeq] theorem ObeliskV6.Sums.S.eq_1 : ∀ {α : Type} [inst : Lean.Grind.CommRing α] (x : Nat → α),
+  ObeliskV6.Sums.S 0 x = 0
+@[backward_defeq] theorem ObeliskV6.Sums.S.eq_2 : ∀ {α : Type} [inst : Lean.Grind.CommRing α] (x : Nat → α) (k : Nat),
+  ObeliskV6.Sums.S k.succ x = ObeliskV6.Sums.S k x + x k
 -/
 #guard_msgs in
-#print ObeliskV6.Sums.S
+#print equations ObeliskV6.Sums.S
 
 /--
 info: def ObeliskV6.Sums.lift : {α : Type} → [Lean.Grind.CommRing α] → (n : Nat) → (Fin n → α) → Nat → α :=

@@ -21,7 +21,8 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 - `ObeliskV6/<Layer>/…`: the layers, in import order `Sums → Cocycles → Forms → Fusion → Tables → Bridges`. A module imports only its own layer and earlier layers.
   - `ObeliskV6/Sums.lean`: finite sums over `Nat` and `Fin n`.
   - `ObeliskV6/Cocycles/`: `Loop.lean` (coboundary, loop sum), `Cyclic.lean` (Lemma 8: the 3-cocycle on ℤ/n), `Z3.lean` (Lemma 0).
-  - `Forms`, `Fusion`, `Tables`, `Bridges`: declared, empty. The lemmas in `lemmas/` move there.
+  - `ObeliskV6/Forms/`: `Enum.lean` (shared enumeration), `Hyperbolic.lean` (Lemma 9, and Lemma 2's counts), `Bilinear.lean` (Lemma 2's table), `PrimeSquare.lean` (ℤ/p²), `Mu4.lean` (Lemma 6).
+  - `Fusion`, `Tables`, `Bridges`: declared, empty. The lemmas in `lemmas/` move there.
 - `ObeliskV6/Smoke/Wick.lean`: dependency smoke test, not a result and not a layer.
 - `Guardrails.lean`, `Guardrails/<Layer>.lean`: the one list of results. `lake build` fails if a registered definition, statement or axiom footprint changes.
 - `scripts/layers.py`: import-order check, no build needed. The declared order and the core-only flags are at the top of the script.

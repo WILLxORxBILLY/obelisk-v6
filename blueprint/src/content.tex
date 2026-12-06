@@ -169,3 +169,129 @@ Labels are $a \in D = \mathbb{Z}/n$. Lean core only. This chapter is Lemma 8; Le
   \leanok
   Take $n = 3$.
 \end{proof}
+
+\chapter{Forms}
+
+Quadratic forms on finite abelian groups, by counting. Lean core only. This chapter is Lemmas 9, 2 and 6.
+A metric group is a finite abelian group $E$ with a nondegenerate quadratic form $q : E \to \mathbb{Q}/\mathbb{Z}$; a subgroup $L$ is isotropic if $q = 0$ on $L$, and Lagrangian if also $|L|^2 = |E|$ (Etingof, Nikshych and Ostrik, arXiv:0909.3140, §2.4).
+
+\begin{definition}[The subgroups $L_d$]
+  \label{def:Ld}
+  \lean{ObeliskV6.Forms.Hyperbolic.inL}
+  \leanok
+  On $\mathbb{Z}/n \oplus \mathbb{Z}/n$ with the hyperbolic form $q(a,b) = ab/n$, for $d \mid n$: $L_d = \{(a,b) : d \mid a,\ (n/d) \mid b\}$.
+\end{definition}
+
+\begin{lemma}[$L_d$ is an isotropic subgroup, every $n$]
+  \label{lem:Ld-isotropic}
+  \lean{ObeliskV6.Forms.Hyperbolic.Ld_isotropic, ObeliskV6.Forms.Hyperbolic.Ld_zero, ObeliskV6.Forms.Hyperbolic.Ld_closed}
+  \leanok
+  \uses{def:Ld}
+  For every $n$ and every $d \mid n$: $n \mid ab$ on $L_d$, and $L_d$ contains $0$ and is closed under addition modulo $n$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $a = di$ and $b = (n/d)j$ give $ab = nij$.
+\end{proof}
+
+\begin{lemma}[Different divisors, different subgroups]
+  \label{lem:Ld-distinct}
+  \lean{ObeliskV6.Forms.Hyperbolic.Ld_distinct}
+  \leanok
+  \uses{def:Ld}
+  For $n \ge 1$ and divisors $d, d'$ of $n$: if $L_d$ and $L_{d'}$ have the same elements then $d = d'$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $(d, 0) \in L_d$ gives $d' \mid d$, and $(d', 0) \in L_{d'}$ gives $d \mid d'$.
+\end{proof}
+
+\begin{definition}[Lagrangian subgroups, enumerated]
+  \label{def:lagrangians}
+  \lean{ObeliskV6.Forms.Hyperbolic.lagrangians}
+  \leanok
+  The $n$-element subsets of the isotropic elements of $\mathbb{Z}/n \oplus \mathbb{Z}/n$ that contain $0$ and are closed under addition.
+\end{definition}
+
+\begin{theorem}[The Lagrangian subgroups are the $L_d$, $n \le 7$]
+  \label{thm:count-eq-divisors}
+  \lean{ObeliskV6.Forms.Hyperbolic.Ld_size, ObeliskV6.Forms.Hyperbolic.count_eq_divisors, ObeliskV6.Forms.Hyperbolic.all_are_Ld}
+  \leanok
+  \uses{def:lagrangians, lem:Ld-isotropic, lem:Ld-distinct}
+  For $n = 1, \dots, 7$: each $L_d$ has $n$ elements, every Lagrangian subgroup is an $L_d$, and their number is the number of divisors of $n$: $1, 2, 2, 3, 2, 4, 2$.
+  Cited, not proved, for general $n$: Etingof, Nikshych and Ostrik, arXiv:0909.3140, Prop.~10.3.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Kernel evaluation of the enumeration.
+\end{proof}
+
+\begin{corollary}[Lemma 2: $n = 2, 3, 4$]
+  \label{cor:lemma2-counts}
+  \lean{ObeliskV6.Forms.Hyperbolic.count_Z2, ObeliskV6.Forms.Hyperbolic.count_Z3, ObeliskV6.Forms.Hyperbolic.count_Z4, ObeliskV6.Forms.Hyperbolic.list_Z2, ObeliskV6.Forms.Hyperbolic.subs_enumeration_agrees}
+  \leanok
+  \uses{thm:count-eq-divisors}
+  The hyperbolic metric group has $2, 2, 3$ Lagrangian subgroups for $n = 2, 3, 4$. For $n = 2$ they are $\{0, (0,1)\}$ and $\{0, (1,0)\}$.
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  Kernel evaluation. Lemma 2's own enumeration gives the same lists.
+\end{proof}
+
+\begin{theorem}[Quadratic, symmetric and alternating counts differ]
+  \label{thm:form-table}
+  \lean{ObeliskV6.Forms.Bilinear.table, ObeliskV6.Forms.Bilinear.quad_agrees, ObeliskV6.Forms.Bilinear.count_Z2_bilinear, ObeliskV6.Forms.Bilinear.extra_not_isotropic}
+  \leanok
+  \uses{def:lagrangians}
+  The self-orthogonal subgroups of order $n$ of $\mathbb{Z}/n \oplus \mathbb{Z}/n$ number $(2,3,3)$, $(2,2,4)$, $(3,5,7)$ for $n = 2, 3, 4$ and the forms $ab/n$, $(ab'+a'b)/n$, $(ab'-a'b)/n$.
+  For $n = 2$ the extra symmetric one is $\{0, (1,1)\}$, and $q(1,1) = 1/2 \ne 0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Kernel evaluation.
+\end{proof}
+
+\begin{lemma}[$p\mathbb{Z}/p^2$ is isotropic]
+  \label{lem:pZ-isotropic}
+  \lean{ObeliskV6.Forms.PrimeSquare.pZ_isotropic}
+  \leanok
+  For every $p$, $k$ and $i$: $p^2 \mid k (pi)^2$. So $p\mathbb{Z}/p^2$ is isotropic for $q(x) = kx^2/p^2$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $k(pi)^2 = p^2 \cdot k i^2$.
+\end{proof}
+
+\begin{theorem}[$(\mathbb{Z}/p^2, kx^2/p^2)$ has one Lagrangian subgroup, $p = 3, 5, 7$]
+  \label{thm:p2-unique}
+  \lean{ObeliskV6.Forms.PrimeSquare.p2_unique, ObeliskV6.Forms.PrimeSquare.count_Z9, ObeliskV6.Forms.PrimeSquare.z4_none}
+  \leanok
+  \uses{lem:pZ-isotropic}
+  For $p = 3, 5, 7$ and every $k$ prime to $p$, the only Lagrangian subgroup is $p\mathbb{Z}/p^2$. Lemma 2's case is $p = 3$: $\{0, 3, 6\}$.
+  Contrast: $\mathbb{Z}/4$ with $q = kx^2/8$, $k$ odd, has none.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Kernel evaluation.
+\end{proof}
+
+\begin{theorem}[Lemma 6: quadratic forms on $\mathbb{Z}/2 \oplus \mathbb{Z}/2$ with values in $\mathbb{Z}/4$]
+  \label{thm:mu4-counts}
+  \lean{ObeliskV6.Forms.Mu4.count_quadratic, ObeliskV6.Forms.Mu4.count_nondegenerate, ObeliskV6.Forms.Mu4.count_symmetric, ObeliskV6.Forms.Mu4.survivors, ObeliskV6.Forms.Mu4.swap_closed, ObeliskV6.Forms.Mu4.swap_involutive, ObeliskV6.Forms.Mu4.fixed_iff_survivor}
+  \leanok
+  There are $32$ quadratic forms; $16$ have $\mathrm{Bil}(q)((1,0),(0,1)) = 2$; $4$ of these are symmetric: $(q(1,0), q(0,1), q(1,1)) = (0,0,2), (1,1,0), (2,2,2), (3,3,0)$.
+  The exchange of the two factors maps the $16$ to themselves, and its fixed points are the $4$.
+  Cited, not proved: the identification with invertible bimodules and the criteria (Bhardwaj, D\'ecoppet, Schafer-Nameki and Yu, arXiv:2408.13302v3, Lemmas 4.2.4 and 4.2.5, Example 4.2.6).
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Kernel evaluation.
+\end{proof}
