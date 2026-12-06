@@ -23,6 +23,7 @@ Lean core only, no Mathlib.
   - `ImpliedBoundary.lean`: no cylinder is typed in. The two-setpoint rule gives `r ≤ 1` for
     every cell, and every point with `r = 1`, `0 ≤ h < 1` is a cell.
   - `Apex.lean`: `A` is the one point of each meridian of the cone that lies in neither field.
+  - `Symmetry.lean`: any relabelling of `θ` keeps every predicate and commutes with the swap.
   - `Geometry.lean`, `DomainBoundary.lean`, `Contraction.lean`: the swap `Φ` of the two
     setpoints, the two domains and their boundary, and contraction toward `A` (from obelisk-v5).
   - `SwapFields.lean`: fields on points under `Φ`. Any field splits into an even and an odd
@@ -39,8 +40,11 @@ Lean core only, no Mathlib.
   - `Readings/Distance.lean` adds a squared distance in a meridian.
   - `Readings/Locality.lean` adds a Hamiltonian and a relation saying which sites touch. It
     proves that `k` commutators with a local Hamiltonian reach at most `k` steps, the exact core
-    of the Lieb–Robinson bound. It does not yet use the primitives: which of Obelisk's sites
-    touch is not chosen.
+    of the Lieb–Robinson bound.
+  - `Readings/CellTouching.lean` applies it to cells. If cells touch when their setpoint
+    intervals meet, or when they share a setpoint depth, every two cells are two steps apart and
+    the cone says nothing after two commutators. With a chosen scale (grid levels) the cone is
+    real: one level per commutator.
 
 ### `ObeliskV6/`: mathematics from the cited papers
 
@@ -50,12 +54,15 @@ cocycles that are not coboundaries, Lagrangian subgroups of small metric groups,
 fusion ring, and others. [`lemmas/README.md`](lemmas/README.md) indexes them by lemma number and
 [`lemmas/DEFINITIONS.md`](lemmas/DEFINITIONS.md) quotes a source for each technical term.
 
-**These layers are not statements about the primitives.** Only two files join the two libraries,
+**These layers are not statements about the primitives.** Only three files join the two libraries,
 and each states the choice it makes to do so:
 
 - `Bridges/Meridian.lean` chooses `n` setpoint levels on one meridian. On that grid the exterior
   cells are the pairs `a ≤ b`, the boundary is `a = b`, the interior is `b < a`, and the swap is
   the transpose.
+- `Bridges/CellKernel.lean` uses the same grid. On its cells, what the totals at the two
+  setpoints miss is a sum of `(n − 1)(n − 2) / 2` unit squares, against `(n − 1)²` on the full
+  square without the cell rule.
 - `Bridges/Exchange.lean` chooses a labelling of those grid points by `ℤ/n ⊕ ℤ/n`. Under it the
   exchange of `Forms/Orthogonal.lean` is the swap, and the boundary is the diagonal, which is
   not a Lagrangian subgroup. The primitives give order only and no group law, so this labelling

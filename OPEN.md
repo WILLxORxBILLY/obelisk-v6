@@ -11,17 +11,22 @@ header says the same.
 - Under that labelling the boundary is the diagonal and is not a Lagrangian subgroup
   (`Bridges.Exchange.diagonal_not_isotropic`). So "a Lagrangian subgroup is a way the two fields
   meet" is not a theorem here, and under this labelling it is false of the boundary itself.
-- `Bridges.Meridian` restates the totals/hidden split on the full `n × n` grid. The exterior
-  cells are the half `a ≤ b`. On that half the count is `Obelisk.EndpointKernel`'s
-  `(n − 1)(n − 2) / 2`, proved separately; the two are not joined.
+- `Bridges.CellKernel` joins the grid to `Obelisk.EndpointKernel`: on the cells of the grid, what
+  the totals at the two setpoints miss is `(n − 1)(n − 2) / 2` unit squares. It is not joined to
+  `ObeliskV6.Tables`, whose split is on the full square; the two counts are compared in the
+  module header, not in a theorem.
 
 ## About the primitives
-- `Obelisk.Readings.Locality` needs a relation saying which sites touch. None is chosen for
-  Obelisk's sites, so the commutator cone is not yet a statement about the two fields.
+- `Obelisk.Readings.CellTouching` tries the touching rules that use only the setpoints (intervals
+  meet; a shared setpoint depth). Under both, every two cells are two steps apart, so the
+  commutator cone says nothing after two commutators. A cone exists once a scale is chosen
+  (grid levels, `grid_cone_commutes`). No scale comes from the primitives; which one to use is
+  open.
 - `Obelisk.SwapFields` is stated for fields on all points. It is not restricted to the cone and
   the cells, and says nothing about which fields occur.
 - Nothing here uses the reference `A` beyond locating it (`Obelisk.Apex`).
-- Rotation in `θ` appears in no theorem: every statement is on one meridian.
+- `Obelisk.Symmetry` shows every relabelling of `θ` preserves every predicate and commutes with
+  the swap. No theorem relates different meridians beyond that.
 - Still in obelisk-v5 and not ported: the measure and volume files, the dynamics files, and the
   remaining distance statements of `SlopeFamily` (isometry, reflection, slice duality).
 

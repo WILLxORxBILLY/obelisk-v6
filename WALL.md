@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 337 theorems, 200 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 373 theorems, 206 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -268,6 +268,75 @@ Definitions locked: `x`, `y`.
   Obelisk.cone_outside_fields_eq_apex {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
     [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ)
     (h : Obelisk.InCone p ∧ ¬Obelisk.InInterior p ∧ ¬Obelisk.IsExteriorSite p) : p = Obelisk.apex p.θ
+  ```
+
+### Symmetries of the primitives: any relabelling of θ, and the swap
+`Obelisk/Symmetry.lean`
+Definitions locked: `relabel`.
+- `Obelisk.relabel_id` (axioms: none)
+
+  ```lean
+  Obelisk.relabel_id {α Θ : Type} (p : Obelisk.Pt α Θ) : Obelisk.relabel id p = p
+  ```
+- `Obelisk.relabel_comp` (axioms: none)
+
+  ```lean
+  Obelisk.relabel_comp {α Θ : Type} (g g' : Θ → Θ) (p : Obelisk.Pt α Θ) :
+    Obelisk.relabel g (Obelisk.relabel g' p) = Obelisk.relabel (g ∘ g') p
+  ```
+- `Obelisk.relabel_inCone` (axioms: none)
+
+  ```lean
+  Obelisk.relabel_inCone {α Θ : Type} [Lean.Grind.CommRing α] [LE α] (g : Θ → Θ) (p : Obelisk.Pt α Θ) :
+    Obelisk.InCone (Obelisk.relabel g p) ↔ Obelisk.InCone p
+  ```
+- `Obelisk.relabel_inInterior` (axioms: none)
+
+  ```lean
+  Obelisk.relabel_inInterior {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] (g : Θ → Θ) (p : Obelisk.Pt α Θ) :
+    Obelisk.InInterior (Obelisk.relabel g p) ↔ Obelisk.InInterior p
+  ```
+- `Obelisk.relabel_onInterface` (axioms: none)
+
+  ```lean
+  Obelisk.relabel_onInterface {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] (g : Θ → Θ) (p : Obelisk.Pt α Θ) :
+    Obelisk.OnLateralInterface (Obelisk.relabel g p) ↔ Obelisk.OnLateralInterface p
+  ```
+- `Obelisk.relabel_isExteriorSite` (axioms: none)
+
+  ```lean
+  Obelisk.relabel_isExteriorSite {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] (g : Θ → Θ) (p : Obelisk.Pt α Θ) :
+    Obelisk.IsExteriorSite (Obelisk.relabel g p) ↔ Obelisk.IsExteriorSite p
+  ```
+- `Obelisk.relabel_radialSetpoint` (axioms: none)
+
+  ```lean
+  Obelisk.relabel_radialSetpoint {α Θ : Type} [Lean.Grind.CommRing α] (g : Θ → Θ) (p : Obelisk.Pt α Θ) :
+    Obelisk.radialSetpoint (Obelisk.relabel g p) = Obelisk.relabel g (Obelisk.radialSetpoint p)
+  ```
+- `Obelisk.relabel_verticalSetpoint` (axioms: none)
+
+  ```lean
+  Obelisk.relabel_verticalSetpoint {α Θ : Type} [Lean.Grind.CommRing α] (g : Θ → Θ) (p : Obelisk.Pt α Θ) :
+    Obelisk.verticalSetpoint (Obelisk.relabel g p) = Obelisk.relabel g (Obelisk.verticalSetpoint p)
+  ```
+- `Obelisk.relabel_isCell` (axioms: none)
+
+  ```lean
+  Obelisk.relabel_isCell {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] (g : Θ → Θ) (p : Obelisk.Pt α Θ) :
+    Obelisk.IsCell (Obelisk.relabel g p) ↔ Obelisk.IsCell p
+  ```
+- `Obelisk.relabel_apex` (axioms: none)
+
+  ```lean
+  Obelisk.relabel_apex {α Θ : Type} [Lean.Grind.CommRing α] (g : Θ → Θ) (θ : Θ) :
+    Obelisk.relabel g (Obelisk.apex θ) = Obelisk.apex (g θ)
+  ```
+- `Obelisk.swap_relabel` (axioms: none)
+
+  ```lean
+  Obelisk.swap_relabel {α Θ : Type} [Lean.Grind.CommRing α] (g : Θ → Θ) (p : Obelisk.Pt α Θ) :
+    Obelisk.swap (Obelisk.relabel g p) = Obelisk.relabel g (Obelisk.swap p)
   ```
 
 ### The two domains and their boundary
@@ -1297,6 +1366,135 @@ Definitions locked: `LocalAlgebra`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `t
     (read : St → Op → Int) (ψ φ : St) (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (K : Nat)
     (hagree : ∀ (b : Op), A.SuppIn b (Obelisk.Readings.Locality.ball adj K X) → read ψ b = read φ b) (k : Nat) :
     k ≤ K → Obelisk.Readings.Locality.transcript A H read ψ a k = Obelisk.Readings.Locality.transcript A H read φ a k
+  ```
+
+### Reading: which cells touch, and what the commutator cone then says
+`Obelisk/Readings/CellTouching.lean`
+Definitions locked: `withDepths`, `Overlap`, `ShareLevel`, `GridNear`.
+- `Obelisk.Readings.CellTouching.x_withDepths` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.x_withDepths {α Θ : Type} [Lean.Grind.CommRing α] (u v : α) (θ : Θ) :
+    Obelisk.ThreeOrders.x (Obelisk.Readings.CellTouching.withDepths u v θ) = u
+  ```
+- `Obelisk.Readings.CellTouching.y_withDepths` (axioms: propext)
+
+  ```lean
+  Obelisk.Readings.CellTouching.y_withDepths {α Θ : Type} [Lean.Grind.CommRing α] (u v : α) (θ : Θ) :
+    Obelisk.ThreeOrders.y (Obelisk.Readings.CellTouching.withDepths u v θ) = v
+  ```
+- `Obelisk.Readings.CellTouching.withDepths_isCell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.withDepths_isCell {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (u v : α) (θ : Θ) :
+    Obelisk.IsCell (Obelisk.Readings.CellTouching.withDepths u v θ) ↔ 0 < u ∧ u ≤ v ∧ v ≤ 1
+  ```
+- `Obelisk.Readings.CellTouching.overlap_two_steps` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.overlap_two_steps {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p q : Obelisk.Pt α Θ) (hp : Obelisk.IsCell p)
+    (hq : Obelisk.IsCell q) :
+    ∃ (r : Obelisk.Pt α Θ), Obelisk.Readings.CellTouching.Overlap p r ∧ Obelisk.Readings.CellTouching.Overlap r q
+  ```
+- `Obelisk.Readings.CellTouching.shareLevel_two_steps` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.shareLevel_two_steps {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p q : Obelisk.Pt α Θ) (hp : Obelisk.IsCell p)
+    (hq : Obelisk.IsCell q) :
+    ∃ (r : Obelisk.Pt α Θ), Obelisk.Readings.CellTouching.ShareLevel p r ∧ Obelisk.Readings.CellTouching.ShareLevel r q
+  ```
+- `Obelisk.Readings.CellTouching.ball_two_of_two_steps` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.CellTouching.ball_two_of_two_steps {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    (adj : Obelisk.Pt α Θ → Obelisk.Pt α Θ → Prop)
+    (two : ∀ (p q : Obelisk.Pt α Θ), Obelisk.IsCell p → Obelisk.IsCell q → ∃ (r : Obelisk.Pt α Θ), adj p r ∧ adj r q)
+    (X : Obelisk.Pt α Θ → Prop) (p : Obelisk.Pt α Θ) (hX : X p) (hp : Obelisk.IsCell p) (q : Obelisk.Pt α Θ)
+    (hq : Obelisk.IsCell q) : Obelisk.Readings.Locality.ball adj 2 X q
+  ```
+- `Obelisk.Readings.CellTouching.overlap_ball_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.overlap_ball_two {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (X : Obelisk.Pt α Θ → Prop) (p : Obelisk.Pt α Θ) (hX : X p)
+    (hp : Obelisk.IsCell p) (q : Obelisk.Pt α Θ) (hq : Obelisk.IsCell q) :
+    Obelisk.Readings.Locality.ball Obelisk.Readings.CellTouching.Overlap 2 X q
+  ```
+- `Obelisk.Readings.CellTouching.shareLevel_ball_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.shareLevel_ball_two {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (X : Obelisk.Pt α Θ → Prop)
+    (p : Obelisk.Pt α Θ) (hX : X p) (hp : Obelisk.IsCell p) (q : Obelisk.Pt α Θ) (hq : Obelisk.IsCell q) :
+    Obelisk.Readings.Locality.ball Obelisk.Readings.CellTouching.ShareLevel 2 X q
+  ```
+- `Obelisk.Readings.CellTouching.no_cone_of_two_steps` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.CellTouching.no_cone_of_two_steps {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    (adj : Obelisk.Pt α Θ → Obelisk.Pt α Θ → Prop)
+    (two : ∀ (p q : Obelisk.Pt α Θ), Obelisk.IsCell p → Obelisk.IsCell q → ∃ (r : Obelisk.Pt α Θ), adj p r ∧ adj r q)
+    (X Y : Obelisk.Pt α Θ → Prop) (p : Obelisk.Pt α Θ) (hX : X p) (hp : Obelisk.IsCell p) (k : Nat) (hk : 2 ≤ k)
+    (hfar : ∀ (s : Obelisk.Pt α Θ), ¬(Obelisk.Readings.Locality.ball adj k X s ∧ Y s)) (q : Obelisk.Pt α Θ) :
+    Y q → ¬Obelisk.IsCell q
+  ```
+- `Obelisk.Readings.CellTouching.overlap_no_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.overlap_no_cone {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (X Y : Obelisk.Pt α Θ → Prop) (p : Obelisk.Pt α Θ) (hX : X p)
+    (hp : Obelisk.IsCell p) (k : Nat) (hk : 2 ≤ k)
+    (hfar : ∀ (s : Obelisk.Pt α Θ), ¬(Obelisk.Readings.Locality.ball Obelisk.Readings.CellTouching.Overlap k X s ∧ Y s))
+    (q : Obelisk.Pt α Θ) : Y q → ¬Obelisk.IsCell q
+  ```
+- `Obelisk.Readings.CellTouching.shareLevel_no_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.shareLevel_no_cone {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (X Y : Obelisk.Pt α Θ → Prop)
+    (p : Obelisk.Pt α Θ) (hX : X p) (hp : Obelisk.IsCell p) (k : Nat) (hk : 2 ≤ k)
+    (hfar :
+      ∀ (s : Obelisk.Pt α Θ), ¬(Obelisk.Readings.Locality.ball Obelisk.Readings.CellTouching.ShareLevel k X s ∧ Y s))
+    (q : Obelisk.Pt α Θ) : Y q → ¬Obelisk.IsCell q
+  ```
+- `Obelisk.Readings.CellTouching.overlap_not_one_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.overlap_not_one_step :
+    Obelisk.IsCell (Obelisk.Readings.CellTouching.withDepths (1 / 4) (1 / 2) ()) ∧
+      Obelisk.IsCell (Obelisk.Readings.CellTouching.withDepths (3 / 4) 1 ()) ∧
+        ¬Obelisk.Readings.CellTouching.Overlap (Obelisk.Readings.CellTouching.withDepths (1 / 4) (1 / 2) ())
+            (Obelisk.Readings.CellTouching.withDepths (3 / 4) 1 ())
+  ```
+- `Obelisk.Readings.CellTouching.shareLevel_not_one_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.shareLevel_not_one_step :
+    ¬Obelisk.Readings.CellTouching.ShareLevel (Obelisk.Readings.CellTouching.withDepths (1 / 4) (1 / 2) ())
+        (Obelisk.Readings.CellTouching.withDepths (3 / 4) 1 ())
+  ```
+- `Obelisk.Readings.CellTouching.grid_ball` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.grid_ball (u : Nat × Nat) (k : Nat) (v : Nat × Nat)
+    (h : Obelisk.Readings.Locality.ball Obelisk.Readings.CellTouching.GridNear k (fun (x : Nat × Nat) => x = u) v) :
+    v.fst ≤ u.fst + k ∧ u.fst ≤ v.fst + k ∧ v.snd ≤ u.snd + k ∧ u.snd ≤ v.snd + k
+  ```
+- `Obelisk.Readings.CellTouching.grid_cone_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellTouching.grid_cone_commutes {Op : Type} (A : Obelisk.Readings.Locality.LocalAlgebra (Nat × Nat) Op)
+    (H : List (Op × (Nat × Nat → Prop)))
+    (hH :
+      ∀ (t : Op × (Nat × Nat → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ Obelisk.Readings.Locality.IsLocal Obelisk.Readings.CellTouching.GridNear t.snd)
+    (a b : Op) (u : Nat × Nat) (Y : Nat × Nat → Prop) (ha : A.SuppIn a fun (x : Nat × Nat) => x = u) (hb : A.SuppIn b Y)
+    (k : Nat)
+    (hfar : ∀ (v : Nat × Nat), Y v → u.fst + k < v.fst ∨ v.fst + k < u.fst ∨ u.snd + k < v.snd ∨ v.snd + k < u.snd) :
+    A.br (Obelisk.Readings.Locality.adPow A H k a) b = A.zero
   ```
 
 ## Sums
@@ -2636,4 +2834,102 @@ Definitions locked: `Levels`, `gridPt`, `lv2`, `lv4`, `sample`, `hiddenPart`.
 
   ```lean
   ObeliskV6.Bridges.Exchange.swap_fixes_no_Ld_two (d : Nat) (hd : d ∣ 2) : d ≠ 2 / d
+  ```
+
+### Bridges: what the totals at the two setpoints cannot see, on the cells of a meridian grid (joins `Obelisk` to the grid)
+`ObeliskV6/Bridges/CellKernel.lean`
+Definitions locked: `cellSample`.
+- `ObeliskV6.Bridges.CellKernel.x_gridPt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CellKernel.x_gridPt {α Θ : Type} [Lean.Grind.CommRing α] (x : Nat → α) (θ : Θ) (a b : Nat) :
+    Obelisk.ThreeOrders.x (ObeliskV6.Bridges.Meridian.gridPt x θ a b) = x a
+  ```
+- `ObeliskV6.Bridges.CellKernel.y_gridPt` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.CellKernel.y_gridPt {α Θ : Type} [Lean.Grind.CommRing α] (x : Nat → α) (θ : Θ) (a b : Nat) :
+    Obelisk.ThreeOrders.y (ObeliskV6.Bridges.Meridian.gridPt x θ a b) = x b
+  ```
+- `ObeliskV6.Bridges.CellKernel.cellSample_below` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CellKernel.cellSample_below {α Θ : Type} [Lean.Grind.CommRing α] (x : Nat → α) (θ : Θ)
+    (f : Obelisk.Pt α Θ → Rat) (i j : Nat) : j < i → ObeliskV6.Bridges.CellKernel.cellSample x θ f i j = 0
+  ```
+- `ObeliskV6.Bridges.CellKernel.cellSample_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CellKernel.cellSample_sub {α Θ : Type} [Lean.Grind.CommRing α] (x : Nat → α) (θ : Θ)
+    (f g : Obelisk.Pt α Θ → Rat) (a b : Nat) :
+    ObeliskV6.Bridges.CellKernel.cellSample x θ (fun (p : Obelisk.Pt α Θ) => f p - g p) a b =
+      ObeliskV6.Bridges.CellKernel.cellSample x θ f a b - ObeliskV6.Bridges.CellKernel.cellSample x θ g a b
+  ```
+- `ObeliskV6.Bridges.CellKernel.cellSample_of_cell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CellKernel.cellSample_of_cell {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] {x : Nat → α} {n : Nat} (L : ObeliskV6.Bridges.Meridian.Levels x n)
+    (θ : Θ) (f : Obelisk.Pt α Θ → Rat) {a b : Nat} (ha : a < n) (hb : b < n)
+    (hc : Obelisk.IsCell (ObeliskV6.Bridges.Meridian.gridPt x θ a b)) :
+    ObeliskV6.Bridges.CellKernel.cellSample x θ f a b = f (ObeliskV6.Bridges.Meridian.gridPt x θ a b)
+  ```
+- `ObeliskV6.Bridges.CellKernel.cellSample_of_not_cell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CellKernel.cellSample_of_not_cell {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] {x : Nat → α} {n : Nat}
+    (L : ObeliskV6.Bridges.Meridian.Levels x n) (θ : Θ) (f : Obelisk.Pt α Θ → Rat) {a b : Nat} (ha : a < n) (hb : b < n)
+    (hc : ¬Obelisk.IsCell (ObeliskV6.Bridges.Meridian.gridPt x θ a b)) :
+    ObeliskV6.Bridges.CellKernel.cellSample x θ f a b = 0
+  ```
+- `ObeliskV6.Bridges.CellKernel.square_on_cells` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CellKernel.square_on_cells {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] {x : Nat → α} {n : Nat} (L : ObeliskV6.Bridges.Meridian.Levels x n)
+    (θ : Θ) {a b : Nat} (ha : 0 < a) (hab : a < b) (hb : b < n) :
+    Obelisk.IsCell (ObeliskV6.Bridges.Meridian.gridPt x θ (a - 1) (b - 1)) ∧
+      Obelisk.IsCell (ObeliskV6.Bridges.Meridian.gridPt x θ a b) ∧
+        Obelisk.IsCell (ObeliskV6.Bridges.Meridian.gridPt x θ (a - 1) b) ∧
+          Obelisk.IsCell (ObeliskV6.Bridges.Meridian.gridPt x θ a (b - 1))
+  ```
+- `ObeliskV6.Bridges.CellKernel.cell_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CellKernel.cell_kernel {α Θ : Type} [Lean.Grind.CommRing α] (x : Nat → α) (θ : Θ)
+    (f : Obelisk.Pt α Θ → Rat) (n : Nat) :
+    Obelisk.EndpointKernel.zeroMargins n (ObeliskV6.Bridges.CellKernel.cellSample x θ f) ↔
+      ∃ (c : Obelisk.EndpointKernel.Grid),
+        (∀ (a b : Nat), ¬(0 < a ∧ a < b ∧ b < n) → c a b = 0) ∧
+          ∀ (i j : Nat),
+            i < n → j < n → ObeliskV6.Bridges.CellKernel.cellSample x θ f i j = Obelisk.EndpointKernel.squareSum c i j
+  ```
+- `ObeliskV6.Bridges.CellKernel.same_totals_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CellKernel.same_totals_iff {α Θ : Type} [Lean.Grind.CommRing α] (x : Nat → α) (θ : Θ)
+    (f g : Obelisk.Pt α Θ → Rat) (n : Nat) :
+    ((∀ (i : Nat),
+          i < n →
+            Obelisk.sumTo n (ObeliskV6.Bridges.CellKernel.cellSample x θ f i) =
+              Obelisk.sumTo n (ObeliskV6.Bridges.CellKernel.cellSample x θ g i)) ∧
+        ∀ (j : Nat),
+          j < n →
+            (Obelisk.sumTo n fun (i : Nat) => ObeliskV6.Bridges.CellKernel.cellSample x θ f i j) =
+              Obelisk.sumTo n fun (i : Nat) => ObeliskV6.Bridges.CellKernel.cellSample x θ g i j) ↔
+      ∃ (c : Obelisk.EndpointKernel.Grid),
+        (∀ (a b : Nat), ¬(0 < a ∧ a < b ∧ b < n) → c a b = 0) ∧
+          ∀ (i j : Nat),
+            i < n →
+              j < n →
+                ObeliskV6.Bridges.CellKernel.cellSample x θ f i j - ObeliskV6.Bridges.CellKernel.cellSample x θ g i j =
+                  Obelisk.EndpointKernel.squareSum c i j
+  ```
+- `ObeliskV6.Bridges.CellKernel.cell_kernel_count` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CellKernel.cell_kernel_count (n : Nat) :
+    (∀ (a b : Nat), (a, b) ∈ Obelisk.EndpointKernel.corners n ↔ 0 < a ∧ a < b ∧ b < n) ∧
+      2 * (Obelisk.EndpointKernel.corners n).length = (n - 1) * (n - 2)
   ```

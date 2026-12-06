@@ -5,6 +5,7 @@ import Obelisk.Geometry
 import Obelisk.ThreeOrders
 import Obelisk.ImpliedBoundary
 import Obelisk.Apex
+import Obelisk.Symmetry
 import Obelisk.DomainBoundary
 import Obelisk.Contraction
 import Obelisk.Pairs
@@ -16,3 +17,4 @@ import Obelisk.SlopeOne
 -- Readings: each names what it adds to the primitives.
 import Obelisk.Readings.Distance
 import Obelisk.Readings.Locality
+import Obelisk.Readings.CellTouching
