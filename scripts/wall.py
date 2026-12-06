@@ -8,7 +8,7 @@ nothing; it is the guard files in a form a person can read.
   python3 scripts/wall.py           write WALL.md
   python3 scripts/wall.py --check   exit 2 if WALL.md is out of date
 
-"Not built" does not go here. It goes in lemmas/OPEN-ITEMS.md.
+"Not built" does not go here. It goes in OPEN.md.
 """
 import pathlib, re, sys
 
@@ -94,7 +94,7 @@ def render():
         "Each statement and each axiom list below is Lean's own output, and `lake build` fails if",
         "either changes. A theorem marked **takes a cited hypothesis** is proved from a fact taken",
         "from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not proved here.",
-        "What is not built is in `lemmas/OPEN-ITEMS.md`, not here. The dependency smoke test",
+        "What is not built is in `OPEN.md`, not here. The dependency smoke test",
         "(`ObeliskV6/Smoke/`) is not a result and is not listed.\n",
         f"Totals: {n_thm} theorems, {n_def} definitions locked, {n_cond} theorem(s) that take a cited "
         "hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.\n",
