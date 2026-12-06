@@ -33,6 +33,11 @@ From the source, not proved here:
   moving an `e` particle to the end changes one into the other (§3.2): one boundary, with a boson
   end and a fermion end that convert into each other; at an `A₂` end, a semion or anti-semion (§3.3);
 * "The algebra A₂ does not have an analogue in 2 + 1D" (§3.3);
+* the fermion: `q(1) = +1` is a boson and `q(1) = −1` a fermion (self-statistics). Johnson-Freyd,
+  arXiv:2011.11165 (abstract): "There is exactly one bosonic (3+1)-dimensional topological order
+  whose only nontrivial particle is an emergent boson" and "exactly two … whose only nontrivial
+  particle is an emergent fermion" (spin-ℤ₂ gauge theory and an anomalous version). Reading
+  `q = −1` here as that emergent fermion is my reading, not proved;
 * the invertible wall `φ` (`φ² ≃ Id`) exchanges `A₁` and `A₂`; it is the identity on objects with
   `φ_{m,m,m} = −1`, i.e. it flips the associator (§3.4). On the two pairs `{A₁, A₂}` the swap in (4)
   is the involution exchanging them, as `φ` is; no structure-level reading of `φ` is claimed;

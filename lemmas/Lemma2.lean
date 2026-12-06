@@ -35,7 +35,12 @@ self-orthogonal subgroups of order `n` on `ℤ/n ⊕ ℤ/n` is also kernel-check
 | 3 | 2 | 2 | 4 |
 | 4 | 3 | 5 | 7 |
 
-Only the quadratic column counts bosonic boundaries; the other two forget `q` and keep only a pairing.
+For the 2+1D bulks of this lemma, only the quadratic column counts bosonic boundaries; the other
+two forget `q` and keep only a pairing. One dimension up, Bhardwaj–Décoppet–Schafer-Nameki–Yu
+(arXiv:2408.13302v3, abstract and §1) describe the surface defects of the SymTFT of `3Vect(A[1])`
+by `A ⊕ Â` "equipped with the canonical alternating 2-form", so the alternating column is the
+form on that line. That its counts (3, 4, 7) are the gapped boundaries of that bulk is not
+claimed here.
 
 All of it is counting only: CORE. These are invertible (group) symmetries; the first
 non-invertible case (Ising) is not in this lemma.
