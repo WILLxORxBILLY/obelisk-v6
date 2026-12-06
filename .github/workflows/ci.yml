@@ -1,0 +1,113 @@
+# Obelisk v6 CI.
+# Three jobs:
+#   build      lake build (incl. Guardrails), source audit, checkdecls
+#   kernel     lake check: export + replay through the kernel, standard axioms only (needs Linux bwrap)
+#   blueprint  leanblueprint web + checkdecls; uploads the site as an artifact (no Pages deploy)
+name: v6 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      paranoid:
+        description: "Also run the external kernels bundled with Lean (lake check --paranoid)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, guardrails, audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build (Mathlib cache, lake build incl. Guardrails)
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Source audit (axiom / sorry / escape hatches)
+        run: python3 scripts/audit.py
+
+      - name: Blueprint names exist (checkdecls)
+        run: lake exe checkdecls blueprint/lean_decls
+
+      - name: Lean-core lemmas compile on this toolchain
+        run: for f in lemmas/*.lean; do echo "== $f"; lake env lean "$f"; done
+
+  kernel:
+    name: Kernel replay (lake check)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build first (lake check needs lake-manifest.json and a prior build)
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Install bubblewrap and allow unprivileged user namespaces
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor; bwrap needs them.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --version
+
+      - name: lake check
+        run: |
+          if [ "${{ inputs.paranoid }}" = "true" ]; then
+            lake check --paranoid
+          else
+            lake check
+          fi
+
+  blueprint:
+    name: Blueprint (web + checkdecls)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build Lean project (checkdecls needs the compiled library)
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Install Graphviz and leanblueprint
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y graphviz libgraphviz-dev
+          python3 -m pip install --upgrade pip
+          python3 -m pip install leanblueprint
+
+      - name: Build blueprint website
+        run: leanblueprint web
+
+      - name: Every \lean{...} name exists
+        run: leanblueprint checkdecls
+
+      - name: Upload blueprint site
+        uses: actions/upload-artifact@v4
+        with:
+          name: blueprint-web
+          path: blueprint/web
