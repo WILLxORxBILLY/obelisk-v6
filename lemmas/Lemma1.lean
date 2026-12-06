@@ -15,15 +15,16 @@ Proved for every `n`:
   `r a + c b` plus a hidden part (`split`), and the split is unique: a totals-form table that is
   hidden is zero (`totals_meet_hidden`).
 
-Checked by the kernel at small `n` only (not proved for general `n`):
-* (c) with `Q t` = sum of all 2×2 permanents, `2·Q t = (Σt)² − Σ rows² − Σ cols² + Σ t²`
-  (`Q_formula_2/3/4`). From it, on the hidden part `Q = ½ Σ t²` (`Q_hidden`, any `n` where the
-  formula holds). The cross term with the totals part is zero (`cross_zero_2/3`), and on the totals
-  part with total zero
-  `2·Q = −(n−1)·(n·Σr² + n·Σs² − 2(Σr)²)` (`Q_totals_2/3`), which is `≤ 0` by Cauchy–Schwarz
-  (hand, standard; not formalised).
-* (d) one square of size `s` raises the permanent of the all-ones table by `2·(n−2)!·s²`
-  (`perm_square_2/3/4`).
+Proved for every `n` (c): with `Q t` = sum of all 2×2 permanents,
+* `2·Q t = (Σt)² − Σ rows² − Σ cols² + Σ t²` (`Q_formula`);
+* on the hidden part `2Q = Σ t² ≥ 0` (`Q_hidden_all`);
+* the cross term between a hidden table and any totals-form table is zero (`cross_zero`);
+* on the totals part with total zero `2Q = −(n−1)·(n·Σr² + n·Σs² − 2(Σr)²)` (`Q_totals`), and this
+  is `≤ 0` (`Q_totals_nonpos`, via counting Cauchy–Schwarz `cauchy`).
+So the pairing directions and the endpoint directions have opposite sign under one count.
+
+Checked by the kernel at `n = 2, 3, 4` only (d): one square of size `s` raises the permanent of the
+all-ones table by `2·(n−2)!·s²` (`perm_square_2/3/4`).
 
 Source: Will's "matrix and submatrix" and "we measure by 2s" (side chat, 5 Dec 2026); the split
 by the sum of 2×2 permanents is the referee's amendment. Tags: all of it is CORE (counting only).
@@ -279,12 +280,124 @@ def QFormula (n : Nat) (t : Nat → Nat → Int) : Prop :=
   2 * Q n t = total n t * total n t - S n (fun a => rowSum n t a * rowSum n t a)
     - S n (fun b => colSum n t b * colSum n t b) + sumSq n t
 
-theorem Q_formula_2 (t : Nat → Nat → Int) : QFormula 2 t := by
-  simp only [QFormula, Q, sumSq, total, rowSum, colSum, S]; grind
-theorem Q_formula_3 (t : Nat → Nat → Int) : QFormula 3 t := by
-  simp only [QFormula, Q, sumSq, total, rowSum, colSum, S]; grind
-theorem Q_formula_4 (t : Nat → Nat → Int) : QFormula 4 t := by
-  simp only [QFormula, Q, sumSq, total, rowSum, colSum, S]; grind
+/-! ### The formula for every `n` -/
+
+theorem S_dprod (n m : Nat) (a b : Nat → Int) :
+    S n (fun i => S m (fun k => a i * b k)) = S n a * S m b := by
+  rw [S_ext (g := fun i => a i * S m b) (fun i _ => S_mul m (a i) b)]
+  exact S_mul_right n (S m b) a
+
+theorem S_diag (n : Nat) (g : Nat → Nat → Int) :
+    S n (fun i => S n (fun k => if i = k then g i k else 0)) = S n (fun i => g i i) := by
+  apply S_ext; intro i hi
+  have h2 : S n (fun k => if i = k then g i k else 0) =
+      S n (fun k => g i k * (if i = k then 1 else 0)) :=
+    S_ext (fun k _ => by by_cases h : i = k <;> simp [h])
+  rw [h2, S_pick', if_pos hi]
+
+/-- Split a full double sum into below, on and above the diagonal. -/
+theorem S_tri (n : Nat) (g : Nat → Nat → Int) :
+    S n (fun i => S n (fun k => g i k)) =
+      S n (fun i => S n (fun k => if i < k then g i k else 0))
+      + S n (fun i => g i i)
+      + S n (fun i => S n (fun k => if i < k then g k i else 0)) := by
+  have e : S n (fun i => S n (fun k => g i k)) =
+      S n (fun i => S n (fun k => if i < k then g i k else 0)
+        + S n (fun k => if i = k then g i k else 0)
+        + S n (fun k => if k < i then g i k else 0)) := by
+    apply S_ext; intro i _
+    have h3 : S n (fun k => g i k) = S n (fun k => (if i < k then g i k else 0)
+        + (if i = k then g i k else 0) + (if k < i then g i k else 0)) :=
+      S_ext (fun k _ => by
+        by_cases h1 : i < k <;> by_cases h2 : i = k <;> by_cases h4 : k < i <;>
+          simp [h1, h2, h4] <;> omega)
+    rw [h3, S_add, S_add]
+  have sw : S n (fun i => S n (fun k => if k < i then g i k else 0)) =
+      S n (fun i => S n (fun k => if i < k then g k i else 0)) :=
+    S_swap n n (fun x y => if x < y then g y x else 0)
+  rw [e, S_add, S_add, S_diag, sw]
+
+/-- `Σ_{i<k} (g i k + g k i) = Σ_{i,k} g i k − Σ_i g i i`. -/
+theorem S_pairs (n : Nat) (g : Nat → Nat → Int) :
+    S n (fun i => S n (fun k => if i < k then g i k + g k i else 0)) =
+      S n (fun i => S n (fun k => g i k)) - S n (fun i => g i i) := by
+  have e : S n (fun i => S n (fun k => if i < k then g i k + g k i else 0)) =
+      S n (fun i => S n (fun k => if i < k then g i k else 0)
+        + S n (fun k => if i < k then g k i else 0)) := by
+    apply S_ext; intro i _
+    have h3 : S n (fun k => if i < k then g i k + g k i else 0) =
+        S n (fun k => (if i < k then g i k else 0) + (if i < k then g k i else 0)) :=
+      S_ext (fun k _ => by by_cases h : i < k <;> simp [h])
+    rw [h3, S_add]
+  rw [e, S_add]
+  have h := S_tri n g
+  omega
+
+/-- **(c) The formula, for every `n`:** `2Q = (Σt)² − Σ rows² − Σ cols² + Σ t²`. -/
+theorem Q_formula (n : Nat) (t : Nat → Nat → Int) : QFormula n t := by
+  -- for a fixed pair of rows, the sum over column pairs
+  have inner : ∀ i k,
+      S n (fun j => S n (fun l => if j < l then t i j * t k l + t i l * t k j else 0))
+        = rowSum n t i * rowSum n t k - S n (fun j => t i j * t k j) := by
+    intro i k
+    have h := S_pairs n (fun j l => t i j * t k l)
+    have hd : S n (fun j => S n (fun l => t i j * t k l)) = rowSum n t i * rowSum n t k :=
+      S_dprod n n (fun j => t i j) (fun l => t k l)
+    have h' : S n (fun j => S n (fun l => if j < l then t i j * t k l + t i l * t k j else 0))
+        = S n (fun j => S n (fun l => t i j * t k l)) - S n (fun j => t i j * t k j) := h
+    rw [h', hd]
+  have hQ : Q n t = S n (fun i => S n (fun k => if i < k then
+      rowSum n t i * rowSum n t k - S n (fun j => t i j * t k j) else 0)) := by
+    unfold Q; apply S_ext; intro i _; apply S_ext; intro k _
+    by_cases h : i < k
+    · rw [if_pos h, if_pos h, inner]
+    · rw [if_neg h, if_neg h]
+  have sym : ∀ i k, rowSum n t k * rowSum n t i - S n (fun j => t k j * t i j)
+      = rowSum n t i * rowSum n t k - S n (fun j => t i j * t k j) := by
+    intro i k
+    rw [Int.mul_comm (rowSum n t k),
+      S_ext (f := fun j => t k j * t i j) (g := fun j => t i j * t k j)
+        (fun j _ => Int.mul_comm _ _)]
+  have two : 2 * Q n t = S n (fun i => S n (fun k => if i < k then
+      (rowSum n t i * rowSum n t k - S n (fun j => t i j * t k j))
+      + (rowSum n t k * rowSum n t i - S n (fun j => t k j * t i j)) else 0)) := by
+    rw [hQ, ← S_mul]; apply S_ext; intro i _; rw [← S_mul]; apply S_ext; intro k _
+    by_cases h : i < k
+    · rw [if_pos h, if_pos h, sym]; omega
+    · rw [if_neg h, if_neg h]; simp
+  have pp : S n (fun i => S n (fun k => if i < k then
+      (rowSum n t i * rowSum n t k - S n (fun j => t i j * t k j))
+      + (rowSum n t k * rowSum n t i - S n (fun j => t k j * t i j)) else 0))
+      = S n (fun i => S n (fun k => rowSum n t i * rowSum n t k - S n (fun j => t i j * t k j)))
+        - S n (fun i => rowSum n t i * rowSum n t i - S n (fun j => t i j * t i j)) :=
+    S_pairs n (fun i k => rowSum n t i * rowSum n t k - S n (fun j => t i j * t k j))
+  -- the full double sum: (Σt)² − Σ cols²
+  have tri : S n (fun i => S n (fun k => S n (fun j => t i j * t k j))) =
+      S n (fun b => colSum n t b * colSum n t b) := by
+    have s1 : ∀ i, S n (fun k => S n (fun j => t i j * t k j)) =
+        S n (fun j => S n (fun k => t i j * t k j)) :=
+      fun i => S_swap n n (fun j k => t i j * t k j)
+    rw [S_ext (fun i _ => s1 i)]
+    have s2 : S n (fun i => S n (fun j => S n (fun k => t i j * t k j))) =
+        S n (fun j => S n (fun i => S n (fun k => t i j * t k j))) :=
+      S_swap n n (fun j i => S n (fun k => t i j * t k j))
+    rw [s2]
+    apply S_ext; intro j _
+    exact S_dprod n n (fun i => t i j) (fun k => t k j)
+  have full : S n (fun i => S n (fun k => rowSum n t i * rowSum n t k - S n (fun j => t i j * t k j)))
+      = total n t * total n t - S n (fun b => colSum n t b * colSum n t b) := by
+    rw [S_ext (g := fun i => S n (fun k => rowSum n t i * rowSum n t k)
+        - S n (fun k => S n (fun j => t i j * t k j)))
+      (fun i _ => S_sub n (fun k => rowSum n t i * rowSum n t k)
+        (fun k => S n (fun j => t i j * t k j))),
+      S_sub, S_dprod, tri]
+    rfl
+  have diag : S n (fun i => rowSum n t i * rowSum n t i - S n (fun j => t i j * t i j))
+      = S n (fun a => rowSum n t a * rowSum n t a) - sumSq n t :=
+    S_sub n (fun i => rowSum n t i * rowSum n t i) (fun i => S n (fun j => t i j * t i j))
+  unfold QFormula
+  rw [two, pp, full, diag]
+  omega
 
 /-- On the hidden part `2Q = Σ t²` (from the formula, for every `n` at which the formula holds). -/
 theorem Q_hidden (n : Nat) (t : Nat → Nat → Int) (hf : QFormula n t) (ht : Hidden n t) :
@@ -301,32 +414,197 @@ theorem Q_hidden (n : Nat) (t : Nat → Nat → Int) (hf : QFormula n t) (ht : H
 def B (n : Nat) (t u : Nat → Nat → Int) : Int :=
   Q n (fun a b => t a b + u a b) - Q n t - Q n u
 
-/-- **(c) cross term zero**: squares (hidden) against the totals form, at n = 2, 3, 4.
-The hidden table is the general combination of squares. -/
-theorem cross_zero_2 (c : Nat → Nat → Int) (r s : Nat → Int) :
-    B 2 (comb 1 c) (totals r s) = 0 := by
-  simp only [B, Q, comb, sq, ind, totals, S]; grind
-theorem cross_zero_3 (c : Nat → Nat → Int) (r s : Nat → Int) :
-    B 3 (comb 2 c) (totals r s) = 0 := by
-  simp only [B, Q, comb, sq, ind, totals, S]; grind
+/-! ### The sign split, for every `n` -/
 
-/-- **(c) totals part**, total zero imposed by `s (n−1) = −Σr − Σ_{b<n−1} s b`:
+theorem sq_nonneg' (x : Int) : 0 ≤ x * x := by
+  rcases Int.le_total 0 x with h | h
+  · exact Int.mul_nonneg h h
+  · have h' : 0 ≤ -x := Int.neg_nonneg_of_nonpos h
+    have := Int.mul_nonneg h' h'
+    rwa [Int.neg_mul_neg] at this
+
+theorem S_nonneg {k : Nat} {f : Nat → Int} (h : ∀ i, i < k → 0 ≤ f i) : 0 ≤ S k f := by
+  induction k with
+  | zero => simp [S]
+  | succ k ih => simp only [S]; have := ih (fun i hi => h i (by omega)); have := h k (by omega); omega
+
+theorem S_sq_add (k : Nat) (x y : Nat → Int) :
+    S k (fun i => (x i + y i) * (x i + y i)) =
+      S k (fun i => x i * x i) + 2 * S k (fun i => x i * y i) + S k (fun i => y i * y i) := by
+  induction k with
+  | zero => simp [S]
+  | succ k ih => simp only [S, ih]; grind
+
+theorem S_add3 (k : Nat) (f g h : Nat → Int) :
+    S k (fun i => f i + 2 * g i + h i) = S k f + 2 * S k g + S k h := by
+  induction k with
+  | zero => simp [S]
+  | succ k ih => simp only [S, ih]; grind
+
+/-- The polar form of `Q`, from the formula. -/
+theorem B_formula (n : Nat) (t u : Nat → Nat → Int) :
+    2 * B n t u = 2 * (total n t * total n u)
+      - 2 * S n (fun a => rowSum n t a * rowSum n u a)
+      - 2 * S n (fun b => colSum n t b * colSum n u b)
+      + 2 * S n (fun a => S n (fun b => t a b * u a b)) := by
+  have e1 := Q_formula n (fun a b => t a b + u a b)
+  have e2 := Q_formula n t
+  have e3 := Q_formula n u
+  unfold QFormula at e1 e2 e3
+  have hr : ∀ a, rowSum n (fun a b => t a b + u a b) a = rowSum n t a + rowSum n u a :=
+    fun a => S_add n _ _
+  have hc : ∀ b, colSum n (fun a b => t a b + u a b) b = colSum n t b + colSum n u b :=
+    fun b => S_add n _ _
+  have ht : total n (fun a b => t a b + u a b) = total n t + total n u := by
+    unfold total; simp only [hr]; exact S_add n _ _
+  have hs : sumSq n (fun a b => t a b + u a b) =
+      sumSq n t + 2 * S n (fun a => S n (fun b => t a b * u a b)) + sumSq n u := by
+    unfold sumSq
+    rw [S_ext (fun a _ => S_sq_add n (t a) (u a)), S_add3]
+  simp only [hr, hc, ht, hs] at e1
+  rw [S_sq_add, S_sq_add] at e1
+  unfold B
+  grind
+
+/-- **(c) cross term zero, every `n`:** a hidden table is orthogonal to every totals-form table. -/
+theorem cross_zero (n : Nat) (h : Nat → Nat → Int) (hh : Hidden n h) (r s : Nat → Int) :
+    B n h (totals r s) = 0 := by
+  have e := B_formula n h (totals r s)
+  have t0 : total n h = 0 := by
+    unfold total; rw [S_ext (g := fun _ => 0) (fun a ha => hh.1 a ha), S_zero]
+  have r0 : S n (fun a => rowSum n h a * rowSum n (totals r s) a) = 0 := by
+    rw [S_ext (g := fun _ => 0) (fun a ha => by rw [hh.1 a ha]; simp), S_zero]
+  have c0 : S n (fun b => colSum n h b * colSum n (totals r s) b) = 0 := by
+    rw [S_ext (g := fun _ => 0) (fun b hb => by rw [hh.2 b hb]; simp), S_zero]
+  have m0 : S n (fun a => S n (fun b => h a b * totals r s a b)) = 0 := by
+    have split2 : S n (fun a => S n (fun b => h a b * totals r s a b)) =
+        S n (fun a => r a * rowSum n h a) + S n (fun a => S n (fun b => h a b * s b)) := by
+      rw [← S_add]; apply S_ext; intro a _
+      simp only [totals, rowSum]; rw [← S_mul, ← S_add]
+      exact S_ext (fun b _ => by grind)
+    have p1 : S n (fun a => r a * rowSum n h a) = 0 := by
+      rw [S_ext (g := fun _ => 0) (fun a ha => by rw [hh.1 a ha]; simp), S_zero]
+    have p2 : S n (fun a => S n (fun b => h a b * s b)) = 0 := by
+      rw [← S_swap]
+      rw [S_ext (g := fun _ => 0) (fun b hb => by
+        rw [S_mul_right]; have := hh.2 b hb; simp only [colSum] at this; rw [this]; simp), S_zero]
+    rw [split2, p1, p2]; simp
+  rw [t0, r0, c0, m0] at e
+  omega
+
+/-- On the hidden part, every `n`: `2Q = Σ t² ≥ 0`. -/
+theorem Q_hidden_all (n : Nat) (t : Nat → Nat → Int) (ht : Hidden n t) :
+    2 * Q n t = sumSq n t ∧ 0 ≤ Q n t := by
+  have e := Q_hidden n t (Q_formula n t) ht
+  have : 0 ≤ sumSq n t :=
+    S_nonneg (fun a _ => S_nonneg (fun b _ => sq_nonneg' (t a b)))
+  exact ⟨e, by omega⟩
+
+theorem S_row_tot (n : Nat) (x : Int) (s : Nat → Int) :
+    S n (fun b => x + s b) = n * x + S n s := by
+  induction n with
+  | zero => simp [S]
+  | succ n ih => simp only [S, ih]; push_cast; grind
+
+theorem S_col_tot (n : Nat) (r : Nat → Int) (y : Int) :
+    S n (fun a => r a + y) = S n r + n * y := by
+  induction n with
+  | zero => simp [S]
+  | succ n ih => simp only [S, ih]; push_cast; grind
+
+theorem S_aff (k : Nat) (c d : Int) (f : Nat → Int) :
+    S k (fun i => c * f i + d) = c * S k f + k * d := by
+  induction k with
+  | zero => simp [S]
+  | succ k ih => simp only [S, ih]; push_cast; grind
+
+theorem S_quad (k : Nat) (c d : Int) (f : Nat → Int) :
+    S k (fun i => (c * f i + d) * (c * f i + d)) =
+      c * c * S k (fun i => f i * f i) + 2 * c * d * S k f + k * d * d := by
+  induction k with
+  | zero => simp [S]
+  | succ k ih => simp only [S, ih]; push_cast; grind
+
+theorem S_quad' (k : Nat) (c d : Int) (f : Nat → Int) :
+    S k (fun i => (d + c * f i) * (d + c * f i)) =
+      c * c * S k (fun i => f i * f i) + 2 * c * d * S k f + k * d * d := by
+  rw [← S_quad]; exact S_ext (fun i _ => by grind)
+
+theorem S_inner_sq (k : Nat) (x : Int) (s : Nat → Int) :
+    S k (fun b => (x + s b) * (x + s b)) =
+      S k (fun b => s b * s b) + 2 * x * S k s + k * x * x := by
+  induction k with
+  | zero => simp [S]
+  | succ k ih => simp only [S, ih]; push_cast; grind
+
+theorem S_outer (k : Nat) (A B : Int) (r : Nat → Int) :
+    S k (fun a => A + 2 * r a * B + n' * r a * r a) = k * A + 2 * B * S k r + n' * S k (fun a => r a * r a) := by
+  induction k with
+  | zero => simp [S]
+  | succ k ih => simp only [S, ih]; push_cast; grind
+
+/-- **(c) totals part, every `n`:** with total zero,
 `2Q = −(n−1)·(n·Σr² + n·Σs² − 2(Σr)²)`. -/
-theorem Q_totals_2 (r0 r1 s0 : Int) :
-    let r := fun a => if a = 0 then r0 else r1
-    let s := fun b => if b = 0 then s0 else -(r0 + r1) - s0
-    2 * Q 2 (totals r s) =
-      -(1 : Int) * (2 * (r0*r0 + r1*r1) + 2 * (s0*s0 + (-(r0+r1)-s0)*(-(r0+r1)-s0))
-        - 2 * (r0 + r1) * (r0 + r1)) := by
-  simp only [Q, totals, S]; grind
-theorem Q_totals_3 (r0 r1 r2 s0 s1 : Int) :
-    let r := fun a => if a = 0 then r0 else if a = 1 then r1 else r2
-    let s2 := -(r0 + r1 + r2) - s0 - s1
-    let s := fun b => if b = 0 then s0 else if b = 1 then s1 else s2
-    2 * Q 3 (totals r s) =
-      -(2 : Int) * (3 * (r0*r0 + r1*r1 + r2*r2) + 3 * (s0*s0 + s1*s1 + s2*s2)
-        - 2 * (r0 + r1 + r2) * (r0 + r1 + r2)) := by
-  simp only [Q, totals, S]; grind
+theorem Q_totals (n : Nat) (r s : Nat → Int) (h0 : S n r + S n s = 0) :
+    2 * Q n (totals r s) = -((n : Int) - 1) *
+      (n * S n (fun i => r i * r i) + n * S n (fun i => s i * s i) - 2 * (S n r * S n r)) := by
+  have e := Q_formula n (totals r s)
+  unfold QFormula at e
+  have hr : ∀ a, rowSum n (totals r s) a = n * r a + S n s := fun a => by
+    show S n (fun b => r a + s b) = _; rw [S_row_tot]
+  have hc : ∀ b, colSum n (totals r s) b = S n r + n * s b := fun b => by
+    show S n (fun a => r a + s b) = _; rw [S_col_tot]
+  have htot : total n (totals r s) = n * S n r + n * S n s := by
+    unfold total; simp only [hr]; rw [S_aff]
+  have hsq : sumSq n (totals r s) =
+      n * S n (fun a => r a * r a) + 2 * S n s * S n r + n * S n (fun b => s b * s b) := by
+    unfold sumSq totals
+    rw [S_ext (fun a _ => S_inner_sq n (r a) s)]
+    have := S_outer (n' := (n : Int)) n (S n (fun b => s b * s b)) (S n s) r
+    rw [this]; grind
+  simp only [hr, hc] at e
+  rw [htot, hsq, S_quad, S_quad'] at e
+  have hs : S n s = - S n r := by omega
+  rw [hs] at e
+  grind
+
+/-- Cauchy–Schwarz in counting form: `(Σf)² ≤ k·Σf²`. -/
+theorem cauchy (k : Nat) (f : Nat → Int) : S k f * S k f ≤ k * S k (fun i => f i * f i) := by
+  have inner : ∀ i, S k (fun j => (f i - f j) * (f i - f j)) =
+      k * (f i * f i) - 2 * f i * S k f + S k (fun j => f j * f j) := by
+    intro i
+    induction k with
+    | zero => simp [S]
+    | succ k ih => simp only [S, ih]; push_cast; grind
+  have outer : S k (fun i => S k (fun j => (f i - f j) * (f i - f j))) =
+      2 * (k * S k (fun i => f i * f i)) - 2 * (S k f * S k f) := by
+    rw [S_ext (fun i _ => inner i)]
+    have : ∀ m : Nat, S m (fun i => (k : Int) * (f i * f i) - 2 * f i * S k f + S k (fun j => f j * f j)) =
+        k * S m (fun i => f i * f i) - 2 * S k f * S m f + m * S k (fun j => f j * f j) := by
+      intro m; induction m with
+      | zero => simp [S]
+      | succ m ih => simp only [S, ih]; push_cast; grind
+    rw [this]; grind
+  have nn : 0 ≤ S k (fun i => S k (fun j => (f i - f j) * (f i - f j))) :=
+    S_nonneg (fun i _ => S_nonneg (fun j _ => sq_nonneg' _))
+  omega
+
+/-- **(c) the totals part is never positive, every `n ≥ 1`.** -/
+theorem Q_totals_nonpos (n : Nat) (hn : 0 < n) (r s : Nat → Int) (h0 : S n r + S n s = 0) :
+    Q n (totals r s) ≤ 0 := by
+  have e := Q_totals n r s h0
+  have c1 := cauchy n r
+  have c2 := cauchy n s
+  have hs : S n s = - S n r := by omega
+  rw [hs] at c2
+  have bracket : 0 ≤ (n : Int) * S n (fun i => r i * r i) + n * S n (fun i => s i * s i)
+      - 2 * (S n r * S n r) := by
+    have : (- S n r) * (- S n r) = S n r * S n r := by grind
+    omega
+  have hn1 : 0 ≤ (n : Int) - 1 := by omega
+  have prod := Int.mul_nonneg hn1 bracket
+  have : 2 * Q n (totals r s) ≤ 0 := by rw [e]; grind
+  omega
 
 /-! ## (d) the permanent of the all-ones table plus one square -/
 
@@ -367,9 +645,12 @@ end Obelisk.Lemma1
 #print axioms Obelisk.Lemma1.hidden_spanned
 #print axioms Obelisk.Lemma1.split
 #print axioms Obelisk.Lemma1.totals_meet_hidden
-#print axioms Obelisk.Lemma1.Q_formula_4
+#print axioms Obelisk.Lemma1.Q_formula
 #print axioms Obelisk.Lemma1.Q_hidden
-#print axioms Obelisk.Lemma1.cross_zero_3
-#print axioms Obelisk.Lemma1.Q_totals_3
+#print axioms Obelisk.Lemma1.cross_zero
+#print axioms Obelisk.Lemma1.Q_hidden_all
+#print axioms Obelisk.Lemma1.Q_totals
+#print axioms Obelisk.Lemma1.cauchy
+#print axioms Obelisk.Lemma1.Q_totals_nonpos
 #print axioms Obelisk.Lemma1.perm_square_4
 #print axioms Obelisk.Lemma1.write_pair_is_square
