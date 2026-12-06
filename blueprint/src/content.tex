@@ -183,6 +183,34 @@ Labels are $a \in D = \mathbb{Z}/n$. Lean core only. This chapter is Lemma 8; Le
   The detector $J$ (a slant product, then a loop sum over a cyclic subgroup) is $0$ on every coboundary and odd on $\pi$.
 \end{proof}
 
+\begin{theorem}[Lemma 5: four braided structures on $\mathrm{Vec}_{\mathbb{Z}/2}$ in the ansatz]
+  \label{thm:braidings-z2}
+  \lean{ObeliskV6.Cocycles.BraidedZ2.braidings, ObeliskV6.Cocycles.BraidedZ2.twist_is_q_sq, ObeliskV6.Cocycles.BraidedZ2.omega_not_coboundary_Q, ObeliskV6.Cocycles.BraidedZ2.swap_exchanges, ObeliskV6.Cocycles.BraidedZ2.swap_sq_not_id}
+  \leanok
+  \uses{thm:h-not-coboundary-Q}
+  In the ansatz $\omega = 4w \cdot abc$, $c = t \cdot ab$ (units of $1/8$) both hexagon equations hold for exactly $(w,t) = (0,0), (0,4), (1,2), (1,6)$, that is $q(1) \in \{1, -1, i, -i\}$, and $\omega(1,1,1) = q(1)^2$. The twisted associator $abc/2$ is not a coboundary over $\mathbb{Q}/\mathbb{Z}$: it is $-h$ for $n = 2$. The swap $(w,t) \mapsto (w+1, t+2)$ exchanges the plain pair with the twisted pair; it is not an involution on the four.
+  Cited, not proved: completeness up to braided equivalence (Drinfeld, Gelaki, Nikshych and Ostrik, arXiv:0906.0620, Prop.~2.41).
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Kernel evaluation, and Theorem~\ref{thm:h-not-coboundary-Q} at $n = 2$.
+\end{proof}
+
+\begin{theorem}[Lemma 10: $h$ on $\mathbb{Z}/3$ admits no braiding]
+  \label{thm:no-braiding}
+  \lean{ObeliskV6.Cocycles.Hexagon.no_braiding, ObeliskV6.Cocycles.Hexagon.z2_twisted_braids, ObeliskV6.Cocycles.Hexagon.ansatz_table}
+  \leanok
+  \uses{def:h}
+  No $c : (\mathbb{Z}/3)^2 \to \mathbb{Q}$ makes both hexagon expressions of $h/3$ integer-valued. Controls: the same equations accept the twisted $\mathbb{Z}/2$ associator, and in the ansatz on $\mathbb{Z}/n$ they have $2, 4, 3, 8, 5$ solutions for $n = 1, \dots, 5$.
+  Cited, not proved: the hexagon axioms (arXiv:0906.0620, §1.1); the scalar form is not cited.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Five hexagon equations with weights $-1, -1, 2, -1, 1$ cancel every value of $c$ and leave $2/3$.
+\end{proof}
+
 \chapter{Forms}
 
 Quadratic forms on finite abelian groups, by counting. Lean core only. This chapter is Lemmas 9, 2 and 6.

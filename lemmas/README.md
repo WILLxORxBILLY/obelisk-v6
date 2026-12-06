@@ -1,7 +1,9 @@
 # Lemmas
 
-Lean 4 core (toolchain 4.34.0), no Mathlib, no `sorry`, no `native_decide`. Axioms at most
-`propext`, `Classical.choice`, `Quot.sound`. Check any file with `lean lemmas/LemmaN.lean`.
+This directory is now the index of the lemmas by number. Every lemma is in the Lean root
+`ObeliskV6/` (table "Where each lemma is" below). The root builds with `lake build`; the result
+list with statements and axioms is `Guardrails/`. Lean core only, no Mathlib import in a layer,
+no `sorry`, no `native_decide`. Axioms at most `propext`, `Classical.choice`, `Quot.sound`.
 All are counting only (CORE): no metric, no measurement.
 
 **Foundation.** Obelisk's primitives (apex `A`, the 45° cone `Γ`, the two fields meeting along
@@ -18,7 +20,7 @@ marked *reading* (physical interpretation, not defined or proved). Words only Wi
 candidate meanings in [`OPEN-ITEMS.md`](OPEN-ITEMS.md); none is chosen. Lean identifier names are
 historical; the header text is authoritative.
 
-**Moved into the root.** Lemmas 0–4, 6–9 and 11 are no longer files here. Lemmas 5 and 10 (braidings) are the only files left. They are part of the
+**Where each lemma is.** No lemma is a file here any more. They are part of the
 Lean root, built by `lake build` and locked by `Guardrails/`:
 - Lemma 8: `ObeliskV6/Sums.lean` (its sums), `ObeliskV6/Cocycles/Loop.lean` (§1) and
   `ObeliskV6/Cocycles/Cyclic.lean` (§2–§5). Proofs are unchanged.
@@ -43,6 +45,11 @@ Lean root, built by `lake build` and locked by `Guardrails/`:
 - Lemma 1: `ObeliskV6/Tables.lean`. Proofs are unchanged. It keeps its own sum `S` over `Int`;
   `S_eq_Sums` states that it equals `ObeliskV6.Sums.S`.
 - Lemma 4: `ObeliskV6/Cocycles/Z2xZ2.lean`. Proofs are unchanged.
+- Lemma 5: `ObeliskV6/Cocycles/BraidedZ2.lean`. Parts 1, 2 and 4 are unchanged. Part 3 had its own
+  coboundary and loop sum on ℤ/2; they are gone, and `omega_not_coboundary` and
+  `omega_not_coboundary_Q` are now the case `n = 2` of Lemma 8.
+- Lemma 10: `ObeliskV6/Cocycles/Hexagon.lean`. Its own copy of `h` is gone; it uses
+  `Cocycles.Cyclic.h` at `n = 3`.
 - Lemma 7: `ObeliskV6/Fusion/Convolution.lean`. Proofs are unchanged.
 - Lemma 11: `ObeliskV6/Fusion/TermCount.lean`. Proofs are unchanged.
 - The ENO statements that Lemmas 3 and 9 cite were read from the paper (arXiv:0909.3140v2) on

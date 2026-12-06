@@ -18,4 +18,4 @@ byte-identical to obelisk-v5's locked file (SHA-256 `8a2bfb28…`, checked by
 cylinder `r ≤ 1` (`isCell_iff_inCellDomain`), equal arms, and the meridional swap
 `(r, h) ↦ (1 − h, 1 − r)` that exchanges the strict interior and strict exterior.
 
-The lemmas in `lemmas/` do not yet import the primitives; see `lemmas/README.md`.
+The lemmas (now in the Lean root `ObeliskV6/`) do not yet import the primitives; see `lemmas/README.md`.
