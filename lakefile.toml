@@ -1,0 +1,26 @@
+name = "obelisk_v6"
+defaultTargets = ["ObeliskV6", "Guardrails"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Physlib pins Mathlib (v4.36.0, fc4f59e5) and the toolchain; v6 inherits both.
+[[require]]
+name = "physlib"
+git = "https://github.com/leanprover-community/physlib.git"
+rev = "22985cd1281c320ebf6a3dc30a2032c5b55ae83d"
+
+# Blueprint support: checks every \lean{...} name in the blueprint exists.
+[[require]]
+name = "checkdecls"
+git = "https://github.com/PatrickMassot/checkdecls.git"
+rev = "3d425859e73fcfbef85b9638c2a91708ef4a22d4"
+
+[[lean_lib]]
+name = "ObeliskV6"
+
+# Kernel-level guard: built by default, imports the root, never imported by it.
+[[lean_lib]]
+name = "Guardrails"
+roots = ["ObeliskV6.Guardrails"]

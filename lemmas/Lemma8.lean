@@ -3,8 +3,12 @@
 
 Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma8.lean`.
 
-Boundary lines carry labels in `D = ℤ/n` (`Fin n`). The boundary associator, in units of `1/n`, is
-`h(a,b,c) = −a·⌊(b+c)/n⌋`. Relabelling junctions by `β : D² → ℚ/ℤ` changes it by the coboundary
+Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
+(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
+marked *reading*: physical interpretations, not defined or proved in this file.
+
+Labels `a ∈ D = ℤ/n` (`Fin n`). The 3-cochain, in units of `1/n`, is `h(a,b,c) = −a·⌊(b+c)/n⌋`
+(associativity data of `Vec^h_{ℤ/n}`, EGNO Ex. 2.3.8). A 2-cochain `β : D² → ℚ/ℤ` changes it by the coboundary
 `δβ(a,b,c) = β(b,c) − β(a+b,c) + β(a,b+c) − β(a,b)`. The loop sum is `I_f(a,c) = Σ_{b ∈ D} f(a,b,c)`.
 
 Proved for every `n` (general proofs, no case enumeration):

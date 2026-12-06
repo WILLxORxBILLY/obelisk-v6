@@ -21,8 +21,8 @@ Proved for every `n` (c): with `Q t` = sum of all 2×2 permanents,
 * the cross term between a hidden table and any totals-form table is zero (`cross_zero`);
 * on the totals part with total zero `2Q = −(n−1)·(n·Σr² + n·Σs² − 2(Σr)²)` (`Q_totals`), and this
   is `≤ 0` (`Q_totals_nonpos`, via counting Cauchy–Schwarz `cauchy`).
-So on the total-zero slice, the pairing directions and the endpoint directions have opposite sign
-under one count. Off that slice it is not so: the constant table is totals-form and has `Q > 0`
+So `Q ≥ 0` on `Hidden` tables and `Q ≤ 0` on total-zero `totals` tables (*reading*: "pairing"
+directions vs "endpoint" directions). Off that slice it is not so: the constant table is totals-form and has `Q > 0`
 (`Q = 18` at `n = 3`, `ones_positive`). On the whole space `Q` is positive on the `(n−1)²` hidden
 directions and the one constant direction, and non-positive on the `2(n−1)` total-zero totals
 directions: argued, not proved (it also needs the constant table to be `B`-orthogonal to the
@@ -30,7 +30,7 @@ total-zero totals tables, checked numerically in review only).
 `Q` is a chosen probe (the referee's amendment), not derived: the plain sum of squares would
 make both parts positive. At `n = 1`, `Q = 0` for every table.
 
-Proved for every `n ≥ 2` (d): the square of size `s` on rows 0, 1 and columns 0, 1 raises the
+`perm` is the row-expansion formula of the permanent. Proved for every `n ≥ 2` (d): the square of size `s` on rows 0, 1 and columns 0, 1 raises the
 permanent of the all-ones table by `2·(n−2)!·s²` (`perm_square`; sanity checks at `n = 2, 3, 4`:
 `perm_square_2/3/4`). Other positions follow from permutation invariance of the permanent, which
 is not proved here; other base tables are not covered.

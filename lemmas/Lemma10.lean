@@ -1,12 +1,19 @@
 /-!
-# Lemma 10 — Lemma 0's boundary lines cannot braid
+# Lemma 10 — Lemma 0's 3-cocycle on ℤ/3 admits no braiding
 
 Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma10.lean`.
 
 Lemma 0's associator on `D = ℤ/3`, `h(a,b,c) = −a·⌊(b+c)/3⌋` (units of 1/3), is a non-trivial
-3-cocycle. A **braiding** for it is a function `c : D × D → ℚ/ℤ` satisfying both hexagon equations.
-Physical reading (not proved): lines that braid can be moved past each other in a plane; lines
-that cannot braid are confined to a boundary or need a bulk to live on.
+3-cocycle. A **braiding** on `Vec^h_D` is a function `c : D × D → ℚ/ℤ` satisfying both hexagon
+equations `H1`, `H2` below, a scalar form of the hexagon axioms for `Vec^h_D` (hexagon axioms:
+DGNO arXiv:0906.0620 §1.1, citing Joyal–Street; the scalar reduction is not cited). The form is
+checked inside this file: the same equations accept the trivial ℤ/3 cocycle and
+the twisted ℤ/2 one (`ansatz_table`, `z2_twisted_braids`).
+Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
+(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
+marked *reading*: physical interpretations, not defined or proved in this file.
+*Reading* (not proved): objects that braid can be moved past each other in a plane; objects
+that cannot braid are confined to a boundary or need a bulk.
 
 Proved here, by counting only (CORE):
 1. **No braiding exists** for Lemma 0's associator, with `c` taking **any rational values** modulo

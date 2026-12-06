@@ -1,25 +1,31 @@
 /-!
-# Lemma 3 — the first non-invertible symmetry (Ising)
+# Lemma 3 — the Ising fusion ring: a basis element `N` with `N ⊗ y ≠ 1` for every basis element `y`
 
 Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma3.lean`.
 
-Lines `1, η, N` with the Ising fusion rules (Zhang–Sierra–Molina-Vilaplana, JHEP06(2026)083,
+Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
+(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
+marked *reading*: physical interpretations, not defined or proved in this file.
+
+Basis elements `1, η, N` ("topological lines" in the source) with the Ising fusion rules (Zhang–Sierra–Molina-Vilaplana, JHEP06(2026)083,
 eq. 4.13, JHEP numbering; the arXiv HTML numbers equations differently; the category TY(ℤ₂)):  `η ⊗ η = 1`, `η ⊗ N = N`, `N ⊗ N = 1 ⊕ η`.
 (Elsewhere written `1, ψ, σ`.)
 
 Proved here, by counting only (CORE):
-1. The rules form a commutative, associative fusion ring with unit `1` (`fus_comm`, `fus_assoc`,
-   `fus_unit`).
-2. `η` is invertible (`η ⊗ η = 1`), but **`N` has no inverse**: `N ⊗ y` is never `1`
+1. The rules are the structure constants of a **fusion ring** in the sense of EGNO Def. 3.1.7 (a
+   unital based ring of finite rank): non-negative integer structure constants, unit `1`
+   (`fus_unit`), commutative (`fus_comm`), associative (`fus_assoc`), and based with every label
+   self-dual, `τ(x·y) = δ_{x,y}` (EGNO (3.2); `based_selfdual`).
+2. `η` is invertible (`η ⊗ η = 1`), but **no basis element `y` has `N ⊗ y = 1`**
    (`N_no_inverse`). `N ⊗ N` has exactly **two** outcomes, `1` and `η` (`N_N_two`).
-3. **`N` has no whole-number size**: no assignment `d` of natural numbers with `d 1 = 1` respects
-   the rules (`no_nat_size`), because the rules force `d(N)² = d(1) + d(η) = 2`. The table of squared
-   sizes `1, 1, 2` (`dsq`) is tied to the rules by `dsq_N_from_rules`; it adds to `4`
-   (`total_four`), the paper's `dim(Ising) = 4`.
-4. Link to Lemma 2. On the ℤ/2 bulk `ℤ/2 ⊕ ℤ/2` with `q(a,b) = ab/2`, exactly two relabellings of
-   the bulk preserve `q`: doing nothing, and the exchange `(a,b) ↦ (b,a)` (`bulk_symmetries`).
-   The exchange swaps the two ways the fields can meet (`exchange_swaps_boundaries`) and fixes
-   neither (`exchange_fixes_none`).
+3. **No ℕ-valued character**: no map `d : {1, η, N} → ℕ` with `d(1) = 1` and
+   `d(x)·d(y) = Σ_z N_{xy}^z d(z)` exists (`no_nat_size`), because the rules force `d(N)² = d(1) + d(η) = 2`. The table
+   `dsq = 1, 1, 2` is tied to the rules by `dsq_N_from_rules`; it adds to `4`
+   (`total_four`), the arithmetic of the paper's cited values `d_N = √2`, `dim(Ising) = 4`.
+4. Link to Lemma 2. The orthogonal group `O(ℤ/2 ⊕ ℤ/2, q)`, `q(a,b) = ab/2`, has exactly two
+   elements: the identity and the exchange `(a,b) ↦ (b,a)` (`bulk_symmetries`). The exchange swaps
+   the two Lagrangian subgroups (`exchange_swaps_boundaries`) and fixes neither
+   (`exchange_fixes_none`).
 
 From the source, not proved here: Kramers–Wannier duality, whose line is `N`, "amounts to
 switching the physical boundary condition from Dirichlet to Neumann" (paper §3.1, lines 438–439
@@ -27,21 +33,19 @@ of `.arkenos/research/zhang-sierra-molina/paper.txt` in obelisk-v5); and the Isi
 only one gapped phase (one Lagrangian algebra, paper eq. 4.14), against two for plain ℤ/2
 (Lemma 2).
 
-5. **Given ENO and a counting hypothesis, `N` sits at the bulk exchange** (`N_sits_at_exchange`). Two facts from Etingof–Nikshych–Ostrik,
-   *Fusion categories and homotopy theory*, arXiv:0909.3140, enter as hypotheses:
-   (a) Cor. 1.2: the invertible bimodule categories over `Vec_A` form `O(A ⊕ A*)`, the relabellings
-       of the bulk preserving `q(a,f) = f(a)`. For `A = ℤ/2` these are the two in (4).
-   (b) Thm. 1.3 and §6: in a `G`-graded fusion category each component `C_g` is an invertible
-       bimodule category over `C_e`, and `g ↦ C_g` is a homomorphism into that group, so the unit
-       goes to `C_e` itself. Ex. 9.4 recovers Tambara–Yamagami (Ising is TY(ℤ₂)) this way.
-   Proved here: the only non-trivial ℤ/2 grading of the rules puts `N` alone in grade 1
-   (`grading_unique`); grade 0 has two lines and grade 1 has one (`grade_counts`). Equivalent
-   bimodule categories have the same number of simple lines, so `N`'s component is not the unit;
-   the only other element is the exchange. So the non-invertible line is the bulk exchange that
-   swaps the two ways the fields meet (Lemma 2).
+5. **Conditional case split** (`N_sits_at_exchange`). If `cN` is one of the two elements of
+   `O(ℤ/2 ⊕ ℤ/2, q)` (`bulk_symmetries`) and a function `simples` gives the identity 2 and gives `cN` 1,
+   then `cN` is the exchange. The identification of the grade-1 component `C₁` of the graded
+   category with an element of `O(A ⊕ A*)` is the hypothesis, from Etingof–Nikshych–Ostrik
+   arXiv:0909.3140 (Cor. 1.2: "BrPic(𝒞) = O(A⊕A*)" for `𝒞 = Vec_A`; Thm. 1.3 and §6: components of
+   a `G`-extension are invertible bimodule categories, `g ↦ C_g` a homomorphism; Ex. 9.4:
+   Tambara–Yamagami). No bimodule category is defined in this file. Proved here: the only
+   non-trivial ℤ/2 grading of the rules puts `N` alone in grade 1 (`grading_unique`, `grade_counts`).
+   *Reading:* the non-invertible object `N` corresponds to the exchange of the two Lagrangian
+   subgroups of Lemma 2.
    How much of this is proved: `N_sits_at_exchange` is a two-way case split, and the Ising rules
-   enter only as `2 ≠ 1` (grade 0 has two lines, grade 1 has one). That `N`'s component is a bulk
-   relabelling with the grade-1 count is the hypothesis `h_comp`, not proved. ENO's statement also
+   enter only as `2 ≠ 1` (grade 0 has two basis elements, grade 1 has one). That the grade-1 component is an
+   element of `O(ℤ/2 ⊕ ℤ/2, q)` with count 1 is the hypothesis `h_comp`, not proved. ENO's statement also
    needs the grading to be faithful, which holds here (grade 1 is non-empty, `grade_counts`).
 -/
 namespace Obelisk.Lemma3
@@ -75,6 +79,10 @@ theorem fus_assoc (x y z w : L) :
 
 /-- Is `x ⊗ y` exactly the unit line? -/
 def isUnit (v : L → Nat) : Bool := v one == 1 && v eta == 0 && v N == 0
+
+/-- Based (EGNO (3.2)), every label self-dual: `1` appears in `x ⊗ y` iff `x = y`. -/
+theorem based_selfdual (x y : L) : fus x y one = if x = y then 1 else 0 := by
+  cases x <;> cases y <;> rfl
 
 theorem eta_inverse : isUnit (fus eta eta) = true := rfl
 
@@ -151,7 +159,7 @@ theorem bulk_symmetries :
       [((0, 1), (1, 0)), ((1, 0), (0, 1))] := by
   decide
 
-/-- The two ways the fields meet (Lemma 2, `list_Z2`). -/
+/-- The two Lagrangian subgroups of `(ℤ/2 ⊕ ℤ/2, ab/2)` (Lemma 2, `list_Z2`). -/
 def bdryA : List (Nat × Nat) := [(0, 0), (0, 1)]
 def bdryB : List (Nat × Nat) := [(0, 0), (1, 0)]
 
@@ -227,6 +235,7 @@ end Obelisk.Lemma3
 #print axioms Obelisk.Lemma3.fus_comm
 #print axioms Obelisk.Lemma3.fus_assoc
 #print axioms Obelisk.Lemma3.N_no_inverse
+#print axioms Obelisk.Lemma3.based_selfdual
 #print axioms Obelisk.Lemma3.N_N_two
 #print axioms Obelisk.Lemma3.no_nat_size
 #print axioms Obelisk.Lemma3.total_four

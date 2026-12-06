@@ -1,11 +1,19 @@
 /-!
-# Lemma 6 — the 3+1D duality symmetry for ℤ/2: 32 → 16 → 4
+# Lemma 6 — quadratic forms on ℤ/2 ⊕ ℤ/2 (values μ₄): 32, of which 16 have Bil₁₂ nondegenerate, of which 4 are symmetric
 
 Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma6.lean`.
 
+Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
+(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
+marked *reading*: physical interpretations, not defined or proved in this file.
+
+"Symmetric" is used rather than "order two": BDSY's order-two criterion also needs the Witt
+condition on `B`, which is not counted here. That `H⁴(B²E; ℂ×)` is the group of quadratic forms on
+`E` (Eilenberg–MacLane) is cited via BDSY eq. 4.18, not checked separately.
+
 Source: Bhardwaj–Décoppet–Schafer-Nameki–Yu, *Fusion 3-Categories for Duality Defects*,
 arXiv:2408.13302v3 (Commun. Math. Phys. 406, 208 (2025)), §4.2.1, Lemmas 4.2.4, 4.2.5,
-Example 4.2.6. A (3+1)d theory with ℤ/2 one-form symmetry `3Vect(ℤ/2[1])` gets a ℤ/2 duality
+Example 4.2.6. *Reading* (BDSY §4.2.1, Ex. 4.2.6): a (3+1)d theory with ℤ/2 one-form symmetry `3Vect(ℤ/2[1])` gets a ℤ/2 duality
 symmetry (a "TY 3-category") from an invertible bimodule of order two. Those bimodules carry a
 quadratic form `q` on `ℤ/2 ⊕ ℤ/2` with values in ℤ/4 (eq. 4.18: `ℤ/4 ⊕ ℤ/4 ⊕ ℤ/2`, "a total of
 4×4×2 = 32"); invertible iff `Bil(q)₁₂` is non-degenerate (Lemma 4.2.4; "only 16 quadratic forms
@@ -40,10 +48,9 @@ Cited, not proved:
   defect — which Kaidi–Ohmori–Zheng (arXiv:2209.11062, eq. 5.13–5.14) call "the
   higher-dimensional analogues of the fusion rules for the Tambara-Yamagami category".
 
-Invertible or not: the 16 and the 4 counted here are **invertible bimodules**. The symmetry they
-build is 3+1D and non-invertible, but that non-invertibility is cited (KOZ 5.14), not proved.
-This lemma checks the finite data behind the first 3+1D non-invertible symmetry; it does not
-prove that `N` has no inverse.
+Invertible or not: the 16 and the 4 counted here are **invertible bimodules**. *Reading* (BDSY
+Ex. 4.2.6, KOZ 5.14): they enter the TY 3-category of BDSY Ex. 4.2.6, whose duality defect is
+non-invertible (cited, not proved). This lemma does not prove that `N` has no inverse.
 -/
 namespace Obelisk.Lemma6
 

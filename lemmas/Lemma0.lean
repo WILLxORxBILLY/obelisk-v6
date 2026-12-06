@@ -1,16 +1,23 @@
 /-!
-# Lemma 0 — the boundary's secondary invariant
+# Lemma 0 — a 3-cocycle on ℤ/3 that is not a coboundary
 
 Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma0.lean`.
 
-Boundary lines carry labels in `D = ℤ/3`. Their junctions carry an associator
-`h : D³ → ℚ/ℤ`. Relabelling junctions by `β : D² → ℚ/ℤ` changes `h` by the coboundary
-`δβ(a,b,c) = β(b,c) − β(a+b,c) + β(a,b+c) − β(a,b)`, so `h` is gauge, not observable.
+Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
+(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
+marked *reading*: physical interpretations, not defined or proved in this file.
+
+Labels `a ∈ D = ℤ/3`. A 3-cocycle `h : D³ → ℚ/ℤ` is the associativity data of the pointed fusion
+category `Vec^h_D` (EGNO, *Tensor Categories*, Ex. 2.3.8, eq. (2.18)–(2.19)). A 2-cochain
+`β : D² → ℚ/ℤ` changes `h` by the coboundary `δβ(a,b,c) = β(b,c) − β(a+b,c) + β(a,b+c) − β(a,b)`;
+`h` and `h + δβ` give equivalent monoidal structures (cited), so only the cohomology class of `h`
+is invariant data. *Reading* (Kapustin–Saulina): `D` labels "boundary Wilson lines" and `h` is
+their boundary associator.
 
 The loop sum `I_h(a,c) = Σ_{b ∈ D} h(a,b,c)` is:
-1. invariant under every relabelling (`loop_kills_coboundary`);
-2. for the boundary associator `h(a,b,c) = −(a/3)·⌊(b+c)/3⌋`, equal to `−ac/3` (`loop_value`);
-3. hence `h` is not a coboundary with integer relabellings mod 3 (`h_not_coboundary`,
+1. zero on every coboundary `δβ` (`loop_kills_coboundary`), so a function of the class of `h`;
+2. for the 3-cocycle `h(a,b,c) = −(a/3)·⌊(b+c)/3⌋`, equal to `−ac/3` (`loop_value`);
+3. hence `h` is not a coboundary for any integer 2-cochain `β`, mod 3 (`h_not_coboundary`,
    `h_not_coboundary_at`), and not over ℚ/ℤ either: no rational `β` makes `h/3 − δβ` integer-valued
    (`h_not_coboundary_QZ`). For ℤ/3 the two are equivalent (unlike Lemma 4's group).
 
