@@ -11,10 +11,14 @@ marked *reading* (physical interpretation, not defined or proved). Words only Wi
 candidate meanings in [`OPEN-ITEMS.md`](OPEN-ITEMS.md); none is chosen. Lean identifier names are
 historical; the header text is authoritative.
 
-**Moved into the root.** Lemma 8 is no longer a file here. It is part of the Lean root, built by
-`lake build` and locked by `Guardrails/`: `ObeliskV6/Sums.lean` (its sums), `ObeliskV6/Cocycles/Loop.lean`
-(§1) and `ObeliskV6/Cocycles/Cyclic.lean` (§2–§5). Proofs are unchanged and it stays Lean core only;
-`scripts/layers.py` checks that.
+**Moved into the root.** Lemmas 0 and 8 are no longer files here. They are part of the Lean root,
+built by `lake build` and locked by `Guardrails/`:
+- Lemma 8: `ObeliskV6/Sums.lean` (its sums), `ObeliskV6/Cocycles/Loop.lean` (§1) and
+  `ObeliskV6/Cocycles/Cyclic.lean` (§2–§5). Proofs are unchanged.
+- Lemma 0: `ObeliskV6/Cocycles/Z3.lean`. Each of its statements is now the `n = 3` case of Lemma 8;
+  the module header maps each old name to the new one and keeps the Kapustin–Saulina quotation.
+
+Both stay Lean core only; `scripts/layers.py` checks that.
 
 | Lemma | What it says | Kind | Proved | Cited, not proved |
 |---|---|---|---|---|

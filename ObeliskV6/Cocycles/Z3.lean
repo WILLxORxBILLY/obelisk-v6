@@ -3,8 +3,8 @@ import ObeliskV6.Cocycles.Cyclic
 /-!
 # Cocycles — Lemma 0: the 3-cocycle on `ℤ/3` that is not a coboundary
 
-Layer `Cocycles`: Lean core only. Every statement of Lemma 0 is the `n = 3` case of
-`Cocycles.Cyclic`, which proves it for every `n`:
+Layer `Cocycles`: Lean core only. This module replaces `lemmas/Lemma0.lean`. Every statement of
+Lemma 0 is the `n = 3` case of `Cocycles.Cyclic`, which proves it for every `n`:
 
 | Lemma 0 | here |
 |---|---|
