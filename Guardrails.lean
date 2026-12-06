@@ -6,6 +6,7 @@ import Guardrails.Fusion
 import Guardrails.Tables
 import Guardrails.Cited
 import Guardrails.Bridges
+import Guardrails.Analysis
 import Guardrails.Smoke
 
 /-!

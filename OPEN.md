@@ -47,6 +47,23 @@ header says the same.
 - Still in obelisk-v5 and not ported: the measure and volume files, the dynamics files, and the
   remaining distance statements of `SlopeFamily` (isometry, reflection, slice duality).
 
+## Analysis: the Bethe permanent
+- `Analysis.Bethe` proves the 2×2 pieces only: the Bethe permanent of a positive 2×2 matrix is
+  `max(ad, bc)`; `per / bethe ≤ 2`, with equality exactly when `ad = bc`; the symmetric block
+  `D·I + r(cos θ σ_z + sin θ σ_x)` has `ad − bc = D² − r²` (equal weights on the 45° cone
+  `r = ±D`); the swap identity `m_II · U = m_I · V`; the marginal bound; the block-angle
+  arithmetic; the Bethe objective on a cycle at one alternating point.
+- Not in Lean: the Bethe permanent of an `n × n` matrix; the support lemma (an optimal `P` puts no
+  mass off the entries that lie in a perfect matching); that a doubly stochastic matrix on a
+  cycle alternates `x, 1 − x`; Theorem A (`per / bethe = √2ⁿ` exactly when `n` is even and the
+  entries that lie in a perfect matching form `n/2` disjoint 2×2 blocks, each with `ad = bc`);
+  Theorem B (near `√2ⁿ`, each block is near the 45° cone).
+- Theorem A's "only if" and Theorem B use results that are not stated in `Cited/`: Anari
+  arXiv:2608.28031 Lemmas 8–9 (Lemma 8 is stated there for positive `A`; the extension to
+  nonnegative `A` holds because `supp P ⊆ supp A` and `ν_π(σ) ≥ ∏ P_{iσ(i)} > 0` on `supp μ`),
+  and Narang–Perkins arXiv:2608.31061 Lemma 4.5 (needs `0 < δ ≤ δ₀(α)`). Block multiplicativity of
+  per and bethe is Anari–Rezaei §3. To lock these, add each as a `def … : Prop` in `Cited/`.
+
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule

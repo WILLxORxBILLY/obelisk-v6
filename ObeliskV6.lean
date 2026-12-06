@@ -20,4 +20,5 @@ import ObeliskV6.Bridges.IsingExchange
 import ObeliskV6.Bridges.Meridian
 import ObeliskV6.Bridges.Exchange
 import ObeliskV6.Bridges.CellKernel
+import ObeliskV6.Analysis.Bethe
 import ObeliskV6.Smoke.Wick
