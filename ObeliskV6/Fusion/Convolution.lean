@@ -24,7 +24,7 @@ the product of the group ring `α[H]` exactly when `op k i = k − i` in a group
 single element, and `δ_0` the unit.
 
 Proved:
-1. **Absorbs:** `C * δ_h = C` for every `h` (`C_absorbs`).
+1. **Absorbs:** `C * δ_h = C` for every `h < n` (`C_absorbs`).
 2. **Squares to a multiple:** `C * C = n · C` (`C_sq`). For `n = 2` this is `(1 + η)² = 2(1 + η)`
    (`rule_n2`); `1 + η` is `N ⊗ N` of `ObeliskV6.Fusion.Ising`.
 3. **Zero divisor:** `C * (C − n·δ_0) = 0` (`C_annihilates`) with both factors non-zero when

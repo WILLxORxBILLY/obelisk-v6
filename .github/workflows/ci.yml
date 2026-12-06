@@ -1,6 +1,7 @@
 # Obelisk v6 CI.
 # Three jobs:
-#   build      layer order, lake build (incl. Guardrails), source audit, checkdecls
+#   build      layer order, WALL.md freshness, hash lock on the primitives, lake build (incl. Guardrails),
+#              source audit, checkdecls
 #   kernel     lake check: export + replay through the kernel, standard axioms only (needs Linux bwrap)
 #   blueprint  leanblueprint web + checkdecls; uploads the site as an artifact (no Pages deploy)
 name: v6 CI
@@ -36,6 +37,9 @@ jobs:
       - name: WALL.md is up to date with Guardrails/
         run: python3 scripts/wall.py --check
 
+      - name: Obelisk primitives (hash lock)
+        run: bash scripts/check_primitives.sh
+
       - name: Build (Mathlib cache, lake build incl. Guardrails)
         uses: leanprover/lean-action@v1.7.1
         with:
@@ -51,9 +55,6 @@ jobs:
         run: |
           python3 scripts/lean_decls.py
           lake exe checkdecls blueprint/lean_decls
-
-      - name: Obelisk primitives (hash lock + compile)
-        run: bash scripts/check_primitives.sh
 
       # No lemma is a file under lemmas/ now. If a branch adds one, it still compiles here.
       - name: Lean files under lemmas/, if any, compile

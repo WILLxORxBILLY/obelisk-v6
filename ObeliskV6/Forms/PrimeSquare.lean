@@ -8,8 +8,8 @@ Lean core only. This module was the `ℤ/p²` part of `lemmas/Lemma9.lean` and t
 
 The metric group `(ℤ/p², k·x²/p²)`, `k` prime to `p`:
 * `pℤ/p²` is isotropic for every `p` and every `k` (`pZ_isotropic`);
-* it is the **only** Lagrangian subgroup, kernel-checked for `p = 3, 5, 7` and every allowed `k`
-  (`p2_unique`).
+* it is the **only** Lagrangian subgroup, kernel-checked for `p = 3` (`k = 1, 2, 4, 5, 7, 8`),
+  `p = 5` (`k = 1, 2, 3, 4`) and `p = 7` (`k = 1, 3`) (`p2_unique`). Other `k` are not checked.
 The uniqueness is cheap: for `k` prime to `p` the isotropic set is exactly `pℤ/p²` (`p² ∣ kx²`
 forces `p ∣ x`), so only one subset of size `p` exists. `q` is well defined mod `p²` (it shifts by
 integers); likewise `k·x²/8` on `ℤ/4`.
