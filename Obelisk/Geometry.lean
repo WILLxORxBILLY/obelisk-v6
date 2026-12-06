@@ -87,13 +87,13 @@ theorem meridian_square (p : Pt α Θ) :
     (verticalSetpoint p).h - (swap p).h = 0 := by
   simp only [swap, radialSetpoint, verticalSetpoint, departure, Pt.mk.injEq]; grind
 
-/-- The partner diagonal `P - Φ(P)` is perpendicular to the setpoint chord `P_v - P_r`. -/
+/-- The diagonal `P - Φ(P)` is perpendicular to the setpoint chord `P_v - P_r`. -/
 theorem axle_perp_interface (p : Pt α Θ) :
     (p.r - (swap p).r) * ((verticalSetpoint p).r - (radialSetpoint p).r) +
       (p.h - (swap p).h) * ((verticalSetpoint p).h - (radialSetpoint p).h) = 0 := by
   simp only [swap, radialSetpoint, verticalSetpoint]; grind
 
-/-- `P` and its interior partner `Φ(P)` lie at equal squared 3D Euclidean distance from the apex. -/
+/-- `P` and `Φ(P)` lie at equal squared 3D Euclidean distance from the apex. -/
 theorem sqDistApex_swap (p : Pt α Θ) : sqDistApex (swap p) = sqDistApex p := by
   simp only [sqDistApex, swap]; grind
 
@@ -115,7 +115,7 @@ section Order
 variable {α : Type} {Θ : Type}
   [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- Vertical setpoint lands on the unit cone iff `0 ≤ r ≤ 1` (deriving the outer wall `r ≤ 1`). -/
+/-- Vertical setpoint lands on the unit cone iff `0 ≤ r ≤ 1` (deriving the implied cylinder `r ≤ 1`). -/
 theorem verticalSetpoint_valid_iff (p : Pt α Θ) :
     InCone (verticalSetpoint p) ↔ (0 ≤ p.r ∧ p.r ≤ 1) := by
   simp only [InCone, verticalSetpoint]; grind

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Import-order check for the v6 root (no build needed).
 
-The root `ObeliskV6` is a stack of layers. A module in one layer may import
+Two libraries. `Obelisk` holds the locked primitives, v5's geometry and the theorems about
+them; every module in it imports only `Obelisk.*` and Lean core. The root `ObeliskV6` is a
+stack of layers. A module in one layer may import
 only its own layer and the layers before it. A layer marked core-only may
 import nothing outside the root except Lean core (`Init`, `Std`, `Lean`), so
 "Lean core only" is a checked property of the layer, not a sentence in a file
@@ -27,6 +29,11 @@ LAYERS = [
     ("Cited",    True),   # facts taken from papers, as `def ... : Prop`; never an axiom
     ("Bridges",  True),   # statements that join layers; may take a Cited fact as a hypothesis
 ]
+# The library of the primitives. Core-only; imports nothing from the root.
+PRIM = "Obelisk"
+# Layers of the root that may import PRIM. Each such module says what it chooses in order to
+# join the two libraries.
+MAY_IMPORT_PRIM = {"Bridges"}
 # Not layers: nothing in a layer may import these.
 OUTSIDE = {"Smoke"}        # dependency smoke test; may import Physlib and Mathlib
 CORE = ("Init", "Std", "Lean")
@@ -79,8 +86,30 @@ def main(repo: pathlib.Path) -> int:
                     bad.append(f"{mod}: imports {imp}, and '{b}' is not a declared layer")
                 elif ORDER[b] > ORDER[a]:
                     bad.append(f"{mod}: layer {a} imports {imp} from the later layer {b}")
+            elif top(imp) == PRIM:
+                if a not in MAY_IMPORT_PRIM:
+                    bad.append(f"{mod}: layer {a} may not import {imp} (only {sorted(MAY_IMPORT_PRIM)} may)")
             elif a in CORE_ONLY and top(imp) not in CORE:
                 bad.append(f"{mod}: layer {a} is core-only and imports {imp}")
+
+    # The library of the primitives: core-only, self-contained, all reached from its root file.
+    pmods = {}
+    for f in [repo / f"{PRIM}.lean"] + sorted((repo / PRIM).rglob("*.lean")):
+        if f.exists():
+            pmods[".".join(f.relative_to(repo).with_suffix("").parts)] = IMPORT.findall(strip(f.read_text()))
+    for mod, imports in pmods.items():
+        for imp in imports:
+            if top(imp) != PRIM and top(imp) not in CORE:
+                bad.append(f"{mod}: {PRIM} is core-only and self-contained; it imports {imp}")
+    pseen, ptodo = set(), [PRIM]
+    while ptodo:
+        m = ptodo.pop()
+        if m in pseen or m not in pmods:
+            continue
+        pseen.add(m)
+        ptodo.extend(pmods[m])
+    for mod in sorted(set(pmods) - pseen):
+        bad.append(f"{mod}: not imported from {PRIM}.lean, so it is never built or kernel-checked")
 
     # Every module must be reached from the root, or `lake build` and `lake check` skip it.
     seen, todo = set(), [ROOT]
@@ -98,6 +127,12 @@ def main(repo: pathlib.Path) -> int:
     for f in sorted((repo / GUARD).glob("*.lean")) if (repo / GUARD).is_dir() else []:
         a = f.stem
         imports = IMPORT.findall(strip(f.read_text()))
+        if a == PRIM:
+            for imp in imports:
+                if top(imp) != PRIM:
+                    bad.append(f"{GUARD}.{a}: imports {imp}; it may import only {PRIM}.* modules")
+                guarded.add(imp)
+            continue
         if a not in ORDER and a not in OUTSIDE:
             bad.append(f"{GUARD}.{a}: '{a}' is not a declared layer")
         for imp in imports:
@@ -106,6 +141,8 @@ def main(repo: pathlib.Path) -> int:
             guarded.add(imp)
     for mod in sorted(m for m in mods if area(m) is not None and m not in guarded):
         bad.append(f"{mod}: not imported by {GUARD}/{area(mod)}.lean, so nothing locks its results")
+    for mod in sorted(m for m in pmods if m != PRIM and m not in guarded):
+        bad.append(f"{mod}: not imported by {GUARD}/{PRIM}.lean, so nothing locks its results")
     agg = repo / f"{GUARD}.lean"
     if agg.exists():
         want = sorted(f"{GUARD}.{f.stem}" for f in (repo / GUARD).glob("*.lean"))
@@ -113,7 +150,8 @@ def main(repo: pathlib.Path) -> int:
         if got != want:
             bad.append(f"{GUARD}: must import exactly {want}, found {got}")
 
-    print(f"layers: {len(mods)} modules; order " + " -> ".join(n for n, _ in LAYERS))
+    print(f"layers: {PRIM}: {len(pmods)} modules (core-only)")
+    print(f"layers: {ROOT}: {len(mods)} modules; order " + " -> ".join(n for n, _ in LAYERS))
     for b in bad:
         print("  VIOLATION", b)
     print("layers: CLEAN" if not bad else f"layers: {len(bad)} violation(s)")
