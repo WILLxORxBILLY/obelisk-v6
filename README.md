@@ -55,6 +55,9 @@ Lean core only, no Mathlib.
   - `Readings/ScaleCone.lean`: if cells touch when their setpoint depths are within a fixed
     ratio `ρ`, the rule is unchanged by every rescaling toward `A`, and `k` commutators reach at
     most a factor `ρ ^ k` in depth. A cone in scale; `A` is infinitely many steps away.
+  - `Readings/CellPermanent.lean` adds the permanent. On the cells, the second-order term of
+    `perm(J + t)` has a null direction for every `n ≥ 3`: it lives on the row of cells nearest
+    `A` and the column on the cylinder, with `+1` and `−1` at the two ends of the boundary.
 
 ### `ObeliskV6/`: mathematics from the cited papers
 

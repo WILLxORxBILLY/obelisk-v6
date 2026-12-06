@@ -21,3 +21,4 @@ import Obelisk.Readings.Distance
 import Obelisk.Readings.Locality
 import Obelisk.Readings.CellTouching
 import Obelisk.Readings.ScaleCone
+import Obelisk.Readings.CellPermanent
