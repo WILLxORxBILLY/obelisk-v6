@@ -44,6 +44,9 @@ jobs:
       - name: Blueprint names exist (checkdecls)
         run: lake exe checkdecls blueprint/lean_decls
 
+      - name: Obelisk primitives (hash lock + compile)
+        run: bash scripts/check_primitives.sh
+
       - name: Lean-core lemmas compile on this toolchain
         run: for f in lemmas/*.lean; do echo "== $f"; lake env lean "$f"; done
 

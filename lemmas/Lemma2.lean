@@ -1,6 +1,10 @@
 /-!
 # Lemma 2 — Lagrangian subgroups of small metric groups
 
+*Reading* (Will's language): each Lagrangian subgroup is a way the two fields can meet. The two
+fields and their boundary are Will's primitives (`Obelisk/Primitives.lean`); this file does not
+import them, so the identification is not proved here.
+
 Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma2.lean`.
 
 Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
