@@ -1,19 +1,23 @@
 /-!
-# Lemma 4 — one dimension up: a 4-cocycle that no relabelling removes
+# Lemma 4 — a 4-cocycle on ℤ/2 × ℤ/2 that is not a coboundary over ℚ/ℤ
 
 Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma4.lean`.
 
-Lemma 0 was one rung below the target: a 3-cocycle (an associator on boundary lines). The next
-rung is the data of a fusion 2-category. Theorem A of Décoppet–Huston–Johnson-Freyd–Nikshych–
+Vocabulary: technical terms are used in the sense of `DEFINITIONS.md` in this repository
+(each with a quoted source and location). Terms it marks UNSOURCED appear only in passages
+marked *reading*: physical interpretations, not defined or proved in this file.
+
+Lemma 0 was a 3-cocycle. A class in `H⁴(BG, ℂ×)` is one of the data of a fusion 2-category
+(cited below). Theorem A of Décoppet–Huston–Johnson-Freyd–Nikshych–
 Penneys–Plavnik–Reutter–Yu, *The Classification of Fusion 2-Categories* (arXiv:2411.05907),
 lists among its data a class `π ∈ H⁴(BG, ℂ×)`; and the remark after their Cor. 4.3 says the fusion 2-categories
-with non-degenerate `ΩC` are `Mod(A) ⊠ 2Vect_G^π`. So a non-trivial 4-cocycle `π` is the first
-new datum one dimension up from Lemma 0.
+with non-degenerate `ΩC` are `Mod(A) ⊠ 2Vect_G^π`. *Reading:* a non-trivial 4-cocycle `π` is the analogue of Lemma 0 one categorical level up.
 
 Labels: `G = ℤ/2 × ℤ/2` (pairs of booleans). Values in units of 1/2, compared mod 2.
 * `π(a,b,c,d) = a₁·b₂·c₂·d₂` is a 4-cocycle: `δπ ≡ 0` on all 1024 quintuples (`pi_cocycle`).
-* Relabelling by a 3-cochain `β` changes `π` by `δβ` (`cob`).
-* Detector: the slant product `i_g` turns a 4-cochain into a 3-cochain, and Lemma 0's loop sum
+* A 3-cochain `β` changes `π` by the coboundary `δβ` (`cob`).
+* Detector: `slant` (defined here by its formula; that it is the standard slant product `i_g`
+  is not cited) turns a 4-cochain into a 3-cochain, and Lemma 0's loop sum
   is then taken over the cyclic subgroup `{0, k}`: `J f g k = Σ_{b ∈ {0,k}} (i_g f)(k, b, k)`.
   1. `J` is exactly zero on every coboundary (`J_kills_coboundary`);
   2. `J π ((1,0),(0,1)) ≡ 1 (mod 2)` (`J_pi`);
@@ -25,8 +29,8 @@ Labels: `G = ℤ/2 × ℤ/2` (pairs of booleans). Values in units of 1/2, compar
 The cocycle `π` is a chosen example, not one taken from the paper. The "of the form
 `Mod(A) ⊠ 2Vect_G^π`" sentence is the remark right after Cor. 4.3, which points to Example 1.6.
 
-So one dimension up, the same mechanism as Lemma 0 holds: a number that no relabelling removes,
-now read by first reducing a dimension (slant) and then summing a loop. Counting only: CORE.
+`JQ` is zero on every coboundary and odd on `π`, so `π/2` is not a coboundary over ℚ/ℤ.
+*Reading:* the mechanism of Lemma 0, one categorical level up. Counting only: CORE.
 
 From source, not proved here: that `π` enters a fusion 2-category as above (Theorem A, Cor. 4.3).
 From memory, not checked: the slant product is the physical "put the 3+1D theory on a circle
