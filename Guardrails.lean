@@ -2,6 +2,7 @@ import Guardrails.Sums
 import Guardrails.Cocycles
 import Guardrails.Forms
 import Guardrails.Fusion
+import Guardrails.Tables
 import Guardrails.Cited
 import Guardrails.Bridges
 import Guardrails.Smoke

@@ -18,7 +18,7 @@ marked *reading* (physical interpretation, not defined or proved). Words only Wi
 candidate meanings in [`OPEN-ITEMS.md`](OPEN-ITEMS.md); none is chosen. Lean identifier names are
 historical; the header text is authoritative.
 
-**Moved into the root.** Lemmas 0, 2, 3, 6, 7, 8, 9 and 11 are no longer files here. They are part of the
+**Moved into the root.** Lemmas 0–4, 6–9 and 11 are no longer files here. Lemmas 5 and 10 (braidings) are the only files left. They are part of the
 Lean root, built by `lake build` and locked by `Guardrails/`:
 - Lemma 8: `ObeliskV6/Sums.lean` (its sums), `ObeliskV6/Cocycles/Loop.lean` (§1) and
   `ObeliskV6/Cocycles/Cyclic.lean` (§2–§5). Proofs are unchanged.
@@ -40,6 +40,9 @@ Lean root, built by `lake build` and locked by `Guardrails/`:
   `simples`. ENO Prop. 10.8 gives that function as a kernel size, which Lean computes. One
   hypothesis is left, `ObeliskV6.Cited.ENO.GradeOneClass`, with its quotations in
   `ObeliskV6/Cited/ENO.lean`.
+- Lemma 1: `ObeliskV6/Tables.lean`. Proofs are unchanged. It keeps its own sum `S` over `Int`;
+  `S_eq_Sums` states that it equals `ObeliskV6.Sums.S`.
+- Lemma 4: `ObeliskV6/Cocycles/Z2xZ2.lean`. Proofs are unchanged.
 - Lemma 7: `ObeliskV6/Fusion/Convolution.lean`. Proofs are unchanged.
 - Lemma 11: `ObeliskV6/Fusion/TermCount.lean`. Proofs are unchanged.
 - The ENO statements that Lemmas 3 and 9 cite were read from the paper (arXiv:0909.3140v2) on

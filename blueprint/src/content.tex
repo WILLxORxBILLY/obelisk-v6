@@ -170,6 +170,19 @@ Labels are $a \in D = \mathbb{Z}/n$. Lean core only. This chapter is Lemma 8; Le
   Take $n = 3$.
 \end{proof}
 
+\begin{theorem}[Lemma 4: a 4-cocycle on $\mathbb{Z}/2 \times \mathbb{Z}/2$ that is not a coboundary]
+  \label{thm:pi-not-coboundary}
+  \lean{ObeliskV6.Cocycles.Z2xZ2.pi_cocycle, ObeliskV6.Cocycles.Z2xZ2.J_kills_coboundary, ObeliskV6.Cocycles.Z2xZ2.J_pi, ObeliskV6.Cocycles.Z2xZ2.pi_not_coboundary, ObeliskV6.Cocycles.Z2xZ2.pi_not_coboundary_Q}
+  \leanok
+  In units of $1/2$, $\pi(a,b,c,d) = a_1 b_2 c_2 d_2$ is a 4-cocycle on $G = \mathbb{Z}/2 \times \mathbb{Z}/2$. No $\beta : G^3 \to \mathbb{Q}$ has $\pi/2 - \delta\beta$ integer-valued.
+  Cited, not proved: that such a class is one of the data of a fusion 2-category (arXiv:2411.05907, Theorem A).
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The detector $J$ (a slant product, then a loop sum over a cyclic subgroup) is $0$ on every coboundary and odd on $\pi$.
+\end{proof}
+
 \chapter{Forms}
 
 Quadratic forms on finite abelian groups, by counting. Lean core only. This chapter is Lemmas 9, 2 and 6.
@@ -409,6 +422,59 @@ Fusion rings, units and gradings, by counting. Lean core only. This chapter is L
 \begin{proof}
   \leanok
   Kernel evaluation.
+\end{proof}
+
+\chapter{Tables}
+
+Integer tables $t$ on $n$ rows and $n$ columns. Lean core only. This chapter is Lemma 1. A table is hidden when every row sum and every column sum is $0$. $Q(t)$ is the sum of all $2 \times 2$ permanents of $t$.
+
+\begin{theorem}[The hidden part has a basis of $(n-1)^2$ squares]
+  \label{thm:hidden-basis}
+  \lean{ObeliskV6.Tables.sq_hidden, ObeliskV6.Tables.comb_eval_inner, ObeliskV6.Tables.hidden_spanned}
+  \leanok
+  For $n = m + 1$ the squares $\mathrm{sq}_{ij}$, $i, j < m$, are hidden, independent, and span the hidden tables.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  A combination of squares is read off its inner cells; a hidden table is fixed by its inner cells.
+\end{proof}
+
+\begin{theorem}[The split]
+  \label{thm:split}
+  \lean{ObeliskV6.Tables.split, ObeliskV6.Tables.totals_meet_hidden}
+  \leanok
+  Every table with total $0$ is, after scaling by $n$, a totals-form table $r_a + s_b$ plus a hidden table. A totals-form table that is hidden is $0$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Take $r$ and $s$ from the row sums and column sums.
+\end{proof}
+
+\begin{theorem}[The sign split of $Q$]
+  \label{thm:Q-sign}
+  \lean{ObeliskV6.Tables.Q_formula, ObeliskV6.Tables.Q_hidden_all, ObeliskV6.Tables.cross_zero, ObeliskV6.Tables.Q_totals, ObeliskV6.Tables.Q_totals_nonpos, ObeliskV6.Tables.ones_positive}
+  \leanok
+  \uses{thm:split}
+  For every $n$: $2Q(t) = (\sum t)^2 - \sum \mathrm{rows}^2 - \sum \mathrm{cols}^2 + \sum t^2$. On hidden tables $2Q = \sum t^2 \ge 0$. On totals-form tables with total $0$, $Q \le 0$. The cross term is $0$. The constant table has $Q > 0$, so the total-zero condition is needed.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Expand the sum over pairs of rows and pairs of columns; the bound on the totals part is the counting form of the Cauchy--Schwarz inequality.
+\end{proof}
+
+\begin{theorem}[The permanent of the all-ones table plus one square]
+  \label{thm:perm-square}
+  \lean{ObeliskV6.Tables.perm_square}
+  \leanok
+  For $n \ge 2$, a square of size $s$ on rows $0, 1$ and columns $0, 1$ raises the permanent of the all-ones table by $2 (n-2)! \, s^2$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Row expansion on the first two rows.
 \end{proof}
 
 \chapter{Cited}

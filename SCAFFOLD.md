@@ -20,17 +20,17 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 - `ObeliskV6.lean`: the one import root.
 - `ObeliskV6/<Layer>/…`: the layers, in import order `Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges`. A module imports only its own layer and earlier layers.
   - `ObeliskV6/Sums.lean`: finite sums over `Nat` and `Fin n`.
-  - `ObeliskV6/Cocycles/`: `Loop.lean` (coboundary, loop sum), `Cyclic.lean` (Lemma 8: the 3-cocycle on ℤ/n), `Z3.lean` (Lemma 0).
+  - `ObeliskV6/Cocycles/`: `Loop.lean` (coboundary, loop sum), `Cyclic.lean` (Lemma 8: the 3-cocycle on ℤ/n), `Z3.lean` (Lemma 0), `Z2xZ2.lean` (Lemma 4: a 4-cocycle).
   - `ObeliskV6/Forms/`: `Enum.lean` (shared enumeration), `Hyperbolic.lean` (Lemma 9, and Lemma 2's counts), `Bilinear.lean` (Lemma 2's table), `PrimeSquare.lean` (ℤ/p²), `Mu4.lean` (Lemma 6), `Orthogonal.lean` (Lemma 3, part 4).
   - `ObeliskV6/Fusion/`: `Ising.lean` (Lemma 3, parts 1–3), `Convolution.lean` (Lemma 7), `TermCount.lean` (Lemma 11).
   - `ObeliskV6/Cited/`: facts taken from papers. `ENO.lean` (arXiv:0909.3140v2).
   - `ObeliskV6/Bridges/`: `IsingExchange.lean` (Lemma 3, part 5).
-  - `Tables`: declared, empty. Lemma 1 moves there.
+  - `ObeliskV6/Tables.lean`: Lemma 1.
 - `ObeliskV6/Smoke/Wick.lean`: dependency smoke test, not a result and not a layer.
 - `Guardrails.lean`, `Guardrails/<Layer>.lean`: the one list of results. `lake build` fails if a registered definition, statement or axiom footprint changes.
 - `scripts/layers.py`: import-order check, no build needed. The declared order and the core-only flags are at the top of the script.
 - `scripts/audit.py`: source-level guard, no build needed.
-- `lemmas/`: Lean-core lemmas that have not moved yet. CI compiles each; the root does not import them.
+- `lemmas/`: the two lemmas that have not moved yet (5 and 10, on braidings). CI compiles each; the root does not import them.
 - `Obelisk/Primitives.lean`, `Obelisk/Geometry.lean`: Will's locked primitives and their geometry, byte-identical to obelisk-v5; hash-locked and compiled by `scripts/check_primitives.sh`.
 
 ## Layers

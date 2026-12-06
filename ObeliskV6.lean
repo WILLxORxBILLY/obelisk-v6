@@ -2,6 +2,7 @@ import ObeliskV6.Sums
 import ObeliskV6.Cocycles.Loop
 import ObeliskV6.Cocycles.Cyclic
 import ObeliskV6.Cocycles.Z3
+import ObeliskV6.Cocycles.Z2xZ2
 import ObeliskV6.Forms.Enum
 import ObeliskV6.Forms.Hyperbolic
 import ObeliskV6.Forms.Bilinear
@@ -11,6 +12,7 @@ import ObeliskV6.Forms.Orthogonal
 import ObeliskV6.Fusion.Ising
 import ObeliskV6.Fusion.Convolution
 import ObeliskV6.Fusion.TermCount
+import ObeliskV6.Tables
 import ObeliskV6.Cited.ENO
 import ObeliskV6.Bridges.IsingExchange
 import ObeliskV6.Smoke.Wick
