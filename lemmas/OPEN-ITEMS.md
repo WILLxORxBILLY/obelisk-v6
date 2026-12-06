@@ -2,23 +2,26 @@
 
 Date: 6 Dec 2026. Source of the candidate meanings: `DEFINITIONS.md` in this folder (entry numbers in brackets). None is chosen here. Until Will picks one, no v6 lemma uses the word except as a labelled *reading*.
 
-## 1. "Two fields" [63]
-- **Used in v6:** nowhere in the Lean. Lemma titles that said "the fields meet" were rewritten to "Lagrangian subgroups".
-- **Candidate meanings in the literature:**
-  - (a) the two topological phases on either side of a domain wall (Kitaev–Kong [41]);
-  - (b) the bulk symmetry TFT and the physical theory in the SymTFT sandwich (ZSM, FMT [48]);
-  - (c) the two gauge fields b, c of the BF-type action (1/n)∫ b δc (BDSY §2, as quoted in the takeaways; not re-opened by me).
-- **Question for Will:** which pair, if any, is "the two fields"?
+## 1. "Two fields" [63] — DEFINED (primitive 3)
+- **Correction (6 Dec):** this entry wrongly called the two fields undefined. They are Will's
+  primitive since v1 (14 Nov) and are defined in `Obelisk/Primitives.lean`: the interior domain
+  `InInterior` and the exterior sites `IsExteriorSite`, meeting along the cone `Γ`. The interior is
+  topological; the exterior may have emergent dynamics. What lives on the interior is deliberately
+  left undefined (Will).
+- **Open:** the lemmas in this folder do not yet use these definitions. Which literature structure
+  (domain wall, SymTFT sandwich, ...) they correspond to is a *reading*, not a choice to be made here.
 
-## 2. "Field boundary" [64]
-- **Candidate meanings:**
-  - (a) a boundary condition of a TQFT [39]. No source gives a one-line definition; Kapustin–Saulina *argue* boundaries ↔ Lagrangian subgroups, Kitaev–Kong use module categories;
-  - (b) a domain wall or interface between two phases [41, 46];
-  - (c) the symmetry boundary or the physical boundary of the sandwich [48].
-- **Question:** boundary of one field (a), or the place where two meet (b, c)?
+## 2. "Field boundary" [64] — DEFINED (primitive 2)
+- **Correction (6 Dec):** the boundary is the 45° conical interface `Γ`, `r = 1 − h`
+  (`OnLateralInterface` in `Obelisk/Primitives.lean`), where the two fields meet. The outer cylinder
+  `r ≤ 1` is derived (`isCell_iff_inCellDomain`, `Obelisk/Geometry.lean`).
+- Literature terms (boundary condition [39], domain wall [41, 46], sandwich boundaries [48]) are
+  *readings* of it, not definitions.
 
-## 3. "Interior" and "exterior" [65, 66]
-- **Will's decision (recorded):** the interior field is deliberately left undefined.
+## 3. "Interior" and "exterior" [65, 66] — DEFINED as domains (primitive 3)
+- The interior domain and the exterior sites are defined in `Obelisk/Primitives.lean`.
+- **Will's decision (recorded):** the interior *field* (what lives on the interior) is deliberately
+  left undefined.
 - "Exterior" in this repo is a project label: a claim that needs a ratio, Hamiltonian, port, reading or overlap. "CORE" means counting only. Both are local conventions, not literature terms.
 - "Bulk" [50], the nearest standard word for interior, is itself used everywhere and defined in no source opened.
 

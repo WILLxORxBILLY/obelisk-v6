@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"
+bash scripts/check_primitives.sh
 lake build
 python3 scripts/audit.py
 python3 scripts/lean_decls.py

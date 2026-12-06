@@ -730,16 +730,16 @@ WP "Zero divisor", definition. The bracketed parts were lost in the HTML math ma
 
 The terms below are Will's own. The repository uses them, but no source I opened defines them as he does. I list how the lemmas use each one and do not choose a meaning for him.
 
-### 63. "Two fields" — UNSOURCED
-Lemma 2's title is "how many ways the two fields can meet", and there each way is a Lagrangian subgroup, i.e. a gapped boundary. The lemma gives no definition of a field.
+### 63. "Two fields" — DEFINED in `Obelisk/Primitives.lean` (Will's primitive 3)
+The interior domain (`InInterior`, `0 ≤ r < 1 − h`) and the exterior sites (`IsExteriorSite`, `r ≥ 1 − h`), meeting along the cone `Γ`. The interior is topological; the exterior may have emergent dynamics; the interior field itself is deliberately left undefined. Reading Lagrangian subgroups (Lemma 2) as ways the fields meet is a *reading*.
 
-### 64. "Field boundary" — UNSOURCED
-It does not appear in the lemma files. The closest sourced terms are boundary condition (39) and domain wall or interface (41, 46).
+### 64. "Field boundary" — DEFINED in `Obelisk/Primitives.lean` (Will's primitive 2)
+The 45° conical interface `Γ`, `r = 1 − h` (`OnLateralInterface`). Boundary condition (39) and domain wall or interface (41, 46) are *readings* of it.
 
-### 65. "Interior" — UNSOURCED
+### 65. "Interior" — DEFINED as a domain in `Obelisk/Primitives.lean` (`InInterior`); the interior field is left undefined (Will)
 It does not appear in the lemma files. A possible standard counterpart is "bulk" (50), which is itself unsourced as a definition.
 
-### 66. "Exterior" — UNSOURCED
+### 66. "Exterior" — DEFINED as a domain in `Obelisk/Primitives.lean` (`IsExteriorSite`); the project label EXTERIOR below is a separate, local convention
 In the repository, "EXTERIOR" is a project label for claims that are ratios rather than counts. Lemma 11: "Reading it as the defect's "size" (`d² = terms / |H⁰|`) would be a ratio: EXTERIOR, not claimed." This is a local convention, not a literature term. The companion label CORE ("counting only … no metric, no measurement", lemmas/README) is also local.
 
 ### 67. "Fermions" (Will's usage) — UNSOURCED as Will means it

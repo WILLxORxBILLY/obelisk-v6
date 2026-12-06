@@ -22,6 +22,7 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 - `ObeliskV6/Guardrails.lean`: kernel-level guard; `lake build` fails if a headline's axiom footprint changes.
 - `scripts/audit.py`: source-level guard, no build needed.
 - `lemmas/`: Lean-core lemmas, compiled by CI but not imported by the root.
+- `Obelisk/Primitives.lean`, `Obelisk/Geometry.lean`: Will's locked primitives and their geometry, byte-identical to obelisk-v5; hash-locked and compiled by `scripts/check_primitives.sh`.
 
 ## Beside the root (never imported)
 Blueprint, arena/certificates, paper. See "Tools" below for status.
