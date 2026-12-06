@@ -22,9 +22,13 @@ Proved, by counting only (CORE):
    (`rule_n2`); `1 + η` is Lemma 3's `N ⊗ N`.
 3. **Zero divisor:** `C * (C − n·δ_0) = 0` (`C_annihilates`) with both factors non-zero when
    `n > 1` (`factors_nonzero`).
-4. **No inverse, whatever the scalar and coefficients:** for `n > 1`, no constant element `c·C`
+4. **A constant element is not a unit, whatever the scalar and coefficients:** for `n > 1`, no constant element `c·C`
    has an inverse, for any `c` and any coefficients with `1 ≠ 0` (`no_inverse`). This covers the
    paper's normalization `1/|H⁰|` and ℚ- or ℂ-coefficients. Instance: `C_no_inverse`.
+None of 1–4 uses that `op` is a group law; they hold for any `op`. The reason `c·C` is not a
+unit is that a constant element convolved with anything is constant, while `δ_0` is not. That is
+also the reason in a group ring, so the conclusion stands, but the group enters only through the
+cited model below.
 5. **Trivial `H`:** for `n = 1`, `C = δ_0` is the unit and `C * C = δ_0`: invertible
    (`trivial_H_invertible`).
 6. `δ_0` is the unit for ℤ/n and for `(ℤ/2)³` (`delta0_unit`, `zmod_unit`, `z2cube_unit`);
@@ -74,7 +78,7 @@ theorem S_pick (g : Nat → Int) (h : Nat) :
 
 theorem S_delta (h n : Nat) (hh : h < n) : S n (delta h : Nat → Int) = 1 := by
   have e := S_pick (fun _ => 1) h n
-  rw [if_pos hh] at e
+  simp only [hh, ↓reduceIte] at e
   simpa using e
 
 theorem S_const : ∀ n, S n (fun _ => (1 : Int)) = n := by
@@ -95,7 +99,7 @@ theorem S_lin (a b : Nat → Int) (c : Int) :
 theorem C_absorbs (op : Nat → Nat → Nat) (n h : Nat) (hh : h < n) (k : Nat) :
     conv op n C (delta h) k = C k := by
   have e := S_pick (fun i => C (op k i)) h n
-  rw [if_pos hh] at e
+  simp only [hh, ↓reduceIte] at e
   exact e
 
 theorem C_sq (op : Nat → Nat → Nat) (n k : Nat) : conv op n C C k = n * C k := by
@@ -144,7 +148,7 @@ theorem trivial_H_invertible (op : Nat → Nat → Nat) :
 theorem delta0_unit (op : Nat → Nat → Nat) (n : Nat) (hn : 0 < n) (f : Nat → Int) (k : Nat) :
     conv op n f (delta 0) k = f (op k 0) := by
   have e := S_pick (fun i => f (op k i)) 0 n
-  rw [if_pos hn] at e
+  simp only [hn, ↓reduceIte] at e
   exact e
 
 /-- ℤ/n: `k − i`. -/

@@ -21,9 +21,10 @@ Proved here, by counting only (CORE). `q` is stored by its values `(q(1,0), q(0,
    `(0,0,2), (1,1,0), (2,2,2), (3,3,0)` (`survivors`);
 4. the exchange `q ↦ q ∘ swap` (Lemma 4.2.5's dual; the ℤ/2 "acts by permuting the two fields",
    Ex. 4.2.6) maps the 16 to themselves, squares to the identity, and its fixed points are exactly
-   the 4 survivors (`swap_closed`, `swap_involutive`, `fixed_iff_survivor`). So the duality
-   symmetries are the bimodules that equal their own dual under the exchange, as in Lemma 3 one
-   dimension down, where `N` sat at the exchange.
+   the 4 survivors (`swap_closed`, `swap_involutive`, `fixed_iff_survivor`). This last point
+   restates Lemma 4.2.5's symmetry condition (symmetric ⇔ swap-fixed holds for every triple by
+   definition); it adds no content. The resemblance to Lemma 3 is an analogy only: there `N`'s
+   component is the exchange itself; here the survivors are the bimodules fixed by taking the dual.
 
 Cited, not proved:
 * the identification of bimodule structures with these `q` (Lemma 4.2.4, eq. 4.14–4.18), the

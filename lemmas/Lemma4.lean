@@ -17,11 +17,13 @@ Labels: `G = ℤ/2 × ℤ/2` (pairs of booleans). Values in units of 1/2, compar
   is then taken over the cyclic subgroup `{0, k}`: `J f g k = Σ_{b ∈ {0,k}} (i_g f)(k, b, k)`.
   1. `J` is exactly zero on every coboundary (`J_kills_coboundary`);
   2. `J π ((1,0),(0,1)) ≡ 1 (mod 2)` (`J_pi`);
-  3. hence no `β` has `π ≡ δβ` (`pi_not_coboundary`).
+  3. hence no integer `β` has `π ≡ δβ` mod 2 (`pi_not_coboundary`);
+  4. and over `ℚ/ℤ`: no `β` with any rational values has `π/2 − δβ` integer-valued
+     (`JQ_kills_coboundary`, `pi_not_coboundary_Q`). This is the statement that matches a class in
+     `H⁴(BG, ℂ×)`; (3) alone does not (see the section over ℚ/ℤ).
 
-The Lean statement takes `β` integer-valued (units of 1/2), as Lemma 0 does. The same argument covers
-`β` with any real values: `J` is linear, kills every coboundary exactly, and takes whole-number
-values on whole-number cochains, while `J(π/2) = 1/2`.
+The cocycle `π` is a chosen example, not one taken from the paper. The "of the form
+`Mod(A) ⊠ 2Vect_G^π`" sentence is the remark right after Cor. 4.3, which points to Example 1.6.
 
 So one dimension up, the same mechanism as Lemma 0 holds: a number that no relabelling removes,
 now read by first reducing a dimension (slant) and then summing a loop. Counting only: CORE.
@@ -93,6 +95,52 @@ theorem pi_not_coboundary :
   have hv := J_pi
   omega
 
+/-! ## Over ℚ/ℤ: no rational relabelling removes `π/2` either
+
+The integer statement above is weaker than the claim: a mod-2 cocycle that is not a mod-2
+coboundary can still be removable over `ℚ/ℤ` (Megatron's review: `x₁⁴ = a₁b₁c₁d₁` is one, removed
+by `δ(a₁b₁c₁/4)`). Here `β` takes any rational values and `π` is read as `π/2 ∈ ℚ/ℤ`. -/
+
+def cobQ (β : G → G → G → Rat) (a b c d : G) : Rat :=
+  β b c d - β (add a b) c d + β a (add b c) d - β a b (add c d) + β a b c
+
+def slantQ (f : G → G → G → G → Rat) (g a b c : G) : Rat :=
+  f g a b c - f a g b c + f a b g c - f a b c g
+
+def JQ (f : G → G → G → G → Rat) (g k : G) : Rat :=
+  slantQ f g k zero k + slantQ f g k k k
+
+theorem JQ_kills_coboundary (β : G → G → G → Rat) (g k : G) : JQ (cobQ β) g k = 0 := by
+  rcases g with ⟨_ | _, _ | _⟩ <;> rcases k with ⟨_ | _, _ | _⟩ <;>
+    simp [JQ, slantQ, cobQ, add, zero] <;> grind
+
+/-- **No relabelling, with any rational values, removes `π/2` modulo integers.** -/
+theorem pi_not_coboundary_Q :
+    ¬ ∃ β : G → G → G → Rat, ∀ a b c d, ∃ m : Int, (pi a b c d : Rat) / 2 - cobQ β a b c d = m := by
+  rintro ⟨β, hβ⟩
+  have hz := JQ_kills_coboundary β (true, false) (false, true)
+  simp only [JQ, slantQ] at hz
+  obtain ⟨m1, h1⟩ := hβ (true, false) (false, true) zero (false, true)
+  obtain ⟨m2, h2⟩ := hβ (false, true) (true, false) zero (false, true)
+  obtain ⟨m3, h3⟩ := hβ (false, true) zero (true, false) (false, true)
+  obtain ⟨m4, h4⟩ := hβ (false, true) zero (false, true) (true, false)
+  obtain ⟨m5, h5⟩ := hβ (true, false) (false, true) (false, true) (false, true)
+  obtain ⟨m6, h6⟩ := hβ (false, true) (true, false) (false, true) (false, true)
+  obtain ⟨m7, h7⟩ := hβ (false, true) (false, true) (true, false) (false, true)
+  obtain ⟨m8, h8⟩ := hβ (false, true) (false, true) (false, true) (true, false)
+  have p1 : (pi (true, false) (false, true) zero (false, true) : Rat) = 0 := by simp [pi, v, zero]
+  have p2 : (pi (false, true) (true, false) zero (false, true) : Rat) = 0 := by simp [pi, v, zero]
+  have p3 : (pi (false, true) zero (true, false) (false, true) : Rat) = 0 := by simp [pi, v, zero]
+  have p4 : (pi (false, true) zero (false, true) (true, false) : Rat) = 0 := by simp [pi, v, zero]
+  have p5 : (pi (true, false) (false, true) (false, true) (false, true) : Rat) = 1 := by simp [pi, v]
+  have p6 : (pi (false, true) (true, false) (false, true) (false, true) : Rat) = 0 := by simp [pi, v]
+  have p7 : (pi (false, true) (false, true) (true, false) (false, true) : Rat) = 0 := by simp [pi, v]
+  have p8 : (pi (false, true) (false, true) (false, true) (true, false) : Rat) = 0 := by simp [pi, v]
+  have e : ((2 * (m1 - m2 + m3 - m4 + m5 - m6 + m7 - m8) : Int) : Rat) = 1 := by
+    push_cast; grind
+  have : (2 * (m1 - m2 + m3 - m4 + m5 - m6 + m7 - m8) : Int) = 1 := by exact_mod_cast e
+  omega
+
 end Obelisk.Lemma4
 
 #print axioms Obelisk.Lemma4.pi_cocycle
@@ -100,3 +148,5 @@ end Obelisk.Lemma4
 #print axioms Obelisk.Lemma4.J_mod
 #print axioms Obelisk.Lemma4.J_pi
 #print axioms Obelisk.Lemma4.pi_not_coboundary
+#print axioms Obelisk.Lemma4.JQ_kills_coboundary
+#print axioms Obelisk.Lemma4.pi_not_coboundary_Q

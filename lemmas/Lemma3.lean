@@ -4,7 +4,7 @@
 Lean 4 core only (toolchain 4.34.0), no Mathlib, no `sorry`. Check with `lean lemmas/Lemma3.lean`.
 
 Lines `1, η, N` with the Ising fusion rules (Zhang–Sierra–Molina-Vilaplana, JHEP06(2026)083,
-eq. 4.13; the category TY(ℤ₂)):  `η ⊗ η = 1`, `η ⊗ N = N`, `N ⊗ N = 1 ⊕ η`.
+eq. 4.13, JHEP numbering; the arXiv HTML numbers equations differently; the category TY(ℤ₂)):  `η ⊗ η = 1`, `η ⊗ N = N`, `N ⊗ N = 1 ⊕ η`.
 (Elsewhere written `1, ψ, σ`.)
 
 Proved here, by counting only (CORE):
@@ -13,8 +13,9 @@ Proved here, by counting only (CORE):
 2. `η` is invertible (`η ⊗ η = 1`), but **`N` has no inverse**: `N ⊗ y` is never `1`
    (`N_no_inverse`). `N ⊗ N` has exactly **two** outcomes, `1` and `η` (`N_N_two`).
 3. **`N` has no whole-number size**: no assignment `d` of natural numbers with `d 1 = 1` respects
-   the rules (`no_nat_size`), because the rules force `d(N)² = d(1) + d(η) = 2`. The squared sizes
-   `1, 1, 2` add to `4` (`total_four`), the paper's `dim(Ising) = 4`.
+   the rules (`no_nat_size`), because the rules force `d(N)² = d(1) + d(η) = 2`. The table of squared
+   sizes `1, 1, 2` (`dsq`) is tied to the rules by `dsq_N_from_rules`; it adds to `4`
+   (`total_four`), the paper's `dim(Ising) = 4`.
 4. Link to Lemma 2. On the ℤ/2 bulk `ℤ/2 ⊕ ℤ/2` with `q(a,b) = ab/2`, exactly two relabellings of
    the bulk preserve `q`: doing nothing, and the exchange `(a,b) ↦ (b,a)` (`bulk_symmetries`).
    The exchange swaps the two ways the fields can meet (`exchange_swaps_boundaries`) and fixes
@@ -26,7 +27,7 @@ of `.arkenos/research/zhang-sierra-molina/paper.txt` in obelisk-v5); and the Isi
 only one gapped phase (one Lagrangian algebra, paper eq. 4.14), against two for plain ℤ/2
 (Lemma 2).
 
-5. **`N` sits at the bulk exchange** (`N_sits_at_exchange`). Two facts from Etingof–Nikshych–Ostrik,
+5. **Given ENO and a counting hypothesis, `N` sits at the bulk exchange** (`N_sits_at_exchange`). Two facts from Etingof–Nikshych–Ostrik,
    *Fusion categories and homotopy theory*, arXiv:0909.3140, enter as hypotheses:
    (a) Cor. 1.2: the invertible bimodule categories over `Vec_A` form `O(A ⊕ A*)`, the relabellings
        of the bulk preserving `q(a,f) = f(a)`. For `A = ℤ/2` these are the two in (4).
@@ -38,6 +39,10 @@ only one gapped phase (one Lagrangian algebra, paper eq. 4.14), against two for 
    bimodule categories have the same number of simple lines, so `N`'s component is not the unit;
    the only other element is the exchange. So the non-invertible line is the bulk exchange that
    swaps the two ways the fields meet (Lemma 2).
+   How much of this is proved: `N_sits_at_exchange` is a two-way case split, and the Ising rules
+   enter only as `2 ≠ 1` (grade 0 has two lines, grade 1 has one). That `N`'s component is a bulk
+   relabelling with the grade-1 count is the hypothesis `h_comp`, not proved. ENO's statement also
+   needs the grading to be faithful, which holds here (grade 1 is non-empty, `grade_counts`).
 -/
 namespace Obelisk.Lemma3
 
@@ -117,6 +122,9 @@ def dsq : L → Nat
   | N => 2
 
 theorem dsq_rules : dsq eta * dsq eta = dsq one ∧ dsq N = dsq one + dsq eta := ⟨rfl, rfl⟩
+
+/-- `d(N)² = d(1) + d(η)` read off the rules, with `d(1) = d(η) = 1`. -/
+theorem dsq_N_from_rules : dsq N = fus N N one * dsq one + fus N N eta * dsq eta := rfl
 
 theorem total_four : sumL dsq = 4 := rfl
 

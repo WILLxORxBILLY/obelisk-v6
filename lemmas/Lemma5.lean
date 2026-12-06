@@ -17,10 +17,13 @@ Proved here, by counting only (CORE). Labels ℤ/2; associator `ω(a,b,c) = 4w·
    So `q = ±1` have trivial associator (plain pair) and `q = ±i` have `ω(1,1,1) = −1` (twisted pair).
 3. The twisted associator `ω(a,b,c) = abc/2` cannot be removed by any relabelling: Lemma 0's loop
    sum, now over ℤ/2, kills every coboundary and reads `1/2` on `ω` (`omega_not_coboundary`).
-   This is the ℤ/2 twin of Lemma 0.
+   This is the ℤ/2 twin of Lemma 0. Also over `ℚ/ℤ`, with rational relabellings
+   (`omega_not_coboundary_Q`).
 4. The swap `(w,t) ↦ (w+1, t+2)` (flip the associator; the hexagon then forces `q ↦ q·i`) maps the
-   four structures onto themselves, exchanges the plain pair with the twisted pair, and done twice
-   returns every structure to its own pair (`swap_closed`, `swap_exchanges`, `swap_twice`).
+   four structures onto themselves and exchanges the plain pair with the twisted pair
+   (`swap_closed`, `swap_exchanges`). On the two pairs it is an involution (`swap_twice`). On the
+   four structures it is **not**: twice gives `(w, t+4)` (`swap_sq_not_id`), and `t+6` works as
+   well as `t+2` (`swap6_exchanges`). So only the pair-level statement is claimed.
 
 From the source, not proved here:
 * within each pair the two structures are isomorphic algebras ("two commutative algebra
@@ -31,13 +34,17 @@ From the source, not proved here:
   end and a fermion end that convert into each other; at an `A₂` end, a semion or anti-semion (§3.3);
 * "The algebra A₂ does not have an analogue in 2 + 1D" (§3.3);
 * the invertible wall `φ` (`φ² ≃ Id`) exchanges `A₁` and `A₂`; it is the identity on objects with
-  `φ_{m,m,m} = −1`, i.e. it flips the associator (§3.4). That `φ` acts on the four structures as the
-  swap in (4) is my reading, not the paper's statement;
+  `φ_{m,m,m} = −1`, i.e. it flips the associator (§3.4). On the two pairs `{A₁, A₂}` the swap in (4)
+  is the involution exchanging them, as `φ` is; no structure-level reading of `φ` is claimed;
 * the paper names three boundaries (`A_e`, `A₁`, `A₂`) and says every 3+1D topological order has
   infinitely many; nothing here says these are all.
 
-Invertible or not: **invertible**. ℤ/2 is a group and `φ` is an invertible wall. This lemma is at
-the right dimension (3+1D bulk) but is not yet non-invertible.
+Encoding: the paper's 2-associator `α_{m,m,m}` and 2-commutator `β_{m,m}` are modelled as an
+abelian 3-cocycle `(ω, c)` on ℤ/2. The four solutions are the four braided structures on `Vec_ℤ₂`
+(boson, fermion, semion, anti-semion), which is 2+1D data: the 3+1D bulk is cited, and the
+computation is one dimension lower. Matching them to the end-point charges is this encoding.
+
+Invertible or not: **invertible**. ℤ/2 is a group and `φ` is an invertible wall.
 -/
 namespace Obelisk.Lemma5
 
@@ -106,6 +113,25 @@ theorem omega_not_coboundary :
   simp only [loop] at hz hv
   omega
 
+/-- **Over ℚ/ℤ:** no relabelling with rational values removes `ω/2` modulo integers. -/
+def cobQ (β : Fin 2 → Fin 2 → Rat) (a b c : Fin 2) : Rat :=
+  β b c - β (a + b) c + β a (b + c) - β a b
+
+theorem omega_not_coboundary_Q :
+    ¬ ∃ β : Fin 2 → Fin 2 → Rat, ∀ a b c, ∃ m : Int, (ω a b c : Rat) / 2 - cobQ β a b c = m := by
+  rintro ⟨β, hβ⟩
+  obtain ⟨m0, h0⟩ := hβ 1 0 1
+  obtain ⟨m1, h1⟩ := hβ 1 1 1
+  have z : cobQ β 1 0 1 + cobQ β 1 1 1 = 0 := by
+    simp only [cobQ]
+    have : (1 : Fin 2) + 1 = 0 := by decide
+    rw [this]; simp; grind
+  have p0 : (ω 1 0 1 : Rat) = 0 := by simp [ω]
+  have p1 : (ω 1 1 1 : Rat) = 1 := by simp [ω]
+  have e : ((2 * (m0 + m1) : Int) : Rat) = 1 := by push_cast; grind
+  have : (2 * (m0 + m1) : Int) = 1 := by exact_mod_cast e
+  omega
+
 /-! ## 4. The swap exchanges the plain pair with the twisted pair -/
 
 def swap (p : Nat × Nat) : Nat × Nat := ((p.1 + 1) % 2, (p.2 + 2) % 8)
@@ -118,6 +144,15 @@ theorem swap_exchanges : sols.all (fun p => plain (swap p) == !plain p) = true :
 theorem swap_twice : sols.all (fun p => plain (swap (swap p)) == plain p) = true := by
   decide +kernel
 
+/-- Not an involution on the four structures: twice is `(w, t+4)`. -/
+theorem swap_sq_not_id : sols.all (fun p => swap (swap p) != p) = true := by decide +kernel
+
+def swap6 (p : Nat × Nat) : Nat × Nat := ((p.1 + 1) % 2, (p.2 + 6) % 8)
+
+/-- `t+6` works as well as `t+2`. -/
+theorem swap6_exchanges : sols.all (fun p => sols.contains (swap6 p) && plain (swap6 p) == !plain p)
+    = true := by decide +kernel
+
 end Obelisk.Lemma5
 
 #print axioms Obelisk.Lemma5.braidings
@@ -129,3 +164,6 @@ end Obelisk.Lemma5
 #print axioms Obelisk.Lemma5.swap_closed
 #print axioms Obelisk.Lemma5.swap_exchanges
 #print axioms Obelisk.Lemma5.swap_twice
+#print axioms Obelisk.Lemma5.swap_sq_not_id
+#print axioms Obelisk.Lemma5.swap6_exchanges
+#print axioms Obelisk.Lemma5.omega_not_coboundary_Q
