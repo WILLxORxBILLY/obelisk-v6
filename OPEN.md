@@ -19,9 +19,12 @@ header says the same.
 ## About the primitives
 - `Obelisk.Readings.CellTouching` tries the touching rules that use only the setpoints (intervals
   meet; a shared setpoint depth). Under both, every two cells are two steps apart, so the
-  commutator cone says nothing after two commutators. A cone exists once a scale is chosen
-  (grid levels, `grid_cone_commutes`). No scale comes from the primitives; which one to use is
-  open.
+  commutator cone says nothing after two commutators. A cone exists once a scale is chosen:
+  grid levels (`grid_cone_commutes`), or a touching ratio `ρ` (`Obelisk.Readings.ScaleCone`).
+  The ratio rule removes no cell, is unchanged by every rescaling toward `A` (the continuous
+  family, no discrete levels), and gives a cone in scale: `k` commutators reach at most a factor
+  `ρ ^ k` in each setpoint depth, so `A` is reached in no finite number of steps. The value of
+  `ρ` is not given by the primitives.
 - `Obelisk.SwapFields` is stated for fields on all points. It is not restricted to the cone and
   the cells, and says nothing about which fields occur.
 - `Obelisk.ScaleGauge` derives the ray shape of the boundary from invariance under rescaling about

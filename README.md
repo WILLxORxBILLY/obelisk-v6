@@ -52,6 +52,9 @@ Lean core only, no Mathlib.
     intervals meet, or when they share a setpoint depth, every two cells are two steps apart and
     the cone says nothing after two commutators. With a chosen scale (grid levels) the cone is
     real: one level per commutator.
+  - `Readings/ScaleCone.lean`: if cells touch when their setpoint depths are within a fixed
+    ratio `ρ`, the rule is unchanged by every rescaling toward `A`, and `k` commutators reach at
+    most a factor `ρ ^ k` in depth. A cone in scale; `A` is infinitely many steps away.
 
 ### `ObeliskV6/`: mathematics from the cited papers
 

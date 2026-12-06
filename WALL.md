@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 383 theorems, 210 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 391 theorems, 212 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -1575,6 +1575,81 @@ Definitions locked: `withDepths`, `Overlap`, `ShareLevel`, `GridNear`.
     (k : Nat)
     (hfar : ∀ (v : Nat × Nat), Y v → u.fst + k < v.fst ∨ v.fst + k < u.fst ∨ u.snd + k < v.snd ∨ v.snd + k < u.snd) :
     A.br (Obelisk.Readings.Locality.adPow A H k a) b = A.zero
+  ```
+
+### Reading: a cone in scale, from a touching ratio
+`Obelisk/Readings/ScaleCone.lean`
+Definitions locked: `RatioNear`, `Within`.
+- `Obelisk.Readings.ScaleCone.x_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ScaleCone.x_contract {α Θ : Type} [Lean.Grind.CommRing α] (c : α) (p : Obelisk.Pt α Θ) :
+    Obelisk.ThreeOrders.x (Obelisk.contract c p) = c * Obelisk.ThreeOrders.x p
+  ```
+- `Obelisk.Readings.ScaleCone.y_contract` (axioms: propext)
+
+  ```lean
+  Obelisk.Readings.ScaleCone.y_contract {α Θ : Type} [Lean.Grind.CommRing α] (c : α) (p : Obelisk.Pt α Θ) :
+    Obelisk.ThreeOrders.y (Obelisk.contract c p) = c * Obelisk.ThreeOrders.y p
+  ```
+- `Obelisk.Readings.ScaleCone.ratioNear_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ScaleCone.ratioNear_contract {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (ρ c : α) (c0 : 0 < c) (p q : Obelisk.Pt α Θ)
+    (hp : Obelisk.IsCell (Obelisk.contract c p)) (hq : Obelisk.IsCell (Obelisk.contract c q))
+    (h : Obelisk.Readings.ScaleCone.RatioNear ρ p q) :
+    Obelisk.Readings.ScaleCone.RatioNear ρ (Obelisk.contract c p) (Obelisk.contract c q)
+  ```
+- `Obelisk.Readings.ScaleCone.ball_cells` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ScaleCone.ball_cells {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] (ρ : α) (p : Obelisk.Pt α Θ)
+    (hp : Obelisk.IsCell p) (k : Nat) (q : Obelisk.Pt α Θ)
+    (h :
+      Obelisk.Readings.Locality.ball (Obelisk.Readings.ScaleCone.RatioNear ρ) k (fun (x : Obelisk.Pt α Θ) => x = p) q) :
+    Obelisk.IsCell q
+  ```
+- `Obelisk.Readings.ScaleCone.ratio_ball` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ScaleCone.ratio_ball {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (ρ : α) (hρ : 1 ≤ ρ) (p : Obelisk.Pt α Θ) (hp : Obelisk.IsCell p)
+    (k : Nat) (q : Obelisk.Pt α Θ)
+    (h :
+      Obelisk.Readings.Locality.ball (Obelisk.Readings.ScaleCone.RatioNear ρ) k (fun (x : Obelisk.Pt α Θ) => x = p) q) :
+    Obelisk.Readings.ScaleCone.Within (ρ ^ k) p q
+  ```
+- `Obelisk.Readings.ScaleCone.ratio_cone_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ScaleCone.ratio_cone_commutes {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] {Op : Type} (ρ : α) (hρ : 1 ≤ ρ)
+    (A : Obelisk.Readings.Locality.LocalAlgebra (Obelisk.Pt α Θ) Op) (H : List (Op × (Obelisk.Pt α Θ → Prop)))
+    (hH :
+      ∀ (t : Op × (Obelisk.Pt α Θ → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ Obelisk.Readings.Locality.IsLocal (Obelisk.Readings.ScaleCone.RatioNear ρ) t.snd)
+    (a b : Op) (p : Obelisk.Pt α Θ) (hp : Obelisk.IsCell p) (Y : Obelisk.Pt α Θ → Prop)
+    (ha : A.SuppIn a fun (x : Obelisk.Pt α Θ) => x = p) (hb : A.SuppIn b Y) (k : Nat)
+    (hfar : ∀ (q : Obelisk.Pt α Θ), Y q → ¬Obelisk.Readings.ScaleCone.Within (ρ ^ k) p q) :
+    A.br (Obelisk.Readings.Locality.adPow A H k a) b = A.zero
+  ```
+- `Obelisk.Readings.ScaleCone.ratio_apex_unreachable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ScaleCone.ratio_apex_unreachable {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (ρ : α) (hρ : 1 ≤ ρ) (p : Obelisk.Pt α Θ)
+    (hp : Obelisk.IsCell p) (k : Nat) (q : Obelisk.Pt α Θ)
+    (hq : ρ ^ k * Obelisk.ThreeOrders.x q < Obelisk.ThreeOrders.x p) :
+    ¬Obelisk.Readings.Locality.ball (Obelisk.Readings.ScaleCone.RatioNear ρ) k (fun (x : Obelisk.Pt α Θ) => x = p) q
+  ```
+- `Obelisk.Readings.ScaleCone.ratio_two_far` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ScaleCone.ratio_two_far :
+    ¬Obelisk.Readings.Locality.ball (Obelisk.Readings.ScaleCone.RatioNear 2) 2
+        (fun (x : Obelisk.Pt Rat Unit) => x = Obelisk.Readings.CellTouching.withDepths (1 / 2) 1 ())
+        (Obelisk.Readings.CellTouching.withDepths (1 / 16) 1 ())
   ```
 
 ## Sums
