@@ -26,6 +26,10 @@ python3 code-boundaries/n4_test.py
 python3 code-boundaries/witten_index.py
 ```
 
+```bash
+python3 code-boundaries/n4_closure.py
+```
+
 Two blocks take less than a second. Four blocks take about four minutes on four cores and about
 2 GB of memory. The script needs numpy. It uses exact integer arithmetic and no sampling.
 `replay_output.txt` is the saved output. `four_block_orbits.tsv` is the four-block catalogue.
@@ -132,11 +136,38 @@ not a product, different left and right matchings, and small N=(4,4) on both sid
 - "No" is solid within that family: the only weight-one currents of J-charge 2 are the su(2)₁
   raising operators on the chosen coordinates, so a pair with no `(2e_j; 2e_j)` blocks the
   R-symmetry.
-- "Yes" uses a standard step that the script does not compute. The zero modes of the su(2)
-  currents are symmetries of the theory, so they rotate `G^±` into the other two supercurrents.
-  The spectral-flow field is the product of the two raising operators, so it is in the theory.
+- "Yes" is now computed, not argued: see the next section (`n4_closure.py`).
 - Not done: which geometry orbit 475 is. Its Ramond–Ramond index would be the first check
   (GTVW ⊗ GTVW gives 24 × 24 = 576).
+
+## Explicit small N=4 closure (`n4_closure.py`)
+
+Output in `n4_closure_output.txt`. This builds the supercurrents from lattice vertex operators
+and computes their OPEs. It replaces the argued step of the previous section.
+
+**What it uses (arXiv:2612.06187v1, §4):** the cocycle (4.3), the supercurrent (4.4) with the
+pentagon form `Q`, and the holomorphic momenta `n = 2x`, `x ∈ W_a`, from words `(a; a)` (left) and
+`(a; −a)` (right). The script checks that (4.3) has the commutator that eq. (2.12) needs, on every
+momentum it uses.
+
+**Method.** An OPE engine for lattice vertex operators, exact to pole order 3. For each matched
+pair and each coordinate `k` that carries su(2)₁ (`J³ = a_k/√2`, `J^± = V_{±2e_k}`):
+`G⁺`, `G⁻` are the terms of (4.4) with `n_k = ±1`; `Ĝ⁻ = J⁻₀ G⁺`; `Ĝ⁺ = J⁺₀ G⁻`. All 16 OPEs among
+these four fields must close: pole 3 a constant, pole 2 in span{J³, J⁺, J⁻}, pole 1 equal to
+½∂(pole 2) + (pole 3 / 2)·T, with no other weight-two field. That is small N=4 at c = 6, su(2)₁.
+Fields of different pairs have `p·q = 0` (no singular OPE) and anticommute, so the diagonal of
+the two pairs is small N=4 at c = 12, su(2)₂.
+
+**Gate (passed before the four-block run):**
+
+- (4.4) gives N=1 at c = 6 for GTVW and Enriques, left and right.
+- GTVW closes into small N=4 for all 6 choices of `k`, left and right. Enriques has no su(2)₁.
+- Negative controls: one flipped sign in (4.4) breaks N=1; one flipped sign in `Ĝ⁻` breaks the
+  N=4 closure. So the checks can fail.
+
+**Result.** Orbits 92 and 475 close into small N=(4,4) at c = 12 on every matched pair, for
+every choice of `k`. The other five do not have su(2)₁ on every pair. This agrees with the table
+above. **Orbit 475 has small N=(4,4). This is now computed.**
 
 ## Witten index of the seven supersymmetric orbits
 
@@ -169,8 +200,10 @@ The three products give 24 × 24, 24 × 12 and 12 × 12, which is a second check
 - Orbit 475 has small N=(4,4) at c = 12 and index 288. For a sigma model on a compact
   hyperkähler 4-fold the index is the Euler number. 288 is not the Euler number of any of the
   four known deformation types (576, 324, 108, 1920; quoted from memory, not checked here).
-  So orbit 475 is either not a smooth hyperkähler sigma model (an orbifold or a non-geometric
-  point), or the "yes" in the small N=4 test is wrong. This is the next thing to settle.
+  The explicit closure check (previous section) confirms the small N=(4,4). So orbit 475 is not
+  a sigma model on a smooth compact hyperkähler 4-fold of a known type. It is an orbifold or a
+  non-geometric point. Note 288 = 576 / 2: a Z₂ orbifold of a K3 × K3 type theory is one
+  candidate. This is not checked here.
 
 ## FORMAL CANDIDATE BRIDGE
 
