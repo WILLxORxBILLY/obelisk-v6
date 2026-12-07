@@ -69,6 +69,12 @@ Lean core only, no Mathlib.
     `x² + y² = r²`. `det M = t² − x² − y²` (even pairing minus odd pairing) equals
     `(perm(J + t) − 2)/2`. It is positive exactly in the interior, zero exactly on the boundary,
     negative exactly outside, and the swap negates it. `M = 0` exactly at `t = x = y = 0`.
+  - `Readings/Block.lean` selects the table `[[1 − h, r], [r, 1 − h]]` for a point and defines
+    `bethe = max(ad, bc)` (proof that this is the Bethe permanent: `analysis/bethe`, not imported).
+    `2 · det = permAt − 2`; the swap is the column swap (keeps perm and bethe, negates det);
+    `bethe = (1 − h)²` inside, `r²` on cells; `perm = 2 · bethe` exactly on the boundary; under
+    `contract c` perm, bethe and det scale by `c²`. With the (2, 2) forms, the unit-square
+    determinant rival, the two swaps of the alternating form and the two-generator Clifford cone.
   - `Readings/CellPermanent.lean` adds the permanent. On the cells, the second-order term of
     `perm(J + t)` has exactly one null direction for every `n ≥ 3` (`CellRadical.lean`): it lives on the row of cells nearest
     `A` and the column on the cylinder, with `+1` and `−1` at the two ends of the boundary.
