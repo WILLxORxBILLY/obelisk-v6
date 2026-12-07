@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 425 theorems, 228 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 436 theorems, 231 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -1902,6 +1902,91 @@ Definitions locked: `perm2`, `table2`, `permAt`.
   Obelisk.Readings.PermanentCone.perm_boundary {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
     [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) (hh : pt.h ≤ 1) :
     Obelisk.Readings.PermanentCone.permAt pt = 2 ↔ pt.r = 1 - pt.h
+  ```
+
+### Reading: the matrix chart, where the cone is `det M ≥ 0` and the swap negates `det M`
+`Obelisk/Readings/MatrixChart.lean`
+Definitions locked: `det2`, `chart`, `detAt`.
+- `Obelisk.Readings.MatrixChart.det_chart` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.MatrixChart.det_chart {α : Type} [Lean.Grind.CommRing α] (t x y : α) :
+    Obelisk.Readings.MatrixChart.det2 (Obelisk.Readings.MatrixChart.chart t x y).fst
+        (Obelisk.Readings.MatrixChart.chart t x y).snd.fst (Obelisk.Readings.MatrixChart.chart t x y).snd.snd.fst
+        (Obelisk.Readings.MatrixChart.chart t x y).snd.snd.snd =
+      t ^ 2 - x ^ 2 - y ^ 2
+  ```
+- `Obelisk.Readings.MatrixChart.perm_chart` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.MatrixChart.perm_chart {α : Type} [Lean.Grind.CommRing α] (t x y : α) :
+    Obelisk.Readings.PermanentCone.perm2 (Obelisk.Readings.MatrixChart.chart t x y).fst
+        (Obelisk.Readings.MatrixChart.chart t x y).snd.fst (Obelisk.Readings.MatrixChart.chart t x y).snd.snd.fst
+        (Obelisk.Readings.MatrixChart.chart t x y).snd.snd.snd =
+      t ^ 2 - x ^ 2 + y ^ 2
+  ```
+- `Obelisk.Readings.MatrixChart.trace_chart` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.MatrixChart.trace_chart {α : Type} [Lean.Grind.CommRing α] (t x y : α) :
+    (Obelisk.Readings.MatrixChart.chart t x y).fst + (Obelisk.Readings.MatrixChart.chart t x y).snd.snd.snd = 2 * t
+  ```
+- `Obelisk.Readings.MatrixChart.det_eq_detAt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.MatrixChart.det_eq_detAt {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) (x y : α)
+    (hr : x ^ 2 + y ^ 2 = pt.r ^ 2) :
+    Obelisk.Readings.MatrixChart.det2 (Obelisk.Readings.MatrixChart.chart (1 - pt.h) x y).fst
+        (Obelisk.Readings.MatrixChart.chart (1 - pt.h) x y).snd.fst
+        (Obelisk.Readings.MatrixChart.chart (1 - pt.h) x y).snd.snd.fst
+        (Obelisk.Readings.MatrixChart.chart (1 - pt.h) x y).snd.snd.snd =
+      Obelisk.Readings.MatrixChart.detAt pt
+  ```
+- `Obelisk.Readings.MatrixChart.permAt_eq_detAt` (axioms: propext)
+
+  ```lean
+  Obelisk.Readings.MatrixChart.permAt_eq_detAt {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.PermanentCone.permAt pt = 2 + 2 * Obelisk.Readings.MatrixChart.detAt pt
+  ```
+- `Obelisk.Readings.MatrixChart.detAt_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.MatrixChart.detAt_swap {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.MatrixChart.detAt (Obelisk.swap pt) = -Obelisk.Readings.MatrixChart.detAt pt
+  ```
+- `Obelisk.Readings.MatrixChart.detAt_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.MatrixChart.detAt_odd {α Θ : Type} [Lean.Grind.CommRing α] :
+    Obelisk.SwapFields.Odd fun (pt : Obelisk.Pt α Θ) => Obelisk.Readings.MatrixChart.detAt pt
+  ```
+- `Obelisk.Readings.MatrixChart.det_interior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.MatrixChart.det_interior {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) (hh : pt.h ≤ 1) :
+    0 < Obelisk.Readings.MatrixChart.detAt pt ↔ pt.r < 1 - pt.h
+  ```
+- `Obelisk.Readings.MatrixChart.det_exterior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.MatrixChart.det_exterior {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) (hh : pt.h ≤ 1) :
+    Obelisk.Readings.MatrixChart.detAt pt < 0 ↔ 1 - pt.h < pt.r
+  ```
+- `Obelisk.Readings.MatrixChart.det_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.MatrixChart.det_boundary {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) (hh : pt.h ≤ 1) :
+    Obelisk.Readings.MatrixChart.detAt pt = 0 ↔ pt.r = 1 - pt.h
+  ```
+- `Obelisk.Readings.MatrixChart.chart_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.MatrixChart.chart_zero_iff {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (t x y : α) :
+    Obelisk.Readings.MatrixChart.chart t x y = (0, 0, 0, 0) ↔ t = 0 ∧ x = 0 ∧ y = 0
   ```
 
 ## Sums
