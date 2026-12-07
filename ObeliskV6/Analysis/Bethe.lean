@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic.FinCases
+import Mathlib.Data.Fintype.Perm
 
 /-!
 # Analysis — the Bethe permanent of 2×2 blocks, and the block angle
@@ -17,7 +21,8 @@ Proved here:
 * `ratio_le_two`, `ratio_eq_two_iff` (T2): `(U + V) / max(U, V) ≤ 2`, with equality exactly when
   `U = V`. So `per / bethe = 2` on a 2×2 block exactly when `ad = bc` (det = 0).
 * `sym_block_gap` (T3): for `D·I + r(cos θ σ_z + sin θ σ_x)` the matching weights differ by
-  `D² − r²`; they agree exactly on the 45° cone `r = ±D`.
+  `D² − r²`; they agree exactly on the cone `r = ±D`. This cone lies in the plane of the matrix's own
+  entries; it is not the boundary of `Obelisk`.
 * `wt_swap`, `mass_swap`: swapping the images of rows `i, i'` carries pairing I of a 2×2 block onto
   pairing II, so the two pairing masses satisfy `m_II · U = m_I · V` exactly (`U, V` the matching
   weights of the block).
@@ -28,10 +33,9 @@ Proved here:
 * `cycle_beta` (Lemma C, core): on a cycle, a doubly stochastic matrix that is `x` on one perfect
   matching and `1 − x` on the other has Bethe objective `x Σ log a + (1 − x) Σ log b`.
 
-Not built here (see `OPEN.md`): the general Bethe permanent of an `n × n` matrix, the support lemma,
-the alternation of doubly stochastic matrices on a cycle, and Theorems A and B, which also need
-Anari's Lemmas 8–9 ("Beyond the Bethe Approximation of the Permanent", arXiv:2608.28031) and
-Narang–Perkins Lemma 4.5.
+The `n × n` Bethe permanent, the support lemma, block sums, Theorem A ("if") and the cycle are in
+`BetheN`, `BetheBlock` and `BetheCycle`. Theorem A ("only if") and Theorem B are not built (see
+`OPEN.md`).
 -/
 
 open Equiv Finset Real
@@ -133,7 +137,7 @@ theorem ratio_eq_two_iff (U V : ℝ) (hU : 0 < U) (hV : 0 < V) :
   · rintro rfl; rw [max_self]; ring
 
 /-- **T3.** For the symmetric block `D·I + r(cos θ σ_z + sin θ σ_x)` the two matching weights
-differ by `D² - r²`: they are equal exactly on the 45° cone `r = ±D`. -/
+differ by `D² - r²`: they are equal exactly on the cone `r = ±D`. -/
 theorem sym_block_gap (D r θ : ℝ) :
     (D + r * cos θ) * (D - r * cos θ) - (r * sin θ) * (r * sin θ) = D ^ 2 - r ^ 2 := by
   have := sin_sq_add_cos_sq θ

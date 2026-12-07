@@ -48,21 +48,20 @@ header says the same.
   remaining distance statements of `SlopeFamily` (isometry, reflection, slice duality).
 
 ## Analysis: the Bethe permanent
-- `Analysis.Bethe` proves the 2×2 pieces only: the Bethe permanent of a positive 2×2 matrix is
-  `max(ad, bc)`; `per / bethe ≤ 2`, with equality exactly when `ad = bc`; the symmetric block
-  `D·I + r(cos θ σ_z + sin θ σ_x)` has `ad − bc = D² − r²` (equal weights on the 45° cone
-  `r = ±D`); the swap identity `m_II · U = m_I · V`; the marginal bound; the block-angle
-  arithmetic; the Bethe objective on a cycle at one alternating point.
-- Not in Lean: the Bethe permanent of an `n × n` matrix; the support lemma (an optimal `P` puts no
-  mass off the entries that lie in a perfect matching); that a doubly stochastic matrix on a
-  cycle alternates `x, 1 − x`; Theorem A (`per / bethe = √2ⁿ` exactly when `n` is even and the
-  entries that lie in a perfect matching form `n/2` disjoint 2×2 blocks, each with `ad = bc`);
-  Theorem B (near `√2ⁿ`, each block is near the 45° cone).
-- Theorem A's "only if" and Theorem B use results that are not stated in `Cited/`: Anari
-  arXiv:2608.28031 Lemmas 8–9 (Lemma 8 is stated there for positive `A`; the extension to
-  nonnegative `A` holds because `supp P ⊆ supp A` and `ν_π(σ) ≥ ∏ P_{iσ(i)} > 0` on `supp μ`),
-  and Narang–Perkins arXiv:2608.31061 Lemma 4.5 (needs `0 < δ ≤ δ₀(α)`). Block multiplicativity of
-  per and bethe is Anari–Rezaei §3. To lock these, add each as a `def … : Prop` in `Cited/`.
+- Proved: the Bethe permanent of an `n × n` matrix and its existence (`BetheN`); the support lemma
+  and deletion off `M(A)`; relabelling; block multiplicativity of `per` and `bethe`; Theorem A,
+  "if" (`BetheBlock.perm_eq_two_pow_mul_bethe`); the cycle lemma and `bethe = max(w₁, w₂)` on a
+  single cycle (`BetheCycle`). The 2×2 pieces are in `Bethe`. The symmetric block
+  `D·I + r(cos θ σ_z + sin θ σ_x)` has `ad − bc = D² − r²`: equal weights exactly on the cone
+  `r = ±D`, a cone in the plane of the matrix's own entries, not the boundary of `Obelisk`.
+- Not in Lean: Theorem A, "only if" (`per / bethe = √2ⁿ` only when `n` is even and `M(A)` is `n/2`
+  disjoint 2×2 blocks, each with `ad = bc`); Theorem B (near `√2ⁿ`, each nearly isolated block is
+  near the cone of its own entries); the permanent of a single cycle.
+- Theorem A's "only if" and Theorem B use results from two papers: Anari arXiv:2608.28031
+  Lemmas 8–9 (Lemma 8 is stated there for positive `A`; the extension to nonnegative `A` holds
+  because `supp P ⊆ supp A` and `ν_π(σ) ≥ ∏ P_{iσ(i)} > 0` on `supp μ`), and Narang–Perkins
+  arXiv:2608.31061 Lemma 4.5 (needs `0 < δ ≤ δ₀(α)`). They need real numbers, so they go in
+  `Analysis` as `def … : Prop` hypotheses, not in the core-only `Cited/`.
 
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the

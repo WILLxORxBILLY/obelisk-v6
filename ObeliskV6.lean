@@ -21,4 +21,7 @@ import ObeliskV6.Bridges.Meridian
 import ObeliskV6.Bridges.Exchange
 import ObeliskV6.Bridges.CellKernel
 import ObeliskV6.Analysis.Bethe
+import ObeliskV6.Analysis.BetheN
+import ObeliskV6.Analysis.BetheBlock
+import ObeliskV6.Analysis.BetheCycle
 import ObeliskV6.Smoke.Wick
