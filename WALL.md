@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 483 theorems, 241 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 499 theorems, 247 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -3757,4 +3757,148 @@ Definitions locked: `blockOf`, `blocks`.
     (hA : ∀ (i j : Fin (m + 2)), A i j ≠ 0 → j = i ∨ j = i + 1) (ha : ∀ (i : Fin (m + 2)), 0 < A i i)
     (hb : ∀ (i : Fin (m + 2)), 0 < A i (i + 1)) :
     IsGreatest (ObeliskV6.Analysis.Bethe.betheSet A) (max (∏ i : Fin (m + 2), A i i) (∏ i : Fin (m + 2), A i (i + 1)))
+  ```
+
+### Cited lemmas as hypotheses, Theorem A (only if) and Theorem B
+`ObeliskV6/Analysis/BetheCited.lean`
+Definitions locked: `marg`, `thr`, `C4At`, `Covered`, `coveredCount`, `NarangPerkins45`.
+- `ObeliskV6.Analysis.Bethe.sum_wt_eq_permanent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.sum_wt_eq_permanent {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) :
+    ∑ σ : Equiv.Perm (Fin n), ObeliskV6.Analysis.Bethe.wt A σ = A.permanent
+  ```
+- `ObeliskV6.Analysis.Bethe.wt_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.wt_nonneg {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : ∀ (i j : Fin n), 0 ≤ A i j)
+    (σ : Equiv.Perm (Fin n)) : 0 ≤ ObeliskV6.Analysis.Bethe.wt A σ
+  ```
+- `ObeliskV6.Analysis.Bethe.wt_pos_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.wt_pos_iff {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : ∀ (i j : Fin n), 0 ≤ A i j)
+    (σ : Equiv.Perm (Fin n)) : 0 < ObeliskV6.Analysis.Bethe.wt A σ ↔ ∀ (k : Fin n), A k ((σ : Fin n → Fin n) k) ≠ 0
+  ```
+- `ObeliskV6.Analysis.Bethe.marg_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.marg_nonneg {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : ∀ (i j : Fin n), 0 ≤ A i j)
+    (i j : Fin n) : 0 ≤ ObeliskV6.Analysis.Bethe.marg A i j
+  ```
+- `ObeliskV6.Analysis.Bethe.marg_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.marg_mul {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}
+    (hT : ∑ σ : Equiv.Perm (Fin n), ObeliskV6.Analysis.Bethe.wt A σ ≠ 0) (i j : Fin n) :
+    ObeliskV6.Analysis.Bethe.marg A i j * ∑ σ : Equiv.Perm (Fin n), ObeliskV6.Analysis.Bethe.wt A σ =
+      ∑ σ : Equiv.Perm (Fin n) with (σ : Fin n → Fin n) i = j, ObeliskV6.Analysis.Bethe.wt A σ
+  ```
+- `ObeliskV6.Analysis.Bethe.marg_row_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.marg_row_sum {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}
+    (hT : ∑ σ : Equiv.Perm (Fin n), ObeliskV6.Analysis.Bethe.wt A σ ≠ 0) (i : Fin n) :
+    ∑ j : Fin n, ObeliskV6.Analysis.Bethe.marg A i j = 1
+  ```
+- `ObeliskV6.Analysis.Bethe.marg_col_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.marg_col_sum {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ}
+    (hT : ∑ σ : Equiv.Perm (Fin n), ObeliskV6.Analysis.Bethe.wt A σ ≠ 0) (j : Fin n) :
+    ∑ i : Fin n, ObeliskV6.Analysis.Bethe.marg A i j = 1
+  ```
+- `ObeliskV6.Analysis.Bethe.marg_pos_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.marg_pos_iff {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : ∀ (i j : Fin n), 0 ≤ A i j)
+    (hT : 0 < ∑ σ : Equiv.Perm (Fin n), ObeliskV6.Analysis.Bethe.wt A σ) {i j : Fin n} :
+    0 < ObeliskV6.Analysis.Bethe.marg A i j ↔ ObeliskV6.Analysis.Bethe.InM A i j
+  ```
+- `ObeliskV6.Analysis.Bethe.eq_zero_of_two_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.eq_zero_of_two_half {n : ℕ} {f : Fin n → ℝ} (hf : ∀ (b : Fin n), 0 ≤ f b)
+    (hs : ∑ b : Fin n, f b = 1) {j j' : Fin n} (hjj : j ≠ j') (h1 : f j = 1 / 2) (h2 : f j' = 1 / 2) {b : Fin n}
+    (hb : b ≠ j ∧ b ≠ j') : f b = 0
+  ```
+- `ObeliskV6.Analysis.Bethe.sum_outside` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.sum_outside {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (i' : Fin n) {j j' : Fin n} (hjj : j ≠ j') :
+    ∑ σ : Equiv.Perm (Fin n) with (σ : Fin n → Fin n) i' ≠ j ∧ (σ : Fin n → Fin n) i' ≠ j',
+        ObeliskV6.Analysis.Bethe.wt A σ =
+      ∑ σ : Equiv.Perm (Fin n), ObeliskV6.Analysis.Bethe.wt A σ -
+          ∑ σ : Equiv.Perm (Fin n) with (σ : Fin n → Fin n) i' = j, ObeliskV6.Analysis.Bethe.wt A σ -
+        ∑ σ : Equiv.Perm (Fin n) with (σ : Fin n → Fin n) i' = j', ObeliskV6.Analysis.Bethe.wt A σ
+  ```
+- `ObeliskV6.Analysis.Bethe.angle_of_C4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.angle_of_C4 {n : ℕ} {A : Matrix (Fin n) (Fin n) ℝ} (hA : ∀ (i j : Fin n), 0 ≤ A i j)
+    (hper : 0 < A.permanent) {δ : ℝ} (hδ : δ < 1 / 6) {i i' j j' : Fin n}
+    (h : ObeliskV6.Analysis.Bethe.C4At (ObeliskV6.Analysis.Bethe.thr A δ) i i' j j') :
+    (1 - 6 * δ) / (1 + 2 * δ) ≤ min (A i j * A i' j') (A i j' * A i' j) / max (A i j * A i' j') (A i j' * A i' j)
+  ```
+- `ObeliskV6.Analysis.Bethe.block_angle_stability` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.block_angle_stability (hNP : ObeliskV6.Analysis.Bethe.NarangPerkins45) {α : ℝ} (hα0 : 0 < α)
+    (hα1 : α < 1) :
+    ∃ (δ₀ : ℝ),
+      0 < δ₀ ∧
+        ∀ (δ : ℝ),
+          0 < δ →
+            δ ≤ δ₀ →
+              δ < 1 / 6 →
+                ∃ (c : ℝ),
+                  0 < c ∧
+                    c < √2 ∧
+                      ∀ (m : ℕ) (A : Matrix (Fin m) (Fin m) ℝ),
+                        (∀ (i j : Fin m), 0 ≤ A i j) →
+                          0 < A.permanent →
+                            (√2 - c) ^ m < A.permanent / ObeliskV6.Analysis.Bethe.bethe A →
+                              (1 - α) * (↑m : ℝ) ≤
+                                  (↑(ObeliskV6.Analysis.Bethe.coveredCount (ObeliskV6.Analysis.Bethe.thr A δ)) : ℝ) ∧
+                                ∀ (i i' j j' : Fin m),
+                                  ObeliskV6.Analysis.Bethe.C4At (ObeliskV6.Analysis.Bethe.thr A δ) i i' j j' →
+                                    (1 - 6 * δ) / (1 + 2 * δ) ≤
+                                      min (A i j * A i' j') (A i j' * A i' j) / max (A i j * A i' j') (A i j' * A i' j)
+  ```
+- `ObeliskV6.Analysis.Bethe.exists_gap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.exists_gap {n : ℕ} (f : Fin n → Fin n → ℝ) (x : ℝ) :
+    ∃ ε > 0, ∀ (i j : Fin n), f i j ≠ x → ε ≤ |f i j - x|
+  ```
+- `ObeliskV6.Analysis.Bethe.all_covered` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.all_covered {n : ℕ} {G : Fin n → Fin n → Prop} (hn : 0 < n)
+    (h : (1 - 1 / (2 * (↑n : ℝ))) * (↑n : ℝ) ≤ (↑(ObeliskV6.Analysis.Bethe.coveredCount G) : ℝ)) (i : Fin n) :
+    ObeliskV6.Analysis.Bethe.Covered G i
+  ```
+- `ObeliskV6.Analysis.Bethe.one_le_of_forall_angle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.one_le_of_forall_angle {x δ : ℝ} (hδ : 0 < δ)
+    (h : ∀ (δ' : ℝ), 0 < δ' → δ' ≤ δ → (1 - 6 * δ') / (1 + 2 * δ') ≤ x) : 1 ≤ x
+  ```
+- `ObeliskV6.Analysis.Bethe.perm_eq_two_pow_mul_bethe_only_if` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Bethe.perm_eq_two_pow_mul_bethe_only_if {n : ℕ} (hNP : ObeliskV6.Analysis.Bethe.NarangPerkins45)
+    (A : Matrix (Fin n) (Fin n) ℝ) (hA : ∀ (i j : Fin n), 0 ≤ A i j) (hper : 0 < A.permanent)
+    (heq : A.permanent = √2 ^ n * ObeliskV6.Analysis.Bethe.bethe A) :
+    Even n ∧
+      ∀ (i : Fin n),
+        ∃ (i' : Fin n) (j : Fin n) (j' : Fin n),
+          i ≠ i' ∧
+            j ≠ j' ∧
+              ObeliskV6.Analysis.Bethe.InM A i j ∧
+                ObeliskV6.Analysis.Bethe.InM A i j' ∧
+                  ObeliskV6.Analysis.Bethe.InM A i' j ∧
+                    ObeliskV6.Analysis.Bethe.InM A i' j' ∧
+                      (∀ (a b : Fin n), ObeliskV6.Analysis.Bethe.InM A a b → (a = i ∨ a = i' ↔ b = j ∨ b = j')) ∧
+                        A i j * A i' j' = A i j' * A i' j
   ```

@@ -54,14 +54,15 @@ header says the same.
   single cycle (`BetheCycle`). The 2×2 pieces are in `Bethe`. The symmetric block
   `D·I + r(cos θ σ_z + sin θ σ_x)` has `ad − bc = D² − r²`: equal weights exactly on the cone
   `r = ±D`, a cone in the plane of the matrix's own entries, not the boundary of `Obelisk`.
-- Not in Lean: Theorem A, "only if" (`per / bethe = √2ⁿ` only when `n` is even and `M(A)` is `n/2`
-  disjoint 2×2 blocks, each with `ad = bc`); Theorem B (near `√2ⁿ`, each nearly isolated block is
-  near the cone of its own entries); the permanent of a single cycle.
-- Theorem A's "only if" and Theorem B use results from two papers: Anari arXiv:2608.28031
-  Lemmas 8–9 (Lemma 8 is stated there for positive `A`; the extension to nonnegative `A` holds
-  because `supp P ⊆ supp A` and `ν_π(σ) ≥ ∏ P_{iσ(i)} > 0` on `supp μ`), and Narang–Perkins
-  arXiv:2608.31061 Lemma 4.5 (needs `0 < δ ≤ δ₀(α)`). They need real numbers, so they go in
-  `Analysis` as `def … : Prop` hypotheses, not in the core-only `Cited/`.
+- Proved with one cited hypothesis, `BetheCited.NarangPerkins45` (Narang–Perkins
+  arXiv:2608.31061, Lemma 4.5): Theorem A, "only if"
+  (`perm_eq_two_pow_mul_bethe_only_if`), and Theorem B (`block_angle_stability`). The block-angle
+  bound on one `C₄`-component (`angle_of_C4`) needs no hypothesis.
+- Not stated: Anari arXiv:2608.28031, Lemmas 8–9. The proofs above do not use them.
+- The Lean statement of Lemma 4.5 asks `c < √2`, and reads `per_B` as `bethe` (support restricted
+  to `supp A`); see the module header. The paper's text was read through a tool that limits
+  verbatim quotes, so the header gives a close paraphrase.
+- Not in Lean: the permanent of a single cycle.
 
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the

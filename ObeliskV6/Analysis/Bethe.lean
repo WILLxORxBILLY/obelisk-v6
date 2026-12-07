@@ -34,8 +34,8 @@ Proved here:
   matching and `1 − x` on the other has Bethe objective `x Σ log a + (1 − x) Σ log b`.
 
 The `n × n` Bethe permanent, the support lemma, block sums, Theorem A ("if") and the cycle are in
-`BetheN`, `BetheBlock` and `BetheCycle`. Theorem A ("only if") and Theorem B are not built (see
-`OPEN.md`).
+`BetheN`, `BetheBlock` and `BetheCycle`. Theorem A ("only if") and Theorem B are in `BetheCited`,
+with Narang–Perkins Lemma 4.5 as a named hypothesis.
 -/
 
 open Equiv Finset Real

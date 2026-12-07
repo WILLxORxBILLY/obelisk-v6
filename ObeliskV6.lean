@@ -24,4 +24,5 @@ import ObeliskV6.Analysis.Bethe
 import ObeliskV6.Analysis.BetheN
 import ObeliskV6.Analysis.BetheBlock
 import ObeliskV6.Analysis.BetheCycle
+import ObeliskV6.Analysis.BetheCited
 import ObeliskV6.Smoke.Wick
