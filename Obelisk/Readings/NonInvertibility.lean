@@ -19,8 +19,12 @@ the sandwich reading, four endpoints labelled `a, ā, a, ā` have a pairing spac
 - Fusion rules are given as a table `N a b c` on simples `0, …, rank`. No associativity or other
   fusion-ring axiom is used: only that the unit occurs once in `a ⊗ ā`.
 
-Once rigidity is assumed the arithmetic is short. The content of the result is the reading: in
-this theory "pairing information" and "non-invertible label" are the same condition.
+Once rigidity is assumed the arithmetic is short. The reading holds inside fusion-rule models
+only: there, "pairing information" and "non-invertible label" are the same condition. It does not
+hold for the primitives in general. A counterexample built from the two setpoints (pairing
+information with no non-invertible label) is reported in the owner's local `lane/` folder; it is not
+in this repository and is not checked here. So this file does not show that the founding sentence
+needs a non-invertible symmetry.
 -/
 namespace Obelisk.Sandwich
 

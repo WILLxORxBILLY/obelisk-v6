@@ -326,6 +326,16 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
     sharp minimum heat budget (insulated model).
   - `codex/old-pad-exterior-ceilings`: a passive exterior skin reproduces every raw return of the
     switched positive-contact model; ceiling 3.000001 per unit heat at either pad (16, 32 bins).
+  - The encounter loop (*computed*, 5 December): ordinary coherent memory won all 2,496 matched
+    comparisons; no cone won. The owner asked for this negative to be recorded. The later backup
+    snapshot below claims a "certified accuracy advantage" of 75.13 % against a 75 % ceiling; it is
+    unreviewed and contradicts the negative until someone reconciles the two.
+  - `codex/four-block-pairing` (pushed 7 December): the four-block odd ℤ/4 gluing codes, 935 orbits,
+    7 with perfect matchings in both chiralities, and a boundary-pair bridge. Only the
+    supersymmetric stratum had a fresh reviewer.
+  - `codex/edge-parity` (pushed 7 December): `Obelisk/Bridges/EdgeParity.lean`, walk parity for
+    cube and strict mirror edges, proved in Lean. Not yet carried into this repository. The owner
+    allowed that the cone may share the cube's edge parity.
   - `backup/codex-encounter-loop-20261205` (unreviewed snapshot): a direct four-pad imprint
     survives write/reset/hold/return on all eight hosts but loses to a calibrated immediate
     receiver; one open cross probe reveals the hidden coupling bit; cones keep more history

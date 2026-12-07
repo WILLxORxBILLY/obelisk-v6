@@ -42,3 +42,19 @@ not already have.
   `ObeliskV6.Bridges.Exchange.diagonal_not_lagrangian` state that `(1, 1) ∈ ℤ/2 ⊕ ℤ/2` has
   `q = 1/2`. No theorem places a fermion in the interior, the exterior or the boundary of
   `Obelisk/`.
+
+## Words that are the agents', not the owner's
+These words are used in this repository but did not come from the owner. Each is listed with what
+it names here.
+- **Meridian**: the half-plane of fixed `θ`. From v5's Lean (`Bridges/Meridian.lean`,
+  `MeridianSymmetry`, "each meridian of the cone").
+- **Outer wall**: v5's name for the outer face of a host in a heat-law statement (v5 commit
+  `66b2204`, 4 December). Not part of the primitives.
+- **Flat bottom**: an agent's word from one message on 6 December. Not part of the primitives.
+- **Partner map**, **right angle**, **1:2:3**: an agent's list of what Obelisk "imposes"
+  (6 December), which the owner rejected as not SymTFT.
+- **The table** (Lemma 1): cells listed by their two setpoint depths, with no space, no fields and no
+  boundary. It is the agents' substitute for the space, not the owner's object.
+- **Lemmas 2 and 9 as "the interior field"**: an agent's identification, which the owner rejected.
+  The lemmas are literature counts (see `README.md`), not the fields.
+
