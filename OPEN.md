@@ -462,7 +462,7 @@ Paths are under `tree/` on that branch.
   earlier sharp-bound claim. The resolvent-kernel supremum tends to `π`, not
   `((1 + √2)/2)²`. *Computed*; the earlier claim is in no repository read so far.
 - meridian (`MEANING.md`, `notes/`): ArkenOS's orienting board of October–November, not Obelisk
-  mathematics. Two owner statements from it are under "Said by the owner". Its 1,269-file
+  mathematics. Its 1,269-file
   `collection/` was not read file by file.
 
 ### Candidate laws from obelisk-v1 to v3 (each answers an open choice; none is forced)
@@ -569,34 +569,6 @@ Paths are under `tree/` on that branch.
   (arXiv:2408.13302) and JHEP06(2026)083 are cited in modules.
 - No paper found that derives a causal cone from symmetry alone.
 
-### Choices the owner has made
-- `A` is a gauge (7 December 2026). Still open: which gauge group, what field it acts on, and what
-  at `A` it fixes. The holonomy `(2 − √2)π` and the flat-ring rival under "Readings that need a
-  metric or a measure" are now tests of this choice, not candidates for it.
-
-### Said by the owner, not ruled (paraphrased; the words are in the owner's local record)
-These are statements, not decisions. Some conflict with each other or with later choices.
-- The core is metric-free; that is how the mathematics is written, not "no geometry" (5 and 6
-  December). The core is also measurement-free (5 and 6 December).
-- Obelisk requires symmetry, not cells or lattice coordinates; cells are one optional way to think
-  (6 December).
-- The primitives, as stated on 6 December: a space with fields and the boundary; a vacuous,
-  localized system made by the gradient of the boundary, which resembles a 45° cone; and the
-  outer implied boundary, a perfect cylinder.
-- Two fields: the interior topological, the exterior possibly with emergent dynamics; roughness at
-  the boundary exists (5 December).
-- 45°: first written by an assistant (12 October, approved); later "not needed" and "undecided"
-  (5 December). The locked header still says 45° (see below).
-- The SymTFT sandwich is close to the intended interior and exterior; fusion 2-categories and
-  3+1D non-invertible symmetry are the intended direction (5 December). JHEP06(2026)083 is the
-  closest published description of the original idea (6 December).
-- Fermions inside, bosons outside (5 December). Its strong form conflicts with the sources (see
-  "Findings about sources").
-- Obelisk has to be tested because it is claimed to explain intelligence, dynamics, and the growth
-  and decay of a system (18 October, Discord; kept in the `meridian` repository,
-  `notes/2026-10-18-why-test-obelisk.md`, marked there as an unevaluated source). In the same
-  record the apex is an axiom held on grounds of "ought", not falsifiable (`notes/axiom.md`).
-
 ### Choices that are the owner's (not decided here)
 - Contact at the boundary: sealed, or exchange (mass or amplitude); may the fields join at `A`
   alone; may an instrument compare across cells (joint port).
@@ -606,9 +578,7 @@ These are statements, not decisions. Some conflict with each other or with later
 - Whether the cone continues past `A`.
 - Whether a pairing is a configuration of cells or a vector of a fusion space. On the first
   reading, pairing information needs no non-invertible label (`Readings.Counterexamples`,
-  `Readings.SetpointPairing`); on the second, it needs one (`Readings.NonInvertibility`). The
-  statements above (symmetry, not cells; fusion 2-categories as the direction) point to the
-  second; nothing is decided.
+  `Readings.SetpointPairing`); on the second, it needs one (`Readings.NonInvertibility`). Nothing is decided.
 - Cone-free mathematics (the acquisition-price programme of v3: two-port law `1 + η²`,
   threshold `2√2`, the small-gap theorem; v2's B1–B12; pairs against triples): in this
   repository or beside it.
