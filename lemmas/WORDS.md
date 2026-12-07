@@ -52,9 +52,9 @@ it names here.
   `66b2204`, 4 December). Not part of the primitives.
 - **Flat bottom**: an agent's word from one message on 6 December. Not part of the primitives.
 - **Partner map**, **right angle**, **1:2:3**: an agent's list of what Obelisk "imposes"
-  (6 December), which the owner rejected as not SymTFT.
+  (6 December). Not adopted here.
 - **The table** (Lemma 1): cells listed by their two setpoint depths, with no space, no fields and no
   boundary. It is the agents' substitute for the space, not the owner's object.
-- **Lemmas 2 and 9 as "the interior field"**: an agent's identification, which the owner rejected.
-  The lemmas are literature counts (see `README.md`), not the fields.
+- **Lemmas 2 and 9 as "the interior field"**: an agent's identification. Not adopted here.
+  The lemmas are literature counts (see `README.md`), not a field.
 
