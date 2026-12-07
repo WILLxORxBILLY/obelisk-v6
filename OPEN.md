@@ -137,8 +137,7 @@ header says the same.
   Nowak, Popov); whether this formula is among them is not checked. It needs two structures the
   primitives do not have: a round cross-section (`x² + y²`) and a lattice. A lattice fixes the
   ratio of radial and vertical units, which `Obelisk/ScaleGauge.lean` proves is a choice of unit;
-  so the slope that the deficit singles out is a fact about that choice, not about the cone. The
-  owner has said Obelisk needs no lattice coordinate; so this is at most a side result.
+  so the slope that the deficit singles out is a fact about that choice, not about the cone.
 
 ## Structure
 - Two more sums beside `Sums.S`: `Tables.S` (over `Int`; `Tables.S_eq_Sums` states they are
@@ -208,7 +207,7 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 ### Readings that need a metric or a measure
 - The interface turns by `(2 − √2)π` once round the axis, concentrated at `A`; the two holonomy
   axes (surface normal, generator) agree exactly at slope 1. *Candidate*: this is the number of
-  the gauge at `A` (the owner's choice, see "Choices the owner has made"). Rival: a flat ring with a flux at `A`, separated by the spacing of exponents.
+  the gauge at `A`. Rival: a flat ring with a flux at `A`, separated by the spacing of exponents.
 - At `A`: solid-angle ratio `1 + √2` between the two fields; the contact at `A` reflects with
   amplitude `tan(π/8)` (`R² = 3 − 2√2`); scaling exponents `4.40533, 8.44711`.
 - The cone from the gradient of the boundary: `xz` carries zero flux through `x² + y² = k²z²`
@@ -359,14 +358,12 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
     13 noisy simulated devices, ordinary coherent two-mode memory (83.18 %) won all 2,496 matched
     accuracy/resource comparisons. No cone was in that matched comparison. At 2,000 calibration
     counts every native fit there beat the 75 % early-measurement ceiling. (2) is in the owner's Codex research folder
-    (`2026-12-04-obelisk-loop/MATCHED-COMPARISON-VERDICT.md`), not in any commit. The owner asked
-    for this negative to be recorded.
+    (`2026-12-04-obelisk-loop/MATCHED-COMPARISON-VERDICT.md`), not in any commit.
   - `codex/four-block-pairing` (pushed 7 December): the four-block odd ℤ/4 gluing codes, 935 orbits,
     7 with perfect matchings in both chiralities, and a boundary-pair bridge. Only the
     supersymmetric stratum had a fresh reviewer.
   - `codex/edge-parity` (pushed 7 December): walk parity for cube and strict mirror edges, now
-    `Obelisk/Readings/EdgeParity.lean`. The owner allowed that the cone may share the cube's edge
-    parity.
+    `Obelisk/Readings/EdgeParity.lean`.
   - `backup/codex-encounter-loop-20261205` (unreviewed snapshot): a direct four-pad imprint
     survives write/reset/hold/return on all eight hosts but loses to a calibrated immediate
     receiver; one open cross probe reveals the hidden coupling bit; cones keep more history

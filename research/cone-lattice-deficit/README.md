@@ -72,8 +72,7 @@ the dual lattice resonate, that is, when `|w_min|^2 a` is a perfect square.
   unit. So "45 degrees is singled out" means "slope 1 in the units where the lattice is Z^3". With
   hexagonal layers the singled-out slopes move. The deficit is a fact about the lattice and the
   unit choice together, not about the cone.
-- The owner has said Obelisk requires symmetry, not cells or lattice coordinates (6 December;
-  said, not ruled). So this result sits outside the stated core.
+- This count uses a lattice. The primitives do not. So this result sits outside the stated core.
 
 ## Tags
 
