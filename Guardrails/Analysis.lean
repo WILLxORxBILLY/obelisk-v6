@@ -156,6 +156,8 @@ import ObeliskV6.Analysis.V1.WholeSystem
 import ObeliskV6.Analysis.V1.WholeSystemExistence
 import ObeliskV6.Analysis.V1.WholeSystemFlow
 import ObeliskV6.Analysis.V1.WholeSystemRuns
+import ObeliskV6.Analysis.V3.Canon.LogChart
+import ObeliskV6.Analysis.V3.ApexLadder
 
 /-! # Guardrails for the layer `Analysis`. See `Guardrails.lean` for the rules. -/
 
@@ -114809,3 +114811,258 @@ info: ObeliskV1.WholeSystemRuns.run_sub.{u_1, u_2, u_3} {X : Type u_1} {S : Type
 -/
 #guard_msgs in
 #check ObeliskV1.WholeSystemRuns.run_sub
+
+/-! ## `ObeliskV6/Analysis/V3/Canon/LogChart.lean` -/
+
+/--
+info: 'ObeliskV3.swap_contract_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3.swap_contract_comm
+
+/--
+info: ObeliskV3.swap_contract_comm {α Θ : Type} [Lean.Grind.CommRing α] (c : α) (p : ObeliskV3.Pt α Θ) :
+  ObeliskV3.swap (ObeliskV3.contract c p) = ObeliskV3.contract c (ObeliskV3.swap p)
+-/
+#guard_msgs in
+#check ObeliskV3.swap_contract_comm
+
+/--
+info: 'ObeliskV3.one_sub_one_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3.one_sub_one_sub
+
+/--
+info: ObeliskV3.one_sub_one_sub {α : Type} [Lean.Grind.CommRing α] (x : α) : 1 - (1 - x) = x
+-/
+#guard_msgs in
+#check ObeliskV3.one_sub_one_sub
+
+/--
+info: 'ObeliskV3.neg_neg_helper' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3.neg_neg_helper
+
+/--
+info: ObeliskV3.neg_neg_helper {β : Type} [Lean.Grind.CommRing β] (x : β) : - -x = x
+-/
+#guard_msgs in
+#check ObeliskV3.neg_neg_helper
+
+/--
+info: def ObeliskV3.chart : {α β Θ : Type} →
+  [Lean.Grind.CommRing α] → [Lean.Grind.CommRing β] → (α → β) → ObeliskV3.Pt α Θ → β × β :=
+fun {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] (f : α → β) (p : ObeliskV3.Pt α Θ) =>
+  (f p.r, -f (ObeliskV3.D p.h))
+-/
+#guard_msgs in
+#print ObeliskV3.chart
+
+/--
+info: 'ObeliskV3.chart_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3.chart_square
+
+/--
+info: ObeliskV3.chart_square {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] (f : α → β)
+  (p : ObeliskV3.Pt α Θ) :
+  ObeliskV3.chart f p = (f p.r, -f (ObeliskV3.D p.h)) ∧
+    ObeliskV3.chart f (ObeliskV3.verticalSetpoint p) = (f p.r, -f p.r) ∧
+      ObeliskV3.chart f (ObeliskV3.swap p) = (f (ObeliskV3.D p.h), -f p.r) ∧
+        ObeliskV3.chart f (ObeliskV3.radialSetpoint p) = (f (ObeliskV3.D p.h), -f (ObeliskV3.D p.h))
+-/
+#guard_msgs in
+#check ObeliskV3.chart_square
+
+/--
+info: 'ObeliskV3.chart_square_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3.chart_square_sides
+
+/--
+info: ObeliskV3.chart_square_sides {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] (f : α → β)
+  (p : ObeliskV3.Pt α Θ) :
+  have u := f p.r;
+  have v := f (ObeliskV3.D p.h);
+  (ObeliskV3.chart f (ObeliskV3.verticalSetpoint p)).2 - (ObeliskV3.chart f p).2 = -(u - v) ∧
+    (ObeliskV3.chart f (ObeliskV3.verticalSetpoint p)).1 - (ObeliskV3.chart f p).1 = 0 ∧
+      (ObeliskV3.chart f (ObeliskV3.swap p)).1 - (ObeliskV3.chart f (ObeliskV3.verticalSetpoint p)).1 = -(u - v) ∧
+        (ObeliskV3.chart f (ObeliskV3.radialSetpoint p)).2 - (ObeliskV3.chart f (ObeliskV3.swap p)).2 = u - v ∧
+          (ObeliskV3.chart f p).1 - (ObeliskV3.chart f (ObeliskV3.radialSetpoint p)).1 = u - v
+-/
+#guard_msgs in
+#check ObeliskV3.chart_square_sides
+
+/--
+info: 'ObeliskV3.chart_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3.chart_swap
+
+/--
+info: ObeliskV3.chart_swap {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] (f : α → β) (p : ObeliskV3.Pt α Θ) :
+  ObeliskV3.chart f (ObeliskV3.swap p) = (-(ObeliskV3.chart f p).2, -(ObeliskV3.chart f p).1)
+-/
+#guard_msgs in
+#check ObeliskV3.chart_swap
+
+/--
+info: 'ObeliskV3.mirror_fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3.mirror_fixed_iff
+
+/--
+info: ObeliskV3.mirror_fixed_iff {β : Type} [Lean.Grind.CommRing β] (x y : β) : (-y, -x) = (x, y) ↔ x + y = 0
+-/
+#guard_msgs in
+#check ObeliskV3.mirror_fixed_iff
+
+/--
+info: def ObeliskV3.sigma : {α β Θ : Type} →
+  [Lean.Grind.CommRing α] → [Lean.Grind.CommRing β] → (α → β) → ObeliskV3.Pt α Θ → β :=
+fun {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] (ℓ : α → β) (p : ObeliskV3.Pt α Θ) =>
+  ℓ p.r - ℓ (ObeliskV3.D p.h)
+-/
+#guard_msgs in
+#print ObeliskV3.sigma
+
+/--
+info: 'ObeliskV3.sigma_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3.sigma_swap
+
+/--
+info: ObeliskV3.sigma_swap {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] (ℓ : α → β) (p : ObeliskV3.Pt α Θ) :
+  ObeliskV3.sigma ℓ (ObeliskV3.swap p) = -ObeliskV3.sigma ℓ p
+-/
+#guard_msgs in
+#check ObeliskV3.sigma_swap
+
+/--
+info: 'ObeliskV3.chart_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3.chart_contract
+
+/--
+info: ObeliskV3.chart_contract {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] [LT α] (ℓ : α → β)
+  (hlog : ∀ (x y : α), 0 < x → 0 < y → ℓ (x * y) = ℓ x + ℓ y) (c : α) (p : ObeliskV3.Pt α Θ) (c0 : 0 < c) (r0 : 0 < p.r)
+  (d0 : 0 < ObeliskV3.D p.h) :
+  ObeliskV3.chart ℓ (ObeliskV3.contract c p) = ((ObeliskV3.chart ℓ p).1 + ℓ c, (ObeliskV3.chart ℓ p).2 - ℓ c)
+-/
+#guard_msgs in
+#check ObeliskV3.chart_contract
+
+/--
+info: 'ObeliskV3.sigma_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3.sigma_contract
+
+/--
+info: ObeliskV3.sigma_contract {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] [LT α] (ℓ : α → β)
+  (hlog : ∀ (x y : α), 0 < x → 0 < y → ℓ (x * y) = ℓ x + ℓ y) (c : α) (p : ObeliskV3.Pt α Θ) (c0 : 0 < c) (r0 : 0 < p.r)
+  (d0 : 0 < ObeliskV3.D p.h) : ObeliskV3.sigma ℓ (ObeliskV3.contract c p) = ObeliskV3.sigma ℓ p
+-/
+#guard_msgs in
+#check ObeliskV3.sigma_contract
+
+/-! ## `ObeliskV6/Analysis/V3/ApexLadder.lean` -/
+
+/--
+info: 'ObeliskV3M.ApexLadder.ladder_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3M.ApexLadder.ladder_periodic
+
+/--
+info: ObeliskV3M.ApexLadder.ladder_periodic.{u_1} {M : Type u_1} [AddCommMonoid M] [TopologicalSpace M] (w : ℝ → M) {c : ℝ}
+  (hc : c ≠ 0) (κ : ℝ) : ∑' (n : ℤ), w (c ^ n * (c * κ)) = ∑' (n : ℤ), w (c ^ n * κ)
+-/
+#guard_msgs in
+#check ObeliskV3M.ApexLadder.ladder_periodic
+
+/--
+info: 'ObeliskV3M.ApexLadder.ladder_periodic_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3M.ApexLadder.ladder_periodic_pow
+
+/--
+info: ObeliskV3M.ApexLadder.ladder_periodic_pow.{u_1} {M : Type u_1} [AddCommMonoid M] [TopologicalSpace M] (w : ℝ → M)
+  {c : ℝ} (hc : c ≠ 0) (κ : ℝ) (k : ℕ) : ∑' (n : ℤ), w (c ^ n * (c ^ k * κ)) = ∑' (n : ℤ), w (c ^ n * κ)
+-/
+#guard_msgs in
+#check ObeliskV3M.ApexLadder.ladder_periodic_pow
+
+/--
+info: 'ObeliskV3M.ApexLadder.port_mellin_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3M.ApexLadder.port_mellin_dilation
+
+/--
+info: ObeliskV3M.ApexLadder.port_mellin_dilation.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℝ → E)
+  (s : ℂ) {c : ℝ} (hc : 0 < c) : mellin (fun (t : ℝ) => f (c * t)) s = (↑c : ℂ) ^ (-s) • mellin f s
+-/
+#guard_msgs in
+#check ObeliskV3M.ApexLadder.port_mellin_dilation
+
+/--
+info: 'ObeliskV3M.ApexLadder.ladder_mellin_generation' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3M.ApexLadder.ladder_mellin_generation
+
+/--
+info: ObeliskV3M.ApexLadder.ladder_mellin_generation.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℝ → E)
+  (s : ℂ) {c : ℝ} (hc : 0 < c) (n : ℕ) : mellin (fun (t : ℝ) => f (c ^ n * t)) s = (↑(c ^ n) : ℂ) ^ (-s) • mellin f s
+-/
+#guard_msgs in
+#check ObeliskV3M.ApexLadder.ladder_mellin_generation
+
+/--
+info: 'ObeliskV3M.ApexLadder.real_log_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3M.ApexLadder.real_log_hom
+
+/--
+info: ObeliskV3M.ApexLadder.real_log_hom (x y : ℝ) : 0 < x → 0 < y → Real.log (x * y) = Real.log x + Real.log y
+-/
+#guard_msgs in
+#check ObeliskV3M.ApexLadder.real_log_hom
+
+/--
+info: 'ObeliskV3M.ApexLadder.real_chart_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3M.ApexLadder.real_chart_contract
+
+/--
+info: ObeliskV3M.ApexLadder.real_chart_contract {Θ : Type} (c : ℝ) (p : ObeliskV3.Pt ℝ Θ) (c0 : 0 < c) (r0 : 0 < p.r)
+  (d0 : 0 < ObeliskV3.D p.h) :
+  ObeliskV3.chart Real.log (ObeliskV3.contract c p) =
+    ((ObeliskV3.chart Real.log p).1 + Real.log c, (ObeliskV3.chart Real.log p).2 - Real.log c)
+-/
+#guard_msgs in
+#check ObeliskV3M.ApexLadder.real_chart_contract
+
+/--
+info: 'ObeliskV3M.ApexLadder.real_sigma_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV3M.ApexLadder.real_sigma_contract
+
+/--
+info: ObeliskV3M.ApexLadder.real_sigma_contract {Θ : Type} (c : ℝ) (p : ObeliskV3.Pt ℝ Θ) (c0 : 0 < c) (r0 : 0 < p.r)
+  (d0 : 0 < ObeliskV3.D p.h) : ObeliskV3.sigma Real.log (ObeliskV3.contract c p) = ObeliskV3.sigma Real.log p
+-/
+#guard_msgs in
+#check ObeliskV3M.ApexLadder.real_sigma_contract

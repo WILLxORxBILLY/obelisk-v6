@@ -21,7 +21,7 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 - `ObeliskV6.lean`: the import root of the layers.
 - `ObeliskV6/<Layer>/…`: the layers, in import order `Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges → Analysis`. A module imports only its own layer and earlier layers.
   - `ObeliskV6/Sums.lean`: finite sums over `Nat` and `Fin n`.
-  - `ObeliskV6/Cocycles/`: `Loop.lean` (coboundary, loop sum), `Cyclic.lean` (Lemma 8: the 3-cocycle on ℤ/n), `Z3.lean` (Lemma 0), `Z2xZ2.lean` (Lemma 4: a 4-cocycle), `BraidedZ2.lean` (Lemma 5), `Hexagon.lean` (Lemma 10).
+  - `ObeliskV6/Cocycles/`: `Loop.lean` (coboundary, loop sum), `Cyclic.lean` (Lemma 8: the 3-cocycle on ℤ/n), `Z3.lean` (Lemma 0), `Z2xZ2.lean` (Lemma 4: a 4-cocycle), `BraidedZ2.lean` (Lemma 5), `SymmetricZ2.lean` (which of Lemma 5's structures are symmetric; the carry cocycle of ℤ/4), `Hexagon.lean` (Lemma 10), `OrderThree.lean` (what pairwise marginals miss on three sites; the frustrated 3-cycle).
   - `ObeliskV6/Forms/`: `Enum.lean` (shared enumeration), `Hyperbolic.lean` (Lemma 9, and Lemma 2's counts), `Bilinear.lean` (Lemma 2's table), `PrimeSquare.lean` (ℤ/p²), `Mu4.lean` (Lemma 6), `Orthogonal.lean` (Lemma 3, part 4).
   - `ObeliskV6/Fusion/`: `Ising.lean` (Lemma 3, parts 1–3), `Convolution.lean` (Lemma 7), `TermCount.lean` (Lemma 11).
   - `ObeliskV6/Cited/`: facts taken from papers. `ENO.lean` (arXiv:0909.3140v2).

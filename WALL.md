@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 8390 theorems, 2591 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 8464 theorems, 2642 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -11438,7 +11438,7 @@ Definitions locked: `om`, `br`, `bits`, `hexOK`, `candidates`, `sols`, `plain`, 
 
 ### Cocycles: `h` on `ℤ/3` admits no braiding (Lemma 10)
 `ObeliskV6/Cocycles/Hexagon.lean`
-Definitions locked: `w`, `H1`, `H2`, `om2`, `hex2`, `omN`, `hexN`, `ansatz`.
+Definitions locked: `w`, `H1`, `H2`, `om2`, `hex2`, `omN`, `hexN`, `ansatz`, `bExp`, `symmetric`, `kappa`, `cob1`, `cob`, `loop`, `Q`, `h`, `relabel`, `G`, `add`, `zero`, `v`, `allG`, `pi`, `d4`, `cob`, `slant`, `J`, `cobQ`, `slantQ`, `JQ`, `om`, `br`, `bits`, `hexOK`, `candidates`, `sols`, `plain`, `ω`, `swap`, `swap6`, `w`, `H1`, `H2`, `om2`, `hex2`, `omN`, `hexN`, `ansatz`, `bExp`, `symmetric`, `kappa`, `cob1`, `par`, `uniform`, `xorW`, `chi`, `flip`.
 - `ObeliskV6.Cocycles.Hexagon.no_braiding` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -11461,6 +11461,462 @@ Definitions locked: `w`, `H1`, `H2`, `om2`, `hex2`, `omN`, `hexN`, `ansatz`.
       ([1, 3, 5].all fun (n : Nat) => (ObeliskV6.Cocycles.Hexagon.ansatz n).all fun (p : Nat × Nat) => p.fst == 0) =
           true ∧
         (List.filter (fun (p : Nat × Nat) => p.fst == 2) (ObeliskV6.Cocycles.Hexagon.ansatz 4)).length = 4
+  ```
+- `ObeliskV6.Cocycles.SymmetricZ2.symmetric_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.SymmetricZ2.symmetric_two :
+    List.filter ObeliskV6.Cocycles.SymmetricZ2.symmetric ObeliskV6.Cocycles.BraidedZ2.sols = [(0, 0), (0, 4)]
+  ```
+- `ObeliskV6.Cocycles.SymmetricZ2.nondegenerate_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.SymmetricZ2.nondegenerate_two :
+    List.filter (fun (p : Nat × Nat) => !ObeliskV6.Cocycles.SymmetricZ2.symmetric p) ObeliskV6.Cocycles.BraidedZ2.sols =
+      [(1, 2), (1, 6)]
+  ```
+- `ObeliskV6.Cocycles.SymmetricZ2.nondegenerate_sign` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.SymmetricZ2.nondegenerate_sign :
+    ((List.filter (fun (p : Nat × Nat) => !ObeliskV6.Cocycles.SymmetricZ2.symmetric p)
+            ObeliskV6.Cocycles.BraidedZ2.sols).all
+        fun (p : Nat × Nat) => ObeliskV6.Cocycles.SymmetricZ2.bExp p.snd == 4) =
+      true
+  ```
+- `ObeliskV6.Cocycles.SymmetricZ2.symmetric_iff_plain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.SymmetricZ2.symmetric_iff_plain :
+    (ObeliskV6.Cocycles.BraidedZ2.sols.all fun (p : Nat × Nat) =>
+        ObeliskV6.Cocycles.SymmetricZ2.symmetric p == ObeliskV6.Cocycles.BraidedZ2.plain p) =
+      true
+  ```
+- `ObeliskV6.Cocycles.SymmetricZ2.one_symmetric_fermion` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.SymmetricZ2.one_symmetric_fermion :
+    List.filter (fun (p : Nat × Nat) => ObeliskV6.Cocycles.SymmetricZ2.symmetric p && p.snd % 8 == 4)
+        ObeliskV6.Cocycles.BraidedZ2.sols =
+      [(0, 4)]
+  ```
+- `ObeliskV6.Cocycles.SymmetricZ2.kappa_not_coboundary_xy` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Cocycles.SymmetricZ2.kappa_not_coboundary_xy (x y : Fin 2) :
+    ¬∀ (a b : Fin 2),
+        ObeliskV6.Cocycles.SymmetricZ2.cob1 (fun (g : Fin 2) => if g = 0 then x else y) a b =
+          ObeliskV6.Cocycles.SymmetricZ2.kappa a b
+  ```
+- `ObeliskV6.Cocycles.SymmetricZ2.kappa_not_coboundary` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.SymmetricZ2.kappa_not_coboundary (c : Fin 2 → Fin 2) :
+    ¬∀ (a b : Fin 2), ObeliskV6.Cocycles.SymmetricZ2.cob1 c a b = ObeliskV6.Cocycles.SymmetricZ2.kappa a b
+  ```
+- `ObeliskV6.Cocycles.loop_kills_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.loop_kills_coboundary {α : Type} [Lean.Grind.CommRing α] {n : Nat} (β : Fin n → Fin n → α)
+    (a c : Fin n) : ObeliskV6.Cocycles.loop (ObeliskV6.Cocycles.cob β) a c = 0
+  ```
+- `ObeliskV6.Cocycles.Cyclic.div_ind` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.div_ind (n x : Nat) (hn : 0 < n) (hx : x < 2 * n) : x / n = if n ≤ x then 1 else 0
+  ```
+- `ObeliskV6.Cocycles.Cyclic.count_wrap` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.count_wrap (n c : Nat) (hc : c ≤ n) (m : Nat) :
+    (ObeliskV6.Sums.S m fun (i : Nat) => if n ≤ i + c then 1 else 0) = (↑(m + c - n) : Int)
+  ```
+- `ObeliskV6.Cocycles.Cyclic.loop_value` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.loop_value {n : Nat} (a c : Fin n) :
+    ObeliskV6.Cocycles.loop ObeliskV6.Cocycles.Cyclic.h a c = -((↑(↑a : Nat) : Int) * (↑(↑c : Nat) : Int))
+  ```
+- `ObeliskV6.Cocycles.Cyclic.h_not_coboundary_at` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.h_not_coboundary_at {n : Nat} (a c : Fin n)
+    (hac : ¬(↑n : Int) ∣ (↑(↑a : Nat) : Int) * (↑(↑c : Nat) : Int)) :
+    ¬∃ (β : Fin n → Fin n → Int),
+        ∀ (b : Fin n), (ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % (↑n : Int) = 0
+  ```
+- `ObeliskV6.Cocycles.Cyclic.h_not_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.h_not_coboundary {n : Nat} (hn : 2 ≤ n) :
+    ¬∃ (β : Fin n → Fin n → Int),
+        ∀ (a b c : Fin n), (ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % (↑n : Int) = 0
+  ```
+- `ObeliskV6.Cocycles.Cyclic.h_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.h_not_coboundary_Q {n : Nat} (hn : 2 ≤ n) :
+    ¬∃ (β : Fin n → Fin n → Rat),
+        ∀ (a b c : Fin n),
+          ∃ (m : Int),
+            (↑(ObeliskV6.Cocycles.Cyclic.h a b c) : Rat) / (↑n : Rat) - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)
+  ```
+- `ObeliskV6.Cocycles.Cyclic.q_assoc` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.q_assoc (n b c d : Nat) (hn : 0 < n) :
+    ObeliskV6.Cocycles.Cyclic.Q n b c + ObeliskV6.Cocycles.Cyclic.Q n ((b + c) % n) d =
+      ObeliskV6.Cocycles.Cyclic.Q n c d + ObeliskV6.Cocycles.Cyclic.Q n b ((c + d) % n)
+  ```
+- `ObeliskV6.Cocycles.Cyclic.pent_alg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.pent_alg (a b n M Qab Qcd Qbc X1 X2 : Int) (h1 : Qbc + X1 = Qcd + X2)
+    (h2 : M + n * Qab = a + b) : -(b * Qcd) - -(M * Qcd) + -(a * X1) - -(a * X2) + -(a * Qbc) = -(n * Qab * Qcd)
+  ```
+- `ObeliskV6.Cocycles.Cyclic.h_pentagon_exact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.h_pentagon_exact {n : Nat} (a b c d : Fin n) :
+    ObeliskV6.Cocycles.Cyclic.h b c d - ObeliskV6.Cocycles.Cyclic.h (a + b) c d +
+            ObeliskV6.Cocycles.Cyclic.h a (b + c) d -
+          ObeliskV6.Cocycles.Cyclic.h a b (c + d) +
+        ObeliskV6.Cocycles.Cyclic.h a b c =
+      -((↑n : Int) * (↑(ObeliskV6.Cocycles.Cyclic.Q n (↑a : Nat) (↑b : Nat)) : Int) *
+          (↑(ObeliskV6.Cocycles.Cyclic.Q n (↑c : Nat) (↑d : Nat)) : Int))
+  ```
+- `ObeliskV6.Cocycles.Cyclic.h_pentagon` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.h_pentagon {n : Nat} (a b c d : Fin n) :
+    (ObeliskV6.Cocycles.Cyclic.h b c d - ObeliskV6.Cocycles.Cyclic.h (a + b) c d +
+              ObeliskV6.Cocycles.Cyclic.h a (b + c) d -
+            ObeliskV6.Cocycles.Cyclic.h a b (c + d) +
+          ObeliskV6.Cocycles.Cyclic.h a b c) %
+        (↑n : Int) =
+      0
+  ```
+- `ObeliskV6.Cocycles.Cyclic.lemma0_h` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.lemma0_h (a b c : Fin 3) :
+    ObeliskV6.Cocycles.Cyclic.h a b c = -((↑(↑a : Nat) : Int) * if (↑b : Nat) + (↑c : Nat) ≥ 3 then 1 else 0)
+  ```
+- `ObeliskV6.Cocycles.Cyclic.lemma0_pentagon` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.lemma0_pentagon (a b c d : Fin 3) :
+    (ObeliskV6.Cocycles.Cyclic.h b c d + ObeliskV6.Cocycles.Cyclic.h a (b + c) d + ObeliskV6.Cocycles.Cyclic.h a b c -
+          (ObeliskV6.Cocycles.Cyclic.h (a + b) c d + ObeliskV6.Cocycles.Cyclic.h a b (c + d))) %
+        3 =
+      0
+  ```
+- `ObeliskV6.Cocycles.Cyclic.lemma0_loop` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.lemma0_loop (a c : Fin 3) :
+    (ObeliskV6.Cocycles.loop ObeliskV6.Cocycles.Cyclic.h a c + (↑(↑a : Nat) : Int) * (↑(↑c : Nat) : Int)) % 3 = 0
+  ```
+- `ObeliskV6.Cocycles.Cyclic.lemma0_not_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.lemma0_not_coboundary :
+    ¬∃ (β : Fin 3 → Fin 3 → Int),
+        ∀ (a b c : Fin 3), (ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % 3 = 0
+  ```
+- `ObeliskV6.Cocycles.Cyclic.lemma5_h` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.lemma5_h (a b c : Fin 2) :
+    ObeliskV6.Cocycles.Cyclic.h a b c = -((↑(↑a : Nat) : Int) * (↑(↑b : Nat) : Int) * (↑(↑c : Nat) : Int))
+  ```
+- `ObeliskV6.Cocycles.Cyclic.lemma5_omega_mod2` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.lemma5_omega_mod2 (a b c : Fin 2) :
+    (ObeliskV6.Cocycles.Cyclic.h a b c - (↑(↑a : Nat) : Int) * (↑(↑b : Nat) : Int) * (↑(↑c : Nat) : Int)) % 2 = 0
+  ```
+- `ObeliskV6.Cocycles.Cyclic.lemma5_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.lemma5_not_coboundary_Q :
+    ¬∃ (β : Fin 2 → Fin 2 → Rat),
+        ∀ (a b c : Fin 2),
+          ∃ (m : Int), (↑(ObeliskV6.Cocycles.Cyclic.h a b c) : Rat) / 2 - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)
+  ```
+- `ObeliskV6.Cocycles.Z3.loop_explicit` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z3.loop_explicit (f : Fin 3 → Fin 3 → Fin 3 → Int) (a c : Fin 3) :
+    ObeliskV6.Cocycles.loop f a c = f a 0 c + f a 1 c + f a 2 c
+  ```
+- `ObeliskV6.Cocycles.Z3.not_coboundary_at` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z3.not_coboundary_at (a c : Fin 3) (hac : (↑(↑a : Nat) : Int) * (↑(↑c : Nat) : Int) % 3 ≠ 0) :
+    ¬∃ (β : Fin 3 → Fin 3 → Int),
+        ∀ (b : Fin 3), (ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % 3 = 0
+  ```
+- `ObeliskV6.Cocycles.Z3.not_coboundary_QZ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z3.not_coboundary_QZ :
+    ¬∃ (β : Fin 3 → Fin 3 → Rat),
+        ∀ (a b c : Fin 3),
+          ∃ (z : Int), (↑(ObeliskV6.Cocycles.Cyclic.h a b c) : Rat) / 3 - ObeliskV6.Cocycles.cob β a b c = (↑z : Rat)
+  ```
+- `ObeliskV6.Cocycles.Z3.three_dvd_loop` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z3.three_dvd_loop (g : Fin 3 → Fin 3 → Fin 3 → Int) (β : Fin 3 → Fin 3 → Int) (a c : Fin 3)
+    (hβ : ∀ (b : Fin 3), (g a b c - ObeliskV6.Cocycles.cob β a b c) % 3 = 0) : 3 ∣ ObeliskV6.Cocycles.loop g a c
+  ```
+- `ObeliskV6.Cocycles.Z3.mirror_not_relabelling` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z3.mirror_not_relabelling (k : Fin 3) (hk : k ≠ 0) :
+    ¬∃ (β : Fin 3 → Fin 3 → Int),
+        ∀ (a b c : Fin 3),
+          (ObeliskV6.Cocycles.Z3.relabel k ObeliskV6.Cocycles.Cyclic.h a b c - -ObeliskV6.Cocycles.Cyclic.h a b c -
+                ObeliskV6.Cocycles.cob β a b c) %
+              3 =
+            0
+  ```
+- `ObeliskV6.Cocycles.Z3.mirror_not_cohomologous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z3.mirror_not_cohomologous :
+    ¬∃ (β : Fin 3 → Fin 3 → Int),
+        ∀ (a b c : Fin 3),
+          (ObeliskV6.Cocycles.Cyclic.h a b c - -ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % 3 =
+            0
+  ```
+- `ObeliskV6.Cocycles.Z2xZ2.pi_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z2xZ2.pi_cocycle :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Cocycles.Z2xZ2.allG.all fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              ObeliskV6.Cocycles.Z2xZ2.allG.all fun (e : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                ObeliskV6.Cocycles.Z2xZ2.d4 ObeliskV6.Cocycles.Z2xZ2.pi a b c d e % 2 == 0) =
+      true
+  ```
+- `ObeliskV6.Cocycles.Z2xZ2.J_kills_coboundary` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z2xZ2.J_kills_coboundary
+    (β : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Int)
+    (g k : ObeliskV6.Cocycles.Z2xZ2.G) : ObeliskV6.Cocycles.Z2xZ2.J (ObeliskV6.Cocycles.Z2xZ2.cob β) g k = 0
+  ```
+- `ObeliskV6.Cocycles.Z2xZ2.J_mod` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z2xZ2.J_mod
+    (f f' :
+      ObeliskV6.Cocycles.Z2xZ2.G →
+        ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Int)
+    (g k : ObeliskV6.Cocycles.Z2xZ2.G) (h : ∀ (a b c d : ObeliskV6.Cocycles.Z2xZ2.G), (f a b c d - f' a b c d) % 2 = 0) :
+    (ObeliskV6.Cocycles.Z2xZ2.J f g k - ObeliskV6.Cocycles.Z2xZ2.J f' g k) % 2 = 0
+  ```
+- `ObeliskV6.Cocycles.Z2xZ2.J_pi` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.Z2xZ2.J_pi :
+    ObeliskV6.Cocycles.Z2xZ2.J ObeliskV6.Cocycles.Z2xZ2.pi (true, false) (false, true) % 2 = 1
+  ```
+- `ObeliskV6.Cocycles.Z2xZ2.pi_not_coboundary` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z2xZ2.pi_not_coboundary :
+    ¬∃ (β : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Int),
+        ∀ (a b c d : ObeliskV6.Cocycles.Z2xZ2.G),
+          (ObeliskV6.Cocycles.Z2xZ2.pi a b c d - ObeliskV6.Cocycles.Z2xZ2.cob β a b c d) % 2 = 0
+  ```
+- `ObeliskV6.Cocycles.Z2xZ2.JQ_kills_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z2xZ2.JQ_kills_coboundary
+    (β : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Rat)
+    (g k : ObeliskV6.Cocycles.Z2xZ2.G) : ObeliskV6.Cocycles.Z2xZ2.JQ (ObeliskV6.Cocycles.Z2xZ2.cobQ β) g k = 0
+  ```
+- `ObeliskV6.Cocycles.Z2xZ2.pi_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z2xZ2.pi_not_coboundary_Q :
+    ¬∃ (β : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Rat),
+        ∀ (a b c d : ObeliskV6.Cocycles.Z2xZ2.G),
+          ∃ (m : Int),
+            (↑(ObeliskV6.Cocycles.Z2xZ2.pi a b c d) : Rat) / 2 - ObeliskV6.Cocycles.Z2xZ2.cobQ β a b c d = (↑m : Rat)
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.braidings` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.braidings : ObeliskV6.Cocycles.BraidedZ2.sols = [(0, 0), (0, 4), (1, 2), (1, 6)]
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.twist_is_q_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.twist_is_q_sq :
+    (ObeliskV6.Cocycles.BraidedZ2.sols.all fun (p : Nat × Nat) => 4 * p.fst % 8 == 2 * p.snd % 8) = true
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.two_plain_two_twisted` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.two_plain_two_twisted :
+    List.filter ObeliskV6.Cocycles.BraidedZ2.plain ObeliskV6.Cocycles.BraidedZ2.sols = [(0, 0), (0, 4)] ∧
+      List.filter (fun (p : Nat × Nat) => !ObeliskV6.Cocycles.BraidedZ2.plain p) ObeliskV6.Cocycles.BraidedZ2.sols =
+          [(1, 2), (1, 6)] ∧
+        ((List.filter ObeliskV6.Cocycles.BraidedZ2.plain ObeliskV6.Cocycles.BraidedZ2.sols).all fun (p : Nat × Nat) =>
+              p.fst == 0) =
+            true ∧
+          ((List.filter (fun (p : Nat × Nat) => !ObeliskV6.Cocycles.BraidedZ2.plain p)
+                  ObeliskV6.Cocycles.BraidedZ2.sols).all
+              fun (p : Nat × Nat) => p.fst == 1) =
+            true
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.omega_cocycle` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.omega_cocycle (a b c d : Fin 2) :
+    (ObeliskV6.Cocycles.BraidedZ2.ω b c d - ObeliskV6.Cocycles.BraidedZ2.ω (a + b) c d +
+              ObeliskV6.Cocycles.BraidedZ2.ω a (b + c) d -
+            ObeliskV6.Cocycles.BraidedZ2.ω a b (c + d) +
+          ObeliskV6.Cocycles.BraidedZ2.ω a b c) %
+        2 =
+      0
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.h_eq_neg_omega` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.h_eq_neg_omega (a b c : Fin 2) :
+    ObeliskV6.Cocycles.Cyclic.h a b c = -ObeliskV6.Cocycles.BraidedZ2.ω a b c
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.omega_not_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.omega_not_coboundary :
+    ¬∃ (β : Fin 2 → Fin 2 → Int),
+        ∀ (a b c : Fin 2), (ObeliskV6.Cocycles.BraidedZ2.ω a b c - ObeliskV6.Cocycles.cob β a b c) % 2 = 0
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.omega_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.omega_not_coboundary_Q :
+    ¬∃ (β : Fin 2 → Fin 2 → Rat),
+        ∀ (a b c : Fin 2),
+          ∃ (m : Int), (↑(ObeliskV6.Cocycles.BraidedZ2.ω a b c) : Rat) / 2 - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.swap_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.swap_closed :
+    List.map ObeliskV6.Cocycles.BraidedZ2.swap ObeliskV6.Cocycles.BraidedZ2.sols = [(1, 2), (1, 6), (0, 4), (0, 0)] ∧
+      ((List.map ObeliskV6.Cocycles.BraidedZ2.swap ObeliskV6.Cocycles.BraidedZ2.sols).all fun (p : Nat × Nat) =>
+          ObeliskV6.Cocycles.BraidedZ2.sols.contains p) =
+        true
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.swap_exchanges` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.swap_exchanges :
+    (ObeliskV6.Cocycles.BraidedZ2.sols.all fun (p : Nat × Nat) =>
+        ObeliskV6.Cocycles.BraidedZ2.plain (ObeliskV6.Cocycles.BraidedZ2.swap p) ==
+          !ObeliskV6.Cocycles.BraidedZ2.plain p) =
+      true
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.swap_twice` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.swap_twice :
+    (ObeliskV6.Cocycles.BraidedZ2.sols.all fun (p : Nat × Nat) =>
+        ObeliskV6.Cocycles.BraidedZ2.plain (ObeliskV6.Cocycles.BraidedZ2.swap (ObeliskV6.Cocycles.BraidedZ2.swap p)) ==
+          ObeliskV6.Cocycles.BraidedZ2.plain p) =
+      true
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.swap_sq_not_id` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.swap_sq_not_id :
+    (ObeliskV6.Cocycles.BraidedZ2.sols.all fun (p : Nat × Nat) =>
+        ObeliskV6.Cocycles.BraidedZ2.swap (ObeliskV6.Cocycles.BraidedZ2.swap p) != p) =
+      true
+  ```
+- `ObeliskV6.Cocycles.BraidedZ2.swap6_exchanges` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.BraidedZ2.swap6_exchanges :
+    (ObeliskV6.Cocycles.BraidedZ2.sols.all fun (p : Nat × Nat) =>
+        ObeliskV6.Cocycles.BraidedZ2.sols.contains (ObeliskV6.Cocycles.BraidedZ2.swap6 p) &&
+          ObeliskV6.Cocycles.BraidedZ2.plain (ObeliskV6.Cocycles.BraidedZ2.swap6 p) ==
+            !ObeliskV6.Cocycles.BraidedZ2.plain p) =
+      true
+  ```
+- `ObeliskV6.Cocycles.OrderThree.pairwise_kernel` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.OrderThree.pairwise_kernel (f : Bool → Bool → Bool → Int)
+    (h12 : ∀ (a b : Bool), f a b false + f a b true = 0) (h13 : ∀ (a c : Bool), f a false c + f a true c = 0)
+    (h23 : ∀ (b c : Bool), f false b c + f true b c = 0) (a b c : Bool) :
+    f a b c = ObeliskV6.Cocycles.OrderThree.par a b c * f false false false
+  ```
+- `ObeliskV6.Cocycles.OrderThree.parity_in_kernel` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.OrderThree.parity_in_kernel :
+    (∀ (a b : Bool), ObeliskV6.Cocycles.OrderThree.par a b false + ObeliskV6.Cocycles.OrderThree.par a b true = 0) ∧
+      (∀ (a c : Bool), ObeliskV6.Cocycles.OrderThree.par a false c + ObeliskV6.Cocycles.OrderThree.par a true c = 0) ∧
+        ∀ (b c : Bool), ObeliskV6.Cocycles.OrderThree.par false b c + ObeliskV6.Cocycles.OrderThree.par true b c = 0
+  ```
+- `ObeliskV6.Cocycles.OrderThree.xor_pairwise_blind` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.OrderThree.xor_pairwise_blind :
+    (∀ (a b : Bool),
+        ObeliskV6.Cocycles.OrderThree.uniform a b false + ObeliskV6.Cocycles.OrderThree.uniform a b true =
+          ObeliskV6.Cocycles.OrderThree.xorW a b false + ObeliskV6.Cocycles.OrderThree.xorW a b true) ∧
+      (∀ (a c : Bool),
+          ObeliskV6.Cocycles.OrderThree.uniform a false c + ObeliskV6.Cocycles.OrderThree.uniform a true c =
+            ObeliskV6.Cocycles.OrderThree.xorW a false c + ObeliskV6.Cocycles.OrderThree.xorW a true c) ∧
+        ∀ (b c : Bool),
+          ObeliskV6.Cocycles.OrderThree.uniform false b c + ObeliskV6.Cocycles.OrderThree.uniform true b c =
+            ObeliskV6.Cocycles.OrderThree.xorW false b c + ObeliskV6.Cocycles.OrderThree.xorW true b c
+  ```
+- `ObeliskV6.Cocycles.OrderThree.xor_triple_differs` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.OrderThree.xor_triple_differs :
+    ObeliskV6.Cocycles.OrderThree.uniform false false true ≠ ObeliskV6.Cocycles.OrderThree.xorW false false true
+  ```
+- `ObeliskV6.Cocycles.OrderThree.chi_gauge_invariant` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.OrderThree.chi_gauge_invariant (g1 g2 g3 c12 c23 c31 : Bool) :
+    ObeliskV6.Cocycles.OrderThree.chi (ObeliskV6.Cocycles.OrderThree.flip g1 g2 c12)
+        (ObeliskV6.Cocycles.OrderThree.flip g2 g3 c23) (ObeliskV6.Cocycles.OrderThree.flip g3 g1 c31) =
+      ObeliskV6.Cocycles.OrderThree.chi c12 c23 c31
+  ```
+- `ObeliskV6.Cocycles.OrderThree.tree_gauges_trivial` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.OrderThree.tree_gauges_trivial (c12 c23 : Bool) :
+    ∃ (g1 : Bool),
+      ∃ (g2 : Bool),
+        ∃ (g3 : Bool),
+          ObeliskV6.Cocycles.OrderThree.flip g1 g2 c12 = false ∧ ObeliskV6.Cocycles.OrderThree.flip g2 g3 c23 = false
+  ```
+- `ObeliskV6.Cocycles.OrderThree.frustrated_not_trivial` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.OrderThree.frustrated_not_trivial (c12 c23 c31 : Bool) :
+    ObeliskV6.Cocycles.OrderThree.chi c12 c23 c31 = true →
+      ¬∃ (g1 : Bool),
+          ∃ (g2 : Bool),
+            ∃ (g3 : Bool),
+              ObeliskV6.Cocycles.OrderThree.flip g1 g2 c12 = false ∧
+                ObeliskV6.Cocycles.OrderThree.flip g2 g3 c23 = false ∧
+                  ObeliskV6.Cocycles.OrderThree.flip g3 g1 c31 = false
   ```
 
 ## Forms
@@ -13213,7 +13669,7 @@ Definitions locked: `loss`, `Z`, `X`, `fold`, `site`.
 
 ### Analysis: the Hessian of the unit-slope log-barrier at (1, 0)
 `ObeliskV6/Analysis/LogBarrier.lean`
-Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `pairB`, `InPairRange`, `ofPair`, `D`, `InCone`, `OnConicalSurface`, `IsExteriorSite`, `radialSetpoint`, `verticalSetpoint`, `TwoSetpointAdmissible`, `IsCell`, `InCellDomain`, `departure`, `radialArm`, `verticalArm`, `forwardDifference`, `dG`, `vProduct`, `OperativeOnClosedSpan`, `OperativeOnHalfOpenWindow`, `Absent`, `Inoperative`, `MalformedDomain`, `MissingData`, `Underspecified`, `SignUndetermined`, `Evaluable`, `readingDG`, `gapOf`, `stepWithHistory`, `stepWithoutHistory`, `InEo`, `InIo`, `InGamma0`, `InInterior`, `swap`, `sqNorm`, `transverseSq`, `purityTwice`, `dephase`, `partialDephase`, `zRot`, `scale`, `diagonal`, `dot`, `Represents`, `kappaWitness`, `mulRe`, `mulIm`, `RPt`, `Btriv`, `Bplus`, `Bminus`, `chiralGrading`, `scatter`, `leftChiralReflection`, `apexChainB`, `apexZeroVec`, `tap`, `Point`, `cone`, `apexPt`, `rd`, `mirror`, `unitSq`, `outsideRD`, `insideRD`, `surfaceRD`, `mirrorPt`, `halfMirror`, `sqd`, `cornerMap`, `foldPair`, `imbalance`, `oneSided`, `foldSum`, `foldImb`, `foldSumL`, `swapSetoid`, `swapFold`, `push`, `blochTable`, `blochDiag`, `transposeAvg`, `TwoPositive`, `E00`, `E01`, `E10`, `E11`, `InConeM`, `IsExteriorSiteM`, `radialSetpointM`, `verticalSetpointM`, `TwoSetpointAdmissibleM`, `IsCellM`, `departureM`, `radialArmM`, `verticalArmM`, `footM`, `midSetpointsM`, `swapM`, `InEoM`, `InIoM`, `sqDist`, `reflectM`, `InClosedOutM`, `Kslice`, `dualSlice`, `mirror`, `Q`, `chan`, `S3`, `R3`, `stretch`, `futureGap`, `rawChange`, `gram`, `depthMeasure`, `radialMeasure`, `angleMeasure`, `coneMeasure`, `chartMeasure`, `mode`, `paired`, `pairing`, `Collapsed`, `collapse`, `Place`, `halfTurn`, `pos`, `flipE`, `reading`, `readingMoment`, `cosMoment`, `sinMoment`, `mixW`, `mixPl`, `halfTurnConfig`, `axialSpread`, `flipL`, `nsq`, `risk`, `alphaStar`, `jac`, `W`, `IsCellWeighting`, `landR`, `landV`, `landBoth`, `landPair`, `angleProfile`, `heightProfile`, `radiusProfile`, `mass`, `angleHeight`, `angleRadius`, `rect`, `wA`, `wB`, `moment`, `straddle`, `cumHeight`, `quadV`, `form4`, `exForm`, `sCoord`, `ellCoord`, `witnessCov`, `witnessCoupling`, `witnessHamiltonian`, `quarter`, `mirrorDeriv`, `basisPoint`, `basisIndex`, `Splus`, `Sminus`, `Pce`, `W`, `K`, `KH`, `R`, `Pfull`, `N`, `eta`, `Xu`, `KM`, `coneOver`, `flip`, `turn`, `reading`, `objective`, `evenPart`, `oddPart`, `dualEncode`, `sumDir`, `diffDir`, `recordMatrix`, `agreeMixture`, `disagreeMixture`, `calibratedEncode`, `ruleRotation`, `kappa`, `block`, `diagSum`, `stokesJ`, `rad`, `pauliX`, `pauliY`, `pauliZ`, `rho`, `stokesQ`, `pairStokes`, `zPhase`, `projN`, `h2`, `shadowH`, `blochNorm`, `anchoredGaugeP2`, `rowTot`, `colTot`, `mass`, `ZeroTotals`, `totals`, `square`, `squares`, `cornerSquare`, `fillTable`, `TriCell`, `extend`, `triTotals`, `restrict`, `sumDiff`, `prod`, `IsProduct`, `indep`, `remainder`, `outBack`, `sharedInfo`, `ptDecEq`, `cell`, `radialLanding`, `verticalLanding`, `r2`, `pairW`, `connection`, `pairW'`, `Kmove`, `kraus`, `codeProj`, `postState`, `channelLift`, `effect`, `stochKraus`, `form`, `reach`, `back`, `Lossless`, `IsTop`, `arrival`, `surf`, `ret`, `lossK`, `smearF`, `smearK`, `axisLoop`, `IsAxisTop`, `areaK`, `apertureA`, `wSame`, `wOpp`, `region`, `downSet`, `acrossSet`, `sharpDensity`, `sharpArrival`, `smearArrival`, `latticeArrival`, `restAlong`, `ringArea`, `antiF`, `smearArrival3`, `smear3Closed`, `stepRate`, `capShare`, `kindRate`, `pooled`, `kindRateUptake`, `pooledUptake`, `shareA`, `shareB`, `twoShares`, `mix1`, `mix2`, `hardKind`, `softKind`, `hardSoft`, `allHard`, `allSoft`, `mixNineTenths`, `relEnt`, `sharedInfo`, `dShared`, `wallRefl`, `wallReflLin`, `wallReflIsom`, `wallReflPt`, `wallReflEquiv`, `WallEquivariant`, `WallPolarized`, `wallReflPtLin`, `current`, `PositiveLoop`, `wInner`, `backStep`, `kern`, `hiv`, `lov`, `driveLoop`, `sqNorm`, `triRate`, `realRate`, `lineRate`, `ringRate`, `swapRate`, `onewayRate`, `triLoop`, `piStep`, `piStepOpenThenClose`, `excitation`, `calRelax`, `productGate`, `badGate`, `exchange`, `fatigueStep`, `refStep`, `share`, `arrow`, `chainLean`, `rateQ`, `litN`, `newPi`, `drive`, `margin`, `lawStep`, `rf`, `refl`, `refl`, `refl`, `ringDist`, `cum`, `readR`, `depX`, `depAll`, `newRead`, `lawInputs`, `IsLawTraj`, `flow`, `lawPre`, `lawRun`, `e4Params`, `e4Start`, `e5Params`, `e5Start`, `surfaceK`, `strip`, `slice`, `lateralPerHeight`, `volumePerHeight`, `cellDom`, `cellDomS`, `PushSeparates`, `unionRule`, `Hereditary`, `ConeHereditary`, `IsClosureRule`, `unionCl`, `distA`, `Sec`, `secW`, `sectorCl`, `sectorSpace`, `ADom`, `TurnedIn`, `TurnedOut`, `ADrewIn`, `ADrewOut`, `shadowSpaceAt`, `sectorSpaceAt`, `nearApex`, `iceCream`, `iceCreamSet`, `icL`, `icR`, `basePt`, `cellQ`, `cellQ'`, `TiltDom`, `TiltDominated`, `pt`, `placesAt`, `placesOfAt`, `Ceased`, `Appeared`, `Persists`, `DrewIn`, `DrewOut`, `tanTilt`, `TiltRose`, `TiltFell`, `Turned`, `GrowthEventDep`, `ShrinkEventDep`, `GrowthEventTilt`, `ShrinkEventTilt`, `coneTube`, `obliqueCone`, `cellP`, `cellP'`, `moveModel`, `turnModel`, `fwdProd`, `bwdProd`, `unitRate`, `simRate`, `fieldRate`, `cubicH`, `twoRate`, `lagTable`, `relEnt`, `entProd`, `onewayRing`, `ratResp`, `rootResp`, `spanOf`, `Mρ`, `Bmat`, `OwnDirection`, `restrictDir`, `SingleRay`, `K2`, `loopMapP`, `g8`, `plainStep`, `plainIter`, `steppedNoLoss`, `steppedLoss`, `leakIter`, `levyArea`, `headingPath`, `rectInc`, `diffProduct`, `InSlice`, `RuleAt`, `RuleOnSlice`, `extend`, `kernelMatrix`, `Q`, `segA`, `baseCap`, `rotFun`, `conjVec`, `rotLin`, `rotIsom`, `coneOver`, `carvedClosed`, `paired`, `pairing`, `Collapsed`, `collapse`, `flipEquiv`, `side`, `signal`, `spread`, `moment`, `flipL`, `separationSq`, `separation`, `departure`, `gap`, `setpointDepth`, `point`, `triangleArea`, `toPlace`, `move`, `linked`, `applyRates`, `quietStep`, `quiet`, `conductance`, `uptake`, `forwardSteps`, `cycleSteps`, `ringDir`, `ringPt`, `configuration`, `configuration`, `step`, `witnessCell`, `pathWind`, `PointField`, `Generator`, `kernelGen`, `append`, `reweight`, `emptyInnards`, `pairKernel`, `pairGen`, `readResultant`, `triDir`, `qAxis`, `qLeft`, `qRight`, `qBase`, `IAxis`, `ISym`, `IBase`, `shapeField`, `onPlaces`, `combinedGen`, `placeValue`, `FollowsResponse`, `Responds`, `responseRun`, `readResp`, `triLattice`, `placeData`, `FollowsResponseGrad`, `FollowsCoupled`, `coupledRun`, `weightFromState`, `witnessCoupled`, `oneLattice`, `occ`, `FollowsOccStep`, `FollowsOccSlide`, `SingleSited`, `CellSupported`, `ofOcc`, `WallPlace`, `wallLattice`, `occState`, `unlift`, `pl`, `surf`, `liftB`, `patchNum`, `famBack`, `midB`, `upB`, `exB`, `exE`, `exBc`, `hyp1`, `famBackD`, `surfF`, `hub`, `arr`, `arrA`, `liftF`, `surfMap`, `rd`, `mirror`, `unitSq`, `outsideRD`, `insideRD`, `surfaceRD`, `mirrorPt`, `halfMirror`, `sqd`, `cornerMap`, `placeMirror`, `cellSq`, `IsState`, `toPt`, `pure`, `halfHalf`, `halfCoherent`, `blockState`, `K`, `dual`, `dualW`, `blockM`, `blockQ`, `tri`, `castK`, `mid`, `mLine`, `latA`, `rk1`, `placeT`, `Place`, `coneK`, `coneA`, `backK`, `contM`, `tExp`, `muC`, `contM3`, `coneSys`, `shareP`, `kEff`, `lift`, `dirCone`, `halfDual`, `resultant`, `field`, `contentDual`, `CAdmits`, `gradForm`, `qMir`, `q2`, `wAB`, `CAdmittedHeld`, `CAdmittedCur`, `wVer`, `wVer'`, `negBase`, `effFact`, `qS`, `contentStep`, `contentRun`, `sameCells`, `sameSF`, `stepHeld`, `contentAdmitted`, `wAlt`, `changedAlt`, `HasState`, `Dynamics`, `H1_SurfaceAsymptoticLimit`, `answer`, `placeRate`, `patchE`, `placeE`, `j11`, `j12`, `j21`, `j22`, `IsRun`, `silentV`, `litV`, `LowerLens`, `UpperLens`, `loopRate`, `ModelCells`, `restRun`, `leaveCells`, `runModel`, `tRunModel`, `twoCellsModel`, `relDepCone`, `relDepRoom`, `netFlow`, `flowStep`, `flowRun`, `total`, `Settled`, `Balanced`, `Linked`, `Connected`, `driftRate`, `collectProfile`, `easeRate`, `easeOf`, `inPlaceStep`, `inPlaceRun`, `weightedSq`, `stepWeight`, `InWall`, `InWallStrict`, `exprRegion`, `mkPl`, `exprRegionStrict`, `admitted`, `limitFacts`, `excluded`, `tilt`, `tiltFacts`, `sliceLine`, `mirrorPt`, `mirrorInnards`, `State`, `turnR`, `turnL`, `step`, `walk`, `occ`, `total`, `Settled`, `odds`, `FieldTurning`, `keep`, `IsFixed`, `toCells`, `ofCells`, `fixedEquiv`, `toModelCells`, `MagnitudeIllustration`, `withState`, `staleOver`, `persuasionOver`, `FollowsStep`, `FollowsContentHeld`, `blochDiag`, `transposeAvg`, `TwoPositive`, `E00`, `E01`, `E10`, `E11`, `push`, `pushL`, `shear`, `shearDelta`, `shearL`, `Kslice`, `dualSlice`, `mirror`, `Q`, `downLen`, `acrossLen`, `rateRatio`, `foldedProd`, `vel`, `lineRate`, `mixRate`, `flux`, `TangentAt`, `totU`, `kappa`, `relEnt`, `sharedInfo`, `chan`, `S3`, `R3`, `dom`, `mirrorMap`, `sumOf`, `prodOf`, `dep`, `dirOf`, `mirrorField`, `stretch`, `mirrorPow`, `fieldChan`, `surf`, `normalPt`, `rad`, `dirCos`, `moment2`, `halfAngle`, `placeHalfTurn`, `flipSpace`, `refsHalfTurn`, `fieldFlip`, `futureGap`, `rawChange`, `piNext`, `GSt`, `gateRate`, `gatedLaw`, `gatedHistory`, `FollowsGated`, `piRun`, `witnessInputs`, `witnessPlace`, `coneRadius`, `Outside`, `departure`, `globalDir`, `outputDir`, `localDir`, `inputDir`, `OlderEncodingFixedRay`, `example`, `Applicable`, `Point`, `cone`, `cylinder`, `apexPt`, `droppedAt`, `keptCells`, `relEnt`, `Stochastic`, `push`, `relEntG`, `sharedInfo`, `kron`, `push2`, `u12`, `Potential`, `pot`, `depAlong`, `halfSqAlong`, `Plane`, `hDep`, `hPot`, `Contracts`, `stepMap`, `coneProject`, `FollowsProjects`, `GradStep`, `beyondPot`, `leavePlace`, `factDual`, `outerDual`, `Admits`, `factDualW`, `AdmittedHeld`, `AdmittedCur`, `qOpp`, `factsAcc`, `factsWithdrawn`, `oppSurface`, `orientStep`, `Plane`, `roundCone`, `pair`, `dual`, `e0`, `fromA`, `Opp`, `slab`, `trunc`, `Excludes`, `dualIn`, `exprInterior`, `irv`, `iotaE`, `IRV`, `iota`, `dirVec`, `toPoint`, `RayDom`, `Dominated`, `pt`, `placesOf`, `ExpressedIn`, `Ceased`, `Appeared`, `Persists`, `Inward`, `Outward`, `ShrinkEvent`, `GrowthEvent`, `OuterLE`, `carvedCore`, `towardA`, `mirror`, `Outermost`, `drawn`, `gapOf`, `Encloses`, `DomResp`, `CdirFun`, `Cdir`, `shadowFun`, `shadowCl`, `Reach`, `reachFun`, `reachCl`, `shadowOf`, `tube`, `hullSpace`, `shadowSpace`, `q1`, `SCyl`, `plA`, `MA`, `plB`, `MB`, `Line15`, `coupledStep`, `DoorShut`, `Settled`, `WeakLoop`, `settledState`, `scalarLoop`, `k45`, `quietThen`, `responseAfter`, `Memoryless`, `hiddenStep`, `chargeStep`, `recoveryStep`, `memoryStep`, `Accretes`, `decaySys`, `stepWithA`, `lockStep`, `plainRate`, `plainRest`, `storeRate`, `hypHard`, `stirRate`, `releaseOverPush`, `IsGradientRun`, `kappa`, `slide`, `dep`, `coef`, `arrT`, `ind`, `D`, `Acell`, `Bcell`, `turnArr`, `lin`, `dnL`, `acL`, `readings`, `c0`, `c1`, `c2`, `c3`, `sq`, `part`, `dg`, `totalGap`, `toSlice`, `landing`, `addArr`, `circ`, `DownLink`, `AcLink`, `links`, `fieldAt`, `collectRate`, `passRate`, `axisFact`, `plS`, `plE`, `summedField`, `rowSE`, `tilt`, `exitRate`, `exitThreshold`, `secCellP`, `secCellP'`, `secNbP`, `highCell`, `relDepPlace`, `aOf`, `g`, `G`, `F`, `L`, `ρstar`, `twoLevel`, `margin`, `RestA`, `sroot`, `eDiv`, `eLit`, `rhoDiv`, `rhoLit`, `rhoQuad`, `departure`, `Amt`, `init`, `step`, `walk`, `tot`, `downTot`, `acrossTot`, `jointSum`, `cellSum`, `walkRem`, `EndsAt`, `quarter`, `mirrorDeriv`, `basisPoint`, `basisIndex`, `stdNorm`, `w01`, `half`, `zeroL2`, `mk`, `IsCell`, `relDep`, `surfPt`, `depFun`, `tiltNb`, `mvSlide`, `mvSlideIter`, `mvToward`, `mvDown`, `downPl`, `downNbPl`, `downPl'`, `mvTurn`, `slideHalf`, `mvRise`, `dsq`, `push`, `downCell`, `downCell'`, `downNb`, `pullTargets`, `pullCell`, `pullCell'`, `pullNb`, `Eform`, `sweepForm`, `dnR`, `acR`, `prodPat`, `Dt`, `Bt`, `cutP`, `cutQ`, `Bh`, `fitA`, `fitB`, `fitP`, `outBack`, `Good`, `round`, `applyEv`, `applyAll`, `adoptComb`, `newerComb`, `Capped`, `Idem`, `onePi`, `schedW`, `schedRun`, `schedSF`, `schedP`, `triStart`, `accum`, `insideOutcomes`, `ev`, `chainAsc`, `unitStart`, `orderM`, `outsideOutcomes`, `starStart`, `starSched`, `starConf`, `minGate`, `strength`, `Reaches`, `AdoptsPersuader`, `AdoptsCurrent`, `exPi`, `exAct`, `exW`, `exSF`, `exP`, `PiFollows`, `roInputs`, `roPi`, `roW`, `roHeld`, `roSF`, `roP`, `InflowFree`, `standModel`, `brPi`, `brW`, `brHeld`, `brFrom`, `brSF`, `brP`, `cbW`, `cbHeld`, `cbSF`, `cbP`, `transport`, `frozenSF`, `frozenLaw`, `block`, `Agg`, `Local`, `nodeState`, `aggSum`, `aggMean`, `aggMax`, `countTrue`, `aggMajority`, `aggThreshold`, `linResp`, `affResp`, `HasNodeLaw`, `run2`, `kick`, `thrResp`, `switchOn`, `openRun`, `opposite`, `pos`, `Linked`, `Connected`, `OnSurface`, `AtSepOne`, `ObeysLaw`, `toFixedCells`, `ofFixedCells`, `SliceIx`, `mk'`, `toPlace`, `Adjacent`, `sliceGrid`, `coneOver`, `flip`, `turn`, `reading`, `isAt`, `isntAt`, `both`, `neither`, `poleW`, `neitherW`, `bothW`, `placeBothWeight`, `table`, `viaBoth`, `viaNeither`, `rot`, `swapM`, `qf`, `rd`, `wave`, `law`, `rdv`, `HasOrder`, `planeTurn`, `answerOne`, `clip`, `pos`, `reply`, `cOf`, `ceil`, `quad`, `apex`, `corner`, `block`, `replyU`, `sqResp`, `rootResp`, `exLam`, `exF`, `diagT`, `memEff`, `field3`, `endsRate`, `diffRate1`, `stepTable`, `read2`, `law2`, `stackRead`, `rowTot`, `colTot`, `grand`, `prod`, `act`, `Conserving`, `tick`, `tickRun`, `actRun`, `ZeroTotals`, `productPart`, `remainder`, `sqDiff`, `rectRate`, `sweepI`, `sweepJ`, `mixed`, `stepMat`, `alongI`, `alongJ`, `sweepIRun`, `sweepJRun`, `coneRate`, `nb3`, `triStep`, `p00`, `p10`, `w0`, `arrive`, `heard`, `hearing`, `replyOf`, `onePlace`, `sharedW`, `replyT`, `reachE`, `diag`, `countSys`, `densSys`, `sharedT`, `fullT`, `unitForm`, `sharedSys`, `residual`, `residualVolume`, `cylinderNorm`, `coneSurface`, `OnOrOutside`, `downRay`, `acrossRay`, `DropMeets`, `AcrossMeets`, `Law`, `LawSolid`, `downPt`, `acrossPt`, `hq`, `vol`, `area`, `gram3`, `latA3`, `diagE`, `IsAreaBound`, `hsum`, `volP`, `wA`, `axisT`, `lastCell`, `gramCut`, `cutW`, `axisTcut`, `Dg`, `gapN`, `diagAB`, `wip`, `tm`, `symF`, `coef`, `perp`, `pat`, `conePsi`, `Distinguishes`, `TimeConstant`, `posterior`, `recvRun`, `FollowsSignal`, `frozenSF`, `copySF`, `signalInputs`, `noiseBase`, `noiseAmp`, `noiseInputs`, `slideStep`, `slideBy`, `St`, `slideLaw`, `history`, `FollowsSlide`, `runPlace`, `restCell`, `runCells`, `region`, `staleness`, `transport`, `frozenAt0`, `olderVersionModel`, `basePlace`, `twoCells`, `twoCellsSF`, `L2Val`, `Mem`, `number`, `OpThroughout`, `OffSomewhere`, `L2Pos`, `L2Zero`, `rawChange`, `L3`, `L3Readable`, `ReadingDefined`, `Incompatible`, `WellFormed`, `IsAbsent`, `IsInoperative`, `IsUnsigned`, `outcome`, `verdict`, `stokesJ`, `rad`, `stokesQ`, `jonesStokes`, `h2`, `shadowH`, `projN`, `takenIn`, `ramp`, `rampRest`, `jump`, `plainShare`, `plainIntake`, `plainFit`, `axisSys`, `dens`, `total`, `keep`, `cutχ`, `S`, `Mbar`, `colPat`, `Vcol`, `z00`, `z10`, `z11`, `arriving`, `returned`, `placeRate`, `storeRate`, `lostIn`, `lostOut`, `losses`, `totalSupply`, `totalRate`, `SurfaceLine`, `MediumBudget`, `FlowsNonneg`, `total`, `witnessBook`, `witnessRate`, `witnessRun`, `netIn`, `loopMap`, `quad`, `normSq`, `IsRayleighBound`, `HasEigen`, `Irreducible`, `loopM`, `nbRate`, `wallRate`, `zext`, `gd`, `prodP`, `Frect`, `Qw`, `alpha`, `beta`, `ell`, `fRec`, `gRec`, `one`, `DnN`, `AcN`, `ind`, `ext1`, `halfRate`, `sqRate`, `fold`, `halfRate4`, `two`, `half`, `s0`, `x10`, `trunkWith`, `trunk`, `nbRate`, `rectRate`, `coneRate`, `wallRate`, `halfRate4`, `pl`, `fold`, `rowTot`, `colTot`, `grand`, `prod`, `productPart`, `relEnt`, `sharedInfo`, `dShared`, `ringP`, `ringQ`, `flatOne`, `ringRate`, `p00`, `p10`, `p11`, `pat2`, `runE`, `ringRun`, `Updates`, `ExcitedWithoutBound`, `FollowsMemoryless`, `FollowsLaw`, `lawRun`, `twoPartStep`, `UpdatesLasting`, `wStep`, `growing`, `wRun`, `sepSq`, `sep`, `Decays`, `sepKernel`, `invSq`, `falloffGen`, `wsum`, `totalWeight`, `p0`, `JNear`, `JFar`, `oneWaySys`, `backSys`, `aimStep`, `aimBy`, `surfPlace`, `TargetRule`, `FollowsTarget`, `aimRule`, `coneRule`, `VersionBlind`, `FollowsNothing`, `FollowsStrength`, `FollowsAim`, `tRunPlace`, `tRunCells`, `wQ`, `wT`, `wP`, `wP'`, `wSF`, `wAim`, `wRate`, `wStart`, `wRun`, `wRunSF`, `stepRunPlace`, `stepRun`, `agentSrc`, `cellSrc`, `toCoreAgents`, `toCoreAgentsCell`, `SolelyMovedBy`, `FollowsAgents`, `FollowsPrevail`, `cfMoves`, `cfLow`, `cfPat`, `cfAV`, `cfRun`, `oneAgentAV`, `Engaged`, `FollowsDormant`, `wDist`, `clipDep`, `clipRate`, `clipBy`, `excluded`, `FollowsConstraint`, `cP`, `wFloor`, `cRun`, `cSF`, `Near`, `mHeld`, `mSF`, `mConf`, `FollowsRankTop`, `outPlace`, `hMv`, `LatticeRule`, `LatticeRuleNat`, `LineState`, `lineStep`, `lineWalk`, `occ`, `FiniteTotal`, `total`, `imbalanceOf`, `NoMemory`, `nmLaw`, `ClosedLaw`, `nmR`, `nmRate`, `nmProfile`, `fieldTotal`, `lineLinks`, `lazyStep`, `lazyWalk`, `depthA`, `lform`, `sep`, `nform`, `OutBelow`, `Apart`, `Crossing`, `Nested`, `Precedes`, `OnOut`, `tanHalf`, `TanClosed`, `WedgeBounded`, `wedge`, `halfWidth`, `WedgesApart`, `unionGap`, `vcone`, `sweep`, `lpair`, `reflectA`, `reflectPt`, `exprInteriorL`, `irvL`, `reflectLin`, `NeverRaises`, `ContainsTargets`, `NeighbourSeparates`, `downTargets`, `upSet`, `downSet`, `gfpBox`, `lfpBox`, `restStore`, `restShare`, `sentBack`, `arrivals`, `returnAt`, `sendMap`, `storeRateW`, `retState`, `placeRateW`, `AtRest`, `least`, `greatest`, `topStore`, `RespectsDirections`, `sub`, `restsEquiv`, `book`, `clamp01`, `memPatch`, `memSystem`, `lipD`, `lipK`, `tame`, `tameBound`, `field`, `IsFlow`, `lipM`, `sqPatch`, `sqSystem`, `litW`, `silentFlow`, `litFlow`, `ofRun`, `sendOf`, `storeOf`, `pack`, `step`, `run`, `top`, `restState`, `InBox`, `clampB`, `boxMap`, `famPatch`, `famSystem`, `foldQ`, `eMid`, `eUp`, `zMid`, `zUp`, `c049W`, `restrictState`.
+Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `pairB`, `InPairRange`, `ofPair`, `D`, `InCone`, `OnConicalSurface`, `IsExteriorSite`, `radialSetpoint`, `verticalSetpoint`, `TwoSetpointAdmissible`, `IsCell`, `InCellDomain`, `departure`, `radialArm`, `verticalArm`, `forwardDifference`, `dG`, `vProduct`, `OperativeOnClosedSpan`, `OperativeOnHalfOpenWindow`, `Absent`, `Inoperative`, `MalformedDomain`, `MissingData`, `Underspecified`, `SignUndetermined`, `Evaluable`, `readingDG`, `gapOf`, `stepWithHistory`, `stepWithoutHistory`, `InEo`, `InIo`, `InGamma0`, `InInterior`, `swap`, `sqNorm`, `transverseSq`, `purityTwice`, `dephase`, `partialDephase`, `zRot`, `scale`, `diagonal`, `dot`, `Represents`, `kappaWitness`, `mulRe`, `mulIm`, `RPt`, `Btriv`, `Bplus`, `Bminus`, `chiralGrading`, `scatter`, `leftChiralReflection`, `apexChainB`, `apexZeroVec`, `tap`, `Point`, `cone`, `apexPt`, `rd`, `mirror`, `unitSq`, `outsideRD`, `insideRD`, `surfaceRD`, `mirrorPt`, `halfMirror`, `sqd`, `cornerMap`, `foldPair`, `imbalance`, `oneSided`, `foldSum`, `foldImb`, `foldSumL`, `swapSetoid`, `swapFold`, `push`, `blochTable`, `blochDiag`, `transposeAvg`, `TwoPositive`, `E00`, `E01`, `E10`, `E11`, `InConeM`, `IsExteriorSiteM`, `radialSetpointM`, `verticalSetpointM`, `TwoSetpointAdmissibleM`, `IsCellM`, `departureM`, `radialArmM`, `verticalArmM`, `footM`, `midSetpointsM`, `swapM`, `InEoM`, `InIoM`, `sqDist`, `reflectM`, `InClosedOutM`, `Kslice`, `dualSlice`, `mirror`, `Q`, `chan`, `S3`, `R3`, `stretch`, `futureGap`, `rawChange`, `gram`, `depthMeasure`, `radialMeasure`, `angleMeasure`, `coneMeasure`, `chartMeasure`, `mode`, `paired`, `pairing`, `Collapsed`, `collapse`, `Place`, `halfTurn`, `pos`, `flipE`, `reading`, `readingMoment`, `cosMoment`, `sinMoment`, `mixW`, `mixPl`, `halfTurnConfig`, `axialSpread`, `flipL`, `nsq`, `risk`, `alphaStar`, `jac`, `W`, `IsCellWeighting`, `landR`, `landV`, `landBoth`, `landPair`, `angleProfile`, `heightProfile`, `radiusProfile`, `mass`, `angleHeight`, `angleRadius`, `rect`, `wA`, `wB`, `moment`, `straddle`, `cumHeight`, `quadV`, `form4`, `exForm`, `sCoord`, `ellCoord`, `witnessCov`, `witnessCoupling`, `witnessHamiltonian`, `quarter`, `mirrorDeriv`, `basisPoint`, `basisIndex`, `Splus`, `Sminus`, `Pce`, `W`, `K`, `KH`, `R`, `Pfull`, `N`, `eta`, `Xu`, `KM`, `coneOver`, `flip`, `turn`, `reading`, `objective`, `evenPart`, `oddPart`, `dualEncode`, `sumDir`, `diffDir`, `recordMatrix`, `agreeMixture`, `disagreeMixture`, `calibratedEncode`, `ruleRotation`, `kappa`, `block`, `diagSum`, `stokesJ`, `rad`, `pauliX`, `pauliY`, `pauliZ`, `rho`, `stokesQ`, `pairStokes`, `zPhase`, `projN`, `h2`, `shadowH`, `blochNorm`, `anchoredGaugeP2`, `rowTot`, `colTot`, `mass`, `ZeroTotals`, `totals`, `square`, `squares`, `cornerSquare`, `fillTable`, `TriCell`, `extend`, `triTotals`, `restrict`, `sumDiff`, `prod`, `IsProduct`, `indep`, `remainder`, `outBack`, `sharedInfo`, `ptDecEq`, `cell`, `radialLanding`, `verticalLanding`, `r2`, `pairW`, `connection`, `pairW'`, `Kmove`, `kraus`, `codeProj`, `postState`, `channelLift`, `effect`, `stochKraus`, `form`, `reach`, `back`, `Lossless`, `IsTop`, `arrival`, `surf`, `ret`, `lossK`, `smearF`, `smearK`, `axisLoop`, `IsAxisTop`, `areaK`, `apertureA`, `wSame`, `wOpp`, `region`, `downSet`, `acrossSet`, `sharpDensity`, `sharpArrival`, `smearArrival`, `latticeArrival`, `restAlong`, `ringArea`, `antiF`, `smearArrival3`, `smear3Closed`, `stepRate`, `capShare`, `kindRate`, `pooled`, `kindRateUptake`, `pooledUptake`, `shareA`, `shareB`, `twoShares`, `mix1`, `mix2`, `hardKind`, `softKind`, `hardSoft`, `allHard`, `allSoft`, `mixNineTenths`, `relEnt`, `sharedInfo`, `dShared`, `wallRefl`, `wallReflLin`, `wallReflIsom`, `wallReflPt`, `wallReflEquiv`, `WallEquivariant`, `WallPolarized`, `wallReflPtLin`, `current`, `PositiveLoop`, `wInner`, `backStep`, `kern`, `hiv`, `lov`, `driveLoop`, `sqNorm`, `triRate`, `realRate`, `lineRate`, `ringRate`, `swapRate`, `onewayRate`, `triLoop`, `piStep`, `piStepOpenThenClose`, `excitation`, `calRelax`, `productGate`, `badGate`, `exchange`, `fatigueStep`, `refStep`, `share`, `arrow`, `chainLean`, `rateQ`, `litN`, `newPi`, `drive`, `margin`, `lawStep`, `rf`, `refl`, `refl`, `refl`, `ringDist`, `cum`, `readR`, `depX`, `depAll`, `newRead`, `lawInputs`, `IsLawTraj`, `flow`, `lawPre`, `lawRun`, `e4Params`, `e4Start`, `e5Params`, `e5Start`, `surfaceK`, `strip`, `slice`, `lateralPerHeight`, `volumePerHeight`, `cellDom`, `cellDomS`, `PushSeparates`, `unionRule`, `Hereditary`, `ConeHereditary`, `IsClosureRule`, `unionCl`, `distA`, `Sec`, `secW`, `sectorCl`, `sectorSpace`, `ADom`, `TurnedIn`, `TurnedOut`, `ADrewIn`, `ADrewOut`, `shadowSpaceAt`, `sectorSpaceAt`, `nearApex`, `iceCream`, `iceCreamSet`, `icL`, `icR`, `basePt`, `cellQ`, `cellQ'`, `TiltDom`, `TiltDominated`, `pt`, `placesAt`, `placesOfAt`, `Ceased`, `Appeared`, `Persists`, `DrewIn`, `DrewOut`, `tanTilt`, `TiltRose`, `TiltFell`, `Turned`, `GrowthEventDep`, `ShrinkEventDep`, `GrowthEventTilt`, `ShrinkEventTilt`, `coneTube`, `obliqueCone`, `cellP`, `cellP'`, `moveModel`, `turnModel`, `fwdProd`, `bwdProd`, `unitRate`, `simRate`, `fieldRate`, `cubicH`, `twoRate`, `lagTable`, `relEnt`, `entProd`, `onewayRing`, `ratResp`, `rootResp`, `spanOf`, `Mρ`, `Bmat`, `OwnDirection`, `restrictDir`, `SingleRay`, `K2`, `loopMapP`, `g8`, `plainStep`, `plainIter`, `steppedNoLoss`, `steppedLoss`, `leakIter`, `levyArea`, `headingPath`, `rectInc`, `diffProduct`, `InSlice`, `RuleAt`, `RuleOnSlice`, `extend`, `kernelMatrix`, `Q`, `segA`, `baseCap`, `rotFun`, `conjVec`, `rotLin`, `rotIsom`, `coneOver`, `carvedClosed`, `paired`, `pairing`, `Collapsed`, `collapse`, `flipEquiv`, `side`, `signal`, `spread`, `moment`, `flipL`, `separationSq`, `separation`, `departure`, `gap`, `setpointDepth`, `point`, `triangleArea`, `toPlace`, `move`, `linked`, `applyRates`, `quietStep`, `quiet`, `conductance`, `uptake`, `forwardSteps`, `cycleSteps`, `ringDir`, `ringPt`, `configuration`, `configuration`, `step`, `witnessCell`, `pathWind`, `PointField`, `Generator`, `kernelGen`, `append`, `reweight`, `emptyInnards`, `pairKernel`, `pairGen`, `readResultant`, `triDir`, `qAxis`, `qLeft`, `qRight`, `qBase`, `IAxis`, `ISym`, `IBase`, `shapeField`, `onPlaces`, `combinedGen`, `placeValue`, `FollowsResponse`, `Responds`, `responseRun`, `readResp`, `triLattice`, `placeData`, `FollowsResponseGrad`, `FollowsCoupled`, `coupledRun`, `weightFromState`, `witnessCoupled`, `oneLattice`, `occ`, `FollowsOccStep`, `FollowsOccSlide`, `SingleSited`, `CellSupported`, `ofOcc`, `WallPlace`, `wallLattice`, `occState`, `unlift`, `pl`, `surf`, `liftB`, `patchNum`, `famBack`, `midB`, `upB`, `exB`, `exE`, `exBc`, `hyp1`, `famBackD`, `surfF`, `hub`, `arr`, `arrA`, `liftF`, `surfMap`, `rd`, `mirror`, `unitSq`, `outsideRD`, `insideRD`, `surfaceRD`, `mirrorPt`, `halfMirror`, `sqd`, `cornerMap`, `placeMirror`, `cellSq`, `IsState`, `toPt`, `pure`, `halfHalf`, `halfCoherent`, `blockState`, `K`, `dual`, `dualW`, `blockM`, `blockQ`, `tri`, `castK`, `mid`, `mLine`, `latA`, `rk1`, `placeT`, `Place`, `coneK`, `coneA`, `backK`, `contM`, `tExp`, `muC`, `contM3`, `coneSys`, `shareP`, `kEff`, `lift`, `dirCone`, `halfDual`, `resultant`, `field`, `contentDual`, `CAdmits`, `gradForm`, `qMir`, `q2`, `wAB`, `CAdmittedHeld`, `CAdmittedCur`, `wVer`, `wVer'`, `negBase`, `effFact`, `qS`, `contentStep`, `contentRun`, `sameCells`, `sameSF`, `stepHeld`, `contentAdmitted`, `wAlt`, `changedAlt`, `HasState`, `Dynamics`, `H1_SurfaceAsymptoticLimit`, `answer`, `placeRate`, `patchE`, `placeE`, `j11`, `j12`, `j21`, `j22`, `IsRun`, `silentV`, `litV`, `LowerLens`, `UpperLens`, `loopRate`, `ModelCells`, `restRun`, `leaveCells`, `runModel`, `tRunModel`, `twoCellsModel`, `relDepCone`, `relDepRoom`, `netFlow`, `flowStep`, `flowRun`, `total`, `Settled`, `Balanced`, `Linked`, `Connected`, `driftRate`, `collectProfile`, `easeRate`, `easeOf`, `inPlaceStep`, `inPlaceRun`, `weightedSq`, `stepWeight`, `InWall`, `InWallStrict`, `exprRegion`, `mkPl`, `exprRegionStrict`, `admitted`, `limitFacts`, `excluded`, `tilt`, `tiltFacts`, `sliceLine`, `mirrorPt`, `mirrorInnards`, `State`, `turnR`, `turnL`, `step`, `walk`, `occ`, `total`, `Settled`, `odds`, `FieldTurning`, `keep`, `IsFixed`, `toCells`, `ofCells`, `fixedEquiv`, `toModelCells`, `MagnitudeIllustration`, `withState`, `staleOver`, `persuasionOver`, `FollowsStep`, `FollowsContentHeld`, `blochDiag`, `transposeAvg`, `TwoPositive`, `E00`, `E01`, `E10`, `E11`, `push`, `pushL`, `shear`, `shearDelta`, `shearL`, `Kslice`, `dualSlice`, `mirror`, `Q`, `downLen`, `acrossLen`, `rateRatio`, `foldedProd`, `vel`, `lineRate`, `mixRate`, `flux`, `TangentAt`, `totU`, `kappa`, `relEnt`, `sharedInfo`, `chan`, `S3`, `R3`, `dom`, `mirrorMap`, `sumOf`, `prodOf`, `dep`, `dirOf`, `mirrorField`, `stretch`, `mirrorPow`, `fieldChan`, `surf`, `normalPt`, `rad`, `dirCos`, `moment2`, `halfAngle`, `placeHalfTurn`, `flipSpace`, `refsHalfTurn`, `fieldFlip`, `futureGap`, `rawChange`, `piNext`, `GSt`, `gateRate`, `gatedLaw`, `gatedHistory`, `FollowsGated`, `piRun`, `witnessInputs`, `witnessPlace`, `coneRadius`, `Outside`, `departure`, `globalDir`, `outputDir`, `localDir`, `inputDir`, `OlderEncodingFixedRay`, `example`, `Applicable`, `Point`, `cone`, `cylinder`, `apexPt`, `droppedAt`, `keptCells`, `relEnt`, `Stochastic`, `push`, `relEntG`, `sharedInfo`, `kron`, `push2`, `u12`, `Potential`, `pot`, `depAlong`, `halfSqAlong`, `Plane`, `hDep`, `hPot`, `Contracts`, `stepMap`, `coneProject`, `FollowsProjects`, `GradStep`, `beyondPot`, `leavePlace`, `factDual`, `outerDual`, `Admits`, `factDualW`, `AdmittedHeld`, `AdmittedCur`, `qOpp`, `factsAcc`, `factsWithdrawn`, `oppSurface`, `orientStep`, `Plane`, `roundCone`, `pair`, `dual`, `e0`, `fromA`, `Opp`, `slab`, `trunc`, `Excludes`, `dualIn`, `exprInterior`, `irv`, `iotaE`, `IRV`, `iota`, `dirVec`, `toPoint`, `RayDom`, `Dominated`, `pt`, `placesOf`, `ExpressedIn`, `Ceased`, `Appeared`, `Persists`, `Inward`, `Outward`, `ShrinkEvent`, `GrowthEvent`, `OuterLE`, `carvedCore`, `towardA`, `mirror`, `Outermost`, `drawn`, `gapOf`, `Encloses`, `DomResp`, `CdirFun`, `Cdir`, `shadowFun`, `shadowCl`, `Reach`, `reachFun`, `reachCl`, `shadowOf`, `tube`, `hullSpace`, `shadowSpace`, `q1`, `SCyl`, `plA`, `MA`, `plB`, `MB`, `Line15`, `coupledStep`, `DoorShut`, `Settled`, `WeakLoop`, `settledState`, `scalarLoop`, `k45`, `quietThen`, `responseAfter`, `Memoryless`, `hiddenStep`, `chargeStep`, `recoveryStep`, `memoryStep`, `Accretes`, `decaySys`, `stepWithA`, `lockStep`, `plainRate`, `plainRest`, `storeRate`, `hypHard`, `stirRate`, `releaseOverPush`, `IsGradientRun`, `kappa`, `slide`, `dep`, `coef`, `arrT`, `ind`, `D`, `Acell`, `Bcell`, `turnArr`, `lin`, `dnL`, `acL`, `readings`, `c0`, `c1`, `c2`, `c3`, `sq`, `part`, `dg`, `totalGap`, `toSlice`, `landing`, `addArr`, `circ`, `DownLink`, `AcLink`, `links`, `fieldAt`, `collectRate`, `passRate`, `axisFact`, `plS`, `plE`, `summedField`, `rowSE`, `tilt`, `exitRate`, `exitThreshold`, `secCellP`, `secCellP'`, `secNbP`, `highCell`, `relDepPlace`, `aOf`, `g`, `G`, `F`, `L`, `ρstar`, `twoLevel`, `margin`, `RestA`, `sroot`, `eDiv`, `eLit`, `rhoDiv`, `rhoLit`, `rhoQuad`, `departure`, `Amt`, `init`, `step`, `walk`, `tot`, `downTot`, `acrossTot`, `jointSum`, `cellSum`, `walkRem`, `EndsAt`, `quarter`, `mirrorDeriv`, `basisPoint`, `basisIndex`, `stdNorm`, `w01`, `half`, `zeroL2`, `mk`, `IsCell`, `relDep`, `surfPt`, `depFun`, `tiltNb`, `mvSlide`, `mvSlideIter`, `mvToward`, `mvDown`, `downPl`, `downNbPl`, `downPl'`, `mvTurn`, `slideHalf`, `mvRise`, `dsq`, `push`, `downCell`, `downCell'`, `downNb`, `pullTargets`, `pullCell`, `pullCell'`, `pullNb`, `Eform`, `sweepForm`, `dnR`, `acR`, `prodPat`, `Dt`, `Bt`, `cutP`, `cutQ`, `Bh`, `fitA`, `fitB`, `fitP`, `outBack`, `Good`, `round`, `applyEv`, `applyAll`, `adoptComb`, `newerComb`, `Capped`, `Idem`, `onePi`, `schedW`, `schedRun`, `schedSF`, `schedP`, `triStart`, `accum`, `insideOutcomes`, `ev`, `chainAsc`, `unitStart`, `orderM`, `outsideOutcomes`, `starStart`, `starSched`, `starConf`, `minGate`, `strength`, `Reaches`, `AdoptsPersuader`, `AdoptsCurrent`, `exPi`, `exAct`, `exW`, `exSF`, `exP`, `PiFollows`, `roInputs`, `roPi`, `roW`, `roHeld`, `roSF`, `roP`, `InflowFree`, `standModel`, `brPi`, `brW`, `brHeld`, `brFrom`, `brSF`, `brP`, `cbW`, `cbHeld`, `cbSF`, `cbP`, `transport`, `frozenSF`, `frozenLaw`, `block`, `Agg`, `Local`, `nodeState`, `aggSum`, `aggMean`, `aggMax`, `countTrue`, `aggMajority`, `aggThreshold`, `linResp`, `affResp`, `HasNodeLaw`, `run2`, `kick`, `thrResp`, `switchOn`, `openRun`, `opposite`, `pos`, `Linked`, `Connected`, `OnSurface`, `AtSepOne`, `ObeysLaw`, `toFixedCells`, `ofFixedCells`, `SliceIx`, `mk'`, `toPlace`, `Adjacent`, `sliceGrid`, `coneOver`, `flip`, `turn`, `reading`, `isAt`, `isntAt`, `both`, `neither`, `poleW`, `neitherW`, `bothW`, `placeBothWeight`, `table`, `viaBoth`, `viaNeither`, `rot`, `swapM`, `qf`, `rd`, `wave`, `law`, `rdv`, `HasOrder`, `planeTurn`, `answerOne`, `clip`, `pos`, `reply`, `cOf`, `ceil`, `quad`, `apex`, `corner`, `block`, `replyU`, `sqResp`, `rootResp`, `exLam`, `exF`, `diagT`, `memEff`, `field3`, `endsRate`, `diffRate1`, `stepTable`, `read2`, `law2`, `stackRead`, `rowTot`, `colTot`, `grand`, `prod`, `act`, `Conserving`, `tick`, `tickRun`, `actRun`, `ZeroTotals`, `productPart`, `remainder`, `sqDiff`, `rectRate`, `sweepI`, `sweepJ`, `mixed`, `stepMat`, `alongI`, `alongJ`, `sweepIRun`, `sweepJRun`, `coneRate`, `nb3`, `triStep`, `p00`, `p10`, `w0`, `arrive`, `heard`, `hearing`, `replyOf`, `onePlace`, `sharedW`, `replyT`, `reachE`, `diag`, `countSys`, `densSys`, `sharedT`, `fullT`, `unitForm`, `sharedSys`, `residual`, `residualVolume`, `cylinderNorm`, `coneSurface`, `OnOrOutside`, `downRay`, `acrossRay`, `DropMeets`, `AcrossMeets`, `Law`, `LawSolid`, `downPt`, `acrossPt`, `hq`, `vol`, `area`, `gram3`, `latA3`, `diagE`, `IsAreaBound`, `hsum`, `volP`, `wA`, `axisT`, `lastCell`, `gramCut`, `cutW`, `axisTcut`, `Dg`, `gapN`, `diagAB`, `wip`, `tm`, `symF`, `coef`, `perp`, `pat`, `conePsi`, `Distinguishes`, `TimeConstant`, `posterior`, `recvRun`, `FollowsSignal`, `frozenSF`, `copySF`, `signalInputs`, `noiseBase`, `noiseAmp`, `noiseInputs`, `slideStep`, `slideBy`, `St`, `slideLaw`, `history`, `FollowsSlide`, `runPlace`, `restCell`, `runCells`, `region`, `staleness`, `transport`, `frozenAt0`, `olderVersionModel`, `basePlace`, `twoCells`, `twoCellsSF`, `L2Val`, `Mem`, `number`, `OpThroughout`, `OffSomewhere`, `L2Pos`, `L2Zero`, `rawChange`, `L3`, `L3Readable`, `ReadingDefined`, `Incompatible`, `WellFormed`, `IsAbsent`, `IsInoperative`, `IsUnsigned`, `outcome`, `verdict`, `stokesJ`, `rad`, `stokesQ`, `jonesStokes`, `h2`, `shadowH`, `projN`, `takenIn`, `ramp`, `rampRest`, `jump`, `plainShare`, `plainIntake`, `plainFit`, `axisSys`, `dens`, `total`, `keep`, `cutχ`, `S`, `Mbar`, `colPat`, `Vcol`, `z00`, `z10`, `z11`, `arriving`, `returned`, `placeRate`, `storeRate`, `lostIn`, `lostOut`, `losses`, `totalSupply`, `totalRate`, `SurfaceLine`, `MediumBudget`, `FlowsNonneg`, `total`, `witnessBook`, `witnessRate`, `witnessRun`, `netIn`, `loopMap`, `quad`, `normSq`, `IsRayleighBound`, `HasEigen`, `Irreducible`, `loopM`, `nbRate`, `wallRate`, `zext`, `gd`, `prodP`, `Frect`, `Qw`, `alpha`, `beta`, `ell`, `fRec`, `gRec`, `one`, `DnN`, `AcN`, `ind`, `ext1`, `halfRate`, `sqRate`, `fold`, `halfRate4`, `two`, `half`, `s0`, `x10`, `trunkWith`, `trunk`, `nbRate`, `rectRate`, `coneRate`, `wallRate`, `halfRate4`, `pl`, `fold`, `rowTot`, `colTot`, `grand`, `prod`, `productPart`, `relEnt`, `sharedInfo`, `dShared`, `ringP`, `ringQ`, `flatOne`, `ringRate`, `p00`, `p10`, `p11`, `pat2`, `runE`, `ringRun`, `Updates`, `ExcitedWithoutBound`, `FollowsMemoryless`, `FollowsLaw`, `lawRun`, `twoPartStep`, `UpdatesLasting`, `wStep`, `growing`, `wRun`, `sepSq`, `sep`, `Decays`, `sepKernel`, `invSq`, `falloffGen`, `wsum`, `totalWeight`, `p0`, `JNear`, `JFar`, `oneWaySys`, `backSys`, `aimStep`, `aimBy`, `surfPlace`, `TargetRule`, `FollowsTarget`, `aimRule`, `coneRule`, `VersionBlind`, `FollowsNothing`, `FollowsStrength`, `FollowsAim`, `tRunPlace`, `tRunCells`, `wQ`, `wT`, `wP`, `wP'`, `wSF`, `wAim`, `wRate`, `wStart`, `wRun`, `wRunSF`, `stepRunPlace`, `stepRun`, `agentSrc`, `cellSrc`, `toCoreAgents`, `toCoreAgentsCell`, `SolelyMovedBy`, `FollowsAgents`, `FollowsPrevail`, `cfMoves`, `cfLow`, `cfPat`, `cfAV`, `cfRun`, `oneAgentAV`, `Engaged`, `FollowsDormant`, `wDist`, `clipDep`, `clipRate`, `clipBy`, `excluded`, `FollowsConstraint`, `cP`, `wFloor`, `cRun`, `cSF`, `Near`, `mHeld`, `mSF`, `mConf`, `FollowsRankTop`, `outPlace`, `hMv`, `LatticeRule`, `LatticeRuleNat`, `LineState`, `lineStep`, `lineWalk`, `occ`, `FiniteTotal`, `total`, `imbalanceOf`, `NoMemory`, `nmLaw`, `ClosedLaw`, `nmR`, `nmRate`, `nmProfile`, `fieldTotal`, `lineLinks`, `lazyStep`, `lazyWalk`, `depthA`, `lform`, `sep`, `nform`, `OutBelow`, `Apart`, `Crossing`, `Nested`, `Precedes`, `OnOut`, `tanHalf`, `TanClosed`, `WedgeBounded`, `wedge`, `halfWidth`, `WedgesApart`, `unionGap`, `vcone`, `sweep`, `lpair`, `reflectA`, `reflectPt`, `exprInteriorL`, `irvL`, `reflectLin`, `NeverRaises`, `ContainsTargets`, `NeighbourSeparates`, `downTargets`, `upSet`, `downSet`, `gfpBox`, `lfpBox`, `restStore`, `restShare`, `sentBack`, `arrivals`, `returnAt`, `sendMap`, `storeRateW`, `retState`, `placeRateW`, `AtRest`, `least`, `greatest`, `topStore`, `RespectsDirections`, `sub`, `restsEquiv`, `book`, `clamp01`, `memPatch`, `memSystem`, `lipD`, `lipK`, `tame`, `tameBound`, `field`, `IsFlow`, `lipM`, `sqPatch`, `sqSystem`, `litW`, `silentFlow`, `litFlow`, `ofRun`, `sendOf`, `storeOf`, `pack`, `step`, `run`, `top`, `restState`, `InBox`, `clampB`, `boxMap`, `famPatch`, `famSystem`, `foldQ`, `eMid`, `eUp`, `zMid`, `zUp`, `c049W`, `restrictState`, `chart`, `sigma`.
 - `ObeliskV6.Analysis.LogBarrier.hasDerivAt_barrier_D` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -65538,4 +65994,118 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ObeliskV1.WholeSystemRuns.restrictState dX dS δ (ObeliskV1.WholeSystemRuns.run W h c z0 n) =
       ObeliskV1.WholeSystemRuns.run (ObeliskV1.WholeSystem.System.sub dX dS W δ) h
         (fun (x : { x : X // dX x = δ }) => c (↑x : X)) (ObeliskV1.WholeSystemRuns.restrictState dX dS δ z0) n
+  ```
+- `ObeliskV3.swap_contract_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3.swap_contract_comm {α Θ : Type} [Lean.Grind.CommRing α] (c : α) (p : ObeliskV3.Pt α Θ) :
+    ObeliskV3.swap (ObeliskV3.contract c p) = ObeliskV3.contract c (ObeliskV3.swap p)
+  ```
+- `ObeliskV3.one_sub_one_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3.one_sub_one_sub {α : Type} [Lean.Grind.CommRing α] (x : α) : 1 - (1 - x) = x
+  ```
+- `ObeliskV3.neg_neg_helper` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3.neg_neg_helper {β : Type} [Lean.Grind.CommRing β] (x : β) : - -x = x
+  ```
+- `ObeliskV3.chart_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3.chart_square {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] (f : α → β)
+    (p : ObeliskV3.Pt α Θ) :
+    ObeliskV3.chart f p = (f p.r, -f (ObeliskV3.D p.h)) ∧
+      ObeliskV3.chart f (ObeliskV3.verticalSetpoint p) = (f p.r, -f p.r) ∧
+        ObeliskV3.chart f (ObeliskV3.swap p) = (f (ObeliskV3.D p.h), -f p.r) ∧
+          ObeliskV3.chart f (ObeliskV3.radialSetpoint p) = (f (ObeliskV3.D p.h), -f (ObeliskV3.D p.h))
+  ```
+- `ObeliskV3.chart_square_sides` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3.chart_square_sides {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] (f : α → β)
+    (p : ObeliskV3.Pt α Θ) :
+    have u := f p.r;
+    have v := f (ObeliskV3.D p.h);
+    (ObeliskV3.chart f (ObeliskV3.verticalSetpoint p)).2 - (ObeliskV3.chart f p).2 = -(u - v) ∧
+      (ObeliskV3.chart f (ObeliskV3.verticalSetpoint p)).1 - (ObeliskV3.chart f p).1 = 0 ∧
+        (ObeliskV3.chart f (ObeliskV3.swap p)).1 - (ObeliskV3.chart f (ObeliskV3.verticalSetpoint p)).1 = -(u - v) ∧
+          (ObeliskV3.chart f (ObeliskV3.radialSetpoint p)).2 - (ObeliskV3.chart f (ObeliskV3.swap p)).2 = u - v ∧
+            (ObeliskV3.chart f p).1 - (ObeliskV3.chart f (ObeliskV3.radialSetpoint p)).1 = u - v
+  ```
+- `ObeliskV3.chart_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3.chart_swap {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] (f : α → β) (p : ObeliskV3.Pt α Θ) :
+    ObeliskV3.chart f (ObeliskV3.swap p) = (-(ObeliskV3.chart f p).2, -(ObeliskV3.chart f p).1)
+  ```
+- `ObeliskV3.mirror_fixed_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3.mirror_fixed_iff {β : Type} [Lean.Grind.CommRing β] (x y : β) : (-y, -x) = (x, y) ↔ x + y = 0
+  ```
+- `ObeliskV3.sigma_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3.sigma_swap {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] (ℓ : α → β) (p : ObeliskV3.Pt α Θ) :
+    ObeliskV3.sigma ℓ (ObeliskV3.swap p) = -ObeliskV3.sigma ℓ p
+  ```
+- `ObeliskV3.chart_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3.chart_contract {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] [LT α] (ℓ : α → β)
+    (hlog : ∀ (x y : α), 0 < x → 0 < y → ℓ (x * y) = ℓ x + ℓ y) (c : α) (p : ObeliskV3.Pt α Θ) (c0 : 0 < c) (r0 : 0 < p.r)
+    (d0 : 0 < ObeliskV3.D p.h) :
+    ObeliskV3.chart ℓ (ObeliskV3.contract c p) = ((ObeliskV3.chart ℓ p).1 + ℓ c, (ObeliskV3.chart ℓ p).2 - ℓ c)
+  ```
+- `ObeliskV3.sigma_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3.sigma_contract {α β Θ : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] [LT α] (ℓ : α → β)
+    (hlog : ∀ (x y : α), 0 < x → 0 < y → ℓ (x * y) = ℓ x + ℓ y) (c : α) (p : ObeliskV3.Pt α Θ) (c0 : 0 < c) (r0 : 0 < p.r)
+    (d0 : 0 < ObeliskV3.D p.h) : ObeliskV3.sigma ℓ (ObeliskV3.contract c p) = ObeliskV3.sigma ℓ p
+  ```
+- `ObeliskV3M.ApexLadder.ladder_periodic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3M.ApexLadder.ladder_periodic.{u_1} {M : Type u_1} [AddCommMonoid M] [TopologicalSpace M] (w : ℝ → M) {c : ℝ}
+    (hc : c ≠ 0) (κ : ℝ) : ∑' (n : ℤ), w (c ^ n * (c * κ)) = ∑' (n : ℤ), w (c ^ n * κ)
+  ```
+- `ObeliskV3M.ApexLadder.ladder_periodic_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3M.ApexLadder.ladder_periodic_pow.{u_1} {M : Type u_1} [AddCommMonoid M] [TopologicalSpace M] (w : ℝ → M)
+    {c : ℝ} (hc : c ≠ 0) (κ : ℝ) (k : ℕ) : ∑' (n : ℤ), w (c ^ n * (c ^ k * κ)) = ∑' (n : ℤ), w (c ^ n * κ)
+  ```
+- `ObeliskV3M.ApexLadder.port_mellin_dilation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3M.ApexLadder.port_mellin_dilation.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℝ → E)
+    (s : ℂ) {c : ℝ} (hc : 0 < c) : mellin (fun (t : ℝ) => f (c * t)) s = (↑c : ℂ) ^ (-s) • mellin f s
+  ```
+- `ObeliskV3M.ApexLadder.ladder_mellin_generation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3M.ApexLadder.ladder_mellin_generation.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : ℝ → E)
+    (s : ℂ) {c : ℝ} (hc : 0 < c) (n : ℕ) : mellin (fun (t : ℝ) => f (c ^ n * t)) s = (↑(c ^ n) : ℂ) ^ (-s) • mellin f s
+  ```
+- `ObeliskV3M.ApexLadder.real_log_hom` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3M.ApexLadder.real_log_hom (x y : ℝ) : 0 < x → 0 < y → Real.log (x * y) = Real.log x + Real.log y
+  ```
+- `ObeliskV3M.ApexLadder.real_chart_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3M.ApexLadder.real_chart_contract {Θ : Type} (c : ℝ) (p : ObeliskV3.Pt ℝ Θ) (c0 : 0 < c) (r0 : 0 < p.r)
+    (d0 : 0 < ObeliskV3.D p.h) :
+    ObeliskV3.chart Real.log (ObeliskV3.contract c p) =
+      ((ObeliskV3.chart Real.log p).1 + Real.log c, (ObeliskV3.chart Real.log p).2 - Real.log c)
+  ```
+- `ObeliskV3M.ApexLadder.real_sigma_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV3M.ApexLadder.real_sigma_contract {Θ : Type} (c : ℝ) (p : ObeliskV3.Pt ℝ Θ) (c0 : 0 < c) (r0 : 0 < p.r)
+    (d0 : 0 < ObeliskV3.D p.h) : ObeliskV3.sigma Real.log (ObeliskV3.contract c p) = ObeliskV3.sigma Real.log p
   ```

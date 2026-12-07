@@ -147,19 +147,17 @@ The one layer that may import Mathlib and Physlib.
   Proofs unchanged except local fixes for Lean 4.36; quotations of the owner in comments are
   replaced by a marker. v1 has its own geometry; nothing there is stated on the primitives.
 - `V3/`: the Lean of obelisk-v3 (`lean/Canon`, `lean/Lenses`, `lean/Mathlib/ObeliskMathlib`),
-  36 modules, namespaces `ObeliskV3` and `ObeliskV3M`, proofs unchanged except local fixes for
+  38 modules (two from v3's open PR #21: `Canon/LogChart`, `ApexLadder`), namespaces `ObeliskV3`
+  and `ObeliskV3M`, proofs unchanged except local fixes for
   the newer Mathlib. v3 has its own geometry; nothing there is stated on `Obelisk/Primitives.lean`.
 
 ### `research/`: records, not Lean
 
 - [`research/l-gct-086/`](research/l-gct-086/): exact checks and the numerical searches for
   4×4 level spaces.
-  exchange, swap front), which was in no repository.
 - [`research/cone-lattice-deficit/`](research/cone-lattice-deficit/): lattice points in a rational
   cone lose `kappa(a) T^(3/2)` against the volume; the angle with the largest loss depends on the
   lattice (computed, with an independent re-check; not proved).
-  map and first open question, at v5 main `cfbdb4f`. v6's open items from them are in
-  [`OPEN.md`](OPEN.md).
 
 ## Checking it
 
