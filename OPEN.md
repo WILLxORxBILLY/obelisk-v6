@@ -60,8 +60,10 @@ header says the same.
   Euclidean metric from the log-barrier): `Analysis.LogBarrier` proves only that at unit slope the
   second partials of `−log(D² − r²)` at `(1, 0)` form `2 · I`. Not proved: the Fréchet Hessian,
   any other point, and that this Hessian is the cone's metric. The v5 file was not read.
-- Still in obelisk-v5 and not ported: the measure and volume files, the dynamics files, and the
-  remaining distance statements of `SlopeFamily` (isometry, reflection, slice duality).
+- Still in obelisk-v5 and not ported: the measure and volume files, the dynamics files (walks,
+  heat kernels), the remaining distance statements of `SlopeFamily` (isometry, reflection, slice
+  duality), the pairing theorem of v5 PR 70, the v3 footprint coupling, and the files that use a
+  touching ratio `ρ` (only `Readings.ScaleCone` is here).
 
 ## Analysis: the Bethe permanent
 - Proved: the Bethe permanent of an `n × n` matrix and its existence (`BetheN`); the support lemma
