@@ -1,6 +1,7 @@
 import ObeliskV6.Fusion.Ising
 import ObeliskV6.Fusion.Convolution
 import ObeliskV6.Fusion.TermCount
+import ObeliskV6.Fusion.KramersWannier
 
 /-! # Guardrails for the layer `Fusion`. See `Guardrails.lean` for the rules. -/
 
@@ -682,3 +683,982 @@ info: ObeliskV6.Fusion.TermCount.one_term_iff :
 -/
 #guard_msgs in
 #check ObeliskV6.Fusion.TermCount.one_term_iff
+
+/-! ## `ObeliskV6/Fusion/Ising.lean` -/
+
+/--
+info: def ObeliskV6.Fusion.Ising.sumL : (ObeliskV6.Fusion.Ising.L → Nat) → Nat :=
+fun (f : ObeliskV6.Fusion.Ising.L → Nat) =>
+  f ObeliskV6.Fusion.Ising.L.one + f ObeliskV6.Fusion.Ising.L.eta + f ObeliskV6.Fusion.Ising.L.N
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Ising.sumL
+
+/--
+info: def ObeliskV6.Fusion.Ising.fus : ObeliskV6.Fusion.Ising.L → ObeliskV6.Fusion.Ising.L → ObeliskV6.Fusion.Ising.L → Nat :=
+fun (x x_1 x_2 : ObeliskV6.Fusion.Ising.L) =>
+  match x, x_1, x_2 with
+  | ObeliskV6.Fusion.Ising.L.one, y, z => if y = z then 1 else 0
+  | x, ObeliskV6.Fusion.Ising.L.one, z => if x = z then 1 else 0
+  | ObeliskV6.Fusion.Ising.L.eta, ObeliskV6.Fusion.Ising.L.eta, z => if z = ObeliskV6.Fusion.Ising.L.one then 1 else 0
+  | ObeliskV6.Fusion.Ising.L.eta, ObeliskV6.Fusion.Ising.L.N, z => if z = ObeliskV6.Fusion.Ising.L.N then 1 else 0
+  | ObeliskV6.Fusion.Ising.L.N, ObeliskV6.Fusion.Ising.L.eta, z => if z = ObeliskV6.Fusion.Ising.L.N then 1 else 0
+  | ObeliskV6.Fusion.Ising.L.N, ObeliskV6.Fusion.Ising.L.N, z => if z = ObeliskV6.Fusion.Ising.L.N then 0 else 1
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Ising.fus
+
+/--
+info: 'ObeliskV6.Fusion.Ising.fus_unit' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.fus_unit
+
+/--
+info: ObeliskV6.Fusion.Ising.fus_unit (y z : ObeliskV6.Fusion.Ising.L) :
+  ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.one y z = if y = z then 1 else 0
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.fus_unit
+
+/--
+info: 'ObeliskV6.Fusion.Ising.fus_comm' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.fus_comm
+
+/--
+info: ObeliskV6.Fusion.Ising.fus_comm (x y z : ObeliskV6.Fusion.Ising.L) :
+  ObeliskV6.Fusion.Ising.fus x y z = ObeliskV6.Fusion.Ising.fus y x z
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.fus_comm
+
+/--
+info: 'ObeliskV6.Fusion.Ising.fus_assoc' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.fus_assoc
+
+/--
+info: ObeliskV6.Fusion.Ising.fus_assoc (x y z w : ObeliskV6.Fusion.Ising.L) :
+  (ObeliskV6.Fusion.Ising.sumL fun (u : ObeliskV6.Fusion.Ising.L) =>
+      ObeliskV6.Fusion.Ising.fus x y u * ObeliskV6.Fusion.Ising.fus u z w) =
+    ObeliskV6.Fusion.Ising.sumL fun (u : ObeliskV6.Fusion.Ising.L) =>
+      ObeliskV6.Fusion.Ising.fus y z u * ObeliskV6.Fusion.Ising.fus x u w
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.fus_assoc
+
+/--
+info: def ObeliskV6.Fusion.Ising.isUnit : (ObeliskV6.Fusion.Ising.L → Nat) → Bool :=
+fun (v : ObeliskV6.Fusion.Ising.L → Nat) =>
+  v ObeliskV6.Fusion.Ising.L.one == 1 && v ObeliskV6.Fusion.Ising.L.eta == 0 && v ObeliskV6.Fusion.Ising.L.N == 0
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Ising.isUnit
+
+/--
+info: 'ObeliskV6.Fusion.Ising.based_selfdual' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.based_selfdual
+
+/--
+info: ObeliskV6.Fusion.Ising.based_selfdual (x y : ObeliskV6.Fusion.Ising.L) :
+  ObeliskV6.Fusion.Ising.fus x y ObeliskV6.Fusion.Ising.L.one = if x = y then 1 else 0
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.based_selfdual
+
+/--
+info: 'ObeliskV6.Fusion.Ising.eta_inverse' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.eta_inverse
+
+/--
+info: ObeliskV6.Fusion.Ising.eta_inverse :
+  ObeliskV6.Fusion.Ising.isUnit (ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.eta ObeliskV6.Fusion.Ising.L.eta) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.eta_inverse
+
+/--
+info: 'ObeliskV6.Fusion.Ising.N_no_inverse' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.N_no_inverse
+
+/--
+info: ObeliskV6.Fusion.Ising.N_no_inverse (y : ObeliskV6.Fusion.Ising.L) :
+  ObeliskV6.Fusion.Ising.isUnit (ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N y) = false
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.N_no_inverse
+
+/--
+info: 'ObeliskV6.Fusion.Ising.N_N_two' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.N_N_two
+
+/--
+info: ObeliskV6.Fusion.Ising.N_N_two :
+  ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.one = 1 ∧
+    ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.eta = 1 ∧
+      ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N = 0 ∧
+        ObeliskV6.Fusion.Ising.sumL (ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N) =
+          2
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.N_N_two
+
+/--
+info: 'ObeliskV6.Fusion.Ising.sq_eq_one' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.sq_eq_one
+
+/--
+info: ObeliskV6.Fusion.Ising.sq_eq_one (n : Nat) (h : n * n = 1) : n = 1
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.sq_eq_one
+
+/--
+info: 'ObeliskV6.Fusion.Ising.sq_ne_two' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.sq_ne_two
+
+/--
+info: ObeliskV6.Fusion.Ising.sq_ne_two (n : Nat) : n * n ≠ 2
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.sq_ne_two
+
+/--
+info: 'ObeliskV6.Fusion.Ising.no_nat_size' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.no_nat_size
+
+/--
+info: ObeliskV6.Fusion.Ising.no_nat_size :
+  ¬∃ (d : ObeliskV6.Fusion.Ising.L → Nat),
+      d ObeliskV6.Fusion.Ising.L.one = 1 ∧
+        ∀ (x y : ObeliskV6.Fusion.Ising.L),
+          d x * d y =
+            ObeliskV6.Fusion.Ising.sumL fun (z : ObeliskV6.Fusion.Ising.L) => ObeliskV6.Fusion.Ising.fus x y z * d z
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.no_nat_size
+
+/--
+info: def ObeliskV6.Fusion.Ising.dsq : ObeliskV6.Fusion.Ising.L → Nat :=
+fun (x : ObeliskV6.Fusion.Ising.L) =>
+  match x with
+  | ObeliskV6.Fusion.Ising.L.one => 1
+  | ObeliskV6.Fusion.Ising.L.eta => 1
+  | ObeliskV6.Fusion.Ising.L.N => 2
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Ising.dsq
+
+/--
+info: 'ObeliskV6.Fusion.Ising.dsq_rules' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.dsq_rules
+
+/--
+info: ObeliskV6.Fusion.Ising.dsq_rules :
+  ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta * ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta =
+      ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.one ∧
+    ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.N =
+      ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.one + ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.dsq_rules
+
+/--
+info: 'ObeliskV6.Fusion.Ising.dsq_N_from_rules' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.dsq_N_from_rules
+
+/--
+info: ObeliskV6.Fusion.Ising.dsq_N_from_rules :
+  ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.N =
+    ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.one *
+        ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.one +
+      ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.eta *
+        ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.dsq_N_from_rules
+
+/--
+info: 'ObeliskV6.Fusion.Ising.total_four' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.total_four
+
+/--
+info: ObeliskV6.Fusion.Ising.total_four : ObeliskV6.Fusion.Ising.sumL ObeliskV6.Fusion.Ising.dsq = 4
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.total_four
+
+/--
+info: def ObeliskV6.Fusion.Ising.allL : (ObeliskV6.Fusion.Ising.L → Bool) → Bool :=
+fun (f : ObeliskV6.Fusion.Ising.L → Bool) =>
+  f ObeliskV6.Fusion.Ising.L.one && f ObeliskV6.Fusion.Ising.L.eta && f ObeliskV6.Fusion.Ising.L.N
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Ising.allL
+
+/--
+info: def ObeliskV6.Fusion.Ising.mkDeg : Bool → Bool → Bool → ObeliskV6.Fusion.Ising.L → Bool :=
+fun (a b c : Bool) (x : ObeliskV6.Fusion.Ising.L) =>
+  match x with
+  | ObeliskV6.Fusion.Ising.L.one => a
+  | ObeliskV6.Fusion.Ising.L.eta => b
+  | ObeliskV6.Fusion.Ising.L.N => c
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Ising.mkDeg
+
+/--
+info: def ObeliskV6.Fusion.Ising.respects : (ObeliskV6.Fusion.Ising.L → Bool) → Bool :=
+fun (deg : ObeliskV6.Fusion.Ising.L → Bool) =>
+  ObeliskV6.Fusion.Ising.allL fun (x : ObeliskV6.Fusion.Ising.L) =>
+    ObeliskV6.Fusion.Ising.allL fun (y : ObeliskV6.Fusion.Ising.L) =>
+      ObeliskV6.Fusion.Ising.allL fun (z : ObeliskV6.Fusion.Ising.L) =>
+        ObeliskV6.Fusion.Ising.fus x y z == 0 || deg z == (deg x ^^ deg y)
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Ising.respects
+
+/--
+info: 'ObeliskV6.Fusion.Ising.grading_unique' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.grading_unique
+
+/--
+info: ObeliskV6.Fusion.Ising.grading_unique (a b c : Bool)
+  (h : ObeliskV6.Fusion.Ising.respects (ObeliskV6.Fusion.Ising.mkDeg a b c) = true) :
+  (a, b, c) = (false, false, false) ∨ (a, b, c) = (false, false, true)
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.grading_unique
+
+/--
+info: def ObeliskV6.Fusion.Ising.deg : ObeliskV6.Fusion.Ising.L → Bool :=
+ObeliskV6.Fusion.Ising.mkDeg false false true
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Ising.deg
+
+/--
+info: 'ObeliskV6.Fusion.Ising.deg_respects' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.deg_respects
+
+/--
+info: ObeliskV6.Fusion.Ising.deg_respects : ObeliskV6.Fusion.Ising.respects ObeliskV6.Fusion.Ising.deg = true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.deg_respects
+
+/--
+info: def ObeliskV6.Fusion.Ising.grade : Bool → List ObeliskV6.Fusion.Ising.L :=
+fun (g : Bool) =>
+  List.filter (fun (x : ObeliskV6.Fusion.Ising.L) => ObeliskV6.Fusion.Ising.deg x == g)
+    [ObeliskV6.Fusion.Ising.L.one, ObeliskV6.Fusion.Ising.L.eta, ObeliskV6.Fusion.Ising.L.N]
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Ising.grade
+
+/--
+info: 'ObeliskV6.Fusion.Ising.grade_counts' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Ising.grade_counts
+
+/--
+info: ObeliskV6.Fusion.Ising.grade_counts :
+  ObeliskV6.Fusion.Ising.grade false = [ObeliskV6.Fusion.Ising.L.one, ObeliskV6.Fusion.Ising.L.eta] ∧
+    ObeliskV6.Fusion.Ising.grade true = [ObeliskV6.Fusion.Ising.L.N]
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Ising.grade_counts
+
+/-! ## `ObeliskV6/Fusion/Convolution.lean` -/
+
+/--
+info: def ObeliskV6.Fusion.Convolution.S : {α : Type} → [Add α] → [Zero α] → Nat → (Nat → α) → α :=
+fun {α : Type} [Add α] [Zero α] (x : Nat) (x_1 : Nat → α) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → α) → α) x ObeliskV6.Fusion.Convolution.S._f x_1
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Convolution.S
+
+/--
+info: def ObeliskV6.Fusion.Convolution.conv : {α : Type} →
+  [Add α] → [Zero α] → [Mul α] → (Nat → Nat → Nat) → Nat → (Nat → α) → (Nat → α) → Nat → α :=
+fun {α : Type} [Add α] [Zero α] [Mul α] (op : Nat → Nat → Nat) (n : Nat) (f g : Nat → α) (k : Nat) =>
+  ObeliskV6.Fusion.Convolution.S n fun (i : Nat) => f (op k i) * g i
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Convolution.conv
+
+/--
+info: def ObeliskV6.Fusion.Convolution.delta : {α : Type} → [Zero α] → [One α] → Nat → Nat → α :=
+fun {α : Type} [Zero α] [One α] (h i : Nat) => if i = h then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Convolution.delta
+
+/--
+info: def ObeliskV6.Fusion.Convolution.C : Nat → Int :=
+fun (x : Nat) => 1
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Convolution.C
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.S_pick' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.S_pick
+
+/--
+info: ObeliskV6.Fusion.Convolution.S_pick (g : Nat → Int) (h n : Nat) :
+  (ObeliskV6.Fusion.Convolution.S n fun (i : Nat) => g i * ObeliskV6.Fusion.Convolution.delta h i) =
+    if h < n then g h else 0
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.S_pick
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.S_delta' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.S_delta
+
+/--
+info: ObeliskV6.Fusion.Convolution.S_delta (h n : Nat) (hh : h < n) :
+  ObeliskV6.Fusion.Convolution.S n (ObeliskV6.Fusion.Convolution.delta h) = 1
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.S_delta
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.S_const' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.S_const
+
+/--
+info: ObeliskV6.Fusion.Convolution.S_const (n : Nat) : (ObeliskV6.Fusion.Convolution.S n fun (x : Nat) => 1) = (↑n : Int)
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.S_const
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.S_lin' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.S_lin
+
+/--
+info: ObeliskV6.Fusion.Convolution.S_lin (a b : Nat → Int) (c : Int) (m : Nat) :
+  (ObeliskV6.Fusion.Convolution.S m fun (i : Nat) => a i - c * b i) =
+    ObeliskV6.Fusion.Convolution.S m a - c * ObeliskV6.Fusion.Convolution.S m b
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.S_lin
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.C_absorbs' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.C_absorbs
+
+/--
+info: ObeliskV6.Fusion.Convolution.C_absorbs (op : Nat → Nat → Nat) (n h : Nat) (hh : h < n) (k : Nat) :
+  ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C (ObeliskV6.Fusion.Convolution.delta h) k =
+    ObeliskV6.Fusion.Convolution.C k
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.C_absorbs
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.C_sq' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.C_sq
+
+/--
+info: ObeliskV6.Fusion.Convolution.C_sq (op : Nat → Nat → Nat) (n k : Nat) :
+  ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C ObeliskV6.Fusion.Convolution.C k =
+    (↑n : Int) * ObeliskV6.Fusion.Convolution.C k
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.C_sq
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.C_annihilates' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.C_annihilates
+
+/--
+info: ObeliskV6.Fusion.Convolution.C_annihilates (op : Nat → Nat → Nat) (n : Nat) (hn : 0 < n) (k : Nat) :
+  ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C
+      (fun (i : Nat) => ObeliskV6.Fusion.Convolution.C i - (↑n : Int) * ObeliskV6.Fusion.Convolution.delta 0 i) k =
+    0
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.C_annihilates
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.factors_nonzero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.factors_nonzero
+
+/--
+info: ObeliskV6.Fusion.Convolution.factors_nonzero (n : Nat) (_hn : 1 < n) :
+  ObeliskV6.Fusion.Convolution.C 1 ≠ 0 ∧
+    ObeliskV6.Fusion.Convolution.C 1 - (↑n : Int) * ObeliskV6.Fusion.Convolution.delta 0 1 ≠ 0
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.factors_nonzero
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.no_inverse' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.no_inverse
+
+/--
+info: ObeliskV6.Fusion.Convolution.no_inverse {α : Type} [Add α] [Zero α] [Mul α] [One α] (h10 : 1 ≠ 0) (op : Nat → Nat → Nat)
+  (n : Nat) (hn : 1 < n) (c : α) :
+  ¬∃ (u : Nat → α),
+      ∀ (k : Nat),
+        k < n → ObeliskV6.Fusion.Convolution.conv op n (fun (x : Nat) => c) u k = ObeliskV6.Fusion.Convolution.delta 0 k
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.no_inverse
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.C_no_inverse' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.C_no_inverse
+
+/--
+info: ObeliskV6.Fusion.Convolution.C_no_inverse (op : Nat → Nat → Nat) (n : Nat) (hn : 1 < n) :
+  ¬∃ (u : Nat → Int),
+      ∀ (k : Nat),
+        k < n →
+          ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C u k =
+            ObeliskV6.Fusion.Convolution.delta 0 k
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.C_no_inverse
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.trivial_H_invertible' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.trivial_H_invertible
+
+/--
+info: ObeliskV6.Fusion.Convolution.trivial_H_invertible (op : Nat → Nat → Nat) :
+  ObeliskV6.Fusion.Convolution.C 0 = ObeliskV6.Fusion.Convolution.delta 0 0 ∧
+    ObeliskV6.Fusion.Convolution.conv op 1 ObeliskV6.Fusion.Convolution.C ObeliskV6.Fusion.Convolution.C 0 =
+      ObeliskV6.Fusion.Convolution.delta 0 0
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.trivial_H_invertible
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.delta0_unit' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.delta0_unit
+
+/--
+info: ObeliskV6.Fusion.Convolution.delta0_unit (op : Nat → Nat → Nat) (n : Nat) (hn : 0 < n) (f : Nat → Int) (k : Nat) :
+  ObeliskV6.Fusion.Convolution.conv op n f (ObeliskV6.Fusion.Convolution.delta 0) k = f (op k 0)
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.delta0_unit
+
+/--
+info: def ObeliskV6.Fusion.Convolution.zmod : Nat → Nat → Nat → Nat :=
+fun (n k i : Nat) => (k + n - i) % n
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Convolution.zmod
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.zmod_unit' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.zmod_unit
+
+/--
+info: ObeliskV6.Fusion.Convolution.zmod_unit (n k : Nat) (hk : k < n) : ObeliskV6.Fusion.Convolution.zmod n k 0 = k
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.zmod_unit
+
+/--
+info: def ObeliskV6.Fusion.Convolution.z2cube : Nat → Nat → Nat :=
+fun (k i : Nat) => k ^^^ i
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.Convolution.z2cube
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.z2cube_unit' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.z2cube_unit
+
+/--
+info: ObeliskV6.Fusion.Convolution.z2cube_unit :
+  ((List.range 8).all fun (k : Nat) => ObeliskV6.Fusion.Convolution.z2cube k 0 == k) = true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.z2cube_unit
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.rule_n2' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.rule_n2
+
+/--
+info: ObeliskV6.Fusion.Convolution.rule_n2 :
+  ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod 2) 2 ObeliskV6.Fusion.Convolution.C
+        ObeliskV6.Fusion.Convolution.C 0 =
+      2 * ObeliskV6.Fusion.Convolution.C 0 ∧
+    ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod 2) 2 ObeliskV6.Fusion.Convolution.C
+        ObeliskV6.Fusion.Convolution.C 1 =
+      2 * ObeliskV6.Fusion.Convolution.C 1
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.rule_n2
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.small_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.small_cases
+
+/--
+info: ObeliskV6.Fusion.Convolution.small_cases :
+  ([2, 3, 4].all fun (n : Nat) =>
+      (List.range n).all fun (k : Nat) =>
+        ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod n) n ObeliskV6.Fusion.Convolution.C
+              ObeliskV6.Fusion.Convolution.C k ==
+            (↑n : Int) &&
+          ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod n) n ObeliskV6.Fusion.Convolution.C
+              (fun (i : Nat) => ObeliskV6.Fusion.Convolution.C i - (↑n : Int) * ObeliskV6.Fusion.Convolution.delta 0 i)
+              k ==
+            0) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.small_cases
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.T3_square' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.T3_square
+
+/--
+info: ObeliskV6.Fusion.Convolution.T3_square (k : Nat) :
+  ObeliskV6.Fusion.Convolution.conv ObeliskV6.Fusion.Convolution.z2cube 8 ObeliskV6.Fusion.Convolution.C
+      ObeliskV6.Fusion.Convolution.C k =
+    8 * ObeliskV6.Fusion.Convolution.C k
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.T3_square
+
+/--
+info: 'ObeliskV6.Fusion.Convolution.T3_no_inverse' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.Convolution.T3_no_inverse
+
+/--
+info: ObeliskV6.Fusion.Convolution.T3_no_inverse :
+  ¬∃ (u : Nat → Int),
+      ∀ (k : Nat),
+        k < 8 →
+          ObeliskV6.Fusion.Convolution.conv ObeliskV6.Fusion.Convolution.z2cube 8 ObeliskV6.Fusion.Convolution.C u k =
+            ObeliskV6.Fusion.Convolution.delta 0 k
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.Convolution.T3_no_inverse
+
+/-! ## `ObeliskV6/Fusion/TermCount.lean` -/
+
+/--
+info: def ObeliskV6.Fusion.TermCount.homCount : Nat → Nat → Nat :=
+fun (m N : Nat) => (List.filter (fun (x : Nat) => m * x % N == 0) (List.range N)).length
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.TermCount.homCount
+
+/--
+info: 'ObeliskV6.Fusion.TermCount.hom_count_gcd' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.TermCount.hom_count_gcd
+
+/--
+info: ObeliskV6.Fusion.TermCount.hom_count_gcd :
+  ((List.range 12).all fun (i : Nat) =>
+      (List.range 12).all fun (j : Nat) => ObeliskV6.Fusion.TermCount.homCount (i + 1) (j + 1) == (i + 1).gcd (j + 1)) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.TermCount.hom_count_gcd
+
+/--
+info: def ObeliskV6.Fusion.TermCount.terms : Nat → Nat × List Nat → Nat :=
+fun (N : Nat) (H : Nat × List Nat) =>
+  N ^ H.fst *
+    List.foldl (fun (x1 x2 : Nat) => x1 * x2) 1
+      (List.map (fun (t : Nat) => ObeliskV6.Fusion.TermCount.homCount t N) H.snd)
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.TermCount.terms
+
+/--
+info: def ObeliskV6.Fusion.TermCount.S3 : Nat × List Nat :=
+(0, [])
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.TermCount.S3
+
+/--
+info: def ObeliskV6.Fusion.TermCount.L31 : Nat × List Nat :=
+(0, [3])
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.TermCount.L31
+
+/--
+info: def ObeliskV6.Fusion.TermCount.RP3 : Nat × List Nat :=
+(0, [2])
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.TermCount.RP3
+
+/--
+info: def ObeliskV6.Fusion.TermCount.S1S2 : Nat × List Nat :=
+(1, [])
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.TermCount.S1S2
+
+/--
+info: def ObeliskV6.Fusion.TermCount.T3 : Nat × List Nat :=
+(3, [])
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.TermCount.T3
+
+/--
+info: 'ObeliskV6.Fusion.TermCount.terms_N2' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.TermCount.terms_N2
+
+/--
+info: ObeliskV6.Fusion.TermCount.terms_N2 :
+  ObeliskV6.Fusion.TermCount.terms 2 ObeliskV6.Fusion.TermCount.S3 = 1 ∧
+    ObeliskV6.Fusion.TermCount.terms 2 ObeliskV6.Fusion.TermCount.L31 = 1 ∧
+      ObeliskV6.Fusion.TermCount.terms 2 ObeliskV6.Fusion.TermCount.RP3 = 2 ∧
+        ObeliskV6.Fusion.TermCount.terms 2 ObeliskV6.Fusion.TermCount.S1S2 = 2 ∧
+          ObeliskV6.Fusion.TermCount.terms 2 ObeliskV6.Fusion.TermCount.T3 = 8
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.TermCount.terms_N2
+
+/--
+info: def ObeliskV6.Fusion.TermCount.oneTermRule : Nat → Nat × List Nat → Bool :=
+fun (N : Nat) (H : Nat × List Nat) => H.fst == 0 && H.snd.all fun (t : Nat) => t.gcd N == 1
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.TermCount.oneTermRule
+
+/--
+info: 'ObeliskV6.Fusion.TermCount.one_term_iff' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.TermCount.one_term_iff
+
+/--
+info: ObeliskV6.Fusion.TermCount.one_term_iff :
+  ([2, 3].all fun (N : Nat) =>
+      [ObeliskV6.Fusion.TermCount.S3, ObeliskV6.Fusion.TermCount.L31, ObeliskV6.Fusion.TermCount.RP3,
+            ObeliskV6.Fusion.TermCount.S1S2, ObeliskV6.Fusion.TermCount.T3, (0, [4]), (0, [5]), (0, [6])].all
+        fun (H : Nat × List Nat) =>
+        (ObeliskV6.Fusion.TermCount.terms N H == 1) == ObeliskV6.Fusion.TermCount.oneTermRule N H) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.TermCount.one_term_iff
+
+/-! ## `ObeliskV6/Fusion/KramersWannier.lean` -/
+
+/--
+info: def ObeliskV6.Fusion.KramersWannier.bit : Nat → Nat → Nat :=
+fun (s j : Nat) => if s.testBit j = true then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.KramersWannier.bit
+
+/--
+info: def ObeliskV6.Fusion.KramersWannier.D : Nat → Nat → Nat → Int :=
+fun (N s' s : Nat) =>
+  have e :=
+    List.foldl
+      (fun (acc j : Nat) =>
+        acc +
+          ObeliskV6.Fusion.KramersWannier.bit s' j *
+            ((ObeliskV6.Fusion.KramersWannier.bit s j + ObeliskV6.Fusion.KramersWannier.bit s ((j + 1) % N)) % 2))
+      0 (List.range N);
+  if e % 2 = 0 then 1 else -1
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.KramersWannier.D
+
+/--
+info: def ObeliskV6.Fusion.KramersWannier.eta : Nat → Nat → Nat → Int :=
+fun (N s' s : Nat) => if s' = 2 ^ N - 1 ^^^ s then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.KramersWannier.eta
+
+/--
+info: def ObeliskV6.Fusion.KramersWannier.one : Nat → Nat → Int :=
+fun (s' s : Nat) => if s' = s then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.KramersWannier.one
+
+/--
+info: def ObeliskV6.Fusion.KramersWannier.shiftState : Nat → Nat → Nat :=
+fun (N s : Nat) =>
+  List.foldl (fun (acc j : Nat) => acc + ObeliskV6.Fusion.KramersWannier.bit s ((j + 1) % N) * 2 ^ j) 0 (List.range N)
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.KramersWannier.shiftState
+
+/--
+info: def ObeliskV6.Fusion.KramersWannier.T : Nat → Nat → Nat → Int :=
+fun (N s' s : Nat) => if s' = ObeliskV6.Fusion.KramersWannier.shiftState N s then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.KramersWannier.T
+
+/--
+info: def ObeliskV6.Fusion.KramersWannier.H : Nat → Nat → Nat → Int :=
+fun (N s' s : Nat) =>
+  have zz :=
+    List.foldl
+      (fun (acc : Int) (j : Nat) =>
+        acc +
+          (1 - 2 * (↑(ObeliskV6.Fusion.KramersWannier.bit s j) : Int)) *
+            (1 - 2 * (↑(ObeliskV6.Fusion.KramersWannier.bit s ((j + 1) % N)) : Int)))
+      0 (List.range N);
+  have diag := if s' = s then -zz else 0;
+  have flips := List.foldl (fun (acc : Int) (j : Nat) => acc + if s' = s ^^^ 2 ^ j then -1 else 0) 0 (List.range N);
+  diag + flips
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.KramersWannier.H
+
+/--
+info: def ObeliskV6.Fusion.KramersWannier.mul : Nat → (Nat → Nat → Int) → (Nat → Nat → Int) → Nat → Nat → Int :=
+fun (M : Nat) (A B : Nat → Nat → Int) (i k : Nat) =>
+  List.foldl (fun (acc : Int) (j : Nat) => acc + A i j * B j k) 0 (List.range M)
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.KramersWannier.mul
+
+/--
+info: def ObeliskV6.Fusion.KramersWannier.tr : (Nat → Nat → Int) → Nat → Nat → Int :=
+fun (A : Nat → Nat → Int) (i k : Nat) => A k i
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.KramersWannier.tr
+
+/--
+info: def ObeliskV6.Fusion.KramersWannier.allEq : Nat → (Nat → Nat → Int) → (Nat → Nat → Int) → Bool :=
+fun (M : Nat) (A B : Nat → Nat → Int) =>
+  (List.range M).all fun (i : Nat) => (List.range M).all fun (k : Nat) => A i k == B i k
+-/
+#guard_msgs in
+#print ObeliskV6.Fusion.KramersWannier.allEq
+
+/--
+info: 'ObeliskV6.Fusion.KramersWannier.dtd_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.KramersWannier.dtd_three
+
+/--
+info: ObeliskV6.Fusion.KramersWannier.dtd_three :
+  (ObeliskV6.Fusion.KramersWannier.allEq 8
+      (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.tr (ObeliskV6.Fusion.KramersWannier.D 3))
+        (ObeliskV6.Fusion.KramersWannier.D 3))
+      fun (i k : Nat) => 8 * (ObeliskV6.Fusion.KramersWannier.one i k + ObeliskV6.Fusion.KramersWannier.eta 3 i k)) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.KramersWannier.dtd_three
+
+/--
+info: 'ObeliskV6.Fusion.KramersWannier.dtd_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.KramersWannier.dtd_four
+
+/--
+info: ObeliskV6.Fusion.KramersWannier.dtd_four :
+  (ObeliskV6.Fusion.KramersWannier.allEq 16
+      (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.tr (ObeliskV6.Fusion.KramersWannier.D 4))
+        (ObeliskV6.Fusion.KramersWannier.D 4))
+      fun (i k : Nat) => 16 * (ObeliskV6.Fusion.KramersWannier.one i k + ObeliskV6.Fusion.KramersWannier.eta 4 i k)) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.KramersWannier.dtd_four
+
+/--
+info: 'ObeliskV6.Fusion.KramersWannier.kills_odd_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.KramersWannier.kills_odd_three
+
+/--
+info: ObeliskV6.Fusion.KramersWannier.kills_odd_three :
+  ObeliskV6.Fusion.KramersWannier.allEq 8
+      (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+        (ObeliskV6.Fusion.KramersWannier.eta 3))
+      (ObeliskV6.Fusion.KramersWannier.D 3) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.KramersWannier.kills_odd_three
+
+/--
+info: 'ObeliskV6.Fusion.KramersWannier.kills_odd_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.KramersWannier.kills_odd_four
+
+/--
+info: ObeliskV6.Fusion.KramersWannier.kills_odd_four :
+  ObeliskV6.Fusion.KramersWannier.allEq 16
+      (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+        (ObeliskV6.Fusion.KramersWannier.eta 4))
+      (ObeliskV6.Fusion.KramersWannier.D 4) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.KramersWannier.kills_odd_four
+
+/--
+info: 'ObeliskV6.Fusion.KramersWannier.square_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.KramersWannier.square_three
+
+/--
+info: ObeliskV6.Fusion.KramersWannier.square_three :
+  (ObeliskV6.Fusion.KramersWannier.allEq 8
+      (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+        (ObeliskV6.Fusion.KramersWannier.D 3))
+      fun (i k : Nat) =>
+      8 *
+        ObeliskV6.Fusion.KramersWannier.mul 8
+          (fun (a b : Nat) => ObeliskV6.Fusion.KramersWannier.one a b + ObeliskV6.Fusion.KramersWannier.eta 3 a b)
+          (ObeliskV6.Fusion.KramersWannier.T 3) i k) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.KramersWannier.square_three
+
+/--
+info: 'ObeliskV6.Fusion.KramersWannier.square_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.KramersWannier.square_four
+
+/--
+info: ObeliskV6.Fusion.KramersWannier.square_four :
+  (ObeliskV6.Fusion.KramersWannier.allEq 16
+      (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+        (ObeliskV6.Fusion.KramersWannier.D 4))
+      fun (i k : Nat) =>
+      16 *
+        ObeliskV6.Fusion.KramersWannier.mul 16
+          (fun (a b : Nat) => ObeliskV6.Fusion.KramersWannier.one a b + ObeliskV6.Fusion.KramersWannier.eta 4 a b)
+          (ObeliskV6.Fusion.KramersWannier.T 4) i k) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.KramersWannier.square_four
+
+/--
+info: 'ObeliskV6.Fusion.KramersWannier.commutes_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.KramersWannier.commutes_three
+
+/--
+info: ObeliskV6.Fusion.KramersWannier.commutes_three :
+  ObeliskV6.Fusion.KramersWannier.allEq 8
+      (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.H 3)
+        (ObeliskV6.Fusion.KramersWannier.D 3))
+      (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+        (ObeliskV6.Fusion.KramersWannier.H 3)) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.KramersWannier.commutes_three
+
+/--
+info: 'ObeliskV6.Fusion.KramersWannier.commutes_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.KramersWannier.commutes_four
+
+/--
+info: ObeliskV6.Fusion.KramersWannier.commutes_four :
+  ObeliskV6.Fusion.KramersWannier.allEq 16
+      (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.H 4)
+        (ObeliskV6.Fusion.KramersWannier.D 4))
+      (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+        (ObeliskV6.Fusion.KramersWannier.H 4)) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.KramersWannier.commutes_four

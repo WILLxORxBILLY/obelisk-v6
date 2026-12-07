@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 8464 theorems, 2642 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 8506 theorems, 2675 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -12440,7 +12440,7 @@ Definitions locked: `S`, `conv`, `delta`, `C`, `zmod`, `z2cube`.
 
 ### Fusion: term count of the KOZ fusion rule (Lemma 11)
 `ObeliskV6/Fusion/TermCount.lean`
-Definitions locked: `homCount`, `terms`, `S3`, `L31`, `RP3`, `S1S2`, `T3`, `oneTermRule`.
+Definitions locked: `homCount`, `terms`, `S3`, `L31`, `RP3`, `S1S2`, `T3`, `oneTermRule`, `sumL`, `fus`, `isUnit`, `dsq`, `allL`, `mkDeg`, `respects`, `deg`, `grade`, `S`, `conv`, `delta`, `C`, `zmod`, `z2cube`, `homCount`, `terms`, `S3`, `L31`, `RP3`, `S1S2`, `T3`, `oneTermRule`, `bit`, `D`, `eta`, `one`, `shiftState`, `T`, `H`, `mul`, `tr`, `allEq`.
 - `ObeliskV6.Fusion.TermCount.hom_count_gcd` (axioms: none)
 
   ```lean
@@ -12468,6 +12468,351 @@ Definitions locked: `homCount`, `terms`, `S3`, `L31`, `RP3`, `S1S2`, `T3`, `oneT
               ObeliskV6.Fusion.TermCount.S1S2, ObeliskV6.Fusion.TermCount.T3, (0, [4]), (0, [5]), (0, [6])].all
           fun (H : Nat × List Nat) =>
           (ObeliskV6.Fusion.TermCount.terms N H == 1) == ObeliskV6.Fusion.TermCount.oneTermRule N H) =
+      true
+  ```
+- `ObeliskV6.Fusion.Ising.fus_unit` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.fus_unit (y z : ObeliskV6.Fusion.Ising.L) :
+    ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.one y z = if y = z then 1 else 0
+  ```
+- `ObeliskV6.Fusion.Ising.fus_comm` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.fus_comm (x y z : ObeliskV6.Fusion.Ising.L) :
+    ObeliskV6.Fusion.Ising.fus x y z = ObeliskV6.Fusion.Ising.fus y x z
+  ```
+- `ObeliskV6.Fusion.Ising.fus_assoc` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.fus_assoc (x y z w : ObeliskV6.Fusion.Ising.L) :
+    (ObeliskV6.Fusion.Ising.sumL fun (u : ObeliskV6.Fusion.Ising.L) =>
+        ObeliskV6.Fusion.Ising.fus x y u * ObeliskV6.Fusion.Ising.fus u z w) =
+      ObeliskV6.Fusion.Ising.sumL fun (u : ObeliskV6.Fusion.Ising.L) =>
+        ObeliskV6.Fusion.Ising.fus y z u * ObeliskV6.Fusion.Ising.fus x u w
+  ```
+- `ObeliskV6.Fusion.Ising.based_selfdual` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.based_selfdual (x y : ObeliskV6.Fusion.Ising.L) :
+    ObeliskV6.Fusion.Ising.fus x y ObeliskV6.Fusion.Ising.L.one = if x = y then 1 else 0
+  ```
+- `ObeliskV6.Fusion.Ising.eta_inverse` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.eta_inverse :
+    ObeliskV6.Fusion.Ising.isUnit (ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.eta ObeliskV6.Fusion.Ising.L.eta) =
+      true
+  ```
+- `ObeliskV6.Fusion.Ising.N_no_inverse` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.N_no_inverse (y : ObeliskV6.Fusion.Ising.L) :
+    ObeliskV6.Fusion.Ising.isUnit (ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N y) = false
+  ```
+- `ObeliskV6.Fusion.Ising.N_N_two` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.N_N_two :
+    ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.one = 1 ∧
+      ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.eta = 1 ∧
+        ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N = 0 ∧
+          ObeliskV6.Fusion.Ising.sumL (ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N) =
+            2
+  ```
+- `ObeliskV6.Fusion.Ising.sq_eq_one` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.sq_eq_one (n : Nat) (h : n * n = 1) : n = 1
+  ```
+- `ObeliskV6.Fusion.Ising.sq_ne_two` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.sq_ne_two (n : Nat) : n * n ≠ 2
+  ```
+- `ObeliskV6.Fusion.Ising.no_nat_size` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.no_nat_size :
+    ¬∃ (d : ObeliskV6.Fusion.Ising.L → Nat),
+        d ObeliskV6.Fusion.Ising.L.one = 1 ∧
+          ∀ (x y : ObeliskV6.Fusion.Ising.L),
+            d x * d y =
+              ObeliskV6.Fusion.Ising.sumL fun (z : ObeliskV6.Fusion.Ising.L) => ObeliskV6.Fusion.Ising.fus x y z * d z
+  ```
+- `ObeliskV6.Fusion.Ising.dsq_rules` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.dsq_rules :
+    ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta * ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta =
+        ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.one ∧
+      ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.N =
+        ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.one + ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta
+  ```
+- `ObeliskV6.Fusion.Ising.dsq_N_from_rules` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.dsq_N_from_rules :
+    ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.N =
+      ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.one *
+          ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.one +
+        ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.eta *
+          ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta
+  ```
+- `ObeliskV6.Fusion.Ising.total_four` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.total_four : ObeliskV6.Fusion.Ising.sumL ObeliskV6.Fusion.Ising.dsq = 4
+  ```
+- `ObeliskV6.Fusion.Ising.grading_unique` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.grading_unique (a b c : Bool)
+    (h : ObeliskV6.Fusion.Ising.respects (ObeliskV6.Fusion.Ising.mkDeg a b c) = true) :
+    (a, b, c) = (false, false, false) ∨ (a, b, c) = (false, false, true)
+  ```
+- `ObeliskV6.Fusion.Ising.deg_respects` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.deg_respects : ObeliskV6.Fusion.Ising.respects ObeliskV6.Fusion.Ising.deg = true
+  ```
+- `ObeliskV6.Fusion.Ising.grade_counts` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Ising.grade_counts :
+    ObeliskV6.Fusion.Ising.grade false = [ObeliskV6.Fusion.Ising.L.one, ObeliskV6.Fusion.Ising.L.eta] ∧
+      ObeliskV6.Fusion.Ising.grade true = [ObeliskV6.Fusion.Ising.L.N]
+  ```
+- `ObeliskV6.Fusion.Convolution.S_pick` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.S_pick (g : Nat → Int) (h n : Nat) :
+    (ObeliskV6.Fusion.Convolution.S n fun (i : Nat) => g i * ObeliskV6.Fusion.Convolution.delta h i) =
+      if h < n then g h else 0
+  ```
+- `ObeliskV6.Fusion.Convolution.S_delta` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.S_delta (h n : Nat) (hh : h < n) :
+    ObeliskV6.Fusion.Convolution.S n (ObeliskV6.Fusion.Convolution.delta h) = 1
+  ```
+- `ObeliskV6.Fusion.Convolution.S_const` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.S_const (n : Nat) : (ObeliskV6.Fusion.Convolution.S n fun (x : Nat) => 1) = (↑n : Int)
+  ```
+- `ObeliskV6.Fusion.Convolution.S_lin` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.S_lin (a b : Nat → Int) (c : Int) (m : Nat) :
+    (ObeliskV6.Fusion.Convolution.S m fun (i : Nat) => a i - c * b i) =
+      ObeliskV6.Fusion.Convolution.S m a - c * ObeliskV6.Fusion.Convolution.S m b
+  ```
+- `ObeliskV6.Fusion.Convolution.C_absorbs` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.C_absorbs (op : Nat → Nat → Nat) (n h : Nat) (hh : h < n) (k : Nat) :
+    ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C (ObeliskV6.Fusion.Convolution.delta h) k =
+      ObeliskV6.Fusion.Convolution.C k
+  ```
+- `ObeliskV6.Fusion.Convolution.C_sq` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.C_sq (op : Nat → Nat → Nat) (n k : Nat) :
+    ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C ObeliskV6.Fusion.Convolution.C k =
+      (↑n : Int) * ObeliskV6.Fusion.Convolution.C k
+  ```
+- `ObeliskV6.Fusion.Convolution.C_annihilates` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.C_annihilates (op : Nat → Nat → Nat) (n : Nat) (hn : 0 < n) (k : Nat) :
+    ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C
+        (fun (i : Nat) => ObeliskV6.Fusion.Convolution.C i - (↑n : Int) * ObeliskV6.Fusion.Convolution.delta 0 i) k =
+      0
+  ```
+- `ObeliskV6.Fusion.Convolution.factors_nonzero` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.factors_nonzero (n : Nat) (_hn : 1 < n) :
+    ObeliskV6.Fusion.Convolution.C 1 ≠ 0 ∧
+      ObeliskV6.Fusion.Convolution.C 1 - (↑n : Int) * ObeliskV6.Fusion.Convolution.delta 0 1 ≠ 0
+  ```
+- `ObeliskV6.Fusion.Convolution.no_inverse` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.no_inverse {α : Type} [Add α] [Zero α] [Mul α] [One α] (h10 : 1 ≠ 0) (op : Nat → Nat → Nat)
+    (n : Nat) (hn : 1 < n) (c : α) :
+    ¬∃ (u : Nat → α),
+        ∀ (k : Nat),
+          k < n → ObeliskV6.Fusion.Convolution.conv op n (fun (x : Nat) => c) u k = ObeliskV6.Fusion.Convolution.delta 0 k
+  ```
+- `ObeliskV6.Fusion.Convolution.C_no_inverse` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.C_no_inverse (op : Nat → Nat → Nat) (n : Nat) (hn : 1 < n) :
+    ¬∃ (u : Nat → Int),
+        ∀ (k : Nat),
+          k < n →
+            ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C u k =
+              ObeliskV6.Fusion.Convolution.delta 0 k
+  ```
+- `ObeliskV6.Fusion.Convolution.trivial_H_invertible` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.trivial_H_invertible (op : Nat → Nat → Nat) :
+    ObeliskV6.Fusion.Convolution.C 0 = ObeliskV6.Fusion.Convolution.delta 0 0 ∧
+      ObeliskV6.Fusion.Convolution.conv op 1 ObeliskV6.Fusion.Convolution.C ObeliskV6.Fusion.Convolution.C 0 =
+        ObeliskV6.Fusion.Convolution.delta 0 0
+  ```
+- `ObeliskV6.Fusion.Convolution.delta0_unit` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.delta0_unit (op : Nat → Nat → Nat) (n : Nat) (hn : 0 < n) (f : Nat → Int) (k : Nat) :
+    ObeliskV6.Fusion.Convolution.conv op n f (ObeliskV6.Fusion.Convolution.delta 0) k = f (op k 0)
+  ```
+- `ObeliskV6.Fusion.Convolution.zmod_unit` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.zmod_unit (n k : Nat) (hk : k < n) : ObeliskV6.Fusion.Convolution.zmod n k 0 = k
+  ```
+- `ObeliskV6.Fusion.Convolution.z2cube_unit` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.z2cube_unit :
+    ((List.range 8).all fun (k : Nat) => ObeliskV6.Fusion.Convolution.z2cube k 0 == k) = true
+  ```
+- `ObeliskV6.Fusion.Convolution.rule_n2` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.rule_n2 :
+    ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod 2) 2 ObeliskV6.Fusion.Convolution.C
+          ObeliskV6.Fusion.Convolution.C 0 =
+        2 * ObeliskV6.Fusion.Convolution.C 0 ∧
+      ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod 2) 2 ObeliskV6.Fusion.Convolution.C
+          ObeliskV6.Fusion.Convolution.C 1 =
+        2 * ObeliskV6.Fusion.Convolution.C 1
+  ```
+- `ObeliskV6.Fusion.Convolution.small_cases` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.small_cases :
+    ([2, 3, 4].all fun (n : Nat) =>
+        (List.range n).all fun (k : Nat) =>
+          ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod n) n ObeliskV6.Fusion.Convolution.C
+                ObeliskV6.Fusion.Convolution.C k ==
+              (↑n : Int) &&
+            ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod n) n ObeliskV6.Fusion.Convolution.C
+                (fun (i : Nat) => ObeliskV6.Fusion.Convolution.C i - (↑n : Int) * ObeliskV6.Fusion.Convolution.delta 0 i)
+                k ==
+              0) =
+      true
+  ```
+- `ObeliskV6.Fusion.Convolution.T3_square` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.T3_square (k : Nat) :
+    ObeliskV6.Fusion.Convolution.conv ObeliskV6.Fusion.Convolution.z2cube 8 ObeliskV6.Fusion.Convolution.C
+        ObeliskV6.Fusion.Convolution.C k =
+      8 * ObeliskV6.Fusion.Convolution.C k
+  ```
+- `ObeliskV6.Fusion.Convolution.T3_no_inverse` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Convolution.T3_no_inverse :
+    ¬∃ (u : Nat → Int),
+        ∀ (k : Nat),
+          k < 8 →
+            ObeliskV6.Fusion.Convolution.conv ObeliskV6.Fusion.Convolution.z2cube 8 ObeliskV6.Fusion.Convolution.C u k =
+              ObeliskV6.Fusion.Convolution.delta 0 k
+  ```
+- `ObeliskV6.Fusion.KramersWannier.dtd_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.KramersWannier.dtd_three :
+    (ObeliskV6.Fusion.KramersWannier.allEq 8
+        (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.tr (ObeliskV6.Fusion.KramersWannier.D 3))
+          (ObeliskV6.Fusion.KramersWannier.D 3))
+        fun (i k : Nat) => 8 * (ObeliskV6.Fusion.KramersWannier.one i k + ObeliskV6.Fusion.KramersWannier.eta 3 i k)) =
+      true
+  ```
+- `ObeliskV6.Fusion.KramersWannier.dtd_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.KramersWannier.dtd_four :
+    (ObeliskV6.Fusion.KramersWannier.allEq 16
+        (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.tr (ObeliskV6.Fusion.KramersWannier.D 4))
+          (ObeliskV6.Fusion.KramersWannier.D 4))
+        fun (i k : Nat) => 16 * (ObeliskV6.Fusion.KramersWannier.one i k + ObeliskV6.Fusion.KramersWannier.eta 4 i k)) =
+      true
+  ```
+- `ObeliskV6.Fusion.KramersWannier.kills_odd_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.KramersWannier.kills_odd_three :
+    ObeliskV6.Fusion.KramersWannier.allEq 8
+        (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+          (ObeliskV6.Fusion.KramersWannier.eta 3))
+        (ObeliskV6.Fusion.KramersWannier.D 3) =
+      true
+  ```
+- `ObeliskV6.Fusion.KramersWannier.kills_odd_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.KramersWannier.kills_odd_four :
+    ObeliskV6.Fusion.KramersWannier.allEq 16
+        (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+          (ObeliskV6.Fusion.KramersWannier.eta 4))
+        (ObeliskV6.Fusion.KramersWannier.D 4) =
+      true
+  ```
+- `ObeliskV6.Fusion.KramersWannier.square_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.KramersWannier.square_three :
+    (ObeliskV6.Fusion.KramersWannier.allEq 8
+        (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+          (ObeliskV6.Fusion.KramersWannier.D 3))
+        fun (i k : Nat) =>
+        8 *
+          ObeliskV6.Fusion.KramersWannier.mul 8
+            (fun (a b : Nat) => ObeliskV6.Fusion.KramersWannier.one a b + ObeliskV6.Fusion.KramersWannier.eta 3 a b)
+            (ObeliskV6.Fusion.KramersWannier.T 3) i k) =
+      true
+  ```
+- `ObeliskV6.Fusion.KramersWannier.square_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.KramersWannier.square_four :
+    (ObeliskV6.Fusion.KramersWannier.allEq 16
+        (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+          (ObeliskV6.Fusion.KramersWannier.D 4))
+        fun (i k : Nat) =>
+        16 *
+          ObeliskV6.Fusion.KramersWannier.mul 16
+            (fun (a b : Nat) => ObeliskV6.Fusion.KramersWannier.one a b + ObeliskV6.Fusion.KramersWannier.eta 4 a b)
+            (ObeliskV6.Fusion.KramersWannier.T 4) i k) =
+      true
+  ```
+- `ObeliskV6.Fusion.KramersWannier.commutes_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.KramersWannier.commutes_three :
+    ObeliskV6.Fusion.KramersWannier.allEq 8
+        (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.H 3)
+          (ObeliskV6.Fusion.KramersWannier.D 3))
+        (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+          (ObeliskV6.Fusion.KramersWannier.H 3)) =
+      true
+  ```
+- `ObeliskV6.Fusion.KramersWannier.commutes_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.KramersWannier.commutes_four :
+    ObeliskV6.Fusion.KramersWannier.allEq 16
+        (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.H 4)
+          (ObeliskV6.Fusion.KramersWannier.D 4))
+        (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+          (ObeliskV6.Fusion.KramersWannier.H 4)) =
       true
   ```
 

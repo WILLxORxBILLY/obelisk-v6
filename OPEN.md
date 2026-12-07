@@ -447,6 +447,24 @@ Paths are under `tree/` on that branch.
 - Acoustic bench (`Downloads/obelisk-exterior-evidence/`): a frozen physical protocol. Its runs
   record no capture or an invalid capture (9 of 24 timing marks). No physical result exists.
 
+### From quantum-obelisk and meridian (read 7 December)
+- quantum-obelisk (`claude/nice-mayer-kr5tpr`, `physics/stochastic_kw.py`): the lattice
+  Kramers–Wannier defect on a periodic Ising chain. Now exact in Lean for 3 and 4 sites,
+  `ObeliskV6/Fusion/KramersWannier.lean`: `D†D = 1 + η`, `D` kills `η`-odd states,
+  `D² = (1 + η)T`, `[H, D] = 0` at criticality (ESTABLISHED LITERATURE). `|D|²` is uniform, so the
+  stochastic shadow of the defect carries no information. The same file's Barandes check (a
+  unitary's `|U_ij|²` gives a stochastic map that is indivisible only for some time pairs) is
+  *computed* for one qubit only.
+- quantum-obelisk (`physics/lightcone_phi4.py`): a light-cone box scheme for 1+1D `φ⁴`, second-order
+  convergent; the discrete stress-energy flux is not conserved cell by cell (`O(h²)` residual).
+  *Computed*. No link to the primitives is claimed.
+- quantum-obelisk (`claude/great-carson-90rwii`, `notebooks/sharp_bounds_notebook.py`): corrects an
+  earlier sharp-bound claim. The resolvent-kernel supremum tends to `π`, not
+  `((1 + √2)/2)²`. *Computed*; the earlier claim is in no repository read so far.
+- meridian (`MEANING.md`, `notes/`): ArkenOS's orienting board of October–November, not Obelisk
+  mathematics. Two owner statements from it are under "Said by the owner". Its 1,269-file
+  `collection/` was not read file by file.
+
 ### Candidate laws from obelisk-v1 to v3 (each answers an open choice; none is forced)
 - The qubit chart (v3 `Lenses/QubitChart.lean`, no Mathlib): squared coherence `= d·(r + D)`;
   full dephasing lands on the radial setpoint; the vertical setpoint encodes purity; contraction
@@ -574,6 +592,10 @@ These are statements, not decisions. Some conflict with each other or with later
   closest published description of the original idea (6 December).
 - Fermions inside, bosons outside (5 December). Its strong form conflicts with the sources (see
   "Findings about sources").
+- Obelisk has to be tested because it is claimed to explain intelligence, dynamics, and the growth
+  and decay of a system (18 October, Discord; kept in the `meridian` repository,
+  `notes/2026-10-18-why-test-obelisk.md`, marked there as an unevaluated source). In the same
+  record the apex is an axiom held on grounds of "ought", not falsifiable (`notes/axiom.md`).
 
 ### Choices that are the owner's (not decided here)
 - Contact at the boundary: sealed, or exchange (mass or amplitude); may the fields join at `A`
