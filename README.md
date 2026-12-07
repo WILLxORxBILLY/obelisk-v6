@@ -90,6 +90,12 @@ Lean core only, no Mathlib.
     identities (`MirrorCoupling`, `Ceiling`, `BandIdentity`); the sandwich non-invertibility and
     spectator theorems (`NonInvertibility`, `Spectator`); level sets of the permanent near `J`
     (`PermanentLevel`). v5's vocabulary ("wall", "sealed", "45°") stays in those files as v5's.
+  - **`Readings/Pairing/`**, from the v5 locality workspace (kept unbuilt on branch
+    `archive/arkenos-locality` until now): cells as sites touching by a ratio `ρ`, a concrete
+    Pauli instance of the locality axioms, cell configurations as endpoint singlet states, the
+    proof that no Hermitian operator implements the `ρ`-gated swap, value-window exchange and its
+    light cone, the constrained chain, the Majorana and singlet pairing models and the map that
+    cannot link them, spectator lemmas and their counter-instances.
   - `Readings/CellPermanent.lean` adds the permanent. On the cells, the second-order term of
     `perm(J + t)` has exactly two independent null directions for every `n ≥ 3`
     (`CellRadical.lean`): the row of cells nearest `A` (total `1`), and the hook (total `0`). The

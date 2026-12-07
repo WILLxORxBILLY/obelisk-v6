@@ -60,13 +60,15 @@ header says the same.
   Euclidean metric from the log-barrier): `Analysis.LogBarrier` proves only that at unit slope the
   second partials of `−log(D² − r²)` at `(1, 0)` form `2 · I`. Not proved: the Fréchet Hessian,
   any other point, and that this Hessian is the cone's metric. The v5 file was not read.
-- Every Lean file of obelisk-v5 `main` (`cfbdb4f`) is now here, and the Lean files of v5 PRs #70
-  and #71 and of the branch `claude/project-thread-m20e8n` (see `README.md`). Still not here: the
-  v3 footprint coupling, the `.arkenos` locality files that use a touching ratio `ρ` (only
-  `Readings.ScaleCone` is here), and every Lean file of obelisk-v1 to v3 that v5 did not carry
-  (v1 `TheWall.lean`, `FoldBridge.lean`, `StokesCone`, `FoldClosure`, `ShadowKernel.lean`; v3
-  `QubitChart.lean`, `PolarBridge.lean`, `TheoremR1AndAdjoint.lean`, `GramChart.lean`,
-  `ReciprocalObserver.lean`, `MediatedAcquisition.lean`).
+- Every Lean file of obelisk-v5 `main` (`cfbdb4f`) is now here, with the Lean files of v5 PRs #70
+  and #71, of the branch `claude/project-thread-m20e8n`, and of the v5 locality workspace
+  (`Readings/Pairing/`; see `README.md`). Still not here: the v3 footprint coupling, and every
+  Lean file of obelisk-v1 to v3 that v5 did not carry (v1 `TheWall.lean`, `FoldBridge.lean`,
+  `StokesCone`, `FoldClosure`, `ShadowKernel.lean`, `ConeStateSpace.lean`; v3 `QubitChart.lean`,
+  `PolarBridge.lean`, `TheoremR1AndAdjoint.lean`, `GramChart.lean`, `ReciprocalObserver.lean`,
+  `MediatedAcquisition.lean`, `FortyFive.lean`, `StokesMatrix.lean`, `GapSelection.lean`,
+  `FourChannels.lean`, `ShannonCells.lean`, `TotalsAndPairings.lean`). Those repositories are not
+  reachable from here.
 
 ## Analysis: the Bethe permanent
 - Proved: the Bethe permanent of an `n × n` matrix and its existence (`BetheN`); the support lemma

@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 992 theorems, 445 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 1644 theorems, 1005 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -2163,7 +2163,7 @@ Definitions locked: `det2`, `chart`, `detAt`.
 
 ### Reading: the block [[1 − h, r], [r, 1 − h]] of a point, its permanent and Bethe value
 `Obelisk/Readings/Block.lean`
-Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`, `om`, `mul2`, `Psd2`, `endpointRatio`, `InClosedCylinder`, `spatialPair`, `RingWeighted`, `UniformWeighted`, `pairDeparture`, `State`, `pooled`, `toPartners`, `sqRadius`, `sqDistApexCart`, `halfTurn`, `reading`, `InConeCart`, `secondMoment`, `contractSample`, `evolve`, `transcript`, `mul`, `smul`, `e`, `sy`, `sx`, `c`, `s1`, `r`, `r3`, `s2`, `elts`, `mul`, `inv`, `act`, `probe`, `decode`, `inH`, `inKlein`, `coset`, `card`, `inConjugate`, `depthBelowA`, `throughA`, `siteReading`, `transfer`, `MirrorOrbit`, `mirrorOrbit`, `orbitPairTest`, `flux`, `transportRate`, `pairedReading`, `pooledMean`, `mirrorEdge`, `fourBinPreparation`, `mirrorStretch`, `annulus`, `affineIntegral`, `exteriorMass`, `interiorMass`, `archimedesRadiusSq`, `archimedesInverseSq`, `exteriorHeightMass`, `exteriorHeightMoment`, `jet`, `perturbation`, `density`, `slicePrimitive`, `chartSq`, `blockDet`, `cellBox`, `BlochFor`, `run`, `foldNext`, `foldPrev`, `foldQ`, `FoldPattern`, `foldHeatRows`, `foldRowAction`, `foldBesselRow`, `equalHalfFoldKernelConjecture`, `q`, `atGrid`, `g`, `w`, `t`, `x`, `d`, `sum`, `y`, `B`, `E`, `Ai`, `Aj`, `border`, `rect`, `D`, `interiorShare`, `exteriorShare`, `normalTurn`, `generatorTurn`, `sheetResidual`, `pairInvariant`, `hiddenJet`, `clearedGenerator`, `tau`, `shear`, `swap`, `IsDelta`, `IsDeltaPrime`, `nb`, `prodL`, `fold`, `temp`, `sealedL`, `mode`, `wall`, `linearPart`, `secondPart`, `flux`, `bulkRow`, `sealRow`, `interiorRow`, `coupledTick`, `coupledTicks`, `weightedSetpointPort`, `portPencil`, `squaredFoldDifference`, `foldHomogeneous`, `sumBelow`, `pairingDim`, `Invertible`, `isingN`, `ising`, `spectator`, `coupled`, `mode`, `line`, `squares`, `laplacian`, `law`, `spin3`, `dot`, `bump`, `sumTo`, `unit`, `mode`, `wall`, `flux`, `entry`, `msum`, `mmul`, `jmul`, `E`, `num`, `B`, `tr`, `perm2`, `perm3`, `sigma2_3`, `balanced`, `blockDet`, `Amt`, `walkInit`, `walkStep`, `walk`, `tot`, `kappa`, `arrivalBy`, `unitCell`, `distanceSq`, `reflected`, `foldedRatio`, `reflectLine`, `signedSlice`, `dualSlice`.
+Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`, `om`, `mul2`, `Psd2`, `endpointRatio`, `InClosedCylinder`, `spatialPair`, `RingWeighted`, `UniformWeighted`, `pairDeparture`, `State`, `pooled`, `toPartners`, `sqRadius`, `sqDistApexCart`, `halfTurn`, `reading`, `InConeCart`, `secondMoment`, `contractSample`, `evolve`, `transcript`, `mul`, `smul`, `e`, `sy`, `sx`, `c`, `s1`, `r`, `r3`, `s2`, `elts`, `mul`, `inv`, `act`, `probe`, `decode`, `inH`, `inKlein`, `coset`, `card`, `inConjugate`, `depthBelowA`, `throughA`, `siteReading`, `transfer`, `MirrorOrbit`, `mirrorOrbit`, `orbitPairTest`, `flux`, `transportRate`, `pairedReading`, `pooledMean`, `mirrorEdge`, `fourBinPreparation`, `mirrorStretch`, `annulus`, `affineIntegral`, `exteriorMass`, `interiorMass`, `archimedesRadiusSq`, `archimedesInverseSq`, `exteriorHeightMass`, `exteriorHeightMoment`, `jet`, `perturbation`, `density`, `slicePrimitive`, `chartSq`, `blockDet`, `cellBox`, `BlochFor`, `run`, `foldNext`, `foldPrev`, `foldQ`, `FoldPattern`, `foldHeatRows`, `foldRowAction`, `foldBesselRow`, `equalHalfFoldKernelConjecture`, `q`, `atGrid`, `g`, `w`, `t`, `x`, `d`, `sum`, `y`, `B`, `E`, `Ai`, `Aj`, `border`, `rect`, `D`, `interiorShare`, `exteriorShare`, `normalTurn`, `generatorTurn`, `sheetResidual`, `pairInvariant`, `hiddenJet`, `clearedGenerator`, `tau`, `shear`, `swap`, `IsDelta`, `IsDeltaPrime`, `nb`, `prodL`, `fold`, `temp`, `sealedL`, `mode`, `wall`, `linearPart`, `secondPart`, `flux`, `bulkRow`, `sealRow`, `interiorRow`, `coupledTick`, `coupledTicks`, `weightedSetpointPort`, `portPencil`, `squaredFoldDifference`, `foldHomogeneous`, `sumBelow`, `pairingDim`, `Invertible`, `isingN`, `ising`, `spectator`, `coupled`, `mode`, `line`, `squares`, `laplacian`, `law`, `spin3`, `dot`, `bump`, `sumTo`, `unit`, `mode`, `wall`, `flux`, `entry`, `msum`, `mmul`, `jmul`, `E`, `num`, `B`, `tr`, `perm2`, `perm3`, `sigma2_3`, `balanced`, `blockDet`, `Amt`, `walkInit`, `walkStep`, `walk`, `tot`, `kappa`, `arrivalBy`, `unitCell`, `distanceSq`, `reflected`, `foldedRatio`, `reflectLine`, `signedSlice`, `dualSlice`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `Bounded`, `Crossed`, `touches`, `Cone`, `three`, `Adm`, `cv`, `ValidE`, `tN`, `tc`, `fc`, `tsw`, `exch`, `dep`, `lab`, `admits`, `InstLegal`, `bools`, `nonadjL`, `good`, `tupleOf`, `Mat`, `states`, `single1`, `Hm`, `Pm`, `sumL`, `mmul`, `msub`, `comm`, `adPow`, `entry`, `dfact`, `H1`, `M1_0`, `M1_1`, `H2`, `M2_0`, `M2_1`, `M2_2`, `M2_3`, `H3`, `M3_0`, `M3_1`, `M3_2`, `M3_3`, `M3_4`, `M3_5`, `H4`, `M4_0`, `M4_1`, `M4_2`, `M4_3`, `M4_4`, `M4_5`, `M4_6`, `M4_7`, `H5`, `M5_0`, `M5_1`, `M5_2`, `M5_3`, `M5_4`, `M5_5`, `M5_6`, `M5_7`, `M5_8`, `M5_9`, `xs`, `ys`, `AdmR`, `OneExchange`, `OneBit`, `maskT`, `oneBitT`, `Vec`, `Mat`, `V2`, `M2`, `TV`, `sum`, `mv`, `dotK`, `app2`, `dotV`, `one2`, `tens`, `kron`, `addT`, `dotT`, `sysT`, `sysK`, `Fm`, `mm`, `PiP`, `Zm`, `e0`, `e1`, `q0`, `q1`, `HK2`, `h2`, `b2`, `Hterm`, `rd`, `rd1`, `zflip`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `trivialAlg`, `onlyZeroAlg`, `listAlg`, `chainAdj`, `chainH`, `ipS`, `ip`, `lk`, `Comb`, `InSpan`, `port`, `coef`, `gated`, `Hpow`, `sg`, `bit`, `psiA`, `psiB`, `psi`, `cs2`, `ss16`, `zz`, `Oz`, `m2`, `g2`, `Hl`, `aAB`, `sw12`, `Hs`, `Ht`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `transcript`, `sumRange`, `par`, `cross`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `OpSupp`, `maj`, `single`, `fZero`, `fBr`, `FSupp`, `fsingle`, `MSt`, `gsum`, `coefC`, `gprod`, `readC`, `pairVal`, `ovl`, `herm`, `pairF`, `A4`, `B4`, `C4`, `B4plus`, `G`, `R`, `adj`, `tm`, `Lsep`, `Lint`, `Lcpl`, `Hsep`, `Hint`, `Hcpl`, `port`, `P04`, `adF`, `adPowF`, `A6`, `B6`, `C6`, `readW`, `wRe`, `wIm`, `onG`, `Bounded`, `rho2`, `sg`, `prodL`, `tswap`, `Psi`, `d4`, `u4`, `ofL`, `bits`, `Vec`, `sumF`, `ipV`, `zeroV`, `vec`, `admL`, `legalL`, `swapL`, `P10`, `Herm`, `G`, `gadd`, `gmul`, `gconj`, `gI`, `gneg`, `gsmul`, `ip`, `tpOf`, `nmOf`, `tp`, `nm`, `realV`, `par`, `cross`, `sgn`, `MSt`, `gsum`, `coefC`, `ovl`, `A4`, `B4`, `C4`, `L`, `State`, `Term`, `dot`, `ofList`, `LA`, `LB`, `LC`, `ovlS`, `aA`, `aB`, `aC`, `gact`, `gstr`, `e`, `sAi`, `sBi`, `sCi`, `sA`, `sB`, `sC`, `pauliExp`, `Tm`, `applyT`, `Bounded`, `touches`, `rho2`, `L`, `State`, `Term`, `dot`, `sgn`, `kap`, `step`, `read`, `ofList`, `LA`, `LB`, `LC`, `rA`, `rB`, `rC`, `swap2`, `Zq`, `portZ0`, `Hpure`, `it`, `tr`, `nbhd`, `ball`, `IsLocal`, `adjSep`, `adjSym`, `L`, `State`, `Term`, `dot`, `sgn`, `kap`, `step`, `read`, `sys`, `relabel`, `tmap`, `pi12`, `ofList`, `LA`, `LB`, `LC`, `rA`, `rB`, `rC`, `swap2`, `Zq`, `portZ0`, `portX0`, `portZ0Z1`, `Hsym`, `Hpure`, `Hdep`, `Hxx`, `Hsep`, `driveZ0`, `zeroD`, `tr`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `comap`, `Bounded`, `touches`, `Cone`, `rho2`, `depthOf`, `cellOf`, `cellAlg`, `shared`, `eb`, `siteFac`, `unitsCoeff`, `swapOp`, `T01`, `T12`, `Hswap`, `Z0`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `adj`, `edgeMask`, `chainLabels`, `term`, `chainH`, `zOp`, `adF`, `adPowF`, `front`, `L`, `State`, `Term`, `dot`, `sgn`, `kap`, `step`, `read`, `sys`, `ofList`, `LA`, `LB`, `LC`, `rA`, `rB`, `rC`, `swap2`, `Zq`, `portZ0`, `portX0`, `portW0`, `Sg`, `chi`, `fixedBy`, `tau`, `it`, `tr`, `Eig`, `exH`, `ZSW12`, `Hcoup`, `Hdep`, `portX0W1`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `comap`, `Bounded`, `touches`, `Cone`, `rho2`, `sg`, `prodL`, `tswap`, `Psi`, `Adm`, `Legal`, `amp`, `swapAll`, `swap2`, `ent`, `swapBits`, `Hend`, `fI`, `pairsI`, `ZL0`, `dI`, `uI`, `d4`, `u4`, `ofL`, `KV`, `admB`, `bits`, `legalSwap01`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `transcript`, `adj`, `Lsep`, `tm`, `Hsep`, `Z0`, `St`, `LA`, `LB`, `LC`, `readF`, `read`, `on03`, `adF`, `adPowF`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `Adm`, `Site`, `Supp`, `adjP`, `adjAll`, `start`, `rho2`, `P235`, `Inv235`, `cm`, `cn`, `SInv`, `P4569`, `Cfg`, `Vec`, `VOp`, `upd`, `vzero`, `vadd`, `vneg`, `oZero`, `oAdd`, `oNeg`, `oComp`, `oBr`, `munit`, `Additive`, `Comm`, `unitAlg`, `swapRow`, `swapOp`, `S23`, `S35`, `Hop`, `port`, `σt`, `vt`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `Adm`, `touches`, `LegalSwap`, `Window`, `rho2`, `rho3`.
 - `Obelisk.Readings.Block.perm_eq` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -5267,6 +5267,5698 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
         m = 1) ∧
       ((∀ (p : Obelisk.Pt Rat Θ), Obelisk.Slope.slopeSwap m m⁻¹ p = Obelisk.Slope.reflectLine m p) ↔ m = 1) ∧
         ((∀ (r D : Rat), Obelisk.Slope.dualSlice 1 m r D ↔ Obelisk.Slope.signedSlice m r D) ↔ m = 1)
+  ```
+- `ObeliskPairing.CellSites.Locality.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.CellSites.Locality.ad_supp {S Op : Type} (A : ObeliskPairing.CellSites.Locality.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.CellSites.Locality.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+    A.SuppIn (ObeliskPairing.CellSites.Locality.ad A H a) (ObeliskPairing.CellSites.Locality.nbhd adj X)
+  ```
+- `ObeliskPairing.CellSites.Locality.adPow_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.CellSites.Locality.adPow_supp {S Op : Type} (A : ObeliskPairing.CellSites.Locality.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.CellSites.Locality.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+    A.SuppIn (ObeliskPairing.CellSites.Locality.adPow A H k a) (ObeliskPairing.CellSites.Locality.ball adj k X)
+  ```
+- `ObeliskPairing.CellSites.Locality.outside_cone_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.CellSites.Locality.outside_cone_commutes {S Op : Type}
+    (A : ObeliskPairing.CellSites.Locality.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.CellSites.Locality.IsLocal adj t.snd)
+    (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+    (hfar : ∀ (s : S), ¬(ObeliskPairing.CellSites.Locality.ball adj k X s ∧ Y s)) :
+    A.br (ObeliskPairing.CellSites.Locality.adPow A H k a) b = A.zero
+  ```
+- `ObeliskPairing.CellSites.Cells.crossed_touches` (axioms: none)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.crossed_touches (r : ObeliskPairing.CellSites.Cells.Ratio)
+    (c d : ObeliskPairing.CellSites.Cells.Cell) (hc : ObeliskPairing.CellSites.Cells.Bounded r c)
+    (hd : ObeliskPairing.CellSites.Cells.Bounded r d) (h : ObeliskPairing.CellSites.Cells.Crossed c d) :
+    ObeliskPairing.CellSites.Cells.touches r c.x d.x
+  ```
+- `ObeliskPairing.CellSites.Cells.swap_touches` (axioms: none)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.swap_touches (r : ObeliskPairing.CellSites.Cells.Ratio)
+    (c d : ObeliskPairing.CellSites.Cells.Cell) (hc : c.x ≤ c.y) (hd : d.x ≤ d.y)
+    (h1 : ObeliskPairing.CellSites.Cells.Bounded r { x := c.x, y := d.y })
+    (h2 : ObeliskPairing.CellSites.Cells.Bounded r { x := d.x, y := c.y }) :
+    ObeliskPairing.CellSites.Cells.touches r c.x d.x
+  ```
+- `ObeliskPairing.CellSites.Cells.touches_refl` (axioms: none)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.touches_refl (r : ObeliskPairing.CellSites.Cells.Ratio) (x : Nat) :
+    ObeliskPairing.CellSites.Cells.touches r x x
+  ```
+- `ObeliskPairing.CellSites.Cells.touches_symm` (axioms: none)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.touches_symm (r : ObeliskPairing.CellSites.Cells.Ratio) {x u : Nat}
+    (h : ObeliskPairing.CellSites.Cells.touches r x u) : ObeliskPairing.CellSites.Cells.touches r u x
+  ```
+- `ObeliskPairing.CellSites.Cells.swap_term_local` (axioms: none)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.swap_term_local (r : ObeliskPairing.CellSites.Cells.Ratio) (x u : Nat)
+    (h : ObeliskPairing.CellSites.Cells.touches r x u) :
+    ObeliskPairing.CellSites.Locality.IsLocal (ObeliskPairing.CellSites.Cells.touches r) fun (s : Nat) => s = x ∨ s = u
+  ```
+- `ObeliskPairing.CellSites.Cells.grow1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.grow1 {p q k a b c : Nat} (h1 : q ^ k * a ≤ p ^ k * b) (h2 : q * b ≤ p * c) :
+    q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+  ```
+- `ObeliskPairing.CellSites.Cells.grow2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.grow2 {p q k a b c : Nat} (h1 : q * a ≤ p * b) (h2 : q ^ k * b ≤ p ^ k * c) :
+    q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+  ```
+- `ObeliskPairing.CellSites.Cells.ball_in_cone` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.ball_in_cone (r : ObeliskPairing.CellSites.Cells.Ratio) (x0 k u : Nat) :
+    ObeliskPairing.CellSites.Locality.ball (ObeliskPairing.CellSites.Cells.touches r) k (fun (s : Nat) => s = x0) u →
+      ObeliskPairing.CellSites.Cells.Cone r k x0 u
+  ```
+- `ObeliskPairing.CellSites.Cells.cell_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.cell_cone {Op : Type} (r : ObeliskPairing.CellSites.Cells.Ratio)
+    (A : ObeliskPairing.CellSites.Locality.LocalAlgebra Nat Op) (H : List (Op × (Nat → Prop)))
+    (hH :
+      ∀ (t : Op × (Nat → Prop)),
+        t ∈ H →
+          A.SuppIn t.fst t.snd ∧
+            ObeliskPairing.CellSites.Locality.IsLocal (ObeliskPairing.CellSites.Cells.touches r) t.snd)
+    (a : Op) (x0 : Nat) (ha : A.SuppIn a fun (s : Nat) => s = x0) (k : Nat) :
+    A.SuppIn (ObeliskPairing.CellSites.Locality.adPow A H k a) (ObeliskPairing.CellSites.Cells.Cone r k x0)
+  ```
+- `ObeliskPairing.CellSites.Cells.apex_unreachable` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.apex_unreachable (r : ObeliskPairing.CellSites.Cells.Ratio) (x0 : Nat) (hx0 : 0 < x0)
+    (k : Nat) :
+    ¬ObeliskPairing.CellSites.Locality.ball (ObeliskPairing.CellSites.Cells.touches r) k (fun (s : Nat) => s = x0) 0
+  ```
+- `ObeliskPairing.CellSites.Cells.flat_cells_cross_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.flat_cells_cross_iff (x u : Nat) :
+    ObeliskPairing.CellSites.Cells.Crossed { x := x, y := x } { x := u, y := u } ↔ x = u
+  ```
+- `ObeliskPairing.CellSites.Cells.sharp_reach` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.sharp_reach (k : Nat) :
+    ObeliskPairing.CellSites.Locality.ball (ObeliskPairing.CellSites.Cells.touches ObeliskPairing.CellSites.Cells.three) k
+      (fun (s : Nat) => s = 1) (3 ^ k)
+  ```
+- `ObeliskPairing.CellSites.Cells.sharp_bound` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.CellSites.Cells.sharp_bound (k u : Nat)
+    (h :
+      ObeliskPairing.CellSites.Locality.ball (ObeliskPairing.CellSites.Cells.touches ObeliskPairing.CellSites.Cells.three)
+        k (fun (s : Nat) => s = 1) u) :
+    u ≤ 3 ^ k
+  ```
+- `ObeliskPairing.Chain.Chain.cv_of` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.cv_of {L : Nat} {c : Fin L → Fin L} {i : Nat} (h : i < L) :
+    ObeliskPairing.Chain.Chain.cv c i = (↑(c ⟨i, h⟩) : Nat)
+  ```
+- `ObeliskPairing.Chain.Chain.nlegal_of_legal` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.nlegal_of_legal {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c) :
+    ObeliskPairing.Chain.Chain.NLegal L (ObeliskPairing.Chain.Chain.cv c)
+  ```
+- `ObeliskPairing.Chain.Chain.left_chain` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.left_chain {L : Nat} {g : Nat → Nat} (hg : ObeliskPairing.Chain.Chain.NLegal L g) (j : Nat) :
+    j + 1 < L → g j = j + 1 → g (j + 1) = j + 2 → False
+  ```
+- `ObeliskPairing.Chain.Chain.right_chain` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.right_chain {L : Nat} {g : Nat → Nat} (hg : ObeliskPairing.Chain.Chain.NLegal L g)
+    (m j : Nat) : j + m = L → j + 2 < L → g (j + 1) = j → g (j + 2) = j + 1 → False
+  ```
+- `ObeliskPairing.Chain.Chain.up_pairs` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.up_pairs {L : Nat} {g : Nat → Nat} (hg : ObeliskPairing.Chain.Chain.NLegal L g) (i : Nat)
+    (hi : i + 1 < L) (h : g i = i + 1) : g (i + 1) = i
+  ```
+- `ObeliskPairing.Chain.Chain.down_pairs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.down_pairs {L : Nat} {g : Nat → Nat} (hg : ObeliskPairing.Chain.Chain.NLegal L g) (i : Nat)
+    (hi : i + 1 < L) (h : g (i + 1) = i) : g i = i + 1
+  ```
+- `ObeliskPairing.Chain.Chain.fc_true` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.fc_true {L : Nat} {c : Fin L → Fin L} {i : Nat} :
+    ObeliskPairing.Chain.Chain.fc c i = true ↔ i + 1 < L ∧ ObeliskPairing.Chain.Chain.cv c i = i + 1
+  ```
+- `ObeliskPairing.Chain.Chain.fc_false` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.fc_false {L : Nat} {c : Fin L → Fin L} {i : Nat} :
+    ObeliskPairing.Chain.Chain.fc c i = false ↔ ¬(i + 1 < L ∧ ObeliskPairing.Chain.Chain.cv c i = i + 1)
+  ```
+- `ObeliskPairing.Chain.Chain.tN_up` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tN_up {E : Nat → Bool} {i : Nat} (h : E i = true) : ObeliskPairing.Chain.Chain.tN E i = i + 1
+  ```
+- `ObeliskPairing.Chain.Chain.tN_down` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tN_down {E : Nat → Bool} {i : Nat} (h0 : E (i + 1) = false) (h1 : E i = true) :
+    ObeliskPairing.Chain.Chain.tN E (i + 1) = i
+  ```
+- `ObeliskPairing.Chain.Chain.tN_fix` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tN_fix {E : Nat → Bool} {i : Nat} (h0 : E i = false) (h1 : i = 0 ∨ E (i - 1) = false) :
+    ObeliskPairing.Chain.Chain.tN E i = i
+  ```
+- `ObeliskPairing.Chain.Chain.tN_le` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tN_le {E : Nat → Bool} {i : Nat} (h : E i = false) : ObeliskPairing.Chain.Chain.tN E i ≤ i
+  ```
+- `ObeliskPairing.Chain.Chain.tN_adm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tN_adm (E : Nat → Bool) (i : Nat) :
+    i ≤ ObeliskPairing.Chain.Chain.tN E i + 1 ∧ ObeliskPairing.Chain.Chain.tN E i ≤ i + 1
+  ```
+- `ObeliskPairing.Chain.Chain.tN_lt` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tN_lt {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) {i : Nat}
+    (hi : i < L) : ObeliskPairing.Chain.Chain.tN E i < L
+  ```
+- `ObeliskPairing.Chain.Chain.tN_invol` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tN_invol {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) (i : Nat) :
+    ObeliskPairing.Chain.Chain.tN E (ObeliskPairing.Chain.Chain.tN E i) = i
+  ```
+- `ObeliskPairing.Chain.Chain.tc_val` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tc_val {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) (a : Fin L) :
+    (↑(ObeliskPairing.Chain.Chain.tc L E a) : Nat) = ObeliskPairing.Chain.Chain.tN E (↑a : Nat)
+  ```
+- `ObeliskPairing.Chain.Chain.cv_tc` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.cv_tc {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) {i : Nat}
+    (hi : i < L) : ObeliskPairing.Chain.Chain.cv (ObeliskPairing.Chain.Chain.tc L E) i = ObeliskPairing.Chain.Chain.tN E i
+  ```
+- `ObeliskPairing.Chain.Chain.tc_legal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tc_legal {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) :
+    ObeliskPairing.Chain.Chain.Legal (ObeliskPairing.Chain.Chain.tc L E)
+  ```
+- `ObeliskPairing.Chain.Chain.fc_valid` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.fc_valid {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c) :
+    ObeliskPairing.Chain.Chain.ValidE L (ObeliskPairing.Chain.Chain.fc c)
+  ```
+- `ObeliskPairing.Chain.Chain.tN_fc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tN_fc {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c) (n : Nat)
+    (hn : n < L) : ObeliskPairing.Chain.Chain.tN (ObeliskPairing.Chain.Chain.fc c) n = ObeliskPairing.Chain.Chain.cv c n
+  ```
+- `ObeliskPairing.Chain.Chain.tc_fc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tc_fc {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c) :
+    ObeliskPairing.Chain.Chain.tc L (ObeliskPairing.Chain.Chain.fc c) = c
+  ```
+- `ObeliskPairing.Chain.Chain.fc_tc` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.fc_tc {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) :
+    ObeliskPairing.Chain.Chain.fc (ObeliskPairing.Chain.Chain.tc L E) = E
+  ```
+- `ObeliskPairing.Chain.Chain.tsw_invol` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tsw_invol {L : Nat} (i j k : Fin L) :
+    ObeliskPairing.Chain.Chain.tsw i j (ObeliskPairing.Chain.Chain.tsw i j k) = k
+  ```
+- `ObeliskPairing.Chain.Chain.exch_i` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.exch_i {L : Nat} (c : Fin L → Fin L) (i j : Fin L) :
+    ObeliskPairing.Chain.Chain.exch c i j i = c j
+  ```
+- `ObeliskPairing.Chain.Chain.exch_j` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.exch_j {L : Nat} (c : Fin L → Fin L) {i j : Fin L} (hne : i ≠ j) :
+    ObeliskPairing.Chain.Chain.exch c i j j = c i
+  ```
+- `ObeliskPairing.Chain.Chain.exch_o` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.exch_o {L : Nat} (c : Fin L → Fin L) {i j k : Fin L} (h1 : k ≠ i) (h2 : k ≠ j) :
+    ObeliskPairing.Chain.Chain.exch c i j k = c k
+  ```
+- `ObeliskPairing.Chain.Chain.exch_legal` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.exch_legal {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c)
+    (i j : Fin L) (hi : ObeliskPairing.Chain.Chain.Adm i (c j)) (hj : ObeliskPairing.Chain.Chain.Adm j (c i)) :
+    ObeliskPairing.Chain.Chain.Legal (ObeliskPairing.Chain.Chain.exch c i j)
+  ```
+- `ObeliskPairing.Chain.Chain.exchange_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.exchange_iff {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c)
+    (i j : Fin L) (hij : (↑i : Nat) < (↑j : Nat)) :
+    ObeliskPairing.Chain.Chain.Legal (ObeliskPairing.Chain.Chain.exch c i j) ↔
+      (↑j : Nat) = (↑i : Nat) + 1 ∧
+        ((↑i : Nat) = 0 ∨ ObeliskPairing.Chain.Chain.fc c ((↑i : Nat) - 1) = false) ∧
+          ObeliskPairing.Chain.Chain.fc c ((↑i : Nat) + 1) = false
+  ```
+- `ObeliskPairing.Chain.Chain.exchange_toggles` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.exchange_toggles {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c)
+    (i j : Fin L) (hj1 : (↑j : Nat) = (↑i : Nat) + 1)
+    (hl : ObeliskPairing.Chain.Chain.Legal (ObeliskPairing.Chain.Chain.exch c i j)) :
+    ObeliskPairing.Chain.Chain.fc (ObeliskPairing.Chain.Chain.exch c i j) = fun (k : Nat) =>
+      if k = (↑i : Nat) then !ObeliskPairing.Chain.Chain.fc c k else ObeliskPairing.Chain.Chain.fc c k
+  ```
+- `ObeliskPairing.Chain.Chain.instance_ranks` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.instance_ranks (i j : Fin 6) :
+    ObeliskPairing.Chain.Chain.admits (ObeliskPairing.Chain.Chain.dep.getD (↑i : Nat) 0)
+        (ObeliskPairing.Chain.Chain.lab.getD (↑j : Nat) 0) ↔
+      ObeliskPairing.Chain.Chain.Adm i j
+  ```
+- `ObeliskPairing.Chain.Chain.ranks_list` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.ranks_list :
+    List.map
+        (fun (i : Fin 6) =>
+          List.map Fin.val
+            (List.filter
+              (fun (j : Fin 6) =>
+                decide
+                  (ObeliskPairing.Chain.Chain.admits (ObeliskPairing.Chain.Chain.dep.getD (↑i : Nat) 0)
+                    (ObeliskPairing.Chain.Chain.lab.getD (↑j : Nat) 0)))
+              (List.finRange 6)))
+        (List.finRange 6) =
+      [[0, 1], [0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5]]
+  ```
+- `ObeliskPairing.Chain.Chain.inst_iff` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.inst_iff (c : Fin 6 → Fin 6) :
+    ObeliskPairing.Chain.Chain.InstLegal c ↔ ObeliskPairing.Chain.Chain.Legal c
+  ```
+- `ObeliskPairing.Chain.Chain.valid6_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.valid6_iff (E : Nat → Bool) :
+    ObeliskPairing.Chain.Chain.ValidE 6 E ↔
+      (∀ (k : Nat), 5 ≤ k → E k = false) ∧
+        ObeliskPairing.Chain.Chain.nonadjL (ObeliskPairing.Chain.Chain.tupleOf E) = true
+  ```
+- `ObeliskPairing.Chain.Chain.tuple_inj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tuple_inj {E E' : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE 6 E)
+    (hE' : ObeliskPairing.Chain.Chain.ValidE 6 E')
+    (h : ObeliskPairing.Chain.Chain.tupleOf E = ObeliskPairing.Chain.Chain.tupleOf E') : E = E'
+  ```
+- `ObeliskPairing.Chain.Chain.all_in` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.all_in (b0 b1 b2 b3 b4 : Bool) : [b0, b1, b2, b3, b4] ∈ ObeliskPairing.Chain.Chain.bools 5
+  ```
+- `ObeliskPairing.Chain.Chain.tuple_mem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tuple_mem {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE 6 E) :
+    ObeliskPairing.Chain.Chain.tupleOf E ∈ ObeliskPairing.Chain.Chain.good
+  ```
+- `ObeliskPairing.Chain.Chain.bools_len` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.bools_len (t : List Bool) : t ∈ ObeliskPairing.Chain.Chain.bools 5 → t.length = 5
+  ```
+- `ObeliskPairing.Chain.Chain.tuple_surj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tuple_surj (t : List Bool) (ht : t ∈ ObeliskPairing.Chain.Chain.good) :
+    ∃ (E : Nat → Bool), ObeliskPairing.Chain.Chain.ValidE 6 E ∧ ObeliskPairing.Chain.Chain.tupleOf E = t
+  ```
+- `ObeliskPairing.Chain.Chain.exactly_13` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.exactly_13 :
+    ObeliskPairing.Chain.Chain.good.length = 13 ∧
+      ObeliskPairing.Chain.Chain.good.Nodup ∧
+        (∀ (c : Fin 6 → Fin 6),
+            ObeliskPairing.Chain.Chain.InstLegal c →
+              ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c) ∈ ObeliskPairing.Chain.Chain.good) ∧
+          (∀ (c c' : Fin 6 → Fin 6),
+              ObeliskPairing.Chain.Chain.InstLegal c →
+                ObeliskPairing.Chain.Chain.InstLegal c' →
+                  ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c) =
+                      ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c') →
+                    c = c') ∧
+            ∀ (t : List Bool),
+              t ∈ ObeliskPairing.Chain.Chain.good →
+                ∃ (c : Fin 6 → Fin 6),
+                  ObeliskPairing.Chain.Chain.InstLegal c ∧
+                    ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c) = t
+  ```
+- `ObeliskPairing.Chain.Chain.H1_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.H1_eq : ObeliskPairing.Chain.Chain.Hm 1 = ObeliskPairing.Chain.Chain.H1
+  ```
+- `ObeliskPairing.Chain.Chain.P1_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.P1_eq : ObeliskPairing.Chain.Chain.Pm 1 = ObeliskPairing.Chain.Chain.M1_0
+  ```
+- `ObeliskPairing.Chain.Chain.s1_0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s1_0 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H1 ObeliskPairing.Chain.Chain.M1_0 =
+      ObeliskPairing.Chain.Chain.M1_1
+  ```
+- `ObeliskPairing.Chain.Chain.a1_0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a1_0 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H1 ObeliskPairing.Chain.Chain.M1_0 0 =
+      ObeliskPairing.Chain.Chain.M1_0
+  ```
+- `ObeliskPairing.Chain.Chain.a1_1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a1_1 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H1 ObeliskPairing.Chain.Chain.M1_0 1 =
+      ObeliskPairing.Chain.Chain.M1_1
+  ```
+- `ObeliskPairing.Chain.Chain.pxp_1` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.pxp_1 :
+    (ObeliskPairing.Chain.Chain.states 1).length = 2 ∧
+      List.take 2 (ObeliskPairing.Chain.Chain.states 1) = [0, 1] ∧
+        (∀ (k : Nat),
+            k < 1 →
+              ObeliskPairing.Chain.Chain.entry
+                  (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 1) (ObeliskPairing.Chain.Chain.Pm 1) k)
+                  0 1 =
+                0) ∧
+          ObeliskPairing.Chain.Chain.entry
+              (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 1) (ObeliskPairing.Chain.Chain.Pm 1) 1) 0
+              1 =
+            -(↑(ObeliskPairing.Chain.Chain.dfact 1) : Int)
+  ```
+- `ObeliskPairing.Chain.Chain.H2_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.H2_eq : ObeliskPairing.Chain.Chain.Hm 2 = ObeliskPairing.Chain.Chain.H2
+  ```
+- `ObeliskPairing.Chain.Chain.P2_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.P2_eq : ObeliskPairing.Chain.Chain.Pm 2 = ObeliskPairing.Chain.Chain.M2_0
+  ```
+- `ObeliskPairing.Chain.Chain.s2_0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s2_0 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_0 =
+      ObeliskPairing.Chain.Chain.M2_1
+  ```
+- `ObeliskPairing.Chain.Chain.s2_1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s2_1 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_1 =
+      ObeliskPairing.Chain.Chain.M2_2
+  ```
+- `ObeliskPairing.Chain.Chain.s2_2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s2_2 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_2 =
+      ObeliskPairing.Chain.Chain.M2_3
+  ```
+- `ObeliskPairing.Chain.Chain.a2_0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a2_0 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_0 0 =
+      ObeliskPairing.Chain.Chain.M2_0
+  ```
+- `ObeliskPairing.Chain.Chain.a2_1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a2_1 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_0 1 =
+      ObeliskPairing.Chain.Chain.M2_1
+  ```
+- `ObeliskPairing.Chain.Chain.a2_2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a2_2 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_0 2 =
+      ObeliskPairing.Chain.Chain.M2_2
+  ```
+- `ObeliskPairing.Chain.Chain.a2_3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a2_3 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_0 3 =
+      ObeliskPairing.Chain.Chain.M2_3
+  ```
+- `ObeliskPairing.Chain.Chain.pxp_2` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.pxp_2 :
+    (ObeliskPairing.Chain.Chain.states 2).length = 3 ∧
+      List.take 2 (ObeliskPairing.Chain.Chain.states 2) = [0, 1] ∧
+        (∀ (k : Nat),
+            k < 3 →
+              ObeliskPairing.Chain.Chain.entry
+                  (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 2) (ObeliskPairing.Chain.Chain.Pm 2) k)
+                  0 1 =
+                0) ∧
+          ObeliskPairing.Chain.Chain.entry
+              (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 2) (ObeliskPairing.Chain.Chain.Pm 2) 3) 0
+              1 =
+            -(↑(ObeliskPairing.Chain.Chain.dfact 3) : Int)
+  ```
+- `ObeliskPairing.Chain.Chain.H3_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.H3_eq : ObeliskPairing.Chain.Chain.Hm 3 = ObeliskPairing.Chain.Chain.H3
+  ```
+- `ObeliskPairing.Chain.Chain.P3_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.P3_eq : ObeliskPairing.Chain.Chain.Pm 3 = ObeliskPairing.Chain.Chain.M3_0
+  ```
+- `ObeliskPairing.Chain.Chain.s3_0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s3_0 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 =
+      ObeliskPairing.Chain.Chain.M3_1
+  ```
+- `ObeliskPairing.Chain.Chain.s3_1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s3_1 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_1 =
+      ObeliskPairing.Chain.Chain.M3_2
+  ```
+- `ObeliskPairing.Chain.Chain.s3_2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s3_2 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_2 =
+      ObeliskPairing.Chain.Chain.M3_3
+  ```
+- `ObeliskPairing.Chain.Chain.s3_3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s3_3 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_3 =
+      ObeliskPairing.Chain.Chain.M3_4
+  ```
+- `ObeliskPairing.Chain.Chain.s3_4` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s3_4 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_4 =
+      ObeliskPairing.Chain.Chain.M3_5
+  ```
+- `ObeliskPairing.Chain.Chain.a3_0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a3_0 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 0 =
+      ObeliskPairing.Chain.Chain.M3_0
+  ```
+- `ObeliskPairing.Chain.Chain.a3_1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a3_1 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 1 =
+      ObeliskPairing.Chain.Chain.M3_1
+  ```
+- `ObeliskPairing.Chain.Chain.a3_2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a3_2 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 2 =
+      ObeliskPairing.Chain.Chain.M3_2
+  ```
+- `ObeliskPairing.Chain.Chain.a3_3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a3_3 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 3 =
+      ObeliskPairing.Chain.Chain.M3_3
+  ```
+- `ObeliskPairing.Chain.Chain.a3_4` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a3_4 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 4 =
+      ObeliskPairing.Chain.Chain.M3_4
+  ```
+- `ObeliskPairing.Chain.Chain.a3_5` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a3_5 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 5 =
+      ObeliskPairing.Chain.Chain.M3_5
+  ```
+- `ObeliskPairing.Chain.Chain.pxp_3` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.pxp_3 :
+    (ObeliskPairing.Chain.Chain.states 3).length = 5 ∧
+      List.take 2 (ObeliskPairing.Chain.Chain.states 3) = [0, 1] ∧
+        (∀ (k : Nat),
+            k < 5 →
+              ObeliskPairing.Chain.Chain.entry
+                  (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 3) (ObeliskPairing.Chain.Chain.Pm 3) k)
+                  0 1 =
+                0) ∧
+          ObeliskPairing.Chain.Chain.entry
+              (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 3) (ObeliskPairing.Chain.Chain.Pm 3) 5) 0
+              1 =
+            -(↑(ObeliskPairing.Chain.Chain.dfact 5) : Int)
+  ```
+- `ObeliskPairing.Chain.Chain.H4_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.H4_eq : ObeliskPairing.Chain.Chain.Hm 4 = ObeliskPairing.Chain.Chain.H4
+  ```
+- `ObeliskPairing.Chain.Chain.P4_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.P4_eq : ObeliskPairing.Chain.Chain.Pm 4 = ObeliskPairing.Chain.Chain.M4_0
+  ```
+- `ObeliskPairing.Chain.Chain.s4_0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s4_0 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 =
+      ObeliskPairing.Chain.Chain.M4_1
+  ```
+- `ObeliskPairing.Chain.Chain.s4_1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s4_1 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_1 =
+      ObeliskPairing.Chain.Chain.M4_2
+  ```
+- `ObeliskPairing.Chain.Chain.s4_2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s4_2 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_2 =
+      ObeliskPairing.Chain.Chain.M4_3
+  ```
+- `ObeliskPairing.Chain.Chain.s4_3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s4_3 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_3 =
+      ObeliskPairing.Chain.Chain.M4_4
+  ```
+- `ObeliskPairing.Chain.Chain.s4_4` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s4_4 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_4 =
+      ObeliskPairing.Chain.Chain.M4_5
+  ```
+- `ObeliskPairing.Chain.Chain.s4_5` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s4_5 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_5 =
+      ObeliskPairing.Chain.Chain.M4_6
+  ```
+- `ObeliskPairing.Chain.Chain.s4_6` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s4_6 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_6 =
+      ObeliskPairing.Chain.Chain.M4_7
+  ```
+- `ObeliskPairing.Chain.Chain.a4_0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a4_0 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 0 =
+      ObeliskPairing.Chain.Chain.M4_0
+  ```
+- `ObeliskPairing.Chain.Chain.a4_1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a4_1 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 1 =
+      ObeliskPairing.Chain.Chain.M4_1
+  ```
+- `ObeliskPairing.Chain.Chain.a4_2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a4_2 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 2 =
+      ObeliskPairing.Chain.Chain.M4_2
+  ```
+- `ObeliskPairing.Chain.Chain.a4_3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a4_3 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 3 =
+      ObeliskPairing.Chain.Chain.M4_3
+  ```
+- `ObeliskPairing.Chain.Chain.a4_4` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a4_4 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 4 =
+      ObeliskPairing.Chain.Chain.M4_4
+  ```
+- `ObeliskPairing.Chain.Chain.a4_5` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a4_5 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 5 =
+      ObeliskPairing.Chain.Chain.M4_5
+  ```
+- `ObeliskPairing.Chain.Chain.a4_6` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a4_6 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 6 =
+      ObeliskPairing.Chain.Chain.M4_6
+  ```
+- `ObeliskPairing.Chain.Chain.a4_7` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a4_7 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 7 =
+      ObeliskPairing.Chain.Chain.M4_7
+  ```
+- `ObeliskPairing.Chain.Chain.pxp_4` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.pxp_4 :
+    (ObeliskPairing.Chain.Chain.states 4).length = 8 ∧
+      List.take 2 (ObeliskPairing.Chain.Chain.states 4) = [0, 1] ∧
+        (∀ (k : Nat),
+            k < 7 →
+              ObeliskPairing.Chain.Chain.entry
+                  (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 4) (ObeliskPairing.Chain.Chain.Pm 4) k)
+                  0 1 =
+                0) ∧
+          ObeliskPairing.Chain.Chain.entry
+              (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 4) (ObeliskPairing.Chain.Chain.Pm 4) 7) 0
+              1 =
+            -(↑(ObeliskPairing.Chain.Chain.dfact 7) : Int)
+  ```
+- `ObeliskPairing.Chain.Chain.H5_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.H5_eq : ObeliskPairing.Chain.Chain.Hm 5 = ObeliskPairing.Chain.Chain.H5
+  ```
+- `ObeliskPairing.Chain.Chain.P5_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.P5_eq : ObeliskPairing.Chain.Chain.Pm 5 = ObeliskPairing.Chain.Chain.M5_0
+  ```
+- `ObeliskPairing.Chain.Chain.s5_0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s5_0 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 =
+      ObeliskPairing.Chain.Chain.M5_1
+  ```
+- `ObeliskPairing.Chain.Chain.s5_1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s5_1 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_1 =
+      ObeliskPairing.Chain.Chain.M5_2
+  ```
+- `ObeliskPairing.Chain.Chain.s5_2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s5_2 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_2 =
+      ObeliskPairing.Chain.Chain.M5_3
+  ```
+- `ObeliskPairing.Chain.Chain.s5_3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s5_3 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_3 =
+      ObeliskPairing.Chain.Chain.M5_4
+  ```
+- `ObeliskPairing.Chain.Chain.s5_4` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s5_4 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_4 =
+      ObeliskPairing.Chain.Chain.M5_5
+  ```
+- `ObeliskPairing.Chain.Chain.s5_5` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s5_5 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_5 =
+      ObeliskPairing.Chain.Chain.M5_6
+  ```
+- `ObeliskPairing.Chain.Chain.s5_6` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s5_6 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_6 =
+      ObeliskPairing.Chain.Chain.M5_7
+  ```
+- `ObeliskPairing.Chain.Chain.s5_7` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s5_7 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_7 =
+      ObeliskPairing.Chain.Chain.M5_8
+  ```
+- `ObeliskPairing.Chain.Chain.s5_8` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.s5_8 :
+    ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_8 =
+      ObeliskPairing.Chain.Chain.M5_9
+  ```
+- `ObeliskPairing.Chain.Chain.a5_0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a5_0 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 0 =
+      ObeliskPairing.Chain.Chain.M5_0
+  ```
+- `ObeliskPairing.Chain.Chain.a5_1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a5_1 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 1 =
+      ObeliskPairing.Chain.Chain.M5_1
+  ```
+- `ObeliskPairing.Chain.Chain.a5_2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a5_2 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 2 =
+      ObeliskPairing.Chain.Chain.M5_2
+  ```
+- `ObeliskPairing.Chain.Chain.a5_3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a5_3 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 3 =
+      ObeliskPairing.Chain.Chain.M5_3
+  ```
+- `ObeliskPairing.Chain.Chain.a5_4` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a5_4 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 4 =
+      ObeliskPairing.Chain.Chain.M5_4
+  ```
+- `ObeliskPairing.Chain.Chain.a5_5` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a5_5 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 5 =
+      ObeliskPairing.Chain.Chain.M5_5
+  ```
+- `ObeliskPairing.Chain.Chain.a5_6` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a5_6 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 6 =
+      ObeliskPairing.Chain.Chain.M5_6
+  ```
+- `ObeliskPairing.Chain.Chain.a5_7` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a5_7 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 7 =
+      ObeliskPairing.Chain.Chain.M5_7
+  ```
+- `ObeliskPairing.Chain.Chain.a5_8` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a5_8 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 8 =
+      ObeliskPairing.Chain.Chain.M5_8
+  ```
+- `ObeliskPairing.Chain.Chain.a5_9` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.a5_9 :
+    ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 9 =
+      ObeliskPairing.Chain.Chain.M5_9
+  ```
+- `ObeliskPairing.Chain.Chain.pxp_5` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.pxp_5 :
+    (ObeliskPairing.Chain.Chain.states 5).length = 13 ∧
+      List.take 2 (ObeliskPairing.Chain.Chain.states 5) = [0, 1] ∧
+        (∀ (k : Nat),
+            k < 9 →
+              ObeliskPairing.Chain.Chain.entry
+                  (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 5) (ObeliskPairing.Chain.Chain.Pm 5) k)
+                  0 1 =
+                0) ∧
+          ObeliskPairing.Chain.Chain.entry
+              (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 5) (ObeliskPairing.Chain.Chain.Pm 5) 9) 0
+              1 =
+            -(↑(ObeliskPairing.Chain.Chain.dfact 9) : Int)
+  ```
+- `ObeliskPairing.Chain.Chain.pw_iff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.pw_iff {a b p q : Nat} (hb : 0 < b) (hab : b < a) (h2 : q * a ^ 2 ≤ p * b ^ 2)
+    (h3 : p * b ^ 3 < q * a ^ 3) (e : Nat) : q * a ^ e ≤ p * b ^ e ↔ e ≤ 2
+  ```
+- `ObeliskPairing.Chain.Chain.cancel3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.cancel3 (p q A B C D : Nat) (hA : 0 < A) (hC : 0 < C) :
+    q * (A * B * C) ≤ p * (A * (D * C)) ↔ q * B ≤ p * D
+  ```
+- `ObeliskPairing.Chain.Chain.construction` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.construction (a b p q n : Nat) (hb : 0 < b) (hab : b < a) (h2 : q * a ^ 2 ≤ p * b ^ 2)
+    (h3 : p * b ^ 3 < q * a ^ 3) (i j : Nat) (hi : i < n) (hj : j < n) :
+    ObeliskPairing.Chain.Chain.AdmR p q (ObeliskPairing.Chain.Chain.xs a b n i) (ObeliskPairing.Chain.Chain.ys a b n j) ↔
+      i ≤ j + 1 ∧ j ≤ i + 1
+  ```
+- `ObeliskPairing.Chain.Chain.inst_values` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.inst_values :
+    List.map (ObeliskPairing.Chain.Chain.xs 4 3 6) (List.range 6) = [729, 972, 1296, 1728, 2304, 3072] ∧
+      List.map (ObeliskPairing.Chain.Chain.ys 4 3 6) (List.range 6) = [972, 1296, 1728, 2304, 3072, 4096]
+  ```
+- `ObeliskPairing.Chain.Chain.inst_construction` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.inst_construction (i j : Fin 6) :
+    ObeliskPairing.Chain.Chain.AdmR 2 1 (ObeliskPairing.Chain.Chain.xs 4 3 6 (↑i : Nat))
+        (ObeliskPairing.Chain.Chain.ys 4 3 6 (↑j : Nat)) ↔
+      ObeliskPairing.Chain.Chain.Adm i j
+  ```
+- `ObeliskPairing.Chain.Chain.inst_construction_ranks` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.inst_construction_ranks :
+    List.map
+        (fun (i : Fin 6) =>
+          List.map Fin.val
+            (List.filter
+              (fun (j : Fin 6) =>
+                decide
+                  (ObeliskPairing.Chain.Chain.AdmR 2 1 (ObeliskPairing.Chain.Chain.xs 4 3 6 (↑i : Nat))
+                    (ObeliskPairing.Chain.Chain.ys 4 3 6 (↑j : Nat))))
+              (List.finRange 6)))
+        (List.finRange 6) =
+      [[0, 1], [0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5]]
+  ```
+- `ObeliskPairing.Chain.Chain.one_exchange_iff_one_bit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.one_exchange_iff_one_bit {L : Nat} {c c' : Fin L → Fin L}
+    (hc : ObeliskPairing.Chain.Chain.Legal c) (hc' : ObeliskPairing.Chain.Chain.Legal c') :
+    ObeliskPairing.Chain.Chain.OneExchange c c' ↔
+      ObeliskPairing.Chain.Chain.OneBit (ObeliskPairing.Chain.Chain.fc c) (ObeliskPairing.Chain.Chain.fc c')
+  ```
+- `ObeliskPairing.Chain.Chain.tuple_getD` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.tuple_getD (E : Nat → Bool) (k : Nat) :
+    k < 5 → (ObeliskPairing.Chain.Chain.tupleOf E).getD k false = E k
+  ```
+- `ObeliskPairing.Chain.Chain.onebit_iff_T` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.onebit_iff_T {E E' : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE 6 E)
+    (hE' : ObeliskPairing.Chain.Chain.ValidE 6 E') :
+    ObeliskPairing.Chain.Chain.OneBit E E' ↔
+      ObeliskPairing.Chain.Chain.oneBitT (ObeliskPairing.Chain.Chain.tupleOf E) (ObeliskPairing.Chain.Chain.tupleOf E') =
+        true
+  ```
+- `ObeliskPairing.Chain.Chain.flip_table` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.flip_table :
+    (ObeliskPairing.Chain.Chain.good.all fun (t : List Bool) =>
+        ObeliskPairing.Chain.Chain.good.all fun (t' : List Bool) =>
+          ObeliskPairing.Chain.Chain.single1
+              (ObeliskPairing.Chain.Chain.maskT t ^^^ ObeliskPairing.Chain.Chain.maskT t') ==
+            ObeliskPairing.Chain.Chain.oneBitT t t') =
+      true
+  ```
+- `ObeliskPairing.Chain.Chain.good_masks` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.good_masks :
+    List.map ObeliskPairing.Chain.Chain.maskT ObeliskPairing.Chain.Chain.good = ObeliskPairing.Chain.Chain.states 5
+  ```
+- `ObeliskPairing.Chain.Chain.inst_mask_mem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.inst_mask_mem {c : Fin 6 → Fin 6} (h : ObeliskPairing.Chain.Chain.InstLegal c) :
+    ObeliskPairing.Chain.Chain.maskT (ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c)) ∈
+      ObeliskPairing.Chain.Chain.states 5
+  ```
+- `ObeliskPairing.Chain.Chain.inst_adjacency` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.inst_adjacency {c c' : Fin 6 → Fin 6} (h : ObeliskPairing.Chain.Chain.InstLegal c)
+    (h' : ObeliskPairing.Chain.Chain.InstLegal c') :
+    ObeliskPairing.Chain.Chain.OneExchange c c' ↔
+      ObeliskPairing.Chain.Chain.single1
+          (ObeliskPairing.Chain.Chain.maskT (ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c)) ^^^
+            ObeliskPairing.Chain.Chain.maskT (ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c'))) =
+        true
+  ```
+- `ObeliskPairing.FMove.FMove.list_sum_mul` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.list_sum_mul {α : Type} (l : List α) (f : α → Int) (c : Int) :
+    (List.map (fun (k : α) => f k * c) l).sum = (List.map f l).sum * c
+  ```
+- `ObeliskPairing.FMove.FMove.list_sum_neg` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.list_sum_neg {α : Type} (l : List α) (f : α → Int) :
+    (List.map (fun (k : α) => -f k) l).sum = -(List.map f l).sum
+  ```
+- `ObeliskPairing.FMove.FMove.sum_mul` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.sum_mul {n : Nat} (f : Fin n → Int) (c : Int) :
+    (ObeliskPairing.FMove.FMove.sum fun (k : Fin n) => f k * c) = ObeliskPairing.FMove.FMove.sum f * c
+  ```
+- `ObeliskPairing.FMove.FMove.sum_neg` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.sum_neg {n : Nat} (f : Fin n → Int) :
+    (ObeliskPairing.FMove.FMove.sum fun (k : Fin n) => -f k) = -ObeliskPairing.FMove.FMove.sum f
+  ```
+- `ObeliskPairing.FMove.FMove.sum_congr` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.sum_congr {n : Nat} {f g : Fin n → Int} (h : ∀ (k : Fin n), f k = g k) :
+    ObeliskPairing.FMove.FMove.sum f = ObeliskPairing.FMove.FMove.sum g
+  ```
+- `ObeliskPairing.FMove.FMove.fin2_cases` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.fin2_cases {P : Fin 2 → Prop} (h0 : P 0) (h1 : P 1) (a : Fin 2) : P a
+  ```
+- `ObeliskPairing.FMove.FMove.sysK_run` (axioms: none)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.sysK_run {n : Nat} (HK : ObeliskPairing.FMove.FMove.Mat n)
+    (BK pK : ObeliskPairing.FMove.FMove.Vec n) (c c' : Int) (us : List Int) (y : ObeliskPairing.FMove.FMove.Vec n) :
+    (ObeliskPairing.FMove.FMove.sysK HK BK pK c).run y us = (ObeliskPairing.FMove.FMove.sysK HK BK pK c').run y us
+  ```
+- `ObeliskPairing.FMove.FMove.kron_tens` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.kron_tens {n : Nat} (h : ObeliskPairing.FMove.FMove.Mat n)
+    (T : ObeliskPairing.FMove.FMove.M2) (y : ObeliskPairing.FMove.FMove.Vec n) (v : ObeliskPairing.FMove.FMove.V2) :
+    ObeliskPairing.FMove.FMove.kron h T (ObeliskPairing.FMove.FMove.tens y v) =
+      ObeliskPairing.FMove.FMove.tens (ObeliskPairing.FMove.FMove.mv h y) (ObeliskPairing.FMove.FMove.app2 T v)
+  ```
+- `ObeliskPairing.FMove.FMove.app2_one` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.app2_one (v : ObeliskPairing.FMove.FMove.V2) :
+    ObeliskPairing.FMove.FMove.app2 ObeliskPairing.FMove.FMove.one2 v = v
+  ```
+- `ObeliskPairing.FMove.FMove.list_sum_add` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.list_sum_add {α : Type} (l : List α) (f g : α → Int) :
+    (List.map (fun (k : α) => f k + g k) l).sum = (List.map f l).sum + (List.map g l).sum
+  ```
+- `ObeliskPairing.FMove.FMove.sum_add` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.sum_add {n : Nat} (f g : Fin n → Int) :
+    (ObeliskPairing.FMove.FMove.sum fun (k : Fin n) => f k + g k) =
+      ObeliskPairing.FMove.FMove.sum f + ObeliskPairing.FMove.FMove.sum g
+  ```
+- `ObeliskPairing.FMove.FMove.dotT_add` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.dotT_add {n : Nat} (P x y : ObeliskPairing.FMove.FMove.TV n) :
+    ObeliskPairing.FMove.FMove.dotT P (ObeliskPairing.FMove.FMove.addT x y) =
+      ObeliskPairing.FMove.FMove.dotT P x + ObeliskPairing.FMove.FMove.dotT P y
+  ```
+- `ObeliskPairing.FMove.FMove.dotT_tens` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.dotT_tens {n : Nat} (p x : ObeliskPairing.FMove.FMove.Vec n)
+    (w v : ObeliskPairing.FMove.FMove.V2) :
+    ObeliskPairing.FMove.FMove.dotT (ObeliskPairing.FMove.FMove.tens p w) (ObeliskPairing.FMove.FMove.tens x v) =
+      ObeliskPairing.FMove.FMove.dotV w v * ObeliskPairing.FMove.FMove.dotK p x
+  ```
+- `ObeliskPairing.FMove.FMove.spectator_tensor` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.spectator_tensor {n : Nat} (HK : ObeliskPairing.FMove.FMove.Mat n)
+    (BK pK : ObeliskPairing.FMove.FMove.Vec n) (v w : ObeliskPairing.FMove.FMove.V2) (us : List Int)
+    (y : ObeliskPairing.FMove.FMove.Vec n) :
+    (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+            (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK w)).read
+        ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+              (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK w)).run
+          (ObeliskPairing.FMove.FMove.tens y v) us) =
+      (ObeliskPairing.FMove.FMove.sysK HK BK pK (ObeliskPairing.FMove.FMove.dotV w v)).read
+        ((ObeliskPairing.FMove.FMove.sysK HK BK pK (ObeliskPairing.FMove.FMove.dotV w v)).run y us)
+  ```
+- `ObeliskPairing.FMove.FMove.spectator_fixed_port` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.spectator_fixed_port {n : Nat} (HK : ObeliskPairing.FMove.FMove.Mat n)
+    (BK pK y : ObeliskPairing.FMove.FMove.Vec n) (v w : ObeliskPairing.FMove.FMove.V2) (us : List Int) :
+    (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+            (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK w)).read
+        ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+              (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK w)).run
+          (ObeliskPairing.FMove.FMove.tens y v) us) =
+      ObeliskPairing.FMove.FMove.dotV w v *
+        (ObeliskPairing.FMove.FMove.sysK HK BK pK 1).read ((ObeliskPairing.FMove.FMove.sysK HK BK pK 1).run y us)
+  ```
+- `ObeliskPairing.FMove.FMove.spectator_port_moves_with_state` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.spectator_port_moves_with_state {n : Nat} (HK : ObeliskPairing.FMove.FMove.Mat n)
+    (BK pK y : ObeliskPairing.FMove.FMove.Vec n) (v v' : ObeliskPairing.FMove.FMove.V2) (us : List Int) :
+    (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+              (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK v)).read
+          ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+                (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK v)).run
+            (ObeliskPairing.FMove.FMove.tens y v) us) *
+        ObeliskPairing.FMove.FMove.dotV v' v' =
+      (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+              (ObeliskPairing.FMove.FMove.tens BK v') (ObeliskPairing.FMove.FMove.tens pK v')).read
+          ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+                (ObeliskPairing.FMove.FMove.tens BK v') (ObeliskPairing.FMove.FMove.tens pK v')).run
+            (ObeliskPairing.FMove.FMove.tens y v') us) *
+        ObeliskPairing.FMove.FMove.dotV v v
+  ```
+- `ObeliskPairing.FMove.FMove.Fm_sq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.Fm_sq (a b : Fin 2) :
+    ObeliskPairing.FMove.FMove.mm ObeliskPairing.FMove.FMove.Fm ObeliskPairing.FMove.FMove.Fm a b =
+      2 * ObeliskPairing.FMove.FMove.one2 a b
+  ```
+- `ObeliskPairing.FMove.FMove.q0_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.q0_eq (a : Fin 2) :
+    ObeliskPairing.FMove.FMove.app2 ObeliskPairing.FMove.FMove.Fm ObeliskPairing.FMove.FMove.e0 a =
+      ObeliskPairing.FMove.FMove.q0 a
+  ```
+- `ObeliskPairing.FMove.FMove.q1_eq` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.q1_eq (a : Fin 2) :
+    ObeliskPairing.FMove.FMove.app2 ObeliskPairing.FMove.FMove.Fm ObeliskPairing.FMove.FMove.e1 a =
+      ObeliskPairing.FMove.FMove.q1 a
+  ```
+- `ObeliskPairing.FMove.FMove.Pi_P_is_Fmove_in_Q` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.Pi_P_is_Fmove_in_Q :
+    (ObeliskPairing.FMove.FMove.PiP 0 1 = 0 ∧ ObeliskPairing.FMove.FMove.PiP 1 0 = 0) ∧
+      ∀ (a b : Fin 2),
+        ObeliskPairing.FMove.FMove.mm ObeliskPairing.FMove.FMove.Fm
+            (ObeliskPairing.FMove.FMove.mm ObeliskPairing.FMove.FMove.PiP ObeliskPairing.FMove.FMove.Fm) a b =
+          1
+  ```
+- `ObeliskPairing.FMove.FMove.Z_is_pure_Fmove_in_Q` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.Z_is_pure_Fmove_in_Q :
+    (ObeliskPairing.FMove.FMove.Zm 0 1 = 0 ∧ ObeliskPairing.FMove.FMove.Zm 1 0 = 0) ∧
+      ∀ (a b : Fin 2),
+        ObeliskPairing.FMove.FMove.mm ObeliskPairing.FMove.FMove.Fm
+            (ObeliskPairing.FMove.FMove.mm ObeliskPairing.FMove.FMove.Zm ObeliskPairing.FMove.FMove.Fm) a b =
+          if a = b then 0 else 2
+  ```
+- `ObeliskPairing.FMove.FMove.list_sum_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.list_sum_zero {α : Type} (l : List α) : (List.map (fun (x : α) => 0) l).sum = 0
+  ```
+- `ObeliskPairing.FMove.FMove.dotT_zero_drive` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.dotT_zero_drive {n : Nat} (P B : ObeliskPairing.FMove.FMove.TV n) :
+    (ObeliskPairing.FMove.FMove.dotT P fun (i : Fin n) (a : Fin 2) => 0 * B i a) = 0
+  ```
+- `ObeliskPairing.FMove.FMove.first_reading` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.first_reading {n : Nat} (HK h : ObeliskPairing.FMove.FMove.Mat n)
+    (T : ObeliskPairing.FMove.FMove.M2) (BK p y : ObeliskPairing.FMove.FMove.Vec n) (v : ObeliskPairing.FMove.FMove.V2) :
+    ObeliskPairing.FMove.FMove.rd1 HK h T BK p y v =
+      ObeliskPairing.FMove.FMove.dotK p (ObeliskPairing.FMove.FMove.mv HK y) * ObeliskPairing.FMove.FMove.dotV v v +
+        ObeliskPairing.FMove.FMove.dotK p (ObeliskPairing.FMove.FMove.mv h y) *
+          ObeliskPairing.FMove.FMove.dotV v (ObeliskPairing.FMove.FMove.app2 T v)
+  ```
+- `ObeliskPairing.FMove.FMove.norm_e0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.norm_e0 :
+    ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0 ObeliskPairing.FMove.FMove.e0 = 1
+  ```
+- `ObeliskPairing.FMove.FMove.norm_e1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.norm_e1 :
+    ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e1 ObeliskPairing.FMove.FMove.e1 = 1
+  ```
+- `ObeliskPairing.FMove.FMove.norm_q0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.norm_q0 :
+    ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0 ObeliskPairing.FMove.FMove.q0 = 2
+  ```
+- `ObeliskPairing.FMove.FMove.norm_q1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.norm_q1 :
+    ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q1 ObeliskPairing.FMove.FMove.q1 = 2
+  ```
+- `ObeliskPairing.FMove.FMove.mean_e0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.mean_e0 (T : ObeliskPairing.FMove.FMove.M2) :
+    ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0
+        (ObeliskPairing.FMove.FMove.app2 T ObeliskPairing.FMove.FMove.e0) =
+      T 0 0
+  ```
+- `ObeliskPairing.FMove.FMove.mean_e1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.mean_e1 (T : ObeliskPairing.FMove.FMove.M2) :
+    ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e1
+        (ObeliskPairing.FMove.FMove.app2 T ObeliskPairing.FMove.FMove.e1) =
+      T 1 1
+  ```
+- `ObeliskPairing.FMove.FMove.mean_q0` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.mean_q0 (T : ObeliskPairing.FMove.FMove.M2) :
+    ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0
+        (ObeliskPairing.FMove.FMove.app2 T ObeliskPairing.FMove.FMove.q0) =
+      T 0 0 + T 0 1 + T 1 0 + T 1 1
+  ```
+- `ObeliskPairing.FMove.FMove.mean_q1` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.mean_q1 (T : ObeliskPairing.FMove.FMove.M2) :
+    ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q1
+        (ObeliskPairing.FMove.FMove.app2 T ObeliskPairing.FMove.FMove.q1) =
+      T 0 0 - T 0 1 - T 1 0 + T 1 1
+  ```
+- `ObeliskPairing.FMove.FMove.nonscalar_sees` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.nonscalar_sees {n : Nat} (HK h : ObeliskPairing.FMove.FMove.Mat n)
+    (T : ObeliskPairing.FMove.FMove.M2) (BK p y : ObeliskPairing.FMove.FMove.Vec n) (hsym : T 0 1 = T 1 0)
+    (hns : ¬(T 0 1 = 0 ∧ T 0 0 = T 1 1))
+    (hc : ObeliskPairing.FMove.FMove.dotK p (ObeliskPairing.FMove.FMove.mv h y) ≠ 0) :
+    ∃ (v : ObeliskPairing.FMove.FMove.V2),
+      v ∈
+          [ObeliskPairing.FMove.FMove.e0, ObeliskPairing.FMove.FMove.e1, ObeliskPairing.FMove.FMove.q0,
+            ObeliskPairing.FMove.FMove.q1] ∧
+        ∃ (v' : ObeliskPairing.FMove.FMove.V2),
+          v' ∈
+              [ObeliskPairing.FMove.FMove.e0, ObeliskPairing.FMove.FMove.e1, ObeliskPairing.FMove.FMove.q0,
+                ObeliskPairing.FMove.FMove.q1] ∧
+            ObeliskPairing.FMove.FMove.rd1 HK h T BK p y v * ObeliskPairing.FMove.FMove.dotV v' v' ≠
+              ObeliskPairing.FMove.FMove.rd1 HK h T BK p y v' * ObeliskPairing.FMove.FMove.dotV v v
+  ```
+- `ObeliskPairing.FMove.FMove.PiP_nonscalar` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.PiP_nonscalar :
+    ObeliskPairing.FMove.FMove.PiP 0 1 = ObeliskPairing.FMove.FMove.PiP 1 0 ∧
+      ¬(ObeliskPairing.FMove.FMove.PiP 0 1 = 0 ∧ ObeliskPairing.FMove.FMove.PiP 0 0 = ObeliskPairing.FMove.FMove.PiP 1 1)
+  ```
+- `ObeliskPairing.FMove.FMove.PiP_means` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.PiP_means :
+    ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0
+          (ObeliskPairing.FMove.FMove.app2 ObeliskPairing.FMove.FMove.PiP ObeliskPairing.FMove.FMove.e0) =
+        1 ∧
+      ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0
+          (ObeliskPairing.FMove.FMove.app2 ObeliskPairing.FMove.FMove.PiP ObeliskPairing.FMove.FMove.q0) =
+        1
+  ```
+- `ObeliskPairing.FMove.FMove.converse_3a` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.converse_3a :
+    ObeliskPairing.FMove.FMove.rd
+            (ObeliskPairing.FMove.FMove.kron ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.one2)
+            ObeliskPairing.FMove.FMove.e0 [0] *
+          ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0 ObeliskPairing.FMove.FMove.q0 =
+        ObeliskPairing.FMove.FMove.rd
+            (ObeliskPairing.FMove.FMove.kron ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.one2)
+            ObeliskPairing.FMove.FMove.q0 [0] *
+          ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0 ObeliskPairing.FMove.FMove.e0 ∧
+      ObeliskPairing.FMove.FMove.rd
+            (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+              ObeliskPairing.FMove.FMove.PiP)
+            ObeliskPairing.FMove.FMove.e0 [0] =
+          1 ∧
+        ObeliskPairing.FMove.FMove.rd
+              (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+                ObeliskPairing.FMove.FMove.PiP)
+              ObeliskPairing.FMove.FMove.q0 [0] =
+            1 ∧
+          ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0 ObeliskPairing.FMove.FMove.q0 = 2 ∧
+            ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0 ObeliskPairing.FMove.FMove.e0 = 1 ∧
+              ObeliskPairing.FMove.FMove.rd
+                    (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+                      ObeliskPairing.FMove.FMove.PiP)
+                    ObeliskPairing.FMove.FMove.e0 [0] *
+                  ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0 ObeliskPairing.FMove.FMove.q0 ≠
+                ObeliskPairing.FMove.FMove.rd
+                    (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+                      ObeliskPairing.FMove.FMove.PiP)
+                    ObeliskPairing.FMove.FMove.q0 [0] *
+                  ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0 ObeliskPairing.FMove.FMove.e0
+  ```
+- `ObeliskPairing.FMove.FMove.converse_3a_history` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.converse_3a_history :
+    ObeliskPairing.FMove.FMove.rd
+          (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+            ObeliskPairing.FMove.FMove.PiP)
+          ObeliskPairing.FMove.FMove.e0 [1, 0, 2] *
+        ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0 ObeliskPairing.FMove.FMove.q0 ≠
+      ObeliskPairing.FMove.FMove.rd
+          (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+            ObeliskPairing.FMove.FMove.PiP)
+          ObeliskPairing.FMove.FMove.q0 [1, 0, 2] *
+        ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0 ObeliskPairing.FMove.FMove.e0
+  ```
+- `ObeliskPairing.FMove.FMove.pureZ_sees_P` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.pureZ_sees_P :
+    ObeliskPairing.FMove.FMove.rd
+          (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+            ObeliskPairing.FMove.FMove.Zm)
+          ObeliskPairing.FMove.FMove.e0 [0] =
+        1 ∧
+      ObeliskPairing.FMove.FMove.rd
+          (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+            ObeliskPairing.FMove.FMove.Zm)
+          ObeliskPairing.FMove.FMove.e1 [0] =
+        -1
+  ```
+- `ObeliskPairing.FMove.FMove.zflip_kron_diag` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.zflip_kron_diag {n : Nat} (h : ObeliskPairing.FMove.FMove.Mat n)
+    (T : ObeliskPairing.FMove.FMove.M2) (h01 : T 0 1 = 0) (h10 : T 1 0 = 0) (x : ObeliskPairing.FMove.FMove.TV n) :
+    ObeliskPairing.FMove.FMove.zflip (ObeliskPairing.FMove.FMove.kron h T x) =
+      ObeliskPairing.FMove.FMove.kron h T (ObeliskPairing.FMove.FMove.zflip x)
+  ```
+- `ObeliskPairing.FMove.FMove.zflip_add` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.zflip_add {n : Nat} (x y : ObeliskPairing.FMove.FMove.TV n) :
+    ObeliskPairing.FMove.FMove.zflip (ObeliskPairing.FMove.FMove.addT x y) =
+      ObeliskPairing.FMove.FMove.addT (ObeliskPairing.FMove.FMove.zflip x) (ObeliskPairing.FMove.FMove.zflip y)
+  ```
+- `ObeliskPairing.FMove.FMove.zflip_q0` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.zflip_q0 {n : Nat} (y : ObeliskPairing.FMove.FMove.Vec n) :
+    ObeliskPairing.FMove.FMove.zflip (ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q0) =
+      ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q1
+  ```
+- `ObeliskPairing.FMove.FMove.q_channels_blind` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.q_channels_blind {n : Nat} (HK h : ObeliskPairing.FMove.FMove.Mat n)
+    (T : ObeliskPairing.FMove.FMove.M2) (h01 : T 0 1 = 0) (h10 : T 1 0 = 0) (BK pK y : ObeliskPairing.FMove.FMove.Vec n)
+    (us : List Int) :
+    (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.Hterm HK h T)
+            (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q1)
+            (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q1)).read
+        ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.Hterm HK h T)
+              (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q1)
+              (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q1)).run
+          (ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q1) us) =
+      (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.Hterm HK h T)
+            (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q0)
+            (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q0)).read
+        ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.Hterm HK h T)
+              (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q0)
+              (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q0)).run
+          (ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q0) us)
+  ```
+- `ObeliskPairing.FMove.FMove.wave3a_term_q_blind` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.FMove.FMove.wave3a_term_q_blind (BK pK y : ObeliskPairing.FMove.FMove.Vec 2) (us : List Int) :
+    (ObeliskPairing.FMove.FMove.sysT
+            (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+              ObeliskPairing.FMove.FMove.PiP)
+            (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q1)
+            (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q1)).read
+        ((ObeliskPairing.FMove.FMove.sysT
+              (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+                ObeliskPairing.FMove.FMove.PiP)
+              (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q1)
+              (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q1)).run
+          (ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q1) us) =
+      (ObeliskPairing.FMove.FMove.sysT
+            (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+              ObeliskPairing.FMove.FMove.PiP)
+            (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q0)
+            (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q0)).read
+        ((ObeliskPairing.FMove.FMove.sysT
+              (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+                ObeliskPairing.FMove.FMove.PiP)
+              (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q0)
+              (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q0)).run
+          (ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q0) us)
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad_supp {S Op : Type}
+    (A : ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op) (adj : S → S → Prop)
+    (H : List (Op × (S → Prop)))
+    (hH :
+      ∀ (t : Op × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+    A.SuppIn (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad A H a)
+      (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.nbhd adj X)
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow_supp {S Op : Type}
+    (A : ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op) (adj : S → S → Prop)
+    (H : List (Op × (S → Prop)))
+    (hH :
+      ∀ (t : Op × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+    A.SuppIn (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow A H k a)
+      (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball adj k X)
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg_cone_empty` (axioms: none)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg_cone_empty {S Op : Type} (z : Op)
+    (plus : Op → Op → Op) (H : List (Op × (S → Prop))) (a : Op) (k : Nat) :
+    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg S Op z plus).SuppIn
+      (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow
+        (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg S Op z plus) H k a)
+      fun (x : S) => False
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.allSupp_forces_abelian` (axioms: none)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.allSupp_forces_abelian {S Op : Type}
+    (A : ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op)
+    (h : ∀ (a : Op) (X : S → Prop), A.SuppIn a X) (a b : Op) : A.br a b = A.zero
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg_br_nonzero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg_br_nonzero :
+    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg Nat).br 2 3 ≠
+      (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg Nat).zero
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH_ok` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH_ok (n : Nat) (t : List Nat × (Nat → Prop)) :
+    t ∈ ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH n →
+      ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg.SuppIn t.fst t.snd ∧
+        ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal
+          ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj t.snd
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone (k : Nat) :
+    ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg.SuppIn
+      (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow
+        ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg
+        (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH 10) k [0])
+      (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball
+        ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj k fun (s : Nat) => s = 0)
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball2_not3` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball2_not3 :
+    ¬ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball
+        ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj 2 (fun (s : Nat) => s = 0) 3
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone_tight` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone_tight :
+    ¬ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg.SuppIn
+        (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow
+          ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg
+          (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH 10) 3 [0])
+        (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball
+          ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj 2 fun (s : Nat) => s = 0)
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_local` (axioms: none)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_local {S : Type} (T : S → Prop) :
+    ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal (fun (x x_1 : S) => True) T
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_ball_one` (axioms: none)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_ball_one {S : Type} (X : S → Prop) (x : S)
+    (hx : X x) (s : S) :
+    ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball (fun (x x_1 : S) => True) 1 X s
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.paired_ball_one` (axioms: none)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.paired_ball_one {S : Type} (adj : S → S → Prop)
+    (σ : S → S) (x : S) :
+    ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball (fun (t s : S) => adj t s ∨ s = σ t) 1
+      (fun (s : S) => s = x) (σ x)
+  ```
+- `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.triple_not_local` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.triple_not_local :
+    ¬ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal
+        ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj fun (s : Nat) => s = 0 ∨ s = 1 ∨ s = 2
+  ```
+- `ObeliskPairing.Locked.Locked.sum_map_zero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.sum_map_zero {α : Type} (f : α → Int) (l : List α) :
+    (∀ (t : α), t ∈ l → f t = 0) → (List.map f l).sum = 0
+  ```
+- `ObeliskPairing.Locked.Locked.sum_map_mul` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.sum_map_mul {α : Type} (c : Int) (f : α → Int) (l : List α) :
+    (List.map (fun (t : α) => c * f t) l).sum = c * (List.map f l).sum
+  ```
+- `ObeliskPairing.Locked.Locked.perm_sum` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.perm_sum {l1 l2 : List Int} (h : l1.Perm l2) : l1.sum = l2.sum
+  ```
+- `ObeliskPairing.Locked.Locked.ipS_smul_left` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.ipS_smul_left {S : Type} (ss : List S) (c : Int) (u v : S → Int) :
+    ObeliskPairing.Locked.Locked.ipS ss (fun (s : S) => c * u s) v = c * ObeliskPairing.Locked.Locked.ipS ss u v
+  ```
+- `ObeliskPairing.Locked.Locked.ipS_smul_right` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.ipS_smul_right {S : Type} (ss : List S) (c : Int) (u v : S → Int) :
+    (ObeliskPairing.Locked.Locked.ipS ss u fun (s : S) => c * v s) = c * ObeliskPairing.Locked.Locked.ipS ss u v
+  ```
+- `ObeliskPairing.Locked.Locked.ipS_comm` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.ipS_comm {S : Type} (ss : List S) (u v : S → Int) :
+    ObeliskPairing.Locked.Locked.ipS ss u v = ObeliskPairing.Locked.Locked.ipS ss v u
+  ```
+- `ObeliskPairing.Locked.Locked.ipS_zero_right` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.ipS_zero_right {S : Type} (ss : List S) (u : S → Int) :
+    (ObeliskPairing.Locked.Locked.ipS ss u fun (x : S) => 0) = 0
+  ```
+- `ObeliskPairing.Locked.Locked.lk_orth` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.lk_orth {C S : Type} [DecidableEq C] (cs : List C) (ss : List S) (ψ : C → S → Int)
+    {σ σ' : C} (hne : σ ≠ σ') :
+    ObeliskPairing.Locked.Locked.ip cs ss (ObeliskPairing.Locked.Locked.lk ψ σ) (ObeliskPairing.Locked.Locked.lk ψ σ') = 0
+  ```
+- `ObeliskPairing.Locked.Locked.gated_inSpan` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.gated_inSpan {C S : Type} [DecidableEq C] (ss : List S) (ψ : C → S → Int) (m : C → C)
+    (g : C → Bool) (x : C → S → Int) :
+    ObeliskPairing.Locked.Locked.InSpan ψ (ObeliskPairing.Locked.Locked.gated ss ψ m g x)
+  ```
+- `ObeliskPairing.Locked.Locked.gated_symm` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.gated_symm {C S : Type} [DecidableEq C] (cs : List C) (ss : List S) (ψ : C → S → Int)
+    (m : C → C) (g : C → Bool) (hm : ∀ (r : C), m (m r) = r) (hg : ∀ (r : C), g (m r) = g r)
+    (hperm : (List.map m cs).Perm cs) (x y : C → S → Int) :
+    ObeliskPairing.Locked.Locked.ip cs ss (ObeliskPairing.Locked.Locked.gated ss ψ m g x) y =
+      ObeliskPairing.Locked.Locked.ip cs ss x (ObeliskPairing.Locked.Locked.gated ss ψ m g y)
+  ```
+- `ObeliskPairing.Locked.Locked.coef_lk` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.coef_lk {C S : Type} [DecidableEq C] (ss : List S) (ψ : C → S → Int) (m : C → C)
+    (hm : ∀ (r : C), m (m r) = r) (σ r : C) :
+    ObeliskPairing.Locked.Locked.coef ss ψ (ObeliskPairing.Locked.Locked.lk ψ σ) (m r) =
+      if r = m σ then ObeliskPairing.Locked.Locked.ipS ss (ψ σ) (ψ σ) else 0
+  ```
+- `ObeliskPairing.Locked.Locked.gated_lk` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.gated_lk {C S : Type} [DecidableEq C] (ss : List S) (ψ : C → S → Int) (m : C → C)
+    (g : C → Bool) (hm : ∀ (r : C), m (m r) = r) (σ : C) :
+    ObeliskPairing.Locked.Locked.gated ss ψ m g (ObeliskPairing.Locked.Locked.lk ψ σ) = fun (r : C) (s : S) =>
+      (if g (m σ) = true then ObeliskPairing.Locked.Locked.ipS ss (ψ σ) (ψ σ) else 0) *
+        ObeliskPairing.Locked.Locked.lk ψ (m σ) r s
+  ```
+- `ObeliskPairing.Locked.Locked.Hpow_succ'` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.Hpow_succ' {X : Type} (H : X → X) (k : Nat) (x : X) :
+    ObeliskPairing.Locked.Locked.Hpow H (k + 1) x = ObeliskPairing.Locked.Locked.Hpow H k (H x)
+  ```
+- `ObeliskPairing.Locked.Locked.span_iter` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.span_iter {C S : Type} [DecidableEq C] (ψ : C → S → Int) (H : (C → S → Int) → C → S → Int)
+    (hspan : ∀ (x : C → S → Int), ObeliskPairing.Locked.Locked.InSpan ψ x → ObeliskPairing.Locked.Locked.InSpan ψ (H x))
+    (k : Nat) (x : C → S → Int) :
+    ObeliskPairing.Locked.Locked.InSpan ψ x →
+      ObeliskPairing.Locked.Locked.InSpan ψ (ObeliskPairing.Locked.Locked.Hpow H k x)
+  ```
+- `ObeliskPairing.Locked.Locked.diag_reading` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.diag_reading {C S : Type} [DecidableEq C] (cs : List C) (ss : List S) (ψ : C → S → Int)
+    (O : (S → Int) → S → Int) (hO : ∀ (c : Int) (u : S → Int), (O fun (s : S) => c * u s) = fun (s : S) => c * O u s)
+    (α β : C → Int) :
+    ObeliskPairing.Locked.Locked.ip cs ss (ObeliskPairing.Locked.Locked.Comb ψ α)
+        (ObeliskPairing.Locked.Locked.port O (ObeliskPairing.Locked.Locked.Comb ψ β)) =
+      (List.map (fun (r : C) => α r * β r * ObeliskPairing.Locked.Locked.ipS ss (ψ r) (O (ψ r))) cs).sum
+  ```
+- `ObeliskPairing.Locked.Locked.locked_reading` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.locked_reading {C S : Type} [DecidableEq C] (cs : List C) (ss : List S) (ψ : C → S → Int)
+    (O : (S → Int) → S → Int) (hO : ∀ (c : Int) (u : S → Int), (O fun (s : S) => c * u s) = fun (s : S) => c * O u s)
+    (H : (C → S → Int) → C → S → Int)
+    (hspan : ∀ (x : C → S → Int), ObeliskPairing.Locked.Locked.InSpan ψ x → ObeliskPairing.Locked.Locked.InSpan ψ (H x))
+    (a b : C → S → Int) (ha : ObeliskPairing.Locked.Locked.InSpan ψ a) (hb : ObeliskPairing.Locked.Locked.InSpan ψ b)
+    (k j : Nat) :
+    ∃ (α : C → Int),
+      ∃ (β : C → Int),
+        ObeliskPairing.Locked.Locked.Hpow H j a = ObeliskPairing.Locked.Locked.Comb ψ α ∧
+          ObeliskPairing.Locked.Locked.Hpow H (k - j) b = ObeliskPairing.Locked.Locked.Comb ψ β ∧
+            ObeliskPairing.Locked.Locked.ip cs ss (ObeliskPairing.Locked.Locked.Hpow H j a)
+                (ObeliskPairing.Locked.Locked.port O (ObeliskPairing.Locked.Locked.Hpow H (k - j) b)) =
+              (List.map (fun (r : C) => α r * β r * ObeliskPairing.Locked.Locked.ipS ss (ψ r) (O (ψ r))) cs).sum
+  ```
+- `ObeliskPairing.Locked.Locked.herm_shift` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.herm_shift {C S : Type} [DecidableEq C] (cs : List C) (ss : List S)
+    (H : (C → S → Int) → C → S → Int)
+    (hH :
+      ∀ (x y : C → S → Int),
+        ObeliskPairing.Locked.Locked.ip cs ss (H x) y = ObeliskPairing.Locked.Locked.ip cs ss x (H y))
+    (j : Nat) (x y : C → S → Int) :
+    ObeliskPairing.Locked.Locked.ip cs ss (ObeliskPairing.Locked.Locked.Hpow H j x) y =
+      ObeliskPairing.Locked.Locked.ip cs ss x (ObeliskPairing.Locked.Locked.Hpow H j y)
+  ```
+- `ObeliskPairing.Locked.Locked.locked_transcript` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.locked_transcript {C S : Type} [DecidableEq C] (cs : List C) (ss : List S)
+    (ψ : C → S → Int) (O : (S → Int) → S → Int)
+    (hO : ∀ (c : Int) (u : S → Int), (O fun (s : S) => c * u s) = fun (s : S) => c * O u s)
+    (H : (C → S → Int) → C → S → Int)
+    (hspan : ∀ (x : C → S → Int), ObeliskPairing.Locked.Locked.InSpan ψ x → ObeliskPairing.Locked.Locked.InSpan ψ (H x))
+    (hH :
+      ∀ (x y : C → S → Int),
+        ObeliskPairing.Locked.Locked.ip cs ss (H x) y = ObeliskPairing.Locked.Locked.ip cs ss x (H y))
+    (a b : C → S → Int) (ha : ObeliskPairing.Locked.Locked.InSpan ψ a) (hb : ObeliskPairing.Locked.Locked.InSpan ψ b)
+    (k j : Nat) :
+    ∃ (α : C → Int),
+      ∃ (β : C → Int),
+        ObeliskPairing.Locked.Locked.Hpow H j a = ObeliskPairing.Locked.Locked.Comb ψ α ∧
+          ObeliskPairing.Locked.Locked.Hpow H (k - j) b = ObeliskPairing.Locked.Locked.Comb ψ β ∧
+            ObeliskPairing.Locked.Locked.ip cs ss a
+                (ObeliskPairing.Locked.Locked.Hpow H j
+                  (ObeliskPairing.Locked.Locked.port O (ObeliskPairing.Locked.Locked.Hpow H (k - j) b))) =
+              (List.map (fun (r : C) => α r * β r * ObeliskPairing.Locked.Locked.ipS ss (ψ r) (O (ψ r))) cs).sum
+  ```
+- `ObeliskPairing.Locked.Locked.spin_overlap` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.spin_overlap :
+    ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiA
+          ObeliskPairing.Locked.Locked.psiA =
+        4 ∧
+      ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiB
+            ObeliskPairing.Locked.Locked.psiB =
+          4 ∧
+        ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiA
+            ObeliskPairing.Locked.Locked.psiB =
+          2
+  ```
+- `ObeliskPairing.Locked.Locked.Oz_hom` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.Oz_hom (c : Int) (u : Fin 16 → Int) :
+    (ObeliskPairing.Locked.Locked.Oz fun (s : Fin 16) => c * u s) = fun (s : Fin 16) =>
+      c * ObeliskPairing.Locked.Locked.Oz u s
+  ```
+- `ObeliskPairing.Locked.Locked.spin_readings` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.spin_readings :
+    ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiA
+          (ObeliskPairing.Locked.Locked.Oz ObeliskPairing.Locked.Locked.psiA) =
+        -4 ∧
+      ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiB
+            (ObeliskPairing.Locked.Locked.Oz ObeliskPairing.Locked.Locked.psiB) =
+          0 ∧
+        ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiA
+            (ObeliskPairing.Locked.Locked.Oz ObeliskPairing.Locked.Locked.psiB) =
+          -2
+  ```
+- `ObeliskPairing.Locked.Locked.m2_inv` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.m2_inv (r : Fin 2) :
+    ObeliskPairing.Locked.Locked.m2 (ObeliskPairing.Locked.Locked.m2 r) = r
+  ```
+- `ObeliskPairing.Locked.Locked.m2_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.m2_perm :
+    (List.map ObeliskPairing.Locked.Locked.m2 ObeliskPairing.Locked.Locked.cs2).Perm ObeliskPairing.Locked.Locked.cs2
+  ```
+- `ObeliskPairing.Locked.Locked.Hl_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.Hl_symm (x y : Fin 2 → Fin 16 → Int) :
+    ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+        (ObeliskPairing.Locked.Locked.Hl x) y =
+      ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16 x
+        (ObeliskPairing.Locked.Locked.Hl y)
+  ```
+- `ObeliskPairing.Locked.Locked.locked_orth_inst` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.locked_orth_inst :
+    ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+        (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)
+        (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 1) =
+      0
+  ```
+- `ObeliskPairing.Locked.Locked.locked_mixture_inst` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.locked_mixture_inst (a b : Fin 2 → Fin 16 → Int)
+    (ha : ObeliskPairing.Locked.Locked.InSpan ObeliskPairing.Locked.Locked.psi a)
+    (hb : ObeliskPairing.Locked.Locked.InSpan ObeliskPairing.Locked.Locked.psi b) (k j : Nat) :
+    ∃ (α : Fin 2 → Int),
+      ∃ (β : Fin 2 → Int),
+        ObeliskPairing.Locked.Locked.Hpow ObeliskPairing.Locked.Locked.Hl j a =
+            ObeliskPairing.Locked.Locked.Comb ObeliskPairing.Locked.Locked.psi α ∧
+          ObeliskPairing.Locked.Locked.Hpow ObeliskPairing.Locked.Locked.Hl (k - j) b =
+              ObeliskPairing.Locked.Locked.Comb ObeliskPairing.Locked.Locked.psi β ∧
+            ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16 a
+                (ObeliskPairing.Locked.Locked.Hpow ObeliskPairing.Locked.Locked.Hl j
+                  (ObeliskPairing.Locked.Locked.port ObeliskPairing.Locked.Locked.Oz
+                    (ObeliskPairing.Locked.Locked.Hpow ObeliskPairing.Locked.Locked.Hl (k - j) b))) =
+              (List.map
+                  (fun (r : Fin 2) =>
+                    α r * β r *
+                      ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16
+                        (ObeliskPairing.Locked.Locked.psi r)
+                        (ObeliskPairing.Locked.Locked.Oz (ObeliskPairing.Locked.Locked.psi r)))
+                  ObeliskPairing.Locked.Locked.cs2).sum
+  ```
+- `ObeliskPairing.Locked.Locked.locked_value` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.locked_value :
+    ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+        ObeliskPairing.Locked.Locked.aAB
+        (ObeliskPairing.Locked.Locked.port ObeliskPairing.Locked.Locked.Oz
+          (ObeliskPairing.Locked.Locked.Hl ObeliskPairing.Locked.Locked.aAB)) =
+      -16
+  ```
+- `ObeliskPairing.Locked.Locked.slip_moves_spin` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.slip_moves_spin :
+    (fun (s : Fin 16) => ObeliskPairing.Locked.Locked.psiA (ObeliskPairing.Locked.Locked.sw12 s)) =
+      ObeliskPairing.Locked.Locked.psiB
+  ```
+- `ObeliskPairing.Locked.Locked.slip_leaves_span` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.slip_leaves_span :
+    ¬ObeliskPairing.Locked.Locked.InSpan ObeliskPairing.Locked.Locked.psi
+        (ObeliskPairing.Locked.Locked.Ht (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0))
+  ```
+- `ObeliskPairing.Locked.Locked.slip_sees_overlap` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Locked.Locked.slip_sees_overlap :
+    ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+          (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)
+          (ObeliskPairing.Locked.Locked.Hl (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)) =
+        0 ∧
+      ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+            (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)
+            (ObeliskPairing.Locked.Locked.Ht (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)) =
+          2 ∧
+        ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+              (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)
+              (ObeliskPairing.Locked.Locked.port ObeliskPairing.Locked.Locked.Oz
+                (ObeliskPairing.Locked.Locked.Ht (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0))) =
+            -2 ∧
+          ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+              ObeliskPairing.Locked.Locked.aAB
+              (ObeliskPairing.Locked.Locked.port ObeliskPairing.Locked.Locked.Oz
+                (ObeliskPairing.Locked.Locked.Ht ObeliskPairing.Locked.Locked.aAB)) =
+            -20
+  ```
+- `ObeliskPairing.Majorana.Majorana.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.ad_supp {S Op : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Majorana.Majorana.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+    A.SuppIn (ObeliskPairing.Majorana.Majorana.ad A H a) (ObeliskPairing.Majorana.Majorana.nbhd adj X)
+  ```
+- `ObeliskPairing.Majorana.Majorana.adPow_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.adPow_supp {S Op : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Majorana.Majorana.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+    A.SuppIn (ObeliskPairing.Majorana.Majorana.adPow A H k a) (ObeliskPairing.Majorana.Majorana.ball adj k X)
+  ```
+- `ObeliskPairing.Majorana.Majorana.outside_cone_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.outside_cone_commutes {S Op : Type}
+    (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Majorana.Majorana.IsLocal adj t.snd)
+    (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+    (hfar : ∀ (s : S), ¬(ObeliskPairing.Majorana.Majorana.ball adj k X s ∧ Y s)) :
+    A.br (ObeliskPairing.Majorana.Majorana.adPow A H k a) b = A.zero
+  ```
+- `ObeliskPairing.Majorana.Majorana.ball_mono` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.ball_mono {S : Type} (adj : S → S → Prop) (X : S → Prop) {k K : Nat} :
+    k ≤ K → ∀ (s : S), ObeliskPairing.Majorana.Majorana.ball adj k X s → ObeliskPairing.Majorana.Majorana.ball adj K X s
+  ```
+- `ObeliskPairing.Majorana.Majorana.cone_spectator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.cone_spectator {S Op St : Type}
+    (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Majorana.Majorana.IsLocal adj t.snd)
+    (read : St → Op → Int) (ψ φ : St) (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (K : Nat)
+    (hagree : ∀ (b : Op), A.SuppIn b (ObeliskPairing.Majorana.Majorana.ball adj K X) → read ψ b = read φ b) (k : Nat) :
+    k ≤ K →
+      read ψ (ObeliskPairing.Majorana.Majorana.adPow A H k a) = read φ (ObeliskPairing.Majorana.Majorana.adPow A H k a)
+  ```
+- `ObeliskPairing.Majorana.Majorana.transcript_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.transcript_eq {S Op St : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Majorana.Majorana.IsLocal adj t.snd)
+    (read : St → Op → Int) (ψ φ : St) (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (K : Nat)
+    (hagree : ∀ (b : Op), A.SuppIn b (ObeliskPairing.Majorana.Majorana.ball adj K X) → read ψ b = read φ b) (k : Nat) :
+    k ≤ K →
+      ObeliskPairing.Majorana.Majorana.transcript A H read ψ a k =
+        ObeliskPairing.Majorana.Majorana.transcript A H read φ a k
+  ```
+- `ObeliskPairing.Majorana.Majorana.sumRange_eq_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.sumRange_eq_zero {N : Nat} {F : Nat → Int} (h : ∀ (k : Nat), k < N → F k = 0) :
+    ObeliskPairing.Majorana.Majorana.sumRange N F = 0
+  ```
+- `ObeliskPairing.Majorana.Majorana.exists_ne_zero_of_sumRange` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.exists_ne_zero_of_sumRange {N : Nat} {F : Nat → Int}
+    (h : ObeliskPairing.Majorana.Majorana.sumRange N F ≠ 0) : ∃ (k : Nat), k < N ∧ F k ≠ 0
+  ```
+- `ObeliskPairing.Majorana.Majorana.sumRange_single` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.sumRange_single {N : Nat} (k0 : Nat) {F : Nat → Int}
+    (h : ∀ (k : Nat), k ≠ k0 → F k = 0) : ObeliskPairing.Majorana.Majorana.sumRange N F = if k0 < N then F k0 else 0
+  ```
+- `ObeliskPairing.Majorana.Majorana.ne_zero_of_mul3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.ne_zero_of_mul3 {a b c : Int} (h : a * b * c ≠ 0) : a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0
+  ```
+- `ObeliskPairing.Majorana.Majorana.xor_xor_cancel` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.xor_xor_cancel (a b : Nat) : a ^^^ (a ^^^ b) = b
+  ```
+- `ObeliskPairing.Majorana.Majorana.par_xor` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.par_xor (a b n : Nat) :
+    ObeliskPairing.Majorana.Majorana.par n (a ^^^ b) =
+      (ObeliskPairing.Majorana.Majorana.par n a ^^ ObeliskPairing.Majorana.Majorana.par n b)
+  ```
+- `ObeliskPairing.Majorana.Majorana.cross_xor_left` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.cross_xor_left (a b c n : Nat) :
+    ObeliskPairing.Majorana.Majorana.cross n (a ^^^ b) c =
+      (ObeliskPairing.Majorana.Majorana.cross n a c ^^ ObeliskPairing.Majorana.Majorana.cross n b c)
+  ```
+- `ObeliskPairing.Majorana.Majorana.cross_xor_right` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.cross_xor_right (a b c n : Nat) :
+    ObeliskPairing.Majorana.Majorana.cross n a (b ^^^ c) =
+      (ObeliskPairing.Majorana.Majorana.cross n a b ^^ ObeliskPairing.Majorana.Majorana.cross n a c)
+  ```
+- `ObeliskPairing.Majorana.Majorana.assoc_sign` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.assoc_sign (n a b c : Nat) :
+    (ObeliskPairing.Majorana.Majorana.cross n a b ^^ ObeliskPairing.Majorana.Majorana.cross n (a ^^^ b) c) =
+      (ObeliskPairing.Majorana.Majorana.cross n b c ^^ ObeliskPairing.Majorana.Majorana.cross n a (b ^^^ c))
+  ```
+- `ObeliskPairing.Majorana.Majorana.cross_swap` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.cross_swap (a b n : Nat) :
+    (ObeliskPairing.Majorana.Majorana.cross n a b ^^ ObeliskPairing.Majorana.Majorana.cross n b a ^^
+        ObeliskPairing.Majorana.Majorana.dot n a b) =
+      (ObeliskPairing.Majorana.Majorana.par n a && ObeliskPairing.Majorana.Majorana.par n b)
+  ```
+- `ObeliskPairing.Majorana.Majorana.dot_eq_false` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.dot_eq_false {a b : Nat} (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false)
+    (n : Nat) : ObeliskPairing.Majorana.Majorana.dot n a b = false
+  ```
+- `ObeliskPairing.Majorana.Majorana.kap_eq_zero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.kap_eq_zero {n a b : Nat} (hd : ObeliskPairing.Majorana.Majorana.dot n a b = false)
+    (he : ObeliskPairing.Majorana.Majorana.par n a = false ∨ ObeliskPairing.Majorana.Majorana.par n b = false) :
+    ObeliskPairing.Majorana.Majorana.kap n a b = 0
+  ```
+- `ObeliskPairing.Majorana.Majorana.kap_ne_zero_of_odd` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.kap_ne_zero_of_odd {n a b : Nat}
+    (hd : ObeliskPairing.Majorana.Majorana.dot n a b = false) (ha : ObeliskPairing.Majorana.Majorana.par n a = true)
+    (hb : ObeliskPairing.Majorana.Majorana.par n b = true) : ObeliskPairing.Majorana.Majorana.kap n a b ≠ 0
+  ```
+- `ObeliskPairing.Majorana.Majorana.generators_square` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.generators_square (i : Fin 6) :
+    ObeliskPairing.Majorana.Majorana.cross 6 (2 ^ (↑i : Nat)) (2 ^ (↑i : Nat)) = false
+  ```
+- `ObeliskPairing.Majorana.Majorana.generators_anticommute` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.generators_anticommute (i j : Fin 6) :
+    i ≠ j →
+      (ObeliskPairing.Majorana.Majorana.cross 6 (2 ^ (↑i : Nat)) (2 ^ (↑j : Nat)) ^^
+          ObeliskPairing.Majorana.Majorana.cross 6 (2 ^ (↑j : Nat)) (2 ^ (↑i : Nat))) =
+        true
+  ```
+- `ObeliskPairing.Majorana.Majorana.Op.ext'` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Op.ext' {n : Nat} {f g : ObeliskPairing.Majorana.Majorana.Op n}
+    (h : ∀ (m : Nat), f.coeff m = g.coeff m) : f = g
+  ```
+- `ObeliskPairing.Majorana.Majorana.bit_split` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.bit_split (m m1 i : Nat) (hi : m.testBit i = true) :
+    m1.testBit i = true ∨ (m1 ^^^ m).testBit i = true
+  ```
+- `ObeliskPairing.Majorana.Majorana.opAdd_supp` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.opAdd_supp {n : Nat} {f g : ObeliskPairing.Majorana.Majorana.Op n} {X : Nat → Prop}
+    (hf : ObeliskPairing.Majorana.Majorana.OpSupp f X) (hg : ObeliskPairing.Majorana.Majorana.OpSupp g X) :
+    ObeliskPairing.Majorana.Majorana.OpSupp (ObeliskPairing.Majorana.Majorana.opAdd f g) X
+  ```
+- `ObeliskPairing.Majorana.Majorana.opBr_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.opBr_supp {n : Nat} {f g : ObeliskPairing.Majorana.Majorana.Op n} {X Y : Nat → Prop}
+    (hf : ObeliskPairing.Majorana.Majorana.OpSupp f X) (hg : ObeliskPairing.Majorana.Majorana.OpSupp g Y) :
+    ObeliskPairing.Majorana.Majorana.OpSupp (ObeliskPairing.Majorana.Majorana.opBr f g) fun (s : Nat) => X s ∨ Y s
+  ```
+- `ObeliskPairing.Majorana.Majorana.dot_false_of_disjoint` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.dot_false_of_disjoint {a b : Nat} {X Y : Nat → Prop}
+    (ha : ∀ (i : Nat), a.testBit i = true → X i) (hb : ∀ (i : Nat), b.testBit i = true → Y i)
+    (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) (n : Nat) : ObeliskPairing.Majorana.Majorana.dot n a b = false
+  ```
+- `ObeliskPairing.Majorana.Majorana.opBr_disjoint` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.opBr_disjoint {n : Nat} {f g : ObeliskPairing.Majorana.Majorana.Op n}
+    {X Y : Nat → Prop} (hf : ObeliskPairing.Majorana.Majorana.OpSupp f X)
+    (hg : ObeliskPairing.Majorana.Majorana.OpSupp g Y) (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) :
+    ObeliskPairing.Majorana.Majorana.opBr f g = ObeliskPairing.Majorana.Majorana.opZero n
+  ```
+- `ObeliskPairing.Majorana.Majorana.single_supp` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.single_supp {n : Nat} (c : Int) (m0 : Nat) :
+    ObeliskPairing.Majorana.Majorana.OpSupp (ObeliskPairing.Majorana.Majorana.single n c m0) fun (i : Nat) =>
+      m0.testBit i = true
+  ```
+- `ObeliskPairing.Majorana.Majorana.opBr_single_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.opBr_single_coeff {n : Nat} (c : Int) (m0 : Nat)
+    (g : ObeliskPairing.Majorana.Majorana.Op n) (m : Nat) :
+    (ObeliskPairing.Majorana.Majorana.opBr (ObeliskPairing.Majorana.Majorana.single n c m0) g).coeff m =
+      if m0 < 2 ^ n ∧ ObeliskPairing.Majorana.Majorana.par n m0 = false then
+        c * g.coeff (m0 ^^^ m) * ObeliskPairing.Majorana.Majorana.kap n m0 (m0 ^^^ m)
+      else 0
+  ```
+- `ObeliskPairing.Majorana.Majorana.br_not_trivial` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.br_not_trivial :
+    (ObeliskPairing.Majorana.Majorana.opBr (ObeliskPairing.Majorana.Majorana.single 4 1 3)
+            (ObeliskPairing.Majorana.Majorana.single 4 1 6)).coeff
+        5 =
+      2
+  ```
+- `ObeliskPairing.Majorana.Majorana.fsingle_supp` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.fsingle_supp {n : Nat} (m0 : Nat) :
+    ObeliskPairing.Majorana.Majorana.FSupp (ObeliskPairing.Majorana.Majorana.fsingle n m0) fun (i : Nat) =>
+      m0.testBit i = true
+  ```
+- `ObeliskPairing.Majorana.Majorana.odd_pair_commutator` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.odd_pair_commutator :
+    (ObeliskPairing.Majorana.Majorana.fBr (ObeliskPairing.Majorana.Majorana.fsingle 4 1)
+            (ObeliskPairing.Majorana.Majorana.fsingle 4 2)).coeff
+        3 =
+      2
+  ```
+- `ObeliskPairing.Majorana.Majorana.no_full_instance` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.no_full_instance :
+    ¬∃ (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra Nat (ObeliskPairing.Majorana.Majorana.FOp 4)),
+        A.zero = ObeliskPairing.Majorana.Majorana.fZero 4 ∧
+          A.br = ObeliskPairing.Majorana.Majorana.fBr ∧ A.SuppIn = ObeliskPairing.Majorana.Majorana.FSupp
+  ```
+- `ObeliskPairing.Majorana.Majorana.states4_are_products` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.states4_are_products :
+    (∀ (L : Fin 16),
+        ObeliskPairing.Majorana.Majorana.gprod 4 (ObeliskPairing.Majorana.Majorana.pairF 0 1 1)
+            (ObeliskPairing.Majorana.Majorana.pairF 2 3 1) (↑L : Nat) =
+          ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.A4 (↑L : Nat)) ∧
+      (∀ (L : Fin 16),
+          ObeliskPairing.Majorana.Majorana.gprod 4 (ObeliskPairing.Majorana.Majorana.pairF 0 2 1)
+              (ObeliskPairing.Majorana.Majorana.pairF 1 3 (-1)) (↑L : Nat) =
+            ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B4 (↑L : Nat)) ∧
+        (∀ (L : Fin 16),
+            ObeliskPairing.Majorana.Majorana.gprod 4 (ObeliskPairing.Majorana.Majorana.pairF 0 3 1)
+                (ObeliskPairing.Majorana.Majorana.pairF 1 2 1) (↑L : Nat) =
+              ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.C4 (↑L : Nat)) ∧
+          ∀ (L : Fin 16),
+            ObeliskPairing.Majorana.Majorana.gprod 4 (ObeliskPairing.Majorana.Majorana.pairF 0 2 1)
+                (ObeliskPairing.Majorana.Majorana.pairF 1 3 1) (↑L : Nat) =
+              ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B4plus (↑L : Nat)
+  ```
+- `ObeliskPairing.Majorana.Majorana.states4_pure` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.states4_pure :
+    ObeliskPairing.Majorana.Majorana.herm 4 ObeliskPairing.Majorana.Majorana.A4 = true ∧
+      ObeliskPairing.Majorana.Majorana.herm 4 ObeliskPairing.Majorana.Majorana.B4 = true ∧
+        ObeliskPairing.Majorana.Majorana.herm 4 ObeliskPairing.Majorana.Majorana.C4 = true ∧
+          ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.A4 0 = (1, 0) ∧
+            ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B4 0 = (1, 0) ∧
+              ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.C4 0 = (1, 0) ∧
+                (∀ (L : Fin 16),
+                    ObeliskPairing.Majorana.Majorana.gprod 4 ObeliskPairing.Majorana.Majorana.A4
+                        ObeliskPairing.Majorana.Majorana.A4 (↑L : Nat) =
+                      (4 * (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.A4 (↑L : Nat)).fst,
+                        4 *
+                          (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.A4 (↑L : Nat)).snd)) ∧
+                  (∀ (L : Fin 16),
+                      ObeliskPairing.Majorana.Majorana.gprod 4 ObeliskPairing.Majorana.Majorana.B4
+                          ObeliskPairing.Majorana.Majorana.B4 (↑L : Nat) =
+                        (4 * (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B4 (↑L : Nat)).fst,
+                          4 *
+                            (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B4
+                                (↑L : Nat)).snd)) ∧
+                    ∀ (L : Fin 16),
+                      ObeliskPairing.Majorana.Majorana.gprod 4 ObeliskPairing.Majorana.Majorana.C4
+                          ObeliskPairing.Majorana.Majorana.C4 (↑L : Nat) =
+                        (4 * (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.C4 (↑L : Nat)).fst,
+                          4 * (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.C4 (↑L : Nat)).snd)
+  ```
+- `ObeliskPairing.Majorana.Majorana.pairings_read_one` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.pairings_read_one :
+    ObeliskPairing.Majorana.Majorana.pairVal 4 1 ObeliskPairing.Majorana.Majorana.A4 3 = (1, 0) ∧
+      ObeliskPairing.Majorana.Majorana.pairVal 4 1 ObeliskPairing.Majorana.Majorana.A4 12 = (1, 0) ∧
+        ObeliskPairing.Majorana.Majorana.pairVal 4 1 ObeliskPairing.Majorana.Majorana.B4 5 = (1, 0) ∧
+          ObeliskPairing.Majorana.Majorana.pairVal 4 (-1) ObeliskPairing.Majorana.Majorana.B4 10 = (1, 0) ∧
+            ObeliskPairing.Majorana.Majorana.pairVal 4 1 ObeliskPairing.Majorana.Majorana.C4 9 = (1, 0) ∧
+              ObeliskPairing.Majorana.Majorana.pairVal 4 1 ObeliskPairing.Majorana.Majorana.C4 6 = (1, 0)
+  ```
+- `ObeliskPairing.Majorana.Majorana.parity_sectors` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.parity_sectors :
+    ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.A4 15 = (-1, 0) ∧
+      ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.B4 15 = (-1, 0) ∧
+        ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.C4 15 = (-1, 0) ∧
+          ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.B4plus 15 = (1, 0)
+  ```
+- `ObeliskPairing.Majorana.Majorana.one_majorana_zero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.one_majorana_zero (i : Fin 4) :
+    ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.A4 (2 ^ (↑i : Nat)) = (0, 0) ∧
+      ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.B4 (2 ^ (↑i : Nat)) = (0, 0) ∧
+        ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.C4 (2 ^ (↑i : Nat)) = (0, 0)
+  ```
+- `ObeliskPairing.Majorana.Majorana.angles_45` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.angles_45 :
+    ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4 ObeliskPairing.Majorana.Majorana.B4 =
+        (2, 0) ∧
+      ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4 ObeliskPairing.Majorana.Majorana.C4 =
+          (2, 0) ∧
+        ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.B4 ObeliskPairing.Majorana.Majorana.C4 =
+            (2, 0) ∧
+          ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4 ObeliskPairing.Majorana.Majorana.A4 =
+              (4, 0) ∧
+            ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.B4
+                  ObeliskPairing.Majorana.Majorana.B4 =
+                (4, 0) ∧
+              ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.C4
+                  ObeliskPairing.Majorana.Majorana.C4 =
+                (4, 0)
+  ```
+- `ObeliskPairing.Majorana.Majorana.allplus_90` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.allplus_90 :
+    ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4 ObeliskPairing.Majorana.Majorana.B4plus =
+        (0, 0) ∧
+      ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.C4 ObeliskPairing.Majorana.Majorana.B4plus =
+        (0, 0)
+  ```
+- `ObeliskPairing.Majorana.Majorana.bit_lt` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.bit_lt {m i : Nat} (hm : m < 64) (h : m.testBit i = true) : i < 6
+  ```
+- `ObeliskPairing.Majorana.Majorana.local_of_labels` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.local_of_labels (L : List (Int × Nat))
+    (hL :
+      ∀ (p : Int × Nat),
+        p ∈ L →
+          p.snd < 64 ∧
+            ∀ (s t : Fin 6),
+              p.snd.testBit (↑s : Nat) = true →
+                p.snd.testBit (↑t : Nat) = true →
+                  (↑s : Nat) = (↑t : Nat) ∨ ObeliskPairing.Majorana.Majorana.adj (↑s : Nat) (↑t : Nat))
+    (t : ObeliskPairing.Majorana.Majorana.Op 6 × (Nat → Prop)) :
+    t ∈ List.map (ObeliskPairing.Majorana.Majorana.tm 6) L →
+      (ObeliskPairing.Majorana.Majorana.maj 6).SuppIn t.fst t.snd ∧
+        ObeliskPairing.Majorana.Majorana.IsLocal ObeliskPairing.Majorana.Majorana.adj t.snd
+  ```
+- `ObeliskPairing.Majorana.Majorana.Lint_labels` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Lint_labels (p : Int × Nat) :
+    p ∈ ObeliskPairing.Majorana.Majorana.Lint →
+      p.snd < 64 ∧
+        ∀ (s t : Fin 6),
+          p.snd.testBit (↑s : Nat) = true →
+            p.snd.testBit (↑t : Nat) = true →
+              (↑s : Nat) = (↑t : Nat) ∨ ObeliskPairing.Majorana.Majorana.adj (↑s : Nat) (↑t : Nat)
+  ```
+- `ObeliskPairing.Majorana.Majorana.Hint_local` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Hint_local (t : ObeliskPairing.Majorana.Majorana.Op 6 × (Nat → Prop)) :
+    t ∈ ObeliskPairing.Majorana.Majorana.Hint →
+      (ObeliskPairing.Majorana.Majorana.maj 6).SuppIn t.fst t.snd ∧
+        ObeliskPairing.Majorana.Majorana.IsLocal ObeliskPairing.Majorana.Majorana.adj t.snd
+  ```
+- `ObeliskPairing.Majorana.Majorana.Hsep_local` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Hsep_local (t : ObeliskPairing.Majorana.Majorana.Op 6 × (Nat → Prop)) :
+    t ∈ ObeliskPairing.Majorana.Majorana.Hsep →
+      (ObeliskPairing.Majorana.Majorana.maj 6).SuppIn t.fst t.snd ∧
+        ObeliskPairing.Majorana.Majorana.IsLocal ObeliskPairing.Majorana.Majorana.adj t.snd
+  ```
+- `ObeliskPairing.Majorana.Majorana.Lint_even` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Lint_even (p : Int × Nat) :
+    p ∈ ObeliskPairing.Majorana.Majorana.Lint → ObeliskPairing.Majorana.Majorana.par 6 p.snd = false
+  ```
+- `ObeliskPairing.Majorana.Majorana.port_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.port_supp :
+    ObeliskPairing.Majorana.Majorana.OpSupp ObeliskPairing.Majorana.Majorana.port ObeliskPairing.Majorana.Majorana.P04
+  ```
+- `ObeliskPairing.Majorana.Majorana.ball_G` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.ball_G (k s : Nat) :
+    ObeliskPairing.Majorana.Majorana.ball ObeliskPairing.Majorana.Majorana.adj k ObeliskPairing.Majorana.Majorana.P04 s →
+      ObeliskPairing.Majorana.Majorana.G s
+  ```
+- `ObeliskPairing.Majorana.Majorana.Hint_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Hint_cone (k : Nat) :
+    ObeliskPairing.Majorana.Majorana.OpSupp
+      (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+        ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port)
+      (ObeliskPairing.Majorana.Majorana.ball ObeliskPairing.Majorana.Majorana.adj k ObeliskPairing.Majorana.Majorana.P04)
+  ```
+- `ObeliskPairing.Majorana.Majorana.Hint_far` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Hint_far (k : Nat) :
+    ObeliskPairing.Majorana.Majorana.opBr
+        (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port)
+        (ObeliskPairing.Majorana.Majorana.single 6 1 6) =
+      ObeliskPairing.Majorana.Majorana.opZero 6
+  ```
+- `ObeliskPairing.Majorana.Majorana.ad_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.ad_coeff (L : List (Int × Nat)) (a : ObeliskPairing.Majorana.Majorana.Op 6) (m : Nat) :
+    (ObeliskPairing.Majorana.Majorana.ad (ObeliskPairing.Majorana.Majorana.maj 6)
+            (List.map (ObeliskPairing.Majorana.Majorana.tm 6) L) a).coeff
+        m =
+      ObeliskPairing.Majorana.Majorana.adF 6 L a.coeff m
+  ```
+- `ObeliskPairing.Majorana.Majorana.adPow_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.adPow_coeff (L : List (Int × Nat)) (k : Nat)
+    (a : ObeliskPairing.Majorana.Majorana.Op 6) :
+    (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          (List.map (ObeliskPairing.Majorana.Majorana.tm 6) L) k a).coeff =
+      ObeliskPairing.Majorana.Majorana.adPowF 6 L k a.coeff
+  ```
+- `ObeliskPairing.Majorana.Majorana.Hint_reaches` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Hint_reaches :
+    (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6) ObeliskPairing.Majorana.Majorana.Hint
+              1 ObeliskPairing.Majorana.Majorana.port).coeff
+          24 ≠
+        0 ∧
+      (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+              ObeliskPairing.Majorana.Majorana.Hint 1 ObeliskPairing.Majorana.Majorana.port).coeff
+          33 ≠
+        0
+  ```
+- `ObeliskPairing.Majorana.Majorana.states6_are_products` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.states6_are_products :
+    (∀ (L : Fin 64),
+        ObeliskPairing.Majorana.Majorana.gprod 6 ObeliskPairing.Majorana.Majorana.A4
+            (ObeliskPairing.Majorana.Majorana.pairF 4 5 1) (↑L : Nat) =
+          ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.A6 (↑L : Nat)) ∧
+      (∀ (L : Fin 64),
+          ObeliskPairing.Majorana.Majorana.gprod 6 ObeliskPairing.Majorana.Majorana.B4
+              (ObeliskPairing.Majorana.Majorana.pairF 4 5 1) (↑L : Nat) =
+            ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B6 (↑L : Nat)) ∧
+        ∀ (L : Fin 64),
+          ObeliskPairing.Majorana.Majorana.gprod 6 ObeliskPairing.Majorana.Majorana.C4
+              (ObeliskPairing.Majorana.Majorana.pairF 4 5 1) (↑L : Nat) =
+            ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.C6 (↑L : Nat)
+  ```
+- `ObeliskPairing.Majorana.Majorana.angles6_45` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.angles6_45 :
+    ObeliskPairing.Majorana.Majorana.ovl 6 ObeliskPairing.Majorana.Majorana.A6 ObeliskPairing.Majorana.Majorana.B6 =
+        (4, 0) ∧
+      ObeliskPairing.Majorana.Majorana.ovl 6 ObeliskPairing.Majorana.Majorana.A6 ObeliskPairing.Majorana.Majorana.C6 =
+          (4, 0) ∧
+        ObeliskPairing.Majorana.Majorana.ovl 6 ObeliskPairing.Majorana.Majorana.B6 ObeliskPairing.Majorana.Majorana.C6 =
+            (4, 0) ∧
+          ObeliskPairing.Majorana.Majorana.ovl 6 ObeliskPairing.Majorana.Majorana.A6 ObeliskPairing.Majorana.Majorana.A6 =
+            (8, 0)
+  ```
+- `ObeliskPairing.Majorana.Majorana.coeff_zero_offG` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.coeff_zero_offG {b : ObeliskPairing.Majorana.Majorana.Op 6}
+    (hb : ObeliskPairing.Majorana.Majorana.OpSupp b ObeliskPairing.Majorana.Majorana.G) {m : Nat}
+    (hoff : ObeliskPairing.Majorana.Majorana.onG m = false) : b.coeff m = 0
+  ```
+- `ObeliskPairing.Majorana.Majorana.sum_filter` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.sum_filter {α : Type} (l : List α) (p : α → Bool) (f : α → Int)
+    (h : ∀ (t : α), t ∈ l → p t = false → f t = 0) : (List.map f l).sum = (List.map f (List.filter p l)).sum
+  ```
+- `ObeliskPairing.Majorana.Majorana.read_filter` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.read_filter (w : Int × Int × Nat → Int) {b : ObeliskPairing.Majorana.Majorana.Op 6}
+    (hb : ObeliskPairing.Majorana.Majorana.OpSupp b ObeliskPairing.Majorana.Majorana.G)
+    (ψ : ObeliskPairing.Majorana.Majorana.MSt) :
+    ObeliskPairing.Majorana.Majorana.readW w ψ b =
+      ObeliskPairing.Majorana.Majorana.readW w
+        (List.filter (fun (t : Int × Int × Nat) => ObeliskPairing.Majorana.Majorana.onG t.snd.snd) ψ) b
+  ```
+- `ObeliskPairing.Majorana.Majorana.filter_A` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.filter_A :
+    List.filter (fun (t : Int × Int × Nat) => ObeliskPairing.Majorana.Majorana.onG t.snd.snd)
+        ObeliskPairing.Majorana.Majorana.A6 =
+      [(1, 0, 0), (0, 1, 48)]
+  ```
+- `ObeliskPairing.Majorana.Majorana.filter_B` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.filter_B :
+    List.filter (fun (t : Int × Int × Nat) => ObeliskPairing.Majorana.Majorana.onG t.snd.snd)
+        ObeliskPairing.Majorana.Majorana.B6 =
+      [(1, 0, 0), (0, 1, 48)]
+  ```
+- `ObeliskPairing.Majorana.Majorana.filter_C` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.filter_C :
+    List.filter (fun (t : Int × Int × Nat) => ObeliskPairing.Majorana.Majorana.onG t.snd.snd)
+        ObeliskPairing.Majorana.Majorana.C6 =
+      [(1, 0, 0), (0, 1, 9), (0, 1, 48), (-1, 0, 57)]
+  ```
+- `ObeliskPairing.Majorana.Majorana.agree_AB` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.agree_AB (w : Int × Int × Nat → Int) (K : Nat)
+    (b : ObeliskPairing.Majorana.Majorana.Op 6) :
+    (ObeliskPairing.Majorana.Majorana.maj 6).SuppIn b
+        (ObeliskPairing.Majorana.Majorana.ball ObeliskPairing.Majorana.Majorana.adj K
+          ObeliskPairing.Majorana.Majorana.P04) →
+      ObeliskPairing.Majorana.Majorana.readW w ObeliskPairing.Majorana.Majorana.A6 b =
+        ObeliskPairing.Majorana.Majorana.readW w ObeliskPairing.Majorana.Majorana.B6 b
+  ```
+- `ObeliskPairing.Majorana.Majorana.states_differ_offG` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.states_differ_offG :
+    ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.A6
+          (ObeliskPairing.Majorana.Majorana.single 6 1 3) =
+        -1 ∧
+      ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.B6
+          (ObeliskPairing.Majorana.Majorana.single 6 1 3) =
+        0
+  ```
+- `ObeliskPairing.Majorana.Majorana.Hsep_blind_AB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Hsep_blind_AB (k : Nat) :
+    ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.A6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hsep k ObeliskPairing.Majorana.Majorana.port) =
+        ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.B6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hsep k ObeliskPairing.Majorana.Majorana.port) ∧
+      ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.A6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hsep k ObeliskPairing.Majorana.Majorana.port) =
+        ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.B6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hsep k ObeliskPairing.Majorana.Majorana.port)
+  ```
+- `ObeliskPairing.Majorana.Majorana.Hsep_transcripts_AB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Hsep_transcripts_AB (K : Nat) :
+    ObeliskPairing.Majorana.Majorana.transcript (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hsep
+          (ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe)
+          ObeliskPairing.Majorana.Majorana.A6 ObeliskPairing.Majorana.Majorana.port K =
+        ObeliskPairing.Majorana.Majorana.transcript (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hsep
+          (ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe)
+          ObeliskPairing.Majorana.Majorana.B6 ObeliskPairing.Majorana.Majorana.port K ∧
+      ObeliskPairing.Majorana.Majorana.transcript (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hsep
+          (ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm)
+          ObeliskPairing.Majorana.Majorana.A6 ObeliskPairing.Majorana.Majorana.port K =
+        ObeliskPairing.Majorana.Majorana.transcript (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hsep
+          (ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm)
+          ObeliskPairing.Majorana.Majorana.B6 ObeliskPairing.Majorana.Majorana.port K
+  ```
+- `ObeliskPairing.Majorana.Majorana.Hint_blind_AB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Hint_blind_AB (k : Nat) :
+    ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.A6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port) =
+        ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.B6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port) ∧
+      ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.A6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port) =
+        ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.B6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port)
+  ```
+- `ObeliskPairing.Majorana.Majorana.Hsep_moves_port` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Hsep_moves_port :
+    (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6) ObeliskPairing.Majorana.Majorana.Hsep
+            1 ObeliskPairing.Majorana.Majorana.port).coeff
+        24 ≠
+      0
+  ```
+- `ObeliskPairing.Majorana.Majorana.Hsep_sees_C` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Hsep_sees_C :
+    ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.A6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hsep 1 ObeliskPairing.Majorana.Majorana.port) =
+        0 ∧
+      ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.C6
+            (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+              ObeliskPairing.Majorana.Majorana.Hsep 1 ObeliskPairing.Majorana.Majorana.port) =
+          -2 ∧
+        ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.C6
+            (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+              ObeliskPairing.Majorana.Majorana.Hsep 1 ObeliskPairing.Majorana.Majorana.port) =
+          0
+  ```
+- `ObeliskPairing.Majorana.Majorana.Hcpl_sees_AB` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Majorana.Majorana.Hcpl_sees_AB :
+    ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.A6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hcpl 2 ObeliskPairing.Majorana.Majorana.port) =
+        -4 ∧
+      ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.B6
+            (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+              ObeliskPairing.Majorana.Majorana.Hcpl 2 ObeliskPairing.Majorana.Majorana.port) =
+          0 ∧
+        ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.A6
+              (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+                ObeliskPairing.Majorana.Majorana.Hcpl 2 ObeliskPairing.Majorana.Majorana.port) =
+            0 ∧
+          ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.B6
+              (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+                ObeliskPairing.Majorana.Majorana.Hcpl 2 ObeliskPairing.Majorana.Majorana.port) =
+            0
+  ```
+- `ObeliskPairing.NoGate.NoGate.no_hermitian_gate` (axioms: none)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.no_hermitian_gate {V R : Type} (ip : V → V → R) (r0 : R) (z : V)
+    (hz : ∀ (y : V), ip z y = r0) (T : V → V) (herm : ∀ (x y : V), ip (T x) y = ip x (T y)) (σ σ' τ : V)
+    (hov : ip τ σ' ≠ r0) : ¬(T σ = σ' ∧ T τ = z)
+  ```
+- `ObeliskPairing.NoGate.NoGate.sum_map_zero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.sum_map_zero {α : Type} (f : α → Int) (l : List α) :
+    (∀ (t : α), t ∈ l → f t = 0) → (List.map f l).sum = 0
+  ```
+- `ObeliskPairing.NoGate.NoGate.ipV_zero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.ipV_zero (y : ObeliskPairing.NoGate.NoGate.Vec) :
+    ObeliskPairing.NoGate.NoGate.ipV ObeliskPairing.NoGate.NoGate.zeroV y = 0
+  ```
+- `ObeliskPairing.NoGate.NoGate.P10_adm` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.P10_adm : ObeliskPairing.NoGate.NoGate.P10.all ObeliskPairing.NoGate.NoGate.admL = true
+  ```
+- `ObeliskPairing.NoGate.NoGate.P10_complete` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.P10_complete (a b c d : Fin 4) :
+    [a, b, c, d].Nodup →
+      ObeliskPairing.NoGate.NoGate.admL [a, b, c, d] = true → [a, b, c, d] ∈ ObeliskPairing.NoGate.NoGate.P10
+  ```
+- `ObeliskPairing.NoGate.NoGate.legal_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.legal_closed (i j : Fin 4) (l : List (Fin 4)) :
+    l ∈ ObeliskPairing.NoGate.NoGate.P10 →
+      ObeliskPairing.NoGate.NoGate.legalL i j l = true →
+        ObeliskPairing.NoGate.NoGate.swapL i j l ∈ ObeliskPairing.NoGate.NoGate.P10
+  ```
+- `ObeliskPairing.NoGate.NoGate.overlaps_nonzero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.overlaps_nonzero :
+    (ObeliskPairing.NoGate.NoGate.P10.all fun (a : List (Fin 4)) =>
+        ObeliskPairing.NoGate.NoGate.P10.all fun (b : List (Fin 4)) =>
+          ObeliskPairing.NoGate.NoGate.ipV (ObeliskPairing.NoGate.NoGate.vec a) (ObeliskPairing.NoGate.NoGate.vec b) !=
+            0) =
+      true
+  ```
+- `ObeliskPairing.NoGate.NoGate.witness_01` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.witness_01 :
+    ObeliskPairing.NoGate.NoGate.legalL 0 1 [0, 1, 2, 3] = true ∧
+      ObeliskPairing.NoGate.NoGate.legalL 0 1 [0, 2, 1, 3] = false ∧
+        ObeliskPairing.NoGate.NoGate.ipV (ObeliskPairing.NoGate.NoGate.vec [0, 2, 1, 3])
+            (ObeliskPairing.NoGate.NoGate.vec (ObeliskPairing.NoGate.NoGate.swapL 0 1 [0, 1, 2, 3])) =
+          4
+  ```
+- `ObeliskPairing.NoGate.NoGate.witness_rest` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.witness_rest :
+    ObeliskPairing.NoGate.NoGate.legalL 0 2 [0, 2, 1, 3] = true ∧
+      ObeliskPairing.NoGate.NoGate.legalL 0 2 [0, 1, 2, 3] = false ∧
+        ObeliskPairing.NoGate.NoGate.legalL 1 3 [0, 1, 2, 3] = true ∧
+          ObeliskPairing.NoGate.NoGate.legalL 1 3 [1, 0, 2, 3] = false ∧
+            ObeliskPairing.NoGate.NoGate.legalL 2 3 [0, 1, 2, 3] = true ∧
+              ObeliskPairing.NoGate.NoGate.legalL 2 3 [1, 2, 0, 3] = false
+  ```
+- `ObeliskPairing.NoGate.NoGate.overlap_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.overlap_ne (a b : List (Fin 4)) (ha : a ∈ ObeliskPairing.NoGate.NoGate.P10)
+    (hb : b ∈ ObeliskPairing.NoGate.NoGate.P10) :
+    ObeliskPairing.NoGate.NoGate.ipV (ObeliskPairing.NoGate.NoGate.vec a) (ObeliskPairing.NoGate.NoGate.vec b) ≠ 0
+  ```
+- `ObeliskPairing.NoGate.NoGate.no_gate_instance` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.no_gate_instance (i j : Fin 4) (σ τ : List (Fin 4))
+    (hσ : σ ∈ ObeliskPairing.NoGate.NoGate.P10) (hτ : τ ∈ ObeliskPairing.NoGate.NoGate.P10)
+    (hl : ObeliskPairing.NoGate.NoGate.legalL i j σ = true) (_hil : ObeliskPairing.NoGate.NoGate.legalL i j τ = false)
+    (T : ObeliskPairing.NoGate.NoGate.Vec → ObeliskPairing.NoGate.NoGate.Vec) (hT : ObeliskPairing.NoGate.NoGate.Herm T) :
+    ¬(T (ObeliskPairing.NoGate.NoGate.vec σ) =
+          ObeliskPairing.NoGate.NoGate.vec (ObeliskPairing.NoGate.NoGate.swapL i j σ) ∧
+        T (ObeliskPairing.NoGate.NoGate.vec τ) = ObeliskPairing.NoGate.NoGate.zeroV)
+  ```
+- `ObeliskPairing.NoGate.NoGate.no_gate_01` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoGate.NoGate.no_gate_01 (T : ObeliskPairing.NoGate.NoGate.Vec → ObeliskPairing.NoGate.NoGate.Vec)
+    (hT : ObeliskPairing.NoGate.NoGate.Herm T) :
+    ¬(T (ObeliskPairing.NoGate.NoGate.vec [0, 1, 2, 3]) =
+          ObeliskPairing.NoGate.NoGate.vec (ObeliskPairing.NoGate.NoGate.swapL 0 1 [0, 1, 2, 3]) ∧
+        T (ObeliskPairing.NoGate.NoGate.vec [0, 2, 1, 3]) = ObeliskPairing.NoGate.NoGate.zeroV)
+  ```
+- `ObeliskPairing.NoLink.NoLink.maj_density_half` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.maj_density_half :
+    ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.A4 = (4, 0) ∧
+      ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.B4 ObeliskPairing.NoLink.NoLink.B4 = (4, 0) ∧
+        ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.C4 ObeliskPairing.NoLink.NoLink.C4 = (4, 0) ∧
+          2 * (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.B4).fst =
+              (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.A4).fst ∧
+            2 * (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.C4).fst =
+                (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.A4).fst ∧
+              2 *
+                  (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.B4
+                      ObeliskPairing.NoLink.NoLink.C4).fst =
+                (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.B4 ObeliskPairing.NoLink.NoLink.B4).fst
+  ```
+- `ObeliskPairing.NoLink.NoLink.singlet_density_quarter` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.singlet_density_quarter :
+    ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LA ObeliskPairing.NoLink.NoLink.LA = 16 ∧
+      ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LB ObeliskPairing.NoLink.NoLink.LB = 16 ∧
+        ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LC ObeliskPairing.NoLink.NoLink.LC = 16 ∧
+          4 * ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LA ObeliskPairing.NoLink.NoLink.LB = 16 ∧
+            4 * ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LA ObeliskPairing.NoLink.NoLink.LC = 16 ∧
+              4 * ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LB ObeliskPairing.NoLink.NoLink.LC = 16
+  ```
+- `ObeliskPairing.NoLink.NoLink.jw_matches_cross` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.jw_matches_cross (a b : Fin 16) (j : Fin 4) :
+    ObeliskPairing.NoLink.NoLink.gstr (↑a : Nat)
+        (ObeliskPairing.NoLink.NoLink.gstr (↑b : Nat) (ObeliskPairing.NoLink.NoLink.e (↑j : Nat))) =
+      ObeliskPairing.NoLink.NoLink.gsmul
+        (ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.cross 4 (↑a : Nat) (↑b : Nat)), 0)
+        (ObeliskPairing.NoLink.NoLink.gstr ((↑a : Nat) ^^^ (↑b : Nat)) (ObeliskPairing.NoLink.NoLink.e (↑j : Nat)))
+  ```
+- `ObeliskPairing.NoLink.NoLink.maj_vectors_are_states` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.maj_vectors_are_states (m : Fin 16) :
+    ObeliskPairing.NoLink.NoLink.gsmul (ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA, 0)
+          [ObeliskPairing.NoLink.NoLink.coefC ObeliskPairing.NoLink.NoLink.A4 (↑m : Nat)] =
+        ObeliskPairing.NoLink.NoLink.gsmul
+          (ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.cross 4 (↑m : Nat) (↑m : Nat)), 0)
+          [ObeliskPairing.NoLink.NoLink.ip ObeliskPairing.NoLink.NoLink.aA
+              (ObeliskPairing.NoLink.NoLink.gstr (↑m : Nat) ObeliskPairing.NoLink.NoLink.aA)] ∧
+      ObeliskPairing.NoLink.NoLink.gsmul (ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB, 0)
+            [ObeliskPairing.NoLink.NoLink.coefC ObeliskPairing.NoLink.NoLink.B4 (↑m : Nat)] =
+          ObeliskPairing.NoLink.NoLink.gsmul
+            (ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.cross 4 (↑m : Nat) (↑m : Nat)), 0)
+            [ObeliskPairing.NoLink.NoLink.ip ObeliskPairing.NoLink.NoLink.aB
+                (ObeliskPairing.NoLink.NoLink.gstr (↑m : Nat) ObeliskPairing.NoLink.NoLink.aB)] ∧
+        ObeliskPairing.NoLink.NoLink.gsmul (ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aC, 0)
+            [ObeliskPairing.NoLink.NoLink.coefC ObeliskPairing.NoLink.NoLink.C4 (↑m : Nat)] =
+          ObeliskPairing.NoLink.NoLink.gsmul
+            (ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.cross 4 (↑m : Nat) (↑m : Nat)), 0)
+            [ObeliskPairing.NoLink.NoLink.ip ObeliskPairing.NoLink.NoLink.aC
+                (ObeliskPairing.NoLink.NoLink.gstr (↑m : Nat) ObeliskPairing.NoLink.NoLink.aC)]
+  ```
+- `ObeliskPairing.NoLink.NoLink.singlet_vectors_are_states` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.singlet_vectors_are_states (x z : ObeliskPairing.NoLink.NoLink.L) :
+    4 * ObeliskPairing.NoLink.NoLink.ofList ObeliskPairing.NoLink.NoLink.LA x z =
+        ObeliskPairing.NoLink.NoLink.pauliExp ObeliskPairing.NoLink.NoLink.sAi x z ∧
+      4 * ObeliskPairing.NoLink.NoLink.ofList ObeliskPairing.NoLink.NoLink.LB x z =
+          ObeliskPairing.NoLink.NoLink.pauliExp ObeliskPairing.NoLink.NoLink.sBi x z ∧
+        4 * ObeliskPairing.NoLink.NoLink.ofList ObeliskPairing.NoLink.NoLink.LC x z =
+          ObeliskPairing.NoLink.NoLink.pauliExp ObeliskPairing.NoLink.NoLink.sCi x z
+  ```
+- `ObeliskPairing.NoLink.NoLink.maj_half` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.maj_half :
+    2 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.aA ObeliskPairing.NoLink.NoLink.aB =
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA *
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB ∧
+      2 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.aA ObeliskPairing.NoLink.NoLink.aC =
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA *
+            ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aC ∧
+        2 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.aB ObeliskPairing.NoLink.NoLink.aC =
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB *
+            ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aC
+  ```
+- `ObeliskPairing.NoLink.NoLink.singlet_quarter` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.singlet_quarter :
+    4 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.sA ObeliskPairing.NoLink.NoLink.sB =
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sA *
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sB ∧
+      4 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.sA ObeliskPairing.NoLink.NoLink.sC =
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sA *
+            ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sC ∧
+        4 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.sB ObeliskPairing.NoLink.NoLink.sC =
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sB *
+            ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sC
+  ```
+- `ObeliskPairing.NoLink.NoLink.spans_two` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.spans_two :
+    ObeliskPairing.NoLink.NoLink.aC =
+        List.zipWith ObeliskPairing.NoLink.NoLink.gadd
+          (ObeliskPairing.NoLink.NoLink.gsmul (-1, -1) ObeliskPairing.NoLink.NoLink.aA) ObeliskPairing.NoLink.NoLink.aB ∧
+      ObeliskPairing.NoLink.NoLink.sC =
+          List.zipWith ObeliskPairing.NoLink.NoLink.gadd
+            (ObeliskPairing.NoLink.NoLink.gsmul (-1, 0) ObeliskPairing.NoLink.NoLink.sA) ObeliskPairing.NoLink.NoLink.sB ∧
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA *
+                ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB -
+              ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.aA ObeliskPairing.NoLink.NoLink.aB =
+            1 ∧
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sA *
+                ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sB -
+              ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.sA ObeliskPairing.NoLink.NoLink.sB =
+            12
+  ```
+- `ObeliskPairing.NoLink.NoLink.norms_ne_zero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.norms_ne_zero :
+    ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA ≠ 0 ∧
+      ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB ≠ 0 ∧
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aC ≠ 0 ∧
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sA ≠ 0 ∧
+            ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sB ≠ 0 ∧
+              ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sC ≠ 0
+  ```
+- `ObeliskPairing.NoLink.NoLink.key` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.key (k₁ k₂ p q : Int) (hk : k₁ ≠ k₂) (hT : q * (k₁ * p) = p * (k₂ * q)) (hN : k₁ * p ≠ 0)
+    (hM : k₂ * q ≠ 0) : False
+  ```
+- `ObeliskPairing.NoLink.NoLink.no_tp_map` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.no_tp_map {V W : Type} (tp₁ : V → V → Int) (nm₁ : V → Int) (tp₂ : W → W → Int)
+    (nm₂ : W → Int) (T : V → W) (hT : ∀ (u v : V), tp₂ (T u) (T v) * (nm₁ u * nm₁ v) = tp₁ u v * (nm₂ (T u) * nm₂ (T v)))
+    (k₁ k₂ : Int) (hk : k₁ ≠ k₂) (a b : V) (h₁ : k₁ * tp₁ a b = nm₁ a * nm₁ b)
+    (h₂ : k₂ * tp₂ (T a) (T b) = nm₂ (T a) * nm₂ (T b)) (hN : nm₁ a * nm₁ b ≠ 0) (hM : nm₂ (T a) * nm₂ (T b) ≠ 0) : False
+  ```
+- `ObeliskPairing.NoLink.NoLink.isometry_tp` (axioms: none)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.isometry_tp {V W : Type} (ip₁ : V → V → ObeliskPairing.NoLink.NoLink.G)
+    (ip₂ : W → W → ObeliskPairing.NoLink.NoLink.G) (T : V → W) (hT : ∀ (u v : V), ip₂ (T u) (T v) = ip₁ u v) (u v : V) :
+    ObeliskPairing.NoLink.NoLink.tpOf ip₂ (T u) (T v) *
+        (ObeliskPairing.NoLink.NoLink.nmOf ip₁ u * ObeliskPairing.NoLink.NoLink.nmOf ip₁ v) =
+      ObeliskPairing.NoLink.NoLink.tpOf ip₁ u v *
+        (ObeliskPairing.NoLink.NoLink.nmOf ip₂ (T u) * ObeliskPairing.NoLink.NoLink.nmOf ip₂ (T v))
+  ```
+- `ObeliskPairing.NoLink.NoLink.no_isometry` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.no_isometry {V W : Type} (ip₁ : V → V → ObeliskPairing.NoLink.NoLink.G)
+    (ip₂ : W → W → ObeliskPairing.NoLink.NoLink.G) (T : V → W) (hT : ∀ (u v : V), ip₂ (T u) (T v) = ip₁ u v) (a b : V)
+    (h45 :
+      2 * ObeliskPairing.NoLink.NoLink.tpOf ip₁ a b =
+        ObeliskPairing.NoLink.NoLink.nmOf ip₁ a * ObeliskPairing.NoLink.NoLink.nmOf ip₁ b)
+    (h60 :
+      4 * ObeliskPairing.NoLink.NoLink.tpOf ip₂ (T a) (T b) =
+        ObeliskPairing.NoLink.NoLink.nmOf ip₂ (T a) * ObeliskPairing.NoLink.NoLink.nmOf ip₂ (T b))
+    (hN : ObeliskPairing.NoLink.NoLink.nmOf ip₁ a * ObeliskPairing.NoLink.NoLink.nmOf ip₁ b ≠ 0) : False
+  ```
+- `ObeliskPairing.NoLink.NoLink.no_link_maj_to_singlet` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.no_link_maj_to_singlet
+    (T : List ObeliskPairing.NoLink.NoLink.G → List ObeliskPairing.NoLink.NoLink.G)
+    (hT :
+      ∀ (u v : List ObeliskPairing.NoLink.NoLink.G),
+        ObeliskPairing.NoLink.NoLink.tp (T u) (T v) *
+            (ObeliskPairing.NoLink.NoLink.nm u * ObeliskPairing.NoLink.NoLink.nm v) =
+          ObeliskPairing.NoLink.NoLink.tp u v *
+            (ObeliskPairing.NoLink.NoLink.nm (T u) * ObeliskPairing.NoLink.NoLink.nm (T v))) :
+    ¬(T ObeliskPairing.NoLink.NoLink.aA = ObeliskPairing.NoLink.NoLink.sA ∧
+        T ObeliskPairing.NoLink.NoLink.aB = ObeliskPairing.NoLink.NoLink.sB ∧
+          T ObeliskPairing.NoLink.NoLink.aC = ObeliskPairing.NoLink.NoLink.sC)
+  ```
+- `ObeliskPairing.NoLink.NoLink.no_link_singlet_to_maj` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.no_link_singlet_to_maj
+    (T : List ObeliskPairing.NoLink.NoLink.G → List ObeliskPairing.NoLink.NoLink.G)
+    (hT :
+      ∀ (u v : List ObeliskPairing.NoLink.NoLink.G),
+        ObeliskPairing.NoLink.NoLink.tp (T u) (T v) *
+            (ObeliskPairing.NoLink.NoLink.nm u * ObeliskPairing.NoLink.NoLink.nm v) =
+          ObeliskPairing.NoLink.NoLink.tp u v *
+            (ObeliskPairing.NoLink.NoLink.nm (T u) * ObeliskPairing.NoLink.NoLink.nm (T v))) :
+    ¬(T ObeliskPairing.NoLink.NoLink.sA = ObeliskPairing.NoLink.NoLink.aA ∧
+        T ObeliskPairing.NoLink.NoLink.sB = ObeliskPairing.NoLink.NoLink.aB ∧
+          T ObeliskPairing.NoLink.NoLink.sC = ObeliskPairing.NoLink.NoLink.aC)
+  ```
+- `ObeliskPairing.NoLink.NoLink.no_isometric_link` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.no_isometric_link
+    (T : List ObeliskPairing.NoLink.NoLink.G → List ObeliskPairing.NoLink.NoLink.G)
+    (hT :
+      ∀ (u v : List ObeliskPairing.NoLink.NoLink.G),
+        ObeliskPairing.NoLink.NoLink.ip (T u) (T v) = ObeliskPairing.NoLink.NoLink.ip u v)
+    (u v : List ObeliskPairing.NoLink.NoLink.G)
+    (h60 :
+      4 * ObeliskPairing.NoLink.NoLink.tp u v = ObeliskPairing.NoLink.NoLink.nm u * ObeliskPairing.NoLink.NoLink.nm v) :
+    ¬(T ObeliskPairing.NoLink.NoLink.aA = u ∧ T ObeliskPairing.NoLink.NoLink.aB = v)
+  ```
+- `ObeliskPairing.NoLink.NoLink.linear_link` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.linear_link :
+    ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aA =
+        ObeliskPairing.NoLink.NoLink.gsmul (1, -1) ObeliskPairing.NoLink.NoLink.sA ∧
+      ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aB =
+          ObeliskPairing.NoLink.NoLink.gsmul (2, 0) ObeliskPairing.NoLink.NoLink.sB ∧
+        ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aC =
+          ObeliskPairing.NoLink.NoLink.gsmul (2, 0) ObeliskPairing.NoLink.NoLink.sC
+  ```
+- `ObeliskPairing.NoLink.NoLink.linear_link_not_isometric` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.NoLink.NoLink.linear_link_not_isometric :
+    ObeliskPairing.NoLink.NoLink.nm (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aA) = 8 ∧
+      ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA = 1 ∧
+        ObeliskPairing.NoLink.NoLink.nm (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aB) = 16 ∧
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB = 2 ∧
+            4 *
+                ObeliskPairing.NoLink.NoLink.tp (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aA)
+                  (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aB) =
+              ObeliskPairing.NoLink.NoLink.nm (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aA) *
+                ObeliskPairing.NoLink.NoLink.nm (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aB)
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.common_value_touches` (axioms: none)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.common_value_touches
+    (r : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Ratio) {d f y : Nat}
+    (hd : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := d, y := y })
+    (hf : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := f, y := y }) :
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.touches r d f
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.relay_needs_touch` (axioms: none)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.relay_needs_touch
+    (r : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Ratio) (d e f : Nat)
+    (h :
+      ∃ (y : Nat),
+        (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := d, y := y } ∧
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := e, y := y }) ∧
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := e, y := y } ∧
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := f, y := y }) :
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.touches r d f
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.not_touch_2_5` (axioms: none)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.not_touch_2_5 :
+    ¬ObeliskPairing.PairingCounterexamples.PairingCounterexamples.touches
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rho2 2 5
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_port_commutes` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_port_commutes
+    (x z : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L) :
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.step
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure
+        (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ofList
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0)
+        x z =
+      0
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_blind_all` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_blind_all (k : Nat) :
+    k ≤ 4 →
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA k =
+          0 ∧
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr
+              ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure
+              ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0
+              ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rB k =
+            0 ∧
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr
+              ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure
+              ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0
+              ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rC k =
+            0
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.sep_terms_local` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.sep_terms_local :
+    (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.IsLocal
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSep fun (s : Nat) => s = 0 ∨ s = 3) ∧
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.IsLocal
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSep fun (s : Nat) => s = 1 ∨ s = 2
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sep` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sep (K s : Nat) :
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSep K (fun (s : Nat) => s = 0) s →
+      s = 0 ∨ s = 3
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_03` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_03
+    (x z : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L) :
+    (↑x : Nat) &&& 6 = 0 →
+      (↑z : Nat) &&& 6 = 0 →
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA x z =
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rB x z
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_C_03` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_C_03 :
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA 0 9 = 0 ∧
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rC 0 9 = -1
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sym_has_1` (axioms: none)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sym_has_1 :
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSym 1 (fun (s : Nat) => s = 0) 1
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_01_differ` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_01_differ :
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA 0 3 = -1 ∧
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rB 0 3 = 0
+  ```
+- `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap01_alone_blind` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap01_alone_blind (k : Nat) :
+    k ≤ 4 →
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr
+            (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap2 3)
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA k =
+          0 ∧
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr
+            (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap2 3)
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rB k =
+          0
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.spectator` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.spectator {S U O : Type} (σ : Obelisk.Ceiling.Sys S U O) (V : S → S)
+    (hstep : ∀ (x : S), V (σ.step x) = σ.step (V x)) (hinj : ∀ (u : U), V (σ.inj u) = σ.inj u)
+    (hadd : ∀ (x y : S), V (σ.add x y) = σ.add (V x) (V y)) (hread : ∀ (x : S), σ.read (V x) = σ.read x) (us : List U)
+    (x : S) : σ.read (σ.run (V x) us) = σ.read (σ.run x us)
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.perm_sum` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.perm_sum {l1 l2 : List Int} (h : l1.Perm l2) : l1.sum = l2.sum
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.step_relabel` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.step_relabel
+    (p : ObeliskPairing.PairingSpectator.Spectator.L → ObeliskPairing.PairingSpectator.Spectator.L)
+    (hinv : ∀ (a : ObeliskPairing.PairingSpectator.Spectator.L), p (p a) = a)
+    (hxor : ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L), p (a ^^^ b) = p a ^^^ p b)
+    (hdot :
+      ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L),
+        ObeliskPairing.PairingSpectator.Spectator.dot (p a) (p b) = ObeliskPairing.PairingSpectator.Spectator.dot a b)
+    (H : List ObeliskPairing.PairingSpectator.Spectator.Term)
+    (hH : (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap p) H).Perm H)
+    (ρ : ObeliskPairing.PairingSpectator.Spectator.State) :
+    ObeliskPairing.PairingSpectator.Spectator.relabel p (ObeliskPairing.PairingSpectator.Spectator.step H ρ) =
+      ObeliskPairing.PairingSpectator.Spectator.step H (ObeliskPairing.PairingSpectator.Spectator.relabel p ρ)
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.read_relabel` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.read_relabel
+    (p : ObeliskPairing.PairingSpectator.Spectator.L → ObeliskPairing.PairingSpectator.Spectator.L)
+    (hinv : ∀ (a : ObeliskPairing.PairingSpectator.Spectator.L), p (p a) = a)
+    (hxor : ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L), p (a ^^^ b) = p a ^^^ p b)
+    (hdot :
+      ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L),
+        ObeliskPairing.PairingSpectator.Spectator.dot (p a) (p b) = ObeliskPairing.PairingSpectator.Spectator.dot a b)
+    (O : List ObeliskPairing.PairingSpectator.Spectator.Term)
+    (hO : (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap p) O).Perm O)
+    (ρ : ObeliskPairing.PairingSpectator.Spectator.State) :
+    ObeliskPairing.PairingSpectator.Spectator.read O (ObeliskPairing.PairingSpectator.Spectator.relabel p ρ) =
+      ObeliskPairing.PairingSpectator.Spectator.read O ρ
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.relabel_spectator` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.relabel_spectator
+    (p : ObeliskPairing.PairingSpectator.Spectator.L → ObeliskPairing.PairingSpectator.Spectator.L)
+    (hinv : ∀ (a : ObeliskPairing.PairingSpectator.Spectator.L), p (p a) = a)
+    (hxor : ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L), p (a ^^^ b) = p a ^^^ p b)
+    (hdot :
+      ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L),
+        ObeliskPairing.PairingSpectator.Spectator.dot (p a) (p b) = ObeliskPairing.PairingSpectator.Spectator.dot a b)
+    (H O : List ObeliskPairing.PairingSpectator.Spectator.Term) (D : ObeliskPairing.PairingSpectator.Spectator.State)
+    (hH : (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap p) H).Perm H)
+    (hO : (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap p) O).Perm O)
+    (hD : ∀ (x z : ObeliskPairing.PairingSpectator.Spectator.L), D (p x) (p z) = D x z) (us : List Int)
+    (ρ : ObeliskPairing.PairingSpectator.Spectator.State) :
+    ObeliskPairing.PairingSpectator.Spectator.read O
+        ((ObeliskPairing.PairingSpectator.Spectator.sys H O D).run (ObeliskPairing.PairingSpectator.Spectator.relabel p ρ)
+          us) =
+      ObeliskPairing.PairingSpectator.Spectator.read O ((ObeliskPairing.PairingSpectator.Spectator.sys H O D).run ρ us)
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.pi12_inv` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.pi12_inv (a : ObeliskPairing.PairingSpectator.Spectator.L) :
+    ObeliskPairing.PairingSpectator.Spectator.pi12 (ObeliskPairing.PairingSpectator.Spectator.pi12 a) = a
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.pi12_xor` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.pi12_xor (a b : ObeliskPairing.PairingSpectator.Spectator.L) :
+    ObeliskPairing.PairingSpectator.Spectator.pi12 (a ^^^ b) =
+      ObeliskPairing.PairingSpectator.Spectator.pi12 a ^^^ ObeliskPairing.PairingSpectator.Spectator.pi12 b
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.pi12_dot` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.pi12_dot (a b : ObeliskPairing.PairingSpectator.Spectator.L) :
+    ObeliskPairing.PairingSpectator.Spectator.dot (ObeliskPairing.PairingSpectator.Spectator.pi12 a)
+        (ObeliskPairing.PairingSpectator.Spectator.pi12 b) =
+      ObeliskPairing.PairingSpectator.Spectator.dot a b
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.relabel_A` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.relabel_A :
+    ObeliskPairing.PairingSpectator.Spectator.relabel ObeliskPairing.PairingSpectator.Spectator.pi12
+        ObeliskPairing.PairingSpectator.Spectator.rA =
+      ObeliskPairing.PairingSpectator.Spectator.rB
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.Hsym_sym` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.Hsym_sym :
+    (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap ObeliskPairing.PairingSpectator.Spectator.pi12)
+          ObeliskPairing.PairingSpectator.Spectator.Hsym).Perm
+      ObeliskPairing.PairingSpectator.Spectator.Hsym
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.Hpure_sym` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.Hpure_sym :
+    (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap ObeliskPairing.PairingSpectator.Spectator.pi12)
+          ObeliskPairing.PairingSpectator.Spectator.Hpure).Perm
+      ObeliskPairing.PairingSpectator.Spectator.Hpure
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.portZ0_sym` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.portZ0_sym :
+    (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap ObeliskPairing.PairingSpectator.Spectator.pi12)
+          ObeliskPairing.PairingSpectator.Spectator.portZ0).Perm
+      ObeliskPairing.PairingSpectator.Spectator.portZ0
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.driveZ0_sym` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.driveZ0_sym (x z : ObeliskPairing.PairingSpectator.Spectator.L) :
+    ObeliskPairing.PairingSpectator.Spectator.driveZ0 (ObeliskPairing.PairingSpectator.Spectator.pi12 x)
+        (ObeliskPairing.PairingSpectator.Spectator.pi12 z) =
+      ObeliskPairing.PairingSpectator.Spectator.driveZ0 x z
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.Hsym_blind_AB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.Hsym_blind_AB (us : List Int) :
+    ObeliskPairing.PairingSpectator.Spectator.read ObeliskPairing.PairingSpectator.Spectator.portZ0
+        ((ObeliskPairing.PairingSpectator.Spectator.sys ObeliskPairing.PairingSpectator.Spectator.Hsym
+              ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.driveZ0).run
+          ObeliskPairing.PairingSpectator.Spectator.rB us) =
+      ObeliskPairing.PairingSpectator.Spectator.read ObeliskPairing.PairingSpectator.Spectator.portZ0
+        ((ObeliskPairing.PairingSpectator.Spectator.sys ObeliskPairing.PairingSpectator.Spectator.Hsym
+              ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.driveZ0).run
+          ObeliskPairing.PairingSpectator.Spectator.rA us)
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.Hpure_blind_AB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.Hpure_blind_AB (us : List Int) :
+    ObeliskPairing.PairingSpectator.Spectator.read ObeliskPairing.PairingSpectator.Spectator.portZ0
+        ((ObeliskPairing.PairingSpectator.Spectator.sys ObeliskPairing.PairingSpectator.Spectator.Hpure
+              ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.driveZ0).run
+          ObeliskPairing.PairingSpectator.Spectator.rB us) =
+      ObeliskPairing.PairingSpectator.Spectator.read ObeliskPairing.PairingSpectator.Spectator.portZ0
+        ((ObeliskPairing.PairingSpectator.Spectator.sys ObeliskPairing.PairingSpectator.Spectator.Hpure
+              ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.driveZ0).run
+          ObeliskPairing.PairingSpectator.Spectator.rA us)
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.one_endpoint_blind_0` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.one_endpoint_blind_0 :
+    ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portZ0
+          ObeliskPairing.PairingSpectator.Spectator.rA 0 =
+        0 ∧
+      ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portZ0
+            ObeliskPairing.PairingSpectator.Spectator.rB 0 =
+          0 ∧
+        ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portZ0
+              ObeliskPairing.PairingSpectator.Spectator.rC 0 =
+            0 ∧
+          ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portX0
+                ObeliskPairing.PairingSpectator.Spectator.rA 0 =
+              0 ∧
+            ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portX0
+                  ObeliskPairing.PairingSpectator.Spectator.rB 0 =
+                0 ∧
+              ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portX0
+                  ObeliskPairing.PairingSpectator.Spectator.rC 0 =
+                0
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.two_endpoint_sees` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.two_endpoint_sees :
+    ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portZ0Z1
+          ObeliskPairing.PairingSpectator.Spectator.rA 0 =
+        -1 ∧
+      ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portZ0Z1
+          ObeliskPairing.PairingSpectator.Spectator.rB 0 =
+        0
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.Hdep_sees` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.Hdep_sees :
+    ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hdep
+          ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rA 2 =
+        -8 ∧
+      ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hdep
+          ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rB 2 =
+        0
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.Hxx_sees` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.Hxx_sees :
+    ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hxx
+          ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rA 2 =
+        -4 ∧
+      ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hxx
+          ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rB 2 =
+        0
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.Hsym_sees_C` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.Hsym_sees_C :
+    ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsym
+          ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rA 2 =
+        -8 ∧
+      ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsym
+          ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rC 2 =
+        0
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.Hsep_equal_AB_upto4` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.Hsep_equal_AB_upto4 (k : Nat) :
+    k ≤ 4 →
+      ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsep
+          ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rA k =
+        ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsep
+          ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rB k
+  ```
+- `ObeliskPairing.PairingSpectator.Spectator.Hsep_sees_C` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PairingSpectator.Spectator.Hsep_sees_C :
+    ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsep
+          ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rA 2 =
+        0 ∧
+      ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsep
+          ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rC 2 =
+        -4
+  ```
+- `ObeliskPairing.Pairings.Pairings.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.ad_supp {S Op : Type} (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Pairings.Pairings.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+    A.SuppIn (ObeliskPairing.Pairings.Pairings.ad A H a) (ObeliskPairing.Pairings.Pairings.nbhd adj X)
+  ```
+- `ObeliskPairing.Pairings.Pairings.adPow_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.adPow_supp {S Op : Type} (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Pairings.Pairings.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+    A.SuppIn (ObeliskPairing.Pairings.Pairings.adPow A H k a) (ObeliskPairing.Pairings.Pairings.ball adj k X)
+  ```
+- `ObeliskPairing.Pairings.Pairings.outside_cone_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.outside_cone_commutes {S Op : Type}
+    (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Pairings.Pairings.IsLocal adj t.snd)
+    (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+    (hfar : ∀ (s : S), ¬(ObeliskPairing.Pairings.Pairings.ball adj k X s ∧ Y s)) :
+    A.br (ObeliskPairing.Pairings.Pairings.adPow A H k a) b = A.zero
+  ```
+- `ObeliskPairing.Pairings.Pairings.sumRange_eq_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.sumRange_eq_zero {N : Nat} {F : Nat → Int} (h : ∀ (k : Nat), k < N → F k = 0) :
+    ObeliskPairing.Pairings.Pairings.sumRange N F = 0
+  ```
+- `ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_sumRange` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_sumRange {N : Nat} {F : Nat → Int}
+    (h : ObeliskPairing.Pairings.Pairings.sumRange N F ≠ 0) : ∃ (k : Nat), k < N ∧ F k ≠ 0
+  ```
+- `ObeliskPairing.Pairings.Pairings.sumRange_single` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.sumRange_single {N : Nat} (k0 : Nat) {F : Nat → Int}
+    (h : ∀ (k : Nat), k ≠ k0 → F k = 0) : ObeliskPairing.Pairings.Pairings.sumRange N F = if k0 < N then F k0 else 0
+  ```
+- `ObeliskPairing.Pairings.Pairings.boxSum_eq_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.boxSum_eq_zero {n : Nat} {F : Nat → Nat → Int}
+    (h : ∀ (x z : Nat), x < 2 ^ n → z < 2 ^ n → F x z = 0) : ObeliskPairing.Pairings.Pairings.boxSum n F = 0
+  ```
+- `ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_boxSum` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_boxSum {n : Nat} {F : Nat → Nat → Int}
+    (h : ObeliskPairing.Pairings.Pairings.boxSum n F ≠ 0) : ∃ (x : Nat), ∃ (z : Nat), x < 2 ^ n ∧ z < 2 ^ n ∧ F x z ≠ 0
+  ```
+- `ObeliskPairing.Pairings.Pairings.boxSum_single` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.boxSum_single {n : Nat} (x0 z0 : Nat) {F : Nat → Nat → Int}
+    (h : ∀ (x z : Nat), ¬(x = x0 ∧ z = z0) → F x z = 0) :
+    ObeliskPairing.Pairings.Pairings.boxSum n F = if x0 < 2 ^ n ∧ z0 < 2 ^ n then F x0 z0 else 0
+  ```
+- `ObeliskPairing.Pairings.Pairings.ne_zero_of_mul3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.ne_zero_of_mul3 {a b c : Int} (h : a * b * c ≠ 0) : a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0
+  ```
+- `ObeliskPairing.Pairings.Pairings.foldl_xor_const` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.foldl_xor_const (a b : Nat) (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false)
+    (l : List Nat) (acc : Bool) : List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) acc l = acc
+  ```
+- `ObeliskPairing.Pairings.Pairings.dot_eq_false` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.dot_eq_false {n a b : Nat} (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) :
+    ObeliskPairing.Pairings.Pairings.dot n a b = false
+  ```
+- `ObeliskPairing.Pairings.Pairings.Op.ext'` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.Op.ext' {n : Nat} {f g : ObeliskPairing.Pairings.Pairings.Op n}
+    (h : ∀ (x z : Nat), f.coeff x z = g.coeff x z) : f = g
+  ```
+- `ObeliskPairing.Pairings.Pairings.xor_xor_cancel` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.xor_xor_cancel (a b : Nat) : a ^^^ (a ^^^ b) = b
+  ```
+- `ObeliskPairing.Pairings.Pairings.acts_split` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.acts_split (x z x1 z1 i : Nat) (h : ObeliskPairing.Pairings.Pairings.Acts x z i) :
+    ObeliskPairing.Pairings.Pairings.Acts x1 z1 i ∨ ObeliskPairing.Pairings.Pairings.Acts (x1 ^^^ x) (z1 ^^^ z) i
+  ```
+- `ObeliskPairing.Pairings.Pairings.and_false_of_disjoint` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.and_false_of_disjoint {a b : Nat} {X Y : Nat → Prop}
+    (ha : ∀ (i : Nat), a.testBit i = true → X i) (hb : ∀ (i : Nat), b.testBit i = true → Y i)
+    (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) (i : Nat) : (a.testBit i && b.testBit i) = false
+  ```
+- `ObeliskPairing.Pairings.Pairings.opAdd_supp` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.opAdd_supp {n : Nat} {f g : ObeliskPairing.Pairings.Pairings.Op n} {X : Nat → Prop}
+    (hf : ObeliskPairing.Pairings.Pairings.OpSupp f X) (hg : ObeliskPairing.Pairings.Pairings.OpSupp g X) :
+    ObeliskPairing.Pairings.Pairings.OpSupp (ObeliskPairing.Pairings.Pairings.opAdd f g) X
+  ```
+- `ObeliskPairing.Pairings.Pairings.opBr_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.opBr_supp {n : Nat} {f g : ObeliskPairing.Pairings.Pairings.Op n} {X Y : Nat → Prop}
+    (hf : ObeliskPairing.Pairings.Pairings.OpSupp f X) (hg : ObeliskPairing.Pairings.Pairings.OpSupp g Y) :
+    ObeliskPairing.Pairings.Pairings.OpSupp (ObeliskPairing.Pairings.Pairings.opBr f g) fun (s : Nat) => X s ∨ Y s
+  ```
+- `ObeliskPairing.Pairings.Pairings.opBr_disjoint` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.opBr_disjoint {n : Nat} {f g : ObeliskPairing.Pairings.Pairings.Op n}
+    {X Y : Nat → Prop} (hf : ObeliskPairing.Pairings.Pairings.OpSupp f X)
+    (hg : ObeliskPairing.Pairings.Pairings.OpSupp g Y) (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) :
+    ObeliskPairing.Pairings.Pairings.opBr f g = ObeliskPairing.Pairings.Pairings.opZero n
+  ```
+- `ObeliskPairing.Pairings.Pairings.single_supp` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.single_supp {n : Nat} (c : Int) (x0 z0 : Nat) :
+    ObeliskPairing.Pairings.Pairings.OpSupp (ObeliskPairing.Pairings.Pairings.single n c x0 z0)
+      (ObeliskPairing.Pairings.Pairings.Acts x0 z0)
+  ```
+- `ObeliskPairing.Pairings.Pairings.opBr_single_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.opBr_single_coeff {n : Nat} (c : Int) (x0 z0 : Nat)
+    (g : ObeliskPairing.Pairings.Pairings.Op n) (x z : Nat) :
+    (ObeliskPairing.Pairings.Pairings.opBr (ObeliskPairing.Pairings.Pairings.single n c x0 z0) g).coeff x z =
+      if x0 < 2 ^ n ∧ z0 < 2 ^ n then
+        c * g.coeff (x0 ^^^ x) (z0 ^^^ z) * ObeliskPairing.Pairings.Pairings.kap n x0 z0 (x0 ^^^ x) (z0 ^^^ z)
+      else 0
+  ```
+- `ObeliskPairing.Pairings.Pairings.br_not_trivial` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.br_not_trivial :
+    (ObeliskPairing.Pairings.Pairings.pauli 1).br (ObeliskPairing.Pairings.Pairings.single 1 1 1 0)
+        (ObeliskPairing.Pairings.Pairings.single 1 1 0 1) ≠
+      (ObeliskPairing.Pairings.Pairings.pauli 1).zero
+  ```
+- `ObeliskPairing.Pairings.Pairings.touches_symm` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.touches_symm (r : ObeliskPairing.Pairings.Pairings.Ratio) {x u : Nat}
+    (h : ObeliskPairing.Pairings.Pairings.touches r x u) : ObeliskPairing.Pairings.Pairings.touches r u x
+  ```
+- `ObeliskPairing.Pairings.Pairings.swap_term_local` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.swap_term_local (r : ObeliskPairing.Pairings.Pairings.Ratio) (x u : Nat)
+    (h : ObeliskPairing.Pairings.Pairings.touches r x u) :
+    ObeliskPairing.Pairings.Pairings.IsLocal (ObeliskPairing.Pairings.Pairings.touches r) fun (s : Nat) => s = x ∨ s = u
+  ```
+- `ObeliskPairing.Pairings.Pairings.grow1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.grow1 {p q k a b c : Nat} (h1 : q ^ k * a ≤ p ^ k * b) (h2 : q * b ≤ p * c) :
+    q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+  ```
+- `ObeliskPairing.Pairings.Pairings.grow2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.grow2 {p q k a b c : Nat} (h1 : q * a ≤ p * b) (h2 : q ^ k * b ≤ p ^ k * c) :
+    q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+  ```
+- `ObeliskPairing.Pairings.Pairings.ball_in_cone` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.ball_in_cone (r : ObeliskPairing.Pairings.Pairings.Ratio) (x0 k u : Nat) :
+    ObeliskPairing.Pairings.Pairings.ball (ObeliskPairing.Pairings.Pairings.touches r) k (fun (s : Nat) => s = x0) u →
+      ObeliskPairing.Pairings.Pairings.Cone r k x0 u
+  ```
+- `ObeliskPairing.Pairings.Pairings.cell_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.cell_cone {Op : Type} (r : ObeliskPairing.Pairings.Pairings.Ratio)
+    (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra Nat Op) (H : List (Op × (Nat → Prop)))
+    (hH :
+      ∀ (t : Op × (Nat → Prop)),
+        t ∈ H →
+          A.SuppIn t.fst t.snd ∧
+            ObeliskPairing.Pairings.Pairings.IsLocal (ObeliskPairing.Pairings.Pairings.touches r) t.snd)
+    (a : Op) (x0 : Nat) (ha : A.SuppIn a fun (s : Nat) => s = x0) (k : Nat) :
+    A.SuppIn (ObeliskPairing.Pairings.Pairings.adPow A H k a) (ObeliskPairing.Pairings.Pairings.Cone r k x0)
+  ```
+- `ObeliskPairing.Pairings.Pairings.shared_01` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.shared_01 :
+    ObeliskPairing.Pairings.Pairings.shared ObeliskPairing.Pairings.Pairings.rho2 2 3 = [3, 4]
+  ```
+- `ObeliskPairing.Pairings.Pairings.shared_12` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.shared_12 :
+    ObeliskPairing.Pairings.Pairings.shared ObeliskPairing.Pairings.Pairings.rho2 3 5 = [5, 6]
+  ```
+- `ObeliskPairing.Pairings.Pairings.shared_02` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.shared_02 :
+    ObeliskPairing.Pairings.Pairings.shared ObeliskPairing.Pairings.Pairings.rho2 2 5 = []
+  ```
+- `ObeliskPairing.Pairings.Pairings.swapOp_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.swapOp_supp (i j : Nat) (W : List Nat) (M : Nat) :
+    ObeliskPairing.Pairings.Pairings.OpSupp (ObeliskPairing.Pairings.Pairings.swapOp i j W M) fun (q : Nat) =>
+      q < 9 ∧ M.testBit q = false
+  ```
+- `ObeliskPairing.Pairings.Pairings.cells_448` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.cells_448 (q : Fin 9) :
+    Nat.testBit 448 (↑q : Nat) = false →
+      ObeliskPairing.Pairings.Pairings.cellOf (↑q : Nat) = 2 ∨ ObeliskPairing.Pairings.Pairings.cellOf (↑q : Nat) = 3
+  ```
+- `ObeliskPairing.Pairings.Pairings.cells_7` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.cells_7 (q : Fin 9) :
+    Nat.testBit 7 (↑q : Nat) = false →
+      ObeliskPairing.Pairings.Pairings.cellOf (↑q : Nat) = 3 ∨ ObeliskPairing.Pairings.Pairings.cellOf (↑q : Nat) = 5
+  ```
+- `ObeliskPairing.Pairings.Pairings.T01_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.T01_supp :
+    ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn ObeliskPairing.Pairings.Pairings.T01 fun (s : Nat) => s = 2 ∨ s = 3
+  ```
+- `ObeliskPairing.Pairings.Pairings.T12_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.T12_supp :
+    ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn ObeliskPairing.Pairings.Pairings.T12 fun (s : Nat) => s = 3 ∨ s = 5
+  ```
+- `ObeliskPairing.Pairings.Pairings.Hswap_local` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.Hswap_local (t : ObeliskPairing.Pairings.Pairings.Op 9 × (Nat → Prop)) :
+    t ∈ ObeliskPairing.Pairings.Pairings.Hswap →
+      ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn t.fst t.snd ∧
+        ObeliskPairing.Pairings.Pairings.IsLocal
+          (ObeliskPairing.Pairings.Pairings.touches ObeliskPairing.Pairings.Pairings.rho2) t.snd
+  ```
+- `ObeliskPairing.Pairings.Pairings.Z0_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.Z0_supp :
+    ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn ObeliskPairing.Pairings.Pairings.Z0 fun (s : Nat) => s = 2
+  ```
+- `ObeliskPairing.Pairings.Pairings.pairing_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.pairing_cone (k : Nat) :
+    ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn
+      (ObeliskPairing.Pairings.Pairings.adPow ObeliskPairing.Pairings.Pairings.cellAlg
+        ObeliskPairing.Pairings.Pairings.Hswap k ObeliskPairing.Pairings.Pairings.Z0)
+      (ObeliskPairing.Pairings.Pairings.Cone ObeliskPairing.Pairings.Pairings.rho2 k 2)
+  ```
+- `ObeliskPairing.Pairings.Pairings.one_step_misses_depth5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.one_step_misses_depth5 :
+    ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn
+      (ObeliskPairing.Pairings.Pairings.adPow ObeliskPairing.Pairings.Pairings.cellAlg
+        ObeliskPairing.Pairings.Pairings.Hswap 1 ObeliskPairing.Pairings.Pairings.Z0)
+      fun (s : Nat) => s ≠ 5
+  ```
+- `ObeliskPairing.Pairings.Pairings.swap_Z0_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.swap_Z0_coeff :
+    (ObeliskPairing.Pairings.Pairings.cellAlg.br ObeliskPairing.Pairings.Pairings.Z0
+            ObeliskPairing.Pairings.Pairings.T01).coeff
+        27 1 =
+      -4
+  ```
+- `ObeliskPairing.Pairings.Pairings.swap_Z0_nonzero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.swap_Z0_nonzero :
+    ObeliskPairing.Pairings.Pairings.cellAlg.br ObeliskPairing.Pairings.Pairings.Z0 ObeliskPairing.Pairings.Pairings.T01 ≠
+      ObeliskPairing.Pairings.Pairings.cellAlg.zero
+  ```
+- `ObeliskPairing.Pairings.Pairings.swap_Z0_reaches_partner` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Pairings.Pairings.swap_Z0_reaches_partner :
+    ObeliskPairing.Pairings.Pairings.Acts 27 1 3 ∧ ObeliskPairing.Pairings.Pairings.cellOf 3 = 3
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.ad_supp {S Op : Type}
+    (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op) (adj : S → S → Prop)
+    (H : List (Op × (S → Prop)))
+    (hH :
+      ∀ (t : Op × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.PauliInstance.LocalityInstance.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+    A.SuppIn (ObeliskPairing.PauliInstance.LocalityInstance.ad A H a)
+      (ObeliskPairing.PauliInstance.LocalityInstance.nbhd adj X)
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.adPow_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.adPow_supp {S Op : Type}
+    (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op) (adj : S → S → Prop)
+    (H : List (Op × (S → Prop)))
+    (hH :
+      ∀ (t : Op × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.PauliInstance.LocalityInstance.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+    A.SuppIn (ObeliskPairing.PauliInstance.LocalityInstance.adPow A H k a)
+      (ObeliskPairing.PauliInstance.LocalityInstance.ball adj k X)
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.outside_cone_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.outside_cone_commutes {S Op : Type}
+    (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op) (adj : S → S → Prop)
+    (H : List (Op × (S → Prop)))
+    (hH :
+      ∀ (t : Op × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.PauliInstance.LocalityInstance.IsLocal adj t.snd)
+    (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+    (hfar : ∀ (s : S), ¬(ObeliskPairing.PauliInstance.LocalityInstance.ball adj k X s ∧ Y s)) :
+    A.br (ObeliskPairing.PauliInstance.LocalityInstance.adPow A H k a) b = A.zero
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.sumRange_eq_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.sumRange_eq_zero {N : Nat} {F : Nat → Int}
+    (h : ∀ (k : Nat), k < N → F k = 0) : ObeliskPairing.PauliInstance.LocalityInstance.sumRange N F = 0
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_sumRange` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_sumRange {N : Nat} {F : Nat → Int}
+    (h : ObeliskPairing.PauliInstance.LocalityInstance.sumRange N F ≠ 0) : ∃ (k : Nat), k < N ∧ F k ≠ 0
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.sumRange_single` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.sumRange_single {N : Nat} (k0 : Nat) {F : Nat → Int}
+    (h : ∀ (k : Nat), k ≠ k0 → F k = 0) :
+    ObeliskPairing.PauliInstance.LocalityInstance.sumRange N F = if k0 < N then F k0 else 0
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.boxSum_eq_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.boxSum_eq_zero {n : Nat} {F : Nat → Nat → Int}
+    (h : ∀ (x z : Nat), x < 2 ^ n → z < 2 ^ n → F x z = 0) : ObeliskPairing.PauliInstance.LocalityInstance.boxSum n F = 0
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_boxSum` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_boxSum {n : Nat} {F : Nat → Nat → Int}
+    (h : ObeliskPairing.PauliInstance.LocalityInstance.boxSum n F ≠ 0) :
+    ∃ (x : Nat), ∃ (z : Nat), x < 2 ^ n ∧ z < 2 ^ n ∧ F x z ≠ 0
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.boxSum_single` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.boxSum_single {n : Nat} (x0 z0 : Nat) {F : Nat → Nat → Int}
+    (h : ∀ (x z : Nat), ¬(x = x0 ∧ z = z0) → F x z = 0) :
+    ObeliskPairing.PauliInstance.LocalityInstance.boxSum n F = if x0 < 2 ^ n ∧ z0 < 2 ^ n then F x0 z0 else 0
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.ne_zero_of_mul3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.ne_zero_of_mul3 {a b c : Int} (h : a * b * c ≠ 0) : a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.foldl_xor_const` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.foldl_xor_const (a b : Nat)
+    (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) (l : List Nat) (acc : Bool) :
+    List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) acc l = acc
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.dot_eq_false` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.dot_eq_false {n a b : Nat}
+    (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) :
+    ObeliskPairing.PauliInstance.LocalityInstance.dot n a b = false
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.Op.ext'` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.Op.ext' {n : Nat}
+    {f g : ObeliskPairing.PauliInstance.LocalityInstance.Op n} (h : ∀ (x z : Nat), f.coeff x z = g.coeff x z) : f = g
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.xor_xor_cancel` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.xor_xor_cancel (a b : Nat) : a ^^^ (a ^^^ b) = b
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.acts_split` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.acts_split (x z x1 z1 i : Nat)
+    (h : ObeliskPairing.PauliInstance.LocalityInstance.Acts x z i) :
+    ObeliskPairing.PauliInstance.LocalityInstance.Acts x1 z1 i ∨
+      ObeliskPairing.PauliInstance.LocalityInstance.Acts (x1 ^^^ x) (z1 ^^^ z) i
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.and_false_of_disjoint` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.and_false_of_disjoint {a b : Nat} {X Y : Nat → Prop}
+    (ha : ∀ (i : Nat), a.testBit i = true → X i) (hb : ∀ (i : Nat), b.testBit i = true → Y i)
+    (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) (i : Nat) : (a.testBit i && b.testBit i) = false
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.opAdd_supp` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.opAdd_supp {n : Nat}
+    {f g : ObeliskPairing.PauliInstance.LocalityInstance.Op n} {X : Nat → Prop}
+    (hf : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp f X)
+    (hg : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp g X) :
+    ObeliskPairing.PauliInstance.LocalityInstance.OpSupp (ObeliskPairing.PauliInstance.LocalityInstance.opAdd f g) X
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.opBr_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.opBr_supp {n : Nat}
+    {f g : ObeliskPairing.PauliInstance.LocalityInstance.Op n} {X Y : Nat → Prop}
+    (hf : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp f X)
+    (hg : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp g Y) :
+    ObeliskPairing.PauliInstance.LocalityInstance.OpSupp (ObeliskPairing.PauliInstance.LocalityInstance.opBr f g)
+      fun (s : Nat) => X s ∨ Y s
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.opBr_disjoint` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.opBr_disjoint {n : Nat}
+    {f g : ObeliskPairing.PauliInstance.LocalityInstance.Op n} {X Y : Nat → Prop}
+    (hf : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp f X)
+    (hg : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp g Y) (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) :
+    ObeliskPairing.PauliInstance.LocalityInstance.opBr f g = ObeliskPairing.PauliInstance.LocalityInstance.opZero n
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.single_supp` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.single_supp {n : Nat} (c : Int) (x0 z0 : Nat) :
+    ObeliskPairing.PauliInstance.LocalityInstance.OpSupp (ObeliskPairing.PauliInstance.LocalityInstance.single n c x0 z0)
+      (ObeliskPairing.PauliInstance.LocalityInstance.Acts x0 z0)
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.opBr_single_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.opBr_single_coeff {n : Nat} (c : Int) (x0 z0 : Nat)
+    (g : ObeliskPairing.PauliInstance.LocalityInstance.Op n) (x z : Nat) :
+    (ObeliskPairing.PauliInstance.LocalityInstance.opBr (ObeliskPairing.PauliInstance.LocalityInstance.single n c x0 z0)
+            g).coeff
+        x z =
+      if x0 < 2 ^ n ∧ z0 < 2 ^ n then
+        c * g.coeff (x0 ^^^ x) (z0 ^^^ z) *
+          ObeliskPairing.PauliInstance.LocalityInstance.kap n x0 z0 (x0 ^^^ x) (z0 ^^^ z)
+      else 0
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.br_not_trivial` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.br_not_trivial :
+    (ObeliskPairing.PauliInstance.LocalityInstance.pauli 1).br
+        (ObeliskPairing.PauliInstance.LocalityInstance.single 1 1 1 0)
+        (ObeliskPairing.PauliInstance.LocalityInstance.single 1 1 0 1) ≠
+      (ObeliskPairing.PauliInstance.LocalityInstance.pauli 1).zero
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.testBit_edgeMask` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.testBit_edgeMask (i s : Nat) :
+    (ObeliskPairing.PauliInstance.LocalityInstance.edgeMask i).testBit s = true → s = i ∨ s = i + 1
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.chainH_local` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.chainH_local (n : Nat)
+    (t : ObeliskPairing.PauliInstance.LocalityInstance.Op n × (Nat → Prop)) :
+    t ∈ ObeliskPairing.PauliInstance.LocalityInstance.chainH n →
+      (ObeliskPairing.PauliInstance.LocalityInstance.pauli n).SuppIn t.fst t.snd ∧
+        ObeliskPairing.PauliInstance.LocalityInstance.IsLocal ObeliskPairing.PauliInstance.LocalityInstance.adj t.snd
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.chain_terms_noncommuting` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.chain_terms_noncommuting :
+    (ObeliskPairing.PauliInstance.LocalityInstance.pauli 3).br
+        (ObeliskPairing.PauliInstance.LocalityInstance.single 3 1
+          (ObeliskPairing.PauliInstance.LocalityInstance.edgeMask 0) 0)
+        (ObeliskPairing.PauliInstance.LocalityInstance.single 3 1 0
+          (ObeliskPairing.PauliInstance.LocalityInstance.edgeMask 1)) ≠
+      (ObeliskPairing.PauliInstance.LocalityInstance.pauli 3).zero
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.zOp_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.zOp_supp (n : Nat) :
+    ObeliskPairing.PauliInstance.LocalityInstance.OpSupp (ObeliskPairing.PauliInstance.LocalityInstance.zOp n)
+      fun (s : Nat) => s = 0
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.ball_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.ball_zero_iff (k s : Nat) :
+    ObeliskPairing.PauliInstance.LocalityInstance.ball ObeliskPairing.PauliInstance.LocalityInstance.adj k
+        (fun (s : Nat) => s = 0) s ↔
+      s ≤ k
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.chain_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.chain_cone (n k : Nat) :
+    ObeliskPairing.PauliInstance.LocalityInstance.OpSupp
+      (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli n)
+        (ObeliskPairing.PauliInstance.LocalityInstance.chainH n) k (ObeliskPairing.PauliInstance.LocalityInstance.zOp n))
+      fun (s : Nat) => s ≤ k
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.chain_outside_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.chain_outside_commutes (n k : Nat)
+    (b : ObeliskPairing.PauliInstance.LocalityInstance.Op n)
+    (hb : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp b fun (s : Nat) => k < s) :
+    ObeliskPairing.PauliInstance.LocalityInstance.opBr
+        (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli n)
+          (ObeliskPairing.PauliInstance.LocalityInstance.chainH n) k
+          (ObeliskPairing.PauliInstance.LocalityInstance.zOp n))
+        b =
+      ObeliskPairing.PauliInstance.LocalityInstance.opZero n
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.one_mul_kap` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.one_mul_kap (v k : Int) : 1 * v * k = if k = 0 then 0 else k * v
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.ad_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.ad_coeff {n : Nat} (L : List (Nat × Nat))
+    (a : ObeliskPairing.PauliInstance.LocalityInstance.Op n) (x z : Nat) :
+    (ObeliskPairing.PauliInstance.LocalityInstance.ad (ObeliskPairing.PauliInstance.LocalityInstance.pauli n)
+            (List.map (ObeliskPairing.PauliInstance.LocalityInstance.term n) L) a).coeff
+        x z =
+      ObeliskPairing.PauliInstance.LocalityInstance.adF n L a.coeff x z
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.adPow_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.adPow_coeff {n : Nat} (L : List (Nat × Nat)) (k : Nat)
+    (a : ObeliskPairing.PauliInstance.LocalityInstance.Op n) (x z : Nat) :
+    (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli n)
+            (List.map (ObeliskPairing.PauliInstance.LocalityInstance.term n) L) k a).coeff
+        x z =
+      ObeliskPairing.PauliInstance.LocalityInstance.adPowF n L k a.coeff x z
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.front_acts` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.front_acts (k : Nat) :
+    ObeliskPairing.PauliInstance.LocalityInstance.Acts (ObeliskPairing.PauliInstance.LocalityInstance.front k).fst
+      (ObeliskPairing.PauliInstance.LocalityInstance.front k).snd k
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_1 :
+    ObeliskPairing.PauliInstance.LocalityInstance.adPowF 6 (ObeliskPairing.PauliInstance.LocalityInstance.chainLabels 6) 1
+        (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6).coeff
+        (ObeliskPairing.PauliInstance.LocalityInstance.front 1).fst
+        (ObeliskPairing.PauliInstance.LocalityInstance.front 1).snd =
+      2
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_2 :
+    ObeliskPairing.PauliInstance.LocalityInstance.adPowF 6 (ObeliskPairing.PauliInstance.LocalityInstance.chainLabels 6) 2
+        (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6).coeff
+        (ObeliskPairing.PauliInstance.LocalityInstance.front 2).fst
+        (ObeliskPairing.PauliInstance.LocalityInstance.front 2).snd =
+      -4
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_3 :
+    ObeliskPairing.PauliInstance.LocalityInstance.adPowF 6 (ObeliskPairing.PauliInstance.LocalityInstance.chainLabels 6) 3
+        (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6).coeff
+        (ObeliskPairing.PauliInstance.LocalityInstance.front 3).fst
+        (ObeliskPairing.PauliInstance.LocalityInstance.front 3).snd =
+      -8
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_4` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_4 :
+    ObeliskPairing.PauliInstance.LocalityInstance.adPowF 6 (ObeliskPairing.PauliInstance.LocalityInstance.chainLabels 6) 4
+        (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6).coeff
+        (ObeliskPairing.PauliInstance.LocalityInstance.front 4).fst
+        (ObeliskPairing.PauliInstance.LocalityInstance.front 4).snd =
+      16
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_5` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_5 :
+    ObeliskPairing.PauliInstance.LocalityInstance.adPowF 6 (ObeliskPairing.PauliInstance.LocalityInstance.chainLabels 6) 5
+        (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6).coeff
+        (ObeliskPairing.PauliInstance.LocalityInstance.front 5).fst
+        (ObeliskPairing.PauliInstance.LocalityInstance.front 5).snd =
+      32
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.front_ne_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.front_ne_zero (k : Nat) (hk1 : 1 ≤ k) (hk6 : k < 6) :
+    (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli 6)
+            (ObeliskPairing.PauliInstance.LocalityInstance.chainH 6) k
+            (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6)).coeff
+        (ObeliskPairing.PauliInstance.LocalityInstance.front k).fst
+        (ObeliskPairing.PauliInstance.LocalityInstance.front k).snd ≠
+      0
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.chain_cone_sharp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.chain_cone_sharp (k : Nat) :
+    1 ≤ k →
+      k < 6 →
+        ¬ObeliskPairing.PauliInstance.LocalityInstance.OpSupp
+            (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli 6)
+              (ObeliskPairing.PauliInstance.LocalityInstance.chainH 6) k
+              (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6))
+            (ObeliskPairing.PauliInstance.LocalityInstance.ball ObeliskPairing.PauliInstance.LocalityInstance.adj (k - 1)
+              fun (s : Nat) => s = 0)
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.crossing_only_through_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.crossing_only_through_boundary {S O : Type}
+    (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S O) (adj : S → S → Prop) (H : List (O × (S → Prop)))
+    (hH :
+      ∀ (t : O × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.PauliInstance.LocalityInstance.IsLocal adj t.snd)
+    (L B : S → Prop) (hsep : ∀ (s t : S), L s → adj s t → L t ∨ B s) (a : O) (X : S → Prop) (ha : A.SuppIn a X)
+    (hXL : ∀ (s : S), X s → L s) (k : Nat)
+    (hclear : ∀ (j : Nat), j < k → ∀ (s : S), ObeliskPairing.PauliInstance.LocalityInstance.ball adj j X s → ¬B s) :
+    A.SuppIn (ObeliskPairing.PauliInstance.LocalityInstance.adPow A H k a) L
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.felt_across_needs_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.felt_across_needs_boundary {S O : Type}
+    (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S O) (adj : S → S → Prop) (H : List (O × (S → Prop)))
+    (hH :
+      ∀ (t : O × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.PauliInstance.LocalityInstance.IsLocal adj t.snd)
+    (L B R : S → Prop) (hsep : ∀ (s t : S), L s → adj s t → L t ∨ B s) (hLR : ∀ (s : S), ¬(L s ∧ R s)) (a b : O)
+    (X : S → Prop) (ha : A.SuppIn a X) (hXL : ∀ (s : S), X s → L s) (hb : A.SuppIn b R) (k : Nat)
+    (hfelt : A.br (ObeliskPairing.PauliInstance.LocalityInstance.adPow A H k a) b ≠ A.zero) :
+    ¬∀ (j : Nat), j < k → ∀ (s : S), ObeliskPairing.PauliInstance.LocalityInstance.ball adj j X s → ¬B s
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.chain_stays_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.chain_stays_left (n m k : Nat) (hk : k ≤ m) :
+    ObeliskPairing.PauliInstance.LocalityInstance.OpSupp
+      (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli n)
+        (ObeliskPairing.PauliInstance.LocalityInstance.chainH n) k (ObeliskPairing.PauliInstance.LocalityInstance.zOp n))
+      fun (s : Nat) => s ≤ m
+  ```
+- `ObeliskPairing.PauliInstance.LocalityInstance.chain_crosses_at_m_plus_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.PauliInstance.LocalityInstance.chain_crosses_at_m_plus_one :
+    ¬ObeliskPairing.PauliInstance.LocalityInstance.OpSupp
+        (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli 6)
+          (ObeliskPairing.PauliInstance.LocalityInstance.chainH 6) 3
+          (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6))
+        fun (s : Nat) => s ≤ 2
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.dot_xor_left` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.dot_xor_left (a b c : ObeliskPairing.SignOdd.SignOdd.L) :
+    ObeliskPairing.SignOdd.SignOdd.dot (a ^^^ b) c =
+      (ObeliskPairing.SignOdd.SignOdd.dot a c ^^ ObeliskPairing.SignOdd.SignOdd.dot b c)
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.dot_comm` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.dot_comm (a b : ObeliskPairing.SignOdd.SignOdd.L) :
+    ObeliskPairing.SignOdd.SignOdd.dot a b = ObeliskPairing.SignOdd.SignOdd.dot b a
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.dot_xor_right` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.dot_xor_right (a b c : ObeliskPairing.SignOdd.SignOdd.L) :
+    ObeliskPairing.SignOdd.SignOdd.dot a (b ^^^ c) =
+      (ObeliskPairing.SignOdd.SignOdd.dot a b ^^ ObeliskPairing.SignOdd.SignOdd.dot a c)
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.xor_cancel` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.xor_cancel (a x : ObeliskPairing.SignOdd.SignOdd.L) : a ^^^ (a ^^^ x) = x
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.sum_map_mul` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.sum_map_mul {α : Type} (s : Int) (f : α → Int) (l : List α) :
+    (List.map (fun (t : α) => s * f t) l).sum = s * (List.map f l).sum
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.sum_map_zero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.sum_map_zero {α : Type} (f : α → Int) (l : List α) :
+    (∀ (t : α), t ∈ l → f t = 0) → (List.map f l).sum = 0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.odd_reading_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.odd_reading_zero {S U : Type} (σ : Obelisk.Ceiling.Sys S U Int) (V : S → S)
+    (hstep : ∀ (x : S), V (σ.step x) = σ.step (V x)) (hinj : ∀ (u : U), V (σ.inj u) = σ.inj u)
+    (hadd : ∀ (x y : S), V (σ.add x y) = σ.add (V x) (V y)) (hread : ∀ (x : S), σ.read (V x) = -σ.read x) (x : S)
+    (hx : V x = x) (us : List U) : σ.read (σ.run x us) = 0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.step_sign` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.step_sign (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+    (ε : Int) (H : List ObeliskPairing.SignOdd.SignOdd.Term)
+    (hH :
+      ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+        t ∈ H →
+          ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+            χ x z * ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) =
+              ε *
+                (χ (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+                  ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z)))
+    (ρ : ObeliskPairing.SignOdd.SignOdd.State) (x z : ObeliskPairing.SignOdd.SignOdd.L) :
+    χ x z * ObeliskPairing.SignOdd.SignOdd.step H ρ x z =
+      ε * ObeliskPairing.SignOdd.SignOdd.step H (ObeliskPairing.SignOdd.SignOdd.Sg χ ρ) x z
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.read_odd` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.read_odd (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+    (O : List ObeliskPairing.SignOdd.SignOdd.Term)
+    (hO : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ O → χ t.snd.fst t.snd.snd = -1)
+    (ρ : ObeliskPairing.SignOdd.SignOdd.State) :
+    ObeliskPairing.SignOdd.SignOdd.read O (ObeliskPairing.SignOdd.SignOdd.Sg χ ρ) =
+      -ObeliskPairing.SignOdd.SignOdd.read O ρ
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.chi_mul` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.chi_mul (u v a b x z : ObeliskPairing.SignOdd.SignOdd.L) :
+    ObeliskPairing.SignOdd.SignOdd.chi u v (a ^^^ x) (b ^^^ z) =
+      ObeliskPairing.SignOdd.SignOdd.chi u v a b * ObeliskPairing.SignOdd.SignOdd.chi u v x z
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.chi_hH` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.chi_hH (u v : ObeliskPairing.SignOdd.SignOdd.L)
+    (H : List ObeliskPairing.SignOdd.SignOdd.Term)
+    (hH :
+      ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ H → ObeliskPairing.SignOdd.SignOdd.chi u v t.snd.fst t.snd.snd = 1)
+    (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+    t ∈ H →
+      ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+        ObeliskPairing.SignOdd.SignOdd.chi u v x z *
+            ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) =
+          1 *
+            (ObeliskPairing.SignOdd.SignOdd.chi u v (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+              ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z))
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.chi_odd_transcript` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.chi_odd_transcript (u v : ObeliskPairing.SignOdd.SignOdd.L)
+    (H O : List ObeliskPairing.SignOdd.SignOdd.Term) (D ρ : ObeliskPairing.SignOdd.SignOdd.State)
+    (hH :
+      ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ H → ObeliskPairing.SignOdd.SignOdd.chi u v t.snd.fst t.snd.snd = 1)
+    (hO :
+      ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+        t ∈ O → ObeliskPairing.SignOdd.SignOdd.chi u v t.snd.fst t.snd.snd = -1)
+    (hD : ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi u v) D)
+    (hρ : ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi u v) ρ) (us : List Int) :
+    ObeliskPairing.SignOdd.SignOdd.read O ((ObeliskPairing.SignOdd.SignOdd.sys H O D).run ρ us) = 0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.tau_kap'` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.tau_kap' (a b x z : ObeliskPairing.SignOdd.SignOdd.L) :
+    ObeliskPairing.SignOdd.SignOdd.tau (a ^^^ x) (b ^^^ z) * ObeliskPairing.SignOdd.SignOdd.kap a b x z =
+      -(ObeliskPairing.SignOdd.SignOdd.tau a b * ObeliskPairing.SignOdd.SignOdd.tau x z *
+          ObeliskPairing.SignOdd.SignOdd.kap a b x z)
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.tau_kap` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.tau_kap (a b x z : ObeliskPairing.SignOdd.SignOdd.L) :
+    ObeliskPairing.SignOdd.SignOdd.tau x z * ObeliskPairing.SignOdd.SignOdd.kap a b (a ^^^ x) (b ^^^ z) =
+      -(ObeliskPairing.SignOdd.SignOdd.tau a b *
+          (ObeliskPairing.SignOdd.SignOdd.tau (a ^^^ x) (b ^^^ z) *
+            ObeliskPairing.SignOdd.SignOdd.kap a b (a ^^^ x) (b ^^^ z)))
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.tau_hH` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.tau_hH (H : List ObeliskPairing.SignOdd.SignOdd.Term)
+    (hH : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ H → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1)
+    (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+    t ∈ H →
+      ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+        ObeliskPairing.SignOdd.SignOdd.tau x z *
+            ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) =
+          -1 *
+            (ObeliskPairing.SignOdd.SignOdd.tau (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+              ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z))
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.step_smul` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.step_smul (H : List ObeliskPairing.SignOdd.SignOdd.Term) (s : Int)
+    (ρ : ObeliskPairing.SignOdd.SignOdd.State) (x z : ObeliskPairing.SignOdd.SignOdd.L) :
+    ObeliskPairing.SignOdd.SignOdd.step H (fun (x z : ObeliskPairing.SignOdd.SignOdd.L) => s * ρ x z) x z =
+      s * ObeliskPairing.SignOdd.SignOdd.step H ρ x z
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.step_eig` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.step_eig (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+    (ε : Int) (H : List ObeliskPairing.SignOdd.SignOdd.Term)
+    (hH :
+      ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+        t ∈ H →
+          ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+            χ x z * ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) =
+              ε *
+                (χ (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+                  ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z)))
+    (s : Int) (ρ : ObeliskPairing.SignOdd.SignOdd.State) (hρ : ObeliskPairing.SignOdd.SignOdd.Eig χ s ρ) :
+    ObeliskPairing.SignOdd.SignOdd.Eig χ (ε * s) (ObeliskPairing.SignOdd.SignOdd.step H ρ)
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.it_eig` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.it_eig (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+    (ε : Int) (H : List ObeliskPairing.SignOdd.SignOdd.Term)
+    (hH :
+      ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+        t ∈ H →
+          ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+            χ x z * ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) =
+              ε *
+                (χ (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+                  ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z)))
+    (s : Int) (ρ : ObeliskPairing.SignOdd.SignOdd.State) (hρ : ObeliskPairing.SignOdd.SignOdd.Eig χ s ρ) (k : Nat) :
+    ObeliskPairing.SignOdd.SignOdd.Eig χ (ε ^ k * s) (ObeliskPairing.SignOdd.SignOdd.it H k ρ)
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.read_zero_of_eig` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.read_zero_of_eig
+    (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+    (O : List ObeliskPairing.SignOdd.SignOdd.Term) (η s : Int) (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+    (hO : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ O → χ t.snd.fst t.snd.snd = η)
+    (hρ : ObeliskPairing.SignOdd.SignOdd.Eig χ s ρ) (hη : η = 1 ∨ η = -1) (hs : s = 1 ∨ s = -1) (hne : η ≠ s) :
+    ObeliskPairing.SignOdd.SignOdd.read O ρ = 0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.neg_one_pow` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.neg_one_pow (k : Nat) : (-1) ^ k = 1 ∧ k % 2 = 0 ∨ (-1) ^ k = -1 ∧ k % 2 = 1
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.transpose_odd_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.transpose_odd_zero (H O : List ObeliskPairing.SignOdd.SignOdd.Term)
+    (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+    (hH : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ H → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1)
+    (hO : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ O → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1)
+    (hρ : ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ρ) (k : Nat) (hk : k % 2 = 1) :
+    ObeliskPairing.SignOdd.SignOdd.tr H O ρ k = 0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.transpose_even_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.transpose_even_zero (H O : List ObeliskPairing.SignOdd.SignOdd.Term)
+    (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+    (hH : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ H → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1)
+    (hO :
+      ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ O → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = -1)
+    (hρ : ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ρ) (k : Nat) (hk : k % 2 = 0) :
+    ObeliskPairing.SignOdd.SignOdd.tr H O ρ k = 0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.swap2_chars` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.swap2_chars (m : ObeliskPairing.SignOdd.SignOdd.L) :
+    ObeliskPairing.SignOdd.SignOdd.dot 15 m = false →
+      ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+        t ∈ ObeliskPairing.SignOdd.SignOdd.swap2 m →
+          ObeliskPairing.SignOdd.SignOdd.chi 15 0 t.snd.fst t.snd.snd = 1 ∧
+            ObeliskPairing.SignOdd.SignOdd.chi 0 15 t.snd.fst t.snd.snd = 1
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.exH_fixed` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.exH_fixed (ms : List ObeliskPairing.SignOdd.SignOdd.L)
+    (hms : ∀ (m : ObeliskPairing.SignOdd.SignOdd.L), m ∈ ms → ObeliskPairing.SignOdd.SignOdd.dot 15 m = false)
+    (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+    t ∈ ObeliskPairing.SignOdd.SignOdd.exH ms →
+      ObeliskPairing.SignOdd.SignOdd.chi 15 0 t.snd.fst t.snd.snd = 1 ∧
+        ObeliskPairing.SignOdd.SignOdd.chi 0 15 t.snd.fst t.snd.snd = 1
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.rA_fixed` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.rA_fixed :
+    ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) ObeliskPairing.SignOdd.SignOdd.rA ∧
+      ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 0 15) ObeliskPairing.SignOdd.SignOdd.rA ∧
+        ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ObeliskPairing.SignOdd.SignOdd.rA
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.rB_fixed` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.rB_fixed :
+    ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) ObeliskPairing.SignOdd.SignOdd.rB ∧
+      ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 0 15) ObeliskPairing.SignOdd.SignOdd.rB ∧
+        ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ObeliskPairing.SignOdd.SignOdd.rB
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.rC_fixed` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.rC_fixed :
+    ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) ObeliskPairing.SignOdd.SignOdd.rC ∧
+      ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 0 15) ObeliskPairing.SignOdd.SignOdd.rC ∧
+        ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ObeliskPairing.SignOdd.SignOdd.rC
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.pairing_fixed` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.pairing_fixed (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+    (hρ :
+      ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+        ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC) :
+    ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) ρ ∧
+      ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 0 15) ρ ∧
+        ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ρ
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.ports_odd` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.ports_odd :
+    (∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+        t ∈ ObeliskPairing.SignOdd.SignOdd.portX0 → ObeliskPairing.SignOdd.SignOdd.chi 15 0 t.snd.fst t.snd.snd = -1) ∧
+      (∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+          t ∈ ObeliskPairing.SignOdd.SignOdd.portW0 → ObeliskPairing.SignOdd.SignOdd.chi 15 0 t.snd.fst t.snd.snd = -1) ∧
+        ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+          t ∈ ObeliskPairing.SignOdd.SignOdd.portZ0 → ObeliskPairing.SignOdd.SignOdd.chi 0 15 t.snd.fst t.snd.snd = -1
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.exchange_blind` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.exchange_blind (ms : List ObeliskPairing.SignOdd.SignOdd.L)
+    (hms : ∀ (m : ObeliskPairing.SignOdd.SignOdd.L), m ∈ ms → ObeliskPairing.SignOdd.SignOdd.dot 15 m = false)
+    (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+    (hρ :
+      ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+        ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC)
+    (D : ObeliskPairing.SignOdd.SignOdd.State)
+    (hD :
+      ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) D ∧
+        ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 0 15) D)
+    (us : List Int) :
+    ObeliskPairing.SignOdd.SignOdd.read ObeliskPairing.SignOdd.SignOdd.portX0
+          ((ObeliskPairing.SignOdd.SignOdd.sys (ObeliskPairing.SignOdd.SignOdd.exH ms)
+                ObeliskPairing.SignOdd.SignOdd.portX0 D).run
+            ρ us) =
+        0 ∧
+      ObeliskPairing.SignOdd.SignOdd.read ObeliskPairing.SignOdd.SignOdd.portW0
+            ((ObeliskPairing.SignOdd.SignOdd.sys (ObeliskPairing.SignOdd.SignOdd.exH ms)
+                  ObeliskPairing.SignOdd.SignOdd.portW0 D).run
+              ρ us) =
+          0 ∧
+        ObeliskPairing.SignOdd.SignOdd.read ObeliskPairing.SignOdd.SignOdd.portZ0
+            ((ObeliskPairing.SignOdd.SignOdd.sys (ObeliskPairing.SignOdd.SignOdd.exH ms)
+                  ObeliskPairing.SignOdd.SignOdd.portZ0 D).run
+              ρ us) =
+          0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.Hcoup_fixed` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.Hcoup_fixed (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+    t ∈ ObeliskPairing.SignOdd.SignOdd.Hcoup → ObeliskPairing.SignOdd.SignOdd.chi 15 0 t.snd.fst t.snd.snd = 1
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.coupling_blind` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.coupling_blind (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+    (hρ :
+      ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+        ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC)
+    (D : ObeliskPairing.SignOdd.SignOdd.State)
+    (hD : ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) D) (us : List Int) :
+    ObeliskPairing.SignOdd.SignOdd.read ObeliskPairing.SignOdd.SignOdd.portX0
+          ((ObeliskPairing.SignOdd.SignOdd.sys ObeliskPairing.SignOdd.SignOdd.Hcoup ObeliskPairing.SignOdd.SignOdd.portX0
+                D).run
+            ρ us) =
+        0 ∧
+      ObeliskPairing.SignOdd.SignOdd.read ObeliskPairing.SignOdd.SignOdd.portW0
+          ((ObeliskPairing.SignOdd.SignOdd.sys ObeliskPairing.SignOdd.SignOdd.Hcoup ObeliskPairing.SignOdd.SignOdd.portW0
+                D).run
+            ρ us) =
+        0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.zero_drive_fixed` (axioms: none)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.zero_drive_fixed
+    (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int) :
+    ObeliskPairing.SignOdd.SignOdd.fixedBy χ fun (x x_1 : ObeliskPairing.SignOdd.SignOdd.L) => 0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.exchange_port_moves` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.exchange_port_moves :
+    ¬∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+        ObeliskPairing.SignOdd.SignOdd.step (ObeliskPairing.SignOdd.SignOdd.exH [3, 5, 10, 12])
+            (ObeliskPairing.SignOdd.SignOdd.ofList ObeliskPairing.SignOdd.SignOdd.portX0) x z =
+          0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.Hcoup_port_moves` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.Hcoup_port_moves :
+    ¬∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+        ObeliskPairing.SignOdd.SignOdd.step ObeliskPairing.SignOdd.SignOdd.Hcoup
+            (ObeliskPairing.SignOdd.SignOdd.ofList ObeliskPairing.SignOdd.SignOdd.portX0) x z =
+          0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_sees` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_sees :
+    ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hcoup ObeliskPairing.SignOdd.SignOdd.portZ0
+          ObeliskPairing.SignOdd.SignOdd.rA 2 =
+        0 ∧
+      ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hcoup ObeliskPairing.SignOdd.SignOdd.portZ0
+          ObeliskPairing.SignOdd.SignOdd.rB 2 =
+        8
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.Hdep_sym` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.Hdep_sym (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+    t ∈ ObeliskPairing.SignOdd.SignOdd.Hdep → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.Hcoup_sym` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.Hcoup_sym (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+    t ∈ ObeliskPairing.SignOdd.SignOdd.Hcoup → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.portZ0_sym` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.portZ0_sym (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+    t ∈ ObeliskPairing.SignOdd.SignOdd.portZ0 → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.portX0W1_anti` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.portX0W1_anti (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+    t ∈ ObeliskPairing.SignOdd.SignOdd.portX0W1 → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = -1
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.Hdep_Z0_odd_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.Hdep_Z0_odd_zero (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+    (hρ :
+      ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+        ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC)
+    (k : Nat) (hk : k % 2 = 1) :
+    ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hdep ObeliskPairing.SignOdd.SignOdd.portZ0 ρ k = 0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.Hdep_X0W1_even_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.Hdep_X0W1_even_zero (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+    (hρ :
+      ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+        ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC)
+    (k : Nat) (hk : k % 2 = 0) :
+    ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hdep ObeliskPairing.SignOdd.SignOdd.portX0W1 ρ k = 0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_odd_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_odd_zero (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+    (hρ :
+      ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+        ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC)
+    (k : Nat) (hk : k % 2 = 1) :
+    ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hcoup ObeliskPairing.SignOdd.SignOdd.portZ0 ρ k = 0
+  ```
+- `ObeliskPairing.SignOdd.SignOdd.Hdep_survivors` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SignOdd.SignOdd.Hdep_survivors :
+    ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hdep ObeliskPairing.SignOdd.SignOdd.portZ0
+          ObeliskPairing.SignOdd.SignOdd.rA 2 =
+        -8 ∧
+      ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hdep ObeliskPairing.SignOdd.SignOdd.portX0W1
+          ObeliskPairing.SignOdd.SignOdd.rA 1 =
+        -2
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.ad_supp {S Op : Type} (A : ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SingletBridge.Bridge.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+    A.SuppIn (ObeliskPairing.SingletBridge.Bridge.ad A H a) (ObeliskPairing.SingletBridge.Bridge.nbhd adj X)
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.adPow_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.adPow_supp {S Op : Type} (A : ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SingletBridge.Bridge.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+    A.SuppIn (ObeliskPairing.SingletBridge.Bridge.adPow A H k a) (ObeliskPairing.SingletBridge.Bridge.ball adj k X)
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.outside_cone_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.outside_cone_commutes {S Op : Type}
+    (A : ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SingletBridge.Bridge.IsLocal adj t.snd)
+    (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+    (hfar : ∀ (s : S), ¬(ObeliskPairing.SingletBridge.Bridge.ball adj k X s ∧ Y s)) :
+    A.br (ObeliskPairing.SingletBridge.Bridge.adPow A H k a) b = A.zero
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.sumRange_eq_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.sumRange_eq_zero {N : Nat} {F : Nat → Int} (h : ∀ (k : Nat), k < N → F k = 0) :
+    ObeliskPairing.SingletBridge.Bridge.sumRange N F = 0
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_sumRange` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_sumRange {N : Nat} {F : Nat → Int}
+    (h : ObeliskPairing.SingletBridge.Bridge.sumRange N F ≠ 0) : ∃ (k : Nat), k < N ∧ F k ≠ 0
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.sumRange_single` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.sumRange_single {N : Nat} (k0 : Nat) {F : Nat → Int}
+    (h : ∀ (k : Nat), k ≠ k0 → F k = 0) : ObeliskPairing.SingletBridge.Bridge.sumRange N F = if k0 < N then F k0 else 0
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.boxSum_eq_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.boxSum_eq_zero {n : Nat} {F : Nat → Nat → Int}
+    (h : ∀ (x z : Nat), x < 2 ^ n → z < 2 ^ n → F x z = 0) : ObeliskPairing.SingletBridge.Bridge.boxSum n F = 0
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_boxSum` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_boxSum {n : Nat} {F : Nat → Nat → Int}
+    (h : ObeliskPairing.SingletBridge.Bridge.boxSum n F ≠ 0) : ∃ (x : Nat), ∃ (z : Nat), x < 2 ^ n ∧ z < 2 ^ n ∧ F x z ≠ 0
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.boxSum_single` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.boxSum_single {n : Nat} (x0 z0 : Nat) {F : Nat → Nat → Int}
+    (h : ∀ (x z : Nat), ¬(x = x0 ∧ z = z0) → F x z = 0) :
+    ObeliskPairing.SingletBridge.Bridge.boxSum n F = if x0 < 2 ^ n ∧ z0 < 2 ^ n then F x0 z0 else 0
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.ne_zero_of_mul3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.ne_zero_of_mul3 {a b c : Int} (h : a * b * c ≠ 0) : a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.foldl_xor_const` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.foldl_xor_const (a b : Nat) (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false)
+    (l : List Nat) (acc : Bool) : List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) acc l = acc
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.dot_eq_false` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.dot_eq_false {n a b : Nat} (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) :
+    ObeliskPairing.SingletBridge.Bridge.dot n a b = false
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.Op.ext'` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.Op.ext' {n : Nat} {f g : ObeliskPairing.SingletBridge.Bridge.Op n}
+    (h : ∀ (x z : Nat), f.coeff x z = g.coeff x z) : f = g
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.xor_xor_cancel` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.xor_xor_cancel (a b : Nat) : a ^^^ (a ^^^ b) = b
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.acts_split` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.acts_split (x z x1 z1 i : Nat)
+    (h : ObeliskPairing.SingletBridge.Bridge.Acts x z i) :
+    ObeliskPairing.SingletBridge.Bridge.Acts x1 z1 i ∨ ObeliskPairing.SingletBridge.Bridge.Acts (x1 ^^^ x) (z1 ^^^ z) i
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.and_false_of_disjoint` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.and_false_of_disjoint {a b : Nat} {X Y : Nat → Prop}
+    (ha : ∀ (i : Nat), a.testBit i = true → X i) (hb : ∀ (i : Nat), b.testBit i = true → Y i)
+    (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) (i : Nat) : (a.testBit i && b.testBit i) = false
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.opAdd_supp` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.opAdd_supp {n : Nat} {f g : ObeliskPairing.SingletBridge.Bridge.Op n}
+    {X : Nat → Prop} (hf : ObeliskPairing.SingletBridge.Bridge.OpSupp f X)
+    (hg : ObeliskPairing.SingletBridge.Bridge.OpSupp g X) :
+    ObeliskPairing.SingletBridge.Bridge.OpSupp (ObeliskPairing.SingletBridge.Bridge.opAdd f g) X
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.opBr_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.opBr_supp {n : Nat} {f g : ObeliskPairing.SingletBridge.Bridge.Op n}
+    {X Y : Nat → Prop} (hf : ObeliskPairing.SingletBridge.Bridge.OpSupp f X)
+    (hg : ObeliskPairing.SingletBridge.Bridge.OpSupp g Y) :
+    ObeliskPairing.SingletBridge.Bridge.OpSupp (ObeliskPairing.SingletBridge.Bridge.opBr f g) fun (s : Nat) => X s ∨ Y s
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.opBr_disjoint` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.opBr_disjoint {n : Nat} {f g : ObeliskPairing.SingletBridge.Bridge.Op n}
+    {X Y : Nat → Prop} (hf : ObeliskPairing.SingletBridge.Bridge.OpSupp f X)
+    (hg : ObeliskPairing.SingletBridge.Bridge.OpSupp g Y) (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) :
+    ObeliskPairing.SingletBridge.Bridge.opBr f g = ObeliskPairing.SingletBridge.Bridge.opZero n
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.single_supp` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.single_supp {n : Nat} (c : Int) (x0 z0 : Nat) :
+    ObeliskPairing.SingletBridge.Bridge.OpSupp (ObeliskPairing.SingletBridge.Bridge.single n c x0 z0)
+      (ObeliskPairing.SingletBridge.Bridge.Acts x0 z0)
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.opBr_single_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.opBr_single_coeff {n : Nat} (c : Int) (x0 z0 : Nat)
+    (g : ObeliskPairing.SingletBridge.Bridge.Op n) (x z : Nat) :
+    (ObeliskPairing.SingletBridge.Bridge.opBr (ObeliskPairing.SingletBridge.Bridge.single n c x0 z0) g).coeff x z =
+      if x0 < 2 ^ n ∧ z0 < 2 ^ n then
+        c * g.coeff (x0 ^^^ x) (z0 ^^^ z) * ObeliskPairing.SingletBridge.Bridge.kap n x0 z0 (x0 ^^^ x) (z0 ^^^ z)
+      else 0
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.br_not_trivial` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.br_not_trivial :
+    (ObeliskPairing.SingletBridge.Bridge.pauli 1).br (ObeliskPairing.SingletBridge.Bridge.single 1 1 1 0)
+        (ObeliskPairing.SingletBridge.Bridge.single 1 1 0 1) ≠
+      (ObeliskPairing.SingletBridge.Bridge.pauli 1).zero
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.touches_symm` (axioms: none)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.touches_symm (r : ObeliskPairing.SingletBridge.Bridge.Ratio) {x u : Nat}
+    (h : ObeliskPairing.SingletBridge.Bridge.touches r x u) : ObeliskPairing.SingletBridge.Bridge.touches r u x
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.swap_touches` (axioms: none)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.swap_touches (r : ObeliskPairing.SingletBridge.Bridge.Ratio)
+    (c d : ObeliskPairing.SingletBridge.Bridge.Cell) (hc : c.x ≤ c.y) (hd : d.x ≤ d.y)
+    (h1 : ObeliskPairing.SingletBridge.Bridge.Bounded r { x := c.x, y := d.y })
+    (h2 : ObeliskPairing.SingletBridge.Bridge.Bounded r { x := d.x, y := c.y }) :
+    ObeliskPairing.SingletBridge.Bridge.touches r c.x d.x
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.swap_term_local` (axioms: none)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.swap_term_local (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (x u : Nat)
+    (h : ObeliskPairing.SingletBridge.Bridge.touches r x u) :
+    ObeliskPairing.SingletBridge.Bridge.IsLocal (ObeliskPairing.SingletBridge.Bridge.touches r) fun (s : Nat) =>
+      s = x ∨ s = u
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.grow1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.grow1 {p q k a b c : Nat} (h1 : q ^ k * a ≤ p ^ k * b) (h2 : q * b ≤ p * c) :
+    q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.grow2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.grow2 {p q k a b c : Nat} (h1 : q * a ≤ p * b) (h2 : q ^ k * b ≤ p ^ k * c) :
+    q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.ball_in_cone` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.ball_in_cone (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (x0 k u : Nat) :
+    ObeliskPairing.SingletBridge.Bridge.ball (ObeliskPairing.SingletBridge.Bridge.touches r) k (fun (s : Nat) => s = x0)
+        u →
+      ObeliskPairing.SingletBridge.Bridge.Cone r k x0 u
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.cell_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.cell_cone {Op : Type} (r : ObeliskPairing.SingletBridge.Bridge.Ratio)
+    (A : ObeliskPairing.SingletBridge.Bridge.LocalAlgebra Nat Op) (H : List (Op × (Nat → Prop)))
+    (hH :
+      ∀ (t : Op × (Nat → Prop)),
+        t ∈ H →
+          A.SuppIn t.fst t.snd ∧
+            ObeliskPairing.SingletBridge.Bridge.IsLocal (ObeliskPairing.SingletBridge.Bridge.touches r) t.snd)
+    (a : Op) (x0 : Nat) (ha : A.SuppIn a fun (s : Nat) => s = x0) (k : Nat) :
+    A.SuppIn (ObeliskPairing.SingletBridge.Bridge.adPow A H k a) (ObeliskPairing.SingletBridge.Bridge.Cone r k x0)
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.perm_prodL` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.perm_prodL {l1 l2 : List Int} (h : l1.Perm l2) :
+    ObeliskPairing.SingletBridge.Bridge.prodL l1 = ObeliskPairing.SingletBridge.Bridge.prodL l2
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.tswap_invol` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.tswap_invol {n : Nat} (i j k : Fin n) :
+    ObeliskPairing.SingletBridge.Bridge.tswap i j (ObeliskPairing.SingletBridge.Bridge.tswap i j k) = k
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.finRange_tswap_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.finRange_tswap_perm {n : Nat} (i j : Fin n) :
+    (List.map (ObeliskPairing.SingletBridge.Bridge.tswap i j) (List.finRange n)).Perm (List.finRange n)
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.prod_reindex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.prod_reindex {n : Nat} (i j : Fin n) (g : Fin n → Int) :
+    ObeliskPairing.SingletBridge.Bridge.prodL (List.map g (List.finRange n)) =
+      ObeliskPairing.SingletBridge.Bridge.prodL
+        (List.map (fun (k : Fin n) => g (ObeliskPairing.SingletBridge.Bridge.tswap i j k)) (List.finRange n))
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.bridge_lower` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.bridge_lower {n : Nat} (π : Fin n → Fin n) (i j : Fin n) (lo up : Fin n → Bool) :
+    ObeliskPairing.SingletBridge.Bridge.Psi n π (fun (k : Fin n) => lo (ObeliskPairing.SingletBridge.Bridge.tswap i j k))
+        up =
+      ObeliskPairing.SingletBridge.Bridge.Psi n (fun (k : Fin n) => π (ObeliskPairing.SingletBridge.Bridge.tswap i j k))
+        lo up
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.bridge_upper` (axioms: none)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.bridge_upper {n : Nat} (π σ : Fin n → Fin n) (lo up : Fin n → Bool) :
+    (ObeliskPairing.SingletBridge.Bridge.Psi n π lo fun (p : Fin n) => up (σ p)) =
+      ObeliskPairing.SingletBridge.Bridge.Psi n (fun (k : Fin n) => σ (π k)) lo up
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.cell_swap_is_upper_swap` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.cell_swap_is_upper_swap {n : Nat} (π : Fin n → Fin n)
+    (hinj : ∀ (a b : Fin n), π a = π b → a = b) (i j : Fin n) :
+    (fun (k : Fin n) => π (ObeliskPairing.SingletBridge.Bridge.tswap i j k)) = fun (k : Fin n) =>
+      ObeliskPairing.SingletBridge.Bridge.tswap (π i) (π j) (π k)
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.legal_touches` (axioms: none)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.legal_touches (r : ObeliskPairing.SingletBridge.Bridge.Ratio) {n : Nat}
+    (d u : Fin n → Nat) (π : Fin n → Fin n) (i j : Fin n) (hadm : ObeliskPairing.SingletBridge.Bridge.Adm r d u π)
+    (h : ObeliskPairing.SingletBridge.Bridge.Legal r d u π i j) :
+    ObeliskPairing.SingletBridge.Bridge.touches r (d i) (d j)
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.legal_swap_adm` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.legal_swap_adm (r : ObeliskPairing.SingletBridge.Bridge.Ratio) {n : Nat}
+    (d u : Fin n → Nat) (π : Fin n → Fin n) (i j : Fin n) (hadm : ObeliskPairing.SingletBridge.Bridge.Adm r d u π)
+    (h : ObeliskPairing.SingletBridge.Bridge.Legal r d u π i j) :
+    ObeliskPairing.SingletBridge.Bridge.Adm r d u fun (k : Fin n) => π (ObeliskPairing.SingletBridge.Bridge.tswap i j k)
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.bridge_legal_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.bridge_legal_swap (r : ObeliskPairing.SingletBridge.Bridge.Ratio) {n : Nat}
+    (d u : Fin n → Nat) (π : Fin n → Fin n) (i j : Fin n) (hadm : ObeliskPairing.SingletBridge.Bridge.Adm r d u π)
+    (h : ObeliskPairing.SingletBridge.Bridge.Legal r d u π i j) (lo up : Fin n → Bool) :
+    (ObeliskPairing.SingletBridge.Bridge.Adm r d u fun (k : Fin n) =>
+        π (ObeliskPairing.SingletBridge.Bridge.tswap i j k)) ∧
+      ObeliskPairing.SingletBridge.Bridge.Psi n (fun (k : Fin n) => π (ObeliskPairing.SingletBridge.Bridge.tswap i j k))
+          lo up =
+        ObeliskPairing.SingletBridge.Bridge.Psi n π
+          (fun (k : Fin n) => lo (ObeliskPairing.SingletBridge.Bridge.tswap i j k)) up
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.bridge_linear` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.bridge_linear {n : Nat} (i j : Fin n) (w : List (Int × (Fin n → Fin n)))
+    (lo up : Fin n → Bool) :
+    ObeliskPairing.SingletBridge.Bridge.amp (ObeliskPairing.SingletBridge.Bridge.swapAll i j w) lo up =
+      ObeliskPairing.SingletBridge.Bridge.amp w (fun (k : Fin n) => lo (ObeliskPairing.SingletBridge.Bridge.tswap i j k))
+        up
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.testBit_pair` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.testBit_pair (i j s : Nat) (h : (2 ^ i ||| 2 ^ j).testBit s = true) : s = i ∨ s = j
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.swap2_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.swap2_supp (N i j : Nat) :
+    ObeliskPairing.SingletBridge.Bridge.OpSupp (ObeliskPairing.SingletBridge.Bridge.swap2 N i j) fun (q : Nat) =>
+      q = i ∨ q = j
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.swap2_matrix_2q` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.swap2_matrix_2q (r c : Fin 4) :
+    ObeliskPairing.SingletBridge.Bridge.ent 2 0 0 (↑r : Nat) (↑c : Nat) +
+            ObeliskPairing.SingletBridge.Bridge.ent 2 3 0 (↑r : Nat) (↑c : Nat) -
+          ObeliskPairing.SingletBridge.Bridge.ent 2 3 3 (↑r : Nat) (↑c : Nat) +
+        ObeliskPairing.SingletBridge.Bridge.ent 2 0 3 (↑r : Nat) (↑c : Nat) =
+      if (↑r : Nat) = ObeliskPairing.SingletBridge.Bridge.swapBits (↑c : Nat) then 2 else 0
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.Hend_local` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.Hend_local (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (N : Nat) (f : Nat → Nat)
+    (pairs : List (Nat × Nat))
+    (h : ∀ (p : Nat × Nat), p ∈ pairs → ObeliskPairing.SingletBridge.Bridge.touches r (f p.fst) (f p.snd))
+    (t : ObeliskPairing.SingletBridge.Bridge.Op N × (Nat → Prop)) :
+    t ∈ ObeliskPairing.SingletBridge.Bridge.Hend N f pairs →
+      (ObeliskPairing.SingletBridge.Bridge.comap (ObeliskPairing.SingletBridge.Bridge.pauli N) f).SuppIn t.fst t.snd ∧
+        ObeliskPairing.SingletBridge.Bridge.IsLocal (ObeliskPairing.SingletBridge.Bridge.touches r) t.snd
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.touches_of_window` (axioms: none)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.touches_of_window (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (x e ya yb : Nat)
+    (h1 : x ≤ ya) (h2 : e ≤ yb) (h3 : ObeliskPairing.SingletBridge.Bridge.Bounded r { x := x, y := yb })
+    (h4 : ObeliskPairing.SingletBridge.Bridge.Bounded r { x := e, y := ya }) :
+    ObeliskPairing.SingletBridge.Bridge.touches r x e
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.endpoint_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.endpoint_cone (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (N : Nat)
+    (f : Nat → Nat) (pairs : List (Nat × Nat))
+    (h : ∀ (p : Nat × Nat), p ∈ pairs → ObeliskPairing.SingletBridge.Bridge.touches r (f p.fst) (f p.snd))
+    (a : ObeliskPairing.SingletBridge.Bridge.Op N) (x0 : Nat)
+    (ha : ObeliskPairing.SingletBridge.Bridge.OpSupp a fun (q : Nat) => f q = x0) (k : Nat) :
+    (ObeliskPairing.SingletBridge.Bridge.comap (ObeliskPairing.SingletBridge.Bridge.pauli N) f).SuppIn
+      (ObeliskPairing.SingletBridge.Bridge.adPow
+        (ObeliskPairing.SingletBridge.Bridge.comap (ObeliskPairing.SingletBridge.Bridge.pauli N) f)
+        (ObeliskPairing.SingletBridge.Bridge.Hend N f pairs) k a)
+      (ObeliskPairing.SingletBridge.Bridge.Cone r k x0)
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.pairsI_touch` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.pairsI_touch (p : Nat × Nat) :
+    p ∈ ObeliskPairing.SingletBridge.Bridge.pairsI →
+      ObeliskPairing.SingletBridge.Bridge.touches ObeliskPairing.SingletBridge.Bridge.rho2
+        (ObeliskPairing.SingletBridge.Bridge.fI p.fst) (ObeliskPairing.SingletBridge.Bridge.fI p.snd)
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.ZL0_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.ZL0_supp :
+    ObeliskPairing.SingletBridge.Bridge.OpSupp ObeliskPairing.SingletBridge.Bridge.ZL0 fun (q : Nat) =>
+      ObeliskPairing.SingletBridge.Bridge.fI q = 2
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.endpoint_cone_I` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.endpoint_cone_I (k : Nat) :
+    (ObeliskPairing.SingletBridge.Bridge.comap (ObeliskPairing.SingletBridge.Bridge.pauli 6)
+          ObeliskPairing.SingletBridge.Bridge.fI).SuppIn
+      (ObeliskPairing.SingletBridge.Bridge.adPow
+        (ObeliskPairing.SingletBridge.Bridge.comap (ObeliskPairing.SingletBridge.Bridge.pauli 6)
+          ObeliskPairing.SingletBridge.Bridge.fI)
+        (ObeliskPairing.SingletBridge.Bridge.Hend 6 ObeliskPairing.SingletBridge.Bridge.fI
+          ObeliskPairing.SingletBridge.Bridge.pairsI)
+        k ObeliskPairing.SingletBridge.Bridge.ZL0)
+      (ObeliskPairing.SingletBridge.Bridge.Cone ObeliskPairing.SingletBridge.Bridge.rho2 k 2)
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.swap2_exact_I` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.swap2_exact_I :
+    (ObeliskPairing.SingletBridge.Bridge.swap2 6 0 1).coeff 3 0 = 1 ∧
+      ObeliskPairing.SingletBridge.Bridge.Acts 3 0 0 ∧ ObeliskPairing.SingletBridge.Bridge.Acts 3 0 1
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.br_ZL0_swap_I` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.br_ZL0_swap_I :
+    (ObeliskPairing.SingletBridge.Bridge.opBr ObeliskPairing.SingletBridge.Bridge.ZL0
+            (ObeliskPairing.SingletBridge.Bridge.swap2 6 0 1)).coeff
+        3 1 =
+      -2
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.adm_I` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.adm_I :
+    ObeliskPairing.SingletBridge.Bridge.Adm ObeliskPairing.SingletBridge.Bridge.rho2
+      ObeliskPairing.SingletBridge.Bridge.dI ObeliskPairing.SingletBridge.Bridge.uI id
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.legal_01_I` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.legal_01_I :
+    ObeliskPairing.SingletBridge.Bridge.Legal ObeliskPairing.SingletBridge.Bridge.rho2
+      ObeliskPairing.SingletBridge.Bridge.dI ObeliskPairing.SingletBridge.Bridge.uI id 0 1
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.illegal_02_I` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.illegal_02_I :
+    ¬ObeliskPairing.SingletBridge.Bridge.Legal ObeliskPairing.SingletBridge.Bridge.rho2
+        ObeliskPairing.SingletBridge.Bridge.dI ObeliskPairing.SingletBridge.Bridge.uI id 0 2
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.KV_admissible` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.KV_admissible :
+    (ObeliskPairing.SingletBridge.Bridge.KV.all fun (t : Int × (Fin 4 → Fin 4)) =>
+        ObeliskPairing.SingletBridge.Bridge.admB t.snd) =
+      true
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.KV_endpoint_zero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.KV_endpoint_zero (lo up : Fin 16) :
+    ObeliskPairing.SingletBridge.Bridge.amp ObeliskPairing.SingletBridge.Bridge.KV
+        (ObeliskPairing.SingletBridge.Bridge.bits lo) (ObeliskPairing.SingletBridge.Bridge.bits up) =
+      0
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.legal_image_nonzero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.legal_image_nonzero :
+    ObeliskPairing.SingletBridge.Bridge.amp
+        (ObeliskPairing.SingletBridge.Bridge.legalSwap01 ObeliskPairing.SingletBridge.Bridge.KV)
+        (ObeliskPairing.SingletBridge.Bridge.bits 7) (ObeliskPairing.SingletBridge.Bridge.bits 4) =
+      -1
+  ```
+- `ObeliskPairing.SingletBridge.Bridge.ungated_image_zero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SingletBridge.Bridge.ungated_image_zero :
+    ObeliskPairing.SingletBridge.Bridge.amp
+        (ObeliskPairing.SingletBridge.Bridge.swapAll 0 1 ObeliskPairing.SingletBridge.Bridge.KV)
+        (ObeliskPairing.SingletBridge.Bridge.bits 7) (ObeliskPairing.SingletBridge.Bridge.bits 4) =
+      0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.ad_supp {S Op : Type}
+    (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH :
+      ∀ (t : Op × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SupportApplied.SupportApplied.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+    A.SuppIn (ObeliskPairing.SupportApplied.SupportApplied.ad A H a)
+      (ObeliskPairing.SupportApplied.SupportApplied.nbhd adj X)
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.adPow_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.adPow_supp {S Op : Type}
+    (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH :
+      ∀ (t : Op × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SupportApplied.SupportApplied.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+    A.SuppIn (ObeliskPairing.SupportApplied.SupportApplied.adPow A H k a)
+      (ObeliskPairing.SupportApplied.SupportApplied.ball adj k X)
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.outside_cone_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.outside_cone_commutes {S Op : Type}
+    (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH :
+      ∀ (t : Op × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SupportApplied.SupportApplied.IsLocal adj t.snd)
+    (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+    (hfar : ∀ (s : S), ¬(ObeliskPairing.SupportApplied.SupportApplied.ball adj k X s ∧ Y s)) :
+    A.br (ObeliskPairing.SupportApplied.SupportApplied.adPow A H k a) b = A.zero
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.sumRange_eq_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.sumRange_eq_zero {N : Nat} {F : Nat → Int}
+    (h : ∀ (k : Nat), k < N → F k = 0) : ObeliskPairing.SupportApplied.SupportApplied.sumRange N F = 0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_sumRange` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_sumRange {N : Nat} {F : Nat → Int}
+    (h : ObeliskPairing.SupportApplied.SupportApplied.sumRange N F ≠ 0) : ∃ (k : Nat), k < N ∧ F k ≠ 0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.sumRange_single` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.sumRange_single {N : Nat} (k0 : Nat) {F : Nat → Int}
+    (h : ∀ (k : Nat), k ≠ k0 → F k = 0) :
+    ObeliskPairing.SupportApplied.SupportApplied.sumRange N F = if k0 < N then F k0 else 0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.boxSum_eq_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.boxSum_eq_zero {n : Nat} {F : Nat → Nat → Int}
+    (h : ∀ (x z : Nat), x < 2 ^ n → z < 2 ^ n → F x z = 0) : ObeliskPairing.SupportApplied.SupportApplied.boxSum n F = 0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_boxSum` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_boxSum {n : Nat} {F : Nat → Nat → Int}
+    (h : ObeliskPairing.SupportApplied.SupportApplied.boxSum n F ≠ 0) :
+    ∃ (x : Nat), ∃ (z : Nat), x < 2 ^ n ∧ z < 2 ^ n ∧ F x z ≠ 0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.boxSum_single` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.boxSum_single {n : Nat} (x0 z0 : Nat) {F : Nat → Nat → Int}
+    (h : ∀ (x z : Nat), ¬(x = x0 ∧ z = z0) → F x z = 0) :
+    ObeliskPairing.SupportApplied.SupportApplied.boxSum n F = if x0 < 2 ^ n ∧ z0 < 2 ^ n then F x0 z0 else 0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.ne_zero_of_mul3` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.ne_zero_of_mul3 {a b c : Int} (h : a * b * c ≠ 0) : a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.foldl_xor_const` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.foldl_xor_const (a b : Nat)
+    (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) (l : List Nat) (acc : Bool) :
+    List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) acc l = acc
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.dot_eq_false` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.dot_eq_false {n a b : Nat}
+    (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) :
+    ObeliskPairing.SupportApplied.SupportApplied.dot n a b = false
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.Op.ext'` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.Op.ext' {n : Nat} {f g : ObeliskPairing.SupportApplied.SupportApplied.Op n}
+    (h : ∀ (x z : Nat), f.coeff x z = g.coeff x z) : f = g
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.xor_xor_cancel` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.xor_xor_cancel (a b : Nat) : a ^^^ (a ^^^ b) = b
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.acts_split` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.acts_split (x z x1 z1 i : Nat)
+    (h : ObeliskPairing.SupportApplied.SupportApplied.Acts x z i) :
+    ObeliskPairing.SupportApplied.SupportApplied.Acts x1 z1 i ∨
+      ObeliskPairing.SupportApplied.SupportApplied.Acts (x1 ^^^ x) (z1 ^^^ z) i
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.and_false_of_disjoint` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.and_false_of_disjoint {a b : Nat} {X Y : Nat → Prop}
+    (ha : ∀ (i : Nat), a.testBit i = true → X i) (hb : ∀ (i : Nat), b.testBit i = true → Y i)
+    (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) (i : Nat) : (a.testBit i && b.testBit i) = false
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.opAdd_supp` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.opAdd_supp {n : Nat}
+    {f g : ObeliskPairing.SupportApplied.SupportApplied.Op n} {X : Nat → Prop}
+    (hf : ObeliskPairing.SupportApplied.SupportApplied.OpSupp f X)
+    (hg : ObeliskPairing.SupportApplied.SupportApplied.OpSupp g X) :
+    ObeliskPairing.SupportApplied.SupportApplied.OpSupp (ObeliskPairing.SupportApplied.SupportApplied.opAdd f g) X
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.opBr_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.opBr_supp {n : Nat}
+    {f g : ObeliskPairing.SupportApplied.SupportApplied.Op n} {X Y : Nat → Prop}
+    (hf : ObeliskPairing.SupportApplied.SupportApplied.OpSupp f X)
+    (hg : ObeliskPairing.SupportApplied.SupportApplied.OpSupp g Y) :
+    ObeliskPairing.SupportApplied.SupportApplied.OpSupp (ObeliskPairing.SupportApplied.SupportApplied.opBr f g)
+      fun (s : Nat) => X s ∨ Y s
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.opBr_disjoint` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.opBr_disjoint {n : Nat}
+    {f g : ObeliskPairing.SupportApplied.SupportApplied.Op n} {X Y : Nat → Prop}
+    (hf : ObeliskPairing.SupportApplied.SupportApplied.OpSupp f X)
+    (hg : ObeliskPairing.SupportApplied.SupportApplied.OpSupp g Y) (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) :
+    ObeliskPairing.SupportApplied.SupportApplied.opBr f g = ObeliskPairing.SupportApplied.SupportApplied.opZero n
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.single_supp` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.single_supp {n : Nat} (c : Int) (x0 z0 : Nat) :
+    ObeliskPairing.SupportApplied.SupportApplied.OpSupp (ObeliskPairing.SupportApplied.SupportApplied.single n c x0 z0)
+      (ObeliskPairing.SupportApplied.SupportApplied.Acts x0 z0)
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.opBr_single_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.opBr_single_coeff {n : Nat} (c : Int) (x0 z0 : Nat)
+    (g : ObeliskPairing.SupportApplied.SupportApplied.Op n) (x z : Nat) :
+    (ObeliskPairing.SupportApplied.SupportApplied.opBr (ObeliskPairing.SupportApplied.SupportApplied.single n c x0 z0)
+            g).coeff
+        x z =
+      if x0 < 2 ^ n ∧ z0 < 2 ^ n then
+        c * g.coeff (x0 ^^^ x) (z0 ^^^ z) * ObeliskPairing.SupportApplied.SupportApplied.kap n x0 z0 (x0 ^^^ x) (z0 ^^^ z)
+      else 0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.br_not_trivial` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.br_not_trivial :
+    (ObeliskPairing.SupportApplied.SupportApplied.pauli 1).br
+        (ObeliskPairing.SupportApplied.SupportApplied.single 1 1 1 0)
+        (ObeliskPairing.SupportApplied.SupportApplied.single 1 1 0 1) ≠
+      (ObeliskPairing.SupportApplied.SupportApplied.pauli 1).zero
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.ball_mono` (axioms: none)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.ball_mono {S : Type} (adj : S → S → Prop) (X : S → Prop) {k K : Nat} :
+    k ≤ K →
+      ∀ (s : S),
+        ObeliskPairing.SupportApplied.SupportApplied.ball adj k X s →
+          ObeliskPairing.SupportApplied.SupportApplied.ball adj K X s
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.cone_spectator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.cone_spectator {S O St : Type}
+    (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S O) (adj : S → S → Prop) (H : List (O × (S → Prop)))
+    (hH :
+      ∀ (t : O × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SupportApplied.SupportApplied.IsLocal adj t.snd)
+    (read : St → O → Int) (ψ φ : St) (a : O) (X : S → Prop) (ha : A.SuppIn a X) (K : Nat)
+    (hagree : ∀ (b : O), A.SuppIn b (ObeliskPairing.SupportApplied.SupportApplied.ball adj K X) → read ψ b = read φ b)
+    (k : Nat) :
+    k ≤ K →
+      read ψ (ObeliskPairing.SupportApplied.SupportApplied.adPow A H k a) =
+        read φ (ObeliskPairing.SupportApplied.SupportApplied.adPow A H k a)
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.transcript_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.transcript_eq {S O St : Type}
+    (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S O) (adj : S → S → Prop) (H : List (O × (S → Prop)))
+    (hH :
+      ∀ (t : O × (S → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SupportApplied.SupportApplied.IsLocal adj t.snd)
+    (read : St → O → Int) (ψ φ : St) (a : O) (X : S → Prop) (ha : A.SuppIn a X) (K : Nat)
+    (hagree : ∀ (b : O), A.SuppIn b (ObeliskPairing.SupportApplied.SupportApplied.ball adj K X) → read ψ b = read φ b)
+    (k : Nat) :
+    k ≤ K →
+      ObeliskPairing.SupportApplied.SupportApplied.transcript A H read ψ a k =
+        ObeliskPairing.SupportApplied.SupportApplied.transcript A H read φ a k
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.acts_lt` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.acts_lt {x z i : Nat} (hx : x < 16) (hz : z < 16)
+    (h : ObeliskPairing.SupportApplied.SupportApplied.Acts x z i) : i < 4
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.Lsep_local` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.Lsep_local (p : Int × Nat × Nat) :
+    p ∈ ObeliskPairing.SupportApplied.SupportApplied.Lsep →
+      p.snd.fst < 16 ∧
+        p.snd.snd < 16 ∧
+          ∀ (s t : Fin 4),
+            ObeliskPairing.SupportApplied.SupportApplied.Acts p.snd.fst p.snd.snd (↑s : Nat) →
+              ObeliskPairing.SupportApplied.SupportApplied.Acts p.snd.fst p.snd.snd (↑t : Nat) →
+                (↑s : Nat) = (↑t : Nat) ∨ ObeliskPairing.SupportApplied.SupportApplied.adj (↑s : Nat) (↑t : Nat)
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.Hsep_local` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.Hsep_local
+    (t : ObeliskPairing.SupportApplied.SupportApplied.Op 4 × (Nat → Prop)) :
+    t ∈ ObeliskPairing.SupportApplied.SupportApplied.Hsep →
+      (ObeliskPairing.SupportApplied.SupportApplied.pauli 4).SuppIn t.fst t.snd ∧
+        ObeliskPairing.SupportApplied.SupportApplied.IsLocal ObeliskPairing.SupportApplied.SupportApplied.adj t.snd
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.Z0_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.Z0_supp :
+    ObeliskPairing.SupportApplied.SupportApplied.OpSupp ObeliskPairing.SupportApplied.SupportApplied.Z0 fun (s : Nat) =>
+      s = 0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.ball_03` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.ball_03 (k s : Nat) :
+    ObeliskPairing.SupportApplied.SupportApplied.ball ObeliskPairing.SupportApplied.SupportApplied.adj k
+        (fun (s : Nat) => s = 0) s →
+      s = 0 ∨ s = 3
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.ball_reaches_3` (axioms: none)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.ball_reaches_3 :
+    ObeliskPairing.SupportApplied.SupportApplied.ball ObeliskPairing.SupportApplied.SupportApplied.adj 1
+      (fun (s : Nat) => s = 0) 3
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.coeff_zero_off03` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.coeff_zero_off03 {b : ObeliskPairing.SupportApplied.SupportApplied.Op 4}
+    (hb : ObeliskPairing.SupportApplied.SupportApplied.OpSupp b fun (s : Nat) => s = 0 ∨ s = 3) {x z : Nat}
+    (hoff : ObeliskPairing.SupportApplied.SupportApplied.on03 x z = false) : b.coeff x z = 0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.sum_filter` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.sum_filter {α : Type} (l : List α) (p : α → Bool) (f : α → Int)
+    (h : ∀ (t : α), t ∈ l → p t = false → f t = 0) : (List.map f l).sum = (List.map f (List.filter p l)).sum
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.read_filter` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.read_filter {b : ObeliskPairing.SupportApplied.SupportApplied.Op 4}
+    (hb : ObeliskPairing.SupportApplied.SupportApplied.OpSupp b fun (s : Nat) => s = 0 ∨ s = 3)
+    (ψ : ObeliskPairing.SupportApplied.SupportApplied.St) :
+    ObeliskPairing.SupportApplied.SupportApplied.read ψ b =
+      ObeliskPairing.SupportApplied.SupportApplied.read
+        (List.filter (fun (t : Int × Nat × Nat) => ObeliskPairing.SupportApplied.SupportApplied.on03 t.snd.fst t.snd.snd)
+          ψ)
+        b
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.filter_A` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.filter_A :
+    List.filter (fun (t : Int × Nat × Nat) => ObeliskPairing.SupportApplied.SupportApplied.on03 t.snd.fst t.snd.snd)
+        ObeliskPairing.SupportApplied.SupportApplied.LA =
+      [(1, 0, 0)]
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.filter_B` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.filter_B :
+    List.filter (fun (t : Int × Nat × Nat) => ObeliskPairing.SupportApplied.SupportApplied.on03 t.snd.fst t.snd.snd)
+        ObeliskPairing.SupportApplied.SupportApplied.LB =
+      [(1, 0, 0)]
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.filter_C` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.filter_C :
+    List.filter (fun (t : Int × Nat × Nat) => ObeliskPairing.SupportApplied.SupportApplied.on03 t.snd.fst t.snd.snd)
+        ObeliskPairing.SupportApplied.SupportApplied.LC =
+      [(1, 0, 0), (-1, 0, 9), (-1, 9, 0), (1, 9, 9)]
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.agree_AB` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.agree_AB (K : Nat)
+    (b : ObeliskPairing.SupportApplied.SupportApplied.Op 4) :
+    (ObeliskPairing.SupportApplied.SupportApplied.pauli 4).SuppIn b
+        (ObeliskPairing.SupportApplied.SupportApplied.ball ObeliskPairing.SupportApplied.SupportApplied.adj K
+          fun (s : Nat) => s = 0) →
+      ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LA b =
+        ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LB b
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.states_differ_off03` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.states_differ_off03 :
+    ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LA
+          (ObeliskPairing.SupportApplied.SupportApplied.single 4 1 0 3) =
+        -4 ∧
+      ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LB
+          (ObeliskPairing.SupportApplied.SupportApplied.single 4 1 0 3) =
+        0
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.Hsep_blind_AB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.Hsep_blind_AB (k : Nat) :
+    ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LA
+        (ObeliskPairing.SupportApplied.SupportApplied.adPow (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+          ObeliskPairing.SupportApplied.SupportApplied.Hsep k ObeliskPairing.SupportApplied.SupportApplied.Z0) =
+      ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LB
+        (ObeliskPairing.SupportApplied.SupportApplied.adPow (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+          ObeliskPairing.SupportApplied.SupportApplied.Hsep k ObeliskPairing.SupportApplied.SupportApplied.Z0)
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.Hsep_transcripts_AB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.Hsep_transcripts_AB (K : Nat) :
+    ObeliskPairing.SupportApplied.SupportApplied.transcript (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+        ObeliskPairing.SupportApplied.SupportApplied.Hsep ObeliskPairing.SupportApplied.SupportApplied.read
+        ObeliskPairing.SupportApplied.SupportApplied.LA ObeliskPairing.SupportApplied.SupportApplied.Z0 K =
+      ObeliskPairing.SupportApplied.SupportApplied.transcript (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+        ObeliskPairing.SupportApplied.SupportApplied.Hsep ObeliskPairing.SupportApplied.SupportApplied.read
+        ObeliskPairing.SupportApplied.SupportApplied.LB ObeliskPairing.SupportApplied.SupportApplied.Z0 K
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.ad_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.ad_coeff (L : List (Int × Nat × Nat))
+    (a : ObeliskPairing.SupportApplied.SupportApplied.Op 4) (x z : Nat) :
+    (ObeliskPairing.SupportApplied.SupportApplied.ad (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+            (List.map ObeliskPairing.SupportApplied.SupportApplied.tm L) a).coeff
+        x z =
+      ObeliskPairing.SupportApplied.SupportApplied.adF 4 L a.coeff x z
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.adPow_coeff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.adPow_coeff (L : List (Int × Nat × Nat)) (k : Nat)
+    (a : ObeliskPairing.SupportApplied.SupportApplied.Op 4) :
+    (ObeliskPairing.SupportApplied.SupportApplied.adPow (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+          (List.map ObeliskPairing.SupportApplied.SupportApplied.tm L) k a).coeff =
+      ObeliskPairing.SupportApplied.SupportApplied.adPowF 4 L k a.coeff
+  ```
+- `ObeliskPairing.SupportApplied.SupportApplied.Hsep_sees_C` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.SupportApplied.SupportApplied.Hsep_sees_C :
+    ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LA
+          (ObeliskPairing.SupportApplied.SupportApplied.adPow (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+            ObeliskPairing.SupportApplied.SupportApplied.Hsep 2 ObeliskPairing.SupportApplied.SupportApplied.Z0) =
+        0 ∧
+      ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LC
+          (ObeliskPairing.SupportApplied.SupportApplied.adPow (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+            ObeliskPairing.SupportApplied.SupportApplied.Hsep 2 ObeliskPairing.SupportApplied.SupportApplied.Z0) =
+        -16
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.ad_supp {S Op : Type} (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueSites.ValueSites.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+    A.SuppIn (ObeliskPairing.ValueSites.ValueSites.ad A H a) (ObeliskPairing.ValueSites.ValueSites.nbhd adj X)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.adPow_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.adPow_supp {S Op : Type}
+    (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueSites.ValueSites.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+    A.SuppIn (ObeliskPairing.ValueSites.ValueSites.adPow A H k a) (ObeliskPairing.ValueSites.ValueSites.ball adj k X)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.outside_cone_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.outside_cone_commutes {S Op : Type}
+    (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueSites.ValueSites.IsLocal adj t.snd)
+    (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+    (hfar : ∀ (s : S), ¬(ObeliskPairing.ValueSites.ValueSites.ball adj k X s ∧ Y s)) :
+    A.br (ObeliskPairing.ValueSites.ValueSites.adPow A H k a) b = A.zero
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.adjP_sub` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.adjP_sub (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (P : List (Nat × Nat))
+    {t s : ObeliskPairing.ValueSites.ValueSites.Site} (h : ObeliskPairing.ValueSites.ValueSites.adjP r P t s) :
+    ObeliskPairing.ValueSites.ValueSites.adjAll r t s
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.supp_local` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.supp_local (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (d e : Nat) :
+    ObeliskPairing.ValueSites.ValueSites.IsLocal (ObeliskPairing.ValueSites.ValueSites.adjAll r)
+      (ObeliskPairing.ValueSites.ValueSites.Supp r d e)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.suppP_local` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.suppP_local (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (P : List (Nat × Nat))
+    (p : Nat × Nat) (hp : p ∈ P) :
+    ObeliskPairing.ValueSites.ValueSites.IsLocal (ObeliskPairing.ValueSites.ValueSites.adjP r P)
+      (ObeliskPairing.ValueSites.ValueSites.Supp r p.fst p.snd)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.ball_sub` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.ball_sub {S : Type} (adj : S → S → Prop) (X I : S → Prop)
+    (h0 : ∀ (s : S), X s → I s) (hs : ∀ (t s : S), I t → adj t s → I s) (k : Nat) (s : S) :
+    ObeliskPairing.ValueSites.ValueSites.ball adj k X s → I s
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.windows_disjoint_iff` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.windows_disjoint_iff (r : ObeliskPairing.ValueSites.ValueSites.Ratio) {d e f : Nat}
+    (hde : d < e) (hef : e < f) :
+    (∀ (y : Nat),
+        ¬((ObeliskPairing.ValueSites.ValueSites.Adm r d y ∧ ObeliskPairing.ValueSites.ValueSites.Adm r e y) ∧
+            ObeliskPairing.ValueSites.ValueSites.Adm r e y ∧ ObeliskPairing.ValueSites.ValueSites.Adm r f y)) ↔
+      r.p * d < r.q * f
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.adm2` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.adm2 {d y : Nat}
+    (h : ObeliskPairing.ValueSites.ValueSites.Adm ObeliskPairing.ValueSites.ValueSites.rho2 d y) : d ≤ y ∧ y ≤ 2 * d
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.inv235_base` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.inv235_base (s : ObeliskPairing.ValueSites.ValueSites.Site) :
+    ObeliskPairing.ValueSites.ValueSites.start ObeliskPairing.ValueSites.ValueSites.rho2 2 s →
+      ObeliskPairing.ValueSites.ValueSites.Inv235 s
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.inv235_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.inv235_step (t s : ObeliskPairing.ValueSites.ValueSites.Site) :
+    ObeliskPairing.ValueSites.ValueSites.Inv235 t →
+      ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+          ObeliskPairing.ValueSites.ValueSites.P235 t s →
+        ObeliskPairing.ValueSites.ValueSites.Inv235 s
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.no_depth5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.no_depth5 (k : Nat) (s : ObeliskPairing.ValueSites.ValueSites.Site) :
+    ObeliskPairing.ValueSites.ValueSites.ball
+        (ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+          ObeliskPairing.ValueSites.ValueSites.P235)
+        k (ObeliskPairing.ValueSites.ValueSites.start ObeliskPairing.ValueSites.ValueSites.rho2 2) s →
+      s.fst ≠ 5
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.grow1` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.grow1 {p q k a b c : Nat} (h1 : q ^ k * a ≤ p ^ k * b) (h2 : q * b ≤ p * c) :
+    q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.grow2` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.grow2 {p q k a b c : Nat} (h1 : q * a ≤ p * b) (h2 : q ^ k * b ≤ p ^ k * c) :
+    q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.wk` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.wk (r : ObeliskPairing.ValueSites.ValueSites.Ratio) {a b x d0 : Nat}
+    (h : r.q ^ a * x ≤ r.p ^ a * d0) (hab : a ≤ b) : r.q ^ b * x ≤ r.p ^ b * d0
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.supp_adm` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.supp_adm {r : ObeliskPairing.ValueSites.ValueSites.Ratio} {d e : Nat}
+    {s t : ObeliskPairing.ValueSites.ValueSites.Site} (hs : ObeliskPairing.ValueSites.ValueSites.Supp r d e s)
+    (ht : ObeliskPairing.ValueSites.ValueSites.Supp r d e t) : ObeliskPairing.ValueSites.ValueSites.Adm r s.fst t.snd
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.site_invariant` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.site_invariant (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (d0 : Nat)
+    (adj : ObeliskPairing.ValueSites.ValueSites.Site → ObeliskPairing.ValueSites.ValueSites.Site → Prop)
+    (hadj :
+      ∀ (t s : ObeliskPairing.ValueSites.ValueSites.Site), adj t s → ObeliskPairing.ValueSites.ValueSites.adjAll r t s)
+    (k : Nat) (s : ObeliskPairing.ValueSites.ValueSites.Site) :
+    ObeliskPairing.ValueSites.ValueSites.ball adj k (ObeliskPairing.ValueSites.ValueSites.start r d0) s →
+      ObeliskPairing.ValueSites.ValueSites.SInv r d0 k s
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.site_cone_depth` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.site_cone_depth (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (d0 : Nat)
+    (adj : ObeliskPairing.ValueSites.ValueSites.Site → ObeliskPairing.ValueSites.ValueSites.Site → Prop)
+    (hadj :
+      ∀ (t s : ObeliskPairing.ValueSites.ValueSites.Site), adj t s → ObeliskPairing.ValueSites.ValueSites.adjAll r t s)
+    (k : Nat) (s : ObeliskPairing.ValueSites.ValueSites.Site)
+    (h : ObeliskPairing.ValueSites.ValueSites.ball adj k (ObeliskPairing.ValueSites.ValueSites.start r d0) s) :
+    r.q ^ ((k + 1) / 2) * s.fst ≤ r.p ^ ((k + 1) / 2) * d0
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.op_site_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.op_site_cone {O : Type} (r : ObeliskPairing.ValueSites.ValueSites.Ratio)
+    (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra ObeliskPairing.ValueSites.ValueSites.Site O)
+    (H : List (O × (ObeliskPairing.ValueSites.ValueSites.Site → Prop)))
+    (hH :
+      ∀ (t : O × (ObeliskPairing.ValueSites.ValueSites.Site → Prop)),
+        t ∈ H → A.SuppIn t.fst t.snd ∧ ∃ (d : Nat), ∃ (e : Nat), t.snd = ObeliskPairing.ValueSites.ValueSites.Supp r d e)
+    (a : O) (d0 : Nat) (ha : A.SuppIn a (ObeliskPairing.ValueSites.ValueSites.start r d0)) (k : Nat) :
+    A.SuppIn (ObeliskPairing.ValueSites.ValueSites.adPow A H k a) fun (s : ObeliskPairing.ValueSites.ValueSites.Site) =>
+      r.q ^ ((k + 1) / 2) * s.fst ≤ r.p ^ ((k + 1) / 2) * d0
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.not9_at2` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.not9_at2 (y : Nat) :
+    ¬ObeliskPairing.ValueSites.ValueSites.ball
+        (ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+          ObeliskPairing.ValueSites.ValueSites.P4569)
+        2 (ObeliskPairing.ValueSites.ValueSites.start ObeliskPairing.ValueSites.ValueSites.rho2 4) (9, y)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.a1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.a1 :
+    ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+      ObeliskPairing.ValueSites.ValueSites.P4569 (4, 6) (6, 8)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.a2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.a2 :
+    ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+      ObeliskPairing.ValueSites.ValueSites.P4569 (6, 8) (6, 10)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.a3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.a3 :
+    ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+      ObeliskPairing.ValueSites.ValueSites.P4569 (6, 10) (9, 10)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.reach9` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.reach9 :
+    ObeliskPairing.ValueSites.ValueSites.ball
+      (ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+        ObeliskPairing.ValueSites.ValueSites.P4569)
+      3 (ObeliskPairing.ValueSites.ValueSites.start ObeliskPairing.ValueSites.ValueSites.rho2 4) (9, 10)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.munit_additive` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.munit_additive (c a b : Nat) :
+    ObeliskPairing.ValueSites.ValueSites.Additive (ObeliskPairing.ValueSites.ValueSites.munit c a b)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.gen_additive` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.gen_additive {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+    {f : ObeliskPairing.ValueSites.ValueSites.VOp} (h : ObeliskPairing.ValueSites.ValueSites.Gen X f) :
+    ObeliskPairing.ValueSites.ValueSites.Additive f
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.upd_other` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.upd_other {σ : ObeliskPairing.ValueSites.ValueSites.Cfg} {c c' b : Nat}
+    (h : c' ≠ c) : ObeliskPairing.ValueSites.ValueSites.upd σ c b c' = σ c'
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.upd_comm` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.upd_comm {σ : ObeliskPairing.ValueSites.ValueSites.Cfg} {c c' b b' : Nat}
+    (h : c ≠ c') :
+    ObeliskPairing.ValueSites.ValueSites.upd (ObeliskPairing.ValueSites.ValueSites.upd σ c b) c' b' =
+      ObeliskPairing.ValueSites.ValueSites.upd (ObeliskPairing.ValueSites.ValueSites.upd σ c' b') c b
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.munit_comm` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.munit_comm {X Y : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+    (hXY : ∀ (s : ObeliskPairing.ValueSites.ValueSites.Site), ¬(X s ∧ Y s)) {c a b c' a' b' : Nat} (ha : X (c, a))
+    (hb : X (c, b)) (ha' : Y (c', a')) (hb' : Y (c', b')) :
+    ObeliskPairing.ValueSites.ValueSites.Comm (ObeliskPairing.ValueSites.ValueSites.munit c a b)
+      (ObeliskPairing.ValueSites.ValueSites.munit c' a' b')
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.munit_comm_gen` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.munit_comm_gen {X Y : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+    (hXY : ∀ (s : ObeliskPairing.ValueSites.ValueSites.Site), ¬(X s ∧ Y s)) {c a b : Nat} (ha : X (c, a)) (hb : X (c, b))
+    {g : ObeliskPairing.ValueSites.ValueSites.VOp} (hg : ObeliskPairing.ValueSites.ValueSites.Gen Y g) :
+    ObeliskPairing.ValueSites.ValueSites.Comm (ObeliskPairing.ValueSites.ValueSites.munit c a b) g
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.gen_comm` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.gen_comm {X Y : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+    (hXY : ∀ (s : ObeliskPairing.ValueSites.ValueSites.Site), ¬(X s ∧ Y s))
+    {f g : ObeliskPairing.ValueSites.ValueSites.VOp} (hf : ObeliskPairing.ValueSites.ValueSites.Gen X f)
+    (hg : ObeliskPairing.ValueSites.ValueSites.Gen Y g) : ObeliskPairing.ValueSites.ValueSites.Comm f g
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.gen_mono` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.gen_mono {X Y : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+    (h : ∀ (s : ObeliskPairing.ValueSites.ValueSites.Site), X s → Y s) {f : ObeliskPairing.ValueSites.ValueSites.VOp}
+    (hf : ObeliskPairing.ValueSites.ValueSites.Gen X f) : ObeliskPairing.ValueSites.ValueSites.Gen Y f
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.oBr_disjoint` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.oBr_disjoint {X Y : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+    {f g : ObeliskPairing.ValueSites.ValueSites.VOp} (hf : ObeliskPairing.ValueSites.ValueSites.Gen X f)
+    (hg : ObeliskPairing.ValueSites.ValueSites.Gen Y g)
+    (h : ∀ (s : ObeliskPairing.ValueSites.ValueSites.Site), ¬(X s ∧ Y s)) :
+    ObeliskPairing.ValueSites.ValueSites.oBr f g = ObeliskPairing.ValueSites.ValueSites.oZero
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.swapRow_gen` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.swapRow_gen {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop} {d e a : Nat}
+    (W : List Nat) (hW : ∀ (b : Nat), b ∈ W → X (d, b) ∧ X (e, b)) (ha : X (d, a) ∧ X (e, a))
+    {acc : ObeliskPairing.ValueSites.ValueSites.VOp} (hacc : ObeliskPairing.ValueSites.ValueSites.Gen X acc) :
+    ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.swapRow d e a W acc)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.swapOp_gen` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.swapOp_gen {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop} {d e : Nat}
+    (W : List Nat) (hW : ∀ (b : Nat), b ∈ W → X (d, b) ∧ X (e, b)) :
+    ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.swapOp d e W)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.W23_ok` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.W23_ok (b : Nat) :
+    b ∈ [3, 4] →
+      ObeliskPairing.ValueSites.ValueSites.Supp ObeliskPairing.ValueSites.ValueSites.rho2 2 3 (2, b) ∧
+        ObeliskPairing.ValueSites.ValueSites.Supp ObeliskPairing.ValueSites.ValueSites.rho2 2 3 (3, b)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.W35_ok` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.W35_ok (b : Nat) :
+    b ∈ [5, 6] →
+      ObeliskPairing.ValueSites.ValueSites.Supp ObeliskPairing.ValueSites.ValueSites.rho2 3 5 (3, b) ∧
+        ObeliskPairing.ValueSites.ValueSites.Supp ObeliskPairing.ValueSites.ValueSites.rho2 3 5 (5, b)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.Hop_local` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.Hop_local
+    (t : ObeliskPairing.ValueSites.ValueSites.VOp × (ObeliskPairing.ValueSites.ValueSites.Site → Prop)) :
+    t ∈ ObeliskPairing.ValueSites.ValueSites.Hop →
+      ObeliskPairing.ValueSites.ValueSites.unitAlg.SuppIn t.fst t.snd ∧
+        ObeliskPairing.ValueSites.ValueSites.IsLocal
+          (ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+            ObeliskPairing.ValueSites.ValueSites.P235)
+          t.snd
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.S23_S35_commute` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.S23_S35_commute :
+    ObeliskPairing.ValueSites.ValueSites.oBr ObeliskPairing.ValueSites.ValueSites.S23
+        ObeliskPairing.ValueSites.ValueSites.S35 =
+      ObeliskPairing.ValueSites.ValueSites.oZero
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.port_supp` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.port_supp :
+    ObeliskPairing.ValueSites.ValueSites.unitAlg.SuppIn ObeliskPairing.ValueSites.ValueSites.port
+      (ObeliskPairing.ValueSites.ValueSites.start ObeliskPairing.ValueSites.ValueSites.rho2 2)
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.op235` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.op235 (k : Nat) :
+    ObeliskPairing.ValueSites.ValueSites.unitAlg.SuppIn
+      (ObeliskPairing.ValueSites.ValueSites.adPow ObeliskPairing.ValueSites.ValueSites.unitAlg
+        ObeliskPairing.ValueSites.ValueSites.Hop k ObeliskPairing.ValueSites.ValueSites.port)
+      ObeliskPairing.ValueSites.ValueSites.Inv235
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.op235_commutes_depth5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.op235_commutes_depth5 (k : Nat) {g : ObeliskPairing.ValueSites.ValueSites.VOp}
+    (hg : ObeliskPairing.ValueSites.ValueSites.Gen (fun (s : ObeliskPairing.ValueSites.ValueSites.Site) => s.fst = 5) g) :
+    ObeliskPairing.ValueSites.ValueSites.oBr
+        (ObeliskPairing.ValueSites.ValueSites.adPow ObeliskPairing.ValueSites.ValueSites.unitAlg
+          ObeliskPairing.ValueSites.ValueSites.Hop k ObeliskPairing.ValueSites.ValueSites.port)
+        g =
+      ObeliskPairing.ValueSites.ValueSites.oZero
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.ad_port_value` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.ad_port_value :
+    ObeliskPairing.ValueSites.ValueSites.ad ObeliskPairing.ValueSites.ValueSites.unitAlg
+        ObeliskPairing.ValueSites.ValueSites.Hop ObeliskPairing.ValueSites.ValueSites.port
+        ObeliskPairing.ValueSites.ValueSites.vt ObeliskPairing.ValueSites.ValueSites.σt =
+      -1
+  ```
+- `ObeliskPairing.ValueSites.ValueSites.ad_port_nonzero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueSites.ValueSites.ad_port_nonzero :
+    ObeliskPairing.ValueSites.ValueSites.ad ObeliskPairing.ValueSites.ValueSites.unitAlg
+        ObeliskPairing.ValueSites.ValueSites.Hop ObeliskPairing.ValueSites.ValueSites.port ≠
+      ObeliskPairing.ValueSites.ValueSites.oZero
+  ```
+- `ObeliskPairing.ValueWindow.Locality.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueWindow.Locality.ad_supp {S Op : Type} (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueWindow.Locality.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+    A.SuppIn (ObeliskPairing.ValueWindow.Locality.ad A H a) (ObeliskPairing.ValueWindow.Locality.nbhd adj X)
+  ```
+- `ObeliskPairing.ValueWindow.Locality.adPow_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueWindow.Locality.adPow_supp {S Op : Type} (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op)
+    (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueWindow.Locality.IsLocal adj t.snd)
+    (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+    A.SuppIn (ObeliskPairing.ValueWindow.Locality.adPow A H k a) (ObeliskPairing.ValueWindow.Locality.ball adj k X)
+  ```
+- `ObeliskPairing.ValueWindow.Locality.outside_cone_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueWindow.Locality.outside_cone_commutes {S Op : Type}
+    (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+    (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueWindow.Locality.IsLocal adj t.snd)
+    (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+    (hfar : ∀ (s : S), ¬(ObeliskPairing.ValueWindow.Locality.ball adj k X s ∧ Y s)) :
+    A.br (ObeliskPairing.ValueWindow.Locality.adPow A H k a) b = A.zero
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.qmono` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.qmono (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) {a b : Nat}
+    (h : a ≤ b) : r.q * a ≤ r.q * b
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.legal_to_window` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.legal_to_window (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d e : Nat)
+    (h : ObeliskPairing.ValueWindow.ValueWindow.LegalSwap r d e) : ObeliskPairing.ValueWindow.ValueWindow.Window r d e
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.window_to_legal` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.window_to_legal (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d e : Nat)
+    (h : ObeliskPairing.ValueWindow.ValueWindow.Window r d e) : ObeliskPairing.ValueWindow.ValueWindow.LegalSwap r d e
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.legal_iff_window` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.legal_iff_window (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d e : Nat) :
+    ObeliskPairing.ValueWindow.ValueWindow.LegalSwap r d e ↔ ObeliskPairing.ValueWindow.ValueWindow.Window r d e
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.window_touches` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.window_touches (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) {d e : Nat}
+    (h : ObeliskPairing.ValueWindow.ValueWindow.Window r d e) : ObeliskPairing.ValueWindow.ValueWindow.touches r d e
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.relay_needs_touch` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.relay_needs_touch (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio)
+    (d e f y : Nat) (hd : ObeliskPairing.ValueWindow.ValueWindow.Adm r d y)
+    (_he : ObeliskPairing.ValueWindow.ValueWindow.Adm r e y) (hf : ObeliskPairing.ValueWindow.ValueWindow.Adm r f y) :
+    ObeliskPairing.ValueWindow.ValueWindow.touches r d f
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.window_symm` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.window_symm (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) {d e : Nat}
+    (h : ObeliskPairing.ValueWindow.ValueWindow.Window r d e) : ObeliskPairing.ValueWindow.ValueWindow.Window r e d
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.swap_local` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.swap_local (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d e : Nat)
+    (h : ObeliskPairing.ValueWindow.ValueWindow.Window r d e) :
+    ObeliskPairing.ValueWindow.Locality.IsLocal (ObeliskPairing.ValueWindow.ValueWindow.Window r) fun (s : Nat) =>
+      s = d ∨ s = e
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.window_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.window_cone {Op : Type} (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio)
+    (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra Nat Op) (H : List (Op × (Nat → Prop)))
+    (hH :
+      ∀ (t : Op × (Nat → Prop)),
+        t ∈ H →
+          A.SuppIn t.fst t.snd ∧
+            ObeliskPairing.ValueWindow.Locality.IsLocal (ObeliskPairing.ValueWindow.ValueWindow.Window r) t.snd)
+    (a : Op) (X : Nat → Prop) (ha : A.SuppIn a X) (k : Nat) :
+    A.SuppIn (ObeliskPairing.ValueWindow.Locality.adPow A H k a)
+      (ObeliskPairing.ValueWindow.Locality.ball (ObeliskPairing.ValueWindow.ValueWindow.Window r) k X)
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.window_ball_sub_touch_ball` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.window_ball_sub_touch_ball (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio)
+    (X : Nat → Prop) (k s : Nat) :
+    ObeliskPairing.ValueWindow.Locality.ball (ObeliskPairing.ValueWindow.ValueWindow.Window r) k X s →
+      ObeliskPairing.ValueWindow.Locality.ball (ObeliskPairing.ValueWindow.ValueWindow.touches r) k X s
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.w_2_3` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.w_2_3 :
+    ObeliskPairing.ValueWindow.ValueWindow.Window ObeliskPairing.ValueWindow.ValueWindow.rho2 2 3
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.w_3_5` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.w_3_5 :
+    ObeliskPairing.ValueWindow.ValueWindow.Window ObeliskPairing.ValueWindow.ValueWindow.rho2 3 5
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.nw_2_5` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.nw_2_5 :
+    ¬ObeliskPairing.ValueWindow.ValueWindow.Window ObeliskPairing.ValueWindow.ValueWindow.rho2 2 5
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.t_1_3` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.t_1_3 :
+    ObeliskPairing.ValueWindow.ValueWindow.touches ObeliskPairing.ValueWindow.ValueWindow.rho3 1 3
+  ```
+- `ObeliskPairing.ValueWindow.ValueWindow.nw_1_3` (axioms: none)
+
+  ```lean
+  ObeliskPairing.ValueWindow.ValueWindow.nw_1_3 :
+    ¬ObeliskPairing.ValueWindow.ValueWindow.Window ObeliskPairing.ValueWindow.ValueWindow.rho3 1 3
   ```
 
 ## Sums

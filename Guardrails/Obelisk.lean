@@ -55,6 +55,23 @@ import Obelisk.Readings.SealedJordan
 import Obelisk.Readings.PermanentLevel
 import Obelisk.Readings.Walk
 import Obelisk.Readings.SlopeMetric
+import Obelisk.Readings.Pairing.CellSites
+import Obelisk.Readings.Pairing.Chain
+import Obelisk.Readings.Pairing.FMove
+import Obelisk.Readings.Pairing.LocalityCounterexamples
+import Obelisk.Readings.Pairing.Locked
+import Obelisk.Readings.Pairing.Majorana
+import Obelisk.Readings.Pairing.NoGate
+import Obelisk.Readings.Pairing.NoLink
+import Obelisk.Readings.Pairing.PairingCounterexamples
+import Obelisk.Readings.Pairing.PairingSpectator
+import Obelisk.Readings.Pairing.Pairings
+import Obelisk.Readings.Pairing.PauliInstance
+import Obelisk.Readings.Pairing.SignOdd
+import Obelisk.Readings.Pairing.SingletBridge
+import Obelisk.Readings.Pairing.SupportApplied
+import Obelisk.Readings.Pairing.ValueSites
+import Obelisk.Readings.Pairing.ValueWindow
 
 /-! # Guardrails for the library `Obelisk`. See `Guardrails.lean` for the rules. -/
 
@@ -12717,3 +12734,15199 @@ info: Obelisk.Slope.one_fortyfive_rule_rat {Θ : Type} (m : Rat) (hm : 0 < m) (�
 -/
 #guard_msgs in
 #check Obelisk.Slope.one_fortyfive_rule_rat
+
+/-! ## `Obelisk/Readings/Pairing/CellSites.lean` -/
+
+/--
+info: def ObeliskPairing.CellSites.Locality.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+-/
+#guard_msgs in
+#print ObeliskPairing.CellSites.Locality.nbhd
+
+/--
+info: def ObeliskPairing.CellSites.Locality.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
+  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x (ObeliskPairing.CellSites.Locality.ball._f adj) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.CellSites.Locality.ball
+
+/--
+info: def ObeliskPairing.CellSites.Locality.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+-/
+#guard_msgs in
+#print ObeliskPairing.CellSites.Locality.IsLocal
+
+/--
+info: def ObeliskPairing.CellSites.Locality.ad : {S Op : Type} →
+  ObeliskPairing.CellSites.Locality.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.CellSites.Locality.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) =>
+  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+-/
+#guard_msgs in
+#print ObeliskPairing.CellSites.Locality.ad
+
+/--
+info: def ObeliskPairing.CellSites.Locality.adPow : {S Op : Type} →
+  ObeliskPairing.CellSites.Locality.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.CellSites.Locality.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (x : Nat)
+    (x_1 : Op) =>
+  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.CellSites.Locality.adPow._f A H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.CellSites.Locality.adPow
+
+/--
+info: 'ObeliskPairing.CellSites.Locality.ad_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Locality.ad_supp
+
+/--
+info: ObeliskPairing.CellSites.Locality.ad_supp {S Op : Type} (A : ObeliskPairing.CellSites.Locality.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.CellSites.Locality.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+  A.SuppIn (ObeliskPairing.CellSites.Locality.ad A H a) (ObeliskPairing.CellSites.Locality.nbhd adj X)
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Locality.ad_supp
+
+/--
+info: 'ObeliskPairing.CellSites.Locality.adPow_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Locality.adPow_supp
+
+/--
+info: ObeliskPairing.CellSites.Locality.adPow_supp {S Op : Type} (A : ObeliskPairing.CellSites.Locality.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.CellSites.Locality.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+  A.SuppIn (ObeliskPairing.CellSites.Locality.adPow A H k a) (ObeliskPairing.CellSites.Locality.ball adj k X)
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Locality.adPow_supp
+
+/--
+info: 'ObeliskPairing.CellSites.Locality.outside_cone_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Locality.outside_cone_commutes
+
+/--
+info: ObeliskPairing.CellSites.Locality.outside_cone_commutes {S Op : Type}
+  (A : ObeliskPairing.CellSites.Locality.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.CellSites.Locality.IsLocal adj t.snd)
+  (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+  (hfar : ∀ (s : S), ¬(ObeliskPairing.CellSites.Locality.ball adj k X s ∧ Y s)) :
+  A.br (ObeliskPairing.CellSites.Locality.adPow A H k a) b = A.zero
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Locality.outside_cone_commutes
+
+/--
+info: def ObeliskPairing.CellSites.Cells.Bounded : ObeliskPairing.CellSites.Cells.Ratio →
+  ObeliskPairing.CellSites.Cells.Cell → Prop :=
+fun (r : ObeliskPairing.CellSites.Cells.Ratio) (c : ObeliskPairing.CellSites.Cells.Cell) =>
+  c.x ≤ c.y ∧ r.q * c.y ≤ r.p * c.x
+-/
+#guard_msgs in
+#print ObeliskPairing.CellSites.Cells.Bounded
+
+/--
+info: def ObeliskPairing.CellSites.Cells.Crossed : ObeliskPairing.CellSites.Cells.Cell →
+  ObeliskPairing.CellSites.Cells.Cell → Prop :=
+fun (c d : ObeliskPairing.CellSites.Cells.Cell) => c.x ≤ d.y ∧ d.x ≤ c.y
+-/
+#guard_msgs in
+#print ObeliskPairing.CellSites.Cells.Crossed
+
+/--
+info: def ObeliskPairing.CellSites.Cells.touches : ObeliskPairing.CellSites.Cells.Ratio → Nat → Nat → Prop :=
+fun (r : ObeliskPairing.CellSites.Cells.Ratio) (x u : Nat) => r.q * x ≤ r.p * u ∧ r.q * u ≤ r.p * x
+-/
+#guard_msgs in
+#print ObeliskPairing.CellSites.Cells.touches
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.crossed_touches' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.crossed_touches
+
+/--
+info: ObeliskPairing.CellSites.Cells.crossed_touches (r : ObeliskPairing.CellSites.Cells.Ratio)
+  (c d : ObeliskPairing.CellSites.Cells.Cell) (hc : ObeliskPairing.CellSites.Cells.Bounded r c)
+  (hd : ObeliskPairing.CellSites.Cells.Bounded r d) (h : ObeliskPairing.CellSites.Cells.Crossed c d) :
+  ObeliskPairing.CellSites.Cells.touches r c.x d.x
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.crossed_touches
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.swap_touches' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.swap_touches
+
+/--
+info: ObeliskPairing.CellSites.Cells.swap_touches (r : ObeliskPairing.CellSites.Cells.Ratio)
+  (c d : ObeliskPairing.CellSites.Cells.Cell) (hc : c.x ≤ c.y) (hd : d.x ≤ d.y)
+  (h1 : ObeliskPairing.CellSites.Cells.Bounded r { x := c.x, y := d.y })
+  (h2 : ObeliskPairing.CellSites.Cells.Bounded r { x := d.x, y := c.y }) :
+  ObeliskPairing.CellSites.Cells.touches r c.x d.x
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.swap_touches
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.touches_refl' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.touches_refl
+
+/--
+info: ObeliskPairing.CellSites.Cells.touches_refl (r : ObeliskPairing.CellSites.Cells.Ratio) (x : Nat) :
+  ObeliskPairing.CellSites.Cells.touches r x x
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.touches_refl
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.touches_symm' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.touches_symm
+
+/--
+info: ObeliskPairing.CellSites.Cells.touches_symm (r : ObeliskPairing.CellSites.Cells.Ratio) {x u : Nat}
+  (h : ObeliskPairing.CellSites.Cells.touches r x u) : ObeliskPairing.CellSites.Cells.touches r u x
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.touches_symm
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.swap_term_local' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.swap_term_local
+
+/--
+info: ObeliskPairing.CellSites.Cells.swap_term_local (r : ObeliskPairing.CellSites.Cells.Ratio) (x u : Nat)
+  (h : ObeliskPairing.CellSites.Cells.touches r x u) :
+  ObeliskPairing.CellSites.Locality.IsLocal (ObeliskPairing.CellSites.Cells.touches r) fun (s : Nat) => s = x ∨ s = u
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.swap_term_local
+
+/--
+info: def ObeliskPairing.CellSites.Cells.Cone : ObeliskPairing.CellSites.Cells.Ratio → Nat → Nat → Nat → Prop :=
+fun (r : ObeliskPairing.CellSites.Cells.Ratio) (k x0 u : Nat) => r.q ^ k * x0 ≤ r.p ^ k * u ∧ r.q ^ k * u ≤ r.p ^ k * x0
+-/
+#guard_msgs in
+#print ObeliskPairing.CellSites.Cells.Cone
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.grow1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.grow1
+
+/--
+info: ObeliskPairing.CellSites.Cells.grow1 {p q k a b c : Nat} (h1 : q ^ k * a ≤ p ^ k * b) (h2 : q * b ≤ p * c) :
+  q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.grow1
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.grow2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.grow2
+
+/--
+info: ObeliskPairing.CellSites.Cells.grow2 {p q k a b c : Nat} (h1 : q * a ≤ p * b) (h2 : q ^ k * b ≤ p ^ k * c) :
+  q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.grow2
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.ball_in_cone' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.ball_in_cone
+
+/--
+info: ObeliskPairing.CellSites.Cells.ball_in_cone (r : ObeliskPairing.CellSites.Cells.Ratio) (x0 k u : Nat) :
+  ObeliskPairing.CellSites.Locality.ball (ObeliskPairing.CellSites.Cells.touches r) k (fun (s : Nat) => s = x0) u →
+    ObeliskPairing.CellSites.Cells.Cone r k x0 u
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.ball_in_cone
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.cell_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.cell_cone
+
+/--
+info: ObeliskPairing.CellSites.Cells.cell_cone {Op : Type} (r : ObeliskPairing.CellSites.Cells.Ratio)
+  (A : ObeliskPairing.CellSites.Locality.LocalAlgebra Nat Op) (H : List (Op × (Nat → Prop)))
+  (hH :
+    ∀ (t : Op × (Nat → Prop)),
+      t ∈ H →
+        A.SuppIn t.fst t.snd ∧
+          ObeliskPairing.CellSites.Locality.IsLocal (ObeliskPairing.CellSites.Cells.touches r) t.snd)
+  (a : Op) (x0 : Nat) (ha : A.SuppIn a fun (s : Nat) => s = x0) (k : Nat) :
+  A.SuppIn (ObeliskPairing.CellSites.Locality.adPow A H k a) (ObeliskPairing.CellSites.Cells.Cone r k x0)
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.cell_cone
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.apex_unreachable' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.apex_unreachable
+
+/--
+info: ObeliskPairing.CellSites.Cells.apex_unreachable (r : ObeliskPairing.CellSites.Cells.Ratio) (x0 : Nat) (hx0 : 0 < x0)
+  (k : Nat) :
+  ¬ObeliskPairing.CellSites.Locality.ball (ObeliskPairing.CellSites.Cells.touches r) k (fun (s : Nat) => s = x0) 0
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.apex_unreachable
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.flat_cells_cross_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.flat_cells_cross_iff
+
+/--
+info: ObeliskPairing.CellSites.Cells.flat_cells_cross_iff (x u : Nat) :
+  ObeliskPairing.CellSites.Cells.Crossed { x := x, y := x } { x := u, y := u } ↔ x = u
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.flat_cells_cross_iff
+
+/--
+info: def ObeliskPairing.CellSites.Cells.three : ObeliskPairing.CellSites.Cells.Ratio :=
+{ p := 3, q := 1, q_pos := ObeliskPairing.CellSites.Cells.three._proof_1,
+  q_le_p := ObeliskPairing.CellSites.Cells.three._proof_2 }
+-/
+#guard_msgs in
+#print ObeliskPairing.CellSites.Cells.three
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.sharp_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.sharp_reach
+
+/--
+info: ObeliskPairing.CellSites.Cells.sharp_reach (k : Nat) :
+  ObeliskPairing.CellSites.Locality.ball (ObeliskPairing.CellSites.Cells.touches ObeliskPairing.CellSites.Cells.three) k
+    (fun (s : Nat) => s = 1) (3 ^ k)
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.sharp_reach
+
+/--
+info: 'ObeliskPairing.CellSites.Cells.sharp_bound' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.CellSites.Cells.sharp_bound
+
+/--
+info: ObeliskPairing.CellSites.Cells.sharp_bound (k u : Nat)
+  (h :
+    ObeliskPairing.CellSites.Locality.ball (ObeliskPairing.CellSites.Cells.touches ObeliskPairing.CellSites.Cells.three)
+      k (fun (s : Nat) => s = 1) u) :
+  u ≤ 3 ^ k
+-/
+#guard_msgs in
+#check ObeliskPairing.CellSites.Cells.sharp_bound
+
+/-! ## `Obelisk/Readings/Pairing/Chain.lean` -/
+
+/--
+info: def ObeliskPairing.Chain.Chain.Adm : {L : Nat} → Fin L → Fin L → Prop :=
+fun {L : Nat} (i y : Fin L) => (↑i : Nat) ≤ (↑y : Nat) + 1 ∧ (↑y : Nat) ≤ (↑i : Nat) + 1
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.Adm
+
+/--
+info: def ObeliskPairing.Chain.Chain.cv : {L : Nat} → (Fin L → Fin L) → Nat → Nat :=
+fun {L : Nat} (c : Fin L → Fin L) (i : Nat) => if h : i < L then (↑(c ⟨i, h⟩) : Nat) else i
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.cv
+
+/--
+info: 'ObeliskPairing.Chain.Chain.cv_of' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.cv_of
+
+/--
+info: ObeliskPairing.Chain.Chain.cv_of {L : Nat} {c : Fin L → Fin L} {i : Nat} (h : i < L) :
+  ObeliskPairing.Chain.Chain.cv c i = (↑(c ⟨i, h⟩) : Nat)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.cv_of
+
+/--
+info: 'ObeliskPairing.Chain.Chain.nlegal_of_legal' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.nlegal_of_legal
+
+/--
+info: ObeliskPairing.Chain.Chain.nlegal_of_legal {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c) :
+  ObeliskPairing.Chain.Chain.NLegal L (ObeliskPairing.Chain.Chain.cv c)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.nlegal_of_legal
+
+/--
+info: 'ObeliskPairing.Chain.Chain.left_chain' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.left_chain
+
+/--
+info: ObeliskPairing.Chain.Chain.left_chain {L : Nat} {g : Nat → Nat} (hg : ObeliskPairing.Chain.Chain.NLegal L g) (j : Nat) :
+  j + 1 < L → g j = j + 1 → g (j + 1) = j + 2 → False
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.left_chain
+
+/--
+info: 'ObeliskPairing.Chain.Chain.right_chain' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.right_chain
+
+/--
+info: ObeliskPairing.Chain.Chain.right_chain {L : Nat} {g : Nat → Nat} (hg : ObeliskPairing.Chain.Chain.NLegal L g)
+  (m j : Nat) : j + m = L → j + 2 < L → g (j + 1) = j → g (j + 2) = j + 1 → False
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.right_chain
+
+/--
+info: 'ObeliskPairing.Chain.Chain.up_pairs' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.up_pairs
+
+/--
+info: ObeliskPairing.Chain.Chain.up_pairs {L : Nat} {g : Nat → Nat} (hg : ObeliskPairing.Chain.Chain.NLegal L g) (i : Nat)
+  (hi : i + 1 < L) (h : g i = i + 1) : g (i + 1) = i
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.up_pairs
+
+/--
+info: 'ObeliskPairing.Chain.Chain.down_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.down_pairs
+
+/--
+info: ObeliskPairing.Chain.Chain.down_pairs {L : Nat} {g : Nat → Nat} (hg : ObeliskPairing.Chain.Chain.NLegal L g) (i : Nat)
+  (hi : i + 1 < L) (h : g (i + 1) = i) : g i = i + 1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.down_pairs
+
+/--
+info: def ObeliskPairing.Chain.Chain.ValidE : Nat → (Nat → Bool) → Prop :=
+fun (L : Nat) (E : Nat → Bool) => (∀ (i : Nat), E i = true → i + 1 < L) ∧ ∀ (i : Nat), ¬(E i = true ∧ E (i + 1) = true)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.ValidE
+
+/--
+info: def ObeliskPairing.Chain.Chain.tN : (Nat → Bool) → Nat → Nat :=
+fun (E : Nat → Bool) (i : Nat) => if E i = true then i + 1 else if 0 < i ∧ E (i - 1) = true then i - 1 else i
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.tN
+
+/--
+info: def ObeliskPairing.Chain.Chain.tc : (L : Nat) → (Nat → Bool) → Fin L → Fin L :=
+fun (L : Nat) (E : Nat → Bool) (i : Fin L) => ⟨min (ObeliskPairing.Chain.Chain.tN E (↑i : Nat)) (L - 1), ⋯⟩
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.tc
+
+/--
+info: def ObeliskPairing.Chain.Chain.fc : {L : Nat} → (Fin L → Fin L) → Nat → Bool :=
+fun {L : Nat} (c : Fin L → Fin L) (i : Nat) => decide (i + 1 < L ∧ ObeliskPairing.Chain.Chain.cv c i = i + 1)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.fc
+
+/--
+info: 'ObeliskPairing.Chain.Chain.fc_true' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.fc_true
+
+/--
+info: ObeliskPairing.Chain.Chain.fc_true {L : Nat} {c : Fin L → Fin L} {i : Nat} :
+  ObeliskPairing.Chain.Chain.fc c i = true ↔ i + 1 < L ∧ ObeliskPairing.Chain.Chain.cv c i = i + 1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.fc_true
+
+/--
+info: 'ObeliskPairing.Chain.Chain.fc_false' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.fc_false
+
+/--
+info: ObeliskPairing.Chain.Chain.fc_false {L : Nat} {c : Fin L → Fin L} {i : Nat} :
+  ObeliskPairing.Chain.Chain.fc c i = false ↔ ¬(i + 1 < L ∧ ObeliskPairing.Chain.Chain.cv c i = i + 1)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.fc_false
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tN_up' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tN_up
+
+/--
+info: ObeliskPairing.Chain.Chain.tN_up {E : Nat → Bool} {i : Nat} (h : E i = true) : ObeliskPairing.Chain.Chain.tN E i = i + 1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tN_up
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tN_down' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tN_down
+
+/--
+info: ObeliskPairing.Chain.Chain.tN_down {E : Nat → Bool} {i : Nat} (h0 : E (i + 1) = false) (h1 : E i = true) :
+  ObeliskPairing.Chain.Chain.tN E (i + 1) = i
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tN_down
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tN_fix' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tN_fix
+
+/--
+info: ObeliskPairing.Chain.Chain.tN_fix {E : Nat → Bool} {i : Nat} (h0 : E i = false) (h1 : i = 0 ∨ E (i - 1) = false) :
+  ObeliskPairing.Chain.Chain.tN E i = i
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tN_fix
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tN_le' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tN_le
+
+/--
+info: ObeliskPairing.Chain.Chain.tN_le {E : Nat → Bool} {i : Nat} (h : E i = false) : ObeliskPairing.Chain.Chain.tN E i ≤ i
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tN_le
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tN_adm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tN_adm
+
+/--
+info: ObeliskPairing.Chain.Chain.tN_adm (E : Nat → Bool) (i : Nat) :
+  i ≤ ObeliskPairing.Chain.Chain.tN E i + 1 ∧ ObeliskPairing.Chain.Chain.tN E i ≤ i + 1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tN_adm
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tN_lt' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tN_lt
+
+/--
+info: ObeliskPairing.Chain.Chain.tN_lt {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) {i : Nat}
+  (hi : i < L) : ObeliskPairing.Chain.Chain.tN E i < L
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tN_lt
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tN_invol' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tN_invol
+
+/--
+info: ObeliskPairing.Chain.Chain.tN_invol {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) (i : Nat) :
+  ObeliskPairing.Chain.Chain.tN E (ObeliskPairing.Chain.Chain.tN E i) = i
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tN_invol
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tc_val' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tc_val
+
+/--
+info: ObeliskPairing.Chain.Chain.tc_val {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) (a : Fin L) :
+  (↑(ObeliskPairing.Chain.Chain.tc L E a) : Nat) = ObeliskPairing.Chain.Chain.tN E (↑a : Nat)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tc_val
+
+/--
+info: 'ObeliskPairing.Chain.Chain.cv_tc' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.cv_tc
+
+/--
+info: ObeliskPairing.Chain.Chain.cv_tc {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) {i : Nat}
+  (hi : i < L) : ObeliskPairing.Chain.Chain.cv (ObeliskPairing.Chain.Chain.tc L E) i = ObeliskPairing.Chain.Chain.tN E i
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.cv_tc
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tc_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tc_legal
+
+/--
+info: ObeliskPairing.Chain.Chain.tc_legal {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) :
+  ObeliskPairing.Chain.Chain.Legal (ObeliskPairing.Chain.Chain.tc L E)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tc_legal
+
+/--
+info: 'ObeliskPairing.Chain.Chain.fc_valid' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.fc_valid
+
+/--
+info: ObeliskPairing.Chain.Chain.fc_valid {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c) :
+  ObeliskPairing.Chain.Chain.ValidE L (ObeliskPairing.Chain.Chain.fc c)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.fc_valid
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tN_fc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tN_fc
+
+/--
+info: ObeliskPairing.Chain.Chain.tN_fc {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c) (n : Nat)
+  (hn : n < L) : ObeliskPairing.Chain.Chain.tN (ObeliskPairing.Chain.Chain.fc c) n = ObeliskPairing.Chain.Chain.cv c n
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tN_fc
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tc_fc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tc_fc
+
+/--
+info: ObeliskPairing.Chain.Chain.tc_fc {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c) :
+  ObeliskPairing.Chain.Chain.tc L (ObeliskPairing.Chain.Chain.fc c) = c
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tc_fc
+
+/--
+info: 'ObeliskPairing.Chain.Chain.fc_tc' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.fc_tc
+
+/--
+info: ObeliskPairing.Chain.Chain.fc_tc {L : Nat} {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE L E) :
+  ObeliskPairing.Chain.Chain.fc (ObeliskPairing.Chain.Chain.tc L E) = E
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.fc_tc
+
+/--
+info: def ObeliskPairing.Chain.Chain.tsw : {L : Nat} → Fin L → Fin L → Fin L → Fin L :=
+fun {L : Nat} (i j k : Fin L) => if k = i then j else if k = j then i else k
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.tsw
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tsw_invol' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tsw_invol
+
+/--
+info: ObeliskPairing.Chain.Chain.tsw_invol {L : Nat} (i j k : Fin L) :
+  ObeliskPairing.Chain.Chain.tsw i j (ObeliskPairing.Chain.Chain.tsw i j k) = k
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tsw_invol
+
+/--
+info: def ObeliskPairing.Chain.Chain.exch : {L : Nat} → (Fin L → Fin L) → Fin L → Fin L → Fin L → Fin L :=
+fun {L : Nat} (c : Fin L → Fin L) (i j k : Fin L) => c (ObeliskPairing.Chain.Chain.tsw i j k)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.exch
+
+/--
+info: 'ObeliskPairing.Chain.Chain.exch_i' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.exch_i
+
+/--
+info: ObeliskPairing.Chain.Chain.exch_i {L : Nat} (c : Fin L → Fin L) (i j : Fin L) :
+  ObeliskPairing.Chain.Chain.exch c i j i = c j
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.exch_i
+
+/--
+info: 'ObeliskPairing.Chain.Chain.exch_j' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.exch_j
+
+/--
+info: ObeliskPairing.Chain.Chain.exch_j {L : Nat} (c : Fin L → Fin L) {i j : Fin L} (hne : i ≠ j) :
+  ObeliskPairing.Chain.Chain.exch c i j j = c i
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.exch_j
+
+/--
+info: 'ObeliskPairing.Chain.Chain.exch_o' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.exch_o
+
+/--
+info: ObeliskPairing.Chain.Chain.exch_o {L : Nat} (c : Fin L → Fin L) {i j k : Fin L} (h1 : k ≠ i) (h2 : k ≠ j) :
+  ObeliskPairing.Chain.Chain.exch c i j k = c k
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.exch_o
+
+/--
+info: 'ObeliskPairing.Chain.Chain.exch_legal' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.exch_legal
+
+/--
+info: ObeliskPairing.Chain.Chain.exch_legal {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c)
+  (i j : Fin L) (hi : ObeliskPairing.Chain.Chain.Adm i (c j)) (hj : ObeliskPairing.Chain.Chain.Adm j (c i)) :
+  ObeliskPairing.Chain.Chain.Legal (ObeliskPairing.Chain.Chain.exch c i j)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.exch_legal
+
+/--
+info: 'ObeliskPairing.Chain.Chain.exchange_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.exchange_iff
+
+/--
+info: ObeliskPairing.Chain.Chain.exchange_iff {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c)
+  (i j : Fin L) (hij : (↑i : Nat) < (↑j : Nat)) :
+  ObeliskPairing.Chain.Chain.Legal (ObeliskPairing.Chain.Chain.exch c i j) ↔
+    (↑j : Nat) = (↑i : Nat) + 1 ∧
+      ((↑i : Nat) = 0 ∨ ObeliskPairing.Chain.Chain.fc c ((↑i : Nat) - 1) = false) ∧
+        ObeliskPairing.Chain.Chain.fc c ((↑i : Nat) + 1) = false
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.exchange_iff
+
+/--
+info: 'ObeliskPairing.Chain.Chain.exchange_toggles' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.exchange_toggles
+
+/--
+info: ObeliskPairing.Chain.Chain.exchange_toggles {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c)
+  (i j : Fin L) (hj1 : (↑j : Nat) = (↑i : Nat) + 1)
+  (hl : ObeliskPairing.Chain.Chain.Legal (ObeliskPairing.Chain.Chain.exch c i j)) :
+  ObeliskPairing.Chain.Chain.fc (ObeliskPairing.Chain.Chain.exch c i j) = fun (k : Nat) =>
+    if k = (↑i : Nat) then !ObeliskPairing.Chain.Chain.fc c k else ObeliskPairing.Chain.Chain.fc c k
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.exchange_toggles
+
+/--
+info: def ObeliskPairing.Chain.Chain.dep : List Nat :=
+[2, 3, 4, 5, 8, 9]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.dep
+
+/--
+info: def ObeliskPairing.Chain.Chain.lab : List Nat :=
+[3, 4, 5, 8, 9, 11]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.lab
+
+/--
+info: def ObeliskPairing.Chain.Chain.admits : Nat → Nat → Prop :=
+fun (d y : Nat) => d ≤ y ∧ y ≤ 2 * d
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.admits
+
+/--
+info: 'ObeliskPairing.Chain.Chain.instance_ranks' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.instance_ranks
+
+/--
+info: ObeliskPairing.Chain.Chain.instance_ranks (i j : Fin 6) :
+  ObeliskPairing.Chain.Chain.admits (ObeliskPairing.Chain.Chain.dep.getD (↑i : Nat) 0)
+      (ObeliskPairing.Chain.Chain.lab.getD (↑j : Nat) 0) ↔
+    ObeliskPairing.Chain.Chain.Adm i j
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.instance_ranks
+
+/--
+info: 'ObeliskPairing.Chain.Chain.ranks_list' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.ranks_list
+
+/--
+info: ObeliskPairing.Chain.Chain.ranks_list :
+  List.map
+      (fun (i : Fin 6) =>
+        List.map Fin.val
+          (List.filter
+            (fun (j : Fin 6) =>
+              decide
+                (ObeliskPairing.Chain.Chain.admits (ObeliskPairing.Chain.Chain.dep.getD (↑i : Nat) 0)
+                  (ObeliskPairing.Chain.Chain.lab.getD (↑j : Nat) 0)))
+            (List.finRange 6)))
+      (List.finRange 6) =
+    [[0, 1], [0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5]]
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.ranks_list
+
+/--
+info: def ObeliskPairing.Chain.Chain.InstLegal : (Fin 6 → Fin 6) → Prop :=
+fun (c : Fin 6 → Fin 6) =>
+  (∀ (a b : Fin 6), c a = c b → a = b) ∧
+    (∀ (y : Fin 6), ∃ (x : Fin 6), c x = y) ∧
+      ∀ (i : Fin 6),
+        ObeliskPairing.Chain.Chain.admits (ObeliskPairing.Chain.Chain.dep.getD (↑i : Nat) 0)
+          (ObeliskPairing.Chain.Chain.lab.getD (↑(c i) : Nat) 0)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.InstLegal
+
+/--
+info: 'ObeliskPairing.Chain.Chain.inst_iff' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.inst_iff
+
+/--
+info: ObeliskPairing.Chain.Chain.inst_iff (c : Fin 6 → Fin 6) :
+  ObeliskPairing.Chain.Chain.InstLegal c ↔ ObeliskPairing.Chain.Chain.Legal c
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.inst_iff
+
+/--
+info: def ObeliskPairing.Chain.Chain.bools : Nat → List (List Bool) :=
+fun (x : Nat) => Nat.brecOn x ObeliskPairing.Chain.Chain.bools._f
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.bools
+
+/--
+info: def ObeliskPairing.Chain.Chain.nonadjL : List Bool → Bool :=
+fun (x : List Bool) => List.brecOn x ObeliskPairing.Chain.Chain.nonadjL._f
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.nonadjL
+
+/--
+info: def ObeliskPairing.Chain.Chain.good : List (List Bool) :=
+List.filter ObeliskPairing.Chain.Chain.nonadjL (ObeliskPairing.Chain.Chain.bools 5)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.good
+
+/--
+info: def ObeliskPairing.Chain.Chain.tupleOf : (Nat → Bool) → List Bool :=
+fun (E : Nat → Bool) => [E 0, E 1, E 2, E 3, E 4]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.tupleOf
+
+/--
+info: 'ObeliskPairing.Chain.Chain.valid6_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.valid6_iff
+
+/--
+info: ObeliskPairing.Chain.Chain.valid6_iff (E : Nat → Bool) :
+  ObeliskPairing.Chain.Chain.ValidE 6 E ↔
+    (∀ (k : Nat), 5 ≤ k → E k = false) ∧
+      ObeliskPairing.Chain.Chain.nonadjL (ObeliskPairing.Chain.Chain.tupleOf E) = true
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.valid6_iff
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tuple_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tuple_inj
+
+/--
+info: ObeliskPairing.Chain.Chain.tuple_inj {E E' : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE 6 E)
+  (hE' : ObeliskPairing.Chain.Chain.ValidE 6 E')
+  (h : ObeliskPairing.Chain.Chain.tupleOf E = ObeliskPairing.Chain.Chain.tupleOf E') : E = E'
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tuple_inj
+
+/--
+info: 'ObeliskPairing.Chain.Chain.all_in' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.all_in
+
+/--
+info: ObeliskPairing.Chain.Chain.all_in (b0 b1 b2 b3 b4 : Bool) : [b0, b1, b2, b3, b4] ∈ ObeliskPairing.Chain.Chain.bools 5
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.all_in
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tuple_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tuple_mem
+
+/--
+info: ObeliskPairing.Chain.Chain.tuple_mem {E : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE 6 E) :
+  ObeliskPairing.Chain.Chain.tupleOf E ∈ ObeliskPairing.Chain.Chain.good
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tuple_mem
+
+/--
+info: 'ObeliskPairing.Chain.Chain.bools_len' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.bools_len
+
+/--
+info: ObeliskPairing.Chain.Chain.bools_len (t : List Bool) : t ∈ ObeliskPairing.Chain.Chain.bools 5 → t.length = 5
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.bools_len
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tuple_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tuple_surj
+
+/--
+info: ObeliskPairing.Chain.Chain.tuple_surj (t : List Bool) (ht : t ∈ ObeliskPairing.Chain.Chain.good) :
+  ∃ (E : Nat → Bool), ObeliskPairing.Chain.Chain.ValidE 6 E ∧ ObeliskPairing.Chain.Chain.tupleOf E = t
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tuple_surj
+
+/--
+info: 'ObeliskPairing.Chain.Chain.exactly_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.exactly_13
+
+/--
+info: ObeliskPairing.Chain.Chain.exactly_13 :
+  ObeliskPairing.Chain.Chain.good.length = 13 ∧
+    ObeliskPairing.Chain.Chain.good.Nodup ∧
+      (∀ (c : Fin 6 → Fin 6),
+          ObeliskPairing.Chain.Chain.InstLegal c →
+            ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c) ∈ ObeliskPairing.Chain.Chain.good) ∧
+        (∀ (c c' : Fin 6 → Fin 6),
+            ObeliskPairing.Chain.Chain.InstLegal c →
+              ObeliskPairing.Chain.Chain.InstLegal c' →
+                ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c) =
+                    ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c') →
+                  c = c') ∧
+          ∀ (t : List Bool),
+            t ∈ ObeliskPairing.Chain.Chain.good →
+              ∃ (c : Fin 6 → Fin 6),
+                ObeliskPairing.Chain.Chain.InstLegal c ∧
+                  ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c) = t
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.exactly_13
+
+/--
+info: @[reducible] def ObeliskPairing.Chain.Chain.Mat : Type :=
+List (List Int)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.Mat
+
+/--
+info: def ObeliskPairing.Chain.Chain.states : Nat → List Nat :=
+fun (Lk : Nat) => List.filter (fun (m : Nat) => m &&& m >>> 1 == 0) (List.range (2 ^ Lk))
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.states
+
+/--
+info: def ObeliskPairing.Chain.Chain.single1 : Nat → Bool :=
+fun (x : Nat) => x != 0 && x &&& x - 1 == 0
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.single1
+
+/--
+info: def ObeliskPairing.Chain.Chain.Hm : Nat → ObeliskPairing.Chain.Chain.Mat :=
+fun (Lk : Nat) =>
+  List.map
+    (fun (u : Nat) =>
+      List.map (fun (v : Nat) => if ObeliskPairing.Chain.Chain.single1 (u ^^^ v) = true then 1 else 0)
+        (ObeliskPairing.Chain.Chain.states Lk))
+    (ObeliskPairing.Chain.Chain.states Lk)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.Hm
+
+/--
+info: def ObeliskPairing.Chain.Chain.Pm : Nat → ObeliskPairing.Chain.Chain.Mat :=
+fun (Lk : Nat) =>
+  List.map
+    (fun (u : Nat) =>
+      List.map (fun (v : Nat) => if (u == v && !u.testBit (Lk - 1)) = true then 1 else 0)
+        (ObeliskPairing.Chain.Chain.states Lk))
+    (ObeliskPairing.Chain.Chain.states Lk)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.Pm
+
+/--
+info: def ObeliskPairing.Chain.Chain.sumL : List Int → Int :=
+fun (x : List Int) => List.brecOn x ObeliskPairing.Chain.Chain.sumL._f
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.sumL
+
+/--
+info: def ObeliskPairing.Chain.Chain.mmul : ObeliskPairing.Chain.Chain.Mat →
+  ObeliskPairing.Chain.Chain.Mat → ObeliskPairing.Chain.Chain.Mat :=
+fun (A B : ObeliskPairing.Chain.Chain.Mat) =>
+  List.map
+    (fun (r : List Int) =>
+      List.map
+        (fun (k : Nat) =>
+          ObeliskPairing.Chain.Chain.sumL
+            (List.zipWith (fun (x1 x2 : Int) => x1 * x2) r (List.map (fun (row : List Int) => row.getD k 0) B)))
+        (List.range (List.headD B []).length))
+    A
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.mmul
+
+/--
+info: def ObeliskPairing.Chain.Chain.msub : ObeliskPairing.Chain.Chain.Mat →
+  ObeliskPairing.Chain.Chain.Mat → ObeliskPairing.Chain.Chain.Mat :=
+fun (A B : ObeliskPairing.Chain.Chain.Mat) => List.zipWith (List.zipWith fun (x1 x2 : Int) => x1 - x2) A B
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.msub
+
+/--
+info: def ObeliskPairing.Chain.Chain.comm : ObeliskPairing.Chain.Chain.Mat →
+  ObeliskPairing.Chain.Chain.Mat → ObeliskPairing.Chain.Chain.Mat :=
+fun (H O : ObeliskPairing.Chain.Chain.Mat) =>
+  ObeliskPairing.Chain.Chain.msub (ObeliskPairing.Chain.Chain.mmul H O) (ObeliskPairing.Chain.Chain.mmul O H)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.comm
+
+/--
+info: def ObeliskPairing.Chain.Chain.adPow : ObeliskPairing.Chain.Chain.Mat →
+  ObeliskPairing.Chain.Chain.Mat → Nat → ObeliskPairing.Chain.Chain.Mat :=
+fun (H O : ObeliskPairing.Chain.Chain.Mat) (x : Nat) => Nat.brecOn x (ObeliskPairing.Chain.Chain.adPow._f H O)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.adPow
+
+/--
+info: def ObeliskPairing.Chain.Chain.entry : ObeliskPairing.Chain.Chain.Mat → Nat → Nat → Int :=
+fun (M : ObeliskPairing.Chain.Chain.Mat) (i j : Nat) => (List.getD M i []).getD j 0
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.entry
+
+/--
+info: def ObeliskPairing.Chain.Chain.dfact : Nat → Nat :=
+fun (x : Nat) => Nat.brecOn x ObeliskPairing.Chain.Chain.dfact._f
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.dfact
+
+/--
+info: def ObeliskPairing.Chain.Chain.H1 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 1], [1, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.H1
+
+/--
+info: 'ObeliskPairing.Chain.Chain.H1_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.H1_eq
+
+/--
+info: ObeliskPairing.Chain.Chain.H1_eq : ObeliskPairing.Chain.Chain.Hm 1 = ObeliskPairing.Chain.Chain.H1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.H1_eq
+
+/--
+info: def ObeliskPairing.Chain.Chain.M1_0 : ObeliskPairing.Chain.Chain.Mat :=
+[[1, 0], [0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M1_0
+
+/--
+info: def ObeliskPairing.Chain.Chain.M1_1 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, -1], [1, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M1_1
+
+/--
+info: 'ObeliskPairing.Chain.Chain.P1_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.P1_eq
+
+/--
+info: ObeliskPairing.Chain.Chain.P1_eq : ObeliskPairing.Chain.Chain.Pm 1 = ObeliskPairing.Chain.Chain.M1_0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.P1_eq
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s1_0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s1_0
+
+/--
+info: ObeliskPairing.Chain.Chain.s1_0 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H1 ObeliskPairing.Chain.Chain.M1_0 =
+    ObeliskPairing.Chain.Chain.M1_1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s1_0
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a1_0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a1_0
+
+/--
+info: ObeliskPairing.Chain.Chain.a1_0 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H1 ObeliskPairing.Chain.Chain.M1_0 0 =
+    ObeliskPairing.Chain.Chain.M1_0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a1_0
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a1_1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a1_1
+
+/--
+info: ObeliskPairing.Chain.Chain.a1_1 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H1 ObeliskPairing.Chain.Chain.M1_0 1 =
+    ObeliskPairing.Chain.Chain.M1_1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a1_1
+
+/--
+info: 'ObeliskPairing.Chain.Chain.pxp_1' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.pxp_1
+
+/--
+info: ObeliskPairing.Chain.Chain.pxp_1 :
+  (ObeliskPairing.Chain.Chain.states 1).length = 2 ∧
+    List.take 2 (ObeliskPairing.Chain.Chain.states 1) = [0, 1] ∧
+      (∀ (k : Nat),
+          k < 1 →
+            ObeliskPairing.Chain.Chain.entry
+                (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 1) (ObeliskPairing.Chain.Chain.Pm 1) k)
+                0 1 =
+              0) ∧
+        ObeliskPairing.Chain.Chain.entry
+            (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 1) (ObeliskPairing.Chain.Chain.Pm 1) 1) 0
+            1 =
+          -(↑(ObeliskPairing.Chain.Chain.dfact 1) : Int)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.pxp_1
+
+/--
+info: def ObeliskPairing.Chain.Chain.H2 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 1, 1], [1, 0, 0], [1, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.H2
+
+/--
+info: 'ObeliskPairing.Chain.Chain.H2_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.H2_eq
+
+/--
+info: ObeliskPairing.Chain.Chain.H2_eq : ObeliskPairing.Chain.Chain.Hm 2 = ObeliskPairing.Chain.Chain.H2
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.H2_eq
+
+/--
+info: def ObeliskPairing.Chain.Chain.M2_0 : ObeliskPairing.Chain.Chain.Mat :=
+[[1, 0, 0], [0, 1, 0], [0, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M2_0
+
+/--
+info: def ObeliskPairing.Chain.Chain.M2_1 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 0, -1], [0, 0, 0], [1, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M2_1
+
+/--
+info: def ObeliskPairing.Chain.Chain.M2_2 : ObeliskPairing.Chain.Chain.Mat :=
+[[2, 0, 0], [0, 0, -1], [0, -1, -2]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M2_2
+
+/--
+info: def ObeliskPairing.Chain.Chain.M2_3 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, -3, -5], [3, 0, 0], [5, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M2_3
+
+/--
+info: 'ObeliskPairing.Chain.Chain.P2_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.P2_eq
+
+/--
+info: ObeliskPairing.Chain.Chain.P2_eq : ObeliskPairing.Chain.Chain.Pm 2 = ObeliskPairing.Chain.Chain.M2_0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.P2_eq
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s2_0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s2_0
+
+/--
+info: ObeliskPairing.Chain.Chain.s2_0 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_0 =
+    ObeliskPairing.Chain.Chain.M2_1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s2_0
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s2_1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s2_1
+
+/--
+info: ObeliskPairing.Chain.Chain.s2_1 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_1 =
+    ObeliskPairing.Chain.Chain.M2_2
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s2_1
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s2_2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s2_2
+
+/--
+info: ObeliskPairing.Chain.Chain.s2_2 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_2 =
+    ObeliskPairing.Chain.Chain.M2_3
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s2_2
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a2_0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a2_0
+
+/--
+info: ObeliskPairing.Chain.Chain.a2_0 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_0 0 =
+    ObeliskPairing.Chain.Chain.M2_0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a2_0
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a2_1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a2_1
+
+/--
+info: ObeliskPairing.Chain.Chain.a2_1 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_0 1 =
+    ObeliskPairing.Chain.Chain.M2_1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a2_1
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a2_2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a2_2
+
+/--
+info: ObeliskPairing.Chain.Chain.a2_2 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_0 2 =
+    ObeliskPairing.Chain.Chain.M2_2
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a2_2
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a2_3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a2_3
+
+/--
+info: ObeliskPairing.Chain.Chain.a2_3 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H2 ObeliskPairing.Chain.Chain.M2_0 3 =
+    ObeliskPairing.Chain.Chain.M2_3
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a2_3
+
+/--
+info: 'ObeliskPairing.Chain.Chain.pxp_2' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.pxp_2
+
+/--
+info: ObeliskPairing.Chain.Chain.pxp_2 :
+  (ObeliskPairing.Chain.Chain.states 2).length = 3 ∧
+    List.take 2 (ObeliskPairing.Chain.Chain.states 2) = [0, 1] ∧
+      (∀ (k : Nat),
+          k < 3 →
+            ObeliskPairing.Chain.Chain.entry
+                (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 2) (ObeliskPairing.Chain.Chain.Pm 2) k)
+                0 1 =
+              0) ∧
+        ObeliskPairing.Chain.Chain.entry
+            (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 2) (ObeliskPairing.Chain.Chain.Pm 2) 3) 0
+            1 =
+          -(↑(ObeliskPairing.Chain.Chain.dfact 3) : Int)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.pxp_2
+
+/--
+info: def ObeliskPairing.Chain.Chain.H3 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 1, 1, 1, 0], [1, 0, 0, 0, 1], [1, 0, 0, 0, 0], [1, 0, 0, 0, 1], [0, 1, 0, 1, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.H3
+
+/--
+info: 'ObeliskPairing.Chain.Chain.H3_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.H3_eq
+
+/--
+info: ObeliskPairing.Chain.Chain.H3_eq : ObeliskPairing.Chain.Chain.Hm 3 = ObeliskPairing.Chain.Chain.H3
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.H3_eq
+
+/--
+info: def ObeliskPairing.Chain.Chain.M3_0 : ObeliskPairing.Chain.Chain.Mat :=
+[[1, 0, 0, 0, 0], [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 0, 0], [0, 0, 0, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M3_0
+
+/--
+info: def ObeliskPairing.Chain.Chain.M3_1 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 0, 0, -1, 0], [0, 0, 0, 0, -1], [0, 0, 0, 0, 0], [1, 0, 0, 0, 0], [0, 1, 0, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M3_1
+
+/--
+info: def ObeliskPairing.Chain.Chain.M3_2 : ObeliskPairing.Chain.Chain.Mat :=
+[[2, 0, 0, 0, 0], [0, 2, 0, 0, 0], [0, 0, 0, -1, 0], [0, 0, -1, -2, 0], [0, 0, 0, 0, -2]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M3_2
+
+/--
+info: def ObeliskPairing.Chain.Chain.M3_3 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 0, -3, -5, 0], [0, 0, 0, 0, -4], [3, 0, 0, 0, 1], [5, 0, 0, 0, 0], [0, 4, -1, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M3_3
+
+/--
+info: def ObeliskPairing.Chain.Chain.M3_4 : ObeliskPairing.Chain.Chain.Mat :=
+[[16, 0, 0, 0, 2], [0, 8, -4, -1, 0], [0, -4, -6, -9, 0], [0, -1, -9, -10, 0], [2, 0, 0, 0, -8]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M3_4
+
+/--
+info: def ObeliskPairing.Chain.Chain.M3_5 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, -15, -35, -38, 0], [15, 0, 0, 0, -13], [35, 0, 0, 0, 15], [38, 0, 0, 0, 5], [0, 13, -15, -5, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M3_5
+
+/--
+info: 'ObeliskPairing.Chain.Chain.P3_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.P3_eq
+
+/--
+info: ObeliskPairing.Chain.Chain.P3_eq : ObeliskPairing.Chain.Chain.Pm 3 = ObeliskPairing.Chain.Chain.M3_0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.P3_eq
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s3_0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s3_0
+
+/--
+info: ObeliskPairing.Chain.Chain.s3_0 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 =
+    ObeliskPairing.Chain.Chain.M3_1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s3_0
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s3_1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s3_1
+
+/--
+info: ObeliskPairing.Chain.Chain.s3_1 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_1 =
+    ObeliskPairing.Chain.Chain.M3_2
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s3_1
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s3_2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s3_2
+
+/--
+info: ObeliskPairing.Chain.Chain.s3_2 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_2 =
+    ObeliskPairing.Chain.Chain.M3_3
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s3_2
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s3_3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s3_3
+
+/--
+info: ObeliskPairing.Chain.Chain.s3_3 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_3 =
+    ObeliskPairing.Chain.Chain.M3_4
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s3_3
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s3_4' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s3_4
+
+/--
+info: ObeliskPairing.Chain.Chain.s3_4 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_4 =
+    ObeliskPairing.Chain.Chain.M3_5
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s3_4
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a3_0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a3_0
+
+/--
+info: ObeliskPairing.Chain.Chain.a3_0 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 0 =
+    ObeliskPairing.Chain.Chain.M3_0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a3_0
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a3_1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a3_1
+
+/--
+info: ObeliskPairing.Chain.Chain.a3_1 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 1 =
+    ObeliskPairing.Chain.Chain.M3_1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a3_1
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a3_2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a3_2
+
+/--
+info: ObeliskPairing.Chain.Chain.a3_2 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 2 =
+    ObeliskPairing.Chain.Chain.M3_2
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a3_2
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a3_3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a3_3
+
+/--
+info: ObeliskPairing.Chain.Chain.a3_3 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 3 =
+    ObeliskPairing.Chain.Chain.M3_3
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a3_3
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a3_4' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a3_4
+
+/--
+info: ObeliskPairing.Chain.Chain.a3_4 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 4 =
+    ObeliskPairing.Chain.Chain.M3_4
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a3_4
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a3_5' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a3_5
+
+/--
+info: ObeliskPairing.Chain.Chain.a3_5 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H3 ObeliskPairing.Chain.Chain.M3_0 5 =
+    ObeliskPairing.Chain.Chain.M3_5
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a3_5
+
+/--
+info: 'ObeliskPairing.Chain.Chain.pxp_3' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.pxp_3
+
+/--
+info: ObeliskPairing.Chain.Chain.pxp_3 :
+  (ObeliskPairing.Chain.Chain.states 3).length = 5 ∧
+    List.take 2 (ObeliskPairing.Chain.Chain.states 3) = [0, 1] ∧
+      (∀ (k : Nat),
+          k < 5 →
+            ObeliskPairing.Chain.Chain.entry
+                (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 3) (ObeliskPairing.Chain.Chain.Pm 3) k)
+                0 1 =
+              0) ∧
+        ObeliskPairing.Chain.Chain.entry
+            (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 3) (ObeliskPairing.Chain.Chain.Pm 3) 5) 0
+            1 =
+          -(↑(ObeliskPairing.Chain.Chain.dfact 5) : Int)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.pxp_3
+
+/--
+info: def ObeliskPairing.Chain.Chain.H4 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 1, 1, 1, 0, 1, 0, 0], [1, 0, 0, 0, 1, 0, 1, 0], [1, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 1, 0, 0, 0],
+  [0, 1, 0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 1, 1], [0, 1, 0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.H4
+
+/--
+info: 'ObeliskPairing.Chain.Chain.H4_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.H4_eq
+
+/--
+info: ObeliskPairing.Chain.Chain.H4_eq : ObeliskPairing.Chain.Chain.Hm 4 = ObeliskPairing.Chain.Chain.H4
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.H4_eq
+
+/--
+info: def ObeliskPairing.Chain.Chain.M4_0 : ObeliskPairing.Chain.Chain.Mat :=
+[[1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0],
+  [0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M4_0
+
+/--
+info: def ObeliskPairing.Chain.Chain.M4_1 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 0, 0, 0, 0, -1, 0, 0], [0, 0, 0, 0, 0, 0, -1, 0], [0, 0, 0, 0, 0, 0, 0, -1], [0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M4_1
+
+/--
+info: def ObeliskPairing.Chain.Chain.M4_2 : ObeliskPairing.Chain.Chain.Mat :=
+[[2, 0, 0, 0, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0, 0, 0], [0, 0, 2, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, -1, 0, 0],
+  [0, 0, 0, 0, 0, 0, -1, 0], [0, 0, 0, -1, 0, -2, 0, 0], [0, 0, 0, 0, -1, 0, -2, 0], [0, 0, 0, 0, 0, 0, 0, -2]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M4_2
+
+/--
+info: def ObeliskPairing.Chain.Chain.M4_3 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 0, 0, -3, 0, -5, 0, 0], [0, 0, 0, 0, -3, 0, -5, 0], [0, 0, 0, 0, 0, 0, 0, -4], [3, 0, 0, 0, 0, 0, 0, 1],
+  [0, 3, 0, 0, 0, 0, 0, 0], [5, 0, 0, 0, 0, 0, 0, 0], [0, 5, 0, 0, 0, 0, 0, 0], [0, 0, 4, -1, 0, 0, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M4_3
+
+/--
+info: def ObeliskPairing.Chain.Chain.M4_4 : ObeliskPairing.Chain.Chain.Mat :=
+[[16, 0, 0, 0, 0, 0, 0, 2], [0, 16, 0, 0, 0, 0, 0, 0], [0, 0, 8, -4, 0, -1, 0, 0], [0, 0, -4, -6, 0, -9, 0, 0],
+  [0, 0, 0, 0, -6, 0, -8, 1], [0, 0, -1, -9, 0, -10, 0, 0], [0, 0, 0, 0, -8, 0, -10, 0], [2, 0, 0, 0, 1, 0, 0, -8]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M4_4
+
+/--
+info: def ObeliskPairing.Chain.Chain.M4_5 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 0, -15, -35, 0, -38, 0, 0], [0, 0, 0, 0, -30, 0, -34, 3], [15, 0, 0, 0, 5, 0, 1, -13], [35, 0, 0, 0, 0, 0, 1, 16],
+  [0, 30, -5, 0, 0, -2, 0, 0], [38, 0, 0, 0, 2, 0, 0, 5], [0, 34, -1, -1, 0, 0, 0, 0], [0, -3, 13, -16, 0, -5, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M4_5
+
+/--
+info: def ObeliskPairing.Chain.Chain.M4_6 : ObeliskPairing.Chain.Chain.Mat :=
+[[176, 0, 0, 0, 12, 0, 6, 64], [0, 128, -24, -6, 0, -9, 0, 0], [0, -24, -4, -71, 0, -46, 0, 0],
+  [0, -6, -71, -70, 0, -92, 0, 0], [12, 0, 0, 0, -60, 0, -61, 26], [0, -9, -46, -92, 0, -86, 0, 0],
+  [6, 0, 0, 0, -61, 0, -68, 9], [64, 0, 0, 0, 26, 0, 9, -16]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M4_6
+
+/--
+info: def ObeliskPairing.Chain.Chain.M4_7 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, -105, -385, -427, 0, -479, 0, 0], [105, 0, 0, 0, -231, 0, -242, 132], [385, 0, 0, 0, 133, 0, 85, 98],
+  [427, 0, 0, 0, 28, 0, 43, 253], [0, 231, -133, -28, 0, -78, 0, 0], [479, 0, 0, 0, 78, 0, 42, 189],
+  [0, 242, -85, -43, 0, -42, 0, 0], [0, -132, -98, -253, 0, -189, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M4_7
+
+/--
+info: 'ObeliskPairing.Chain.Chain.P4_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.P4_eq
+
+/--
+info: ObeliskPairing.Chain.Chain.P4_eq : ObeliskPairing.Chain.Chain.Pm 4 = ObeliskPairing.Chain.Chain.M4_0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.P4_eq
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s4_0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s4_0
+
+/--
+info: ObeliskPairing.Chain.Chain.s4_0 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 =
+    ObeliskPairing.Chain.Chain.M4_1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s4_0
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s4_1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s4_1
+
+/--
+info: ObeliskPairing.Chain.Chain.s4_1 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_1 =
+    ObeliskPairing.Chain.Chain.M4_2
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s4_1
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s4_2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s4_2
+
+/--
+info: ObeliskPairing.Chain.Chain.s4_2 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_2 =
+    ObeliskPairing.Chain.Chain.M4_3
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s4_2
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s4_3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s4_3
+
+/--
+info: ObeliskPairing.Chain.Chain.s4_3 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_3 =
+    ObeliskPairing.Chain.Chain.M4_4
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s4_3
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s4_4' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s4_4
+
+/--
+info: ObeliskPairing.Chain.Chain.s4_4 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_4 =
+    ObeliskPairing.Chain.Chain.M4_5
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s4_4
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s4_5' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s4_5
+
+/--
+info: ObeliskPairing.Chain.Chain.s4_5 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_5 =
+    ObeliskPairing.Chain.Chain.M4_6
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s4_5
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s4_6' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s4_6
+
+/--
+info: ObeliskPairing.Chain.Chain.s4_6 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_6 =
+    ObeliskPairing.Chain.Chain.M4_7
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s4_6
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a4_0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a4_0
+
+/--
+info: ObeliskPairing.Chain.Chain.a4_0 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 0 =
+    ObeliskPairing.Chain.Chain.M4_0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a4_0
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a4_1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a4_1
+
+/--
+info: ObeliskPairing.Chain.Chain.a4_1 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 1 =
+    ObeliskPairing.Chain.Chain.M4_1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a4_1
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a4_2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a4_2
+
+/--
+info: ObeliskPairing.Chain.Chain.a4_2 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 2 =
+    ObeliskPairing.Chain.Chain.M4_2
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a4_2
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a4_3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a4_3
+
+/--
+info: ObeliskPairing.Chain.Chain.a4_3 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 3 =
+    ObeliskPairing.Chain.Chain.M4_3
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a4_3
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a4_4' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a4_4
+
+/--
+info: ObeliskPairing.Chain.Chain.a4_4 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 4 =
+    ObeliskPairing.Chain.Chain.M4_4
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a4_4
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a4_5' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a4_5
+
+/--
+info: ObeliskPairing.Chain.Chain.a4_5 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 5 =
+    ObeliskPairing.Chain.Chain.M4_5
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a4_5
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a4_6' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a4_6
+
+/--
+info: ObeliskPairing.Chain.Chain.a4_6 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 6 =
+    ObeliskPairing.Chain.Chain.M4_6
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a4_6
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a4_7' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a4_7
+
+/--
+info: ObeliskPairing.Chain.Chain.a4_7 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H4 ObeliskPairing.Chain.Chain.M4_0 7 =
+    ObeliskPairing.Chain.Chain.M4_7
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a4_7
+
+/--
+info: 'ObeliskPairing.Chain.Chain.pxp_4' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.pxp_4
+
+/--
+info: ObeliskPairing.Chain.Chain.pxp_4 :
+  (ObeliskPairing.Chain.Chain.states 4).length = 8 ∧
+    List.take 2 (ObeliskPairing.Chain.Chain.states 4) = [0, 1] ∧
+      (∀ (k : Nat),
+          k < 7 →
+            ObeliskPairing.Chain.Chain.entry
+                (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 4) (ObeliskPairing.Chain.Chain.Pm 4) k)
+                0 1 =
+              0) ∧
+        ObeliskPairing.Chain.Chain.entry
+            (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 4) (ObeliskPairing.Chain.Chain.Pm 4) 7) 0
+            1 =
+          -(↑(ObeliskPairing.Chain.Chain.dfact 7) : Int)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.pxp_4
+
+/--
+info: def ObeliskPairing.Chain.Chain.H5 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0],
+  [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0], [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
+  [0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0],
+  [0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0], [0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+  [0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+  [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.H5
+
+/--
+info: 'ObeliskPairing.Chain.Chain.H5_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.H5_eq
+
+/--
+info: ObeliskPairing.Chain.Chain.H5_eq : ObeliskPairing.Chain.Chain.Hm 5 = ObeliskPairing.Chain.Chain.H5
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.H5_eq
+
+/--
+info: def ObeliskPairing.Chain.Chain.M5_0 : ObeliskPairing.Chain.Chain.Mat :=
+[[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M5_0
+
+/--
+info: def ObeliskPairing.Chain.Chain.M5_1 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M5_1
+
+/--
+info: def ObeliskPairing.Chain.Chain.M5_2 : ObeliskPairing.Chain.Chain.Mat :=
+[[2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0],
+  [0, 0, 0, 0, 0, -1, 0, 0, -2, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, -1, 0, 0, -2, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, -1, 0, 0, -2, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M5_2
+
+/--
+info: def ObeliskPairing.Chain.Chain.M5_3 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 0, 0, 0, 0, -3, 0, 0, -5, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, -3, 0, 0, -5, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, -3, 0, 0, -5, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4, 0],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -4], [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+  [0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 4, 0, -1, 0, 0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 4, 0, -1, 0, 0, 0, 0, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M5_3
+
+/--
+info: def ObeliskPairing.Chain.Chain.M5_4 : ObeliskPairing.Chain.Chain.Mat :=
+[[16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0], [0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2],
+  [0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 8, 0, -4, 0, 0, -1, 0, 0, 0, 0],
+  [0, 0, 0, 0, 8, 0, -4, 0, 0, -1, 0, 0, 0], [0, 0, 0, -4, 0, -6, 0, 0, -9, 0, 0, 0, 0],
+  [0, 0, 0, 0, -4, 0, -6, 0, 0, -9, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, -6, 0, 0, -8, 1, 0],
+  [0, 0, 0, -1, 0, -9, 0, 0, -10, 0, 0, 0, 0], [0, 0, 0, 0, -1, 0, -9, 0, 0, -10, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, -8, 0, 0, -10, 0, 0], [2, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, -8, 0],
+  [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -8]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M5_4
+
+/--
+info: def ObeliskPairing.Chain.Chain.M5_5 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 0, 0, -15, 0, -35, 0, 0, -38, 0, 0, 0, 0], [0, 0, 0, 0, -15, 0, -35, 0, 0, -38, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0, 0, -30, 0, 0, -34, 3, 0], [15, 0, 0, 0, 0, 0, 0, 5, 0, 0, 1, -13, 0],
+  [0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -13], [35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 16, 0],
+  [0, 35, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15], [0, 0, 30, -5, 0, 0, 0, 0, -2, 0, 0, 0, -1],
+  [38, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 5, 0], [0, 38, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5],
+  [0, 0, 34, -1, 0, -1, 0, 0, 0, 0, 0, 0, 0], [0, 0, -3, 13, 0, -16, 0, 0, -5, 0, 0, 0, 0],
+  [0, 0, 0, 0, 13, 0, -15, 1, 0, -5, 0, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M5_5
+
+/--
+info: def ObeliskPairing.Chain.Chain.M5_6 : ObeliskPairing.Chain.Chain.Mat :=
+[[176, 0, 0, 0, 0, 0, 0, 12, 0, 0, 6, 64, 0], [0, 176, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 60],
+  [0, 0, 128, -24, 0, -6, 0, 0, -9, 0, 0, 0, -4], [0, 0, -24, -4, 0, -71, 0, 0, -46, 0, 0, 0, 0],
+  [0, 0, 0, 0, -4, 0, -65, 6, 0, -45, 1, 0, 0], [0, 0, -6, -71, 0, -70, 0, 0, -92, 0, 0, 0, -2],
+  [0, 0, 0, 0, -65, 0, -70, 0, 0, -88, 1, 1, 0], [12, 0, 0, 0, 6, 0, 0, -60, 0, 3, -61, 27, 0],
+  [0, 0, -9, -46, 0, -92, 0, 0, -86, 0, 0, 0, 0], [0, 0, 0, 0, -45, 0, -88, 3, 0, -86, 0, 0, 0],
+  [6, 0, 0, 0, 1, 0, 1, -61, 0, 0, -68, 9, 0], [64, 0, 0, 0, 0, 0, 1, 27, 0, 0, 9, -16, 0],
+  [0, 60, -4, 0, 0, -2, 0, 0, 0, 0, 0, 0, -16]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M5_6
+
+/--
+info: def ObeliskPairing.Chain.Chain.M5_7 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, 0, -105, -385, 0, -427, 0, 0, -479, 0, 0, 0, -10], [0, 0, 0, 0, -350, 0, -399, 21, 0, -455, 8, 5, 0],
+  [105, 0, 0, 0, 35, 0, 7, -231, 0, 16, -242, 137, 0], [385, 0, 0, 0, 0, 0, 7, 140, 0, 1, 86, 98, 0],
+  [0, 350, -35, 0, 0, -14, 0, 0, -2, 0, 0, 0, 93], [427, 0, 0, 0, 14, 0, 0, 28, 0, 9, 44, 257, 0],
+  [0, 399, -7, -7, 0, 0, 0, 0, -6, 0, 0, 0, 210], [0, -21, 231, -140, 0, -28, 0, 0, -82, 0, 0, 0, -42],
+  [479, 0, 0, 0, 2, 0, 6, 82, 0, 0, 42, 189, 0], [0, 455, -16, -1, 0, -9, 0, 0, 0, 0, 0, 0, 175],
+  [0, -8, 242, -86, 0, -44, 0, 0, -42, 0, 0, 0, -14], [0, -5, -137, -98, 0, -257, 0, 0, -189, 0, 0, 0, 0],
+  [10, 0, 0, 0, -93, 0, -210, 42, 0, -175, 14, 0, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M5_7
+
+/--
+info: def ObeliskPairing.Chain.Chain.M5_8 : ObeliskPairing.Chain.Chain.Mat :=
+[[2792, 0, 0, 0, 96, 0, 48, 572, 0, 60, 522, 1560, 0], [0, 2408, -192, -48, 0, -72, 0, 0, -45, 0, 0, 0, 1268],
+  [0, -192, 736, -888, 0, -380, 0, 0, -619, 0, 0, 0, -254], [0, -48, -888, -966, 0, -1230, 0, 0, -1240, 0, 0, 0, -16],
+  [96, 0, 0, 0, -886, 0, -938, 252, 0, -1070, 145, 12, 0], [0, -72, -380, -1230, 0, -910, 0, 0, -1304, 0, 0, 0, -122],
+  [48, 0, 0, 0, -938, 0, -798, 56, 0, -1049, 65, 65, 0], [572, 0, 0, 0, 252, 0, 56, -406, 0, 170, -347, 658, 0],
+  [0, -45, -619, -1240, 0, -1304, 0, 0, -1420, 0, 0, 0, -40], [60, 0, 0, 0, -1070, 0, -1049, 170, 0, -1260, 80, 20, 0],
+  [522, 0, 0, 0, 145, 0, 65, -347, 0, 80, -400, 468, 0], [1560, 0, 0, 0, 12, 0, 65, 658, 0, 20, 468, 574, 0],
+  [0, 1268, -254, -16, 0, -122, 0, 0, -40, 0, 0, 0, 536]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M5_8
+
+/--
+info: def ObeliskPairing.Chain.Chain.M5_9 : ObeliskPairing.Chain.Chain.Mat :=
+[[0, -945, -5229, -8820, 0, -7308, 0, 0, -9562, 0, 0, 0, -880],
+  [945, 0, 0, 0, -6426, 0, -5073, 1314, 0, -6950, 1049, 482, 0],
+  [5229, 0, 0, 0, 1827, 0, 741, -537, 0, 1375, -342, 4447, 0],
+  [8820, 0, 0, 0, 252, 0, 453, 3600, 0, 314, 3263, 4368, 0], [0, 6426, -1827, -252, 0, -834, 0, 0, -508, 0, 0, 0, 3732],
+  [7308, 0, 0, 0, 834, 0, 288, 1512, 0, 679, 1924, 4939, 0], [0, 5073, -741, -453, 0, -288, 0, 0, -478, 0, 0, 0, 3068],
+  [0, -1314, 537, -3600, 0, -1512, 0, 0, -2976, 0, 0, 0, -1456],
+  [9562, 0, 0, 0, 508, 0, 478, 2976, 0, 405, 2709, 5322, 0], [0, 6950, -1375, -314, 0, -679, 0, 0, -405, 0, 0, 0, 4074],
+  [0, -1049, 342, -3263, 0, -1924, 0, 0, -2709, 0, 0, 0, -987],
+  [0, -482, -4447, -4368, 0, -4939, 0, 0, -5322, 0, 0, 0, -126],
+  [880, 0, 0, 0, -3732, 0, -3068, 1456, 0, -4074, 987, 126, 0]]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.M5_9
+
+/--
+info: 'ObeliskPairing.Chain.Chain.P5_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.P5_eq
+
+/--
+info: ObeliskPairing.Chain.Chain.P5_eq : ObeliskPairing.Chain.Chain.Pm 5 = ObeliskPairing.Chain.Chain.M5_0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.P5_eq
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s5_0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s5_0
+
+/--
+info: ObeliskPairing.Chain.Chain.s5_0 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 =
+    ObeliskPairing.Chain.Chain.M5_1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s5_0
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s5_1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s5_1
+
+/--
+info: ObeliskPairing.Chain.Chain.s5_1 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_1 =
+    ObeliskPairing.Chain.Chain.M5_2
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s5_1
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s5_2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s5_2
+
+/--
+info: ObeliskPairing.Chain.Chain.s5_2 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_2 =
+    ObeliskPairing.Chain.Chain.M5_3
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s5_2
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s5_3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s5_3
+
+/--
+info: ObeliskPairing.Chain.Chain.s5_3 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_3 =
+    ObeliskPairing.Chain.Chain.M5_4
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s5_3
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s5_4' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s5_4
+
+/--
+info: ObeliskPairing.Chain.Chain.s5_4 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_4 =
+    ObeliskPairing.Chain.Chain.M5_5
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s5_4
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s5_5' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s5_5
+
+/--
+info: ObeliskPairing.Chain.Chain.s5_5 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_5 =
+    ObeliskPairing.Chain.Chain.M5_6
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s5_5
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s5_6' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s5_6
+
+/--
+info: ObeliskPairing.Chain.Chain.s5_6 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_6 =
+    ObeliskPairing.Chain.Chain.M5_7
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s5_6
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s5_7' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s5_7
+
+/--
+info: ObeliskPairing.Chain.Chain.s5_7 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_7 =
+    ObeliskPairing.Chain.Chain.M5_8
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s5_7
+
+/--
+info: 'ObeliskPairing.Chain.Chain.s5_8' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.s5_8
+
+/--
+info: ObeliskPairing.Chain.Chain.s5_8 :
+  ObeliskPairing.Chain.Chain.comm ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_8 =
+    ObeliskPairing.Chain.Chain.M5_9
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.s5_8
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a5_0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a5_0
+
+/--
+info: ObeliskPairing.Chain.Chain.a5_0 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 0 =
+    ObeliskPairing.Chain.Chain.M5_0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a5_0
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a5_1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a5_1
+
+/--
+info: ObeliskPairing.Chain.Chain.a5_1 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 1 =
+    ObeliskPairing.Chain.Chain.M5_1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a5_1
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a5_2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a5_2
+
+/--
+info: ObeliskPairing.Chain.Chain.a5_2 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 2 =
+    ObeliskPairing.Chain.Chain.M5_2
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a5_2
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a5_3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a5_3
+
+/--
+info: ObeliskPairing.Chain.Chain.a5_3 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 3 =
+    ObeliskPairing.Chain.Chain.M5_3
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a5_3
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a5_4' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a5_4
+
+/--
+info: ObeliskPairing.Chain.Chain.a5_4 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 4 =
+    ObeliskPairing.Chain.Chain.M5_4
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a5_4
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a5_5' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a5_5
+
+/--
+info: ObeliskPairing.Chain.Chain.a5_5 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 5 =
+    ObeliskPairing.Chain.Chain.M5_5
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a5_5
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a5_6' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a5_6
+
+/--
+info: ObeliskPairing.Chain.Chain.a5_6 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 6 =
+    ObeliskPairing.Chain.Chain.M5_6
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a5_6
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a5_7' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a5_7
+
+/--
+info: ObeliskPairing.Chain.Chain.a5_7 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 7 =
+    ObeliskPairing.Chain.Chain.M5_7
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a5_7
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a5_8' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a5_8
+
+/--
+info: ObeliskPairing.Chain.Chain.a5_8 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 8 =
+    ObeliskPairing.Chain.Chain.M5_8
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a5_8
+
+/--
+info: 'ObeliskPairing.Chain.Chain.a5_9' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.a5_9
+
+/--
+info: ObeliskPairing.Chain.Chain.a5_9 :
+  ObeliskPairing.Chain.Chain.adPow ObeliskPairing.Chain.Chain.H5 ObeliskPairing.Chain.Chain.M5_0 9 =
+    ObeliskPairing.Chain.Chain.M5_9
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.a5_9
+
+/--
+info: 'ObeliskPairing.Chain.Chain.pxp_5' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.pxp_5
+
+/--
+info: ObeliskPairing.Chain.Chain.pxp_5 :
+  (ObeliskPairing.Chain.Chain.states 5).length = 13 ∧
+    List.take 2 (ObeliskPairing.Chain.Chain.states 5) = [0, 1] ∧
+      (∀ (k : Nat),
+          k < 9 →
+            ObeliskPairing.Chain.Chain.entry
+                (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 5) (ObeliskPairing.Chain.Chain.Pm 5) k)
+                0 1 =
+              0) ∧
+        ObeliskPairing.Chain.Chain.entry
+            (ObeliskPairing.Chain.Chain.adPow (ObeliskPairing.Chain.Chain.Hm 5) (ObeliskPairing.Chain.Chain.Pm 5) 9) 0
+            1 =
+          -(↑(ObeliskPairing.Chain.Chain.dfact 9) : Int)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.pxp_5
+
+/--
+info: def ObeliskPairing.Chain.Chain.xs : Nat → Nat → Nat → Nat → Nat :=
+fun (a b n i : Nat) => a ^ i * b ^ (n - i)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.xs
+
+/--
+info: def ObeliskPairing.Chain.Chain.ys : Nat → Nat → Nat → Nat → Nat :=
+fun (a b n j : Nat) => a ^ (j + 1) * b ^ (n - 1 - j)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.ys
+
+/--
+info: def ObeliskPairing.Chain.Chain.AdmR : Nat → Nat → Nat → Nat → Prop :=
+fun (p q x y : Nat) => x ≤ y ∧ q * y ≤ p * x
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.AdmR
+
+/--
+info: 'ObeliskPairing.Chain.Chain.pw_iff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.pw_iff
+
+/--
+info: ObeliskPairing.Chain.Chain.pw_iff {a b p q : Nat} (hb : 0 < b) (hab : b < a) (h2 : q * a ^ 2 ≤ p * b ^ 2)
+  (h3 : p * b ^ 3 < q * a ^ 3) (e : Nat) : q * a ^ e ≤ p * b ^ e ↔ e ≤ 2
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.pw_iff
+
+/--
+info: 'ObeliskPairing.Chain.Chain.cancel3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.cancel3
+
+/--
+info: ObeliskPairing.Chain.Chain.cancel3 (p q A B C D : Nat) (hA : 0 < A) (hC : 0 < C) :
+  q * (A * B * C) ≤ p * (A * (D * C)) ↔ q * B ≤ p * D
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.cancel3
+
+/--
+info: 'ObeliskPairing.Chain.Chain.construction' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.construction
+
+/--
+info: ObeliskPairing.Chain.Chain.construction (a b p q n : Nat) (hb : 0 < b) (hab : b < a) (h2 : q * a ^ 2 ≤ p * b ^ 2)
+  (h3 : p * b ^ 3 < q * a ^ 3) (i j : Nat) (hi : i < n) (hj : j < n) :
+  ObeliskPairing.Chain.Chain.AdmR p q (ObeliskPairing.Chain.Chain.xs a b n i) (ObeliskPairing.Chain.Chain.ys a b n j) ↔
+    i ≤ j + 1 ∧ j ≤ i + 1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.construction
+
+/--
+info: 'ObeliskPairing.Chain.Chain.inst_values' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.inst_values
+
+/--
+info: ObeliskPairing.Chain.Chain.inst_values :
+  List.map (ObeliskPairing.Chain.Chain.xs 4 3 6) (List.range 6) = [729, 972, 1296, 1728, 2304, 3072] ∧
+    List.map (ObeliskPairing.Chain.Chain.ys 4 3 6) (List.range 6) = [972, 1296, 1728, 2304, 3072, 4096]
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.inst_values
+
+/--
+info: 'ObeliskPairing.Chain.Chain.inst_construction' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.inst_construction
+
+/--
+info: ObeliskPairing.Chain.Chain.inst_construction (i j : Fin 6) :
+  ObeliskPairing.Chain.Chain.AdmR 2 1 (ObeliskPairing.Chain.Chain.xs 4 3 6 (↑i : Nat))
+      (ObeliskPairing.Chain.Chain.ys 4 3 6 (↑j : Nat)) ↔
+    ObeliskPairing.Chain.Chain.Adm i j
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.inst_construction
+
+/--
+info: 'ObeliskPairing.Chain.Chain.inst_construction_ranks' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.inst_construction_ranks
+
+/--
+info: ObeliskPairing.Chain.Chain.inst_construction_ranks :
+  List.map
+      (fun (i : Fin 6) =>
+        List.map Fin.val
+          (List.filter
+            (fun (j : Fin 6) =>
+              decide
+                (ObeliskPairing.Chain.Chain.AdmR 2 1 (ObeliskPairing.Chain.Chain.xs 4 3 6 (↑i : Nat))
+                  (ObeliskPairing.Chain.Chain.ys 4 3 6 (↑j : Nat))))
+            (List.finRange 6)))
+      (List.finRange 6) =
+    [[0, 1], [0, 1, 2], [1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5]]
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.inst_construction_ranks
+
+/--
+info: def ObeliskPairing.Chain.Chain.OneExchange : {L : Nat} → (Fin L → Fin L) → (Fin L → Fin L) → Prop :=
+fun {L : Nat} (c c' : Fin L → Fin L) =>
+  ∃ (i : Fin L),
+    ∃ (j : Fin L),
+      (↑i : Nat) < (↑j : Nat) ∧
+        ObeliskPairing.Chain.Chain.Legal (ObeliskPairing.Chain.Chain.exch c i j) ∧
+          c' = ObeliskPairing.Chain.Chain.exch c i j
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.OneExchange
+
+/--
+info: def ObeliskPairing.Chain.Chain.OneBit : (Nat → Bool) → (Nat → Bool) → Prop :=
+fun (E E' : Nat → Bool) => ∃ (i : Nat), ∀ (k : Nat), E' k = if k = i then !E k else E k
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.OneBit
+
+/--
+info: 'ObeliskPairing.Chain.Chain.one_exchange_iff_one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.one_exchange_iff_one_bit
+
+/--
+info: ObeliskPairing.Chain.Chain.one_exchange_iff_one_bit {L : Nat} {c c' : Fin L → Fin L}
+  (hc : ObeliskPairing.Chain.Chain.Legal c) (hc' : ObeliskPairing.Chain.Chain.Legal c') :
+  ObeliskPairing.Chain.Chain.OneExchange c c' ↔
+    ObeliskPairing.Chain.Chain.OneBit (ObeliskPairing.Chain.Chain.fc c) (ObeliskPairing.Chain.Chain.fc c')
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.one_exchange_iff_one_bit
+
+/--
+info: def ObeliskPairing.Chain.Chain.maskT : List Bool → Nat :=
+fun (t : List Bool) => List.foldr (fun (b : Bool) (acc : Nat) => (if b = true then 1 else 0) + 2 * acc) 0 t
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.maskT
+
+/--
+info: def ObeliskPairing.Chain.Chain.oneBitT : List Bool → List Bool → Bool :=
+fun (t t' : List Bool) =>
+  (List.range 5).any fun (i : Nat) =>
+    (List.range 5).all fun (k : Nat) => t'.getD k false == if k = i then !t.getD k false else t.getD k false
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.oneBitT
+
+/--
+info: 'ObeliskPairing.Chain.Chain.tuple_getD' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.tuple_getD
+
+/--
+info: ObeliskPairing.Chain.Chain.tuple_getD (E : Nat → Bool) (k : Nat) :
+  k < 5 → (ObeliskPairing.Chain.Chain.tupleOf E).getD k false = E k
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.tuple_getD
+
+/--
+info: 'ObeliskPairing.Chain.Chain.onebit_iff_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.onebit_iff_T
+
+/--
+info: ObeliskPairing.Chain.Chain.onebit_iff_T {E E' : Nat → Bool} (hE : ObeliskPairing.Chain.Chain.ValidE 6 E)
+  (hE' : ObeliskPairing.Chain.Chain.ValidE 6 E') :
+  ObeliskPairing.Chain.Chain.OneBit E E' ↔
+    ObeliskPairing.Chain.Chain.oneBitT (ObeliskPairing.Chain.Chain.tupleOf E) (ObeliskPairing.Chain.Chain.tupleOf E') =
+      true
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.onebit_iff_T
+
+/--
+info: 'ObeliskPairing.Chain.Chain.flip_table' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.flip_table
+
+/--
+info: ObeliskPairing.Chain.Chain.flip_table :
+  (ObeliskPairing.Chain.Chain.good.all fun (t : List Bool) =>
+      ObeliskPairing.Chain.Chain.good.all fun (t' : List Bool) =>
+        ObeliskPairing.Chain.Chain.single1
+            (ObeliskPairing.Chain.Chain.maskT t ^^^ ObeliskPairing.Chain.Chain.maskT t') ==
+          ObeliskPairing.Chain.Chain.oneBitT t t') =
+    true
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.flip_table
+
+/--
+info: 'ObeliskPairing.Chain.Chain.good_masks' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.good_masks
+
+/--
+info: ObeliskPairing.Chain.Chain.good_masks :
+  List.map ObeliskPairing.Chain.Chain.maskT ObeliskPairing.Chain.Chain.good = ObeliskPairing.Chain.Chain.states 5
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.good_masks
+
+/--
+info: 'ObeliskPairing.Chain.Chain.inst_mask_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.inst_mask_mem
+
+/--
+info: ObeliskPairing.Chain.Chain.inst_mask_mem {c : Fin 6 → Fin 6} (h : ObeliskPairing.Chain.Chain.InstLegal c) :
+  ObeliskPairing.Chain.Chain.maskT (ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c)) ∈
+    ObeliskPairing.Chain.Chain.states 5
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.inst_mask_mem
+
+/--
+info: 'ObeliskPairing.Chain.Chain.inst_adjacency' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.inst_adjacency
+
+/--
+info: ObeliskPairing.Chain.Chain.inst_adjacency {c c' : Fin 6 → Fin 6} (h : ObeliskPairing.Chain.Chain.InstLegal c)
+  (h' : ObeliskPairing.Chain.Chain.InstLegal c') :
+  ObeliskPairing.Chain.Chain.OneExchange c c' ↔
+    ObeliskPairing.Chain.Chain.single1
+        (ObeliskPairing.Chain.Chain.maskT (ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c)) ^^^
+          ObeliskPairing.Chain.Chain.maskT (ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c'))) =
+      true
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.inst_adjacency
+
+/-! ## `Obelisk/Readings/Pairing/FMove.lean` -/
+
+/--
+info: @[reducible] def ObeliskPairing.FMove.FMove.Vec : Nat → Type :=
+fun (n : Nat) => Fin n → Int
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.Vec
+
+/--
+info: @[reducible] def ObeliskPairing.FMove.FMove.Mat : Nat → Type :=
+fun (n : Nat) => Fin n → Fin n → Int
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.Mat
+
+/--
+info: @[reducible] def ObeliskPairing.FMove.FMove.V2 : Type :=
+Fin 2 → Int
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.V2
+
+/--
+info: @[reducible] def ObeliskPairing.FMove.FMove.M2 : Type :=
+Fin 2 → Fin 2 → Int
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.M2
+
+/--
+info: @[reducible] def ObeliskPairing.FMove.FMove.TV : Nat → Type :=
+fun (n : Nat) => Fin n → Fin 2 → Int
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.TV
+
+/--
+info: def ObeliskPairing.FMove.FMove.sum : {n : Nat} → (Fin n → Int) → Int :=
+fun {n : Nat} (f : Fin n → Int) => (List.map f (List.finRange n)).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.sum
+
+/--
+info: 'ObeliskPairing.FMove.FMove.list_sum_mul' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.list_sum_mul
+
+/--
+info: ObeliskPairing.FMove.FMove.list_sum_mul {α : Type} (l : List α) (f : α → Int) (c : Int) :
+  (List.map (fun (k : α) => f k * c) l).sum = (List.map f l).sum * c
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.list_sum_mul
+
+/--
+info: 'ObeliskPairing.FMove.FMove.list_sum_neg' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.list_sum_neg
+
+/--
+info: ObeliskPairing.FMove.FMove.list_sum_neg {α : Type} (l : List α) (f : α → Int) :
+  (List.map (fun (k : α) => -f k) l).sum = -(List.map f l).sum
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.list_sum_neg
+
+/--
+info: 'ObeliskPairing.FMove.FMove.sum_mul' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.sum_mul
+
+/--
+info: ObeliskPairing.FMove.FMove.sum_mul {n : Nat} (f : Fin n → Int) (c : Int) :
+  (ObeliskPairing.FMove.FMove.sum fun (k : Fin n) => f k * c) = ObeliskPairing.FMove.FMove.sum f * c
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.sum_mul
+
+/--
+info: 'ObeliskPairing.FMove.FMove.sum_neg' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.sum_neg
+
+/--
+info: ObeliskPairing.FMove.FMove.sum_neg {n : Nat} (f : Fin n → Int) :
+  (ObeliskPairing.FMove.FMove.sum fun (k : Fin n) => -f k) = -ObeliskPairing.FMove.FMove.sum f
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.sum_neg
+
+/--
+info: 'ObeliskPairing.FMove.FMove.sum_congr' depends on axioms: [Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.sum_congr
+
+/--
+info: ObeliskPairing.FMove.FMove.sum_congr {n : Nat} {f g : Fin n → Int} (h : ∀ (k : Fin n), f k = g k) :
+  ObeliskPairing.FMove.FMove.sum f = ObeliskPairing.FMove.FMove.sum g
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.sum_congr
+
+/--
+info: 'ObeliskPairing.FMove.FMove.fin2_cases' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.fin2_cases
+
+/--
+info: ObeliskPairing.FMove.FMove.fin2_cases {P : Fin 2 → Prop} (h0 : P 0) (h1 : P 1) (a : Fin 2) : P a
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.fin2_cases
+
+/--
+info: def ObeliskPairing.FMove.FMove.mv : {n : Nat} →
+  ObeliskPairing.FMove.FMove.Mat n → ObeliskPairing.FMove.FMove.Vec n → ObeliskPairing.FMove.FMove.Vec n :=
+fun {n : Nat} (H : ObeliskPairing.FMove.FMove.Mat n) (y : ObeliskPairing.FMove.FMove.Vec n) (i : Fin n) =>
+  ObeliskPairing.FMove.FMove.sum fun (k : Fin n) => H i k * y k
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.mv
+
+/--
+info: def ObeliskPairing.FMove.FMove.dotK : {n : Nat} →
+  ObeliskPairing.FMove.FMove.Vec n → ObeliskPairing.FMove.FMove.Vec n → Int :=
+fun {n : Nat} (p y : ObeliskPairing.FMove.FMove.Vec n) => ObeliskPairing.FMove.FMove.sum fun (i : Fin n) => p i * y i
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.dotK
+
+/--
+info: def ObeliskPairing.FMove.FMove.app2 : ObeliskPairing.FMove.FMove.M2 →
+  ObeliskPairing.FMove.FMove.V2 → ObeliskPairing.FMove.FMove.V2 :=
+fun (T : ObeliskPairing.FMove.FMove.M2) (v : ObeliskPairing.FMove.FMove.V2) (a : Fin 2) => T a 0 * v 0 + T a 1 * v 1
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.app2
+
+/--
+info: def ObeliskPairing.FMove.FMove.dotV : ObeliskPairing.FMove.FMove.V2 → ObeliskPairing.FMove.FMove.V2 → Int :=
+fun (w v : ObeliskPairing.FMove.FMove.V2) => w 0 * v 0 + w 1 * v 1
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.dotV
+
+/--
+info: def ObeliskPairing.FMove.FMove.one2 : ObeliskPairing.FMove.FMove.M2 :=
+fun (a b : Fin 2) => if a = b then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.one2
+
+/--
+info: def ObeliskPairing.FMove.FMove.tens : {n : Nat} →
+  ObeliskPairing.FMove.FMove.Vec n → ObeliskPairing.FMove.FMove.V2 → ObeliskPairing.FMove.FMove.TV n :=
+fun {n : Nat} (y : ObeliskPairing.FMove.FMove.Vec n) (v : ObeliskPairing.FMove.FMove.V2) (i : Fin n) (a : Fin 2) =>
+  y i * v a
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.tens
+
+/--
+info: def ObeliskPairing.FMove.FMove.kron : {n : Nat} →
+  ObeliskPairing.FMove.FMove.Mat n →
+    ObeliskPairing.FMove.FMove.M2 → ObeliskPairing.FMove.FMove.TV n → ObeliskPairing.FMove.FMove.TV n :=
+fun {n : Nat} (h : ObeliskPairing.FMove.FMove.Mat n) (T : ObeliskPairing.FMove.FMove.M2)
+    (x : ObeliskPairing.FMove.FMove.TV n) (i : Fin n) (a : Fin 2) =>
+  ObeliskPairing.FMove.FMove.sum fun (k : Fin n) => h i k * (T a 0 * x k 0 + T a 1 * x k 1)
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.kron
+
+/--
+info: def ObeliskPairing.FMove.FMove.addT : {n : Nat} →
+  ObeliskPairing.FMove.FMove.TV n → ObeliskPairing.FMove.FMove.TV n → ObeliskPairing.FMove.FMove.TV n :=
+fun {n : Nat} (x y : ObeliskPairing.FMove.FMove.TV n) (i : Fin n) (a : Fin 2) => x i a + y i a
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.addT
+
+/--
+info: def ObeliskPairing.FMove.FMove.dotT : {n : Nat} →
+  ObeliskPairing.FMove.FMove.TV n → ObeliskPairing.FMove.FMove.TV n → Int :=
+fun {n : Nat} (p x : ObeliskPairing.FMove.FMove.TV n) =>
+  ObeliskPairing.FMove.FMove.sum fun (i : Fin n) => p i 0 * x i 0 + p i 1 * x i 1
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.dotT
+
+/--
+info: def ObeliskPairing.FMove.FMove.sysT : {n : Nat} →
+  (ObeliskPairing.FMove.FMove.TV n → ObeliskPairing.FMove.FMove.TV n) →
+    ObeliskPairing.FMove.FMove.TV n →
+      ObeliskPairing.FMove.FMove.TV n → Obelisk.Ceiling.Sys (ObeliskPairing.FMove.FMove.TV n) Int Int :=
+fun {n : Nat} (H : ObeliskPairing.FMove.FMove.TV n → ObeliskPairing.FMove.FMove.TV n)
+    (B P : ObeliskPairing.FMove.FMove.TV n) =>
+  { step := H, inj := fun (u : Int) (i : Fin n) (a : Fin 2) => u * B i a, add := ObeliskPairing.FMove.FMove.addT,
+    read := ObeliskPairing.FMove.FMove.dotT P }
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.sysT
+
+/--
+info: def ObeliskPairing.FMove.FMove.sysK : {n : Nat} →
+  ObeliskPairing.FMove.FMove.Mat n →
+    ObeliskPairing.FMove.FMove.Vec n →
+      ObeliskPairing.FMove.FMove.Vec n → Int → Obelisk.Ceiling.Sys (ObeliskPairing.FMove.FMove.Vec n) Int Int :=
+fun {n : Nat} (HK : ObeliskPairing.FMove.FMove.Mat n) (BK pK : ObeliskPairing.FMove.FMove.Vec n) (c : Int) =>
+  { step := ObeliskPairing.FMove.FMove.mv HK, inj := fun (u : Int) (i : Fin n) => u * BK i,
+    add := fun (f g : ObeliskPairing.FMove.FMove.Vec n) (i : Fin n) => f i + g i,
+    read := fun (y : ObeliskPairing.FMove.FMove.Vec n) => c * ObeliskPairing.FMove.FMove.dotK pK y }
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.sysK
+
+/--
+info: 'ObeliskPairing.FMove.FMove.sysK_run' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.sysK_run
+
+/--
+info: ObeliskPairing.FMove.FMove.sysK_run {n : Nat} (HK : ObeliskPairing.FMove.FMove.Mat n)
+  (BK pK : ObeliskPairing.FMove.FMove.Vec n) (c c' : Int) (us : List Int) (y : ObeliskPairing.FMove.FMove.Vec n) :
+  (ObeliskPairing.FMove.FMove.sysK HK BK pK c).run y us = (ObeliskPairing.FMove.FMove.sysK HK BK pK c').run y us
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.sysK_run
+
+/--
+info: 'ObeliskPairing.FMove.FMove.kron_tens' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.kron_tens
+
+/--
+info: ObeliskPairing.FMove.FMove.kron_tens {n : Nat} (h : ObeliskPairing.FMove.FMove.Mat n)
+  (T : ObeliskPairing.FMove.FMove.M2) (y : ObeliskPairing.FMove.FMove.Vec n) (v : ObeliskPairing.FMove.FMove.V2) :
+  ObeliskPairing.FMove.FMove.kron h T (ObeliskPairing.FMove.FMove.tens y v) =
+    ObeliskPairing.FMove.FMove.tens (ObeliskPairing.FMove.FMove.mv h y) (ObeliskPairing.FMove.FMove.app2 T v)
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.kron_tens
+
+/--
+info: 'ObeliskPairing.FMove.FMove.app2_one' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.app2_one
+
+/--
+info: ObeliskPairing.FMove.FMove.app2_one (v : ObeliskPairing.FMove.FMove.V2) :
+  ObeliskPairing.FMove.FMove.app2 ObeliskPairing.FMove.FMove.one2 v = v
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.app2_one
+
+/--
+info: 'ObeliskPairing.FMove.FMove.list_sum_add' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.list_sum_add
+
+/--
+info: ObeliskPairing.FMove.FMove.list_sum_add {α : Type} (l : List α) (f g : α → Int) :
+  (List.map (fun (k : α) => f k + g k) l).sum = (List.map f l).sum + (List.map g l).sum
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.list_sum_add
+
+/--
+info: 'ObeliskPairing.FMove.FMove.sum_add' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.sum_add
+
+/--
+info: ObeliskPairing.FMove.FMove.sum_add {n : Nat} (f g : Fin n → Int) :
+  (ObeliskPairing.FMove.FMove.sum fun (k : Fin n) => f k + g k) =
+    ObeliskPairing.FMove.FMove.sum f + ObeliskPairing.FMove.FMove.sum g
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.sum_add
+
+/--
+info: 'ObeliskPairing.FMove.FMove.dotT_add' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.dotT_add
+
+/--
+info: ObeliskPairing.FMove.FMove.dotT_add {n : Nat} (P x y : ObeliskPairing.FMove.FMove.TV n) :
+  ObeliskPairing.FMove.FMove.dotT P (ObeliskPairing.FMove.FMove.addT x y) =
+    ObeliskPairing.FMove.FMove.dotT P x + ObeliskPairing.FMove.FMove.dotT P y
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.dotT_add
+
+/--
+info: 'ObeliskPairing.FMove.FMove.dotT_tens' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.dotT_tens
+
+/--
+info: ObeliskPairing.FMove.FMove.dotT_tens {n : Nat} (p x : ObeliskPairing.FMove.FMove.Vec n)
+  (w v : ObeliskPairing.FMove.FMove.V2) :
+  ObeliskPairing.FMove.FMove.dotT (ObeliskPairing.FMove.FMove.tens p w) (ObeliskPairing.FMove.FMove.tens x v) =
+    ObeliskPairing.FMove.FMove.dotV w v * ObeliskPairing.FMove.FMove.dotK p x
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.dotT_tens
+
+/--
+info: 'ObeliskPairing.FMove.FMove.spectator_tensor' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.spectator_tensor
+
+/--
+info: ObeliskPairing.FMove.FMove.spectator_tensor {n : Nat} (HK : ObeliskPairing.FMove.FMove.Mat n)
+  (BK pK : ObeliskPairing.FMove.FMove.Vec n) (v w : ObeliskPairing.FMove.FMove.V2) (us : List Int)
+  (y : ObeliskPairing.FMove.FMove.Vec n) :
+  (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+          (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK w)).read
+      ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+            (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK w)).run
+        (ObeliskPairing.FMove.FMove.tens y v) us) =
+    (ObeliskPairing.FMove.FMove.sysK HK BK pK (ObeliskPairing.FMove.FMove.dotV w v)).read
+      ((ObeliskPairing.FMove.FMove.sysK HK BK pK (ObeliskPairing.FMove.FMove.dotV w v)).run y us)
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.spectator_tensor
+
+/--
+info: 'ObeliskPairing.FMove.FMove.spectator_fixed_port' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.spectator_fixed_port
+
+/--
+info: ObeliskPairing.FMove.FMove.spectator_fixed_port {n : Nat} (HK : ObeliskPairing.FMove.FMove.Mat n)
+  (BK pK y : ObeliskPairing.FMove.FMove.Vec n) (v w : ObeliskPairing.FMove.FMove.V2) (us : List Int) :
+  (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+          (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK w)).read
+      ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+            (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK w)).run
+        (ObeliskPairing.FMove.FMove.tens y v) us) =
+    ObeliskPairing.FMove.FMove.dotV w v *
+      (ObeliskPairing.FMove.FMove.sysK HK BK pK 1).read ((ObeliskPairing.FMove.FMove.sysK HK BK pK 1).run y us)
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.spectator_fixed_port
+
+/--
+info: 'ObeliskPairing.FMove.FMove.spectator_port_moves_with_state' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.spectator_port_moves_with_state
+
+/--
+info: ObeliskPairing.FMove.FMove.spectator_port_moves_with_state {n : Nat} (HK : ObeliskPairing.FMove.FMove.Mat n)
+  (BK pK y : ObeliskPairing.FMove.FMove.Vec n) (v v' : ObeliskPairing.FMove.FMove.V2) (us : List Int) :
+  (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+            (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK v)).read
+        ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+              (ObeliskPairing.FMove.FMove.tens BK v) (ObeliskPairing.FMove.FMove.tens pK v)).run
+          (ObeliskPairing.FMove.FMove.tens y v) us) *
+      ObeliskPairing.FMove.FMove.dotV v' v' =
+    (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+            (ObeliskPairing.FMove.FMove.tens BK v') (ObeliskPairing.FMove.FMove.tens pK v')).read
+        ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2)
+              (ObeliskPairing.FMove.FMove.tens BK v') (ObeliskPairing.FMove.FMove.tens pK v')).run
+          (ObeliskPairing.FMove.FMove.tens y v') us) *
+      ObeliskPairing.FMove.FMove.dotV v v
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.spectator_port_moves_with_state
+
+/--
+info: def ObeliskPairing.FMove.FMove.Fm : ObeliskPairing.FMove.FMove.M2 :=
+fun (a b : Fin 2) => if a = 1 ∧ b = 1 then -1 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.Fm
+
+/--
+info: def ObeliskPairing.FMove.FMove.mm : ObeliskPairing.FMove.FMove.M2 →
+  ObeliskPairing.FMove.FMove.M2 → ObeliskPairing.FMove.FMove.M2 :=
+fun (A B : ObeliskPairing.FMove.FMove.M2) (a c : Fin 2) => A a 0 * B 0 c + A a 1 * B 1 c
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.mm
+
+/--
+info: def ObeliskPairing.FMove.FMove.PiP : ObeliskPairing.FMove.FMove.M2 :=
+fun (a b : Fin 2) => if a = 0 ∧ b = 0 then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.PiP
+
+/--
+info: def ObeliskPairing.FMove.FMove.Zm : ObeliskPairing.FMove.FMove.M2 :=
+fun (a b : Fin 2) => if a = b then if a = 0 then 1 else -1 else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.Zm
+
+/--
+info: def ObeliskPairing.FMove.FMove.e0 : ObeliskPairing.FMove.FMove.V2 :=
+fun (a : Fin 2) => if a = 0 then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.e0
+
+/--
+info: def ObeliskPairing.FMove.FMove.e1 : ObeliskPairing.FMove.FMove.V2 :=
+fun (a : Fin 2) => if a = 0 then 0 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.e1
+
+/--
+info: def ObeliskPairing.FMove.FMove.q0 : ObeliskPairing.FMove.FMove.V2 :=
+fun (x : Fin 2) => 1
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.q0
+
+/--
+info: def ObeliskPairing.FMove.FMove.q1 : ObeliskPairing.FMove.FMove.V2 :=
+fun (a : Fin 2) => if a = 0 then 1 else -1
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.q1
+
+/--
+info: 'ObeliskPairing.FMove.FMove.Fm_sq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.Fm_sq
+
+/--
+info: ObeliskPairing.FMove.FMove.Fm_sq (a b : Fin 2) :
+  ObeliskPairing.FMove.FMove.mm ObeliskPairing.FMove.FMove.Fm ObeliskPairing.FMove.FMove.Fm a b =
+    2 * ObeliskPairing.FMove.FMove.one2 a b
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.Fm_sq
+
+/--
+info: 'ObeliskPairing.FMove.FMove.q0_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.q0_eq
+
+/--
+info: ObeliskPairing.FMove.FMove.q0_eq (a : Fin 2) :
+  ObeliskPairing.FMove.FMove.app2 ObeliskPairing.FMove.FMove.Fm ObeliskPairing.FMove.FMove.e0 a =
+    ObeliskPairing.FMove.FMove.q0 a
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.q0_eq
+
+/--
+info: 'ObeliskPairing.FMove.FMove.q1_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.q1_eq
+
+/--
+info: ObeliskPairing.FMove.FMove.q1_eq (a : Fin 2) :
+  ObeliskPairing.FMove.FMove.app2 ObeliskPairing.FMove.FMove.Fm ObeliskPairing.FMove.FMove.e1 a =
+    ObeliskPairing.FMove.FMove.q1 a
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.q1_eq
+
+/--
+info: 'ObeliskPairing.FMove.FMove.Pi_P_is_Fmove_in_Q' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.Pi_P_is_Fmove_in_Q
+
+/--
+info: ObeliskPairing.FMove.FMove.Pi_P_is_Fmove_in_Q :
+  (ObeliskPairing.FMove.FMove.PiP 0 1 = 0 ∧ ObeliskPairing.FMove.FMove.PiP 1 0 = 0) ∧
+    ∀ (a b : Fin 2),
+      ObeliskPairing.FMove.FMove.mm ObeliskPairing.FMove.FMove.Fm
+          (ObeliskPairing.FMove.FMove.mm ObeliskPairing.FMove.FMove.PiP ObeliskPairing.FMove.FMove.Fm) a b =
+        1
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.Pi_P_is_Fmove_in_Q
+
+/--
+info: 'ObeliskPairing.FMove.FMove.Z_is_pure_Fmove_in_Q' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.Z_is_pure_Fmove_in_Q
+
+/--
+info: ObeliskPairing.FMove.FMove.Z_is_pure_Fmove_in_Q :
+  (ObeliskPairing.FMove.FMove.Zm 0 1 = 0 ∧ ObeliskPairing.FMove.FMove.Zm 1 0 = 0) ∧
+    ∀ (a b : Fin 2),
+      ObeliskPairing.FMove.FMove.mm ObeliskPairing.FMove.FMove.Fm
+          (ObeliskPairing.FMove.FMove.mm ObeliskPairing.FMove.FMove.Zm ObeliskPairing.FMove.FMove.Fm) a b =
+        if a = b then 0 else 2
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.Z_is_pure_Fmove_in_Q
+
+/--
+info: def ObeliskPairing.FMove.FMove.HK2 : ObeliskPairing.FMove.FMove.Mat 2 :=
+fun (i k : Fin 2) => if i = k then 0 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.HK2
+
+/--
+info: def ObeliskPairing.FMove.FMove.h2 : ObeliskPairing.FMove.FMove.Mat 2 :=
+fun (i k : Fin 2) => if i = 0 ∧ k = 0 then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.h2
+
+/--
+info: def ObeliskPairing.FMove.FMove.b2 : ObeliskPairing.FMove.FMove.Vec 2 :=
+fun (i : Fin 2) => if i = 0 then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.b2
+
+/--
+info: def ObeliskPairing.FMove.FMove.Hterm : {n : Nat} →
+  ObeliskPairing.FMove.FMove.Mat n →
+    ObeliskPairing.FMove.FMove.Mat n →
+      ObeliskPairing.FMove.FMove.M2 → ObeliskPairing.FMove.FMove.TV n → ObeliskPairing.FMove.FMove.TV n :=
+fun {n : Nat} (HK h : ObeliskPairing.FMove.FMove.Mat n) (T : ObeliskPairing.FMove.FMove.M2)
+    (x : ObeliskPairing.FMove.FMove.TV n) =>
+  ObeliskPairing.FMove.FMove.addT (ObeliskPairing.FMove.FMove.kron HK ObeliskPairing.FMove.FMove.one2 x)
+    (ObeliskPairing.FMove.FMove.kron h T x)
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.Hterm
+
+/--
+info: def ObeliskPairing.FMove.FMove.rd : (ObeliskPairing.FMove.FMove.TV 2 → ObeliskPairing.FMove.FMove.TV 2) →
+  ObeliskPairing.FMove.FMove.V2 → List Int → Int :=
+fun (H : ObeliskPairing.FMove.FMove.TV 2 → ObeliskPairing.FMove.FMove.TV 2) (v : ObeliskPairing.FMove.FMove.V2)
+    (us : List Int) =>
+  (ObeliskPairing.FMove.FMove.sysT H (ObeliskPairing.FMove.FMove.tens ObeliskPairing.FMove.FMove.b2 v)
+        (ObeliskPairing.FMove.FMove.tens ObeliskPairing.FMove.FMove.b2 v)).read
+    ((ObeliskPairing.FMove.FMove.sysT H (ObeliskPairing.FMove.FMove.tens ObeliskPairing.FMove.FMove.b2 v)
+          (ObeliskPairing.FMove.FMove.tens ObeliskPairing.FMove.FMove.b2 v)).run
+      (ObeliskPairing.FMove.FMove.tens ObeliskPairing.FMove.FMove.b2 v) us)
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.rd
+
+/--
+info: def ObeliskPairing.FMove.FMove.rd1 : {n : Nat} →
+  ObeliskPairing.FMove.FMove.Mat n →
+    ObeliskPairing.FMove.FMove.Mat n →
+      ObeliskPairing.FMove.FMove.M2 →
+        ObeliskPairing.FMove.FMove.Vec n →
+          ObeliskPairing.FMove.FMove.Vec n → ObeliskPairing.FMove.FMove.Vec n → ObeliskPairing.FMove.FMove.V2 → Int :=
+fun {n : Nat} (HK h : ObeliskPairing.FMove.FMove.Mat n) (T : ObeliskPairing.FMove.FMove.M2)
+    (BK p y : ObeliskPairing.FMove.FMove.Vec n) (v : ObeliskPairing.FMove.FMove.V2) =>
+  (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.Hterm HK h T) (ObeliskPairing.FMove.FMove.tens BK v)
+        (ObeliskPairing.FMove.FMove.tens p v)).read
+    ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.Hterm HK h T) (ObeliskPairing.FMove.FMove.tens BK v)
+          (ObeliskPairing.FMove.FMove.tens p v)).run
+      (ObeliskPairing.FMove.FMove.tens y v) [0])
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.rd1
+
+/--
+info: 'ObeliskPairing.FMove.FMove.list_sum_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.list_sum_zero
+
+/--
+info: ObeliskPairing.FMove.FMove.list_sum_zero {α : Type} (l : List α) : (List.map (fun (x : α) => 0) l).sum = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.list_sum_zero
+
+/--
+info: 'ObeliskPairing.FMove.FMove.dotT_zero_drive' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.dotT_zero_drive
+
+/--
+info: ObeliskPairing.FMove.FMove.dotT_zero_drive {n : Nat} (P B : ObeliskPairing.FMove.FMove.TV n) :
+  (ObeliskPairing.FMove.FMove.dotT P fun (i : Fin n) (a : Fin 2) => 0 * B i a) = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.dotT_zero_drive
+
+/--
+info: 'ObeliskPairing.FMove.FMove.first_reading' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.first_reading
+
+/--
+info: ObeliskPairing.FMove.FMove.first_reading {n : Nat} (HK h : ObeliskPairing.FMove.FMove.Mat n)
+  (T : ObeliskPairing.FMove.FMove.M2) (BK p y : ObeliskPairing.FMove.FMove.Vec n) (v : ObeliskPairing.FMove.FMove.V2) :
+  ObeliskPairing.FMove.FMove.rd1 HK h T BK p y v =
+    ObeliskPairing.FMove.FMove.dotK p (ObeliskPairing.FMove.FMove.mv HK y) * ObeliskPairing.FMove.FMove.dotV v v +
+      ObeliskPairing.FMove.FMove.dotK p (ObeliskPairing.FMove.FMove.mv h y) *
+        ObeliskPairing.FMove.FMove.dotV v (ObeliskPairing.FMove.FMove.app2 T v)
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.first_reading
+
+/--
+info: 'ObeliskPairing.FMove.FMove.norm_e0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.norm_e0
+
+/--
+info: ObeliskPairing.FMove.FMove.norm_e0 :
+  ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0 ObeliskPairing.FMove.FMove.e0 = 1
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.norm_e0
+
+/--
+info: 'ObeliskPairing.FMove.FMove.norm_e1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.norm_e1
+
+/--
+info: ObeliskPairing.FMove.FMove.norm_e1 :
+  ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e1 ObeliskPairing.FMove.FMove.e1 = 1
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.norm_e1
+
+/--
+info: 'ObeliskPairing.FMove.FMove.norm_q0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.norm_q0
+
+/--
+info: ObeliskPairing.FMove.FMove.norm_q0 :
+  ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0 ObeliskPairing.FMove.FMove.q0 = 2
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.norm_q0
+
+/--
+info: 'ObeliskPairing.FMove.FMove.norm_q1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.norm_q1
+
+/--
+info: ObeliskPairing.FMove.FMove.norm_q1 :
+  ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q1 ObeliskPairing.FMove.FMove.q1 = 2
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.norm_q1
+
+/--
+info: 'ObeliskPairing.FMove.FMove.mean_e0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.mean_e0
+
+/--
+info: ObeliskPairing.FMove.FMove.mean_e0 (T : ObeliskPairing.FMove.FMove.M2) :
+  ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0
+      (ObeliskPairing.FMove.FMove.app2 T ObeliskPairing.FMove.FMove.e0) =
+    T 0 0
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.mean_e0
+
+/--
+info: 'ObeliskPairing.FMove.FMove.mean_e1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.mean_e1
+
+/--
+info: ObeliskPairing.FMove.FMove.mean_e1 (T : ObeliskPairing.FMove.FMove.M2) :
+  ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e1
+      (ObeliskPairing.FMove.FMove.app2 T ObeliskPairing.FMove.FMove.e1) =
+    T 1 1
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.mean_e1
+
+/--
+info: 'ObeliskPairing.FMove.FMove.mean_q0' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.mean_q0
+
+/--
+info: ObeliskPairing.FMove.FMove.mean_q0 (T : ObeliskPairing.FMove.FMove.M2) :
+  ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0
+      (ObeliskPairing.FMove.FMove.app2 T ObeliskPairing.FMove.FMove.q0) =
+    T 0 0 + T 0 1 + T 1 0 + T 1 1
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.mean_q0
+
+/--
+info: 'ObeliskPairing.FMove.FMove.mean_q1' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.mean_q1
+
+/--
+info: ObeliskPairing.FMove.FMove.mean_q1 (T : ObeliskPairing.FMove.FMove.M2) :
+  ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q1
+      (ObeliskPairing.FMove.FMove.app2 T ObeliskPairing.FMove.FMove.q1) =
+    T 0 0 - T 0 1 - T 1 0 + T 1 1
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.mean_q1
+
+/--
+info: 'ObeliskPairing.FMove.FMove.nonscalar_sees' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.nonscalar_sees
+
+/--
+info: ObeliskPairing.FMove.FMove.nonscalar_sees {n : Nat} (HK h : ObeliskPairing.FMove.FMove.Mat n)
+  (T : ObeliskPairing.FMove.FMove.M2) (BK p y : ObeliskPairing.FMove.FMove.Vec n) (hsym : T 0 1 = T 1 0)
+  (hns : ¬(T 0 1 = 0 ∧ T 0 0 = T 1 1))
+  (hc : ObeliskPairing.FMove.FMove.dotK p (ObeliskPairing.FMove.FMove.mv h y) ≠ 0) :
+  ∃ (v : ObeliskPairing.FMove.FMove.V2),
+    v ∈
+        [ObeliskPairing.FMove.FMove.e0, ObeliskPairing.FMove.FMove.e1, ObeliskPairing.FMove.FMove.q0,
+          ObeliskPairing.FMove.FMove.q1] ∧
+      ∃ (v' : ObeliskPairing.FMove.FMove.V2),
+        v' ∈
+            [ObeliskPairing.FMove.FMove.e0, ObeliskPairing.FMove.FMove.e1, ObeliskPairing.FMove.FMove.q0,
+              ObeliskPairing.FMove.FMove.q1] ∧
+          ObeliskPairing.FMove.FMove.rd1 HK h T BK p y v * ObeliskPairing.FMove.FMove.dotV v' v' ≠
+            ObeliskPairing.FMove.FMove.rd1 HK h T BK p y v' * ObeliskPairing.FMove.FMove.dotV v v
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.nonscalar_sees
+
+/--
+info: 'ObeliskPairing.FMove.FMove.PiP_nonscalar' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.PiP_nonscalar
+
+/--
+info: ObeliskPairing.FMove.FMove.PiP_nonscalar :
+  ObeliskPairing.FMove.FMove.PiP 0 1 = ObeliskPairing.FMove.FMove.PiP 1 0 ∧
+    ¬(ObeliskPairing.FMove.FMove.PiP 0 1 = 0 ∧ ObeliskPairing.FMove.FMove.PiP 0 0 = ObeliskPairing.FMove.FMove.PiP 1 1)
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.PiP_nonscalar
+
+/--
+info: 'ObeliskPairing.FMove.FMove.PiP_means' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.PiP_means
+
+/--
+info: ObeliskPairing.FMove.FMove.PiP_means :
+  ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0
+        (ObeliskPairing.FMove.FMove.app2 ObeliskPairing.FMove.FMove.PiP ObeliskPairing.FMove.FMove.e0) =
+      1 ∧
+    ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0
+        (ObeliskPairing.FMove.FMove.app2 ObeliskPairing.FMove.FMove.PiP ObeliskPairing.FMove.FMove.q0) =
+      1
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.PiP_means
+
+/--
+info: 'ObeliskPairing.FMove.FMove.converse_3a' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.converse_3a
+
+/--
+info: ObeliskPairing.FMove.FMove.converse_3a :
+  ObeliskPairing.FMove.FMove.rd
+          (ObeliskPairing.FMove.FMove.kron ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.one2)
+          ObeliskPairing.FMove.FMove.e0 [0] *
+        ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0 ObeliskPairing.FMove.FMove.q0 =
+      ObeliskPairing.FMove.FMove.rd
+          (ObeliskPairing.FMove.FMove.kron ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.one2)
+          ObeliskPairing.FMove.FMove.q0 [0] *
+        ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0 ObeliskPairing.FMove.FMove.e0 ∧
+    ObeliskPairing.FMove.FMove.rd
+          (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+            ObeliskPairing.FMove.FMove.PiP)
+          ObeliskPairing.FMove.FMove.e0 [0] =
+        1 ∧
+      ObeliskPairing.FMove.FMove.rd
+            (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+              ObeliskPairing.FMove.FMove.PiP)
+            ObeliskPairing.FMove.FMove.q0 [0] =
+          1 ∧
+        ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0 ObeliskPairing.FMove.FMove.q0 = 2 ∧
+          ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0 ObeliskPairing.FMove.FMove.e0 = 1 ∧
+            ObeliskPairing.FMove.FMove.rd
+                  (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+                    ObeliskPairing.FMove.FMove.PiP)
+                  ObeliskPairing.FMove.FMove.e0 [0] *
+                ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0 ObeliskPairing.FMove.FMove.q0 ≠
+              ObeliskPairing.FMove.FMove.rd
+                  (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+                    ObeliskPairing.FMove.FMove.PiP)
+                  ObeliskPairing.FMove.FMove.q0 [0] *
+                ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0 ObeliskPairing.FMove.FMove.e0
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.converse_3a
+
+/--
+info: 'ObeliskPairing.FMove.FMove.converse_3a_history' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.converse_3a_history
+
+/--
+info: ObeliskPairing.FMove.FMove.converse_3a_history :
+  ObeliskPairing.FMove.FMove.rd
+        (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+          ObeliskPairing.FMove.FMove.PiP)
+        ObeliskPairing.FMove.FMove.e0 [1, 0, 2] *
+      ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.q0 ObeliskPairing.FMove.FMove.q0 ≠
+    ObeliskPairing.FMove.FMove.rd
+        (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+          ObeliskPairing.FMove.FMove.PiP)
+        ObeliskPairing.FMove.FMove.q0 [1, 0, 2] *
+      ObeliskPairing.FMove.FMove.dotV ObeliskPairing.FMove.FMove.e0 ObeliskPairing.FMove.FMove.e0
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.converse_3a_history
+
+/--
+info: 'ObeliskPairing.FMove.FMove.pureZ_sees_P' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.pureZ_sees_P
+
+/--
+info: ObeliskPairing.FMove.FMove.pureZ_sees_P :
+  ObeliskPairing.FMove.FMove.rd
+        (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+          ObeliskPairing.FMove.FMove.Zm)
+        ObeliskPairing.FMove.FMove.e0 [0] =
+      1 ∧
+    ObeliskPairing.FMove.FMove.rd
+        (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+          ObeliskPairing.FMove.FMove.Zm)
+        ObeliskPairing.FMove.FMove.e1 [0] =
+      -1
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.pureZ_sees_P
+
+/--
+info: def ObeliskPairing.FMove.FMove.zflip : {n : Nat} → ObeliskPairing.FMove.FMove.TV n → ObeliskPairing.FMove.FMove.TV n :=
+fun {n : Nat} (x : ObeliskPairing.FMove.FMove.TV n) (i : Fin n) (a : Fin 2) => if a = 0 then x i 0 else -x i 1
+-/
+#guard_msgs in
+#print ObeliskPairing.FMove.FMove.zflip
+
+/--
+info: 'ObeliskPairing.FMove.FMove.zflip_kron_diag' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.zflip_kron_diag
+
+/--
+info: ObeliskPairing.FMove.FMove.zflip_kron_diag {n : Nat} (h : ObeliskPairing.FMove.FMove.Mat n)
+  (T : ObeliskPairing.FMove.FMove.M2) (h01 : T 0 1 = 0) (h10 : T 1 0 = 0) (x : ObeliskPairing.FMove.FMove.TV n) :
+  ObeliskPairing.FMove.FMove.zflip (ObeliskPairing.FMove.FMove.kron h T x) =
+    ObeliskPairing.FMove.FMove.kron h T (ObeliskPairing.FMove.FMove.zflip x)
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.zflip_kron_diag
+
+/--
+info: 'ObeliskPairing.FMove.FMove.zflip_add' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.zflip_add
+
+/--
+info: ObeliskPairing.FMove.FMove.zflip_add {n : Nat} (x y : ObeliskPairing.FMove.FMove.TV n) :
+  ObeliskPairing.FMove.FMove.zflip (ObeliskPairing.FMove.FMove.addT x y) =
+    ObeliskPairing.FMove.FMove.addT (ObeliskPairing.FMove.FMove.zflip x) (ObeliskPairing.FMove.FMove.zflip y)
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.zflip_add
+
+/--
+info: 'ObeliskPairing.FMove.FMove.zflip_q0' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.zflip_q0
+
+/--
+info: ObeliskPairing.FMove.FMove.zflip_q0 {n : Nat} (y : ObeliskPairing.FMove.FMove.Vec n) :
+  ObeliskPairing.FMove.FMove.zflip (ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q0) =
+    ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q1
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.zflip_q0
+
+/--
+info: 'ObeliskPairing.FMove.FMove.q_channels_blind' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.q_channels_blind
+
+/--
+info: ObeliskPairing.FMove.FMove.q_channels_blind {n : Nat} (HK h : ObeliskPairing.FMove.FMove.Mat n)
+  (T : ObeliskPairing.FMove.FMove.M2) (h01 : T 0 1 = 0) (h10 : T 1 0 = 0) (BK pK y : ObeliskPairing.FMove.FMove.Vec n)
+  (us : List Int) :
+  (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.Hterm HK h T)
+          (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q1)
+          (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q1)).read
+      ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.Hterm HK h T)
+            (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q1)
+            (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q1)).run
+        (ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q1) us) =
+    (ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.Hterm HK h T)
+          (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q0)
+          (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q0)).read
+      ((ObeliskPairing.FMove.FMove.sysT (ObeliskPairing.FMove.FMove.Hterm HK h T)
+            (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q0)
+            (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q0)).run
+        (ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q0) us)
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.q_channels_blind
+
+/--
+info: 'ObeliskPairing.FMove.FMove.wave3a_term_q_blind' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.FMove.FMove.wave3a_term_q_blind
+
+/--
+info: ObeliskPairing.FMove.FMove.wave3a_term_q_blind (BK pK y : ObeliskPairing.FMove.FMove.Vec 2) (us : List Int) :
+  (ObeliskPairing.FMove.FMove.sysT
+          (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+            ObeliskPairing.FMove.FMove.PiP)
+          (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q1)
+          (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q1)).read
+      ((ObeliskPairing.FMove.FMove.sysT
+            (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+              ObeliskPairing.FMove.FMove.PiP)
+            (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q1)
+            (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q1)).run
+        (ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q1) us) =
+    (ObeliskPairing.FMove.FMove.sysT
+          (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+            ObeliskPairing.FMove.FMove.PiP)
+          (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q0)
+          (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q0)).read
+      ((ObeliskPairing.FMove.FMove.sysT
+            (ObeliskPairing.FMove.FMove.Hterm ObeliskPairing.FMove.FMove.HK2 ObeliskPairing.FMove.FMove.h2
+              ObeliskPairing.FMove.FMove.PiP)
+            (ObeliskPairing.FMove.FMove.tens BK ObeliskPairing.FMove.FMove.q0)
+            (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q0)).run
+        (ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q0) us)
+-/
+#guard_msgs in
+#check ObeliskPairing.FMove.FMove.wave3a_term_q_blind
+
+/-! ## `Obelisk/Readings/Pairing/LocalityCounterexamples.lean` -/
+
+/--
+info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.nbhd : {S : Type} →
+  (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+-/
+#guard_msgs in
+#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.nbhd
+
+/--
+info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball : {S : Type} →
+  (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
+  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x
+    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball._f adj) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball
+
+/--
+info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal : {S : Type} →
+  (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+-/
+#guard_msgs in
+#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal
+
+/--
+info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad : {S Op : Type} →
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op)
+    (H : List (Op × (S → Prop))) (a : Op) =>
+  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+-/
+#guard_msgs in
+#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad
+
+/--
+info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow : {S Op : Type} →
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op →
+    List (Op × (S → Prop)) → Nat → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op)
+    (H : List (Op × (S → Prop))) (x : Nat) (x_1 : Op) =>
+  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x
+    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow._f A H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad_supp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad_supp
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad_supp {S Op : Type}
+  (A : ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op) (adj : S → S → Prop)
+  (H : List (Op × (S → Prop)))
+  (hH :
+    ∀ (t : Op × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+  A.SuppIn (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad A H a)
+    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.nbhd adj X)
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad_supp
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow_supp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow_supp
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow_supp {S Op : Type}
+  (A : ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op) (adj : S → S → Prop)
+  (H : List (Op × (S → Prop)))
+  (hH :
+    ∀ (t : Op × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+  A.SuppIn (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow A H k a)
+    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball adj k X)
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow_supp
+
+/--
+info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg : (S Op : Type) →
+  Op → (Op → Op → Op) → ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op :=
+fun (S Op : Type) (z : Op) (plus : Op → Op → Op) =>
+  { zero := z, add := plus, br := fun (x x_1 : Op) => z, SuppIn := fun (x : Op) (x_1 : S → Prop) => True, mono := ⋯,
+    zero_supp := ⋯, add_supp := ⋯, br_supp := ⋯, br_disjoint := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg_cone_empty' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg_cone_empty
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg_cone_empty {S Op : Type} (z : Op)
+  (plus : Op → Op → Op) (H : List (Op × (S → Prop))) (a : Op) (k : Nat) :
+  (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg S Op z plus).SuppIn
+    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow
+      (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg S Op z plus) H k a)
+    fun (x : S) => False
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.trivialAlg_cone_empty
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.allSupp_forces_abelian' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.allSupp_forces_abelian
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.allSupp_forces_abelian {S Op : Type}
+  (A : ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op)
+  (h : ∀ (a : Op) (X : S → Prop), A.SuppIn a X) (a b : Op) : A.br a b = A.zero
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.allSupp_forces_abelian
+
+/--
+info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg : (S : Type) →
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Int :=
+fun (S : Type) =>
+  { zero := 0, add := fun (x1 x2 : Int) => x1 + x2, br := fun (x1 x2 : Int) => x1 * x2,
+    SuppIn := fun (a : Int) (x : S → Prop) => a = 0, mono := ⋯, zero_supp := ⋯, add_supp := ⋯, br_supp := ⋯,
+    br_disjoint := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg_br_nonzero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg_br_nonzero
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg_br_nonzero :
+  (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg Nat).br 2 3 ≠
+    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg Nat).zero
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.onlyZeroAlg_br_nonzero
+
+/--
+info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg : ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra
+  Nat (List Nat) :=
+{ zero := [], add := fun (x1 x2 : List Nat) => x1 ++ x2,
+  br := fun (a b : List Nat) => if (a.any fun (s : Nat) => b.contains s) = true then a ++ b else [],
+  SuppIn := fun (a : List Nat) (X : Nat → Prop) => ∀ (s : Nat), s ∈ a → X s,
+  mono := @ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg._proof_1,
+  zero_supp := ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg._proof_2,
+  add_supp := @ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg._proof_3,
+  br_supp := @ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg._proof_4,
+  br_disjoint := @ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg._proof_5 }
+-/
+#guard_msgs in
+#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg
+
+/--
+info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj : Nat → Nat → Prop :=
+fun (t s : Nat) => s = t + 1 ∨ t = s + 1
+-/
+#guard_msgs in
+#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj
+
+/--
+info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH : Nat → List (List Nat × (Nat → Prop)) :=
+fun (n : Nat) => List.map (fun (i : Nat) => ([i, i + 1], fun (s : Nat) => s = i ∨ s = i + 1)) (List.range n)
+-/
+#guard_msgs in
+#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH_ok
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH_ok (n : Nat) (t : List Nat × (Nat → Prop)) :
+  t ∈ ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH n →
+    ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg.SuppIn t.fst t.snd ∧
+      ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal
+        ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj t.snd
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH_ok
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone (k : Nat) :
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg.SuppIn
+    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow
+      ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg
+      (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH 10) k [0])
+    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball
+      ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj k fun (s : Nat) => s = 0)
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball2_not3' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball2_not3
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball2_not3 :
+  ¬ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball
+      ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj 2 (fun (s : Nat) => s = 0) 3
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball2_not3
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone_tight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone_tight
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone_tight :
+  ¬ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg.SuppIn
+      (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow
+        ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.listAlg
+        (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainH 10) 3 [0])
+      (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball
+        ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj 2 fun (s : Nat) => s = 0)
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chain_cone_tight
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_local' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_local
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_local {S : Type} (T : S → Prop) :
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal (fun (x x_1 : S) => True) T
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_local
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_ball_one' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_ball_one
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_ball_one {S : Type} (X : S → Prop) (x : S)
+  (hx : X x) (s : S) :
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball (fun (x x_1 : S) => True) 1 X s
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.complete_ball_one
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.paired_ball_one' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.paired_ball_one
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.paired_ball_one {S : Type} (adj : S → S → Prop)
+  (σ : S → S) (x : S) :
+  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball (fun (t s : S) => adj t s ∨ s = σ t) 1
+    (fun (s : S) => s = x) (σ x)
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.paired_ball_one
+
+/--
+info: 'ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.triple_not_local' depends on axioms: [propext,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.triple_not_local
+
+/--
+info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.triple_not_local :
+  ¬ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal
+      ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj fun (s : Nat) => s = 0 ∨ s = 1 ∨ s = 2
+-/
+#guard_msgs in
+#check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.triple_not_local
+
+/-! ## `Obelisk/Readings/Pairing/Locked.lean` -/
+
+/--
+info: 'ObeliskPairing.Locked.Locked.sum_map_zero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.sum_map_zero
+
+/--
+info: ObeliskPairing.Locked.Locked.sum_map_zero {α : Type} (f : α → Int) (l : List α) :
+  (∀ (t : α), t ∈ l → f t = 0) → (List.map f l).sum = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.sum_map_zero
+
+/--
+info: 'ObeliskPairing.Locked.Locked.sum_map_mul' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.sum_map_mul
+
+/--
+info: ObeliskPairing.Locked.Locked.sum_map_mul {α : Type} (c : Int) (f : α → Int) (l : List α) :
+  (List.map (fun (t : α) => c * f t) l).sum = c * (List.map f l).sum
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.sum_map_mul
+
+/--
+info: 'ObeliskPairing.Locked.Locked.perm_sum' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.perm_sum
+
+/--
+info: ObeliskPairing.Locked.Locked.perm_sum {l1 l2 : List Int} (h : l1.Perm l2) : l1.sum = l2.sum
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.perm_sum
+
+/--
+info: def ObeliskPairing.Locked.Locked.ipS : {S : Type} → List S → (S → Int) → (S → Int) → Int :=
+fun {S : Type} (ss : List S) (u v : S → Int) => (List.map (fun (s : S) => u s * v s) ss).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.ipS
+
+/--
+info: def ObeliskPairing.Locked.Locked.ip : {C S : Type} → List C → List S → (C → S → Int) → (C → S → Int) → Int :=
+fun {C S : Type} (cs : List C) (ss : List S) (f g : C → S → Int) =>
+  (List.map (fun (r : C) => ObeliskPairing.Locked.Locked.ipS ss (f r) (g r)) cs).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.ip
+
+/--
+info: def ObeliskPairing.Locked.Locked.lk : {C S : Type} → [DecidableEq C] → (C → S → Int) → C → C → S → Int :=
+fun {C S : Type} [DecidableEq C] (ψ : C → S → Int) (σ r : C) (s : S) => if r = σ then ψ σ s else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.lk
+
+/--
+info: def ObeliskPairing.Locked.Locked.Comb : {C S : Type} → (C → S → Int) → (C → Int) → C → S → Int :=
+fun {C S : Type} (ψ : C → S → Int) (α : C → Int) (r : C) (s : S) => α r * ψ r s
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.Comb
+
+/--
+info: def ObeliskPairing.Locked.Locked.InSpan : {C S : Type} → (C → S → Int) → (C → S → Int) → Prop :=
+fun {C S : Type} (ψ x : C → S → Int) => ∃ (α : C → Int), x = ObeliskPairing.Locked.Locked.Comb ψ α
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.InSpan
+
+/--
+info: def ObeliskPairing.Locked.Locked.port : {C S : Type} → ((S → Int) → S → Int) → (C → S → Int) → C → S → Int :=
+fun {C S : Type} (O : (S → Int) → S → Int) (x : C → S → Int) (r : C) => O (x r)
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.port
+
+/--
+info: 'ObeliskPairing.Locked.Locked.ipS_smul_left' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.ipS_smul_left
+
+/--
+info: ObeliskPairing.Locked.Locked.ipS_smul_left {S : Type} (ss : List S) (c : Int) (u v : S → Int) :
+  ObeliskPairing.Locked.Locked.ipS ss (fun (s : S) => c * u s) v = c * ObeliskPairing.Locked.Locked.ipS ss u v
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.ipS_smul_left
+
+/--
+info: 'ObeliskPairing.Locked.Locked.ipS_smul_right' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.ipS_smul_right
+
+/--
+info: ObeliskPairing.Locked.Locked.ipS_smul_right {S : Type} (ss : List S) (c : Int) (u v : S → Int) :
+  (ObeliskPairing.Locked.Locked.ipS ss u fun (s : S) => c * v s) = c * ObeliskPairing.Locked.Locked.ipS ss u v
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.ipS_smul_right
+
+/--
+info: 'ObeliskPairing.Locked.Locked.ipS_comm' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.ipS_comm
+
+/--
+info: ObeliskPairing.Locked.Locked.ipS_comm {S : Type} (ss : List S) (u v : S → Int) :
+  ObeliskPairing.Locked.Locked.ipS ss u v = ObeliskPairing.Locked.Locked.ipS ss v u
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.ipS_comm
+
+/--
+info: 'ObeliskPairing.Locked.Locked.ipS_zero_right' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.ipS_zero_right
+
+/--
+info: ObeliskPairing.Locked.Locked.ipS_zero_right {S : Type} (ss : List S) (u : S → Int) :
+  (ObeliskPairing.Locked.Locked.ipS ss u fun (x : S) => 0) = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.ipS_zero_right
+
+/--
+info: 'ObeliskPairing.Locked.Locked.lk_orth' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.lk_orth
+
+/--
+info: ObeliskPairing.Locked.Locked.lk_orth {C S : Type} [DecidableEq C] (cs : List C) (ss : List S) (ψ : C → S → Int)
+  {σ σ' : C} (hne : σ ≠ σ') :
+  ObeliskPairing.Locked.Locked.ip cs ss (ObeliskPairing.Locked.Locked.lk ψ σ) (ObeliskPairing.Locked.Locked.lk ψ σ') = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.lk_orth
+
+/--
+info: def ObeliskPairing.Locked.Locked.coef : {C S : Type} → List S → (C → S → Int) → (C → S → Int) → C → Int :=
+fun {C S : Type} (ss : List S) (ψ x : C → S → Int) (σ : C) => ObeliskPairing.Locked.Locked.ipS ss (ψ σ) (x σ)
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.coef
+
+/--
+info: def ObeliskPairing.Locked.Locked.gated : {C S : Type} →
+  List S → (C → S → Int) → (C → C) → (C → Bool) → (C → S → Int) → C → S → Int :=
+fun {C S : Type} (ss : List S) (ψ : C → S → Int) (m : C → C) (g : C → Bool) (x : C → S → Int) (r : C) (s : S) =>
+  (if g r = true then ObeliskPairing.Locked.Locked.coef ss ψ x (m r) else 0) * ψ r s
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.gated
+
+/--
+info: 'ObeliskPairing.Locked.Locked.gated_inSpan' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.gated_inSpan
+
+/--
+info: ObeliskPairing.Locked.Locked.gated_inSpan {C S : Type} [DecidableEq C] (ss : List S) (ψ : C → S → Int) (m : C → C)
+  (g : C → Bool) (x : C → S → Int) :
+  ObeliskPairing.Locked.Locked.InSpan ψ (ObeliskPairing.Locked.Locked.gated ss ψ m g x)
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.gated_inSpan
+
+/--
+info: 'ObeliskPairing.Locked.Locked.gated_symm' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.gated_symm
+
+/--
+info: ObeliskPairing.Locked.Locked.gated_symm {C S : Type} [DecidableEq C] (cs : List C) (ss : List S) (ψ : C → S → Int)
+  (m : C → C) (g : C → Bool) (hm : ∀ (r : C), m (m r) = r) (hg : ∀ (r : C), g (m r) = g r)
+  (hperm : (List.map m cs).Perm cs) (x y : C → S → Int) :
+  ObeliskPairing.Locked.Locked.ip cs ss (ObeliskPairing.Locked.Locked.gated ss ψ m g x) y =
+    ObeliskPairing.Locked.Locked.ip cs ss x (ObeliskPairing.Locked.Locked.gated ss ψ m g y)
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.gated_symm
+
+/--
+info: 'ObeliskPairing.Locked.Locked.coef_lk' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.coef_lk
+
+/--
+info: ObeliskPairing.Locked.Locked.coef_lk {C S : Type} [DecidableEq C] (ss : List S) (ψ : C → S → Int) (m : C → C)
+  (hm : ∀ (r : C), m (m r) = r) (σ r : C) :
+  ObeliskPairing.Locked.Locked.coef ss ψ (ObeliskPairing.Locked.Locked.lk ψ σ) (m r) =
+    if r = m σ then ObeliskPairing.Locked.Locked.ipS ss (ψ σ) (ψ σ) else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.coef_lk
+
+/--
+info: 'ObeliskPairing.Locked.Locked.gated_lk' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.gated_lk
+
+/--
+info: ObeliskPairing.Locked.Locked.gated_lk {C S : Type} [DecidableEq C] (ss : List S) (ψ : C → S → Int) (m : C → C)
+  (g : C → Bool) (hm : ∀ (r : C), m (m r) = r) (σ : C) :
+  ObeliskPairing.Locked.Locked.gated ss ψ m g (ObeliskPairing.Locked.Locked.lk ψ σ) = fun (r : C) (s : S) =>
+    (if g (m σ) = true then ObeliskPairing.Locked.Locked.ipS ss (ψ σ) (ψ σ) else 0) *
+      ObeliskPairing.Locked.Locked.lk ψ (m σ) r s
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.gated_lk
+
+/--
+info: def ObeliskPairing.Locked.Locked.Hpow : {X : Type} → (X → X) → Nat → X → X :=
+fun {X : Type} (H : X → X) (x : Nat) (x_1 : X) =>
+  Nat.brecOn (motive := fun (x : Nat) => X → X) x (ObeliskPairing.Locked.Locked.Hpow._f H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.Hpow
+
+/--
+info: 'ObeliskPairing.Locked.Locked.Hpow_succ'' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.Hpow_succ'
+
+/--
+info: ObeliskPairing.Locked.Locked.Hpow_succ' {X : Type} (H : X → X) (k : Nat) (x : X) :
+  ObeliskPairing.Locked.Locked.Hpow H (k + 1) x = ObeliskPairing.Locked.Locked.Hpow H k (H x)
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.Hpow_succ'
+
+/--
+info: 'ObeliskPairing.Locked.Locked.span_iter' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.span_iter
+
+/--
+info: ObeliskPairing.Locked.Locked.span_iter {C S : Type} [DecidableEq C] (ψ : C → S → Int) (H : (C → S → Int) → C → S → Int)
+  (hspan : ∀ (x : C → S → Int), ObeliskPairing.Locked.Locked.InSpan ψ x → ObeliskPairing.Locked.Locked.InSpan ψ (H x))
+  (k : Nat) (x : C → S → Int) :
+  ObeliskPairing.Locked.Locked.InSpan ψ x →
+    ObeliskPairing.Locked.Locked.InSpan ψ (ObeliskPairing.Locked.Locked.Hpow H k x)
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.span_iter
+
+/--
+info: 'ObeliskPairing.Locked.Locked.diag_reading' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.diag_reading
+
+/--
+info: ObeliskPairing.Locked.Locked.diag_reading {C S : Type} [DecidableEq C] (cs : List C) (ss : List S) (ψ : C → S → Int)
+  (O : (S → Int) → S → Int) (hO : ∀ (c : Int) (u : S → Int), (O fun (s : S) => c * u s) = fun (s : S) => c * O u s)
+  (α β : C → Int) :
+  ObeliskPairing.Locked.Locked.ip cs ss (ObeliskPairing.Locked.Locked.Comb ψ α)
+      (ObeliskPairing.Locked.Locked.port O (ObeliskPairing.Locked.Locked.Comb ψ β)) =
+    (List.map (fun (r : C) => α r * β r * ObeliskPairing.Locked.Locked.ipS ss (ψ r) (O (ψ r))) cs).sum
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.diag_reading
+
+/--
+info: 'ObeliskPairing.Locked.Locked.locked_reading' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.locked_reading
+
+/--
+info: ObeliskPairing.Locked.Locked.locked_reading {C S : Type} [DecidableEq C] (cs : List C) (ss : List S) (ψ : C → S → Int)
+  (O : (S → Int) → S → Int) (hO : ∀ (c : Int) (u : S → Int), (O fun (s : S) => c * u s) = fun (s : S) => c * O u s)
+  (H : (C → S → Int) → C → S → Int)
+  (hspan : ∀ (x : C → S → Int), ObeliskPairing.Locked.Locked.InSpan ψ x → ObeliskPairing.Locked.Locked.InSpan ψ (H x))
+  (a b : C → S → Int) (ha : ObeliskPairing.Locked.Locked.InSpan ψ a) (hb : ObeliskPairing.Locked.Locked.InSpan ψ b)
+  (k j : Nat) :
+  ∃ (α : C → Int),
+    ∃ (β : C → Int),
+      ObeliskPairing.Locked.Locked.Hpow H j a = ObeliskPairing.Locked.Locked.Comb ψ α ∧
+        ObeliskPairing.Locked.Locked.Hpow H (k - j) b = ObeliskPairing.Locked.Locked.Comb ψ β ∧
+          ObeliskPairing.Locked.Locked.ip cs ss (ObeliskPairing.Locked.Locked.Hpow H j a)
+              (ObeliskPairing.Locked.Locked.port O (ObeliskPairing.Locked.Locked.Hpow H (k - j) b)) =
+            (List.map (fun (r : C) => α r * β r * ObeliskPairing.Locked.Locked.ipS ss (ψ r) (O (ψ r))) cs).sum
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.locked_reading
+
+/--
+info: 'ObeliskPairing.Locked.Locked.herm_shift' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.herm_shift
+
+/--
+info: ObeliskPairing.Locked.Locked.herm_shift {C S : Type} [DecidableEq C] (cs : List C) (ss : List S)
+  (H : (C → S → Int) → C → S → Int)
+  (hH :
+    ∀ (x y : C → S → Int),
+      ObeliskPairing.Locked.Locked.ip cs ss (H x) y = ObeliskPairing.Locked.Locked.ip cs ss x (H y))
+  (j : Nat) (x y : C → S → Int) :
+  ObeliskPairing.Locked.Locked.ip cs ss (ObeliskPairing.Locked.Locked.Hpow H j x) y =
+    ObeliskPairing.Locked.Locked.ip cs ss x (ObeliskPairing.Locked.Locked.Hpow H j y)
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.herm_shift
+
+/--
+info: 'ObeliskPairing.Locked.Locked.locked_transcript' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.locked_transcript
+
+/--
+info: ObeliskPairing.Locked.Locked.locked_transcript {C S : Type} [DecidableEq C] (cs : List C) (ss : List S)
+  (ψ : C → S → Int) (O : (S → Int) → S → Int)
+  (hO : ∀ (c : Int) (u : S → Int), (O fun (s : S) => c * u s) = fun (s : S) => c * O u s)
+  (H : (C → S → Int) → C → S → Int)
+  (hspan : ∀ (x : C → S → Int), ObeliskPairing.Locked.Locked.InSpan ψ x → ObeliskPairing.Locked.Locked.InSpan ψ (H x))
+  (hH :
+    ∀ (x y : C → S → Int),
+      ObeliskPairing.Locked.Locked.ip cs ss (H x) y = ObeliskPairing.Locked.Locked.ip cs ss x (H y))
+  (a b : C → S → Int) (ha : ObeliskPairing.Locked.Locked.InSpan ψ a) (hb : ObeliskPairing.Locked.Locked.InSpan ψ b)
+  (k j : Nat) :
+  ∃ (α : C → Int),
+    ∃ (β : C → Int),
+      ObeliskPairing.Locked.Locked.Hpow H j a = ObeliskPairing.Locked.Locked.Comb ψ α ∧
+        ObeliskPairing.Locked.Locked.Hpow H (k - j) b = ObeliskPairing.Locked.Locked.Comb ψ β ∧
+          ObeliskPairing.Locked.Locked.ip cs ss a
+              (ObeliskPairing.Locked.Locked.Hpow H j
+                (ObeliskPairing.Locked.Locked.port O (ObeliskPairing.Locked.Locked.Hpow H (k - j) b))) =
+            (List.map (fun (r : C) => α r * β r * ObeliskPairing.Locked.Locked.ipS ss (ψ r) (O (ψ r))) cs).sum
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.locked_transcript
+
+/--
+info: def ObeliskPairing.Locked.Locked.sg : Bool → Bool → Int :=
+fun (a b : Bool) => if a = b then 0 else if b = true then 1 else -1
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.sg
+
+/--
+info: def ObeliskPairing.Locked.Locked.bit : Fin 16 → Nat → Bool :=
+fun (s : Fin 16) (q : Nat) => (↑s : Nat).testBit q
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.bit
+
+/--
+info: def ObeliskPairing.Locked.Locked.psiA : Fin 16 → Int :=
+fun (s : Fin 16) =>
+  ObeliskPairing.Locked.Locked.sg (ObeliskPairing.Locked.Locked.bit s 0) (ObeliskPairing.Locked.Locked.bit s 1) *
+    ObeliskPairing.Locked.Locked.sg (ObeliskPairing.Locked.Locked.bit s 2) (ObeliskPairing.Locked.Locked.bit s 3)
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.psiA
+
+/--
+info: def ObeliskPairing.Locked.Locked.psiB : Fin 16 → Int :=
+fun (s : Fin 16) =>
+  ObeliskPairing.Locked.Locked.sg (ObeliskPairing.Locked.Locked.bit s 0) (ObeliskPairing.Locked.Locked.bit s 2) *
+    ObeliskPairing.Locked.Locked.sg (ObeliskPairing.Locked.Locked.bit s 1) (ObeliskPairing.Locked.Locked.bit s 3)
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.psiB
+
+/--
+info: def ObeliskPairing.Locked.Locked.psi : Fin 2 → Fin 16 → Int :=
+fun (c : Fin 2) => if c = 0 then ObeliskPairing.Locked.Locked.psiA else ObeliskPairing.Locked.Locked.psiB
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.psi
+
+/--
+info: def ObeliskPairing.Locked.Locked.cs2 : List (Fin 2) :=
+List.finRange 2
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.cs2
+
+/--
+info: def ObeliskPairing.Locked.Locked.ss16 : List (Fin 16) :=
+List.finRange 16
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.ss16
+
+/--
+info: 'ObeliskPairing.Locked.Locked.spin_overlap' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.spin_overlap
+
+/--
+info: ObeliskPairing.Locked.Locked.spin_overlap :
+  ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiA
+        ObeliskPairing.Locked.Locked.psiA =
+      4 ∧
+    ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiB
+          ObeliskPairing.Locked.Locked.psiB =
+        4 ∧
+      ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiA
+          ObeliskPairing.Locked.Locked.psiB =
+        2
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.spin_overlap
+
+/--
+info: def ObeliskPairing.Locked.Locked.zz : Fin 16 → Int :=
+fun (s : Fin 16) => if ObeliskPairing.Locked.Locked.bit s 0 = ObeliskPairing.Locked.Locked.bit s 1 then 1 else -1
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.zz
+
+/--
+info: def ObeliskPairing.Locked.Locked.Oz : (Fin 16 → Int) → Fin 16 → Int :=
+fun (u : Fin 16 → Int) (s : Fin 16) => ObeliskPairing.Locked.Locked.zz s * u s
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.Oz
+
+/--
+info: 'ObeliskPairing.Locked.Locked.Oz_hom' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.Oz_hom
+
+/--
+info: ObeliskPairing.Locked.Locked.Oz_hom (c : Int) (u : Fin 16 → Int) :
+  (ObeliskPairing.Locked.Locked.Oz fun (s : Fin 16) => c * u s) = fun (s : Fin 16) =>
+    c * ObeliskPairing.Locked.Locked.Oz u s
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.Oz_hom
+
+/--
+info: 'ObeliskPairing.Locked.Locked.spin_readings' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.spin_readings
+
+/--
+info: ObeliskPairing.Locked.Locked.spin_readings :
+  ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiA
+        (ObeliskPairing.Locked.Locked.Oz ObeliskPairing.Locked.Locked.psiA) =
+      -4 ∧
+    ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiB
+          (ObeliskPairing.Locked.Locked.Oz ObeliskPairing.Locked.Locked.psiB) =
+        0 ∧
+      ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psiA
+          (ObeliskPairing.Locked.Locked.Oz ObeliskPairing.Locked.Locked.psiB) =
+        -2
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.spin_readings
+
+/--
+info: def ObeliskPairing.Locked.Locked.m2 : Fin 2 → Fin 2 :=
+fun (c : Fin 2) => if c = 0 then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.m2
+
+/--
+info: def ObeliskPairing.Locked.Locked.g2 : Fin 2 → Bool :=
+fun (x : Fin 2) => true
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.g2
+
+/--
+info: 'ObeliskPairing.Locked.Locked.m2_inv' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.m2_inv
+
+/--
+info: ObeliskPairing.Locked.Locked.m2_inv (r : Fin 2) :
+  ObeliskPairing.Locked.Locked.m2 (ObeliskPairing.Locked.Locked.m2 r) = r
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.m2_inv
+
+/--
+info: 'ObeliskPairing.Locked.Locked.m2_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.m2_perm
+
+/--
+info: ObeliskPairing.Locked.Locked.m2_perm :
+  (List.map ObeliskPairing.Locked.Locked.m2 ObeliskPairing.Locked.Locked.cs2).Perm ObeliskPairing.Locked.Locked.cs2
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.m2_perm
+
+/--
+info: def ObeliskPairing.Locked.Locked.Hl : (Fin 2 → Fin 16 → Int) → Fin 2 → Fin 16 → Int :=
+fun (x : Fin 2 → Fin 16 → Int) =>
+  ObeliskPairing.Locked.Locked.gated ObeliskPairing.Locked.Locked.ss16 ObeliskPairing.Locked.Locked.psi
+    ObeliskPairing.Locked.Locked.m2 ObeliskPairing.Locked.Locked.g2 x
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.Hl
+
+/--
+info: 'ObeliskPairing.Locked.Locked.Hl_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.Hl_symm
+
+/--
+info: ObeliskPairing.Locked.Locked.Hl_symm (x y : Fin 2 → Fin 16 → Int) :
+  ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+      (ObeliskPairing.Locked.Locked.Hl x) y =
+    ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16 x
+      (ObeliskPairing.Locked.Locked.Hl y)
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.Hl_symm
+
+/--
+info: 'ObeliskPairing.Locked.Locked.locked_orth_inst' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.locked_orth_inst
+
+/--
+info: ObeliskPairing.Locked.Locked.locked_orth_inst :
+  ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+      (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)
+      (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 1) =
+    0
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.locked_orth_inst
+
+/--
+info: 'ObeliskPairing.Locked.Locked.locked_mixture_inst' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.locked_mixture_inst
+
+/--
+info: ObeliskPairing.Locked.Locked.locked_mixture_inst (a b : Fin 2 → Fin 16 → Int)
+  (ha : ObeliskPairing.Locked.Locked.InSpan ObeliskPairing.Locked.Locked.psi a)
+  (hb : ObeliskPairing.Locked.Locked.InSpan ObeliskPairing.Locked.Locked.psi b) (k j : Nat) :
+  ∃ (α : Fin 2 → Int),
+    ∃ (β : Fin 2 → Int),
+      ObeliskPairing.Locked.Locked.Hpow ObeliskPairing.Locked.Locked.Hl j a =
+          ObeliskPairing.Locked.Locked.Comb ObeliskPairing.Locked.Locked.psi α ∧
+        ObeliskPairing.Locked.Locked.Hpow ObeliskPairing.Locked.Locked.Hl (k - j) b =
+            ObeliskPairing.Locked.Locked.Comb ObeliskPairing.Locked.Locked.psi β ∧
+          ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16 a
+              (ObeliskPairing.Locked.Locked.Hpow ObeliskPairing.Locked.Locked.Hl j
+                (ObeliskPairing.Locked.Locked.port ObeliskPairing.Locked.Locked.Oz
+                  (ObeliskPairing.Locked.Locked.Hpow ObeliskPairing.Locked.Locked.Hl (k - j) b))) =
+            (List.map
+                (fun (r : Fin 2) =>
+                  α r * β r *
+                    ObeliskPairing.Locked.Locked.ipS ObeliskPairing.Locked.Locked.ss16
+                      (ObeliskPairing.Locked.Locked.psi r)
+                      (ObeliskPairing.Locked.Locked.Oz (ObeliskPairing.Locked.Locked.psi r)))
+                ObeliskPairing.Locked.Locked.cs2).sum
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.locked_mixture_inst
+
+/--
+info: def ObeliskPairing.Locked.Locked.aAB : Fin 2 → Fin 16 → Int :=
+ObeliskPairing.Locked.Locked.Comb ObeliskPairing.Locked.Locked.psi fun (x : Fin 2) => 1
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.aAB
+
+/--
+info: 'ObeliskPairing.Locked.Locked.locked_value' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.locked_value
+
+/--
+info: ObeliskPairing.Locked.Locked.locked_value :
+  ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+      ObeliskPairing.Locked.Locked.aAB
+      (ObeliskPairing.Locked.Locked.port ObeliskPairing.Locked.Locked.Oz
+        (ObeliskPairing.Locked.Locked.Hl ObeliskPairing.Locked.Locked.aAB)) =
+    -16
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.locked_value
+
+/--
+info: def ObeliskPairing.Locked.Locked.sw12 : Fin 16 → Fin 16 :=
+fun (s : Fin 16) => if ObeliskPairing.Locked.Locked.bit s 1 = ObeliskPairing.Locked.Locked.bit s 2 then s else s ^^^ 6
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.sw12
+
+/--
+info: def ObeliskPairing.Locked.Locked.Hs : (Fin 2 → Fin 16 → Int) → Fin 2 → Fin 16 → Int :=
+fun (x : Fin 2 → Fin 16 → Int) (r : Fin 2) (s : Fin 16) => x r (ObeliskPairing.Locked.Locked.sw12 s)
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.Hs
+
+/--
+info: def ObeliskPairing.Locked.Locked.Ht : (Fin 2 → Fin 16 → Int) → Fin 2 → Fin 16 → Int :=
+fun (x : Fin 2 → Fin 16 → Int) (r : Fin 2) (s : Fin 16) =>
+  ObeliskPairing.Locked.Locked.Hl x r s + ObeliskPairing.Locked.Locked.Hs x r s
+-/
+#guard_msgs in
+#print ObeliskPairing.Locked.Locked.Ht
+
+/--
+info: 'ObeliskPairing.Locked.Locked.slip_moves_spin' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.slip_moves_spin
+
+/--
+info: ObeliskPairing.Locked.Locked.slip_moves_spin :
+  (fun (s : Fin 16) => ObeliskPairing.Locked.Locked.psiA (ObeliskPairing.Locked.Locked.sw12 s)) =
+    ObeliskPairing.Locked.Locked.psiB
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.slip_moves_spin
+
+/--
+info: 'ObeliskPairing.Locked.Locked.slip_leaves_span' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.slip_leaves_span
+
+/--
+info: ObeliskPairing.Locked.Locked.slip_leaves_span :
+  ¬ObeliskPairing.Locked.Locked.InSpan ObeliskPairing.Locked.Locked.psi
+      (ObeliskPairing.Locked.Locked.Ht (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0))
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.slip_leaves_span
+
+/--
+info: 'ObeliskPairing.Locked.Locked.slip_sees_overlap' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Locked.Locked.slip_sees_overlap
+
+/--
+info: ObeliskPairing.Locked.Locked.slip_sees_overlap :
+  ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+        (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)
+        (ObeliskPairing.Locked.Locked.Hl (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)) =
+      0 ∧
+    ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+          (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)
+          (ObeliskPairing.Locked.Locked.Ht (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)) =
+        2 ∧
+      ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+            (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0)
+            (ObeliskPairing.Locked.Locked.port ObeliskPairing.Locked.Locked.Oz
+              (ObeliskPairing.Locked.Locked.Ht (ObeliskPairing.Locked.Locked.lk ObeliskPairing.Locked.Locked.psi 0))) =
+          -2 ∧
+        ObeliskPairing.Locked.Locked.ip ObeliskPairing.Locked.Locked.cs2 ObeliskPairing.Locked.Locked.ss16
+            ObeliskPairing.Locked.Locked.aAB
+            (ObeliskPairing.Locked.Locked.port ObeliskPairing.Locked.Locked.Oz
+              (ObeliskPairing.Locked.Locked.Ht ObeliskPairing.Locked.Locked.aAB)) =
+          -20
+-/
+#guard_msgs in
+#check ObeliskPairing.Locked.Locked.slip_sees_overlap
+
+/-! ## `Obelisk/Readings/Pairing/Majorana.lean` -/
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.nbhd
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
+  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x (ObeliskPairing.Majorana.Majorana.ball._f adj) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.ball
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.IsLocal
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.ad : {S Op : Type} →
+  ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) =>
+  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.ad
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.adPow : {S Op : Type} →
+  ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (x : Nat)
+    (x_1 : Op) =>
+  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.Majorana.Majorana.adPow._f A H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.adPow
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.ad_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.ad_supp
+
+/--
+info: ObeliskPairing.Majorana.Majorana.ad_supp {S Op : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Majorana.Majorana.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+  A.SuppIn (ObeliskPairing.Majorana.Majorana.ad A H a) (ObeliskPairing.Majorana.Majorana.nbhd adj X)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.ad_supp
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.adPow_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.adPow_supp
+
+/--
+info: ObeliskPairing.Majorana.Majorana.adPow_supp {S Op : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Majorana.Majorana.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+  A.SuppIn (ObeliskPairing.Majorana.Majorana.adPow A H k a) (ObeliskPairing.Majorana.Majorana.ball adj k X)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.adPow_supp
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.outside_cone_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.outside_cone_commutes
+
+/--
+info: ObeliskPairing.Majorana.Majorana.outside_cone_commutes {S Op : Type}
+  (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Majorana.Majorana.IsLocal adj t.snd)
+  (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+  (hfar : ∀ (s : S), ¬(ObeliskPairing.Majorana.Majorana.ball adj k X s ∧ Y s)) :
+  A.br (ObeliskPairing.Majorana.Majorana.adPow A H k a) b = A.zero
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.outside_cone_commutes
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.ball_mono' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.ball_mono
+
+/--
+info: ObeliskPairing.Majorana.Majorana.ball_mono {S : Type} (adj : S → S → Prop) (X : S → Prop) {k K : Nat} :
+  k ≤ K → ∀ (s : S), ObeliskPairing.Majorana.Majorana.ball adj k X s → ObeliskPairing.Majorana.Majorana.ball adj K X s
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.ball_mono
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.cone_spectator' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.cone_spectator
+
+/--
+info: ObeliskPairing.Majorana.Majorana.cone_spectator {S Op St : Type}
+  (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Majorana.Majorana.IsLocal adj t.snd)
+  (read : St → Op → Int) (ψ φ : St) (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (K : Nat)
+  (hagree : ∀ (b : Op), A.SuppIn b (ObeliskPairing.Majorana.Majorana.ball adj K X) → read ψ b = read φ b) (k : Nat) :
+  k ≤ K →
+    read ψ (ObeliskPairing.Majorana.Majorana.adPow A H k a) = read φ (ObeliskPairing.Majorana.Majorana.adPow A H k a)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.cone_spectator
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.transcript : {S Op St : Type} →
+  ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op →
+    List (Op × (S → Prop)) → (St → Op → Int) → St → Op → Nat → List Int :=
+fun {S Op St : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op) (H : List (Op × (S → Prop)))
+    (read : St → Op → Int) (ψ : St) (a : Op) (x : Nat) =>
+  Nat.brecOn x (ObeliskPairing.Majorana.Majorana.transcript._f A H read ψ a)
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.transcript
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.transcript_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.transcript_eq
+
+/--
+info: ObeliskPairing.Majorana.Majorana.transcript_eq {S Op St : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Majorana.Majorana.IsLocal adj t.snd)
+  (read : St → Op → Int) (ψ φ : St) (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (K : Nat)
+  (hagree : ∀ (b : Op), A.SuppIn b (ObeliskPairing.Majorana.Majorana.ball adj K X) → read ψ b = read φ b) (k : Nat) :
+  k ≤ K →
+    ObeliskPairing.Majorana.Majorana.transcript A H read ψ a k =
+      ObeliskPairing.Majorana.Majorana.transcript A H read φ a k
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.transcript_eq
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.sumRange : Nat → (Nat → Int) → Int :=
+fun (x : Nat) (x_1 : Nat → Int) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Int) → Int) x ObeliskPairing.Majorana.Majorana.sumRange._f x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.sumRange
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.sumRange_eq_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.sumRange_eq_zero
+
+/--
+info: ObeliskPairing.Majorana.Majorana.sumRange_eq_zero {N : Nat} {F : Nat → Int} (h : ∀ (k : Nat), k < N → F k = 0) :
+  ObeliskPairing.Majorana.Majorana.sumRange N F = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.sumRange_eq_zero
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.exists_ne_zero_of_sumRange' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.exists_ne_zero_of_sumRange
+
+/--
+info: ObeliskPairing.Majorana.Majorana.exists_ne_zero_of_sumRange {N : Nat} {F : Nat → Int}
+  (h : ObeliskPairing.Majorana.Majorana.sumRange N F ≠ 0) : ∃ (k : Nat), k < N ∧ F k ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.exists_ne_zero_of_sumRange
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.sumRange_single' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.sumRange_single
+
+/--
+info: ObeliskPairing.Majorana.Majorana.sumRange_single {N : Nat} (k0 : Nat) {F : Nat → Int}
+  (h : ∀ (k : Nat), k ≠ k0 → F k = 0) : ObeliskPairing.Majorana.Majorana.sumRange N F = if k0 < N then F k0 else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.sumRange_single
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.ne_zero_of_mul3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.ne_zero_of_mul3
+
+/--
+info: ObeliskPairing.Majorana.Majorana.ne_zero_of_mul3 {a b c : Int} (h : a * b * c ≠ 0) : a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.ne_zero_of_mul3
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.xor_xor_cancel' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.xor_xor_cancel
+
+/--
+info: ObeliskPairing.Majorana.Majorana.xor_xor_cancel (a b : Nat) : a ^^^ (a ^^^ b) = b
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.xor_xor_cancel
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.par : Nat → Nat → Bool :=
+fun (x x_1 : Nat) => Nat.brecOn (motive := fun (x : Nat) => Nat → Bool) x ObeliskPairing.Majorana.Majorana.par._f x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.par
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.cross : Nat → Nat → Nat → Bool :=
+fun (x x_1 x_2 : Nat) =>
+  Nat.brecOn (motive := fun (x : Nat) => Nat → Nat → Bool) x ObeliskPairing.Majorana.Majorana.cross._f x_1 x_2
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.cross
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.dot : Nat → Nat → Nat → Bool :=
+fun (x x_1 x_2 : Nat) =>
+  Nat.brecOn (motive := fun (x : Nat) => Nat → Nat → Bool) x ObeliskPairing.Majorana.Majorana.dot._f x_1 x_2
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.dot
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.sgn : Bool → Int :=
+fun (b : Bool) => if b = true then -1 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.sgn
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.kap : Nat → Nat → Nat → Int :=
+fun (n a b : Nat) =>
+  ObeliskPairing.Majorana.Majorana.sgn (ObeliskPairing.Majorana.Majorana.cross n a b) -
+    ObeliskPairing.Majorana.Majorana.sgn (ObeliskPairing.Majorana.Majorana.cross n b a)
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.kap
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.par_xor' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.par_xor
+
+/--
+info: ObeliskPairing.Majorana.Majorana.par_xor (a b n : Nat) :
+  ObeliskPairing.Majorana.Majorana.par n (a ^^^ b) =
+    (ObeliskPairing.Majorana.Majorana.par n a ^^ ObeliskPairing.Majorana.Majorana.par n b)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.par_xor
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.cross_xor_left' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.cross_xor_left
+
+/--
+info: ObeliskPairing.Majorana.Majorana.cross_xor_left (a b c n : Nat) :
+  ObeliskPairing.Majorana.Majorana.cross n (a ^^^ b) c =
+    (ObeliskPairing.Majorana.Majorana.cross n a c ^^ ObeliskPairing.Majorana.Majorana.cross n b c)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.cross_xor_left
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.cross_xor_right' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.cross_xor_right
+
+/--
+info: ObeliskPairing.Majorana.Majorana.cross_xor_right (a b c n : Nat) :
+  ObeliskPairing.Majorana.Majorana.cross n a (b ^^^ c) =
+    (ObeliskPairing.Majorana.Majorana.cross n a b ^^ ObeliskPairing.Majorana.Majorana.cross n a c)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.cross_xor_right
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.assoc_sign' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.assoc_sign
+
+/--
+info: ObeliskPairing.Majorana.Majorana.assoc_sign (n a b c : Nat) :
+  (ObeliskPairing.Majorana.Majorana.cross n a b ^^ ObeliskPairing.Majorana.Majorana.cross n (a ^^^ b) c) =
+    (ObeliskPairing.Majorana.Majorana.cross n b c ^^ ObeliskPairing.Majorana.Majorana.cross n a (b ^^^ c))
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.assoc_sign
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.cross_swap' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.cross_swap
+
+/--
+info: ObeliskPairing.Majorana.Majorana.cross_swap (a b n : Nat) :
+  (ObeliskPairing.Majorana.Majorana.cross n a b ^^ ObeliskPairing.Majorana.Majorana.cross n b a ^^
+      ObeliskPairing.Majorana.Majorana.dot n a b) =
+    (ObeliskPairing.Majorana.Majorana.par n a && ObeliskPairing.Majorana.Majorana.par n b)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.cross_swap
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.dot_eq_false' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.dot_eq_false
+
+/--
+info: ObeliskPairing.Majorana.Majorana.dot_eq_false {a b : Nat} (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false)
+  (n : Nat) : ObeliskPairing.Majorana.Majorana.dot n a b = false
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.dot_eq_false
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.kap_eq_zero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.kap_eq_zero
+
+/--
+info: ObeliskPairing.Majorana.Majorana.kap_eq_zero {n a b : Nat} (hd : ObeliskPairing.Majorana.Majorana.dot n a b = false)
+  (he : ObeliskPairing.Majorana.Majorana.par n a = false ∨ ObeliskPairing.Majorana.Majorana.par n b = false) :
+  ObeliskPairing.Majorana.Majorana.kap n a b = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.kap_eq_zero
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.kap_ne_zero_of_odd' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.kap_ne_zero_of_odd
+
+/--
+info: ObeliskPairing.Majorana.Majorana.kap_ne_zero_of_odd {n a b : Nat}
+  (hd : ObeliskPairing.Majorana.Majorana.dot n a b = false) (ha : ObeliskPairing.Majorana.Majorana.par n a = true)
+  (hb : ObeliskPairing.Majorana.Majorana.par n b = true) : ObeliskPairing.Majorana.Majorana.kap n a b ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.kap_ne_zero_of_odd
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.generators_square' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.generators_square
+
+/--
+info: ObeliskPairing.Majorana.Majorana.generators_square (i : Fin 6) :
+  ObeliskPairing.Majorana.Majorana.cross 6 (2 ^ (↑i : Nat)) (2 ^ (↑i : Nat)) = false
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.generators_square
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.generators_anticommute' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.generators_anticommute
+
+/--
+info: ObeliskPairing.Majorana.Majorana.generators_anticommute (i j : Fin 6) :
+  i ≠ j →
+    (ObeliskPairing.Majorana.Majorana.cross 6 (2 ^ (↑i : Nat)) (2 ^ (↑j : Nat)) ^^
+        ObeliskPairing.Majorana.Majorana.cross 6 (2 ^ (↑j : Nat)) (2 ^ (↑i : Nat))) =
+      true
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.generators_anticommute
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Op.ext'' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Op.ext'
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Op.ext' {n : Nat} {f g : ObeliskPairing.Majorana.Majorana.Op n}
+  (h : ∀ (m : Nat), f.coeff m = g.coeff m) : f = g
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Op.ext'
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.opZero : (n : Nat) → ObeliskPairing.Majorana.Majorana.Op n :=
+fun (n : Nat) => { coeff := fun (x : Nat) => 0, inBox := ⋯, even := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.opZero
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.opAdd : {n : Nat} →
+  ObeliskPairing.Majorana.Majorana.Op n →
+    ObeliskPairing.Majorana.Majorana.Op n → ObeliskPairing.Majorana.Majorana.Op n :=
+fun {n : Nat} (f g : ObeliskPairing.Majorana.Majorana.Op n) =>
+  { coeff := fun (m : Nat) => f.coeff m + g.coeff m, inBox := ⋯, even := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.opAdd
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.brTerm : Nat → (Nat → Int) → (Nat → Int) → Nat → Nat → Int :=
+fun (n : Nat) (f g : Nat → Int) (m m1 : Nat) =>
+  f m1 * g (m1 ^^^ m) * ObeliskPairing.Majorana.Majorana.kap n m1 (m1 ^^^ m)
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.brTerm
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.opBr : {n : Nat} →
+  ObeliskPairing.Majorana.Majorana.Op n →
+    ObeliskPairing.Majorana.Majorana.Op n → ObeliskPairing.Majorana.Majorana.Op n :=
+fun {n : Nat} (f g : ObeliskPairing.Majorana.Majorana.Op n) =>
+  {
+    coeff := fun (m : Nat) =>
+      ObeliskPairing.Majorana.Majorana.sumRange (2 ^ n) (ObeliskPairing.Majorana.Majorana.brTerm n f.coeff g.coeff m),
+    inBox := ⋯, even := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.opBr
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.OpSupp : {n : Nat} → ObeliskPairing.Majorana.Majorana.Op n → (Nat → Prop) → Prop :=
+fun {n : Nat} (f : ObeliskPairing.Majorana.Majorana.Op n) (X : Nat → Prop) =>
+  ∀ (m : Nat), f.coeff m ≠ 0 → ∀ (i : Nat), m.testBit i = true → X i
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.OpSupp
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.bit_split' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.bit_split
+
+/--
+info: ObeliskPairing.Majorana.Majorana.bit_split (m m1 i : Nat) (hi : m.testBit i = true) :
+  m1.testBit i = true ∨ (m1 ^^^ m).testBit i = true
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.bit_split
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.opAdd_supp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.opAdd_supp
+
+/--
+info: ObeliskPairing.Majorana.Majorana.opAdd_supp {n : Nat} {f g : ObeliskPairing.Majorana.Majorana.Op n} {X : Nat → Prop}
+  (hf : ObeliskPairing.Majorana.Majorana.OpSupp f X) (hg : ObeliskPairing.Majorana.Majorana.OpSupp g X) :
+  ObeliskPairing.Majorana.Majorana.OpSupp (ObeliskPairing.Majorana.Majorana.opAdd f g) X
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.opAdd_supp
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.opBr_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.opBr_supp
+
+/--
+info: ObeliskPairing.Majorana.Majorana.opBr_supp {n : Nat} {f g : ObeliskPairing.Majorana.Majorana.Op n} {X Y : Nat → Prop}
+  (hf : ObeliskPairing.Majorana.Majorana.OpSupp f X) (hg : ObeliskPairing.Majorana.Majorana.OpSupp g Y) :
+  ObeliskPairing.Majorana.Majorana.OpSupp (ObeliskPairing.Majorana.Majorana.opBr f g) fun (s : Nat) => X s ∨ Y s
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.opBr_supp
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.dot_false_of_disjoint' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.dot_false_of_disjoint
+
+/--
+info: ObeliskPairing.Majorana.Majorana.dot_false_of_disjoint {a b : Nat} {X Y : Nat → Prop}
+  (ha : ∀ (i : Nat), a.testBit i = true → X i) (hb : ∀ (i : Nat), b.testBit i = true → Y i)
+  (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) (n : Nat) : ObeliskPairing.Majorana.Majorana.dot n a b = false
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.dot_false_of_disjoint
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.opBr_disjoint' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.opBr_disjoint
+
+/--
+info: ObeliskPairing.Majorana.Majorana.opBr_disjoint {n : Nat} {f g : ObeliskPairing.Majorana.Majorana.Op n}
+  {X Y : Nat → Prop} (hf : ObeliskPairing.Majorana.Majorana.OpSupp f X)
+  (hg : ObeliskPairing.Majorana.Majorana.OpSupp g Y) (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) :
+  ObeliskPairing.Majorana.Majorana.opBr f g = ObeliskPairing.Majorana.Majorana.opZero n
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.opBr_disjoint
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.maj : (n : Nat) →
+  ObeliskPairing.Majorana.Majorana.LocalAlgebra Nat (ObeliskPairing.Majorana.Majorana.Op n) :=
+fun (n : Nat) =>
+  { zero := ObeliskPairing.Majorana.Majorana.opZero n, add := ObeliskPairing.Majorana.Majorana.opAdd,
+    br := ObeliskPairing.Majorana.Majorana.opBr, SuppIn := ObeliskPairing.Majorana.Majorana.OpSupp, mono := ⋯,
+    zero_supp := ⋯, add_supp := ⋯, br_supp := ⋯, br_disjoint := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.maj
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.single : (n : Nat) → Int → Nat → ObeliskPairing.Majorana.Majorana.Op n :=
+fun (n : Nat) (c : Int) (m0 : Nat) =>
+  { coeff := fun (m : Nat) => if m = m0 ∧ m0 < 2 ^ n ∧ ObeliskPairing.Majorana.Majorana.par n m0 = false then c else 0,
+    inBox := ⋯, even := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.single
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.single_supp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.single_supp
+
+/--
+info: ObeliskPairing.Majorana.Majorana.single_supp {n : Nat} (c : Int) (m0 : Nat) :
+  ObeliskPairing.Majorana.Majorana.OpSupp (ObeliskPairing.Majorana.Majorana.single n c m0) fun (i : Nat) =>
+    m0.testBit i = true
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.single_supp
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.opBr_single_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.opBr_single_coeff
+
+/--
+info: ObeliskPairing.Majorana.Majorana.opBr_single_coeff {n : Nat} (c : Int) (m0 : Nat)
+  (g : ObeliskPairing.Majorana.Majorana.Op n) (m : Nat) :
+  (ObeliskPairing.Majorana.Majorana.opBr (ObeliskPairing.Majorana.Majorana.single n c m0) g).coeff m =
+    if m0 < 2 ^ n ∧ ObeliskPairing.Majorana.Majorana.par n m0 = false then
+      c * g.coeff (m0 ^^^ m) * ObeliskPairing.Majorana.Majorana.kap n m0 (m0 ^^^ m)
+    else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.opBr_single_coeff
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.br_not_trivial' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.br_not_trivial
+
+/--
+info: ObeliskPairing.Majorana.Majorana.br_not_trivial :
+  (ObeliskPairing.Majorana.Majorana.opBr (ObeliskPairing.Majorana.Majorana.single 4 1 3)
+          (ObeliskPairing.Majorana.Majorana.single 4 1 6)).coeff
+      5 =
+    2
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.br_not_trivial
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.fZero : (n : Nat) → ObeliskPairing.Majorana.Majorana.FOp n :=
+fun (n : Nat) => { coeff := fun (x : Nat) => 0, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.fZero
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.fBr : {n : Nat} →
+  ObeliskPairing.Majorana.Majorana.FOp n →
+    ObeliskPairing.Majorana.Majorana.FOp n → ObeliskPairing.Majorana.Majorana.FOp n :=
+fun {n : Nat} (f g : ObeliskPairing.Majorana.Majorana.FOp n) =>
+  {
+    coeff := fun (m : Nat) =>
+      ObeliskPairing.Majorana.Majorana.sumRange (2 ^ n) (ObeliskPairing.Majorana.Majorana.brTerm n f.coeff g.coeff m),
+    inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.fBr
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.FSupp : {n : Nat} → ObeliskPairing.Majorana.Majorana.FOp n → (Nat → Prop) → Prop :=
+fun {n : Nat} (f : ObeliskPairing.Majorana.Majorana.FOp n) (X : Nat → Prop) =>
+  ∀ (m : Nat), f.coeff m ≠ 0 → ∀ (i : Nat), m.testBit i = true → X i
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.FSupp
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.fsingle : (n : Nat) → Nat → ObeliskPairing.Majorana.Majorana.FOp n :=
+fun (n m0 : Nat) => { coeff := fun (m : Nat) => if m = m0 ∧ m0 < 2 ^ n then 1 else 0, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.fsingle
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.fsingle_supp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.fsingle_supp
+
+/--
+info: ObeliskPairing.Majorana.Majorana.fsingle_supp {n : Nat} (m0 : Nat) :
+  ObeliskPairing.Majorana.Majorana.FSupp (ObeliskPairing.Majorana.Majorana.fsingle n m0) fun (i : Nat) =>
+    m0.testBit i = true
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.fsingle_supp
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.odd_pair_commutator' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.odd_pair_commutator
+
+/--
+info: ObeliskPairing.Majorana.Majorana.odd_pair_commutator :
+  (ObeliskPairing.Majorana.Majorana.fBr (ObeliskPairing.Majorana.Majorana.fsingle 4 1)
+          (ObeliskPairing.Majorana.Majorana.fsingle 4 2)).coeff
+      3 =
+    2
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.odd_pair_commutator
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.no_full_instance' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.no_full_instance
+
+/--
+info: ObeliskPairing.Majorana.Majorana.no_full_instance :
+  ¬∃ (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra Nat (ObeliskPairing.Majorana.Majorana.FOp 4)),
+      A.zero = ObeliskPairing.Majorana.Majorana.fZero 4 ∧
+        A.br = ObeliskPairing.Majorana.Majorana.fBr ∧ A.SuppIn = ObeliskPairing.Majorana.Majorana.FSupp
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.no_full_instance
+
+/--
+info: @[reducible] def ObeliskPairing.Majorana.Majorana.MSt : Type :=
+List (Int × Int × Nat)
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.MSt
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.gsum : List (Int × Int) → Int × Int :=
+fun (l : List (Int × Int)) => ((List.map Prod.fst l).sum, (List.map Prod.snd l).sum)
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.gsum
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.coefC : ObeliskPairing.Majorana.Majorana.MSt → Nat → Int × Int :=
+fun (ψ : ObeliskPairing.Majorana.Majorana.MSt) (L : Nat) =>
+  ObeliskPairing.Majorana.Majorana.gsum
+    (List.map (fun (t : Int × Int × Nat) => (t.fst, t.snd.fst))
+      (List.filter (fun (t : Int × Int × Nat) => t.snd.snd == L) ψ))
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.coefC
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.gprod : Nat →
+  ObeliskPairing.Majorana.Majorana.MSt → ObeliskPairing.Majorana.Majorana.MSt → Nat → Int × Int :=
+fun (n : Nat) (ψ φ : ObeliskPairing.Majorana.Majorana.MSt) (L : Nat) =>
+  ObeliskPairing.Majorana.Majorana.gsum
+    (List.flatMap
+      (fun (x : Int × Int × Nat) =>
+        List.filterMap
+          (fun (y : Int × Int × Nat) =>
+            if x.snd.snd ^^^ y.snd.snd = L then
+              some
+                (ObeliskPairing.Majorana.Majorana.sgn (ObeliskPairing.Majorana.Majorana.cross n x.snd.snd y.snd.snd) *
+                    (x.fst * y.fst - x.snd.fst * y.snd.fst),
+                  ObeliskPairing.Majorana.Majorana.sgn (ObeliskPairing.Majorana.Majorana.cross n x.snd.snd y.snd.snd) *
+                    (x.fst * y.snd.fst + x.snd.fst * y.fst))
+            else none)
+          φ)
+      ψ)
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.gprod
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.readC : Nat → ObeliskPairing.Majorana.Majorana.MSt → Nat → Int × Int :=
+fun (n : Nat) (ψ : ObeliskPairing.Majorana.Majorana.MSt) (L : Nat) =>
+  (ObeliskPairing.Majorana.Majorana.sgn (ObeliskPairing.Majorana.Majorana.cross n L L) *
+      (ObeliskPairing.Majorana.Majorana.coefC ψ L).fst,
+    ObeliskPairing.Majorana.Majorana.sgn (ObeliskPairing.Majorana.Majorana.cross n L L) *
+      (ObeliskPairing.Majorana.Majorana.coefC ψ L).snd)
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.readC
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.pairVal : Nat → Int → ObeliskPairing.Majorana.Majorana.MSt → Nat → Int × Int :=
+fun (n : Nat) (s : Int) (ψ : ObeliskPairing.Majorana.Majorana.MSt) (L : Nat) =>
+  (-(s * (ObeliskPairing.Majorana.Majorana.readC n ψ L).snd), s * (ObeliskPairing.Majorana.Majorana.readC n ψ L).fst)
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.pairVal
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.ovl : Nat →
+  ObeliskPairing.Majorana.Majorana.MSt → ObeliskPairing.Majorana.Majorana.MSt → Int × Int :=
+fun (n : Nat) (ψ φ : ObeliskPairing.Majorana.Majorana.MSt) =>
+  ObeliskPairing.Majorana.Majorana.gsum
+    (List.map
+      (fun (x : Int × Int × Nat) =>
+        (ObeliskPairing.Majorana.Majorana.sgn (ObeliskPairing.Majorana.Majorana.cross n x.snd.snd x.snd.snd) *
+            (x.fst * (ObeliskPairing.Majorana.Majorana.coefC φ x.snd.snd).fst -
+              x.snd.fst * (ObeliskPairing.Majorana.Majorana.coefC φ x.snd.snd).snd),
+          ObeliskPairing.Majorana.Majorana.sgn (ObeliskPairing.Majorana.Majorana.cross n x.snd.snd x.snd.snd) *
+            (x.fst * (ObeliskPairing.Majorana.Majorana.coefC φ x.snd.snd).snd +
+              x.snd.fst * (ObeliskPairing.Majorana.Majorana.coefC φ x.snd.snd).fst)))
+      ψ)
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.ovl
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.herm : Nat → ObeliskPairing.Majorana.Majorana.MSt → Bool :=
+fun (n : Nat) (ψ : ObeliskPairing.Majorana.Majorana.MSt) =>
+  List.all ψ fun (t : Int × Int × Nat) =>
+    if ObeliskPairing.Majorana.Majorana.cross n t.snd.snd t.snd.snd = true then t.fst == 0 else t.snd.fst == 0
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.herm
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.pairF : Nat → Nat → Int → ObeliskPairing.Majorana.Majorana.MSt :=
+fun (a b : Nat) (s : Int) => [(1, 0, 0), (0, s, 2 ^ a + 2 ^ b)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.pairF
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.A4 : ObeliskPairing.Majorana.Majorana.MSt :=
+[(1, 0, 0), (0, 1, 3), (0, 1, 12), (-1, 0, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.A4
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.B4 : ObeliskPairing.Majorana.Majorana.MSt :=
+[(1, 0, 0), (0, 1, 5), (0, -1, 10), (-1, 0, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.B4
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.C4 : ObeliskPairing.Majorana.Majorana.MSt :=
+[(1, 0, 0), (0, 1, 6), (0, 1, 9), (-1, 0, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.C4
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.B4plus : ObeliskPairing.Majorana.Majorana.MSt :=
+[(1, 0, 0), (0, 1, 5), (0, 1, 10), (1, 0, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.B4plus
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.states4_are_products' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.states4_are_products
+
+/--
+info: ObeliskPairing.Majorana.Majorana.states4_are_products :
+  (∀ (L : Fin 16),
+      ObeliskPairing.Majorana.Majorana.gprod 4 (ObeliskPairing.Majorana.Majorana.pairF 0 1 1)
+          (ObeliskPairing.Majorana.Majorana.pairF 2 3 1) (↑L : Nat) =
+        ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.A4 (↑L : Nat)) ∧
+    (∀ (L : Fin 16),
+        ObeliskPairing.Majorana.Majorana.gprod 4 (ObeliskPairing.Majorana.Majorana.pairF 0 2 1)
+            (ObeliskPairing.Majorana.Majorana.pairF 1 3 (-1)) (↑L : Nat) =
+          ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B4 (↑L : Nat)) ∧
+      (∀ (L : Fin 16),
+          ObeliskPairing.Majorana.Majorana.gprod 4 (ObeliskPairing.Majorana.Majorana.pairF 0 3 1)
+              (ObeliskPairing.Majorana.Majorana.pairF 1 2 1) (↑L : Nat) =
+            ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.C4 (↑L : Nat)) ∧
+        ∀ (L : Fin 16),
+          ObeliskPairing.Majorana.Majorana.gprod 4 (ObeliskPairing.Majorana.Majorana.pairF 0 2 1)
+              (ObeliskPairing.Majorana.Majorana.pairF 1 3 1) (↑L : Nat) =
+            ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B4plus (↑L : Nat)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.states4_are_products
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.states4_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.states4_pure
+
+/--
+info: ObeliskPairing.Majorana.Majorana.states4_pure :
+  ObeliskPairing.Majorana.Majorana.herm 4 ObeliskPairing.Majorana.Majorana.A4 = true ∧
+    ObeliskPairing.Majorana.Majorana.herm 4 ObeliskPairing.Majorana.Majorana.B4 = true ∧
+      ObeliskPairing.Majorana.Majorana.herm 4 ObeliskPairing.Majorana.Majorana.C4 = true ∧
+        ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.A4 0 = (1, 0) ∧
+          ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B4 0 = (1, 0) ∧
+            ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.C4 0 = (1, 0) ∧
+              (∀ (L : Fin 16),
+                  ObeliskPairing.Majorana.Majorana.gprod 4 ObeliskPairing.Majorana.Majorana.A4
+                      ObeliskPairing.Majorana.Majorana.A4 (↑L : Nat) =
+                    (4 * (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.A4 (↑L : Nat)).fst,
+                      4 *
+                        (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.A4 (↑L : Nat)).snd)) ∧
+                (∀ (L : Fin 16),
+                    ObeliskPairing.Majorana.Majorana.gprod 4 ObeliskPairing.Majorana.Majorana.B4
+                        ObeliskPairing.Majorana.Majorana.B4 (↑L : Nat) =
+                      (4 * (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B4 (↑L : Nat)).fst,
+                        4 *
+                          (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B4
+                              (↑L : Nat)).snd)) ∧
+                  ∀ (L : Fin 16),
+                    ObeliskPairing.Majorana.Majorana.gprod 4 ObeliskPairing.Majorana.Majorana.C4
+                        ObeliskPairing.Majorana.Majorana.C4 (↑L : Nat) =
+                      (4 * (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.C4 (↑L : Nat)).fst,
+                        4 * (ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.C4 (↑L : Nat)).snd)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.states4_pure
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.pairings_read_one' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.pairings_read_one
+
+/--
+info: ObeliskPairing.Majorana.Majorana.pairings_read_one :
+  ObeliskPairing.Majorana.Majorana.pairVal 4 1 ObeliskPairing.Majorana.Majorana.A4 3 = (1, 0) ∧
+    ObeliskPairing.Majorana.Majorana.pairVal 4 1 ObeliskPairing.Majorana.Majorana.A4 12 = (1, 0) ∧
+      ObeliskPairing.Majorana.Majorana.pairVal 4 1 ObeliskPairing.Majorana.Majorana.B4 5 = (1, 0) ∧
+        ObeliskPairing.Majorana.Majorana.pairVal 4 (-1) ObeliskPairing.Majorana.Majorana.B4 10 = (1, 0) ∧
+          ObeliskPairing.Majorana.Majorana.pairVal 4 1 ObeliskPairing.Majorana.Majorana.C4 9 = (1, 0) ∧
+            ObeliskPairing.Majorana.Majorana.pairVal 4 1 ObeliskPairing.Majorana.Majorana.C4 6 = (1, 0)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.pairings_read_one
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.parity_sectors' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.parity_sectors
+
+/--
+info: ObeliskPairing.Majorana.Majorana.parity_sectors :
+  ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.A4 15 = (-1, 0) ∧
+    ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.B4 15 = (-1, 0) ∧
+      ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.C4 15 = (-1, 0) ∧
+        ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.B4plus 15 = (1, 0)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.parity_sectors
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.one_majorana_zero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.one_majorana_zero
+
+/--
+info: ObeliskPairing.Majorana.Majorana.one_majorana_zero (i : Fin 4) :
+  ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.A4 (2 ^ (↑i : Nat)) = (0, 0) ∧
+    ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.B4 (2 ^ (↑i : Nat)) = (0, 0) ∧
+      ObeliskPairing.Majorana.Majorana.readC 4 ObeliskPairing.Majorana.Majorana.C4 (2 ^ (↑i : Nat)) = (0, 0)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.one_majorana_zero
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.angles_45' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.angles_45
+
+/--
+info: ObeliskPairing.Majorana.Majorana.angles_45 :
+  ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4 ObeliskPairing.Majorana.Majorana.B4 =
+      (2, 0) ∧
+    ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4 ObeliskPairing.Majorana.Majorana.C4 =
+        (2, 0) ∧
+      ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.B4 ObeliskPairing.Majorana.Majorana.C4 =
+          (2, 0) ∧
+        ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4 ObeliskPairing.Majorana.Majorana.A4 =
+            (4, 0) ∧
+          ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.B4
+                ObeliskPairing.Majorana.Majorana.B4 =
+              (4, 0) ∧
+            ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.C4
+                ObeliskPairing.Majorana.Majorana.C4 =
+              (4, 0)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.angles_45
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.allplus_90' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.allplus_90
+
+/--
+info: ObeliskPairing.Majorana.Majorana.allplus_90 :
+  ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4 ObeliskPairing.Majorana.Majorana.B4plus =
+      (0, 0) ∧
+    ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.C4 ObeliskPairing.Majorana.Majorana.B4plus =
+      (0, 0)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.allplus_90
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.G : Nat → Prop :=
+fun (s : Nat) => s = 0 ∨ s = 3 ∨ s = 4 ∨ s = 5
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.G
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.R : Nat → Prop :=
+fun (s : Nat) => s = 1 ∨ s = 2
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.R
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.adj : Nat → Nat → Prop :=
+fun (s t : Nat) =>
+  ObeliskPairing.Majorana.Majorana.G s ∧ ObeliskPairing.Majorana.Majorana.G t ∨
+    ObeliskPairing.Majorana.Majorana.R s ∧ ObeliskPairing.Majorana.Majorana.R t
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.adj
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.tm : (n : Nat) →
+  Int × Nat → ObeliskPairing.Majorana.Majorana.Op n × (Nat → Prop) :=
+fun (n : Nat) (p : Int × Nat) =>
+  (ObeliskPairing.Majorana.Majorana.single n p.fst p.snd, fun (i : Nat) => p.snd.testBit i = true)
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.tm
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.Lsep : List (Int × Nat) :=
+[(1, 9), (1, 24), (1, 48), (1, 6)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.Lsep
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.Lint : List (Int × Nat) :=
+ObeliskPairing.Majorana.Majorana.Lsep ++ [(1, 57)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.Lint
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.Lcpl : List (Int × Nat) :=
+ObeliskPairing.Majorana.Majorana.Lsep ++ [(1, 10)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.Lcpl
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.Hsep : List (ObeliskPairing.Majorana.Majorana.Op 6 × (Nat → Prop)) :=
+List.map (ObeliskPairing.Majorana.Majorana.tm 6) ObeliskPairing.Majorana.Majorana.Lsep
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.Hsep
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.Hint : List (ObeliskPairing.Majorana.Majorana.Op 6 × (Nat → Prop)) :=
+List.map (ObeliskPairing.Majorana.Majorana.tm 6) ObeliskPairing.Majorana.Majorana.Lint
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.Hint
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.Hcpl : List (ObeliskPairing.Majorana.Majorana.Op 6 × (Nat → Prop)) :=
+List.map (ObeliskPairing.Majorana.Majorana.tm 6) ObeliskPairing.Majorana.Majorana.Lcpl
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.Hcpl
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.bit_lt' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.bit_lt
+
+/--
+info: ObeliskPairing.Majorana.Majorana.bit_lt {m i : Nat} (hm : m < 64) (h : m.testBit i = true) : i < 6
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.bit_lt
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.local_of_labels' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.local_of_labels
+
+/--
+info: ObeliskPairing.Majorana.Majorana.local_of_labels (L : List (Int × Nat))
+  (hL :
+    ∀ (p : Int × Nat),
+      p ∈ L →
+        p.snd < 64 ∧
+          ∀ (s t : Fin 6),
+            p.snd.testBit (↑s : Nat) = true →
+              p.snd.testBit (↑t : Nat) = true →
+                (↑s : Nat) = (↑t : Nat) ∨ ObeliskPairing.Majorana.Majorana.adj (↑s : Nat) (↑t : Nat))
+  (t : ObeliskPairing.Majorana.Majorana.Op 6 × (Nat → Prop)) :
+  t ∈ List.map (ObeliskPairing.Majorana.Majorana.tm 6) L →
+    (ObeliskPairing.Majorana.Majorana.maj 6).SuppIn t.fst t.snd ∧
+      ObeliskPairing.Majorana.Majorana.IsLocal ObeliskPairing.Majorana.Majorana.adj t.snd
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.local_of_labels
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Lint_labels' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Lint_labels
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Lint_labels (p : Int × Nat) :
+  p ∈ ObeliskPairing.Majorana.Majorana.Lint →
+    p.snd < 64 ∧
+      ∀ (s t : Fin 6),
+        p.snd.testBit (↑s : Nat) = true →
+          p.snd.testBit (↑t : Nat) = true →
+            (↑s : Nat) = (↑t : Nat) ∨ ObeliskPairing.Majorana.Majorana.adj (↑s : Nat) (↑t : Nat)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Lint_labels
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Hint_local' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Hint_local
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Hint_local (t : ObeliskPairing.Majorana.Majorana.Op 6 × (Nat → Prop)) :
+  t ∈ ObeliskPairing.Majorana.Majorana.Hint →
+    (ObeliskPairing.Majorana.Majorana.maj 6).SuppIn t.fst t.snd ∧
+      ObeliskPairing.Majorana.Majorana.IsLocal ObeliskPairing.Majorana.Majorana.adj t.snd
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Hint_local
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Hsep_local' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Hsep_local
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Hsep_local (t : ObeliskPairing.Majorana.Majorana.Op 6 × (Nat → Prop)) :
+  t ∈ ObeliskPairing.Majorana.Majorana.Hsep →
+    (ObeliskPairing.Majorana.Majorana.maj 6).SuppIn t.fst t.snd ∧
+      ObeliskPairing.Majorana.Majorana.IsLocal ObeliskPairing.Majorana.Majorana.adj t.snd
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Hsep_local
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Lint_even' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Lint_even
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Lint_even (p : Int × Nat) :
+  p ∈ ObeliskPairing.Majorana.Majorana.Lint → ObeliskPairing.Majorana.Majorana.par 6 p.snd = false
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Lint_even
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.port : ObeliskPairing.Majorana.Majorana.Op 6 :=
+ObeliskPairing.Majorana.Majorana.single 6 1 17
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.port
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.P04 : Nat → Prop :=
+fun (s : Nat) => s = 0 ∨ s = 4
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.P04
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.port_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.port_supp
+
+/--
+info: ObeliskPairing.Majorana.Majorana.port_supp :
+  ObeliskPairing.Majorana.Majorana.OpSupp ObeliskPairing.Majorana.Majorana.port ObeliskPairing.Majorana.Majorana.P04
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.port_supp
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.ball_G' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.ball_G
+
+/--
+info: ObeliskPairing.Majorana.Majorana.ball_G (k s : Nat) :
+  ObeliskPairing.Majorana.Majorana.ball ObeliskPairing.Majorana.Majorana.adj k ObeliskPairing.Majorana.Majorana.P04 s →
+    ObeliskPairing.Majorana.Majorana.G s
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.ball_G
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Hint_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Hint_cone
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Hint_cone (k : Nat) :
+  ObeliskPairing.Majorana.Majorana.OpSupp
+    (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+      ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port)
+    (ObeliskPairing.Majorana.Majorana.ball ObeliskPairing.Majorana.Majorana.adj k ObeliskPairing.Majorana.Majorana.P04)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Hint_cone
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Hint_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Hint_far
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Hint_far (k : Nat) :
+  ObeliskPairing.Majorana.Majorana.opBr
+      (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+        ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port)
+      (ObeliskPairing.Majorana.Majorana.single 6 1 6) =
+    ObeliskPairing.Majorana.Majorana.opZero 6
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Hint_far
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.adF : Nat → List (Int × Nat) → (Nat → Int) → Nat → Int :=
+fun (n : Nat) (L : List (Int × Nat)) (a : Nat → Int) (m : Nat) =>
+  List.foldr
+    (fun (p : Int × Nat) (acc : Int) =>
+      (if p.snd < 2 ^ n ∧ ObeliskPairing.Majorana.Majorana.par n p.snd = false then
+          p.fst * a (p.snd ^^^ m) * ObeliskPairing.Majorana.Majorana.kap n p.snd (p.snd ^^^ m)
+        else 0) +
+        acc)
+    0 L
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.adF
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.adPowF : Nat → List (Int × Nat) → Nat → (Nat → Int) → Nat → Int :=
+fun (n : Nat) (L : List (Int × Nat)) (x : Nat) (x_1 : Nat → Int) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Int) → Nat → Int) x (ObeliskPairing.Majorana.Majorana.adPowF._f n L) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.adPowF
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.ad_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.ad_coeff
+
+/--
+info: ObeliskPairing.Majorana.Majorana.ad_coeff (L : List (Int × Nat)) (a : ObeliskPairing.Majorana.Majorana.Op 6) (m : Nat) :
+  (ObeliskPairing.Majorana.Majorana.ad (ObeliskPairing.Majorana.Majorana.maj 6)
+          (List.map (ObeliskPairing.Majorana.Majorana.tm 6) L) a).coeff
+      m =
+    ObeliskPairing.Majorana.Majorana.adF 6 L a.coeff m
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.ad_coeff
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.adPow_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.adPow_coeff
+
+/--
+info: ObeliskPairing.Majorana.Majorana.adPow_coeff (L : List (Int × Nat)) (k : Nat)
+  (a : ObeliskPairing.Majorana.Majorana.Op 6) :
+  (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+        (List.map (ObeliskPairing.Majorana.Majorana.tm 6) L) k a).coeff =
+    ObeliskPairing.Majorana.Majorana.adPowF 6 L k a.coeff
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.adPow_coeff
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Hint_reaches' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Hint_reaches
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Hint_reaches :
+  (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6) ObeliskPairing.Majorana.Majorana.Hint
+            1 ObeliskPairing.Majorana.Majorana.port).coeff
+        24 ≠
+      0 ∧
+    (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hint 1 ObeliskPairing.Majorana.Majorana.port).coeff
+        33 ≠
+      0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Hint_reaches
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.A6 : ObeliskPairing.Majorana.Majorana.MSt :=
+[(1, 0, 0), (0, 1, 3), (0, 1, 12), (-1, 0, 15), (0, 1, 48), (-1, 0, 51), (-1, 0, 60), (0, -1, 63)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.A6
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.B6 : ObeliskPairing.Majorana.Majorana.MSt :=
+[(1, 0, 0), (0, 1, 5), (0, -1, 10), (-1, 0, 15), (0, 1, 48), (-1, 0, 53), (1, 0, 58), (0, -1, 63)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.B6
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.C6 : ObeliskPairing.Majorana.Majorana.MSt :=
+[(1, 0, 0), (0, 1, 6), (0, 1, 9), (-1, 0, 15), (0, 1, 48), (-1, 0, 54), (-1, 0, 57), (0, -1, 63)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.C6
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.states6_are_products' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.states6_are_products
+
+/--
+info: ObeliskPairing.Majorana.Majorana.states6_are_products :
+  (∀ (L : Fin 64),
+      ObeliskPairing.Majorana.Majorana.gprod 6 ObeliskPairing.Majorana.Majorana.A4
+          (ObeliskPairing.Majorana.Majorana.pairF 4 5 1) (↑L : Nat) =
+        ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.A6 (↑L : Nat)) ∧
+    (∀ (L : Fin 64),
+        ObeliskPairing.Majorana.Majorana.gprod 6 ObeliskPairing.Majorana.Majorana.B4
+            (ObeliskPairing.Majorana.Majorana.pairF 4 5 1) (↑L : Nat) =
+          ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.B6 (↑L : Nat)) ∧
+      ∀ (L : Fin 64),
+        ObeliskPairing.Majorana.Majorana.gprod 6 ObeliskPairing.Majorana.Majorana.C4
+            (ObeliskPairing.Majorana.Majorana.pairF 4 5 1) (↑L : Nat) =
+          ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.C6 (↑L : Nat)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.states6_are_products
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.angles6_45' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.angles6_45
+
+/--
+info: ObeliskPairing.Majorana.Majorana.angles6_45 :
+  ObeliskPairing.Majorana.Majorana.ovl 6 ObeliskPairing.Majorana.Majorana.A6 ObeliskPairing.Majorana.Majorana.B6 =
+      (4, 0) ∧
+    ObeliskPairing.Majorana.Majorana.ovl 6 ObeliskPairing.Majorana.Majorana.A6 ObeliskPairing.Majorana.Majorana.C6 =
+        (4, 0) ∧
+      ObeliskPairing.Majorana.Majorana.ovl 6 ObeliskPairing.Majorana.Majorana.B6 ObeliskPairing.Majorana.Majorana.C6 =
+          (4, 0) ∧
+        ObeliskPairing.Majorana.Majorana.ovl 6 ObeliskPairing.Majorana.Majorana.A6 ObeliskPairing.Majorana.Majorana.A6 =
+          (8, 0)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.angles6_45
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.readW : (Int × Int × Nat → Int) →
+  ObeliskPairing.Majorana.Majorana.MSt → ObeliskPairing.Majorana.Majorana.Op 6 → Int :=
+fun (w : Int × Int × Nat → Int) (ψ : ObeliskPairing.Majorana.Majorana.MSt)
+    (b : ObeliskPairing.Majorana.Majorana.Op 6) =>
+  (List.map
+      (fun (t : Int × Int × Nat) =>
+        w t * ObeliskPairing.Majorana.Majorana.sgn (ObeliskPairing.Majorana.Majorana.cross 6 t.snd.snd t.snd.snd) *
+          b.coeff t.snd.snd)
+      ψ).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.readW
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.wRe : Int × Int × Nat → Int :=
+fun (t : Int × Int × Nat) => t.fst
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.wRe
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.wIm : Int × Int × Nat → Int :=
+fun (t : Int × Int × Nat) => t.snd.fst
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.wIm
+
+/--
+info: def ObeliskPairing.Majorana.Majorana.onG : Nat → Bool :=
+fun (m : Nat) => !m.testBit 1 && !m.testBit 2
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.onG
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.coeff_zero_offG' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.coeff_zero_offG
+
+/--
+info: ObeliskPairing.Majorana.Majorana.coeff_zero_offG {b : ObeliskPairing.Majorana.Majorana.Op 6}
+  (hb : ObeliskPairing.Majorana.Majorana.OpSupp b ObeliskPairing.Majorana.Majorana.G) {m : Nat}
+  (hoff : ObeliskPairing.Majorana.Majorana.onG m = false) : b.coeff m = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.coeff_zero_offG
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.sum_filter' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.sum_filter
+
+/--
+info: ObeliskPairing.Majorana.Majorana.sum_filter {α : Type} (l : List α) (p : α → Bool) (f : α → Int)
+  (h : ∀ (t : α), t ∈ l → p t = false → f t = 0) : (List.map f l).sum = (List.map f (List.filter p l)).sum
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.sum_filter
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.read_filter' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.read_filter
+
+/--
+info: ObeliskPairing.Majorana.Majorana.read_filter (w : Int × Int × Nat → Int) {b : ObeliskPairing.Majorana.Majorana.Op 6}
+  (hb : ObeliskPairing.Majorana.Majorana.OpSupp b ObeliskPairing.Majorana.Majorana.G)
+  (ψ : ObeliskPairing.Majorana.Majorana.MSt) :
+  ObeliskPairing.Majorana.Majorana.readW w ψ b =
+    ObeliskPairing.Majorana.Majorana.readW w
+      (List.filter (fun (t : Int × Int × Nat) => ObeliskPairing.Majorana.Majorana.onG t.snd.snd) ψ) b
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.read_filter
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.filter_A' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.filter_A
+
+/--
+info: ObeliskPairing.Majorana.Majorana.filter_A :
+  List.filter (fun (t : Int × Int × Nat) => ObeliskPairing.Majorana.Majorana.onG t.snd.snd)
+      ObeliskPairing.Majorana.Majorana.A6 =
+    [(1, 0, 0), (0, 1, 48)]
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.filter_A
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.filter_B' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.filter_B
+
+/--
+info: ObeliskPairing.Majorana.Majorana.filter_B :
+  List.filter (fun (t : Int × Int × Nat) => ObeliskPairing.Majorana.Majorana.onG t.snd.snd)
+      ObeliskPairing.Majorana.Majorana.B6 =
+    [(1, 0, 0), (0, 1, 48)]
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.filter_B
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.filter_C' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.filter_C
+
+/--
+info: ObeliskPairing.Majorana.Majorana.filter_C :
+  List.filter (fun (t : Int × Int × Nat) => ObeliskPairing.Majorana.Majorana.onG t.snd.snd)
+      ObeliskPairing.Majorana.Majorana.C6 =
+    [(1, 0, 0), (0, 1, 9), (0, 1, 48), (-1, 0, 57)]
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.filter_C
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.agree_AB' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.agree_AB
+
+/--
+info: ObeliskPairing.Majorana.Majorana.agree_AB (w : Int × Int × Nat → Int) (K : Nat)
+  (b : ObeliskPairing.Majorana.Majorana.Op 6) :
+  (ObeliskPairing.Majorana.Majorana.maj 6).SuppIn b
+      (ObeliskPairing.Majorana.Majorana.ball ObeliskPairing.Majorana.Majorana.adj K
+        ObeliskPairing.Majorana.Majorana.P04) →
+    ObeliskPairing.Majorana.Majorana.readW w ObeliskPairing.Majorana.Majorana.A6 b =
+      ObeliskPairing.Majorana.Majorana.readW w ObeliskPairing.Majorana.Majorana.B6 b
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.agree_AB
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.states_differ_offG' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.states_differ_offG
+
+/--
+info: ObeliskPairing.Majorana.Majorana.states_differ_offG :
+  ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.A6
+        (ObeliskPairing.Majorana.Majorana.single 6 1 3) =
+      -1 ∧
+    ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.B6
+        (ObeliskPairing.Majorana.Majorana.single 6 1 3) =
+      0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.states_differ_offG
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Hsep_blind_AB' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Hsep_blind_AB
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Hsep_blind_AB (k : Nat) :
+  ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.A6
+        (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hsep k ObeliskPairing.Majorana.Majorana.port) =
+      ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.B6
+        (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hsep k ObeliskPairing.Majorana.Majorana.port) ∧
+    ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.A6
+        (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hsep k ObeliskPairing.Majorana.Majorana.port) =
+      ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.B6
+        (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hsep k ObeliskPairing.Majorana.Majorana.port)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Hsep_blind_AB
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Hsep_transcripts_AB' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Hsep_transcripts_AB
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Hsep_transcripts_AB (K : Nat) :
+  ObeliskPairing.Majorana.Majorana.transcript (ObeliskPairing.Majorana.Majorana.maj 6)
+        ObeliskPairing.Majorana.Majorana.Hsep
+        (ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe)
+        ObeliskPairing.Majorana.Majorana.A6 ObeliskPairing.Majorana.Majorana.port K =
+      ObeliskPairing.Majorana.Majorana.transcript (ObeliskPairing.Majorana.Majorana.maj 6)
+        ObeliskPairing.Majorana.Majorana.Hsep
+        (ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe)
+        ObeliskPairing.Majorana.Majorana.B6 ObeliskPairing.Majorana.Majorana.port K ∧
+    ObeliskPairing.Majorana.Majorana.transcript (ObeliskPairing.Majorana.Majorana.maj 6)
+        ObeliskPairing.Majorana.Majorana.Hsep
+        (ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm)
+        ObeliskPairing.Majorana.Majorana.A6 ObeliskPairing.Majorana.Majorana.port K =
+      ObeliskPairing.Majorana.Majorana.transcript (ObeliskPairing.Majorana.Majorana.maj 6)
+        ObeliskPairing.Majorana.Majorana.Hsep
+        (ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm)
+        ObeliskPairing.Majorana.Majorana.B6 ObeliskPairing.Majorana.Majorana.port K
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Hsep_transcripts_AB
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Hint_blind_AB' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Hint_blind_AB
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Hint_blind_AB (k : Nat) :
+  ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.A6
+        (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port) =
+      ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.B6
+        (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port) ∧
+    ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.A6
+        (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port) =
+      ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.B6
+        (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hint k ObeliskPairing.Majorana.Majorana.port)
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Hint_blind_AB
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Hsep_moves_port' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Hsep_moves_port
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Hsep_moves_port :
+  (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6) ObeliskPairing.Majorana.Majorana.Hsep
+          1 ObeliskPairing.Majorana.Majorana.port).coeff
+      24 ≠
+    0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Hsep_moves_port
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Hsep_sees_C' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Hsep_sees_C
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Hsep_sees_C :
+  ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.A6
+        (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hsep 1 ObeliskPairing.Majorana.Majorana.port) =
+      0 ∧
+    ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.C6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hsep 1 ObeliskPairing.Majorana.Majorana.port) =
+        -2 ∧
+      ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.C6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hsep 1 ObeliskPairing.Majorana.Majorana.port) =
+        0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Hsep_sees_C
+
+/--
+info: 'ObeliskPairing.Majorana.Majorana.Hcpl_sees_AB' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Majorana.Majorana.Hcpl_sees_AB
+
+/--
+info: ObeliskPairing.Majorana.Majorana.Hcpl_sees_AB :
+  ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.A6
+        (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+          ObeliskPairing.Majorana.Majorana.Hcpl 2 ObeliskPairing.Majorana.Majorana.port) =
+      -4 ∧
+    ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wIm ObeliskPairing.Majorana.Majorana.B6
+          (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+            ObeliskPairing.Majorana.Majorana.Hcpl 2 ObeliskPairing.Majorana.Majorana.port) =
+        0 ∧
+      ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.A6
+            (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+              ObeliskPairing.Majorana.Majorana.Hcpl 2 ObeliskPairing.Majorana.Majorana.port) =
+          0 ∧
+        ObeliskPairing.Majorana.Majorana.readW ObeliskPairing.Majorana.Majorana.wRe ObeliskPairing.Majorana.Majorana.B6
+            (ObeliskPairing.Majorana.Majorana.adPow (ObeliskPairing.Majorana.Majorana.maj 6)
+              ObeliskPairing.Majorana.Majorana.Hcpl 2 ObeliskPairing.Majorana.Majorana.port) =
+          0
+-/
+#guard_msgs in
+#check ObeliskPairing.Majorana.Majorana.Hcpl_sees_AB
+
+/-! ## `Obelisk/Readings/Pairing/NoGate.lean` -/
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.no_hermitian_gate' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.no_hermitian_gate
+
+/--
+info: ObeliskPairing.NoGate.NoGate.no_hermitian_gate {V R : Type} (ip : V → V → R) (r0 : R) (z : V)
+  (hz : ∀ (y : V), ip z y = r0) (T : V → V) (herm : ∀ (x y : V), ip (T x) y = ip x (T y)) (σ σ' τ : V)
+  (hov : ip τ σ' ≠ r0) : ¬(T σ = σ' ∧ T τ = z)
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.no_hermitian_gate
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.Bounded : ObeliskPairing.NoGate.NoGate.Ratio →
+  ObeliskPairing.NoGate.NoGate.Cell → Prop :=
+fun (r : ObeliskPairing.NoGate.NoGate.Ratio) (c : ObeliskPairing.NoGate.NoGate.Cell) =>
+  c.x ≤ c.y ∧ r.q * c.y ≤ r.p * c.x
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.Bounded
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.rho2 : ObeliskPairing.NoGate.NoGate.Ratio :=
+{ p := 2, q := 1, q_pos := ObeliskPairing.NoGate.NoGate.rho2._proof_1,
+  q_le_p := ObeliskPairing.NoGate.NoGate.rho2._proof_2 }
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.rho2
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.sg : Bool → Bool → Int :=
+fun (a b : Bool) => if a = b then 0 else if b = true then 1 else -1
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.sg
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.prodL : List Int → Int :=
+fun (x : List Int) => List.brecOn x ObeliskPairing.NoGate.NoGate.prodL._f
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.prodL
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.tswap : {n : Nat} → Fin n → Fin n → Fin n → Fin n :=
+fun {n : Nat} (i j k : Fin n) => if k = i then j else if k = j then i else k
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.tswap
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.Psi : (n : Nat) → (Fin n → Fin n) → (Fin n → Bool) → (Fin n → Bool) → Int :=
+fun (n : Nat) (π : Fin n → Fin n) (lo up : Fin n → Bool) =>
+  ObeliskPairing.NoGate.NoGate.prodL
+    (List.map (fun (k : Fin n) => ObeliskPairing.NoGate.NoGate.sg (lo k) (up (π k))) (List.finRange n))
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.Psi
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.d4 : Fin 4 → Nat :=
+fun (k : Fin 4) => [3, 4, 5, 6].getD (↑k : Nat) 0
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.d4
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.u4 : Fin 4 → Nat :=
+fun (k : Fin 4) => [5, 6, 7, 8].getD (↑k : Nat) 0
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.u4
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.ofL : List (Fin 4) → Fin 4 → Fin 4 :=
+fun (l : List (Fin 4)) (k : Fin 4) => l.getD (↑k : Nat) 0
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.ofL
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.bits : Fin 16 → Fin 4 → Bool :=
+fun (b : Fin 16) (k : Fin 4) => (↑b : Nat).testBit (↑k : Nat)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.bits
+
+/--
+info: @[reducible] def ObeliskPairing.NoGate.NoGate.Vec : Type :=
+Fin 16 → Fin 16 → Int
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.Vec
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.sumF : (Fin 16 → Int) → Int :=
+fun (f : Fin 16 → Int) => (List.map f (List.finRange 16)).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.sumF
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.ipV : ObeliskPairing.NoGate.NoGate.Vec → ObeliskPairing.NoGate.NoGate.Vec → Int :=
+fun (f g : ObeliskPairing.NoGate.NoGate.Vec) =>
+  ObeliskPairing.NoGate.NoGate.sumF fun (lo : Fin 16) =>
+    ObeliskPairing.NoGate.NoGate.sumF fun (up : Fin 16) => f lo up * g lo up
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.ipV
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.zeroV : ObeliskPairing.NoGate.NoGate.Vec :=
+fun (x x_1 : Fin 16) => 0
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.zeroV
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.sum_map_zero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.sum_map_zero
+
+/--
+info: ObeliskPairing.NoGate.NoGate.sum_map_zero {α : Type} (f : α → Int) (l : List α) :
+  (∀ (t : α), t ∈ l → f t = 0) → (List.map f l).sum = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.sum_map_zero
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.ipV_zero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.ipV_zero
+
+/--
+info: ObeliskPairing.NoGate.NoGate.ipV_zero (y : ObeliskPairing.NoGate.NoGate.Vec) :
+  ObeliskPairing.NoGate.NoGate.ipV ObeliskPairing.NoGate.NoGate.zeroV y = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.ipV_zero
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.vec : List (Fin 4) → ObeliskPairing.NoGate.NoGate.Vec :=
+fun (l : List (Fin 4)) (lo up : Fin 16) =>
+  ObeliskPairing.NoGate.NoGate.Psi 4 (ObeliskPairing.NoGate.NoGate.ofL l) (ObeliskPairing.NoGate.NoGate.bits lo)
+    (ObeliskPairing.NoGate.NoGate.bits up)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.vec
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.admL : List (Fin 4) → Bool :=
+fun (l : List (Fin 4)) =>
+  (List.finRange 4).all fun (k : Fin 4) =>
+    decide
+      (ObeliskPairing.NoGate.NoGate.Bounded ObeliskPairing.NoGate.NoGate.rho2
+        { x := ObeliskPairing.NoGate.NoGate.d4 k,
+          y := ObeliskPairing.NoGate.NoGate.u4 (ObeliskPairing.NoGate.NoGate.ofL l k) })
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.admL
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.legalL : Fin 4 → Fin 4 → List (Fin 4) → Bool :=
+fun (i j : Fin 4) (l : List (Fin 4)) =>
+  decide
+      (ObeliskPairing.NoGate.NoGate.Bounded ObeliskPairing.NoGate.NoGate.rho2
+        { x := ObeliskPairing.NoGate.NoGate.d4 i,
+          y := ObeliskPairing.NoGate.NoGate.u4 (ObeliskPairing.NoGate.NoGate.ofL l j) }) &&
+    decide
+      (ObeliskPairing.NoGate.NoGate.Bounded ObeliskPairing.NoGate.NoGate.rho2
+        { x := ObeliskPairing.NoGate.NoGate.d4 j,
+          y := ObeliskPairing.NoGate.NoGate.u4 (ObeliskPairing.NoGate.NoGate.ofL l i) })
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.legalL
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.swapL : Fin 4 → Fin 4 → List (Fin 4) → List (Fin 4) :=
+fun (i j : Fin 4) (l : List (Fin 4)) =>
+  List.map (fun (k : Fin 4) => ObeliskPairing.NoGate.NoGate.ofL l (ObeliskPairing.NoGate.NoGate.tswap i j k))
+    (List.finRange 4)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.swapL
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.P10 : List (List (Fin 4)) :=
+[[0, 1, 2, 3], [0, 1, 3, 2], [0, 2, 1, 3], [0, 2, 3, 1], [0, 3, 1, 2], [0, 3, 2, 1], [1, 0, 2, 3], [1, 0, 3, 2],
+  [1, 2, 0, 3], [1, 3, 0, 2]]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.P10
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.P10_adm' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.P10_adm
+
+/--
+info: ObeliskPairing.NoGate.NoGate.P10_adm : ObeliskPairing.NoGate.NoGate.P10.all ObeliskPairing.NoGate.NoGate.admL = true
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.P10_adm
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.P10_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.P10_complete
+
+/--
+info: ObeliskPairing.NoGate.NoGate.P10_complete (a b c d : Fin 4) :
+  [a, b, c, d].Nodup →
+    ObeliskPairing.NoGate.NoGate.admL [a, b, c, d] = true → [a, b, c, d] ∈ ObeliskPairing.NoGate.NoGate.P10
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.P10_complete
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.legal_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.legal_closed
+
+/--
+info: ObeliskPairing.NoGate.NoGate.legal_closed (i j : Fin 4) (l : List (Fin 4)) :
+  l ∈ ObeliskPairing.NoGate.NoGate.P10 →
+    ObeliskPairing.NoGate.NoGate.legalL i j l = true →
+      ObeliskPairing.NoGate.NoGate.swapL i j l ∈ ObeliskPairing.NoGate.NoGate.P10
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.legal_closed
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.overlaps_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.overlaps_nonzero
+
+/--
+info: ObeliskPairing.NoGate.NoGate.overlaps_nonzero :
+  (ObeliskPairing.NoGate.NoGate.P10.all fun (a : List (Fin 4)) =>
+      ObeliskPairing.NoGate.NoGate.P10.all fun (b : List (Fin 4)) =>
+        ObeliskPairing.NoGate.NoGate.ipV (ObeliskPairing.NoGate.NoGate.vec a) (ObeliskPairing.NoGate.NoGate.vec b) !=
+          0) =
+    true
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.overlaps_nonzero
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.witness_01' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.witness_01
+
+/--
+info: ObeliskPairing.NoGate.NoGate.witness_01 :
+  ObeliskPairing.NoGate.NoGate.legalL 0 1 [0, 1, 2, 3] = true ∧
+    ObeliskPairing.NoGate.NoGate.legalL 0 1 [0, 2, 1, 3] = false ∧
+      ObeliskPairing.NoGate.NoGate.ipV (ObeliskPairing.NoGate.NoGate.vec [0, 2, 1, 3])
+          (ObeliskPairing.NoGate.NoGate.vec (ObeliskPairing.NoGate.NoGate.swapL 0 1 [0, 1, 2, 3])) =
+        4
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.witness_01
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.witness_rest' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.witness_rest
+
+/--
+info: ObeliskPairing.NoGate.NoGate.witness_rest :
+  ObeliskPairing.NoGate.NoGate.legalL 0 2 [0, 2, 1, 3] = true ∧
+    ObeliskPairing.NoGate.NoGate.legalL 0 2 [0, 1, 2, 3] = false ∧
+      ObeliskPairing.NoGate.NoGate.legalL 1 3 [0, 1, 2, 3] = true ∧
+        ObeliskPairing.NoGate.NoGate.legalL 1 3 [1, 0, 2, 3] = false ∧
+          ObeliskPairing.NoGate.NoGate.legalL 2 3 [0, 1, 2, 3] = true ∧
+            ObeliskPairing.NoGate.NoGate.legalL 2 3 [1, 2, 0, 3] = false
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.witness_rest
+
+/--
+info: def ObeliskPairing.NoGate.NoGate.Herm : (ObeliskPairing.NoGate.NoGate.Vec → ObeliskPairing.NoGate.NoGate.Vec) → Prop :=
+fun (T : ObeliskPairing.NoGate.NoGate.Vec → ObeliskPairing.NoGate.NoGate.Vec) =>
+  ∀ (x y : ObeliskPairing.NoGate.NoGate.Vec),
+    ObeliskPairing.NoGate.NoGate.ipV (T x) y = ObeliskPairing.NoGate.NoGate.ipV x (T y)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoGate.NoGate.Herm
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.overlap_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.overlap_ne
+
+/--
+info: ObeliskPairing.NoGate.NoGate.overlap_ne (a b : List (Fin 4)) (ha : a ∈ ObeliskPairing.NoGate.NoGate.P10)
+  (hb : b ∈ ObeliskPairing.NoGate.NoGate.P10) :
+  ObeliskPairing.NoGate.NoGate.ipV (ObeliskPairing.NoGate.NoGate.vec a) (ObeliskPairing.NoGate.NoGate.vec b) ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.overlap_ne
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.no_gate_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.no_gate_instance
+
+/--
+info: ObeliskPairing.NoGate.NoGate.no_gate_instance (i j : Fin 4) (σ τ : List (Fin 4))
+  (hσ : σ ∈ ObeliskPairing.NoGate.NoGate.P10) (hτ : τ ∈ ObeliskPairing.NoGate.NoGate.P10)
+  (hl : ObeliskPairing.NoGate.NoGate.legalL i j σ = true) (_hil : ObeliskPairing.NoGate.NoGate.legalL i j τ = false)
+  (T : ObeliskPairing.NoGate.NoGate.Vec → ObeliskPairing.NoGate.NoGate.Vec) (hT : ObeliskPairing.NoGate.NoGate.Herm T) :
+  ¬(T (ObeliskPairing.NoGate.NoGate.vec σ) =
+        ObeliskPairing.NoGate.NoGate.vec (ObeliskPairing.NoGate.NoGate.swapL i j σ) ∧
+      T (ObeliskPairing.NoGate.NoGate.vec τ) = ObeliskPairing.NoGate.NoGate.zeroV)
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.no_gate_instance
+
+/--
+info: 'ObeliskPairing.NoGate.NoGate.no_gate_01' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoGate.NoGate.no_gate_01
+
+/--
+info: ObeliskPairing.NoGate.NoGate.no_gate_01 (T : ObeliskPairing.NoGate.NoGate.Vec → ObeliskPairing.NoGate.NoGate.Vec)
+  (hT : ObeliskPairing.NoGate.NoGate.Herm T) :
+  ¬(T (ObeliskPairing.NoGate.NoGate.vec [0, 1, 2, 3]) =
+        ObeliskPairing.NoGate.NoGate.vec (ObeliskPairing.NoGate.NoGate.swapL 0 1 [0, 1, 2, 3]) ∧
+      T (ObeliskPairing.NoGate.NoGate.vec [0, 2, 1, 3]) = ObeliskPairing.NoGate.NoGate.zeroV)
+-/
+#guard_msgs in
+#check ObeliskPairing.NoGate.NoGate.no_gate_01
+
+/-! ## `Obelisk/Readings/Pairing/NoLink.lean` -/
+
+/--
+info: @[reducible] def ObeliskPairing.NoLink.NoLink.G : Type :=
+Int × Int
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.G
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.gadd : ObeliskPairing.NoLink.NoLink.G →
+  ObeliskPairing.NoLink.NoLink.G → ObeliskPairing.NoLink.NoLink.G :=
+fun (a b : ObeliskPairing.NoLink.NoLink.G) => (a.fst + b.fst, a.snd + b.snd)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.gadd
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.gmul : ObeliskPairing.NoLink.NoLink.G →
+  ObeliskPairing.NoLink.NoLink.G → ObeliskPairing.NoLink.NoLink.G :=
+fun (a b : ObeliskPairing.NoLink.NoLink.G) => (a.fst * b.fst - a.snd * b.snd, a.fst * b.snd + a.snd * b.fst)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.gmul
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.gconj : ObeliskPairing.NoLink.NoLink.G → ObeliskPairing.NoLink.NoLink.G :=
+fun (a : ObeliskPairing.NoLink.NoLink.G) => (a.fst, -a.snd)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.gconj
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.gI : ObeliskPairing.NoLink.NoLink.G :=
+(0, 1)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.gI
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.gneg : ObeliskPairing.NoLink.NoLink.G → ObeliskPairing.NoLink.NoLink.G :=
+fun (a : ObeliskPairing.NoLink.NoLink.G) => (-a.fst, -a.snd)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.gneg
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.gsmul : ObeliskPairing.NoLink.NoLink.G →
+  List ObeliskPairing.NoLink.NoLink.G → List ObeliskPairing.NoLink.NoLink.G :=
+fun (c : ObeliskPairing.NoLink.NoLink.G) (v : List ObeliskPairing.NoLink.NoLink.G) =>
+  List.map (ObeliskPairing.NoLink.NoLink.gmul c) v
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.gsmul
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.ip : List ObeliskPairing.NoLink.NoLink.G →
+  List ObeliskPairing.NoLink.NoLink.G → ObeliskPairing.NoLink.NoLink.G :=
+fun (x x_1 : List ObeliskPairing.NoLink.NoLink.G) =>
+  List.brecOn (motive := fun (x : List ObeliskPairing.NoLink.NoLink.G) =>
+    List ObeliskPairing.NoLink.NoLink.G → ObeliskPairing.NoLink.NoLink.G) x ObeliskPairing.NoLink.NoLink.ip._f x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.ip
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.tpOf : {V : Type} → (V → V → ObeliskPairing.NoLink.NoLink.G) → V → V → Int :=
+fun {V : Type} (ip' : V → V → ObeliskPairing.NoLink.NoLink.G) (u v : V) =>
+  (ip' u v).fst * (ip' u v).fst + (ip' u v).snd * (ip' u v).snd
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.tpOf
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.nmOf : {V : Type} → (V → V → ObeliskPairing.NoLink.NoLink.G) → V → Int :=
+fun {V : Type} (ip' : V → V → ObeliskPairing.NoLink.NoLink.G) (u : V) => (ip' u u).fst
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.nmOf
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.tp : List ObeliskPairing.NoLink.NoLink.G → List ObeliskPairing.NoLink.NoLink.G → Int :=
+fun (u v : List ObeliskPairing.NoLink.NoLink.G) => ObeliskPairing.NoLink.NoLink.tpOf ObeliskPairing.NoLink.NoLink.ip u v
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.tp
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.nm : List ObeliskPairing.NoLink.NoLink.G → Int :=
+fun (u : List ObeliskPairing.NoLink.NoLink.G) => ObeliskPairing.NoLink.NoLink.nmOf ObeliskPairing.NoLink.NoLink.ip u
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.nm
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.realV : List Int → List ObeliskPairing.NoLink.NoLink.G :=
+fun (l : List Int) => List.map (fun (x : Int) => (x, 0)) l
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.realV
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.par : Nat → Nat → Bool :=
+fun (x x_1 : Nat) => Nat.brecOn (motive := fun (x : Nat) => Nat → Bool) x ObeliskPairing.NoLink.NoLink.par._f x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.par
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.cross : Nat → Nat → Nat → Bool :=
+fun (x x_1 x_2 : Nat) =>
+  Nat.brecOn (motive := fun (x : Nat) => Nat → Nat → Bool) x ObeliskPairing.NoLink.NoLink.cross._f x_1 x_2
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.cross
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.sgn : Bool → Int :=
+fun (b : Bool) => if b = true then -1 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.sgn
+
+/--
+info: @[reducible] def ObeliskPairing.NoLink.NoLink.MSt : Type :=
+List (Int × Int × Nat)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.MSt
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.gsum : List (Int × Int) → Int × Int :=
+fun (l : List (Int × Int)) => ((List.map Prod.fst l).sum, (List.map Prod.snd l).sum)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.gsum
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.coefC : ObeliskPairing.NoLink.NoLink.MSt → Nat → Int × Int :=
+fun (ψ : ObeliskPairing.NoLink.NoLink.MSt) (L : Nat) =>
+  ObeliskPairing.NoLink.NoLink.gsum
+    (List.map (fun (t : Int × Int × Nat) => (t.fst, t.snd.fst))
+      (List.filter (fun (t : Int × Int × Nat) => t.snd.snd == L) ψ))
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.coefC
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.ovl : Nat →
+  ObeliskPairing.NoLink.NoLink.MSt → ObeliskPairing.NoLink.NoLink.MSt → Int × Int :=
+fun (n : Nat) (ψ φ : ObeliskPairing.NoLink.NoLink.MSt) =>
+  ObeliskPairing.NoLink.NoLink.gsum
+    (List.map
+      (fun (x : Int × Int × Nat) =>
+        (ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.cross n x.snd.snd x.snd.snd) *
+            (x.fst * (ObeliskPairing.NoLink.NoLink.coefC φ x.snd.snd).fst -
+              x.snd.fst * (ObeliskPairing.NoLink.NoLink.coefC φ x.snd.snd).snd),
+          ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.cross n x.snd.snd x.snd.snd) *
+            (x.fst * (ObeliskPairing.NoLink.NoLink.coefC φ x.snd.snd).snd +
+              x.snd.fst * (ObeliskPairing.NoLink.NoLink.coefC φ x.snd.snd).fst)))
+      ψ)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.ovl
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.A4 : ObeliskPairing.NoLink.NoLink.MSt :=
+[(1, 0, 0), (0, 1, 3), (0, 1, 12), (-1, 0, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.A4
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.B4 : ObeliskPairing.NoLink.NoLink.MSt :=
+[(1, 0, 0), (0, 1, 5), (0, -1, 10), (-1, 0, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.B4
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.C4 : ObeliskPairing.NoLink.NoLink.MSt :=
+[(1, 0, 0), (0, 1, 6), (0, 1, 9), (-1, 0, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.C4
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.maj_density_half' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.maj_density_half
+
+/--
+info: ObeliskPairing.NoLink.NoLink.maj_density_half :
+  ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.A4 = (4, 0) ∧
+    ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.B4 ObeliskPairing.NoLink.NoLink.B4 = (4, 0) ∧
+      ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.C4 ObeliskPairing.NoLink.NoLink.C4 = (4, 0) ∧
+        2 * (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.B4).fst =
+            (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.A4).fst ∧
+          2 * (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.C4).fst =
+              (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.A4).fst ∧
+            2 *
+                (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.B4
+                    ObeliskPairing.NoLink.NoLink.C4).fst =
+              (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.B4 ObeliskPairing.NoLink.NoLink.B4).fst
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.maj_density_half
+
+/--
+info: @[reducible] def ObeliskPairing.NoLink.NoLink.L : Type :=
+Fin 16
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.L
+
+/--
+info: @[reducible] def ObeliskPairing.NoLink.NoLink.State : Type :=
+ObeliskPairing.NoLink.NoLink.L → ObeliskPairing.NoLink.NoLink.L → Int
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.State
+
+/--
+info: @[reducible] def ObeliskPairing.NoLink.NoLink.Term : Type :=
+Int × ObeliskPairing.NoLink.NoLink.L × ObeliskPairing.NoLink.NoLink.L
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.Term
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.dot : ObeliskPairing.NoLink.NoLink.L → ObeliskPairing.NoLink.NoLink.L → Bool :=
+fun (a b : ObeliskPairing.NoLink.NoLink.L) =>
+  have c := (↑a : Nat) &&& (↑b : Nat);
+  c.testBit 0 ^^ c.testBit 1 ^^ c.testBit 2 ^^ c.testBit 3
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.dot
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.ofList : List ObeliskPairing.NoLink.NoLink.Term → ObeliskPairing.NoLink.NoLink.State :=
+fun (T : List ObeliskPairing.NoLink.NoLink.Term) (x z : ObeliskPairing.NoLink.NoLink.L) =>
+  (List.map (fun (t : ObeliskPairing.NoLink.NoLink.Term) => if t.snd.fst = x ∧ t.snd.snd = z then t.fst else 0) T).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.ofList
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.LA : List ObeliskPairing.NoLink.NoLink.Term :=
+[(1, 0, 0), (-1, 0, 3), (-1, 0, 12), (1, 0, 15), (-1, 3, 0), (1, 3, 3), (1, 3, 12), (-1, 3, 15), (-1, 12, 0),
+  (1, 12, 3), (1, 12, 12), (-1, 12, 15), (1, 15, 0), (-1, 15, 3), (-1, 15, 12), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.LA
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.LB : List ObeliskPairing.NoLink.NoLink.Term :=
+[(1, 0, 0), (-1, 0, 5), (-1, 0, 10), (1, 0, 15), (-1, 5, 0), (1, 5, 5), (1, 5, 10), (-1, 5, 15), (-1, 10, 0),
+  (1, 10, 5), (1, 10, 10), (-1, 10, 15), (1, 15, 0), (-1, 15, 5), (-1, 15, 10), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.LB
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.LC : List ObeliskPairing.NoLink.NoLink.Term :=
+[(1, 0, 0), (-1, 0, 6), (-1, 0, 9), (1, 0, 15), (-1, 6, 0), (1, 6, 6), (1, 6, 9), (-1, 6, 15), (-1, 9, 0), (1, 9, 6),
+  (1, 9, 9), (-1, 9, 15), (1, 15, 0), (-1, 15, 6), (-1, 15, 9), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.LC
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.ovlS : List ObeliskPairing.NoLink.NoLink.Term →
+  List ObeliskPairing.NoLink.NoLink.Term → Int :=
+fun (ψ φ : List ObeliskPairing.NoLink.NoLink.Term) =>
+  (List.map
+      (fun (t : ObeliskPairing.NoLink.NoLink.Term) =>
+        t.fst * ObeliskPairing.NoLink.NoLink.ofList φ t.snd.fst t.snd.snd *
+          ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.dot t.snd.snd t.snd.fst))
+      ψ).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.ovlS
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.singlet_density_quarter' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.singlet_density_quarter
+
+/--
+info: ObeliskPairing.NoLink.NoLink.singlet_density_quarter :
+  ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LA ObeliskPairing.NoLink.NoLink.LA = 16 ∧
+    ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LB ObeliskPairing.NoLink.NoLink.LB = 16 ∧
+      ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LC ObeliskPairing.NoLink.NoLink.LC = 16 ∧
+        4 * ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LA ObeliskPairing.NoLink.NoLink.LB = 16 ∧
+          4 * ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LA ObeliskPairing.NoLink.NoLink.LC = 16 ∧
+            4 * ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LB ObeliskPairing.NoLink.NoLink.LC = 16
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.singlet_density_quarter
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.aA : List ObeliskPairing.NoLink.NoLink.G :=
+[(0, 0), (0, 0), (0, 0), (1, 0)]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.aA
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.aB : List ObeliskPairing.NoLink.NoLink.G :=
+[(1, 0), (0, 0), (0, 0), (0, 1)]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.aB
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.aC : List ObeliskPairing.NoLink.NoLink.G :=
+[(1, 0), (0, 0), (0, 0), (-1, 0)]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.aC
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.gact : Nat →
+  List ObeliskPairing.NoLink.NoLink.G → List ObeliskPairing.NoLink.NoLink.G :=
+fun (i : Nat) (v : List ObeliskPairing.NoLink.NoLink.G) =>
+  match i, v with
+  | 0, [x0, x1, x2, x3] => [x2, x3, x0, x1]
+  | 1, [x0, x1, x2, x3] =>
+    [ObeliskPairing.NoLink.NoLink.gmul (ObeliskPairing.NoLink.NoLink.gneg ObeliskPairing.NoLink.NoLink.gI) x2,
+      ObeliskPairing.NoLink.NoLink.gmul (ObeliskPairing.NoLink.NoLink.gneg ObeliskPairing.NoLink.NoLink.gI) x3,
+      ObeliskPairing.NoLink.NoLink.gmul ObeliskPairing.NoLink.NoLink.gI x0,
+      ObeliskPairing.NoLink.NoLink.gmul ObeliskPairing.NoLink.NoLink.gI x1]
+  | 2, [x0, x1, x2, x3] => [x1, x0, ObeliskPairing.NoLink.NoLink.gneg x3, ObeliskPairing.NoLink.NoLink.gneg x2]
+  | 3, [x0, x1, x2, x3] =>
+    [ObeliskPairing.NoLink.NoLink.gmul (ObeliskPairing.NoLink.NoLink.gneg ObeliskPairing.NoLink.NoLink.gI) x1,
+      ObeliskPairing.NoLink.NoLink.gmul ObeliskPairing.NoLink.NoLink.gI x0,
+      ObeliskPairing.NoLink.NoLink.gmul ObeliskPairing.NoLink.NoLink.gI x3,
+      ObeliskPairing.NoLink.NoLink.gmul (ObeliskPairing.NoLink.NoLink.gneg ObeliskPairing.NoLink.NoLink.gI) x2]
+  | x, v => v
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.gact
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.gstr : Nat →
+  List ObeliskPairing.NoLink.NoLink.G → List ObeliskPairing.NoLink.NoLink.G :=
+fun (m : Nat) (v : List ObeliskPairing.NoLink.NoLink.G) =>
+  List.foldr
+    (fun (i : Nat) (acc : List ObeliskPairing.NoLink.NoLink.G) =>
+      if m.testBit i = true then ObeliskPairing.NoLink.NoLink.gact i acc else acc)
+    v (List.range 4)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.gstr
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.e : Nat → List ObeliskPairing.NoLink.NoLink.G :=
+fun (j : Nat) => List.map (fun (k : Nat) => if k = j then (1, 0) else (0, 0)) (List.range 4)
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.e
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.jw_matches_cross' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.jw_matches_cross
+
+/--
+info: ObeliskPairing.NoLink.NoLink.jw_matches_cross (a b : Fin 16) (j : Fin 4) :
+  ObeliskPairing.NoLink.NoLink.gstr (↑a : Nat)
+      (ObeliskPairing.NoLink.NoLink.gstr (↑b : Nat) (ObeliskPairing.NoLink.NoLink.e (↑j : Nat))) =
+    ObeliskPairing.NoLink.NoLink.gsmul
+      (ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.cross 4 (↑a : Nat) (↑b : Nat)), 0)
+      (ObeliskPairing.NoLink.NoLink.gstr ((↑a : Nat) ^^^ (↑b : Nat)) (ObeliskPairing.NoLink.NoLink.e (↑j : Nat)))
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.jw_matches_cross
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.maj_vectors_are_states' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.maj_vectors_are_states
+
+/--
+info: ObeliskPairing.NoLink.NoLink.maj_vectors_are_states (m : Fin 16) :
+  ObeliskPairing.NoLink.NoLink.gsmul (ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA, 0)
+        [ObeliskPairing.NoLink.NoLink.coefC ObeliskPairing.NoLink.NoLink.A4 (↑m : Nat)] =
+      ObeliskPairing.NoLink.NoLink.gsmul
+        (ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.cross 4 (↑m : Nat) (↑m : Nat)), 0)
+        [ObeliskPairing.NoLink.NoLink.ip ObeliskPairing.NoLink.NoLink.aA
+            (ObeliskPairing.NoLink.NoLink.gstr (↑m : Nat) ObeliskPairing.NoLink.NoLink.aA)] ∧
+    ObeliskPairing.NoLink.NoLink.gsmul (ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB, 0)
+          [ObeliskPairing.NoLink.NoLink.coefC ObeliskPairing.NoLink.NoLink.B4 (↑m : Nat)] =
+        ObeliskPairing.NoLink.NoLink.gsmul
+          (ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.cross 4 (↑m : Nat) (↑m : Nat)), 0)
+          [ObeliskPairing.NoLink.NoLink.ip ObeliskPairing.NoLink.NoLink.aB
+              (ObeliskPairing.NoLink.NoLink.gstr (↑m : Nat) ObeliskPairing.NoLink.NoLink.aB)] ∧
+      ObeliskPairing.NoLink.NoLink.gsmul (ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aC, 0)
+          [ObeliskPairing.NoLink.NoLink.coefC ObeliskPairing.NoLink.NoLink.C4 (↑m : Nat)] =
+        ObeliskPairing.NoLink.NoLink.gsmul
+          (ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.cross 4 (↑m : Nat) (↑m : Nat)), 0)
+          [ObeliskPairing.NoLink.NoLink.ip ObeliskPairing.NoLink.NoLink.aC
+              (ObeliskPairing.NoLink.NoLink.gstr (↑m : Nat) ObeliskPairing.NoLink.NoLink.aC)]
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.maj_vectors_are_states
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.sAi : List Int :=
+[0, 0, 0, 0, 0, 1, -1, 0, 0, -1, 1, 0, 0, 0, 0, 0]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.sAi
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.sBi : List Int :=
+[0, 0, 0, 1, 0, 0, -1, 0, 0, -1, 0, 0, 1, 0, 0, 0]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.sBi
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.sCi : List Int :=
+[0, 0, 0, 1, 0, -1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.sCi
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.sA : List ObeliskPairing.NoLink.NoLink.G :=
+ObeliskPairing.NoLink.NoLink.realV ObeliskPairing.NoLink.NoLink.sAi
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.sA
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.sB : List ObeliskPairing.NoLink.NoLink.G :=
+ObeliskPairing.NoLink.NoLink.realV ObeliskPairing.NoLink.NoLink.sBi
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.sB
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.sC : List ObeliskPairing.NoLink.NoLink.G :=
+ObeliskPairing.NoLink.NoLink.realV ObeliskPairing.NoLink.NoLink.sCi
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.sC
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.pauliExp : List Int →
+  ObeliskPairing.NoLink.NoLink.L → ObeliskPairing.NoLink.NoLink.L → Int :=
+fun (v : List Int) (x z : ObeliskPairing.NoLink.NoLink.L) =>
+  (List.map
+      (fun (k : Nat) =>
+        v.getD (k ^^^ (↑x : Nat)) 0 * v.getD k 0 *
+          ObeliskPairing.NoLink.NoLink.sgn (ObeliskPairing.NoLink.NoLink.dot z ⟨k % 16, ⋯⟩))
+      (List.range 16)).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.pauliExp
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.singlet_vectors_are_states' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.singlet_vectors_are_states
+
+/--
+info: ObeliskPairing.NoLink.NoLink.singlet_vectors_are_states (x z : ObeliskPairing.NoLink.NoLink.L) :
+  4 * ObeliskPairing.NoLink.NoLink.ofList ObeliskPairing.NoLink.NoLink.LA x z =
+      ObeliskPairing.NoLink.NoLink.pauliExp ObeliskPairing.NoLink.NoLink.sAi x z ∧
+    4 * ObeliskPairing.NoLink.NoLink.ofList ObeliskPairing.NoLink.NoLink.LB x z =
+        ObeliskPairing.NoLink.NoLink.pauliExp ObeliskPairing.NoLink.NoLink.sBi x z ∧
+      4 * ObeliskPairing.NoLink.NoLink.ofList ObeliskPairing.NoLink.NoLink.LC x z =
+        ObeliskPairing.NoLink.NoLink.pauliExp ObeliskPairing.NoLink.NoLink.sCi x z
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.singlet_vectors_are_states
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.maj_half' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.maj_half
+
+/--
+info: ObeliskPairing.NoLink.NoLink.maj_half :
+  2 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.aA ObeliskPairing.NoLink.NoLink.aB =
+      ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA *
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB ∧
+    2 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.aA ObeliskPairing.NoLink.NoLink.aC =
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA *
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aC ∧
+      2 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.aB ObeliskPairing.NoLink.NoLink.aC =
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB *
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aC
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.maj_half
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.singlet_quarter' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.singlet_quarter
+
+/--
+info: ObeliskPairing.NoLink.NoLink.singlet_quarter :
+  4 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.sA ObeliskPairing.NoLink.NoLink.sB =
+      ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sA *
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sB ∧
+    4 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.sA ObeliskPairing.NoLink.NoLink.sC =
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sA *
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sC ∧
+      4 * ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.sB ObeliskPairing.NoLink.NoLink.sC =
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sB *
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sC
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.singlet_quarter
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.spans_two' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.spans_two
+
+/--
+info: ObeliskPairing.NoLink.NoLink.spans_two :
+  ObeliskPairing.NoLink.NoLink.aC =
+      List.zipWith ObeliskPairing.NoLink.NoLink.gadd
+        (ObeliskPairing.NoLink.NoLink.gsmul (-1, -1) ObeliskPairing.NoLink.NoLink.aA) ObeliskPairing.NoLink.NoLink.aB ∧
+    ObeliskPairing.NoLink.NoLink.sC =
+        List.zipWith ObeliskPairing.NoLink.NoLink.gadd
+          (ObeliskPairing.NoLink.NoLink.gsmul (-1, 0) ObeliskPairing.NoLink.NoLink.sA) ObeliskPairing.NoLink.NoLink.sB ∧
+      ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA *
+              ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB -
+            ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.aA ObeliskPairing.NoLink.NoLink.aB =
+          1 ∧
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sA *
+              ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sB -
+            ObeliskPairing.NoLink.NoLink.tp ObeliskPairing.NoLink.NoLink.sA ObeliskPairing.NoLink.NoLink.sB =
+          12
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.spans_two
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.norms_ne_zero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.norms_ne_zero
+
+/--
+info: ObeliskPairing.NoLink.NoLink.norms_ne_zero :
+  ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA ≠ 0 ∧
+    ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB ≠ 0 ∧
+      ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aC ≠ 0 ∧
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sA ≠ 0 ∧
+          ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sB ≠ 0 ∧
+            ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.sC ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.norms_ne_zero
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.key' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.key
+
+/--
+info: ObeliskPairing.NoLink.NoLink.key (k₁ k₂ p q : Int) (hk : k₁ ≠ k₂) (hT : q * (k₁ * p) = p * (k₂ * q)) (hN : k₁ * p ≠ 0)
+  (hM : k₂ * q ≠ 0) : False
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.key
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.no_tp_map' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.no_tp_map
+
+/--
+info: ObeliskPairing.NoLink.NoLink.no_tp_map {V W : Type} (tp₁ : V → V → Int) (nm₁ : V → Int) (tp₂ : W → W → Int)
+  (nm₂ : W → Int) (T : V → W) (hT : ∀ (u v : V), tp₂ (T u) (T v) * (nm₁ u * nm₁ v) = tp₁ u v * (nm₂ (T u) * nm₂ (T v)))
+  (k₁ k₂ : Int) (hk : k₁ ≠ k₂) (a b : V) (h₁ : k₁ * tp₁ a b = nm₁ a * nm₁ b)
+  (h₂ : k₂ * tp₂ (T a) (T b) = nm₂ (T a) * nm₂ (T b)) (hN : nm₁ a * nm₁ b ≠ 0) (hM : nm₂ (T a) * nm₂ (T b) ≠ 0) : False
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.no_tp_map
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.isometry_tp' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.isometry_tp
+
+/--
+info: ObeliskPairing.NoLink.NoLink.isometry_tp {V W : Type} (ip₁ : V → V → ObeliskPairing.NoLink.NoLink.G)
+  (ip₂ : W → W → ObeliskPairing.NoLink.NoLink.G) (T : V → W) (hT : ∀ (u v : V), ip₂ (T u) (T v) = ip₁ u v) (u v : V) :
+  ObeliskPairing.NoLink.NoLink.tpOf ip₂ (T u) (T v) *
+      (ObeliskPairing.NoLink.NoLink.nmOf ip₁ u * ObeliskPairing.NoLink.NoLink.nmOf ip₁ v) =
+    ObeliskPairing.NoLink.NoLink.tpOf ip₁ u v *
+      (ObeliskPairing.NoLink.NoLink.nmOf ip₂ (T u) * ObeliskPairing.NoLink.NoLink.nmOf ip₂ (T v))
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.isometry_tp
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.no_isometry' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.no_isometry
+
+/--
+info: ObeliskPairing.NoLink.NoLink.no_isometry {V W : Type} (ip₁ : V → V → ObeliskPairing.NoLink.NoLink.G)
+  (ip₂ : W → W → ObeliskPairing.NoLink.NoLink.G) (T : V → W) (hT : ∀ (u v : V), ip₂ (T u) (T v) = ip₁ u v) (a b : V)
+  (h45 :
+    2 * ObeliskPairing.NoLink.NoLink.tpOf ip₁ a b =
+      ObeliskPairing.NoLink.NoLink.nmOf ip₁ a * ObeliskPairing.NoLink.NoLink.nmOf ip₁ b)
+  (h60 :
+    4 * ObeliskPairing.NoLink.NoLink.tpOf ip₂ (T a) (T b) =
+      ObeliskPairing.NoLink.NoLink.nmOf ip₂ (T a) * ObeliskPairing.NoLink.NoLink.nmOf ip₂ (T b))
+  (hN : ObeliskPairing.NoLink.NoLink.nmOf ip₁ a * ObeliskPairing.NoLink.NoLink.nmOf ip₁ b ≠ 0) : False
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.no_isometry
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.no_link_maj_to_singlet' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.no_link_maj_to_singlet
+
+/--
+info: ObeliskPairing.NoLink.NoLink.no_link_maj_to_singlet
+  (T : List ObeliskPairing.NoLink.NoLink.G → List ObeliskPairing.NoLink.NoLink.G)
+  (hT :
+    ∀ (u v : List ObeliskPairing.NoLink.NoLink.G),
+      ObeliskPairing.NoLink.NoLink.tp (T u) (T v) *
+          (ObeliskPairing.NoLink.NoLink.nm u * ObeliskPairing.NoLink.NoLink.nm v) =
+        ObeliskPairing.NoLink.NoLink.tp u v *
+          (ObeliskPairing.NoLink.NoLink.nm (T u) * ObeliskPairing.NoLink.NoLink.nm (T v))) :
+  ¬(T ObeliskPairing.NoLink.NoLink.aA = ObeliskPairing.NoLink.NoLink.sA ∧
+      T ObeliskPairing.NoLink.NoLink.aB = ObeliskPairing.NoLink.NoLink.sB ∧
+        T ObeliskPairing.NoLink.NoLink.aC = ObeliskPairing.NoLink.NoLink.sC)
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.no_link_maj_to_singlet
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.no_link_singlet_to_maj' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.no_link_singlet_to_maj
+
+/--
+info: ObeliskPairing.NoLink.NoLink.no_link_singlet_to_maj
+  (T : List ObeliskPairing.NoLink.NoLink.G → List ObeliskPairing.NoLink.NoLink.G)
+  (hT :
+    ∀ (u v : List ObeliskPairing.NoLink.NoLink.G),
+      ObeliskPairing.NoLink.NoLink.tp (T u) (T v) *
+          (ObeliskPairing.NoLink.NoLink.nm u * ObeliskPairing.NoLink.NoLink.nm v) =
+        ObeliskPairing.NoLink.NoLink.tp u v *
+          (ObeliskPairing.NoLink.NoLink.nm (T u) * ObeliskPairing.NoLink.NoLink.nm (T v))) :
+  ¬(T ObeliskPairing.NoLink.NoLink.sA = ObeliskPairing.NoLink.NoLink.aA ∧
+      T ObeliskPairing.NoLink.NoLink.sB = ObeliskPairing.NoLink.NoLink.aB ∧
+        T ObeliskPairing.NoLink.NoLink.sC = ObeliskPairing.NoLink.NoLink.aC)
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.no_link_singlet_to_maj
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.no_isometric_link' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.no_isometric_link
+
+/--
+info: ObeliskPairing.NoLink.NoLink.no_isometric_link
+  (T : List ObeliskPairing.NoLink.NoLink.G → List ObeliskPairing.NoLink.NoLink.G)
+  (hT :
+    ∀ (u v : List ObeliskPairing.NoLink.NoLink.G),
+      ObeliskPairing.NoLink.NoLink.ip (T u) (T v) = ObeliskPairing.NoLink.NoLink.ip u v)
+  (u v : List ObeliskPairing.NoLink.NoLink.G)
+  (h60 :
+    4 * ObeliskPairing.NoLink.NoLink.tp u v = ObeliskPairing.NoLink.NoLink.nm u * ObeliskPairing.NoLink.NoLink.nm v) :
+  ¬(T ObeliskPairing.NoLink.NoLink.aA = u ∧ T ObeliskPairing.NoLink.NoLink.aB = v)
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.no_isometric_link
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.Tm : List (List ObeliskPairing.NoLink.NoLink.G) :=
+[[], [], [], [(2, 0), (0, 0), (0, 0), (0, 0)], [], [(-1, -1), (0, 0), (0, 0), (1, -1)],
+  [(-1, 1), (0, 0), (0, 0), (-1, 1)], [], [], [(-1, 1), (0, 0), (0, 0), (-1, 1)], [(-1, -1), (0, 0), (0, 0), (1, -1)],
+  [], [(2, 0), (0, 0), (0, 0), (0, 0)], [], [], []]
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.Tm
+
+/--
+info: def ObeliskPairing.NoLink.NoLink.applyT : List ObeliskPairing.NoLink.NoLink.G → List ObeliskPairing.NoLink.NoLink.G :=
+fun (v : List ObeliskPairing.NoLink.NoLink.G) =>
+  List.map
+    (fun (row : List ObeliskPairing.NoLink.NoLink.G) =>
+      if row = [] then (0, 0) else ObeliskPairing.NoLink.NoLink.ip (List.map ObeliskPairing.NoLink.NoLink.gconj row) v)
+    ObeliskPairing.NoLink.NoLink.Tm
+-/
+#guard_msgs in
+#print ObeliskPairing.NoLink.NoLink.applyT
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.linear_link' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.linear_link
+
+/--
+info: ObeliskPairing.NoLink.NoLink.linear_link :
+  ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aA =
+      ObeliskPairing.NoLink.NoLink.gsmul (1, -1) ObeliskPairing.NoLink.NoLink.sA ∧
+    ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aB =
+        ObeliskPairing.NoLink.NoLink.gsmul (2, 0) ObeliskPairing.NoLink.NoLink.sB ∧
+      ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aC =
+        ObeliskPairing.NoLink.NoLink.gsmul (2, 0) ObeliskPairing.NoLink.NoLink.sC
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.linear_link
+
+/--
+info: 'ObeliskPairing.NoLink.NoLink.linear_link_not_isometric' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.NoLink.NoLink.linear_link_not_isometric
+
+/--
+info: ObeliskPairing.NoLink.NoLink.linear_link_not_isometric :
+  ObeliskPairing.NoLink.NoLink.nm (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aA) = 8 ∧
+    ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aA = 1 ∧
+      ObeliskPairing.NoLink.NoLink.nm (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aB) = 16 ∧
+        ObeliskPairing.NoLink.NoLink.nm ObeliskPairing.NoLink.NoLink.aB = 2 ∧
+          4 *
+              ObeliskPairing.NoLink.NoLink.tp (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aA)
+                (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aB) =
+            ObeliskPairing.NoLink.NoLink.nm (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aA) *
+              ObeliskPairing.NoLink.NoLink.nm (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aB)
+-/
+#guard_msgs in
+#check ObeliskPairing.NoLink.NoLink.linear_link_not_isometric
+
+/-! ## `Obelisk/Readings/Pairing/PairingCounterexamples.lean` -/
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Ratio →
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Cell → Prop :=
+fun (r : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Ratio)
+    (c : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Cell) =>
+  c.x ≤ c.y ∧ r.q * c.y ≤ r.p * c.x
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.touches : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Ratio →
+  Nat → Nat → Prop :=
+fun (r : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Ratio) (x u : Nat) =>
+  r.q * x ≤ r.p * u ∧ r.q * u ≤ r.p * x
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.touches
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.common_value_touches' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.common_value_touches
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.common_value_touches
+  (r : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Ratio) {d f y : Nat}
+  (hd : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := d, y := y })
+  (hf : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := f, y := y }) :
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.touches r d f
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.common_value_touches
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.relay_needs_touch' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.relay_needs_touch
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.relay_needs_touch
+  (r : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Ratio) (d e f : Nat)
+  (h :
+    ∃ (y : Nat),
+      (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := d, y := y } ∧
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := e, y := y }) ∧
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := e, y := y } ∧
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Bounded r { x := f, y := y }) :
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.touches r d f
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.relay_needs_touch
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rho2 : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Ratio :=
+{ p := 2, q := 1, q_pos := ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rho2._proof_1,
+  q_le_p := ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rho2._proof_2 }
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rho2
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.not_touch_2_5' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.not_touch_2_5
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.not_touch_2_5 :
+  ¬ObeliskPairing.PairingCounterexamples.PairingCounterexamples.touches
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rho2 2 5
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.not_touch_2_5
+
+/--
+info: @[reducible] def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L : Type :=
+Fin 16
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L
+
+/--
+info: @[reducible] def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State : Type :=
+ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L →
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L → Int
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State
+
+/--
+info: @[reducible] def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term : Type :=
+Int ×
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L ×
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.dot : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L →
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L → Bool :=
+fun (a b : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L) =>
+  have c := (↑a : Nat) &&& (↑b : Nat);
+  c.testBit 0 ^^ c.testBit 1 ^^ c.testBit 2 ^^ c.testBit 3
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.dot
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.sgn : Bool → Int :=
+fun (b : Bool) => if b = true then -1 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.sgn
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.kap : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L →
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L →
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L →
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L → Int :=
+fun (a b c d : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L) =>
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.sgn
+      (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.dot b c) -
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.sgn
+      (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.dot d a)
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.kap
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.step : List
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term →
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State →
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State :=
+fun (H : List ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term)
+    (ρ : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State)
+    (x z : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L) =>
+  (List.map
+      (fun (t : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term) =>
+        t.fst *
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x)
+              (t.snd.snd ^^^ z) *
+          ρ (t.snd.fst ^^^ x) (t.snd.snd ^^^ z))
+      H).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.step
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.read : List
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term →
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State → Int :=
+fun (O : List ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term)
+    (ρ : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State) =>
+  (List.map
+      (fun (t : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term) =>
+        t.fst *
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.sgn
+              (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.dot t.snd.snd t.snd.fst) *
+          ρ t.snd.fst t.snd.snd)
+      O).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.read
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ofList : List
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term →
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State :=
+fun (T : List ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term)
+    (x z : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L) =>
+  (List.map
+      (fun (t : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term) =>
+        if t.snd.fst = x ∧ t.snd.snd = z then t.fst else 0)
+      T).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ofList
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.LA : List
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term :=
+[(1, 0, 0), (-1, 0, 3), (-1, 0, 12), (1, 0, 15), (-1, 3, 0), (1, 3, 3), (1, 3, 12), (-1, 3, 15), (-1, 12, 0),
+  (1, 12, 3), (1, 12, 12), (-1, 12, 15), (1, 15, 0), (-1, 15, 3), (-1, 15, 12), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.LA
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.LB : List
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term :=
+[(1, 0, 0), (-1, 0, 5), (-1, 0, 10), (1, 0, 15), (-1, 5, 0), (1, 5, 5), (1, 5, 10), (-1, 5, 15), (-1, 10, 0),
+  (1, 10, 5), (1, 10, 10), (-1, 10, 15), (1, 15, 0), (-1, 15, 5), (-1, 15, 10), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.LB
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.LC : List
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term :=
+[(1, 0, 0), (-1, 0, 6), (-1, 0, 9), (1, 0, 15), (-1, 6, 0), (1, 6, 6), (1, 6, 9), (-1, 6, 15), (-1, 9, 0), (1, 9, 6),
+  (1, 9, 9), (-1, 9, 15), (1, 15, 0), (-1, 15, 6), (-1, 15, 9), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.LC
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State :=
+ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ofList
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.LA
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rB : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State :=
+ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ofList
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.LB
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rB
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rC : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State :=
+ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ofList
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.LC
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rC
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap2 : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L →
+  List ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term :=
+fun (m : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L) =>
+  [(1, 0, 0), (1, m, 0), (-1, m, m), (1, 0, m)]
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap2
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Zq : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L →
+  List ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term :=
+fun (m : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L) => [(1, 0, m)]
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Zq
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0 : List
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term :=
+ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Zq 1
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure : List
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term :=
+ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap2 6
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.it : List
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term →
+  Nat →
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State →
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State :=
+fun (H : List ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term) (x : Nat)
+    (x_1 : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State) =>
+  Nat.brecOn (motive := fun (x : Nat) =>
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State →
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State)
+    x (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.it._f H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.it
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr : List
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term →
+  List ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term →
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State → Nat → Int :=
+fun (H O : List ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Term)
+    (ρ : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.State) (k : Nat) =>
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.read O
+    (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.it H k ρ)
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_port_commutes' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_port_commutes
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_port_commutes
+  (x z : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L) :
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.step
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure
+      (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ofList
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0)
+      x z =
+    0
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_port_commutes
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_blind_all' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_blind_all
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_blind_all (k : Nat) :
+  k ≤ 4 →
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA k =
+        0 ∧
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rB k =
+          0 ∧
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0
+            ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rC k =
+          0
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.Hpure_blind_all
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.nbhd : {S : Type} →
+  (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.nbhd
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball : {S : Type} →
+  (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
+  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x
+    (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball._f adj) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.IsLocal : {S : Type} →
+  (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.IsLocal
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSep : Nat → Nat → Prop :=
+fun (t s : Nat) => t = 0 ∧ s = 3 ∨ t = 3 ∧ s = 0 ∨ t = 1 ∧ s = 2 ∨ t = 2 ∧ s = 1
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSep
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.sep_terms_local' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.sep_terms_local
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.sep_terms_local :
+  (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.IsLocal
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSep fun (s : Nat) => s = 0 ∨ s = 3) ∧
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.IsLocal
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSep fun (s : Nat) => s = 1 ∨ s = 2
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.sep_terms_local
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sep' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sep
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sep (K s : Nat) :
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSep K (fun (s : Nat) => s = 0) s →
+    s = 0 ∨ s = 3
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sep
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_03' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_03
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_03
+  (x z : ObeliskPairing.PairingCounterexamples.PairingCounterexamples.L) :
+  (↑x : Nat) &&& 6 = 0 →
+    (↑z : Nat) &&& 6 = 0 →
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA x z =
+        ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rB x z
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_03
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_C_03' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_C_03
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_C_03 :
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA 0 9 = 0 ∧
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rC 0 9 = -1
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_C_03
+
+/--
+info: def ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSym : Nat → Nat → Prop :=
+fun (t s : Nat) => t = 0 ∧ s = 1 ∨ t = 1 ∧ s = 0 ∨ t = 0 ∧ s = 2 ∨ t = 2 ∧ s = 0
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSym
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sym_has_1' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sym_has_1
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sym_has_1 :
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.adjSym 1 (fun (s : Nat) => s = 0) 1
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.ball_sym_has_1
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_01_differ' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_01_differ
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_01_differ :
+  ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA 0 3 = -1 ∧
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rB 0 3 = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.marg_AB_01_differ
+
+/--
+info: 'ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap01_alone_blind' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap01_alone_blind
+
+/--
+info: ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap01_alone_blind (k : Nat) :
+  k ≤ 4 →
+    ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr
+          (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap2 3)
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rA k =
+        0 ∧
+      ObeliskPairing.PairingCounterexamples.PairingCounterexamples.tr
+          (ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap2 3)
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.portZ0
+          ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rB k =
+        0
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingCounterexamples.PairingCounterexamples.swap01_alone_blind
+
+/-! ## `Obelisk/Readings/Pairing/PairingSpectator.lean` -/
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.spectator' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.spectator
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.spectator {S U O : Type} (σ : Obelisk.Ceiling.Sys S U O) (V : S → S)
+  (hstep : ∀ (x : S), V (σ.step x) = σ.step (V x)) (hinj : ∀ (u : U), V (σ.inj u) = σ.inj u)
+  (hadd : ∀ (x y : S), V (σ.add x y) = σ.add (V x) (V y)) (hread : ∀ (x : S), σ.read (V x) = σ.read x) (us : List U)
+  (x : S) : σ.read (σ.run (V x) us) = σ.read (σ.run x us)
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.spectator
+
+/--
+info: @[reducible] def ObeliskPairing.PairingSpectator.Spectator.L : Type :=
+Fin 16
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.L
+
+/--
+info: @[reducible] def ObeliskPairing.PairingSpectator.Spectator.State : Type :=
+ObeliskPairing.PairingSpectator.Spectator.L → ObeliskPairing.PairingSpectator.Spectator.L → Int
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.State
+
+/--
+info: @[reducible] def ObeliskPairing.PairingSpectator.Spectator.Term : Type :=
+Int × ObeliskPairing.PairingSpectator.Spectator.L × ObeliskPairing.PairingSpectator.Spectator.L
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.Term
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.dot : ObeliskPairing.PairingSpectator.Spectator.L →
+  ObeliskPairing.PairingSpectator.Spectator.L → Bool :=
+fun (a b : ObeliskPairing.PairingSpectator.Spectator.L) =>
+  have c := (↑a : Nat) &&& (↑b : Nat);
+  c.testBit 0 ^^ c.testBit 1 ^^ c.testBit 2 ^^ c.testBit 3
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.dot
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.sgn : Bool → Int :=
+fun (b : Bool) => if b = true then -1 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.sgn
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.kap : ObeliskPairing.PairingSpectator.Spectator.L →
+  ObeliskPairing.PairingSpectator.Spectator.L →
+    ObeliskPairing.PairingSpectator.Spectator.L → ObeliskPairing.PairingSpectator.Spectator.L → Int :=
+fun (a b c d : ObeliskPairing.PairingSpectator.Spectator.L) =>
+  ObeliskPairing.PairingSpectator.Spectator.sgn (ObeliskPairing.PairingSpectator.Spectator.dot b c) -
+    ObeliskPairing.PairingSpectator.Spectator.sgn (ObeliskPairing.PairingSpectator.Spectator.dot d a)
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.kap
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.step : List ObeliskPairing.PairingSpectator.Spectator.Term →
+  ObeliskPairing.PairingSpectator.Spectator.State → ObeliskPairing.PairingSpectator.Spectator.State :=
+fun (H : List ObeliskPairing.PairingSpectator.Spectator.Term) (ρ : ObeliskPairing.PairingSpectator.Spectator.State)
+    (x z : ObeliskPairing.PairingSpectator.Spectator.L) =>
+  (List.map
+      (fun (t : ObeliskPairing.PairingSpectator.Spectator.Term) =>
+        t.fst * ObeliskPairing.PairingSpectator.Spectator.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+          ρ (t.snd.fst ^^^ x) (t.snd.snd ^^^ z))
+      H).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.step
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.read : List ObeliskPairing.PairingSpectator.Spectator.Term →
+  ObeliskPairing.PairingSpectator.Spectator.State → Int :=
+fun (O : List ObeliskPairing.PairingSpectator.Spectator.Term) (ρ : ObeliskPairing.PairingSpectator.Spectator.State) =>
+  (List.map
+      (fun (t : ObeliskPairing.PairingSpectator.Spectator.Term) =>
+        t.fst *
+            ObeliskPairing.PairingSpectator.Spectator.sgn
+              (ObeliskPairing.PairingSpectator.Spectator.dot t.snd.snd t.snd.fst) *
+          ρ t.snd.fst t.snd.snd)
+      O).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.read
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.sys : List ObeliskPairing.PairingSpectator.Spectator.Term →
+  List ObeliskPairing.PairingSpectator.Spectator.Term →
+    ObeliskPairing.PairingSpectator.Spectator.State →
+      Obelisk.Ceiling.Sys ObeliskPairing.PairingSpectator.Spectator.State Int Int :=
+fun (H O : List ObeliskPairing.PairingSpectator.Spectator.Term) (D : ObeliskPairing.PairingSpectator.Spectator.State) =>
+  { step := ObeliskPairing.PairingSpectator.Spectator.step H,
+    inj := fun (u : Int) (x z : ObeliskPairing.PairingSpectator.Spectator.L) => u * D x z,
+    add :=
+      fun (f g : ObeliskPairing.PairingSpectator.Spectator.State) (x z : ObeliskPairing.PairingSpectator.Spectator.L) =>
+      f x z + g x z,
+    read := ObeliskPairing.PairingSpectator.Spectator.read O }
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.sys
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.relabel : (ObeliskPairing.PairingSpectator.Spectator.L →
+    ObeliskPairing.PairingSpectator.Spectator.L) →
+  ObeliskPairing.PairingSpectator.Spectator.State → ObeliskPairing.PairingSpectator.Spectator.State :=
+fun (p : ObeliskPairing.PairingSpectator.Spectator.L → ObeliskPairing.PairingSpectator.Spectator.L)
+    (ρ : ObeliskPairing.PairingSpectator.Spectator.State) (x z : ObeliskPairing.PairingSpectator.Spectator.L) =>
+  ρ (p x) (p z)
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.relabel
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.tmap : (ObeliskPairing.PairingSpectator.Spectator.L →
+    ObeliskPairing.PairingSpectator.Spectator.L) →
+  ObeliskPairing.PairingSpectator.Spectator.Term → ObeliskPairing.PairingSpectator.Spectator.Term :=
+fun (p : ObeliskPairing.PairingSpectator.Spectator.L → ObeliskPairing.PairingSpectator.Spectator.L)
+    (t : ObeliskPairing.PairingSpectator.Spectator.Term) =>
+  (t.fst, p t.snd.fst, p t.snd.snd)
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.tmap
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.perm_sum' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.perm_sum
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.perm_sum {l1 l2 : List Int} (h : l1.Perm l2) : l1.sum = l2.sum
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.perm_sum
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.step_relabel' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.step_relabel
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.step_relabel
+  (p : ObeliskPairing.PairingSpectator.Spectator.L → ObeliskPairing.PairingSpectator.Spectator.L)
+  (hinv : ∀ (a : ObeliskPairing.PairingSpectator.Spectator.L), p (p a) = a)
+  (hxor : ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L), p (a ^^^ b) = p a ^^^ p b)
+  (hdot :
+    ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L),
+      ObeliskPairing.PairingSpectator.Spectator.dot (p a) (p b) = ObeliskPairing.PairingSpectator.Spectator.dot a b)
+  (H : List ObeliskPairing.PairingSpectator.Spectator.Term)
+  (hH : (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap p) H).Perm H)
+  (ρ : ObeliskPairing.PairingSpectator.Spectator.State) :
+  ObeliskPairing.PairingSpectator.Spectator.relabel p (ObeliskPairing.PairingSpectator.Spectator.step H ρ) =
+    ObeliskPairing.PairingSpectator.Spectator.step H (ObeliskPairing.PairingSpectator.Spectator.relabel p ρ)
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.step_relabel
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.read_relabel' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.read_relabel
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.read_relabel
+  (p : ObeliskPairing.PairingSpectator.Spectator.L → ObeliskPairing.PairingSpectator.Spectator.L)
+  (hinv : ∀ (a : ObeliskPairing.PairingSpectator.Spectator.L), p (p a) = a)
+  (hxor : ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L), p (a ^^^ b) = p a ^^^ p b)
+  (hdot :
+    ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L),
+      ObeliskPairing.PairingSpectator.Spectator.dot (p a) (p b) = ObeliskPairing.PairingSpectator.Spectator.dot a b)
+  (O : List ObeliskPairing.PairingSpectator.Spectator.Term)
+  (hO : (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap p) O).Perm O)
+  (ρ : ObeliskPairing.PairingSpectator.Spectator.State) :
+  ObeliskPairing.PairingSpectator.Spectator.read O (ObeliskPairing.PairingSpectator.Spectator.relabel p ρ) =
+    ObeliskPairing.PairingSpectator.Spectator.read O ρ
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.read_relabel
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.relabel_spectator' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.relabel_spectator
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.relabel_spectator
+  (p : ObeliskPairing.PairingSpectator.Spectator.L → ObeliskPairing.PairingSpectator.Spectator.L)
+  (hinv : ∀ (a : ObeliskPairing.PairingSpectator.Spectator.L), p (p a) = a)
+  (hxor : ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L), p (a ^^^ b) = p a ^^^ p b)
+  (hdot :
+    ∀ (a b : ObeliskPairing.PairingSpectator.Spectator.L),
+      ObeliskPairing.PairingSpectator.Spectator.dot (p a) (p b) = ObeliskPairing.PairingSpectator.Spectator.dot a b)
+  (H O : List ObeliskPairing.PairingSpectator.Spectator.Term) (D : ObeliskPairing.PairingSpectator.Spectator.State)
+  (hH : (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap p) H).Perm H)
+  (hO : (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap p) O).Perm O)
+  (hD : ∀ (x z : ObeliskPairing.PairingSpectator.Spectator.L), D (p x) (p z) = D x z) (us : List Int)
+  (ρ : ObeliskPairing.PairingSpectator.Spectator.State) :
+  ObeliskPairing.PairingSpectator.Spectator.read O
+      ((ObeliskPairing.PairingSpectator.Spectator.sys H O D).run (ObeliskPairing.PairingSpectator.Spectator.relabel p ρ)
+        us) =
+    ObeliskPairing.PairingSpectator.Spectator.read O ((ObeliskPairing.PairingSpectator.Spectator.sys H O D).run ρ us)
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.relabel_spectator
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.pi12 : ObeliskPairing.PairingSpectator.Spectator.L →
+  ObeliskPairing.PairingSpectator.Spectator.L :=
+fun (a : ObeliskPairing.PairingSpectator.Spectator.L) =>
+  if (↑a : Nat).testBit 1 = (↑a : Nat).testBit 2 then a else a ^^^ 6
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.pi12
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.pi12_inv' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.pi12_inv
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.pi12_inv (a : ObeliskPairing.PairingSpectator.Spectator.L) :
+  ObeliskPairing.PairingSpectator.Spectator.pi12 (ObeliskPairing.PairingSpectator.Spectator.pi12 a) = a
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.pi12_inv
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.pi12_xor' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.pi12_xor
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.pi12_xor (a b : ObeliskPairing.PairingSpectator.Spectator.L) :
+  ObeliskPairing.PairingSpectator.Spectator.pi12 (a ^^^ b) =
+    ObeliskPairing.PairingSpectator.Spectator.pi12 a ^^^ ObeliskPairing.PairingSpectator.Spectator.pi12 b
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.pi12_xor
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.pi12_dot' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.pi12_dot
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.pi12_dot (a b : ObeliskPairing.PairingSpectator.Spectator.L) :
+  ObeliskPairing.PairingSpectator.Spectator.dot (ObeliskPairing.PairingSpectator.Spectator.pi12 a)
+      (ObeliskPairing.PairingSpectator.Spectator.pi12 b) =
+    ObeliskPairing.PairingSpectator.Spectator.dot a b
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.pi12_dot
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.ofList : List ObeliskPairing.PairingSpectator.Spectator.Term →
+  ObeliskPairing.PairingSpectator.Spectator.State :=
+fun (T : List ObeliskPairing.PairingSpectator.Spectator.Term) (x z : ObeliskPairing.PairingSpectator.Spectator.L) =>
+  (List.map
+      (fun (t : ObeliskPairing.PairingSpectator.Spectator.Term) => if t.snd.fst = x ∧ t.snd.snd = z then t.fst else 0)
+      T).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.ofList
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.LA : List ObeliskPairing.PairingSpectator.Spectator.Term :=
+[(1, 0, 0), (-1, 0, 3), (-1, 0, 12), (1, 0, 15), (-1, 3, 0), (1, 3, 3), (1, 3, 12), (-1, 3, 15), (-1, 12, 0),
+  (1, 12, 3), (1, 12, 12), (-1, 12, 15), (1, 15, 0), (-1, 15, 3), (-1, 15, 12), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.LA
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.LB : List ObeliskPairing.PairingSpectator.Spectator.Term :=
+[(1, 0, 0), (-1, 0, 5), (-1, 0, 10), (1, 0, 15), (-1, 5, 0), (1, 5, 5), (1, 5, 10), (-1, 5, 15), (-1, 10, 0),
+  (1, 10, 5), (1, 10, 10), (-1, 10, 15), (1, 15, 0), (-1, 15, 5), (-1, 15, 10), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.LB
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.LC : List ObeliskPairing.PairingSpectator.Spectator.Term :=
+[(1, 0, 0), (-1, 0, 6), (-1, 0, 9), (1, 0, 15), (-1, 6, 0), (1, 6, 6), (1, 6, 9), (-1, 6, 15), (-1, 9, 0), (1, 9, 6),
+  (1, 9, 9), (-1, 9, 15), (1, 15, 0), (-1, 15, 6), (-1, 15, 9), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.LC
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.rA : ObeliskPairing.PairingSpectator.Spectator.State :=
+ObeliskPairing.PairingSpectator.Spectator.ofList ObeliskPairing.PairingSpectator.Spectator.LA
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.rA
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.rB : ObeliskPairing.PairingSpectator.Spectator.State :=
+ObeliskPairing.PairingSpectator.Spectator.ofList ObeliskPairing.PairingSpectator.Spectator.LB
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.rB
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.rC : ObeliskPairing.PairingSpectator.Spectator.State :=
+ObeliskPairing.PairingSpectator.Spectator.ofList ObeliskPairing.PairingSpectator.Spectator.LC
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.rC
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.relabel_A' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.relabel_A
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.relabel_A :
+  ObeliskPairing.PairingSpectator.Spectator.relabel ObeliskPairing.PairingSpectator.Spectator.pi12
+      ObeliskPairing.PairingSpectator.Spectator.rA =
+    ObeliskPairing.PairingSpectator.Spectator.rB
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.relabel_A
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.swap2 : ObeliskPairing.PairingSpectator.Spectator.L →
+  List ObeliskPairing.PairingSpectator.Spectator.Term :=
+fun (m : ObeliskPairing.PairingSpectator.Spectator.L) => [(1, 0, 0), (1, m, 0), (-1, m, m), (1, 0, m)]
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.swap2
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.Zq : ObeliskPairing.PairingSpectator.Spectator.L →
+  List ObeliskPairing.PairingSpectator.Spectator.Term :=
+fun (m : ObeliskPairing.PairingSpectator.Spectator.L) => [(1, 0, m)]
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.Zq
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.portZ0 : List ObeliskPairing.PairingSpectator.Spectator.Term :=
+ObeliskPairing.PairingSpectator.Spectator.Zq 1
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.portZ0
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.portX0 : List ObeliskPairing.PairingSpectator.Spectator.Term :=
+[(1, 1, 0)]
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.portX0
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.portZ0Z1 : List ObeliskPairing.PairingSpectator.Spectator.Term :=
+ObeliskPairing.PairingSpectator.Spectator.Zq 3
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.portZ0Z1
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.Hsym : List ObeliskPairing.PairingSpectator.Spectator.Term :=
+ObeliskPairing.PairingSpectator.Spectator.swap2 3 ++ ObeliskPairing.PairingSpectator.Spectator.swap2 5 ++
+    ObeliskPairing.PairingSpectator.Spectator.Zq 2 ++
+  ObeliskPairing.PairingSpectator.Spectator.Zq 4
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.Hsym
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.Hpure : List ObeliskPairing.PairingSpectator.Spectator.Term :=
+ObeliskPairing.PairingSpectator.Spectator.swap2 6
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.Hpure
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.Hdep : List ObeliskPairing.PairingSpectator.Spectator.Term :=
+ObeliskPairing.PairingSpectator.Spectator.swap2 3 ++ ObeliskPairing.PairingSpectator.Spectator.Zq 2
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.Hdep
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.Hxx : List ObeliskPairing.PairingSpectator.Spectator.Term :=
+[(1, 3, 0)] ++ ObeliskPairing.PairingSpectator.Spectator.Zq 2
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.Hxx
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.Hsep : List ObeliskPairing.PairingSpectator.Spectator.Term :=
+[(1, 9, 0)] ++ ObeliskPairing.PairingSpectator.Spectator.Zq 8 ++ ObeliskPairing.PairingSpectator.Spectator.swap2 6 ++
+  ObeliskPairing.PairingSpectator.Spectator.Zq 2
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.Hsep
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.driveZ0 : ObeliskPairing.PairingSpectator.Spectator.State :=
+ObeliskPairing.PairingSpectator.Spectator.ofList ObeliskPairing.PairingSpectator.Spectator.portZ0
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.driveZ0
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.Hsym_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.Hsym_sym
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.Hsym_sym :
+  (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap ObeliskPairing.PairingSpectator.Spectator.pi12)
+        ObeliskPairing.PairingSpectator.Spectator.Hsym).Perm
+    ObeliskPairing.PairingSpectator.Spectator.Hsym
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.Hsym_sym
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.Hpure_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.Hpure_sym
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.Hpure_sym :
+  (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap ObeliskPairing.PairingSpectator.Spectator.pi12)
+        ObeliskPairing.PairingSpectator.Spectator.Hpure).Perm
+    ObeliskPairing.PairingSpectator.Spectator.Hpure
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.Hpure_sym
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.portZ0_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.portZ0_sym
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.portZ0_sym :
+  (List.map (ObeliskPairing.PairingSpectator.Spectator.tmap ObeliskPairing.PairingSpectator.Spectator.pi12)
+        ObeliskPairing.PairingSpectator.Spectator.portZ0).Perm
+    ObeliskPairing.PairingSpectator.Spectator.portZ0
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.portZ0_sym
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.driveZ0_sym' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.driveZ0_sym
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.driveZ0_sym (x z : ObeliskPairing.PairingSpectator.Spectator.L) :
+  ObeliskPairing.PairingSpectator.Spectator.driveZ0 (ObeliskPairing.PairingSpectator.Spectator.pi12 x)
+      (ObeliskPairing.PairingSpectator.Spectator.pi12 z) =
+    ObeliskPairing.PairingSpectator.Spectator.driveZ0 x z
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.driveZ0_sym
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.Hsym_blind_AB' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.Hsym_blind_AB
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.Hsym_blind_AB (us : List Int) :
+  ObeliskPairing.PairingSpectator.Spectator.read ObeliskPairing.PairingSpectator.Spectator.portZ0
+      ((ObeliskPairing.PairingSpectator.Spectator.sys ObeliskPairing.PairingSpectator.Spectator.Hsym
+            ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.driveZ0).run
+        ObeliskPairing.PairingSpectator.Spectator.rB us) =
+    ObeliskPairing.PairingSpectator.Spectator.read ObeliskPairing.PairingSpectator.Spectator.portZ0
+      ((ObeliskPairing.PairingSpectator.Spectator.sys ObeliskPairing.PairingSpectator.Spectator.Hsym
+            ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.driveZ0).run
+        ObeliskPairing.PairingSpectator.Spectator.rA us)
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.Hsym_blind_AB
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.Hpure_blind_AB' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.Hpure_blind_AB
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.Hpure_blind_AB (us : List Int) :
+  ObeliskPairing.PairingSpectator.Spectator.read ObeliskPairing.PairingSpectator.Spectator.portZ0
+      ((ObeliskPairing.PairingSpectator.Spectator.sys ObeliskPairing.PairingSpectator.Spectator.Hpure
+            ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.driveZ0).run
+        ObeliskPairing.PairingSpectator.Spectator.rB us) =
+    ObeliskPairing.PairingSpectator.Spectator.read ObeliskPairing.PairingSpectator.Spectator.portZ0
+      ((ObeliskPairing.PairingSpectator.Spectator.sys ObeliskPairing.PairingSpectator.Spectator.Hpure
+            ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.driveZ0).run
+        ObeliskPairing.PairingSpectator.Spectator.rA us)
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.Hpure_blind_AB
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.zeroD : ObeliskPairing.PairingSpectator.Spectator.State :=
+fun (x x_1 : ObeliskPairing.PairingSpectator.Spectator.L) => 0
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.zeroD
+
+/--
+info: def ObeliskPairing.PairingSpectator.Spectator.tr : List ObeliskPairing.PairingSpectator.Spectator.Term →
+  List ObeliskPairing.PairingSpectator.Spectator.Term → ObeliskPairing.PairingSpectator.Spectator.State → Nat → Int :=
+fun (H O : List ObeliskPairing.PairingSpectator.Spectator.Term) (ρ : ObeliskPairing.PairingSpectator.Spectator.State)
+    (k : Nat) =>
+  ObeliskPairing.PairingSpectator.Spectator.read O
+    ((ObeliskPairing.PairingSpectator.Spectator.sys H O ObeliskPairing.PairingSpectator.Spectator.zeroD).run ρ
+      (List.replicate k 0))
+-/
+#guard_msgs in
+#print ObeliskPairing.PairingSpectator.Spectator.tr
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.one_endpoint_blind_0' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.one_endpoint_blind_0
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.one_endpoint_blind_0 :
+  ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portZ0
+        ObeliskPairing.PairingSpectator.Spectator.rA 0 =
+      0 ∧
+    ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portZ0
+          ObeliskPairing.PairingSpectator.Spectator.rB 0 =
+        0 ∧
+      ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portZ0
+            ObeliskPairing.PairingSpectator.Spectator.rC 0 =
+          0 ∧
+        ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portX0
+              ObeliskPairing.PairingSpectator.Spectator.rA 0 =
+            0 ∧
+          ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portX0
+                ObeliskPairing.PairingSpectator.Spectator.rB 0 =
+              0 ∧
+            ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portX0
+                ObeliskPairing.PairingSpectator.Spectator.rC 0 =
+              0
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.one_endpoint_blind_0
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.two_endpoint_sees' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.two_endpoint_sees
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.two_endpoint_sees :
+  ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portZ0Z1
+        ObeliskPairing.PairingSpectator.Spectator.rA 0 =
+      -1 ∧
+    ObeliskPairing.PairingSpectator.Spectator.tr [] ObeliskPairing.PairingSpectator.Spectator.portZ0Z1
+        ObeliskPairing.PairingSpectator.Spectator.rB 0 =
+      0
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.two_endpoint_sees
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.Hdep_sees' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.Hdep_sees
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.Hdep_sees :
+  ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hdep
+        ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rA 2 =
+      -8 ∧
+    ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hdep
+        ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rB 2 =
+      0
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.Hdep_sees
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.Hxx_sees' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.Hxx_sees
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.Hxx_sees :
+  ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hxx
+        ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rA 2 =
+      -4 ∧
+    ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hxx
+        ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rB 2 =
+      0
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.Hxx_sees
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.Hsym_sees_C' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.Hsym_sees_C
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.Hsym_sees_C :
+  ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsym
+        ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rA 2 =
+      -8 ∧
+    ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsym
+        ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rC 2 =
+      0
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.Hsym_sees_C
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.Hsep_equal_AB_upto4' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.Hsep_equal_AB_upto4
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.Hsep_equal_AB_upto4 (k : Nat) :
+  k ≤ 4 →
+    ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsep
+        ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rA k =
+      ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsep
+        ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rB k
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.Hsep_equal_AB_upto4
+
+/--
+info: 'ObeliskPairing.PairingSpectator.Spectator.Hsep_sees_C' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PairingSpectator.Spectator.Hsep_sees_C
+
+/--
+info: ObeliskPairing.PairingSpectator.Spectator.Hsep_sees_C :
+  ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsep
+        ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rA 2 =
+      0 ∧
+    ObeliskPairing.PairingSpectator.Spectator.tr ObeliskPairing.PairingSpectator.Spectator.Hsep
+        ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rC 2 =
+      -4
+-/
+#guard_msgs in
+#check ObeliskPairing.PairingSpectator.Spectator.Hsep_sees_C
+
+/-! ## `Obelisk/Readings/Pairing/Pairings.lean` -/
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.nbhd
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
+  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x (ObeliskPairing.Pairings.Pairings.ball._f adj) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.ball
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.IsLocal
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.ad : {S Op : Type} →
+  ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) =>
+  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.ad
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.adPow : {S Op : Type} →
+  ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (x : Nat)
+    (x_1 : Op) =>
+  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.Pairings.Pairings.adPow._f A H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.adPow
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.ad_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.ad_supp
+
+/--
+info: ObeliskPairing.Pairings.Pairings.ad_supp {S Op : Type} (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Pairings.Pairings.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+  A.SuppIn (ObeliskPairing.Pairings.Pairings.ad A H a) (ObeliskPairing.Pairings.Pairings.nbhd adj X)
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.ad_supp
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.adPow_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.adPow_supp
+
+/--
+info: ObeliskPairing.Pairings.Pairings.adPow_supp {S Op : Type} (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Pairings.Pairings.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+  A.SuppIn (ObeliskPairing.Pairings.Pairings.adPow A H k a) (ObeliskPairing.Pairings.Pairings.ball adj k X)
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.adPow_supp
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.outside_cone_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.outside_cone_commutes
+
+/--
+info: ObeliskPairing.Pairings.Pairings.outside_cone_commutes {S Op : Type}
+  (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.Pairings.Pairings.IsLocal adj t.snd)
+  (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+  (hfar : ∀ (s : S), ¬(ObeliskPairing.Pairings.Pairings.ball adj k X s ∧ Y s)) :
+  A.br (ObeliskPairing.Pairings.Pairings.adPow A H k a) b = A.zero
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.outside_cone_commutes
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.sumRange : Nat → (Nat → Int) → Int :=
+fun (x : Nat) (x_1 : Nat → Int) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Int) → Int) x ObeliskPairing.Pairings.Pairings.sumRange._f x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.sumRange
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.sumRange_eq_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.sumRange_eq_zero
+
+/--
+info: ObeliskPairing.Pairings.Pairings.sumRange_eq_zero {N : Nat} {F : Nat → Int} (h : ∀ (k : Nat), k < N → F k = 0) :
+  ObeliskPairing.Pairings.Pairings.sumRange N F = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.sumRange_eq_zero
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_sumRange' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_sumRange
+
+/--
+info: ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_sumRange {N : Nat} {F : Nat → Int}
+  (h : ObeliskPairing.Pairings.Pairings.sumRange N F ≠ 0) : ∃ (k : Nat), k < N ∧ F k ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_sumRange
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.sumRange_single' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.sumRange_single
+
+/--
+info: ObeliskPairing.Pairings.Pairings.sumRange_single {N : Nat} (k0 : Nat) {F : Nat → Int}
+  (h : ∀ (k : Nat), k ≠ k0 → F k = 0) : ObeliskPairing.Pairings.Pairings.sumRange N F = if k0 < N then F k0 else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.sumRange_single
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.boxSum : Nat → (Nat → Nat → Int) → Int :=
+fun (n : Nat) (F : Nat → Nat → Int) =>
+  ObeliskPairing.Pairings.Pairings.sumRange (2 ^ n) fun (x : Nat) =>
+    ObeliskPairing.Pairings.Pairings.sumRange (2 ^ n) fun (z : Nat) => F x z
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.boxSum
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.boxSum_eq_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.boxSum_eq_zero
+
+/--
+info: ObeliskPairing.Pairings.Pairings.boxSum_eq_zero {n : Nat} {F : Nat → Nat → Int}
+  (h : ∀ (x z : Nat), x < 2 ^ n → z < 2 ^ n → F x z = 0) : ObeliskPairing.Pairings.Pairings.boxSum n F = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.boxSum_eq_zero
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_boxSum' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_boxSum
+
+/--
+info: ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_boxSum {n : Nat} {F : Nat → Nat → Int}
+  (h : ObeliskPairing.Pairings.Pairings.boxSum n F ≠ 0) : ∃ (x : Nat), ∃ (z : Nat), x < 2 ^ n ∧ z < 2 ^ n ∧ F x z ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.exists_ne_zero_of_boxSum
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.boxSum_single' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.boxSum_single
+
+/--
+info: ObeliskPairing.Pairings.Pairings.boxSum_single {n : Nat} (x0 z0 : Nat) {F : Nat → Nat → Int}
+  (h : ∀ (x z : Nat), ¬(x = x0 ∧ z = z0) → F x z = 0) :
+  ObeliskPairing.Pairings.Pairings.boxSum n F = if x0 < 2 ^ n ∧ z0 < 2 ^ n then F x0 z0 else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.boxSum_single
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.ne_zero_of_mul3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.ne_zero_of_mul3
+
+/--
+info: ObeliskPairing.Pairings.Pairings.ne_zero_of_mul3 {a b c : Int} (h : a * b * c ≠ 0) : a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.ne_zero_of_mul3
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.dot : Nat → Nat → Nat → Bool :=
+fun (n a b : Nat) => List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) false (List.range n)
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.dot
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.foldl_xor_const' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.foldl_xor_const
+
+/--
+info: ObeliskPairing.Pairings.Pairings.foldl_xor_const (a b : Nat) (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false)
+  (l : List Nat) (acc : Bool) : List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) acc l = acc
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.foldl_xor_const
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.dot_eq_false' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.dot_eq_false
+
+/--
+info: ObeliskPairing.Pairings.Pairings.dot_eq_false {n a b : Nat} (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) :
+  ObeliskPairing.Pairings.Pairings.dot n a b = false
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.dot_eq_false
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.sgn : Bool → Int :=
+fun (b : Bool) => if b = true then -1 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.sgn
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.kap : Nat → Nat → Nat → Nat → Nat → Int :=
+fun (n x z x' z' : Nat) =>
+  ObeliskPairing.Pairings.Pairings.sgn (ObeliskPairing.Pairings.Pairings.dot n z x') -
+    ObeliskPairing.Pairings.Pairings.sgn (ObeliskPairing.Pairings.Pairings.dot n z' x)
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.kap
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.Op.ext'' depends on axioms: [Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.Op.ext'
+
+/--
+info: ObeliskPairing.Pairings.Pairings.Op.ext' {n : Nat} {f g : ObeliskPairing.Pairings.Pairings.Op n}
+  (h : ∀ (x z : Nat), f.coeff x z = g.coeff x z) : f = g
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.Op.ext'
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.xor_xor_cancel' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.xor_xor_cancel
+
+/--
+info: ObeliskPairing.Pairings.Pairings.xor_xor_cancel (a b : Nat) : a ^^^ (a ^^^ b) = b
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.xor_xor_cancel
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.opZero : (n : Nat) → ObeliskPairing.Pairings.Pairings.Op n :=
+fun (n : Nat) => { coeff := fun (x x_1 : Nat) => 0, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.opZero
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.opAdd : {n : Nat} →
+  ObeliskPairing.Pairings.Pairings.Op n →
+    ObeliskPairing.Pairings.Pairings.Op n → ObeliskPairing.Pairings.Pairings.Op n :=
+fun {n : Nat} (f g : ObeliskPairing.Pairings.Pairings.Op n) =>
+  { coeff := fun (x z : Nat) => f.coeff x z + g.coeff x z, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.opAdd
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.brTerm : (n : Nat) →
+  ObeliskPairing.Pairings.Pairings.Op n → ObeliskPairing.Pairings.Pairings.Op n → Nat → Nat → Nat → Nat → Int :=
+fun (n : Nat) (f g : ObeliskPairing.Pairings.Pairings.Op n) (x z x1 z1 : Nat) =>
+  f.coeff x1 z1 * g.coeff (x1 ^^^ x) (z1 ^^^ z) * ObeliskPairing.Pairings.Pairings.kap n x1 z1 (x1 ^^^ x) (z1 ^^^ z)
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.brTerm
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.opBr : {n : Nat} →
+  ObeliskPairing.Pairings.Pairings.Op n →
+    ObeliskPairing.Pairings.Pairings.Op n → ObeliskPairing.Pairings.Pairings.Op n :=
+fun {n : Nat} (f g : ObeliskPairing.Pairings.Pairings.Op n) =>
+  {
+    coeff := fun (x z : Nat) =>
+      ObeliskPairing.Pairings.Pairings.boxSum n (ObeliskPairing.Pairings.Pairings.brTerm n f g x z),
+    inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.opBr
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.Acts : Nat → Nat → Nat → Prop :=
+fun (x z i : Nat) => x.testBit i = true ∨ z.testBit i = true
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.Acts
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.OpSupp : {n : Nat} → ObeliskPairing.Pairings.Pairings.Op n → (Nat → Prop) → Prop :=
+fun {n : Nat} (f : ObeliskPairing.Pairings.Pairings.Op n) (X : Nat → Prop) =>
+  ∀ (x z : Nat), f.coeff x z ≠ 0 → ∀ (i : Nat), ObeliskPairing.Pairings.Pairings.Acts x z i → X i
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.OpSupp
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.acts_split' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.acts_split
+
+/--
+info: ObeliskPairing.Pairings.Pairings.acts_split (x z x1 z1 i : Nat) (h : ObeliskPairing.Pairings.Pairings.Acts x z i) :
+  ObeliskPairing.Pairings.Pairings.Acts x1 z1 i ∨ ObeliskPairing.Pairings.Pairings.Acts (x1 ^^^ x) (z1 ^^^ z) i
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.acts_split
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.and_false_of_disjoint' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.and_false_of_disjoint
+
+/--
+info: ObeliskPairing.Pairings.Pairings.and_false_of_disjoint {a b : Nat} {X Y : Nat → Prop}
+  (ha : ∀ (i : Nat), a.testBit i = true → X i) (hb : ∀ (i : Nat), b.testBit i = true → Y i)
+  (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) (i : Nat) : (a.testBit i && b.testBit i) = false
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.and_false_of_disjoint
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.opAdd_supp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.opAdd_supp
+
+/--
+info: ObeliskPairing.Pairings.Pairings.opAdd_supp {n : Nat} {f g : ObeliskPairing.Pairings.Pairings.Op n} {X : Nat → Prop}
+  (hf : ObeliskPairing.Pairings.Pairings.OpSupp f X) (hg : ObeliskPairing.Pairings.Pairings.OpSupp g X) :
+  ObeliskPairing.Pairings.Pairings.OpSupp (ObeliskPairing.Pairings.Pairings.opAdd f g) X
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.opAdd_supp
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.opBr_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.opBr_supp
+
+/--
+info: ObeliskPairing.Pairings.Pairings.opBr_supp {n : Nat} {f g : ObeliskPairing.Pairings.Pairings.Op n} {X Y : Nat → Prop}
+  (hf : ObeliskPairing.Pairings.Pairings.OpSupp f X) (hg : ObeliskPairing.Pairings.Pairings.OpSupp g Y) :
+  ObeliskPairing.Pairings.Pairings.OpSupp (ObeliskPairing.Pairings.Pairings.opBr f g) fun (s : Nat) => X s ∨ Y s
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.opBr_supp
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.opBr_disjoint' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.opBr_disjoint
+
+/--
+info: ObeliskPairing.Pairings.Pairings.opBr_disjoint {n : Nat} {f g : ObeliskPairing.Pairings.Pairings.Op n}
+  {X Y : Nat → Prop} (hf : ObeliskPairing.Pairings.Pairings.OpSupp f X)
+  (hg : ObeliskPairing.Pairings.Pairings.OpSupp g Y) (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) :
+  ObeliskPairing.Pairings.Pairings.opBr f g = ObeliskPairing.Pairings.Pairings.opZero n
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.opBr_disjoint
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.pauli : (n : Nat) →
+  ObeliskPairing.Pairings.Pairings.LocalAlgebra Nat (ObeliskPairing.Pairings.Pairings.Op n) :=
+fun (n : Nat) =>
+  { zero := ObeliskPairing.Pairings.Pairings.opZero n, add := ObeliskPairing.Pairings.Pairings.opAdd,
+    br := ObeliskPairing.Pairings.Pairings.opBr, SuppIn := ObeliskPairing.Pairings.Pairings.OpSupp, mono := ⋯,
+    zero_supp := ⋯, add_supp := ⋯, br_supp := ⋯, br_disjoint := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.pauli
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.single : (n : Nat) → Int → Nat → Nat → ObeliskPairing.Pairings.Pairings.Op n :=
+fun (n : Nat) (c : Int) (x0 z0 : Nat) =>
+  { coeff := fun (x z : Nat) => if x = x0 ∧ z = z0 ∧ x0 < 2 ^ n ∧ z0 < 2 ^ n then c else 0, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.single
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.single_supp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.single_supp
+
+/--
+info: ObeliskPairing.Pairings.Pairings.single_supp {n : Nat} (c : Int) (x0 z0 : Nat) :
+  ObeliskPairing.Pairings.Pairings.OpSupp (ObeliskPairing.Pairings.Pairings.single n c x0 z0)
+    (ObeliskPairing.Pairings.Pairings.Acts x0 z0)
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.single_supp
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.opBr_single_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.opBr_single_coeff
+
+/--
+info: ObeliskPairing.Pairings.Pairings.opBr_single_coeff {n : Nat} (c : Int) (x0 z0 : Nat)
+  (g : ObeliskPairing.Pairings.Pairings.Op n) (x z : Nat) :
+  (ObeliskPairing.Pairings.Pairings.opBr (ObeliskPairing.Pairings.Pairings.single n c x0 z0) g).coeff x z =
+    if x0 < 2 ^ n ∧ z0 < 2 ^ n then
+      c * g.coeff (x0 ^^^ x) (z0 ^^^ z) * ObeliskPairing.Pairings.Pairings.kap n x0 z0 (x0 ^^^ x) (z0 ^^^ z)
+    else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.opBr_single_coeff
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.br_not_trivial' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.br_not_trivial
+
+/--
+info: ObeliskPairing.Pairings.Pairings.br_not_trivial :
+  (ObeliskPairing.Pairings.Pairings.pauli 1).br (ObeliskPairing.Pairings.Pairings.single 1 1 1 0)
+      (ObeliskPairing.Pairings.Pairings.single 1 1 0 1) ≠
+    (ObeliskPairing.Pairings.Pairings.pauli 1).zero
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.br_not_trivial
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.comap : {S T O : Type} →
+  ObeliskPairing.Pairings.Pairings.LocalAlgebra S O → (S → T) → ObeliskPairing.Pairings.Pairings.LocalAlgebra T O :=
+fun {S T O : Type} (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S O) (f : S → T) =>
+  { zero := A.zero, add := A.add, br := A.br, SuppIn := fun (a : O) (X : T → Prop) => A.SuppIn a fun (s : S) => X (f s),
+    mono := ⋯, zero_supp := ⋯, add_supp := ⋯, br_supp := ⋯, br_disjoint := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.comap
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.Bounded : ObeliskPairing.Pairings.Pairings.Ratio →
+  ObeliskPairing.Pairings.Pairings.Cell → Prop :=
+fun (r : ObeliskPairing.Pairings.Pairings.Ratio) (c : ObeliskPairing.Pairings.Pairings.Cell) =>
+  c.x ≤ c.y ∧ r.q * c.y ≤ r.p * c.x
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.Bounded
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.touches : ObeliskPairing.Pairings.Pairings.Ratio → Nat → Nat → Prop :=
+fun (r : ObeliskPairing.Pairings.Pairings.Ratio) (x u : Nat) => r.q * x ≤ r.p * u ∧ r.q * u ≤ r.p * x
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.touches
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.touches_symm' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.touches_symm
+
+/--
+info: ObeliskPairing.Pairings.Pairings.touches_symm (r : ObeliskPairing.Pairings.Pairings.Ratio) {x u : Nat}
+  (h : ObeliskPairing.Pairings.Pairings.touches r x u) : ObeliskPairing.Pairings.Pairings.touches r u x
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.touches_symm
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.swap_term_local' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.swap_term_local
+
+/--
+info: ObeliskPairing.Pairings.Pairings.swap_term_local (r : ObeliskPairing.Pairings.Pairings.Ratio) (x u : Nat)
+  (h : ObeliskPairing.Pairings.Pairings.touches r x u) :
+  ObeliskPairing.Pairings.Pairings.IsLocal (ObeliskPairing.Pairings.Pairings.touches r) fun (s : Nat) => s = x ∨ s = u
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.swap_term_local
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.Cone : ObeliskPairing.Pairings.Pairings.Ratio → Nat → Nat → Nat → Prop :=
+fun (r : ObeliskPairing.Pairings.Pairings.Ratio) (k x0 u : Nat) =>
+  r.q ^ k * x0 ≤ r.p ^ k * u ∧ r.q ^ k * u ≤ r.p ^ k * x0
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.Cone
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.grow1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.grow1
+
+/--
+info: ObeliskPairing.Pairings.Pairings.grow1 {p q k a b c : Nat} (h1 : q ^ k * a ≤ p ^ k * b) (h2 : q * b ≤ p * c) :
+  q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.grow1
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.grow2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.grow2
+
+/--
+info: ObeliskPairing.Pairings.Pairings.grow2 {p q k a b c : Nat} (h1 : q * a ≤ p * b) (h2 : q ^ k * b ≤ p ^ k * c) :
+  q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.grow2
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.ball_in_cone' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.ball_in_cone
+
+/--
+info: ObeliskPairing.Pairings.Pairings.ball_in_cone (r : ObeliskPairing.Pairings.Pairings.Ratio) (x0 k u : Nat) :
+  ObeliskPairing.Pairings.Pairings.ball (ObeliskPairing.Pairings.Pairings.touches r) k (fun (s : Nat) => s = x0) u →
+    ObeliskPairing.Pairings.Pairings.Cone r k x0 u
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.ball_in_cone
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.cell_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.cell_cone
+
+/--
+info: ObeliskPairing.Pairings.Pairings.cell_cone {Op : Type} (r : ObeliskPairing.Pairings.Pairings.Ratio)
+  (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra Nat Op) (H : List (Op × (Nat → Prop)))
+  (hH :
+    ∀ (t : Op × (Nat → Prop)),
+      t ∈ H →
+        A.SuppIn t.fst t.snd ∧
+          ObeliskPairing.Pairings.Pairings.IsLocal (ObeliskPairing.Pairings.Pairings.touches r) t.snd)
+  (a : Op) (x0 : Nat) (ha : A.SuppIn a fun (s : Nat) => s = x0) (k : Nat) :
+  A.SuppIn (ObeliskPairing.Pairings.Pairings.adPow A H k a) (ObeliskPairing.Pairings.Pairings.Cone r k x0)
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.cell_cone
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.rho2 : ObeliskPairing.Pairings.Pairings.Ratio :=
+{ p := 2, q := 1, q_pos := ObeliskPairing.Pairings.Pairings.rho2._proof_1,
+  q_le_p := ObeliskPairing.Pairings.Pairings.rho2._proof_2 }
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.rho2
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.depthOf : Nat → Nat :=
+fun (x : Nat) =>
+  match x with
+  | 0 => 2
+  | 1 => 3
+  | x => 5
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.depthOf
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.cellOf : Nat → Nat :=
+fun (q : Nat) => ObeliskPairing.Pairings.Pairings.depthOf (q / 3)
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.cellOf
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.cellAlg : ObeliskPairing.Pairings.Pairings.LocalAlgebra Nat
+  (ObeliskPairing.Pairings.Pairings.Op 9) :=
+ObeliskPairing.Pairings.Pairings.comap (ObeliskPairing.Pairings.Pairings.pauli 9)
+  ObeliskPairing.Pairings.Pairings.cellOf
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.cellAlg
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.shared : ObeliskPairing.Pairings.Pairings.Ratio → Nat → Nat → List Nat :=
+fun (r : ObeliskPairing.Pairings.Pairings.Ratio) (d e : Nat) =>
+  List.filter
+    (fun (y : Nat) =>
+      decide (ObeliskPairing.Pairings.Pairings.Bounded r { x := d, y := y }) &&
+        decide (ObeliskPairing.Pairings.Pairings.Bounded r { x := e, y := y }))
+    (List.map (fun (x : Nat) => x + 2) (List.range 8))
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.shared
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.shared_01' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.shared_01
+
+/--
+info: ObeliskPairing.Pairings.Pairings.shared_01 :
+  ObeliskPairing.Pairings.Pairings.shared ObeliskPairing.Pairings.Pairings.rho2 2 3 = [3, 4]
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.shared_01
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.shared_12' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.shared_12
+
+/--
+info: ObeliskPairing.Pairings.Pairings.shared_12 :
+  ObeliskPairing.Pairings.Pairings.shared ObeliskPairing.Pairings.Pairings.rho2 3 5 = [5, 6]
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.shared_12
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.shared_02' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.shared_02
+
+/--
+info: ObeliskPairing.Pairings.Pairings.shared_02 :
+  ObeliskPairing.Pairings.Pairings.shared ObeliskPairing.Pairings.Pairings.rho2 2 5 = []
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.shared_02
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.eb : Bool → Bool → Bool → Bool → Int :=
+fun (ub vb xb zb : Bool) => if xb = (ub ^^ vb) then if zb = true then if vb = true then -1 else 1 else 1 else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.eb
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.siteFac : Nat → Nat → Nat → Nat → Nat → Int :=
+fun (c u v x z : Nat) =>
+  ObeliskPairing.Pairings.Pairings.eb ((u - 2).testBit 0) ((v - 2).testBit 0) (x.testBit (3 * c)) (z.testBit (3 * c)) *
+      ObeliskPairing.Pairings.Pairings.eb ((u - 2).testBit 1) ((v - 2).testBit 1) (x.testBit (3 * c + 1))
+        (z.testBit (3 * c + 1)) *
+    ObeliskPairing.Pairings.Pairings.eb ((u - 2).testBit 2) ((v - 2).testBit 2) (x.testBit (3 * c + 2))
+      (z.testBit (3 * c + 2))
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.siteFac
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.unitsCoeff : Nat → Nat → List Nat → Nat → Nat → Int :=
+fun (i j : Nat) (W : List Nat) (x z : Nat) =>
+  List.foldr
+    (fun (a : Nat) (acc : Int) =>
+      List.foldr
+        (fun (b : Nat) (acc' : Int) =>
+          ObeliskPairing.Pairings.Pairings.siteFac i b a x z * ObeliskPairing.Pairings.Pairings.siteFac j a b x z +
+            acc')
+        acc W)
+    0 W
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.unitsCoeff
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.swapOp : Nat → Nat → List Nat → Nat → ObeliskPairing.Pairings.Pairings.Op 9 :=
+fun (i j : Nat) (W : List Nat) (M : Nat) =>
+  {
+    coeff := fun (x z : Nat) =>
+      if x < 2 ^ 9 ∧ z < 2 ^ 9 ∧ x &&& M = 0 ∧ z &&& M = 0 then ObeliskPairing.Pairings.Pairings.unitsCoeff i j W x z
+      else 0,
+    inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.swapOp
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.T01 : ObeliskPairing.Pairings.Pairings.Op 9 :=
+ObeliskPairing.Pairings.Pairings.swapOp 0 1
+  (ObeliskPairing.Pairings.Pairings.shared ObeliskPairing.Pairings.Pairings.rho2 2 3) 448
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.T01
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.T12 : ObeliskPairing.Pairings.Pairings.Op 9 :=
+ObeliskPairing.Pairings.Pairings.swapOp 1 2
+  (ObeliskPairing.Pairings.Pairings.shared ObeliskPairing.Pairings.Pairings.rho2 3 5) 7
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.T12
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.swapOp_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.swapOp_supp
+
+/--
+info: ObeliskPairing.Pairings.Pairings.swapOp_supp (i j : Nat) (W : List Nat) (M : Nat) :
+  ObeliskPairing.Pairings.Pairings.OpSupp (ObeliskPairing.Pairings.Pairings.swapOp i j W M) fun (q : Nat) =>
+    q < 9 ∧ M.testBit q = false
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.swapOp_supp
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.cells_448' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.cells_448
+
+/--
+info: ObeliskPairing.Pairings.Pairings.cells_448 (q : Fin 9) :
+  Nat.testBit 448 (↑q : Nat) = false →
+    ObeliskPairing.Pairings.Pairings.cellOf (↑q : Nat) = 2 ∨ ObeliskPairing.Pairings.Pairings.cellOf (↑q : Nat) = 3
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.cells_448
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.cells_7' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.cells_7
+
+/--
+info: ObeliskPairing.Pairings.Pairings.cells_7 (q : Fin 9) :
+  Nat.testBit 7 (↑q : Nat) = false →
+    ObeliskPairing.Pairings.Pairings.cellOf (↑q : Nat) = 3 ∨ ObeliskPairing.Pairings.Pairings.cellOf (↑q : Nat) = 5
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.cells_7
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.T01_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.T01_supp
+
+/--
+info: ObeliskPairing.Pairings.Pairings.T01_supp :
+  ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn ObeliskPairing.Pairings.Pairings.T01 fun (s : Nat) => s = 2 ∨ s = 3
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.T01_supp
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.T12_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.T12_supp
+
+/--
+info: ObeliskPairing.Pairings.Pairings.T12_supp :
+  ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn ObeliskPairing.Pairings.Pairings.T12 fun (s : Nat) => s = 3 ∨ s = 5
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.T12_supp
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.Hswap : List (ObeliskPairing.Pairings.Pairings.Op 9 × (Nat → Prop)) :=
+[(ObeliskPairing.Pairings.Pairings.T01, fun (s : Nat) => s = 2 ∨ s = 3),
+  (ObeliskPairing.Pairings.Pairings.T12, fun (s : Nat) => s = 3 ∨ s = 5)]
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.Hswap
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.Hswap_local' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.Hswap_local
+
+/--
+info: ObeliskPairing.Pairings.Pairings.Hswap_local (t : ObeliskPairing.Pairings.Pairings.Op 9 × (Nat → Prop)) :
+  t ∈ ObeliskPairing.Pairings.Pairings.Hswap →
+    ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn t.fst t.snd ∧
+      ObeliskPairing.Pairings.Pairings.IsLocal
+        (ObeliskPairing.Pairings.Pairings.touches ObeliskPairing.Pairings.Pairings.rho2) t.snd
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.Hswap_local
+
+/--
+info: def ObeliskPairing.Pairings.Pairings.Z0 : ObeliskPairing.Pairings.Pairings.Op 9 :=
+ObeliskPairing.Pairings.Pairings.single 9 1 0 (2 ^ 0)
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.Z0
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.Z0_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.Z0_supp
+
+/--
+info: ObeliskPairing.Pairings.Pairings.Z0_supp :
+  ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn ObeliskPairing.Pairings.Pairings.Z0 fun (s : Nat) => s = 2
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.Z0_supp
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.pairing_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.pairing_cone
+
+/--
+info: ObeliskPairing.Pairings.Pairings.pairing_cone (k : Nat) :
+  ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn
+    (ObeliskPairing.Pairings.Pairings.adPow ObeliskPairing.Pairings.Pairings.cellAlg
+      ObeliskPairing.Pairings.Pairings.Hswap k ObeliskPairing.Pairings.Pairings.Z0)
+    (ObeliskPairing.Pairings.Pairings.Cone ObeliskPairing.Pairings.Pairings.rho2 k 2)
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.pairing_cone
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.one_step_misses_depth5' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.one_step_misses_depth5
+
+/--
+info: ObeliskPairing.Pairings.Pairings.one_step_misses_depth5 :
+  ObeliskPairing.Pairings.Pairings.cellAlg.SuppIn
+    (ObeliskPairing.Pairings.Pairings.adPow ObeliskPairing.Pairings.Pairings.cellAlg
+      ObeliskPairing.Pairings.Pairings.Hswap 1 ObeliskPairing.Pairings.Pairings.Z0)
+    fun (s : Nat) => s ≠ 5
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.one_step_misses_depth5
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.swap_Z0_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.swap_Z0_coeff
+
+/--
+info: ObeliskPairing.Pairings.Pairings.swap_Z0_coeff :
+  (ObeliskPairing.Pairings.Pairings.cellAlg.br ObeliskPairing.Pairings.Pairings.Z0
+          ObeliskPairing.Pairings.Pairings.T01).coeff
+      27 1 =
+    -4
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.swap_Z0_coeff
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.swap_Z0_nonzero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.swap_Z0_nonzero
+
+/--
+info: ObeliskPairing.Pairings.Pairings.swap_Z0_nonzero :
+  ObeliskPairing.Pairings.Pairings.cellAlg.br ObeliskPairing.Pairings.Pairings.Z0 ObeliskPairing.Pairings.Pairings.T01 ≠
+    ObeliskPairing.Pairings.Pairings.cellAlg.zero
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.swap_Z0_nonzero
+
+/--
+info: 'ObeliskPairing.Pairings.Pairings.swap_Z0_reaches_partner' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Pairings.Pairings.swap_Z0_reaches_partner
+
+/--
+info: ObeliskPairing.Pairings.Pairings.swap_Z0_reaches_partner :
+  ObeliskPairing.Pairings.Pairings.Acts 27 1 3 ∧ ObeliskPairing.Pairings.Pairings.cellOf 3 = 3
+-/
+#guard_msgs in
+#check ObeliskPairing.Pairings.Pairings.swap_Z0_reaches_partner
+
+/-! ## `Obelisk/Readings/Pairing/PauliInstance.lean` -/
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.nbhd
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
+  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x
+    (ObeliskPairing.PauliInstance.LocalityInstance.ball._f adj) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.ball
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.IsLocal
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.ad : {S Op : Type} →
+  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op) (H : List (Op × (S → Prop)))
+    (a : Op) =>
+  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.ad
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.adPow : {S Op : Type} →
+  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op) (H : List (Op × (S → Prop)))
+    (x : Nat) (x_1 : Op) =>
+  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.PauliInstance.LocalityInstance.adPow._f A H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.adPow
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.ad_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.ad_supp
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.ad_supp {S Op : Type}
+  (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op) (adj : S → S → Prop)
+  (H : List (Op × (S → Prop)))
+  (hH :
+    ∀ (t : Op × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.PauliInstance.LocalityInstance.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+  A.SuppIn (ObeliskPairing.PauliInstance.LocalityInstance.ad A H a)
+    (ObeliskPairing.PauliInstance.LocalityInstance.nbhd adj X)
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.ad_supp
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.adPow_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.adPow_supp
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.adPow_supp {S Op : Type}
+  (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op) (adj : S → S → Prop)
+  (H : List (Op × (S → Prop)))
+  (hH :
+    ∀ (t : Op × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.PauliInstance.LocalityInstance.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+  A.SuppIn (ObeliskPairing.PauliInstance.LocalityInstance.adPow A H k a)
+    (ObeliskPairing.PauliInstance.LocalityInstance.ball adj k X)
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.adPow_supp
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.outside_cone_commutes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.outside_cone_commutes
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.outside_cone_commutes {S Op : Type}
+  (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op) (adj : S → S → Prop)
+  (H : List (Op × (S → Prop)))
+  (hH :
+    ∀ (t : Op × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.PauliInstance.LocalityInstance.IsLocal adj t.snd)
+  (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+  (hfar : ∀ (s : S), ¬(ObeliskPairing.PauliInstance.LocalityInstance.ball adj k X s ∧ Y s)) :
+  A.br (ObeliskPairing.PauliInstance.LocalityInstance.adPow A H k a) b = A.zero
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.outside_cone_commutes
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.sumRange : Nat → (Nat → Int) → Int :=
+fun (x : Nat) (x_1 : Nat → Int) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Int) → Int) x ObeliskPairing.PauliInstance.LocalityInstance.sumRange._f
+    x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.sumRange
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.sumRange_eq_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.sumRange_eq_zero
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.sumRange_eq_zero {N : Nat} {F : Nat → Int}
+  (h : ∀ (k : Nat), k < N → F k = 0) : ObeliskPairing.PauliInstance.LocalityInstance.sumRange N F = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.sumRange_eq_zero
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_sumRange' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_sumRange
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_sumRange {N : Nat} {F : Nat → Int}
+  (h : ObeliskPairing.PauliInstance.LocalityInstance.sumRange N F ≠ 0) : ∃ (k : Nat), k < N ∧ F k ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_sumRange
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.sumRange_single' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.sumRange_single
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.sumRange_single {N : Nat} (k0 : Nat) {F : Nat → Int}
+  (h : ∀ (k : Nat), k ≠ k0 → F k = 0) :
+  ObeliskPairing.PauliInstance.LocalityInstance.sumRange N F = if k0 < N then F k0 else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.sumRange_single
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.boxSum : Nat → (Nat → Nat → Int) → Int :=
+fun (n : Nat) (F : Nat → Nat → Int) =>
+  ObeliskPairing.PauliInstance.LocalityInstance.sumRange (2 ^ n) fun (x : Nat) =>
+    ObeliskPairing.PauliInstance.LocalityInstance.sumRange (2 ^ n) fun (z : Nat) => F x z
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.boxSum
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.boxSum_eq_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.boxSum_eq_zero
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.boxSum_eq_zero {n : Nat} {F : Nat → Nat → Int}
+  (h : ∀ (x z : Nat), x < 2 ^ n → z < 2 ^ n → F x z = 0) : ObeliskPairing.PauliInstance.LocalityInstance.boxSum n F = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.boxSum_eq_zero
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_boxSum' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_boxSum
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_boxSum {n : Nat} {F : Nat → Nat → Int}
+  (h : ObeliskPairing.PauliInstance.LocalityInstance.boxSum n F ≠ 0) :
+  ∃ (x : Nat), ∃ (z : Nat), x < 2 ^ n ∧ z < 2 ^ n ∧ F x z ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.exists_ne_zero_of_boxSum
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.boxSum_single' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.boxSum_single
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.boxSum_single {n : Nat} (x0 z0 : Nat) {F : Nat → Nat → Int}
+  (h : ∀ (x z : Nat), ¬(x = x0 ∧ z = z0) → F x z = 0) :
+  ObeliskPairing.PauliInstance.LocalityInstance.boxSum n F = if x0 < 2 ^ n ∧ z0 < 2 ^ n then F x0 z0 else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.boxSum_single
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.ne_zero_of_mul3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.ne_zero_of_mul3
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.ne_zero_of_mul3 {a b c : Int} (h : a * b * c ≠ 0) : a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.ne_zero_of_mul3
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.dot : Nat → Nat → Nat → Bool :=
+fun (n a b : Nat) => List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) false (List.range n)
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.dot
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.foldl_xor_const' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.foldl_xor_const
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.foldl_xor_const (a b : Nat)
+  (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) (l : List Nat) (acc : Bool) :
+  List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) acc l = acc
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.foldl_xor_const
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.dot_eq_false' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.dot_eq_false
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.dot_eq_false {n a b : Nat}
+  (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) :
+  ObeliskPairing.PauliInstance.LocalityInstance.dot n a b = false
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.dot_eq_false
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.sgn : Bool → Int :=
+fun (b : Bool) => if b = true then -1 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.sgn
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.kap : Nat → Nat → Nat → Nat → Nat → Int :=
+fun (n x z x' z' : Nat) =>
+  ObeliskPairing.PauliInstance.LocalityInstance.sgn (ObeliskPairing.PauliInstance.LocalityInstance.dot n z x') -
+    ObeliskPairing.PauliInstance.LocalityInstance.sgn (ObeliskPairing.PauliInstance.LocalityInstance.dot n z' x)
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.kap
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.Op.ext'' depends on axioms: [Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.Op.ext'
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.Op.ext' {n : Nat}
+  {f g : ObeliskPairing.PauliInstance.LocalityInstance.Op n} (h : ∀ (x z : Nat), f.coeff x z = g.coeff x z) : f = g
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.Op.ext'
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.xor_xor_cancel' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.xor_xor_cancel
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.xor_xor_cancel (a b : Nat) : a ^^^ (a ^^^ b) = b
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.xor_xor_cancel
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.opZero : (n : Nat) →
+  ObeliskPairing.PauliInstance.LocalityInstance.Op n :=
+fun (n : Nat) => { coeff := fun (x x_1 : Nat) => 0, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.opZero
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.opAdd : {n : Nat} →
+  ObeliskPairing.PauliInstance.LocalityInstance.Op n →
+    ObeliskPairing.PauliInstance.LocalityInstance.Op n → ObeliskPairing.PauliInstance.LocalityInstance.Op n :=
+fun {n : Nat} (f g : ObeliskPairing.PauliInstance.LocalityInstance.Op n) =>
+  { coeff := fun (x z : Nat) => f.coeff x z + g.coeff x z, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.opAdd
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.brTerm : (n : Nat) →
+  ObeliskPairing.PauliInstance.LocalityInstance.Op n →
+    ObeliskPairing.PauliInstance.LocalityInstance.Op n → Nat → Nat → Nat → Nat → Int :=
+fun (n : Nat) (f g : ObeliskPairing.PauliInstance.LocalityInstance.Op n) (x z x1 z1 : Nat) =>
+  f.coeff x1 z1 * g.coeff (x1 ^^^ x) (z1 ^^^ z) *
+    ObeliskPairing.PauliInstance.LocalityInstance.kap n x1 z1 (x1 ^^^ x) (z1 ^^^ z)
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.brTerm
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.opBr : {n : Nat} →
+  ObeliskPairing.PauliInstance.LocalityInstance.Op n →
+    ObeliskPairing.PauliInstance.LocalityInstance.Op n → ObeliskPairing.PauliInstance.LocalityInstance.Op n :=
+fun {n : Nat} (f g : ObeliskPairing.PauliInstance.LocalityInstance.Op n) =>
+  {
+    coeff := fun (x z : Nat) =>
+      ObeliskPairing.PauliInstance.LocalityInstance.boxSum n
+        (ObeliskPairing.PauliInstance.LocalityInstance.brTerm n f g x z),
+    inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.opBr
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.Acts : Nat → Nat → Nat → Prop :=
+fun (x z i : Nat) => x.testBit i = true ∨ z.testBit i = true
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.Acts
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.OpSupp : {n : Nat} →
+  ObeliskPairing.PauliInstance.LocalityInstance.Op n → (Nat → Prop) → Prop :=
+fun {n : Nat} (f : ObeliskPairing.PauliInstance.LocalityInstance.Op n) (X : Nat → Prop) =>
+  ∀ (x z : Nat), f.coeff x z ≠ 0 → ∀ (i : Nat), ObeliskPairing.PauliInstance.LocalityInstance.Acts x z i → X i
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.OpSupp
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.acts_split' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.acts_split
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.acts_split (x z x1 z1 i : Nat)
+  (h : ObeliskPairing.PauliInstance.LocalityInstance.Acts x z i) :
+  ObeliskPairing.PauliInstance.LocalityInstance.Acts x1 z1 i ∨
+    ObeliskPairing.PauliInstance.LocalityInstance.Acts (x1 ^^^ x) (z1 ^^^ z) i
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.acts_split
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.and_false_of_disjoint' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.and_false_of_disjoint
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.and_false_of_disjoint {a b : Nat} {X Y : Nat → Prop}
+  (ha : ∀ (i : Nat), a.testBit i = true → X i) (hb : ∀ (i : Nat), b.testBit i = true → Y i)
+  (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) (i : Nat) : (a.testBit i && b.testBit i) = false
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.and_false_of_disjoint
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.opAdd_supp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.opAdd_supp
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.opAdd_supp {n : Nat}
+  {f g : ObeliskPairing.PauliInstance.LocalityInstance.Op n} {X : Nat → Prop}
+  (hf : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp f X)
+  (hg : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp g X) :
+  ObeliskPairing.PauliInstance.LocalityInstance.OpSupp (ObeliskPairing.PauliInstance.LocalityInstance.opAdd f g) X
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.opAdd_supp
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.opBr_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.opBr_supp
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.opBr_supp {n : Nat}
+  {f g : ObeliskPairing.PauliInstance.LocalityInstance.Op n} {X Y : Nat → Prop}
+  (hf : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp f X)
+  (hg : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp g Y) :
+  ObeliskPairing.PauliInstance.LocalityInstance.OpSupp (ObeliskPairing.PauliInstance.LocalityInstance.opBr f g)
+    fun (s : Nat) => X s ∨ Y s
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.opBr_supp
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.opBr_disjoint' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.opBr_disjoint
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.opBr_disjoint {n : Nat}
+  {f g : ObeliskPairing.PauliInstance.LocalityInstance.Op n} {X Y : Nat → Prop}
+  (hf : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp f X)
+  (hg : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp g Y) (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) :
+  ObeliskPairing.PauliInstance.LocalityInstance.opBr f g = ObeliskPairing.PauliInstance.LocalityInstance.opZero n
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.opBr_disjoint
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.pauli : (n : Nat) →
+  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra Nat (ObeliskPairing.PauliInstance.LocalityInstance.Op n) :=
+fun (n : Nat) =>
+  { zero := ObeliskPairing.PauliInstance.LocalityInstance.opZero n,
+    add := ObeliskPairing.PauliInstance.LocalityInstance.opAdd,
+    br := ObeliskPairing.PauliInstance.LocalityInstance.opBr,
+    SuppIn := ObeliskPairing.PauliInstance.LocalityInstance.OpSupp, mono := ⋯, zero_supp := ⋯, add_supp := ⋯,
+    br_supp := ⋯, br_disjoint := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.pauli
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.single : (n : Nat) →
+  Int → Nat → Nat → ObeliskPairing.PauliInstance.LocalityInstance.Op n :=
+fun (n : Nat) (c : Int) (x0 z0 : Nat) =>
+  { coeff := fun (x z : Nat) => if x = x0 ∧ z = z0 ∧ x0 < 2 ^ n ∧ z0 < 2 ^ n then c else 0, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.single
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.single_supp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.single_supp
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.single_supp {n : Nat} (c : Int) (x0 z0 : Nat) :
+  ObeliskPairing.PauliInstance.LocalityInstance.OpSupp (ObeliskPairing.PauliInstance.LocalityInstance.single n c x0 z0)
+    (ObeliskPairing.PauliInstance.LocalityInstance.Acts x0 z0)
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.single_supp
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.opBr_single_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.opBr_single_coeff
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.opBr_single_coeff {n : Nat} (c : Int) (x0 z0 : Nat)
+  (g : ObeliskPairing.PauliInstance.LocalityInstance.Op n) (x z : Nat) :
+  (ObeliskPairing.PauliInstance.LocalityInstance.opBr (ObeliskPairing.PauliInstance.LocalityInstance.single n c x0 z0)
+          g).coeff
+      x z =
+    if x0 < 2 ^ n ∧ z0 < 2 ^ n then
+      c * g.coeff (x0 ^^^ x) (z0 ^^^ z) *
+        ObeliskPairing.PauliInstance.LocalityInstance.kap n x0 z0 (x0 ^^^ x) (z0 ^^^ z)
+    else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.opBr_single_coeff
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.br_not_trivial' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.br_not_trivial
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.br_not_trivial :
+  (ObeliskPairing.PauliInstance.LocalityInstance.pauli 1).br
+      (ObeliskPairing.PauliInstance.LocalityInstance.single 1 1 1 0)
+      (ObeliskPairing.PauliInstance.LocalityInstance.single 1 1 0 1) ≠
+    (ObeliskPairing.PauliInstance.LocalityInstance.pauli 1).zero
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.br_not_trivial
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.adj : Nat → Nat → Prop :=
+fun (s t : Nat) => t = s + 1 ∨ s = t + 1
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.adj
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.edgeMask : Nat → Nat :=
+fun (i : Nat) => 2 ^ i ||| 2 ^ (i + 1)
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.edgeMask
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.testBit_edgeMask' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.testBit_edgeMask
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.testBit_edgeMask (i s : Nat) :
+  (ObeliskPairing.PauliInstance.LocalityInstance.edgeMask i).testBit s = true → s = i ∨ s = i + 1
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.testBit_edgeMask
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.chainLabels : Nat → List (Nat × Nat) :=
+fun (n : Nat) =>
+  List.flatMap
+    (fun (i : Nat) =>
+      [(ObeliskPairing.PauliInstance.LocalityInstance.edgeMask i, 0),
+        (0, ObeliskPairing.PauliInstance.LocalityInstance.edgeMask i)])
+    (List.range (n - 1))
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.chainLabels
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.term : (n : Nat) →
+  Nat × Nat → ObeliskPairing.PauliInstance.LocalityInstance.Op n × (Nat → Prop) :=
+fun (n : Nat) (p : Nat × Nat) =>
+  (ObeliskPairing.PauliInstance.LocalityInstance.single n 1 p.fst p.snd,
+    ObeliskPairing.PauliInstance.LocalityInstance.Acts p.fst p.snd)
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.term
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.chainH : (n : Nat) →
+  List (ObeliskPairing.PauliInstance.LocalityInstance.Op n × (Nat → Prop)) :=
+fun (n : Nat) =>
+  List.map (ObeliskPairing.PauliInstance.LocalityInstance.term n)
+    (ObeliskPairing.PauliInstance.LocalityInstance.chainLabels n)
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.chainH
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.chainH_local' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.chainH_local
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.chainH_local (n : Nat)
+  (t : ObeliskPairing.PauliInstance.LocalityInstance.Op n × (Nat → Prop)) :
+  t ∈ ObeliskPairing.PauliInstance.LocalityInstance.chainH n →
+    (ObeliskPairing.PauliInstance.LocalityInstance.pauli n).SuppIn t.fst t.snd ∧
+      ObeliskPairing.PauliInstance.LocalityInstance.IsLocal ObeliskPairing.PauliInstance.LocalityInstance.adj t.snd
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.chainH_local
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.chain_terms_noncommuting' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.chain_terms_noncommuting
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.chain_terms_noncommuting :
+  (ObeliskPairing.PauliInstance.LocalityInstance.pauli 3).br
+      (ObeliskPairing.PauliInstance.LocalityInstance.single 3 1
+        (ObeliskPairing.PauliInstance.LocalityInstance.edgeMask 0) 0)
+      (ObeliskPairing.PauliInstance.LocalityInstance.single 3 1 0
+        (ObeliskPairing.PauliInstance.LocalityInstance.edgeMask 1)) ≠
+    (ObeliskPairing.PauliInstance.LocalityInstance.pauli 3).zero
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.chain_terms_noncommuting
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.zOp : (n : Nat) →
+  ObeliskPairing.PauliInstance.LocalityInstance.Op n :=
+fun (n : Nat) => ObeliskPairing.PauliInstance.LocalityInstance.single n 1 0 (2 ^ 0)
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.zOp
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.zOp_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.zOp_supp
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.zOp_supp (n : Nat) :
+  ObeliskPairing.PauliInstance.LocalityInstance.OpSupp (ObeliskPairing.PauliInstance.LocalityInstance.zOp n)
+    fun (s : Nat) => s = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.zOp_supp
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.ball_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.ball_zero_iff
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.ball_zero_iff (k s : Nat) :
+  ObeliskPairing.PauliInstance.LocalityInstance.ball ObeliskPairing.PauliInstance.LocalityInstance.adj k
+      (fun (s : Nat) => s = 0) s ↔
+    s ≤ k
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.ball_zero_iff
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.chain_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.chain_cone
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.chain_cone (n k : Nat) :
+  ObeliskPairing.PauliInstance.LocalityInstance.OpSupp
+    (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli n)
+      (ObeliskPairing.PauliInstance.LocalityInstance.chainH n) k (ObeliskPairing.PauliInstance.LocalityInstance.zOp n))
+    fun (s : Nat) => s ≤ k
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.chain_cone
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.chain_outside_commutes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.chain_outside_commutes
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.chain_outside_commutes (n k : Nat)
+  (b : ObeliskPairing.PauliInstance.LocalityInstance.Op n)
+  (hb : ObeliskPairing.PauliInstance.LocalityInstance.OpSupp b fun (s : Nat) => k < s) :
+  ObeliskPairing.PauliInstance.LocalityInstance.opBr
+      (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli n)
+        (ObeliskPairing.PauliInstance.LocalityInstance.chainH n) k
+        (ObeliskPairing.PauliInstance.LocalityInstance.zOp n))
+      b =
+    ObeliskPairing.PauliInstance.LocalityInstance.opZero n
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.chain_outside_commutes
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.adF : Nat → List (Nat × Nat) → (Nat → Nat → Int) → Nat → Nat → Int :=
+fun (n : Nat) (L : List (Nat × Nat)) (a : Nat → Nat → Int) (x z : Nat) =>
+  List.foldr
+    (fun (p : Nat × Nat) (acc : Int) =>
+      (if p.fst < 2 ^ n ∧ p.snd < 2 ^ n then
+          if ObeliskPairing.PauliInstance.LocalityInstance.kap n p.fst p.snd (p.fst ^^^ x) (p.snd ^^^ z) = 0 then 0
+          else
+            ObeliskPairing.PauliInstance.LocalityInstance.kap n p.fst p.snd (p.fst ^^^ x) (p.snd ^^^ z) *
+              a (p.fst ^^^ x) (p.snd ^^^ z)
+        else 0) +
+        acc)
+    0 L
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.adF
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.one_mul_kap' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.one_mul_kap
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.one_mul_kap (v k : Int) : 1 * v * k = if k = 0 then 0 else k * v
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.one_mul_kap
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.adPowF : Nat →
+  List (Nat × Nat) → Nat → (Nat → Nat → Int) → Nat → Nat → Int :=
+fun (n : Nat) (L : List (Nat × Nat)) (x : Nat) (x_1 : Nat → Nat → Int) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Nat → Int) → Nat → Nat → Int) x
+    (ObeliskPairing.PauliInstance.LocalityInstance.adPowF._f n L) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.adPowF
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.ad_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.ad_coeff
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.ad_coeff {n : Nat} (L : List (Nat × Nat))
+  (a : ObeliskPairing.PauliInstance.LocalityInstance.Op n) (x z : Nat) :
+  (ObeliskPairing.PauliInstance.LocalityInstance.ad (ObeliskPairing.PauliInstance.LocalityInstance.pauli n)
+          (List.map (ObeliskPairing.PauliInstance.LocalityInstance.term n) L) a).coeff
+      x z =
+    ObeliskPairing.PauliInstance.LocalityInstance.adF n L a.coeff x z
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.ad_coeff
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.adPow_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.adPow_coeff
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.adPow_coeff {n : Nat} (L : List (Nat × Nat)) (k : Nat)
+  (a : ObeliskPairing.PauliInstance.LocalityInstance.Op n) (x z : Nat) :
+  (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli n)
+          (List.map (ObeliskPairing.PauliInstance.LocalityInstance.term n) L) k a).coeff
+      x z =
+    ObeliskPairing.PauliInstance.LocalityInstance.adPowF n L k a.coeff x z
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.adPow_coeff
+
+/--
+info: def ObeliskPairing.PauliInstance.LocalityInstance.front : Nat → Nat × Nat :=
+fun (k : Nat) => if k % 2 = 1 then (2 ^ (k + 1) - 1, 2 ^ k - 1) else (2 ^ k - 1, 2 ^ (k + 1) - 1)
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.front
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.front_acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.front_acts
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.front_acts (k : Nat) :
+  ObeliskPairing.PauliInstance.LocalityInstance.Acts (ObeliskPairing.PauliInstance.LocalityInstance.front k).fst
+    (ObeliskPairing.PauliInstance.LocalityInstance.front k).snd k
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.front_acts
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_1
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_1 :
+  ObeliskPairing.PauliInstance.LocalityInstance.adPowF 6 (ObeliskPairing.PauliInstance.LocalityInstance.chainLabels 6) 1
+      (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6).coeff
+      (ObeliskPairing.PauliInstance.LocalityInstance.front 1).fst
+      (ObeliskPairing.PauliInstance.LocalityInstance.front 1).snd =
+    2
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_1
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_2
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_2 :
+  ObeliskPairing.PauliInstance.LocalityInstance.adPowF 6 (ObeliskPairing.PauliInstance.LocalityInstance.chainLabels 6) 2
+      (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6).coeff
+      (ObeliskPairing.PauliInstance.LocalityInstance.front 2).fst
+      (ObeliskPairing.PauliInstance.LocalityInstance.front 2).snd =
+    -4
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_2
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_3
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_3 :
+  ObeliskPairing.PauliInstance.LocalityInstance.adPowF 6 (ObeliskPairing.PauliInstance.LocalityInstance.chainLabels 6) 3
+      (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6).coeff
+      (ObeliskPairing.PauliInstance.LocalityInstance.front 3).fst
+      (ObeliskPairing.PauliInstance.LocalityInstance.front 3).snd =
+    -8
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_3
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_4' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_4
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_4 :
+  ObeliskPairing.PauliInstance.LocalityInstance.adPowF 6 (ObeliskPairing.PauliInstance.LocalityInstance.chainLabels 6) 4
+      (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6).coeff
+      (ObeliskPairing.PauliInstance.LocalityInstance.front 4).fst
+      (ObeliskPairing.PauliInstance.LocalityInstance.front 4).snd =
+    16
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_4
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_5' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_5
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_5 :
+  ObeliskPairing.PauliInstance.LocalityInstance.adPowF 6 (ObeliskPairing.PauliInstance.LocalityInstance.chainLabels 6) 5
+      (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6).coeff
+      (ObeliskPairing.PauliInstance.LocalityInstance.front 5).fst
+      (ObeliskPairing.PauliInstance.LocalityInstance.front 5).snd =
+    32
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.front_coeff_5
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.front_ne_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.front_ne_zero
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.front_ne_zero (k : Nat) (hk1 : 1 ≤ k) (hk6 : k < 6) :
+  (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli 6)
+          (ObeliskPairing.PauliInstance.LocalityInstance.chainH 6) k
+          (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6)).coeff
+      (ObeliskPairing.PauliInstance.LocalityInstance.front k).fst
+      (ObeliskPairing.PauliInstance.LocalityInstance.front k).snd ≠
+    0
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.front_ne_zero
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.chain_cone_sharp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.chain_cone_sharp
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.chain_cone_sharp (k : Nat) :
+  1 ≤ k →
+    k < 6 →
+      ¬ObeliskPairing.PauliInstance.LocalityInstance.OpSupp
+          (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli 6)
+            (ObeliskPairing.PauliInstance.LocalityInstance.chainH 6) k
+            (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6))
+          (ObeliskPairing.PauliInstance.LocalityInstance.ball ObeliskPairing.PauliInstance.LocalityInstance.adj (k - 1)
+            fun (s : Nat) => s = 0)
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.chain_cone_sharp
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.crossing_only_through_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.crossing_only_through_boundary
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.crossing_only_through_boundary {S O : Type}
+  (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S O) (adj : S → S → Prop) (H : List (O × (S → Prop)))
+  (hH :
+    ∀ (t : O × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.PauliInstance.LocalityInstance.IsLocal adj t.snd)
+  (L B : S → Prop) (hsep : ∀ (s t : S), L s → adj s t → L t ∨ B s) (a : O) (X : S → Prop) (ha : A.SuppIn a X)
+  (hXL : ∀ (s : S), X s → L s) (k : Nat)
+  (hclear : ∀ (j : Nat), j < k → ∀ (s : S), ObeliskPairing.PauliInstance.LocalityInstance.ball adj j X s → ¬B s) :
+  A.SuppIn (ObeliskPairing.PauliInstance.LocalityInstance.adPow A H k a) L
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.crossing_only_through_boundary
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.felt_across_needs_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.felt_across_needs_boundary
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.felt_across_needs_boundary {S O : Type}
+  (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S O) (adj : S → S → Prop) (H : List (O × (S → Prop)))
+  (hH :
+    ∀ (t : O × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.PauliInstance.LocalityInstance.IsLocal adj t.snd)
+  (L B R : S → Prop) (hsep : ∀ (s t : S), L s → adj s t → L t ∨ B s) (hLR : ∀ (s : S), ¬(L s ∧ R s)) (a b : O)
+  (X : S → Prop) (ha : A.SuppIn a X) (hXL : ∀ (s : S), X s → L s) (hb : A.SuppIn b R) (k : Nat)
+  (hfelt : A.br (ObeliskPairing.PauliInstance.LocalityInstance.adPow A H k a) b ≠ A.zero) :
+  ¬∀ (j : Nat), j < k → ∀ (s : S), ObeliskPairing.PauliInstance.LocalityInstance.ball adj j X s → ¬B s
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.felt_across_needs_boundary
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.chain_stays_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.chain_stays_left
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.chain_stays_left (n m k : Nat) (hk : k ≤ m) :
+  ObeliskPairing.PauliInstance.LocalityInstance.OpSupp
+    (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli n)
+      (ObeliskPairing.PauliInstance.LocalityInstance.chainH n) k (ObeliskPairing.PauliInstance.LocalityInstance.zOp n))
+    fun (s : Nat) => s ≤ m
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.chain_stays_left
+
+/--
+info: 'ObeliskPairing.PauliInstance.LocalityInstance.chain_crosses_at_m_plus_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.PauliInstance.LocalityInstance.chain_crosses_at_m_plus_one
+
+/--
+info: ObeliskPairing.PauliInstance.LocalityInstance.chain_crosses_at_m_plus_one :
+  ¬ObeliskPairing.PauliInstance.LocalityInstance.OpSupp
+      (ObeliskPairing.PauliInstance.LocalityInstance.adPow (ObeliskPairing.PauliInstance.LocalityInstance.pauli 6)
+        (ObeliskPairing.PauliInstance.LocalityInstance.chainH 6) 3
+        (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6))
+      fun (s : Nat) => s ≤ 2
+-/
+#guard_msgs in
+#check ObeliskPairing.PauliInstance.LocalityInstance.chain_crosses_at_m_plus_one
+
+/-! ## `Obelisk/Readings/Pairing/SignOdd.lean` -/
+
+/--
+info: @[reducible] def ObeliskPairing.SignOdd.SignOdd.L : Type :=
+Fin 16
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.L
+
+/--
+info: @[reducible] def ObeliskPairing.SignOdd.SignOdd.State : Type :=
+ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.State
+
+/--
+info: @[reducible] def ObeliskPairing.SignOdd.SignOdd.Term : Type :=
+Int × ObeliskPairing.SignOdd.SignOdd.L × ObeliskPairing.SignOdd.SignOdd.L
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.Term
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.dot : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Bool :=
+fun (a b : ObeliskPairing.SignOdd.SignOdd.L) =>
+  have c := (↑a : Nat) &&& (↑b : Nat);
+  c.testBit 0 ^^ c.testBit 1 ^^ c.testBit 2 ^^ c.testBit 3
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.dot
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.sgn : Bool → Int :=
+fun (b : Bool) => if b = true then -1 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.sgn
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.kap : ObeliskPairing.SignOdd.SignOdd.L →
+  ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int :=
+fun (a b c d : ObeliskPairing.SignOdd.SignOdd.L) =>
+  ObeliskPairing.SignOdd.SignOdd.sgn (ObeliskPairing.SignOdd.SignOdd.dot b c) -
+    ObeliskPairing.SignOdd.SignOdd.sgn (ObeliskPairing.SignOdd.SignOdd.dot d a)
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.kap
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.step : List ObeliskPairing.SignOdd.SignOdd.Term →
+  ObeliskPairing.SignOdd.SignOdd.State → ObeliskPairing.SignOdd.SignOdd.State :=
+fun (H : List ObeliskPairing.SignOdd.SignOdd.Term) (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+    (x z : ObeliskPairing.SignOdd.SignOdd.L) =>
+  (List.map
+      (fun (t : ObeliskPairing.SignOdd.SignOdd.Term) =>
+        t.fst * ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+          ρ (t.snd.fst ^^^ x) (t.snd.snd ^^^ z))
+      H).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.step
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.read : List ObeliskPairing.SignOdd.SignOdd.Term →
+  ObeliskPairing.SignOdd.SignOdd.State → Int :=
+fun (O : List ObeliskPairing.SignOdd.SignOdd.Term) (ρ : ObeliskPairing.SignOdd.SignOdd.State) =>
+  (List.map
+      (fun (t : ObeliskPairing.SignOdd.SignOdd.Term) =>
+        t.fst * ObeliskPairing.SignOdd.SignOdd.sgn (ObeliskPairing.SignOdd.SignOdd.dot t.snd.snd t.snd.fst) *
+          ρ t.snd.fst t.snd.snd)
+      O).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.read
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.sys : List ObeliskPairing.SignOdd.SignOdd.Term →
+  List ObeliskPairing.SignOdd.SignOdd.Term →
+    ObeliskPairing.SignOdd.SignOdd.State → Obelisk.Ceiling.Sys ObeliskPairing.SignOdd.SignOdd.State Int Int :=
+fun (H O : List ObeliskPairing.SignOdd.SignOdd.Term) (D : ObeliskPairing.SignOdd.SignOdd.State) =>
+  { step := ObeliskPairing.SignOdd.SignOdd.step H,
+    inj := fun (u : Int) (x z : ObeliskPairing.SignOdd.SignOdd.L) => u * D x z,
+    add := fun (f g : ObeliskPairing.SignOdd.SignOdd.State) (x z : ObeliskPairing.SignOdd.SignOdd.L) => f x z + g x z,
+    read := ObeliskPairing.SignOdd.SignOdd.read O }
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.sys
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.ofList : List ObeliskPairing.SignOdd.SignOdd.Term →
+  ObeliskPairing.SignOdd.SignOdd.State :=
+fun (T : List ObeliskPairing.SignOdd.SignOdd.Term) (x z : ObeliskPairing.SignOdd.SignOdd.L) =>
+  (List.map (fun (t : ObeliskPairing.SignOdd.SignOdd.Term) => if t.snd.fst = x ∧ t.snd.snd = z then t.fst else 0) T).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.ofList
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.LA : List ObeliskPairing.SignOdd.SignOdd.Term :=
+[(1, 0, 0), (-1, 0, 3), (-1, 0, 12), (1, 0, 15), (-1, 3, 0), (1, 3, 3), (1, 3, 12), (-1, 3, 15), (-1, 12, 0),
+  (1, 12, 3), (1, 12, 12), (-1, 12, 15), (1, 15, 0), (-1, 15, 3), (-1, 15, 12), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.LA
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.LB : List ObeliskPairing.SignOdd.SignOdd.Term :=
+[(1, 0, 0), (-1, 0, 5), (-1, 0, 10), (1, 0, 15), (-1, 5, 0), (1, 5, 5), (1, 5, 10), (-1, 5, 15), (-1, 10, 0),
+  (1, 10, 5), (1, 10, 10), (-1, 10, 15), (1, 15, 0), (-1, 15, 5), (-1, 15, 10), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.LB
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.LC : List ObeliskPairing.SignOdd.SignOdd.Term :=
+[(1, 0, 0), (-1, 0, 6), (-1, 0, 9), (1, 0, 15), (-1, 6, 0), (1, 6, 6), (1, 6, 9), (-1, 6, 15), (-1, 9, 0), (1, 9, 6),
+  (1, 9, 9), (-1, 9, 15), (1, 15, 0), (-1, 15, 6), (-1, 15, 9), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.LC
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.rA : ObeliskPairing.SignOdd.SignOdd.State :=
+ObeliskPairing.SignOdd.SignOdd.ofList ObeliskPairing.SignOdd.SignOdd.LA
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.rA
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.rB : ObeliskPairing.SignOdd.SignOdd.State :=
+ObeliskPairing.SignOdd.SignOdd.ofList ObeliskPairing.SignOdd.SignOdd.LB
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.rB
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.rC : ObeliskPairing.SignOdd.SignOdd.State :=
+ObeliskPairing.SignOdd.SignOdd.ofList ObeliskPairing.SignOdd.SignOdd.LC
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.rC
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.swap2 : ObeliskPairing.SignOdd.SignOdd.L →
+  List ObeliskPairing.SignOdd.SignOdd.Term :=
+fun (m : ObeliskPairing.SignOdd.SignOdd.L) => [(1, 0, 0), (1, m, 0), (-1, m, m), (1, 0, m)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.swap2
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.Zq : ObeliskPairing.SignOdd.SignOdd.L → List ObeliskPairing.SignOdd.SignOdd.Term :=
+fun (m : ObeliskPairing.SignOdd.SignOdd.L) => [(1, 0, m)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.Zq
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.portZ0 : List ObeliskPairing.SignOdd.SignOdd.Term :=
+ObeliskPairing.SignOdd.SignOdd.Zq 1
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.portZ0
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.portX0 : List ObeliskPairing.SignOdd.SignOdd.Term :=
+[(1, 1, 0)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.portX0
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.portW0 : List ObeliskPairing.SignOdd.SignOdd.Term :=
+[(1, 1, 1)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.portW0
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.dot_xor_left' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.dot_xor_left
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.dot_xor_left (a b c : ObeliskPairing.SignOdd.SignOdd.L) :
+  ObeliskPairing.SignOdd.SignOdd.dot (a ^^^ b) c =
+    (ObeliskPairing.SignOdd.SignOdd.dot a c ^^ ObeliskPairing.SignOdd.SignOdd.dot b c)
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.dot_xor_left
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.dot_comm' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.dot_comm
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.dot_comm (a b : ObeliskPairing.SignOdd.SignOdd.L) :
+  ObeliskPairing.SignOdd.SignOdd.dot a b = ObeliskPairing.SignOdd.SignOdd.dot b a
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.dot_comm
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.dot_xor_right' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.dot_xor_right
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.dot_xor_right (a b c : ObeliskPairing.SignOdd.SignOdd.L) :
+  ObeliskPairing.SignOdd.SignOdd.dot a (b ^^^ c) =
+    (ObeliskPairing.SignOdd.SignOdd.dot a b ^^ ObeliskPairing.SignOdd.SignOdd.dot a c)
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.dot_xor_right
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.xor_cancel' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.xor_cancel
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.xor_cancel (a x : ObeliskPairing.SignOdd.SignOdd.L) : a ^^^ (a ^^^ x) = x
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.xor_cancel
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.sum_map_mul' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.sum_map_mul
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.sum_map_mul {α : Type} (s : Int) (f : α → Int) (l : List α) :
+  (List.map (fun (t : α) => s * f t) l).sum = s * (List.map f l).sum
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.sum_map_mul
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.sum_map_zero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.sum_map_zero
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.sum_map_zero {α : Type} (f : α → Int) (l : List α) :
+  (∀ (t : α), t ∈ l → f t = 0) → (List.map f l).sum = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.sum_map_zero
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.odd_reading_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.odd_reading_zero
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.odd_reading_zero {S U : Type} (σ : Obelisk.Ceiling.Sys S U Int) (V : S → S)
+  (hstep : ∀ (x : S), V (σ.step x) = σ.step (V x)) (hinj : ∀ (u : U), V (σ.inj u) = σ.inj u)
+  (hadd : ∀ (x y : S), V (σ.add x y) = σ.add (V x) (V y)) (hread : ∀ (x : S), σ.read (V x) = -σ.read x) (x : S)
+  (hx : V x = x) (us : List U) : σ.read (σ.run x us) = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.odd_reading_zero
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.Sg : (ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int) →
+  ObeliskPairing.SignOdd.SignOdd.State → ObeliskPairing.SignOdd.SignOdd.State :=
+fun (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+    (ρ : ObeliskPairing.SignOdd.SignOdd.State) (x z : ObeliskPairing.SignOdd.SignOdd.L) =>
+  χ x z * ρ x z
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.Sg
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.step_sign' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.step_sign
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.step_sign (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+  (ε : Int) (H : List ObeliskPairing.SignOdd.SignOdd.Term)
+  (hH :
+    ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+      t ∈ H →
+        ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+          χ x z * ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) =
+            ε *
+              (χ (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+                ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z)))
+  (ρ : ObeliskPairing.SignOdd.SignOdd.State) (x z : ObeliskPairing.SignOdd.SignOdd.L) :
+  χ x z * ObeliskPairing.SignOdd.SignOdd.step H ρ x z =
+    ε * ObeliskPairing.SignOdd.SignOdd.step H (ObeliskPairing.SignOdd.SignOdd.Sg χ ρ) x z
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.step_sign
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.read_odd' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.read_odd
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.read_odd (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+  (O : List ObeliskPairing.SignOdd.SignOdd.Term)
+  (hO : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ O → χ t.snd.fst t.snd.snd = -1)
+  (ρ : ObeliskPairing.SignOdd.SignOdd.State) :
+  ObeliskPairing.SignOdd.SignOdd.read O (ObeliskPairing.SignOdd.SignOdd.Sg χ ρ) =
+    -ObeliskPairing.SignOdd.SignOdd.read O ρ
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.read_odd
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.chi : ObeliskPairing.SignOdd.SignOdd.L →
+  ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int :=
+fun (u v x z : ObeliskPairing.SignOdd.SignOdd.L) =>
+  ObeliskPairing.SignOdd.SignOdd.sgn (ObeliskPairing.SignOdd.SignOdd.dot u x ^^ ObeliskPairing.SignOdd.SignOdd.dot v z)
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.chi
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.chi_mul' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.chi_mul
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.chi_mul (u v a b x z : ObeliskPairing.SignOdd.SignOdd.L) :
+  ObeliskPairing.SignOdd.SignOdd.chi u v (a ^^^ x) (b ^^^ z) =
+    ObeliskPairing.SignOdd.SignOdd.chi u v a b * ObeliskPairing.SignOdd.SignOdd.chi u v x z
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.chi_mul
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.chi_hH' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.chi_hH
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.chi_hH (u v : ObeliskPairing.SignOdd.SignOdd.L)
+  (H : List ObeliskPairing.SignOdd.SignOdd.Term)
+  (hH :
+    ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ H → ObeliskPairing.SignOdd.SignOdd.chi u v t.snd.fst t.snd.snd = 1)
+  (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+  t ∈ H →
+    ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+      ObeliskPairing.SignOdd.SignOdd.chi u v x z *
+          ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) =
+        1 *
+          (ObeliskPairing.SignOdd.SignOdd.chi u v (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+            ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z))
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.chi_hH
+
+/--
+info: @[reducible] def ObeliskPairing.SignOdd.SignOdd.fixedBy : (ObeliskPairing.SignOdd.SignOdd.L →
+    ObeliskPairing.SignOdd.SignOdd.L → Int) →
+  ObeliskPairing.SignOdd.SignOdd.State → Prop :=
+fun (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+    (ρ : ObeliskPairing.SignOdd.SignOdd.State) =>
+  ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L), χ x z * ρ x z = ρ x z
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.fixedBy
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.chi_odd_transcript' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.chi_odd_transcript
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.chi_odd_transcript (u v : ObeliskPairing.SignOdd.SignOdd.L)
+  (H O : List ObeliskPairing.SignOdd.SignOdd.Term) (D ρ : ObeliskPairing.SignOdd.SignOdd.State)
+  (hH :
+    ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ H → ObeliskPairing.SignOdd.SignOdd.chi u v t.snd.fst t.snd.snd = 1)
+  (hO :
+    ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+      t ∈ O → ObeliskPairing.SignOdd.SignOdd.chi u v t.snd.fst t.snd.snd = -1)
+  (hD : ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi u v) D)
+  (hρ : ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi u v) ρ) (us : List Int) :
+  ObeliskPairing.SignOdd.SignOdd.read O ((ObeliskPairing.SignOdd.SignOdd.sys H O D).run ρ us) = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.chi_odd_transcript
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.tau : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int :=
+fun (x z : ObeliskPairing.SignOdd.SignOdd.L) =>
+  ObeliskPairing.SignOdd.SignOdd.sgn (ObeliskPairing.SignOdd.SignOdd.dot x z)
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.tau
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.tau_kap'' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.tau_kap'
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.tau_kap' (a b x z : ObeliskPairing.SignOdd.SignOdd.L) :
+  ObeliskPairing.SignOdd.SignOdd.tau (a ^^^ x) (b ^^^ z) * ObeliskPairing.SignOdd.SignOdd.kap a b x z =
+    -(ObeliskPairing.SignOdd.SignOdd.tau a b * ObeliskPairing.SignOdd.SignOdd.tau x z *
+        ObeliskPairing.SignOdd.SignOdd.kap a b x z)
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.tau_kap'
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.tau_kap' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.tau_kap
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.tau_kap (a b x z : ObeliskPairing.SignOdd.SignOdd.L) :
+  ObeliskPairing.SignOdd.SignOdd.tau x z * ObeliskPairing.SignOdd.SignOdd.kap a b (a ^^^ x) (b ^^^ z) =
+    -(ObeliskPairing.SignOdd.SignOdd.tau a b *
+        (ObeliskPairing.SignOdd.SignOdd.tau (a ^^^ x) (b ^^^ z) *
+          ObeliskPairing.SignOdd.SignOdd.kap a b (a ^^^ x) (b ^^^ z)))
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.tau_kap
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.tau_hH' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.tau_hH
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.tau_hH (H : List ObeliskPairing.SignOdd.SignOdd.Term)
+  (hH : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ H → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1)
+  (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+  t ∈ H →
+    ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+      ObeliskPairing.SignOdd.SignOdd.tau x z *
+          ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) =
+        -1 *
+          (ObeliskPairing.SignOdd.SignOdd.tau (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+            ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z))
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.tau_hH
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.it : List ObeliskPairing.SignOdd.SignOdd.Term →
+  Nat → ObeliskPairing.SignOdd.SignOdd.State → ObeliskPairing.SignOdd.SignOdd.State :=
+fun (H : List ObeliskPairing.SignOdd.SignOdd.Term) (x : Nat) (x_1 : ObeliskPairing.SignOdd.SignOdd.State) =>
+  Nat.brecOn (motive := fun (x : Nat) => ObeliskPairing.SignOdd.SignOdd.State → ObeliskPairing.SignOdd.SignOdd.State) x
+    (ObeliskPairing.SignOdd.SignOdd.it._f H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.it
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.tr : List ObeliskPairing.SignOdd.SignOdd.Term →
+  List ObeliskPairing.SignOdd.SignOdd.Term → ObeliskPairing.SignOdd.SignOdd.State → Nat → Int :=
+fun (H O : List ObeliskPairing.SignOdd.SignOdd.Term) (ρ : ObeliskPairing.SignOdd.SignOdd.State) (k : Nat) =>
+  ObeliskPairing.SignOdd.SignOdd.read O (ObeliskPairing.SignOdd.SignOdd.it H k ρ)
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.tr
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.Eig : (ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int) →
+  Int → ObeliskPairing.SignOdd.SignOdd.State → Prop :=
+fun (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int) (s : Int)
+    (ρ : ObeliskPairing.SignOdd.SignOdd.State) =>
+  ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L), χ x z * ρ x z = s * ρ x z
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.Eig
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.step_smul' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.step_smul
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.step_smul (H : List ObeliskPairing.SignOdd.SignOdd.Term) (s : Int)
+  (ρ : ObeliskPairing.SignOdd.SignOdd.State) (x z : ObeliskPairing.SignOdd.SignOdd.L) :
+  ObeliskPairing.SignOdd.SignOdd.step H (fun (x z : ObeliskPairing.SignOdd.SignOdd.L) => s * ρ x z) x z =
+    s * ObeliskPairing.SignOdd.SignOdd.step H ρ x z
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.step_smul
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.step_eig' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.step_eig
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.step_eig (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+  (ε : Int) (H : List ObeliskPairing.SignOdd.SignOdd.Term)
+  (hH :
+    ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+      t ∈ H →
+        ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+          χ x z * ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) =
+            ε *
+              (χ (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+                ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z)))
+  (s : Int) (ρ : ObeliskPairing.SignOdd.SignOdd.State) (hρ : ObeliskPairing.SignOdd.SignOdd.Eig χ s ρ) :
+  ObeliskPairing.SignOdd.SignOdd.Eig χ (ε * s) (ObeliskPairing.SignOdd.SignOdd.step H ρ)
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.step_eig
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.it_eig' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.it_eig
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.it_eig (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+  (ε : Int) (H : List ObeliskPairing.SignOdd.SignOdd.Term)
+  (hH :
+    ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+      t ∈ H →
+        ∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+          χ x z * ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) =
+            ε *
+              (χ (t.snd.fst ^^^ x) (t.snd.snd ^^^ z) *
+                ObeliskPairing.SignOdd.SignOdd.kap t.snd.fst t.snd.snd (t.snd.fst ^^^ x) (t.snd.snd ^^^ z)))
+  (s : Int) (ρ : ObeliskPairing.SignOdd.SignOdd.State) (hρ : ObeliskPairing.SignOdd.SignOdd.Eig χ s ρ) (k : Nat) :
+  ObeliskPairing.SignOdd.SignOdd.Eig χ (ε ^ k * s) (ObeliskPairing.SignOdd.SignOdd.it H k ρ)
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.it_eig
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.read_zero_of_eig' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.read_zero_of_eig
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.read_zero_of_eig
+  (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int)
+  (O : List ObeliskPairing.SignOdd.SignOdd.Term) (η s : Int) (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+  (hO : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ O → χ t.snd.fst t.snd.snd = η)
+  (hρ : ObeliskPairing.SignOdd.SignOdd.Eig χ s ρ) (hη : η = 1 ∨ η = -1) (hs : s = 1 ∨ s = -1) (hne : η ≠ s) :
+  ObeliskPairing.SignOdd.SignOdd.read O ρ = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.read_zero_of_eig
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.neg_one_pow' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.neg_one_pow
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.neg_one_pow (k : Nat) : (-1) ^ k = 1 ∧ k % 2 = 0 ∨ (-1) ^ k = -1 ∧ k % 2 = 1
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.neg_one_pow
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.transpose_odd_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.transpose_odd_zero
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.transpose_odd_zero (H O : List ObeliskPairing.SignOdd.SignOdd.Term)
+  (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+  (hH : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ H → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1)
+  (hO : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ O → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1)
+  (hρ : ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ρ) (k : Nat) (hk : k % 2 = 1) :
+  ObeliskPairing.SignOdd.SignOdd.tr H O ρ k = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.transpose_odd_zero
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.transpose_even_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.transpose_even_zero
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.transpose_even_zero (H O : List ObeliskPairing.SignOdd.SignOdd.Term)
+  (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+  (hH : ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ H → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1)
+  (hO :
+    ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term), t ∈ O → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = -1)
+  (hρ : ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ρ) (k : Nat) (hk : k % 2 = 0) :
+  ObeliskPairing.SignOdd.SignOdd.tr H O ρ k = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.transpose_even_zero
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.exH : List ObeliskPairing.SignOdd.SignOdd.L →
+  List ObeliskPairing.SignOdd.SignOdd.Term :=
+fun (ms : List ObeliskPairing.SignOdd.SignOdd.L) => List.flatMap ObeliskPairing.SignOdd.SignOdd.swap2 ms
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.exH
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.swap2_chars' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.swap2_chars
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.swap2_chars (m : ObeliskPairing.SignOdd.SignOdd.L) :
+  ObeliskPairing.SignOdd.SignOdd.dot 15 m = false →
+    ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+      t ∈ ObeliskPairing.SignOdd.SignOdd.swap2 m →
+        ObeliskPairing.SignOdd.SignOdd.chi 15 0 t.snd.fst t.snd.snd = 1 ∧
+          ObeliskPairing.SignOdd.SignOdd.chi 0 15 t.snd.fst t.snd.snd = 1
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.swap2_chars
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.exH_fixed' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.exH_fixed
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.exH_fixed (ms : List ObeliskPairing.SignOdd.SignOdd.L)
+  (hms : ∀ (m : ObeliskPairing.SignOdd.SignOdd.L), m ∈ ms → ObeliskPairing.SignOdd.SignOdd.dot 15 m = false)
+  (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+  t ∈ ObeliskPairing.SignOdd.SignOdd.exH ms →
+    ObeliskPairing.SignOdd.SignOdd.chi 15 0 t.snd.fst t.snd.snd = 1 ∧
+      ObeliskPairing.SignOdd.SignOdd.chi 0 15 t.snd.fst t.snd.snd = 1
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.exH_fixed
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.rA_fixed' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.rA_fixed
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.rA_fixed :
+  ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) ObeliskPairing.SignOdd.SignOdd.rA ∧
+    ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 0 15) ObeliskPairing.SignOdd.SignOdd.rA ∧
+      ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ObeliskPairing.SignOdd.SignOdd.rA
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.rA_fixed
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.rB_fixed' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.rB_fixed
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.rB_fixed :
+  ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) ObeliskPairing.SignOdd.SignOdd.rB ∧
+    ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 0 15) ObeliskPairing.SignOdd.SignOdd.rB ∧
+      ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ObeliskPairing.SignOdd.SignOdd.rB
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.rB_fixed
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.rC_fixed' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.rC_fixed
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.rC_fixed :
+  ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) ObeliskPairing.SignOdd.SignOdd.rC ∧
+    ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 0 15) ObeliskPairing.SignOdd.SignOdd.rC ∧
+      ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ObeliskPairing.SignOdd.SignOdd.rC
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.rC_fixed
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.pairing_fixed' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.pairing_fixed
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.pairing_fixed (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+  (hρ :
+    ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+      ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC) :
+  ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) ρ ∧
+    ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 0 15) ρ ∧
+      ObeliskPairing.SignOdd.SignOdd.fixedBy ObeliskPairing.SignOdd.SignOdd.tau ρ
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.pairing_fixed
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.ports_odd' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.ports_odd
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.ports_odd :
+  (∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+      t ∈ ObeliskPairing.SignOdd.SignOdd.portX0 → ObeliskPairing.SignOdd.SignOdd.chi 15 0 t.snd.fst t.snd.snd = -1) ∧
+    (∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+        t ∈ ObeliskPairing.SignOdd.SignOdd.portW0 → ObeliskPairing.SignOdd.SignOdd.chi 15 0 t.snd.fst t.snd.snd = -1) ∧
+      ∀ (t : ObeliskPairing.SignOdd.SignOdd.Term),
+        t ∈ ObeliskPairing.SignOdd.SignOdd.portZ0 → ObeliskPairing.SignOdd.SignOdd.chi 0 15 t.snd.fst t.snd.snd = -1
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.ports_odd
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.exchange_blind' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.exchange_blind
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.exchange_blind (ms : List ObeliskPairing.SignOdd.SignOdd.L)
+  (hms : ∀ (m : ObeliskPairing.SignOdd.SignOdd.L), m ∈ ms → ObeliskPairing.SignOdd.SignOdd.dot 15 m = false)
+  (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+  (hρ :
+    ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+      ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC)
+  (D : ObeliskPairing.SignOdd.SignOdd.State)
+  (hD :
+    ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) D ∧
+      ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 0 15) D)
+  (us : List Int) :
+  ObeliskPairing.SignOdd.SignOdd.read ObeliskPairing.SignOdd.SignOdd.portX0
+        ((ObeliskPairing.SignOdd.SignOdd.sys (ObeliskPairing.SignOdd.SignOdd.exH ms)
+              ObeliskPairing.SignOdd.SignOdd.portX0 D).run
+          ρ us) =
+      0 ∧
+    ObeliskPairing.SignOdd.SignOdd.read ObeliskPairing.SignOdd.SignOdd.portW0
+          ((ObeliskPairing.SignOdd.SignOdd.sys (ObeliskPairing.SignOdd.SignOdd.exH ms)
+                ObeliskPairing.SignOdd.SignOdd.portW0 D).run
+            ρ us) =
+        0 ∧
+      ObeliskPairing.SignOdd.SignOdd.read ObeliskPairing.SignOdd.SignOdd.portZ0
+          ((ObeliskPairing.SignOdd.SignOdd.sys (ObeliskPairing.SignOdd.SignOdd.exH ms)
+                ObeliskPairing.SignOdd.SignOdd.portZ0 D).run
+            ρ us) =
+        0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.exchange_blind
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.ZSW12 : List ObeliskPairing.SignOdd.SignOdd.Term :=
+[(1, 0, 1), (1, 6, 1), (-1, 6, 7), (1, 0, 7)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.ZSW12
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.Hcoup : List ObeliskPairing.SignOdd.SignOdd.Term :=
+ObeliskPairing.SignOdd.SignOdd.ZSW12 ++ ObeliskPairing.SignOdd.SignOdd.swap2 3 ++ ObeliskPairing.SignOdd.SignOdd.Zq 2
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.Hcoup
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.Hcoup_fixed' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.Hcoup_fixed
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.Hcoup_fixed (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+  t ∈ ObeliskPairing.SignOdd.SignOdd.Hcoup → ObeliskPairing.SignOdd.SignOdd.chi 15 0 t.snd.fst t.snd.snd = 1
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.Hcoup_fixed
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.coupling_blind' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.coupling_blind
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.coupling_blind (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+  (hρ :
+    ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+      ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC)
+  (D : ObeliskPairing.SignOdd.SignOdd.State)
+  (hD : ObeliskPairing.SignOdd.SignOdd.fixedBy (ObeliskPairing.SignOdd.SignOdd.chi 15 0) D) (us : List Int) :
+  ObeliskPairing.SignOdd.SignOdd.read ObeliskPairing.SignOdd.SignOdd.portX0
+        ((ObeliskPairing.SignOdd.SignOdd.sys ObeliskPairing.SignOdd.SignOdd.Hcoup ObeliskPairing.SignOdd.SignOdd.portX0
+              D).run
+          ρ us) =
+      0 ∧
+    ObeliskPairing.SignOdd.SignOdd.read ObeliskPairing.SignOdd.SignOdd.portW0
+        ((ObeliskPairing.SignOdd.SignOdd.sys ObeliskPairing.SignOdd.SignOdd.Hcoup ObeliskPairing.SignOdd.SignOdd.portW0
+              D).run
+          ρ us) =
+      0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.coupling_blind
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.zero_drive_fixed' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.zero_drive_fixed
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.zero_drive_fixed
+  (χ : ObeliskPairing.SignOdd.SignOdd.L → ObeliskPairing.SignOdd.SignOdd.L → Int) :
+  ObeliskPairing.SignOdd.SignOdd.fixedBy χ fun (x x_1 : ObeliskPairing.SignOdd.SignOdd.L) => 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.zero_drive_fixed
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.exchange_port_moves' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.exchange_port_moves
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.exchange_port_moves :
+  ¬∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+      ObeliskPairing.SignOdd.SignOdd.step (ObeliskPairing.SignOdd.SignOdd.exH [3, 5, 10, 12])
+          (ObeliskPairing.SignOdd.SignOdd.ofList ObeliskPairing.SignOdd.SignOdd.portX0) x z =
+        0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.exchange_port_moves
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.Hcoup_port_moves' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.Hcoup_port_moves
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.Hcoup_port_moves :
+  ¬∀ (x z : ObeliskPairing.SignOdd.SignOdd.L),
+      ObeliskPairing.SignOdd.SignOdd.step ObeliskPairing.SignOdd.SignOdd.Hcoup
+          (ObeliskPairing.SignOdd.SignOdd.ofList ObeliskPairing.SignOdd.SignOdd.portX0) x z =
+        0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.Hcoup_port_moves
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_sees' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_sees
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_sees :
+  ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hcoup ObeliskPairing.SignOdd.SignOdd.portZ0
+        ObeliskPairing.SignOdd.SignOdd.rA 2 =
+      0 ∧
+    ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hcoup ObeliskPairing.SignOdd.SignOdd.portZ0
+        ObeliskPairing.SignOdd.SignOdd.rB 2 =
+      8
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_sees
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.Hdep : List ObeliskPairing.SignOdd.SignOdd.Term :=
+ObeliskPairing.SignOdd.SignOdd.swap2 3 ++ ObeliskPairing.SignOdd.SignOdd.Zq 2
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.Hdep
+
+/--
+info: def ObeliskPairing.SignOdd.SignOdd.portX0W1 : List ObeliskPairing.SignOdd.SignOdd.Term :=
+[(1, 3, 2)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SignOdd.SignOdd.portX0W1
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.Hdep_sym' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.Hdep_sym
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.Hdep_sym (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+  t ∈ ObeliskPairing.SignOdd.SignOdd.Hdep → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.Hdep_sym
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.Hcoup_sym' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.Hcoup_sym
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.Hcoup_sym (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+  t ∈ ObeliskPairing.SignOdd.SignOdd.Hcoup → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.Hcoup_sym
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.portZ0_sym' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.portZ0_sym
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.portZ0_sym (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+  t ∈ ObeliskPairing.SignOdd.SignOdd.portZ0 → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = 1
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.portZ0_sym
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.portX0W1_anti' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.portX0W1_anti
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.portX0W1_anti (t : ObeliskPairing.SignOdd.SignOdd.Term) :
+  t ∈ ObeliskPairing.SignOdd.SignOdd.portX0W1 → ObeliskPairing.SignOdd.SignOdd.tau t.snd.fst t.snd.snd = -1
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.portX0W1_anti
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.Hdep_Z0_odd_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.Hdep_Z0_odd_zero
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.Hdep_Z0_odd_zero (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+  (hρ :
+    ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+      ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC)
+  (k : Nat) (hk : k % 2 = 1) :
+  ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hdep ObeliskPairing.SignOdd.SignOdd.portZ0 ρ k = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.Hdep_Z0_odd_zero
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.Hdep_X0W1_even_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.Hdep_X0W1_even_zero
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.Hdep_X0W1_even_zero (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+  (hρ :
+    ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+      ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC)
+  (k : Nat) (hk : k % 2 = 0) :
+  ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hdep ObeliskPairing.SignOdd.SignOdd.portX0W1 ρ k = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.Hdep_X0W1_even_zero
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_odd_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_odd_zero
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_odd_zero (ρ : ObeliskPairing.SignOdd.SignOdd.State)
+  (hρ :
+    ρ = ObeliskPairing.SignOdd.SignOdd.rA ∨
+      ρ = ObeliskPairing.SignOdd.SignOdd.rB ∨ ρ = ObeliskPairing.SignOdd.SignOdd.rC)
+  (k : Nat) (hk : k % 2 = 1) :
+  ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hcoup ObeliskPairing.SignOdd.SignOdd.portZ0 ρ k = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.Hcoup_Z0_odd_zero
+
+/--
+info: 'ObeliskPairing.SignOdd.SignOdd.Hdep_survivors' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SignOdd.SignOdd.Hdep_survivors
+
+/--
+info: ObeliskPairing.SignOdd.SignOdd.Hdep_survivors :
+  ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hdep ObeliskPairing.SignOdd.SignOdd.portZ0
+        ObeliskPairing.SignOdd.SignOdd.rA 2 =
+      -8 ∧
+    ObeliskPairing.SignOdd.SignOdd.tr ObeliskPairing.SignOdd.SignOdd.Hdep ObeliskPairing.SignOdd.SignOdd.portX0W1
+        ObeliskPairing.SignOdd.SignOdd.rA 1 =
+      -2
+-/
+#guard_msgs in
+#check ObeliskPairing.SignOdd.SignOdd.Hdep_survivors
+
+/-! ## `Obelisk/Readings/Pairing/SingletBridge.lean` -/
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.nbhd
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
+  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x (ObeliskPairing.SingletBridge.Bridge.ball._f adj) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.ball
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.IsLocal
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.ad : {S Op : Type} →
+  ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) =>
+  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.ad
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.adPow : {S Op : Type} →
+  ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (x : Nat)
+    (x_1 : Op) =>
+  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.SingletBridge.Bridge.adPow._f A H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.adPow
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.ad_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.ad_supp
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.ad_supp {S Op : Type} (A : ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SingletBridge.Bridge.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+  A.SuppIn (ObeliskPairing.SingletBridge.Bridge.ad A H a) (ObeliskPairing.SingletBridge.Bridge.nbhd adj X)
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.ad_supp
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.adPow_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.adPow_supp
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.adPow_supp {S Op : Type} (A : ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SingletBridge.Bridge.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+  A.SuppIn (ObeliskPairing.SingletBridge.Bridge.adPow A H k a) (ObeliskPairing.SingletBridge.Bridge.ball adj k X)
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.adPow_supp
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.outside_cone_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.outside_cone_commutes
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.outside_cone_commutes {S Op : Type}
+  (A : ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SingletBridge.Bridge.IsLocal adj t.snd)
+  (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+  (hfar : ∀ (s : S), ¬(ObeliskPairing.SingletBridge.Bridge.ball adj k X s ∧ Y s)) :
+  A.br (ObeliskPairing.SingletBridge.Bridge.adPow A H k a) b = A.zero
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.outside_cone_commutes
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.sumRange : Nat → (Nat → Int) → Int :=
+fun (x : Nat) (x_1 : Nat → Int) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Int) → Int) x ObeliskPairing.SingletBridge.Bridge.sumRange._f x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.sumRange
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.sumRange_eq_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.sumRange_eq_zero
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.sumRange_eq_zero {N : Nat} {F : Nat → Int} (h : ∀ (k : Nat), k < N → F k = 0) :
+  ObeliskPairing.SingletBridge.Bridge.sumRange N F = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.sumRange_eq_zero
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_sumRange' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_sumRange
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_sumRange {N : Nat} {F : Nat → Int}
+  (h : ObeliskPairing.SingletBridge.Bridge.sumRange N F ≠ 0) : ∃ (k : Nat), k < N ∧ F k ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_sumRange
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.sumRange_single' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.sumRange_single
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.sumRange_single {N : Nat} (k0 : Nat) {F : Nat → Int}
+  (h : ∀ (k : Nat), k ≠ k0 → F k = 0) : ObeliskPairing.SingletBridge.Bridge.sumRange N F = if k0 < N then F k0 else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.sumRange_single
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.boxSum : Nat → (Nat → Nat → Int) → Int :=
+fun (n : Nat) (F : Nat → Nat → Int) =>
+  ObeliskPairing.SingletBridge.Bridge.sumRange (2 ^ n) fun (x : Nat) =>
+    ObeliskPairing.SingletBridge.Bridge.sumRange (2 ^ n) fun (z : Nat) => F x z
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.boxSum
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.boxSum_eq_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.boxSum_eq_zero
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.boxSum_eq_zero {n : Nat} {F : Nat → Nat → Int}
+  (h : ∀ (x z : Nat), x < 2 ^ n → z < 2 ^ n → F x z = 0) : ObeliskPairing.SingletBridge.Bridge.boxSum n F = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.boxSum_eq_zero
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_boxSum' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_boxSum
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_boxSum {n : Nat} {F : Nat → Nat → Int}
+  (h : ObeliskPairing.SingletBridge.Bridge.boxSum n F ≠ 0) : ∃ (x : Nat), ∃ (z : Nat), x < 2 ^ n ∧ z < 2 ^ n ∧ F x z ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.exists_ne_zero_of_boxSum
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.boxSum_single' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.boxSum_single
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.boxSum_single {n : Nat} (x0 z0 : Nat) {F : Nat → Nat → Int}
+  (h : ∀ (x z : Nat), ¬(x = x0 ∧ z = z0) → F x z = 0) :
+  ObeliskPairing.SingletBridge.Bridge.boxSum n F = if x0 < 2 ^ n ∧ z0 < 2 ^ n then F x0 z0 else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.boxSum_single
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.ne_zero_of_mul3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.ne_zero_of_mul3
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.ne_zero_of_mul3 {a b c : Int} (h : a * b * c ≠ 0) : a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.ne_zero_of_mul3
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.dot : Nat → Nat → Nat → Bool :=
+fun (n a b : Nat) => List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) false (List.range n)
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.dot
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.foldl_xor_const' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.foldl_xor_const
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.foldl_xor_const (a b : Nat) (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false)
+  (l : List Nat) (acc : Bool) : List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) acc l = acc
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.foldl_xor_const
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.dot_eq_false' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.dot_eq_false
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.dot_eq_false {n a b : Nat} (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) :
+  ObeliskPairing.SingletBridge.Bridge.dot n a b = false
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.dot_eq_false
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.sgn : Bool → Int :=
+fun (b : Bool) => if b = true then -1 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.sgn
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.kap : Nat → Nat → Nat → Nat → Nat → Int :=
+fun (n x z x' z' : Nat) =>
+  ObeliskPairing.SingletBridge.Bridge.sgn (ObeliskPairing.SingletBridge.Bridge.dot n z x') -
+    ObeliskPairing.SingletBridge.Bridge.sgn (ObeliskPairing.SingletBridge.Bridge.dot n z' x)
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.kap
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.Op.ext'' depends on axioms: [Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.Op.ext'
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.Op.ext' {n : Nat} {f g : ObeliskPairing.SingletBridge.Bridge.Op n}
+  (h : ∀ (x z : Nat), f.coeff x z = g.coeff x z) : f = g
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.Op.ext'
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.xor_xor_cancel' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.xor_xor_cancel
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.xor_xor_cancel (a b : Nat) : a ^^^ (a ^^^ b) = b
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.xor_xor_cancel
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.opZero : (n : Nat) → ObeliskPairing.SingletBridge.Bridge.Op n :=
+fun (n : Nat) => { coeff := fun (x x_1 : Nat) => 0, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.opZero
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.opAdd : {n : Nat} →
+  ObeliskPairing.SingletBridge.Bridge.Op n →
+    ObeliskPairing.SingletBridge.Bridge.Op n → ObeliskPairing.SingletBridge.Bridge.Op n :=
+fun {n : Nat} (f g : ObeliskPairing.SingletBridge.Bridge.Op n) =>
+  { coeff := fun (x z : Nat) => f.coeff x z + g.coeff x z, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.opAdd
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.brTerm : (n : Nat) →
+  ObeliskPairing.SingletBridge.Bridge.Op n → ObeliskPairing.SingletBridge.Bridge.Op n → Nat → Nat → Nat → Nat → Int :=
+fun (n : Nat) (f g : ObeliskPairing.SingletBridge.Bridge.Op n) (x z x1 z1 : Nat) =>
+  f.coeff x1 z1 * g.coeff (x1 ^^^ x) (z1 ^^^ z) * ObeliskPairing.SingletBridge.Bridge.kap n x1 z1 (x1 ^^^ x) (z1 ^^^ z)
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.brTerm
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.opBr : {n : Nat} →
+  ObeliskPairing.SingletBridge.Bridge.Op n →
+    ObeliskPairing.SingletBridge.Bridge.Op n → ObeliskPairing.SingletBridge.Bridge.Op n :=
+fun {n : Nat} (f g : ObeliskPairing.SingletBridge.Bridge.Op n) =>
+  {
+    coeff := fun (x z : Nat) =>
+      ObeliskPairing.SingletBridge.Bridge.boxSum n (ObeliskPairing.SingletBridge.Bridge.brTerm n f g x z),
+    inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.opBr
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.Acts : Nat → Nat → Nat → Prop :=
+fun (x z i : Nat) => x.testBit i = true ∨ z.testBit i = true
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.Acts
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.OpSupp : {n : Nat} →
+  ObeliskPairing.SingletBridge.Bridge.Op n → (Nat → Prop) → Prop :=
+fun {n : Nat} (f : ObeliskPairing.SingletBridge.Bridge.Op n) (X : Nat → Prop) =>
+  ∀ (x z : Nat), f.coeff x z ≠ 0 → ∀ (i : Nat), ObeliskPairing.SingletBridge.Bridge.Acts x z i → X i
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.OpSupp
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.acts_split' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.acts_split
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.acts_split (x z x1 z1 i : Nat)
+  (h : ObeliskPairing.SingletBridge.Bridge.Acts x z i) :
+  ObeliskPairing.SingletBridge.Bridge.Acts x1 z1 i ∨ ObeliskPairing.SingletBridge.Bridge.Acts (x1 ^^^ x) (z1 ^^^ z) i
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.acts_split
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.and_false_of_disjoint' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.and_false_of_disjoint
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.and_false_of_disjoint {a b : Nat} {X Y : Nat → Prop}
+  (ha : ∀ (i : Nat), a.testBit i = true → X i) (hb : ∀ (i : Nat), b.testBit i = true → Y i)
+  (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) (i : Nat) : (a.testBit i && b.testBit i) = false
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.and_false_of_disjoint
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.opAdd_supp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.opAdd_supp
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.opAdd_supp {n : Nat} {f g : ObeliskPairing.SingletBridge.Bridge.Op n}
+  {X : Nat → Prop} (hf : ObeliskPairing.SingletBridge.Bridge.OpSupp f X)
+  (hg : ObeliskPairing.SingletBridge.Bridge.OpSupp g X) :
+  ObeliskPairing.SingletBridge.Bridge.OpSupp (ObeliskPairing.SingletBridge.Bridge.opAdd f g) X
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.opAdd_supp
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.opBr_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.opBr_supp
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.opBr_supp {n : Nat} {f g : ObeliskPairing.SingletBridge.Bridge.Op n}
+  {X Y : Nat → Prop} (hf : ObeliskPairing.SingletBridge.Bridge.OpSupp f X)
+  (hg : ObeliskPairing.SingletBridge.Bridge.OpSupp g Y) :
+  ObeliskPairing.SingletBridge.Bridge.OpSupp (ObeliskPairing.SingletBridge.Bridge.opBr f g) fun (s : Nat) => X s ∨ Y s
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.opBr_supp
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.opBr_disjoint' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.opBr_disjoint
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.opBr_disjoint {n : Nat} {f g : ObeliskPairing.SingletBridge.Bridge.Op n}
+  {X Y : Nat → Prop} (hf : ObeliskPairing.SingletBridge.Bridge.OpSupp f X)
+  (hg : ObeliskPairing.SingletBridge.Bridge.OpSupp g Y) (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) :
+  ObeliskPairing.SingletBridge.Bridge.opBr f g = ObeliskPairing.SingletBridge.Bridge.opZero n
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.opBr_disjoint
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.pauli : (n : Nat) →
+  ObeliskPairing.SingletBridge.Bridge.LocalAlgebra Nat (ObeliskPairing.SingletBridge.Bridge.Op n) :=
+fun (n : Nat) =>
+  { zero := ObeliskPairing.SingletBridge.Bridge.opZero n, add := ObeliskPairing.SingletBridge.Bridge.opAdd,
+    br := ObeliskPairing.SingletBridge.Bridge.opBr, SuppIn := ObeliskPairing.SingletBridge.Bridge.OpSupp, mono := ⋯,
+    zero_supp := ⋯, add_supp := ⋯, br_supp := ⋯, br_disjoint := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.pauli
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.single : (n : Nat) →
+  Int → Nat → Nat → ObeliskPairing.SingletBridge.Bridge.Op n :=
+fun (n : Nat) (c : Int) (x0 z0 : Nat) =>
+  { coeff := fun (x z : Nat) => if x = x0 ∧ z = z0 ∧ x0 < 2 ^ n ∧ z0 < 2 ^ n then c else 0, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.single
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.single_supp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.single_supp
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.single_supp {n : Nat} (c : Int) (x0 z0 : Nat) :
+  ObeliskPairing.SingletBridge.Bridge.OpSupp (ObeliskPairing.SingletBridge.Bridge.single n c x0 z0)
+    (ObeliskPairing.SingletBridge.Bridge.Acts x0 z0)
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.single_supp
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.opBr_single_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.opBr_single_coeff
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.opBr_single_coeff {n : Nat} (c : Int) (x0 z0 : Nat)
+  (g : ObeliskPairing.SingletBridge.Bridge.Op n) (x z : Nat) :
+  (ObeliskPairing.SingletBridge.Bridge.opBr (ObeliskPairing.SingletBridge.Bridge.single n c x0 z0) g).coeff x z =
+    if x0 < 2 ^ n ∧ z0 < 2 ^ n then
+      c * g.coeff (x0 ^^^ x) (z0 ^^^ z) * ObeliskPairing.SingletBridge.Bridge.kap n x0 z0 (x0 ^^^ x) (z0 ^^^ z)
+    else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.opBr_single_coeff
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.br_not_trivial' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.br_not_trivial
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.br_not_trivial :
+  (ObeliskPairing.SingletBridge.Bridge.pauli 1).br (ObeliskPairing.SingletBridge.Bridge.single 1 1 1 0)
+      (ObeliskPairing.SingletBridge.Bridge.single 1 1 0 1) ≠
+    (ObeliskPairing.SingletBridge.Bridge.pauli 1).zero
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.br_not_trivial
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.comap : {S T O : Type} →
+  ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S O →
+    (S → T) → ObeliskPairing.SingletBridge.Bridge.LocalAlgebra T O :=
+fun {S T O : Type} (A : ObeliskPairing.SingletBridge.Bridge.LocalAlgebra S O) (f : S → T) =>
+  { zero := A.zero, add := A.add, br := A.br, SuppIn := fun (a : O) (X : T → Prop) => A.SuppIn a fun (s : S) => X (f s),
+    mono := ⋯, zero_supp := ⋯, add_supp := ⋯, br_supp := ⋯, br_disjoint := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.comap
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.Bounded : ObeliskPairing.SingletBridge.Bridge.Ratio →
+  ObeliskPairing.SingletBridge.Bridge.Cell → Prop :=
+fun (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (c : ObeliskPairing.SingletBridge.Bridge.Cell) =>
+  c.x ≤ c.y ∧ r.q * c.y ≤ r.p * c.x
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.Bounded
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.touches : ObeliskPairing.SingletBridge.Bridge.Ratio → Nat → Nat → Prop :=
+fun (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (x u : Nat) => r.q * x ≤ r.p * u ∧ r.q * u ≤ r.p * x
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.touches
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.touches_symm' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.touches_symm
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.touches_symm (r : ObeliskPairing.SingletBridge.Bridge.Ratio) {x u : Nat}
+  (h : ObeliskPairing.SingletBridge.Bridge.touches r x u) : ObeliskPairing.SingletBridge.Bridge.touches r u x
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.touches_symm
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.swap_touches' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.swap_touches
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.swap_touches (r : ObeliskPairing.SingletBridge.Bridge.Ratio)
+  (c d : ObeliskPairing.SingletBridge.Bridge.Cell) (hc : c.x ≤ c.y) (hd : d.x ≤ d.y)
+  (h1 : ObeliskPairing.SingletBridge.Bridge.Bounded r { x := c.x, y := d.y })
+  (h2 : ObeliskPairing.SingletBridge.Bridge.Bounded r { x := d.x, y := c.y }) :
+  ObeliskPairing.SingletBridge.Bridge.touches r c.x d.x
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.swap_touches
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.swap_term_local' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.swap_term_local
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.swap_term_local (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (x u : Nat)
+  (h : ObeliskPairing.SingletBridge.Bridge.touches r x u) :
+  ObeliskPairing.SingletBridge.Bridge.IsLocal (ObeliskPairing.SingletBridge.Bridge.touches r) fun (s : Nat) =>
+    s = x ∨ s = u
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.swap_term_local
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.Cone : ObeliskPairing.SingletBridge.Bridge.Ratio → Nat → Nat → Nat → Prop :=
+fun (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (k x0 u : Nat) =>
+  r.q ^ k * x0 ≤ r.p ^ k * u ∧ r.q ^ k * u ≤ r.p ^ k * x0
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.Cone
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.grow1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.grow1
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.grow1 {p q k a b c : Nat} (h1 : q ^ k * a ≤ p ^ k * b) (h2 : q * b ≤ p * c) :
+  q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.grow1
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.grow2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.grow2
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.grow2 {p q k a b c : Nat} (h1 : q * a ≤ p * b) (h2 : q ^ k * b ≤ p ^ k * c) :
+  q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.grow2
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.ball_in_cone' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.ball_in_cone
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.ball_in_cone (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (x0 k u : Nat) :
+  ObeliskPairing.SingletBridge.Bridge.ball (ObeliskPairing.SingletBridge.Bridge.touches r) k (fun (s : Nat) => s = x0)
+      u →
+    ObeliskPairing.SingletBridge.Bridge.Cone r k x0 u
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.ball_in_cone
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.cell_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.cell_cone
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.cell_cone {Op : Type} (r : ObeliskPairing.SingletBridge.Bridge.Ratio)
+  (A : ObeliskPairing.SingletBridge.Bridge.LocalAlgebra Nat Op) (H : List (Op × (Nat → Prop)))
+  (hH :
+    ∀ (t : Op × (Nat → Prop)),
+      t ∈ H →
+        A.SuppIn t.fst t.snd ∧
+          ObeliskPairing.SingletBridge.Bridge.IsLocal (ObeliskPairing.SingletBridge.Bridge.touches r) t.snd)
+  (a : Op) (x0 : Nat) (ha : A.SuppIn a fun (s : Nat) => s = x0) (k : Nat) :
+  A.SuppIn (ObeliskPairing.SingletBridge.Bridge.adPow A H k a) (ObeliskPairing.SingletBridge.Bridge.Cone r k x0)
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.cell_cone
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.rho2 : ObeliskPairing.SingletBridge.Bridge.Ratio :=
+{ p := 2, q := 1, q_pos := ObeliskPairing.SingletBridge.Bridge.rho2._proof_1,
+  q_le_p := ObeliskPairing.SingletBridge.Bridge.rho2._proof_2 }
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.rho2
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.sg : Bool → Bool → Int :=
+fun (a b : Bool) => if a = b then 0 else if b = true then 1 else -1
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.sg
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.prodL : List Int → Int :=
+fun (x : List Int) => List.brecOn x ObeliskPairing.SingletBridge.Bridge.prodL._f
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.prodL
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.perm_prodL' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.perm_prodL
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.perm_prodL {l1 l2 : List Int} (h : l1.Perm l2) :
+  ObeliskPairing.SingletBridge.Bridge.prodL l1 = ObeliskPairing.SingletBridge.Bridge.prodL l2
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.perm_prodL
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.tswap : {n : Nat} → Fin n → Fin n → Fin n → Fin n :=
+fun {n : Nat} (i j k : Fin n) => if k = i then j else if k = j then i else k
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.tswap
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.tswap_invol' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.tswap_invol
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.tswap_invol {n : Nat} (i j k : Fin n) :
+  ObeliskPairing.SingletBridge.Bridge.tswap i j (ObeliskPairing.SingletBridge.Bridge.tswap i j k) = k
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.tswap_invol
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.finRange_tswap_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.finRange_tswap_perm
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.finRange_tswap_perm {n : Nat} (i j : Fin n) :
+  (List.map (ObeliskPairing.SingletBridge.Bridge.tswap i j) (List.finRange n)).Perm (List.finRange n)
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.finRange_tswap_perm
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.prod_reindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.prod_reindex
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.prod_reindex {n : Nat} (i j : Fin n) (g : Fin n → Int) :
+  ObeliskPairing.SingletBridge.Bridge.prodL (List.map g (List.finRange n)) =
+    ObeliskPairing.SingletBridge.Bridge.prodL
+      (List.map (fun (k : Fin n) => g (ObeliskPairing.SingletBridge.Bridge.tswap i j k)) (List.finRange n))
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.prod_reindex
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.Psi : (n : Nat) → (Fin n → Fin n) → (Fin n → Bool) → (Fin n → Bool) → Int :=
+fun (n : Nat) (π : Fin n → Fin n) (lo up : Fin n → Bool) =>
+  ObeliskPairing.SingletBridge.Bridge.prodL
+    (List.map (fun (k : Fin n) => ObeliskPairing.SingletBridge.Bridge.sg (lo k) (up (π k))) (List.finRange n))
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.Psi
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.bridge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.bridge_lower
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.bridge_lower {n : Nat} (π : Fin n → Fin n) (i j : Fin n) (lo up : Fin n → Bool) :
+  ObeliskPairing.SingletBridge.Bridge.Psi n π (fun (k : Fin n) => lo (ObeliskPairing.SingletBridge.Bridge.tswap i j k))
+      up =
+    ObeliskPairing.SingletBridge.Bridge.Psi n (fun (k : Fin n) => π (ObeliskPairing.SingletBridge.Bridge.tswap i j k))
+      lo up
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.bridge_lower
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.bridge_upper' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.bridge_upper
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.bridge_upper {n : Nat} (π σ : Fin n → Fin n) (lo up : Fin n → Bool) :
+  (ObeliskPairing.SingletBridge.Bridge.Psi n π lo fun (p : Fin n) => up (σ p)) =
+    ObeliskPairing.SingletBridge.Bridge.Psi n (fun (k : Fin n) => σ (π k)) lo up
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.bridge_upper
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.cell_swap_is_upper_swap' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.cell_swap_is_upper_swap
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.cell_swap_is_upper_swap {n : Nat} (π : Fin n → Fin n)
+  (hinj : ∀ (a b : Fin n), π a = π b → a = b) (i j : Fin n) :
+  (fun (k : Fin n) => π (ObeliskPairing.SingletBridge.Bridge.tswap i j k)) = fun (k : Fin n) =>
+    ObeliskPairing.SingletBridge.Bridge.tswap (π i) (π j) (π k)
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.cell_swap_is_upper_swap
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.Adm : ObeliskPairing.SingletBridge.Bridge.Ratio →
+  {n : Nat} → (Fin n → Nat) → (Fin n → Nat) → (Fin n → Fin n) → Prop :=
+fun (r : ObeliskPairing.SingletBridge.Bridge.Ratio) {n : Nat} (d u : Fin n → Nat) (π : Fin n → Fin n) =>
+  ∀ (k : Fin n), ObeliskPairing.SingletBridge.Bridge.Bounded r { x := d k, y := u (π k) }
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.Adm
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.Legal : ObeliskPairing.SingletBridge.Bridge.Ratio →
+  {n : Nat} → (Fin n → Nat) → (Fin n → Nat) → (Fin n → Fin n) → Fin n → Fin n → Prop :=
+fun (r : ObeliskPairing.SingletBridge.Bridge.Ratio) {n : Nat} (d u : Fin n → Nat) (π : Fin n → Fin n) (i j : Fin n) =>
+  ObeliskPairing.SingletBridge.Bridge.Bounded r { x := d i, y := u (π j) } ∧
+    ObeliskPairing.SingletBridge.Bridge.Bounded r { x := d j, y := u (π i) }
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.Legal
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.legal_touches' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.legal_touches
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.legal_touches (r : ObeliskPairing.SingletBridge.Bridge.Ratio) {n : Nat}
+  (d u : Fin n → Nat) (π : Fin n → Fin n) (i j : Fin n) (hadm : ObeliskPairing.SingletBridge.Bridge.Adm r d u π)
+  (h : ObeliskPairing.SingletBridge.Bridge.Legal r d u π i j) :
+  ObeliskPairing.SingletBridge.Bridge.touches r (d i) (d j)
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.legal_touches
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.legal_swap_adm' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.legal_swap_adm
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.legal_swap_adm (r : ObeliskPairing.SingletBridge.Bridge.Ratio) {n : Nat}
+  (d u : Fin n → Nat) (π : Fin n → Fin n) (i j : Fin n) (hadm : ObeliskPairing.SingletBridge.Bridge.Adm r d u π)
+  (h : ObeliskPairing.SingletBridge.Bridge.Legal r d u π i j) :
+  ObeliskPairing.SingletBridge.Bridge.Adm r d u fun (k : Fin n) => π (ObeliskPairing.SingletBridge.Bridge.tswap i j k)
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.legal_swap_adm
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.bridge_legal_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.bridge_legal_swap
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.bridge_legal_swap (r : ObeliskPairing.SingletBridge.Bridge.Ratio) {n : Nat}
+  (d u : Fin n → Nat) (π : Fin n → Fin n) (i j : Fin n) (hadm : ObeliskPairing.SingletBridge.Bridge.Adm r d u π)
+  (h : ObeliskPairing.SingletBridge.Bridge.Legal r d u π i j) (lo up : Fin n → Bool) :
+  (ObeliskPairing.SingletBridge.Bridge.Adm r d u fun (k : Fin n) =>
+      π (ObeliskPairing.SingletBridge.Bridge.tswap i j k)) ∧
+    ObeliskPairing.SingletBridge.Bridge.Psi n (fun (k : Fin n) => π (ObeliskPairing.SingletBridge.Bridge.tswap i j k))
+        lo up =
+      ObeliskPairing.SingletBridge.Bridge.Psi n π
+        (fun (k : Fin n) => lo (ObeliskPairing.SingletBridge.Bridge.tswap i j k)) up
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.bridge_legal_swap
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.amp : {n : Nat} →
+  List (Int × (Fin n → Fin n)) → (Fin n → Bool) → (Fin n → Bool) → Int :=
+fun {n : Nat} (w : List (Int × (Fin n → Fin n))) (lo up : Fin n → Bool) =>
+  (List.map (fun (t : Int × (Fin n → Fin n)) => t.fst * ObeliskPairing.SingletBridge.Bridge.Psi n t.snd lo up) w).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.amp
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.swapAll : {n : Nat} →
+  Fin n → Fin n → List (Int × (Fin n → Fin n)) → List (Int × (Fin n → Fin n)) :=
+fun {n : Nat} (i j : Fin n) (w : List (Int × (Fin n → Fin n))) =>
+  List.map
+    (fun (t : Int × (Fin n → Fin n)) =>
+      (t.fst, fun (k : Fin n) => t.snd (ObeliskPairing.SingletBridge.Bridge.tswap i j k)))
+    w
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.swapAll
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.bridge_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.bridge_linear
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.bridge_linear {n : Nat} (i j : Fin n) (w : List (Int × (Fin n → Fin n)))
+  (lo up : Fin n → Bool) :
+  ObeliskPairing.SingletBridge.Bridge.amp (ObeliskPairing.SingletBridge.Bridge.swapAll i j w) lo up =
+    ObeliskPairing.SingletBridge.Bridge.amp w (fun (k : Fin n) => lo (ObeliskPairing.SingletBridge.Bridge.tswap i j k))
+      up
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.bridge_linear
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.swap2 : (N : Nat) → Nat → Nat → ObeliskPairing.SingletBridge.Bridge.Op N :=
+fun (N i j : Nat) =>
+  ObeliskPairing.SingletBridge.Bridge.opAdd (ObeliskPairing.SingletBridge.Bridge.single N 1 0 0)
+    (ObeliskPairing.SingletBridge.Bridge.opAdd (ObeliskPairing.SingletBridge.Bridge.single N 1 (2 ^ i ||| 2 ^ j) 0)
+      (ObeliskPairing.SingletBridge.Bridge.opAdd
+        (ObeliskPairing.SingletBridge.Bridge.single N (-1) (2 ^ i ||| 2 ^ j) (2 ^ i ||| 2 ^ j))
+        (ObeliskPairing.SingletBridge.Bridge.single N 1 0 (2 ^ i ||| 2 ^ j))))
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.swap2
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.testBit_pair' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.testBit_pair
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.testBit_pair (i j s : Nat) (h : (2 ^ i ||| 2 ^ j).testBit s = true) : s = i ∨ s = j
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.testBit_pair
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.swap2_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.swap2_supp
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.swap2_supp (N i j : Nat) :
+  ObeliskPairing.SingletBridge.Bridge.OpSupp (ObeliskPairing.SingletBridge.Bridge.swap2 N i j) fun (q : Nat) =>
+    q = i ∨ q = j
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.swap2_supp
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.ent : Nat → Nat → Nat → Nat → Nat → Int :=
+fun (n x z r c : Nat) =>
+  if r = c ^^^ x then ObeliskPairing.SingletBridge.Bridge.sgn (ObeliskPairing.SingletBridge.Bridge.dot n z c) else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.ent
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.swapBits : Nat → Nat :=
+fun (c : Nat) => c / 2 % 2 + 2 * (c % 2)
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.swapBits
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.swap2_matrix_2q' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.swap2_matrix_2q
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.swap2_matrix_2q (r c : Fin 4) :
+  ObeliskPairing.SingletBridge.Bridge.ent 2 0 0 (↑r : Nat) (↑c : Nat) +
+          ObeliskPairing.SingletBridge.Bridge.ent 2 3 0 (↑r : Nat) (↑c : Nat) -
+        ObeliskPairing.SingletBridge.Bridge.ent 2 3 3 (↑r : Nat) (↑c : Nat) +
+      ObeliskPairing.SingletBridge.Bridge.ent 2 0 3 (↑r : Nat) (↑c : Nat) =
+    if (↑r : Nat) = ObeliskPairing.SingletBridge.Bridge.swapBits (↑c : Nat) then 2 else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.swap2_matrix_2q
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.Hend : (N : Nat) →
+  (Nat → Nat) → List (Nat × Nat) → List (ObeliskPairing.SingletBridge.Bridge.Op N × (Nat → Prop)) :=
+fun (N : Nat) (f : Nat → Nat) (pairs : List (Nat × Nat)) =>
+  List.map
+    (fun (p : Nat × Nat) =>
+      (ObeliskPairing.SingletBridge.Bridge.swap2 N p.fst p.snd, fun (s : Nat) => s = f p.fst ∨ s = f p.snd))
+    pairs
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.Hend
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.Hend_local' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.Hend_local
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.Hend_local (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (N : Nat) (f : Nat → Nat)
+  (pairs : List (Nat × Nat))
+  (h : ∀ (p : Nat × Nat), p ∈ pairs → ObeliskPairing.SingletBridge.Bridge.touches r (f p.fst) (f p.snd))
+  (t : ObeliskPairing.SingletBridge.Bridge.Op N × (Nat → Prop)) :
+  t ∈ ObeliskPairing.SingletBridge.Bridge.Hend N f pairs →
+    (ObeliskPairing.SingletBridge.Bridge.comap (ObeliskPairing.SingletBridge.Bridge.pauli N) f).SuppIn t.fst t.snd ∧
+      ObeliskPairing.SingletBridge.Bridge.IsLocal (ObeliskPairing.SingletBridge.Bridge.touches r) t.snd
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.Hend_local
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.touches_of_window' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.touches_of_window
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.touches_of_window (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (x e ya yb : Nat)
+  (h1 : x ≤ ya) (h2 : e ≤ yb) (h3 : ObeliskPairing.SingletBridge.Bridge.Bounded r { x := x, y := yb })
+  (h4 : ObeliskPairing.SingletBridge.Bridge.Bounded r { x := e, y := ya }) :
+  ObeliskPairing.SingletBridge.Bridge.touches r x e
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.touches_of_window
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.endpoint_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.endpoint_cone
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.endpoint_cone (r : ObeliskPairing.SingletBridge.Bridge.Ratio) (N : Nat)
+  (f : Nat → Nat) (pairs : List (Nat × Nat))
+  (h : ∀ (p : Nat × Nat), p ∈ pairs → ObeliskPairing.SingletBridge.Bridge.touches r (f p.fst) (f p.snd))
+  (a : ObeliskPairing.SingletBridge.Bridge.Op N) (x0 : Nat)
+  (ha : ObeliskPairing.SingletBridge.Bridge.OpSupp a fun (q : Nat) => f q = x0) (k : Nat) :
+  (ObeliskPairing.SingletBridge.Bridge.comap (ObeliskPairing.SingletBridge.Bridge.pauli N) f).SuppIn
+    (ObeliskPairing.SingletBridge.Bridge.adPow
+      (ObeliskPairing.SingletBridge.Bridge.comap (ObeliskPairing.SingletBridge.Bridge.pauli N) f)
+      (ObeliskPairing.SingletBridge.Bridge.Hend N f pairs) k a)
+    (ObeliskPairing.SingletBridge.Bridge.Cone r k x0)
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.endpoint_cone
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.fI : Nat → Nat :=
+fun (q : Nat) => [2, 3, 5, 3, 4, 6].getD q 0
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.fI
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.pairsI : List (Nat × Nat) :=
+[(0, 1), (1, 2)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.pairsI
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.pairsI_touch' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.pairsI_touch
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.pairsI_touch (p : Nat × Nat) :
+  p ∈ ObeliskPairing.SingletBridge.Bridge.pairsI →
+    ObeliskPairing.SingletBridge.Bridge.touches ObeliskPairing.SingletBridge.Bridge.rho2
+      (ObeliskPairing.SingletBridge.Bridge.fI p.fst) (ObeliskPairing.SingletBridge.Bridge.fI p.snd)
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.pairsI_touch
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.ZL0 : ObeliskPairing.SingletBridge.Bridge.Op 6 :=
+ObeliskPairing.SingletBridge.Bridge.single 6 1 0 (2 ^ 0)
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.ZL0
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.ZL0_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.ZL0_supp
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.ZL0_supp :
+  ObeliskPairing.SingletBridge.Bridge.OpSupp ObeliskPairing.SingletBridge.Bridge.ZL0 fun (q : Nat) =>
+    ObeliskPairing.SingletBridge.Bridge.fI q = 2
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.ZL0_supp
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.endpoint_cone_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.endpoint_cone_I
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.endpoint_cone_I (k : Nat) :
+  (ObeliskPairing.SingletBridge.Bridge.comap (ObeliskPairing.SingletBridge.Bridge.pauli 6)
+        ObeliskPairing.SingletBridge.Bridge.fI).SuppIn
+    (ObeliskPairing.SingletBridge.Bridge.adPow
+      (ObeliskPairing.SingletBridge.Bridge.comap (ObeliskPairing.SingletBridge.Bridge.pauli 6)
+        ObeliskPairing.SingletBridge.Bridge.fI)
+      (ObeliskPairing.SingletBridge.Bridge.Hend 6 ObeliskPairing.SingletBridge.Bridge.fI
+        ObeliskPairing.SingletBridge.Bridge.pairsI)
+      k ObeliskPairing.SingletBridge.Bridge.ZL0)
+    (ObeliskPairing.SingletBridge.Bridge.Cone ObeliskPairing.SingletBridge.Bridge.rho2 k 2)
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.endpoint_cone_I
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.swap2_exact_I' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.swap2_exact_I
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.swap2_exact_I :
+  (ObeliskPairing.SingletBridge.Bridge.swap2 6 0 1).coeff 3 0 = 1 ∧
+    ObeliskPairing.SingletBridge.Bridge.Acts 3 0 0 ∧ ObeliskPairing.SingletBridge.Bridge.Acts 3 0 1
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.swap2_exact_I
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.br_ZL0_swap_I' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.br_ZL0_swap_I
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.br_ZL0_swap_I :
+  (ObeliskPairing.SingletBridge.Bridge.opBr ObeliskPairing.SingletBridge.Bridge.ZL0
+          (ObeliskPairing.SingletBridge.Bridge.swap2 6 0 1)).coeff
+      3 1 =
+    -2
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.br_ZL0_swap_I
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.dI : Fin 3 → Nat :=
+fun (k : Fin 3) => [2, 3, 5].getD (↑k : Nat) 0
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.dI
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.uI : Fin 3 → Nat :=
+fun (k : Fin 3) => [3, 4, 6].getD (↑k : Nat) 0
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.uI
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.adm_I' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.adm_I
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.adm_I :
+  ObeliskPairing.SingletBridge.Bridge.Adm ObeliskPairing.SingletBridge.Bridge.rho2
+    ObeliskPairing.SingletBridge.Bridge.dI ObeliskPairing.SingletBridge.Bridge.uI id
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.adm_I
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.legal_01_I' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.legal_01_I
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.legal_01_I :
+  ObeliskPairing.SingletBridge.Bridge.Legal ObeliskPairing.SingletBridge.Bridge.rho2
+    ObeliskPairing.SingletBridge.Bridge.dI ObeliskPairing.SingletBridge.Bridge.uI id 0 1
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.legal_01_I
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.illegal_02_I' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.illegal_02_I
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.illegal_02_I :
+  ¬ObeliskPairing.SingletBridge.Bridge.Legal ObeliskPairing.SingletBridge.Bridge.rho2
+      ObeliskPairing.SingletBridge.Bridge.dI ObeliskPairing.SingletBridge.Bridge.uI id 0 2
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.illegal_02_I
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.d4 : Fin 4 → Nat :=
+fun (k : Fin 4) => [3, 4, 5, 6].getD (↑k : Nat) 0
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.d4
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.u4 : Fin 4 → Nat :=
+fun (k : Fin 4) => [5, 6, 7, 8].getD (↑k : Nat) 0
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.u4
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.ofL : List (Fin 4) → Fin 4 → Fin 4 :=
+fun (l : List (Fin 4)) (k : Fin 4) => l.getD (↑k : Nat) 0
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.ofL
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.KV : List (Int × (Fin 4 → Fin 4)) :=
+[(-1, ObeliskPairing.SingletBridge.Bridge.ofL [0, 1, 2, 3]), (1, ObeliskPairing.SingletBridge.Bridge.ofL [0, 1, 3, 2]),
+  (1, ObeliskPairing.SingletBridge.Bridge.ofL [0, 2, 1, 3]), (-1, ObeliskPairing.SingletBridge.Bridge.ofL [0, 2, 3, 1]),
+  (-1, ObeliskPairing.SingletBridge.Bridge.ofL [0, 3, 1, 2]), (1, ObeliskPairing.SingletBridge.Bridge.ofL [0, 3, 2, 1])]
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.KV
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.admB : (Fin 4 → Fin 4) → Bool :=
+fun (π : Fin 4 → Fin 4) =>
+  (List.finRange 4).all fun (k : Fin 4) =>
+    decide
+      (ObeliskPairing.SingletBridge.Bridge.Bounded ObeliskPairing.SingletBridge.Bridge.rho2
+        { x := ObeliskPairing.SingletBridge.Bridge.d4 k, y := ObeliskPairing.SingletBridge.Bridge.u4 (π k) })
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.admB
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.bits : Fin 16 → Fin 4 → Bool :=
+fun (b : Fin 16) (k : Fin 4) => (↑b : Nat).testBit (↑k : Nat)
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.bits
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.KV_admissible' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.KV_admissible
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.KV_admissible :
+  (ObeliskPairing.SingletBridge.Bridge.KV.all fun (t : Int × (Fin 4 → Fin 4)) =>
+      ObeliskPairing.SingletBridge.Bridge.admB t.snd) =
+    true
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.KV_admissible
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.KV_endpoint_zero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.KV_endpoint_zero
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.KV_endpoint_zero (lo up : Fin 16) :
+  ObeliskPairing.SingletBridge.Bridge.amp ObeliskPairing.SingletBridge.Bridge.KV
+      (ObeliskPairing.SingletBridge.Bridge.bits lo) (ObeliskPairing.SingletBridge.Bridge.bits up) =
+    0
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.KV_endpoint_zero
+
+/--
+info: def ObeliskPairing.SingletBridge.Bridge.legalSwap01 : List (Int × (Fin 4 → Fin 4)) → List (Int × (Fin 4 → Fin 4)) :=
+fun (w : List (Int × (Fin 4 → Fin 4))) =>
+  List.map
+    (fun (t : Int × (Fin 4 → Fin 4)) =>
+      (if
+            (ObeliskPairing.SingletBridge.Bridge.admB fun (k : Fin 4) =>
+                t.snd (ObeliskPairing.SingletBridge.Bridge.tswap 0 1 k)) =
+              true then
+          t.fst
+        else 0,
+        fun (k : Fin 4) => t.snd (ObeliskPairing.SingletBridge.Bridge.tswap 0 1 k)))
+    w
+-/
+#guard_msgs in
+#print ObeliskPairing.SingletBridge.Bridge.legalSwap01
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.legal_image_nonzero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.legal_image_nonzero
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.legal_image_nonzero :
+  ObeliskPairing.SingletBridge.Bridge.amp
+      (ObeliskPairing.SingletBridge.Bridge.legalSwap01 ObeliskPairing.SingletBridge.Bridge.KV)
+      (ObeliskPairing.SingletBridge.Bridge.bits 7) (ObeliskPairing.SingletBridge.Bridge.bits 4) =
+    -1
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.legal_image_nonzero
+
+/--
+info: 'ObeliskPairing.SingletBridge.Bridge.ungated_image_zero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SingletBridge.Bridge.ungated_image_zero
+
+/--
+info: ObeliskPairing.SingletBridge.Bridge.ungated_image_zero :
+  ObeliskPairing.SingletBridge.Bridge.amp
+      (ObeliskPairing.SingletBridge.Bridge.swapAll 0 1 ObeliskPairing.SingletBridge.Bridge.KV)
+      (ObeliskPairing.SingletBridge.Bridge.bits 7) (ObeliskPairing.SingletBridge.Bridge.bits 4) =
+    0
+-/
+#guard_msgs in
+#check ObeliskPairing.SingletBridge.Bridge.ungated_image_zero
+
+/-! ## `Obelisk/Readings/Pairing/SupportApplied.lean` -/
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.nbhd
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
+  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x
+    (ObeliskPairing.SupportApplied.SupportApplied.ball._f adj) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.ball
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.IsLocal
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.ad : {S Op : Type} →
+  ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S Op) (H : List (Op × (S → Prop)))
+    (a : Op) =>
+  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.ad
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.adPow : {S Op : Type} →
+  ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S Op) (H : List (Op × (S → Prop)))
+    (x : Nat) (x_1 : Op) =>
+  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.SupportApplied.SupportApplied.adPow._f A H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.adPow
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.ad_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.ad_supp
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.ad_supp {S Op : Type}
+  (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH :
+    ∀ (t : Op × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SupportApplied.SupportApplied.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+  A.SuppIn (ObeliskPairing.SupportApplied.SupportApplied.ad A H a)
+    (ObeliskPairing.SupportApplied.SupportApplied.nbhd adj X)
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.ad_supp
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.adPow_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.adPow_supp
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.adPow_supp {S Op : Type}
+  (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH :
+    ∀ (t : Op × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SupportApplied.SupportApplied.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+  A.SuppIn (ObeliskPairing.SupportApplied.SupportApplied.adPow A H k a)
+    (ObeliskPairing.SupportApplied.SupportApplied.ball adj k X)
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.adPow_supp
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.outside_cone_commutes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.outside_cone_commutes
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.outside_cone_commutes {S Op : Type}
+  (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH :
+    ∀ (t : Op × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SupportApplied.SupportApplied.IsLocal adj t.snd)
+  (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+  (hfar : ∀ (s : S), ¬(ObeliskPairing.SupportApplied.SupportApplied.ball adj k X s ∧ Y s)) :
+  A.br (ObeliskPairing.SupportApplied.SupportApplied.adPow A H k a) b = A.zero
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.outside_cone_commutes
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.sumRange : Nat → (Nat → Int) → Int :=
+fun (x : Nat) (x_1 : Nat → Int) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Int) → Int) x ObeliskPairing.SupportApplied.SupportApplied.sumRange._f
+    x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.sumRange
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.sumRange_eq_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.sumRange_eq_zero
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.sumRange_eq_zero {N : Nat} {F : Nat → Int}
+  (h : ∀ (k : Nat), k < N → F k = 0) : ObeliskPairing.SupportApplied.SupportApplied.sumRange N F = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.sumRange_eq_zero
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_sumRange' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_sumRange
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_sumRange {N : Nat} {F : Nat → Int}
+  (h : ObeliskPairing.SupportApplied.SupportApplied.sumRange N F ≠ 0) : ∃ (k : Nat), k < N ∧ F k ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_sumRange
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.sumRange_single' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.sumRange_single
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.sumRange_single {N : Nat} (k0 : Nat) {F : Nat → Int}
+  (h : ∀ (k : Nat), k ≠ k0 → F k = 0) :
+  ObeliskPairing.SupportApplied.SupportApplied.sumRange N F = if k0 < N then F k0 else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.sumRange_single
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.boxSum : Nat → (Nat → Nat → Int) → Int :=
+fun (n : Nat) (F : Nat → Nat → Int) =>
+  ObeliskPairing.SupportApplied.SupportApplied.sumRange (2 ^ n) fun (x : Nat) =>
+    ObeliskPairing.SupportApplied.SupportApplied.sumRange (2 ^ n) fun (z : Nat) => F x z
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.boxSum
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.boxSum_eq_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.boxSum_eq_zero
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.boxSum_eq_zero {n : Nat} {F : Nat → Nat → Int}
+  (h : ∀ (x z : Nat), x < 2 ^ n → z < 2 ^ n → F x z = 0) : ObeliskPairing.SupportApplied.SupportApplied.boxSum n F = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.boxSum_eq_zero
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_boxSum' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_boxSum
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_boxSum {n : Nat} {F : Nat → Nat → Int}
+  (h : ObeliskPairing.SupportApplied.SupportApplied.boxSum n F ≠ 0) :
+  ∃ (x : Nat), ∃ (z : Nat), x < 2 ^ n ∧ z < 2 ^ n ∧ F x z ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.exists_ne_zero_of_boxSum
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.boxSum_single' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.boxSum_single
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.boxSum_single {n : Nat} (x0 z0 : Nat) {F : Nat → Nat → Int}
+  (h : ∀ (x z : Nat), ¬(x = x0 ∧ z = z0) → F x z = 0) :
+  ObeliskPairing.SupportApplied.SupportApplied.boxSum n F = if x0 < 2 ^ n ∧ z0 < 2 ^ n then F x0 z0 else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.boxSum_single
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.ne_zero_of_mul3' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.ne_zero_of_mul3
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.ne_zero_of_mul3 {a b c : Int} (h : a * b * c ≠ 0) : a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.ne_zero_of_mul3
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.dot : Nat → Nat → Nat → Bool :=
+fun (n a b : Nat) => List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) false (List.range n)
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.dot
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.foldl_xor_const' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.foldl_xor_const
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.foldl_xor_const (a b : Nat)
+  (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) (l : List Nat) (acc : Bool) :
+  List.foldl (fun (acc : Bool) (i : Nat) => acc ^^ a.testBit i && b.testBit i) acc l = acc
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.foldl_xor_const
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.dot_eq_false' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.dot_eq_false
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.dot_eq_false {n a b : Nat}
+  (h : ∀ (i : Nat), (a.testBit i && b.testBit i) = false) :
+  ObeliskPairing.SupportApplied.SupportApplied.dot n a b = false
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.dot_eq_false
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.sgn : Bool → Int :=
+fun (b : Bool) => if b = true then -1 else 1
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.sgn
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.kap : Nat → Nat → Nat → Nat → Nat → Int :=
+fun (n x z x' z' : Nat) =>
+  ObeliskPairing.SupportApplied.SupportApplied.sgn (ObeliskPairing.SupportApplied.SupportApplied.dot n z x') -
+    ObeliskPairing.SupportApplied.SupportApplied.sgn (ObeliskPairing.SupportApplied.SupportApplied.dot n z' x)
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.kap
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.Op.ext'' depends on axioms: [Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.Op.ext'
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.Op.ext' {n : Nat} {f g : ObeliskPairing.SupportApplied.SupportApplied.Op n}
+  (h : ∀ (x z : Nat), f.coeff x z = g.coeff x z) : f = g
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.Op.ext'
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.xor_xor_cancel' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.xor_xor_cancel
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.xor_xor_cancel (a b : Nat) : a ^^^ (a ^^^ b) = b
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.xor_xor_cancel
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.opZero : (n : Nat) →
+  ObeliskPairing.SupportApplied.SupportApplied.Op n :=
+fun (n : Nat) => { coeff := fun (x x_1 : Nat) => 0, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.opZero
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.opAdd : {n : Nat} →
+  ObeliskPairing.SupportApplied.SupportApplied.Op n →
+    ObeliskPairing.SupportApplied.SupportApplied.Op n → ObeliskPairing.SupportApplied.SupportApplied.Op n :=
+fun {n : Nat} (f g : ObeliskPairing.SupportApplied.SupportApplied.Op n) =>
+  { coeff := fun (x z : Nat) => f.coeff x z + g.coeff x z, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.opAdd
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.brTerm : (n : Nat) →
+  ObeliskPairing.SupportApplied.SupportApplied.Op n →
+    ObeliskPairing.SupportApplied.SupportApplied.Op n → Nat → Nat → Nat → Nat → Int :=
+fun (n : Nat) (f g : ObeliskPairing.SupportApplied.SupportApplied.Op n) (x z x1 z1 : Nat) =>
+  f.coeff x1 z1 * g.coeff (x1 ^^^ x) (z1 ^^^ z) *
+    ObeliskPairing.SupportApplied.SupportApplied.kap n x1 z1 (x1 ^^^ x) (z1 ^^^ z)
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.brTerm
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.opBr : {n : Nat} →
+  ObeliskPairing.SupportApplied.SupportApplied.Op n →
+    ObeliskPairing.SupportApplied.SupportApplied.Op n → ObeliskPairing.SupportApplied.SupportApplied.Op n :=
+fun {n : Nat} (f g : ObeliskPairing.SupportApplied.SupportApplied.Op n) =>
+  {
+    coeff := fun (x z : Nat) =>
+      ObeliskPairing.SupportApplied.SupportApplied.boxSum n
+        (ObeliskPairing.SupportApplied.SupportApplied.brTerm n f g x z),
+    inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.opBr
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.Acts : Nat → Nat → Nat → Prop :=
+fun (x z i : Nat) => x.testBit i = true ∨ z.testBit i = true
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.Acts
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.OpSupp : {n : Nat} →
+  ObeliskPairing.SupportApplied.SupportApplied.Op n → (Nat → Prop) → Prop :=
+fun {n : Nat} (f : ObeliskPairing.SupportApplied.SupportApplied.Op n) (X : Nat → Prop) =>
+  ∀ (x z : Nat), f.coeff x z ≠ 0 → ∀ (i : Nat), ObeliskPairing.SupportApplied.SupportApplied.Acts x z i → X i
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.OpSupp
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.acts_split' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.acts_split
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.acts_split (x z x1 z1 i : Nat)
+  (h : ObeliskPairing.SupportApplied.SupportApplied.Acts x z i) :
+  ObeliskPairing.SupportApplied.SupportApplied.Acts x1 z1 i ∨
+    ObeliskPairing.SupportApplied.SupportApplied.Acts (x1 ^^^ x) (z1 ^^^ z) i
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.acts_split
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.and_false_of_disjoint' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.and_false_of_disjoint
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.and_false_of_disjoint {a b : Nat} {X Y : Nat → Prop}
+  (ha : ∀ (i : Nat), a.testBit i = true → X i) (hb : ∀ (i : Nat), b.testBit i = true → Y i)
+  (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) (i : Nat) : (a.testBit i && b.testBit i) = false
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.and_false_of_disjoint
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.opAdd_supp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.opAdd_supp
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.opAdd_supp {n : Nat}
+  {f g : ObeliskPairing.SupportApplied.SupportApplied.Op n} {X : Nat → Prop}
+  (hf : ObeliskPairing.SupportApplied.SupportApplied.OpSupp f X)
+  (hg : ObeliskPairing.SupportApplied.SupportApplied.OpSupp g X) :
+  ObeliskPairing.SupportApplied.SupportApplied.OpSupp (ObeliskPairing.SupportApplied.SupportApplied.opAdd f g) X
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.opAdd_supp
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.opBr_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.opBr_supp
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.opBr_supp {n : Nat}
+  {f g : ObeliskPairing.SupportApplied.SupportApplied.Op n} {X Y : Nat → Prop}
+  (hf : ObeliskPairing.SupportApplied.SupportApplied.OpSupp f X)
+  (hg : ObeliskPairing.SupportApplied.SupportApplied.OpSupp g Y) :
+  ObeliskPairing.SupportApplied.SupportApplied.OpSupp (ObeliskPairing.SupportApplied.SupportApplied.opBr f g)
+    fun (s : Nat) => X s ∨ Y s
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.opBr_supp
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.opBr_disjoint' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.opBr_disjoint
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.opBr_disjoint {n : Nat}
+  {f g : ObeliskPairing.SupportApplied.SupportApplied.Op n} {X Y : Nat → Prop}
+  (hf : ObeliskPairing.SupportApplied.SupportApplied.OpSupp f X)
+  (hg : ObeliskPairing.SupportApplied.SupportApplied.OpSupp g Y) (hXY : ∀ (s : Nat), ¬(X s ∧ Y s)) :
+  ObeliskPairing.SupportApplied.SupportApplied.opBr f g = ObeliskPairing.SupportApplied.SupportApplied.opZero n
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.opBr_disjoint
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.pauli : (n : Nat) →
+  ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra Nat (ObeliskPairing.SupportApplied.SupportApplied.Op n) :=
+fun (n : Nat) =>
+  { zero := ObeliskPairing.SupportApplied.SupportApplied.opZero n,
+    add := ObeliskPairing.SupportApplied.SupportApplied.opAdd, br := ObeliskPairing.SupportApplied.SupportApplied.opBr,
+    SuppIn := ObeliskPairing.SupportApplied.SupportApplied.OpSupp, mono := ⋯, zero_supp := ⋯, add_supp := ⋯,
+    br_supp := ⋯, br_disjoint := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.pauli
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.single : (n : Nat) →
+  Int → Nat → Nat → ObeliskPairing.SupportApplied.SupportApplied.Op n :=
+fun (n : Nat) (c : Int) (x0 z0 : Nat) =>
+  { coeff := fun (x z : Nat) => if x = x0 ∧ z = z0 ∧ x0 < 2 ^ n ∧ z0 < 2 ^ n then c else 0, inBox := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.single
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.single_supp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.single_supp
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.single_supp {n : Nat} (c : Int) (x0 z0 : Nat) :
+  ObeliskPairing.SupportApplied.SupportApplied.OpSupp (ObeliskPairing.SupportApplied.SupportApplied.single n c x0 z0)
+    (ObeliskPairing.SupportApplied.SupportApplied.Acts x0 z0)
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.single_supp
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.opBr_single_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.opBr_single_coeff
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.opBr_single_coeff {n : Nat} (c : Int) (x0 z0 : Nat)
+  (g : ObeliskPairing.SupportApplied.SupportApplied.Op n) (x z : Nat) :
+  (ObeliskPairing.SupportApplied.SupportApplied.opBr (ObeliskPairing.SupportApplied.SupportApplied.single n c x0 z0)
+          g).coeff
+      x z =
+    if x0 < 2 ^ n ∧ z0 < 2 ^ n then
+      c * g.coeff (x0 ^^^ x) (z0 ^^^ z) * ObeliskPairing.SupportApplied.SupportApplied.kap n x0 z0 (x0 ^^^ x) (z0 ^^^ z)
+    else 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.opBr_single_coeff
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.br_not_trivial' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.br_not_trivial
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.br_not_trivial :
+  (ObeliskPairing.SupportApplied.SupportApplied.pauli 1).br
+      (ObeliskPairing.SupportApplied.SupportApplied.single 1 1 1 0)
+      (ObeliskPairing.SupportApplied.SupportApplied.single 1 1 0 1) ≠
+    (ObeliskPairing.SupportApplied.SupportApplied.pauli 1).zero
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.br_not_trivial
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.ball_mono' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.ball_mono
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.ball_mono {S : Type} (adj : S → S → Prop) (X : S → Prop) {k K : Nat} :
+  k ≤ K →
+    ∀ (s : S),
+      ObeliskPairing.SupportApplied.SupportApplied.ball adj k X s →
+        ObeliskPairing.SupportApplied.SupportApplied.ball adj K X s
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.ball_mono
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.cone_spectator' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.cone_spectator
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.cone_spectator {S O St : Type}
+  (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S O) (adj : S → S → Prop) (H : List (O × (S → Prop)))
+  (hH :
+    ∀ (t : O × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SupportApplied.SupportApplied.IsLocal adj t.snd)
+  (read : St → O → Int) (ψ φ : St) (a : O) (X : S → Prop) (ha : A.SuppIn a X) (K : Nat)
+  (hagree : ∀ (b : O), A.SuppIn b (ObeliskPairing.SupportApplied.SupportApplied.ball adj K X) → read ψ b = read φ b)
+  (k : Nat) :
+  k ≤ K →
+    read ψ (ObeliskPairing.SupportApplied.SupportApplied.adPow A H k a) =
+      read φ (ObeliskPairing.SupportApplied.SupportApplied.adPow A H k a)
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.cone_spectator
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.transcript : {S O St : Type} →
+  ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S O →
+    List (O × (S → Prop)) → (St → O → Int) → St → O → Nat → List Int :=
+fun {S O St : Type} (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S O) (H : List (O × (S → Prop)))
+    (read : St → O → Int) (ψ : St) (a : O) (x : Nat) =>
+  Nat.brecOn x (ObeliskPairing.SupportApplied.SupportApplied.transcript._f A H read ψ a)
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.transcript
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.transcript_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.transcript_eq
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.transcript_eq {S O St : Type}
+  (A : ObeliskPairing.SupportApplied.SupportApplied.LocalAlgebra S O) (adj : S → S → Prop) (H : List (O × (S → Prop)))
+  (hH :
+    ∀ (t : O × (S → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.SupportApplied.SupportApplied.IsLocal adj t.snd)
+  (read : St → O → Int) (ψ φ : St) (a : O) (X : S → Prop) (ha : A.SuppIn a X) (K : Nat)
+  (hagree : ∀ (b : O), A.SuppIn b (ObeliskPairing.SupportApplied.SupportApplied.ball adj K X) → read ψ b = read φ b)
+  (k : Nat) :
+  k ≤ K →
+    ObeliskPairing.SupportApplied.SupportApplied.transcript A H read ψ a k =
+      ObeliskPairing.SupportApplied.SupportApplied.transcript A H read φ a k
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.transcript_eq
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.adj : Nat → Nat → Prop :=
+fun (s t : Nat) => s = 0 ∧ t = 3 ∨ s = 3 ∧ t = 0 ∨ s = 1 ∧ t = 2 ∨ s = 2 ∧ t = 1
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.adj
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.Lsep : List (Int × Nat × Nat) :=
+[(1, 9, 0), (1, 0, 8), (1, 0, 0), (1, 6, 0), (-1, 6, 6), (1, 0, 6), (1, 0, 2)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.Lsep
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.tm : Int × Nat × Nat →
+  ObeliskPairing.SupportApplied.SupportApplied.Op 4 × (Nat → Prop) :=
+fun (p : Int × Nat × Nat) =>
+  (ObeliskPairing.SupportApplied.SupportApplied.single 4 p.fst p.snd.fst p.snd.snd,
+    ObeliskPairing.SupportApplied.SupportApplied.Acts p.snd.fst p.snd.snd)
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.tm
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.Hsep : List
+  (ObeliskPairing.SupportApplied.SupportApplied.Op 4 × (Nat → Prop)) :=
+List.map ObeliskPairing.SupportApplied.SupportApplied.tm ObeliskPairing.SupportApplied.SupportApplied.Lsep
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.Hsep
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.acts_lt' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.acts_lt
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.acts_lt {x z i : Nat} (hx : x < 16) (hz : z < 16)
+  (h : ObeliskPairing.SupportApplied.SupportApplied.Acts x z i) : i < 4
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.acts_lt
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.Lsep_local' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.Lsep_local
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.Lsep_local (p : Int × Nat × Nat) :
+  p ∈ ObeliskPairing.SupportApplied.SupportApplied.Lsep →
+    p.snd.fst < 16 ∧
+      p.snd.snd < 16 ∧
+        ∀ (s t : Fin 4),
+          ObeliskPairing.SupportApplied.SupportApplied.Acts p.snd.fst p.snd.snd (↑s : Nat) →
+            ObeliskPairing.SupportApplied.SupportApplied.Acts p.snd.fst p.snd.snd (↑t : Nat) →
+              (↑s : Nat) = (↑t : Nat) ∨ ObeliskPairing.SupportApplied.SupportApplied.adj (↑s : Nat) (↑t : Nat)
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.Lsep_local
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.Hsep_local' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.Hsep_local
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.Hsep_local
+  (t : ObeliskPairing.SupportApplied.SupportApplied.Op 4 × (Nat → Prop)) :
+  t ∈ ObeliskPairing.SupportApplied.SupportApplied.Hsep →
+    (ObeliskPairing.SupportApplied.SupportApplied.pauli 4).SuppIn t.fst t.snd ∧
+      ObeliskPairing.SupportApplied.SupportApplied.IsLocal ObeliskPairing.SupportApplied.SupportApplied.adj t.snd
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.Hsep_local
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.Z0 : ObeliskPairing.SupportApplied.SupportApplied.Op 4 :=
+ObeliskPairing.SupportApplied.SupportApplied.single 4 1 0 (2 ^ 0)
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.Z0
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.Z0_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.Z0_supp
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.Z0_supp :
+  ObeliskPairing.SupportApplied.SupportApplied.OpSupp ObeliskPairing.SupportApplied.SupportApplied.Z0 fun (s : Nat) =>
+    s = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.Z0_supp
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.ball_03' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.ball_03
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.ball_03 (k s : Nat) :
+  ObeliskPairing.SupportApplied.SupportApplied.ball ObeliskPairing.SupportApplied.SupportApplied.adj k
+      (fun (s : Nat) => s = 0) s →
+    s = 0 ∨ s = 3
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.ball_03
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.ball_reaches_3' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.ball_reaches_3
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.ball_reaches_3 :
+  ObeliskPairing.SupportApplied.SupportApplied.ball ObeliskPairing.SupportApplied.SupportApplied.adj 1
+    (fun (s : Nat) => s = 0) 3
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.ball_reaches_3
+
+/--
+info: @[reducible] def ObeliskPairing.SupportApplied.SupportApplied.St : Type :=
+List (Int × Nat × Nat)
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.St
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.LA : ObeliskPairing.SupportApplied.SupportApplied.St :=
+[(1, 0, 0), (-1, 0, 3), (-1, 0, 12), (1, 0, 15), (-1, 3, 0), (1, 3, 3), (1, 3, 12), (-1, 3, 15), (-1, 12, 0),
+  (1, 12, 3), (1, 12, 12), (-1, 12, 15), (1, 15, 0), (-1, 15, 3), (-1, 15, 12), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.LA
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.LB : ObeliskPairing.SupportApplied.SupportApplied.St :=
+[(1, 0, 0), (-1, 0, 5), (-1, 0, 10), (1, 0, 15), (-1, 5, 0), (1, 5, 5), (1, 5, 10), (-1, 5, 15), (-1, 10, 0),
+  (1, 10, 5), (1, 10, 10), (-1, 10, 15), (1, 15, 0), (-1, 15, 5), (-1, 15, 10), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.LB
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.LC : ObeliskPairing.SupportApplied.SupportApplied.St :=
+[(1, 0, 0), (-1, 0, 6), (-1, 0, 9), (1, 0, 15), (-1, 6, 0), (1, 6, 6), (1, 6, 9), (-1, 6, 15), (-1, 9, 0), (1, 9, 6),
+  (1, 9, 9), (-1, 9, 15), (1, 15, 0), (-1, 15, 6), (-1, 15, 9), (1, 15, 15)]
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.LC
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.readF : ObeliskPairing.SupportApplied.SupportApplied.St →
+  (Nat → Nat → Int) → Int :=
+fun (ψ : ObeliskPairing.SupportApplied.SupportApplied.St) (f : Nat → Nat → Int) =>
+  4 *
+    (List.map
+        (fun (t : Int × Nat × Nat) =>
+          t.fst *
+              ObeliskPairing.SupportApplied.SupportApplied.sgn
+                (ObeliskPairing.SupportApplied.SupportApplied.dot 4 t.snd.snd t.snd.fst) *
+            f t.snd.fst t.snd.snd)
+        ψ).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.readF
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.read : ObeliskPairing.SupportApplied.SupportApplied.St →
+  ObeliskPairing.SupportApplied.SupportApplied.Op 4 → Int :=
+fun (ψ : ObeliskPairing.SupportApplied.SupportApplied.St) (b : ObeliskPairing.SupportApplied.SupportApplied.Op 4) =>
+  ObeliskPairing.SupportApplied.SupportApplied.readF ψ b.coeff
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.read
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.on03 : Nat → Nat → Bool :=
+fun (x z : Nat) => !x.testBit 1 && !x.testBit 2 && !z.testBit 1 && !z.testBit 2
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.on03
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.coeff_zero_off03' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.coeff_zero_off03
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.coeff_zero_off03 {b : ObeliskPairing.SupportApplied.SupportApplied.Op 4}
+  (hb : ObeliskPairing.SupportApplied.SupportApplied.OpSupp b fun (s : Nat) => s = 0 ∨ s = 3) {x z : Nat}
+  (hoff : ObeliskPairing.SupportApplied.SupportApplied.on03 x z = false) : b.coeff x z = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.coeff_zero_off03
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.sum_filter' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.sum_filter
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.sum_filter {α : Type} (l : List α) (p : α → Bool) (f : α → Int)
+  (h : ∀ (t : α), t ∈ l → p t = false → f t = 0) : (List.map f l).sum = (List.map f (List.filter p l)).sum
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.sum_filter
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.read_filter' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.read_filter
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.read_filter {b : ObeliskPairing.SupportApplied.SupportApplied.Op 4}
+  (hb : ObeliskPairing.SupportApplied.SupportApplied.OpSupp b fun (s : Nat) => s = 0 ∨ s = 3)
+  (ψ : ObeliskPairing.SupportApplied.SupportApplied.St) :
+  ObeliskPairing.SupportApplied.SupportApplied.read ψ b =
+    ObeliskPairing.SupportApplied.SupportApplied.read
+      (List.filter (fun (t : Int × Nat × Nat) => ObeliskPairing.SupportApplied.SupportApplied.on03 t.snd.fst t.snd.snd)
+        ψ)
+      b
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.read_filter
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.filter_A' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.filter_A
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.filter_A :
+  List.filter (fun (t : Int × Nat × Nat) => ObeliskPairing.SupportApplied.SupportApplied.on03 t.snd.fst t.snd.snd)
+      ObeliskPairing.SupportApplied.SupportApplied.LA =
+    [(1, 0, 0)]
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.filter_A
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.filter_B' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.filter_B
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.filter_B :
+  List.filter (fun (t : Int × Nat × Nat) => ObeliskPairing.SupportApplied.SupportApplied.on03 t.snd.fst t.snd.snd)
+      ObeliskPairing.SupportApplied.SupportApplied.LB =
+    [(1, 0, 0)]
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.filter_B
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.filter_C' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.filter_C
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.filter_C :
+  List.filter (fun (t : Int × Nat × Nat) => ObeliskPairing.SupportApplied.SupportApplied.on03 t.snd.fst t.snd.snd)
+      ObeliskPairing.SupportApplied.SupportApplied.LC =
+    [(1, 0, 0), (-1, 0, 9), (-1, 9, 0), (1, 9, 9)]
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.filter_C
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.agree_AB' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.agree_AB
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.agree_AB (K : Nat)
+  (b : ObeliskPairing.SupportApplied.SupportApplied.Op 4) :
+  (ObeliskPairing.SupportApplied.SupportApplied.pauli 4).SuppIn b
+      (ObeliskPairing.SupportApplied.SupportApplied.ball ObeliskPairing.SupportApplied.SupportApplied.adj K
+        fun (s : Nat) => s = 0) →
+    ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LA b =
+      ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LB b
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.agree_AB
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.states_differ_off03' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.states_differ_off03
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.states_differ_off03 :
+  ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LA
+        (ObeliskPairing.SupportApplied.SupportApplied.single 4 1 0 3) =
+      -4 ∧
+    ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LB
+        (ObeliskPairing.SupportApplied.SupportApplied.single 4 1 0 3) =
+      0
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.states_differ_off03
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.Hsep_blind_AB' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.Hsep_blind_AB
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.Hsep_blind_AB (k : Nat) :
+  ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LA
+      (ObeliskPairing.SupportApplied.SupportApplied.adPow (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+        ObeliskPairing.SupportApplied.SupportApplied.Hsep k ObeliskPairing.SupportApplied.SupportApplied.Z0) =
+    ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LB
+      (ObeliskPairing.SupportApplied.SupportApplied.adPow (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+        ObeliskPairing.SupportApplied.SupportApplied.Hsep k ObeliskPairing.SupportApplied.SupportApplied.Z0)
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.Hsep_blind_AB
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.Hsep_transcripts_AB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.Hsep_transcripts_AB
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.Hsep_transcripts_AB (K : Nat) :
+  ObeliskPairing.SupportApplied.SupportApplied.transcript (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+      ObeliskPairing.SupportApplied.SupportApplied.Hsep ObeliskPairing.SupportApplied.SupportApplied.read
+      ObeliskPairing.SupportApplied.SupportApplied.LA ObeliskPairing.SupportApplied.SupportApplied.Z0 K =
+    ObeliskPairing.SupportApplied.SupportApplied.transcript (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+      ObeliskPairing.SupportApplied.SupportApplied.Hsep ObeliskPairing.SupportApplied.SupportApplied.read
+      ObeliskPairing.SupportApplied.SupportApplied.LB ObeliskPairing.SupportApplied.SupportApplied.Z0 K
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.Hsep_transcripts_AB
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.adF : Nat →
+  List (Int × Nat × Nat) → (Nat → Nat → Int) → Nat → Nat → Int :=
+fun (n : Nat) (L : List (Int × Nat × Nat)) (a : Nat → Nat → Int) (x z : Nat) =>
+  List.foldr
+    (fun (p : Int × Nat × Nat) (acc : Int) =>
+      (if p.snd.fst < 2 ^ n ∧ p.snd.snd < 2 ^ n then
+          p.fst * a (p.snd.fst ^^^ x) (p.snd.snd ^^^ z) *
+            ObeliskPairing.SupportApplied.SupportApplied.kap n p.snd.fst p.snd.snd (p.snd.fst ^^^ x) (p.snd.snd ^^^ z)
+        else 0) +
+        acc)
+    0 L
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.adF
+
+/--
+info: def ObeliskPairing.SupportApplied.SupportApplied.adPowF : Nat →
+  List (Int × Nat × Nat) → Nat → (Nat → Nat → Int) → Nat → Nat → Int :=
+fun (n : Nat) (L : List (Int × Nat × Nat)) (x : Nat) (x_1 : Nat → Nat → Int) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Nat → Int) → Nat → Nat → Int) x
+    (ObeliskPairing.SupportApplied.SupportApplied.adPowF._f n L) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.SupportApplied.SupportApplied.adPowF
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.ad_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.ad_coeff
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.ad_coeff (L : List (Int × Nat × Nat))
+  (a : ObeliskPairing.SupportApplied.SupportApplied.Op 4) (x z : Nat) :
+  (ObeliskPairing.SupportApplied.SupportApplied.ad (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+          (List.map ObeliskPairing.SupportApplied.SupportApplied.tm L) a).coeff
+      x z =
+    ObeliskPairing.SupportApplied.SupportApplied.adF 4 L a.coeff x z
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.ad_coeff
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.adPow_coeff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.adPow_coeff
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.adPow_coeff (L : List (Int × Nat × Nat)) (k : Nat)
+  (a : ObeliskPairing.SupportApplied.SupportApplied.Op 4) :
+  (ObeliskPairing.SupportApplied.SupportApplied.adPow (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+        (List.map ObeliskPairing.SupportApplied.SupportApplied.tm L) k a).coeff =
+    ObeliskPairing.SupportApplied.SupportApplied.adPowF 4 L k a.coeff
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.adPow_coeff
+
+/--
+info: 'ObeliskPairing.SupportApplied.SupportApplied.Hsep_sees_C' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.SupportApplied.SupportApplied.Hsep_sees_C
+
+/--
+info: ObeliskPairing.SupportApplied.SupportApplied.Hsep_sees_C :
+  ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LA
+        (ObeliskPairing.SupportApplied.SupportApplied.adPow (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+          ObeliskPairing.SupportApplied.SupportApplied.Hsep 2 ObeliskPairing.SupportApplied.SupportApplied.Z0) =
+      0 ∧
+    ObeliskPairing.SupportApplied.SupportApplied.read ObeliskPairing.SupportApplied.SupportApplied.LC
+        (ObeliskPairing.SupportApplied.SupportApplied.adPow (ObeliskPairing.SupportApplied.SupportApplied.pauli 4)
+          ObeliskPairing.SupportApplied.SupportApplied.Hsep 2 ObeliskPairing.SupportApplied.SupportApplied.Z0) =
+      -16
+-/
+#guard_msgs in
+#check ObeliskPairing.SupportApplied.SupportApplied.Hsep_sees_C
+
+/-! ## `Obelisk/Readings/Pairing/ValueSites.lean` -/
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.nbhd
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
+  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x (ObeliskPairing.ValueSites.ValueSites.ball._f adj) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.ball
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.IsLocal
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.ad : {S Op : Type} →
+  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) =>
+  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.ad
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.adPow : {S Op : Type} →
+  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (x : Nat)
+    (x_1 : Op) =>
+  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.ValueSites.ValueSites.adPow._f A H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.adPow
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.ad_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.ad_supp
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.ad_supp {S Op : Type} (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueSites.ValueSites.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+  A.SuppIn (ObeliskPairing.ValueSites.ValueSites.ad A H a) (ObeliskPairing.ValueSites.ValueSites.nbhd adj X)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.ad_supp
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.adPow_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.adPow_supp
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.adPow_supp {S Op : Type}
+  (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueSites.ValueSites.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+  A.SuppIn (ObeliskPairing.ValueSites.ValueSites.adPow A H k a) (ObeliskPairing.ValueSites.ValueSites.ball adj k X)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.adPow_supp
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.outside_cone_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.outside_cone_commutes
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.outside_cone_commutes {S Op : Type}
+  (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueSites.ValueSites.IsLocal adj t.snd)
+  (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+  (hfar : ∀ (s : S), ¬(ObeliskPairing.ValueSites.ValueSites.ball adj k X s ∧ Y s)) :
+  A.br (ObeliskPairing.ValueSites.ValueSites.adPow A H k a) b = A.zero
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.outside_cone_commutes
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.Adm : ObeliskPairing.ValueSites.ValueSites.Ratio → Nat → Nat → Prop :=
+fun (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (d y : Nat) => d ≤ y ∧ r.q * y ≤ r.p * d
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.Adm
+
+/--
+info: @[reducible] def ObeliskPairing.ValueSites.ValueSites.Site : Type :=
+Nat × Nat
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.Site
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.Supp : ObeliskPairing.ValueSites.ValueSites.Ratio →
+  Nat → Nat → ObeliskPairing.ValueSites.ValueSites.Site → Prop :=
+fun (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (d e : Nat) (s : ObeliskPairing.ValueSites.ValueSites.Site) =>
+  (s.fst = d ∨ s.fst = e) ∧
+    ObeliskPairing.ValueSites.ValueSites.Adm r d s.snd ∧ ObeliskPairing.ValueSites.ValueSites.Adm r e s.snd
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.Supp
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.adjP : ObeliskPairing.ValueSites.ValueSites.Ratio →
+  List (Nat × Nat) → ObeliskPairing.ValueSites.ValueSites.Site → ObeliskPairing.ValueSites.ValueSites.Site → Prop :=
+fun (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (P : List (Nat × Nat))
+    (t s : ObeliskPairing.ValueSites.ValueSites.Site) =>
+  ∃ (p : Nat × Nat),
+    p ∈ P ∧
+      ObeliskPairing.ValueSites.ValueSites.Supp r p.fst p.snd t ∧
+        ObeliskPairing.ValueSites.ValueSites.Supp r p.fst p.snd s
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.adjP
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.adjAll : ObeliskPairing.ValueSites.ValueSites.Ratio →
+  ObeliskPairing.ValueSites.ValueSites.Site → ObeliskPairing.ValueSites.ValueSites.Site → Prop :=
+fun (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (t s : ObeliskPairing.ValueSites.ValueSites.Site) =>
+  ∃ (d : Nat),
+    ∃ (e : Nat), ObeliskPairing.ValueSites.ValueSites.Supp r d e t ∧ ObeliskPairing.ValueSites.ValueSites.Supp r d e s
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.adjAll
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.adjP_sub' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.adjP_sub
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.adjP_sub (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (P : List (Nat × Nat))
+  {t s : ObeliskPairing.ValueSites.ValueSites.Site} (h : ObeliskPairing.ValueSites.ValueSites.adjP r P t s) :
+  ObeliskPairing.ValueSites.ValueSites.adjAll r t s
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.adjP_sub
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.supp_local' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.supp_local
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.supp_local (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (d e : Nat) :
+  ObeliskPairing.ValueSites.ValueSites.IsLocal (ObeliskPairing.ValueSites.ValueSites.adjAll r)
+    (ObeliskPairing.ValueSites.ValueSites.Supp r d e)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.supp_local
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.suppP_local' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.suppP_local
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.suppP_local (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (P : List (Nat × Nat))
+  (p : Nat × Nat) (hp : p ∈ P) :
+  ObeliskPairing.ValueSites.ValueSites.IsLocal (ObeliskPairing.ValueSites.ValueSites.adjP r P)
+    (ObeliskPairing.ValueSites.ValueSites.Supp r p.fst p.snd)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.suppP_local
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.start : ObeliskPairing.ValueSites.ValueSites.Ratio →
+  Nat → ObeliskPairing.ValueSites.ValueSites.Site → Prop :=
+fun (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (d0 : Nat) (s : ObeliskPairing.ValueSites.ValueSites.Site) =>
+  s.fst = d0 ∧ ObeliskPairing.ValueSites.ValueSites.Adm r d0 s.snd
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.start
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.ball_sub' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.ball_sub
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.ball_sub {S : Type} (adj : S → S → Prop) (X I : S → Prop)
+  (h0 : ∀ (s : S), X s → I s) (hs : ∀ (t s : S), I t → adj t s → I s) (k : Nat) (s : S) :
+  ObeliskPairing.ValueSites.ValueSites.ball adj k X s → I s
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.ball_sub
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.windows_disjoint_iff' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.windows_disjoint_iff
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.windows_disjoint_iff (r : ObeliskPairing.ValueSites.ValueSites.Ratio) {d e f : Nat}
+  (hde : d < e) (hef : e < f) :
+  (∀ (y : Nat),
+      ¬((ObeliskPairing.ValueSites.ValueSites.Adm r d y ∧ ObeliskPairing.ValueSites.ValueSites.Adm r e y) ∧
+          ObeliskPairing.ValueSites.ValueSites.Adm r e y ∧ ObeliskPairing.ValueSites.ValueSites.Adm r f y)) ↔
+    r.p * d < r.q * f
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.windows_disjoint_iff
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.rho2 : ObeliskPairing.ValueSites.ValueSites.Ratio :=
+{ p := 2, q := 1, q_pos := ObeliskPairing.ValueSites.ValueSites.rho2._proof_1,
+  q_le_p := ObeliskPairing.ValueSites.ValueSites.rho2._proof_2 }
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.rho2
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.adm2' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.adm2
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.adm2 {d y : Nat}
+  (h : ObeliskPairing.ValueSites.ValueSites.Adm ObeliskPairing.ValueSites.ValueSites.rho2 d y) : d ≤ y ∧ y ≤ 2 * d
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.adm2
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.P235 : List (Nat × Nat) :=
+[(2, 3), (3, 5)]
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.P235
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.Inv235 : ObeliskPairing.ValueSites.ValueSites.Site → Prop :=
+fun (s : ObeliskPairing.ValueSites.ValueSites.Site) => (s.fst = 2 ∨ s.fst = 3) ∧ s.snd ≤ 4
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.Inv235
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.inv235_base' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.inv235_base
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.inv235_base (s : ObeliskPairing.ValueSites.ValueSites.Site) :
+  ObeliskPairing.ValueSites.ValueSites.start ObeliskPairing.ValueSites.ValueSites.rho2 2 s →
+    ObeliskPairing.ValueSites.ValueSites.Inv235 s
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.inv235_base
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.inv235_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.inv235_step
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.inv235_step (t s : ObeliskPairing.ValueSites.ValueSites.Site) :
+  ObeliskPairing.ValueSites.ValueSites.Inv235 t →
+    ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+        ObeliskPairing.ValueSites.ValueSites.P235 t s →
+      ObeliskPairing.ValueSites.ValueSites.Inv235 s
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.inv235_step
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.no_depth5' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.no_depth5
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.no_depth5 (k : Nat) (s : ObeliskPairing.ValueSites.ValueSites.Site) :
+  ObeliskPairing.ValueSites.ValueSites.ball
+      (ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+        ObeliskPairing.ValueSites.ValueSites.P235)
+      k (ObeliskPairing.ValueSites.ValueSites.start ObeliskPairing.ValueSites.ValueSites.rho2 2) s →
+    s.fst ≠ 5
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.no_depth5
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.grow1' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.grow1
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.grow1 {p q k a b c : Nat} (h1 : q ^ k * a ≤ p ^ k * b) (h2 : q * b ≤ p * c) :
+  q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.grow1
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.grow2' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.grow2
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.grow2 {p q k a b c : Nat} (h1 : q * a ≤ p * b) (h2 : q ^ k * b ≤ p ^ k * c) :
+  q ^ (k + 1) * a ≤ p ^ (k + 1) * c
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.grow2
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.wk' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.wk
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.wk (r : ObeliskPairing.ValueSites.ValueSites.Ratio) {a b x d0 : Nat}
+  (h : r.q ^ a * x ≤ r.p ^ a * d0) (hab : a ≤ b) : r.q ^ b * x ≤ r.p ^ b * d0
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.wk
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.supp_adm' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.supp_adm
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.supp_adm {r : ObeliskPairing.ValueSites.ValueSites.Ratio} {d e : Nat}
+  {s t : ObeliskPairing.ValueSites.ValueSites.Site} (hs : ObeliskPairing.ValueSites.ValueSites.Supp r d e s)
+  (ht : ObeliskPairing.ValueSites.ValueSites.Supp r d e t) : ObeliskPairing.ValueSites.ValueSites.Adm r s.fst t.snd
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.supp_adm
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.cm : Nat → Nat :=
+fun (k : Nat) => (k + 1) / 2
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.cm
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.cn : Nat → Nat :=
+fun (k : Nat) => k / 2 + 1
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.cn
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.SInv : ObeliskPairing.ValueSites.ValueSites.Ratio →
+  Nat → Nat → ObeliskPairing.ValueSites.ValueSites.Site → Prop :=
+fun (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (d0 k : Nat) (s : ObeliskPairing.ValueSites.ValueSites.Site) =>
+  ObeliskPairing.ValueSites.ValueSites.Adm r s.fst s.snd ∧
+    r.q ^ ObeliskPairing.ValueSites.ValueSites.cm k * s.fst ≤ r.p ^ ObeliskPairing.ValueSites.ValueSites.cm k * d0 ∧
+      r.q ^ ObeliskPairing.ValueSites.ValueSites.cn k * s.snd ≤ r.p ^ ObeliskPairing.ValueSites.ValueSites.cn k * d0
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.SInv
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.site_invariant' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.site_invariant
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.site_invariant (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (d0 : Nat)
+  (adj : ObeliskPairing.ValueSites.ValueSites.Site → ObeliskPairing.ValueSites.ValueSites.Site → Prop)
+  (hadj :
+    ∀ (t s : ObeliskPairing.ValueSites.ValueSites.Site), adj t s → ObeliskPairing.ValueSites.ValueSites.adjAll r t s)
+  (k : Nat) (s : ObeliskPairing.ValueSites.ValueSites.Site) :
+  ObeliskPairing.ValueSites.ValueSites.ball adj k (ObeliskPairing.ValueSites.ValueSites.start r d0) s →
+    ObeliskPairing.ValueSites.ValueSites.SInv r d0 k s
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.site_invariant
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.site_cone_depth' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.site_cone_depth
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.site_cone_depth (r : ObeliskPairing.ValueSites.ValueSites.Ratio) (d0 : Nat)
+  (adj : ObeliskPairing.ValueSites.ValueSites.Site → ObeliskPairing.ValueSites.ValueSites.Site → Prop)
+  (hadj :
+    ∀ (t s : ObeliskPairing.ValueSites.ValueSites.Site), adj t s → ObeliskPairing.ValueSites.ValueSites.adjAll r t s)
+  (k : Nat) (s : ObeliskPairing.ValueSites.ValueSites.Site)
+  (h : ObeliskPairing.ValueSites.ValueSites.ball adj k (ObeliskPairing.ValueSites.ValueSites.start r d0) s) :
+  r.q ^ ((k + 1) / 2) * s.fst ≤ r.p ^ ((k + 1) / 2) * d0
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.site_cone_depth
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.op_site_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.op_site_cone
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.op_site_cone {O : Type} (r : ObeliskPairing.ValueSites.ValueSites.Ratio)
+  (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra ObeliskPairing.ValueSites.ValueSites.Site O)
+  (H : List (O × (ObeliskPairing.ValueSites.ValueSites.Site → Prop)))
+  (hH :
+    ∀ (t : O × (ObeliskPairing.ValueSites.ValueSites.Site → Prop)),
+      t ∈ H → A.SuppIn t.fst t.snd ∧ ∃ (d : Nat), ∃ (e : Nat), t.snd = ObeliskPairing.ValueSites.ValueSites.Supp r d e)
+  (a : O) (d0 : Nat) (ha : A.SuppIn a (ObeliskPairing.ValueSites.ValueSites.start r d0)) (k : Nat) :
+  A.SuppIn (ObeliskPairing.ValueSites.ValueSites.adPow A H k a) fun (s : ObeliskPairing.ValueSites.ValueSites.Site) =>
+    r.q ^ ((k + 1) / 2) * s.fst ≤ r.p ^ ((k + 1) / 2) * d0
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.op_site_cone
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.P4569 : List (Nat × Nat) :=
+[(4, 5), (4, 6), (5, 6), (5, 9), (6, 9)]
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.P4569
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.not9_at2' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.not9_at2
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.not9_at2 (y : Nat) :
+  ¬ObeliskPairing.ValueSites.ValueSites.ball
+      (ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+        ObeliskPairing.ValueSites.ValueSites.P4569)
+      2 (ObeliskPairing.ValueSites.ValueSites.start ObeliskPairing.ValueSites.ValueSites.rho2 4) (9, y)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.not9_at2
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.a1' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.a1
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.a1 :
+  ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+    ObeliskPairing.ValueSites.ValueSites.P4569 (4, 6) (6, 8)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.a1
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.a2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.a2
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.a2 :
+  ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+    ObeliskPairing.ValueSites.ValueSites.P4569 (6, 8) (6, 10)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.a2
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.a3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.a3
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.a3 :
+  ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+    ObeliskPairing.ValueSites.ValueSites.P4569 (6, 10) (9, 10)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.a3
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.reach9' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.reach9
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.reach9 :
+  ObeliskPairing.ValueSites.ValueSites.ball
+    (ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+      ObeliskPairing.ValueSites.ValueSites.P4569)
+    3 (ObeliskPairing.ValueSites.ValueSites.start ObeliskPairing.ValueSites.ValueSites.rho2 4) (9, 10)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.reach9
+
+/--
+info: @[reducible] def ObeliskPairing.ValueSites.ValueSites.Cfg : Type :=
+Nat → Nat
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.Cfg
+
+/--
+info: @[reducible] def ObeliskPairing.ValueSites.ValueSites.Vec : Type :=
+ObeliskPairing.ValueSites.ValueSites.Cfg → Int
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.Vec
+
+/--
+info: @[reducible] def ObeliskPairing.ValueSites.ValueSites.VOp : Type :=
+ObeliskPairing.ValueSites.ValueSites.Vec → ObeliskPairing.ValueSites.ValueSites.Vec
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.VOp
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.upd : ObeliskPairing.ValueSites.ValueSites.Cfg →
+  Nat → Nat → ObeliskPairing.ValueSites.ValueSites.Cfg :=
+fun (σ : ObeliskPairing.ValueSites.ValueSites.Cfg) (c b i : Nat) => if i = c then b else σ i
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.upd
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.vzero : ObeliskPairing.ValueSites.ValueSites.Vec :=
+fun (x : ObeliskPairing.ValueSites.ValueSites.Cfg) => 0
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.vzero
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.vadd : ObeliskPairing.ValueSites.ValueSites.Vec →
+  ObeliskPairing.ValueSites.ValueSites.Vec → ObeliskPairing.ValueSites.ValueSites.Vec :=
+fun (v w : ObeliskPairing.ValueSites.ValueSites.Vec) (σ : ObeliskPairing.ValueSites.ValueSites.Cfg) => v σ + w σ
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.vadd
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.vneg : ObeliskPairing.ValueSites.ValueSites.Vec →
+  ObeliskPairing.ValueSites.ValueSites.Vec :=
+fun (v : ObeliskPairing.ValueSites.ValueSites.Vec) (σ : ObeliskPairing.ValueSites.ValueSites.Cfg) => -v σ
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.vneg
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.oZero : ObeliskPairing.ValueSites.ValueSites.VOp :=
+fun (x : ObeliskPairing.ValueSites.ValueSites.Vec) => ObeliskPairing.ValueSites.ValueSites.vzero
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.oZero
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.oAdd : ObeliskPairing.ValueSites.ValueSites.VOp →
+  ObeliskPairing.ValueSites.ValueSites.VOp → ObeliskPairing.ValueSites.ValueSites.VOp :=
+fun (f g : ObeliskPairing.ValueSites.ValueSites.VOp) (v : ObeliskPairing.ValueSites.ValueSites.Vec) =>
+  ObeliskPairing.ValueSites.ValueSites.vadd (f v) (g v)
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.oAdd
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.oNeg : ObeliskPairing.ValueSites.ValueSites.VOp →
+  ObeliskPairing.ValueSites.ValueSites.VOp :=
+fun (f : ObeliskPairing.ValueSites.ValueSites.VOp) (v : ObeliskPairing.ValueSites.ValueSites.Vec) =>
+  ObeliskPairing.ValueSites.ValueSites.vneg (f v)
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.oNeg
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.oComp : ObeliskPairing.ValueSites.ValueSites.VOp →
+  ObeliskPairing.ValueSites.ValueSites.VOp → ObeliskPairing.ValueSites.ValueSites.VOp :=
+fun (f g : ObeliskPairing.ValueSites.ValueSites.VOp) (v : ObeliskPairing.ValueSites.ValueSites.Vec) => f (g v)
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.oComp
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.oBr : ObeliskPairing.ValueSites.ValueSites.VOp →
+  ObeliskPairing.ValueSites.ValueSites.VOp → ObeliskPairing.ValueSites.ValueSites.VOp :=
+fun (f g : ObeliskPairing.ValueSites.ValueSites.VOp) =>
+  ObeliskPairing.ValueSites.ValueSites.oAdd (ObeliskPairing.ValueSites.ValueSites.oComp f g)
+    (ObeliskPairing.ValueSites.ValueSites.oNeg (ObeliskPairing.ValueSites.ValueSites.oComp g f))
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.oBr
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.munit : Nat → Nat → Nat → ObeliskPairing.ValueSites.ValueSites.VOp :=
+fun (c a b : Nat) (v : ObeliskPairing.ValueSites.ValueSites.Vec) (σ : ObeliskPairing.ValueSites.ValueSites.Cfg) =>
+  if σ c = a then v (ObeliskPairing.ValueSites.ValueSites.upd σ c b) else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.munit
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.Additive : ObeliskPairing.ValueSites.ValueSites.VOp → Prop :=
+fun (f : ObeliskPairing.ValueSites.ValueSites.VOp) =>
+  f ObeliskPairing.ValueSites.ValueSites.vzero = ObeliskPairing.ValueSites.ValueSites.vzero ∧
+    (∀ (v w : ObeliskPairing.ValueSites.ValueSites.Vec),
+        f (ObeliskPairing.ValueSites.ValueSites.vadd v w) = ObeliskPairing.ValueSites.ValueSites.vadd (f v) (f w)) ∧
+      ∀ (v : ObeliskPairing.ValueSites.ValueSites.Vec),
+        f (ObeliskPairing.ValueSites.ValueSites.vneg v) = ObeliskPairing.ValueSites.ValueSites.vneg (f v)
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.Additive
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.munit_additive' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.munit_additive
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.munit_additive (c a b : Nat) :
+  ObeliskPairing.ValueSites.ValueSites.Additive (ObeliskPairing.ValueSites.ValueSites.munit c a b)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.munit_additive
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.gen_additive' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.gen_additive
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.gen_additive {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+  {f : ObeliskPairing.ValueSites.ValueSites.VOp} (h : ObeliskPairing.ValueSites.ValueSites.Gen X f) :
+  ObeliskPairing.ValueSites.ValueSites.Additive f
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.gen_additive
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.Comm : ObeliskPairing.ValueSites.ValueSites.VOp →
+  ObeliskPairing.ValueSites.ValueSites.VOp → Prop :=
+fun (f g : ObeliskPairing.ValueSites.ValueSites.VOp) =>
+  ∀ (v : ObeliskPairing.ValueSites.ValueSites.Vec), f (g v) = g (f v)
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.Comm
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.upd_other' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.upd_other
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.upd_other {σ : ObeliskPairing.ValueSites.ValueSites.Cfg} {c c' b : Nat}
+  (h : c' ≠ c) : ObeliskPairing.ValueSites.ValueSites.upd σ c b c' = σ c'
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.upd_other
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.upd_comm' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.upd_comm
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.upd_comm {σ : ObeliskPairing.ValueSites.ValueSites.Cfg} {c c' b b' : Nat}
+  (h : c ≠ c') :
+  ObeliskPairing.ValueSites.ValueSites.upd (ObeliskPairing.ValueSites.ValueSites.upd σ c b) c' b' =
+    ObeliskPairing.ValueSites.ValueSites.upd (ObeliskPairing.ValueSites.ValueSites.upd σ c' b') c b
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.upd_comm
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.munit_comm' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.munit_comm
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.munit_comm {X Y : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+  (hXY : ∀ (s : ObeliskPairing.ValueSites.ValueSites.Site), ¬(X s ∧ Y s)) {c a b c' a' b' : Nat} (ha : X (c, a))
+  (hb : X (c, b)) (ha' : Y (c', a')) (hb' : Y (c', b')) :
+  ObeliskPairing.ValueSites.ValueSites.Comm (ObeliskPairing.ValueSites.ValueSites.munit c a b)
+    (ObeliskPairing.ValueSites.ValueSites.munit c' a' b')
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.munit_comm
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.munit_comm_gen' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.munit_comm_gen
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.munit_comm_gen {X Y : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+  (hXY : ∀ (s : ObeliskPairing.ValueSites.ValueSites.Site), ¬(X s ∧ Y s)) {c a b : Nat} (ha : X (c, a)) (hb : X (c, b))
+  {g : ObeliskPairing.ValueSites.ValueSites.VOp} (hg : ObeliskPairing.ValueSites.ValueSites.Gen Y g) :
+  ObeliskPairing.ValueSites.ValueSites.Comm (ObeliskPairing.ValueSites.ValueSites.munit c a b) g
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.munit_comm_gen
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.gen_comm' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.gen_comm
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.gen_comm {X Y : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+  (hXY : ∀ (s : ObeliskPairing.ValueSites.ValueSites.Site), ¬(X s ∧ Y s))
+  {f g : ObeliskPairing.ValueSites.ValueSites.VOp} (hf : ObeliskPairing.ValueSites.ValueSites.Gen X f)
+  (hg : ObeliskPairing.ValueSites.ValueSites.Gen Y g) : ObeliskPairing.ValueSites.ValueSites.Comm f g
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.gen_comm
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.gen_mono' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.gen_mono
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.gen_mono {X Y : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+  (h : ∀ (s : ObeliskPairing.ValueSites.ValueSites.Site), X s → Y s) {f : ObeliskPairing.ValueSites.ValueSites.VOp}
+  (hf : ObeliskPairing.ValueSites.ValueSites.Gen X f) : ObeliskPairing.ValueSites.ValueSites.Gen Y f
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.gen_mono
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.oBr_disjoint' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.oBr_disjoint
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.oBr_disjoint {X Y : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+  {f g : ObeliskPairing.ValueSites.ValueSites.VOp} (hf : ObeliskPairing.ValueSites.ValueSites.Gen X f)
+  (hg : ObeliskPairing.ValueSites.ValueSites.Gen Y g)
+  (h : ∀ (s : ObeliskPairing.ValueSites.ValueSites.Site), ¬(X s ∧ Y s)) :
+  ObeliskPairing.ValueSites.ValueSites.oBr f g = ObeliskPairing.ValueSites.ValueSites.oZero
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.oBr_disjoint
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.unitAlg : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra
+  ObeliskPairing.ValueSites.ValueSites.Site ObeliskPairing.ValueSites.ValueSites.VOp :=
+{ zero := ObeliskPairing.ValueSites.ValueSites.oZero, add := ObeliskPairing.ValueSites.ValueSites.oAdd,
+  br := ObeliskPairing.ValueSites.ValueSites.oBr,
+  SuppIn := fun (f : ObeliskPairing.ValueSites.ValueSites.VOp) (X : ObeliskPairing.ValueSites.ValueSites.Site → Prop) =>
+    ObeliskPairing.ValueSites.ValueSites.Gen X f,
+  mono := ⋯, zero_supp := ⋯, add_supp := ⋯, br_supp := @ObeliskPairing.ValueSites.ValueSites.unitAlg._proof_1,
+  br_disjoint := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.unitAlg
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.swapRow : Nat →
+  Nat → Nat → List Nat → ObeliskPairing.ValueSites.ValueSites.VOp → ObeliskPairing.ValueSites.ValueSites.VOp :=
+fun (d e a : Nat) (W : List Nat) (acc : ObeliskPairing.ValueSites.ValueSites.VOp) =>
+  List.foldr
+    (fun (b : Nat) (acc' : ObeliskPairing.ValueSites.ValueSites.VOp) =>
+      ObeliskPairing.ValueSites.ValueSites.oAdd
+        (ObeliskPairing.ValueSites.ValueSites.oComp (ObeliskPairing.ValueSites.ValueSites.munit d b a)
+          (ObeliskPairing.ValueSites.ValueSites.munit e a b))
+        acc')
+    acc W
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.swapRow
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.swapOp : Nat → Nat → List Nat → ObeliskPairing.ValueSites.ValueSites.VOp :=
+fun (d e : Nat) (W : List Nat) =>
+  List.foldr
+    (fun (a : Nat) (acc : ObeliskPairing.ValueSites.ValueSites.VOp) =>
+      ObeliskPairing.ValueSites.ValueSites.swapRow d e a W acc)
+    ObeliskPairing.ValueSites.ValueSites.oZero W
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.swapOp
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.swapRow_gen' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.swapRow_gen
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.swapRow_gen {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop} {d e a : Nat}
+  (W : List Nat) (hW : ∀ (b : Nat), b ∈ W → X (d, b) ∧ X (e, b)) (ha : X (d, a) ∧ X (e, a))
+  {acc : ObeliskPairing.ValueSites.ValueSites.VOp} (hacc : ObeliskPairing.ValueSites.ValueSites.Gen X acc) :
+  ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.swapRow d e a W acc)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.swapRow_gen
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.swapOp_gen' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.swapOp_gen
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.swapOp_gen {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop} {d e : Nat}
+  (W : List Nat) (hW : ∀ (b : Nat), b ∈ W → X (d, b) ∧ X (e, b)) :
+  ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.swapOp d e W)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.swapOp_gen
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.S23 : ObeliskPairing.ValueSites.ValueSites.VOp :=
+ObeliskPairing.ValueSites.ValueSites.swapOp 2 3 [3, 4]
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.S23
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.S35 : ObeliskPairing.ValueSites.ValueSites.VOp :=
+ObeliskPairing.ValueSites.ValueSites.swapOp 3 5 [5, 6]
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.S35
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.W23_ok' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.W23_ok
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.W23_ok (b : Nat) :
+  b ∈ [3, 4] →
+    ObeliskPairing.ValueSites.ValueSites.Supp ObeliskPairing.ValueSites.ValueSites.rho2 2 3 (2, b) ∧
+      ObeliskPairing.ValueSites.ValueSites.Supp ObeliskPairing.ValueSites.ValueSites.rho2 2 3 (3, b)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.W23_ok
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.W35_ok' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.W35_ok
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.W35_ok (b : Nat) :
+  b ∈ [5, 6] →
+    ObeliskPairing.ValueSites.ValueSites.Supp ObeliskPairing.ValueSites.ValueSites.rho2 3 5 (3, b) ∧
+      ObeliskPairing.ValueSites.ValueSites.Supp ObeliskPairing.ValueSites.ValueSites.rho2 3 5 (5, b)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.W35_ok
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.Hop : List
+  (ObeliskPairing.ValueSites.ValueSites.VOp × (ObeliskPairing.ValueSites.ValueSites.Site → Prop)) :=
+[(ObeliskPairing.ValueSites.ValueSites.S23,
+    ObeliskPairing.ValueSites.ValueSites.Supp ObeliskPairing.ValueSites.ValueSites.rho2 2 3),
+  (ObeliskPairing.ValueSites.ValueSites.S35,
+    ObeliskPairing.ValueSites.ValueSites.Supp ObeliskPairing.ValueSites.ValueSites.rho2 3 5)]
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.Hop
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.Hop_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.Hop_local
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.Hop_local
+  (t : ObeliskPairing.ValueSites.ValueSites.VOp × (ObeliskPairing.ValueSites.ValueSites.Site → Prop)) :
+  t ∈ ObeliskPairing.ValueSites.ValueSites.Hop →
+    ObeliskPairing.ValueSites.ValueSites.unitAlg.SuppIn t.fst t.snd ∧
+      ObeliskPairing.ValueSites.ValueSites.IsLocal
+        (ObeliskPairing.ValueSites.ValueSites.adjP ObeliskPairing.ValueSites.ValueSites.rho2
+          ObeliskPairing.ValueSites.ValueSites.P235)
+        t.snd
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.Hop_local
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.S23_S35_commute' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.S23_S35_commute
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.S23_S35_commute :
+  ObeliskPairing.ValueSites.ValueSites.oBr ObeliskPairing.ValueSites.ValueSites.S23
+      ObeliskPairing.ValueSites.ValueSites.S35 =
+    ObeliskPairing.ValueSites.ValueSites.oZero
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.S23_S35_commute
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.port : ObeliskPairing.ValueSites.ValueSites.VOp :=
+ObeliskPairing.ValueSites.ValueSites.munit 2 3 3
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.port
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.port_supp' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.port_supp
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.port_supp :
+  ObeliskPairing.ValueSites.ValueSites.unitAlg.SuppIn ObeliskPairing.ValueSites.ValueSites.port
+    (ObeliskPairing.ValueSites.ValueSites.start ObeliskPairing.ValueSites.ValueSites.rho2 2)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.port_supp
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.op235' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.op235
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.op235 (k : Nat) :
+  ObeliskPairing.ValueSites.ValueSites.unitAlg.SuppIn
+    (ObeliskPairing.ValueSites.ValueSites.adPow ObeliskPairing.ValueSites.ValueSites.unitAlg
+      ObeliskPairing.ValueSites.ValueSites.Hop k ObeliskPairing.ValueSites.ValueSites.port)
+    ObeliskPairing.ValueSites.ValueSites.Inv235
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.op235
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.op235_commutes_depth5' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.op235_commutes_depth5
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.op235_commutes_depth5 (k : Nat) {g : ObeliskPairing.ValueSites.ValueSites.VOp}
+  (hg : ObeliskPairing.ValueSites.ValueSites.Gen (fun (s : ObeliskPairing.ValueSites.ValueSites.Site) => s.fst = 5) g) :
+  ObeliskPairing.ValueSites.ValueSites.oBr
+      (ObeliskPairing.ValueSites.ValueSites.adPow ObeliskPairing.ValueSites.ValueSites.unitAlg
+        ObeliskPairing.ValueSites.ValueSites.Hop k ObeliskPairing.ValueSites.ValueSites.port)
+      g =
+    ObeliskPairing.ValueSites.ValueSites.oZero
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.op235_commutes_depth5
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.σt : ObeliskPairing.ValueSites.ValueSites.Cfg :=
+fun (i : Nat) => if i = 2 then 3 else if i = 3 then 4 else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.σt
+
+/--
+info: def ObeliskPairing.ValueSites.ValueSites.vt : ObeliskPairing.ValueSites.ValueSites.Vec :=
+fun (τ : ObeliskPairing.ValueSites.ValueSites.Cfg) => if τ 2 = 4 ∧ τ 3 = 3 then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.vt
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.ad_port_value' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.ad_port_value
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.ad_port_value :
+  ObeliskPairing.ValueSites.ValueSites.ad ObeliskPairing.ValueSites.ValueSites.unitAlg
+      ObeliskPairing.ValueSites.ValueSites.Hop ObeliskPairing.ValueSites.ValueSites.port
+      ObeliskPairing.ValueSites.ValueSites.vt ObeliskPairing.ValueSites.ValueSites.σt =
+    -1
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.ad_port_value
+
+/--
+info: 'ObeliskPairing.ValueSites.ValueSites.ad_port_nonzero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueSites.ValueSites.ad_port_nonzero
+
+/--
+info: ObeliskPairing.ValueSites.ValueSites.ad_port_nonzero :
+  ObeliskPairing.ValueSites.ValueSites.ad ObeliskPairing.ValueSites.ValueSites.unitAlg
+      ObeliskPairing.ValueSites.ValueSites.Hop ObeliskPairing.ValueSites.ValueSites.port ≠
+    ObeliskPairing.ValueSites.ValueSites.oZero
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueSites.ValueSites.ad_port_nonzero
+
+/-! ## `Obelisk/Readings/Pairing/ValueWindow.lean` -/
+
+/--
+info: def ObeliskPairing.ValueWindow.Locality.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.Locality.nbhd
+
+/--
+info: def ObeliskPairing.ValueWindow.Locality.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
+  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x (ObeliskPairing.ValueWindow.Locality.ball._f adj) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.Locality.ball
+
+/--
+info: def ObeliskPairing.ValueWindow.Locality.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.Locality.IsLocal
+
+/--
+info: def ObeliskPairing.ValueWindow.Locality.ad : {S Op : Type} →
+  ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) =>
+  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.Locality.ad
+
+/--
+info: def ObeliskPairing.ValueWindow.Locality.adPow : {S Op : Type} →
+  ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
+fun {S Op : Type} (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (x : Nat)
+    (x_1 : Op) =>
+  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.ValueWindow.Locality.adPow._f A H) x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.Locality.adPow
+
+/--
+info: 'ObeliskPairing.ValueWindow.Locality.ad_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.Locality.ad_supp
+
+/--
+info: ObeliskPairing.ValueWindow.Locality.ad_supp {S Op : Type} (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueWindow.Locality.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
+  A.SuppIn (ObeliskPairing.ValueWindow.Locality.ad A H a) (ObeliskPairing.ValueWindow.Locality.nbhd adj X)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.Locality.ad_supp
+
+/--
+info: 'ObeliskPairing.ValueWindow.Locality.adPow_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.Locality.adPow_supp
+
+/--
+info: ObeliskPairing.ValueWindow.Locality.adPow_supp {S Op : Type} (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op)
+  (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueWindow.Locality.IsLocal adj t.snd)
+  (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
+  A.SuppIn (ObeliskPairing.ValueWindow.Locality.adPow A H k a) (ObeliskPairing.ValueWindow.Locality.ball adj k X)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.Locality.adPow_supp
+
+/--
+info: 'ObeliskPairing.ValueWindow.Locality.outside_cone_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.Locality.outside_cone_commutes
+
+/--
+info: ObeliskPairing.ValueWindow.Locality.outside_cone_commutes {S Op : Type}
+  (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
+  (hH : ∀ (t : Op × (S → Prop)), t ∈ H → A.SuppIn t.fst t.snd ∧ ObeliskPairing.ValueWindow.Locality.IsLocal adj t.snd)
+  (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
+  (hfar : ∀ (s : S), ¬(ObeliskPairing.ValueWindow.Locality.ball adj k X s ∧ Y s)) :
+  A.br (ObeliskPairing.ValueWindow.Locality.adPow A H k a) b = A.zero
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.Locality.outside_cone_commutes
+
+/--
+info: def ObeliskPairing.ValueWindow.ValueWindow.Adm : ObeliskPairing.ValueWindow.ValueWindow.Ratio → Nat → Nat → Prop :=
+fun (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d y : Nat) => d ≤ y ∧ r.q * y ≤ r.p * d
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.ValueWindow.Adm
+
+/--
+info: def ObeliskPairing.ValueWindow.ValueWindow.touches : ObeliskPairing.ValueWindow.ValueWindow.Ratio → Nat → Nat → Prop :=
+fun (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (x u : Nat) => r.q * x ≤ r.p * u ∧ r.q * u ≤ r.p * x
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.ValueWindow.touches
+
+/--
+info: def ObeliskPairing.ValueWindow.ValueWindow.LegalSwap : ObeliskPairing.ValueWindow.ValueWindow.Ratio →
+  Nat → Nat → Prop :=
+fun (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d e : Nat) =>
+  ∃ (a : Nat),
+    ∃ (b : Nat),
+      a ≠ b ∧
+        ObeliskPairing.ValueWindow.ValueWindow.Adm r d a ∧
+          ObeliskPairing.ValueWindow.ValueWindow.Adm r e b ∧
+            ObeliskPairing.ValueWindow.ValueWindow.Adm r d b ∧ ObeliskPairing.ValueWindow.ValueWindow.Adm r e a
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.ValueWindow.LegalSwap
+
+/--
+info: def ObeliskPairing.ValueWindow.ValueWindow.Window : ObeliskPairing.ValueWindow.ValueWindow.Ratio → Nat → Nat → Prop :=
+fun (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d e : Nat) =>
+  r.q * (d + 1) ≤ r.p * e ∧ r.q * (e + 1) ≤ r.p * d ∧ r.q * (d + 1) ≤ r.p * d ∧ r.q * (e + 1) ≤ r.p * e
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.ValueWindow.Window
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.qmono' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.qmono
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.qmono (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) {a b : Nat}
+  (h : a ≤ b) : r.q * a ≤ r.q * b
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.qmono
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.legal_to_window' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.legal_to_window
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.legal_to_window (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d e : Nat)
+  (h : ObeliskPairing.ValueWindow.ValueWindow.LegalSwap r d e) : ObeliskPairing.ValueWindow.ValueWindow.Window r d e
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.legal_to_window
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.window_to_legal' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.window_to_legal
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.window_to_legal (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d e : Nat)
+  (h : ObeliskPairing.ValueWindow.ValueWindow.Window r d e) : ObeliskPairing.ValueWindow.ValueWindow.LegalSwap r d e
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.window_to_legal
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.legal_iff_window' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.legal_iff_window
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.legal_iff_window (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d e : Nat) :
+  ObeliskPairing.ValueWindow.ValueWindow.LegalSwap r d e ↔ ObeliskPairing.ValueWindow.ValueWindow.Window r d e
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.legal_iff_window
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.window_touches' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.window_touches
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.window_touches (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) {d e : Nat}
+  (h : ObeliskPairing.ValueWindow.ValueWindow.Window r d e) : ObeliskPairing.ValueWindow.ValueWindow.touches r d e
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.window_touches
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.relay_needs_touch' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.relay_needs_touch
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.relay_needs_touch (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio)
+  (d e f y : Nat) (hd : ObeliskPairing.ValueWindow.ValueWindow.Adm r d y)
+  (_he : ObeliskPairing.ValueWindow.ValueWindow.Adm r e y) (hf : ObeliskPairing.ValueWindow.ValueWindow.Adm r f y) :
+  ObeliskPairing.ValueWindow.ValueWindow.touches r d f
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.relay_needs_touch
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.window_symm' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.window_symm
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.window_symm (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) {d e : Nat}
+  (h : ObeliskPairing.ValueWindow.ValueWindow.Window r d e) : ObeliskPairing.ValueWindow.ValueWindow.Window r e d
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.window_symm
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.swap_local' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.swap_local
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.swap_local (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio) (d e : Nat)
+  (h : ObeliskPairing.ValueWindow.ValueWindow.Window r d e) :
+  ObeliskPairing.ValueWindow.Locality.IsLocal (ObeliskPairing.ValueWindow.ValueWindow.Window r) fun (s : Nat) =>
+    s = d ∨ s = e
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.swap_local
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.window_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.window_cone
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.window_cone {Op : Type} (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio)
+  (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra Nat Op) (H : List (Op × (Nat → Prop)))
+  (hH :
+    ∀ (t : Op × (Nat → Prop)),
+      t ∈ H →
+        A.SuppIn t.fst t.snd ∧
+          ObeliskPairing.ValueWindow.Locality.IsLocal (ObeliskPairing.ValueWindow.ValueWindow.Window r) t.snd)
+  (a : Op) (X : Nat → Prop) (ha : A.SuppIn a X) (k : Nat) :
+  A.SuppIn (ObeliskPairing.ValueWindow.Locality.adPow A H k a)
+    (ObeliskPairing.ValueWindow.Locality.ball (ObeliskPairing.ValueWindow.ValueWindow.Window r) k X)
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.window_cone
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.window_ball_sub_touch_ball' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.window_ball_sub_touch_ball
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.window_ball_sub_touch_ball (r : ObeliskPairing.ValueWindow.ValueWindow.Ratio)
+  (X : Nat → Prop) (k s : Nat) :
+  ObeliskPairing.ValueWindow.Locality.ball (ObeliskPairing.ValueWindow.ValueWindow.Window r) k X s →
+    ObeliskPairing.ValueWindow.Locality.ball (ObeliskPairing.ValueWindow.ValueWindow.touches r) k X s
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.window_ball_sub_touch_ball
+
+/--
+info: def ObeliskPairing.ValueWindow.ValueWindow.rho2 : ObeliskPairing.ValueWindow.ValueWindow.Ratio :=
+{ p := 2, q := 1, q_pos := ObeliskPairing.ValueWindow.ValueWindow.rho2._proof_1,
+  q_le_p := ObeliskPairing.ValueWindow.ValueWindow.rho2._proof_2 }
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.ValueWindow.rho2
+
+/--
+info: def ObeliskPairing.ValueWindow.ValueWindow.rho3 : ObeliskPairing.ValueWindow.ValueWindow.Ratio :=
+{ p := 3, q := 1, q_pos := ObeliskPairing.ValueWindow.ValueWindow.rho2._proof_1,
+  q_le_p := ObeliskPairing.ValueWindow.ValueWindow.rho3._proof_1 }
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.ValueWindow.rho3
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.w_2_3' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.w_2_3
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.w_2_3 :
+  ObeliskPairing.ValueWindow.ValueWindow.Window ObeliskPairing.ValueWindow.ValueWindow.rho2 2 3
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.w_2_3
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.w_3_5' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.w_3_5
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.w_3_5 :
+  ObeliskPairing.ValueWindow.ValueWindow.Window ObeliskPairing.ValueWindow.ValueWindow.rho2 3 5
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.w_3_5
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.nw_2_5' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.nw_2_5
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.nw_2_5 :
+  ¬ObeliskPairing.ValueWindow.ValueWindow.Window ObeliskPairing.ValueWindow.ValueWindow.rho2 2 5
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.nw_2_5
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.t_1_3' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.t_1_3
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.t_1_3 :
+  ObeliskPairing.ValueWindow.ValueWindow.touches ObeliskPairing.ValueWindow.ValueWindow.rho3 1 3
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.t_1_3
+
+/--
+info: 'ObeliskPairing.ValueWindow.ValueWindow.nw_1_3' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.ValueWindow.ValueWindow.nw_1_3
+
+/--
+info: ObeliskPairing.ValueWindow.ValueWindow.nw_1_3 :
+  ¬ObeliskPairing.ValueWindow.ValueWindow.Window ObeliskPairing.ValueWindow.ValueWindow.rho3 1 3
+-/
+#guard_msgs in
+#check ObeliskPairing.ValueWindow.ValueWindow.nw_1_3
