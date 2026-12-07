@@ -17,9 +17,10 @@ header says the same.
   module header, not in a theorem.
 
 ## About the primitives
-- `Obelisk.Readings.CellPermanent` proves that `hook` is a null direction of `σ₂` on the cells for
-  every `n ≥ 3`. That it is the only one, and the signs `(n−1)(n−2)/2 + 1` positive and `2n − 4`
-  negative, are computed exactly for `n = 3, …, 7` and not proved. The higher terms `σ₃, …, σₙ`
+- `Obelisk.Readings.CellPermanent` and `CellRadical` prove that on tables of total zero on the
+  cells, the null directions of `σ₂` are exactly the multiples of `hook`, for every `n ≥ 3`. The
+  signs `(n−1)(n−2)/2 + 1` positive and `2n − 4` negative are computed exactly for `n = 3, …, 7`
+  and not proved. The higher terms `σ₃, …, σₙ`
   are not studied.
 - `Obelisk.Readings.CellTouching` tries the touching rules that use only the setpoints (intervals
   meet; a shared setpoint depth). Under both, every two cells are two steps apart, so the
