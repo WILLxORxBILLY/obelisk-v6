@@ -25,3 +25,4 @@ import Obelisk.Readings.ScaleCone
 import Obelisk.Readings.CellPermanent
 import Obelisk.Readings.CellRadical
 import Obelisk.Readings.PermanentCone
+import Obelisk.Readings.MatrixChart

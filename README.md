@@ -65,6 +65,10 @@ Lean core only, no Mathlib.
     for the unit square `s` and the two profiles `p, q`. Read on a point, it is above 2 exactly in
     the interior, equal to 2 exactly on the boundary, below 2 exactly outside, and `perm − 2` is
     odd under the swap.
+  - `Readings/MatrixChart.lean` adds the chart `M = [[t + x, y], [y, t − x]]` with `t = 1 − h`,
+    `x² + y² = r²`. `det M = t² − x² − y²` (even pairing minus odd pairing) equals
+    `(perm(J + t) − 2)/2`. It is positive exactly in the interior, zero exactly on the boundary,
+    negative exactly outside, and the swap negates it. `M = 0` exactly at `t = x = y = 0`.
   - `Readings/CellPermanent.lean` adds the permanent. On the cells, the second-order term of
     `perm(J + t)` has exactly one null direction for every `n ≥ 3` (`CellRadical.lean`): it lives on the row of cells nearest
     `A` and the column on the cylinder, with `+1` and `−1` at the two ends of the boundary.
