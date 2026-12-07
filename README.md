@@ -91,7 +91,8 @@ Lean core only, no Mathlib.
     spectator theorems (`NonInvertibility`, `Spectator`); level sets of the permanent near `J`
     (`PermanentLevel`); walk parity for cube and mirror edges (`EdgeParity`, from v5 branch
     `codex/edge-parity`); the first returned arrival (`ReturnedArrival`, from the December 2031
-    research folder). v5's vocabulary ("wall", "sealed", "45°") stays in those files as v5's.
+    research folder); weighted Huang matrices on the n-cube (`CliffordCube`, from an uncommitted
+    Codex worktree `codex/clifford-cone`; no bridge to the primitives is claimed). v5's vocabulary ("wall", "sealed", "45°") stays in those files as v5's.
   - **New in v6:** the setpoint counterexample (`SetpointPairing`): two admissible preparations
     with the same endpoint record and different pairings, and no label. It limits the reading of
     `NonInvertibility` to fusion-rule models.

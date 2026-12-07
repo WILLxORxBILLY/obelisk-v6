@@ -60,6 +60,7 @@ import Obelisk.Readings.Walk
 import Obelisk.Readings.EdgeParity
 import Obelisk.Readings.ReturnedArrival
 import Obelisk.Readings.SetpointPairing
+import Obelisk.Readings.CliffordCube
 import Obelisk.Readings.SlopeMetric
 import Obelisk.Readings.Pairing.CellSites
 import Obelisk.Readings.Pairing.Chain

@@ -175,6 +175,10 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   histories with the same seam shape that a later probe tells apart are the same state.
 - The entropic order parameter of JHEP06(2026)083. Its fusion data is cited in `Fusion.Ising` and
   `Cocycles.Hexagon`; the entropic part is not used.
+- What `Readings.CliffordCube` is for. Its source branch is named `codex/clifford-cone`, but the
+  file states no link to the cone. It proves that weighted Huang matrices on the n-cube are
+  linear, symmetric, and square to `|v|²·I` (Huang 2019, with all weights 1). A reading on cells
+  is not stated.
 - Whether the setpoint matchings of `Readings.SetpointPairing` and the fusion channels of
   `Readings.NonInvertibility` can live in one model. A hand argument says not with depths as
   labels: `P` needs `ℓ c = dual (ℓ a)`, `Q` needs `ℓ d = dual (ℓ a)`, and `c ≠ d`. With one label
