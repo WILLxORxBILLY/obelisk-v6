@@ -62,13 +62,17 @@ header says the same.
   any other point, and that this Hessian is the cone's metric. The v5 file was not read.
 - Every Lean file of obelisk-v5 `main` (`cfbdb4f`) is now here, with the Lean files of v5 PRs #70
   and #71, of the branch `claude/project-thread-m20e8n`, and of the v5 locality workspace
-  (`Readings/Pairing/`; see `README.md`). Still not here: the v3 footprint coupling, and every
-  Lean file of obelisk-v1 to v3 that v5 did not carry (v1 `TheWall.lean`, `FoldBridge.lean`,
-  `StokesCone`, `FoldClosure`, `ShadowKernel.lean`, `ConeStateSpace.lean`; v3 `QubitChart.lean`,
-  `PolarBridge.lean`, `TheoremR1AndAdjoint.lean`, `GramChart.lean`, `ReciprocalObserver.lean`,
-  `MediatedAcquisition.lean`, `FortyFive.lean`, `StokesMatrix.lean`, `GapSelection.lean`,
-  `FourChannels.lean`, `ShannonCells.lean`, `TotalsAndPairings.lean`). Those repositories are not
-  reachable from here.
+  (`Readings/Pairing/`; see `README.md`). The Lean of obelisk-v3 is here as
+  `ObeliskV6/Analysis/V3/` (37 modules, own geometry, namespaces `ObeliskV3`, `ObeliskV3M`).
+  The Lean of obelisk v1 (`obelisk-theory`) is here as `ObeliskV6/Analysis/V1/` (115 modules,
+  namespace `ObeliskV1`), with the five modules of v1 branch `claude/polarity-axes-488038`
+  (`Polarity`, `GapSelection`, `Collapse`, `MirrorMeasure`, `FourChannels`) that v3 kept unbuilt.
+  The Lean of obelisk-v2 (17 modules) is the same as v3's except import paths, so V3 carries it.
+  Kept on branch `archive/obelisk-v1-v3-lean`, not built: v1's `check/` axiom files (the guards
+  replace them), v1's older originals and `formalization/` copies, and the October research Lean
+  tests (`Deep`, `Deep2`).
+  Still not here: the v3 footprint coupling. None of the v1 or v3 modules is stated on
+  `Obelisk/Primitives.lean`; restating any of them on the primitives is open, one by one.
 
 ## Analysis: the Bethe permanent
 - Proved: the Bethe permanent of an `n × n` matrix and its existence (`BetheN`); the support lemma
@@ -308,6 +312,28 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
   continuation past `A`, zero weight, measures, instruments, the comparison rule, nonlinear or
   active laws, noise, what counts as interaction): `research/v5-pages/decisions.md`. Nothing there
   is picked.
+- Unmerged v5 branches (results pending ratification in v5; all on GitHub in obelisk-v5):
+  - `codex/return-identification`: a four-pad rival matches every isolated two-pad sweep but
+    moves the joint current contrast from −1/3 to −2/5 (the missing reading is a mutual
+    conductance); a signed four-bin surface pairing contrast, strictly positive on the cone under
+    the homogeneous normal-dipole law and zero at leading order for flat sheets and cylinders with
+    remote grounded walls; the cone opening from two surface pads; one empty-pad calibration fixes
+    a uniform contact stiffness. The blind trial's coarse-to-fine forecasts failed.
+  - `codex/capacity-blind-run`: blinded capacity dry run at four bins; settling qualification
+    caught both slow-ballast controls; both cones exceeded the connected interval.
+  - `codex/one-pulse-thermal-cut`: an all-time upper bound for a calibrated connecting path and a
+    lower bound for separated pads; one remote thermometer separates connected from sealed with a
+    sharp minimum heat budget (insulated model).
+  - `codex/old-pad-exterior-ceilings`: a passive exterior skin reproduces every raw return of the
+    switched positive-contact model; ceiling 3.000001 per unit heat at either pad (16, 32 bins).
+  - `backup/codex-encounter-loop-20261205` (unreviewed snapshot): a direct four-pad imprint
+    survives write/reset/hold/return on all eight hosts but loses to a calibrated immediate
+    receiver; one open cross probe reveals the hidden coupling bit; cones keep more history
+    directions than flat (44 against 24) but a small generic receiver dominates; a balanced
+    four-mode encoding keeps 8/9 of the input after one write/reset on every host.
+  - `backup/codex-setpoint-ports-20261205`: a later snapshot of `codex/return-identification`.
+  - `claude/foundations`: a record of the owner's earlier statements and a 19-item ballot of
+    standing labels, unsettled. v6 takes none of them.
 
 ### Candidate laws from obelisk-v1 to v3 (each answers an open choice; none is forced)
 - The qubit chart (v3 `Lenses/QubitChart.lean`, no Mathlib): squared coherence `= d·(r + D)`;

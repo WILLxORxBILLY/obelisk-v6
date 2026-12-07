@@ -135,6 +135,10 @@ The one layer that may import Mathlib and Physlib.
   "only if" direction and the stability theorem take Narang–Perkins Lemma 4.5 as a named
   hypothesis. Scripts and searches for L-gct-086: [`research/l-gct-086/`](research/l-gct-086/).
 - `FoldBit` and `LogBarrier`: readings in a chosen qubit chart and a chosen barrier.
+- `V1/`: the Lean of obelisk v1 (`obelisk-theory`, `theory/proofs/lean/Obelisk`), 115 modules,
+  namespace `ObeliskV1`, including the five modules of v1 branch `claude/polarity-axes-488038`.
+  Proofs unchanged except local fixes for Lean 4.36; quotations of the owner in comments are
+  replaced by a marker. v1 has its own geometry; nothing there is stated on the primitives.
 - `V3/`: the Lean of obelisk-v3 (`lean/Canon`, `lean/Lenses`, `lean/Mathlib/ObeliskMathlib`),
   37 modules, namespaces `ObeliskV3` and `ObeliskV3M`, proofs unchanged except local fixes for
   the newer Mathlib. v3 has its own geometry; nothing there is stated on `Obelisk/Primitives.lean`.
