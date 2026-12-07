@@ -186,8 +186,8 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 
 ### Readings that need a metric or a measure
 - The interface turns by `(2 − √2)π` once round the axis, concentrated at `A`; the two holonomy
-  axes (surface normal, generator) agree exactly at slope 1. *Candidate*: this is the number in
-  "`A` as a gauge". Rival: a flat ring with a flux at `A`, separated by the spacing of exponents.
+  axes (surface normal, generator) agree exactly at slope 1. *Candidate*: this is the number of
+  the gauge at `A` (the owner's choice, see "Choices the owner has made"). Rival: a flat ring with a flux at `A`, separated by the spacing of exponents.
 - At `A`: solid-angle ratio `1 + √2` between the two fields; the contact at `A` reflects with
   amplitude `tan(π/8)` (`R² = 3 − 2√2`); scaling exponents `4.40533, 8.44711`.
 - The cone from the gradient of the boundary: `xz` carries zero flux through `x² + y² = k²z²`
@@ -434,6 +434,11 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
   identifiers in the twelve-source note of 6 Dec; only KOZ (arXiv:2209.11062), BDSY
   (arXiv:2408.13302) and JHEP06(2026)083 are cited in modules.
 - No paper found that derives a causal cone from symmetry alone.
+
+### Choices the owner has made
+- `A` is a gauge (7 December 2026). Still open: which gauge group, what field it acts on, and what
+  at `A` it fixes. The holonomy `(2 − √2)π` and the flat-ring rival under "Readings that need a
+  metric or a measure" are now tests of this choice, not candidates for it.
 
 ### Choices that are the owner's (not decided here)
 - Contact at the boundary: sealed, or exchange (mass or amplitude); may the fields join at `A`
