@@ -57,6 +57,8 @@ import Obelisk.Readings.Spectator
 import Obelisk.Readings.SealedJordan
 import Obelisk.Readings.PermanentLevel
 import Obelisk.Readings.Walk
+import Obelisk.Readings.EdgeParity
+import Obelisk.Readings.ReturnedArrival
 import Obelisk.Readings.SlopeMetric
 import Obelisk.Readings.Pairing.CellSites
 import Obelisk.Readings.Pairing.Chain

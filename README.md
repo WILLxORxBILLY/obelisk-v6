@@ -89,7 +89,9 @@ Lean core only, no Mathlib.
     `SealedJordan`, `FoldKernel`, `EqualHalfGrid`, `PairFold`, `SetpointSignal`); operator
     identities (`MirrorCoupling`, `Ceiling`, `BandIdentity`); the sandwich non-invertibility and
     spectator theorems (`NonInvertibility`, `Spectator`); level sets of the permanent near `J`
-    (`PermanentLevel`). v5's vocabulary ("wall", "sealed", "45°") stays in those files as v5's.
+    (`PermanentLevel`); walk parity for cube and mirror edges (`EdgeParity`, from v5 branch
+    `codex/edge-parity`); the first returned arrival (`ReturnedArrival`, from the December 2031
+    research folder). v5's vocabulary ("wall", "sealed", "45°") stays in those files as v5's.
   - **`Readings/Pairing/`**, from the v5 locality workspace (kept unbuilt on branch
     `archive/arkenos-locality` until now): cells as sites touching by a ratio `ρ`, a concrete
     Pauli instance of the locality axioms, cell configurations as endpoint singlet states, the
@@ -147,6 +149,8 @@ The one layer that may import Mathlib and Physlib.
 
 - [`research/l-gct-086/`](research/l-gct-086/): exact checks and the numerical searches for
   4×4 level spaces.
+- [`research/2031/`](research/2031/): the December 2031 research folder (port response, label
+  exchange, swap front), which was in no repository.
 - [`research/v5-pages/`](research/v5-pages/): obelisk-v5's `OPEN.md`, decisions menu, research
   map and first open question, at v5 main `cfbdb4f`. v6's open items from them are in
   [`OPEN.md`](OPEN.md).

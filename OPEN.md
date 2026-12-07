@@ -333,9 +333,9 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
   - `codex/four-block-pairing` (pushed 7 December): the four-block odd ℤ/4 gluing codes, 935 orbits,
     7 with perfect matchings in both chiralities, and a boundary-pair bridge. Only the
     supersymmetric stratum had a fresh reviewer.
-  - `codex/edge-parity` (pushed 7 December): `Obelisk/Bridges/EdgeParity.lean`, walk parity for
-    cube and strict mirror edges, proved in Lean. Not yet carried into this repository. The owner
-    allowed that the cone may share the cube's edge parity.
+  - `codex/edge-parity` (pushed 7 December): walk parity for cube and strict mirror edges, now
+    `Obelisk/Readings/EdgeParity.lean`. The owner allowed that the cone may share the cube's edge
+    parity.
   - `backup/codex-encounter-loop-20261205` (unreviewed snapshot): a direct four-pad imprint
     survives write/reset/hold/return on all eight hosts but loses to a calibrated immediate
     receiver; one open cross probe reveals the hidden coupling bit; cones keep more history
