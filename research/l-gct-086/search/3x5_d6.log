@@ -1,0 +1,11 @@
+p=3 q=5 d=6 trials=20 hits=0 min_cost=5.81e+01 median=1.99e+02 t=7s
+p=3 q=5 d=6 trials=40 hits=0 min_cost=5.81e+01 median=1.85e+02 t=12s
+p=3 q=5 d=6 trials=60 hits=0 min_cost=5.81e+01 median=1.76e+02 t=17s
+p=3 q=5 d=6 trials=80 hits=0 min_cost=5.81e+01 median=1.69e+02 t=22s
+p=3 q=5 d=6 trials=100 hits=0 min_cost=5.81e+01 median=1.75e+02 t=27s
+p=3 q=5 d=6 trials=120 hits=0 min_cost=5.81e+01 median=1.81e+02 t=31s
+p=3 q=5 d=6 trials=140 hits=0 min_cost=5.81e+01 median=1.85e+02 t=36s
+p=3 q=5 d=6 trials=160 hits=0 min_cost=5.81e+01 median=1.84e+02 t=41s
+p=3 q=5 d=6 trials=180 hits=0 min_cost=5.81e+01 median=1.79e+02 t=45s
+p=3 q=5 d=6 trials=200 hits=0 min_cost=5.81e+01 median=1.78e+02 t=50s
+DONE {"p": 3, "q": 5, "d": 6, "trials": 200, "hits": 0, "min_cost": 58.08408746007308, "median_cost": 177.88348692849945}

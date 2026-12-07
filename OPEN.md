@@ -198,6 +198,11 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   whose determinant is the `3+1` Minkowski form.
 
 ### Fold and information
+- The general fold identity: for inverse metric `[[α, β], [β, α]]` the hidden term is
+  `α(x F_y − y F_x) + β(x F_x − y F_y)`; in invariant form `F_y/y − F_x/x = 2(x² − y²) ∂_p Φ`.
+- Arena tests named but not run: a polarity ring at two depths; one interior–exterior link at the
+  apex cell against mid-boundary (`1/n` against `1/log n`); refinement toward `A` for the exponent
+  `4.405`; the fold in the angular sectors `m = 1/2, 0, 3/2`.
 - The fold as `|M|` in the matrix chart; the folded heat table is indivisible (Barandes's sense);
   no partner split makes the fold Markov, and the residual is a difference of inverse-square
   potentials; the two exceptions are weight `r²` and angular order `1/2` (a sign flip once round
@@ -228,13 +233,182 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - Which cells act on the interior (activation).
 
 ### Bethe permanent and L-gct-086
-- The 4×4 bound "every complex level space has dimension ≤ 5": open in four cases `r = 0, …, 3`
-  (`r = dim(L ∩ DC)`). About 27,000 numerical searches found no 6-dimensional space; `r = 2, 3`
-  are weakly tested. Suggested route: sharpen the special-element argument of L_gct_214.
-- The `2n − 3` families: level for every `n`, and maximal beyond `n = 5`.
-- The permanent of a single cycle.
+- The 4×4 bound "every complex level space has dimension ≤ 5" (L-gct-091): open in four cases
+  `r = 0, …, 3` (`r = dim(L ∩ DC)`). About 27,000 numerical searches found no 6-dimensional
+  space; `r = 2, 3` are weakly tested. Suggested route: sharpen the special-element argument of
+  L_gct_214. Record facts used: L_gct_214 (`≤ 6`), L_gct_216 (DC level spaces `≤ 3`), L_gct_217
+  (row-centred `≤ 5`), L_gct_197 (a row-centred 5 exists).
+  - `r = 0`: `L` maps one-to-one into the totals part `M` (dimension 6), so `dim L = 6` only if
+    `L` is the graph of a linear map `M → DC`. To prove: no such graph is level.
+  - `r ≥ 1`: turn the searches into proofs. First get an `r = 2` search that finds the known
+    5-dimensional `r = 2` spaces more than 1 time in 260; for `r = 3`, first settle whether any
+    5-dimensional level space has `r = 3` (0 found in 260).
+  - Observed, not proved: every 2-dimensional DC level space found (120 of 120) has row and column
+    spaces of dimension 2 and generic rank 3; every 3-dimensional one found (11 of 600) has a zero
+    row or a zero column; every 5-dimensional level space found with no constraint (29) has
+    `r = 0`. The first-order extension direction of the L_gct_197 space (a row-constant matrix)
+    fails at second order.
+  - Scripts, logs and calibration: `research/l-gct-086/`.
+- The `2n − 3` families (hook, U, X): level for every `n` (exact check `n ≤ 7`), and maximal
+  beyond `n = 5` (exact at `n = 4, 5`). At `n = 3` there are also complex level lines, for example
+  `Aᵢⱼ = uᵢ − uⱼ` with `u = (ω, 1, ω²)` (`research/l-gct-086/checks/level_spaces_086_check.py`).
+- The permanent of a single cycle (`w₁ + w₂`).
+- Row and column rescaling `A ↦ D₁AD₂` leaves `per/bethe` and `ad/bc` unchanged (hand proof:
+  both `per` and `bethe` gain the factor `det D₁ · det D₂`). Not in Lean.
+- Owner's choice: whether to open a PR to the open-goat record with Theorems A and B.
+- Note on the equality case: it is a condition on `M(A)`, not on `A`. `J₂ ⊕ J₂` with one extra
+  entry at row 1, column 3 has `per = 4`, `bethe = 1` (ratio `√2⁴`) but does not split. A line in
+  one session's chat gave the wrong condition ("every plaquette zero"); `J₄` (ratio 2.9596 < 4)
+  and `[[1, 2], [2, 3]]` (1.75 < 2) refute it. No file held that line.
 - The block in the cone's own unit `[[1 − h, k·r], [k·r, 1 − h]]`, `k = 1/m`: `bethe = baseNorm²`
   and `per/bethe = 2` exactly on `r = m(1 − h)` at every slope (hand check; *candidate*).
+
+### From obelisk-v5's pages (copied in `research/v5-pages/`, v5 main `cfbdb4f`)
+All of these need a field law, a metric or a host, which v6's primitives do not give. Grades are
+v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelisk-v5 `arena/`).
+- Single-port ceiling (*proved on paper*; classical: Stieltjes, Cauer, Gantmacher–Krein,
+  Gauss–Radau, *cited*): one reciprocal port with a zero atom is reproduced by a positive chain
+  of `⌈k/2⌉ + 1` nodes (equal heat reads) or `k + 1` (any `k` linear reads). Lean core:
+  `Readings.Ceiling`. A block chain (block Lanczos, hand proof) also covers different send and
+  read sites, so those separate the cone only from a restricted rival class.
+- Two-site cell (*computed*): drive one setpoint, read the other; some cells have non-real
+  transfer zeros on every connected host (`−4.382 ± 0.519i`, `−1.019 ± 0.303i` on Cone3D(4),
+  pads 1→2). Positive chains and trees with point pads have only real zeros. Flat sheets share
+  it, so it shows "not 1-D", not "cone". Next: a declared planar-network rival class
+  (Curtis–Ingerman–Morrow) or a two-port ceiling.
+- The coupling at `A` as one family (*computed*): conductivity contrast `κ` keeps a
+  non-integer exponent that moves with `κ` (45°, sector one: 0.892739 at `κ = 2`, 0.726275 at
+  `κ = 100`); a finite contact conductance flows to the sealed exponents (crossover at `ρ ~ R`); a
+  bounded δ flows to welded; the scale-free `c/ρ` gives 1.1438 at `c = −1` and turns complex past
+  `c* ≈ 0.337`. Near the weld, three sector exponents tell δ, series resistance and contrast apart;
+  the three-sector invariant tends to 5/6 near equal conductivity, between 5/8 and 10/9.
+- Sealed exponents at 45° (*computed* four ways; Kondratiev, Kozlov–Maz'ya–Rossmann, *cited*):
+  interior `m = 0, 1, 2`: 4.40533, 2, 3.63324; exterior: 3.61178, 0.72179, 1.77561; flat 2, 1, 2.
+  Interior `m = 1` is 2 only at 45° (*proved on paper*). *Candidate, possibly new*: 45° is the only
+  circular cone with a nonconstant harmonic-polynomial sealed mode of degree ≤ 2. With a fixed-value
+  top face, sector one gives 2 for sealed and welded alike.
+- Sealed fold memory (*proved on paper*, smooth): the fold-safe class is the functions of distance
+  from `A`, constant at the outer wall; only constants off 45°; a nonzero δ contact leaves only the
+  zero drive. Energy ratios 27/1445 and 133/7481 on all three hosts. v5's decisions 6–7 hold for
+  the amplitude (Rogers–Pitman) fold only; under the volume-weighted fold, weight `r²` still leaks.
+- To prove: the sealed pooled cone–flat gap 0.0028389 is positive.
+- Grazing: the echo's `k^(−1/4)` is the law of grazing `A` (a 50° cone gives the same), not a 45°
+  signature (Babich–Dement'ev–Samokish–Smyshlyaev 2000, *cited*). Lead:
+  `Δθ_graze(α) = 2π − 2 arccos(−cot²α)` reads the half-angle without depth; needs a frozen test.
+- Did not survive in v5: `α` as a cone effect; the counts 19/71/271 as a fingerprint; the
+  scan-line kernel as an apex effect; the sealed cylinder as a rival.
+- Write, reset, return (*exact at stated size*): the unwritten cells 12 and 34 read opposite
+  preferences on the cone; held-out prediction of a fifteenth write; the native bulk cap (0 against
+  ≥ 1/3888) is erased by every instantaneous endpoint-port host. The four-bin opposite signs
+  vanish at 8, 16, 32 bins.
+- v3's one sealed matched-rival memory test (`hysteretic_relation`) failed: Kalman and echo-state
+  rivals won 5 of 5. v3's `gradient_budget_probe` predicts exponent 1 on the cone, 0 on the
+  cylinder: not pre-registered.
+- v5's decision menu (items 1–23: contact, clock, isotropy, `A`, top face, body, direction on Γ,
+  continuation past `A`, zero weight, measures, instruments, the comparison rule, nonlinear or
+  active laws, noise, what counts as interaction): `research/v5-pages/decisions.md`. Nothing there
+  is picked.
+
+### Candidate laws from obelisk-v1 to v3 (each answers an open choice; none is forced)
+- The qubit chart (v3 `Lenses/QubitChart.lean`, no Mathlib): squared coherence `= d·(r + D)`;
+  full dephasing lands on the radial setpoint; the vertical setpoint encodes purity; contraction
+  is depolarizing. `Analysis.FoldBit` uses a chart of this kind.
+- The positive-matrix cone (v1 `ConeStateSpace.lean`, v3 `StokesMatrix.lean`): a point is in the
+  cone exactly when `½[[t + z, x], [x, t − z]]`, `t = 1 − h`, is positive (`Readings.MatrixChart`
+  has the determinant form). The two pictures meet through the mirror: a cell's squared coherence
+  `(r² − D²)/4` is its mirror partner's determinant.
+- The one-bit setpoint ledger: returned + lost + mixedness = 1 bit (rests on the chart).
+- The native lobe profile (two peaks at the two setpoints); it fills only `r ≤ 2(1 − h)`.
+- The square-root bridge `B = Q√G` for contact and clock (v3 `PolarBridge.lean`).
+- The apex extension with one real parameter `α`: no bounded internal term changes `α`;
+  contraction acts as `α ↦ α/c`. Every interior and boundary point carries the same family, so
+  `A` is not special in having it, and a finite `α` is not a heat law in the declared volume.
+- Mediated memory M1–M5 (stiffness `F − B H⁻¹ Bᵀ`; a write is readable at the same port exactly
+  when `Bᵀ v ≠ 0`), reflection memory R1–R3 (one involution out and back needs exactly
+  `rank(I − Q²)` hidden coordinates; R1 in v3 Lean), the reciprocal constraint field (its settled
+  state is the Kalman posterior).
+- Wedge landing (v1 `ShadowKernel.lean`): if a cell lands on every band between its setpoints,
+  arrival is a running total of out-minus-in flow, blind exactly to circulations.
+- Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
+
+### Obstructions already found (recorded so they are not rerun)
+- Overlaps cannot see the cone: a volume-preserving cylinder twin `(r, D) ↦ (R r/D, D³/3R²)`
+  reproduces them. Geometry enters only through gradients.
+- Geometry does not force memory; endpoint-only transport is a flat cocycle.
+- Amounts alone cannot make coherence (v1 `FoldBridge.lean`).
+- A point has zero capacity in three dimensions: `A` cannot enter as a prescribed value.
+- The Archimedes map and the fold do not join.
+- Hidden memory is not hysteresis; conservation does not fix the boundary; memory is not from the
+  shape (straightening the cone keeps it).
+- A hidden site can reverse an observed loop sign; order `m` needs `m` synchronized
+  coordinates; consistent pairwise tables can have no joint law; local charts do not fix joint
+  states.
+- A real 3D chart cannot serve pairs of cells. The "45° in Hilbert space" of an equal-norm
+  isometric pairing is not the cone's. A model whose modes live only inside has no mirror
+  operator. A co-moving readout cancels the law it reads. Statics do not fix memory. Arc
+  averaging kills harmonics. The fold forgets at most one bit.
+- Every reading of one cell's two setpoints is a function of the cell's two eigenvalues, so no
+  one-cell reading can tell the cone from anything else. The sealed cylinder was the cone itself.
+- Axisymmetric fields on the boundary are isospectral to a flat disk of radius `√2`.
+- No positive partner split makes the fold Markov; the residual is a difference of
+  inverse-square potentials; the two ways out are weight `r²` and angular order `1/2`.
+- An earlier fold theorem used `r = 1` as a no-flow hypothesis; that hypothesis is a wall, so
+  the proof does not stand as written.
+- Empirical: no held-out win over matched rivals on four comparisons (v3); cone labels lost to
+  generic ones (v2); the setpoint pair tied its rotated copy; classical beat quantum 30 of 30.
+
+### Further checkable statements (from a literature pass on causal fermion systems)
+- For `n = 1`, `H = ℂ²`: `F = {x : det x ≤ 0}`; the lightlike class is empty.
+- Divisibility of 2×2 symmetric stochastic maps: from `t′` to `t` exactly when
+  `μ(t)/μ(t′) ∈ [−1, 1]`; for a non-invertible fold, decide divisibility by linear programming,
+  and find the smallest indivisible fold of a divisible process for `N = 2, 3`.
+- For finite causal fermion systems with `n = 1` on `N` points, whether the causal relation is a
+  2D order.
+- The Benincasa–Dowker action and the ordering fraction on the interval order of an `N`-chain.
+- `S = (c/3) log sin((y − x)/2)` gives non-negative conditional mutual information on every cell,
+  additive over rectangles.
+- The pole order is invariant, so the b-sphere form (`m = 1`) and the log-barrier Hessian
+  (`m = 2`) are not related by a smooth change of coordinates.
+
+### Findings about sources (cited, not proved here)
+- The emergent-fermion classification ("Theorem B") rests on a result its authors list as in
+  preparation; it can only be cited. Three SymTFT papers put the fermions on the outer boundary
+  and keep the bulk bosonic. No source found has the swap exchange a bosonic side and a fermionic
+  side.
+- Derived interface dynamics between two phases (a stochastic field-theory derivation): the
+  fluctuations inside the phases are as large as those of the surface, so the surface cannot be
+  treated alone. A source for the exterior, not for the core.
+- A boundary's shape alone does not give the bulk; the seam must carry its record.
+- Chirality as a fold: for `σ² = 1`, the fold `E(x) = (x + σxσ)/2` erases `1 − H(p)` bits of
+  handedness (one bit for a pure handedness). Not in Lean as such; `Analysis.FoldBit` has the
+  qubit form of the loss.
+
+### Sources read and not yet used in a module
+- Okada–Tachikawa, arXiv:2403.20062: a non-invertible symmetry acts on local operators as a
+  completely positive map; Kramers–Wannier in Kraus form (`D(X_i) = √2 Z_{i−1} Z_i`). The nearest
+  published form of "the fold is a quantum channel".
+- Jones–Naaijkens–Penneys–Wallick, arXiv:2307.12552: from axioms on nets of projections, a
+  boundary net of algebras and a canonical channel from boundary states to bulk states, with no
+  Hamiltonian; for the toric code the boundary recovers `Z(Hilb(ℤ/2))`.
+- Information loss in generalized symmetry breaking; entanglement asymmetry for higher and
+  non-invertible symmetries; SymTFT for mixed states with non-invertible symmetries; topological
+  holography for fermions; (3+1)D orders with only a `ℤ/2`-charged particle; 3+1D bosonic
+  topological orders in which some point excitations are fermions; string condensations in 3+1D
+  and Lagrangian algebras; gapped (2+1)d phases with non-invertible symmetries. Listed with
+  identifiers in the twelve-source note of 6 Dec; only KOZ (arXiv:2209.11062), BDSY
+  (arXiv:2408.13302) and JHEP06(2026)083 are cited in modules.
+- No paper found that derives a causal cone from symmetry alone.
+
+### Choices that are the owner's (not decided here)
+- Contact at the boundary: sealed, or exchange (mass or amplitude); may the fields join at `A`
+  alone; may an instrument compare across cells (joint port).
+- Zero-departure cells: weight zero, half or full.
+- Orientation about the axis: may one be declared (headed or unoriented).
+- Law of time: heat, wave or unitary.
+- Whether the cone continues past `A`.
+- Cone-free mathematics (the acquisition-price programme of v3: two-port law `1 + η²`,
+  threshold `2√2`, the small-gap theorem; v2's B1–B12; pairs against triples): in this
+  repository or beside it.
 
 ### Questions the primitives leave open
 - The header of the locked `Obelisk/Primitives.lean` still reads "Unit 45° conical interface" and

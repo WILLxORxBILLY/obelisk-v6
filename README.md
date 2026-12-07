@@ -126,6 +126,27 @@ and each states the choice it makes to do so:
   the physics is cited). The primitives give order only and no group law, so this labelling
   is a choice.
 
+### `ObeliskV6/Analysis/`: real analysis on Mathlib
+
+The one layer that may import Mathlib and Physlib.
+
+- The Bethe permanent: `Bethe`, `BetheN`, `BetheBlock`, `BetheCycle`, `BetheCited`. The ratio
+  `per/bethe` reaches `√2ⁿ` exactly when `M(A)` is `n/2` disjoint 2×2 blocks with `ad = bc`; the
+  "only if" direction and the stability theorem take Narang–Perkins Lemma 4.5 as a named
+  hypothesis. Scripts and searches for L-gct-086: [`research/l-gct-086/`](research/l-gct-086/).
+- `FoldBit` and `LogBarrier`: readings in a chosen qubit chart and a chosen barrier.
+- `V3/`: the Lean of obelisk-v3 (`lean/Canon`, `lean/Lenses`, `lean/Mathlib/ObeliskMathlib`),
+  37 modules, namespaces `ObeliskV3` and `ObeliskV3M`, proofs unchanged except local fixes for
+  the newer Mathlib. v3 has its own geometry; nothing there is stated on `Obelisk/Primitives.lean`.
+
+### `research/`: records, not Lean
+
+- [`research/l-gct-086/`](research/l-gct-086/): exact checks and the numerical searches for
+  4×4 level spaces.
+- [`research/v5-pages/`](research/v5-pages/): obelisk-v5's `OPEN.md`, decisions menu, research
+  map and first open question, at v5 main `cfbdb4f`. v6's open items from them are in
+  [`OPEN.md`](OPEN.md).
+
 ## Checking it
 
 ```

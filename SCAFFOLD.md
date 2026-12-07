@@ -25,7 +25,7 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
   - `ObeliskV6/Forms/`: `Enum.lean` (shared enumeration), `Hyperbolic.lean` (Lemma 9, and Lemma 2's counts), `Bilinear.lean` (Lemma 2's table), `PrimeSquare.lean` (ℤ/p²), `Mu4.lean` (Lemma 6), `Orthogonal.lean` (Lemma 3, part 4).
   - `ObeliskV6/Fusion/`: `Ising.lean` (Lemma 3, parts 1–3), `Convolution.lean` (Lemma 7), `TermCount.lean` (Lemma 11).
   - `ObeliskV6/Cited/`: facts taken from papers. `ENO.lean` (arXiv:0909.3140v2).
-  - `ObeliskV6/Analysis/`: real analysis on Mathlib. `Bethe.lean` (2×2 blocks, the block angle), `BetheN.lean` (the `n × n` Bethe permanent, support, relabelling), `BetheBlock.lean` (block sums, Theorem A "if"), `BetheCycle.lean` (a single cycle), `BetheCited.lean` (Narang–Perkins Lemma 4.5 as a hypothesis; Theorem A "only if", Theorem B). The only layer that may import Mathlib and Physlib; it may also import `Obelisk`.
+  - `ObeliskV6/Analysis/`: real analysis on Mathlib. `Bethe.lean` (2×2 blocks, the block angle), `BetheN.lean` (the `n × n` Bethe permanent, support, relabelling), `BetheBlock.lean` (block sums, Theorem A "if"), `BetheCycle.lean` (a single cycle), `BetheCited.lean` (Narang–Perkins Lemma 4.5 as a hypothesis; Theorem A "only if", Theorem B), `FoldBit.lean`, `LogBarrier.lean`, and `V3/` (obelisk-v3's Lean, namespaces `ObeliskV3`, `ObeliskV3M`). The only layer that may import Mathlib and Physlib; it may also import `Obelisk`.
   - `ObeliskV6/Bridges/`: `IsingExchange.lean` (Lemma 3, part 5); `Meridian.lean` and `Exchange.lean`, the two modules that import `Obelisk` (only this layer may).
   - `ObeliskV6/Tables.lean`: Lemma 1.
 - `ObeliskV6/Smoke/Wick.lean`: dependency smoke test, not a result and not a layer.
