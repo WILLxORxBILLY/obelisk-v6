@@ -413,6 +413,11 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
   preparations with the same endpoint record differ in pairing, with no label at all
   (`Readings.SetpointPairing`, proved). `Readings.NonInvertibility` reads "pairing information"
   as "non-invertible label" only inside fusion-rule models.
+- Boundary-cone dynamics of 12 November (claude.ai documents "Obelisk Part 3" and "Part 4", with
+  `obelisk_testbed_v2.py` and `v3.py`; in the owner's Claude data export): in 215 runs with no
+  directed term, a contested seam did not rotate around the cone. It pinned, or it went around
+  about once and the system collapsed. Rotation needed a directed bias (threshold 0.3 to 1.0). So
+  attention moving away from exhausted seams does not by itself drive a cycle in that model.
 - Empirical: no held-out win over matched rivals on four comparisons (v3); cone labels lost to
   generic ones (v2); the setpoint pair tied its rotated copy; classical beat quantum 30 of 30.
 
