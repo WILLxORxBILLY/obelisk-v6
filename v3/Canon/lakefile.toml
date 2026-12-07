@@ -1,0 +1,9 @@
+name = "obelisk_canon"
+defaultTargets = ["Obelisk", "Lenses"]
+
+[[lean_lib]]
+name = "Obelisk"
+
+[[lean_lib]]
+name = "Lenses"
+srcDir = ".."

@@ -1,0 +1,22 @@
+name = "obelisk_mathlib"
+defaultTargets = ["ObeliskMathlib"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.34.0"
+
+# The zero-Mathlib canon library, read from ../Canon.
+[[lean_lib]]
+name = "Obelisk"
+srcDir = "../Canon"
+
+# The zero-Mathlib lenses library, read from .. (lean/Lenses/QubitChart.lean).
+[[lean_lib]]
+name = "Lenses"
+srcDir = ".."
+
+# Results that need Mathlib, stated on the canon library's definitions.
+[[lean_lib]]
+name = "ObeliskMathlib"
+leanOptions = { autoImplicit = false }

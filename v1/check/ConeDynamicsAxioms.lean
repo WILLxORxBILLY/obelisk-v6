@@ -1,0 +1,76 @@
+import Obelisk.ConeDynamics
+
+-- Axiom report for the candidate cone-dynamics law. Kernel axioms only:
+-- propext, Classical.choice, Quot.sound. No sorryAx.
+#print axioms Obelisk.ConeDynamics.Cell.separationSq_coordinates
+#print axioms Obelisk.ConeDynamics.Cell.four_area_eq_separationSq
+#print axioms Obelisk.ConeDynamics.Cell.gap_mul_sqrt_two
+#print axioms Obelisk.ConeDynamics.Cell.gap_mul_setpointDepth
+#print axioms Obelisk.ConeDynamics.Cell.setpoint_on_generatrix
+#print axioms Obelisk.ConeDynamics.Cell.halfWidth_eq_arccos
+#print axioms Obelisk.ConeDynamics.Cell.halfWidth_eq_arccos_segA
+#print axioms Obelisk.ConeDynamics.halfWidth_zero_of_not_outside
+#print axioms Obelisk.ConeDynamics.Cell.halfWidth_eq_two_arctan
+#print axioms Obelisk.ConeDynamics.interiorShare_trig
+#print axioms Obelisk.ConeDynamics.Cell.interiorShare_eq_iotaE
+#print axioms Obelisk.ConeDynamics.tentGap_adds
+#print axioms Obelisk.ConeDynamics.Cell.move_theta
+#print axioms Obelisk.ConeDynamics.Cell.move_gap
+#print axioms Obelisk.ConeDynamics.Cell.move_separation
+#print axioms Obelisk.ConeDynamics.Cell.move_eq_of_rate_zero
+#print axioms Obelisk.ConeDynamics.Cell.halfWidth_le_of_move
+#print axioms Obelisk.ConeDynamics.links_only_close
+#print axioms Obelisk.ConeDynamics.Cell.setpointDepth_move_ge
+#print axioms Obelisk.ConeDynamics.applyRates_gap
+#print axioms Obelisk.ConeDynamics.applyRates_gap_pos
+#print axioms Obelisk.ConeDynamics.Field.quiet_cell
+#print axioms Obelisk.ConeDynamics.Field.quiet_halfWidth
+#print axioms Obelisk.ConeDynamics.Field.quiet_links
+#print axioms Obelisk.ConeDynamics.Field.quiet_fatigueM
+#print axioms Obelisk.ConeDynamics.Field.quiet_fatigueK
+#print axioms Obelisk.ConeDynamics.Field.quiet_persuadability
+#print axioms Obelisk.ConeDynamics.move_eq_of_product_zero
+#print axioms Obelisk.ConeDynamics.move_swap_poles
+#print axioms Obelisk.ConeDynamics.ringPt_halfWidth
+#print axioms Obelisk.ConeDynamics.angle_ring
+#print axioms Obelisk.ConeDynamics.ring_linked_iff
+#print axioms Obelisk.ConeDynamics.c3d1_nearest_neighbour
+#print axioms Obelisk.ConeDynamics.c3d1_lower_endpoint_no_link
+#print axioms Obelisk.ConeDynamics.c3d2_five_each_side
+#print axioms Obelisk.ConeDynamics.not_markov_on_configuration
+#print axioms Obelisk.ConeDynamics.azimuth_invariant
+#print axioms Obelisk.ConeDynamics.cell_azimuth_wind_zero
+
+-- The remaining theorems and lemmas of the module, so the report covers all 70.
+#print axioms Obelisk.ConeDynamics.sqrt_two_pos
+#print axioms Obelisk.ConeDynamics.sqrt_two_ne_zero
+#print axioms Obelisk.ConeDynamics.Cell.departure_pos
+#print axioms Obelisk.ConeDynamics.Cell.lean_pos
+#print axioms Obelisk.ConeDynamics.Cell.separationSq_nonneg
+#print axioms Obelisk.ConeDynamics.Cell.separation_sq
+#print axioms Obelisk.ConeDynamics.Cell.separation_pos
+#print axioms Obelisk.ConeDynamics.Cell.separationSq_departure
+#print axioms Obelisk.ConeDynamics.Cell.gap_pos
+#print axioms Obelisk.ConeDynamics.Cell.point_norm
+#print axioms Obelisk.ConeDynamics.setpointDepth_anti
+#print axioms Obelisk.ConeDynamics.Cell.toPlace_outside
+#print axioms Obelisk.ConeDynamics.Cell.toPlace_point
+#print axioms Obelisk.ConeDynamics.exp_neg_mul_le_one
+#print axioms Obelisk.ConeDynamics.Cell.angle_preserved
+#print axioms Obelisk.ConeDynamics.ratio_anti
+#print axioms Obelisk.ConeDynamics.applyRates_theta
+#print axioms Obelisk.ConeDynamics.Field.quiet_succ
+#print axioms Obelisk.ConeDynamics.conductance_eq_zero_of_unpersuadable
+#print axioms Obelisk.ConeDynamics.uptake_eq_zero_of_unpersuadable
+#print axioms Obelisk.ConeDynamics.forwardSteps_lt
+#print axioms Obelisk.ConeDynamics.forwardSteps_of_le
+#print axioms Obelisk.ConeDynamics.forwardSteps_of_gt
+#print axioms Obelisk.ConeDynamics.cycleSteps_two_mul_le
+#print axioms Obelisk.ConeDynamics.cycleSteps_eq_zero_iff
+#print axioms Obelisk.ConeDynamics.cos_cycle
+#print axioms Obelisk.ConeDynamics.cycleAngle_bounds
+#print axioms Obelisk.ConeDynamics.inner_dirVec
+#print axioms Obelisk.ConeDynamics.cos_dir_sub
+#print axioms Obelisk.ConeDynamics.angle_dirVec
+#print axioms Obelisk.ConeDynamics.configuration_determined
+#print axioms Obelisk.ConeDynamics.pathWind_replicate

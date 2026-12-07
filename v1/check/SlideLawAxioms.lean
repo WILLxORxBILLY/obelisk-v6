@@ -1,0 +1,85 @@
+import Obelisk.SlideLaw
+
+-- work item 2, session 62d1a55c, 2026-11-10, no tracker issue. Kernel axioms for the slide law on
+-- Cells (records/runs/20261110-slide-law/). Every declaration the module adds is listed, including
+-- the ones Lean generates (recursors, constructors, congruence lemmas), from an environment scan of
+-- the module. ADDED candidate encoding and its consequences; adopts nothing, selects no drawing.
+-- Expected: only propext, Classical.choice, Quot.sound (or none).
+#print axioms Obelisk.Interior.Cells.mk.congr_simp
+#print axioms Obelisk.SlideLaw.Cells.history
+#print axioms Obelisk.SlideLaw.Drawing
+#print axioms Obelisk.SlideLaw.Drawing.casesOn
+#print axioms Obelisk.SlideLaw.Drawing.ctorElim
+#print axioms Obelisk.SlideLaw.Drawing.ctorElimType
+#print axioms Obelisk.SlideLaw.Drawing.ctorIdx
+#print axioms Obelisk.SlideLaw.Drawing.lone_lt
+#print axioms Obelisk.SlideLaw.Drawing.noConfusion
+#print axioms Obelisk.SlideLaw.Drawing.noConfusionType
+#print axioms Obelisk.SlideLaw.Drawing.rec
+#print axioms Obelisk.SlideLaw.Drawing.recOn
+#print axioms Obelisk.SlideLaw.Drawing.region
+#print axioms Obelisk.SlideLaw.Drawing.region_cone
+#print axioms Obelisk.SlideLaw.Drawing.region_hW
+#print axioms Obelisk.SlideLaw.Drawing.region_oneCell_ne_top
+#print axioms Obelisk.SlideLaw.Drawing.sector
+#print axioms Obelisk.SlideLaw.Drawing.sector.elim
+#print axioms Obelisk.SlideLaw.Drawing.sector.sizeOf_spec
+#print axioms Obelisk.SlideLaw.Drawing.self_mem
+#print axioms Obelisk.SlideLaw.Drawing.slideBy_mem
+#print axioms Obelisk.SlideLaw.Drawing.sweep
+#print axioms Obelisk.SlideLaw.Drawing.sweep.elim
+#print axioms Obelisk.SlideLaw.Drawing.sweep.sizeOf_spec
+#print axioms Obelisk.SlideLaw.Drawing.tent
+#print axioms Obelisk.SlideLaw.Drawing.tent.elim
+#print axioms Obelisk.SlideLaw.Drawing.tent.sizeOf_spec
+#print axioms Obelisk.SlideLaw.Drawing.unionGap_pos_of_mem
+#print axioms Obelisk.SlideLaw.Drawing.unionGap_single_pos
+#print axioms Obelisk.SlideLaw.Drawing.volume_ne_top
+#print axioms Obelisk.SlideLaw.FollowsSlide
+#print axioms Obelisk.SlideLaw.FollowsSlide.H1
+#print axioms Obelisk.SlideLaw.FollowsSlide.L3_nonneg
+#print axioms Obelisk.SlideLaw.FollowsSlide.departure_eq
+#print axioms Obelisk.SlideLaw.FollowsSlide.departure_never_reached_but_approached
+#print axioms Obelisk.SlideLaw.FollowsSlide.departure_pos
+#print axioms Obelisk.SlideLaw.FollowsSlide.departure_tendsto_zero
+#print axioms Obelisk.SlideLaw.FollowsSlide.direction_eq
+#print axioms Obelisk.SlideLaw.FollowsSlide.height_eq
+#print axioms Obelisk.SlideLaw.FollowsSlide.mem_present
+#print axioms Obelisk.SlideLaw.FollowsSlide.place_succ
+#print axioms Obelisk.SlideLaw.FollowsSlide.present_eq
+#print axioms Obelisk.SlideLaw.FollowsSlide.unionGap_le
+#print axioms Obelisk.SlideLaw.FollowsSlide.unionRule_antitone
+#print axioms Obelisk.SlideLaw.FollowsSlide.unionRule_succ_subset
+#print axioms Obelisk.SlideLaw.FollowsSlide.unique
+#print axioms Obelisk.SlideLaw.FollowsSlide.volume_le
+#print axioms Obelisk.SlideLaw.FollowsSlide.windowL3_nonneg
+#print axioms Obelisk.SlideLaw.St
+#print axioms Obelisk.SlideLaw.exists_run
+#print axioms Obelisk.SlideLaw.place_isCell
+#print axioms Obelisk.SlideLaw.restCell
+#print axioms Obelisk.SlideLaw.restCell_isCell
+#print axioms Obelisk.SlideLaw.runCells
+#print axioms Obelisk.SlideLaw.runCells_follows
+#print axioms Obelisk.SlideLaw.runCells_place
+#print axioms Obelisk.SlideLaw.runPlace
+#print axioms Obelisk.SlideLaw.runPlace_isCell
+#print axioms Obelisk.SlideLaw.runSel_isCell
+#print axioms Obelisk.SlideLaw.slideBy
+#print axioms Obelisk.SlideLaw.slideBy_departure
+#print axioms Obelisk.SlideLaw.slideBy_direction
+#print axioms Obelisk.SlideLaw.slideBy_height
+#print axioms Obelisk.SlideLaw.slideBy_isCell
+#print axioms Obelisk.SlideLaw.slideBy_of_mem
+#print axioms Obelisk.SlideLaw.slideBy_zero
+#print axioms Obelisk.SlideLaw.slideLaw
+#print axioms Obelisk.SlideLaw.slideLaw.departure_eq
+#print axioms Obelisk.SlideLaw.slideLaw.direction_eq
+#print axioms Obelisk.SlideLaw.slideLaw.height_eq
+#print axioms Obelisk.SlideLaw.slideLaw.isCell
+#print axioms Obelisk.SlideLaw.slideLaw.place_succ
+#print axioms Obelisk.SlideLaw.slideLaw.present_eq
+#print axioms Obelisk.SlideLaw.slideLaw.unique
+#print axioms Obelisk.SlideLaw.slideStep
+#print axioms Obelisk.SlideLaw.slideStep.congr_simp
+#print axioms Obelisk.SlideLaw.unionRule_subset_of_covered
+#print axioms Obelisk.SlideLaw.volume_placesAt_ne_top

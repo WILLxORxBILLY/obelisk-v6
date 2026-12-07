@@ -1,0 +1,573 @@
+{
+ "tracker": "#222",
+ "note": "Agent-written 2026-11-14 (alpha-trion for the head session b7231f99, tracker #222). Which root file lists which Lean module. Every module under Obelisk/ is in exactly one group. Being listed in a root means the module is compiled and axiom-checked; it adopts nothing and retires nothing. The groups follow the record (rulings, change records, reviews), cited per module in records/runs/20261114-lean-roots/classification.md. The four root files and theory/proofs/reproduce.sh are generated from this file by .github/scripts/lean_roots.py, and .github/scripts/check_proofs.py compares them byte for byte. What a module header says about 'the build root' is of its date; this file governs which root lists a module.",
+ "rules": {
+  "core": "A module is listed when an approved claim of the claim map, or one of the six proved results of the approved text (W-103), cites a result stated in it; for results 4 to 6 that is the own module of each cited record (C-082 to C-085), not the rest of its lean list.",
+  "instrument": "The whole lean list of record C-080 (the trunk chain), including other records' own modules on it.",
+  "candidate": "Every module that is in none of the other groups; the seven 'not_settled' are here by default.",
+  "history": "A module that carries a picture a ruling has ended, wholly or in part. 'whole': no record names a declaration of it that rests on none of the rulings it is filed under. 'part': a record does; 'stands' says which and by what record. Only the rulings it is filed under are examined."
+ },
+ "groups": {
+  "core": {
+   "root": "Obelisk.lean",
+   "build": "lake build (the default target, the library Obelisk of the preserved lakefile.toml)",
+   "meaning": "The default build. Listed because an approved claim, or one of the approved text's six proved results, cites a result stated in the module. Listing adopts nothing.",
+   "uses_besides": [
+    "CastGeometry",
+    "ConeFolds",
+    "ConeSwitch",
+    "DriftDiffusion",
+    "LandingKernel",
+    "RectangleSplit",
+    "RightAngleLaw",
+    "TheWall"
+   ],
+   "history_as_mathematics": {
+    "Geometry": [
+     "cylinder",
+     "volume_cylinder",
+     "volume_room",
+     "Placement",
+     "Placement.OlderEncodingFixedRay"
+    ],
+    "Residual": [
+     "residualVolume_le_room",
+     "cylinderNorm",
+     "cylinderNorm_props",
+     "change_within_room"
+    ]
+   },
+   "candidate_encodings_by_own_header": [
+    "ConeMirror",
+    "FoldCondition",
+    "ConeStateSpace",
+    "ArrowRate"
+   ],
+   "header": [
+    "tracker #222 (2026-11-14). The default build: `lake build` compiles this file.",
+    "Group core ({n} modules). A module is listed here because an approved claim of the claim map, or one of",
+    "the six proved results of the approved text (theory/CURRENT-POSITION.md, W-103), cites a result stated",
+    "in it: Core, StateLaw, Geometry, Residual, Model and Coverage carry approved claims (the State Law, the",
+    "reference geometry, normalization, the worked model, cut windows); ConeMirror, FoldCondition,",
+    "ConeStateSpace and ArrowRate are the own modules of records C-083, C-085, C-082 and C-084, which proved",
+    "results 4 to 6 cite. Listing means compiled and axiom-checked. It adopts nothing and makes nothing a law",
+    "of the theory.",
+    "What it does not mean:",
+    "- These are not all that the approved text's results use. Results 4 to 6 use declarations of eight",
+    "candidate modules (CastGeometry, ConeFolds, ConeSwitch, DriftDiffusion, LandingKernel, RectangleSplit,",
+    "RightAngleLaw, TheWall). Results 1 to 3 are in ObeliskInstrument.lean, and its modules use eleven",
+    "candidate modules besides (AnyMedium, ArrivalProfile, ConeLitState, ConeSwitch, ConeWithStores,",
+    "DriftDiffusion, InteriorStore, RecordSharpenings, StoresRoundTheAxis, SurfaceBook, SurfaceLoop). The",
+    "approved text's \"hidden information\" is record C-081's (HiddenInformation, a candidate).",
+    "- Some of what is listed is history as mathematics. In Geometry: `cylinder`, `volume_cylinder`,",
+    "`volume_room` (no cylinder, W-092); `Placement`, by content and expression, and",
+    "`Placement.OlderEncodingFixedRay` (content and expression are no longer units, W-018, and there is no",
+    "content, W-105; the fixed ray was withdrawn, W-017, W-024, W-025, W-090). In Residual:",
+    "`residualVolume_le_room`, `cylinderNorm`, `cylinderNorm_props`, `change_within_room` (the cylinder of",
+    "W-088, replaced by W-092).",
+    "- ConeMirror, FoldCondition, ConeStateSpace and ArrowRate are candidate encodings that adopt nothing, by",
+    "their own headers, and stay so; the approved text reports their results under the encodings stated with",
+    "them, which are agents' (W-103).",
+    "Lean compiles what these modules import: `lake build` compiles 76 of the 107 modules (10 core, 4",
+    "instrument, 36 candidate, 26 history, Interior among them). Compiling an import does not list it.",
+    "check_proofs.py requires Interior to stay in that import closure, because the preserved report",
+    "check/InteriorAxioms.lean imports Obelisk as a whole and prints Interior's declarations.",
+    "What a module header says about \"the build root\" is of its date; ROOTS.json governs which root lists a",
+    "module. The dated notes that stood here until 2026-11-14 are in history/ROOT-NOTES.md. Generated from",
+    "ROOTS.json by .github/scripts/lean_roots.py."
+   ]
+  },
+  "instrument": {
+   "root": "ObeliskInstrument.lean",
+   "build": "lake build of its modules, then lake env lean ObeliskInstrument.lean",
+   "meaning": "The trunk chain of record C-080: results about one instrument, in the approved text's words (W-103, results 1 to 3).",
+   "uses_besides": [
+    "AnyMedium",
+    "ArrivalProfile",
+    "ConeLitState",
+    "ConeSwitch",
+    "ConeWithStores",
+    "DriftDiffusion",
+    "InteriorStore",
+    "RecordSharpenings",
+    "StoresRoundTheAxis",
+    "SurfaceBook",
+    "SurfaceLoop"
+   ],
+   "header": [
+    "tracker #222 (2026-11-14). Root of the instrument. reproduce.sh builds its modules (`lake build",
+    "Obelisk.<M> ...`) and then checks this file with `lake env lean ObeliskInstrument.lean`; the preserved",
+    "lakefile.toml declares only the library Obelisk, so this root is not a Lake target.",
+    "Listed here: the {n} modules of the trunk chain, the whole lean list of record C-080",
+    "(theory/conjectures/C-080-the-trunk.md), other records' own modules on it included; the core group, by",
+    "contrast, takes only each cited record's own module. In the approved text's words (W-103), \"Items 1 to 3",
+    "are results about one instrument\": each place's sending landing wholly where its two arms reach, and a",
+    "row of stores on the surface that fill and reply. They are not results about two fields meeting at a",
+    "boundary.",
+    "Listing means compiled and axiom-checked. It adopts nothing: the reply, the store law, the answer law,",
+    "the medium and the laws of motion are not Will's choices (C-080). These modules also use eleven",
+    "candidate modules (AnyMedium, ArrivalProfile, ConeLitState, ConeSwitch, ConeWithStores, DriftDiffusion,",
+    "InteriorStore, RecordSharpenings, StoresRoundTheAxis, SurfaceBook, SurfaceLoop) and no history module",
+    "(term-level scan, records/runs/20261114-lean-roots/usage.md). Not imported by the default root",
+    "Obelisk.lean. What a module header says about \"the build root\" is of its date; ROOTS.json governs which",
+    "root lists a module."
+   ]
+  },
+  "candidate": {
+   "root": "ObeliskCandidates.lean",
+   "build": "lake build of its modules, then lake env lean ObeliskCandidates.lean",
+   "meaning": "Encodings of candidate records; adopt nothing. Includes the modules the record does not settle.",
+   "header": [
+    "tracker #222 (2026-11-14). Root of the candidate encodings. reproduce.sh builds its modules (`lake build",
+    "Obelisk.<M> ...`) and then checks this file with `lake env lean ObeliskCandidates.lean`; the preserved",
+    "lakefile.toml declares only the library Obelisk, so this root is not a Lake target.",
+    "Listed here: {n} modules, each an encoding of a candidate record (theory/conjectures/C-*.md) or an added",
+    "candidate encoding, and the seven modules the record does not settle (ROOTS.json \"not_settled\"). Listing",
+    "means compiled and axiom-checked. It adopts nothing, approves nothing and makes nothing a law of the",
+    "theory; a candidate record's status \"proved\" means only that its statements are Lean theorems under its",
+    "stated assumptions. Not imported by the default root Obelisk.lean. What a module header says about \"the",
+    "build root\" is of its date; ROOTS.json governs which root lists a module."
+   ]
+  },
+  "history": {
+   "root": "ObeliskHistory.lean",
+   "build": "lake build of its modules, then lake env lean ObeliskHistory.lean",
+   "meaning": "Modules that carry a picture a ruling has ended, wholly or in part; kept compiling as mathematics.",
+   "header": [
+    "tracker #222 (2026-11-14). Root of the history. reproduce.sh builds its modules (`lake build Obelisk.<M>",
+    "...`) and then checks this file with `lake env lean ObeliskHistory.lean`; the preserved lakefile.toml",
+    "declares only the library Obelisk, so this root is not a Lake target.",
+    "Listed here: {n} modules that carry a picture a ruling has ended, wholly or in part. The rulings: the",
+    "angle test from A and the interior built on it (W-091, TC-036); cells that move or turn (W-090, TC-035;",
+    "W-093); the cylinder as a rule (W-092, TC-037); drawn regions, the tent and the envelope measure (W-085",
+    "to W-087, TC-032); and the candidate cone-dynamics law, moved out on Will's pasted answer of 2026-11-13",
+    "(ledger dec-20261113-answers-to-the-list-pasted; records/runs/20261111-seal/CONEDYNAMICS-REVIEW.md).",
+    "In part (a record names declarations that rest on none of the rulings the module is filed under;",
+    "ROOTS.json \"stands\" says which): Aperture, Arrangement, Boundary, CellRules, Cells, CircleSegment,",
+    "ConeDynamics, Consequences, ContentLink, DiminishingReturns, FactSaturation, InsideToOutside, Interior,",
+    "Lipschitz, MoveKinds, RelDeparture, VersionReadings2, WedgeLorentz, WeekFacts. Wholly: Attraction,",
+    "CellAdmissibility, CylinderModel, Expressionspace, FiniteSandwich, GatedSlide, Heredity,",
+    "InsideInfluence, LevelMotionFacts, NeverRaisesInstances, ReachInSweep, RelDepartureRecovery, SlideLaw,",
+    "VersionCandidates, Wedges.",
+    "Listing means compiled and axiom-checked; it retires no theorem and deletes nothing. Modules of the",
+    "other groups that import one of these reuse its mathematics, not its picture. Not imported by the",
+    "default root Obelisk.lean. What a module header says about \"the build root\" is of its date; ROOTS.json",
+    "governs which root lists a module."
+   ]
+  }
+ },
+ "modules": {
+  "core": {
+   "ArrowRate": "theory/CURRENT-POSITION.md (main 5b0c7141), 'Proved results under stated encodings' (W-103) item 6 'In one flat slice, hidden information does not rise' cites record C-084, whose own module it is.",
+   "ConeMirror": "theory/CURRENT-POSITION.md (main 5b0c7141), 'Proved results under stated encodings' (W-103) item 4 'The mirror' cites record C-083, whose own module it is.",
+   "ConeStateSpace": "theory/CURRENT-POSITION.md (main 5b0c7141), 'Proved results under stated encodings' (W-103) item 5 cites record C-082 (with C-085), whose own module it is.",
+   "Core": "Approved claims rest on it: claim-map 'reference-geometry' (CL-092, CL-103, CL-104, CL-111 approved) and 'h1' (CL-028, CL-144 approved). records/runs/20261110-angle-test-out/DOWNSTREAM.md §2: no angle test, does not import Interior; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out): 'Untouched'; check/RuledOutBasesAudit.lean allowedModules ('untouched by the rulings').",
+   "Coverage": "Approved claim 'reference-geometry' (T16, cut windows) rests on it. records/runs/20261110-angle-test-out/DOWNSTREAM.md §2: no angle test; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out): 'Untouched'; check/RuledOutBasesAudit.lean allowedModules ('untouched by the rulings').",
+   "FoldCondition": "theory/CURRENT-POSITION.md (main 5b0c7141), 'Proved results under stated encodings' (W-103) item 5 'Four 45° conditions in one metric' cites record C-085, whose own module it is. The fourth condition uses the pairing from A; W-103 sets W-091 aside for that one point only.",
+   "Geometry": "Approved claims rest on it: 'reference-geometry', 'normalization', 'full-cone-versus-bounded-solid' (CL-149 approved). records/runs/20261110-angle-test-out/DOWNSTREAM.md §2: no angle test; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out): 'Untouched'; check/RuledOutBasesAudit.lean allowedModules ('untouched by the rulings'). Its content rays and cylinder are mathematics only (theory/formalization/LEAN.md (TC-045 reading note); W-105, W-092).",
+   "Model": "Approved claim 'model-nonvacuity' (CL-141 approved) and 'normalization' rest on it. records/runs/20261110-angle-test-out/DOWNSTREAM.md §2: no angle test; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out): 'Untouched'; check/RuledOutBasesAudit.lean allowedModules ('untouched by the rulings').",
+   "Residual": "Approved claims rest on it: 'reference-geometry', 'state-space-expressions' (CL-096, CL-097 approved). records/runs/20261110-angle-test-out/DOWNSTREAM.md §2: no angle test; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out): 'Untouched'; check/RuledOutBasesAudit.lean allowedModules ('untouched by the rulings'). Its cylinder normalisation is history (W-092, theory/formalization/LEAN.md (TC-045 reading note)).",
+   "StateLaw": "The State Law of the approved text; claim-map 'state-law-domain' (CL-116, CL-122 approved), 'state-law-reading' (CL-128 to CL-131 approved), 'normalization' (CL-102, CL-132, CL-133 approved). records/runs/20261110-angle-test-out/DOWNSTREAM.md §2: no angle test; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out): 'Untouched'; check/RuledOutBasesAudit.lean allowedModules ('untouched by the rulings'). What L3 reads beside the definition is open (theory/formalization/LEAN.md (TC-045 reading note), gap 4)."
+  },
+  "instrument": {
+   "CoupledMemory": "On C-080's lean list (the trunk chain); C-049's own module.",
+   "ReplyConservation": "theory/CURRENT-POSITION.md (main 5b0c7141), 'Proved results under stated encodings' (W-103): the reply of items 1 to 3 is record C-079's; C-079's own module; on C-080's lean list (the trunk chain).",
+   "ReplyCount": "On C-080's lean list (the trunk chain); C-070's own module.",
+   "RoundTheAxis": "On C-080's lean list (the trunk chain); C-059's own module.",
+   "Trunk": "theory/CURRENT-POSITION.md (main 5b0c7141), 'Proved results under stated encodings' (W-103): 'Items 1 to 3 are results about one instrument' (record C-080); C-080's own module.",
+   "WholeSystem": "On C-080's lean list (the trunk chain); C-052's own module.",
+   "WholeSystemExistence": "On C-080's lean list (the trunk chain); C-063's own module.",
+   "WholeSystemFlow": "On C-080's lean list (the trunk chain); C-060's own module.",
+   "WholeSystemRuns": "On C-080's lean list (the trunk chain); C-056's own module."
+  },
+  "candidate": {
+   "AnyMedium": "Encodes candidate record C-067 (its own module; status proved, adopts nothing); listed by C-069, C-070, C-079; header: 'adopts nothing'.",
+   "ArrivalProfile": "Encodes candidate record C-054 (its own module; status proved, adopts nothing); listed by C-057, C-059, C-067; header: 'adopts nothing'.",
+   "ArrivalShare": "Encodes candidate record C-077 (its own module; status proved, adopts nothing); header: 'adopts nothing'.",
+   "BalancedOrDriven": "Encodes candidate record C-050 (its own module; status proved, adopts nothing); listed by C-051, C-053, C-071; header: 'adopts nothing'.",
+   "CandidateLawFacts": "NOT SETTLED BY THE RECORD: Consequences of the agent-written cone-dynamics law of 2026-11-09 (its header), the law ConeDynamics encodes; no ruling or review names this module; MERGED.md §2 lists four of its results as Lean refutations.; header: 'adopts nothing'.",
+   "CastGeometry": "Encodes candidate record C-041 (its own module; status proved, adopts nothing); listed by C-054, C-083; header: 'adopts nothing'.",
+   "CheckBalancedLoops": "listed by C-055; header: 'adopts nothing'.",
+   "CheckLoopSwitch": "Encodes candidate record C-055 (its own module; status proved, adopts nothing); listed by C-062, C-064; header: 'adopts nothing'.",
+   "CheckRoundTrip": "listed by C-055; header: 'adopts nothing'.",
+   "CheckStoreMemoryMedium": "listed by C-055; header: 'adopts nothing'.",
+   "CheckWavesInsideCone": "listed by C-055, C-069; header: 'adopts nothing'.",
+   "ConeField": "listed by C-047; NOT SETTLED BY THE RECORD: Header carries the TC-036 note ('The results in this file stand as mathematics and as history'), and records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 puts 27 of 110 on the angle test; but records/runs/20261110-inventory/MERGED.md §3 (proved and still standing) keeps 'the general field, response and back-action structure (ConeField, without its pairing field)', check/RuledOutBasesAudit.lean allowedModules ('untouched by the rulings') allows its non-pairing constants, and record C-047 lists it.; header: 'adopts nothing'.",
+   "ConeFlow": "Encodes candidate record C-066 (its own module; status proved, adopts nothing); header: 'adopts nothing'.",
+   "ConeFolds": "Encodes candidate record C-068 (its own module; status proved, adopts nothing); listed by C-072, C-078, C-083; header: 'adopts nothing'.",
+   "ConeLitState": "Encodes candidate record C-062 (its own module; status proved, adopts nothing); listed by C-064, C-067; header: 'adopts nothing'.",
+   "ConeSwitch": "Encodes candidate record C-057 (its own module; status proved, adopts nothing); listed by C-058, C-059, C-061, C-062, C-064, C-067, C-068, C-069, C-070, C-072, C-074, C-075, C-079, C-083; header: 'adopts nothing'.",
+   "ConeWithStores": "Encodes candidate record C-058 (its own module; status proved, adopts nothing); listed by C-061, C-066, C-068, C-070, C-078; header: 'adopts nothing'.",
+   "DepartureMeasures": "NOT SETTLED BY THE RECORD: TC-037 (W-092, no cylinder) 'Downstream' lists it among modules imposing the cylinder; but its header says the cylinder is an assumption of the results that use it, and records/runs/20261110-inventory/MERGED.md §3 (proved and still standing) keeps 'the two relative measures' of departure.; header: 'adopts nothing'.",
+   "DriftDiffusion": "listed by C-046, C-050, C-053, C-071, C-072, C-084, C-085; header: 'adopts nothing'.",
+   "DriftDiffusionConvergence": "listed by C-046, C-050; header: 'adopts nothing'.",
+   "FieldReadings": "Encodes candidate record C-047 (its own module; status proved, adopts nothing); header: 'adopts nothing'.",
+   "FieldWave": "Encodes candidate record C-048 (its own module; status proved, adopts nothing); listed by C-053; header: 'adopts nothing'.",
+   "FixedCells": "NOT SETTLED BY THE RECORD: Header carries the TC-036 note and TC-037 (W-092, no cylinder) 'Downstream' lists it among modules imposing the cylinder; but theory/formalization/LEAN.md (TC-045 reading note) gap 1 calls it 'a candidate encoding that adopts nothing', the only one reading 'a fixed place' literally (W-090), and records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 puts only 16 of 88 on the angle test.; header: 'adopts nothing'.",
+   "FoldBridge": "ADDED candidate encoding (header: 'adopts nothing'), tracker #225; records/runs/20261114-stokes-fold-breakthrough/LEAN-NOTES.md. Registered in this group on the trial merge of tracker #237 (agent-written, ratchet for the head session d1e4e452): no candidate record names it.",
+   "FoldClosure": "ADDED candidate encoding (header: 'adopts nothing'), tracker #225; records/runs/20261114-stokes-fold-breakthrough/LEAN-NOTES.md. Registered in this group on the trial merge of tracker #237 (agent-written, ratchet for the head session d1e4e452): no candidate record names it.",
+   "HiddenInformation": "Encodes candidate record C-081 (its own module; status proved, adopts nothing); NOT SETTLED BY THE RECORD: theory/CURRENT-POSITION.md (main 5b0c7141), 'Proved results under stated encodings' (W-103) names record C-081 for the definition of 'hidden information', but none of the six proved results is in this module (items 3 and 6 are in Trunk and ArrowRate, each with its own definition).; header: 'adopts nothing'.",
+   "InteriorDynamics": "ADDED candidate encoding; check/RuledOutBasesAudit.lean allowedModules ('untouched by the rulings')..",
+   "InteriorStore": "Encodes candidate record C-045 (its own module; status proved, adopts nothing); listed by C-049, C-052, C-054, C-076, C-077; header: 'adopts nothing'.",
+   "KeepsTime": "Encodes candidate record C-075 (its own module; status proved, adopts nothing); header: 'adopts nothing'.",
+   "LandingKernel": "Encodes candidate record C-069 (its own module; status proved, adopts nothing); listed by C-071, C-072, C-073, C-074, C-075, C-087; header: 'adopts nothing'.",
+   "LatticeDynamics": "listed by C-046; header: 'adopts nothing'.",
+   "LitPatchRests": "Encodes candidate record C-078 (its own module; status proved, adopts nothing); header: 'adopts nothing'.",
+   "MarginFacts": "ADDED candidate encoding (header), tracker #196; records/runs/20261112-margin-bridge/RESULTS.md..",
+   "MediumWalk": "Encodes candidate record C-042 (its own module; status proved, adopts nothing); listed by C-043, C-054, C-075; header: 'adopts nothing'.",
+   "MemoryDivide": "Encodes candidate record C-065 (its own module; status proved, adopts nothing); listed by C-066; header: 'adopts nothing'.",
+   "OutAndBack": "Encodes candidate record C-074 (its own module; status proved, adopts nothing); listed by C-081; header: 'adopts nothing'.",
+   "OutsideComplexity": "ADDED candidate encoding; records/runs/20261110-angle-test-out/DOWNSTREAM.md §2: 'no' angle test; records/runs/20261110-inventory/MERGED.md §3 (proved and still standing) keeps 'Order-dependence of outside complexity'..",
+   "PersuasionCoupling": "NOT SETTLED BY THE RECORD: Header carries the W-090 note (its joint results with the gated slide run on moving cells); but the note says 'persuasion as encoded moves no place', and records/runs/20261110-inventory/MERGED.md §3 (proved and still standing) keeps 'Persuasion needs persuadability'.; header: 'adopts nothing'.",
+   "PixelNodes": "ADDED candidate encoding; check/RuledOutBasesAudit.lean allowedModules ('untouched by the rulings')..",
+   "PlaceLattice": "Encodes candidate record C-046 (its own module; status proved, adopts nothing); header: 'adopts nothing'.",
+   "ProductReply": "Encodes candidate record C-073 (its own module; status proved, adopts nothing); header: 'adopts nothing'.",
+   "RecordSharpenings": "Encodes candidate record C-051 (its own module; status proved, adopts nothing); listed by C-056, C-058, C-079; header: 'adopts nothing'.",
+   "RectangleSplit": "Encodes candidate record C-071 (its own module; status proved, adopts nothing); listed by C-072, C-074, C-081, C-084, C-085; header: 'adopts nothing'.",
+   "RightAngleLaw": "listed by C-041, C-083; ADDED candidate encoding of his statement W-100 (TC-037: a statement, not a ruling); check/RuledOutBasesAudit.lean allowedModules ('untouched by the rulings'); records C-041, C-083 list it..",
+   "ShadowKernel": "Encodes candidate record C-086, C-087 (its own module; status proved, adopts nothing); header: 'adopts nothing'.",
+   "ShapeNearSwitch": "Encodes candidate record C-064 (its own module; status proved, adopts nothing); header: 'adopts nothing'.",
+   "SignalNoise": "NOT SETTLED BY THE RECORD: Header carries the W-090 note (its exhibit moves a cell); but the note says its information results move nothing, and records/runs/20261110-inventory/MERGED.md §3 (proved and still standing) keeps 'The same signal is noise'.; header: 'adopts nothing'.",
+   "StaleFactspace": "ADDED candidate encoding; header: W-090 note says 'no result here moves a cell'; records/runs/20261110-inventory/MERGED.md §3 (proved and still standing) keeps its staleness result..",
+   "StokesCone": "ADDED candidate encoding (header: 'adopts nothing'), tracker #225; records/runs/20261114-stokes-fold-breakthrough/LEAN-NOTES.md. Registered in this group on the trial merge of tracker #237 (agent-written, ratchet for the head session d1e4e452): no candidate record names it.",
+   "StoreRestRise": "Encodes candidate record C-076 (its own module; status proved, adopts nothing); listed by C-077; header: 'adopts nothing'.",
+   "StoresRoundTheAxis": "Encodes candidate record C-061 (its own module; status proved, adopts nothing); listed by C-066, C-068; header: 'adopts nothing'.",
+   "SurfaceBook": "Encodes candidate record C-040 (its own module; status proved, adopts nothing); listed by C-044, C-052; header: 'adopts nothing'.",
+   "SurfaceLoop": "Encodes candidate record C-044 (its own module; status proved, adopts nothing); listed by C-051, C-052, C-057, C-059, C-062, C-064, C-067, C-070, C-079, C-088; header: 'adopts nothing'.",
+   "TheWall": "Encodes candidate record C-072, C-088 (its own module; status proved, adopts nothing); listed by C-081, C-083, C-084, C-085; header: 'adopts nothing'.",
+   "TwoPartState": "ADDED candidate encoding; check/RuledOutBasesAudit.lean allowedModules ('untouched by the rulings'); MERGED.md §5 item 3 (done 2026-11-11)..",
+   "WaveOnLattice": "Encodes candidate record C-043 (its own module; status proved, adopts nothing); listed by C-048, C-072; header: 'adopts nothing'.",
+   "WaveToFlow": "Encodes candidate record C-053 (its own module; status proved, adopts nothing); header: 'adopts nothing'."
+  },
+  "history": {
+   "Aperture": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 'states it'; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it ('its lemma is plain mathematics'). Header: TC-036 note.",
+    "extent": "part",
+    "stands": "the aperture as a function",
+    "stands_declarations": [
+     "apertureA",
+     "apertureA_eq_aOf"
+    ],
+    "stands_record": "DOWNSTREAM.md §2; MERGED.md §4 ('its lemma is plain mathematics')"
+   },
+   "Arrangement": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 20 of 28; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "direction lemmas and the two witness places",
+    "stands_declarations": [
+     "dirVec_add_pi",
+     "wSame",
+     "wOpp",
+     "wSame_outside",
+     "wOpp_outside",
+     "wSame_dep",
+     "wOpp_dep",
+     "localDir_eq_globalDir_add_pi"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 (8 of 28 free of the angle test)"
+   },
+   "Attraction": {
+    "evidence": "TC-032 (W-085 to W-087, drawings and the tent archived) and TC-036 (W-091, the angle test from A out); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "whole"
+   },
+   "Boundary": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 'mixed'; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "the null plane, departure at the top and the limit of G",
+    "stands_declarations": [
+     "plane_null",
+     "departure_top",
+     "Outside_of_top",
+     "aOf_tendsto_zero",
+     "continuous_g",
+     "g_zero",
+     "G_tendsto_half"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 ('mixed': 7 free)"
+   },
+   "CellAdmissibility": {
+    "evidence": "TC-032 (W-085 to W-087, drawings and the tent archived) and TC-036 (W-091, the angle test from A out) (through `Sec`); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "whole"
+   },
+   "CellRules": {
+    "evidence": "TC-036 (W-091, the angle test from A out) and TC-032 (W-085 to W-087, drawings and the tent archived) (through the sector drawing `Sec`); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "distance from A as a quantity only, and the convexity of a ball about A",
+    "stands_declarations": [
+     "distA",
+     "distA_le_distA_iff",
+     "convex_ballA"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 (79 free of the angle test, the drawing rules among them archived by TC-032); ledger dec-20261110-measures-from-a-kept-no-meaning: measures along lines from A stay as quantities only"
+   },
+   "Cells": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 32 of 93; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it; theory/formalization/LEAN.md (TC-045 reading note) gap 1: `Cells` admits a cell whose place changes (against W-090). Header: TC-036 note.",
+    "extent": "part",
+    "stands": "the cell structure, the places at a moment and departure's sign (the structure admits, and does not require, a place that changes: LEAN.md gap 1); tilt from A as a quantity only",
+    "stands_declarations": [
+     "Cells",
+     "placesAt",
+     "departure_nonneg",
+     "tanTilt"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 (61 of 93 free of the angle test); ledger dec-20261110-measures-from-a-kept-no-meaning: measures along lines from A stay as quantities only"
+   },
+   "CircleSegment": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 'mixed' (the interior share); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "segment area, the base cap, rotations and the cone over a set",
+    "stands_declarations": [
+     "segA",
+     "baseCap",
+     "rotIsom",
+     "segment_area_nonneg",
+     "volume_baseCap",
+     "coneOver",
+     "volume_coneOver"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 ('mixed': 30 free of the angle test)"
+   },
+   "ConeDynamics": {
+    "evidence": "Will's pasted answer of 2026-11-13, item 8 (ledger dec-20261113-answers-to-the-list-pasted), accepts 'move it out and mark it'; records/runs/20261111-seal/CONEDYNAMICS-REVIEW.md: it rests on ideas he has ruled out (15 results on moving cells, W-090). Header: TC-036 note.",
+    "extent": "part",
+    "stands": "the cell geometry the review marks 'stands' (departure, separation, gap, setpoint depth, half-width as a quantity, the trig identities)",
+    "stands_declarations": [
+     "sqrt_two_pos",
+     "Cell.departure_pos",
+     "Cell.separation_sq",
+     "Cell.separationSq_departure",
+     "Cell.gap_mul_setpointDepth",
+     "Cell.point_norm",
+     "Cell.halfWidth_eq_arccos",
+     "interiorShare_trig",
+     "Cell.toPlace_outside"
+    ],
+    "stands_record": "records/runs/20261111-seal/CONEDYNAMICS-REVIEW.md, the status table ('stands')"
+   },
+   "Consequences": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-angle-test-out/DOWNSTREAM.md §2: E7d states the angle test; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it; E7c's room is the cylinder's (W-092). In part: W-103 (proved result 5, fourth condition) sets W-091 aside for E7d's one point, and E7a rests on no ended picture. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "E7a, the gap as a symmetric-difference distance (no ended picture, its own header); E7d, only the 45° round cone is its own dual under the pairing from A, which is the fourth condition of the approved text's proved result 5 (W-103 sets W-091 aside for that one point). E7c (the room slices) rests on the cylinder (W-092)",
+    "stands_declarations": [
+     "symmDiff_cone_eq_residual",
+     "residualVolume_eq_symmDiff",
+     "gap_change_le",
+     "cone_iff_roundCone_one",
+     "dual_roundCone_slope",
+     "roundCone_one_selfDual",
+     "selfDual_only_slope_one"
+    ],
+    "stands_record": "W-103 (theory/CURRENT-POSITION.md, proved result 5); the module header; C-082 cites this precedent"
+   },
+   "ContentLink": {
+    "evidence": "TC-036 (W-091, the angle test from A out) (records/runs/20261110-angle-test-out/DOWNSTREAM.md §2: 'yes, main results', 75 of 98); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out). Header: TC-036 note.",
+    "extent": "part",
+    "stands": "declarations free of the angle test (whether a name carrying content rests on content, ended by W-105, is not examined here)",
+    "stands_declarations": [
+     "dirCone",
+     "gradForm",
+     "qMir"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 (23 of 98 free)"
+   },
+   "CylinderModel": {
+    "evidence": "TC-037 (W-092, no cylinder) 'Downstream': it imposes the cylinder as a requirement on cells (W-092 replaced W-088); and W-090. Header: W-090 note.",
+    "extent": "whole"
+   },
+   "DiminishingReturns": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 29 of 31; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "monotonicity of the places of a set",
+    "stands_declarations": [
+     "placesOf_mono",
+     "placesOf_union_singleton"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 (2 of 31 free)"
+   },
+   "Expressionspace": {
+    "evidence": "W-090 (`WallCells` extends moving `Cells`; which moves keep a moving cell inside the wall) and TC-037 (W-092, no cylinder) 'Downstream' (`Expressionspace.WallCells` imposes the cylinder as a requirement). Header: W-090 note.",
+    "extent": "whole"
+   },
+   "FactSaturation": {
+    "evidence": "TC-036 (W-091, the angle test from A out) (records/runs/20261110-angle-test-out/DOWNSTREAM.md §2: 'yes, main results', 40 of 54); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out). Header: TC-036 note.",
+    "extent": "part",
+    "stands": "tilt as a quantity only, and the families of tilts",
+    "stands_declarations": [
+     "tilt",
+     "tiltFacts",
+     "limitFacts"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 (14 of 54 free); ledger dec-20261110-measures-from-a-kept-no-meaning: measures along lines from A stay as quantities only"
+   },
+   "FiniteSandwich": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 'all 3'; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "whole"
+   },
+   "GatedSlide": {
+    "evidence": "W-090; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) ('the gated slide'). Header: W-090 note.",
+    "extent": "whole"
+   },
+   "Heredity": {
+    "evidence": "TC-032 (W-085 to W-087, drawings and the tent archived) and TC-036 (W-091, the angle test from A out) (through `Sec`); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "whole"
+   },
+   "InsideInfluence": {
+    "evidence": "W-090 (its law moves each cell's place down a potential) and TC-037 (W-092, no cylinder) 'Downstream'. Header: W-090 note.",
+    "extent": "whole"
+   },
+   "InsideToOutside": {
+    "evidence": "TC-036 (W-091, the angle test from A out) (records/runs/20261110-angle-test-out/DOWNSTREAM.md §2: 'yes, main results', 63 of 77); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) ('the inside-to-outside link'); W-090. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "declarations free of the angle test that the W-090 note does not list as moving",
+    "stands_declarations": [
+     "qOpp",
+     "factsAcc",
+     "oppSurface",
+     "exists_tilt_bound"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 (14 free); the module's W-090 note (only §4 and §7 move cells)"
+   },
+   "Interior": {
+    "evidence": "TC-036 (W-091, the angle test from A out): the interior accounted from outside is archived; theory/formalization/LEAN.md (TC-045 reading note) row 'Archived 2026-11-10'; its CLAIMS rows (interior-core, CL-157 to CL-164) carry 'carrier archived in place by TC-036'. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "the map from a place to its point and the horizontal plane",
+    "stands_declarations": [
+     "Plane",
+     "dirVec",
+     "norm_dirVec",
+     "toPoint",
+     "toPoint_axisDist"
+    ],
+    "stands_record": "check/RuledOutBasesAudit.lean allowedConstants ('untouched by the rulings'); DOWNSTREAM.md §2 counts 117 of 237 free of the angle test, the drawings among them archived by TC-032"
+   },
+   "LevelMotionFacts": {
+    "evidence": "MERGED.md §1: 'The 2026-11-09 level motion (it takes a cell out of the space, `LevelMotionFacts`)' thrown out by W-090. Header: W-090 note.",
+    "extent": "whole"
+   },
+   "Lipschitz": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 'mixed' (F is iotaE); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "relative departure of a place and the calculus of G (one of the two relative measures)",
+    "stands_declarations": [
+     "relDepPlace",
+     "relDepPlace_height",
+     "relDepPlace_departure",
+     "aOf",
+     "G",
+     "G_lipschitz",
+     "deriv_G_le_L"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 ('mixed': 30 free); MERGED.md §3 ('the two relative measures')"
+   },
+   "MoveKinds": {
+    "evidence": "W-090; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) ('the five moves'). Header: W-090 note. Only its static predicate `IsCell` is allowed by check/RuledOutBasesAudit.lean.",
+    "extent": "part",
+    "stands": "the static cell predicate (no move map)",
+    "stands_declarations": [
+     "IsCell"
+    ],
+    "stands_record": "check/RuledOutBasesAudit.lean allowedConstants"
+   },
+   "NeverRaisesInstances": {
+    "evidence": "TC-032 (W-085 to W-087, drawings and the tent archived) (tent, sector and sweep drawings) and TC-036 (W-091, the angle test from A out); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "whole"
+   },
+   "ReachInSweep": {
+    "evidence": "TC-032 (W-085 to W-087, drawings and the tent archived) (the sweep drawing); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-032 notes.",
+    "extent": "whole"
+   },
+   "RelDeparture": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 'states it'; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "relative departure facts that use no interior share",
+    "stands_declarations": [
+     "segA_eq_aOf",
+     "relDeparture_pos",
+     "toPoint_in_cone_of_departure_zero"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 (3 free of the angle test)"
+   },
+   "RelDepartureRecovery": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-angle-test-out/DOWNSTREAM.md §2 'all 4'; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "whole"
+   },
+   "SlideLaw": {
+    "evidence": "W-090; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) ('the slide law's per-cell results'). Header: W-090 note.",
+    "extent": "whole"
+   },
+   "VersionCandidates": {
+    "evidence": "W-090; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: W-090 note.",
+    "extent": "whole"
+   },
+   "VersionReadings2": {
+    "evidence": "W-090; records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it; records/runs/20261110-inventory/MERGED.md §3 (proved and still standing) (correction): its version-only result `split_never_merges` stands, its motion readings do not. Header: W-090 note.",
+    "extent": "part",
+    "stands": "the version-only result",
+    "stands_declarations": [
+     "split_never_merges"
+    ],
+    "stands_record": "MERGED.md §3 (correction): it 'stands'"
+   },
+   "WedgeLorentz": {
+    "evidence": "TC-036 (W-091, the angle test from A out); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out): Theorem C's 'downstream' is a drawing and what it excludes is cells on worldlines. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "a Lean refutation (G1's general claim fails above A's height)",
+    "stands_declarations": [
+     "wedgesApart_iff_fails_above_A"
+    ],
+    "stands_record": "MERGED.md §2 ('Refuted in Lean')"
+   },
+   "Wedges": {
+    "evidence": "TC-032 (W-085 to W-087, drawings and the tent archived): wedges are built from drawn regions; TC-036 (W-091, the angle test from A out); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) ('The wedge results'). Header: TC-036 note.",
+    "extent": "whole"
+   },
+   "WeekFacts": {
+    "evidence": "TC-036 (W-091, the angle test from A out) and TC-032 (W-085 to W-087, drawings and the tent archived); records/runs/20261110-inventory/MERGED.md §4 (proved only on a basis since thrown out) lists it. Header: TC-036 note.",
+    "extent": "part",
+    "stands": "star-convexity of the cone, the rim, and the reflection through A",
+    "stands_declarations": [
+     "starConvex_cone",
+     "rim_mem_cone",
+     "reflectPt_reflectPt",
+     "reflectPt_mem_cone_iff"
+    ],
+    "stands_record": "DOWNSTREAM.md §2 (44 free of the angle test: 'star-convexity for cone', 'reflectA'); the sweep and tent among them archived by TC-032"
+   }
+  }
+ },
+ "not_settled": [
+  "CandidateLawFacts",
+  "ConeField",
+  "DepartureMeasures",
+  "FixedCells",
+  "HiddenInformation",
+  "PersuasionCoupling",
+  "SignalNoise"
+ ],
+ "reports": {
+  "Core": [
+   "check/CellEraUpdateAxioms.lean",
+   "check/Axioms.lean"
+  ],
+  "StateLaw": [
+   "check/CellEraUpdateAxioms.lean",
+   "check/Axioms.lean"
+  ],
+  "Geometry": [
+   "check/CellEraUpdateAxioms.lean",
+   "check/Axioms.lean"
+  ],
+  "Residual": [
+   "check/CellEraUpdateAxioms.lean",
+   "check/Axioms.lean"
+  ],
+  "Model": [
+   "check/CellEraUpdateAxioms.lean",
+   "check/Axioms.lean"
+  ],
+  "Coverage": [
+   "check/CellEraUpdateAxioms.lean",
+   "check/Axioms.lean"
+  ]
+ }
+}

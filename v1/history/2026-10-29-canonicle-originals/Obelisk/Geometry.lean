@@ -1,0 +1,241 @@
+import Mathlib
+
+/-!
+# The reference geometry (RULES.md §A–B)
+
+Sources: §2 (right cone); S13 (expressions outside the cone); S15, S39, S40 (height, apex,
+direction of height); S26 (residual space and volume); Will's answers of 2026-10-11 in GAPS.md:
+G07 (an expression is a point), G08 (residual = state space minus cone), G09 (direction carries
+the local/global and input/output mix, distance carries departure), G10 (unit height, 45° sides),
+G18 and G29 (true scales; poles a quarter-turn apart), G24 (content fixes the ray; compatibility
+falls with departure), G25 (no rule on whether the gap reaches zero; H1 is a hypothesis).
+
+Status: PROPOSED encoding. The structures carry their rules as fields; no global `axiom` is
+declared.
+-/
+
+namespace Obelisk
+
+open Real
+
+noncomputable section
+
+/-! ## Places in true-scale cylindrical coordinates (G09, G18, G29) -/
+
+/-- A place in A's local space: height (0 = material end, 1 = A), direction around the central
+axis, and distance from that axis. -/
+structure Place where
+  height : ℝ
+  direction : Real.Angle
+  axisDist : ℝ
+  height_mem : height ∈ Set.Icc (0 : ℝ) 1
+  dist_nonneg : 0 ≤ axisDist
+
+/-- The cone's radius at height `h`: base radius 1, apex at height 1, 45° sides (G10). -/
+def coneRadius (h : ℝ) : ℝ := 1 - h
+
+/-- Where expressions sit: on or beyond the reference surface, never at the apex, which is
+reserved for A (S13, S39; G24 Q20c line 1; review item 3, Will 2026-10-11). -/
+def Place.Outside (p : Place) : Prop :=
+  coneRadius p.height ≤ p.axisDist ∧ ¬ (p.height = 1 ∧ p.axisDist = 0)
+
+/-- Departure from the reference surface along the ray (G09). -/
+def Place.departure (p : Place) : ℝ := p.axisDist - coneRadius p.height
+
+/-- The four poles of the horizontal axes, a quarter-turn apart (G29). Which pole sits at 0° is
+labelling only. -/
+def globalDir : Real.Angle := (0 : ℝ)
+def outputDir : Real.Angle := (π / 2 : ℝ)
+def localDir : Real.Angle := (π : ℝ)
+def inputDir : Real.Angle := (-(π / 2) : ℝ)
+
+theorem Place.departure_nonneg (p : Place) (h : p.Outside) : 0 ≤ p.departure := by
+  unfold Place.departure; linarith [h.1]
+
+/-- No expression sits at A: at the top height, every expression has some distance from the
+axis (review item 3, Will 2026-10-11). -/
+theorem Place.not_apex (p : Place) (h : p.Outside) (h1 : p.height = 1) : 0 < p.axisDist :=
+  lt_of_le_of_ne p.dist_nonneg (fun h0 => h.2 ⟨h1, h0.symm⟩)
+
+/-! ## Content, expressions and rays (G07, G24) -/
+
+/-- Content, its expressions, and where they sit. Content fixes the ray (height and direction);
+its expressions differ only in departure (G24 Q20b). The ray is readable only through an
+expression, so unexpressed content has no readable place (S24). -/
+structure Placement (Content Expression : Type*) where
+  expresses : Expression → Content
+  place : Expression → Place
+  ray : Content → ℝ × Real.Angle
+  outside : ∀ e, (place e).Outside
+  on_ray : ∀ e, (place e).height = (ray (expresses e)).1 ∧
+    (place e).direction = (ray (expresses e)).2
+
+namespace Placement
+
+variable {Ct Ex : Type*} (P : Placement Ct Ex)
+
+/-- Alternative expressions of the same content sit at the same place iff they have the same
+departure (G24 Q20c line 2). -/
+theorem same_content_place_eq_iff (e₁ e₂ : Ex) (h : P.expresses e₁ = P.expresses e₂) :
+    P.place e₁ = P.place e₂ ↔ (P.place e₁).departure = (P.place e₂).departure := by
+  constructor
+  · intro he; rw [he]
+  · intro hd
+    obtain ⟨h₁, d₁⟩ := P.on_ray e₁
+    obtain ⟨h₂, d₂⟩ := P.on_ray e₂
+    rw [h] at h₁ d₁
+    have hh : (P.place e₁).height = (P.place e₂).height := h₁.trans h₂.symm
+    have hdir : (P.place e₁).direction = (P.place e₂).direction := d₁.trans d₂.symm
+    have hdist : (P.place e₁).axisDist = (P.place e₂).axisDist := by
+      unfold Place.departure at hd; rw [hh] at hd; linarith
+    cases hp₁ : P.place e₁; cases hp₂ : P.place e₂
+    simp only [hp₁, hp₂] at hh hdir hdist
+    subst hh hdir hdist; rfl
+
+end Placement
+
+/-! ## Compatibility (G24 Q20c) -/
+
+/-- What any compatibility measure must do: full (1) at zero departure, strictly falling as
+departure grows, always positive. No formula is selected. -/
+structure CompatFn where
+  f : ℝ → ℝ
+  at_zero : f 0 = 1
+  anti : StrictAntiOn f (Set.Ici 0)
+  pos : ∀ d, 0 ≤ d → 0 < f d
+
+/-- **T12.** Less departure means more compatibility. -/
+theorem CompatFn.more_compatible (c : CompatFn) (p q : Place) (hp : p.Outside) (hq : q.Outside)
+    (h : p.departure < q.departure) : c.f q.departure < c.f p.departure :=
+  c.anti (Set.mem_Ici.mpr (p.departure_nonneg hp)) (Set.mem_Ici.mpr (q.departure_nonneg hq)) h
+
+/-- The class of compatibility measures is not empty. -/
+def CompatFn.example : CompatFn where
+  f d := 1 / (1 + d)
+  at_zero := by norm_num
+  anti := by
+    intro a ha b hb hab
+    simp only [Set.mem_Ici] at ha hb
+    apply one_div_lt_one_div_of_lt <;> linarith
+  pos := by intro d hd; positivity
+
+/-- Content can be placed on a trajectory in A's space at all (G24 Q20c line 5). -/
+def Applicable (ray : ℝ × Real.Angle) : Prop := ∃ p : Place, p.Outside ∧ p.height = ray.1 ∧
+  p.direction = ray.2
+
+/-- Every ray at a height in `[0,1]` is applicable: compatibility inside A's space is a matter of
+degree (G24 Q20c, lines 4–5). -/
+theorem applicable_of_height (h : ℝ) (θ : Real.Angle) (hh : h ∈ Set.Icc (0 : ℝ) 1) :
+    Applicable (h, θ) :=
+  ⟨⟨h, θ, 1, hh, zero_le_one⟩, ⟨by unfold coneRadius; linarith [hh.1], by simp⟩, rfl, rfl⟩
+
+/-- **T13 (S40).** The input direction occurs at every height: nothing forces the input pole
+toward constitutive. -/
+theorem input_at_every_height (h : ℝ) (hh : h ∈ Set.Icc (0 : ℝ) 1) :
+    ∃ p : Place, p.Outside ∧ p.height = h ∧ p.direction = inputDir :=
+  applicable_of_height h inputDir hh
+
+/-! ## Volumes (G08, G10, G11 candidate) -/
+
+/-- The ambient space: the horizontal plane (local/global, input/output) times height. -/
+abbrev Point := EuclideanSpace ℝ (Fin 2) × ℝ
+
+/-- The reference cone: unit height, base radius 1, 45° sides (§2; G10). -/
+def cone : Set Point := {p | 0 ≤ p.2 ∧ p.2 ≤ 1 ∧ ‖p.1‖ ≤ 1 - p.2}
+
+/-- Will's fixed cylinder: the cone's base circle, up to the apex height (G11 candidate). -/
+def cylinder : Set Point := {p | 0 ≤ p.2 ∧ p.2 ≤ 1 ∧ ‖p.1‖ ≤ 1}
+
+/-- The apex is A (S39): the cone's single point at height 1. -/
+def apexPt : Point := (0, 1)
+
+theorem cone_isClosed : IsClosed cone := by
+  apply IsClosed.inter (isClosed_le continuous_const continuous_snd)
+  apply IsClosed.inter (isClosed_le continuous_snd continuous_const)
+  exact isClosed_le (continuous_norm.comp continuous_fst) (continuous_const.sub continuous_snd)
+
+theorem cylinder_isClosed : IsClosed cylinder := by
+  apply IsClosed.inter (isClosed_le continuous_const continuous_snd)
+  apply IsClosed.inter (isClosed_le continuous_snd continuous_const)
+  exact isClosed_le (continuous_norm.comp continuous_fst) continuous_const
+
+theorem cone_subset_cylinder : cone ⊆ cylinder := by
+  rintro ⟨x, z⟩ ⟨h0, h1, hx⟩; exact ⟨h0, h1, by simp only at hx ⊢; linarith⟩
+
+theorem apex_mem_cone : apexPt ∈ cone := by simp [apexPt, cone]
+
+/-- The apex is the cone's only point at height 1. -/
+theorem cone_top (p : Point) (hp : p ∈ cone) (h1 : p.2 = 1) : p = apexPt := by
+  obtain ⟨x, z⟩ := p
+  obtain ⟨-, -, hx⟩ := hp
+  simp only at h1 hx; subst h1
+  have : ‖x‖ = 0 := le_antisymm (by linarith) (norm_nonneg x)
+  simp [apexPt, norm_eq_zero.mp this]
+
+open MeasureTheory
+
+/-- Volume of a height-sliced solid of revolution with radius `r z` at height `z ∈ [0,1]`. -/
+theorem volume_slices (r : ℝ → ℝ) (hr : Continuous r) (hr0 : ∀ z ∈ Set.Icc (0 : ℝ) 1, 0 ≤ r z) :
+    volume {p : Point | 0 ≤ p.2 ∧ p.2 ≤ 1 ∧ ‖p.1‖ ≤ r p.2} =
+      ENNReal.ofReal (∫ z in (0 : ℝ)..1, r z ^ 2 * π) := by
+  have hmeas : MeasurableSet {p : Point | 0 ≤ p.2 ∧ p.2 ≤ 1 ∧ ‖p.1‖ ≤ r p.2} := by
+    apply IsClosed.measurableSet
+    apply IsClosed.inter (isClosed_le continuous_const continuous_snd)
+    apply IsClosed.inter (isClosed_le continuous_snd continuous_const)
+    exact isClosed_le (continuous_norm.comp continuous_fst) (hr.comp continuous_snd)
+  rw [Measure.volume_eq_prod, Measure.prod_apply_symm hmeas]
+  have hslice : ∀ z : ℝ, (fun x : EuclideanSpace ℝ (Fin 2) => (x, z)) ⁻¹'
+      {p : Point | 0 ≤ p.2 ∧ p.2 ≤ 1 ∧ ‖p.1‖ ≤ r p.2} =
+      if z ∈ Set.Icc (0 : ℝ) 1 then Metric.closedBall 0 (r z) else ∅ := by
+    intro z
+    ext x
+    by_cases hz : z ∈ Set.Icc (0 : ℝ) 1
+    · simp [hz, hz.1, hz.2]
+    · simp only [Set.mem_Icc, not_and_or, not_le] at hz
+      simp only [Set.mem_preimage, Set.mem_ofPred_eq, Set.mem_Icc]
+      rcases hz with hz | hz <;> simp [not_le.mpr hz]
+  simp_rw [hslice]
+  have : (fun z : ℝ => volume (if z ∈ Set.Icc (0 : ℝ) 1 then
+      Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) (r z) else ∅)) =
+      Set.indicator (Set.Icc (0 : ℝ) 1) (fun z => ENNReal.ofReal (r z ^ 2 * π)) := by
+    funext z
+    by_cases hz : z ∈ Set.Icc (0 : ℝ) 1
+    · simp only [hz, ite_true, Set.indicator_of_mem, EuclideanSpace.volume_closedBall_fin_two]
+      rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow (hr0 z hz)]
+    · simp [hz]
+  rw [this, lintegral_indicator measurableSet_Icc]
+  rw [intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc]
+  rw [ofReal_integral_eq_lintegral_ofReal]
+  · exact (hr.pow 2 |>.mul continuous_const).integrableOn_Icc
+  · exact Filter.Eventually.of_forall fun z => by positivity
+
+/-- **T10a.** The cone's volume is π/3. -/
+theorem volume_cone : volume cone = ENNReal.ofReal (π / 3) := by
+  have := volume_slices (fun z => 1 - z) (continuous_const.sub continuous_id) ?_
+  · rw [show cone = {p : Point | 0 ≤ p.2 ∧ p.2 ≤ 1 ∧ ‖p.1‖ ≤ (fun z => 1 - z) p.2} from rfl, this]
+    congr 1
+    have : ∫ z in (0 : ℝ)..1, (1 - z) ^ 2 * π = π / 3 := by
+      simp only [intervalIntegral.integral_mul_const]
+      have h := intervalIntegral.integral_comp_sub_left (fun x : ℝ => x ^ 2) (a := 0) (b := 1) 1
+      simp only [sub_zero, sub_self] at h
+      rw [h, integral_pow]; ring
+    exact this
+  · intro z hz; linarith [hz.2]
+
+/-- **T10b.** The cylinder's volume is π. -/
+theorem volume_cylinder : volume cylinder = ENNReal.ofReal π := by
+  have := volume_slices (fun _ => 1) continuous_const (fun _ _ => zero_le_one)
+  rw [show cylinder = {p : Point | 0 ≤ p.2 ∧ p.2 ≤ 1 ∧ ‖p.1‖ ≤ (fun _ => (1 : ℝ)) p.2} from rfl,
+    this]
+  congr 1; simp
+
+/-- **T10c.** The room for gap inside Will's cylinder is 2π/3 (G11 candidate). -/
+theorem volume_room : volume (cylinder \ cone) = ENNReal.ofReal (2 * π / 3) := by
+  rw [measure_sdiff cone_subset_cylinder cone_isClosed.measurableSet.nullMeasurableSet
+    (by rw [volume_cone]; exact ENNReal.ofReal_ne_top), volume_cylinder, volume_cone,
+    ← ENNReal.ofReal_sub _ (by positivity)]
+  congr 1; ring
+
+end
+
+end Obelisk

@@ -1,0 +1,97 @@
+import Obelisk.InsideToOutside
+
+-- Session 62d1a55c, 2026-11-10, no tracker issue (the brief says so). Kernel axioms for
+-- Obelisk.InsideToOutside (records/runs/20261110-inside-to-outside/RESULTS.md).
+-- Every definition in the module is an ADDED candidate encoding and adopts nothing.
+-- Every declaration the module adds is listed, from an environment scan of the module
+-- (non-internal names, auto-generated equation lemmas included, four of which land in other
+-- namespaces).
+-- Expected: only propext, Classical.choice, Quot.sound (or none).
+#print axioms Obelisk.Factspace.basePlace.eq_1
+#print axioms Obelisk.InsideToOutside.Admits
+#print axioms Obelisk.InsideToOutside.Admits.eq_1
+#print axioms Obelisk.InsideToOutside.AdmittedCur
+#print axioms Obelisk.InsideToOutside.AdmittedHeld
+#print axioms Obelisk.InsideToOutside.accord_iff
+#print axioms Obelisk.InsideToOutside.admits_mvToward_iff
+#print axioms Obelisk.InsideToOutside.admits_of_inward
+#print axioms Obelisk.InsideToOutside.admits_of_tilt
+#print axioms Obelisk.InsideToOutside.admittedHeld_iff_of_const
+#print axioms Obelisk.InsideToOutside.admittedHeld_of_admittedCur
+#print axioms Obelisk.InsideToOutside.apex_mem_factDual
+#print axioms Obelisk.InsideToOutside.axis_fact_admits
+#print axioms Obelisk.InsideToOutside.cells_accord_iff
+#print axioms Obelisk.InsideToOutside.cone_subset_factDual
+#print axioms Obelisk.InsideToOutside.convex_factDual
+#print axioms Obelisk.InsideToOutside.edges_never_meet_iff
+#print axioms Obelisk.InsideToOutside.excluded_off_surface
+#print axioms Obelisk.InsideToOutside.exists_tilt_bound
+#print axioms Obelisk.InsideToOutside.factDual
+#print axioms Obelisk.InsideToOutside.factDual.eq_1
+#print axioms Obelisk.InsideToOutside.factDualW
+#print axioms Obelisk.InsideToOutside.factDualW_eq_of_pos
+#print axioms Obelisk.InsideToOutside.factDualW_eq_support
+#print axioms Obelisk.InsideToOutside.factDual_anti
+#print axioms Obelisk.InsideToOutside.factDual_empty
+#print axioms Obelisk.InsideToOutside.factDual_eq_iInter
+#print axioms Obelisk.InsideToOutside.factDual_inter_slab
+#print axioms Obelisk.InsideToOutside.factDual_singleton_ray
+#print axioms Obelisk.InsideToOutside.factDual_singleton_symm
+#print axioms Obelisk.InsideToOutside.factDual_singleton_towardA
+#print axioms Obelisk.InsideToOutside.factDual_subset_of_rays
+#print axioms Obelisk.InsideToOutside.factDual_tiltDom
+#print axioms Obelisk.InsideToOutside.factDual_union
+#print axioms Obelisk.InsideToOutside.factsAcc
+#print axioms Obelisk.InsideToOutside.factsAcc.eq_1
+#print axioms Obelisk.InsideToOutside.factsAcc_mono
+#print axioms Obelisk.InsideToOutside.factsAcc_subset_cone
+#print axioms Obelisk.InsideToOutside.factsWithdrawn
+#print axioms Obelisk.InsideToOutside.factsWithdrawn.eq_1
+#print axioms Obelisk.InsideToOutside.exclusion_without_contact
+#print axioms Obelisk.InsideToOutside.inner_dirVec_dirVec
+#print axioms Obelisk.InsideToOutside.inner_dirVec_self
+#print axioms Obelisk.InsideToOutside.inner_dirVec_zero_pi
+#print axioms Obelisk.InsideToOutside.mem_factDual_iff
+#print axioms Obelisk.InsideToOutside.mem_factDual_iff_subset_exprInterior
+#print axioms Obelisk.InsideToOutside.mem_factDual_singleton
+#print axioms Obelisk.InsideToOutside.mem_interiorResidual_iff
+#print axioms Obelisk.InsideToOutside.mvToward_inWall_admits
+#print axioms Obelisk.InsideToOutside.negative_axis_fact_excludes
+#print axioms Obelisk.InsideToOutside.not_mem_factDual_singleton_iff
+#print axioms Obelisk.InsideToOutside.offAxis_fact_excludes
+#print axioms Obelisk.InsideToOutside.oppSurface
+#print axioms Obelisk.InsideToOutside.oppSurface.eq_1
+#print axioms Obelisk.InsideToOutside.oppSurface_mem_cone
+#print axioms Obelisk.InsideToOutside.orientStep
+#print axioms Obelisk.InsideToOutside.orientStep_admits
+#print axioms Obelisk.InsideToOutside.orientStep_inWall
+#print axioms Obelisk.InsideToOutside.orientStep_of_admits
+#print axioms Obelisk.InsideToOutside.orientStep_of_not
+#print axioms Obelisk.InsideToOutside.outerDual
+#print axioms Obelisk.InsideToOutside.outerDual.eq_1
+#print axioms Obelisk.InsideToOutside.outerDual_anti
+#print axioms Obelisk.InsideToOutside.outerDual_cone
+#print axioms Obelisk.InsideToOutside.outerDual_empty
+#print axioms Obelisk.InsideToOutside.pair_apex
+#print axioms Obelisk.InsideToOutside.pair_oppSurface
+#print axioms Obelisk.InsideToOutside.pair_qOpp_basePlace
+#print axioms Obelisk.InsideToOutside.pair_toPoint
+#print axioms Obelisk.InsideToOutside.qOpp
+#print axioms Obelisk.InsideToOutside.qOpp.eq_1
+#print axioms Obelisk.InsideToOutside.qOpp_admits_dirPi
+#print axioms Obelisk.InsideToOutside.qOpp_excludes_dir0
+#print axioms Obelisk.InsideToOutside.qOpp_mem_cone
+#print axioms Obelisk.InsideToOutside.qOpp_strict
+#print axioms Obelisk.InsideToOutside.slideBy_admits
+#print axioms Obelisk.InsideToOutside.slideBy_axisDist_le
+#print axioms Obelisk.InsideToOutside.slide_eventually_admitted
+#print axioms Obelisk.InsideToOutside.slide_run_admits
+#print axioms Obelisk.InsideToOutside.stale_admitted_current_excludes
+#print axioms Obelisk.InsideToOutside.stale_excluded_current_admits
+#print axioms Obelisk.InsideToOutside.stale_rests_current_moves
+#print axioms Obelisk.InsideToOutside.subset_exprInterior_factDual
+#print axioms Obelisk.InsideToOutside.subset_factDual_exprInterior
+#print axioms Obelisk.InsideToOutside.surfaceFact_never_admits
+#print axioms Obelisk.Interior.Opp.eq_1
+#print axioms Obelisk.Interior.dualIn.eq_1
+#print axioms Obelisk.Interior.slab.eq_1

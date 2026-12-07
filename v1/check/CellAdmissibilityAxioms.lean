@@ -1,0 +1,76 @@
+import Obelisk.CellAdmissibility
+
+-- Kernel axioms for the cell-admissibility module (tracker #59): the never-raises results of
+-- NeverRaisesInstances.lean restated over cells (outside the cone, height below 1). Research
+-- consequences and candidate-rule facts with proof status only; adopts no definition and selects
+-- no drawing rule.
+#print axioms Obelisk.Interior.cellDom
+#print axioms Obelisk.Interior.cellDomS
+#print axioms Obelisk.Interior.cellDom_subset_slab
+#print axioms Obelisk.Interior.cellDomS_subset_slab
+#print axioms Obelisk.Interior.lt_norm_of_mem_cellDom
+#print axioms Obelisk.Interior.cellDom_subset_cellDomS
+#print axioms Obelisk.Interior.fst_ne_zero_of_mem_cellDomS
+#print axioms Obelisk.Interior.Cells.pt_mem_cellDomS
+#print axioms Obelisk.Interior.norm_push_fst
+#print axioms Obelisk.Interior.le_norm_push_fst
+#print axioms Obelisk.Interior.push_mem_cellDom
+#print axioms Obelisk.Interior.push_mem_cellDomS
+#print axioms Obelisk.Interior.PushStable
+#print axioms Obelisk.Interior.cellDomS_pushStable
+#print axioms Obelisk.Interior.cellDom_pushStable
+#print axioms Obelisk.Interior.neverRaises_mono
+#print axioms Obelisk.Interior.containsTargets_mono
+#print axioms Obelisk.Interior.PushSeparates
+#print axioms Obelisk.Interior.neighbourSeparates_of_pushSeparates
+#print axioms Obelisk.Interior.shadowOf_pushSeparates
+#print axioms Obelisk.Interior.sweep_pushSeparates
+#print axioms Obelisk.Interior.Sec_pushSeparates
+#print axioms Obelisk.Interior.shadowOf_neighbourSeparates_of
+#print axioms Obelisk.Interior.Sec_neighbourSeparates_of
+#print axioms Obelisk.Interior.sweep_neighbourSeparates_of
+#print axioms Obelisk.Interior.shadowOf_neverRaises_iff_of
+#print axioms Obelisk.Interior.Sec_neverRaises_iff_of
+#print axioms Obelisk.Interior.sweep_neverRaises_iff_of
+#print axioms Obelisk.Interior.shadowOf_neverRaises_iff_cell
+#print axioms Obelisk.Interior.Sec_neverRaises_iff_cell
+#print axioms Obelisk.Interior.sweep_neverRaises_iff_cell
+#print axioms Obelisk.Interior.shadowOf_neverRaises_iff_cellS
+#print axioms Obelisk.Interior.Sec_neverRaises_iff_cellS
+#print axioms Obelisk.Interior.sweep_neverRaises_iff_cellS
+#print axioms Obelisk.Interior.downTargets_subset_cellDom
+#print axioms Obelisk.Interior.pullTargets_subset_cellDom
+#print axioms Obelisk.Interior.downTargets_subset_slab_cell
+#print axioms Obelisk.Interior.downTargets_subset_slab_cellS
+#print axioms Obelisk.Interior.shadowOf_straightDown_iff_vertical_cell
+#print axioms Obelisk.Interior.Sec_straightDown_iff_vertical_cell
+#print axioms Obelisk.Interior.sweep_straightDown_iff_vertical_cell
+#print axioms Obelisk.Interior.shadowOf_straightDown_iff_vertical_cellS
+#print axioms Obelisk.Interior.Sec_straightDown_iff_vertical_cellS
+#print axioms Obelisk.Interior.sweep_straightDown_iff_vertical_cellS
+#print axioms Obelisk.Interior.mem_slab_of_mem_cellDom
+#print axioms Obelisk.Interior.mem_slab_of_mem_cellDomS
+#print axioms Obelisk.Interior.sweep_neverRaises_down_cell
+#print axioms Obelisk.Interior.sweep_neverRaises_down_cellS
+#print axioms Obelisk.Interior.sweep_containsTargets_down_cell
+#print axioms Obelisk.Interior.sweep_containsTargets_down_cellS
+#print axioms Obelisk.Interior.shadowOf_containsTargets_pull_cell
+#print axioms Obelisk.Interior.shadowOf_containsTargets_pull_cellS
+#print axioms Obelisk.Interior.sweep_containsTargets_pull_cell
+#print axioms Obelisk.Interior.sweep_containsTargets_pull_cellS
+#print axioms Obelisk.Interior.shadowOf_neverRaises_pull_cell
+#print axioms Obelisk.Interior.shadowOf_neverRaises_pull_cellS
+#print axioms Obelisk.Interior.sweep_neverRaises_pull_cell
+#print axioms Obelisk.Interior.sweep_neverRaises_pull_cellS
+#print axioms Obelisk.Interior.downCell_mem_cellDom
+#print axioms Obelisk.Interior.downCell'_mem_cellDom
+#print axioms Obelisk.Interior.downNb_mem_cellDom
+#print axioms Obelisk.Interior.pullCell_mem_cellDom
+#print axioms Obelisk.Interior.pullCell'_mem_cellDom
+#print axioms Obelisk.Interior.pullNb_mem_cellDom
+#print axioms Obelisk.Interior.shadowOf_not_neverRaises_down_cell
+#print axioms Obelisk.Interior.Sec_not_neverRaises_down_cell
+#print axioms Obelisk.Interior.shadowOf_not_containsTargets_down_cell
+#print axioms Obelisk.Interior.Sec_not_containsTargets_down_cell
+#print axioms Obelisk.Interior.Sec_not_neverRaises_pull_cell
+#print axioms Obelisk.Interior.Sec_not_containsTargets_pull_cell

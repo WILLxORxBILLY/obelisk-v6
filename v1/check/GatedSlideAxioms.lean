@@ -1,0 +1,81 @@
+import Obelisk.GatedSlide
+
+-- work item 3, session 62d1a55c, 2026-11-10, no tracker issue. Kernel axioms for the persuadability
+-- gate on the slide (records/runs/20261110-gated-slide/). Every declaration the module adds is
+-- listed, including the ones Lean generates (recursors, constructors, projections), from an
+-- environment scan of the module. ADDED candidate encoding and its consequences; adopts nothing.
+-- Expected: only propext, Classical.choice, Quot.sound (or none).
+#print axioms Obelisk.GatedSlide.FollowsGated
+#print axioms Obelisk.GatedSlide.FollowsGated.H1
+#print axioms Obelisk.GatedSlide.FollowsGated.L3_nonneg
+#print axioms Obelisk.GatedSlide.FollowsGated.departure_eq
+#print axioms Obelisk.GatedSlide.FollowsGated.departure_pos
+#print axioms Obelisk.GatedSlide.FollowsGated.departure_pos_of_rate_lt
+#print axioms Obelisk.GatedSlide.FollowsGated.departure_tendsto_zero
+#print axioms Obelisk.GatedSlide.FollowsGated.direction_eq
+#print axioms Obelisk.GatedSlide.FollowsGated.height_eq
+#print axioms Obelisk.GatedSlide.FollowsGated.moves_after_unpersuadable
+#print axioms Obelisk.GatedSlide.FollowsGated.never_moves_of_closed
+#print axioms Obelisk.GatedSlide.FollowsGated.no_uptake_no_move
+#print axioms Obelisk.GatedSlide.FollowsGated.pi_mem
+#print axioms Obelisk.GatedSlide.FollowsGated.pi_stays_zero
+#print axioms Obelisk.GatedSlide.FollowsGated.pi_succ
+#print axioms Obelisk.GatedSlide.FollowsGated.place_isCell
+#print axioms Obelisk.GatedSlide.FollowsGated.place_succ
+#print axioms Obelisk.GatedSlide.FollowsGated.present_eq
+#print axioms Obelisk.GatedSlide.FollowsGated.rate_mem
+#print axioms Obelisk.GatedSlide.FollowsGated.rate_mem_Ico
+#print axioms Obelisk.GatedSlide.FollowsGated.toSlide
+#print axioms Obelisk.GatedSlide.FollowsGated.unionGap_le
+#print axioms Obelisk.GatedSlide.FollowsGated.unionRule_succ_subset
+#print axioms Obelisk.GatedSlide.FollowsGated.unique
+#print axioms Obelisk.GatedSlide.FollowsGated.unpersuadable_no_move
+#print axioms Obelisk.GatedSlide.FollowsGated.volume_le
+#print axioms Obelisk.GatedSlide.FollowsGated.windowL3_nonneg
+#print axioms Obelisk.GatedSlide.GSt
+#print axioms Obelisk.GatedSlide.GateInputs
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible.E_nonneg
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible.F_nonneg
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible.casesOn
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible.lam_mem
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible.mk
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible.rec
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible.recOn
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible.u_mem
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible.α_nonneg
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible.γ_nonneg
+#print axioms Obelisk.GatedSlide.GateInputs.Admissible.π₀_mem
+#print axioms Obelisk.GatedSlide.GateInputs.E
+#print axioms Obelisk.GatedSlide.GateInputs.F
+#print axioms Obelisk.GatedSlide.GateInputs.casesOn
+#print axioms Obelisk.GatedSlide.GateInputs.ctorIdx
+#print axioms Obelisk.GatedSlide.GateInputs.lam
+#print axioms Obelisk.GatedSlide.GateInputs.mk
+#print axioms Obelisk.GatedSlide.GateInputs.mk.inj
+#print axioms Obelisk.GatedSlide.GateInputs.mk.injEq
+#print axioms Obelisk.GatedSlide.GateInputs.mk.noConfusion
+#print axioms Obelisk.GatedSlide.GateInputs.mk.sizeOf_spec
+#print axioms Obelisk.GatedSlide.GateInputs.noConfusion
+#print axioms Obelisk.GatedSlide.GateInputs.noConfusionType
+#print axioms Obelisk.GatedSlide.GateInputs.piNext
+#print axioms Obelisk.GatedSlide.GateInputs.rec
+#print axioms Obelisk.GatedSlide.GateInputs.recOn
+#print axioms Obelisk.GatedSlide.GateInputs.u
+#print axioms Obelisk.GatedSlide.GateInputs.α
+#print axioms Obelisk.GatedSlide.GateInputs.γ
+#print axioms Obelisk.GatedSlide.GateInputs.π₀
+#print axioms Obelisk.GatedSlide.exists_gated_run
+#print axioms Obelisk.GatedSlide.gateRate
+#print axioms Obelisk.GatedSlide.gatedHistory
+#print axioms Obelisk.GatedSlide.gatedLaw
+#print axioms Obelisk.GatedSlide.piNext_closed
+#print axioms Obelisk.GatedSlide.piNext_zero_pos_of_excitation
+#print axioms Obelisk.GatedSlide.piNext_zero_pos_of_rest
+#print axioms Obelisk.GatedSlide.piRun
+#print axioms Obelisk.GatedSlide.unpersuadable_not_invariant
+#print axioms Obelisk.GatedSlide.witnessInputs
+#print axioms Obelisk.GatedSlide.witnessInputs_admissible
+#print axioms Obelisk.GatedSlide.witnessPlace
+#print axioms Obelisk.GatedSlide.witnessPlace_departure
+#print axioms Obelisk.GatedSlide.witnessPlace_isCell

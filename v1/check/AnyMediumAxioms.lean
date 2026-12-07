@@ -1,0 +1,186 @@
+import Obelisk.AnyMedium
+
+-- Agent-written (Claude Code subagent alpha-trion for the session e13cf057, 2026-11-12),
+-- tracker #181 (records/runs/20261112-any-medium/RESULTS.md). Kernel axioms for the switch for
+-- any medium: the general surface form and its largest value (exists with a non-negative pattern,
+-- between what comes back on average and the greatest row, equal to the average exactly when
+-- level, a Cauchy-Schwarz lower bound), the switch for any medium through C-044, the flat slice for
+-- every lossless medium (mean arrival one half, the bounds, the level case, the switch, one lit
+-- state where connected), sharp casting recovered, a lossy counterexample, even smearing (lossless,
+-- connected, level on one or two cells and not on three or more, a log bound on its greatest arrival), and round the
+-- axis (mean per unit area, bounds, level case, switch, the area-proportional medium). Every
+-- definition in the module is an ADDED candidate encoding and adopts nothing. Every declaration the
+-- module adds to the environment is listed, from an environment scan of the module (proof
+-- auxiliaries and equation lemmas included; code-generation auxiliaries such as `_redArg` and
+-- `_boxed` are not kernel declarations and are left out; the scan found none). Expected: only
+-- propext, Classical.choice, Quot.sound (or none).
+set_option linter.auxLemma false
+
+#print axioms Obelisk.AnyMedium.IsAxisTop
+#print axioms Obelisk.AnyMedium.IsTop
+#print axioms Obelisk.AnyMedium.Lossless
+#print axioms Obelisk.AnyMedium.areaK
+#print axioms Obelisk.AnyMedium.areaK_top
+#print axioms Obelisk.AnyMedium.arrival
+#print axioms Obelisk.AnyMedium.arrival_coneK
+#print axioms Obelisk.AnyMedium.arrival_eq
+#print axioms Obelisk.AnyMedium.axisLoop
+#print axioms Obelisk.AnyMedium.axis_le
+#print axioms Obelisk.AnyMedium.axis_level_iff
+#print axioms Obelisk.AnyMedium.axis_mean_le
+#print axioms Obelisk.AnyMedium.axis_switch
+#print axioms Obelisk.AnyMedium.axis_top
+#print axioms Obelisk.AnyMedium.axis_top_spec
+#print axioms Obelisk.AnyMedium.back
+#print axioms Obelisk.AnyMedium.back_eq
+#print axioms Obelisk.AnyMedium.back_eq_reach
+#print axioms Obelisk.AnyMedium.back_le_reach
+#print axioms Obelisk.AnyMedium.bound_of_rows
+#print axioms Obelisk.AnyMedium.coneA_nonneg
+#print axioms Obelisk.AnyMedium.coneK_lossless
+#print axioms Obelisk.AnyMedium.coneK_nonneg
+#print axioms Obelisk.AnyMedium.cs_lower
+#print axioms Obelisk.AnyMedium.cs_lower._simp_1_1
+#print axioms Obelisk.AnyMedium.cs_lower._simp_1_2
+#print axioms Obelisk.AnyMedium.cs_lower._simp_1_3
+#print axioms Obelisk.AnyMedium.cs_lower._simp_1_4
+#print axioms Obelisk.AnyMedium.cs_lower._simp_1_5
+#print axioms Obelisk.AnyMedium.cs_lower._simp_1_6
+#print axioms Obelisk.AnyMedium.cs_lower._simp_1_7
+#print axioms Obelisk.AnyMedium.eig_of_attain
+#print axioms Obelisk.AnyMedium.exists_pos_of_lossless
+#print axioms Obelisk.AnyMedium.flat_between
+#print axioms Obelisk.AnyMedium.flat_cs
+#print axioms Obelisk.AnyMedium.flat_cs._simp_1_1
+#print axioms Obelisk.AnyMedium.flat_cs._simp_1_2
+#print axioms Obelisk.AnyMedium.flat_cs._simp_1_3
+#print axioms Obelisk.AnyMedium.flat_cs._simp_1_4
+#print axioms Obelisk.AnyMedium.flat_cs._simp_1_5
+#print axioms Obelisk.AnyMedium.flat_cs._simp_1_6
+#print axioms Obelisk.AnyMedium.flat_cs._simp_1_7
+#print axioms Obelisk.AnyMedium.flat_half_iff
+#print axioms Obelisk.AnyMedium.flat_half_le
+#print axioms Obelisk.AnyMedium.flat_irreducible_of_cast
+#print axioms Obelisk.AnyMedium.flat_le_arrival
+#print axioms Obelisk.AnyMedium.flat_level_eigen
+#print axioms Obelisk.AnyMedium.flat_level_iff
+#print axioms Obelisk.AnyMedium.flat_lit_unique
+#print axioms Obelisk.AnyMedium.flat_lossy
+#print axioms Obelisk.AnyMedium.flat_lossy._simp_1_1
+#print axioms Obelisk.AnyMedium.flat_lossy._simp_1_2
+#print axioms Obelisk.AnyMedium.flat_lossy._simp_1_3
+#print axioms Obelisk.AnyMedium.flat_lossy._simp_1_4
+#print axioms Obelisk.AnyMedium.flat_lossy._simp_1_5
+#print axioms Obelisk.AnyMedium.flat_lossy._simp_1_6
+#print axioms Obelisk.AnyMedium.flat_lossy._simp_1_7
+#print axioms Obelisk.AnyMedium.flat_no_switch_of
+#print axioms Obelisk.AnyMedium.flat_switch
+#print axioms Obelisk.AnyMedium.flat_switch_of_two
+#print axioms Obelisk.AnyMedium.flat_top
+#print axioms Obelisk.AnyMedium.flat_top_spec
+#print axioms Obelisk.AnyMedium.form
+#print axioms Obelisk.AnyMedium.form_nonneg
+#print axioms Obelisk.AnyMedium.form_symm
+#print axioms Obelisk.AnyMedium.harm_log
+#print axioms Obelisk.AnyMedium.harm_one
+#print axioms Obelisk.AnyMedium.harm_one._proof_1_1
+#print axioms Obelisk.AnyMedium.harmonic_lt
+#print axioms Obelisk.AnyMedium.irreducible_of_hub
+#print axioms Obelisk.AnyMedium.level_iff
+#print axioms Obelisk.AnyMedium.log_choose_sum
+#print axioms Obelisk.AnyMedium.log_choose_sum._proof_1_1
+#print axioms Obelisk.AnyMedium.lossK
+#print axioms Obelisk.AnyMedium.lossK._proof_1
+#print axioms Obelisk.AnyMedium.lossK_sum
+#print axioms Obelisk.AnyMedium.loss_counterexample
+#print axioms Obelisk.AnyMedium.lower_of_bound
+#print axioms Obelisk.AnyMedium.mean_arrival
+#print axioms Obelisk.AnyMedium.mid_dev
+#print axioms Obelisk.AnyMedium.mid_dev._simp_1_1
+#print axioms Obelisk.AnyMedium.mid_dev._simp_1_2
+#print axioms Obelisk.AnyMedium.mid_dev._simp_1_3
+#print axioms Obelisk.AnyMedium.mid_dev._simp_1_4
+#print axioms Obelisk.AnyMedium.mid_dev._simp_1_5
+#print axioms Obelisk.AnyMedium.mid_dev._simp_1_6
+#print axioms Obelisk.AnyMedium.mid_dev._simp_1_7
+#print axioms Obelisk.AnyMedium.placeT_nonneg
+#print axioms Obelisk.AnyMedium.prod_desc
+#print axioms Obelisk.AnyMedium.prod_desc._f
+#print axioms Obelisk.AnyMedium.prod_desc._proof_1_3
+#print axioms Obelisk.AnyMedium.prod_desc.match_1_1
+#print axioms Obelisk.AnyMedium.quad_form
+#print axioms Obelisk.AnyMedium.quad_of_weig
+#print axioms Obelisk.AnyMedium.quad_surf
+#print axioms Obelisk.AnyMedium.reach
+#print axioms Obelisk.AnyMedium.ret
+#print axioms Obelisk.AnyMedium.ret_eq
+#print axioms Obelisk.AnyMedium.ret_eq_arrival
+#print axioms Obelisk.AnyMedium.sharp_arrival_attained
+#print axioms Obelisk.AnyMedium.sharp_arrival_le
+#print axioms Obelisk.AnyMedium.sharp_level_iff
+#print axioms Obelisk.AnyMedium.sharp_level_iff._proof_1_1
+#print axioms Obelisk.AnyMedium.sharp_top
+#print axioms Obelisk.AnyMedium.smearF
+#print axioms Obelisk.AnyMedium.smearF_nonneg
+#print axioms Obelisk.AnyMedium.smearK
+#print axioms Obelisk.AnyMedium.smearK_cast_pos
+#print axioms Obelisk.AnyMedium.smearK_lossless
+#print axioms Obelisk.AnyMedium.smearK_lossless._proof_1_2
+#print axioms Obelisk.AnyMedium.smearK_lossless._simp_1_1
+#print axioms Obelisk.AnyMedium.smearK_nonneg
+#print axioms Obelisk.AnyMedium.smear_arrival_le
+#print axioms Obelisk.AnyMedium.smear_arrival_le._proof_1_1
+#print axioms Obelisk.AnyMedium.smear_arrival_le._proof_1_2
+#print axioms Obelisk.AnyMedium.smear_arrival_zero
+#print axioms Obelisk.AnyMedium.smear_arrival_zero._proof_1_1
+#print axioms Obelisk.AnyMedium.smear_arrival_zero_lt
+#print axioms Obelisk.AnyMedium.smear_arrival_zero_lt._proof_1
+#print axioms Obelisk.AnyMedium.smear_half_lt
+#print axioms Obelisk.AnyMedium.smear_inner
+#print axioms Obelisk.AnyMedium.smear_irreducible
+#print axioms Obelisk.AnyMedium.smear_small
+#print axioms Obelisk.AnyMedium.smear_step_a
+#print axioms Obelisk.AnyMedium.smear_top
+#print axioms Obelisk.AnyMedium.strip_pos
+#print axioms Obelisk.AnyMedium.sum_area
+#print axioms Obelisk.AnyMedium.sum_arrival
+#print axioms Obelisk.AnyMedium.sum_coneA
+#print axioms Obelisk.AnyMedium.sum_ge_fin
+#print axioms Obelisk.AnyMedium.sum_ge_fin._simp_1_1
+#print axioms Obelisk.AnyMedium.sum_ge_fin._simp_1_2
+#print axioms Obelisk.AnyMedium.sum_ge_fin._simp_1_3
+#print axioms Obelisk.AnyMedium.sum_half
+#print axioms Obelisk.AnyMedium.sum_half_sq
+#print axioms Obelisk.AnyMedium.sum_le_fin
+#print axioms Obelisk.AnyMedium.sum_le_fin._proof_1_3
+#print axioms Obelisk.AnyMedium.sum_le_fin._simp_1_1
+#print axioms Obelisk.AnyMedium.sum_le_fin._simp_1_2
+#print axioms Obelisk.AnyMedium.sum_reach
+#print axioms Obelisk.AnyMedium.sum_tri
+#print axioms Obelisk.AnyMedium.sum_volP
+#print axioms Obelisk.AnyMedium.surf
+#print axioms Obelisk.AnyMedium.surf_bound_iff
+#print axioms Obelisk.AnyMedium.surf_coneK
+#print axioms Obelisk.AnyMedium.surf_eig_iff
+#print axioms Obelisk.AnyMedium.surf_eig_iff._simp_1_1
+#print axioms Obelisk.AnyMedium.surf_eig_iff._simp_1_2
+#print axioms Obelisk.AnyMedium.surf_eig_iff._simp_1_3
+#print axioms Obelisk.AnyMedium.surf_eig_iff._simp_1_4
+#print axioms Obelisk.AnyMedium.surf_eig_iff._simp_1_5
+#print axioms Obelisk.AnyMedium.surf_eig_iff._simp_1_6
+#print axioms Obelisk.AnyMedium.surf_eig_iff._simp_1_7
+#print axioms Obelisk.AnyMedium.surf_eq
+#print axioms Obelisk.AnyMedium.switch_any
+#print axioms Obelisk.AnyMedium.switch_any._simp_1_1
+#print axioms Obelisk.AnyMedium.switch_any._simp_1_2
+#print axioms Obelisk.AnyMedium.switch_any._simp_1_3
+#print axioms Obelisk.AnyMedium.switch_any._simp_1_4
+#print axioms Obelisk.AnyMedium.switch_any._simp_1_5
+#print axioms Obelisk.AnyMedium.switch_any._simp_1_6
+#print axioms Obelisk.AnyMedium.switch_any._simp_1_7
+#print axioms Obelisk.AnyMedium.top_le_of_back
+#print axioms Obelisk.AnyMedium.top_nonneg
+#print axioms Obelisk.AnyMedium.top_unique
+#print axioms Obelisk.AnyMedium.tri_le_one
+#print axioms Obelisk.AnyMedium.tri_out
+#print axioms Obelisk.AnyMedium.volP_nonneg
