@@ -92,6 +92,9 @@ Lean core only, no Mathlib.
     (`PermanentLevel`); walk parity for cube and mirror edges (`EdgeParity`, from v5 branch
     `codex/edge-parity`); the first returned arrival (`ReturnedArrival`, from the December 2031
     research folder). v5's vocabulary ("wall", "sealed", "45°") stays in those files as v5's.
+  - **New in v6:** the setpoint counterexample (`SetpointPairing`): two admissible preparations
+    with the same endpoint record and different pairings, and no label. It limits the reading of
+    `NonInvertibility` to fusion-rule models.
   - **`Readings/Pairing/`**, from the v5 locality workspace (kept unbuilt on branch
     `archive/arkenos-locality` until now): cells as sites touching by a ratio `ρ`, a concrete
     Pauli instance of the locality axioms, cell configurations as endpoint singlet states, the

@@ -21,10 +21,11 @@ the sandwich reading, four endpoints labelled `a, ā, a, ā` have a pairing spac
 
 Once rigidity is assumed the arithmetic is short. The reading holds inside fusion-rule models
 only: there, "pairing information" and "non-invertible label" are the same condition. It does not
-hold for the primitives in general. A counterexample built from the two setpoints (pairing
-information with no non-invertible label) is reported in the owner's local `lane/` folder; it is not
-in this repository and is not checked here. So this file does not show that the founding sentence
-needs a non-invertible symmetry.
+hold for the primitives in general. `Readings/SetpointPairing.lean` proves a counterexample built
+from the two setpoints: two admissible preparations with the same endpoint record and different
+pairings, and no label at all (`Obelisk.SetpointPairing.setpoint_pairing_without_labels`; first
+stated as a hand argument in a Codex audit of 5 December). So this file does not show that the
+founding sentence needs a non-invertible symmetry.
 -/
 namespace Obelisk.Sandwich
 
@@ -84,9 +85,11 @@ def FusionRules.pairingDim (F : FusionRules) (a : Nat) : Nat :=
 def FusionRules.Invertible (F : FusionRules) (a : Nat) : Prop :=
   ∀ c, 0 < c → c ≤ F.rank → F.N a (F.dual a) c = 0
 
-/-- **Non-invertibility theorem.** The pairing space of `a, ā, a, ā` is one-dimensional exactly
-when `a` is invertible. So two pairings with equal endpoints can differ only for non-invertible
-labels. -/
+/-- **Non-invertibility theorem.** Inside a fusion-rule model, the pairing space of `a, ā, a, ā`
+is one-dimensional exactly when `a` is invertible. So, in such a model, two fusion channels with
+equal endpoint labels can differ only for a non-invertible label. This is not a statement about
+Obelisk's cells: `Obelisk.SetpointPairing.setpoint_pairing_without_labels` gives two pairings with
+equal endpoints and no label. -/
 theorem pairingDim_eq_one_iff (F : FusionRules) (a : Nat) (ha : a ≤ F.rank) :
     F.pairingDim a = 1 ↔ F.Invertible a := by
   let g : Nat → Nat := fun c => F.N a (F.dual a) c * F.N a (F.dual a) c

@@ -175,6 +175,11 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   histories with the same seam shape that a later probe tells apart are the same state.
 - The entropic order parameter of JHEP06(2026)083. Its fusion data is cited in `Fusion.Ising` and
   `Cocycles.Hexagon`; the entropic part is not used.
+- Whether the setpoint matchings of `Readings.SetpointPairing` and the fusion channels of
+  `Readings.NonInvertibility` can live in one model. A hand argument says not with depths as
+  labels: `P` needs `ℓ c = dual (ℓ a)`, `Q` needs `ℓ d = dual (ℓ a)`, and `c ≠ d`. With one label
+  on every line the depths are lost. So calling both "pairing information" is an analogy. Not in
+  Lean.
 
 ### Locality and dynamics
 - Lieb–Robinson on the fields. `Readings.Locality` and `Readings.CellTouching` are about cells.
@@ -326,10 +331,17 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
     sharp minimum heat budget (insulated model).
   - `codex/old-pad-exterior-ceilings`: a passive exterior skin reproduces every raw return of the
     switched positive-contact model; ceiling 3.000001 per unit heat at either pad (16, 32 bins).
-  - The encounter loop (*computed*, 5 December): ordinary coherent memory won all 2,496 matched
-    comparisons; no cone won. The owner asked for this negative to be recorded. The later backup
-    snapshot below claims a "certified accuracy advantage" of 75.13 % against a 75 % ceiling; it is
-    unreviewed and contradicts the negative until someone reconciles the two.
+  - The encounter loop (*computed*, 5 December; unreviewed). Two results on one task (one unknown
+    qubit; whether X or Z is wanted is told only after the write). They use different hosts and
+    different baselines, so both can hold, and neither shows a cone beating coherent memory.
+    (1) First: on the equal-half cone, one selected policy scores 75.13 % against the 75 %
+    ceiling for measuring early and keeping one classical bit. The same file names an ideal intact
+    quantum memory (85.36 %) as the stronger rival (`backup/codex-encounter-loop-20261205`,
+    `arena/encounter_loop/README.md`). (2) Second, citing (1): on MonotoneNull (not a cone), with
+    13 noisy simulated devices, ordinary coherent two-mode memory (83.18 %) won all 2,496 matched
+    accuracy/resource comparisons; no cone won. (2) is in the owner's Codex research folder
+    (`2026-12-04-obelisk-loop/MATCHED-COMPARISON-VERDICT.md`), not in any commit. The owner asked
+    for this negative to be recorded.
   - `codex/four-block-pairing` (pushed 7 December): the four-block odd ℤ/4 gluing codes, 935 orbits,
     7 with perfect matchings in both chiralities, and a boundary-pair bridge. Only the
     supersymmetric stratum had a fresh reviewer.
@@ -390,6 +402,10 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
   inverse-square potentials; the two ways out are weight `r²` and angular order `1/2`.
 - An earlier fold theorem used `r = 1` as a no-flow hypothesis; that hypothesis is a wall, so
   the proof does not stand as written.
+- Pairing information on the primitives does not need a non-invertible label: two admissible
+  preparations with the same endpoint record differ in pairing, with no label at all
+  (`Readings.SetpointPairing`, proved). `Readings.NonInvertibility` reads "pairing information"
+  as "non-invertible label" only inside fusion-rule models.
 - Empirical: no held-out win over matched rivals on four comparisons (v3); cone labels lost to
   generic ones (v2); the setpoint pair tied its rotated copy; classical beat quantum 30 of 30.
 
