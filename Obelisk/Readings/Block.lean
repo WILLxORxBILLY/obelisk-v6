@@ -32,6 +32,11 @@ of `Obelisk.Readings.PermanentCone`), so in every ordered field, the rationals i
 4. `perm_cell`: on a cell, `perm = bethe + (1 − h)²`.
    `perm_contract`, `bethe_contract`: under `Obelisk.contract c`, both scale by `c²`.
    `pair_contract`: so the pair `(perm, bethe)` is fixed up to that factor (cross-product form).
+   `det_contract`: the determinant scales by `c²` too.
+   From `BetheSwap.lean`, for any table: `bethe2_le_perm2` (when `0 ≤ ad`, `0 ≤ bc`),
+   `perm2_le_two_bethe2`, `tie_iff_det_zero` (`perm = 2 · bethe ↔ det = 0`). On the meridian:
+   `bethe_interior_le` (`0 ≤ r ≤ 1 − h`: `bethe = (1 − h)²`), `bethe_swapSide` and `perm_gap`
+   (`0 ≤ 1 − h ≤ r`: `bethe = r²`, `perm = bethe + (1 − h)²`), with no cell hypothesis.
 5. From `Candidates.lean` (referee chat of 6 Dec 2026), restated over the ordered ring and
    joined to the block:
    * The (2, 2) form. For the table `α·1 + β·swap + γ·σ_z + δ·ε`, `ε = [[0, −1], [1, 0]]`:
@@ -116,6 +121,10 @@ theorem det_swap (pt : Pt α Θ) : det (swap pt) = -det pt := by
 /-- **4. Under `contract c` the permanent scales by `c²`.** -/
 theorem perm_contract (c : α) (pt : Pt α Θ) : perm (contract c pt) = c ^ 2 * perm pt := by
   rw [perm_eq, perm_eq, contract_D]; simp only [contract]; grind
+
+/-- Under `contract c` the determinant scales by `c²` too (`BetheSwap.det_scale`). -/
+theorem det_contract (c : α) (pt : Pt α Θ) : det (contract c pt) = c ^ 2 * det pt := by
+  rw [det_eq, det_eq, contract_D]; simp only [contract]; grind
 
 end Algebra
 
@@ -237,6 +246,51 @@ the two ratios agree, in cross-product form. -/
 theorem pair_contract (c : α) (pt : Pt α Θ) :
     perm (contract c pt) * bethe pt = perm pt * bethe (contract c pt) := by
   rw [perm_contract, bethe_contract]; grind
+
+
+/-! ### From `BetheSwap.lean`: any 2 × 2 table, and the meridian with `D ≤ r` -/
+
+/-- `bethe ≤ perm` when both products are non-negative. -/
+theorem bethe2_le_perm2 (a b c d : α) (h1 : 0 ≤ a * d) (h2 : 0 ≤ b * c) :
+    bethe2 a b c d ≤ perm2 a b c d := by
+  unfold bethe2 perm2
+  by_cases h : a * d ≤ b * c <;> simp only [h, ↓reduceIte] <;> grind
+
+/-- `perm ≤ 2 · bethe`, for every table. -/
+theorem perm2_le_two_bethe2 (a b c d : α) : perm2 a b c d ≤ 2 * bethe2 a b c d := by
+  unfold bethe2 perm2
+  by_cases h : a * d ≤ b * c <;> simp only [h, ↓reduceIte] <;> grind
+
+omit [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] in
+/-- **The tie `perm = 2 · bethe` holds exactly when `det = 0`**, for every table. -/
+theorem tie_iff_det_zero (a b c d : α) : perm2 a b c d = 2 * bethe2 a b c d ↔ det2 a b c d = 0 := by
+  unfold bethe2 perm2 det2
+  by_cases h : a * d ≤ b * c <;> simp only [h, ↓reduceIte] <;> grind
+
+/-- `0 ≤ x ≤ y → x² ≤ y²`. -/
+theorem sq_le_sq_of_le (x y : α) (hx : 0 ≤ x) (h : x ≤ y) : x ^ 2 ≤ y ^ 2 := by
+  have h1 := OrderedRing.mul_le_mul_of_nonneg_left h hx
+  have h2 := OrderedRing.mul_le_mul_of_nonneg_right h (Std.le_trans hx h)
+  grind
+
+/-- **Interior and boundary (`0 ≤ r ≤ 1 − h`): `bethe = (1 − h)²`.** -/
+theorem bethe_interior_le (pt : Pt α Θ) (hr : 0 ≤ pt.r) (hi : pt.r ≤ 1 - pt.h) :
+    bethe pt = (1 - pt.h) ^ 2 := by
+  have := sq_le_sq_of_le pt.r (1 - pt.h) hr hi
+  rw [bethe_eq]
+  by_cases h : (1 - pt.h) ^ 2 ≤ pt.r ^ 2
+  · simp only [h, ↓reduceIte]; exact Std.le_antisymm this h
+  · simp only [h, ↓reduceIte]
+
+/-- **Swap side (`0 ≤ 1 − h ≤ r`): `bethe = r²`.** Holds on every cell (`bethe_cell`). -/
+theorem bethe_swapSide (pt : Pt α Θ) (hD : 0 ≤ 1 - pt.h) (h : 1 - pt.h ≤ pt.r) :
+    bethe pt = pt.r ^ 2 := by
+  rw [bethe_eq]; simp only [sq_le_sq_of_le _ _ hD h, ↓reduceIte]
+
+/-- **Swap side: the gap `perm − bethe` is `(1 − h)²`.** `perm_cell` is the case of a cell. -/
+theorem perm_gap (pt : Pt α Θ) (hD : 0 ≤ 1 - pt.h) (h : 1 - pt.h ≤ pt.r) :
+    perm pt = bethe pt + (1 - pt.h) ^ 2 := by
+  rw [bethe_swapSide pt hD h, perm_eq]; grind
 
 end Order
 

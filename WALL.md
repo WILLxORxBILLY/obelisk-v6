@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 425 theorems, 228 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 469 theorems, 238 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -1902,6 +1902,300 @@ Definitions locked: `perm2`, `table2`, `permAt`.
   Obelisk.Readings.PermanentCone.perm_boundary {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
     [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) (hh : pt.h ≤ 1) :
     Obelisk.Readings.PermanentCone.permAt pt = 2 ↔ pt.r = 1 - pt.h
+  ```
+
+### Reading: the block [[1 − h, r], [r, 1 − h]] of a point, its permanent and Bethe value
+`Obelisk/Readings/Block.lean`
+Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`, `om`, `mul2`, `Psd2`.
+- `Obelisk.Readings.Block.perm_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.perm_eq {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.perm pt = (1 - pt.h) ^ 2 + pt.r ^ 2
+  ```
+- `Obelisk.Readings.Block.det_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.det_eq {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.det pt = (1 - pt.h) ^ 2 - pt.r ^ 2
+  ```
+- `Obelisk.Readings.Block.two_det_eq_permAt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.two_det_eq_permAt {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) :
+    2 * Obelisk.Readings.Block.det pt = Obelisk.Readings.PermanentCone.permAt pt - 2
+  ```
+- `Obelisk.Readings.Block.block_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.block_swap {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.block (Obelisk.swap pt) = Obelisk.Readings.Block.colSwap (Obelisk.Readings.Block.block pt)
+  ```
+- `Obelisk.Readings.Block.perm2_colSwap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.perm2_colSwap {α : Type} [Lean.Grind.CommRing α] (a b c d : α) :
+    Obelisk.Readings.PermanentCone.perm2 b a d c = Obelisk.Readings.PermanentCone.perm2 a b c d
+  ```
+- `Obelisk.Readings.Block.det2_colSwap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.det2_colSwap {α : Type} [Lean.Grind.CommRing α] (a b c d : α) :
+    Obelisk.Readings.Block.det2 b a d c = -Obelisk.Readings.Block.det2 a b c d
+  ```
+- `Obelisk.Readings.Block.perm_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.perm_swap {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.perm (Obelisk.swap pt) = Obelisk.Readings.Block.perm pt
+  ```
+- `Obelisk.Readings.Block.det_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.det_swap {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.det (Obelisk.swap pt) = -Obelisk.Readings.Block.det pt
+  ```
+- `Obelisk.Readings.Block.perm_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.perm_contract {α Θ : Type} [Lean.Grind.CommRing α] (c : α) (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.perm (Obelisk.contract c pt) = c ^ 2 * Obelisk.Readings.Block.perm pt
+  ```
+- `Obelisk.Readings.Block.det_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.det_contract {α Θ : Type} [Lean.Grind.CommRing α] (c : α) (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.det (Obelisk.contract c pt) = c ^ 2 * Obelisk.Readings.Block.det pt
+  ```
+- `Obelisk.Readings.Block.bethe2_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.bethe2_comm {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (a b c d : α) :
+    Obelisk.Readings.Block.bethe2 b a d c = Obelisk.Readings.Block.bethe2 a b c d
+  ```
+- `Obelisk.Readings.Block.bethe_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.bethe_swap {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.bethe (Obelisk.swap pt) = Obelisk.Readings.Block.bethe pt
+  ```
+- `Obelisk.Readings.Block.bethe_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.bethe_eq {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.bethe pt = if (1 - pt.h) ^ 2 ≤ pt.r ^ 2 then pt.r ^ 2 else (1 - pt.h) ^ 2
+  ```
+- `Obelisk.Readings.Block.sq_lt_sq_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.sq_lt_sq_iff {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (u v : α) (hu : 0 ≤ u) (hv : 0 ≤ v) : v ^ 2 < u ^ 2 ↔ v < u
+  ```
+- `Obelisk.Readings.Block.sq_eq_sq_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.sq_eq_sq_iff {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (u v : α) (hu : 0 ≤ u) (hv : 0 ≤ v) : v ^ 2 = u ^ 2 ↔ v = u
+  ```
+- `Obelisk.Readings.Block.bethe_interior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.bethe_interior {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) (hi : pt.r < 1 - pt.h) :
+    Obelisk.Readings.Block.bethe pt = (1 - pt.h) ^ 2
+  ```
+- `Obelisk.Readings.Block.sq_le_sq_cell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.sq_le_sq_cell {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hc : Obelisk.IsCell pt) :
+    (1 - pt.h) ^ 2 ≤ pt.r ^ 2
+  ```
+- `Obelisk.Readings.Block.bethe_cell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.bethe_cell {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hc : Obelisk.IsCell pt) :
+    Obelisk.Readings.Block.bethe pt = pt.r ^ 2
+  ```
+- `Obelisk.Readings.Block.tie_iff_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.tie_iff_boundary {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) (hh : pt.h ≤ 1) :
+    Obelisk.Readings.Block.perm pt = 2 * Obelisk.Readings.Block.bethe pt ↔ pt.r = 1 - pt.h
+  ```
+- `Obelisk.Readings.Block.perm_cell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.perm_cell {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hc : Obelisk.IsCell pt) :
+    Obelisk.Readings.Block.perm pt = Obelisk.Readings.Block.bethe pt + (1 - pt.h) ^ 2
+  ```
+- `Obelisk.Readings.Block.sq_mul_le_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.sq_mul_le_iff {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (c u v : α) (hc : c ≠ 0) : c ^ 2 * u ≤ c ^ 2 * v ↔ u ≤ v
+  ```
+- `Obelisk.Readings.Block.bethe_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.bethe_contract {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (c : α) (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.bethe (Obelisk.contract c pt) = c ^ 2 * Obelisk.Readings.Block.bethe pt
+  ```
+- `Obelisk.Readings.Block.pair_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.pair_contract {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (c : α) (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.perm (Obelisk.contract c pt) * Obelisk.Readings.Block.bethe pt =
+      Obelisk.Readings.Block.perm pt * Obelisk.Readings.Block.bethe (Obelisk.contract c pt)
+  ```
+- `Obelisk.Readings.Block.bethe2_le_perm2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.bethe2_le_perm2 {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (a b c d : α) (h1 : 0 ≤ a * d) (h2 : 0 ≤ b * c) :
+    Obelisk.Readings.Block.bethe2 a b c d ≤ Obelisk.Readings.PermanentCone.perm2 a b c d
+  ```
+- `Obelisk.Readings.Block.perm2_le_two_bethe2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.perm2_le_two_bethe2 {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (a b c d : α) :
+    Obelisk.Readings.PermanentCone.perm2 a b c d ≤ 2 * Obelisk.Readings.Block.bethe2 a b c d
+  ```
+- `Obelisk.Readings.Block.tie_iff_det_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.tie_iff_det_zero {α : Type} [Lean.Grind.CommRing α] [LE α] (a b c d : α) :
+    Obelisk.Readings.PermanentCone.perm2 a b c d = 2 * Obelisk.Readings.Block.bethe2 a b c d ↔
+      Obelisk.Readings.Block.det2 a b c d = 0
+  ```
+- `Obelisk.Readings.Block.sq_le_sq_of_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.sq_le_sq_of_le {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (x y : α) (hx : 0 ≤ x) (h : x ≤ y) : x ^ 2 ≤ y ^ 2
+  ```
+- `Obelisk.Readings.Block.bethe_interior_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.bethe_interior_le {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) (hi : pt.r ≤ 1 - pt.h) :
+    Obelisk.Readings.Block.bethe pt = (1 - pt.h) ^ 2
+  ```
+- `Obelisk.Readings.Block.bethe_swapSide` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.bethe_swapSide {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hD : 0 ≤ 1 - pt.h) (h : 1 - pt.h ≤ pt.r) :
+    Obelisk.Readings.Block.bethe pt = pt.r ^ 2
+  ```
+- `Obelisk.Readings.Block.perm_gap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.perm_gap {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hD : 0 ≤ 1 - pt.h) (h : 1 - pt.h ≤ pt.r) :
+    Obelisk.Readings.Block.perm pt = Obelisk.Readings.Block.bethe pt + (1 - pt.h) ^ 2
+  ```
+- `Obelisk.Readings.Block.perm_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.perm_form {α : Type} [Lean.Grind.CommRing α] (al be ga de : α) :
+    Obelisk.Readings.PermanentCone.perm2 (al + ga) (be - de) (be + de) (al - ga) = al * al + be * be - ga * ga - de * de
+  ```
+- `Obelisk.Readings.Block.det_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.det_form {α : Type} [Lean.Grind.CommRing α] (al be ga de : α) :
+    Obelisk.Readings.Block.det2 (al + ga) (be - de) (be + de) (al - ga) = al * al - be * be - ga * ga + de * de
+  ```
+- `Obelisk.Readings.Block.det_is_perm_flipped` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.det_is_perm_flipped {α : Type} [Lean.Grind.CommRing α] (a b c d : α) :
+    Obelisk.Readings.Block.det2 a b c d = Obelisk.Readings.PermanentCone.perm2 a (-b) c d
+  ```
+- `Obelisk.Readings.Block.block_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.block_form {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.block pt = (1 - pt.h + 0, pt.r - 0, pt.r + 0, 1 - pt.h - 0)
+  ```
+- `Obelisk.Readings.Block.unit_square_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.unit_square_perm {α : Type} [Lean.Grind.CommRing α] (m s p q : α) :
+    Obelisk.Readings.PermanentCone.perm2 (m + s + p + q) (m - s + p - q) (m - s - p + q) (m + s - p - q) =
+      2 * (m * m + s * s - p * p - q * q)
+  ```
+- `Obelisk.Readings.Block.unit_square_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.unit_square_det {α : Type} [Lean.Grind.CommRing α] (m s p q : α) :
+    Obelisk.Readings.Block.det2 (m + s + p + q) (m - s + p - q) (m - s - p + q) (m + s - p - q) = 4 * m * s - 4 * p * q
+  ```
+- `Obelisk.Readings.Block.det_table2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.det_table2 {α : Type} [Lean.Grind.CommRing α] (s p q : α) :
+    Obelisk.Readings.Block.det2 (1 + (Obelisk.Readings.PermanentCone.table2 s p q).fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 s p q).snd.fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 s p q).snd.snd.fst)
+        (1 + (Obelisk.Readings.PermanentCone.table2 s p q).snd.snd.snd) =
+      4 * (s - p * q)
+  ```
+- `Obelisk.Readings.Block.signed_swap_keeps` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.signed_swap_keeps {α : Type} [Lean.Grind.CommRing α] (a al b be : α) :
+    Obelisk.Readings.Block.om al (-a) be (-b) = Obelisk.Readings.Block.om a al b be
+  ```
+- `Obelisk.Readings.Block.plain_swap_negates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.plain_swap_negates {α : Type} [Lean.Grind.CommRing α] (a al b be : α) :
+    Obelisk.Readings.Block.om al a be b = -Obelisk.Readings.Block.om a al b be
+  ```
+- `Obelisk.Readings.Block.clifford_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.clifford_square {α : Type} [Lean.Grind.CommRing α] (a b : α) :
+    Obelisk.Readings.Block.mul2 (a, b, b, -a) (a, b, b, -a) = (a * a + b * b, 0, 0, a * a + b * b)
+  ```
+- `Obelisk.Readings.Block.block_clifford` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.block_clifford {α Θ : Type} [Lean.Grind.CommRing α] (pt : Obelisk.Pt α Θ) :
+    Obelisk.Readings.Block.block pt = (1 - pt.h + 0, pt.r, pt.r, 1 - pt.h - 0)
+  ```
+- `Obelisk.Readings.Block.plain_swap_keeps_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.plain_swap_keeps_iff (n : Int) :
+    (∀ (a al b be : Int), n ∣ Obelisk.Readings.Block.om al a be b - Obelisk.Readings.Block.om a al b be) ↔ n ∣ 2
+  ```
+- `Obelisk.Readings.Block.clifford_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.clifford_cone {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (t a b : α) :
+    Obelisk.Readings.Block.Psd2 (t + a) b (t - a) ↔ 0 ≤ t ∧ a * a + b * b ≤ t * t
+  ```
+- `Obelisk.Readings.Block.block_psd_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Block.block_psd_iff {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (pt : Obelisk.Pt α Θ) (hr : 0 ≤ pt.r) :
+    Obelisk.Readings.Block.Psd2 (Obelisk.Readings.Block.block pt).fst (Obelisk.Readings.Block.block pt).snd.fst
+        (Obelisk.Readings.Block.block pt).snd.snd.snd ↔
+      pt.r ≤ 1 - pt.h
   ```
 
 ## Sums

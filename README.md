@@ -65,6 +65,12 @@ Lean core only, no Mathlib.
     for the unit square `s` and the two profiles `p, q`. Read on a point, it is above 2 exactly in
     the interior, equal to 2 exactly on the boundary, below 2 exactly outside, and `perm − 2` is
     odd under the swap.
+  - `Readings/Block.lean` selects the table `[[1 − h, r], [r, 1 − h]]` for a point and defines
+    `bethe = max(ad, bc)` (proof that this is the Bethe permanent: `analysis/bethe`, not imported).
+    `2 · det = permAt − 2`; the swap is the column swap (keeps perm and bethe, negates det);
+    `bethe = (1 − h)²` inside, `r²` on cells; `perm = 2 · bethe` exactly on the boundary; under
+    `contract c` perm, bethe and det scale by `c²`. With the (2, 2) forms, the unit-square
+    determinant rival, the two swaps of the alternating form and the two-generator Clifford cone.
   - `Readings/CellPermanent.lean` adds the permanent. On the cells, the second-order term of
     `perm(J + t)` has a null direction for every `n ≥ 3`: it lives on the row of cells nearest
     `A` and the column on the cylinder, with `+1` and `−1` at the two ends of the boundary.
