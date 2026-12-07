@@ -42,8 +42,10 @@ header says the same.
 - `Obelisk.Symmetry` shows every relabelling of `θ` preserves every predicate and commutes with
   the swap. No theorem relates different meridians beyond that.
 - v5 PR 69's `metric-free-core.md`: statements 1 to 5 are in Lean (`Obelisk.BaseNorm`,
-  `Obelisk.ScaleGauge`). Statements 6 (volume ratios) and 7 (a Euclidean metric from the
-  log-barrier) need measure and calculus and are not.
+  `Obelisk.ScaleGauge`). Statement 6 (volume ratios) needs measure and is not. Statement 7 (a
+  Euclidean metric from the log-barrier): `Analysis.LogBarrier` proves only that at unit slope the
+  second partials of `−log(D² − r²)` at `(1, 0)` form `2 · I`. Not proved: the Fréchet Hessian,
+  any other point, and that this Hessian is the cone's metric. The v5 file was not read.
 - Still in obelisk-v5 and not ported: the measure and volume files, the dynamics files, and the
   remaining distance statements of `SlopeFamily` (isometry, reflection, slice duality).
 

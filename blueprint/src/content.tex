@@ -568,3 +568,10 @@ Real analysis on Mathlib. Each module here is a reading: it chooses a chart the 
   \uses{def:fold-chart}
   For $0 \le x \le y \le 1$: the loss is $\ge 0$, and $0$ exactly when $x = y$. For $0 < x$ it is $< \log 2$; at $(0,1)$ it is $\log 2$. Its mixed second difference is $0$.
 \end{theorem}
+
+\begin{theorem}[The log-barrier Hessian at $(1,0)$]
+  \label{thm:barrier-hessian}
+  \lean{ObeliskV6.Analysis.LogBarrier.barrier_hessian, ObeliskV6.Analysis.LogBarrier.hess_DD, ObeliskV6.Analysis.LogBarrier.hess_rr, ObeliskV6.Analysis.LogBarrier.hess_Dr, ObeliskV6.Analysis.LogBarrier.hess_rD}
+  \leanok
+  At unit slope the barrier is $-\log(D^2 - r^2)$. At $(D, r) = (1, 0)$ its matrix of second partials is $2I$.
+\end{theorem}

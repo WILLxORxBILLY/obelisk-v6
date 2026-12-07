@@ -22,3 +22,4 @@ import ObeliskV6.Bridges.Exchange
 import ObeliskV6.Bridges.CellKernel
 import ObeliskV6.Smoke.Wick
 import ObeliskV6.Analysis.FoldBit
+import ObeliskV6.Analysis.LogBarrier
