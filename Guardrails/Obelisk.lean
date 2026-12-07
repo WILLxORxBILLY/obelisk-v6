@@ -4547,6 +4547,141 @@ info: Obelisk.Readings.CellPermanent.hook_radical (k : Nat) (hk : 1 ≤ k) (s : 
 #guard_msgs in
 #check Obelisk.Readings.CellPermanent.hook_radical
 
+/--
+info: def Obelisk.Readings.CellPermanent.topRow : Nat → Obelisk.EndpointKernel.Grid :=
+fun (k a b : Nat) => if a = 0 then if b = 0 then -(↑k : Rat) else 1 else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.CellPermanent.topRow
+
+/--
+info: 'Obelisk.Readings.CellPermanent.topRow_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.CellPermanent.topRow_row
+
+/--
+info: Obelisk.Readings.CellPermanent.topRow_row (k a : Nat) :
+  Obelisk.Readings.CellPermanent.rowOf (k + 2) (Obelisk.Readings.CellPermanent.topRow k) a = if a = 0 then 1 else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.CellPermanent.topRow_row
+
+/--
+info: 'Obelisk.Readings.CellPermanent.topRow_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.CellPermanent.topRow_col
+
+/--
+info: Obelisk.Readings.CellPermanent.topRow_col (k b : Nat) :
+  Obelisk.Readings.CellPermanent.colOf (k + 2) (Obelisk.Readings.CellPermanent.topRow k) b =
+    if b = 0 then -(↑k : Rat) else 1
+-/
+#guard_msgs in
+#check Obelisk.Readings.CellPermanent.topRow_col
+
+/--
+info: 'Obelisk.Readings.CellPermanent.topRow_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.CellPermanent.topRow_total
+
+/--
+info: Obelisk.Readings.CellPermanent.topRow_total (k : Nat) :
+  Obelisk.Readings.CellPermanent.total (k + 2) (Obelisk.Readings.CellPermanent.topRow k) = 1
+-/
+#guard_msgs in
+#check Obelisk.Readings.CellPermanent.topRow_total
+
+/--
+info: 'Obelisk.Readings.CellPermanent.topRow_G_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.CellPermanent.topRow_G_zero
+
+/--
+info: Obelisk.Readings.CellPermanent.topRow_G_zero (k a' b' : Nat) (hab : a' ≤ b') (hb : b' < k + 2) :
+  Obelisk.Readings.CellPermanent.G (k + 2) (Obelisk.Readings.CellPermanent.topRow k) a' b' = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.CellPermanent.topRow_G_zero
+
+/--
+info: 'Obelisk.Readings.CellPermanent.topRow_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.CellPermanent.topRow_null
+
+/--
+info: Obelisk.Readings.CellPermanent.topRow_null (k : Nat) (w : Obelisk.EndpointKernel.Grid) :
+  Obelisk.Readings.CellPermanent.pair (k + 2) (Obelisk.Readings.CellPermanent.topRow k) w = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.CellPermanent.topRow_null
+
+/--
+info: 'Obelisk.Readings.CellPermanent.G_sub_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.CellPermanent.G_sub_smul
+
+/--
+info: Obelisk.Readings.CellPermanent.G_sub_smul (n : Nat) (v u : Obelisk.EndpointKernel.Grid) (c : Rat) (a' b' : Nat) :
+  Obelisk.Readings.CellPermanent.G n (fun (a b : Nat) => v a b - c * u a b) a' b' =
+    Obelisk.Readings.CellPermanent.G n v a' b' - c * Obelisk.Readings.CellPermanent.G n u a' b'
+-/
+#guard_msgs in
+#check Obelisk.Readings.CellPermanent.G_sub_smul
+
+/--
+info: 'Obelisk.Readings.CellPermanent.total_sub_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.CellPermanent.total_sub_smul
+
+/--
+info: Obelisk.Readings.CellPermanent.total_sub_smul (n : Nat) (v u : Obelisk.EndpointKernel.Grid) (c : Rat) :
+  (Obelisk.Readings.CellPermanent.total n fun (a b : Nat) => v a b - c * u a b) =
+    Obelisk.Readings.CellPermanent.total n v - c * Obelisk.Readings.CellPermanent.total n u
+-/
+#guard_msgs in
+#check Obelisk.Readings.CellPermanent.total_sub_smul
+
+/--
+info: 'Obelisk.Readings.CellPermanent.null_eq_topRow_hook' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.CellPermanent.null_eq_topRow_hook
+
+/--
+info: Obelisk.Readings.CellPermanent.null_eq_topRow_hook (k : Nat) (hk : 1 ≤ k) (v : Obelisk.EndpointKernel.Grid)
+  (hv : ∀ (w : Obelisk.EndpointKernel.Grid), Obelisk.Readings.CellPermanent.pair (k + 2) v w = 0) :
+  ∃ (s : Rat),
+    ∀ (a b : Nat),
+      a ≤ b →
+        b < k + 2 →
+          v a b =
+            Obelisk.Readings.CellPermanent.total (k + 2) v * Obelisk.Readings.CellPermanent.topRow k a b +
+              s * Obelisk.Readings.CellPermanent.hook k a b
+-/
+#guard_msgs in
+#check Obelisk.Readings.CellPermanent.null_eq_topRow_hook
+
+/--
+info: 'Obelisk.Readings.CellPermanent.topRow_hook_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.CellPermanent.topRow_hook_independent
+
+/--
+info: Obelisk.Readings.CellPermanent.topRow_hook_independent (k : Nat) (hk : 1 ≤ k) :
+  Obelisk.Readings.CellPermanent.total (k + 2) (Obelisk.Readings.CellPermanent.topRow k) = 1 ∧
+    Obelisk.Readings.CellPermanent.total (k + 2) (Obelisk.Readings.CellPermanent.hook k) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.CellPermanent.topRow_hook_independent
+
 /-! ## Reading: the 2 × 2 permanent puts the two fields on either side of the cone — `Obelisk/Readings/PermanentCone.lean` -/
 
 /--
