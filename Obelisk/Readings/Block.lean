@@ -32,28 +32,34 @@ of `Obelisk.Readings.PermanentCone`), so in every ordered field, the rationals i
 4. `perm_cell`: on a cell, `perm = bethe + (1 − h)²`.
    `perm_contract`, `bethe_contract`: under `Obelisk.contract c`, both scale by `c²`.
    `pair_contract`: so the pair `(perm, bethe)` is fixed up to that factor (cross-product form).
-5. Algebra of 2 × 2 tables, any commutative ring:
-   * `det2_split`, `perm2_split`: in the coordinates `a = t + x`, `d = t − x`, `b = y + z`,
-     `c = y − z`, both the determinant and the permanent are forms of signature (2, 2):
-     `det = t² − x² − y² + z²`, `perm = t² − x² + y² − z²`.
-   * `perm_table2` (in `PermanentCone`) is the unit-square identity
-     `perm(J + t) = 2 + 2(s² − p² − q²)`. Its determinant rival, `det_table2`:
-     `det(J + t) = 4(s − p·q)`. The determinant is linear in the square `s`: no cone.
-   * On the alternating form `ω(u, v) = u₁v₂ − u₂v₁`: the plain swap `(x, y) ↦ (y, x)` negates
-     `ω` (`omega_plainSwap`) and is an involution; the signed swap `(x, y) ↦ (−y, x)` keeps `ω`
-     (`omega_signedSwap`) and squares to `−1` (`signedSwap_sq`).
-   * The two-generator Clifford cone: `e₁ = [[1, 0], [0, −1]]`, `e₂ = [[0, 1], [1, 0]]` satisfy
-     `e₁² = e₂² = 1` (`e1_sq`, `e2_sq`), `e₁e₂ = −e₂e₁` (`e1e2_anti`). For `M = t·1 + x·e₁ + y·e₂`,
-     `det M = t² − x² − y²` (`det_clifford`), and `(x·e₁ + y·e₂)² = (x² + y²)·1`
-     (`clifford_square`). The block is `(1 − h)·1 + r·e₂` (`block_clifford`), so the boundary
-     `r = 1 − h` is where it meets the null cone `det = 0`.
+5. From `Candidates.lean` (referee chat of 6 Dec 2026), restated over the ordered ring and
+   joined to the block:
+   * The (2, 2) form. For the table `α·1 + β·swap + γ·σ_z + δ·ε`, `ε = [[0, −1], [1, 0]]`:
+     `perm_form`: `perm = α² + β² − γ² − δ²`; `det_form`: `det = α² − β² − γ² + δ²`;
+     `det_is_perm_flipped`: `det(a, b, c, d) = perm(a, −b, c, d)`. `block_form`: the block is
+     this table with `α = 1 − h`, `β = r`, `γ = δ = 0`.
+   * The unit-square identity, with mean `m`, square `s`, profiles `p`, `q`:
+     `unit_square_perm`: `perm = 2(m² + s² − p² − q²)`. Its determinant rival,
+     `unit_square_det`: `det = 4ms − 4pq`: the determinant pairs the square with the mean, not
+     with the profiles. `det_table2`: at `m = 1`, the table of `PermanentCone.perm_table2`,
+     `det(J + t) = 4(s − pq)`.
+   * The alternating form `om (a, a') (b, b') = a·b' − a'·b`. `signed_swap_keeps`: the signed swap
+     `(a, a') ↦ (a', −a)` keeps it. `plain_swap_negates`: the plain swap `(a, a') ↦ (a', a)`
+     negates it. `plain_swap_keeps_iff` (integers): the plain swap keeps it modulo `n` exactly
+     when `n ∣ 2`.
+   * The two-generator Clifford cone. `clifford_square`: `X = a·σ_z + b·σ_x` squares to
+     `(a² + b²)·1`. `clifford_cone`: `t·1 + X` is positive semidefinite (`Psd2`) exactly when
+     `0 ≤ t` and `a² + b² ≤ t²`. `block_clifford`: the block is `(1 − h)·1 + r·σ_x`.
+     `block_psd_iff`: for `0 ≤ r`, the block is positive semidefinite exactly when `r ≤ 1 − h`:
+     the interior and the boundary of the cone.
 
 **Not proved here.** That `bethe2` is the Bethe permanent (see `analysis/bethe`, `bethe_two`).
 Any statement for tables larger than 2 × 2. Any reason, from the primitives, to select this block.
 
-**Provenance of item 5.** The source file `Candidates.lean` named in the task was not available
-to this change. Item 5 is written from the task's description of it; compare it with that file
-before relying on the names.
+**Provenance of item 5.** `Candidates.lean` states its items over `Int`. Here they hold in
+any commutative ring (the Clifford cone: any ordered one), except `plain_swap_keeps_iff`, which is
+about integer moduli and stays over `Int`. Its items 4 (qubit chart), 5 (flat fields) and 7
+(size 3) are not part of this file.
 -/
 namespace Obelisk.Readings.Block
 
@@ -234,91 +240,140 @@ theorem pair_contract (c : α) (pt : Pt α Θ) :
 
 end Order
 
-/-! ## 5. Candidates: forms on 2 × 2 tables -/
+/-! ## 5. Candidates (`Candidates.lean`), over the ring -/
 
 section Candidates
 variable {α Θ : Type} [CommRing α]
 
-/-- **The determinant is a (2, 2) form**: `a = t + x`, `d = t − x`, `b = y + z`, `c = y − z`. -/
-theorem det2_split (t x y z : α) :
-    det2 (t + x) (y + z) (y - z) (t - x) = t ^ 2 - x ^ 2 - y ^ 2 + z ^ 2 := by
-  simp only [det2]; grind
-
-/-- **The permanent is a (2, 2) form** in the same coordinates. -/
-theorem perm2_split (t x y z : α) :
-    perm2 (t + x) (y + z) (y - z) (t - x) = t ^ 2 - x ^ 2 + y ^ 2 - z ^ 2 := by
+/-- **The permanent is a (2, 2) form**: table `al·1 + be·swap + ga·σ_z + de·ε`. -/
+theorem perm_form (al be ga de : α) :
+    perm2 (al + ga) (be - de) (be + de) (al - ga) = al * al + be * be - ga * ga - de * de := by
   simp only [perm2]; grind
 
-/-- **The determinant rival of the unit-square identity**: `det(J + t) = 4(s − p·q)`. -/
+/-- **The determinant is a (2, 2) form** in the same coordinates. -/
+theorem det_form (al be ga de : α) :
+    det2 (al + ga) (be - de) (be + de) (al - ga) = al * al - be * be - ga * ga + de * de := by
+  simp only [det2]; grind
+
+/-- The determinant is the permanent with one off-diagonal sign reversed. -/
+theorem det_is_perm_flipped (a b c d : α) : det2 a b c d = perm2 a (-b) c d := by
+  simp only [det2, perm2]; grind
+
+/-- The block in the (2, 2) coordinates: `al = 1 − h`, `be = r`, `ga = de = 0`. -/
+theorem block_form (pt : Pt α Θ) :
+    block pt = ((1 - pt.h) + 0, pt.r - 0, pt.r + 0, (1 - pt.h) - 0) := by
+  simp only [block, Prod.mk.injEq]; grind
+
+/-- **The unit-square identity**, mean `m`, square `s`, profiles `p`, `q`. -/
+theorem unit_square_perm (m s p q : α) :
+    perm2 (m + s + p + q) (m - s + p - q) (m - s - p + q) (m + s - p - q)
+      = 2 * (m * m + s * s - p * p - q * q) := by
+  simp only [perm2]; grind
+
+/-- **The rival**: the determinant pairs the square with the mean, not with the profiles. -/
+theorem unit_square_det (m s p q : α) :
+    det2 (m + s + p + q) (m - s + p - q) (m - s - p + q) (m + s - p - q)
+      = 4 * m * s - 4 * p * q := by
+  simp only [det2]; grind
+
+/-- The rival at `m = 1`, on the table of `PermanentCone.perm_table2`: `det(J + t) = 4(s − pq)`. -/
 theorem det_table2 (s p q : α) :
     det2 (1 + (table2 s p q).1) (1 + (table2 s p q).2.1)
       (1 + (table2 s p q).2.2.1) (1 + (table2 s p q).2.2.2) = 4 * (s - p * q) := by
   simp only [det2, table2]; grind
 
-/-- The alternating form `ω(u, v) = u₁v₂ − u₂v₁`. -/
-def omega (u v : α × α) : α := u.1 * v.2 - u.2 * v.1
+/-- The alternating form `om (a, al) (b, be) = a·be − al·b`. -/
+def om (a al b be : α) : α := a * be - al * b
 
-/-- The plain swap `(x, y) ↦ (y, x)`. -/
-def plainSwap (u : α × α) : α × α := (u.2, u.1)
+/-- **The signed swap `(a, al) ↦ (al, −a)` keeps the form.** -/
+theorem signed_swap_keeps (a al b be : α) : om al (-a) be (-b) = om a al b be := by
+  simp only [om]; grind
 
-/-- The signed swap `(x, y) ↦ (−y, x)`. -/
-def signedSwap (u : α × α) : α × α := (-u.2, u.1)
-
-theorem omega_alternating (u : α × α) : omega u u = 0 := by
-  simp only [omega]; grind
-
-/-- **The plain swap negates `ω`.** -/
-theorem omega_plainSwap (u v : α × α) : omega (plainSwap u) (plainSwap v) = -omega u v := by
-  simp only [omega, plainSwap]; grind
-
-/-- **The signed swap keeps `ω`.** -/
-theorem omega_signedSwap (u v : α × α) : omega (signedSwap u) (signedSwap v) = omega u v := by
-  simp only [omega, signedSwap]; grind
-
-omit [CommRing α] in
-theorem plainSwap_sq (u : α × α) : plainSwap (plainSwap u) = u := rfl
-
-theorem signedSwap_sq (u : α × α) : signedSwap (signedSwap u) = (-u.1, -u.2) := by
-  simp only [signedSwap]
+/-- **The plain swap `(a, al) ↦ (al, a)` negates the form.** -/
+theorem plain_swap_negates (a al b be : α) : om al a be b = -om a al b be := by
+  simp only [om]; grind
 
 /-- Product of 2 × 2 tables `(a, b, c, d)`. -/
 def mul2 (m n : α × α × α × α) : α × α × α × α :=
   (m.1 * n.1 + m.2.1 * n.2.2.1, m.1 * n.2.1 + m.2.1 * n.2.2.2,
    m.2.2.1 * n.1 + m.2.2.2 * n.2.2.1, m.2.2.1 * n.2.1 + m.2.2.2 * n.2.2.2)
 
-/-- `t·1 + x·e₁ + y·e₂`, with `e₁ = [[1, 0], [0, −1]]`, `e₂ = [[0, 1], [1, 0]]`. -/
-def cliff (t x y : α) : α × α × α × α := (t + x, y, y, t - x)
+/-- **`X = a·σ_z + b·σ_x = [[a, b], [b, −a]]` squares to `(a² + b²)·1`.** -/
+theorem clifford_square (a b : α) :
+    mul2 (a, b, b, -a) (a, b, b, -a) = (a * a + b * b, 0, 0, a * a + b * b) := by
+  simp only [mul2, Prod.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
 
-/-- **Clifford relation** `e₁² = 1`. -/
-theorem e1_sq : mul2 (cliff (0 : α) 1 0) (cliff 0 1 0) = cliff 1 0 0 := by
-  simp only [mul2, cliff, Prod.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
-
-/-- **Clifford relation** `e₂² = 1`. -/
-theorem e2_sq : mul2 (cliff (0 : α) 0 1) (cliff 0 0 1) = cliff 1 0 0 := by
-  simp only [mul2, cliff, Prod.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
-
-/-- **Clifford relation** `e₁e₂ = −e₂e₁`: both products are named entry by entry. -/
-theorem e1e2_anti :
-    mul2 (cliff (0 : α) 1 0) (cliff 0 0 1) = (0, 1, -1, 0) ∧
-    mul2 (cliff (0 : α) 0 1) (cliff 0 1 0) = (0, -1, 1, 0) := by
-  simp only [mul2, cliff, Prod.mk.injEq]
-  refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩⟩ <;> grind
-
-/-- **The Clifford cone**: `det(t·1 + x·e₁ + y·e₂) = t² − x² − y²`. -/
-theorem det_clifford (t x y : α) :
-    det2 (cliff t x y).1 (cliff t x y).2.1 (cliff t x y).2.2.1 (cliff t x y).2.2.2 =
-      t ^ 2 - x ^ 2 - y ^ 2 := by
-  simp only [det2, cliff]; grind
-
-/-- **`(x·e₁ + y·e₂)² = (x² + y²)·1`.** -/
-theorem clifford_square (x y : α) :
-    mul2 (cliff 0 x y) (cliff 0 x y) = cliff (x ^ 2 + y ^ 2) 0 0 := by
-  simp only [mul2, cliff, Prod.mk.injEq]; grind
-
-/-- **The block is `(1 − h)·1 + r·e₂`.** -/
-theorem block_clifford (pt : Pt α Θ) : block pt = cliff (1 - pt.h) 0 pt.r := by
-  simp only [block, cliff, Prod.mk.injEq]; grind
+/-- **The block is `(1 − h)·1 + r·σ_x`.** -/
+theorem block_clifford (pt : Pt α Θ) :
+    block pt = ((1 - pt.h) + 0, pt.r, pt.r, (1 - pt.h) - 0) := by
+  simp only [block, Prod.mk.injEq]; grind
 
 end Candidates
+
+/-- **The plain swap keeps `om` modulo `n` exactly when `n ∣ 2`** (integers; as in
+`Candidates.lean`). -/
+theorem plain_swap_keeps_iff (n : Int) :
+    (∀ a al b be : Int, n ∣ (om al a be b - om a al b be)) ↔ n ∣ 2 := by
+  constructor
+  · intro h
+    have h1 := h 1 0 0 1
+    have e : om (0 : Int) 1 1 0 - om 1 0 0 1 = -2 := by decide
+    rw [e] at h1
+    exact (Int.dvd_neg).mp h1
+  · intro ⟨k, hk⟩ a al b be
+    refine ⟨-(k * om a al b be), ?_⟩
+    rw [plain_swap_negates]
+    have h2 : (2 : Int) * om a al b be = n * (k * om a al b be) := by rw [← Int.mul_assoc, ← hk]
+    rw [Int.mul_neg]
+    omega
+
+section CliffordCone
+variable {α Θ : Type}
+  [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
+
+/-- Positive semidefinite symmetric table `[[p, q], [q, s]]`: `0 ≤ p`, `0 ≤ s`, `0 ≤ ps − q²`. -/
+def Psd2 (p q s : α) : Prop := 0 ≤ p ∧ 0 ≤ s ∧ 0 ≤ p * s - q * q
+
+/-- **The two-generator Clifford cone**: `t·1 + a·σ_z + b·σ_x` is positive semidefinite exactly
+when `0 ≤ t` and `a² + b² ≤ t²`. -/
+theorem clifford_cone (t a b : α) :
+    Psd2 (t + a) b (t - a) ↔ (0 ≤ t ∧ a * a + b * b ≤ t * t) := by
+  simp only [Psd2]
+  have hb : 0 ≤ b * b := by have := OrderedRing.sq_nonneg (a := b); grind
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    exact ⟨by grind, by grind⟩
+  · rintro ⟨ht, h⟩
+    refine ⟨?_, ?_, by grind⟩
+    · apply Classical.byContradiction; intro hn
+      have := (sq_lt_sq_iff (-a) t (by grind) ht).2 (by grind)
+      grind
+    · apply Classical.byContradiction; intro hn
+      have := (sq_lt_sq_iff a t (by grind) ht).2 (by grind)
+      grind
+
+/-- **The block is positive semidefinite exactly on the interior and the boundary** (`0 ≤ r`):
+`r ≤ 1 − h`. -/
+theorem block_psd_iff (pt : Pt α Θ) (hr : 0 ≤ pt.r) :
+    Psd2 (block pt).1 (block pt).2.1 (block pt).2.2.2 ↔ pt.r ≤ 1 - pt.h := by
+  simp only [block]
+  have e := clifford_cone (1 - pt.h) 0 pt.r
+  simp only [Psd2] at e ⊢
+  have e1 : (1 - pt.h) + 0 = 1 - pt.h := by grind
+  have e2 : (1 - pt.h) - 0 = 1 - pt.h := by grind
+  rw [e1, e2] at e
+  rw [e]
+  constructor
+  · rintro ⟨ht, h⟩
+    apply Classical.byContradiction; intro hn
+    have := (sq_lt_sq_iff pt.r (1 - pt.h) hr ht).2 (by grind)
+    grind
+  · intro h
+    have h0 : (0 : α) ≤ 1 - pt.h := by grind
+    have h1 := OrderedRing.mul_le_mul_of_nonneg_left h hr
+    have h2 := OrderedRing.mul_le_mul_of_nonneg_right h h0
+    exact ⟨h0, by grind⟩
+
+end CliffordCone
 
 end Obelisk.Readings.Block
