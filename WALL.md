@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 425 theorems, 228 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 439 theorems, 233 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -3339,4 +3339,94 @@ Definitions locked: `cellSample`.
   ObeliskV6.Bridges.CellKernel.cell_kernel_count (n : Nat) :
     (∀ (a b : Nat), (a, b) ∈ Obelisk.EndpointKernel.corners n ↔ 0 < a ∧ a < b ∧ b < n) ∧
       2 * (Obelisk.EndpointKernel.corners n).length = (n - 1) * (n - 2)
+  ```
+
+## Analysis
+
+### Analysis: the fold bit in the qubit chart (a reading)
+`ObeliskV6/Analysis/FoldBit.lean`
+Definitions locked: `loss`, `Z`, `X`, `fold`, `site`.
+- `ObeliskV6.Analysis.FoldBit.loss_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.loss_nonneg {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
+    0 ≤ ObeliskV6.Analysis.FoldBit.loss x y
+  ```
+- `ObeliskV6.Analysis.FoldBit.loss_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.loss_pos {x y : ℝ} (hx : 0 ≤ x) (hxy : x < y) (hy : y ≤ 1) :
+    0 < ObeliskV6.Analysis.FoldBit.loss x y
+  ```
+- `ObeliskV6.Analysis.FoldBit.loss_eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.loss_eq_zero_iff {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (hy : y ≤ 1) :
+    ObeliskV6.Analysis.FoldBit.loss x y = 0 ↔ x = y
+  ```
+- `ObeliskV6.Analysis.FoldBit.loss_lt_log_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.loss_lt_log_two {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) (hy : y ≤ 1) :
+    ObeliskV6.Analysis.FoldBit.loss x y < Real.log 2
+  ```
+- `ObeliskV6.Analysis.FoldBit.loss_zero_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.loss_zero_one : ObeliskV6.Analysis.FoldBit.loss 0 1 = Real.log 2
+  ```
+- `ObeliskV6.Analysis.FoldBit.loss_separates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.loss_separates : ∃ (f : ℝ → ℝ), ∀ (x y : ℝ), ObeliskV6.Analysis.FoldBit.loss x y = f x - f y
+  ```
+- `ObeliskV6.Analysis.FoldBit.loss_cell_mass` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.loss_cell_mass (x₁ x₂ y₁ y₂ : ℝ) :
+    ObeliskV6.Analysis.FoldBit.loss x₂ y₂ - ObeliskV6.Analysis.FoldBit.loss x₁ y₂ -
+          ObeliskV6.Analysis.FoldBit.loss x₂ y₁ +
+        ObeliskV6.Analysis.FoldBit.loss x₁ y₁ =
+      0
+  ```
+- `ObeliskV6.Analysis.FoldBit.fold_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.fold_eq (ρ : Matrix (Fin 2) (Fin 2) ℝ) :
+    ObeliskV6.Analysis.FoldBit.fold ρ = !![ρ 0 0, 0; 0, ρ 1 1]
+  ```
+- `ObeliskV6.Analysis.FoldBit.fold_offdiag` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.fold_offdiag (ρ : Matrix (Fin 2) (Fin 2) ℝ) :
+    ObeliskV6.Analysis.FoldBit.fold ρ 0 1 = 0 ∧ ObeliskV6.Analysis.FoldBit.fold ρ 1 0 = 0
+  ```
+- `ObeliskV6.Analysis.FoldBit.fold_diag` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.fold_diag (ρ : Matrix (Fin 2) (Fin 2) ℝ) (i : Fin 2) :
+    ObeliskV6.Analysis.FoldBit.fold ρ i i = ρ i i
+  ```
+- `ObeliskV6.Analysis.FoldBit.fold_idem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.fold_idem (ρ : Matrix (Fin 2) (Fin 2) ℝ) :
+    ObeliskV6.Analysis.FoldBit.fold (ObeliskV6.Analysis.FoldBit.fold ρ) = ObeliskV6.Analysis.FoldBit.fold ρ
+  ```
+- `ObeliskV6.Analysis.FoldBit.site_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.site_trace (x y : ℝ) : (ObeliskV6.Analysis.FoldBit.site x y).trace = 1
+  ```
+- `ObeliskV6.Analysis.FoldBit.site_charpoly` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.site_charpoly {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) (t : ℝ) :
+    (t • 1 - ObeliskV6.Analysis.FoldBit.site x y).det = (t - (1 + y) / 2) * (t - (1 - y) / 2)
+  ```
+- `ObeliskV6.Analysis.FoldBit.fold_site` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.fold_site (x y : ℝ) :
+    ObeliskV6.Analysis.FoldBit.fold (ObeliskV6.Analysis.FoldBit.site x y) = ObeliskV6.Analysis.FoldBit.site x x
   ```

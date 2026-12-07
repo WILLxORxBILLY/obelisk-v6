@@ -47,6 +47,16 @@ header says the same.
 - Still in obelisk-v5 and not ported: the measure and volume files, the dynamics files, and the
   remaining distance statements of `SlopeFamily` (isometry, reflection, slice duality).
 
+## Readings in Analysis
+- `Analysis.FoldBit` chooses the qubit chart: a site `(x, y)` is `(I + x Z + √(y² − x²) X)/2`.
+  The primitives do not give this chart; nothing here says it is the right one or the only one.
+  The fold `(ρ + Z ρ Z)/2` sends the site `(x, y)` to `(x, x)`. Proved: the loss
+  `h₂((1+x)/2) − h₂((1+y)/2)` is `≥ 0`, is `0` only at `x = y`, is `< log 2` for `0 < x`, and has
+  zero cell mass; the matrix facts and the eigenvalues `(1 ± y)/2`. Not in Lean: von Neumann
+  entropy. That the loss is the entropy the fold adds is the standard qubit identity, not a
+  theorem here. The two numeric values (`0.143156` and `0.176398` bits) are a check in the module
+  header, not theorems.
+
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule
