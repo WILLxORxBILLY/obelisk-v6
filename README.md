@@ -146,7 +146,7 @@ The one layer that may import Mathlib and Physlib.
   Proofs unchanged except local fixes for Lean 4.36; quotations of the owner in comments are
   replaced by a marker. v1 has its own geometry; nothing there is stated on the primitives.
 - `V3/`: the Lean of obelisk-v3 (`lean/Canon`, `lean/Lenses`, `lean/Mathlib/ObeliskMathlib`),
-  37 modules, namespaces `ObeliskV3` and `ObeliskV3M`, proofs unchanged except local fixes for
+  36 modules, namespaces `ObeliskV3` and `ObeliskV3M`, proofs unchanged except local fixes for
   the newer Mathlib. v3 has its own geometry; nothing there is stated on `Obelisk/Primitives.lean`.
 
 ### `research/`: records, not Lean
