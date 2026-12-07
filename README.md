@@ -155,6 +155,9 @@ The one layer that may import Mathlib and Physlib.
   4×4 level spaces.
 - [`research/2031/`](research/2031/): the December 2031 research folder (port response, label
   exchange, swap front), which was in no repository.
+- [`research/cone-lattice-deficit/`](research/cone-lattice-deficit/): lattice points in a rational
+  cone lose `kappa(a) T^(3/2)` against the volume; the angle with the largest loss depends on the
+  lattice (computed, with an independent re-check; not proved).
 - [`research/v5-pages/`](research/v5-pages/): obelisk-v5's `OPEN.md`, decisions menu, research
   map and first open question, at v5 main `cfbdb4f`. v6's open items from them are in
   [`OPEN.md`](OPEN.md).

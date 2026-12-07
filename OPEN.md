@@ -130,6 +130,9 @@ header says the same.
 ## Argued, not proved
 - `Tables`: the signature of `Q` on the whole space; permutation invariance of the permanent.
 - `Fusion.TermCount`: the one-term rule for every `N ≥ 2`.
+- Lattice points of a rational cone (`research/cone-lattice-deficit/`): the count loses
+  `κ(a)·T^{3/2}` against the volume terms, with `κ` in closed form (`κ ≈ 2.1764` at 45°). A proof
+  sketch and exact counts to `T = 20,000`; re-checked at five slopes on 7 December. Not in Lean.
 
 ## Structure
 - Two more sums beside `Sums.S`: `Tables.S` (over `Int`; `Tables.S_eq_Sums` states they are
@@ -467,6 +470,9 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
 - Orientation about the axis: may one be declared (headed or unoriented).
 - Law of time: heat, wave or unitary.
 - Whether the cone continues past `A`.
+- Whether the primitives carry a discrete structure (a lattice), and which. The lattice-point
+  deficit of a cone (`research/cone-lattice-deficit/`) singles out 45° for the cubic lattice, 40.9°
+  and 60° for hexagonal layers, and no angle without a lattice.
 - Cone-free mathematics (the acquisition-price programme of v3: two-port law `1 + η²`,
   threshold `2√2`, the small-gap theorem; v2's B1–B12; pairs against triples): in this
   repository or beside it.
