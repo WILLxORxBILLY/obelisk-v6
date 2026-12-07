@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 425 theorems, 228 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 440 theorems, 230 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -1834,6 +1834,113 @@ Definitions locked: `onCells`, `G`, `pair`, `total`, `rowOf`, `colOf`, `hook`, `
 
   ```lean
   Obelisk.Readings.CellPermanent.hook_ne_zero (k : Nat) : Obelisk.Readings.CellPermanent.hook k 0 0 = 1
+  ```
+
+### Reading: the hook is the only null direction of σ₂ on the cells
+`Obelisk/Readings/CellRadical.lean`
+Definitions locked: `unit`, `Null`.
+- `Obelisk.Readings.CellPermanent.sumTo_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.sumTo_congr (m : Nat) (f g : Nat → Rat) (h : ∀ (i : Nat), i < m → f i = g i) :
+    Obelisk.sumTo m f = Obelisk.sumTo m g
+  ```
+- `Obelisk.Readings.CellPermanent.sumTo_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.sumTo_mul (m : Nat) (s : Rat) (f : Nat → Rat) :
+    (Obelisk.sumTo m fun (i : Nat) => s * f i) = s * Obelisk.sumTo m f
+  ```
+- `Obelisk.Readings.CellPermanent.sum_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.sum_le (n b : Nat) (hb : b < n) (f : Nat → Rat) :
+    (Obelisk.sumTo n fun (a : Nat) => if a ≤ b then f a else 0) = Obelisk.sumTo (b + 1) f
+  ```
+- `Obelisk.Readings.CellPermanent.sum_ge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.sum_ge (n a : Nat) (ha : a ≤ n) (f : Nat → Rat) :
+    (Obelisk.sumTo n fun (b : Nat) => if a ≤ b then f b else 0) = Obelisk.sumTo n f - Obelisk.sumTo a f
+  ```
+- `Obelisk.Readings.CellPermanent.pair_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.pair_sub (n : Nat) (v w₁ w₂ : Obelisk.EndpointKernel.Grid) :
+    (Obelisk.Readings.CellPermanent.pair n v fun (x y : Nat) => w₁ x y - w₂ x y) =
+      Obelisk.Readings.CellPermanent.pair n v w₁ - Obelisk.Readings.CellPermanent.pair n v w₂
+  ```
+- `Obelisk.Readings.CellPermanent.total_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.total_sub (n : Nat) (w₁ w₂ : Obelisk.EndpointKernel.Grid) :
+    (Obelisk.Readings.CellPermanent.total n fun (x y : Nat) => w₁ x y - w₂ x y) =
+      Obelisk.Readings.CellPermanent.total n w₁ - Obelisk.Readings.CellPermanent.total n w₂
+  ```
+- `Obelisk.Readings.CellPermanent.pair_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.pair_unit (n : Nat) (v : Obelisk.EndpointKernel.Grid) (a b : Nat) (hab : a ≤ b)
+    (hb : b < n) :
+    Obelisk.Readings.CellPermanent.pair n v (Obelisk.Readings.CellPermanent.unit a b) =
+      Obelisk.Readings.CellPermanent.G n v a b
+  ```
+- `Obelisk.Readings.CellPermanent.total_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.total_unit (n a b : Nat) (hab : a ≤ b) (hb : b < n) :
+    Obelisk.Readings.CellPermanent.total n (Obelisk.Readings.CellPermanent.unit a b) = 1
+  ```
+- `Obelisk.Readings.CellPermanent.G_const` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.G_const (n : Nat) (v : Obelisk.EndpointKernel.Grid)
+    (hv : Obelisk.Readings.CellPermanent.Null n v) (a b : Nat) (hab : a ≤ b) (hb : b < n) :
+    Obelisk.Readings.CellPermanent.G n v a b = Obelisk.Readings.CellPermanent.G n v 0 0
+  ```
+- `Obelisk.Readings.CellPermanent.colOf_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.colOf_eq (n : Nat) (v : Obelisk.EndpointKernel.Grid) (b : Nat) (hb : b < n) :
+    Obelisk.Readings.CellPermanent.colOf n v b = Obelisk.sumTo (b + 1) fun (a : Nat) => v a b
+  ```
+- `Obelisk.Readings.CellPermanent.rowOf_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.rowOf_eq (n : Nat) (v : Obelisk.EndpointKernel.Grid) (a : Nat) (ha : a ≤ n) :
+    Obelisk.Readings.CellPermanent.rowOf n v a = Obelisk.sumTo n (v a) - Obelisk.sumTo a (v a)
+  ```
+- `Obelisk.Readings.CellPermanent.total_eq_cols` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.total_eq_cols (n : Nat) (v : Obelisk.EndpointKernel.Grid) :
+    Obelisk.Readings.CellPermanent.total n v = Obelisk.sumTo n fun (b : Nat) => Obelisk.Readings.CellPermanent.colOf n v b
+  ```
+- `Obelisk.Readings.CellPermanent.seq_solve` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.seq_solve (k : Nat) (hk : 1 ≤ k) (F Gs : Nat → Rat) (κ : Rat)
+    (E1 : ∀ (b : Nat), b < k + 2 → (↑b : Rat) * Gs b + Obelisk.sumTo (b + 1) F = 0)
+    (E2 :
+      ∀ (a : Nat),
+        a < k + 2 → ((↑k : Rat) + 1 - (↑a : Rat)) * F a + Obelisk.sumTo (k + 2) Gs - Obelisk.sumTo a Gs + κ = 0)
+    (E3 : Obelisk.sumTo (k + 2) Gs = 0) :
+    F 0 = 0 ∧
+      Gs 0 = -(↑k : Rat) * Gs 1 ∧
+        (∀ (j : Nat), 1 ≤ j → j ≤ k → Gs j = Gs 1 ∧ F j = -Gs 1) ∧ Gs (k + 1) = 0 ∧ F (k + 1) = (↑k : Rat) * Gs 1
+  ```
+- `Obelisk.Readings.CellPermanent.radical_eq_hook` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.radical_eq_hook (k : Nat) (hk : 1 ≤ k) (v : Obelisk.EndpointKernel.Grid)
+    (hv : Obelisk.Readings.CellPermanent.Null (k + 2) v) (ht : Obelisk.Readings.CellPermanent.total (k + 2) v = 0) :
+    ∃ (s : Rat), ∀ (a b : Nat), a ≤ b → b < k + 2 → v a b = s * Obelisk.Readings.CellPermanent.hook k a b
+  ```
+- `Obelisk.Readings.CellPermanent.hook_radical` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.hook_radical (k : Nat) (hk : 1 ≤ k) (s : Rat) (w : Obelisk.EndpointKernel.Grid) :
+    Obelisk.Readings.CellPermanent.pair (k + 2) (fun (a b : Nat) => s * Obelisk.Readings.CellPermanent.hook k a b) w = 0
   ```
 
 ### Reading: the 2 × 2 permanent puts the two fields on either side of the cone

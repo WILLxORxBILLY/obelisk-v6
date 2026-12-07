@@ -66,7 +66,7 @@ Lean core only, no Mathlib.
     the interior, equal to 2 exactly on the boundary, below 2 exactly outside, and `perm − 2` is
     odd under the swap.
   - `Readings/CellPermanent.lean` adds the permanent. On the cells, the second-order term of
-    `perm(J + t)` has a null direction for every `n ≥ 3`: it lives on the row of cells nearest
+    `perm(J + t)` has exactly one null direction for every `n ≥ 3` (`CellRadical.lean`): it lives on the row of cells nearest
     `A` and the column on the cylinder, with `+1` and `−1` at the two ends of the boundary.
 
 ### `ObeliskV6/`: mathematics from the cited papers
