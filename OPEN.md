@@ -60,10 +60,13 @@ header says the same.
   Euclidean metric from the log-barrier): `Analysis.LogBarrier` proves only that at unit slope the
   second partials of `−log(D² − r²)` at `(1, 0)` form `2 · I`. Not proved: the Fréchet Hessian,
   any other point, and that this Hessian is the cone's metric. The v5 file was not read.
-- Still in obelisk-v5 and not ported: the measure and volume files, the dynamics files (walks,
-  heat kernels), the remaining distance statements of `SlopeFamily` (isometry, reflection, slice
-  duality), the pairing theorem of v5 PR 70, the v3 footprint coupling, and the files that use a
-  touching ratio `ρ` (only `Readings.ScaleCone` is here).
+- Every Lean file of obelisk-v5 `main` (`cfbdb4f`) is now here, and the Lean files of v5 PRs #70
+  and #71 and of the branch `claude/project-thread-m20e8n` (see `README.md`). Still not here: the
+  v3 footprint coupling, the `.arkenos` locality files that use a touching ratio `ρ` (only
+  `Readings.ScaleCone` is here), and every Lean file of obelisk-v1 to v3 that v5 did not carry
+  (v1 `TheWall.lean`, `FoldBridge.lean`, `StokesCone`, `FoldClosure`, `ShadowKernel.lean`; v3
+  `QubitChart.lean`, `PolarBridge.lean`, `TheoremR1AndAdjoint.lean`, `GramChart.lean`,
+  `ReciprocalObserver.lean`, `MediatedAcquisition.lean`).
 
 ## Analysis: the Bethe permanent
 - Proved: the Bethe permanent of an `n × n` matrix and its existence (`BetheN`); the support lemma
@@ -159,7 +162,9 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - A fermion target with a checkable count (arXiv:2011.11165: one boson-only order and two
   fermion-only orders), cited only on the PR #3 branch.
 - *Candidate*: if the cone continued past `A`, the mirror would become a two-branch line of
-  quantum dimension 2 (Bhardwaj–Tachikawa, §5.3, as read in the v5 notes).
+  quantum dimension 2 (Bhardwaj–Tachikawa, §5.3, as read in the v5 notes). The group theory it
+  rests on is in Lean (`Readings.MeridianSymmetry`: the order-8 reflection group, the half-turn
+  subgroup not normal, the three double cosets of sizes 2, 2, 4); the line itself is not.
 - Bulk from boundary through the enriched centre (arXiv:2606.19137), and the question whether two
   histories with the same seam shape that a later probe tells apart are the same state.
 - The entropic order parameter of JHEP06(2026)083. Its fusion data is cited in `Fusion.Ising` and
@@ -180,10 +185,11 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - At `A`: solid-angle ratio `1 + √2` between the two fields; the contact at `A` reflects with
   amplitude `tan(π/8)` (`R² = 3 − 2√2`); scaling exponents `4.40533, 8.44711`.
 - The cone from the gradient of the boundary: `xz` carries zero flux through `x² + y² = k²z²`
-  exactly when `k² = 1` (v5 PR 71).
+  exactly when `k² = 1`. Now in Lean as a reading (`Readings.SealedJordan.only_unit_law_seals`,
+  `sealed_iff`; v5 PR 71). Not shown: that a boundary which seals some mode must be a cone.
 - Volume laws: `(1 − h)/r` uniform on the exterior cells (so `−log` of it is `Exp(1)`); slice
   areas and `cone : exterior : cylinder = 1 : 2 : 3`; departure density `π(1 − d²)`; exterior
-  centroid `5/8`.
+  centroid. Now in Lean as a reading (`Readings.VolumeLaws`), except the `Exp(1)` form.
 - The cell measure: `y dx dy`, or `du dv/(v − u)²`. The second is unchanged by rescaling toward
   `A`, the first picks up `c³`.
 - Real or complex entries: real symmetric 2×2 (as in `Readings.MatrixChart`) or Hermitian 2×2,
@@ -207,18 +213,14 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   topological interior (not here).
 
 ### Statements about the primitives from obelisk-v1 to v3 (no metric needed)
-- A target can be recovered from a reading exactly when it is constant on the reading's fibres.
-- A reading blind by a symmetry that commutes with every step stays blind after any number of
-  steps.
-- The endpoint-resolved 2×2 cross-ratio does not depend on unknown gains (pooling first gives
-  `16/25` where the truth is 1).
+- Now in Lean (carried from v5): recovery on fibres (`Obelisk.Recovery`), blindness that lasts
+  (`Readings.BlindEvolution`), the gain-free cross-ratio (`Obelisk.EndpointGains`), the dual
+  norms (`Obelisk.DualNorms`), the interior-gradient change (`Readings.InteriorGradients`), the
+  volume laws and Archimedes (`Readings.VolumeLaws`), the sealed `xz` mode
+  (`Readings.SealedJordan`, `Readings.SealedApex`).
 - Crossings plus nestings depend only on the two endpoint lists; crossing minus nesting vanishes
   for every product density on the staircase.
 - The flat fold law with half-weight boundary cells (v1 `TheWall.lean`; false with whole cells).
-- A polynomial change that keeps the exterior, the boundary data and every slice mass and flips
-  an interior gradient.
-- The cone and the cylinder as unit balls of the dual norms `r + h` and `max(r, h)`
-  (`Obelisk.BaseNorm` has one half).
 - The mirror as a sheared swap of boundary data, the shear set by ring weight; pooled readings
   separate pairings only through ring weight.
 - Which cells act on the interior (activation).

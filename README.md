@@ -48,6 +48,10 @@ Lean core only, no Mathlib.
     of the two fields by the swap of setpoint depths holds at every slope. The statements that
     hold only at `m = 1` compare radius and depth in one shared unit, so they are about the unit,
     not the geometry.
+  - `Recovery.lean`, `EndpointGains.lean`, `DualNorms.lean` (from obelisk-v5): a target is
+    recovered from a reading exactly when it is constant on the reading's fibres; the
+    endpoint-resolved 2×2 cross-ratio does not depend on unknown gains; the cone and the cylinder
+    are the unit balls of two dual norms built from sums and maxima.
 - **`Readings/`**: each file adds one thing the primitives do not give and says so in its first
   lines. Nothing else in `Obelisk/` may import them (`scripts/layers.py` checks this).
   - `Readings/Distance.lean` adds a squared distance in a meridian.
@@ -75,6 +79,17 @@ Lean core only, no Mathlib.
     `bethe = (1 − h)²` inside, `r²` on cells; `perm = 2 · bethe` exactly on the boundary; under
     `contract c` perm, bethe and det scale by `c²`. With the (2, 2) forms, the unit-square
     determinant rival, the two swaps of the alternating form and the two-generator Clifford cone.
+  - **From obelisk-v5, carried unchanged** (each file's first lines say what it adds): weights
+    and pooled readings (`Hierarchy`, `Obstructions`, `MirrorQuotient`); the order-8 reflection
+    group of the signed meridian (`MeridianSymmetry`); blindness that lasts under a step law
+    (`BlindEvolution`); a transport law (`FiniteTransport`, `Counterexamples`); v1's walk and
+    arrivals (`Walk`); volume and density (`SurfaceReading`, `VolumeLaws`, `InteriorGradients`);
+    a Euclidean metric (`SlopeMetric`, `FortyFive`, `ArchimedesChart`, `SmoothFold`); the qubit
+    reading (`BlochHalfBall`); heat and wave laws with a sealed boundary (`SealedApex`,
+    `SealedJordan`, `FoldKernel`, `EqualHalfGrid`, `PairFold`, `SetpointSignal`); operator
+    identities (`MirrorCoupling`, `Ceiling`, `BandIdentity`); the sandwich non-invertibility and
+    spectator theorems (`NonInvertibility`, `Spectator`); level sets of the permanent near `J`
+    (`PermanentLevel`). v5's vocabulary ("wall", "sealed", "45°") stays in those files as v5's.
   - `Readings/CellPermanent.lean` adds the permanent. On the cells, the second-order term of
     `perm(J + t)` has exactly two independent null directions for every `n ≥ 3`
     (`CellRadical.lean`): the row of cells nearest `A` (total `1`), and the hook (total `0`). The
