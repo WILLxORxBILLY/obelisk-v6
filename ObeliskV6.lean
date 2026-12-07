@@ -26,3 +26,5 @@ import ObeliskV6.Analysis.BetheBlock
 import ObeliskV6.Analysis.BetheCycle
 import ObeliskV6.Analysis.BetheCited
 import ObeliskV6.Smoke.Wick
+import ObeliskV6.Analysis.FoldBit
+import ObeliskV6.Analysis.LogBarrier

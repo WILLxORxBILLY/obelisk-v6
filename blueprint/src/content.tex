@@ -541,3 +541,37 @@ Statements that join layers.
   \leanok
   $k = 1$, and $|K| = 1$ only for the exchange.
 \end{proof}
+
+\chapter{Analysis}
+
+Real analysis on Mathlib. Each module here is a reading: it chooses a chart the primitives do not give, and says so.
+
+\begin{definition}[The qubit chart and the fold]
+  \label{def:fold-chart}
+  \lean{ObeliskV6.Analysis.FoldBit.site, ObeliskV6.Analysis.FoldBit.fold, ObeliskV6.Analysis.FoldBit.loss}
+  \leanok
+  A chosen chart, not a primitive. A site with setpoint depths $0 < x \le y \le 1$ is $\rho(x,y) = (I + xZ + \sqrt{y^2 - x^2}\,X)/2$. The fold is $E(\rho) = (\rho + Z\rho Z)/2$. The loss is $h_2((1+x)/2) - h_2((1+y)/2)$.
+\end{definition}
+
+\begin{theorem}[The fold on the chart]
+  \label{thm:fold-matrix}
+  \lean{ObeliskV6.Analysis.FoldBit.fold_eq, ObeliskV6.Analysis.FoldBit.fold_idem, ObeliskV6.Analysis.FoldBit.site_charpoly, ObeliskV6.Analysis.FoldBit.fold_site}
+  \leanok
+  \uses{def:fold-chart}
+  $E$ keeps the diagonal, clears the off-diagonal entries and $E \circ E = E$. The eigenvalues of $\rho(x,y)$ are $(1 \pm y)/2$, and $E(\rho(x,y)) = \rho(x,x)$.
+\end{theorem}
+
+\begin{theorem}[The fold bit]
+  \label{thm:fold-bit}
+  \lean{ObeliskV6.Analysis.FoldBit.loss_nonneg, ObeliskV6.Analysis.FoldBit.loss_eq_zero_iff, ObeliskV6.Analysis.FoldBit.loss_lt_log_two, ObeliskV6.Analysis.FoldBit.loss_zero_one, ObeliskV6.Analysis.FoldBit.loss_cell_mass}
+  \leanok
+  \uses{def:fold-chart}
+  For $0 \le x \le y \le 1$: the loss is $\ge 0$, and $0$ exactly when $x = y$. For $0 < x$ it is $< \log 2$; at $(0,1)$ it is $\log 2$. Its mixed second difference is $0$.
+\end{theorem}
+
+\begin{theorem}[The log-barrier Hessian at $(1,0)$]
+  \label{thm:barrier-hessian}
+  \lean{ObeliskV6.Analysis.LogBarrier.barrier_hessian, ObeliskV6.Analysis.LogBarrier.hess_DD, ObeliskV6.Analysis.LogBarrier.hess_rr, ObeliskV6.Analysis.LogBarrier.hess_Dr, ObeliskV6.Analysis.LogBarrier.hess_rD}
+  \leanok
+  At unit slope the barrier is $-\log(D^2 - r^2)$. At $(D, r) = (1, 0)$ its matrix of second partials is $2I$.
+\end{theorem}
