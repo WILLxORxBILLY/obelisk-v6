@@ -16,6 +16,7 @@ import ObeliskV6.Forms.Orthogonal
 import ObeliskV6.Fusion.Ising
 import ObeliskV6.Fusion.Convolution
 import ObeliskV6.Fusion.TermCount
+import ObeliskV6.Fusion.KramersWannier
 import ObeliskV6.Tables
 import ObeliskV6.Cited.ENO
 import ObeliskV6.Bridges.IsingExchange
