@@ -48,6 +48,23 @@ header says the same.
 - Still in obelisk-v5 and not ported: the measure and volume files, the dynamics files, and the
   remaining distance statements of `SlopeFamily` (isometry, reflection, slice duality).
 
+## Analysis: the Bethe permanent
+- Proved: the Bethe permanent of an `n × n` matrix and its existence (`BetheN`); the support lemma
+  and deletion off `M(A)`; relabelling; block multiplicativity of `per` and `bethe`; Theorem A,
+  "if" (`BetheBlock.perm_eq_two_pow_mul_bethe`); the cycle lemma and `bethe = max(w₁, w₂)` on a
+  single cycle (`BetheCycle`). The 2×2 pieces are in `Bethe`. The symmetric block
+  `D·I + r(cos θ σ_z + sin θ σ_x)` has `ad − bc = D² − r²`: equal weights exactly on the cone
+  `r = ±D`, a cone in the plane of the matrix's own entries, not the boundary of `Obelisk`.
+- Proved with one cited hypothesis, `BetheCited.NarangPerkins45` (Narang–Perkins
+  arXiv:2608.31061, Lemma 4.5): Theorem A, "only if"
+  (`perm_eq_two_pow_mul_bethe_only_if`), and Theorem B (`block_angle_stability`). The block-angle
+  bound on one `C₄`-component (`angle_of_C4`) needs no hypothesis.
+- Not stated: Anari arXiv:2608.28031, Lemmas 8–9. The proofs above do not use them.
+- The Lean statement of Lemma 4.5 asks `c < √2`, and reads `per_B` as `bethe` (support restricted
+  to `supp A`); see the module header. The paper's text was read through a tool that limits
+  verbatim quotes, so the header gives a close paraphrase.
+- Not in Lean: the permanent of a single cycle.
+
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule
