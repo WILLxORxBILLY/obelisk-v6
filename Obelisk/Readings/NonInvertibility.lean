@@ -21,11 +21,15 @@ the sandwich reading, four endpoints labelled `a, ā, a, ā` have a pairing spac
 
 Once rigidity is assumed the arithmetic is short. The reading holds inside fusion-rule models
 only: there, "pairing information" and "non-invertible label" are the same condition. It does not
-hold for the primitives in general. `Readings/SetpointPairing.lean` proves a counterexample built
-from the two setpoints: two admissible preparations with the same endpoint record and different
-pairings, and no label at all (`Obelisk.SetpointPairing.setpoint_pairing_without_labels`; first
-stated as a hand argument in a Codex audit of 5 December). So this file does not show that the
-founding sentence needs a non-invertible symmetry.
+hold for the primitives read as configurations of cells. Two admissible preparations can have
+the same endpoint record and different pairings with no label at all: a concrete case with a
+reading that separates them is `Obelisk.fourBin_paired_pooled_witness`
+(`Readings/Counterexamples.lean`, on the flat slice), and the general case on the cells is
+`Obelisk.SetpointPairing.setpoint_pairing_without_labels` (first stated as a hand argument in a
+Codex audit of 5 December). So, with pairings read as configurations of cells, the founding
+sentence holds with no non-invertible label. With pairings read as vectors of a fusion space,
+these cases do not apply, and this file is the relevant one. Which reading Obelisk uses is not
+settled here.
 -/
 namespace Obelisk.Sandwich
 

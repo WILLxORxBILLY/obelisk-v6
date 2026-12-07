@@ -130,9 +130,14 @@ header says the same.
 ## Argued, not proved
 - `Tables`: the signature of `Q` on the whole space; permutation invariance of the permanent.
 - `Fusion.TermCount`: the one-term rule for every `N ≥ 2`.
-- Lattice points of a rational cone (`research/cone-lattice-deficit/`): the count loses
-  `κ(a)·T^{3/2}` against the volume terms, with `κ` in closed form (`κ ≈ 2.1764` at 45°). A proof
-  sketch and exact counts to `T = 20,000`; re-checked at five slopes on 7 December. Not in Lean.
+- Lattice points of a rational circular cone (`research/cone-lattice-deficit/`): the count loses
+  `κ(a)·T^{3/2}` against the volume terms, with `κ` in closed form (`κ ≈ 2.1764` at slope 1). A
+  proof sketch and exact counts to `T = 20,000`; re-checked at five slopes on 7 December. Not in
+  Lean. Related results exist (lattice points in 3D bodies with lines of zero curvature: Krätzel,
+  Nowak, Popov); whether this formula is among them is not checked. It needs two structures the
+  primitives do not have: a round cross-section (`x² + y²`) and a lattice. A lattice fixes the
+  ratio of radial and vertical units, which `Obelisk/ScaleGauge.lean` proves is a choice of unit;
+  so the slope that the deficit singles out is a fact about that choice, not about the cone.
 
 ## Structure
 - Two more sums beside `Sums.S`: `Tables.S` (over `Int`; `Tables.S_eq_Sums` states they are
@@ -341,12 +346,15 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
   - The encounter loop (*computed*, 5 December; unreviewed). Two results on one task (one unknown
     qubit; whether X or Z is wanted is told only after the write). They use different hosts and
     different baselines, so both can hold, and neither shows a cone beating coherent memory.
+    Both are simulations. The memory baseline of (2) keeps its coherence while it waits: storage
+    dephasing and loss are not modelled, so the negative holds only against an ideal memory.
     (1) First: on the equal-half cone, one selected policy scores 75.13 % against the 75 %
     ceiling for measuring early and keeping one classical bit. The same file names an ideal intact
     quantum memory (85.36 %) as the stronger rival (`backup/codex-encounter-loop-20261205`,
     `arena/encounter_loop/README.md`). (2) Second, citing (1): on MonotoneNull (not a cone), with
     13 noisy simulated devices, ordinary coherent two-mode memory (83.18 %) won all 2,496 matched
-    accuracy/resource comparisons; no cone won. (2) is in the owner's Codex research folder
+    accuracy/resource comparisons. No cone was in that matched comparison. At 2,000 calibration
+    counts every native fit there beat the 75 % early-measurement ceiling. (2) is in the owner's Codex research folder
     (`2026-12-04-obelisk-loop/MATCHED-COMPARISON-VERDICT.md`), not in any commit. The owner asked
     for this negative to be recorded.
   - `codex/four-block-pairing` (pushed 7 December): the four-block odd ℤ/4 gluing codes, 935 orbits,
@@ -409,13 +417,18 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
   inverse-square potentials; the two ways out are weight `r²` and angular order `1/2`.
 - An earlier fold theorem used `r = 1` as a no-flow hypothesis; that hypothesis is a wall, so
   the proof does not stand as written.
-- Pairing information on the primitives does not need a non-invertible label: two admissible
-  preparations with the same endpoint record differ in pairing, with no label at all
-  (`Readings.SetpointPairing`, proved). `Readings.NonInvertibility` reads "pairing information"
-  as "non-invertible label" only inside fusion-rule models.
-- Boundary-cone dynamics of 12 November (claude.ai documents "Obelisk Part 3" and "Part 4", with
-  `obelisk_testbed_v2.py` and `v3.py`; in the owner's Claude data export): in 215 runs with no
-  directed term, a contested seam did not rotate around the cone. It pinned, or it went around
+- With pairings read as configurations of cells (as the Lean primitives define them), pairing
+  information does not need a non-invertible label: two admissible preparations with the same
+  endpoint record differ in pairing, with no label (`Readings.Counterexamples`,
+  `fourBin_paired_pooled_witness`, on the flat slice, where the joint test `x·y` separates them;
+  general case on the cells: `Readings.SetpointPairing`). `Readings.NonInvertibility` equates "pairing information" with
+  "non-invertible label" only for pairings read as vectors of a fusion space. Which reading
+  Obelisk uses is open.
+- Boundary-cone dynamics of 12 November, a v1-era model of opposed groups on a cone, not the v6
+  primitives (claude.ai documents "Obelisk Part 3" and "Part 4", with `obelisk_testbed_v2.py`
+  and `v3.py`; in the owner's Claude data export). The run outputs in the chat show no rotation
+  without a directed term; the count of 215 runs is from the chat's summary and was not
+  recounted. With no directed term, a contested seam did not rotate around the cone. It pinned, or it went around
   about once and the system collapsed. Rotation needed a directed bias (threshold 0.3 to 1.0). So
   attention moving away from exhausted seams does not by itself drive a cycle in that model.
 - Empirical: no held-out win over matched rivals on four comparisons (v3); cone labels lost to
@@ -475,9 +488,6 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
 - Orientation about the axis: may one be declared (headed or unoriented).
 - Law of time: heat, wave or unitary.
 - Whether the cone continues past `A`.
-- Whether the primitives carry a discrete structure (a lattice), and which. The lattice-point
-  deficit of a cone (`research/cone-lattice-deficit/`) singles out 45° for the cubic lattice, 40.9°
-  and 60° for hexagonal layers, and no angle without a lattice.
 - Cone-free mathematics (the acquisition-price programme of v3: two-port law `1 + η²`,
   threshold `2√2`, the small-gap theorem; v2's B1–B12; pairs against triples): in this
   repository or beside it.

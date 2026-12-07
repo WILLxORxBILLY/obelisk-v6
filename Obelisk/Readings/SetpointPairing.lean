@@ -19,16 +19,25 @@ not admissible (`interleaved_cell_not_admissible`), and only one of the two pair
 **What it bears on.** `Obelisk.Sandwich.pairingDim_eq_one_iff` (`Readings/NonInvertibility.lean`)
 says that, inside a fusion-rule model, the pairing space of endpoints `a, ā, a, ā` is larger than
 one exactly when `a` is not invertible. This file does not contradict that theorem: it has no
-fusion table, and its two preparations are matchings of endpoints told apart by depth, not fusion
-channels of labelled endpoints. It refutes only the reading that carries the theorem to the
-primitives: "pairing information and non-invertible label are the same condition" holds inside
-fusion-rule models, not for Obelisk's cells. Calling both counts "pairing information" is an
-analogy, not an identity.
+fusion table. Here `P` and `Q` are two different classical configurations of cells, told apart by
+depth. In a fusion-rule model two pairings are two vectors of one pairing space, and for an
+invertible label they are the same vector up to a phase. So the file refutes the reading
+"pairing information and non-invertible label are the same condition" only when Obelisk's
+pairings are read as configurations of cells, as the Lean primitives define them. If the pairings
+are read as vectors of a fusion space, this file says nothing about them. Which reading holds is
+not settled here.
+
+**Earlier instance.** v6 already had a concrete case with a reading that tells the two apart:
+`Obelisk.fourBin_paired_pooled_witness` (`Readings/Counterexamples.lean`, carried from obelisk-v5
+main). It works on the flat slice (`FlatMeridianPt`: the same setpoint pairs drawn in a plane)
+and swaps the vertical partners of `(1/8, 5/8)` and `(3/8, 7/8)`; every pooled mean is equal,
+and the joint test `x·y` gives `13/64` against `11/64`. This file adds the statement on the cells
+of the locked primitives (`IsCell`), the general depths `0 < a < b < c < d ≤ 1`, and the
+interleaved case.
 
 **Source.** A hand argument in a Codex session of 5 December 2026 (an audit of the 5 December
-sandwich write-up). Its combinatorial core was already proved in `Obelisk/Pairs.lean`
-(`isCell_ofPair_iff`, `crossed_cells_iff`, `swapped_pairs_same_totals`, `table_same_totals`,
-`table_coincident_mass`). This file states the counterexample itself.
+sandwich write-up). Its combinatorial core is also in `Obelisk/Pairs.lean` (`isCell_ofPair_iff`,
+`crossed_cells_iff`, `swapped_pairs_same_totals`, `table_same_totals`, `table_coincident_mass`).
 -/
 namespace Obelisk.SetpointPairing
 

@@ -63,21 +63,36 @@ here.
 General rule from the source (both lattices): the deficit is largest when the shortest vectors of
 the dual lattice resonate, that is, when `|w_min|^2 a` is a perfect square.
 
+## What it needs that the primitives do not have
+
+- A round cross-section: the count uses `x^2 + y^2`, a Euclidean norm on each slice. The Lean
+  primitives have meridians labelled by an arbitrary type and no distance.
+- A lattice. A lattice fixes the ratio of radial and vertical units. `Obelisk/ScaleGauge.lean`
+  proves that this ratio (the slope) is a choice of unit: every slope is the locked cone in its own
+  unit. So "45 degrees is singled out" means "slope 1 in the units where the lattice is Z^3". With
+  hexagonal layers the singled-out slopes move. The deficit is a fact about the lattice and the
+  unit choice together, not about the cone.
+
 ## Tags
 
 - The statement: derived from ESTABLISHED LITERATURE (Hardy and Voronoi on the circle problem) and
-  COMPUTED. It is not itself established literature. No source found states it. In two dimensions,
-  lattice-point errors for polygons are known to depend on the slopes of the sides (M. Skriganov,
-  "On integer points in polygons", Ann. Inst. Fourier 43 (1993)); the cone result is a
-  three-dimensional relative.
-- Its use in Obelisk: FORMAL CANDIDATE BRIDGE. It gives an angle of the cone a measurable effect,
-  but only after a discrete structure is chosen, and the angle it singles out depends on that
-  structure. With no lattice there is no such effect. It does not choose a governing law.
+  COMPUTED. Closely related established results exist and were not read: lattice points in
+  three-dimensional convex bodies whose boundary has lines of Gaussian curvature zero (E. Krätzel,
+  Comment. Math. Univ. Carolin. 43 (2002) 755–771, bodies of revolution among them; Krätzel and
+  Nowak; Nowak and Popov on bodies of rotation), and the planar fact that a boundary point of zero
+  curvature with rational slope adds an explicit term (Randol 1969, Colin de Verdière 1977, Nowak
+  1984; survey: Ivić, Krätzel, Kühleitner, Nowak, arXiv math/0410522). The lateral surface of a
+  cone has zero Gaussian curvature everywhere, so this formula may be known. Not checked.
+  In two dimensions, the dependence of the error on the slopes of a polygon's sides is in
+  M. Skriganov, "On integer points in polygons", Ann. Inst. Fourier 43 (1993) 313–323.
+- Its use in Obelisk: FORMAL CANDIDATE BRIDGE at most, and only after a round cross-section and a
+  lattice are added (section above). It does not choose a governing law.
 
 ## Open
 
 - The lower-order terms (T log T and T) are not resolved.
 - For irrational slopes, `o(T^(3/2))` needs a Diophantine condition on the slope; not proved.
-- The proof sketch has no second reader. The literature search was short.
+- The proof sketch has no second reader. The literature above was found on 7 December and not
+  read; the formula may already be in it.
 - In Lean: the exact parts could be stated (the closed form of `kappa(a)` and its maximum over `M`);
   none is.
