@@ -137,7 +137,8 @@ header says the same.
   Nowak, Popov); whether this formula is among them is not checked. It needs two structures the
   primitives do not have: a round cross-section (`x² + y²`) and a lattice. A lattice fixes the
   ratio of radial and vertical units, which `Obelisk/ScaleGauge.lean` proves is a choice of unit;
-  so the slope that the deficit singles out is a fact about that choice, not about the cone.
+  so the slope that the deficit singles out is a fact about that choice, not about the cone. The
+  owner has said Obelisk needs no lattice coordinate; so this is at most a side result.
 
 ## Structure
 - Two more sums beside `Sums.S`: `Tables.S` (over `Int`; `Tables.S_eq_Sums` states they are
@@ -175,6 +176,9 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   paper (arXiv:2612.06187) was not read here.
 - A fermion target with a checkable count (arXiv:2011.11165: one boson-only order and two
   fermion-only orders), cited only on the PR #3 branch.
+- Which braided structures on ℤ/2 are symmetric, and the one fermion: now in Lean
+  (`Cocycles.SymmetricZ2`, from a 6 December report on arXiv:2411.05907 Theorem B). Theorem B
+  itself stays cited.
 - *Candidate*: if the cone continued past `A`, the mirror would become a two-branch line of
   quantum dimension 2 (Bhardwaj–Tachikawa, §5.3, as read in the v5 notes). The group theory it
   rests on is in Lean (`Readings.MeridianSymmetry`: the order-8 reflection group, the half-turn
@@ -372,6 +376,77 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
   - `claude/foundations`: a record of the owner's earlier statements and a 19-item ballot of
     standing labels, unsettled. v6 takes none of them.
 
+### From obelisk-v3's open pull requests #16–#22 (notes on private obelisk-v5 branch `archive/v6-private-notes-20261207`; not merged in v3)
+v3's geometry, not the locked primitives. Agent work of 5 December; none reviewed.
+- #19: on either hemisphere, v3's Mapping A is a volume-preserving bijection from the Bloch
+  half-ball onto the cell domain; Hilbert–Schmidt qubit states push forward to uniform volume, two
+  to one. *Computed* (Jacobian check). Same family as `Readings.VolumeLaws`.
+- #20, the fold-bit theorem: Mapping A is the quotient by `τ(ρ) = XρᵀX`; the forgotten bit (the
+  sign of `z`) has accessible information exactly `f(D)` for every measurement (*argued*:
+  Levitin); many-copy rates factor into a radial part and a vertical part,
+  `Tr ρ^s τ(ρ)^{1−s} = 1 − D² G_s(r)`. Not the fold of `Analysis.FoldBit`, which removes the `X`
+  component instead.
+- #22: one involution `g ↦ −g` explains three sign ceilings (gauge: blind; time reversal: the
+  sign is the arrow of time; reflection: the sign is the even–odd dependence); cost law
+  `f(T) ≤ I ≤ f(√(1−F))` (*argued*). Sealed real-data test (USGS, 19 sites): *mixed*, as forecast.
+- #18 and #21: in `(log r, log D)` the contraction is a translation, the swap a mirror, and they
+  commute: the symmetry is `(scalings) × ℤ/2`, not dihedral. Now in Lean:
+  `ObeliskV6/Analysis/V3/Canon/LogChart.lean`, `ObeliskV6/Analysis/V3/ApexLadder.lean` (ladder
+  periodicity, Mellin dilation). Not in Lean: the Mellin–Poisson law and the hiding bound (a
+  summed readout sees the apex phase only at about `e^{−π²/ℓ}`), *computed* to `5e−14`.
+- #17: one *computed* result besides the figures. After evolution under v3's `H_A`, the intensity
+  on the axis near `A` follows `I ∝ ρ^{−2.06}` over three decades (slope −2.07 and −2.06 at
+  `u = 0.15, 0.3`), which matches `|g|²` for the apex mode `g = χ(ρ)/(Ωρ)`. The evolved state is
+  ill-conditioned (it differs between two machines), so no cell fraction is claimed.
+- #16: tooling checks of v3's engine (gradients, rendering, a Fock-space check). No result.
+- A claim made in a 4 December session and in no repository: for the Bures measure, the reference
+  diffusion is Brownian motion on `S⁴` projected to the Bloch ball, so purity has codimension 2 and
+  is never reached. *Not checked.*
+
+### From Will's Mac folders (sweep of 7 December; archived on obelisk-v5 `archive/mac-folders-20261207`)
+Notes found only on the Mac (Downloads, Documents, Desktop, Developer). Agent work; none reviewed.
+Paths are under `tree/` on that branch.
+- Order 3 (`Downloads/order3-contextuality-holonomy.md`, v3-era): pairwise data is blind on three
+  sites. Three finite cores are now in Lean, `ObeliskV6/Cocycles/OrderThree.lean`: the pairwise
+  marginal map on `{0,1}³` has kernel exactly the parity line; three fair bits and a XOR triple
+  have equal pairwise marginals; the 3-cycle sign product is gauge-invariant and a cycle with
+  product `−1` cannot be gauged trivial (ESTABLISHED LITERATURE: Abramsky–Brandenburger; Toulouse).
+  Not in Lean: the double-commutator holonomy term, `κ₃ = 1` bit, surface-code weight 3. The
+  note's rule "every lab test must work at order ≥ 3" was a v3 proposal and is not adopted.
+  *Open:* whether the pairing question of `Readings.SetpointPairing` (equal one-body records) is
+  decided by order-3 data.
+- The folding defect on an axisymmetric grid (`Downloads/Folding Defect on an Axisymmetric
+  Grid — Research Report.md`, 4 Dec, exact sympy checks in the report): the recurrence is the
+  Krall–Frink Bessel recurrence; `Af = fAᵀ` is Taussky–Zassenhaus; `B = 0` is Kemeny–Snell strong
+  lumpability (ESTABLISHED LITERATURE). The continuum kernel of `B` is the functions of the
+  spherical radius, which agrees with v6's "fold-safe class = functions of distance from `A`"
+  above. On the grid: dark modes lie on an algebraic hypersurface in the weights `q`; at `n = 3`
+  it is exactly `Δ²q = 0` (*computed*, exact gcd). *Conjecture* (supported at `n = 4, 5`, 82/82):
+  sign-definite discrete curvature of `q` forces `ker B = constants`; "not affine" is not enough
+  for `n ≥ 4`. The dimension count rules out full rank in the single-diagonal model.
+- Cone-shadow audit (`Downloads/Product-Projection Dynamics and Cone-Shadow Audit.md`, literature
+  audit): the Hilbert–Schmidt shadow of qutrit states is a circular cone of slope `1/√3` (30°),
+  self-dual about the centroid `I/3`; self-duality about the apex needs slope 1 (45°) under the
+  Euclidean pairing (ESTABLISHED LITERATURE: Goyal et al.; Bengtsson–Weis–Życzkowski; Zhou–Chen).
+  By `ScaleGauge`, which slope is self-dual depends on the unit that pairs height with radius, so
+  this is a statement about that pairing, not a reason for 45°. The audit found no published
+  link between relative-entropy projection onto product states and reflection in a Lorentz cone.
+  Also: continuous-time local generators keep product states; synchronous discrete-time mixtures
+  make correlation at every finite step (Guo–Bai–Du–Li 2014).
+- Fourth complex mode (Perplexity briefs in Downloads; the bracket is from turn-master-1
+  `VON_A127`): v3's full-pair objective has `10.001174053854020 < F₃(3) < 10.001174053854021`
+  (*computed*, reviewed in that session). Whether `F₄(3) > F₃(3)` is *open*; the briefs give two
+  compatibility lemmas (Schur-complement elimination of the weak-mode diagonal) and no verdict.
+  The full-pair ceiling itself is in `Analysis/V3/Acquisition.lean`.
+- v3 engine audits (`Downloads/l2-l3-realization-audit.md`, `noisy-memory-contract.md`,
+  candidate models): in v3's engine the activation reading never used `A` (two axioms gave
+  identical activations), and the memory write and the activation reading used different notions
+  of an active cell when footprints overlap (share 0, write term 0.062). The noisy-memory note
+  separates a moment-driven memory (no chance switching) from a sample-path memory and gives
+  finite-horizon retention bounds. Both concern v3's engine, not the primitives.
+- Acoustic bench (`Downloads/obelisk-exterior-evidence/`): a frozen physical protocol. Its runs
+  record no capture or an invalid capture (9 of 24 timing marks). No physical result exists.
+
 ### Candidate laws from obelisk-v1 to v3 (each answers an open choice; none is forced)
 - The qubit chart (v3 `Lenses/QubitChart.lean`, no Mathlib): squared coherence `= d·(r + D)`;
   full dephasing lands on the radial setpoint; the vertical setpoint encodes purity; contraction
@@ -481,6 +556,25 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
   at `A` it fixes. The holonomy `(2 − √2)π` and the flat-ring rival under "Readings that need a
   metric or a measure" are now tests of this choice, not candidates for it.
 
+### Said by the owner, not ruled (paraphrased; the words are in the owner's local record)
+These are statements, not decisions. Some conflict with each other or with later choices.
+- The core is metric-free; that is how the mathematics is written, not "no geometry" (5 and 6
+  December). The core is also measurement-free (5 and 6 December).
+- Obelisk requires symmetry, not cells or lattice coordinates; cells are one optional way to think
+  (6 December).
+- The primitives, as stated on 6 December: a space with fields and the boundary; a vacuous,
+  localized system made by the gradient of the boundary, which resembles a 45° cone; and the
+  outer implied boundary, a perfect cylinder.
+- Two fields: the interior topological, the exterior possibly with emergent dynamics; roughness at
+  the boundary exists (5 December).
+- 45°: first written by an assistant (12 October, approved); later "not needed" and "undecided"
+  (5 December). The locked header still says 45° (see below).
+- The SymTFT sandwich is close to the intended interior and exterior; fusion 2-categories and
+  3+1D non-invertible symmetry are the intended direction (5 December). JHEP06(2026)083 is the
+  closest published description of the original idea (6 December).
+- Fermions inside, bosons outside (5 December). Its strong form conflicts with the sources (see
+  "Findings about sources").
+
 ### Choices that are the owner's (not decided here)
 - Contact at the boundary: sealed, or exchange (mass or amplitude); may the fields join at `A`
   alone; may an instrument compare across cells (joint port).
@@ -488,6 +582,11 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
 - Orientation about the axis: may one be declared (headed or unoriented).
 - Law of time: heat, wave or unitary.
 - Whether the cone continues past `A`.
+- Whether a pairing is a configuration of cells or a vector of a fusion space. On the first
+  reading, pairing information needs no non-invertible label (`Readings.Counterexamples`,
+  `Readings.SetpointPairing`); on the second, it needs one (`Readings.NonInvertibility`). The
+  statements above (symmetry, not cells; fusion 2-categories as the direction) point to the
+  second; nothing is decided.
 - Cone-free mathematics (the acquisition-price programme of v3: two-port law `1 + η²`,
   threshold `2√2`, the small-gap theorem; v2's B1–B12; pairs against triples): in this
   repository or beside it.
