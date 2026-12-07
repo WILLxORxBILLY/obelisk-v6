@@ -284,7 +284,7 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - The block in the cone's own unit `[[1 − h, k·r], [k·r, 1 − h]]`, `k = 1/m`: `bethe = baseNorm²`
   and `per/bethe = 2` exactly on `r = m(1 − h)` at every slope (hand check; *candidate*).
 
-### From obelisk-v5's pages (copied in `research/v5-pages/`, v5 main `cfbdb4f`)
+### From obelisk-v5's pages (obelisk-v5 main `cfbdb4f`, private)
 All of these need a field law, a metric or a host, which v6's primitives do not give. Grades are
 v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelisk-v5 `arena/`).
 - Single-port ceiling (*proved on paper*; classical: Stieltjes, Cauer, Gantmacher–Krein,
@@ -327,7 +327,7 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
   cylinder: not pre-registered.
 - v5's decision menu (items 1–23: contact, clock, isotropy, `A`, top face, body, direction on Γ,
   continuation past `A`, zero weight, measures, instruments, the comparison rule, nonlinear or
-  active laws, noise, what counts as interaction): `research/v5-pages/decisions.md`. Nothing there
+  active laws, noise, what counts as interaction): obelisk-v5 `decisions.md` (private). Nothing there
   is picked.
 - Unmerged v5 branches (results pending ratification in v5; all on GitHub in obelisk-v5):
   - `codex/return-identification`: a four-pad rival matches every isolated two-pad sweep but
