@@ -609,6 +609,21 @@ info: ObeliskV6.Bridges.Exchange.swap_fixes_no_Ld_two (d : Nat) (hd : d ∣ 2) :
 #guard_msgs in
 #check ObeliskV6.Bridges.Exchange.swap_fixes_no_Ld_two
 
+/--
+info: 'ObeliskV6.Bridges.Exchange.boundary_is_spin_lagrangian' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Exchange.boundary_is_spin_lagrangian
+
+/--
+info: ObeliskV6.Bridges.Exchange.boundary_is_spin_lagrangian :
+  List.filter (fun (v : Nat × Nat) => v.fst == v.snd) (ObeliskV6.Forms.allPairs 2) = [(0, 0), (1, 1)] ∧
+    ObeliskV6.Forms.Bilinear.spinLagrangians 2 =
+      [List.filter (fun (v : Nat × Nat) => v.fst == v.snd) (ObeliskV6.Forms.allPairs 2)]
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Exchange.boundary_is_spin_lagrangian
+
 /-! ## Bridges: what the totals at the two setpoints cannot see, on the cells of a meridian grid (joins `Obelisk` to the grid) — `ObeliskV6/Bridges/CellKernel.lean` -/
 
 /--

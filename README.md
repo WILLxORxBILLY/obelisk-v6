@@ -100,7 +100,9 @@ and each states the choice it makes to do so:
   square without the cell rule.
 - `Bridges/Exchange.lean` chooses a labelling of those grid points by `ℤ/n ⊕ ℤ/n`. Under it the
   exchange of `Forms/Orthogonal.lean` is the swap, and the boundary is the diagonal, which is
-  not a Lagrangian subgroup. The primitives give order only and no group law, so this labelling
+  not a Lagrangian subgroup. At `n = 2` it is exactly the one spin Lagrangian (`q` takes the
+  values `0` and `1/2` on it), the form of a boundary at which the fermion condenses (a reading;
+  the physics is cited). The primitives give order only and no group law, so this labelling
   is a choice.
 
 ## Checking it

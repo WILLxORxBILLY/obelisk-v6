@@ -30,6 +30,16 @@ component is an invertible bimodule category (ENO Section 6); its class is in `O
 
 *Reading:* the non-invertible basis element `N` corresponds to the exchange of the two Lagrangian
 subgroups of `(ℤ/2 ⊕ ℤ/2, ab/2)`.
+
+**Limit of the reading.** This file is about the exchange as a symmetry of `(ℤ/2 ⊕ ℤ/2, ab/2)`.
+`Bridges.Exchange` shows that, under its chosen labelling, the same exchange acts on grid points
+as the swap of the two fields. It does not follow that `N` is a defect between the two fields:
+a map that exchanges two sides can be folded, but it cannot be gauged on one side, and a duality
+defect made by half-gauging a `ℤ/2` lives in two dimensions (cited: Shao, TASI lectures,
+arXiv:2308.00747). Here the only two-dimensional setting is one meridian. Also cited: in the
+`2+1`-dimensional bulk the exchange wall itself is invertible; the quantum dimension `√2` belongs
+to its endpoints (Bombin, PRL 105, 030403 (2010)) and to the line it becomes on a `1+1`-dimensional
+boundary.
 -/
 namespace ObeliskV6.Bridges.IsingExchange
 

@@ -387,6 +387,92 @@ info: ObeliskV6.Forms.Bilinear.quad_agrees :
 #guard_msgs in
 #check ObeliskV6.Forms.Bilinear.quad_agrees
 
+/--
+info: def ObeliskV6.Forms.Bilinear.spinQ : Nat → Nat × Nat → Bool :=
+fun (n : Nat) (x : Nat × Nat) => 2 * x.fst * x.snd % n == 0
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.Bilinear.spinQ
+
+/--
+info: def ObeliskV6.Forms.Bilinear.spinLagrangians : Nat → List (List (Nat × Nat)) :=
+fun (n : Nat) =>
+  List.filter
+    (fun (L : List (Nat × Nat)) =>
+      L.all (ObeliskV6.Forms.Bilinear.spinQ n) && L.any fun (x : Nat × Nat) => !ObeliskV6.Forms.isoQ n x)
+    (ObeliskV6.Forms.Bilinear.selfOrth n (ObeliskV6.Forms.Bilinear.symB n))
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.Bilinear.spinLagrangians
+
+/--
+info: 'ObeliskV6.Forms.Bilinear.spin_Z2' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Bilinear.spin_Z2
+
+/--
+info: ObeliskV6.Forms.Bilinear.spin_Z2 : ObeliskV6.Forms.Bilinear.spinLagrangians 2 = [[(0, 0), (1, 1)]]
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Bilinear.spin_Z2
+
+/--
+info: 'ObeliskV6.Forms.Bilinear.spin_Z3_Z5' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Bilinear.spin_Z3_Z5
+
+/--
+info: ObeliskV6.Forms.Bilinear.spin_Z3_Z5 :
+  ObeliskV6.Forms.Bilinear.spinLagrangians 3 = [] ∧ ObeliskV6.Forms.Bilinear.spinLagrangians 5 = []
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Bilinear.spin_Z3_Z5
+
+/--
+info: 'ObeliskV6.Forms.Bilinear.spin_Z4' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Bilinear.spin_Z4
+
+/--
+info: ObeliskV6.Forms.Bilinear.spin_Z4 :
+  ObeliskV6.Forms.Bilinear.spinLagrangians 4 = [[(0, 0), (0, 2), (2, 1), (2, 3)], [(0, 0), (1, 2), (2, 0), (3, 2)]]
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Bilinear.spin_Z4
+
+/--
+info: 'ObeliskV6.Forms.Bilinear.spin_Z4_exchange' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Bilinear.spin_Z4_exchange
+
+/--
+info: ObeliskV6.Forms.Bilinear.spin_Z4_exchange :
+  ([(0, 0), (0, 2), (2, 1), (2, 3)].all fun (x : Nat × Nat) =>
+        [(0, 0), (1, 2), (2, 0), (3, 2)].contains (x.snd, x.fst)) =
+      true ∧
+    ([(0, 0), (1, 2), (2, 0), (3, 2)].all fun (x : Nat × Nat) =>
+        [(0, 0), (0, 2), (2, 1), (2, 3)].contains (x.snd, x.fst)) =
+      true
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Bilinear.spin_Z4_exchange
+
+/--
+info: 'ObeliskV6.Forms.Bilinear.diagonal_not_spin' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Bilinear.diagonal_not_spin
+
+/--
+info: ObeliskV6.Forms.Bilinear.diagonal_not_spin (n : Nat) (hn : 3 ≤ n) : ObeliskV6.Forms.Bilinear.spinQ n (1, 1) = false
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Bilinear.diagonal_not_spin
+
 /-! ## Forms: the metric group `ℤ/p²` (Lemmas 9 and 2) — `ObeliskV6/Forms/PrimeSquare.lean` -/
 
 /--

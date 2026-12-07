@@ -29,6 +29,14 @@ subgroup or the form `q` holds under that choice and says nothing without it.
   never a Lagrangian subgroup.
 * `swap_Ld`, `swap_fixes_Ld_iff`, `swap_fixes_no_Ld_two`: the exchange sends `L_d` to `L_{n/d}`
   and fixes `L_d` exactly when `d * d = n`.
+* `boundary_is_spin_lagrangian` (n = 2): the diagonal is the only spin Lagrangian
+  (`Forms.Bilinear.spin_Z2`): `q` is `0` on `(0,0)` and `1/2` on `(1,1)`. So at `n = 2` the
+  boundary is not a bosonic Lagrangian but is exactly the spin one. For `n ≥ 3` the diagonal is
+  neither (`Forms.Bilinear.diagonal_not_spin`).
+
+*Reading* (formal candidate bridge, not proved): at `n = 2` the boundary has the form of the
+gapped boundary at which the fermion `(1,1)` condenses, which needs a spin structure (cited:
+Aasen–Lake–Walker arXiv:1709.01941). The exchange fixes `(1,1)`.
 
 **What is missing.** To read a Lagrangian subgroup as a way the two fields meet at the boundary,
 one needs a group law on meridian points that comes from the primitives. The primitives give
@@ -108,6 +116,15 @@ theorem diagonal_not_lagrangian :
     isoQ 2 (1, 1) = false := by
   refine ⟨by decide, extra_not_isotropic.1, ?_, extra_not_isotropic.2⟩
   rw [list_Z2]; decide
+
+/-- **(n = 2) Under `ι` the boundary is the spin Lagrangian.** The diagonal `{(0,0), (1,1)}`, which
+is the boundary (`boundary_is_diagonal`), is the only spin Lagrangian of `ℤ/2 ⊕ ℤ/2`
+(`Forms.Bilinear.spin_Z2`): a subgroup of order 2 on which `q` takes the values `0` and `1/2`. -/
+theorem boundary_is_spin_lagrangian :
+    (allPairs 2).filter (fun v => v.1 == v.2) = [(0, 0), (1, 1)] ∧
+    spinLagrangians 2 = [(allPairs 2).filter (fun v => v.1 == v.2)] := by
+  refine ⟨by decide, ?_⟩
+  rw [spin_Z2]; decide
 
 /-- The diagonal of `ℤ/n ⊕ ℤ/n` is closed under addition: it is a subgroup. -/
 theorem diagonal_closed (n a b : Nat) :

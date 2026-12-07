@@ -59,9 +59,9 @@ All stay Lean core only; `scripts/layers.py` checks that.
 
 | Lemma | What it says | Proved | Cited, not proved |
 |---|---|---|---|
-| 0 | A 3-cocycle on ℤ/3 that is not a coboundary over ℚ/ℤ (loop sum `−ac/3`); KS's boundary associator (*reading*) | the cocycle, the invariant, non-triviality | the example (Kapustin–Saulina §5.3) |
+| 0 | A 3-cocycle on ℤ/3 that is not a coboundary over ℚ/ℤ (loop sum `−ac/3`); its mirror image `−h` is a different class, and no relabelling `a ↦ k·a` carries one to the other (chirality); KS's boundary associator (*reading*) | the cocycle, the invariant, non-triviality, chirality (`mirror_not_relabelling`) | the example (Kapustin–Saulina §5.3) |
 | 1 | Hidden (zero-margin) tables have a basis of (n−1)² squares; Q ≥ 0 on hidden tables and ≤ 0 on total-zero totals tables | all of it, every `n` | — |
-| 2 | Lagrangian subgroups of hyperbolic ℤ/n ⊕ ℤ/n: 2, 2, 3 for n = 2, 3, 4; one for (ℤ/9, kx²/9) | the counts | KS §5.3 (the ℤ/9 metric group and its ℤ/3 subgroup) |
+| 2 | Lagrangian subgroups of hyperbolic ℤ/n ⊕ ℤ/n: 2, 2, 3 for n = 2, 3, 4; one for (ℤ/9, kx²/9); spin Lagrangians (q ∈ {0, 1/2}): one for n = 2 (the diagonal), none for n = 3, 5, two for n = 4, exchanged by the swap | the counts | KS §5.3 (the ℤ/9 metric group and its ℤ/3 subgroup); spin Lagrangian = fermion-condensing boundary (Aasen–Lake–Walker 1709.01941) |
 | 3 | Ising fusion ring (EGNO Def. 3.1.7): no basis element y has N ⊗ y = 1; no ℕ-valued character; the only ℤ/2 grading isolates N; conditional case split (`N_sits_at_exchange`) | fusion-ring axioms, no inverse, grading, case split | ENO Cor. 1.2, Thm. 1.3 (as hypotheses) |
 | 4 | A 4-cocycle on ℤ/2 × ℤ/2 that is not a coboundary over ℚ/ℤ | non-triviality over ℚ/ℤ | that such classes are data of fusion 2-categories (2411.05907 Thm. A, Ex. 1.6) |
 | 5 | Four braided structures on Vec_ℤ₂ in the ansatz (q = ±1, ±i); the twisted associator is not a coboundary; a swap exchanges the pairs | counts, twist over ℚ/ℤ, pair-level swap | completeness up to braided equivalence (DGNO Prop. 2.41); string-end reading and wall φ (2208.07865 §3.2–3.4) |

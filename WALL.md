@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 599 theorems, 269 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 608 theorems, 272 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -2616,6 +2616,7 @@ Definitions locked: `Q`, `h`.
 
 ### Cocycles: Lemma 0, the `ℤ/3` case
 `ObeliskV6/Cocycles/Z3.lean`
+Definitions locked: `relabel`.
 - `ObeliskV6.Cocycles.Z3.loop_explicit` (axioms: propext, Quot.sound)
 
   ```lean
@@ -2636,6 +2637,32 @@ Definitions locked: `Q`, `h`.
     ¬∃ (β : Fin 3 → Fin 3 → Rat),
         ∀ (a b c : Fin 3),
           ∃ (z : Int), (↑(ObeliskV6.Cocycles.Cyclic.h a b c) : Rat) / 3 - ObeliskV6.Cocycles.cob β a b c = (↑z : Rat)
+  ```
+- `ObeliskV6.Cocycles.Z3.three_dvd_loop` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z3.three_dvd_loop (g : Fin 3 → Fin 3 → Fin 3 → Int) (β : Fin 3 → Fin 3 → Int) (a c : Fin 3)
+    (hβ : ∀ (b : Fin 3), (g a b c - ObeliskV6.Cocycles.cob β a b c) % 3 = 0) : 3 ∣ ObeliskV6.Cocycles.loop g a c
+  ```
+- `ObeliskV6.Cocycles.Z3.mirror_not_relabelling` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z3.mirror_not_relabelling (k : Fin 3) (hk : k ≠ 0) :
+    ¬∃ (β : Fin 3 → Fin 3 → Int),
+        ∀ (a b c : Fin 3),
+          (ObeliskV6.Cocycles.Z3.relabel k ObeliskV6.Cocycles.Cyclic.h a b c - -ObeliskV6.Cocycles.Cyclic.h a b c -
+                ObeliskV6.Cocycles.cob β a b c) %
+              3 =
+            0
+  ```
+- `ObeliskV6.Cocycles.Z3.mirror_not_cohomologous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Z3.mirror_not_cohomologous :
+    ¬∃ (β : Fin 3 → Fin 3 → Int),
+        ∀ (a b c : Fin 3),
+          (ObeliskV6.Cocycles.Cyclic.h a b c - -ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % 3 =
+            0
   ```
 
 ### Cocycles: a 4-cocycle on `ℤ/2 × ℤ/2` (Lemma 4)
@@ -2929,7 +2956,7 @@ Definitions locked: `inL`, `lagrangians`, `divisors`, `Ldlist`, `lagrangiansBySu
 
 ### Forms: quadratic, symmetric and alternating counts (Lemma 2)
 `ObeliskV6/Forms/Bilinear.lean`
-Definitions locked: `bil2`, `bilinearIsotropic2`, `symB`, `altB`, `selfOrth`, `quadCount`.
+Definitions locked: `bil2`, `bilinearIsotropic2`, `symB`, `altB`, `selfOrth`, `quadCount`, `spinQ`, `spinLagrangians`.
 - `ObeliskV6.Forms.Bilinear.count_Z2_bilinear` (axioms: none)
 
   ```lean
@@ -2959,6 +2986,39 @@ Definitions locked: `bil2`, `bilinearIsotropic2`, `symB`, `altB`, `selfOrth`, `q
   ObeliskV6.Forms.Bilinear.quad_agrees :
     List.map ObeliskV6.Forms.Bilinear.quadCount [2, 3, 4] =
       List.map (fun (n : Nat) => (ObeliskV6.Forms.Hyperbolic.lagrangians n).length) [2, 3, 4]
+  ```
+- `ObeliskV6.Forms.Bilinear.spin_Z2` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.Bilinear.spin_Z2 : ObeliskV6.Forms.Bilinear.spinLagrangians 2 = [[(0, 0), (1, 1)]]
+  ```
+- `ObeliskV6.Forms.Bilinear.spin_Z3_Z5` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.Bilinear.spin_Z3_Z5 :
+    ObeliskV6.Forms.Bilinear.spinLagrangians 3 = [] ∧ ObeliskV6.Forms.Bilinear.spinLagrangians 5 = []
+  ```
+- `ObeliskV6.Forms.Bilinear.spin_Z4` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.Bilinear.spin_Z4 :
+    ObeliskV6.Forms.Bilinear.spinLagrangians 4 = [[(0, 0), (0, 2), (2, 1), (2, 3)], [(0, 0), (1, 2), (2, 0), (3, 2)]]
+  ```
+- `ObeliskV6.Forms.Bilinear.spin_Z4_exchange` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.Bilinear.spin_Z4_exchange :
+    ([(0, 0), (0, 2), (2, 1), (2, 3)].all fun (x : Nat × Nat) =>
+          [(0, 0), (1, 2), (2, 0), (3, 2)].contains (x.snd, x.fst)) =
+        true ∧
+      ([(0, 0), (1, 2), (2, 0), (3, 2)].all fun (x : Nat × Nat) =>
+          [(0, 0), (0, 2), (2, 1), (2, 3)].contains (x.snd, x.fst)) =
+        true
+  ```
+- `ObeliskV6.Forms.Bilinear.diagonal_not_spin` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Bilinear.diagonal_not_spin (n : Nat) (hn : 3 ≤ n) : ObeliskV6.Forms.Bilinear.spinQ n (1, 1) = false
   ```
 
 ### Forms: the metric group `ℤ/p²` (Lemmas 9 and 2)
@@ -3792,6 +3852,14 @@ Definitions locked: `Levels`, `gridPt`, `lv2`, `lv4`, `sample`, `hiddenPart`.
 
   ```lean
   ObeliskV6.Bridges.Exchange.swap_fixes_no_Ld_two (d : Nat) (hd : d ∣ 2) : d ≠ 2 / d
+  ```
+- `ObeliskV6.Bridges.Exchange.boundary_is_spin_lagrangian` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Exchange.boundary_is_spin_lagrangian :
+    List.filter (fun (v : Nat × Nat) => v.fst == v.snd) (ObeliskV6.Forms.allPairs 2) = [(0, 0), (1, 1)] ∧
+      ObeliskV6.Forms.Bilinear.spinLagrangians 2 =
+        [List.filter (fun (v : Nat × Nat) => v.fst == v.snd) (ObeliskV6.Forms.allPairs 2)]
   ```
 
 ### Bridges: what the totals at the two setpoints cannot see, on the cells of a meridian grid (joins `Obelisk` to the grid)
