@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 590 theorems, 268 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 599 theorems, 269 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -1838,7 +1838,7 @@ Definitions locked: `onCells`, `G`, `pair`, `total`, `rowOf`, `colOf`, `hook`, `
 
 ### Reading: the hook is the only null direction of σ₂ on the cells
 `Obelisk/Readings/CellRadical.lean`
-Definitions locked: `unit`, `Null`.
+Definitions locked: `unit`, `Null`, `topRow`.
 - `Obelisk.Readings.CellPermanent.sumTo_congr` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -1941,6 +1941,71 @@ Definitions locked: `unit`, `Null`.
   ```lean
   Obelisk.Readings.CellPermanent.hook_radical (k : Nat) (hk : 1 ≤ k) (s : Rat) (w : Obelisk.EndpointKernel.Grid) :
     Obelisk.Readings.CellPermanent.pair (k + 2) (fun (a b : Nat) => s * Obelisk.Readings.CellPermanent.hook k a b) w = 0
+  ```
+- `Obelisk.Readings.CellPermanent.topRow_row` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.topRow_row (k a : Nat) :
+    Obelisk.Readings.CellPermanent.rowOf (k + 2) (Obelisk.Readings.CellPermanent.topRow k) a = if a = 0 then 1 else 0
+  ```
+- `Obelisk.Readings.CellPermanent.topRow_col` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.topRow_col (k b : Nat) :
+    Obelisk.Readings.CellPermanent.colOf (k + 2) (Obelisk.Readings.CellPermanent.topRow k) b =
+      if b = 0 then -(↑k : Rat) else 1
+  ```
+- `Obelisk.Readings.CellPermanent.topRow_total` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.topRow_total (k : Nat) :
+    Obelisk.Readings.CellPermanent.total (k + 2) (Obelisk.Readings.CellPermanent.topRow k) = 1
+  ```
+- `Obelisk.Readings.CellPermanent.topRow_G_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.topRow_G_zero (k a' b' : Nat) (hab : a' ≤ b') (hb : b' < k + 2) :
+    Obelisk.Readings.CellPermanent.G (k + 2) (Obelisk.Readings.CellPermanent.topRow k) a' b' = 0
+  ```
+- `Obelisk.Readings.CellPermanent.topRow_null` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.topRow_null (k : Nat) (w : Obelisk.EndpointKernel.Grid) :
+    Obelisk.Readings.CellPermanent.pair (k + 2) (Obelisk.Readings.CellPermanent.topRow k) w = 0
+  ```
+- `Obelisk.Readings.CellPermanent.G_sub_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.G_sub_smul (n : Nat) (v u : Obelisk.EndpointKernel.Grid) (c : Rat) (a' b' : Nat) :
+    Obelisk.Readings.CellPermanent.G n (fun (a b : Nat) => v a b - c * u a b) a' b' =
+      Obelisk.Readings.CellPermanent.G n v a' b' - c * Obelisk.Readings.CellPermanent.G n u a' b'
+  ```
+- `Obelisk.Readings.CellPermanent.total_sub_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.total_sub_smul (n : Nat) (v u : Obelisk.EndpointKernel.Grid) (c : Rat) :
+    (Obelisk.Readings.CellPermanent.total n fun (a b : Nat) => v a b - c * u a b) =
+      Obelisk.Readings.CellPermanent.total n v - c * Obelisk.Readings.CellPermanent.total n u
+  ```
+- `Obelisk.Readings.CellPermanent.null_eq_topRow_hook` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.null_eq_topRow_hook (k : Nat) (hk : 1 ≤ k) (v : Obelisk.EndpointKernel.Grid)
+    (hv : ∀ (w : Obelisk.EndpointKernel.Grid), Obelisk.Readings.CellPermanent.pair (k + 2) v w = 0) :
+    ∃ (s : Rat),
+      ∀ (a b : Nat),
+        a ≤ b →
+          b < k + 2 →
+            v a b =
+              Obelisk.Readings.CellPermanent.total (k + 2) v * Obelisk.Readings.CellPermanent.topRow k a b +
+                s * Obelisk.Readings.CellPermanent.hook k a b
+  ```
+- `Obelisk.Readings.CellPermanent.topRow_hook_independent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.CellPermanent.topRow_hook_independent (k : Nat) (hk : 1 ≤ k) :
+    Obelisk.Readings.CellPermanent.total (k + 2) (Obelisk.Readings.CellPermanent.topRow k) = 1 ∧
+      Obelisk.Readings.CellPermanent.total (k + 2) (Obelisk.Readings.CellPermanent.hook k) = 0
   ```
 
 ### Reading: the 2 × 2 permanent puts the two fields on either side of the cone

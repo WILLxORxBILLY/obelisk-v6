@@ -1,7 +1,7 @@
 import Obelisk.Readings.CellPermanent
 
 /-!
-# Reading: the hook is the only null direction of `σ₂` on the cells
+# Reading: the null directions of `σ₂` on the cells
 
 Lean core only. Continues `Obelisk/Readings/CellPermanent.lean`, which adds the permanent's
 second-order term `σ₂` and proves that `hook k` is a null direction of it on the cells.
@@ -10,9 +10,16 @@ second-order term `σ₂` and proves that `hook k` is a null direction of it on 
 * `radical_eq_hook`: let `v` be a table on the cells with total zero that pairs to zero with every
   table on the cells of total zero. Then `v` is a multiple of `hook k` on the cells.
 * `hook_radical`: conversely, every multiple of `hook k` pairs to zero with every table.
+* `topRow_null`, `topRow_total`: the row of cells nearest `A`, with `−k` at `(0, 0)` and `1` at the
+  other cells of that row, pairs to zero with every table, and its total is `1`.
+* `null_eq_topRow_hook`: if `v` pairs to zero with every table, then on the cells
+  `v = total(v) · topRow k + s · hook k` for some `s`.
 
 So, on tables of total zero on the cells, the null directions of `σ₂` are exactly the multiples of
-the hook. On the full `n × n` square there is none.
+the hook. Over all tables on the cells there are exactly two independent null directions, `topRow`
+and `hook`. The mirror of `topRow`, the column of cells on the cylinder, is
+`topRow + k · hook` on the cells (read off the two definitions; not stated as a theorem). On the
+full `n × n` square there is none.
 
 **How.** A null `v` has the same kernel sum `G` at every cell (`G_const`), so by
 inclusion–exclusion (`G_eq`) its value at `(a, b)` is a function of the radial level plus a
@@ -298,5 +305,107 @@ theorem hook_radical (k : Nat) (hk : 1 ≤ k) (s : Rat) (w : Grid) :
     intro a'; rw [← sumTo_mul]; apply sumTo_congr; intro b _; grind
   simp only [e]
   rw [sumTo_mul, h0]; grind
+
+/-! ## Over all tables on the cells: two null directions
+
+Without the condition of total zero there is one more null direction: the row of cells nearest
+`A`, with `−k` at the corner `(0, 0)` and `1` at every other cell of that row. Its total is `1`.
+So the null directions of `σ₂` on all tables on the cells are exactly the combinations of
+`topRow k` and `hook k`. -/
+
+/-- The second null direction, for `n = k + 2` levels: the row of cells nearest `A`. -/
+def topRow (k : Nat) : Grid := fun a b => if a = 0 then (if b = 0 then -(k : Rat) else 1) else 0
+
+theorem topRow_row (k : Nat) (a : Nat) :
+    rowOf (k + 2) (topRow k) a = if a = 0 then 1 else 0 := by
+  simp only [rowOf]
+  by_cases a0 : a = 0
+  · subst a0
+    rw [three_part k _ 1 (fun j h1 h2 => by
+      simp only [onCells, topRow]; repeat' split
+      all_goals first | omega | rfl | (exfalso; simp_all) | grind)]
+    simp only [onCells, topRow]
+    repeat' split
+    all_goals first | omega | grind
+  · rw [sumTo_zero _ _ (fun j _ => by simp [onCells, topRow, a0])]
+    simp [a0]
+
+theorem topRow_col (k : Nat) (b : Nat) :
+    colOf (k + 2) (topRow k) b = if b = 0 then -(k : Rat) else 1 := by
+  simp only [colOf]
+  rw [sumTo_single (k + 2) 0 _ (by omega) (fun i _ hne => by simp [onCells, topRow, hne])]
+  simp only [onCells, topRow]
+  repeat' split
+  all_goals first | omega | grind
+
+/-- **The top row has total one.** -/
+theorem topRow_total (k : Nat) : total (k + 2) (topRow k) = 1 := by
+  have e : total (k + 2) (topRow k) = sumTo (k + 2) (fun a => rowOf (k + 2) (topRow k) a) := rfl
+  rw [e, sumTo_single (k + 2) 0 _ (by omega) (fun i _ hne => by rw [topRow_row]; simp [hne])]
+  rw [topRow_row]; simp
+
+/-- **`G (topRow k)` vanishes on every cell.** -/
+theorem topRow_G_zero (k : Nat) (a' b' : Nat) (hab : a' ≤ b') (hb : b' < k + 2) :
+    G (k + 2) (topRow k) a' b' = 0 := by
+  rw [G_eq _ _ _ _ (by omega) hb, topRow_total, topRow_row, topRow_col k b']
+  simp only [onCells, topRow]
+  repeat' split
+  all_goals first | omega | grind
+
+/-- **The top row is a null direction of `σ₂` on the cells:** it pairs to zero with every table. -/
+theorem topRow_null (k : Nat) (w : Grid) : pair (k + 2) (topRow k) w = 0 := by
+  simp only [pair]
+  apply sumTo_zero
+  intro a' ha'
+  apply sumTo_zero
+  intro b' hb'
+  by_cases h : a' ≤ b'
+  · rw [topRow_G_zero k a' b' h hb']; grind
+  · simp only [onCells, h, ↓reduceIte]; grind
+
+/-- `G` is linear: `G (v − c·u) = G v − c·G u`. -/
+theorem G_sub_smul (n : Nat) (v u : Grid) (c : Rat) (a' b' : Nat) :
+    G n (fun a b => v a b - c * u a b) a' b' = G n v a' b' - c * G n u a' b' := by
+  simp only [G]
+  rw [← sumTo_mul, sumTo_sub]; apply sumTo_congr; intro a _
+  rw [← sumTo_mul, sumTo_sub]; apply sumTo_congr; intro b _
+  split <;> grind
+
+theorem total_sub_smul (n : Nat) (v u : Grid) (c : Rat) :
+    total n (fun a b => v a b - c * u a b) = total n v - c * total n u := by
+  simp only [total]
+  rw [← sumTo_mul, sumTo_sub]; apply sumTo_congr; intro a _
+  rw [← sumTo_mul, sumTo_sub]; apply sumTo_congr; intro b _
+  simp only [onCells]; split <;> grind
+
+/-- **Over all tables on the cells, the null directions of `σ₂` are exactly the combinations of
+the top row and the hook.** If `v` pairs to zero with every table, then on the cells
+`v = total(v) · topRow k + s · hook k` for some `s`. -/
+theorem null_eq_topRow_hook (k : Nat) (hk : 1 ≤ k) (v : Grid)
+    (hv : ∀ w, pair (k + 2) v w = 0) :
+    ∃ s : Rat, ∀ a b, a ≤ b → b < k + 2 →
+      v a b = total (k + 2) v * topRow k a b + s * hook k a b := by
+  let c := total (k + 2) v
+  let u : Grid := fun a b => v a b - c * topRow k a b
+  have hu : Null (k + 2) u := by
+    intro w _
+    have e : pair (k + 2) u w = pair (k + 2) v w - c * pair (k + 2) (topRow k) w := by
+      simp only [pair, u, G_sub_smul]
+      rw [← sumTo_mul, sumTo_sub]; apply sumTo_congr; intro a _
+      rw [← sumTo_mul, sumTo_sub]; apply sumTo_congr; intro b _
+      grind
+    rw [e, hv w, topRow_null]; grind
+  have ht : total (k + 2) u = 0 := by
+    simp only [u]; rw [total_sub_smul, topRow_total]; simp only [c]; grind
+  obtain ⟨s, hs⟩ := radical_eq_hook k hk u hu ht
+  refine ⟨s, fun a b hab hb => ?_⟩
+  have := hs a b hab hb
+  simp only [u] at this
+  grind
+
+/-- The top row has total one and the hook total zero, so the two are independent. -/
+theorem topRow_hook_independent (k : Nat) (hk : 1 ≤ k) :
+    total (k + 2) (topRow k) = 1 ∧ total (k + 2) (hook k) = 0 :=
+  ⟨topRow_total k, hook_total k hk⟩
 
 end Obelisk.Readings.CellPermanent

@@ -18,7 +18,8 @@ header says the same.
 
 ## About the primitives
 - `Obelisk.Readings.CellPermanent` and `CellRadical` prove that on tables of total zero on the
-  cells, the null directions of `σ₂` are exactly the multiples of `hook`, for every `n ≥ 3`. The
+  cells, the null directions of `σ₂` are exactly the multiples of `hook`, for every `n ≥ 3`, and
+  that over all tables on the cells they are exactly the combinations of `topRow` and `hook`. The
   signs `(n−1)(n−2)/2 + 1` positive and `2n − 4` negative are computed exactly for `n = 3, …, 7`
   and not proved. The higher terms `σ₃, …, σₙ`
   are not studied.
