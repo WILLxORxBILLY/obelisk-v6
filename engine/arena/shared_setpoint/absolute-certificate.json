@@ -1,0 +1,46 @@
+{
+  "old_flat_inward_root_bracket": [
+    "-0.0433",
+    "-0.0428"
+  ],
+  "old_flat_left_and_right_residuals": [
+    [
+      "0.015864",
+      "0.138750"
+    ],
+    [
+      "-0.132737",
+      "-0.009965"
+    ]
+  ],
+  "new_over_old_mean_at_shoulder_0.05": [
+    "0.988726",
+    "0.988728"
+  ],
+  "new_over_old_mean_at_shoulder_0.10": [
+    "0.976380",
+    "0.976381"
+  ],
+  "absolute_pad_matches": {
+    "private": {
+      "cone_over_old_flat_row": [
+        "0.982576",
+        "0.984162"
+      ],
+      "new_flat_shoulder_height": [
+        "0.068999",
+        "0.075450"
+      ]
+    },
+    "shared": {
+      "cone_over_old_flat_row": [
+        "0.982777",
+        "0.984112"
+      ],
+      "new_flat_shoulder_height": [
+        "0.069207",
+        "0.074639"
+      ]
+    }
+  }
+}

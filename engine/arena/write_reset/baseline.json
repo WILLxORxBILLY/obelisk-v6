@@ -1,0 +1,10 @@
+{
+  "evidence": "exact at a stated size",
+  "exterior": 4,
+  "interior": 4,
+  "receiver_row": ["-25/36", "7/36", "-1/4", "-1/4"],
+  "preparations": {
+    "I": {"coherent_power": "1/8", "mixture_power": "337/1296", "endpoint_powers": ["25/144","25/144","25/144","25/144"], "endpoint_13_second_moment": "25/144"},
+    "II": {"coherent_power": "1/8", "mixture_power": "1/16", "endpoint_powers": ["25/144","25/144","25/144","25/144"], "endpoint_13_second_moment": "-7/144"}
+  }
+}

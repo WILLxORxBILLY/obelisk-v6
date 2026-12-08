@@ -13,6 +13,7 @@ import ObeliskV6.Forms.Bilinear
 import ObeliskV6.Forms.PrimeSquare
 import ObeliskV6.Forms.Mu4
 import ObeliskV6.Forms.Orthogonal
+import ObeliskV6.Forms.SpinOrbit475
 import ObeliskV6.Fusion.Ising
 import ObeliskV6.Fusion.Convolution
 import ObeliskV6.Fusion.TermCount
@@ -23,6 +24,7 @@ import ObeliskV6.Bridges.IsingExchange
 import ObeliskV6.Bridges.Meridian
 import ObeliskV6.Bridges.Exchange
 import ObeliskV6.Bridges.CellKernel
+import ObeliskV6.Bridges.PermanentBridge
 import ObeliskV6.Analysis.Bethe
 import ObeliskV6.Analysis.BetheN
 import ObeliskV6.Analysis.BetheBlock

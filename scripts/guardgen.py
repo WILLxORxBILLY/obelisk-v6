@@ -41,9 +41,16 @@ def main():
         src = mod.replace(".", "/") + ".lean"
         for kind, full in decls(src):
             if kind in ("def", "abbrev"):
-                cmds.append((mod, f"#print {full}"))
+                cmd = f"#print {full}"
+                if f"\n{cmd}\n" not in text:
+                    cmds.append((mod, cmd))
             else:
-                cmds += [(mod, f"#print axioms {full}"), (mod, f"#check {full}")]
+                for cmd in (f"#print axioms {full}", f"#check {full}"):
+                    if f"\n{cmd}\n" not in text:
+                        cmds.append((mod, cmd))
+    if not cmds:
+        print(f"{gfile}: 0 new entries for {len(mods)} modules (all already guarded)")
+        return
     probe = "\n".join(f"import {m}" for m in mods)
     probe += "\nset_option pp.funBinderTypes true\nset_option pp.coercions.types true\n"
     first = probe.count("\n") + 1
@@ -61,14 +68,13 @@ def main():
     imports = [l for l in text.splitlines() if l.startswith("import ")]
     new_imports = [f"import {m}" for m in mods if f"import {m}" not in imports]
     if new_imports:
-        last = text.rfind("\n", 0, text.find(imports[-1]) + len(imports[-1]) + 1)
         idx = text.find(imports[-1]) + len(imports[-1])
         text = text[:idx] + "\n" + "\n".join(new_imports) + text[idx:]
     out, cur = [], None
     for k, (mod, cmd) in enumerate(cmds):
         if mod != cur:
             cur = mod
-            out += ["", f"/-! ## `{mod.replace('.', '/')}.lean` -/"]
+            out += ["", f"/-! ## {mod} — `{mod.replace('.', '/')}.lean` -/"]
         got = by_line.get(first + k)
         if not got or len(got) != 1:
             sys.exit(f"BAD {cmd}: {got}")

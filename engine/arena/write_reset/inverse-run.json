@@ -1,0 +1,50 @@
+{
+  "claim_id": "blind-pairing-and-emittance-inverse-fixture",
+  "mathematics": {
+    "assertion_tested": "The two ordered quartets, six single-write powers, coherent observed ties, PSD tests and coherent exclusions reproduce from the base walk on every host.",
+    "coefficient_domain": "Exact rational powers, determinant signs, outward dyadic bounds for reciprocal square roots.",
+    "conventions": "Instantaneous arms. Sector 0 write, four write ticks. Primary blind quartet at sector 0 cell 12; spatial quartet at tick 1. The band test reads sector 1 cell 12 one tick after reset.",
+    "inputs": [
+      "arena/hosts.py",
+      "arena/write_reset/contract.md",
+      "arena/write_reset/blind-contract.md",
+      "arena/write_reset/baseline.py",
+      "arena/write_reset/propagation.py",
+      "arena/write_reset/blind.py",
+      "arena/write_reset/band.py",
+      "arena/write_reset/blind.json",
+      "arena/write_reset/band.json"
+    ],
+    "bounds": {
+      "hosts": 8,
+      "depths": 4,
+      "sectors": 4,
+      "strip_energy_calibrations": 3
+    },
+    "non_claims": [
+      "Unique geometry, physical realization of the historical profile, robustness to nearly identical batches, and continuum limits are outside this calculation."
+    ]
+  },
+  "execution_artifacts": [
+    "arena/hosts.py",
+    "arena/write_reset/contract.md",
+    "arena/write_reset/blind-contract.md",
+    "arena/write_reset/baseline.py",
+    "arena/write_reset/propagation.py",
+    "arena/write_reset/blind.py",
+    "arena/write_reset/band.py",
+    "arena/write_reset/blind.json",
+    "arena/write_reset/band.json"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.9.6"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

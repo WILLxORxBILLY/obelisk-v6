@@ -1,0 +1,46 @@
+{
+  "claim_id": "fixed-smooth-drive-refinement",
+  "mathematics": {
+    "assertion_tested": "Volume-scaled hidden and visible derivative energies for fixed polynomial and compact radial profiles reproduce on every host; exact continuum energies integrate independently of the mesh.",
+    "coefficient_domain": "Rational powers, heat rows, projection energies, polynomial integrals and error comparisons.",
+    "conventions": "Midpoint samples, sealed generator N\u00b2L, site masses v/N\u00b2; sum, product and compact radial control as frozen before the mesh run.",
+    "inputs": [
+      "arena/hosts.py",
+      "arena/fold_memory/continuum-forecast.md",
+      "arena/fold_memory/ranks.py",
+      "arena/fold_memory/smooth.py",
+      "arena/fold_memory/smooth.json"
+    ],
+    "bounds": {
+      "hosts": 8,
+      "sizes": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "drives": 3
+    },
+    "non_claims": [
+      "Positive-time kernel, convergence of ranks and single-port experimental access."
+    ]
+  },
+  "execution_artifacts": [
+    "arena/hosts.py",
+    "arena/fold_memory/continuum-forecast.md",
+    "arena/fold_memory/ranks.py",
+    "arena/fold_memory/smooth.py",
+    "arena/fold_memory/smooth.json"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.9.6"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "claim_id": "shared_setpoint_two_cell_match",
+  "repository": {
+    "commit": "b7ac93b8d907fafaa5003a92bd466a4087560336",
+    "dirty": true
+  },
+  "command": [
+    "python3",
+    "-B",
+    "arena/shared_setpoint/check.py",
+    "--emit"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "CPython",
+        "version": "3.9.6"
+      }
+    ],
+    "hardware": "arm64"
+  },
+  "mathematics": {
+    "assertion_tested": "The two-cell cone admits physical flat tent widths matching Gram and stiffness, with different compressed spatial effects.",
+    "coefficient_domain": "Exact rational integrals and outward rational bounds on real parameters.",
+    "conventions": "Entry order 11,12,22. Spatial probabilities use a normalized interior state.",
+    "inputs": [
+      "p1=3/8, q=1/2, p2=11/16",
+      "cone w=1/512, lambda1=lambda2=1, ell=1/16"
+    ],
+    "bounds": {
+      "cells": 2,
+      "normal_subdivisions_per_interval": 64
+    },
+    "non_claims": [
+      "Endpoint access to the spatial bins remains unspecified.",
+      "The certificate covers the declared pair and laws."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-04T17:35:19.955720+00:00",
+    "runtime_seconds": 0.862152,
+    "exit_status": 0,
+    "status": "completed",
+    "resource_limits": {
+      "memory_bytes": null,
+      "cpu_seconds": null,
+      "max_cores": null,
+      "max_threads": null
+    }
+  },
+  "outputs": [
+    {
+      "path": "arena/shared_setpoint/certificate.json",
+      "sha256": "275427d4e3cb1bea1a11cc9260e6262c92c9383ace432b55ed3002dd7b0af93a",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    "Independent exact Gram quadrature",
+    "Inverse-match polynomial signs and support separation",
+    "Angular tail and generalized slab eigenvalue brackets",
+    "Standard output byte-identical to the recorded certificate"
+  ],
+  "result": "Equal projected Gram and stiffness. Conditional angular clicks 3375/4096 and zero. Meridional clicks positive on the matched flat span and zero on the cone.",
+  "residual_risks": [
+    "All-time port equivalence uses the documented identification of compact instruments."
+  ],
+  "input_artifacts": [
+    {
+      "path": "arena/shared_setpoint/check.py",
+      "sha256": "066368a45fbc58dc26649d3211eb74d0d2f7ec1c8118ade0b0901cdd55253498",
+      "sha256_after": "066368a45fbc58dc26649d3211eb74d0d2f7ec1c8118ade0b0901cdd55253498"
+    },
+    {
+      "path": "arena/shared_setpoint/cone.py",
+      "sha256": "ec44f2d667d33bc464c94e4333fd87aa0143875538f50aad3f008f4ccabccea0",
+      "sha256_after": "ec44f2d667d33bc464c94e4333fd87aa0143875538f50aad3f008f4ccabccea0"
+    },
+    {
+      "path": "arena/shared_setpoint/profiles.py",
+      "sha256": "9e93b5c0173c071242de17b383d56cca6ea50d0253f7a59a447c60d691bd6c83",
+      "sha256_after": "9e93b5c0173c071242de17b383d56cca6ea50d0253f7a59a447c60d691bd6c83"
+    }
+  ],
+  "declared_results": [
+    "arena/shared_setpoint/certificate.json"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "lean-lsp": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["lean-lsp-mcp"],
+      "env": {
+        "PATH": "${HOME}/.elan/bin:${PATH}",
+        "LEAN_LOG_LEVEL": "WARNING"
+      }
+    }
+  }
+}

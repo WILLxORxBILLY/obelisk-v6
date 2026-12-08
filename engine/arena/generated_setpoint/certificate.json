@@ -1,0 +1,66 @@
+{
+  "pad_half_side": "1/1024",
+  "absolute_return_per_unit_peak_jump": {
+    "private_to_shared": {
+      "matched_tent": [
+        "0.000000000004070667",
+        "0.000000000004521408"
+      ],
+      "uniform_receiver": [
+        "0.000000000005536970",
+        "0.000000000006148154"
+      ]
+    },
+    "shared_to_private": {
+      "matched_tent": [
+        "0.000000000003051008",
+        "0.000000000003393259"
+      ],
+      "uniform_receiver": [
+        "0.000000000005003007",
+        "0.000000000005565666"
+      ]
+    }
+  },
+  "matched_tent_forward_over_reverse": [
+    "73/55",
+    "513/383"
+  ],
+  "one_meridian_point_dipole_control": {
+    "OrderedTable": "0",
+    "FlatMeridian": "0",
+    "MatchedCylinder": "0",
+    "Cone3D": "0",
+    "MonotoneNull": "0",
+    "WeightedTable": "0",
+    "OrderedTableHalfDiagonal": "0",
+    "Cone3DExactArea": "0"
+  },
+  "tilted_grounded_plane": {
+    "B_over_pad_center_distance": [
+      "2",
+      "4"
+    ],
+    "wall_normal_tangential_component_magnitude": [
+      "1/10000000000",
+      "1/100"
+    ],
+    "beta_times_log_magnitude_derivative_lower_bound": "9/10",
+    "reverse_at_small_tilt_upper_bound": "1/100000000000000",
+    "reverse_at_large_tilt_lower_bound": "1/100000000",
+    "forward_over_reverse_at_B_over_D_2_lower_bound": "149/100",
+    "forward_over_reverse_at_B_over_D_4_upper_bound": "63/50",
+    "almost_perpendicular_wall": {
+      "wall_normal_component_along_dipole": [
+        "1/10000000000",
+        "1/100"
+      ],
+      "reverse_at_small_parameter_upper_bound": "1/100000000000000",
+      "reverse_at_large_parameter_lower_bound": "1/100000000000"
+    }
+  },
+  "cone_minus_free_flat_monopole_outer_bounds": [
+    "4e-19",
+    "5e-19"
+  ]
+}

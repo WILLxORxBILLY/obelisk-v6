@@ -19,7 +19,7 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 BLOCK = re.compile(r"/--\ninfo: (.*?)\n-/\n#guard_msgs in\n(#\w+(?: \w+)?) (\S+)\n", re.S)
 SECTION = re.compile(r"/-! ## (.*?) — `(.*?)` -/\n")
 STANDARD = ["propext", "Classical.choice", "Quot.sound"]
-CITED = re.compile(r"ObeliskV6\.Cited\.[\w.]+")
+CITED = re.compile(r"ObeliskV6\.(?:Cited\.[\w.]+|Analysis\.Bethe\.NarangPerkins45)")
 
 
 def read(layer: str):

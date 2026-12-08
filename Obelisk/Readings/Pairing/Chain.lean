@@ -1389,5 +1389,313 @@ theorem inst_adjacency {c c' : Fin 6 → Fin 6} (h : InstLegal c) (h' : InstLega
     (tuple_mem (fc_valid hc'))
   rw [beq_iff_eq.mp e]
 
+/-! ## 9. All-`L` even-order parity vanishing and higher-order end-response formulas (PR #3 delta) -/
+
+namespace EndResponse
+
+abbrev Cfg := List Bool
+
+/-- All lists of `L` bits with no two neighbours both `true`. -/
+def cfgs : Nat → List Cfg
+  | 0 => [[]]
+  | 1 => [[false], [true]]
+  | n + 2 => (cfgs (n + 1)).map (false :: ·) ++ (cfgs n).map (fun t => true :: false :: t)
+
+/-- No two neighbours are both `true`. -/
+def ok : Cfg → Bool
+  | x :: y :: t => !(x && y) && ok (y :: t)
+  | _ => true
+
+def fib : Nat → Nat
+  | 0 => 0
+  | 1 => 1
+  | n + 2 => fib n + fib (n + 1)
+
+theorem cfgs_length : ∀ L, (cfgs L).length = fib (L + 2)
+  | 0 => rfl
+  | 1 => rfl
+  | L + 2 => by
+      have h1 := cfgs_length (L + 1)
+      have h0 := cfgs_length L
+      simp only [cfgs, List.length_append, List.length_map, h1, h0]
+      show fib (L + 1 + 2) + fib (L + 2) = fib (L + 2 + 2)
+      simp only [fib]
+      omega
+
+theorem ok_tail : ∀ (x : Bool) (t : Cfg), ok (x :: t) = true → ok t = true
+  | _, [], _ => rfl
+  | _, _ :: _, h => by
+      simp only [ok, Bool.and_eq_true] at h
+      exact h.2
+
+theorem ok_false_cons : ∀ t : Cfg, ok t = true → ok (false :: t) = true
+  | [], _ => rfl
+  | _ :: _, h => by simp [ok, h]
+
+theorem mem_cfgs : ∀ (L : Nat) (c : Cfg), c ∈ cfgs L ↔ (c.length = L ∧ ok c = true)
+  | 0, c => by
+      cases c <;> simp [cfgs, ok]
+  | 1, c => by
+      match c with
+      | [] => simp [cfgs]
+      | [x] => cases x <;> simp [cfgs, ok]
+      | _ :: _ :: _ => simp [cfgs]
+  | L + 2, c => by
+      have ih1 := mem_cfgs (L + 1)
+      have ih0 := mem_cfgs L
+      simp only [cfgs, List.mem_append, List.mem_map]
+      constructor
+      · rintro (⟨t, ht, rfl⟩ | ⟨t, ht, rfl⟩)
+        · have := (ih1 t).1 ht
+          exact ⟨by simp [this.1], ok_false_cons t this.2⟩
+        · have := (ih0 t).1 ht
+          exact ⟨by simp [this.1], by simp [ok, ok_false_cons t this.2]⟩
+      · rintro ⟨hl, hok⟩
+        match c, hl, hok with
+        | [], hl, _ => simp at hl
+        | [_], hl, _ => simp at hl
+        | false :: y :: t, hl, hok =>
+            left
+            refine ⟨y :: t, (ih1 _).2 ⟨by simp at hl ⊢; omega, ok_tail _ _ hok⟩, rfl⟩
+        | true :: true :: _, _, hok => simp [ok] at hok
+        | true :: false :: t, hl, hok =>
+            right
+            refine ⟨t, (ih0 _).2 ⟨by simp at hl ⊢; omega, ?_⟩, rfl⟩
+            exact ok_tail _ _ (ok_tail _ _ hok)
+
+/-- The label list of a chain: bit `j` set means sites `j` and `j + 1` are exchanged. -/
+def dec : Nat → Cfg → List Nat
+  | k, [] => [k]
+  | k, false :: t => k :: dec (k + 1) t
+  | k, [true] => [k + 1, k]
+  | k, true :: _ :: t => (k + 1) :: k :: dec (k + 2) t
+
+/-- The number of `true` bits. -/
+def pop : Cfg → Nat
+  | [] => 0
+  | x :: t => (if x then 1 else 0) + pop t
+
+/-- The number of places where two chains of the same length differ (`≥ 2` if lengths differ). -/
+def diff : Cfg → Cfg → Nat
+  | [], [] => 0
+  | x :: xs, y :: ys => (if x = y then 0 else 1) + diff xs ys
+  | _, _ => 2
+
+/-- One step: the two chains differ in exactly one bit. -/
+def adj (c d : Cfg) : Bool := diff c d == 1
+
+theorem diff_parity : ∀ c d : Cfg, 2 ≤ diff c d ∨ (pop c + pop d + diff c d) % 2 = 0
+  | [], [] => by simp [diff, pop]
+  | [], _ :: _ => by simp [diff]
+  | _ :: _, [] => by simp [diff]
+  | x :: xs, y :: ys => by
+      rcases diff_parity xs ys with h | h
+      · left
+        simp only [diff]
+        omega
+      · right
+        cases x <;> cases y <;> simp [diff, pop] <;> omega
+
+theorem adj_parity {c d : Cfg} (h : adj c d = true) : pop d % 2 = (pop c + 1) % 2 := by
+  have h1 : diff c d = 1 := by simpa [adj] using h
+  rcases diff_parity c d with h2 | h2 <;> omega
+
+abbrev St := List (Cfg × Int)
+
+def init (L : Nat) (a : Cfg) : St := (cfgs L).map fun c => (c, if c = a then 1 else 0)
+
+def step (L : Nat) (s : St) : St :=
+  (cfgs L).map fun d => (d, (s.map fun x => if adj x.1 d then x.2 else 0).sum)
+
+def walks (L : Nat) (a : Cfg) : Nat → St
+  | 0 => init L a
+  | r + 1 => step L (walks L a r)
+
+def recv (c : Cfg) : Bool := c.getLast? != some true
+
+def pair (A B : St) : Int :=
+  (List.zipWith (fun x y => if recv x.1 then x.2 * y.2 else 0) A B).sum
+
+def pascal : Nat → List Int
+  | 0 => [1]
+  | n + 1 => List.zipWith (· + ·) (0 :: pascal n) (pascal n ++ [0])
+
+def a (L : Nat) : Cfg := List.replicate L false
+def b (L : Nat) : Cfg := true :: List.replicate (L - 1) false
+
+/-- The binomial form of `⟨a| ad_H^k (P) |b⟩`. -/
+def entry (L k : Nat) : Int :=
+  ((List.range (k + 1)).map fun r =>
+    (if (k - r) % 2 = 0 then 1 else -1) * (pascal k).getD r 0
+      * pair (walks L (a L) r) (walks L (b L) (k - r))).sum
+
+theorem sum_eq_zero : ∀ l : List Int, (∀ x ∈ l, x = 0) → l.sum = 0
+  | [], _ => rfl
+  | x :: l, h => by
+      rw [List.sum_cons, h x (by simp), sum_eq_zero l (fun y hy => h y (by simp [hy]))]
+      rfl
+
+theorem exists_ne_zero {l : List Int} (h : l.sum ≠ 0) : ∃ x ∈ l, x ≠ 0 :=
+  Classical.byContradiction fun hn =>
+    h (sum_eq_zero l fun x hx => Classical.byContradiction fun hx0 => hn ⟨x, hx, hx0⟩)
+
+def Par (p : Nat) (s : St) : Prop := ∀ x ∈ s, x.2 ≠ 0 → pop x.1 % 2 = p % 2
+
+theorem par_init (L : Nat) (a : Cfg) : Par (pop a) (init L a) := by
+  intro x hx hne
+  obtain ⟨c, _, rfl⟩ := List.mem_map.1 hx
+  by_cases hc : c = a
+  · simp [hc]
+  · simp [hc] at hne
+
+theorem par_step {L p : Nat} {s : St} (h : Par p s) : Par (p + 1) (step L s) := by
+  intro x hx hne
+  obtain ⟨d, _, rfl⟩ := List.mem_map.1 hx
+  obtain ⟨v, hv, hv0⟩ := exists_ne_zero hne
+  obtain ⟨y, hy, rfl⟩ := List.mem_map.1 hv
+  by_cases hadj : adj y.1 d = true
+  · simp only [hadj, ↓reduceIte] at hv0
+    have h1 := h y hy hv0
+    have h2 := adj_parity hadj
+    show pop d % 2 = (p + 1) % 2
+    omega
+  · simp [hadj] at hv0
+
+theorem par_walks (L : Nat) (a : Cfg) : ∀ r, Par (pop a + r) (walks L a r)
+  | 0 => par_init L a
+  | r + 1 => par_step (par_walks L a r)
+
+theorem walks_form (L : Nat) (a : Cfg) :
+    ∀ r, ∃ w : Cfg → Int, walks L a r = (cfgs L).map fun c => (c, w c)
+  | 0 => ⟨_, rfl⟩
+  | _ + 1 => ⟨_, rfl⟩
+
+theorem zipWith_map_same {α β γ δ : Type} (f : β → γ → δ) (g : α → β) (h : α → γ) :
+    ∀ l : List α, List.zipWith f (l.map g) (l.map h) = l.map fun c => f (g c) (h c)
+  | [] => rfl
+  | _ :: l => by simp [zipWith_map_same f g h l]
+
+theorem pair_zero {L p q : Nat} {A B : St} (hA : Par p A) (hB : Par q B) (hpq : (p + q) % 2 = 1)
+    (fA : ∃ w : Cfg → Int, A = (cfgs L).map fun c => (c, w c))
+    (fB : ∃ w : Cfg → Int, B = (cfgs L).map fun c => (c, w c)) : pair A B = 0 := by
+  obtain ⟨wA, rfl⟩ := fA
+  obtain ⟨wB, rfl⟩ := fB
+  unfold pair
+  rw [zipWith_map_same]
+  apply sum_eq_zero
+  intro v hv
+  obtain ⟨c, hc, rfl⟩ := List.mem_map.1 hv
+  by_cases h1 : wA c = 0
+  · simp [h1]
+  · by_cases h2 : wB c = 0
+    · simp [h2]
+    · have e1 := hA (c, wA c) (List.mem_map.2 ⟨c, hc, rfl⟩) h1
+      have e2 := hB (c, wB c) (List.mem_map.2 ⟨c, hc, rfl⟩) h2
+      simp only at e1 e2
+      omega
+
+theorem pop_replicate : ∀ n, pop (List.replicate n false) = 0
+  | 0 => rfl
+  | n + 1 => by simp [List.replicate_succ, pop, pop_replicate n]
+
+theorem pop_a (L : Nat) : pop (a L) = 0 := pop_replicate L
+theorem pop_b (L : Nat) : pop (b L) = 1 := by simp [b, pop, pop_replicate]
+
+/-- **Parity lemma, every `L`:** `a` and `b` differ by one step, so every even order vanishes. -/
+theorem even_orders_vanish (L k : Nat) (hk : k % 2 = 0) : entry L k = 0 := by
+  unfold entry
+  apply sum_eq_zero
+  intro v hv
+  obtain ⟨r, hr, rfl⟩ := List.mem_map.1 hv
+  have hr' : r < k + 1 := List.mem_range.1 hr
+  have hz : pair (walks L (a L) r) (walks L (b L) (k - r)) = 0 :=
+    pair_zero (par_walks L (a L) r) (par_walks L (b L) (k - r))
+      (by rw [pop_a, pop_b]; omega) (walks_form L (a L) r) (walks_form L (b L) (k - r))
+  rw [hz]
+  exact Int.mul_zero _
+
+def dfact : Nat → Int
+  | 0 => 1
+  | 1 => 1
+  | n + 2 => ((n + 2 : Nat) : Int) * dfact n
+
+theorem below_first_order :
+    ∀ L ∈ [1, 2, 3, 4, 5, 6, 7], ∀ k ∈ List.range (2 * L - 1), entry L k = 0 := by
+  decide +kernel
+
+theorem first_order :
+    ∀ L ∈ [1, 2, 3, 4, 5, 6, 7], entry L (2 * L - 1) = -dfact (2 * L - 1) := by
+  decide +kernel
+
+def secondVals : List Int := [-4, -30, -350, -4914, -78804, -1414842, -28102230]
+
+theorem second_order_values :
+    (List.range 7).map (fun i => entry (i + 1) (2 * i + 3)) = secondVals := by
+  decide +kernel
+
+def oddHarm : Nat → Int × Int
+  | 0 => (0, 1)
+  | m + 1 =>
+      let s := oddHarm m
+      (s.1 * (2 * (m : Int) + 1) + s.2, s.2 * (2 * (m : Int) + 1))
+
+/-- Closed form at order `2L + 1` (`L = 1, …, 7`), denominators cleared:
+`E = −(2L+1)!!/12 · (3L² + 2L + 11 − 3·Σ_{r=1}^{L−1} 1/(2r−1))`. -/
+theorem second_order :
+    ∀ L ∈ [1, 2, 3, 4, 5, 6, 7],
+      12 * (oddHarm (L - 1)).2 * secondVals.getD (L - 1) 0
+        = -dfact (2 * L + 1)
+            * ((3 * (L : Int) * L + 2 * L + 11) * (oddHarm (L - 1)).2 - 3 * (oddHarm (L - 1)).1) := by
+  decide +kernel
+
+theorem third_order_values :
+    (List.range 6).map (fun i => entry (i + 1) (2 * i + 5))
+      = [-16, -252, -6615, -169290, -4516941, -125968440] := by
+  decide +kernel
+
+theorem fourth_order_values :
+    (List.range 6).map (fun i => entry (i + 1) (2 * i + 7))
+      = [-64, -2040, -120450, -5274984, -224695276, -9404409724] := by
+  decide +kernel
+
+def diffN : List Nat → List Nat → Nat
+  | x :: xs, y :: ys => (if x = y then 0 else 1) + diffN xs ys
+  | _, _ => 0
+
+theorem exchange_is_flip :
+    ∀ L ∈ List.range 8, ∀ c ∈ cfgs L, ∀ d ∈ cfgs L,
+      adj c d = (diffN (dec 0 c) (dec 0 d) == 2) := by
+  decide +kernel
+
+abbrev Mat := List (List Int)
+
+def Hm (L : Nat) : Mat := (cfgs L).map fun c => (cfgs L).map fun d => if adj c d then 1 else 0
+
+def Pm (L : Nat) : Mat :=
+  (cfgs L).map fun c => (cfgs L).map fun d => if c = d ∧ recv c = true then 1 else 0
+
+def mmul (A B : Mat) : Mat :=
+  A.map fun row =>
+    (List.zip row B).foldl (fun acc x => List.zipWith (· + ·) acc (x.2.map (x.1 * ·)))
+      (List.replicate A.length 0)
+
+def comm (H X : Mat) : Mat :=
+  List.zipWith (List.zipWith (· - ·)) (mmul H X) (mmul X H)
+
+def adk (L : Nat) : Nat → Mat
+  | 0 => Pm L
+  | k + 1 => comm (Hm L) (adk L k)
+
+def entryC (L k : Nat) : Int :=
+  ((List.zip (cfgs L) ((adk L k).headD [])).map fun x => if x.1 = b L then x.2 else 0).sum
+
+theorem a_is_first : ∀ L ∈ List.range 9, (cfgs L).head? = some (a L) := by decide +kernel
+
+theorem entry_is_commutator :
+    ∀ L ∈ [1, 2, 3, 4], ∀ k ∈ List.range (2 * L + 6), entryC L k = entry L k := by
+  decide +kernel
+
+end EndResponse
+
 end ObeliskPairing.Chain.Chain
 

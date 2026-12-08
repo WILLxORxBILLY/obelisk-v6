@@ -1,0 +1,13 @@
+d = 2 gate (Table 4: GTVW 24, Enriques 12):
+  GTVW = M2|T          Z_11 constant: True   value: 24
+  Enriques = F1|M1     Z_11 constant: True   value: 12
+gate passed
+
+d = 4, the seven supersymmetric orbits (cutoff: weight 3 on each side):
+  orbit   92 (size   3)  Z_11 constant: True   Witten index: 576
+  orbit  402 (size  48)  Z_11 constant: True   Witten index: 288
+  orbit  468 (size  96)  Z_11 constant: True   Witten index: 288
+  orbit  475 (size   6)  Z_11 constant: True   Witten index: 288
+  orbit  824 (size 192)  Z_11 constant: True   Witten index: 144
+  orbit  864 (size 192)  Z_11 constant: True   Witten index: 144
+  orbit  931 (size 192)  Z_11 constant: True   Witten index: 144

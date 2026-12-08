@@ -1,0 +1,45 @@
+{
+  "claim_id": "write-reset-return-four-depths-four-sectors",
+  "mathematics": {
+    "assertion_tested": "All signs, raw-reading hashes, retained energies, depth-reversal contrasts and dimensions match at four depths on all eight named hosts.",
+    "coefficient_domain": "Rational amplitudes, integer-scaled operators and rational second moments.",
+    "conventions": "Four write ticks, complete exterior and flight-slot reset, twelve read ticks, q=0 or q=y-x, coherent and equal-mixture preparations.",
+    "inputs": [
+      "arena/hosts.py",
+      "arena/write_reset/baseline.py",
+      "arena/write_reset/baseline.json",
+      "arena/write_reset/contract.md",
+      "arena/write_reset/propagation.py",
+      "arena/write_reset/propagation.json"
+    ],
+    "bounds": {
+      "depths": 4,
+      "sectors": 4,
+      "hosts": 8,
+      "write_ticks": 4,
+      "read_ticks": 12
+    },
+    "non_claims": [
+      "No continuum wavefront, unique geometry, lab measurement or independently fixed physical contact."
+    ]
+  },
+  "execution_artifacts": [
+    "arena/hosts.py",
+    "arena/write_reset/baseline.py",
+    "arena/write_reset/baseline.json",
+    "arena/write_reset/contract.md",
+    "arena/write_reset/propagation.py",
+    "arena/write_reset/propagation.json"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.9.6"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

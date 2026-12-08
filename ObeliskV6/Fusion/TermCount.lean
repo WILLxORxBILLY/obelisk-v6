@@ -68,4 +68,164 @@ theorem one_term_iff :
       fun H => (terms N H == 1) == oneTermRule N H) = true := by
   decide +kernel
 
+/-! ## General-`(m, N)` `#Hom(ℤ/m, ℤ/N) = gcd(m, N)` and general-`N ≥ 2` one-term theorem -/
+
+theorem count_multiples_step (q d : Nat) (hd : 0 < d) :
+    ((List.range ((q + 1) * d)).filter (fun x => x % d == 0)).length =
+      ((List.range (q * d)).filter (fun x => x % d == 0)).length + 1 := by
+  have hsplit : List.range ((q + 1) * d) =
+      List.range (q * d) ++ (List.range d).map (fun r => q * d + r) := by
+    rw [Nat.add_mul, Nat.one_mul, List.range_add]
+  rw [hsplit, List.filter_append, List.length_append]
+  have htail : ((List.range d).map (fun r => q * d + r)).filter (fun x => x % d == 0) = [q * d] := by
+    rcases Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hd) with ⟨d', rfl⟩
+    change ((List.range (d' + 1)).map (fun r => q * (d' + 1) + r)).filter
+        (fun x => x % (d' + 1) == 0) = [q * (d' + 1)]
+    rw [List.range_succ_eq_map, List.map_cons, List.filter_cons]
+    have h0 : ((q * (d' + 1) + 0) % (d' + 1) == 0) = true := by
+      simp [Nat.mul_mod_left]
+    rw [h0]
+    simp only [↓reduceIte, Nat.add_zero]
+    have hemp : (((List.range d').map Nat.succ).map (fun r => q * (d' + 1) + r)).filter
+        (fun x => x % (d' + 1) == 0) = [] := by
+      rw [List.filter_eq_nil_iff]
+      intro x hx
+      rw [List.mem_map] at hx
+      obtain ⟨r, hr, rfl⟩ := hx
+      rw [List.mem_map] at hr
+      obtain ⟨j, hj, rfl⟩ := hr
+      have hj' : j < d' := List.mem_range.mp hj
+      have hmod : (q * (d' + 1) + (j + 1)) % (d' + 1) = j + 1 := by
+        rw [Nat.add_mod, Nat.mul_mod_left, Nat.zero_add, Nat.mod_mod,
+            Nat.mod_eq_of_lt (by omega)]
+      simp [hmod]
+    rw [hemp]
+  rw [htail]
+  rfl
+
+theorem count_multiples (q d : Nat) (hd : 0 < d) :
+    ((List.range (q * d)).filter (fun x => x % d == 0)).length = q := by
+  induction q with
+  | zero => simp
+  | succ q ih => rw [count_multiples_step q d hd, ih]
+
+/-- **Every `m ≥ 1`, every `N ≥ 1`:** `#Hom(ℤ/m, ℤ/N) = gcd(m, N)`. -/
+theorem homCount_eq_gcd (m N : Nat) (_hm : 0 < m) (hN : 0 < N) :
+    homCount m N = Nat.gcd m N := by
+  let g := Nat.gcd m N
+  have hg : 0 < g := Nat.gcd_pos_of_pos_right m hN
+  have hdvdN : g ∣ N := Nat.gcd_dvd_right m N
+  have hdvdm : g ∣ m := Nat.gcd_dvd_left m N
+  let N' := N / g
+  let m' := m / g
+  have hN'pos : 0 < N' := Nat.div_pos (Nat.le_of_dvd hN hdvdN) hg
+  have hN_eq : g * N' = N := Nat.mul_div_cancel' hdvdN
+  have hm_eq : g * m' = m := Nat.mul_div_cancel' hdvdm
+  have hcop : Nat.Coprime m' N' := by
+    rw [Nat.Coprime]
+    have hmul : g * Nat.gcd m' N' = g := by
+      rw [← Nat.gcd_mul_left, hm_eq, hN_eq]
+    have h1 : g * Nat.gcd m' N' = g * 1 := by rw [hmul, Nat.mul_one]
+    exact Nat.eq_of_mul_eq_mul_left hg h1
+  have hpred : ∀ x : Nat, (m * x % N == 0) = (x % N' == 0) := by
+    intro x
+    apply Bool.eq_iff_iff.mpr
+    simp only [beq_iff_eq, ← Nat.dvd_iff_mod_eq_zero]
+    constructor
+    · intro hd
+      have hd' : (g * N') ∣ (g * (m' * x)) := by
+        rw [← Nat.mul_assoc, hm_eq, hN_eq]; exact hd
+      have hd2 : N' ∣ m' * x := (Nat.mul_dvd_mul_iff_left hg).mp hd'
+      exact hcop.symm.dvd_of_dvd_mul_left hd2
+    · rintro ⟨k, rfl⟩
+      refine ⟨m' * k, ?_⟩
+      calc m * (N' * k) = (g * m') * (N' * k) := by rw [hm_eq]
+        _ = (g * N') * (m' * k) := by
+            rw [Nat.mul_assoc, ← Nat.mul_assoc m' N' k, Nat.mul_comm m' N', Nat.mul_assoc N' m' k,
+                ← Nat.mul_assoc]
+        _ = N * (m' * k) := by rw [hN_eq]
+  unfold homCount
+  have hfilt : (List.range N).filter (fun x => m * x % N == 0) =
+      (List.range (g * N')).filter (fun x => x % N' == 0) := by
+    rw [hN_eq]
+    exact List.filter_congr (fun x _ => hpred x)
+  rw [hfilt]
+  exact count_multiples g N' hN'pos
+
+theorem foldl_mul_eq (acc : Nat) (l : List Nat) :
+    l.foldl (· * ·) acc = acc * l.foldl (· * ·) 1 := by
+  induction l generalizing acc with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.foldl_cons, Nat.one_mul]
+    rw [ih (acc * x), ih x, Nat.mul_assoc]
+
+theorem nat_mul_eq_one_iff (a b : Nat) : a * b = 1 ↔ a = 1 ∧ b = 1 := by
+  cases a with
+  | zero => simp
+  | succ a =>
+    cases b with
+    | zero => simp
+    | succ b =>
+      constructor
+      · intro h
+        have : (a + 1) * (b + 1) = a * b + a + b + 1 := by grind
+        omega
+      · rintro ⟨h1, h2⟩
+        have ha : a = 0 := by omega
+        have hb : b = 0 := by omega
+        subst ha hb; rfl
+
+theorem foldl_mul_eq_one_iff (l : List Nat) (hpos : ∀ x ∈ l, 0 < x) :
+    l.foldl (· * ·) 1 = 1 ↔ ∀ x ∈ l, x = 1 := by
+  induction l with
+  | nil => simp
+  | cons x xs ih =>
+    have ih' := ih (fun y hy => hpos y (List.mem_cons_of_mem x hy))
+    simp only [List.foldl_cons, Nat.one_mul, List.mem_cons]
+    rw [foldl_mul_eq x xs, nat_mul_eq_one_iff, ih']
+    constructor
+    · rintro ⟨hx, hxs⟩ y (rfl | hy)
+      · exact hx
+      · exact hxs y hy
+    · intro hall
+      exact ⟨hall x (Or.inl rfl), fun y hy => hall y (Or.inr hy)⟩
+
+/-- **Every `N ≥ 2`, every homology type `H = (b, [t₁, …])` with `tᵢ > 0`:**
+`terms N H = 1` if and only if `b = 0` and `gcd(tᵢ, N) = 1` for all `tᵢ ∈ H.2`. -/
+theorem one_term_iff_all (N : Nat) (hN : 2 ≤ N) (H : Nat × List Nat)
+    (ht : ∀ t ∈ H.2, 0 < t) :
+    terms N H = 1 ↔ H.1 = 0 ∧ ∀ t ∈ H.2, Nat.gcd t N = 1 := by
+  have hNpos : 0 < N := by omega
+  unfold terms
+  rw [nat_mul_eq_one_iff]
+  have hpow : N ^ H.1 = 1 ↔ H.1 = 0 := by
+    cases hb : H.1 with
+    | zero => simp
+    | succ b =>
+      constructor
+      · intro hpow1
+        have hposb : 1 ≤ N ^ b := Nat.one_le_pow b N hNpos
+        have : 2 ≤ N ^ (b + 1) := by
+          rw [Nat.pow_succ]
+          calc 2 = 1 * 2 := rfl
+            _ ≤ N ^ b * N := Nat.mul_le_mul hposb hN
+        omega
+      · intro hb0; omega
+  have hlist_pos : ∀ y ∈ H.2.map (fun t => homCount t N), 0 < y := by
+    intro y hy
+    obtain ⟨t, hmem, rfl⟩ := List.mem_map.mp hy
+    rw [homCount_eq_gcd t N (ht t hmem) hNpos]
+    exact Nat.gcd_pos_of_pos_right t hNpos
+  rw [hpow, foldl_mul_eq_one_iff _ hlist_pos]
+  refine and_congr_right fun _ => ?_
+  constructor
+  · intro hall t hmem
+    have := hall (homCount t N) (List.mem_map.mpr ⟨t, hmem, rfl⟩)
+    rwa [homCount_eq_gcd t N (ht t hmem) hNpos] at this
+  · intro hall y hy
+    obtain ⟨t, hmem, rfl⟩ := List.mem_map.mp hy
+    rw [homCount_eq_gcd t N (ht t hmem) hNpos]
+    exact hall t hmem
+
 end ObeliskV6.Fusion.TermCount

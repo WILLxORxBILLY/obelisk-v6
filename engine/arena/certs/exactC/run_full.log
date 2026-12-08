@@ -1,0 +1,80 @@
+
+=== Cone3D(n=4)  g=0  N=20  cap=300s ===
+  ranks by k: [4, 7, 10, 13, 16, 19, 20]
+  final rank=20  blind=0  stopped=full  time=0.05s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3D(n=5)  g=0  N=30  cap=300s ===
+  ranks by k: [5, 9, 13, 17, 21, 25, 29, 30]
+  final rank=30  blind=0  stopped=full  time=0.16s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3D(n=6)  g=0  N=42  cap=300s ===
+  ranks by k: [6, 11, 16, 21, 26, 31, 36, 41, 42]
+  final rank=42  blind=0  stopped=full  time=0.48s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3D(n=7)  g=0  N=56  cap=300s ===
+  ranks by k: [7, 13, 19, 25, 31, 37, 43, 49, 55, 56]
+  final rank=56  blind=0  stopped=full  time=1.43s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3D(n=8)  g=0  N=72  cap=300s ===
+  ranks by k: [8, 15, 22, 29, 36, 43, 50, 57, 64, 71, 72]
+  final rank=72  blind=0  stopped=full  time=3.59s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3D(n=4)  g=1  N=20  cap=300s ===
+  ranks by k: [4, 7, 10, 13, 16, 19, 20]
+  final rank=20  blind=0  stopped=full  time=0.06s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3D(n=5)  g=1  N=30  cap=300s ===
+  ranks by k: [5, 9, 13, 17, 21, 25, 29, 30]
+  final rank=30  blind=0  stopped=full  time=0.22s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3D(n=6)  g=1  N=42  cap=300s ===
+  ranks by k: [6, 11, 16, 21, 26, 31, 36, 41, 42]
+  final rank=42  blind=0  stopped=full  time=0.69s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3DExactArea(n=4)  g=0  N=20  cap=300s ===
+  ranks by k: [4, 7, 10, 13, 16, 19, 20]
+  final rank=20  blind=0  stopped=full  time=0.06s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3DExactArea(n=5)  g=0  N=30  cap=300s ===
+  ranks by k: [5, 9, 13, 17, 21, 25, 29, 30]
+  final rank=30  blind=0  stopped=full  time=0.20s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3DExactArea(n=6)  g=0  N=42  cap=300s ===
+  ranks by k: [6, 11, 16, 21, 26, 31, 36, 41, 42]
+  final rank=42  blind=0  stopped=full  time=0.60s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3DExactArea(n=7)  g=0  N=56  cap=300s ===
+  ranks by k: [7, 13, 19, 25, 31, 37, 43, 49, 55, 56]
+  final rank=56  blind=0  stopped=full  time=1.61s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+=== Cone3DExactArea(n=8)  g=0  N=72  cap=300s ===
+  ranks by k: [8, 15, 22, 29, 36, 43, 50, 57, 64, 71, 72]
+  final rank=72  blind=0  stopped=full  time=3.64s
+  == min(n+k(n-1),n(n+1)) for all k: True   == min((k+1)n,N) for all k: False
+  mod-check primes agree with Q ranks over computed range: True
+
+wrote /tmp/exactC/results_exactC.json

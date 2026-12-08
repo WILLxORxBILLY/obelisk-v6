@@ -1,0 +1,50 @@
+{
+  "claim_id": "blind-cross-ratio-refinement",
+  "mathematics": {
+    "assertion_tested": "Both blind quartets and every raw bracket reproduce at all four mesh sizes on eight fixed hosts.",
+    "coefficient_domain": "Rational local operators and norm-certified dyadic enclosures.",
+    "conventions": "Fixed depth apertures, clock, contact and receivers in refinement-forecast.md.",
+    "inputs": [
+      "arena/hosts.py",
+      "arena/write_reset/baseline.py",
+      "arena/write_reset/propagation.py",
+      "arena/write_reset/blind.py",
+      "arena/write_reset/refinement.py",
+      "arena/write_reset/refinement-forecast.md",
+      "arena/write_reset/refinement.json"
+    ],
+    "bounds": {
+      "mesh_sizes": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "sectors": 4,
+      "precision_bits_max": 512
+    },
+    "non_claims": [
+      "Continuum convergence, distinct continuum limits, whole-band source normalization."
+    ]
+  },
+  "execution_artifacts": [
+    "arena/hosts.py",
+    "arena/write_reset/baseline.py",
+    "arena/write_reset/propagation.py",
+    "arena/write_reset/blind.py",
+    "arena/write_reset/refinement.py",
+    "arena/write_reset/refinement-forecast.md",
+    "arena/write_reset/refinement.json"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.9.6"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

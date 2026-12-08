@@ -7,6 +7,7 @@ export PATH="$HOME/.elan/bin:$PATH"
 python3 scripts/layers.py
 python3 scripts/wall.py --check
 bash scripts/check_primitives.sh
+python3 engine/arena/check_certs.py
 lake build
 python3 scripts/audit.py
 python3 scripts/lean_decls.py

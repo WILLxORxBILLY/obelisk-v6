@@ -1,0 +1,72 @@
+{
+  "error_denominator": 10000000000,
+  "channels": [
+    "private self",
+    "cross",
+    "shared self"
+  ],
+  "fits": {
+    "Cone3D": {
+      "initial_scale": "16/15",
+      "native_equilibrium": [
+        "10/77",
+        "10/77",
+        "10/77"
+      ],
+      "rival_equilibrium": [
+        "10/77",
+        "10/77",
+        "10/77"
+      ],
+      "tail_starts": "1",
+      "finite_upper": [
+        2021026,
+        1732205,
+        1371175
+      ],
+      "tail_upper": [
+        123815,
+        65058,
+        6301
+      ],
+      "uniform_upper": [
+        2021026,
+        1732205,
+        1371175
+      ],
+      "optimal_connected_equilibrium_error": "0",
+      "fixed_native_volume_equilibrium_error": "125/9856"
+    },
+    "Cone3DExactArea": {
+      "initial_scale": "16/15",
+      "native_equilibrium": [
+        "95/768",
+        "1/8",
+        "81/640"
+      ],
+      "rival_equilibrium": [
+        "961/7680",
+        "961/7680",
+        "961/7680"
+      ],
+      "tail_starts": "1",
+      "finite_upper": [
+        14438824,
+        2255643,
+        14380520
+      ],
+      "tail_upper": [
+        14370997,
+        1331917,
+        14334504
+      ],
+      "uniform_upper": [
+        14438824,
+        2255643,
+        14380520
+      ],
+      "optimal_connected_equilibrium_error": "11/7680",
+      "fixed_native_volume_equilibrium_error": "3/320"
+    }
+  }
+}

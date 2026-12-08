@@ -62,6 +62,9 @@ import Obelisk.Readings.ReturnedArrival
 import Obelisk.Readings.SetpointPairing
 import Obelisk.Readings.CliffordCube
 import Obelisk.Readings.SlopeMetric
+import Obelisk.Readings.JointReading
+import Obelisk.Readings.NullPermanent
+import Obelisk.Readings.ProductChannel
 import Obelisk.Readings.Pairing.CellSites
 import Obelisk.Readings.Pairing.Chain
 import Obelisk.Readings.Pairing.FMove
