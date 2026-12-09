@@ -12,6 +12,10 @@ Verifies in pure Python 3 stdlib (< 12s):
 5. Exact Bareiss holdout determinants for `certs/allg/result_n{4,5,6}.json` at `g = 0, 997/31, -55/3`.
 6. Exact rank ladder of the stacked fine-pooled rows on `Cone3D(n)` at `g = 0` (`n = 2..8`):
    `rank [R] = n`, `rank [R; R L0] = 2n - 1`, `rank [R; R L0; R L0^2] = 3n - 2`.
+7. Detailed balance of the generator against the cell volumes on `Cone3D(n)` (`n = 2..8`).
+8. Negative certificates for two refuted proof routes (`OPEN.md`, Track T obstructions 4 and 5):
+   outer-layer deletion is not an induction step (`n = 4, 5, 6`); the free radial chain's modes are
+   not eigenvectors of `Cone3D(4)` (`g = 0, 1, 4`).
 """
 from fractions import Fraction as F
 import json
@@ -282,6 +286,127 @@ def check_second_rung_rank():
         assert got == (n, 2 * n - 1, 3 * n - 2), f"Cone3D({n}) rank ladder {got}"
 
 
+def _inv(M):
+    n = len(M)
+    A = [row[:] + [F(int(i == j)) for j in range(n)] for i, row in enumerate(M)]
+    for c in range(n):
+        p = next(i for i in range(c, n) if A[i][c] != 0)
+        A[c], A[p] = A[p], A[c]
+        pv = A[c][c]
+        A[c] = [x / pv for x in A[c]]
+        for i in range(n):
+            if i != c and A[i][c] != 0:
+                f = A[i][c]
+                A[i] = [a - f * b for a, b in zip(A[i], A[c])]
+    return [row[n:] for row in A]
+
+
+def check_detailed_balance():
+    """`exact over Q at sizes`: the generator is reversible against the cell volumes,
+    L[a][b] vol[b] = L[b][a] vol[a], on Cone3D(n), n = 2..8, at g = 0, 1/4, 1."""
+    for n in range(2, 9):
+        h = H.Cone3D(n)
+        V = [h.vol[s] for s in h.sites]
+        assert all(v > 0 for v in V)
+        for g in (F(0), F(1, 4), F(1)):
+            L = E.generator(h, g)
+            N = len(V)
+            assert all(L[a][b] * V[b] == L[b][a] * V[a] for a in range(N) for b in range(a)), \
+                f"detailed balance fails on Cone3D({n}) at g={g}"
+
+
+def check_outer_layer_deletion_fails():
+    """Negative certificate (`exact over Q at sizes`, n = 4, 5, 6, g = 0): deleting the outer
+    layer of Cone3D(n) does not leave Cone3D(n - 1), neither as a principal block nor as a
+    Schur complement, and the inner sensor bins still read outer sites."""
+    expect = {4: (F(-9, 5), ("I", 0, 2), ("I", 2, 2), F(16, 159)),
+              5: (F(-13, 7), ("I", 0, 3), ("I", 2, 3), F(104, 3033)),
+              6: (F(-17, 9), ("I", 0, 4), ("I", 2, 4), F(2344, 72945))}
+    for n, (small_diag, into, frm, fill) in expect.items():
+        h, hs = H.Cone3D(n), H.Cone3D(n - 1)
+        L, Ls = E.generator(h, F(0)), E.generator(hs, F(0))
+        ix = {s: a for a, s in enumerate(h.sites)}
+        inner = [s for s in h.sites if s[1] <= n - 2 and s[2] <= n - 2]
+        outer = [s for s in h.sites if s not in inner]
+        assert inner == list(hs.sites)
+        I, O = [ix[s] for s in inner], [ix[s] for s in outer]
+        LII = [[L[a][b] for b in I] for a in I]
+        m = len(I)
+        # off the diagonal the inner block IS the smaller generator, so no scalar can repair it
+        assert all(LII[a][b] == Ls[a][b] for a in range(m) for b in range(m) if a != b)
+        a = inner.index(("E", n - 2, 0))
+        assert LII[a][a] == F(-3) and Ls[a][a] == small_diag
+        # the Schur complement of the outer block adds return paths between non-neighbours
+        LIO = [[L[x][y] for y in O] for x in I]
+        LOI = [[L[x][y] for y in I] for x in O]
+        LOO = [[L[x][y] for y in O] for x in O]
+        X = E.mm(E.mm(LIO, _inv(LOO)), LOI)
+        i, j = inner.index(into), inner.index(frm)
+        assert Ls[i][j] == 0 and LII[i][j] - X[i][j] == fill
+        # an inner sensor bin still reads outer sites
+        R = E.fine_pooled(h)
+        assert R[0][ix[("I", 0, n - 1)]] == F(1, 2) and R[0][ix[("E", n - 1, 0)]] == F(1, 2)
+
+
+def check_legendre_not_eigenbasis():
+    """Negative certificate (exact, n = 4, g = 0, 1, 4; symbolic in the eigenvalue): a
+    non-constant mode of the free radial chain, lifted to Cone3D as a density of radius alone,
+    is not an eigenvector of the generator. Arithmetic is in Q[lam]/(35 lam^3 + 240 lam^2 +
+    480 lam + 256), the minimal polynomial of the nonzero free-chain eigenvalues at n = 4."""
+    def red(p):
+        p = list(p) + [F(0)] * (5 - len(p))
+        for d in (4, 3):
+            c = p[d]
+            if c != 0:
+                p[d] = F(0)
+                p[d - 1] -= c * F(240, 35); p[d - 2] -= c * F(480, 35); p[d - 3] -= c * F(256, 35)
+        return p[:3]
+
+    def add(a, b): return [x + y for x, y in zip(a, b)]
+    def scal(c, a): return [c * x for x in a]
+
+    def mul(a, b):
+        r = [F(0)] * 5
+        for i, x in enumerate(a):
+            for j, y in enumerate(b):
+                r[i + j] += x * y
+        return red(r)
+
+    zero, lam = [F(0)] * 3, [F(0), F(1), F(0)]
+    n = 4
+    h = H.Cone3D(n)
+    ring = [F(2 * k + 1, 2 * n) for k in range(n)]
+    free = [[F(-2), F(2, 3), F(0), F(0)], [F(2), F(-2), F(4, 5), F(0)],
+            [F(0), F(4, 3), F(-2), F(6, 7)], [F(0), F(0), F(6, 5), F(-6, 7)]]
+    psi = [[F(1), F(0), F(0)], [F(3), F(3, 2), F(0)],
+           [F(5), F(15, 2), F(15, 8)], [F(-9), F(-9), F(-15, 8)]]
+    for a in range(n):  # psi is an eigenvector of the free chain
+        lhs = zero
+        for b in range(n):
+            lhs = add(lhs, scal(free[a][b], psi[b]))
+        assert lhs == mul(lam, psi[a])
+    ix = {s: a for a, s in enumerate(h.sites)}
+    u = [scal(h.vol[s] / ring[s[1]], psi[s[1]]) for s in h.sites]
+    for g in (F(0), F(1), F(4)):
+        L = E.generator(h, g)
+
+        def Lu(site):
+            out = zero
+            for b in range(len(h.sites)):
+                if L[ix[site]][b] != 0:
+                    out = add(out, scal(L[ix[site]][b], u[b]))
+            return out
+
+        assert u[ix[("I", 0, 0)]] == [F(1, 2), F(0), F(0)]      # nonzero at the interior apex half
+        assert Lu(("I", 0, 0)) == zero                          # ... and it does not move there
+        assert Lu(("E", 0, 0)) == lam                           # while the same radius moves at rate lam
+        assert Lu(("I", 0, 1)) == scal(1 + g, lam)              # and one step in depth at (1 + g) lam
+    # where the free rates do and do not match: twice the free rate on a diagonal half
+    L0 = E.generator(h, F(0))
+    assert L0[ix[("E", 2, 1)]][ix[("E", 1, 1)]] == F(8, 3)      # free upward rate from radius 1 is 4/3
+    assert L0[ix[("E", 2, 0)]][ix[("E", 1, 0)]] == F(4, 3)      # off the diagonal it matches
+
+
 def main():
     check_saved_transport_certs()
     check_P1_P2_P3()
@@ -289,10 +414,14 @@ def main():
     check_pbh_schur_identity()
     check_allg_holdout_dets()
     check_second_rung_rank()
+    check_detailed_balance()
+    check_outer_layer_deletion_fails()
+    check_legendre_not_eigenbasis()
     print(
         "arena certs: ALL PASSED (transport n=4,8; Check R + all-n P1/P2/P3; "
         "Zero Blind Space & rival controls; PBH Schur n=2..6; allg holdout dets n=4..6; "
-        "rank ladder n, 2n-1, 3n-2 at n=2..8)"
+        "rank ladder n, 2n-1, 3n-2 at n=2..8; detailed balance n=2..8; "
+        "negative certs: outer-layer deletion n=4..6, Legendre lift n=4)"
     )
 
 

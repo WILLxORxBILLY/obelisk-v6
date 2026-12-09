@@ -176,6 +176,8 @@ header says the same.
     1. **2-adic / fixed-prime modular separation fails on 2D sheets**: `χ(L_E)/x ≡ χ(L_I)/x (mod 2)` (`n = 2..5`), and `χ(S_E)` / `χ(S_IT)` factor with small factors mod small primes `p`, so fixed-prime congruences cannot prove `S2` for all `n`.
     2. **`S_C` is non-symmetric and non-interlacing**: the Schur update `− C_IO P_O^{-1} P_I` has rank `≤ n − 1`, is supported on row `p = n − 2`, and couples boundary indices globally, breaking self-adjointness, Sturm eigenvalue interlacing, and global interval separation (`engine/arena/certs/pbh/REPORT.md`).
     3. **Rayleigh bounds, uncoupled 1D mass balance, raw-mass `triP`, higher flat moments, and raw Green's form do not close two-sheet joint PBH**: at `n = 6`, the `sheetLE` spectrum reaches `≈ −7.59`; the coupled 1D mass-balance system `(S, C, δ)` alone has `2n` equations in `3n − 1` unknowns; `triP_eq_raw_masses` shows `triP` weights cells by raw mass (not `1/vol`) and is annihilated by mean-zero 2-cycles; higher `q`-moments along flat rows do not close because vertical flux introduces a new moment field; raw Green's form `(L_E u)·v − u·(L_I^T v)` does not cancel into a pure boundary/sensor form; and for `n = 3..6` both `χ(L_E)/x` and `χ(L_I^T)/x` are full-degree `n(n + 1)/2 − 1` irreducible polynomials over `ℚ` (with strictly higher `(2n − 1)`-adic denominators on `L_E` than `L_I^T`, e.g. `5² vs 5¹`, `7³ vs 7¹`, `11⁵ vs 11¹`).
+    4. **Outer-layer deletion is not an induction step** (`exact over Q at sizes` `n = 4, 5, 6`, `g = 0`; `engine/arena/check_certs.py` `check_outer_layer_deletion_fails`): deleting every site with an index `n − 1` does not leave `Cone3D(n − 1)`. Off the diagonal the inner block of `L_0` equals the smaller generator, so no scalar can repair it, and on the inner face the diagonals differ by the deleted link (at `n = 4`, site `("E", 2, 0)`: `−3` against `−9/5`). The Schur complement of the outer block adds return paths between non-neighbours (into `("I", 0, n − 2)` from `("I", 2, n − 2)`: `16/159` at `n = 4`, `104/3033` at `n = 5`, against `0`). The inner bins of the sensor still read outer sites. Not proved for every `n`.
+    5. **The free radial chain's modes (the Legendre recurrence) are not eigenvectors of `Cone3D`** (exact at `n = 4`, `g = 0, 1, 4`, symbolic in the eigenvalue; `check_legendre_not_eigenbasis`): lift a non-constant mode of the free radial chain to the cone as a density of radius alone, with eigenvalue `λ ≠ 0`. At the interior half of the apex cell `("I", 0, 0)`, which has no radial link, the lift is nonzero and `L u = 0`; at `("E", 0, 0)` the rate is `λ`, and at `("I", 0, 1)` it is `(1 + g) λ`. So the lift is not an eigenvector at any of the three partner strengths. Off the diagonal the radial departure rates do equal the free chain's; on a diagonal half they are twice it.
 
 ## Cited, with no Lean statement
 - `Cocycles.Cyclic`: that `h` generates `H³(ℤ/n, U(1))`.
@@ -627,6 +629,30 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   recounted. With no directed term, a contested seam did not rotate around the cone. It pinned, or it went around
   about once and the system collapsed. Rotation needed a directed bias (threshold 0.3 to 1.0). So
   attention moving away from exhausted seams does not by itself drive a cycle in that model.
+- Seam heat and information flow are not functions of the cohomology class (classical cochain
+  model on `(ℤ/3)³`, 8 December; float; computed in an arkenOS session on private obelisk-v5 and not
+  re-run here, except the rank). `δ : C² → C³` has rank 6 over `ℚ` and over `𝔽₃` (re-checked,
+  exact), so a class has `3⁶ = 729` representatives mod 3. The odd part of the partial-relaxation
+  heat takes different values on representatives of one class (from `−0.0417` to `+0.0507` between
+  30 representatives of the zero class and all 729 of another), and one coboundary flips its sign
+  (`φ → ψ → φ` at `λ = 0.3`: `−0.0152` to `+0.0176` under `f(x, y) = x`). The two-temperature
+  information flow on the traced ends (Horowitz–Esposito, one-way form) also moves inside one class
+  (`−0.0932` to `−0.0265` under the same coboundary at `β = (1, 2)`) and is zero at equal
+  temperatures. The loop sum is a class function, and it cancels on return. This is the route
+  `AGENTS.md` closes as "coboundary-variant classical cochain seam-heat averages". Not ruled out:
+  an observable of the class that is neither this heat nor the loop sum.
+- Reversible transport does not give the product law (9 December). The arena generator is
+  reversible against the cell volumes (`exact over Q at sizes`, `Cone3D(n)`, `n = 2..8`,
+  `g = 0, 1/4, 1`; `check_detailed_balance`), so `diag(1/vol)` is an inner product in which `L` is
+  self-adjoint. That inner product is on functions of cells, whose product is pointwise: with three
+  or more cells the square of a general `x` is not in `span(e, x)`, so it is not the quadratic law of
+  `Analysis.Substrate`. The carré du champ of the host returns the conductance-to-volume ratios that
+  were put into it (`2(k + 1)/(2k + 1)` radially, `1` vertically), so reading equal scales off it is
+  circular. The host sees the cross-section only through the ring weight. So the cross-meridian
+  bilinearity that `Analysis.Substrate` assumes cannot come from this transport; see the scope note
+  under "Readings in Analysis" and `no_bilinear_mul_for_l1PlanewiseSquare`. (The pointwise-product
+  and carré du champ steps are an arkenOS paper argument of 9 December with exact checks at
+  `Cone3D(3)` and `Cone3D(6)`; only the reversibility is re-checked here.)
 - Empirical: no held-out win over matched rivals on four comparisons (v3); cone labels lost to
   generic ones (v2); the setpoint pair tied its rotated copy; classical beat quantum 30 of 30.
 
