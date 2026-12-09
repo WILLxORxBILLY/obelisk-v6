@@ -175,7 +175,7 @@ header says the same.
   `(ℤ/p², kx²/p²)` for every prime `p`.
 - `Fusion.TermCount`: `homCount_eq_gcd` and `one_term_iff_all` now prove `#Hom(ℤ/m, ℤ/N) = gcd(m, N)`
   and the one-term rule for every `m, N ≥ 1`.
-- `Cocycles.Hexagon`: no braiding for `h` on ℤ/3. For other odd `n`: not proved.
+- `Cocycles.Hexagon`: `no_braiding_all` now proves no braiding for `h` on ℤ/n for every `n ≥ 3`, odd or even (ℤ/3 was `no_braiding`). Not proved: which multiples `k·h` braid (in the literature: exactly those with `n ∣ 2k`, Galindo–Jaramillo arXiv:1606.01414v4, Theorem 4.8, Corollary 4.9, Remark 4.2).
 
 ## Track T: `Cone3D(n)` product-channel & observability (proved for all `n` vs remaining bottleneck)
 - **Proved for all `n` in Lean 4 core (`Obelisk.Readings.ProductChannel`, `Obelisk.Readings.Observability`, `Obelisk.Readings.RingChains`, `Obelisk.Readings.ConeReductions`, `Obelisk.Readings.ConeSpectralPBH`, `Obelisk.Readings.ConePBHClosure`, `Obelisk.Readings.ConeJointPBH`)**:
