@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 8702 theorems, 2791 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 8767 theorems, 2868 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -12283,6 +12283,650 @@ Definitions locked: `flip`, `validSite`, `Vec`, `zeroVec`, `addVec`, `subVec`, `
                   (Obelisk.Readings.ProductChannel.prepII true m))))
             b ≠
           0
+  ```
+
+### Obelisk.Readings.Observability
+`Obelisk/Readings/Observability.lean`
+Definitions locked: `bondCoord`, `iterK1D`, `diagEmbed`, `CylGrid`, `cylZero`, `cylAdd`, `cylScale`, `cylUnit`, `cylDipole`, `cylMargI`, `cylMargJ`, `cylR`, `cylColL`, `cylL`, `iterCylL`, `cylD`, `cylMargSol`, `cylTargetMarg`, `cylBorderWitness`, `coneD`, `oddDiagWitness`, `extPlaq`, `intPlaq`, `evenDiag`, `evenDiagBond`.
+- `Obelisk.Readings.Observability.bondCoord_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_congr (f g : Nat → Rat) (j : Nat) (h : ∀ (k : Nat), k ≤ j → f k = g k) :
+    Obelisk.Readings.Observability.bondCoord f j = Obelisk.Readings.Observability.bondCoord g j
+  ```
+- `Obelisk.Readings.Observability.bondCoord_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_add (f g : Nat → Rat) (j : Nat) :
+    Obelisk.Readings.Observability.bondCoord (fun (k : Nat) => f k + g k) j =
+      Obelisk.Readings.Observability.bondCoord f j + Obelisk.Readings.Observability.bondCoord g j
+  ```
+- `Obelisk.Readings.Observability.bondCoord_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_sub (f g : Nat → Rat) (j : Nat) :
+    Obelisk.Readings.Observability.bondCoord (fun (k : Nat) => f k - g k) j =
+      Obelisk.Readings.Observability.bondCoord f j - Obelisk.Readings.Observability.bondCoord g j
+  ```
+- `Obelisk.Readings.Observability.bondCoord_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_mul (c : Rat) (f : Nat → Rat) (j : Nat) :
+    Obelisk.Readings.Observability.bondCoord (fun (k : Nat) => c * f k) j =
+      c * Obelisk.Readings.Observability.bondCoord f j
+  ```
+- `Obelisk.Readings.Observability.sumTo_eq_sumRange_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_eq_sumRange_zero (m : Nat) (f : Nat → Rat) :
+    Obelisk.sumTo m f = Obelisk.Readings.ProductChannel.sumRange 0 m f
+  ```
+- `Obelisk.Readings.Observability.sumTo_K1D_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_K1D_zero (ring : Bool) (n : Nat) (u : Nat → Rat) :
+    Obelisk.sumTo n (Obelisk.Readings.ProductChannel.K1D ring n u) = 0
+  ```
+- `Obelisk.Readings.Observability.bondCoord_K1D` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_K1D (ring : Bool) (n : Nat) (u : Nat → Rat) (j : Nat) (hj : j + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ProductChannel.K1D ring n u) j =
+      Obelisk.Readings.ProductChannel.flux1D ring u j
+  ```
+- `Obelisk.Readings.Observability.mean_zero_eq_zero_of_bondCoord_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.mean_zero_eq_zero_of_bondCoord_zero (n : Nat) (f : Nat → Rat)
+    (hsum : Obelisk.sumTo n f = 0) (hb : ∀ (j : Nat), j + 1 < n → Obelisk.Readings.Observability.bondCoord f j = 0)
+    (k : Nat) : k < n → f k = 0
+  ```
+- `Obelisk.Readings.Observability.exists_ne_zero_of_bondCoord_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.exists_ne_zero_of_bondCoord_ne_zero (n : Nat) (f : Nat → Rat) (j : Nat) (hj : j + 1 < n)
+    (hb : Obelisk.Readings.Observability.bondCoord f j ≠ 0) : ∃ (k : Nat), k < n ∧ f k ≠ 0
+  ```
+- `Obelisk.Readings.Observability.K1D_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.K1D_congr (ring : Bool) (n : Nat) (u v : Nat → Rat) (h : ∀ (c : Nat), c < n → u c = v c)
+    (k : Nat) : Obelisk.Readings.ProductChannel.K1D ring n u k = Obelisk.Readings.ProductChannel.K1D ring n v k
+  ```
+- `Obelisk.Readings.Observability.flat_iter_autonomous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.flat_iter_autonomous (n : Nat) (g : Rat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (k b : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n
+        (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.Lg false n g) k v) b =
+      Obelisk.Readings.Observability.iterK1D false n k (Obelisk.Readings.ProductChannel.finePooled n v) b
+  ```
+- `Obelisk.Readings.Observability.flat_blind_iff_ker_R` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.flat_blind_iff_ker_R (n : Nat) (g : Rat) (v : Obelisk.Readings.ProductChannel.Vec) :
+    (∀ (k b : Nat),
+        b < n →
+          Obelisk.Readings.ProductChannel.finePooled n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.Lg false n g) k v) b =
+            0) ↔
+      ∀ (b : Nat), b < n → Obelisk.Readings.ProductChannel.finePooled n v b = 0
+  ```
+- `Obelisk.Readings.Observability.finePooled_diagEmbed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.finePooled_diagEmbed (n : Nat) (u : Nat → Rat) (k : Nat) (hk : k < n) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.Observability.diagEmbed u) k = u k
+  ```
+- `Obelisk.Readings.Observability.cylMargI_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_add (n : Nat) (u v : Obelisk.Readings.Observability.CylGrid) (i : Nat) :
+    Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylAdd u v) i =
+      Obelisk.Readings.Observability.cylMargI n u i + Obelisk.Readings.Observability.cylMargI n v i
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_add (n : Nat) (u v : Obelisk.Readings.Observability.CylGrid) (j : Nat) :
+    Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylAdd u v) j =
+      Obelisk.Readings.Observability.cylMargJ n u j + Obelisk.Readings.Observability.cylMargJ n v j
+  ```
+- `Obelisk.Readings.Observability.cylMargI_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_zero (n i : Nat) :
+    Obelisk.Readings.Observability.cylMargI n Obelisk.Readings.Observability.cylZero i = 0
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_zero (n j : Nat) :
+    Obelisk.Readings.Observability.cylMargJ n Obelisk.Readings.Observability.cylZero j = 0
+  ```
+- `Obelisk.Readings.Observability.cylMargI_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_unit (n i₀ j₀ : Nat) (hi₀ : i₀ < n) (hj₀ : j₀ < n) (r : Nat) (hr : r < n) :
+    Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylUnit i₀ j₀) r = if i₀ = r then 1 else 0
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_unit (n i₀ j₀ : Nat) (hi₀ : i₀ < n) (hj₀ : j₀ < n) (c : Nat) (hc : c < n) :
+    Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylUnit i₀ j₀) c = if j₀ = c then 1 else 0
+  ```
+- `Obelisk.Readings.Observability.cylMargI_dipole` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_dipole (n i₁ j₁ i₂ j₂ : Nat) (hi₁ : i₁ < n) (hj₁ : j₁ < n) (hi₂ : i₂ < n)
+    (hj₂ : j₂ < n) (rate : Rat) (r : Nat) (hr : r < n) :
+    Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylDipole i₁ j₁ i₂ j₂ rate) r =
+      rate * ((if i₂ = r then 1 else 0) - if i₁ = r then 1 else 0)
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_dipole` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_dipole (n i₁ j₁ i₂ j₂ : Nat) (hi₁ : i₁ < n) (hj₁ : j₁ < n) (hi₂ : i₂ < n)
+    (hj₂ : j₂ < n) (rate : Rat) (c : Nat) (hc : c < n) :
+    Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylDipole i₁ j₁ i₂ j₂ rate) c =
+      rate * ((if j₂ = c then 1 else 0) - if j₁ = c then 1 else 0)
+  ```
+- `Obelisk.Readings.Observability.cylMargI_colL` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_colL (n i j : Nat) (hi : i < n) (hj : j < n) (r : Nat) (hr : r < n) :
+    Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylColL n i j) r =
+      Obelisk.Readings.ProductChannel.colK1D true n i r
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_colL` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_colL (n i j : Nat) (hi : i < n) (hj : j < n) (c : Nat) (hc : c < n) :
+    Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylColL n i j) c =
+      Obelisk.Readings.ProductChannel.colK1D false n j c
+  ```
+- `Obelisk.Readings.Observability.cylMargI_cylL_autonomous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_cylL_autonomous (n : Nat) (u : Obelisk.Readings.Observability.CylGrid)
+    (r : Nat) :
+    Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylL n u) r =
+      Obelisk.Readings.ProductChannel.K1D true n (Obelisk.Readings.Observability.cylMargI n u) r
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_cylL_autonomous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_cylL_autonomous (n : Nat) (u : Obelisk.Readings.Observability.CylGrid)
+    (c : Nat) :
+    Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylL n u) c =
+      Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.Observability.cylMargJ n u) c
+  ```
+- `Obelisk.Readings.Observability.cylR_cylL_decomp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylR_cylL_decomp (n : Nat) (u : Obelisk.Readings.Observability.CylGrid) (k : Nat) :
+    Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.cylL n u) k =
+      Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.Observability.cylR n u) k +
+        Obelisk.Readings.Observability.cylD n u k
+  ```
+- `Obelisk.Readings.Observability.bondCoord_cylD` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_cylD (n : Nat) (u : Obelisk.Readings.Observability.CylGrid) (j : Nat)
+    (hj : j + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.cylD n u) j =
+      Obelisk.Readings.Observability.cylMargI n u j / (↑(2 * (2 * j + 1)) : Rat) +
+        Obelisk.Readings.Observability.cylMargI n u (j + 1) / (↑(2 * (2 * j + 3)) : Rat)
+  ```
+- `Obelisk.Readings.Observability.sumTo_alt_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_alt_odd (n : Nat) :
+    (Obelisk.sumTo n fun (i : Nat) => (if i % 2 = 0 then 1 else -1) * (↑(2 * i + 1) : Rat)) =
+      if n % 2 = 1 then (↑n : Rat) else -(↑n : Rat)
+  ```
+- `Obelisk.Readings.Observability.cylinder_blind_iff_zero_marginals` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylinder_blind_iff_zero_marginals (n : Nat) (hn : 2 ≤ n)
+    (u : Obelisk.Readings.Observability.CylGrid) :
+    (∀ (k : Nat),
+        k < n →
+          Obelisk.Readings.Observability.cylR n u k = 0 ∧
+            Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.cylL n u) k = 0) ↔
+      ∀ (i : Nat),
+        i < n → Obelisk.Readings.Observability.cylMargI n u i = 0 ∧ Obelisk.Readings.Observability.cylMargJ n u i = 0
+  ```
+- `Obelisk.Readings.Observability.cylinder_rank_freezes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylinder_rank_freezes (n : Nat) (hn : 2 ≤ n)
+    (u : Obelisk.Readings.Observability.CylGrid) :
+    (∀ (k : Nat),
+        k < n →
+          Obelisk.Readings.Observability.cylR n u k = 0 ∧
+            Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.cylL n u) k = 0) ↔
+      ∀ (r k : Nat), k < n → Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.iterCylL n r u) k = 0
+  ```
+- `Obelisk.Readings.Observability.cylinder_first_rung_surjective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylinder_first_rung_surjective (n : Nat) (hn : 2 ≤ n) (β : Nat → Rat) :
+    ∃ (u : Obelisk.Readings.Observability.CylGrid),
+      (∀ (k : Nat), k < n → Obelisk.Readings.Observability.cylR n u k = 0) ∧
+        ∀ (j : Nat),
+          j + 1 < n → Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.cylD n u) j = β j
+  ```
+- `Obelisk.Readings.Observability.finePooled_L0_cone_decomp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.finePooled_L0_cone_decomp (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 true n v) k =
+      Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ProductChannel.finePooled n v) k +
+        Obelisk.Readings.Observability.coneD n v k
+  ```
+- `Obelisk.Readings.Observability.coneD_eq_axis_add_Df` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.coneD_eq_axis_add_Df (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.Observability.coneD n v k =
+      1 / 2 *
+          (Obelisk.Readings.ProductChannel.K1D true n (Obelisk.Readings.ProductChannel.margI n v) k -
+            Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ProductChannel.margI n v) k) +
+        Obelisk.Readings.ProductChannel.Df true n v k
+  ```
+- `Obelisk.Readings.Observability.sumTo_colDf_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_colDf_zero (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat)
+    (hs : Obelisk.Readings.ProductChannel.validSite n s i j) :
+    (Obelisk.sumTo n fun (k : Nat) => Obelisk.Readings.ProductChannel.colDf true n s i j k) = 0
+  ```
+- `Obelisk.Readings.Observability.sumTo_Df_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_Df_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.sumTo n (Obelisk.Readings.ProductChannel.Df true n v) = 0
+  ```
+- `Obelisk.Readings.Observability.sumTo_coneD_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_coneD_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.sumTo n (Obelisk.Readings.Observability.coneD n v) = 0
+  ```
+- `Obelisk.Readings.Observability.bondCoord_colDf` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_colDf (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j r : Nat)
+    (hr : r + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ProductChannel.colDf true n s i j) r =
+      have sgn :=
+        match s with
+        | Obelisk.Readings.ProductChannel.Side.E => 1
+        | Obelisk.Readings.ProductChannel.Side.I => -1;
+      if i = j then
+        if i = r then sgn / (↑(2 * (2 * r + 1)) : Rat) else if i = r + 1 then -(sgn / (↑(2 * (2 * r + 3)) : Rat)) else 0
+      else 0
+  ```
+- `Obelisk.Readings.Observability.bondCoord_Df` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_Df (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (j : Nat)
+    (hj : j + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ProductChannel.Df true n v) j =
+      (v Obelisk.Readings.ProductChannel.Side.E j j - v Obelisk.Readings.ProductChannel.Side.I j j) /
+          (↑(2 * (2 * j + 1)) : Rat) +
+        (v Obelisk.Readings.ProductChannel.Side.I (j + 1) (j + 1) -
+            v Obelisk.Readings.ProductChannel.Side.E (j + 1) (j + 1)) /
+          (↑(2 * (2 * j + 3)) : Rat)
+  ```
+- `Obelisk.Readings.Observability.bondCoord_coneD` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_coneD (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (j : Nat)
+    (hj : j + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.coneD n v) j =
+      (Obelisk.Readings.ProductChannel.margI n v j + v Obelisk.Readings.ProductChannel.Side.E j j -
+            v Obelisk.Readings.ProductChannel.Side.I j j) /
+          (↑(2 * (2 * j + 1)) : Rat) +
+        (Obelisk.Readings.ProductChannel.margI n v (j + 1) - v Obelisk.Readings.ProductChannel.Side.E (j + 1) (j + 1) +
+            v Obelisk.Readings.ProductChannel.Side.I (j + 1) (j + 1)) /
+          (↑(2 * (2 * j + 3)) : Rat)
+  ```
+- `Obelisk.Readings.Observability.cone_first_rung_odd_surjective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cone_first_rung_odd_surjective (n : Nat) (hn : 2 ≤ n) (β : Nat → Rat) :
+    have v := Obelisk.Readings.Observability.oddDiagWitness n β;
+    Obelisk.Readings.ProductChannel.partnerVec v = Obelisk.Readings.ProductChannel.scaleVec (-1) v ∧
+      (∀ (k : Nat), k < n → Obelisk.Readings.ProductChannel.finePooled n v k = 0) ∧
+        ∀ (j : Nat),
+          j + 1 < n → Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.coneD n v) j = β j
+  ```
+- `Obelisk.Readings.Observability.cone_even_ker_dark_order1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cone_even_ker_dark_order1 (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (heven : Obelisk.Readings.ProductChannel.partnerVec v = v)
+    (hker : ∀ (k : Nat), k < n → Obelisk.Readings.ProductChannel.finePooled n v k = 0) (k : Nat) :
+    k < n → Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 true n v) k = 0
+  ```
+- `Obelisk.Readings.Observability.margI_colL0_offDiag_I` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.margI_colL0_offDiag_I (ring : Bool) (n i j : Nat) (hij : i < j) (hj : j < n) (r : Nat)
+    (hr : r < n) :
+    Obelisk.Readings.ProductChannel.margI n
+        (Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.I i j) r =
+      Obelisk.Readings.ProductChannel.colK1D ring n i r
+  ```
+- `Obelisk.Readings.Observability.margJ_colL0_offDiag_I` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.margJ_colL0_offDiag_I (ring : Bool) (n i j : Nat) (hij : i < j) (hj : j < n) (c : Nat)
+    (hc : c < n) :
+    Obelisk.Readings.ProductChannel.margJ n
+        (Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.I i j) c =
+      Obelisk.Readings.ProductChannel.colK1D false n j c
+  ```
+- `Obelisk.Readings.Observability.offDiag_preserves_zero_marginals` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.offDiag_preserves_zero_marginals (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (hdiag : ∀ (s : Obelisk.Readings.ProductChannel.Side) (k : Nat), k < n → v s k k = 0)
+    (hmI : ∀ (r : Nat), r < n → Obelisk.Readings.ProductChannel.margI n v r = 0)
+    (hmJ : ∀ (c : Nat), c < n → Obelisk.Readings.ProductChannel.margJ n v c = 0) :
+    (∀ (r : Nat), r < n → Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.L0 true n v) r = 0) ∧
+      ∀ (c : Nat), c < n → Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.L0 true n v) c = 0
+  ```
+- `Obelisk.Readings.Observability.extPlaq_propagates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.extPlaq_propagates (n i j : Nat) (hji : j + 1 ≤ i) (hi : i + 1 < n) :
+    have d := i - (j + 1);
+    (∀ (r : Nat),
+        r ≤ d →
+          ∀ (k : Nat),
+            k < n →
+              Obelisk.Readings.ProductChannel.finePooled n
+                  (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) r
+                    (Obelisk.Readings.Observability.extPlaq i j))
+                  k =
+                0) ∧
+      Obelisk.Readings.Observability.bondCoord
+            (Obelisk.Readings.Observability.coneD n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) d
+                (Obelisk.Readings.Observability.extPlaq i j)))
+            i =
+          -(1 / (↑(2 * (2 * i + 1)) : Rat)) ∧
+        ∃ (k : Nat),
+          k < n ∧
+            Obelisk.Readings.ProductChannel.finePooled n
+                (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (d + 1)
+                  (Obelisk.Readings.Observability.extPlaq i j))
+                k ≠
+              0
+  ```
+- `Obelisk.Readings.Observability.intPlaq_propagates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.intPlaq_propagates (n i j : Nat) (hij : i + 1 ≤ j) (hj : j + 1 < n) :
+    have d := j - (i + 1);
+    (∀ (r : Nat),
+        r ≤ d →
+          ∀ (k : Nat),
+            k < n →
+              Obelisk.Readings.ProductChannel.finePooled n
+                  (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) r
+                    (Obelisk.Readings.Observability.intPlaq i j))
+                  k =
+                0) ∧
+      Obelisk.Readings.Observability.bondCoord
+            (Obelisk.Readings.Observability.coneD n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) d
+                (Obelisk.Readings.Observability.intPlaq i j)))
+            i =
+          -(1 / (↑(2 * (2 * i + 3)) : Rat)) ∧
+        ∃ (k : Nat),
+          k < n ∧
+            Obelisk.Readings.ProductChannel.finePooled n
+                (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (d + 1)
+                  (Obelisk.Readings.Observability.intPlaq i j))
+                k ≠
+              0
+  ```
+- `Obelisk.Readings.Observability.evenDiag_even_kerR` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.evenDiag_even_kerR (n k : Nat) (hk : k + 1 < n) :
+    Obelisk.Readings.ProductChannel.partnerVec (Obelisk.Readings.Observability.evenDiag k) =
+        Obelisk.Readings.Observability.evenDiag k ∧
+      (∀ (b : Nat), b < n → Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.Observability.evenDiag k) b = 0) ∧
+        ∀ (b : Nat),
+          b < n → Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.Observability.evenDiag k) b = 0
+  ```
+- `Obelisk.Readings.Observability.evenDiag_dark_order1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.evenDiag_dark_order1 (n k : Nat) (hk : k + 1 < n) (b : Nat) :
+    b < n →
+      Obelisk.Readings.ProductChannel.finePooled n
+          (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)) b =
+        0
+  ```
+- `Obelisk.Readings.Observability.margI_L0_even_kerR_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.margI_L0_even_kerR_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (heven : Obelisk.Readings.ProductChannel.partnerVec v = v)
+    (hmI : ∀ (r : Nat), r < n → Obelisk.Readings.ProductChannel.margI n v r = 0) (r : Nat) (hr : r < n) :
+    Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.L0 true n v) r = 0
+  ```
+- `Obelisk.Readings.Observability.L0_evenDiag_diagDiff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.L0_evenDiag_diagDiff (n k a : Nat) (hk : k + 1 < n) (ha : a < n) :
+    Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)
+          Obelisk.Readings.ProductChannel.Side.E a a -
+        Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)
+          Obelisk.Readings.ProductChannel.Side.I a a =
+      if a = k then if k = 0 then -(4 / 3) else -((↑(2 * (2 * k + 5)) : Rat) / (↑((2 * k + 1) * (2 * k + 3)) : Rat))
+      else
+        if a = k + 1 then
+          if k + 2 = n then 4 / (↑((2 * k + 1) * (2 * k + 3)) : Rat)
+          else -((↑(2 * (2 * (↑k : Int) - 1)) : Rat) / (↑((2 * k + 1) * (2 * k + 3)) : Rat))
+        else 0
+  ```
+- `Obelisk.Readings.Observability.bondCoord_coneD_L0_evenDiag` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_coneD_L0_evenDiag (n k j : Nat) (hk : k + 1 < n) (hj : j + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord
+        (Obelisk.Readings.Observability.coneD n
+          (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)))
+        j =
+      Obelisk.Readings.Observability.evenDiagBond n k j
+  ```
+- `Obelisk.Readings.Observability.even_order2_full_rank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.even_order2_full_rank (n : Nat) (hn : 2 ≤ n) (c : Nat → Rat)
+    (hrel :
+      ∀ (j : Nat),
+        j + 1 < n →
+          (Obelisk.sumTo (n - 1) fun (k : Nat) =>
+              c k *
+                Obelisk.Readings.Observability.bondCoord
+                  (Obelisk.Readings.Observability.coneD n
+                    (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)))
+                  j) =
+            0)
+    (k : Nat) : k < n - 1 → c k = 0
+  ```
+- `Obelisk.Readings.Observability.cone_second_rung_W1_full_rank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cone_second_rung_W1_full_rank (n : Nat) (hn : 2 ≤ n) :
+    (∀ (k : Nat),
+        k + 1 < n →
+          Obelisk.Readings.ProductChannel.partnerVec (Obelisk.Readings.Observability.evenDiag k) =
+              Obelisk.Readings.Observability.evenDiag k ∧
+            (∀ (a : Nat),
+                a < n → Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.Observability.evenDiag k) a = 0) ∧
+              ∀ (a : Nat),
+                a < n →
+                  Obelisk.Readings.ProductChannel.finePooled n
+                      (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)) a =
+                    0) ∧
+      ∀ (c : Nat → Rat),
+        (∀ (j : Nat),
+            j + 1 < n →
+              (Obelisk.sumTo (n - 1) fun (k : Nat) =>
+                  c k *
+                    Obelisk.Readings.Observability.bondCoord
+                      (Obelisk.Readings.Observability.coneD n
+                        (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)))
+                      j) =
+                0) →
+          ∀ (k : Nat), k + 1 < n → c k = 0
+  ```
+- `Obelisk.Readings.Observability.evenclosure_quartic_residual` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.evenclosure_quartic_residual (m : Nat) :
+    have n := (↑(m + 5) : Rat);
+    have A := -(1 / (2 * (2 * n - 5) * (2 * n - 3)));
+    have B := (6 * n - 23) / (2 * (2 * n - 7) * (2 * n - 5) ^ 2);
+    have D := -((6 * n - 1) / (2 * (2 * n - 3) ^ 2 * (2 * n - 1)));
+    have T := (6 * n - 17) / (2 * (2 * n - 3) ^ 2 * (2 * n - 5));
+    have lam := (6 * n - 17) / (2 * n - 3);
+    T + lam * A = 0 ∧
+      D + lam * B =
+          (48 * (↑m : Rat) ^ 4 + 544 * (↑m : Rat) ^ 3 + 2152 * (↑m : Rat) ^ 2 + 3416 * (↑m : Rat) + 1779) /
+            ((2 * (↑m : Rat) + 3) * (2 * (↑m : Rat) + 5) ^ 2 * (2 * (↑m : Rat) + 7) ^ 2 * (2 * (↑m : Rat) + 9)) ∧
+        0 < D + lam * B
+  ```
+
+### Obelisk.Readings.RingChains
+`Obelisk/Readings/RingChains.lean`
+Definitions locked: `ringTE`, `ringTI`, `ringSensor`, `dot`, `matVec`, `iterMat`, `shiftMat`, `QPoly`, `qCoeff`, `qTrim`, `qAdd`, `qNeg`, `qSub`, `qScale`, `qMulX`, `qMul`, `qConst`, `qX`, `qEval`, `evalMat`, `qEq`, `stdBasis`, `tridiagPoly`, `subProd`, `ZPoly`, `zCoeff`, `zAdd`, `zNeg`, `zSub`, `zScale`, `zMulX`, `zMul`, `zToQ`, `sumToZ`, `matAE`, `matAI`, `dAE`, `lAE`, `uAE`, `dAI`, `lAI`, `uAI`, `charpolyAE`, `charpolyAI`, `zPolyEPrefix`, `zPolyE`, `zPolyMIPrefix`, `zPolyMI`, `zScalePow2`, `zPolyI`, `oddProd`, `qShift`.
+- `Obelisk.Readings.RingChains.ringTE_eq_colL0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ringTE_eq_colL0 (b r c : Nat) (hb : 1 ≤ b) (hr : r < b) (hc : c < b) :
+    Obelisk.Readings.RingChains.ringTE b r c =
+      Obelisk.Readings.ProductChannel.colL0 true (b + 1) Obelisk.Readings.ProductChannel.Side.E (b - 1) c
+        Obelisk.Readings.ProductChannel.Side.E (b - 1) r
+  ```
+- `Obelisk.Readings.RingChains.ringTI_eq_colL0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ringTI_eq_colL0 (b r c : Nat) (hb : 1 ≤ b) (hr : r < b) (hc : c < b) :
+    Obelisk.Readings.RingChains.ringTI b r c =
+      Obelisk.Readings.ProductChannel.colL0 true (b + 1) Obelisk.Readings.ProductChannel.Side.I c (b - 1)
+        Obelisk.Readings.ProductChannel.Side.I r (b - 1)
+  ```
+- `Obelisk.Readings.RingChains.ringSensor_eq_finePooled` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ringSensor_eq_finePooled (b : Nat) (hb : 1 ≤ b) (wE wI : Nat → Rat) :
+    have v := fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      match s with
+      | Obelisk.Readings.ProductChannel.Side.E => if i = b - 1 ∧ j < b then wE j else 0
+      | Obelisk.Readings.ProductChannel.Side.I => if j = b - 1 ∧ i < b then wI i else 0;
+    Obelisk.Readings.ProductChannel.finePooled (b + 1) v (b - 1) =
+      Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b) wE +
+        Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b) wI
+  ```
+- `Obelisk.Readings.RingChains.tridiag_cayley_hamilton` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.tridiag_cayley_hamilton (b : Nat) (hb : 1 ≤ b) (M : Nat → Nat → Rat) (d l u : Nat → Rat)
+    (htridiag :
+      ∀ (r c : Nat),
+        r < b → c < b → M r c = if r = c then d r else if r = c + 1 then l c else if c = r + 1 then u r else 0)
+    (hl : ∀ (q : Nat), q + 1 < b → l q ≠ 0) (w : Nat → Rat) (r : Nat) :
+    r < b → Obelisk.Readings.RingChains.evalMat b M (Obelisk.Readings.RingChains.tridiagPoly d l u b) w r = 0
+  ```
+- `Obelisk.Readings.RingChains.blind_extend_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.blind_extend_all (b d : Nat) (M : Nat → Nat → Rat) (p : Obelisk.Readings.RingChains.QPoly)
+    (hdeg :
+      (∀ (j : Nat), d < j → Obelisk.Readings.RingChains.qCoeff p j = 0) ∧ Obelisk.Readings.RingChains.qCoeff p d = 1)
+    (hann : ∀ (w : Nat → Rat) (r : Nat), r < b → Obelisk.Readings.RingChains.evalMat b M p w r = 0) (u w : Nat → Rat)
+    (hinit : ∀ (j : Nat), j < d → Obelisk.Readings.RingChains.dot b u (Obelisk.Readings.RingChains.iterMat b M j w) = 0)
+    (j : Nat) : Obelisk.Readings.RingChains.dot b u (Obelisk.Readings.RingChains.iterMat b M j w) = 0
+  ```
+- `Obelisk.Readings.RingChains.sensor_TE_plus2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.sensor_TE_plus2 (b : Nat) (hb : 2 ≤ b) (w : Nat → Rat) :
+    Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+        (Obelisk.Readings.RingChains.matVec b
+          (Obelisk.Readings.RingChains.shiftMat (Obelisk.Readings.RingChains.ringTE b) 2) w) =
+      1 / 2 * w (b - 2) - (2 * (↑b : Rat) + 1) / (2 * (↑b : Rat) - 1) * w (b - 1)
+  ```
+- `Obelisk.Readings.RingChains.sensor_TI_plus2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.sensor_TI_plus2 (b : Nat) (hb : 2 ≤ b) (w : Nat → Rat) :
+    Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+        (Obelisk.Readings.RingChains.matVec b
+          (Obelisk.Readings.RingChains.shiftMat (Obelisk.Readings.RingChains.ringTI b) 2) w) =
+      ((↑b : Rat) - 1) / (2 * (↑b : Rat) - 3) * w (b - 2) - (2 * (↑b : Rat) - 2) / (2 * (↑b : Rat) - 1) * w (b - 1)
+  ```
+- `Obelisk.Readings.RingChains.ring_TE_cyclic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ring_TE_cyclic (b : Nat) (hb : 1 ≤ b) (w : Nat → Rat)
+    (hblind :
+      ∀ (j : Nat),
+        j < b →
+          Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+              (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTE b) j w) =
+            0)
+    (q : Nat) : q < b → w q = 0
+  ```
+- `Obelisk.Readings.RingChains.ring_TI_cyclic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ring_TI_cyclic (b : Nat) (hb : 1 ≤ b) (w : Nat → Rat)
+    (hblind :
+      ∀ (j : Nat),
+        j < b →
+          Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+              (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTI b) j w) =
+            0)
+    (q : Nat) : q < b → w q = 0
+  ```
+- `Obelisk.Readings.RingChains.ring_charpoly_coprime` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ring_charpoly_coprime (b : Nat) (hb : 1 ≤ b) :
+    ∃ (U : Obelisk.Readings.RingChains.QPoly),
+      ∃ (V : Obelisk.Readings.RingChains.QPoly),
+        Obelisk.Readings.RingChains.qEq
+          (Obelisk.Readings.RingChains.qAdd
+            (Obelisk.Readings.RingChains.qMul U (Obelisk.Readings.RingChains.charpolyAE b))
+            (Obelisk.Readings.RingChains.qMul V (Obelisk.Readings.RingChains.charpolyAI b)))
+          [1]
+  ```
+- `Obelisk.Readings.RingChains.ring_pair_observable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ring_pair_observable (b : Nat) (hb : 1 ≤ b) (wE wI : Nat → Rat)
+    (hblind :
+      ∀ (j : Nat),
+        j < 2 * b →
+          Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+                (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTE b) j wE) +
+              Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+                (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTI b) j wI) =
+            0)
+    (q : Nat) : q < b → wE q = 0 ∧ wI q = 0
   ```
 
 ## Sums

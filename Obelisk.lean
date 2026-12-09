@@ -65,6 +65,8 @@ import Obelisk.Readings.SlopeMetric
 import Obelisk.Readings.JointReading
 import Obelisk.Readings.NullPermanent
 import Obelisk.Readings.ProductChannel
+import Obelisk.Readings.Observability
+import Obelisk.Readings.RingChains
 import Obelisk.Readings.Pairing.CellSites
 import Obelisk.Readings.Pairing.Chain
 import Obelisk.Readings.Pairing.FMove

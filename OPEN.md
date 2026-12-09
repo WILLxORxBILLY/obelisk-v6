@@ -112,6 +112,15 @@ header says the same.
   and the one-term rule for every `m, N ≥ 1`.
 - `Cocycles.Hexagon`: no braiding for `h` on ℤ/3. For other odd `n`: not proved.
 
+## Track T: `Cone3D(n)` observability (proved for all `n` vs remaining bottleneck)
+- **Proved for all `n` in Lean 4 core (`Obelisk.Readings.Observability`, `Obelisk.Readings.RingChains`)**:
+  - `FlatMeridian(n)` (all `n ≥ 1`, all finite `g`): `R L(g)^k = K^k R`, dynamic blind space `= ker R` (`flat_iter_autonomous`, `flat_blind_iff_ker_R`).
+  - `MatchedCylinder(n)` (all `n ≥ 2, g = 0`): rank freezes at `2n − 1` after `k = 1`, blind dim `(n − 1)^2` (`cylinder_rank_freezes`, `cylinder_first_rung_surjective`).
+  - `Cone3D(n)` first two rungs & propagation (all `n ≥ 2, g = 0`): `R L_0 = K R + D`, order-1 odd surjectivity and even darkness (`cone_first_rung_odd_surjective`, `cone_even_ker_dark_order1`), plaquette propagation from distance `d` (`extPlaq_propagates`, `intPlaq_propagates`), and order-2 full even / `W_1` closure (`rank [R; R L_0; R L_0^2] = 3n − 2`, `even_order2_full_rank`, `cone_second_rung_W1_full_rank`).
+  - **Core Lemma `(M-ring)`** (all `b ≥ 1`, `n = b + 1 ≥ 2, g = 0`): single-chain cyclicity of `s` for both core ring chains `T_E` and `T_I` (`ring_TE_cyclic`, `ring_TI_cyclic`), 2-adic spectral coprimality `gcd(charpoly(T_E + 4I), charpoly(T_I + 4I)) = 1` (`ring_charpoly_coprime`), and full joint Krylov rank `2b` (`ring_pair_observable`).
+- **Remaining open bottleneck (`conjectural` for general `n`; `exact over Q at sizes` `n ≤ 8`, `modular-exact at sizes` `n ≤ 14`)**:
+  - Full `Cone3D(n)` observability (`blind dim = 0`, staircase `min(n + k(n − 1), n(n + 1))` for `k ≥ 3` / Core Lemma `(M)` for the full 2D core sheet pair `(A, B)`): open for general `n`. Note that unlike the 1D ring pair `(T_E, T_I)`, the full 2D sheet characteristic polynomials `χ(L_E)/x` and `χ(L_I)/x` coincide modulo `2` (`n = 2..5`), so 2-adic reduction alone does not separate the full 2D sheets; and `W_2` is not parity-split (though `odd_W2` already spans all `n − 1` bonds at order 3 for `n = 3..6`).
+
 ## Cited, with no Lean statement
 - `Cocycles.Cyclic`: that `h` generates `H³(ℤ/n, U(1))`.
 - `Cocycles.Z3`: that `h` is the boundary associator of Kapustin–Saulina §5.3.
