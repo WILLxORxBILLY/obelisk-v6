@@ -1644,3 +1644,12 @@ info: ObeliskV6.Forms.SpinOrbit475.orbit475_witten_index_all_weights (A B C Ab B
 -/
 #guard_msgs in
 #check ObeliskV6.Forms.SpinOrbit475.orbit475_witten_index_all_weights
+
+/-! ## ObeliskV6.Forms.Mu4 — `ObeliskV6/Forms/Mu4.lean` -/
+
+/--
+info: @[reducible] def ObeliskV6.Forms.Mu4.V : Type :=
+Nat × Nat
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.Mu4.V

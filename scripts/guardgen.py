@@ -3,35 +3,61 @@
 
   python3 scripts/guardgen.py Guardrails/Obelisk.lean Obelisk.Readings.Foo Obelisk.Bar ...
 
-For each module: `#print` every `def`/`abbrev`, and `#print axioms` + `#check` every
-`theorem`/`lemma`, with names resolved through the module's `namespace` blocks. `private`
-declarations are skipped. The module's import is added to the Guardrails file if missing, and
-one section per module is appended at the end. Existing entries are never touched, so the
-command can be run for one module without regenerating the rest. Needs a built tree
+For each module: `#print` every `def`/`abbrev`/`structure`/`inductive`/`class`, and
+`#print axioms` + `#check` every `theorem`/`lemma`, with names resolved through the module's
+`namespace` blocks. `private` declarations are skipped. A definition that already has a
+`#print equations` entry is left alone. The module's import is added to the Guardrails file if
+missing, and one section per module is appended at the end. Existing entries are never touched,
+so the command can be run for one module without regenerating the rest. Needs a built tree
 (`lake build <modules>` first).
+
+`scripts/layers.py` reads declarations with the same `decls` and fails the check when one has no
+entry, so the generator and the check cannot disagree about what a declaration is.
 """
 import json, pathlib, re, subprocess, sys
 
-DECL = re.compile(r"^(?:@\[[^\]]*\]\s*)?((?:private|protected|noncomputable|partial)\s+)*"
-                  r"(theorem|lemma|def|abbrev)\s+([^\s(:{\[]+)")
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from audit import strip  # drops comments and string contents
+
+MODS = r"(?:private|protected|noncomputable|partial)"
+KINDS = r"theorem|lemma|def|abbrev|structure|inductive|class"
+DECL = re.compile(rf"^(?:@\[[^\]]*\]\s*)*((?:{MODS}\s+)*)({KINDS})\s+([^\s(:{{\[]+)")
+# A line that starts a declaration of one of KINDS in any layout. One that DECL does not read
+# (an indented `theorem`, say) is reported, so no declaration is skipped silently.
+LOOSE = re.compile(rf"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:{MODS}|unsafe|scoped|local)\s+)*(?:{KINDS})\b")
+PROVED = ("theorem", "lemma")
 
 def decls(path):
-    ns, out, depth = [], [], 0
-    for line in pathlib.Path(path).read_text().splitlines():
-        s = line.strip()
-        if s.startswith("/-"): depth += s.count("/-") - s.count("-/"); continue
-        if depth > 0:
-            depth += s.count("/-") - s.count("-/"); continue
+    """(found, unread). found: the public declarations of one file as (kind, full name).
+    unread: (line number, text) of each line that starts a declaration in a form not read here.
+    Not read at all: `instance`, `example`, and anything a macro or `deriving` generates."""
+    ns, found, unread = [], [], []
+    for ln, line in enumerate(strip(pathlib.Path(path).read_text()).splitlines(), 1):
         m = re.match(r"^namespace\s+(\S+)", line)
         if m: ns.append(m.group(1)); continue
         m = re.match(r"^end\s+(\S+)\s*$", line)
         if m and ns and ns[-1] == m.group(1): ns.pop(); continue
         m = DECL.match(line)
-        if m and not (m.group(1) or "").strip().startswith("private"):
-            kind, name = m.group(2), m.group(3)
-            full = ".".join(ns + [name]) if not name.startswith("_root_.") else name[7:]
-            out.append((kind, full))
-    return out
+        if not m:
+            if LOOSE.match(line): unread.append((ln, line.strip()))
+            continue
+        if "private" in m.group(1).split():
+            continue
+        kind, name = m.group(2), m.group(3)
+        full = ".".join(ns + [name]) if not name.startswith("_root_.") else name[7:]
+        found.append((kind, full))
+    return found, unread
+
+def missing(kind, full, text):
+    """The guard commands for one declaration that `text` (a Guardrails file) does not hold."""
+    held = lambda cmd: f"#guard_msgs in\n{cmd}\n" in text
+    if kind in PROVED:
+        cmds = [f"#print axioms {full}", f"#check {full}"]
+    elif held(f"#print equations {full}"):
+        cmds = []
+    else:
+        cmds = [f"#print {full}"]
+    return [c for c in cmds if not held(c)]
 
 def main():
     gfile, mods = pathlib.Path(sys.argv[1]), sys.argv[2:]
@@ -39,15 +65,11 @@ def main():
     cmds = []
     for mod in mods:
         src = mod.replace(".", "/") + ".lean"
-        for kind, full in decls(src):
-            if kind in ("def", "abbrev"):
-                cmd = f"#print {full}"
-                if f"\n{cmd}\n" not in text:
-                    cmds.append((mod, cmd))
-            else:
-                for cmd in (f"#print axioms {full}", f"#check {full}"):
-                    if f"\n{cmd}\n" not in text:
-                        cmds.append((mod, cmd))
+        found, unread = decls(src)
+        for ln, line in unread:
+            sys.exit(f"{src}:{ln}: a declaration in a form guardgen does not read: {line}")
+        for kind, full in found:
+            cmds += [(mod, cmd) for cmd in missing(kind, full, text)]
     if not cmds:
         print(f"{gfile}: 0 new entries for {len(mods)} modules (all already guarded)")
         return

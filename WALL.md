@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9194 theorems, 2933 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9194 theorems, 3046 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -15324,6 +15324,90 @@ Definitions locked: `HasSheetEig`.
     Obelisk.Readings.ProductChannel.validSite n s i j → v s i j = 0
   ```
 
+### Obelisk.Readings.Ceiling
+`Obelisk/Readings/Ceiling.lean`
+Definitions locked: `Sys`.
+
+### Obelisk.Readings.ConeSpectralPBH
+`Obelisk/Readings/ConeSpectralPBH.lean`
+Definitions locked: `RatHom`.
+
+### Obelisk.Readings.FiniteTransport
+`Obelisk/Readings/FiniteTransport.lean`
+Definitions locked: `TransportEdge`.
+
+### Obelisk.Readings.Hierarchy
+`Obelisk/Readings/Hierarchy.lean`
+Definitions locked: `PairSpace`, `Meridional2D`, `WeightedHost`, `FlatMeridianPt`.
+
+### Obelisk.Readings.MeridianSymmetry
+`Obelisk/Readings/MeridianSymmetry.lean`
+Definitions locked: `Sign`, `Sym`, `Plane`, `Coset`.
+
+### Obelisk.Readings.NonInvertibility
+`Obelisk/Readings/NonInvertibility.lean`
+Definitions locked: `FusionRules`.
+
+### Obelisk.Readings.Obstructions
+`Obelisk/Readings/Obstructions.lean`
+Definitions locked: `Cart`.
+
+### Obelisk.Readings.Pairing.CellSites
+`Obelisk/Readings/Pairing/CellSites.lean`
+Definitions locked: `LocalAlgebra`, `Ratio`, `Cell`.
+
+### Obelisk.Readings.Pairing.Chain
+`Obelisk/Readings/Pairing/Chain.lean`
+Definitions locked: `Legal`, `NLegal`.
+
+### Obelisk.Readings.Pairing.LocalityCounterexamples
+`Obelisk/Readings/Pairing/LocalityCounterexamples.lean`
+Definitions locked: `LocalAlgebra`.
+
+### Obelisk.Readings.Pairing.Majorana
+`Obelisk/Readings/Pairing/Majorana.lean`
+Definitions locked: `LocalAlgebra`, `Op`, `FOp`.
+
+### Obelisk.Readings.Pairing.NoGate
+`Obelisk/Readings/Pairing/NoGate.lean`
+Definitions locked: `Ratio`, `Cell`.
+
+### Obelisk.Readings.Pairing.PairingCounterexamples
+`Obelisk/Readings/Pairing/PairingCounterexamples.lean`
+Definitions locked: `Ratio`, `Cell`.
+
+### Obelisk.Readings.Pairing.Pairings
+`Obelisk/Readings/Pairing/Pairings.lean`
+Definitions locked: `LocalAlgebra`, `Op`, `Ratio`, `Cell`.
+
+### Obelisk.Readings.Pairing.PauliInstance
+`Obelisk/Readings/Pairing/PauliInstance.lean`
+Definitions locked: `LocalAlgebra`, `Op`.
+
+### Obelisk.Readings.Pairing.SingletBridge
+`Obelisk/Readings/Pairing/SingletBridge.lean`
+Definitions locked: `LocalAlgebra`, `Op`, `Ratio`, `Cell`.
+
+### Obelisk.Readings.Pairing.SupportApplied
+`Obelisk/Readings/Pairing/SupportApplied.lean`
+Definitions locked: `LocalAlgebra`, `Op`.
+
+### Obelisk.Readings.Pairing.ValueSites
+`Obelisk/Readings/Pairing/ValueSites.lean`
+Definitions locked: `LocalAlgebra`, `Ratio`, `Gen`.
+
+### Obelisk.Readings.Pairing.ValueWindow
+`Obelisk/Readings/Pairing/ValueWindow.lean`
+Definitions locked: `LocalAlgebra`, `Ratio`.
+
+### Obelisk.Readings.ProductChannel
+`Obelisk/Readings/ProductChannel.lean`
+Definitions locked: `Side`.
+
+### Obelisk.Readings.SealedJordan
+`Obelisk/Readings/SealedJordan.lean`
+Definitions locked: `Data`.
+
 ## Sums
 
 ### Sums
@@ -16529,6 +16613,10 @@ Definitions locked: `Word8`, `addW`, `smulW`, `q4`, `beta4`, `nu475`, `orbit475G
         (ObeliskV6.Forms.SpinOrbit475.blockT11 A B Ab Bb) (ObeliskV6.Forms.SpinOrbit475.blockT13 A B Ab Bb) =
       288 * eta6 ^ 2 * etab6 ^ 2
   ```
+
+### ObeliskV6.Forms.Mu4
+`ObeliskV6/Forms/Mu4.lean`
+Definitions locked: `V`.
 
 ## Fusion
 
@@ -73320,3 +73408,139 @@ Definitions locked: `meridianField`, `spin3CircleDir`, `l1PlanewiseSquare`.
   ObeliskV6.Analysis.FoldBit.site_eq (x y : ℝ) :
     ObeliskV6.Analysis.FoldBit.site x y = !![(1 + x) / 2, √(y ^ 2 - x ^ 2) / 2; √(y ^ 2 - x ^ 2) / 2, (1 - x) / 2]
   ```
+
+### ObeliskV6.Analysis.Substrate.AutDimension
+`ObeliskV6/Analysis/Substrate/AutDimension.lean`
+Definitions locked: `SubspaceQuadraticLaw`.
+
+### ObeliskV6.Analysis.Substrate.PrimitivesBridge
+`ObeliskV6/Analysis/Substrate/PrimitivesBridge.lean`
+Definitions locked: `MeridianDirections`.
+
+### ObeliskV6.Analysis.Substrate.Quadratic
+`ObeliskV6/Analysis/Substrate/Quadratic.lean`
+Definitions locked: `QuadraticLaw`.
+
+### ObeliskV6.Analysis.V1.CandidateLawFacts
+`ObeliskV6/Analysis/V1/CandidateLawFacts.lean`
+Definitions locked: `StatedGate`, `AdmissibleGate`, `RefTraj`, `Sp`, `LawParams`, `LawState`, `LawInput`, `LawAdmissible`, `StartAdmissible`.
+
+### ObeliskV6.Analysis.V1.CellAdmissibility
+`ObeliskV6/Analysis/V1/CellAdmissibility.lean`
+Definitions locked: `PushStable`.
+
+### ObeliskV6.Analysis.V1.Cells
+`ObeliskV6/Analysis/V1/Cells.lean`
+Definitions locked: `Cells`.
+
+### ObeliskV6.Analysis.V1.ConeDynamics
+`ObeliskV6/Analysis/V1/ConeDynamics.lean`
+Definitions locked: `Cell`, `Field`, `MomentState`.
+
+### ObeliskV6.Analysis.V1.ConeField
+`ObeliskV6/Analysis/V1/ConeField.lean`
+Definitions locked: `Innards`, `Coupled`.
+
+### ObeliskV6.Analysis.V1.Core
+`ObeliskV6/Analysis/V1/Core.lean`
+Definitions locked: `Spaces`, `Invocation`, `Agents`, `Configurations`, `Capacity`, `SuppliedWork`, `RequiredWork`, `Density`.
+
+### ObeliskV6.Analysis.V1.Expressionspace
+`ObeliskV6/Analysis/V1/Expressionspace.lean`
+Definitions locked: `WallCells`.
+
+### ObeliskV6.Analysis.V1.FixedCells
+`ObeliskV6/Analysis/V1/FixedCells.lean`
+Definitions locked: `FixedCells`, `FixedModelCells`, `FixedCellsWithState`.
+
+### ObeliskV6.Analysis.V1.GatedSlide
+`ObeliskV6/Analysis/V1/GatedSlide.lean`
+Definitions locked: `GateInputs`, `Admissible`.
+
+### ObeliskV6.Analysis.V1.Geometry
+`ObeliskV6/Analysis/V1/Geometry.lean`
+Definitions locked: `Place`, `Placement`, `CompatFn`.
+
+### ObeliskV6.Analysis.V1.InsideInfluence
+`ObeliskV6/Analysis/V1/InsideInfluence.lean`
+Definitions locked: `Candidate`.
+
+### ObeliskV6.Analysis.V1.LevelMotionFacts
+`ObeliskV6/Analysis/V1/LevelMotionFacts.lean`
+Definitions locked: `LevelBelow`.
+
+### ObeliskV6.Analysis.V1.PersuasionCoupling
+`ObeliskV6/Analysis/V1/PersuasionCoupling.lean`
+Definitions locked: `PersuasionGate`, `OpensGate`, `PersuasionLaw`, `Tri`.
+
+### ObeliskV6.Analysis.V1.PlaceLattice
+`ObeliskV6/Analysis/V1/PlaceLattice.lean`
+Definitions locked: `PlaceLattice`.
+
+### ObeliskV6.Analysis.V1.ProductReply
+`ObeliskV6/Analysis/V1/ProductReply.lean`
+Definitions locked: `Ans`.
+
+### ObeliskV6.Analysis.V1.Residual
+`ObeliskV6/Analysis/V1/Residual.lean`
+Definitions locked: `StateSpace`.
+
+### ObeliskV6.Analysis.V1.SlideLaw
+`ObeliskV6/Analysis/V1/SlideLaw.lean`
+Definitions locked: `Drawing`.
+
+### ObeliskV6.Analysis.V1.StaleFactspace
+`ObeliskV6/Analysis/V1/StaleFactspace.lean`
+Definitions locked: `StaleFactspace`.
+
+### ObeliskV6.Analysis.V1.StateLaw
+`ObeliskV6/Analysis/V1/StateLaw.lean`
+Definitions locked: `Normalization`, `Window`, `WindowData`, `Outcome`.
+
+### ObeliskV6.Analysis.V1.SurfaceBook
+`ObeliskV6/Analysis/V1/SurfaceBook.lean`
+Definitions locked: `Book`, `Run`.
+
+### ObeliskV6.Analysis.V1.SurfaceLoop
+`ObeliskV6/Analysis/V1/SurfaceLoop.lean`
+Definitions locked: `Response`.
+
+### ObeliskV6.Analysis.V1.TwoPartState
+`ObeliskV6/Analysis/V1/TwoPartState.lean`
+Definitions locked: `TwoPart`.
+
+### ObeliskV6.Analysis.V1.VersionReadings2
+`ObeliskV6/Analysis/V1/VersionReadings2.lean`
+Definitions locked: `AgentVersions`, `Confidence`.
+
+### ObeliskV6.Analysis.V1.WholeSystem
+`ObeliskV6/Analysis/V1/WholeSystem.lean`
+Definitions locked: `Patch`, `System`, `Hyp`.
+
+### ObeliskV6.Analysis.V1.WholeSystemFlow
+`ObeliskV6/Analysis/V1/WholeSystemFlow.lean`
+Definitions locked: `FlowLip`.
+
+### ObeliskV6.Analysis.V1.WholeSystemRuns
+`ObeliskV6/Analysis/V1/WholeSystemRuns.lean`
+Definitions locked: `StepBound`.
+
+### ObeliskV6.Analysis.V3.Canon.Geometry
+`ObeliskV6/Analysis/V3/Canon/Geometry.lean`
+Definitions locked: `Pt`.
+
+### ObeliskV6.Analysis.V3.Canon.Measurement
+`ObeliskV6/Analysis/V3/Canon/Measurement.lean`
+Definitions locked: `TwoEndpointInput`.
+
+### ObeliskV6.Analysis.V3.Canon.State
+`ObeliskV6/Analysis/V3/Canon/State.lean`
+Definitions locked: `ToyState`.
+
+### ObeliskV6.Analysis.V3.Lenses.QubitChart
+`ObeliskV6/Analysis/V3/Lenses/QubitChart.lean`
+Definitions locked: `Bloch`.
+
+### ObeliskV6.Analysis.V3.PolarBridge
+`ObeliskV6/Analysis/V3/PolarBridge.lean`
+Definitions locked: `PolarData`.

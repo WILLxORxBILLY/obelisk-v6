@@ -119060,3 +119060,1208 @@ info: ObeliskV6.Analysis.FoldBit.site_eq (x y : ℝ) :
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.FoldBit.site_eq
+
+/-! ## ObeliskV6.Analysis.Substrate.AutDimension — `ObeliskV6/Analysis/Substrate/AutDimension.lean` -/
+
+/--
+info: structure Obelisk.Substrate.SubspaceQuadraticLaw.{u_2} (E : Type u_2) [AddCommGroup E] [Module ℝ E] : Type u_2
+number of parameters: 3
+fields:
+  Obelisk.Substrate.SubspaceQuadraticLaw.mul : E → E → E
+  Obelisk.Substrate.SubspaceQuadraticLaw.e : E
+  Obelisk.Substrate.SubspaceQuadraticLaw.e_ne_zero : self.e ≠ 0
+  Obelisk.Substrate.SubspaceQuadraticLaw.mul_e : ∀ (x : E), self.mul self.e x = x
+  Obelisk.Substrate.SubspaceQuadraticLaw.mul_comm : ∀ (x y : E), self.mul x y = self.mul y x
+  Obelisk.Substrate.SubspaceQuadraticLaw.mul_add : ∀ (x y z : E), self.mul (x + y) z = self.mul x z + self.mul y z
+  Obelisk.Substrate.SubspaceQuadraticLaw.mul_smul : ∀ (c : ℝ) (x y : E), self.mul (c • x) y = c • self.mul x y
+  Obelisk.Substrate.SubspaceQuadraticLaw.square_mem : ∀ (x : E), ∃ (a : ℝ) (b : ℝ), self.mul x x = a • x + b • self.e
+constructor:
+  Obelisk.Substrate.SubspaceQuadraticLaw.mk.{u_2} {E : Type u_2} [AddCommGroup E] [Module ℝ E] (mul : E → E → E) (e : E)
+    (e_ne_zero : e ≠ 0) (mul_e : ∀ (x : E), mul e x = x) (mul_comm : ∀ (x y : E), mul x y = mul y x)
+    (mul_add : ∀ (x y z : E), mul (x + y) z = mul x z + mul y z)
+    (mul_smul : ∀ (c : ℝ) (x y : E), mul (c • x) y = c • mul x y)
+    (square_mem : ∀ (x : E), ∃ (a : ℝ) (b : ℝ), mul x x = a • x + b • e) : Obelisk.Substrate.SubspaceQuadraticLaw E
+-/
+#guard_msgs in
+#print Obelisk.Substrate.SubspaceQuadraticLaw
+
+/-! ## ObeliskV6.Analysis.Substrate.PrimitivesBridge — `ObeliskV6/Analysis/Substrate/PrimitivesBridge.lean` -/
+
+/--
+info: structure Obelisk.Substrate.MeridianDirections.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+  (J : Obelisk.Substrate.QuadraticLaw E) (Θ : Type) : Type u_1
+number of parameters: 5
+fields:
+  Obelisk.Substrate.MeridianDirections.dir : Θ → E
+  Obelisk.Substrate.MeridianDirections.trace_zero : ∀ (θ : Θ), (J.trace : E → ℝ) (self.dir θ) = 0
+  Obelisk.Substrate.MeridianDirections.unit_form : ∀ (θ : Θ), Obelisk.Substrate.form J (self.dir θ) (self.dir θ) = 1
+constructor:
+  Obelisk.Substrate.MeridianDirections.mk.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {J : Obelisk.Substrate.QuadraticLaw E} {Θ : Type} (dir : Θ → E)
+    (trace_zero : ∀ (θ : Θ), (J.trace : E → ℝ) (dir θ) = 0)
+    (unit_form : ∀ (θ : Θ), Obelisk.Substrate.form J (dir θ) (dir θ) = 1) : Obelisk.Substrate.MeridianDirections J Θ
+-/
+#guard_msgs in
+#print Obelisk.Substrate.MeridianDirections
+
+/-! ## ObeliskV6.Analysis.Substrate.Quadratic — `ObeliskV6/Analysis/Substrate/Quadratic.lean` -/
+
+/--
+info: structure Obelisk.Substrate.QuadraticLaw.{u_1} (E : Type u_1) [AddCommGroup E] [Module ℝ E] : Type u_1
+number of parameters: 3
+fields:
+  Obelisk.Substrate.QuadraticLaw.mul : E → E → E
+  Obelisk.Substrate.QuadraticLaw.e : E
+  Obelisk.Substrate.QuadraticLaw.mul_e : ∀ (x : E), self.mul self.e x = x
+  Obelisk.Substrate.QuadraticLaw.mul_comm : ∀ (x y : E), self.mul x y = self.mul y x
+  Obelisk.Substrate.QuadraticLaw.mul_add : ∀ (x y z : E), self.mul (x + y) z = self.mul x z + self.mul y z
+  Obelisk.Substrate.QuadraticLaw.mul_smul : ∀ (c : ℝ) (x y : E), self.mul (c • x) y = c • self.mul x y
+  Obelisk.Substrate.QuadraticLaw.trace : E →ₗ[ℝ] ℝ
+  Obelisk.Substrate.QuadraticLaw.trace_e : (self.trace : E → ℝ) self.e = 1
+  Obelisk.Substrate.QuadraticLaw.norm : E → ℝ
+  Obelisk.Substrate.QuadraticLaw.square : ∀ (x : E),
+      self.mul x x = 2 • (self.trace : E → ℝ) x • x - self.norm x • self.e
+constructor:
+  Obelisk.Substrate.QuadraticLaw.mk.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (mul : E → E → E) (e : E)
+    (mul_e : ∀ (x : E), mul e x = x) (mul_comm : ∀ (x y : E), mul x y = mul y x)
+    (mul_add : ∀ (x y z : E), mul (x + y) z = mul x z + mul y z)
+    (mul_smul : ∀ (c : ℝ) (x y : E), mul (c • x) y = c • mul x y) (trace : E →ₗ[ℝ] ℝ) (trace_e : (trace : E → ℝ) e = 1)
+    (norm : E → ℝ) (square : ∀ (x : E), mul x x = 2 • (trace : E → ℝ) x • x - norm x • e) :
+    Obelisk.Substrate.QuadraticLaw E
+-/
+#guard_msgs in
+#print Obelisk.Substrate.QuadraticLaw
+
+/-! ## ObeliskV6.Analysis.V1.CandidateLawFacts — `ObeliskV6/Analysis/V1/CandidateLawFacts.lean` -/
+
+/--
+info: structure ObeliskV1.CandidateLawFacts.StatedGate (g : ℝ → ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  ObeliskV1.CandidateLawFacts.StatedGate.symm : ∀ (a b : ℝ), g a b = g b a
+  ObeliskV1.CandidateLawFacts.StatedGate.le_min : ∀ (a b : ℝ), a ∈ Set.Icc 0 1 → b ∈ Set.Icc 0 1 → g a b ≤ min a b
+  ObeliskV1.CandidateLawFacts.StatedGate.one_one : g 1 1 = 1
+constructor:
+  ObeliskV1.CandidateLawFacts.StatedGate.mk {g : ℝ → ℝ → ℝ} (symm : ∀ (a b : ℝ), g a b = g b a)
+    (le_min : ∀ (a b : ℝ), a ∈ Set.Icc 0 1 → b ∈ Set.Icc 0 1 → g a b ≤ min a b) (one_one : g 1 1 = 1) :
+    ObeliskV1.CandidateLawFacts.StatedGate g
+-/
+#guard_msgs in
+#print ObeliskV1.CandidateLawFacts.StatedGate
+
+/--
+info: structure ObeliskV1.CandidateLawFacts.AdmissibleGate (g : ℝ → ℝ → ℝ) : Prop
+number of parameters: 1
+parents:
+  ObeliskV1.CandidateLawFacts.AdmissibleGate.toStatedGate : ObeliskV1.CandidateLawFacts.StatedGate g
+fields:
+  ObeliskV1.CandidateLawFacts.StatedGate.symm : ∀ (a b : ℝ), g a b = g b a
+  ObeliskV1.CandidateLawFacts.StatedGate.le_min : ∀ (a b : ℝ), a ∈ Set.Icc 0 1 → b ∈ Set.Icc 0 1 → g a b ≤ min a b
+  ObeliskV1.CandidateLawFacts.StatedGate.one_one : g 1 1 = 1
+  ObeliskV1.CandidateLawFacts.AdmissibleGate.nonneg : ∀ (a b : ℝ), a ∈ Set.Icc 0 1 → b ∈ Set.Icc 0 1 → 0 ≤ g a b
+constructor:
+  ObeliskV1.CandidateLawFacts.AdmissibleGate.mk {g : ℝ → ℝ → ℝ}
+    (toStatedGate : ObeliskV1.CandidateLawFacts.StatedGate g)
+    (nonneg : ∀ (a b : ℝ), a ∈ Set.Icc 0 1 → b ∈ Set.Icc 0 1 → 0 ≤ g a b) : ObeliskV1.CandidateLawFacts.AdmissibleGate g
+field notation resolution order:
+  ObeliskV1.CandidateLawFacts.AdmissibleGate, ObeliskV1.CandidateLawFacts.StatedGate
+-/
+#guard_msgs in
+#print ObeliskV1.CandidateLawFacts.AdmissibleGate
+
+/--
+info: structure ObeliskV1.CandidateLawFacts.RefTraj (R : ℕ) (d fired : ℕ → Bool) (r : ℕ → ℕ) : Prop
+number of parameters: 4
+fields:
+  ObeliskV1.CandidateLawFacts.RefTraj.step : ∀ (n : ℕ),
+      (fired (n + 1), r (n + 1)) = ObeliskV1.CandidateLawFacts.refStep R (d n) (r n)
+constructor:
+  ObeliskV1.CandidateLawFacts.RefTraj.mk {R : ℕ} {d fired : ℕ → Bool} {r : ℕ → ℕ}
+    (step : ∀ (n : ℕ), (fired (n + 1), r (n + 1)) = ObeliskV1.CandidateLawFacts.refStep R (d n) (r n)) :
+    ObeliskV1.CandidateLawFacts.RefTraj R d fired r
+-/
+#guard_msgs in
+#print ObeliskV1.CandidateLawFacts.RefTraj
+
+/--
+info: inductive ObeliskV1.CandidateLawFacts.Sp : Type
+number of parameters: 0
+constructors:
+ObeliskV1.CandidateLawFacts.Sp.M : ObeliskV1.CandidateLawFacts.Sp
+ObeliskV1.CandidateLawFacts.Sp.K : ObeliskV1.CandidateLawFacts.Sp
+-/
+#guard_msgs in
+#print ObeliskV1.CandidateLawFacts.Sp
+
+/--
+info: structure ObeliskV1.CandidateLawFacts.LawParams (N : ℕ) : Type
+number of parameters: 1
+fields:
+  ObeliskV1.CandidateLawFacts.LawParams.g : ℝ → ℝ → ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.wf : ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.wb : ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.kE : ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.kK : ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.kMK : ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.κπ : ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.α : ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.γ : ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.lam : ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.τ : ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.φ : ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.R : ℕ
+  ObeliskV1.CandidateLawFacts.LawParams.θ : ZMod N → ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.G : ZMod N → ℝ
+  ObeliskV1.CandidateLawFacts.LawParams.π₀ : ZMod N → ℝ
+constructor:
+  ObeliskV1.CandidateLawFacts.LawParams.mk {N : ℕ} (g : ℝ → ℝ → ℝ) (wf wb kE kK kMK κπ α γ lam τ φ : ℝ) (R : ℕ)
+    (θ G π₀ : ZMod N → ℝ) : ObeliskV1.CandidateLawFacts.LawParams N
+-/
+#guard_msgs in
+#print ObeliskV1.CandidateLawFacts.LawParams
+
+/--
+info: structure ObeliskV1.CandidateLawFacts.LawState (N : ℕ) : Type
+number of parameters: 1
+fields:
+  ObeliskV1.CandidateLawFacts.LawState.a : ObeliskV1.CandidateLawFacts.Sp → ZMod N → ℝ
+  ObeliskV1.CandidateLawFacts.LawState.ref : ObeliskV1.CandidateLawFacts.Sp → ZMod N → ℕ
+  ObeliskV1.CandidateLawFacts.LawState.F : ObeliskV1.CandidateLawFacts.Sp → ZMod N → ℝ
+  ObeliskV1.CandidateLawFacts.LawState.pi : ZMod N → ℝ
+constructor:
+  ObeliskV1.CandidateLawFacts.LawState.mk {N : ℕ} (a : ObeliskV1.CandidateLawFacts.Sp → ZMod N → ℝ)
+    (ref : ObeliskV1.CandidateLawFacts.Sp → ZMod N → ℕ) (F : ObeliskV1.CandidateLawFacts.Sp → ZMod N → ℝ)
+    (pi : ZMod N → ℝ) : ObeliskV1.CandidateLawFacts.LawState N
+-/
+#guard_msgs in
+#print ObeliskV1.CandidateLawFacts.LawState
+
+/--
+info: structure ObeliskV1.CandidateLawFacts.LawInput (N : ℕ) : Type
+number of parameters: 1
+fields:
+  ObeliskV1.CandidateLawFacts.LawInput.nAll : ZMod N → ℝ
+  ObeliskV1.CandidateLawFacts.LawInput.nM : ZMod N → ℝ
+  ObeliskV1.CandidateLawFacts.LawInput.nK : ZMod N → ℝ
+  ObeliskV1.CandidateLawFacts.LawInput.ext : ObeliskV1.CandidateLawFacts.Sp → ZMod N → ℝ
+constructor:
+  ObeliskV1.CandidateLawFacts.LawInput.mk {N : ℕ} (nAll nM nK : ZMod N → ℝ)
+    (ext : ObeliskV1.CandidateLawFacts.Sp → ZMod N → ℝ) : ObeliskV1.CandidateLawFacts.LawInput N
+-/
+#guard_msgs in
+#print ObeliskV1.CandidateLawFacts.LawInput
+
+/--
+info: structure ObeliskV1.CandidateLawFacts.LawAdmissible {N : ℕ} (P : ObeliskV1.CandidateLawFacts.LawParams N) : Prop
+number of parameters: 2
+fields:
+  ObeliskV1.CandidateLawFacts.LawAdmissible.π₀_mem : ∀ (i : ZMod N), P.π₀ i ∈ Set.Icc 0 1
+  ObeliskV1.CandidateLawFacts.LawAdmissible.lam_mem : P.lam ∈ Set.Icc 0 1
+  ObeliskV1.CandidateLawFacts.LawAdmissible.γ_nonneg : 0 ≤ P.γ
+  ObeliskV1.CandidateLawFacts.LawAdmissible.α_nonneg : 0 ≤ P.α
+  ObeliskV1.CandidateLawFacts.LawAdmissible.κπ_nonneg : 0 ≤ P.κπ
+  ObeliskV1.CandidateLawFacts.LawAdmissible.φ_nonneg : 0 ≤ P.φ
+  ObeliskV1.CandidateLawFacts.LawAdmissible.τ_ge : 1 ≤ P.τ
+constructor:
+  ObeliskV1.CandidateLawFacts.LawAdmissible.mk {N : ℕ} {P : ObeliskV1.CandidateLawFacts.LawParams N}
+    (π₀_mem : ∀ (i : ZMod N), P.π₀ i ∈ Set.Icc 0 1) (lam_mem : P.lam ∈ Set.Icc 0 1) (γ_nonneg : 0 ≤ P.γ)
+    (α_nonneg : 0 ≤ P.α) (κπ_nonneg : 0 ≤ P.κπ) (φ_nonneg : 0 ≤ P.φ) (τ_ge : 1 ≤ P.τ) :
+    ObeliskV1.CandidateLawFacts.LawAdmissible P
+-/
+#guard_msgs in
+#print ObeliskV1.CandidateLawFacts.LawAdmissible
+
+/--
+info: structure ObeliskV1.CandidateLawFacts.StartAdmissible {N : ℕ} (P : ObeliskV1.CandidateLawFacts.LawParams N)
+  (x : ObeliskV1.CandidateLawFacts.LawState N) : Prop
+number of parameters: 3
+fields:
+  ObeliskV1.CandidateLawFacts.StartAdmissible.pi_mem : ∀ (i : ZMod N), x.pi i ∈ Set.Icc 0 1
+  ObeliskV1.CandidateLawFacts.StartAdmissible.a_mem : ∀ (X : ObeliskV1.CandidateLawFacts.Sp) (i : ZMod N),
+      x.a X i ∈ Set.Icc 0 1
+  ObeliskV1.CandidateLawFacts.StartAdmissible.F_nonneg : ∀ (X : ObeliskV1.CandidateLawFacts.Sp) (i : ZMod N),
+      0 ≤ x.F X i
+  ObeliskV1.CandidateLawFacts.StartAdmissible.ref_le : ∀ (X : ObeliskV1.CandidateLawFacts.Sp) (i : ZMod N),
+      x.ref X i ≤ P.R
+constructor:
+  ObeliskV1.CandidateLawFacts.StartAdmissible.mk {N : ℕ} {P : ObeliskV1.CandidateLawFacts.LawParams N}
+    {x : ObeliskV1.CandidateLawFacts.LawState N} (pi_mem : ∀ (i : ZMod N), x.pi i ∈ Set.Icc 0 1)
+    (a_mem : ∀ (X : ObeliskV1.CandidateLawFacts.Sp) (i : ZMod N), x.a X i ∈ Set.Icc 0 1)
+    (F_nonneg : ∀ (X : ObeliskV1.CandidateLawFacts.Sp) (i : ZMod N), 0 ≤ x.F X i)
+    (ref_le : ∀ (X : ObeliskV1.CandidateLawFacts.Sp) (i : ZMod N), x.ref X i ≤ P.R) :
+    ObeliskV1.CandidateLawFacts.StartAdmissible P x
+-/
+#guard_msgs in
+#print ObeliskV1.CandidateLawFacts.StartAdmissible
+
+/-! ## ObeliskV6.Analysis.V1.CellAdmissibility — `ObeliskV6/Analysis/V1/CellAdmissibility.lean` -/
+
+/--
+info: structure ObeliskV1.Interior.PushStable (D : Set ObeliskV1.Point) : Prop
+number of parameters: 1
+fields:
+  ObeliskV1.Interior.PushStable.subset_slab : D ⊆ ObeliskV1.Interior.slab
+  ObeliskV1.Interior.PushStable.fst_ne_zero : ∀ p ∈ D, p.1 ≠ 0
+  ObeliskV1.Interior.PushStable.push_mem : ∀ p ∈ D, ∀ (ε : ℝ), 0 ≤ ε → ObeliskV1.Interior.push ε p ∈ D
+constructor:
+  ObeliskV1.Interior.PushStable.mk {D : Set ObeliskV1.Point} (subset_slab : D ⊆ ObeliskV1.Interior.slab)
+    (fst_ne_zero : ∀ p ∈ D, p.1 ≠ 0) (push_mem : ∀ p ∈ D, ∀ (ε : ℝ), 0 ≤ ε → ObeliskV1.Interior.push ε p ∈ D) :
+    ObeliskV1.Interior.PushStable D
+-/
+#guard_msgs in
+#print ObeliskV1.Interior.PushStable
+
+/-! ## ObeliskV6.Analysis.V1.Cells — `ObeliskV6/Analysis/V1/Cells.lean` -/
+
+/--
+info: structure ObeliskV1.Interior.Cells.{u_1, u_2} (Label : Type u_1) (M : Type u_2) : Type (max u_1 u_2)
+number of parameters: 2
+fields:
+  ObeliskV1.Interior.Cells.place : Label → M → ObeliskV1.Place
+  ObeliskV1.Interior.Cells.present : M → Set Label
+  ObeliskV1.Interior.Cells.outside : ∀ (l : Label) (s : M), (self.place l s).Outside
+  ObeliskV1.Interior.Cells.height_lt_one : ∀ (l : Label) (s : M), (self.place l s).height < 1
+constructor:
+  ObeliskV1.Interior.Cells.mk.{u_1, u_2} {Label : Type u_1} {M : Type u_2} (place : Label → M → ObeliskV1.Place)
+    (present : M → Set Label) (outside : ∀ (l : Label) (s : M), (place l s).Outside)
+    (height_lt_one : ∀ (l : Label) (s : M), (place l s).height < 1) : ObeliskV1.Interior.Cells Label M
+-/
+#guard_msgs in
+#print ObeliskV1.Interior.Cells
+
+/-! ## ObeliskV6.Analysis.V1.ConeDynamics — `ObeliskV6/Analysis/V1/ConeDynamics.lean` -/
+
+/--
+info: structure ObeliskV1.ConeDynamics.Cell : Type
+number of parameters: 0
+fields:
+  ObeliskV1.ConeDynamics.Cell.depth : ℝ
+  ObeliskV1.ConeDynamics.Cell.lean : ℝ
+  ObeliskV1.ConeDynamics.Cell.theta : Real.Angle
+  ObeliskV1.ConeDynamics.Cell.depth_nonneg : 0 ≤ self.depth
+  ObeliskV1.ConeDynamics.Cell.outside : self.depth < self.lean
+constructor:
+  ObeliskV1.ConeDynamics.Cell.mk (depth lean : ℝ) (theta : Real.Angle) (depth_nonneg : 0 ≤ depth)
+    (outside : depth < lean) : ObeliskV1.ConeDynamics.Cell
+-/
+#guard_msgs in
+#print ObeliskV1.ConeDynamics.Cell
+
+/--
+info: structure ObeliskV1.ConeDynamics.Field (n : ℕ) : Type
+number of parameters: 1
+fields:
+  ObeliskV1.ConeDynamics.Field.cell : Fin n → ObeliskV1.ConeDynamics.Cell
+  ObeliskV1.ConeDynamics.Field.fatigueM : Fin n → ℝ
+  ObeliskV1.ConeDynamics.Field.fatigueK : Fin n → ℝ
+  ObeliskV1.ConeDynamics.Field.persuadability : Fin n → ℝ
+constructor:
+  ObeliskV1.ConeDynamics.Field.mk {n : ℕ} (cell : Fin n → ObeliskV1.ConeDynamics.Cell)
+    (fatigueM fatigueK persuadability : Fin n → ℝ) : ObeliskV1.ConeDynamics.Field n
+-/
+#guard_msgs in
+#print ObeliskV1.ConeDynamics.Field
+
+/--
+info: structure ObeliskV1.ConeDynamics.MomentState : Type
+number of parameters: 0
+fields:
+  ObeliskV1.ConeDynamics.MomentState.cell : ObeliskV1.ConeDynamics.Cell
+  ObeliskV1.ConeDynamics.MomentState.rate : ℝ
+  ObeliskV1.ConeDynamics.MomentState.rate_nonneg : 0 ≤ self.rate
+constructor:
+  ObeliskV1.ConeDynamics.MomentState.mk (cell : ObeliskV1.ConeDynamics.Cell) (rate : ℝ) (rate_nonneg : 0 ≤ rate) :
+    ObeliskV1.ConeDynamics.MomentState
+-/
+#guard_msgs in
+#print ObeliskV1.ConeDynamics.MomentState
+
+/-! ## ObeliskV6.Analysis.V1.ConeField — `ObeliskV6/Analysis/V1/ConeField.lean` -/
+
+/--
+info: structure ObeliskV1.ConeField.Innards.{u_1} (ι : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  ObeliskV1.ConeField.Innards.q : ι → ObeliskV1.Point
+  ObeliskV1.ConeField.Innards.w : ι → ℝ
+  ObeliskV1.ConeField.Innards.q_mem : ∀ (i : ι), self.q i ∈ ObeliskV1.cone
+constructor:
+  ObeliskV1.ConeField.Innards.mk.{u_1} {ι : Type u_1} (q : ι → ObeliskV1.Point) (w : ι → ℝ)
+    (q_mem : ∀ (i : ι), q i ∈ ObeliskV1.cone) : ObeliskV1.ConeField.Innards ι
+-/
+#guard_msgs in
+#print ObeliskV1.ConeField.Innards
+
+/--
+info: structure ObeliskV1.ConeField.Coupled.{u_5, u_6, u_7} (Label : Type u_5) (E : Type u_6) (Inn : Type u_7) :
+  Type (max (max u_5 u_6) u_7)
+number of parameters: 3
+fields:
+  ObeliskV1.ConeField.Coupled.gen : Inn → ObeliskV1.ConeField.PointField
+  ObeliskV1.ConeField.Coupled.resp : E → ℝ → E
+  ObeliskV1.ConeField.Coupled.upd : Inn → (Label → E) → Inn
+constructor:
+  ObeliskV1.ConeField.Coupled.mk.{u_5, u_6, u_7} {Label : Type u_5} {E : Type u_6} {Inn : Type u_7}
+    (gen : Inn → ObeliskV1.ConeField.PointField) (resp : E → ℝ → E) (upd : Inn → (Label → E) → Inn) :
+    ObeliskV1.ConeField.Coupled Label E Inn
+-/
+#guard_msgs in
+#print ObeliskV1.ConeField.Coupled
+
+/-! ## ObeliskV6.Analysis.V1.Core — `ObeliskV6/Analysis/V1/Core.lean` -/
+
+/--
+info: structure ObeliskV1.Spaces.{u_1, u_2} (Ax : Type u_1) (Sp : Type u_2) : Type (max u_1 u_2)
+number of parameters: 2
+fields:
+  ObeliskV1.Spaces.space : Ax → Sp
+  ObeliskV1.Spaces.axiomOf : Sp → Ax
+  ObeliskV1.Spaces.axiomOf_space : ∀ (a : Ax), self.axiomOf (self.space a) = a
+constructor:
+  ObeliskV1.Spaces.mk.{u_1, u_2} {Ax : Type u_1} {Sp : Type u_2} (space : Ax → Sp) (axiomOf : Sp → Ax)
+    (axiomOf_space : ∀ (a : Ax), axiomOf (space a) = a) : ObeliskV1.Spaces Ax Sp
+-/
+#guard_msgs in
+#print ObeliskV1.Spaces
+
+/--
+info: structure ObeliskV1.Invocation.{u_1, u_2} (M : Type u_1) (Ax : Type u_2) [LinearOrder M] : Type (max u_1 u_2)
+number of parameters: 3
+fields:
+  ObeliskV1.Invocation.axiomA : Option Ax
+  ObeliskV1.Invocation.span : Set M
+  ObeliskV1.Invocation.span_ordConnected : self.span.OrdConnected
+constructor:
+  ObeliskV1.Invocation.mk.{u_1, u_2} {M : Type u_1} {Ax : Type u_2} [LinearOrder M] (axiomA : Option Ax) (span : Set M)
+    (span_ordConnected : span.OrdConnected) : ObeliskV1.Invocation M Ax
+-/
+#guard_msgs in
+#print ObeliskV1.Invocation
+
+/--
+info: structure ObeliskV1.Agents.{u_1, u_2, u_3} (M : Type u_1) (Agent : Type u_2) (Pattern : Type u_3) :
+  Type (max (max u_1 u_2) u_3)
+number of parameters: 3
+fields:
+  ObeliskV1.Agents.target : Agent → M → Pattern
+  ObeliskV1.Agents.nestedIn : Agent → Agent → Prop
+  ObeliskV1.Agents.GoalDirected : Agent → Prop
+constructor:
+  ObeliskV1.Agents.mk.{u_1, u_2, u_3} {M : Type u_1} {Agent : Type u_2} {Pattern : Type u_3}
+    (target : Agent → M → Pattern) (nestedIn : Agent → Agent → Prop) (GoalDirected : Agent → Prop) :
+    ObeliskV1.Agents M Agent Pattern
+-/
+#guard_msgs in
+#print ObeliskV1.Agents
+
+/--
+info: structure ObeliskV1.Configurations.{u_1, u_2, u_3} (M : Type u_1) (Content : Type u_2) (Expression : Type u_3) :
+  Type (max (max u_1 u_2) u_3)
+number of parameters: 3
+fields:
+  ObeliskV1.Configurations.expresses : Expression → Content
+  ObeliskV1.Configurations.moment : Expression → M
+  ObeliskV1.Configurations.config : M → Set Expression
+  ObeliskV1.Configurations.config_moment : ∀ (s : M), ∀ e ∈ self.config s, self.moment e = s
+constructor:
+  ObeliskV1.Configurations.mk.{u_1, u_2, u_3} {M : Type u_1} {Content : Type u_2} {Expression : Type u_3}
+    (expresses : Expression → Content) (moment : Expression → M) (config : M → Set Expression)
+    (config_moment : ∀ (s : M), ∀ e ∈ config s, moment e = s) : ObeliskV1.Configurations M Content Expression
+-/
+#guard_msgs in
+#print ObeliskV1.Configurations
+
+/--
+info: structure ObeliskV1.Capacity : Type
+number of parameters: 0
+fields:
+  ObeliskV1.Capacity.val : ℝ
+constructor:
+  ObeliskV1.Capacity.mk (val : ℝ) : ObeliskV1.Capacity
+-/
+#guard_msgs in
+#print ObeliskV1.Capacity
+
+/--
+info: structure ObeliskV1.SuppliedWork : Type
+number of parameters: 0
+fields:
+  ObeliskV1.SuppliedWork.val : ℝ
+constructor:
+  ObeliskV1.SuppliedWork.mk (val : ℝ) : ObeliskV1.SuppliedWork
+-/
+#guard_msgs in
+#print ObeliskV1.SuppliedWork
+
+/--
+info: structure ObeliskV1.RequiredWork : Type
+number of parameters: 0
+fields:
+  ObeliskV1.RequiredWork.val : ℝ
+constructor:
+  ObeliskV1.RequiredWork.mk (val : ℝ) : ObeliskV1.RequiredWork
+-/
+#guard_msgs in
+#print ObeliskV1.RequiredWork
+
+/--
+info: structure ObeliskV1.Density : Type
+number of parameters: 0
+fields:
+  ObeliskV1.Density.val : ℝ
+constructor:
+  ObeliskV1.Density.mk (val : ℝ) : ObeliskV1.Density
+-/
+#guard_msgs in
+#print ObeliskV1.Density
+
+/-! ## ObeliskV6.Analysis.V1.Expressionspace — `ObeliskV6/Analysis/V1/Expressionspace.lean` -/
+
+/--
+info: structure ObeliskV1.Expressionspace.WallCells.{u_1, u_2} (Label : Type u_1) (M : Type u_2) : Type (max u_1 u_2)
+number of parameters: 2
+parents:
+  ObeliskV1.Expressionspace.WallCells.toCells : ObeliskV1.Interior.Cells Label M
+fields:
+  ObeliskV1.Interior.Cells.place : Label → M → ObeliskV1.Place
+  ObeliskV1.Interior.Cells.present : M → Set Label
+  ObeliskV1.Interior.Cells.outside : ∀ (l : Label) (s : M), (self.place l s).Outside
+  ObeliskV1.Interior.Cells.height_lt_one : ∀ (l : Label) (s : M), (self.place l s).height < 1
+  ObeliskV1.Expressionspace.WallCells.inside_wall : ∀ (l : Label) (s : M), (self.place l s).axisDist ≤ 1
+constructor:
+  ObeliskV1.Expressionspace.WallCells.mk.{u_1, u_2} {Label : Type u_1} {M : Type u_2}
+    (toCells : ObeliskV1.Interior.Cells Label M)
+    (inside_wall : ∀ (l : Label) (s : M), (toCells.place l s).axisDist ≤ 1) :
+    ObeliskV1.Expressionspace.WallCells Label M
+field notation resolution order:
+  ObeliskV1.Expressionspace.WallCells, ObeliskV1.Interior.Cells
+-/
+#guard_msgs in
+#print ObeliskV1.Expressionspace.WallCells
+
+/-! ## ObeliskV6.Analysis.V1.FixedCells — `ObeliskV6/Analysis/V1/FixedCells.lean` -/
+
+/--
+info: structure ObeliskV1.FixedPlaces.FixedCells.{u_1, u_2} (Label : Type u_1) (M : Type u_2) : Type (max u_1 u_2)
+number of parameters: 2
+fields:
+  ObeliskV1.FixedPlaces.FixedCells.place : Label → ObeliskV1.Place
+  ObeliskV1.FixedPlaces.FixedCells.present : M → Set Label
+  ObeliskV1.FixedPlaces.FixedCells.outside : ∀ (l : Label), (self.place l).Outside
+  ObeliskV1.FixedPlaces.FixedCells.height_lt_one : ∀ (l : Label), (self.place l).height < 1
+constructor:
+  ObeliskV1.FixedPlaces.FixedCells.mk.{u_1, u_2} {Label : Type u_1} {M : Type u_2} (place : Label → ObeliskV1.Place)
+    (present : M → Set Label) (outside : ∀ (l : Label), (place l).Outside)
+    (height_lt_one : ∀ (l : Label), (place l).height < 1) : ObeliskV1.FixedPlaces.FixedCells Label M
+-/
+#guard_msgs in
+#print ObeliskV1.FixedPlaces.FixedCells
+
+/--
+info: structure ObeliskV1.FixedPlaces.FixedModelCells.{u_3, u_4} (Label : Type u_3) (M : Type u_4) : Type (max u_3 u_4)
+number of parameters: 2
+parents:
+  ObeliskV1.FixedPlaces.FixedModelCells.toFixedCells : ObeliskV1.FixedPlaces.FixedCells Label M
+fields:
+  ObeliskV1.FixedPlaces.FixedCells.place : Label → ObeliskV1.Place
+  ObeliskV1.FixedPlaces.FixedCells.present : M → Set Label
+  ObeliskV1.FixedPlaces.FixedCells.outside : ∀ (l : Label), (self.place l).Outside
+  ObeliskV1.FixedPlaces.FixedCells.height_lt_one : ∀ (l : Label), (self.place l).height < 1
+  ObeliskV1.FixedPlaces.FixedModelCells.inside_wall : ∀ (l : Label), (self.place l).axisDist ≤ 1
+constructor:
+  ObeliskV1.FixedPlaces.FixedModelCells.mk.{u_3, u_4} {Label : Type u_3} {M : Type u_4}
+    (toFixedCells : ObeliskV1.FixedPlaces.FixedCells Label M)
+    (inside_wall : ∀ (l : Label), (toFixedCells.place l).axisDist ≤ 1) : ObeliskV1.FixedPlaces.FixedModelCells Label M
+field notation resolution order:
+  ObeliskV1.FixedPlaces.FixedModelCells, ObeliskV1.FixedPlaces.FixedCells
+-/
+#guard_msgs in
+#print ObeliskV1.FixedPlaces.FixedModelCells
+
+/--
+info: structure ObeliskV1.FixedPlaces.FixedCellsWithState.{u_3, u_4, u_5} (Label : Type u_3) (M : Type u_4) (E : Type u_5) :
+  Type (max (max u_3 u_4) u_5)
+number of parameters: 3
+parents:
+  ObeliskV1.FixedPlaces.FixedCellsWithState.toFixedCells : ObeliskV1.FixedPlaces.FixedCells Label M
+fields:
+  ObeliskV1.FixedPlaces.FixedCells.place : Label → ObeliskV1.Place
+  ObeliskV1.FixedPlaces.FixedCells.present : M → Set Label
+  ObeliskV1.FixedPlaces.FixedCells.outside : ∀ (l : Label), (self.place l).Outside
+  ObeliskV1.FixedPlaces.FixedCells.height_lt_one : ∀ (l : Label), (self.place l).height < 1
+  ObeliskV1.FixedPlaces.FixedCellsWithState.exprState : Label → M → E
+constructor:
+  ObeliskV1.FixedPlaces.FixedCellsWithState.mk.{u_3, u_4, u_5} {Label : Type u_3} {M : Type u_4} {E : Type u_5}
+    (toFixedCells : ObeliskV1.FixedPlaces.FixedCells Label M) (exprState : Label → M → E) :
+    ObeliskV1.FixedPlaces.FixedCellsWithState Label M E
+field notation resolution order:
+  ObeliskV1.FixedPlaces.FixedCellsWithState, ObeliskV1.FixedPlaces.FixedCells
+-/
+#guard_msgs in
+#print ObeliskV1.FixedPlaces.FixedCellsWithState
+
+/-! ## ObeliskV6.Analysis.V1.GatedSlide — `ObeliskV6/Analysis/V1/GatedSlide.lean` -/
+
+/--
+info: structure ObeliskV1.GatedSlide.GateInputs.{u_1} (Label : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  ObeliskV1.GatedSlide.GateInputs.u : Label → ℕ → ℝ
+  ObeliskV1.GatedSlide.GateInputs.F : Label → ℕ → ℝ
+  ObeliskV1.GatedSlide.GateInputs.E : Label → ℕ → ℝ
+  ObeliskV1.GatedSlide.GateInputs.π₀ : Label → ℝ
+  ObeliskV1.GatedSlide.GateInputs.γ : ℝ
+  ObeliskV1.GatedSlide.GateInputs.α : ℝ
+  ObeliskV1.GatedSlide.GateInputs.lam : ℝ
+constructor:
+  ObeliskV1.GatedSlide.GateInputs.mk.{u_1} {Label : Type u_1} (u F E : Label → ℕ → ℝ) (π₀ : Label → ℝ) (γ α lam : ℝ) :
+    ObeliskV1.GatedSlide.GateInputs Label
+-/
+#guard_msgs in
+#print ObeliskV1.GatedSlide.GateInputs
+
+/--
+info: structure ObeliskV1.GatedSlide.GateInputs.Admissible.{u_1} {Label : Type u_1}
+  (G : ObeliskV1.GatedSlide.GateInputs Label) : Prop
+number of parameters: 2
+fields:
+  ObeliskV1.GatedSlide.GateInputs.Admissible.u_mem : ∀ (l : Label) (n : ℕ), G.u l n ∈ Set.Icc 0 1
+  ObeliskV1.GatedSlide.GateInputs.Admissible.F_nonneg : ∀ (l : Label) (n : ℕ), 0 ≤ G.F l n
+  ObeliskV1.GatedSlide.GateInputs.Admissible.E_nonneg : ∀ (l : Label) (n : ℕ), 0 ≤ G.E l n
+  ObeliskV1.GatedSlide.GateInputs.Admissible.π₀_mem : ∀ (l : Label), G.π₀ l ∈ Set.Icc 0 1
+  ObeliskV1.GatedSlide.GateInputs.Admissible.γ_nonneg : 0 ≤ G.γ
+  ObeliskV1.GatedSlide.GateInputs.Admissible.α_nonneg : 0 ≤ G.α
+  ObeliskV1.GatedSlide.GateInputs.Admissible.lam_mem : G.lam ∈ Set.Icc 0 1
+constructor:
+  ObeliskV1.GatedSlide.GateInputs.Admissible.mk.{u_1} {Label : Type u_1} {G : ObeliskV1.GatedSlide.GateInputs Label}
+    (u_mem : ∀ (l : Label) (n : ℕ), G.u l n ∈ Set.Icc 0 1) (F_nonneg : ∀ (l : Label) (n : ℕ), 0 ≤ G.F l n)
+    (E_nonneg : ∀ (l : Label) (n : ℕ), 0 ≤ G.E l n) (π₀_mem : ∀ (l : Label), G.π₀ l ∈ Set.Icc 0 1) (γ_nonneg : 0 ≤ G.γ)
+    (α_nonneg : 0 ≤ G.α) (lam_mem : G.lam ∈ Set.Icc 0 1) : G.Admissible
+-/
+#guard_msgs in
+#print ObeliskV1.GatedSlide.GateInputs.Admissible
+
+/-! ## ObeliskV6.Analysis.V1.Geometry — `ObeliskV6/Analysis/V1/Geometry.lean` -/
+
+/--
+info: structure ObeliskV1.Place : Type
+number of parameters: 0
+fields:
+  ObeliskV1.Place.height : ℝ
+  ObeliskV1.Place.direction : Real.Angle
+  ObeliskV1.Place.axisDist : ℝ
+  ObeliskV1.Place.height_mem : self.height ∈ Set.Icc 0 1
+  ObeliskV1.Place.dist_nonneg : 0 ≤ self.axisDist
+constructor:
+  ObeliskV1.Place.mk (height : ℝ) (direction : Real.Angle) (axisDist : ℝ) (height_mem : height ∈ Set.Icc 0 1)
+    (dist_nonneg : 0 ≤ axisDist) : ObeliskV1.Place
+-/
+#guard_msgs in
+#print ObeliskV1.Place
+
+/--
+info: structure ObeliskV1.Placement.{u_1, u_2} (Content : Type u_1) (Expression : Type u_2) : Type (max u_1 u_2)
+number of parameters: 2
+fields:
+  ObeliskV1.Placement.expresses : Expression → Content
+  ObeliskV1.Placement.place : Expression → ObeliskV1.Place
+  ObeliskV1.Placement.outside : ∀ (e : Expression), (self.place e).Outside
+constructor:
+  ObeliskV1.Placement.mk.{u_1, u_2} {Content : Type u_1} {Expression : Type u_2} (expresses : Expression → Content)
+    (place : Expression → ObeliskV1.Place) (outside : ∀ (e : Expression), (place e).Outside) :
+    ObeliskV1.Placement Content Expression
+-/
+#guard_msgs in
+#print ObeliskV1.Placement
+
+/--
+info: structure ObeliskV1.CompatFn : Type
+number of parameters: 0
+fields:
+  ObeliskV1.CompatFn.f : ℝ → ℝ
+  ObeliskV1.CompatFn.at_zero : self.f 0 = 1
+  ObeliskV1.CompatFn.anti : StrictAntiOn self.f (Set.Ici 0)
+  ObeliskV1.CompatFn.pos : ∀ (d : ℝ), 0 ≤ d → 0 < self.f d
+constructor:
+  ObeliskV1.CompatFn.mk (f : ℝ → ℝ) (at_zero : f 0 = 1) (anti : StrictAntiOn f (Set.Ici 0))
+    (pos : ∀ (d : ℝ), 0 ≤ d → 0 < f d) : ObeliskV1.CompatFn
+-/
+#guard_msgs in
+#print ObeliskV1.CompatFn
+
+/-! ## ObeliskV6.Analysis.V1.InsideInfluence — `ObeliskV6/Analysis/V1/InsideInfluence.lean` -/
+
+/--
+info: inductive ObeliskV1.InsideInfluence.Candidate : Type
+number of parameters: 0
+constructors:
+ObeliskV1.InsideInfluence.Candidate.dep : ObeliskV1.InsideInfluence.Candidate
+ObeliskV1.InsideInfluence.Candidate.rel : ObeliskV1.InsideInfluence.Candidate
+ObeliskV1.InsideInfluence.Candidate.room : ObeliskV1.InsideInfluence.Candidate
+-/
+#guard_msgs in
+#print ObeliskV1.InsideInfluence.Candidate
+
+/-! ## ObeliskV6.Analysis.V1.LevelMotionFacts — `ObeliskV6/Analysis/V1/LevelMotionFacts.lean` -/
+
+/--
+info: structure ObeliskV1.LevelMotionFacts.LevelBelow (c c' : ObeliskV1.ConeDynamics.Cell) : Prop
+number of parameters: 2
+fields:
+  ObeliskV1.LevelMotionFacts.LevelBelow.sep : c'.separationSq = c.separationSq
+  ObeliskV1.LevelMotionFacts.LevelBelow.dep : c'.departure ≤ c.departure
+constructor:
+  ObeliskV1.LevelMotionFacts.LevelBelow.mk {c c' : ObeliskV1.ConeDynamics.Cell} (sep : c'.separationSq = c.separationSq)
+    (dep : c'.departure ≤ c.departure) : ObeliskV1.LevelMotionFacts.LevelBelow c c'
+-/
+#guard_msgs in
+#print ObeliskV1.LevelMotionFacts.LevelBelow
+
+/-! ## ObeliskV6.Analysis.V1.PersuasionCoupling — `ObeliskV6/Analysis/V1/PersuasionCoupling.lean` -/
+
+/--
+info: structure ObeliskV1.PersuasionCoupling.PersuasionGate (g : ℝ → ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  ObeliskV1.PersuasionCoupling.PersuasionGate.nonneg : ∀ (a b : ℝ), a ∈ Set.Icc 0 1 → b ∈ Set.Icc 0 1 → 0 ≤ g a b
+  ObeliskV1.PersuasionCoupling.PersuasionGate.zero_left : ∀ (b : ℝ), g 0 b = 0
+  ObeliskV1.PersuasionCoupling.PersuasionGate.symm : ∀ (a b : ℝ), g a b = g b a
+constructor:
+  ObeliskV1.PersuasionCoupling.PersuasionGate.mk {g : ℝ → ℝ → ℝ}
+    (nonneg : ∀ (a b : ℝ), a ∈ Set.Icc 0 1 → b ∈ Set.Icc 0 1 → 0 ≤ g a b) (zero_left : ∀ (b : ℝ), g 0 b = 0)
+    (symm : ∀ (a b : ℝ), g a b = g b a) : ObeliskV1.PersuasionCoupling.PersuasionGate g
+-/
+#guard_msgs in
+#print ObeliskV1.PersuasionCoupling.PersuasionGate
+
+/--
+info: structure ObeliskV1.PersuasionCoupling.OpensGate (g : ℝ → ℝ → ℝ) : Prop
+number of parameters: 1
+fields:
+  ObeliskV1.PersuasionCoupling.OpensGate.pos : ∀ (a b : ℝ), 0 < a → a ≤ 1 → 0 < b → b ≤ 1 → 0 < g a b
+constructor:
+  ObeliskV1.PersuasionCoupling.OpensGate.mk {g : ℝ → ℝ → ℝ}
+    (pos : ∀ (a b : ℝ), 0 < a → a ≤ 1 → 0 < b → b ≤ 1 → 0 < g a b) : ObeliskV1.PersuasionCoupling.OpensGate g
+-/
+#guard_msgs in
+#print ObeliskV1.PersuasionCoupling.OpensGate
+
+/--
+info: structure ObeliskV1.PersuasionCoupling.PersuasionLaw.{u_1, u_2} {Label : Type u_1} {V : Type u_2}
+  {C : ObeliskV1.Interior.Cells Label ℕ} (S : ObeliskV1.Factspace.StaleFactspace C V) (g : ℝ → ℝ → ℝ) : Type u_1
+number of parameters: 5
+fields:
+  ObeliskV1.PersuasionCoupling.PersuasionLaw.π : Label → ℕ → ℝ
+  ObeliskV1.PersuasionCoupling.PersuasionLaw.π_mem : ∀ (l : Label) (n : ℕ), self.π l n ∈ Set.Icc 0 1
+  ObeliskV1.PersuasionCoupling.PersuasionLaw.w : Label → Label → ℕ → ℝ
+  ObeliskV1.PersuasionCoupling.PersuasionLaw.w_nonneg : ∀ (j i : Label) (n : ℕ), 0 ≤ self.w j i n
+  ObeliskV1.PersuasionCoupling.PersuasionLaw.take : ℕ → Label → ℕ
+  ObeliskV1.PersuasionCoupling.PersuasionLaw.persuaded_iff : ∀ (l : Label) (n : ℕ),
+      S.persuaded l n ↔ ∃ (j : Label), ObeliskV1.PersuasionCoupling.Reaches g self.π self.w j l n
+  ObeliskV1.PersuasionCoupling.PersuasionLaw.step : ∀ (l : Label) (n : ℕ),
+      S.persuaded l n → S.held l (n + 1) = self.take n l
+constructor:
+  ObeliskV1.PersuasionCoupling.PersuasionLaw.mk.{u_1, u_2} {Label : Type u_1} {V : Type u_2}
+    {C : ObeliskV1.Interior.Cells Label ℕ} {S : ObeliskV1.Factspace.StaleFactspace C V} {g : ℝ → ℝ → ℝ}
+    (π : Label → ℕ → ℝ) (π_mem : ∀ (l : Label) (n : ℕ), π l n ∈ Set.Icc 0 1) (w : Label → Label → ℕ → ℝ)
+    (w_nonneg : ∀ (j i : Label) (n : ℕ), 0 ≤ w j i n) (take : ℕ → Label → ℕ)
+    (persuaded_iff :
+      ∀ (l : Label) (n : ℕ), S.persuaded l n ↔ ∃ (j : Label), ObeliskV1.PersuasionCoupling.Reaches g π w j l n)
+    (step : ∀ (l : Label) (n : ℕ), S.persuaded l n → S.held l (n + 1) = take n l) :
+    ObeliskV1.PersuasionCoupling.PersuasionLaw S g
+-/
+#guard_msgs in
+#print ObeliskV1.PersuasionCoupling.PersuasionLaw
+
+/--
+info: inductive ObeliskV1.PersuasionCoupling.Tri : Type
+number of parameters: 0
+constructors:
+ObeliskV1.PersuasionCoupling.Tri.a : ObeliskV1.PersuasionCoupling.Tri
+ObeliskV1.PersuasionCoupling.Tri.b : ObeliskV1.PersuasionCoupling.Tri
+ObeliskV1.PersuasionCoupling.Tri.c : ObeliskV1.PersuasionCoupling.Tri
+-/
+#guard_msgs in
+#print ObeliskV1.PersuasionCoupling.Tri
+
+/-! ## ObeliskV6.Analysis.V1.PlaceLattice — `ObeliskV6/Analysis/V1/PlaceLattice.lean` -/
+
+/--
+info: structure ObeliskV1.LinkedPlaces.PlaceLattice.{u_1} (ι : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  ObeliskV1.LinkedPlaces.PlaceLattice.place : ι → ObeliskV1.Place
+  ObeliskV1.LinkedPlaces.PlaceLattice.place_injective : Function.Injective self.place
+  ObeliskV1.LinkedPlaces.PlaceLattice.outside : ∀ (i : ι), (self.place i).Outside
+  ObeliskV1.LinkedPlaces.PlaceLattice.height_lt_one : ∀ (i : ι), (self.place i).height < 1
+  ObeliskV1.LinkedPlaces.PlaceLattice.link : ι → ι → ℝ
+  ObeliskV1.LinkedPlaces.PlaceLattice.link_symm : ∀ (i j : ι), self.link i j = self.link j i
+  ObeliskV1.LinkedPlaces.PlaceLattice.link_nonneg : ∀ (i j : ι), 0 ≤ self.link i j
+  ObeliskV1.LinkedPlaces.PlaceLattice.link_self : ∀ (i : ι), self.link i i = 0
+constructor:
+  ObeliskV1.LinkedPlaces.PlaceLattice.mk.{u_1} {ι : Type u_1} (place : ι → ObeliskV1.Place)
+    (place_injective : Function.Injective place) (outside : ∀ (i : ι), (place i).Outside)
+    (height_lt_one : ∀ (i : ι), (place i).height < 1) (link : ι → ι → ℝ) (link_symm : ∀ (i j : ι), link i j = link j i)
+    (link_nonneg : ∀ (i j : ι), 0 ≤ link i j) (link_self : ∀ (i : ι), link i i = 0) :
+    ObeliskV1.LinkedPlaces.PlaceLattice ι
+-/
+#guard_msgs in
+#print ObeliskV1.LinkedPlaces.PlaceLattice
+
+/-! ## ObeliskV6.Analysis.V1.ProductReply — `ObeliskV6/Analysis/V1/ProductReply.lean` -/
+
+/--
+info: structure ObeliskV1.ProductReply.Ans : Type
+number of parameters: 0
+fields:
+  ObeliskV1.ProductReply.Ans.g : ℝ → ℝ
+  ObeliskV1.ProductReply.Ans.top : ℝ
+  ObeliskV1.ProductReply.Ans.mono : Monotone self.g
+  ObeliskV1.ProductReply.Ans.zero : self.g 0 = 0
+  ObeliskV1.ProductReply.Ans.le_self : ∀ (x : ℝ), 0 ≤ x → self.g x ≤ x
+  ObeliskV1.ProductReply.Ans.le_top : ∀ (x : ℝ), self.g x ≤ self.top
+constructor:
+  ObeliskV1.ProductReply.Ans.mk (g : ℝ → ℝ) (top : ℝ) (mono : Monotone g) (zero : g 0 = 0)
+    (le_self : ∀ (x : ℝ), 0 ≤ x → g x ≤ x) (le_top : ∀ (x : ℝ), g x ≤ top) : ObeliskV1.ProductReply.Ans
+-/
+#guard_msgs in
+#print ObeliskV1.ProductReply.Ans
+
+/-! ## ObeliskV6.Analysis.V1.Residual — `ObeliskV6/Analysis/V1/Residual.lean` -/
+
+/--
+info: structure ObeliskV1.StateSpace : Type
+number of parameters: 0
+fields:
+  ObeliskV1.StateSpace.carrier : Set ObeliskV1.Point
+  ObeliskV1.StateSpace.measurable : MeasurableSet self.carrier
+  ObeliskV1.StateSpace.cone_subset : ObeliskV1.cone ⊆ self.carrier
+  ObeliskV1.StateSpace.slab : ∀ p ∈ self.carrier, 0 ≤ p.2 ∧ p.2 ≤ 1
+  ObeliskV1.StateSpace.finite : (MeasureTheory.volume : Set ObeliskV1.Point → ENNReal) self.carrier ≠ ⊤
+constructor:
+  ObeliskV1.StateSpace.mk (carrier : Set ObeliskV1.Point) (measurable : MeasurableSet carrier)
+    (cone_subset : ObeliskV1.cone ⊆ carrier) (slab : ∀ p ∈ carrier, 0 ≤ p.2 ∧ p.2 ≤ 1)
+    (finite : (MeasureTheory.volume : Set ObeliskV1.Point → ENNReal) carrier ≠ ⊤) : ObeliskV1.StateSpace
+-/
+#guard_msgs in
+#print ObeliskV1.StateSpace
+
+/-! ## ObeliskV6.Analysis.V1.SlideLaw — `ObeliskV6/Analysis/V1/SlideLaw.lean` -/
+
+/--
+info: inductive ObeliskV1.SlideLaw.Drawing : Type
+number of parameters: 0
+constructors:
+ObeliskV1.SlideLaw.Drawing.tent : ObeliskV1.SlideLaw.Drawing
+ObeliskV1.SlideLaw.Drawing.sector : ObeliskV1.SlideLaw.Drawing
+ObeliskV1.SlideLaw.Drawing.sweep : ObeliskV1.SlideLaw.Drawing
+-/
+#guard_msgs in
+#print ObeliskV1.SlideLaw.Drawing
+
+/-! ## ObeliskV6.Analysis.V1.StaleFactspace — `ObeliskV6/Analysis/V1/StaleFactspace.lean` -/
+
+/--
+info: structure ObeliskV1.Factspace.StaleFactspace.{u_1, u_2} {Label : Type u_1} (C : ObeliskV1.Interior.Cells Label ℕ)
+  (V : Type u_2) : Type (max u_1 u_2)
+number of parameters: 3
+fields:
+  ObeliskV1.Factspace.StaleFactspace.version : ℕ → V
+  ObeliskV1.Factspace.StaleFactspace.cur : ℕ → ℕ
+  ObeliskV1.Factspace.StaleFactspace.cur_mono : Monotone self.cur
+  ObeliskV1.Factspace.StaleFactspace.held : Label → ℕ → ℕ
+  ObeliskV1.Factspace.StaleFactspace.held_le_cur : ∀ (l : Label) (n : ℕ), self.held l n ≤ self.cur n
+  ObeliskV1.Factspace.StaleFactspace.persuaded : Label → ℕ → Prop
+  ObeliskV1.Factspace.StaleFactspace.law : ∀ (l : Label) (n : ℕ),
+      self.held l (n + 1) ≠ self.held l n → self.persuaded l n
+constructor:
+  ObeliskV1.Factspace.StaleFactspace.mk.{u_1, u_2} {Label : Type u_1} {C : ObeliskV1.Interior.Cells Label ℕ}
+    {V : Type u_2} (version : ℕ → V) (cur : ℕ → ℕ) (cur_mono : Monotone cur) (held : Label → ℕ → ℕ)
+    (held_le_cur : ∀ (l : Label) (n : ℕ), held l n ≤ cur n) (persuaded : Label → ℕ → Prop)
+    (law : ∀ (l : Label) (n : ℕ), held l (n + 1) ≠ held l n → persuaded l n) : ObeliskV1.Factspace.StaleFactspace C V
+-/
+#guard_msgs in
+#print ObeliskV1.Factspace.StaleFactspace
+
+/-! ## ObeliskV6.Analysis.V1.StateLaw — `ObeliskV6/Analysis/V1/StateLaw.lean` -/
+
+/--
+info: structure ObeliskV1.Normalization : Type
+number of parameters: 0
+fields:
+  ObeliskV1.Normalization.toFun : ℝ → ℝ
+  ObeliskV1.Normalization.map_zero : self.toFun 0 = 0
+  ObeliskV1.Normalization.strictMono : StrictMono self.toFun
+  ObeliskV1.Normalization.bounded : ∀ (x : ℝ), -1 ≤ self.toFun x ∧ self.toFun x ≤ 1
+constructor:
+  ObeliskV1.Normalization.mk (toFun : ℝ → ℝ) (map_zero : toFun 0 = 0) (strictMono : StrictMono toFun)
+    (bounded : ∀ (x : ℝ), -1 ≤ toFun x ∧ toFun x ≤ 1) : ObeliskV1.Normalization
+-/
+#guard_msgs in
+#print ObeliskV1.Normalization
+
+/--
+info: structure ObeliskV1.Window.{u_1} (M : Type u_1) [LinearOrder M] : Type u_1
+number of parameters: 2
+fields:
+  ObeliskV1.Window.start : M
+  ObeliskV1.Window.stop : M
+  ObeliskV1.Window.lt : self.start < self.stop
+constructor:
+  ObeliskV1.Window.mk.{u_1} {M : Type u_1} [LinearOrder M] (start stop : M) (lt : start < stop) : ObeliskV1.Window M
+-/
+#guard_msgs in
+#print ObeliskV1.Window
+
+/--
+info: structure ObeliskV1.WindowData.{u_1, u_2} (M : Type u_1) (Ax : Type u_2) [LinearOrder M] : Type (max u_1 u_2)
+number of parameters: 3
+fields:
+  ObeliskV1.WindowData.W : ObeliskV1.Window M
+  ObeliskV1.WindowData.axiomA : Option Ax
+  ObeliskV1.WindowData.L1 : Ax → M → Bool
+  ObeliskV1.WindowData.L2 : Option (↑ObeliskV1.L2Val : Type)
+  ObeliskV1.WindowData.gapStart : Option ℝ
+  ObeliskV1.WindowData.gapStop : Option ℝ
+  ObeliskV1.WindowData.cut : ∀ (a : Ax),
+      self.axiomA = some a → ∀ (s u : M), self.W.Mem s → self.W.Mem u → self.L1 a s = self.L1 a u
+constructor:
+  ObeliskV1.WindowData.mk.{u_1, u_2} {M : Type u_1} {Ax : Type u_2} [LinearOrder M] (W : ObeliskV1.Window M)
+    (axiomA : Option Ax) (L1 : Ax → M → Bool) (L2 : Option (↑ObeliskV1.L2Val : Type)) (gapStart gapStop : Option ℝ)
+    (cut : ∀ (a : Ax), axiomA = some a → ∀ (s u : M), W.Mem s → W.Mem u → L1 a s = L1 a u) : ObeliskV1.WindowData M Ax
+-/
+#guard_msgs in
+#print ObeliskV1.WindowData
+
+/--
+info: inductive ObeliskV1.Outcome : Type
+number of parameters: 0
+constructors:
+ObeliskV1.Outcome.reading : ℝ → ℝ → ℝ → ObeliskV1.Outcome
+ObeliskV1.Outcome.absent : ObeliskV1.Outcome
+ObeliskV1.Outcome.inoperative : ObeliskV1.Outcome
+ObeliskV1.Outcome.unsigned : ObeliskV1.Outcome
+-/
+#guard_msgs in
+#print ObeliskV1.Outcome
+
+/-! ## ObeliskV6.Analysis.V1.SurfaceBook — `ObeliskV6/Analysis/V1/SurfaceBook.lean` -/
+
+/--
+info: structure ObeliskV1.SurfaceBook.Book.{u_1, u_2} (X : Type u_1) (S : Type u_2) : Type (max u_1 u_2)
+number of parameters: 2
+fields:
+  ObeliskV1.SurfaceBook.Book.inShare : X → S → ℝ
+  ObeliskV1.SurfaceBook.Book.outShare : S → X → ℝ
+  ObeliskV1.SurfaceBook.Book.cast : X → ℝ
+  ObeliskV1.SurfaceBook.Book.back : S → ℝ
+  ObeliskV1.SurfaceBook.Book.taken : S → ℝ
+  ObeliskV1.SurfaceBook.Book.own : S → ℝ
+  ObeliskV1.SurfaceBook.Book.supply : X → ℝ
+  ObeliskV1.SurfaceBook.Book.lossPlace : X → ℝ
+  ObeliskV1.SurfaceBook.Book.lossStore : S → ℝ
+constructor:
+  ObeliskV1.SurfaceBook.Book.mk.{u_1, u_2} {X : Type u_1} {S : Type u_2} (inShare : X → S → ℝ) (outShare : S → X → ℝ)
+    (cast : X → ℝ) (back taken own : S → ℝ) (supply lossPlace : X → ℝ) (lossStore : S → ℝ) :
+    ObeliskV1.SurfaceBook.Book X S
+-/
+#guard_msgs in
+#print ObeliskV1.SurfaceBook.Book
+
+/--
+info: structure ObeliskV1.SurfaceBook.Run.{u_1, u_2} (X : Type u_1) (S : Type u_2) [Fintype X] [Fintype S] :
+  Type (max u_1 u_2)
+number of parameters: 4
+fields:
+  ObeliskV1.SurfaceBook.Run.book : ℝ → ObeliskV1.SurfaceBook.Book X S
+  ObeliskV1.SurfaceBook.Run.u : ℝ → X → ℝ
+  ObeliskV1.SurfaceBook.Run.σ : ℝ → S → ℝ
+  ObeliskV1.SurfaceBook.Run.hu : ∀ (t : ℝ) (x : X), HasDerivAt (fun (τ : ℝ) => self.u τ x) ((self.book t).placeRate x) t
+  ObeliskV1.SurfaceBook.Run.hσ : ∀ (t : ℝ) (s : S), HasDerivAt (fun (τ : ℝ) => self.σ τ s) ((self.book t).storeRate s) t
+constructor:
+  ObeliskV1.SurfaceBook.Run.mk.{u_1, u_2} {X : Type u_1} {S : Type u_2} [Fintype X] [Fintype S]
+    (book : ℝ → ObeliskV1.SurfaceBook.Book X S) (u : ℝ → X → ℝ) (σ : ℝ → S → ℝ)
+    (hu : ∀ (t : ℝ) (x : X), HasDerivAt (fun (τ : ℝ) => u τ x) ((book t).placeRate x) t)
+    (hσ : ∀ (t : ℝ) (s : S), HasDerivAt (fun (τ : ℝ) => σ τ s) ((book t).storeRate s) t) : ObeliskV1.SurfaceBook.Run X S
+-/
+#guard_msgs in
+#print ObeliskV1.SurfaceBook.Run
+
+/-! ## ObeliskV6.Analysis.V1.SurfaceLoop — `ObeliskV6/Analysis/V1/SurfaceLoop.lean` -/
+
+/--
+info: structure ObeliskV1.SurfaceLoop.Response (g : ℝ → ℝ) (γ : ℝ) : Prop
+number of parameters: 2
+fields:
+  ObeliskV1.SurfaceLoop.Response.mono : Monotone g
+  ObeliskV1.SurfaceLoop.Response.zero : g 0 = 0
+  ObeliskV1.SurfaceLoop.Response.bdd : BddAbove (Set.range g)
+  ObeliskV1.SurfaceLoop.Response.sub : StrictAntiOn (fun (y : ℝ) => g y / y) (Set.Ioi 0)
+  ObeliskV1.SurfaceLoop.Response.slope : Filter.Tendsto (fun (y : ℝ) => g y / y) (nhdsWithin 0 (Set.Ioi 0)) (nhds γ)
+constructor:
+  ObeliskV1.SurfaceLoop.Response.mk {g : ℝ → ℝ} {γ : ℝ} (mono : Monotone g) (zero : g 0 = 0)
+    (bdd : BddAbove (Set.range g)) (sub : StrictAntiOn (fun (y : ℝ) => g y / y) (Set.Ioi 0))
+    (slope : Filter.Tendsto (fun (y : ℝ) => g y / y) (nhdsWithin 0 (Set.Ioi 0)) (nhds γ)) :
+    ObeliskV1.SurfaceLoop.Response g γ
+-/
+#guard_msgs in
+#print ObeliskV1.SurfaceLoop.Response
+
+/-! ## ObeliskV6.Analysis.V1.TwoPartState — `ObeliskV6/Analysis/V1/TwoPartState.lean` -/
+
+/--
+info: structure ObeliskV1.TwoPartState.TwoPart.{u_3, u_4} (Fa : Type u_3) (La : Type u_4) : Type (max u_3 u_4)
+number of parameters: 2
+fields:
+  ObeliskV1.TwoPartState.TwoPart.fast : Fa
+  ObeliskV1.TwoPartState.TwoPart.last : La
+constructor:
+  ObeliskV1.TwoPartState.TwoPart.mk.{u_3, u_4} {Fa : Type u_3} {La : Type u_4} (fast : Fa) (last : La) :
+    ObeliskV1.TwoPartState.TwoPart Fa La
+-/
+#guard_msgs in
+#print ObeliskV1.TwoPartState.TwoPart
+
+/-! ## ObeliskV6.Analysis.V1.VersionReadings2 — `ObeliskV6/Analysis/V1/VersionReadings2.lean` -/
+
+/--
+info: structure ObeliskV1.VersionReadings2.AgentVersions.{u_4} (cur : ℕ → ℕ) (Agent : Type u_4) : Type u_4
+number of parameters: 2
+fields:
+  ObeliskV1.VersionReadings2.AgentVersions.aheld : Agent → ℕ → ℕ
+  ObeliskV1.VersionReadings2.AgentVersions.aheld_le_cur : ∀ (a : Agent) (n : ℕ), self.aheld a n ≤ cur n
+  ObeliskV1.VersionReadings2.AgentVersions.apersuaded : Agent → ℕ → Prop
+  ObeliskV1.VersionReadings2.AgentVersions.alaw : ∀ (a : Agent) (n : ℕ),
+      self.aheld a (n + 1) ≠ self.aheld a n → self.apersuaded a n
+constructor:
+  ObeliskV1.VersionReadings2.AgentVersions.mk.{u_4} {cur : ℕ → ℕ} {Agent : Type u_4} (aheld : Agent → ℕ → ℕ)
+    (aheld_le_cur : ∀ (a : Agent) (n : ℕ), aheld a n ≤ cur n) (apersuaded : Agent → ℕ → Prop)
+    (alaw : ∀ (a : Agent) (n : ℕ), aheld a (n + 1) ≠ aheld a n → apersuaded a n) :
+    ObeliskV1.VersionReadings2.AgentVersions cur Agent
+-/
+#guard_msgs in
+#print ObeliskV1.VersionReadings2.AgentVersions
+
+/--
+info: structure ObeliskV1.VersionReadings2.Confidence.{u_1, u_2} {Label : Type u_1} {V : Type u_2}
+  {C : ObeliskV1.Interior.Cells Label ℕ} (S : ObeliskV1.Factspace.StaleFactspace C V) (δ : ℕ) : Type u_1
+number of parameters: 5
+fields:
+  ObeliskV1.VersionReadings2.Confidence.persuades : Label → Label → ℕ → Prop
+  ObeliskV1.VersionReadings2.Confidence.sound : ∀ (p l : Label) (n : ℕ), self.persuades p l n → S.persuaded l n
+  ObeliskV1.VersionReadings2.Confidence.near : ∀ (p l : Label) (n : ℕ),
+      self.persuades p l n → ObeliskV1.VersionReadings2.Near δ (S.held p n) (S.held l n)
+  ObeliskV1.VersionReadings2.Confidence.adopt : ∀ (l : Label) (n : ℕ),
+      S.held l (n + 1) ≠ S.held l n → ∃ (p : Label), self.persuades p l n ∧ S.held l (n + 1) = S.held p n
+constructor:
+  ObeliskV1.VersionReadings2.Confidence.mk.{u_1, u_2} {Label : Type u_1} {V : Type u_2}
+    {C : ObeliskV1.Interior.Cells Label ℕ} {S : ObeliskV1.Factspace.StaleFactspace C V} {δ : ℕ}
+    (persuades : Label → Label → ℕ → Prop) (sound : ∀ (p l : Label) (n : ℕ), persuades p l n → S.persuaded l n)
+    (near : ∀ (p l : Label) (n : ℕ), persuades p l n → ObeliskV1.VersionReadings2.Near δ (S.held p n) (S.held l n))
+    (adopt :
+      ∀ (l : Label) (n : ℕ),
+        S.held l (n + 1) ≠ S.held l n → ∃ (p : Label), persuades p l n ∧ S.held l (n + 1) = S.held p n) :
+    ObeliskV1.VersionReadings2.Confidence S δ
+-/
+#guard_msgs in
+#print ObeliskV1.VersionReadings2.Confidence
+
+/-! ## ObeliskV6.Analysis.V1.WholeSystem — `ObeliskV6/Analysis/V1/WholeSystem.lean` -/
+
+/--
+info: structure ObeliskV1.WholeSystem.Patch : Type
+number of parameters: 0
+fields:
+  ObeliskV1.WholeSystem.Patch.k : ℝ
+  ObeliskV1.WholeSystem.Patch.lam : ℝ
+  ObeliskV1.WholeSystem.Patch.r : ℝ → ℝ
+  ObeliskV1.WholeSystem.Patch.hk : 0 ≤ self.k
+  ObeliskV1.WholeSystem.Patch.hl : 0 < self.lam
+  ObeliskV1.WholeSystem.Patch.hc : Continuous self.r
+  ObeliskV1.WholeSystem.Patch.h01 : ∀ (s : ℝ), 0 ≤ self.r s ∧ self.r s ≤ 1
+constructor:
+  ObeliskV1.WholeSystem.Patch.mk (k lam : ℝ) (r : ℝ → ℝ) (hk : 0 ≤ k) (hl : 0 < lam) (hc : Continuous r)
+    (h01 : ∀ (s : ℝ), 0 ≤ r s ∧ r s ≤ 1) : ObeliskV1.WholeSystem.Patch
+-/
+#guard_msgs in
+#print ObeliskV1.WholeSystem.Patch
+
+/--
+info: structure ObeliskV1.WholeSystem.System.{u_1, u_2} (X : Type u_1) (S : Type u_2) : Type (max u_1 u_2)
+number of parameters: 2
+fields:
+  ObeliskV1.WholeSystem.System.K : X → S → ℝ
+  ObeliskV1.WholeSystem.System.R : S → X → ℝ
+  ObeliskV1.WholeSystem.System.P : S → ObeliskV1.WholeSystem.Patch
+  ObeliskV1.WholeSystem.System.g : X → ℝ → ℝ
+  ObeliskV1.WholeSystem.System.f : X → ℝ
+constructor:
+  ObeliskV1.WholeSystem.System.mk.{u_1, u_2} {X : Type u_1} {S : Type u_2} (K : X → S → ℝ) (R : S → X → ℝ)
+    (P : S → ObeliskV1.WholeSystem.Patch) (g : X → ℝ → ℝ) (f : X → ℝ) : ObeliskV1.WholeSystem.System X S
+-/
+#guard_msgs in
+#print ObeliskV1.WholeSystem.System
+
+/--
+info: structure ObeliskV1.WholeSystem.System.Hyp.{u_1, u_2} {X : Type u_1} {S : Type u_2}
+  (W : ObeliskV1.WholeSystem.System X S) (G : X → ℝ) : Prop
+number of parameters: 4
+fields:
+  ObeliskV1.WholeSystem.System.Hyp.K_nonneg : ∀ (x : X) (s : S), 0 ≤ W.K x s
+  ObeliskV1.WholeSystem.System.Hyp.R_nonneg : ∀ (s : S) (x : X), 0 ≤ W.R s x
+  ObeliskV1.WholeSystem.System.Hyp.hardens : ∀ (s : S), Monotone (W.P s).r
+  ObeliskV1.WholeSystem.System.Hyp.g_mono : ∀ (x : X), Monotone (W.g x)
+  ObeliskV1.WholeSystem.System.Hyp.g_nonneg : ∀ (x : X) (y : ℝ), 0 ≤ W.g x y
+  ObeliskV1.WholeSystem.System.Hyp.g_le : ∀ (x : X) (y : ℝ), W.g x y ≤ G x
+constructor:
+  ObeliskV1.WholeSystem.System.Hyp.mk.{u_1, u_2} {X : Type u_1} {S : Type u_2} {W : ObeliskV1.WholeSystem.System X S}
+    {G : X → ℝ} (K_nonneg : ∀ (x : X) (s : S), 0 ≤ W.K x s) (R_nonneg : ∀ (s : S) (x : X), 0 ≤ W.R s x)
+    (hardens : ∀ (s : S), Monotone (W.P s).r) (g_mono : ∀ (x : X), Monotone (W.g x))
+    (g_nonneg : ∀ (x : X) (y : ℝ), 0 ≤ W.g x y) (g_le : ∀ (x : X) (y : ℝ), W.g x y ≤ G x) : W.Hyp G
+-/
+#guard_msgs in
+#print ObeliskV1.WholeSystem.System.Hyp
+
+/-! ## ObeliskV6.Analysis.V1.WholeSystemFlow — `ObeliskV6/Analysis/V1/WholeSystemFlow.lean` -/
+
+/--
+info: structure ObeliskV1.WholeSystemFlow.FlowLip.{u_1, u_2} {X : Type u_1} {S : Type u_2} [Fintype X] [Fintype S]
+  (W : ObeliskV1.WholeSystem.System X S) (G c Lg : X → ℝ) (Lr : S → ℝ) : Prop
+number of parameters: 9
+fields:
+  ObeliskV1.WholeSystemFlow.FlowLip.c_nonneg : ∀ (x : X), 0 ≤ c x
+  ObeliskV1.WholeSystemFlow.FlowLip.Lg_nonneg : ∀ (x : X), 0 ≤ Lg x
+  ObeliskV1.WholeSystemFlow.FlowLip.Lr_nonneg : ∀ (s : S), 0 ≤ Lr s
+  ObeliskV1.WholeSystemFlow.FlowLip.g_lip : ∀ (x : X) (a b : ℝ),
+      W.f x ≤ a → a ≤ b → b ≤ W.f x + W.retState G (W.topStore G) x → W.g x b - W.g x a ≤ Lg x * (b - a)
+  ObeliskV1.WholeSystemFlow.FlowLip.r_lip : ∀ (s : S) (a b : ℝ),
+      0 ≤ a → a ≤ b → b ≤ W.topStore G s → (W.P s).r b - (W.P s).r a ≤ Lr s * (b - a)
+constructor:
+  ObeliskV1.WholeSystemFlow.FlowLip.mk.{u_1, u_2} {X : Type u_1} {S : Type u_2} [Fintype X] [Fintype S]
+    {W : ObeliskV1.WholeSystem.System X S} {G c Lg : X → ℝ} {Lr : S → ℝ} (c_nonneg : ∀ (x : X), 0 ≤ c x)
+    (Lg_nonneg : ∀ (x : X), 0 ≤ Lg x) (Lr_nonneg : ∀ (s : S), 0 ≤ Lr s)
+    (g_lip :
+      ∀ (x : X) (a b : ℝ),
+        W.f x ≤ a → a ≤ b → b ≤ W.f x + W.retState G (W.topStore G) x → W.g x b - W.g x a ≤ Lg x * (b - a))
+    (r_lip : ∀ (s : S) (a b : ℝ), 0 ≤ a → a ≤ b → b ≤ W.topStore G s → (W.P s).r b - (W.P s).r a ≤ Lr s * (b - a)) :
+    ObeliskV1.WholeSystemFlow.FlowLip W G c Lg Lr
+-/
+#guard_msgs in
+#print ObeliskV1.WholeSystemFlow.FlowLip
+
+/-! ## ObeliskV6.Analysis.V1.WholeSystemRuns — `ObeliskV6/Analysis/V1/WholeSystemRuns.lean` -/
+
+/--
+info: structure ObeliskV1.WholeSystemRuns.StepBound.{u_1, u_2} {X : Type u_1} {S : Type u_2} [Fintype X]
+  (W : ObeliskV1.WholeSystem.System X S) (G : X → ℝ) (h : ℝ) (c : X → ℝ) (L : S → ℝ) : Prop
+number of parameters: 8
+fields:
+  ObeliskV1.WholeSystemRuns.StepBound.h_nonneg : 0 ≤ h
+  ObeliskV1.WholeSystemRuns.StepBound.c_nonneg : ∀ (x : X), 0 ≤ c x
+  ObeliskV1.WholeSystemRuns.StepBound.L_nonneg : ∀ (s : S), 0 ≤ L s
+  ObeliskV1.WholeSystemRuns.StepBound.place_small : ∀ (x : X), h * c x ≤ 1
+  ObeliskV1.WholeSystemRuns.StepBound.store_small : ∀ (s : S), h * ((W.P s).lam + (W.P s).k * L s * W.arrivals G s) ≤ 1
+  ObeliskV1.WholeSystemRuns.StepBound.lip : ∀ (s : S) (a b : ℝ),
+      0 ≤ a → a ≤ b → b ≤ W.topStore G s → (W.P s).r b - (W.P s).r a ≤ L s * (b - a)
+constructor:
+  ObeliskV1.WholeSystemRuns.StepBound.mk.{u_1, u_2} {X : Type u_1} {S : Type u_2} [Fintype X]
+    {W : ObeliskV1.WholeSystem.System X S} {G : X → ℝ} {h : ℝ} {c : X → ℝ} {L : S → ℝ} (h_nonneg : 0 ≤ h)
+    (c_nonneg : ∀ (x : X), 0 ≤ c x) (L_nonneg : ∀ (s : S), 0 ≤ L s) (place_small : ∀ (x : X), h * c x ≤ 1)
+    (store_small : ∀ (s : S), h * ((W.P s).lam + (W.P s).k * L s * W.arrivals G s) ≤ 1)
+    (lip : ∀ (s : S) (a b : ℝ), 0 ≤ a → a ≤ b → b ≤ W.topStore G s → (W.P s).r b - (W.P s).r a ≤ L s * (b - a)) :
+    ObeliskV1.WholeSystemRuns.StepBound W G h c L
+-/
+#guard_msgs in
+#print ObeliskV1.WholeSystemRuns.StepBound
+
+/-! ## ObeliskV6.Analysis.V3.Canon.Geometry — `ObeliskV6/Analysis/V3/Canon/Geometry.lean` -/
+
+/--
+info: structure ObeliskV3.Pt (α Θ : Type) : Type
+number of parameters: 2
+fields:
+  ObeliskV3.Pt.r : α
+  ObeliskV3.Pt.θ : Θ
+  ObeliskV3.Pt.h : α
+constructor:
+  ObeliskV3.Pt.mk {α Θ : Type} (r : α) (θ : Θ) (h : α) : ObeliskV3.Pt α Θ
+-/
+#guard_msgs in
+#print ObeliskV3.Pt
+
+/-! ## ObeliskV6.Analysis.V3.Canon.Measurement — `ObeliskV6/Analysis/V3/Canon/Measurement.lean` -/
+
+/--
+info: structure ObeliskV3.TwoEndpointInput (T α : Type) : Type
+number of parameters: 2
+fields:
+  ObeliskV3.TwoEndpointInput.aSupplied : Bool
+  ObeliskV3.TwoEndpointInput.early : T
+  ObeliskV3.TwoEndpointInput.late : T
+  ObeliskV3.TwoEndpointInput.l1 : T → Bool
+  ObeliskV3.TwoEndpointInput.requiresOperativity : Bool
+  ObeliskV3.TwoEndpointInput.qEarly : Option α
+  ObeliskV3.TwoEndpointInput.qLate : Option α
+  ObeliskV3.TwoEndpointInput.othersAvailable : Bool
+constructor:
+  ObeliskV3.TwoEndpointInput.mk {T α : Type} (aSupplied : Bool) (early late : T) (l1 : T → Bool)
+    (requiresOperativity : Bool) (qEarly qLate : Option α) (othersAvailable : Bool) : ObeliskV3.TwoEndpointInput T α
+-/
+#guard_msgs in
+#print ObeliskV3.TwoEndpointInput
+
+/-! ## ObeliskV6.Analysis.V3.Canon.State — `ObeliskV6/Analysis/V3/Canon/State.lean` -/
+
+/--
+info: structure ObeliskV3.ToyState : Type
+number of parameters: 0
+fields:
+  ObeliskV3.ToyState.cfg : Bool
+  ObeliskV3.ToyState.trace : Bool
+constructor:
+  ObeliskV3.ToyState.mk (cfg trace : Bool) : ObeliskV3.ToyState
+-/
+#guard_msgs in
+#print ObeliskV3.ToyState
+
+/-! ## ObeliskV6.Analysis.V3.Lenses.QubitChart — `ObeliskV6/Analysis/V3/Lenses/QubitChart.lean` -/
+
+/--
+info: structure ObeliskV3.Bloch (α : Type) : Type
+number of parameters: 1
+fields:
+  ObeliskV3.Bloch.x : α
+  ObeliskV3.Bloch.y : α
+  ObeliskV3.Bloch.z : α
+constructor:
+  ObeliskV3.Bloch.mk {α : Type} (x y z : α) : ObeliskV3.Bloch α
+-/
+#guard_msgs in
+#print ObeliskV3.Bloch
+
+/-! ## ObeliskV6.Analysis.V3.PolarBridge — `ObeliskV6/Analysis/V3/PolarBridge.lean` -/
+
+/--
+info: structure ObeliskV3M.PolarBridge.PolarData.{u_1, u_2} (T : Type u_1) (m : Type u_2) [Fintype T] [Fintype m] :
+  Type (max u_1 u_2)
+number of parameters: 4
+fields:
+  ObeliskV3M.PolarBridge.PolarData.B : Matrix T m ℂ
+  ObeliskV3M.PolarBridge.PolarData.Q : Matrix T m ℂ
+  ObeliskV3M.PolarBridge.PolarData.S : Matrix m m ℂ
+  ObeliskV3M.PolarBridge.PolarData.Pc : Matrix m m ℂ
+  ObeliskV3M.PolarBridge.PolarData.Pi : Matrix T T ℂ
+  ObeliskV3M.PolarBridge.PolarData.hB : self.B = self.Q * self.S
+  ObeliskV3M.PolarBridge.PolarData.hPc : self.Q.conjTranspose * self.Q = self.Pc
+  ObeliskV3M.PolarBridge.PolarData.hPi : self.Q * self.Q.conjTranspose = self.Pi
+  ObeliskV3M.PolarBridge.PolarData.hidem : self.Pc * self.Pc = self.Pc
+  ObeliskV3M.PolarBridge.PolarData.hS : self.S.conjTranspose = self.S
+  ObeliskV3M.PolarBridge.PolarData.hPS : self.Pc * self.S = self.S
+constructor:
+  ObeliskV3M.PolarBridge.PolarData.mk.{u_1, u_2} {T : Type u_1} {m : Type u_2} [Fintype T] [Fintype m]
+    (B Q : Matrix T m ℂ) (S Pc : Matrix m m ℂ) (Pi : Matrix T T ℂ) (hB : B = Q * S) (hPc : Q.conjTranspose * Q = Pc)
+    (hPi : Q * Q.conjTranspose = Pi) (hidem : Pc * Pc = Pc) (hS : S.conjTranspose = S) (hPS : Pc * S = S) :
+    ObeliskV3M.PolarBridge.PolarData T m
+-/
+#guard_msgs in
+#print ObeliskV3M.PolarBridge.PolarData

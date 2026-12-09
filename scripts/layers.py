@@ -7,7 +7,8 @@ stack of layers. A module in one layer may import
 only its own layer and the layers before it. A layer marked core-only may
 import nothing outside the root except Lean core (`Init`, `Std`, `Lean`), so
 "Lean core only" is a checked property of the layer, not a sentence in a file
-header. Exit 0 = clean, 2 = violation.
+header. Every module is imported by its layer's file in `Guardrails/`, and every public
+theorem and definition in it has its own entry there. Exit 0 = clean, 2 = violation.
 
 To change the order, or to let a layer use Mathlib or Physlib, edit LAYERS
 below. That edit is the decision; the diff shows it.
@@ -16,6 +17,7 @@ import pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from audit import strip  # drops comments and string contents
+from guardgen import decls, missing  # the declarations of a file; the guard entries one lacks
 
 ROOT = "ObeliskV6"
 
@@ -150,6 +152,26 @@ def main(repo: pathlib.Path) -> int:
         bad.append(f"{mod}: not imported by {GUARD}/{area(mod)}.lean, so nothing locks its results")
     for mod in sorted(m for m in pmods if m != PRIM and m not in guarded):
         bad.append(f"{mod}: not imported by {GUARD}/{PRIM}.lean, so nothing locks its results")
+    # Every public declaration of a guarded module has its own entry in that guard file: a
+    # theorem its `#print axioms` and `#check`, a definition its `#print` (or `#print equations`).
+    # Read from the source with guardgen's parser, so a declaration it cannot read is a violation
+    # too. Not covered: `instance`, and anything a macro or `deriving` generates.
+    n_decl, gtext = 0, {}
+    for mod in sorted(m for m in set(mods) | set(pmods) if m in guarded):
+        layer = PRIM if top(mod) == PRIM else area(mod)
+        if layer in OUTSIDE:
+            continue  # the smoke test is not a result
+        if layer not in gtext:
+            gtext[layer] = (repo / GUARD / f"{layer}.lean").read_text()
+        src = mod.replace(".", "/") + ".lean"
+        found, unread = decls(repo / src)
+        for ln, line in unread:
+            bad.append(f"{src}:{ln}: a declaration in a form the guard check does not read: {line}")
+        for kind, full in found:
+            n_decl += 1
+            for cmd in missing(kind, full, gtext[layer]):
+                bad.append(f"{full} ({kind}, {src}): no `{cmd}` entry in {GUARD}/{layer}.lean; "
+                           f"run scripts/guardgen.py {GUARD}/{layer}.lean {mod}")
     agg = repo / f"{GUARD}.lean"
     if agg.exists():
         want = sorted(f"{GUARD}.{f.stem}" for f in (repo / GUARD).glob("*.lean"))
@@ -159,6 +181,7 @@ def main(repo: pathlib.Path) -> int:
 
     print(f"layers: {PRIM}: {len(pmods)} modules (core-only)")
     print(f"layers: {ROOT}: {len(mods)} modules; order " + " -> ".join(n for n, _ in LAYERS))
+    print(f"layers: {GUARD}: {n_decl} public declarations read from the source")
     for b in bad:
         print("  VIOLATION", b)
     print("layers: CLEAN" if not bad else f"layers: {len(bad)} violation(s)")
