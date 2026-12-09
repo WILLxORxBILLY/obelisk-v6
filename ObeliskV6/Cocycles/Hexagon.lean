@@ -44,10 +44,17 @@ Proved here:
    `n·c(1,1) − 1/n ∈ ℤ` the same way; so `2/n ∈ ℤ`, false for `n ≥ 3`. The proof was written by an
    external agent against the fixed statement and accepted by `lake comparator` (run without its
    sandbox) on 9 Dec 2026.
-   Not proved here: which multiples `k·h` braid. In the literature only classes of order ≤ 2
-   admit a braiding: Galindo–Jaramillo arXiv:1606.01414v4, Theorem 4.8 and Corollary 4.9 (the
-   classes that admit a solution of the hexagon equation number `|A/2A|`); Remark 4.2 writes the
-   braiding of the order-2 class of `ℤ/n`, `n` even.
+5. **`k·h` on `ℤ/n` admits a braiding exactly when `n ∣ 2k`** (`braids_iff`; every `n ≥ 1`, every
+   integer `k`; `wK`, `H1K`, `H2K` are `wN`, `H1N`, `H2N` with `h` replaced by `k·h`, `wK_one`).
+   Only if (`braids_only_if`): the argument of (4) with `k` carried gives `2k/n ∈ ℤ`. If
+   (`braids_if`): `c(a,b) = k·a·b/n²` makes the first hexagon `−(2k/n)·a·⌊(b+d)/n⌋` and the second
+   `0`. This is a statement about the cocycles `k·h` and these two equations. The fact is in the
+   literature in terms of classes: only classes of order ≤ 2 admit a braiding (Galindo–Jaramillo
+   arXiv:1606.01414v4, Theorem 4.8 and Corollary 4.9: the classes that admit a solution of the
+   hexagon equation number `|A/2A|`; Remark 4.2 writes the braiding `ab/(2n)` of the order-2
+   class of `ℤ/n`, `n` even). `[h]` has order `n` (`Cyclic.h_order_exact`), so the two agree.
+   The proof was written by an external agent against the fixed statement and accepted by
+   `lake comparator` (run without its sandbox) on 9 Dec 2026.
 
 Reading (not proved): Lemma 0's ℤ/3 lines are boundary lines that cannot be lifted to a braided
 (2+1D-bulk-free) theory; their anomaly is exactly what forces the ℤ/9 bulk of Lemma 2. That
@@ -248,5 +255,150 @@ theorem no_braiding_from_all :
     ¬ ∃ c : Fin 3 → Fin 3 → Rat,
       (∀ a b d, ∃ m : Int, H1 c a b d = m) ∧ (∀ a b d, ∃ m : Int, H2 c a b d = m) :=
   no_braiding_all 3 (by omega)
+
+/-! ## Which multiples `k·h` braid: exactly `n ∣ 2k` -/
+
+/-- The class `k·h` on `ℤ/n` (`Cocycles.Cyclic.h`), as a rational number: `k·h/n`. -/
+def wK {n : Nat} (k : Int) (a b c : Fin n) : Rat := ((k * h a b c : Int) : Rat) / n
+
+/-- First hexagon for `k·h` on `ℤ/n`, value in ℚ (must be an integer). -/
+def H1K {n : Nat} (k : Int) (c : Fin n → Fin n → Rat) (a b d : Fin n) : Rat :=
+  wK k b d a + c a (b + d) + wK k a b d - c a b - wK k b a d - c a d
+
+/-- Second hexagon for `k·h` on `ℤ/n`. -/
+def H2K {n : Nat} (k : Int) (c : Fin n → Fin n → Rat) (a b d : Fin n) : Rat :=
+  -wK k d a b + c (a + b) d - wK k a b d - c a d + wK k a d b - c b d
+
+/-- A braiding for `k·h` on `ℤ/n` exists: some `c` makes both hexagons integer-valued. -/
+def Braids (n : Nat) (k : Int) : Prop :=
+  ∃ c : Fin n → Fin n → Rat,
+    (∀ a b d, ∃ m : Int, H1K k c a b d = m) ∧ (∀ a b d, ∃ m : Int, H2K k c a b d = m)
+
+/-- `wK` written out. -/
+theorem wK_eq {n : Nat} (k : Int) (a b d : Fin n) :
+    wK k a b d = -((k : Rat) * (a.val : Rat) * (((b.val + d.val) / n : Nat) : Rat)) / n := by
+  unfold wK h Q
+  generalize (b.val + d.val) / n = q
+  push_cast
+  grind
+
+/-- `(a + b).val`, cast to `Rat`, is `a + b - n·⌊(a+b)/n⌋`. -/
+theorem val_add_cast {n : Nat} (a b : Fin n) :
+    ((a + b).val : Rat) = (a.val : Rat) + b.val - (n : Rat) * (((a.val + b.val) / n : Nat) : Rat) := by
+  have h := Nat.mod_add_div (a.val + b.val) n
+  rw [Fin.val_add]
+  have h' := congrArg (fun m : Nat => (m : Rat)) h
+  push_cast at h'
+  grind
+
+/-- Only if: the row and column sums force `n ∣ 2k`. -/
+theorem braids_only_if (n : Nat) (hn : 0 < n) (k : Int) (hb : Braids n k) : (n : Int) ∣ 2 * k := by
+  by_cases h1n : n = 1
+  · subst h1n; exact ⟨2 * k, by omega⟩
+  obtain ⟨c, h1, h2⟩ := hb
+  have hn1 : 1 < n := by omega
+  have hnne : (n : Rat) ≠ 0 := by
+    have : n ≠ 0 := by omega
+    exact_mod_cast this
+  have hinv : (n : Rat) * (n : Rat)⁻¹ = 1 := Rat.mul_inv_cancel _ hnne
+  have hdiv : n / n = 1 := Nat.div_self (by omega)
+  have hsub : n - 1 + 1 = n := by omega
+  let one : Fin n := ⟨1, hn1⟩
+  let x := c one one
+  have row : ∀ j (hj : j < n), ∃ m : Int, c one ⟨j, hj⟩ = (j : Rat) * x + m := by
+    intro j
+    induction j with
+    | zero =>
+      intro hj
+      obtain ⟨m, hm⟩ := h1 one ⟨0, hj⟩ ⟨0, hj⟩
+      rw [H1K, fin_add_mk 0 0 hj hj (by omega), wK_eq, wK_eq, wK_eq] at hm
+      simp at hm
+      exact ⟨-m, by push_cast; grind⟩
+    | succ j ih =>
+      intro hj
+      obtain ⟨m, hm⟩ := ih (by omega)
+      obtain ⟨m', hm'⟩ := h1 one ⟨j, by omega⟩ one
+      rw [H1K, fin_add_mk j 1 (by omega) hn1 hj, wK_eq k one ⟨j, _⟩ one,
+        Nat.div_eq_of_lt hj] at hm'
+      exact ⟨m + m', by push_cast; grind⟩
+  have col : ∀ j (hj : j < n), ∃ m : Int, c ⟨j, hj⟩ one = (j : Rat) * x + m := by
+    intro j
+    induction j with
+    | zero =>
+      intro hj
+      obtain ⟨m, hm⟩ := h2 ⟨0, hj⟩ ⟨0, hj⟩ one
+      rw [H2K, fin_add_mk 0 0 hj hj (by omega), wK_eq, wK_eq, wK_eq] at hm
+      simp at hm
+      exact ⟨-m, by push_cast; grind⟩
+    | succ j ih =>
+      intro hj
+      obtain ⟨m, hm⟩ := ih (by omega)
+      obtain ⟨m', hm'⟩ := h2 ⟨j, by omega⟩ one one
+      rw [H2K, fin_add_mk j 1 (by omega) hn1 hj, wK_eq k one ⟨j, _⟩ one,
+        Nat.div_eq_of_lt hj] at hm'
+      exact ⟨m + m', by push_cast; grind⟩
+  obtain ⟨r0, hr0⟩ := row 0 (by omega)
+  obtain ⟨r1, hr1⟩ := row (n - 1) (by omega)
+  obtain ⟨c0, hc0⟩ := col 0 (by omega)
+  obtain ⟨c1, hc1⟩ := col (n - 1) (by omega)
+  obtain ⟨a, ha⟩ := h1 one ⟨n - 1, by omega⟩ one
+  obtain ⟨b, hb⟩ := h2 ⟨n - 1, by omega⟩ one one
+  rw [H1K, fin_add_wrap (by omega) hn1, wK_eq k one ⟨n - 1, _⟩ one] at ha
+  rw [H2K, fin_add_wrap (by omega) hn1, wK_eq k one ⟨n - 1, _⟩ one] at hb
+  have hq : (n - 1 + one.val) / n = 1 := by
+    show (n - 1 + 1) / n = 1
+    rw [hsub, hdiv]
+  have hv : ((one.val : Nat) : Rat) = 1 := by
+    show ((1 : Nat) : Rat) = 1
+    simp
+  rw [hq, hv] at ha hb
+  have hcast : ((n - 1 : Nat) : Rat) = (n : Rat) - 1 := by
+    have h := congrArg (fun m : Nat => (m : Rat)) hsub
+    push_cast at h
+    grind
+  rw [hcast] at hr1 hc1
+  have key : ((2 * k : Int) : Rat) = (n : Rat) * (((b - c0 + c1) - (a - r0 + r1) : Int) : Rat) := by
+    push_cast
+    simp at hr0 hc0
+    grind
+  exact ⟨_, by exact_mod_cast key⟩
+
+/-- If: `c(a,b) = k·a·b/n²` works whenever `n ∣ 2k`. -/
+theorem braids_if (n : Nat) (hn : 0 < n) (k : Int) (hd : (n : Int) ∣ 2 * k) : Braids n k := by
+  obtain ⟨s, hs⟩ := hd
+  have hnne : (n : Rat) ≠ 0 := by
+    have : n ≠ 0 := by omega
+    exact_mod_cast this
+  have hinv : (n : Rat) * (n : Rat)⁻¹ = 1 := Rat.mul_inv_cancel _ hnne
+  have hsR : (2 : Rat) * k = (n : Rat) * s := by exact_mod_cast hs
+  refine ⟨fun a b => (k : Rat) * a.val * b.val / ((n : Rat) * n), ?_, ?_⟩
+  · intro a b d
+    refine ⟨-(s * a.val * (((b.val + d.val) / n : Nat) : Int)), ?_⟩
+    have hbd := val_add_cast b d
+    have hcomm : (d.val + a.val) / n = (a.val + d.val) / n := by rw [Nat.add_comm]
+    rw [H1K, wK_eq, wK_eq, wK_eq, hcomm]
+    generalize (b.val + d.val) / n = q1 at *
+    generalize (a.val + d.val) / n = q2 at *
+    push_cast
+    rw [hbd]
+    grind
+  · intro a b d
+    refine ⟨0, ?_⟩
+    have hab := val_add_cast a b
+    have hcomm : (d.val + b.val) / n = (b.val + d.val) / n := by rw [Nat.add_comm]
+    rw [H2K, wK_eq, wK_eq, wK_eq, hcomm]
+    generalize (a.val + b.val) / n = q1 at *
+    generalize (b.val + d.val) / n = q2 at *
+    push_cast
+    rw [hab]
+    grind
+
+/-- **`k·h` on `ℤ/n` admits a braiding exactly when `n ∣ 2k`** (`n ≥ 1`, any integer `k`). -/
+theorem braids_iff (n : Nat) (hn : 0 < n) (k : Int) : Braids n k ↔ (n : Int) ∣ 2 * k :=
+  ⟨braids_only_if n hn k, braids_if n hn k⟩
+
+/-- At `k = 1` the definitions are those of the previous section. -/
+theorem wK_one {n : Nat} (a b c : Fin n) : wK 1 a b c = wN a b c := by
+  unfold wK wN; simp
 
 end ObeliskV6.Cocycles.Hexagon

@@ -2776,3 +2776,122 @@ info: ObeliskV6.Cocycles.Hexagon.no_braiding_from_all :
 -/
 #guard_msgs in
 #check ObeliskV6.Cocycles.Hexagon.no_braiding_from_all
+
+/-! ## ObeliskV6.Cocycles.Hexagon — `ObeliskV6/Cocycles/Hexagon.lean` -/
+
+/--
+info: def ObeliskV6.Cocycles.Hexagon.wK : {n : Nat} → Int → Fin n → Fin n → Fin n → Rat :=
+fun {n : Nat} (k : Int) (a b c : Fin n) => (↑(k * ObeliskV6.Cocycles.Cyclic.h a b c) : Rat) / (↑n : Rat)
+-/
+#guard_msgs in
+#print ObeliskV6.Cocycles.Hexagon.wK
+
+/--
+info: def ObeliskV6.Cocycles.Hexagon.H1K : {n : Nat} → Int → (Fin n → Fin n → Rat) → Fin n → Fin n → Fin n → Rat :=
+fun {n : Nat} (k : Int) (c : Fin n → Fin n → Rat) (a b d : Fin n) =>
+  ObeliskV6.Cocycles.Hexagon.wK k b d a + c a (b + d) + ObeliskV6.Cocycles.Hexagon.wK k a b d - c a b -
+      ObeliskV6.Cocycles.Hexagon.wK k b a d -
+    c a d
+-/
+#guard_msgs in
+#print ObeliskV6.Cocycles.Hexagon.H1K
+
+/--
+info: def ObeliskV6.Cocycles.Hexagon.H2K : {n : Nat} → Int → (Fin n → Fin n → Rat) → Fin n → Fin n → Fin n → Rat :=
+fun {n : Nat} (k : Int) (c : Fin n → Fin n → Rat) (a b d : Fin n) =>
+  -ObeliskV6.Cocycles.Hexagon.wK k d a b + c (a + b) d - ObeliskV6.Cocycles.Hexagon.wK k a b d - c a d +
+      ObeliskV6.Cocycles.Hexagon.wK k a d b -
+    c b d
+-/
+#guard_msgs in
+#print ObeliskV6.Cocycles.Hexagon.H2K
+
+/--
+info: def ObeliskV6.Cocycles.Hexagon.Braids : Nat → Int → Prop :=
+fun (n : Nat) (k : Int) =>
+  ∃ (c : Fin n → Fin n → Rat),
+    (∀ (a b d : Fin n), ∃ (m : Int), ObeliskV6.Cocycles.Hexagon.H1K k c a b d = (↑m : Rat)) ∧
+      ∀ (a b d : Fin n), ∃ (m : Int), ObeliskV6.Cocycles.Hexagon.H2K k c a b d = (↑m : Rat)
+-/
+#guard_msgs in
+#print ObeliskV6.Cocycles.Hexagon.Braids
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.wK_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.wK_eq
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.wK_eq {n : Nat} (k : Int) (a b d : Fin n) :
+  ObeliskV6.Cocycles.Hexagon.wK k a b d =
+    -((↑k : Rat) * (↑(↑a : Nat) : Rat) * (↑(((↑b : Nat) + (↑d : Nat)) / n) : Rat)) / (↑n : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.wK_eq
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.val_add_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.val_add_cast
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.val_add_cast {n : Nat} (a b : Fin n) :
+  (↑(↑(a + b) : Nat) : Rat) =
+    (↑(↑a : Nat) : Rat) + (↑(↑b : Nat) : Rat) - (↑n : Rat) * (↑(((↑a : Nat) + (↑b : Nat)) / n) : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.val_add_cast
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.braids_only_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.braids_only_if
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.braids_only_if (n : Nat) (hn : 0 < n) (k : Int)
+  (hb : ObeliskV6.Cocycles.Hexagon.Braids n k) : (↑n : Int) ∣ 2 * k
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.braids_only_if
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.braids_if' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.braids_if
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.braids_if (n : Nat) (hn : 0 < n) (k : Int) (hd : (↑n : Int) ∣ 2 * k) :
+  ObeliskV6.Cocycles.Hexagon.Braids n k
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.braids_if
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.braids_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.braids_iff
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.braids_iff (n : Nat) (hn : 0 < n) (k : Int) :
+  ObeliskV6.Cocycles.Hexagon.Braids n k ↔ (↑n : Int) ∣ 2 * k
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.braids_iff
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.wK_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.wK_one
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.wK_one {n : Nat} (a b c : Fin n) :
+  ObeliskV6.Cocycles.Hexagon.wK 1 a b c = ObeliskV6.Cocycles.Hexagon.wN a b c
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.wK_one
