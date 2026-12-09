@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9251 theorems, 3061 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9253 theorems, 3063 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -74079,4 +74079,26 @@ Definitions locked: `diagLaw`, `negKer`, `kerEquiv`.
             Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 ![1, -1]) f →
               Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 ![1, -1]) g → f * g = g * f) ∧
           Module.finrank ℝ (ℝ × (Fin 2 → ℝ)) = 3
+  ```
+
+### ObeliskV6.Analysis.Substrate.BoundarySymmetry
+`ObeliskV6/Analysis/Substrate/BoundarySymmetry.lean`
+Definitions locked: `gaugeSquare`, `innerLaw`.
+- `Obelisk.Substrate.gauge_eq_const_mul_norm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.gauge_eq_const_mul_norm.{u_1} {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (N : V → ℝ) (hhom : ∀ (t : ℝ) (u : V), 0 ≤ t → N (t • u) = t * N u) (hpos : ∀ (u : V), u ≠ 0 → 0 < N u)
+    (G : Set (V →ₗ[ℝ] V)) (hiso : ∀ g ∈ G, ∀ (u : V), ‖(g : V → V) u‖ = ‖u‖)
+    (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ g ∈ G, (g : V → V) u = v) : ∃ (c : ℝ), 0 < c ∧ ∀ (u : V), N u = c * ‖u‖
+  ```
+- `Obelisk.Substrate.exists_quadraticLaw_of_transitive_isometries` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.exists_quadraticLaw_of_transitive_isometries.{u_1} {V : Type u_1} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] (N : V → ℝ) (hhom : ∀ (t : ℝ) (u : V), 0 ≤ t → N (t • u) = t * N u)
+    (hpos : ∀ (u : V), u ≠ 0 → 0 < N u) (G : Set (V →ₗ[ℝ] V)) (hiso : ∀ g ∈ G, ∀ (u : V), ‖(g : V → V) u‖ = ‖u‖)
+    (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ g ∈ G, (g : V → V) u = v) :
+    ∃ (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
+      J.e = (1, 0) ∧ ∀ (x : ℝ × V), J.mul x x = Obelisk.Substrate.gaugeSquare N x
   ```

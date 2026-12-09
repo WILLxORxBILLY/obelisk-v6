@@ -100,9 +100,9 @@ header says the same.
   entropy. That the loss is the entropy the fold adds is the standard qubit identity, not a
   theorem here. The two numeric values (`0.143156` and `0.176398` bits) are a check in the module
   header, not theorems.
-- `Analysis.Substrate` (14 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+- `Analysis.Substrate` (15 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
   `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
-  `PrimitivesBridge`, `Necessity`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
+  `PrimitivesBridge`, `Necessity`, `BoundarySymmetry`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
   `QuadraticLaw E` (`x² = 2τ(x)x − q(x)e`), it proves `u ∘ v ∈ ℝ e` on `ker τ`,
   positive-definiteness of the trace bilinear form, operator-trace identity
   `Tr(L_{x ∘ y}) = dim E · metric` (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`,
@@ -151,6 +151,17 @@ header says the same.
   `FormallyReal`, and its backward direction on `diagLaw 2 ε` with `ε_0 ≠ 0`. Also not in Lean:
   the zero form on the plane, and that the square law itself is needed (`IsAut` is defined only
   for a `QuadraticLaw`).
+  Boundary symmetry (`Analysis.Substrate.BoundarySymmetry`): `gauge_eq_const_mul_norm` and
+  `exists_quadraticLaw_of_transitive_isometries`. Let `N` be a gauge on a real inner product
+  space `V` and let linear maps that preserve the norm act transitively on `{N = 1}`, the
+  boundary rays of the cone `{a ≥ N(u)}` in `ℝ × V`. Then `N` is a constant multiple of the
+  norm, and the planewise square map `(a, u) ↦ (a² + N(u)², 2a u)` is the square of a
+  `QuadraticLaw`. This is a theorem under two added hypotheses, neither from
+  `Obelisk/Primitives.lean`: the symmetry, and that it preserves an inner product. **Still
+  open:** removing the second one, that is, proving that the linear automorphisms of a closed
+  pointed convex cone fixing an interior point preserve some inner product (compact stabiliser,
+  averaging). The equivalence with the parallelogram law for `N²`, and the converse, are not in
+  Lean either.
 
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
