@@ -16,6 +16,9 @@ Verifies in pure Python 3 stdlib (< 12s):
 8. Negative certificates for two refuted proof routes (`OPEN.md`, Track T obstructions 4 and 5):
    outer-layer deletion is not an induction step (`n = 4, 5, 6`); the free radial chain's modes are
    not eigenvectors of `Cone3D(4)` (`g = 0, 1, 4`).
+9. Negative certificate for the Bertrand-prime route to the two-sheet condition (S2) (`OPEN.md`,
+   Track T obstruction 6), `n = 3, 4, 5`: at every prime `p` in `(n, 2n-1]` the two sheets'
+   nonzero spectra share a `p`-adic valuation and share a residue at valuation 0.
 """
 from fractions import Fraction as F
 import json
@@ -407,6 +410,33 @@ def check_legendre_not_eigenbasis():
     assert L0[ix[("E", 2, 0)]][ix[("E", 1, 0)]] == F(4, 3)      # off the diagonal it matches
 
 
+def check_s2_bertrand_prime_route_fails():
+    """Negative certificate (`exact over Q at sizes`, n = 3, 4, 5, g = 0). f_E = chi(L_E)/x and
+    f_I = chi(L_I^T)/x are the two sheets' nonzero characteristic polynomials. At every prime p
+    in (n, 2n-1] some p-adic valuation occurs among the roots of both (so Newton-polygon slopes
+    do not separate them), and at valuation 0 their residual polynomials have a common factor
+    over F_p (so the residues do not either). Characteristic polynomials by Faddeev-LeVerrier
+    over Q; `certs/s2/newton_probe.py` reaches the same numbers by a second method and runs
+    n = 3..25."""
+    sys.path.insert(0, str(HERE / "certs" / "s2"))
+    import newton_probe as S2
+    expect = {  # n: {p: (valuation: count on f_E, valuation: count on f_I)}
+        3: {5: ({-1: 2, 0: 2, 1: 1}, {-1: 1, 0: 4})},
+        4: {5: ({-1: 1, F(-1, 2): 2, F(-1, 3): 3, 0: 2, 1: 1}, {-1: 1, F(-1, 2): 2, 0: 6}),
+            7: ({-1: 3, 0: 5, 1: 1}, {-1: 1, 0: 8})},
+        5: {7: ({-1: 1, F(-1, 2): 2, F(-1, 3): 6, 0: 4, 1: 1}, {-1: 1, F(-1, 2): 2, 0: 11})},
+    }
+    for n, per_prime in expect.items():
+        got = S2.replay_small(n)
+        assert sorted(got) == sorted(per_prime) == S2.primes_in(n, 2 * n - 1)
+        for p, (vE, vI) in per_prime.items():
+            gE, gI, shared, bad = got[p]
+            assert gE == vE and gI == vI, f"root valuations changed at n={n}, p={p}"
+            assert sum(gE.values()) == sum(gI.values()) == n * (n + 1) // 2 - 1
+            assert shared, f"n={n}, p={p}: slopes separate the sheets"
+            assert bad == [0], f"n={n}, p={p}: residues at valuation 0 separate the sheets"
+
+
 def main():
     check_saved_transport_certs()
     check_P1_P2_P3()
@@ -417,11 +447,13 @@ def main():
     check_detailed_balance()
     check_outer_layer_deletion_fails()
     check_legendre_not_eigenbasis()
+    check_s2_bertrand_prime_route_fails()
     print(
         "arena certs: ALL PASSED (transport n=4,8; Check R + all-n P1/P2/P3; "
         "Zero Blind Space & rival controls; PBH Schur n=2..6; allg holdout dets n=4..6; "
         "rank ladder n, 2n-1, 3n-2 at n=2..8; detailed balance n=2..8; "
-        "negative certs: outer-layer deletion n=4..6, Legendre lift n=4)"
+        "negative certs: outer-layer deletion n=4..6, Legendre lift n=4, "
+        "Bertrand-prime route to (S2) n=3..5)"
     )
 
 
