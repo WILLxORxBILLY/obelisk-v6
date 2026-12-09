@@ -101,9 +101,10 @@ Lean core only, no Mathlib.
     border-hook and null-plane permanent identities (`NullPermanent`); all-`n = 4m`, all-finite-`g`
     order-2 product-channel separation and flat tie (`ProductChannel`, propositions `P1–P3` and
     Check R); and general-`n` Krylov observability, 1D core ring-chain 2-adic coprimality `(M-ring)`,
-    outer-ring Schur reduction `(PBH-S)`, and unconditional all-`n ≥ 2` single-sheet PBH closure for
-    both `sheetLE` and `sheetLIT` (`Observability`, `RingChains`, `ConeReductions`,
-    `ConeSpectralPBH`, `ConePBHClosure`).
+    outer-ring Schur reduction `(PBH-S)`, unconditional all-`n ≥ 2` single-sheet PBH closure for
+    both `sheetLE` and `sheetLIT`, and the two-sheet joint PBH reduction eliminating simplicity
+    `(S1)` (`Observability`, `RingChains`, `ConeReductions`, `ConeSpectralPBH`, `ConePBHClosure`,
+    `ConeJointPBH`).
   - **`Readings/Pairing/`**, from the v5 locality workspace (kept unbuilt on branch
     `archive/arkenos-locality` until now): cells as sites touching by a ratio `ρ`, a concrete
     Pauli instance of the locality axioms, cell configurations as endpoint singlet states, the
@@ -153,15 +154,24 @@ The one layer that may import Mathlib and Physlib.
   "only if" direction and the stability theorem take Narang–Perkins Lemma 4.5 as a named
   hypothesis. Scripts and searches for L-gct-086: [`research/l-gct-086/`](research/l-gct-086/).
 - `FoldBit` and `LogBarrier`: readings in a chosen qubit chart and a chosen barrier.
-- `Substrate/` (11 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
-  `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`): metric-free quadratic
-  emergence over `ℝ`. From a formally real quadratic multiplication law `x ∘ x = τ(x) x − ν(x) e`
-  alone (no stipulated inner product or angle), derives the positive-definite trace inner product,
-  spectral idempotents at fixed cone angle `cos² θ = 1/2` (`unit_idempotent_cos_sq`), equal-length
-  orthogonal exterior setpoint arms (`setpoint_arm_norm_sq`, `setpoint_arm_orthogonal`), arbitrary-dimension
-  convex polarity `CylinderBall = (ConeBall)°` (`cylinder_iff_polar`), flat lateral unrolling
-  (`coneChart_flat`, `cylinderChart_flat`), non-vacuity on `ℝ³` (`spin3Law_formallyReal`), and the
-  `MeasureTheory` `1 : 2 : 3` volume ratio (`π/3, 2π/3, π`) on `Spin3` (`derived_volume_1_2_3`).
+- `Substrate/` (13 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+  `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
+  `PrimitivesBridge`): metric-free quadratic emergence over `ℝ`. From a formally real quadratic
+  multiplication law `x ∘ x = 2τ(x) x − q(x) e` alone (or from the pure subspace condition
+  `x ∘ x ∈ ℝ e + ℝ x` with `e ≠ 0`, `SubspaceQuadraticLaw.toQuadraticLaw`), derives the
+  positive-definite trace inner product and operator-trace identity `Tr(L_{x ∘ y}) = dim E · metric`
+  (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`), spectral idempotents at fixed cone angle
+  `cos² θ = 1/2` (`unit_idempotent_cos_sq`), equal-length orthogonal exterior setpoint arms
+  (`setpoint_arm_norm_sq`, `setpoint_arm_orthogonal`), arbitrary-dimension convex polarity
+  `CylinderBall = (ConeBall)°` (`cylinder_iff_polar`), flat lateral unrolling (`coneChart_flat`,
+  `cylinderChart_flat`), `Aut₁(J) ≃* SO(ker τ)` and dimension forcing `dim(ker τ) = 2, dim E = 3`
+  from nontrivial abelian `Aut₁(J)` (`autOneEquivSpecialOrth`,
+  `finrank_eq_three_of_autOne_nontrivial_abelian`), non-vacuity and `MeasureTheory` `1 : 2 : 3`
+  volumes (`π/3, 2π/3, π`) on `Spin3` (`spin3Law_formallyReal`, `derived_volume_1_2_3`), and the
+  explicit apex-centered meridian chart bridging `Obelisk/Primitives.lean` to `Obelisk.Substrate`
+  (`meridianField_swap_eq_mul`: `Obelisk.swap = L(μ θ)`, spectral sign classification of
+  `InInterior` / `OnLateralInterface` / `IsCell` / `InStrictExterior`, and the `ℓ₁` cross-meridian
+  bilinearity no-go `no_bilinear_mul_for_l1PlanewiseSquare`).
 - `V1/`: the Lean of obelisk v1 (`obelisk-theory`, `theory/proofs/lean/Obelisk`), 115 modules,
   namespace `ObeliskV1`, including the five modules of v1 branch `claude/polarity-axes-488038`.
   Proofs unchanged except local fixes for Lean 4.36; quotations of the owner in comments are

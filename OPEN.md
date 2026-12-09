@@ -100,23 +100,38 @@ header says the same.
   entropy. That the loss is the entropy the fold adds is the standard qubit identity, not a
   theorem here. The two numeric values (`0.143156` and `0.176398` bits) are a check in the module
   header, not theorems.
-- `Analysis.Substrate` (12 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
-  `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`) formalizes
-  metric-free quadratic emergence over `ℝ`: from a formally real `QuadraticLaw E` (`x² = 2τ(x)x − q(x)e`),
-  it proves `u ∘ v ∈ ℝ e` on `ker τ`, positive-definiteness of the trace bilinear form, cone angle
-  `cos² θ = 1/2` (`unit_idempotent_cos_sq`), equal-length orthogonal exterior setpoint arms
+- `Analysis.Substrate` (13 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+  `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
+  `PrimitivesBridge`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
+  `QuadraticLaw E` (`x² = 2τ(x)x − q(x)e`), it proves `u ∘ v ∈ ℝ e` on `ker τ`,
+  positive-definiteness of the trace bilinear form, operator-trace identity
+  `Tr(L_{x ∘ y}) = dim E · metric` (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`,
+  `trace_leftMul_mul`, `leftTraceForm_eq_trace_leftMul_mul`), cone angle `cos² θ = 1/2`
+  (`unit_idempotent_cos_sq`), equal-length orthogonal exterior setpoint arms
   (`setpoint_arm_norm_sq`, `setpoint_arm_orthogonal`), arbitrary-dimension convex polarity
   `CylinderBall = (ConeBall)°` (`cylinder_iff_polar`), flat lateral first fundamental forms
   (`coneChart_flat`, `cylinderChart_flat`), non-vacuity on `ℝ³` (`spin3Law_formallyReal`),
   `MeasureTheory` pushforward volumes `π/3, 2π/3, π` (`1 : 2 : 3`) on `Spin3`
   (`derived_volume_1_2_3`), group isomorphism `Aut₁(J) ≃* SO(ker τ)` (`autOneEquivSpecialOrth`),
   dimension forcing `dim(ker τ) = 2` and `dim E = 3` from nontrivial abelian `Aut₁(J)`
-  (`finrank_traceKer_eq_two_of_autOne_nontrivial_abelian`, `finrank_eq_three_of_autOne_nontrivial_abelian`),
-  and canonical `QuadraticLaw` + normalized trace extraction `τ(x) = Tr(L_x) / dim E` from the pure
-  subspace condition `∀ x, ∃ a b : ℝ, x² = a • x + b • e` with `e ≠ 0`
-  (`SubspaceQuadraticLaw.toQuadraticLaw`, `trace_leftMul`,
-  `SubspaceQuadraticLaw.trace_eq_normalized_leftMul_trace`). Open / not in Lean here: stating a
-  formal bridge between `Obelisk.Substrate` and `Obelisk/Primitives.lean`.
+  (`finrank_traceKer_eq_two_of_autOne_nontrivial_abelian`,
+  `finrank_eq_three_of_autOne_nontrivial_abelian`), canonical `QuadraticLaw` + normalized trace
+  extraction `τ(x) = Tr(L_x) / dim E` from the pure subspace condition
+  `∀ x, ∃ a b : ℝ, x² = a • x + b • e` with `e ≠ 0` (`SubspaceQuadraticLaw.toQuadraticLaw`,
+  `trace_leftMul`, `SubspaceQuadraticLaw.trace_eq_normalized_leftMul_trace`), and an explicit
+  apex-centered meridian bridge to `Obelisk/Primitives.lean` (`PrimitivesBridge`: `meridianField`
+  maps `Obelisk.apex` to `0`, identifies `Obelisk.swap` with Jordan multiplication `L(μ θ)`
+  (`meridianField_swap_eq_mul`), classifies `InInterior` (`J.norm > 0`), `OnLateralInterface`
+  (rank-1 `c₊` ray, `J.norm = 0`), `IsCell` (`J.norm ≤ 0`), and `InStrictExterior`
+  (`Substrate.Exterior`), and proves the cross-meridian bilinearity no-go
+  `no_bilinear_mul_for_l1PlanewiseSquare` showing the `ℓ₁` square-pyramid planewise square map
+  satisfies `sq x ∈ ℝ e + ℝ x` globally yet admits no bilinear product).
+  Scope / not in Lean here: `Obelisk/Primitives.lean` indexes meridians by a bare type `Θ` with no
+  cross-meridian linear structure, so linear primitives and pooled readings alone underdetermine
+  cross-meridian bilinearity (`mul_add`); deriving `QuadraticLaw` from a convex cone with unit `e`
+  requires an added cross-meridian symmetry hypothesis (e.g. boundary-ray transitivity of cone
+  automorphisms fixing `e`, via compact-stabilizer Haar averaging), and `1 : 2 : 3` (`1 : d : d + 1`
+  across general gauge cones) characterizes horizontal dimension `d = 2` rather than circularity.
 
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the

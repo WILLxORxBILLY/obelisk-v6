@@ -45,6 +45,7 @@ import ObeliskV6.Analysis.Substrate.Dual
 import ObeliskV6.Analysis.Substrate.Circular
 import ObeliskV6.Analysis.Substrate.Volumes
 import ObeliskV6.Analysis.Substrate.AutDimension
+import ObeliskV6.Analysis.Substrate.PrimitivesBridge
 import ObeliskV6.Analysis.V3.Canon.Axioms
 import ObeliskV6.Analysis.V3.Canon.AxiomsSlice2
 import ObeliskV6.Analysis.V3.Canon.Contraction
