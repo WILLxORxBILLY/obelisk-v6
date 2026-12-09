@@ -67,6 +67,8 @@ import Obelisk.Readings.NullPermanent
 import Obelisk.Readings.ProductChannel
 import Obelisk.Readings.Observability
 import Obelisk.Readings.RingChains
+import Obelisk.Readings.ConeReductions
+import Obelisk.Readings.ConeSpectralPBH
 import Obelisk.Readings.Pairing.CellSites
 import Obelisk.Readings.Pairing.Chain
 import Obelisk.Readings.Pairing.FMove

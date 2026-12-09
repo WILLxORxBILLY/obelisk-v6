@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Fast zero-dependency exact rational & modular-rank certificate check for engine/arena.
 
-Verifies in pure Python 3 stdlib (< 2s):
+Verifies in pure Python 3 stdlib (< 12s):
 1. Saved exact transport certificates `certs/transport_n4.json` and `certs/transport_n8.json`.
 2. Pre-registered `Check R` + closed-form all-n=4m, all-finite-g `P1`, `P2`, and `P3` identities
    across m = 1, 2, 3 (n = 4, 8, 12).
 3. Exact dual-prime Krylov observability ranks (`Zero Blind Space` on `Cone3D` and
    `Cone3DExactArea` vs `n^2` blind on `FlatMeridian`, `(n-1)^2` on `MatchedCylinder`,
    `C(n, 2)` on `OrderedTableHalfDiagonal`, and `0` blind under exterior-only tomography at g > 0).
+4. Exact outer-ring Schur block identities (`PBH-S`) on `Cone3D(n)` (`n = 2..6`).
+5. Exact Bareiss holdout determinants for `certs/allg/result_n{4,5,6}.json` at `g = 0, 997/31, -55/3`.
 """
 from fractions import Fraction as F
 import json
@@ -124,11 +126,138 @@ def check_observability_ranks():
     assert len(h4.sites) - blind(E.generator(h4, F(1)), ext4)[0][-1] == 0
 
 
+def _bareiss_det(M):
+    """Exact det over Q via Bareiss fraction-free elimination (pure stdlib)."""
+    M = [list(row) for row in M]
+    n = len(M)
+    sign, prev = 1, F(1)
+    for k in range(n - 1):
+        if M[k][k] == 0:
+            p = next((i for i in range(k + 1, n) if M[i][k]), None)
+            if p is None:
+                return F(0)
+            M[k], M[p] = M[p], M[k]
+            sign = -sign
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                M[i][j] = (M[i][j] * M[k][k] - M[i][k] * M[k][j]) / prev
+        prev = M[k][k]
+    return sign * M[n - 1][n - 1]
+
+
+def check_pbh_schur_identity():
+    """Exact Fraction PBH-S outer-ring Schur block identities on Cone3D(n) for n = 2..6."""
+    for n in range(2, 7):
+        h = H.Cone3D(n)
+        L0 = E.generator(h, F(0))
+        Qf = E.fine_pooled(h)
+        ix = {s: idx for idx, s in enumerate(h.sites)}
+        coords = [(p, q) for p in range(n) for q in range(p + 1)]
+        M = len(coords)
+
+        P = [[Qf[k][ix[("E", p, q)]] for (p, q) in coords] for k in range(n)]
+        P_IT = [[Qf[k][ix[("I", q, p)]] for (p, q) in coords] for k in range(n)]
+        assert P == P_IT, f"sheet sensor mismatch at n={n}"
+        for k in range(n):
+            for m, (p, q) in enumerate(coords):
+                assert P[k][m] == F(int(p == k) + int(q == k), 2)
+
+        inner = [m for m, (p, q) in enumerate(coords) if p < n - 1]
+        outer = [m for m, (p, q) in enumerate(coords) if p == n - 1]
+        P_I = [[P[k][m] for m in inner] for k in range(n)]
+        P_O = [[P[k][m] for m in outer] for k in range(n)]
+        P_O_inv = [
+            [
+                F(2) if (j == k and k < n - 1)
+                else F(-1) if (j == n - 1 and k < n - 1)
+                else F(1) if (j == n - 1 and k == n - 1)
+                else F(0)
+                for k in range(n)
+            ]
+            for j in range(n)
+        ]
+        I_n = [[F(1 if i == j else 0) for j in range(n)] for i in range(n)]
+        assert E.mm(P_O, P_O_inv) == I_n, f"P_O * P_O_inv != I at n={n}"
+        assert E.mm(P_O_inv, P_O) == I_n, f"P_O_inv * P_O != I at n={n}"
+
+        Q = E.mm(P_O_inv, P_I)
+        neg_Q = [[-x for x in row] for row in Q]
+        PO_neg_Q = E.mm(P_O, neg_Q)
+        for k in range(n):
+            for col in range(len(inner)):
+                assert P_I[k][col] + PO_neg_Q[k][col] == 0
+
+        L_E = [
+            [L0[ix[("E", p, q)]][ix[("E", p2, q2)]] for (p2, q2) in coords]
+            for (p, q) in coords
+        ]
+        L_IT = [
+            [L0[ix[("I", q, p)]][ix[("I", q2, p2)]] for (p2, q2) in coords]
+            for (p, q) in coords
+        ]
+
+        test_vecs = [
+            [F(1 if i == r else 0) for i in range(len(inner))]
+            for r in range(len(inner))
+        ] + [[F((-1) ** i * (i + 1), i + 2) for i in range(len(inner))]]
+
+        for sheet_name, C in (("E", L_E), ("IT", L_IT)):
+            C_II = [[C[i][j] for j in inner] for i in inner]
+            C_IO = [[C[i][j] for j in outer] for i in inner]
+            C_IO_Q = E.mm(C_IO, Q)
+            S_C = [
+                [C_II[i][j] - C_IO_Q[i][j] for j in range(len(inner))]
+                for i in range(len(inner))
+            ]
+            for v_I in test_vecs:
+                v_O = E.mv(neg_Q, v_I)
+                v = [F(0)] * M
+                for idx, val in zip(inner, v_I):
+                    v[idx] = val
+                for idx, val in zip(outer, v_O):
+                    v[idx] = val
+                assert not any(E.mv(P, v)), f"P v != 0 at n={n} sheet={sheet_name}"
+                Cv = E.mv(C, v)
+                assert [Cv[i] for i in inner] == E.mv(S_C, v_I), (
+                    f"Schur block identity failed at n={n} sheet={sheet_name}"
+                )
+
+
+def check_allg_holdout_dets():
+    """Exact Fraction Bareiss holdout determinant check for certs/allg/result_n{4,5,6}.json."""
+    for n in (4, 5, 6):
+        cert = json.loads((HERE / "certs" / "allg" / f"result_n{n}.json").read_text())
+        coeffs = [F(c) for c in cert["det_coeffs"]]
+        ridx = cert["rows_used"]
+        k_sat = cert["k_sat"]
+        h = H.Cone3D(n)
+        R = E.fine_pooled(h)
+        for g in (F(0), F(997, 31), F(-55, 3)):
+            Lg = E.generator(h, g)
+            v = [row[:] for row in R]
+            rows = [row[:] for row in v]
+            for _ in range(1, k_sat + 1):
+                v = E.mm(v, Lg)
+                rows.extend(v)
+            minor = [rows[i] for i in ridx]
+            det_val = _bareiss_det(minor)
+            poly_val = F(0)
+            for c in reversed(coeffs):
+                poly_val = poly_val * g + c
+            assert det_val != 0, f"allg n={n} minor det vanished at g={g}"
+            assert det_val == poly_val, f"allg n={n} holdout det mismatch at g={g}"
+
+
 def main():
     check_saved_transport_certs()
     check_P1_P2_P3()
     check_observability_ranks()
-    print("arena certs: ALL PASSED (transport n=4,8; Check R + all-n P1/P2/P3; Zero Blind Space & rival controls)")
+    check_pbh_schur_identity()
+    check_allg_holdout_dets()
+    print(
+        "arena certs: ALL PASSED (transport n=4,8; Check R + all-n P1/P2/P3; "
+        "Zero Blind Space & rival controls; PBH Schur n=2..6; allg holdout dets n=4..6)"
+    )
 
 
 if __name__ == "__main__":
