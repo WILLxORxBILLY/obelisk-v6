@@ -2919,9 +2919,11 @@ theorem even_order2_full_rank (n : Nat) (hn : 2 ≤ n) (c : Nat → Rat)
 /-- **Cone3D second-rung closure (`W_1 → bonds`, all `n ≥ 2`, `g = 0`):**
 the `n − 1` mirror-even diagonal diamonds `evenDiag 0, …, evenDiag (n − 2)` all lie in
 `W_1 = ker R ∩ ker(R L₀)` and have linearly independent order-2 bond images
-`j ↦ bondCoord (coneD n (L₀ (evenDiag k))) j`. Hence `rank(D L₀ |_{W_1}) = n − 1` and
-`rank [R; R L₀; R L₀²] = 3n − 2` unconditionally for every `n ≥ 2` (closing Quintus's first
-open defect-rank step `k = 1`). -/
+`j ↦ bondCoord (coneD n (L₀ (evenDiag k))) j`. That membership and that independence are what
+the statement below says. The rank counts `rank(D L₀ |_{W_1}) = n − 1` and
+`rank [R; R L₀; R L₀²] = 3n − 2` follow from it by hand, using `R L₀ = K R + D` and the first
+rung; they are not stated in Lean. The second count is checked exactly at `n = 2..8` by
+`engine/arena/check_certs.py`. (This is Quintus's first defect-rank step, `k = 1`.) -/
 theorem cone_second_rung_W1_full_rank (n : Nat) (hn : 2 ≤ n) :
     (∀ k, k + 1 < n →
       partnerVec (evenDiag k) = evenDiag k ∧

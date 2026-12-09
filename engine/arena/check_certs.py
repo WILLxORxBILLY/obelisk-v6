@@ -10,6 +10,8 @@ Verifies in pure Python 3 stdlib (< 12s):
    `C(n, 2)` on `OrderedTableHalfDiagonal`, and `0` blind under exterior-only tomography at g > 0).
 4. Exact outer-ring Schur block identities (`PBH-S`) on `Cone3D(n)` (`n = 2..6`).
 5. Exact Bareiss holdout determinants for `certs/allg/result_n{4,5,6}.json` at `g = 0, 997/31, -55/3`.
+6. Exact rank ladder of the stacked fine-pooled rows on `Cone3D(n)` at `g = 0` (`n = 2..8`):
+   `rank [R] = n`, `rank [R; R L0] = 2n - 1`, `rank [R; R L0; R L0^2] = 3n - 2`.
 """
 from fractions import Fraction as F
 import json
@@ -248,15 +250,49 @@ def check_allg_holdout_dets():
             assert det_val == poly_val, f"allg n={n} holdout det mismatch at g={g}"
 
 
+def _exact_rank(rows):
+    rows = [r[:] for r in rows]
+    rk, ncol = 0, len(rows[0])
+    for c in range(ncol):
+        piv = next((i for i in range(rk, len(rows)) if rows[i][c] != 0), None)
+        if piv is None:
+            continue
+        rows[rk], rows[piv] = rows[piv], rows[rk]
+        pv = rows[rk][c]
+        for i in range(len(rows)):
+            if i != rk and rows[i][c] != 0:
+                f = rows[i][c] / pv
+                rows[i] = [a - f * b for a, b in zip(rows[i], rows[rk])]
+        rk += 1
+    return rk
+
+
+def check_second_rung_rank():
+    """`exact over Q at sizes` n = 2..8. The Lean theorems `even_order2_full_rank` and
+    `cone_second_rung_W1_full_rank` state the independence of the n - 1 even order-2 bond images
+    for every n; the rank count 3n - 2 is the hand combination of that with the first rung, and
+    this is its exact check at sizes."""
+    for n in range(2, 9):
+        h = H.Cone3D(n)
+        L0 = E.generator(h, F(0))
+        R = E.fine_pooled(h)
+        RL = E.mm(R, L0)
+        RL2 = E.mm(RL, L0)
+        got = (_exact_rank(R), _exact_rank(R + RL), _exact_rank(R + RL + RL2))
+        assert got == (n, 2 * n - 1, 3 * n - 2), f"Cone3D({n}) rank ladder {got}"
+
+
 def main():
     check_saved_transport_certs()
     check_P1_P2_P3()
     check_observability_ranks()
     check_pbh_schur_identity()
     check_allg_holdout_dets()
+    check_second_rung_rank()
     print(
         "arena certs: ALL PASSED (transport n=4,8; Check R + all-n P1/P2/P3; "
-        "Zero Blind Space & rival controls; PBH Schur n=2..6; allg holdout dets n=4..6)"
+        "Zero Blind Space & rival controls; PBH Schur n=2..6; allg holdout dets n=4..6; "
+        "rank ladder n, 2n-1, 3n-2 at n=2..8)"
     )
 
 
