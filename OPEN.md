@@ -529,6 +529,31 @@ Paths are under `tree/` on that branch.
   mathematics. Its 1,269-file
   `collection/` was not read file by file.
 
+### Empirical tests in obelisk-v2's lab (21–23 November; never merged)
+The code is on obelisk-v2 branch `archive/mac-local-20261207` under `tree/lab/`; the results
+were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-20261209`,
+`tree/.codex/memories/MEMORY.md`). All *computed*, by agents; none reviewed.
+- One-sector L3 census (`lab/one_sector_census`): an 8-sector ring, weights in `{0, 1/8, 1/4}`,
+  four opposite-pair sums and one addressed local return, over all 4,801 ambiguous
+  configurations with equal probe budgets. Adaptive choice recovered L3 in 1,046/4,801; fixed
+  probes 305/4,801. A matched Bayesian policy with the same access tied on all 314 signatures.
+  126 signatures (2,455 scaffolds) can never be resolved with one address.
+- Operativity reading (`lab/operativity_readings`): a valid zero reading is evidence; a blocked
+  reading is not (prior union `0` then local `+1` settles at `(3/7, −1/7)`; blocking the union
+  gives `(1/2, 0)`). In a Gaussian realisation the matched Bayesian solver ties the feedback
+  loop, so any advantage has to come from what is acquired, not from inference.
+- Disjoint-patch feedback loop (`lab/constraint_field`): local relaxation equals sequential
+  Gaussian conditioning (46 checks, largest gap `5.4e−10`).
+- Oxford battery inverse (`lab/battery_inverse`): six voltage readings, five unseen cells, 150
+  discharges. Field ensemble RMSE 9.71 mAh against 13.82 conventional; cell-level sign-flip
+  `p = 0.19`. The gain follows the charge-based representation; removing the cone overlap term
+  moved 9.71 to 10.28, and a conventional solver reproduced the field. No cone-specific
+  advantage shown.
+- IANA time-zone replay (`lab/alpha_research`): the conical certificate procedure tied an
+  ordinary interval reconciler (6,589 range calls each). The remaining headroom over a simple
+  historical learner is at most 3.9%. Verdict of that review: evidence for feedback under overlap
+  and for higher-order observability, none for cone-specific superiority.
+
 ### Candidate laws from obelisk-v1 to v3 (each answers an open choice; none is forced)
 - The qubit chart (v3 `Lenses/QubitChart.lean`, no Mathlib): squared coherence `= d·(r + D)`;
   full dephasing lands on the radial setpoint; the vertical setpoint encodes purity; contraction
