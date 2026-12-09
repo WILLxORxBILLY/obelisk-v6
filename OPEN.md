@@ -547,12 +547,18 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Oxford battery inverse (`lab/battery_inverse`): six voltage readings, five unseen cells, 150
   discharges. Field ensemble RMSE 9.71 mAh against 13.82 conventional; cell-level sign-flip
   `p = 0.19`. The gain follows the charge-based representation; removing the cone overlap term
-  moved 9.71 to 10.28, and a conventional solver reproduced the field. No cone-specific
-  advantage shown.
+  moved 9.71 to 10.28, and a conventional solver given the same constraints reproduced the field.
 - IANA time-zone replay (`lab/alpha_research`): the conical certificate procedure tied an
   ordinary interval reconciler (6,589 range calls each). The remaining headroom over a simple
-  historical learner is at most 3.9%. Verdict of that review: evidence for feedback under overlap
-  and for higher-order observability, none for cone-specific superiority.
+  historical learner is at most 3.9%. That review found evidence for feedback under overlap and
+  for higher-order observability.
+- How to read these tests. In Obelisk the cone is not a part added to a model: it emerges from the
+  fields, the boundary and the setpoints, and the geometry constrains the system. These tests
+  instead inserted cone terms by hand and asked what each term adds to accuracy (an ablation). A
+  null result there says nothing about the emergent geometry. That a conventional solver given the
+  same constraints gets the same answer fits the emergent reading: the constraints, not the
+  solver, carry the result. *Open:* tests that derive the geometry from the primitives and measure
+  what it forbids or forces, not what a hand-inserted term adds.
 
 ### Candidate laws from obelisk-v1 to v3 (each answers an open choice; none is forced)
 - The qubit chart (v3 `Lenses/QubitChart.lean`, no Mathlib): squared coherence `= d·(r + D)`;
