@@ -100,9 +100,9 @@ header says the same.
   entropy. That the loss is the entropy the fold adds is the standard qubit identity, not a
   theorem here. The two numeric values (`0.143156` and `0.176398` bits) are a check in the module
   header, not theorems.
-- `Analysis.Substrate` (13 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+- `Analysis.Substrate` (14 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
   `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
-  `PrimitivesBridge`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
+  `PrimitivesBridge`, `Necessity`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
   `QuadraticLaw E` (`x² = 2τ(x)x − q(x)e`), it proves `u ∘ v ∈ ℝ e` on `ker τ`,
   positive-definiteness of the trace bilinear form, operator-trace identity
   `Tr(L_{x ∘ y}) = dim E · metric` (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`,
@@ -132,6 +132,25 @@ header says the same.
   requires an added cross-meridian symmetry hypothesis (e.g. boundary-ray transitivity of cone
   automorphisms fixing `e`, via compact-stabilizer Haar averaging), and `1 : 2 : 3` (`1 : d : d + 1`
   across general gauge cones) characterizes horizontal dimension `d = 2` rather than circularity.
+  Which hypotheses of the dimension theorem are needed (`Analysis.Substrate.Necessity`), read on
+  the family `diagLaw m ε` (the law on `ℝ × ℝ^m` with coefficient form `∑ ε_i u_i v_i`):
+  `hypotheses_hold_together` (on `diagLaw 2 (1, 1)` formal reality, a nontrivial `Aut₁` and an
+  abelian `Aut₁` all hold, and the dimension is 3, so the theorem is not vacuous);
+  `nontrivial_needed` (`pairLaw`: formally real, `Aut₁` trivial, dimension 2); `abelian_needed`
+  (`diagLaw 3 (1, 1, 1)`: formally real, `Aut₁` nontrivial with two elements that do not commute,
+  dimension 4); `formallyReal_not_forced` (the split law `diagLaw 2 (1, −1)`: `Aut₁` nontrivial
+  and abelian, dimension 3, not formally real); `diagLaw_two_autOne_comm` (for `m = 2` and
+  `ε_0 ≠ 0` the special automorphisms commute, for any sign of `ε_1`).
+  Not proved: that `FormallyReal` can be removed from
+  `finrank_eq_three_of_autOne_nontrivial_abelian`. The examples show that formal reality does not
+  follow from the other two hypotheses and that on them the dimension is 3 without it; they do not
+  show it is unnecessary. The single statement "for any finite-dimensional law, `Aut₁` is abelian
+  and nontrivial exactly when `dim ker τ = 2` and the form is nonzero" is argued on paper only
+  (obelisk-v5 `.arkenos/research/square-law/AUDIT.md`, T6; that audit marks its degenerate cases
+  in dimension at least 3 as paper proofs). In Lean there is its forward direction under
+  `FormallyReal`, and its backward direction on `diagLaw 2 ε` with `ε_0 ≠ 0`. Also not in Lean:
+  the zero form on the plane, and that the square law itself is needed (`IsAut` is defined only
+  for a `QuadraticLaw`).
 
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the

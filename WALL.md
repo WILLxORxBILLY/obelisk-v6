@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9228 theorems, 3058 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9251 theorems, 3061 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -73896,4 +73896,187 @@ Definitions locked: `Tri`, `extTri`, `sheetPair`, `pooledPair`, `ratHomComplex`,
               (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true 2) k v) m =
             0)
     (s : Obelisk.Readings.ProductChannel.Side) (i j : ℕ) : Obelisk.Readings.ProductChannel.validSite 2 s i j → v s i j = 0
+  ```
+
+### ObeliskV6.Analysis.Substrate.Necessity
+`ObeliskV6/Analysis/Substrate/Necessity.lean`
+Definitions locked: `diagLaw`, `negKer`, `kerEquiv`.
+- `Obelisk.Substrate.diagLaw_mul_fst` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.diagLaw_mul_fst (m : ℕ) (ε : Fin m → ℝ) (x y : ℝ × (Fin m → ℝ)) :
+    ((Obelisk.Substrate.diagLaw m ε).mul x y).1 = x.1 * y.1 + ∑ i : Fin m, ε i * x.2 i * y.2 i
+  ```
+- `Obelisk.Substrate.diagLaw_mul_snd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.diagLaw_mul_snd (m : ℕ) (ε : Fin m → ℝ) (x y : ℝ × (Fin m → ℝ)) :
+    ((Obelisk.Substrate.diagLaw m ε).mul x y).2 = x.1 • y.2 + y.1 • x.2
+  ```
+- `Obelisk.Substrate.diagLaw_e` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.diagLaw_e (m : ℕ) (ε : Fin m → ℝ) : (Obelisk.Substrate.diagLaw m ε).e = (1, 0)
+  ```
+- `Obelisk.Substrate.diagLaw_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.diagLaw_trace (m : ℕ) (ε : Fin m → ℝ) (x : ℝ × (Fin m → ℝ)) :
+    ((Obelisk.Substrate.diagLaw m ε).trace : ℝ × (Fin m → ℝ) → ℝ) x = x.1
+  ```
+- `Obelisk.Substrate.finrank_diagSpace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.finrank_diagSpace (m : ℕ) : Module.finrank ℝ (ℝ × (Fin m → ℝ)) = m + 1
+  ```
+- `Obelisk.Substrate.finrank_traceKer_diagLaw` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.finrank_traceKer_diagLaw (m : ℕ) (ε : Fin m → ℝ) :
+    Module.finrank ℝ ↥(Obelisk.Substrate.traceKer (Obelisk.Substrate.diagLaw m ε)) = m
+  ```
+- `Obelisk.Substrate.diagLaw_formallyReal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.diagLaw_formallyReal (m : ℕ) (ε : Fin m → ℝ) (hε : ∀ (i : Fin m), 0 < ε i) :
+    Obelisk.Substrate.FormallyReal (Obelisk.Substrate.diagLaw m ε)
+  ```
+- `Obelisk.Substrate.diagLaw_not_formallyReal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.diagLaw_not_formallyReal (m : ℕ) (ε : Fin m → ℝ) (i : Fin m) (hε : ε i ≤ 0) :
+    ¬Obelisk.Substrate.FormallyReal (Obelisk.Substrate.diagLaw m ε)
+  ```
+- `Obelisk.Substrate.negKer_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.negKer_apply (m : ℕ) (x : ℝ × (Fin m → ℝ)) :
+    (Obelisk.Substrate.negKer m : ℝ × (Fin m → ℝ) → ℝ × (Fin m → ℝ)) x = (x.1, -x.2)
+  ```
+- `Obelisk.Substrate.negKer_isAut` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.negKer_isAut (m : ℕ) (ε : Fin m → ℝ) :
+    Obelisk.Substrate.IsAut (Obelisk.Substrate.diagLaw m ε) (Obelisk.Substrate.negKer m)
+  ```
+- `Obelisk.Substrate.negKer_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.negKer_det (m : ℕ) :
+    (LinearMap.det : (ℝ × (Fin m → ℝ) →ₗ[ℝ] ℝ × (Fin m → ℝ)) → ℝ)
+        (↑(Obelisk.Substrate.negKer m) : ℝ × (Fin m → ℝ) →ₗ[ℝ] ℝ × (Fin m → ℝ)) =
+      (-1) ^ m
+  ```
+- `Obelisk.Substrate.negKer_ne_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.negKer_ne_one (m : ℕ) (hm : 1 ≤ m) : Obelisk.Substrate.negKer m ≠ 1
+  ```
+- `Obelisk.Substrate.aut_fst` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.aut_fst (ε : Fin 2 → ℝ) {f : (ℝ × (Fin 2 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 2 → ℝ)}
+    (hf : Obelisk.Substrate.IsAut (Obelisk.Substrate.diagLaw 2 ε) f) (y : ℝ × (Fin 2 → ℝ)) :
+    ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) y).1 = y.1
+  ```
+- `Obelisk.Substrate.aut_gram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.aut_gram (ε : Fin 2 → ℝ) {f : (ℝ × (Fin 2 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 2 → ℝ)}
+    (hf : Obelisk.Substrate.IsAut (Obelisk.Substrate.diagLaw 2 ε) f) (i j : Fin 2) :
+    ε 0 * ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single i 1)).2 0 *
+          ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single j 1)).2 0 +
+        ε 1 * ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single i 1)).2 1 *
+          ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single j 1)).2 1 =
+      if i = j then ε i else 0
+  ```
+- `Obelisk.Substrate.aut_apply_snd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.aut_apply_snd (ε : Fin 2 → ℝ) {f : (ℝ × (Fin 2 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 2 → ℝ)}
+    (hf : Obelisk.Substrate.IsAut (Obelisk.Substrate.diagLaw 2 ε) f) (y : ℝ × (Fin 2 → ℝ)) (i : Fin 2) :
+    ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) y).2 i =
+      y.2 0 * ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single 0 1)).2 i +
+        y.2 1 * ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single 1 1)).2 i
+  ```
+- `Obelisk.Substrate.autOne_coord_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.autOne_coord_det (ε : Fin 2 → ℝ) {f : (ℝ × (Fin 2 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 2 → ℝ)}
+    (hf : Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 ε) f) :
+    ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single 0 1)).2 0 *
+          ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single 1 1)).2 1 -
+        ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single 1 1)).2 0 *
+          ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single 0 1)).2 1 =
+      1
+  ```
+- `Obelisk.Substrate.autOne_coords` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.autOne_coords (ε : Fin 2 → ℝ) (hε : ε 0 ≠ 0) {f : (ℝ × (Fin 2 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 2 → ℝ)}
+    (hf : Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 ε) f) :
+    ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single 1 1)).2 1 =
+        ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single 0 1)).2 0 ∧
+      ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single 1 1)).2 0 =
+        -(ε 1 / ε 0) * ((f : ℝ × (Fin 2 → ℝ) → ℝ × (Fin 2 → ℝ)) (0, Pi.single 0 1)).2 1
+  ```
+- `Obelisk.Substrate.diagLaw_two_autOne_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.diagLaw_two_autOne_comm (ε : Fin 2 → ℝ) (hε : ε 0 ≠ 0) {f g : (ℝ × (Fin 2 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 2 → ℝ)}
+    (hf : Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 ε) f)
+    (hg : Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 ε) g) : f * g = g * f
+  ```
+- `Obelisk.Substrate.negKer_isAutOne_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.negKer_isAutOne_two (ε : Fin 2 → ℝ) :
+    Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 ε) (Obelisk.Substrate.negKer 2)
+  ```
+- `Obelisk.Substrate.hypotheses_hold_together` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.hypotheses_hold_together :
+    Obelisk.Substrate.FormallyReal (Obelisk.Substrate.diagLaw 2 fun (x : Fin 2) => 1) ∧
+      (∃ (f : (ℝ × (Fin 2 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 2 → ℝ)),
+          Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 fun (x : Fin 2) => 1) f ∧ f ≠ 1) ∧
+        (∀ (f g : (ℝ × (Fin 2 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 2 → ℝ)),
+            Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 fun (x : Fin 2) => 1) f →
+              Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 fun (x : Fin 2) => 1) g → f * g = g * f) ∧
+          Module.finrank ℝ (ℝ × (Fin 2 → ℝ)) = 3
+  ```
+- `Obelisk.Substrate.nontrivial_needed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.nontrivial_needed :
+    Obelisk.Substrate.FormallyReal Obelisk.Substrate.pairLaw ∧
+      (∀ (f : (ℝ × ℝ) ≃ₗ[ℝ] ℝ × ℝ), Obelisk.Substrate.IsAutOne Obelisk.Substrate.pairLaw f → f = 1) ∧
+        (∀ (f g : (ℝ × ℝ) ≃ₗ[ℝ] ℝ × ℝ),
+            Obelisk.Substrate.IsAutOne Obelisk.Substrate.pairLaw f →
+              Obelisk.Substrate.IsAutOne Obelisk.Substrate.pairLaw g → f * g = g * f) ∧
+          Module.finrank ℝ (ℝ × ℝ) = 2
+  ```
+- `Obelisk.Substrate.abelian_needed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.abelian_needed :
+    Obelisk.Substrate.FormallyReal (Obelisk.Substrate.diagLaw 3 fun (x : Fin 3) => 1) ∧
+      (∃ (f : (ℝ × (Fin 3 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 3 → ℝ)),
+          Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 3 fun (x : Fin 3) => 1) f ∧ f ≠ 1) ∧
+        (∃ (f : (ℝ × (Fin 3 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 3 → ℝ)) (g : (ℝ × (Fin 3 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 3 → ℝ)),
+            Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 3 fun (x : Fin 3) => 1) f ∧
+              Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 3 fun (x : Fin 3) => 1) g ∧ f * g ≠ g * f) ∧
+          Module.finrank ℝ (ℝ × (Fin 3 → ℝ)) = 4
+  ```
+- `Obelisk.Substrate.formallyReal_not_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formallyReal_not_forced :
+    ¬Obelisk.Substrate.FormallyReal (Obelisk.Substrate.diagLaw 2 ![1, -1]) ∧
+      (∃ (f : (ℝ × (Fin 2 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 2 → ℝ)),
+          Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 ![1, -1]) f ∧ f ≠ 1) ∧
+        (∀ (f g : (ℝ × (Fin 2 → ℝ)) ≃ₗ[ℝ] ℝ × (Fin 2 → ℝ)),
+            Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 ![1, -1]) f →
+              Obelisk.Substrate.IsAutOne (Obelisk.Substrate.diagLaw 2 ![1, -1]) g → f * g = g * f) ∧
+          Module.finrank ℝ (ℝ × (Fin 2 → ℝ)) = 3
   ```
