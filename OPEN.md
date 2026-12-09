@@ -5,9 +5,12 @@ header says the same.
 
 ## Between the primitives and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion
-  ring) with an object of `Obelisk/`. The two files that join the libraries do it under a stated
-  choice: `Bridges.Meridian` (a grid of levels on one meridian) and `Bridges.Exchange` (a labelling
-  of grid points by `ℤ/n ⊕ ℤ/n`). The primitives give order and no group law.
+  ring) with an object of `Obelisk/` without a declared choice. Five files under `ObeliskV6/Bridges/`
+  join the libraries under stated choices or cited hypotheses: `Bridges.Meridian` (a grid of levels
+  on one meridian), `Bridges.CellKernel` (missing squares on that grid), `Bridges.Exchange` (a
+  labelling of grid points by `ℤ/n ⊕ ℤ/n`), `Bridges.IsingExchange` (taking `Cited.ENO.GradeOneClass`),
+  and `Bridges.PermanentBridge` (linking `Readings.NullPermanent` to `Tables.perm`). The primitives
+  give order and no group law.
 - Under that labelling the boundary is the diagonal and is not a Lagrangian subgroup
   (`Bridges.Exchange.diagonal_not_isotropic`). So "a Lagrangian subgroup is a way the two fields
   meet" is not a theorem here, and under this labelling it is false of the boundary itself. At
@@ -61,7 +64,7 @@ header says the same.
 - Every Lean file of obelisk-v5 `main` (`cfbdb4f`) is now here, with the Lean files of v5 PRs #70
   and #71, of the branch `claude/project-thread-m20e8n`, and of the v5 locality workspace
   (`Readings/Pairing/`; see `README.md`). The Lean of obelisk-v3 is here as
-  `ObeliskV6/Analysis/V3/` (37 modules, own geometry, namespaces `ObeliskV3`, `ObeliskV3M`).
+  `ObeliskV6/Analysis/V3/` (38 modules, own geometry, namespaces `ObeliskV3`, `ObeliskV3M`).
   The Lean of obelisk v1 (`obelisk-theory`) is here as `ObeliskV6/Analysis/V1/` (115 modules,
   namespace `ObeliskV1`), with the five modules of v1 branch `claude/polarity-axes-488038`
   (`Polarity`, `GapSelection`, `Collapse`, `MirrorMeasure`, `FourChannels`) that v3 kept unbuilt.
@@ -97,13 +100,25 @@ header says the same.
   entropy. That the loss is the entropy the fold adds is the standard qubit identity, not a
   theorem here. The two numeric values (`0.143156` and `0.176398` bits) are a check in the module
   header, not theorems.
+- `Analysis.Substrate` (11 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+  `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`) formalizes metric-free
+  quadratic emergence over `ℝ`: from a formally real `QuadraticLaw E` (`x ∘ x = τ(x) x − ν(x) e`),
+  it proves `u ∘ v ∈ ℝ e` on `ker τ`, positive-definiteness of the trace bilinear form, cone angle
+  `cos² θ = 1/2` (`unit_idempotent_cos_sq`), equal-length orthogonal exterior setpoint arms
+  (`setpoint_arm_norm_sq`, `setpoint_arm_orthogonal`), arbitrary-dimension convex polarity
+  `CylinderBall = (ConeBall)°` (`cylinder_iff_polar`), flat lateral first fundamental forms
+  (`coneChart_flat`, `cylinderChart_flat`), non-vacuity on `ℝ³` (`spin3Law_formallyReal`), and
+  `MeasureTheory` pushforward volumes `π/3, 2π/3, π` (`1 : 2 : 3`) on `Spin3`
+  (`derived_volume_1_2_3`). Open / not in Lean here: deriving `dim(ker τ) = 2` from a nontrivial
+  abelian `Aut₁(E)` hypothesis (here `Spin3` specializes to `ℝ × ℝ²`), and stating a formal bridge
+  between `Obelisk.Substrate` and `Obelisk/Primitives.lean`.
 
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule
   category (ENO arXiv:0909.3140v2, Section 6, Cor. 1.2, Prop. 10.8, Ex. 9.4).
 
-## Checked for small cases only
+## Generalizations of earlier small-case checks (and one remaining small-case check)
 - `Forms.Hyperbolic`: `Ld_size_all` and `all_are_Ld_all` now prove `|L_d| = n` and exhaustive
   classification `L = L_d` for every `n` (discharging `Cited.ENO.Prop_10_3_cyclic_all`).
 - `Forms.PrimeSquare`: `p2_unique_all` now proves uniqueness of the Lagrangian subgroup of
@@ -112,8 +127,10 @@ header says the same.
   and the one-term rule for every `m, N ≥ 1`.
 - `Cocycles.Hexagon`: no braiding for `h` on ℤ/3. For other odd `n`: not proved.
 
-## Track T: `Cone3D(n)` observability (proved for all `n` vs remaining bottleneck)
-- **Proved for all `n` in Lean 4 core (`Obelisk.Readings.Observability`, `Obelisk.Readings.RingChains`, `Obelisk.Readings.ConeReductions`, `Obelisk.Readings.ConeSpectralPBH`, `Obelisk.Readings.ConePBHClosure`)**:
+## Track T: `Cone3D(n)` product-channel & observability (proved for all `n` vs remaining bottleneck)
+- **Proved for all `n` in Lean 4 core (`Obelisk.Readings.ProductChannel`, `Obelisk.Readings.Observability`, `Obelisk.Readings.RingChains`, `Obelisk.Readings.ConeReductions`, `Obelisk.Readings.ConeSpectralPBH`, `Obelisk.Readings.ConePBHClosure`)**:
+  - `ProductChannel` (all `n = 4m ≥ 4`, all finite `g`): `finePooled_L1_zero` (`Q_fine L_1 = 0`), strict affinity `Q_4 L(g)^2 δ = S_0 + g r_1` (Check R), closed-form nonzero order-2 separation `P1_prep_diff_order_two_nonzero`, block factorization `P2`, and all-order flat tie `P3_flat_all_orders_zero`.
+  - **Algebraic observability vs numerical conditioning & rival scope**: `Track T` studies exact algebraic Kalman observability `⋂_{k ≥ 0} ker(R L^k)` for a known generator `L` over `ℚ`. On the half-diagonal two-sided hosts and welded cylinder, `Cone3D(n)` achieves `0` blind dimensions (at tested sizes and in the single-sheet / core-chain theorems below) against `n²` on `FlatMeridian(n)` and `(n − 1)²` on `MatchedCylinder(n)` (`OrderedTable` with full diagonal cells and `WeightedTable` also have `0` blind, whereas `OrderedTableHalfDiagonal` has `C(n, 2)` blind). In floating-point / noisy measurements, full fine-cell Krylov inversion is exponentially ill-conditioned (`κ ~ 9.14^n`), while low-order derivatives (`P1`) and slow continuum pairing modes remain well-conditioned.
   - `FlatMeridian(n)` (all `n ≥ 1`, all finite `g`): `R L(g)^k = K^k R`, dynamic blind space `= ker R` (`flat_iter_autonomous`, `flat_blind_iff_ker_R`).
   - `MatchedCylinder(n)` (all `n ≥ 2, g = 0`): rank freezes at `2n − 1` after `k = 1`, blind dim `(n − 1)^2` (`cylinder_rank_freezes`, `cylinder_first_rung_surjective`).
   - `Cone3D(n)` first two rungs & propagation (all `n ≥ 2, g = 0`): `R L_0 = K R + D`, order-1 odd surjectivity and even darkness (`cone_first_rung_odd_surjective`, `cone_even_ker_dark_order1`), plaquette propagation from distance `d` (`extPlaq_propagates`, `intPlaq_propagates`), and order-2 full even / `W_1` closure (`rank [R; R L_0; R L_0^2] = 3n − 2`, `even_order2_full_rank`, `cone_second_rung_W1_full_rank`).
@@ -154,7 +171,6 @@ header says the same.
 
 ## Argued, not proved
 - `Tables`: the signature of `Q` on the whole space; permutation invariance of the permanent.
-- `Fusion.TermCount`: the one-term rule for every `N ≥ 2`.
 - Lattice points of a rational circular cone (`research/cone-lattice-deficit/`): the count loses
   `κ(a)·T^{3/2}` against the volume terms, with `κ` in closed form (`κ ≈ 2.1764` at slope 1). A
   proof sketch and exact counts to `T = 20,000`; re-checked at five slopes on 7 December. Not in
@@ -190,14 +206,16 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   proves the general-`n` relabelling law `relabel_h_cohomologous_sq` (`a ↦ ka` scales `h` by `k²`),
   exact order `h_order_exact`, and `chiral_iff_no_sqrt_neg_one`. That `h` generates `H³(ℤ/n, U(1))`
   remains cited.
-- PR #3 (open): "the label sector is the open constrained chain; end response". It computes when
-  and how much a local write at one end is felt at the other (kernel-checked for `L ≤ 7`), the
-  only computed local-Hamiltonian response so far. Its allowed band comes from a ratio rule
-  (`ρ = 2`); its file name collides with Lemma 8.
-- PR #2 (open, Python): spin boundaries as self-dual codes in `(ℤ/4)^{2d}`; two supersymmetric
+- Open constrained chain end-response (formerly PR #3, now closed and ported into
+  `Obelisk/Readings/Pairing/Chain.lean` `EndResponse`): proves `even_orders_vanish` for all `L`
+  and closed-form responses at orders `2L + 1`, `2L + 3`, `2L + 5` (with `L ≤ 7` checks). Its
+  allowed band comes from a ratio rule (`ρ = 2`).
+- Spin boundaries as self-dual codes in `(ℤ/4)^{2d}` (formerly PR #2, now closed and landed in
+  `research/code-boundaries/` with Orbit 475's all-weight Witten index `Z₁₁ = 288` proved in
+  `ObeliskV6/Forms/SpinOrbit475.lean`); two supersymmetric
   boundaries compared; *candidate*: the junction of two boundaries `C, D` has squared size
   `4^d / |C ∩ D|`, which is 2 for the pair studied, the squared size of `N` in Lemma 3. Its source
-  paper (arXiv:2612.06187) was not read here.
+  paper (arXiv:2612.06187) was not read in full here.
 - A fermion target with a checkable count (arXiv:2011.11165: one boson-only order and two
   fermion-only orders), cited only on the PR #3 branch.
 - Which braided structures on ℤ/2 are symmetric, and the one fermion: now in Lean
@@ -227,7 +245,8 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   Lean. Which graph the fields give is open: the setpoint-only rules give no cone
   (`CellTouching`); a ratio rule gives one (`ScaleCone`). *Candidate*: `ρ` is a unit of the
   scale gauge, as the slope is, and not a free parameter.
-- No law of time is recorded (unitary or heat).
+- No law of time is chosen by the primitives (heat transport and unitary evolutions are carried only
+  as declared readings in `Obelisk/Readings/` and `engine/`).
 
 ### Readings that need a metric or a measure
 - The interface turns by `(2 − √2)π` once round the axis, concentrated at `A`; the two holonomy
@@ -277,8 +296,10 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - Crossings plus nestings depend only on the two endpoint lists; crossing minus nesting vanishes
   for every product density on the staircase.
 - The flat fold law with half-weight boundary cells (v1 `TheWall.lean`; false with whole cells).
-- The mirror as a sheared swap of boundary data, the shear set by ring weight; pooled readings
-  separate pairings only through ring weight.
+- The mirror as a sheared swap of boundary data, the shear set by ring weight; on the equal-half
+  two-sided host, ring weight suffices for pooled readings to separate pairings (anisotropic flat
+  rates or full-weight diagonal tables also separate, so ring weight is sufficient rather than
+  globally necessary across all conventions).
 - Which cells act on the interior (activation).
 
 ### Bethe permanent and L-gct-086
