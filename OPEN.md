@@ -554,6 +554,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   ordinary interval reconciler (6,589 range calls each). The remaining headroom over a simple
   historical learner is at most 3.9%. That review found evidence for feedback under overlap and
   for higher-order observability.
+- No hand-inserted cone term beat matched rivals; this does not test emergent geometry.
 - Cross-check against the v3 ledger. obelisk-v3 `lab/PRIOR_RUNS_LEDGER.md` (also on its branch
   `archive/mac-local-20261207` at `tree/lab/`) lists 42 v1/v2 suites whose fixtures it holds and 10
   rows taken from Codex transcripts whose fixtures it does not hold. The battery figures above
@@ -565,10 +566,9 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - How to read these tests. In Obelisk the cone is not a part added to a model: it emerges from the
   fields, the boundary and the setpoints, and the geometry constrains the system. These tests
   instead inserted cone terms by hand and asked what each term adds to accuracy (an ablation). A
-  null result there says nothing about the emergent geometry. That a conventional solver given the
-  same constraints gets the same answer fits the emergent reading: the constraints, not the
-  solver, carry the result. *Open:* tests that derive the geometry from the primitives and measure
-  what it forbids or forces, not what a hand-inserted term adds.
+  null result there says nothing about the emergent geometry. *Open:* tests that derive the
+  geometry from the primitives and measure what it forbids or forces, not what a hand-inserted
+  term adds.
 
 ### Candidate laws from obelisk-v1 to v3 (each answers an open choice; none is forced)
 - The qubit chart (v3 `Lenses/QubitChart.lean`, no Mathlib): squared coherence `= d·(r + D)`;
