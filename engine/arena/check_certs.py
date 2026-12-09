@@ -19,6 +19,10 @@ Verifies in pure Python 3 stdlib (< 12s):
 9. Negative certificate for the Bertrand-prime route to the two-sheet condition (S2) (`OPEN.md`,
    Track T obstruction 6), `n = 3, 4, 5`: at every prime `p` in `(n, 2n-1]` the two sheets'
    nonzero spectra share a `p`-adic valuation and share a residue at valuation 0.
+10. Gate for the Lean theorem "no blind eigenvector implies no blind vector over time"
+    (`ObeliskV6/Analysis/KrylovPBH.lean`): Lean's `L0` and `finePooled`, transcribed, are the
+    arena generator and sensor on `Cone3D(n)` and `FlatMeridian(n)` (`n = 2..6`); on `Cone3D`
+    hypothesis and conclusion both hold at sizes; on `FlatMeridian` both fail.
 """
 from fractions import Fraction as F
 import json
@@ -437,6 +441,101 @@ def check_s2_bertrand_prime_route_fails():
             assert bad == [0], f"n={n}, p={p}: residues at valuation 0 separate the sheets"
 
 
+def _lean_L0(ring, n):
+    """`L0 ring n` and `finePooled n` of Obelisk/Readings/ProductChannel.lean, transcribed term
+    by term from `colL0`, as matrices on the valid sites: M[x'][x] = colL0 ring n x x'."""
+    radUp = lambda i: F(2 * (i + 1), 2 * i + 1) if ring else F(1)
+    radDn = lambda i: F(2 * i, 2 * i + 1) if ring else F(1)
+    sites = ([("E", i, j) for i in range(n) for j in range(i + 1)]
+             + [("I", i, j) for j in range(n) for i in range(j + 1)])
+    ix = {x: a for a, x in enumerate(sites)}
+    M = [[F(0)] * len(sites) for _ in sites]
+    for (sd, i, j) in sites:
+        dm = 2 if i == j else 1
+        mv = []
+        if sd == "E":
+            if i + 1 < n:  mv.append((("E", i + 1, j), dm * radUp(i)))
+            if j < i:      mv.append((("E", i - 1, j), dm * radDn(i)))
+            if j + 1 <= i: mv.append((("E", i, j + 1), F(dm)))
+            if 0 < j:      mv.append((("E", i, j - 1), F(dm)))
+        else:
+            if i + 1 <= j: mv.append((("I", i + 1, j), dm * radUp(i)))
+            if 0 < i:      mv.append((("I", i - 1, j), dm * radDn(i)))
+            if j + 1 < n:  mv.append((("I", i, j + 1), F(dm)))
+            if i < j:      mv.append((("I", i, j - 1), F(dm)))
+        for tgt, rate in mv:
+            M[ix[tgt]][ix[(sd, i, j)]] += rate
+            M[ix[(sd, i, j)]][ix[(sd, i, j)]] -= rate
+    R = [[F(0)] * len(sites) for _ in range(n)]
+    for a, (sd, i, j) in enumerate(sites):
+        R[i][a] += F(1, 2); R[j][a] += F(1, 2)
+    return sites, M, R
+
+
+def _nullspace(rows, ncols):
+    """A basis of {x : rows x = 0} over Q, by exact row reduction."""
+    A, piv, r = [list(row) for row in rows], [], 0
+    for c in range(ncols):
+        k = next((i for i in range(r, len(A)) if A[i][c] != 0), None)
+        if k is None:
+            continue
+        A[r], A[k] = A[k], A[r]
+        A[r] = [a / A[r][c] for a in A[r]]
+        for i in range(len(A)):
+            if i != r and A[i][c] != 0:
+                f = A[i][c]
+                A[i] = [a - f * b for a, b in zip(A[i], A[r])]
+        piv.append(c); r += 1
+    out = []
+    for c in range(ncols):
+        if c not in piv:
+            x = [F(0)] * ncols
+            x[c] = F(1)
+            for i, pc in enumerate(piv):
+                x[pc] = -A[i][c]
+            out.append(x)
+    return out
+
+
+def check_pbh_krylov_gate():
+    """Gate for `ObeliskV6/Analysis/KrylovPBH.lean` (run before the Lean was written).
+    The theorem: if no eigenvector of L0 (over C) is blind to the pooled sensor R, then no
+    nonzero vector v has R L0^k v = 0 for every k.
+    (a) Lean's operators are the arena's, not their transposes (`exact`, n = 2..6, both hosts).
+    (b) Cone3D(n), n = 2..5: ker L0 and ker R meet in 0 (`exact over Q at sizes`), and no vector
+        is blind over time (`modular-exact at sizes`, two primes).
+    (c) FlatMeridian(n), n = 2, 3, 4, the matched rival: ker R is carried into itself by L0 and
+        has dimension n^2 (`exact over Q at sizes`), so it holds blind eigenvectors and every
+        vector of it is blind over time; at n = 2 a rational one at eigenvalue -2 is exhibited.
+        The hypothesis and the conclusion both fail there, as they must."""
+    for ring, mk in ((True, H.Cone3D), (False, H.FlatMeridian)):
+        for n in range(2, 7):
+            sites, M, R = _lean_L0(ring, n)
+            h = mk(n)
+            L, P = E.generator(h, F(0)), E.fine_pooled(h)
+            hx = {x: a for a, x in enumerate(h.sites)}
+            assert sorted(sites) == sorted(h.sites)
+            assert all(M[a][b] == L[hx[x]][hx[y]] for a, x in enumerate(sites) for b, y in enumerate(sites)), \
+                f"Lean L0 differs from the arena generator on {mk.__name__}({n})"
+            assert all(R[k][a] == P[k][hx[x]] for k in range(n) for a, x in enumerate(sites))
+    for n in range(2, 6):
+        sites, M, R = _lean_L0(True, n)
+        N = len(sites)
+        assert _nullspace(M + R, N) == [], f"Cone3D({n}): a stationary vector is blind"
+        assert N - blind(M, R)[0][-1] == 0, f"Cone3D({n}): a vector is blind over time"
+    for n in (2, 3, 4):
+        sites, M, R = _lean_L0(False, n)
+        N = len(sites)
+        ker = _nullspace(R, N)
+        assert len(ker) == n * n
+        MK = [E.mv(M, x) for x in ker]
+        assert all(v == 0 for x in MK for v in E.mv(R, x)), f"FlatMeridian({n}): L0 moves ker R out of ker R"
+        assert N - blind(M, R)[0][-1] == n * n
+    sites, M, R = _lean_L0(False, 2)
+    shifted = [[M[a][b] + (2 if a == b else 0) for b in range(6)] for a in range(6)]
+    assert len(_nullspace(shifted + R, 6)) >= 1, "FlatMeridian(2): no blind eigenvector at -2"
+
+
 def main():
     check_saved_transport_certs()
     check_P1_P2_P3()
@@ -448,12 +547,14 @@ def main():
     check_outer_layer_deletion_fails()
     check_legendre_not_eigenbasis()
     check_s2_bertrand_prime_route_fails()
+    check_pbh_krylov_gate()
     print(
         "arena certs: ALL PASSED (transport n=4,8; Check R + all-n P1/P2/P3; "
         "Zero Blind Space & rival controls; PBH Schur n=2..6; allg holdout dets n=4..6; "
         "rank ladder n, 2n-1, 3n-2 at n=2..8; detailed balance n=2..8; "
         "negative certs: outer-layer deletion n=4..6, Legendre lift n=4, "
-        "Bertrand-prime route to (S2) n=3..5)"
+        "Bertrand-prime route to (S2) n=3..5; "
+        "PBH-to-Krylov gate: Lean L0 = arena generator n=2..6, Cone3D holds n=2..5, FlatMeridian fails n=2..4)"
     )
 
 

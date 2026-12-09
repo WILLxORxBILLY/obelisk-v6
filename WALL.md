@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9194 theorems, 3046 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9228 theorems, 3058 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -73544,3 +73544,356 @@ Definitions locked: `Bloch`.
 ### ObeliskV6.Analysis.V3.PolarBridge
 `ObeliskV6/Analysis/V3/PolarBridge.lean`
 Definitions locked: `PolarData`.
+
+### ObeliskV6.Analysis.KrylovPBH
+`ObeliskV6/Analysis/KrylovPBH.lean`
+Definitions locked: `Tri`, `extTri`, `sheetPair`, `pooledPair`, `ratHomComplex`, `SheetsDisjoint`, `sheetPairQ`, `pooledPairQ`, `sheetPairC`, `pooledPairC`, `res`, `unres`.
+- `ObeliskV6.Analysis.KrylovPBH.eq_zero_of_forall_pow_mem_ker` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.eq_zero_of_forall_pow_mem_ker.{u_1, u_2, u_3} {K : Type u_1} {V : Type u_2} {U : Type u_3}
+    [Field K] [IsAlgClosed K] [AddCommGroup V] [Module K V] [FiniteDimensional K V] [AddCommGroup U] [Module K U]
+    (L : Module.End K V) (R : V →ₗ[K] U) (hpbh : ∀ (μ : K) (w : V), (L : V → V) w = μ • w → (R : V → U) w = 0 → w = 0)
+    (v : V) (hv : ∀ (k : ℕ), (R : V → U) ((L ^ k : V → V) v) = 0) : v = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.complex_ker_trivial_of_rational` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.complex_ker_trivial_of_rational.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+    [DecidableEq ι] [Fintype κ] [DecidableEq κ] (f : (ι → ℚ) →ₗ[ℚ] ι → ℚ) (r : (ι → ℚ) →ₗ[ℚ] κ → ℚ)
+    (F : (ι → ℂ) →ₗ[ℂ] ι → ℂ) (Rr : (ι → ℂ) →ₗ[ℂ] κ → ℂ)
+    (hF :
+      ∀ (v : ι → ℚ),
+        ((F : (ι → ℂ) → ι → ℂ) fun (i : ι) => (↑(v i) : ℂ)) = fun (i : ι) => (↑((f : (ι → ℚ) → ι → ℚ) v i) : ℂ))
+    (hR :
+      ∀ (v : ι → ℚ),
+        ((Rr : (ι → ℂ) → κ → ℂ) fun (i : ι) => (↑(v i) : ℂ)) = fun (j : κ) => (↑((r : (ι → ℚ) → κ → ℚ) v j) : ℂ))
+    (hker : ∀ (v : ι → ℚ), (f : (ι → ℚ) → ι → ℚ) v = 0 → (r : (ι → ℚ) → κ → ℚ) v = 0 → v = 0) (w : ι → ℂ)
+    (h1 : (F : (ι → ℂ) → ι → ℂ) w = 0) (h2 : (Rr : (ι → ℂ) → κ → ℂ) w = 0) : w = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.rational_blind_eq_zero_of_complex_pbh` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.rational_blind_eq_zero_of_complex_pbh.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+    [DecidableEq ι] [Fintype κ] [DecidableEq κ] (f : (ι → ℚ) →ₗ[ℚ] ι → ℚ) (r : (ι → ℚ) →ₗ[ℚ] κ → ℚ)
+    (F : (ι → ℂ) →ₗ[ℂ] ι → ℂ) (Rr : (ι → ℂ) →ₗ[ℂ] κ → ℂ)
+    (hF :
+      ∀ (v : ι → ℚ),
+        ((F : (ι → ℂ) → ι → ℂ) fun (i : ι) => (↑(v i) : ℂ)) = fun (i : ι) => (↑((f : (ι → ℚ) → ι → ℚ) v i) : ℂ))
+    (hR :
+      ∀ (v : ι → ℚ),
+        ((Rr : (ι → ℂ) → κ → ℂ) fun (i : ι) => (↑(v i) : ℂ)) = fun (j : κ) => (↑((r : (ι → ℚ) → κ → ℚ) v j) : ℂ))
+    (hker : ∀ (v : ι → ℚ), (f : (ι → ℚ) → ι → ℚ) v = 0 → (r : (ι → ℚ) → κ → ℚ) v = 0 → v = 0)
+    (hpbh : ∀ (μ : ℂ), μ ≠ 0 → ∀ (w : ι → ℂ), (F : (ι → ℂ) → ι → ℂ) w = μ • w → (Rr : (ι → ℂ) → κ → ℂ) w = 0 → w = 0)
+    (v : ι → ℚ) (hv : ∀ (k : ℕ), (r : (ι → ℚ) → κ → ℚ) ((f ^ k : (ι → ℚ) → ι → ℚ) v) = 0) : v = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.extTri_cell` (axioms: none)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.extTri_cell {α : Type} [Lean.Grind.CommRing α] {n : ℕ}
+    (u : ObeliskV6.Analysis.KrylovPBH.Tri n → α) (x : ObeliskV6.Analysis.KrylovPBH.Tri n) :
+    ObeliskV6.Analysis.KrylovPBH.extTri u (↑(↑x : Fin n × Fin n).1 : ℕ) (↑(↑x : Fin n × Fin n).2 : ℕ) = u x
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.extTri_of_inTri` (axioms: none)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.extTri_of_inTri {α : Type} [Lean.Grind.CommRing α] {n : ℕ}
+    (u : ObeliskV6.Analysis.KrylovPBH.Tri n → α) (p q : ℕ) (h : Obelisk.Readings.ConeReductions.inTri n p q) :
+    ObeliskV6.Analysis.KrylovPBH.extTri u p q = u ⟨(⟨p, ⋯⟩, ⟨q, ⋯⟩), ⋯⟩
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.extTri_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.extTri_add {α : Type} [Lean.Grind.CommRing α] {n : ℕ}
+    (u v : ObeliskV6.Analysis.KrylovPBH.Tri n → α) (p q : ℕ) :
+    ObeliskV6.Analysis.KrylovPBH.extTri (fun (y : ObeliskV6.Analysis.KrylovPBH.Tri n) => u y + v y) p q =
+      ObeliskV6.Analysis.KrylovPBH.extTri u p q + ObeliskV6.Analysis.KrylovPBH.extTri v p q
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.extTri_mul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.extTri_mul_left {α : Type} [Lean.Grind.CommRing α] {n : ℕ} (c : α)
+    (u : ObeliskV6.Analysis.KrylovPBH.Tri n → α) (p q : ℕ) :
+    ObeliskV6.Analysis.KrylovPBH.extTri (fun (y : ObeliskV6.Analysis.KrylovPBH.Tri n) => c * u y) p q =
+      c * ObeliskV6.Analysis.KrylovPBH.extTri u p q
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.extTri_map` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.extTri_map {α : Type} [Lean.Grind.CommRing α] {n : ℕ}
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (u : ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) (p q : ℕ) :
+    ObeliskV6.Analysis.KrylovPBH.extTri (fun (y : ObeliskV6.Analysis.KrylovPBH.Tri n) => φ.toFun (u y)) p q =
+      φ.toFun (ObeliskV6.Analysis.KrylovPBH.extTri u p q)
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.triOp_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.triOp_add {α : Type} [Lean.Grind.CommRing α] (n : ℕ) (C : ℕ → ℕ → ℕ → ℕ → α)
+    (u v : ℕ → ℕ → α) (p q : ℕ) :
+    Obelisk.Readings.ConeReductions.triOp n C (fun (a b : ℕ) => u a b + v a b) p q =
+      Obelisk.Readings.ConeReductions.triOp n C u p q + Obelisk.Readings.ConeReductions.triOp n C v p q
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.triOp_mul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.triOp_mul_left {α : Type} [Lean.Grind.CommRing α] (n : ℕ) (C : ℕ → ℕ → ℕ → ℕ → α) (c : α)
+    (u : ℕ → ℕ → α) (p q : ℕ) :
+    Obelisk.Readings.ConeReductions.triOp n C (fun (a b : ℕ) => c * u a b) p q =
+      c * Obelisk.Readings.ConeReductions.triOp n C u p q
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.triP_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.triP_add {α : Type} [Lean.Grind.CommRing α] (half : α) (n : ℕ) (u v : ℕ → ℕ → α) (k : ℕ) :
+    Obelisk.Readings.ConeReductions.triP half n (fun (a b : ℕ) => u a b + v a b) k =
+      Obelisk.Readings.ConeReductions.triP half n u k + Obelisk.Readings.ConeReductions.triP half n v k
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.triP_mul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.triP_mul_left {α : Type} [Lean.Grind.CommRing α] (half : α) (n : ℕ) (c : α) (u : ℕ → ℕ → α)
+    (k : ℕ) :
+    Obelisk.Readings.ConeReductions.triP half n (fun (a b : ℕ) => c * u a b) k =
+      c * Obelisk.Readings.ConeReductions.triP half n u k
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.ratHom_map_triOp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.ratHom_map_triOp {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : ℕ) (K : ℕ → ℕ → ℕ → ℕ → ℚ) (u : ℕ → ℕ → ℚ) (p q : ℕ) :
+    φ.toFun (Obelisk.Readings.ConeReductions.triOp n K u p q) =
+      Obelisk.Readings.ConeReductions.triOp n (Obelisk.Readings.ConeReductions.liftKernel φ.toFun K)
+        (fun (a b : ℕ) => φ.toFun (u a b)) p q
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.ratHom_map_triP` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.ratHom_map_triP {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : ℕ) (u : ℕ → ℕ → ℚ) (k : ℕ) :
+    φ.toFun (Obelisk.Readings.ConeReductions.triP (1 / 2) n u k) =
+      Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n (fun (a b : ℕ) => φ.toFun (u a b)) k
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetPair_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetPair_add {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : ℕ)
+    (w w' : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → α) :
+    (ObeliskV6.Analysis.KrylovPBH.sheetPair φ n
+        fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) => w i + w' i) =
+      fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) =>
+      ObeliskV6.Analysis.KrylovPBH.sheetPair φ n w i + ObeliskV6.Analysis.KrylovPBH.sheetPair φ n w' i
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetPair_mul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetPair_mul_left {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : ℕ) (c : α)
+    (w : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → α) :
+    (ObeliskV6.Analysis.KrylovPBH.sheetPair φ n
+        fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) => c * w i) =
+      fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) =>
+      c * ObeliskV6.Analysis.KrylovPBH.sheetPair φ n w i
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.pooledPair_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.pooledPair_add {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : ℕ)
+    (w w' : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → α) :
+    (ObeliskV6.Analysis.KrylovPBH.pooledPair φ n
+        fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) => w i + w' i) =
+      fun (k : Fin n) =>
+      ObeliskV6.Analysis.KrylovPBH.pooledPair φ n w k + ObeliskV6.Analysis.KrylovPBH.pooledPair φ n w' k
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.pooledPair_mul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.pooledPair_mul_left {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : ℕ) (c : α)
+    (w : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → α) :
+    (ObeliskV6.Analysis.KrylovPBH.pooledPair φ n
+        fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) => c * w i) =
+      fun (k : Fin n) => c * ObeliskV6.Analysis.KrylovPBH.pooledPair φ n w k
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetPair_map` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetPair_map {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : ℕ)
+    (v : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) :
+    (ObeliskV6.Analysis.KrylovPBH.sheetPair φ n
+        fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) => φ.toFun (v i)) =
+      fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) =>
+      φ.toFun (ObeliskV6.Analysis.KrylovPBH.sheetPair Obelisk.Readings.ConeSpectralPBH.RatHom.id n v i)
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.pooledPair_map` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.pooledPair_map {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : ℕ)
+    (v : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) :
+    (ObeliskV6.Analysis.KrylovPBH.pooledPair φ n
+        fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) => φ.toFun (v i)) =
+      fun (k : Fin n) =>
+      φ.toFun (ObeliskV6.Analysis.KrylovPBH.pooledPair Obelisk.Readings.ConeSpectralPBH.RatHom.id n v k)
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.res_unres` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.res_unres (n : ℕ)
+    (u : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) :
+    ObeliskV6.Analysis.KrylovPBH.res n (ObeliskV6.Analysis.KrylovPBH.unres n u) = u
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.res_L0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.res_L0 (n : ℕ) (hn : 1 ≤ n) (v : Obelisk.Readings.ProductChannel.Vec) :
+    ObeliskV6.Analysis.KrylovPBH.res n (Obelisk.Readings.ProductChannel.L0 true n v) =
+      (ObeliskV6.Analysis.KrylovPBH.sheetPairQ n :
+          (ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) →
+            ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ)
+        (ObeliskV6.Analysis.KrylovPBH.res n v)
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.pooledPairQ_res` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.pooledPairQ_res (n : ℕ) (v : Obelisk.Readings.ProductChannel.Vec) (k : Fin n) :
+    (ObeliskV6.Analysis.KrylovPBH.pooledPairQ n :
+          (ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) → Fin n → ℚ)
+        (ObeliskV6.Analysis.KrylovPBH.res n v) k =
+      Obelisk.Readings.ProductChannel.finePooled n v (↑k : ℕ)
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.res_iterOp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.res_iterOp (n : ℕ) (hn : 1 ≤ n) (v : Obelisk.Readings.ProductChannel.Vec) (k : ℕ) :
+    ObeliskV6.Analysis.KrylovPBH.res n
+        (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) k v) =
+      (ObeliskV6.Analysis.KrylovPBH.sheetPairQ n ^ k :
+          (ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) →
+            ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ)
+        (ObeliskV6.Analysis.KrylovPBH.res n v)
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetPairQ_ker` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetPairQ_ker (n : ℕ) (hn : 2 ≤ n)
+    (u : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ)
+    (h1 :
+      (ObeliskV6.Analysis.KrylovPBH.sheetPairQ n :
+            (ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) →
+              ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ)
+          u =
+        0)
+    (h2 :
+      (ObeliskV6.Analysis.KrylovPBH.pooledPairQ n :
+            (ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) → Fin n → ℚ)
+          u =
+        0) :
+    u = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetPairC_cast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetPairC_cast (n : ℕ)
+    (v : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) :
+    ((ObeliskV6.Analysis.KrylovPBH.sheetPairC n :
+          (ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℂ) →
+            ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℂ)
+        fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) => (↑(v i) : ℂ)) =
+      fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) =>
+      (↑((ObeliskV6.Analysis.KrylovPBH.sheetPairQ n :
+              (ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) →
+                ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ)
+            v i) :
+        ℂ)
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.pooledPairC_cast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.pooledPairC_cast (n : ℕ)
+    (v : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) :
+    ((ObeliskV6.Analysis.KrylovPBH.pooledPairC n :
+          (ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℂ) → Fin n → ℂ)
+        fun (i : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n) => (↑(v i) : ℂ)) =
+      fun (k : Fin n) =>
+      (↑((ObeliskV6.Analysis.KrylovPBH.pooledPairQ n :
+              (ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℚ) → Fin n → ℚ)
+            v k) :
+        ℂ)
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetPairC_pbh` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetPairC_pbh (n : ℕ) (hn : 2 ≤ n) (hS2 : ObeliskV6.Analysis.KrylovPBH.SheetsDisjoint n)
+    (μ : ℂ) (hμ : μ ≠ 0) (w : ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℂ)
+    (h1 :
+      (ObeliskV6.Analysis.KrylovPBH.sheetPairC n :
+            (ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℂ) →
+              ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℂ)
+          w =
+        μ • w)
+    (h2 :
+      (ObeliskV6.Analysis.KrylovPBH.pooledPairC n :
+            (ObeliskV6.Analysis.KrylovPBH.Tri n ⊕ ObeliskV6.Analysis.KrylovPBH.Tri n → ℂ) → Fin n → ℂ)
+          w =
+        0) :
+    w = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero (n : ℕ) (hn : 2 ≤ n)
+    (hS2 : ObeliskV6.Analysis.KrylovPBH.SheetsDisjoint n) (v : Obelisk.Readings.ProductChannel.Vec)
+    (hblind :
+      ∀ (k m : ℕ),
+        m < n →
+          Obelisk.Readings.ProductChannel.finePooled n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) k v) m =
+            0)
+    (s : Obelisk.Readings.ProductChannel.Side) (i j : ℕ) : Obelisk.Readings.ProductChannel.validSite n s i j → v s i j = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.cone_blindFlag_all_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.cone_blindFlag_all_eq_zero (n : ℕ) (hn : 2 ≤ n)
+    (hS2 : ObeliskV6.Analysis.KrylovPBH.SheetsDisjoint n) (v : Obelisk.Readings.ProductChannel.Vec)
+    (hv : ∀ (k : ℕ), Obelisk.Readings.ConeReductions.ConeBlindFlag n k v) (s : Obelisk.Readings.ProductChannel.Side)
+    (i j : ℕ) : Obelisk.Readings.ProductChannel.validSite n s i j → v s i j = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_two_eigenvalue` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_two_eigenvalue (lam : ℂ) (hlam : lam ≠ 0)
+    (h :
+      Obelisk.Readings.ConeJointPBH.HasSheetEig ObeliskV6.Analysis.KrylovPBH.ratHomComplex 2 lam
+        (Obelisk.Readings.ConeReductions.sheetLEKernel 2)) :
+    3 * lam ^ 2 + 23 * lam + 40 = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_two_eigenvalue` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_two_eigenvalue (lam : ℂ) (hlam : lam ≠ 0)
+    (h :
+      Obelisk.Readings.ConeJointPBH.HasSheetEig ObeliskV6.Analysis.KrylovPBH.ratHomComplex 2 lam
+        (Obelisk.Readings.ConeReductions.sheetLITKernel 2)) :
+    3 * lam ^ 2 + 19 * lam + 24 = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetsDisjoint_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetsDisjoint_two : ObeliskV6.Analysis.KrylovPBH.SheetsDisjoint 2
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_two (v : Obelisk.Readings.ProductChannel.Vec)
+    (hblind :
+      ∀ (k m : ℕ),
+        m < 2 →
+          Obelisk.Readings.ProductChannel.finePooled 2
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true 2) k v) m =
+            0)
+    (s : Obelisk.Readings.ProductChannel.Side) (i j : ℕ) : Obelisk.Readings.ProductChannel.validSite 2 s i j → v s i j = 0
+  ```
