@@ -70,6 +70,7 @@ import Obelisk.Readings.RingChains
 import Obelisk.Readings.ConeReductions
 import Obelisk.Readings.ConeSpectralPBH
 import Obelisk.Readings.ConePBHClosure
+import Obelisk.Readings.ConeJointPBH
 import Obelisk.Readings.Pairing.CellSites
 import Obelisk.Readings.Pairing.Chain
 import Obelisk.Readings.Pairing.FMove
