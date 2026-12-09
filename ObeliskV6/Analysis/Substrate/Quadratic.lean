@@ -15,9 +15,10 @@ setpoint arms (`Setpoints.lean`, `Polarity.lean`), convex polarity between the c
 balls (`Dual.lean`), and in the concrete 3D spin factor `Spin3` (`SpinFactor.lean`) the flat
 surface forms (`Circular.lean`) and `1 : 2 : 3` pushforward volumes (`Volumes.lean`).
 
-Scope note: finite-dimensional extraction of `τ` as normalized endomorphism trace `Tr L(x) / dim E`
-from the subspace condition `x² ∈ ℝe + ℝx`, and the special-automorphism theorem forcing
-`dim (ker τ) = 2` when `Aut₁(E)` is abelian and nontrivial, are not formalized in this directory.
+Scope note: both the extraction of a canonical `QuadraticLaw` and normalized endomorphism trace
+`τ(x) = Tr L(x) / dim E` from the pure subspace condition `x² ∈ ℝe + ℝx` (`e ≠ 0`), and the
+special-automorphism theorem forcing `dim (ker τ) = 2` (hence `dim E = 3`) when `Aut₁(E)` is
+abelian and nontrivial, are formalized in `AutDimension.lean`.
 -/
 
 namespace Obelisk.Substrate
