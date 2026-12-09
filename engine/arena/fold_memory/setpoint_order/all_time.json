@@ -1,0 +1,61 @@
+{
+  "absolute_error_denominator": 10000000000,
+  "graphs": {
+    "fitted.json": {
+      "curvatures_at_zero": [
+        "9121792/1575",
+        "119782823804877412635739577255773872926990328111993166190962871307945157560731728829061266287/14188393794285603158007927224853151090531507598876953125000000000000000000000000000000000"
+      ],
+      "decision": "fails",
+      "equilibrium": "10/77",
+      "finite_intervals": 1536,
+      "first_failing_grid_read": {
+        "fitted": [
+          9746238836,
+          9746238837
+        ],
+        "native": [
+          9769461491,
+          9769461492
+        ],
+        "time": "3/8192"
+      },
+      "initial_read": "16/15",
+      "interval_at_largest_upper": [
+        "5/1024",
+        "41/8192"
+      ],
+      "largest_grid_lower": 127450958,
+      "largest_interval_upper": 127608211,
+      "states": 10,
+      "tail_from": "1",
+      "tail_upper": 8946,
+      "time_at_largest_grid_lower": "41/8192",
+      "uniform_upper": 127608211
+    },
+    "uniform_fit.json": {
+      "curvatures_at_zero": [
+        "9121792/1575",
+        "131523863805165162148440553076731205829168138365550115789696208056333/22882751669251833636043090820312500000000000000000000000000000000"
+      ],
+      "decision": "uniform fit",
+      "equilibrium": "10/77",
+      "finite_intervals": 1536,
+      "first_failing_grid_read": null,
+      "initial_read": "16/15",
+      "interval_at_largest_upper": [
+        "317/1024",
+        "159/512"
+      ],
+      "largest_grid_lower": 2049279,
+      "largest_interval_upper": 2061645,
+      "states": 8,
+      "tail_from": "1",
+      "tail_upper": 8946,
+      "time_at_largest_grid_lower": "319/1024",
+      "uniform_upper": 2061645
+    }
+  },
+  "subdivisions_per_dyadic_block": 256,
+  "threshold": "1/500"
+}

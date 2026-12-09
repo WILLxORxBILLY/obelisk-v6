@@ -1,0 +1,13 @@
+d = 2 exact all-weight algebraic gate (GTVW = 24, Enriques = 12):
+  GTVW = M2|T          Num == 24 * eta^6 * etabar^6  (all weights: EXACT)
+  Enriques = F1|M1     Num == 12 * eta^6 * etabar^6  (all weights: EXACT)
+gate passed
+
+d = 4 exact all-weight algebraic proof for the seven supersymmetric orbits:
+  orbit   92 (size   3)  Num == 576 * eta^12 * etabar^12  (all weights: EXACT)
+  orbit  402 (size  48)  Num == 288 * eta^12 * etabar^12  (all weights: EXACT)
+  orbit  468 (size  96)  Num == 288 * eta^12 * etabar^12  (all weights: EXACT)
+  orbit  475 (size   6)  Num == 288 * eta^12 * etabar^12  (all weights: EXACT)  [perfect square over Z[A,B,Ab,Bb], non-product N=(4,4)]
+  orbit  824 (size 192)  Num == 144 * eta^12 * etabar^12  (all weights: EXACT)
+  orbit  864 (size 192)  Num == 144 * eta^12 * etabar^12  (all weights: EXACT)
+  orbit  931 (size 192)  Num == 144 * eta^12 * etabar^12  (all weights: EXACT)

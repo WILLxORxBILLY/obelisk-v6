@@ -4,6 +4,7 @@ import ObeliskV6.Forms.Bilinear
 import ObeliskV6.Forms.PrimeSquare
 import ObeliskV6.Forms.Mu4
 import ObeliskV6.Forms.Orthogonal
+import ObeliskV6.Forms.SpinOrbit475
 
 /-! # Guardrails for the layer `Forms`. See `Guardrails.lean` for the rules. -/
 
@@ -900,3 +901,746 @@ info: ObeliskV6.Forms.Orthogonal.kerCount_one_iff :
 -/
 #guard_msgs in
 #check ObeliskV6.Forms.Orthogonal.kerCount_one_iff
+
+/-! ## ObeliskV6.Forms.Hyperbolic — `ObeliskV6/Forms/Hyperbolic.lean` -/
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.filter_flatMap' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.filter_flatMap
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.filter_flatMap {α β : Type} (p : β → Bool) (f : α → List β) (l : List α) :
+  List.filter p (List.flatMap f l) = List.flatMap (fun (a : α) => List.filter p (f a)) l
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.filter_flatMap
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.length_flatMap_const' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.length_flatMap_const
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.length_flatMap_const {α β : Type} (c : Nat) (f : α → List β) (l : List α) :
+  (∀ (a : α), a ∈ l → (f a).length = c) → (List.flatMap f l).length = l.length * c
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.length_flatMap_const
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.flatMap_ite_filter' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.flatMap_ite_filter
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.flatMap_ite_filter {α β : Type} (p : α → Bool) (g : α → List β) (l : List α) :
+  List.flatMap (fun (a : α) => if p a = true then g a else []) l = List.flatMap g (List.filter p l)
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.flatMap_ite_filter
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.count_mult_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.count_mult_step
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.count_mult_step (q m : Nat) (hm : 0 < m) :
+  (List.filter (fun (x : Nat) => x % m == 0) (List.range ((q + 1) * m))).length =
+    (List.filter (fun (x : Nat) => x % m == 0) (List.range (q * m))).length + 1
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.count_mult_step
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.count_mult' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.count_mult
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.count_mult (q m : Nat) (hm : 0 < m) :
+  (List.filter (fun (x : Nat) => x % m == 0) (List.range (q * m))).length = q
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.count_mult
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.Ld_size_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.Ld_size_all
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.Ld_size_all (n d : Nat) (hn : 0 < n) (hd : d ∣ n) :
+  (ObeliskV6.Forms.Hyperbolic.Ldlist n d).length = n
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.Ld_size_all
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.nat_bezout_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.nat_bezout_mod
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.nat_bezout_mod (n : Nat) (hn : 0 < n) (s g a : Nat) :
+  g + a ≤ s → ∃ (u : Nat), ∃ (v : Nat), (u * g + v * a) % n = g.gcd a % n
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.nat_bezout_mod
+
+/--
+info: def ObeliskV6.Forms.Hyperbolic.mulP : Nat → Nat → Nat × Nat → Nat × Nat :=
+fun (n x : Nat) (x_1 : Nat × Nat) =>
+  Nat.brecOn (motive := fun (x : Nat) => Nat × Nat → Nat × Nat) x (ObeliskV6.Forms.Hyperbolic.mulP._f n) x_1
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.Hyperbolic.mulP
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.mulP_fst' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.mulP_fst
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.mulP_fst (n : Nat) (hn : 0 < n) (x : Nat × Nat) (u : Nat) :
+  (ObeliskV6.Forms.Hyperbolic.mulP n u x).fst = u * x.fst % n
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.mulP_fst
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.mulP_mem' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.mulP_mem
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.mulP_mem (n : Nat) (L : List (Nat × Nat)) (h0 : (0, 0) ∈ L)
+  (hcl : ∀ (x : Nat × Nat), x ∈ L → ∀ (y : Nat × Nat), y ∈ L → ObeliskV6.Forms.addP n x y ∈ L) (x : Nat × Nat)
+  (hx : x ∈ L) (u : Nat) : ObeliskV6.Forms.Hyperbolic.mulP n u x ∈ L
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.mulP_mem
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.choose_sublist' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.choose_sublist
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.choose_sublist {α : Type} (k : Nat) (U L : List α) :
+  L ∈ ObeliskV6.Forms.choose k U → L.Sublist U ∧ L.length = k
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.choose_sublist
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.range_nodup' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.range_nodup
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.range_nodup (n : Nat) : (List.range n).Nodup
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.range_nodup
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.nodup_pair_right' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.nodup_pair_right
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.nodup_pair_right (a : Nat) (l : List Nat) :
+  l.Nodup → (List.map (fun (b : Nat) => (a, b)) l).Nodup
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.nodup_pair_right
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.allPairs_nodup' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.allPairs_nodup
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.allPairs_nodup (n : Nat) : (ObeliskV6.Forms.allPairs n).Nodup
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.allPairs_nodup
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.nodup_sublist_subset_length_le' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.nodup_sublist_subset_length_le
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.nodup_sublist_subset_length_le {α : Type} (U L₁ L₂ : List α) :
+  U.Nodup → L₁.Sublist U → L₂.Sublist U → (∀ (x : α), x ∈ L₁ → x ∈ L₂) → L₁.length ≤ L₂.length
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.nodup_sublist_subset_length_le
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.sublist_eq_of_subset_of_length' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.sublist_eq_of_subset_of_length
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.sublist_eq_of_subset_of_length {α : Type} (U L₁ L₂ : List α) :
+  U.Nodup → L₁.Sublist U → L₂.Sublist U → (∀ (x : α), x ∈ L₁ → x ∈ L₂) → L₂.length ≤ L₁.length → L₁ = L₂
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.sublist_eq_of_subset_of_length
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.foldl_gcd_dvd' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.foldl_gcd_dvd
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.foldl_gcd_dvd (xs : List (Nat × Nat)) (g : Nat) :
+  List.foldl (fun (acc : Nat) (z : Nat × Nat) => acc.gcd z.fst) g xs ∣ g
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.foldl_gcd_dvd
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.fold_gcd_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.fold_gcd_witness
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.fold_gcd_witness (n : Nat) (hn : 0 < n) (L : List (Nat × Nat)) (h0 : (0, 0) ∈ L)
+  (hcl : ∀ (x : Nat × Nat), x ∈ L → ∀ (y : Nat × Nat), y ∈ L → ObeliskV6.Forms.addP n x y ∈ L) (M : List (Nat × Nat))
+  (g : Nat) :
+  (∀ (x : Nat × Nat), x ∈ M → x ∈ L) →
+    g ∣ n →
+      (∃ (b : Nat), (g % n, b) ∈ L) →
+        have d := List.foldl (fun (acc : Nat) (x : Nat × Nat) => acc.gcd x.fst) g M;
+        d ∣ n ∧ (∀ (x : Nat × Nat), x ∈ M → d ∣ x.fst) ∧ ∃ (b : Nat), (d % n, b) ∈ L
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.fold_gcd_witness
+
+/--
+info: 'ObeliskV6.Forms.Hyperbolic.all_are_Ld_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.Hyperbolic.all_are_Ld_all
+
+/--
+info: ObeliskV6.Forms.Hyperbolic.all_are_Ld_all (n : Nat) :
+  ((ObeliskV6.Forms.Hyperbolic.lagrangians n).all fun (L : List (Nat × Nat)) =>
+      (ObeliskV6.Forms.Hyperbolic.divisors n).any fun (d : Nat) => ObeliskV6.Forms.Hyperbolic.Ldlist n d == L) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.Hyperbolic.all_are_Ld_all
+
+/-! ## ObeliskV6.Forms.PrimeSquare — `ObeliskV6/Forms/PrimeSquare.lean` -/
+
+/--
+info: def ObeliskV6.Forms.PrimeSquare.IsPrime : Nat → Prop :=
+fun (p : Nat) => 2 ≤ p ∧ ∀ (d : Nat), d ∣ p → d = 1 ∨ d = p
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.PrimeSquare.IsPrime
+
+/--
+info: 'ObeliskV6.Forms.PrimeSquare.prime_coprime_of_not_dvd' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.PrimeSquare.prime_coprime_of_not_dvd
+
+/--
+info: ObeliskV6.Forms.PrimeSquare.prime_coprime_of_not_dvd {p x : Nat} (hp : ObeliskV6.Forms.PrimeSquare.IsPrime p)
+  (hnd : ¬p ∣ x) : p.Coprime x
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.PrimeSquare.prime_coprime_of_not_dvd
+
+/--
+info: 'ObeliskV6.Forms.PrimeSquare.prime_sq_isotropic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.PrimeSquare.prime_sq_isotropic_iff
+
+/--
+info: ObeliskV6.Forms.PrimeSquare.prime_sq_isotropic_iff (p k x : Nat) (hp : ObeliskV6.Forms.PrimeSquare.IsPrime p)
+  (hk : k.Coprime p) : p * p ∣ k * (x * x) ↔ p ∣ x
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.PrimeSquare.prime_sq_isotropic_iff
+
+/--
+info: 'ObeliskV6.Forms.PrimeSquare.filter_range_p2_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.PrimeSquare.filter_range_p2_iso
+
+/--
+info: ObeliskV6.Forms.PrimeSquare.filter_range_p2_iso (p k : Nat) (hp : ObeliskV6.Forms.PrimeSquare.IsPrime p)
+  (hk : k.Coprime p) :
+  List.filter (fun (x : Nat) => k * x * x % (p * p) == 0) (List.range (p * p)) =
+    List.map (fun (i : Nat) => p * i) (List.range p)
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.PrimeSquare.filter_range_p2_iso
+
+/--
+info: 'ObeliskV6.Forms.PrimeSquare.subs_full_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.PrimeSquare.subs_full_length
+
+/--
+info: ObeliskV6.Forms.PrimeSquare.subs_full_length {α : Type} (l : List α) :
+  List.filter (fun (s : List α) => s.length == l.length) (ObeliskV6.Forms.subs l) = [l]
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.PrimeSquare.subs_full_length
+
+/--
+info: 'ObeliskV6.Forms.PrimeSquare.p2_unique_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.PrimeSquare.p2_unique_all
+
+/--
+info: ObeliskV6.Forms.PrimeSquare.p2_unique_all (p k : Nat) (hp : ObeliskV6.Forms.PrimeSquare.IsPrime p) (hk : k.Coprime p) :
+  ObeliskV6.Forms.PrimeSquare.lagrP2 p k = [List.map (fun (i : Nat) => p * i) (List.range p)]
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.PrimeSquare.p2_unique_all
+
+/-! ## ObeliskV6.Forms.SpinOrbit475 — `ObeliskV6/Forms/SpinOrbit475.lean` -/
+
+/--
+info: @[reducible] def ObeliskV6.Forms.SpinOrbit475.Word8 : Type :=
+List Nat
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.Word8
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.addW : ObeliskV6.Forms.SpinOrbit475.Word8 →
+  ObeliskV6.Forms.SpinOrbit475.Word8 → ObeliskV6.Forms.SpinOrbit475.Word8 :=
+fun (u v : ObeliskV6.Forms.SpinOrbit475.Word8) => List.zipWith (fun (x y : Nat) => (x + y) % 4) u v
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.addW
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.smulW : Nat →
+  ObeliskV6.Forms.SpinOrbit475.Word8 → ObeliskV6.Forms.SpinOrbit475.Word8 :=
+fun (k : Nat) (u : ObeliskV6.Forms.SpinOrbit475.Word8) => List.map (fun (x : Nat) => k * x % 4) u
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.smulW
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.q4 : ObeliskV6.Forms.SpinOrbit475.Word8 → Nat :=
+fun (w : ObeliskV6.Forms.SpinOrbit475.Word8) =>
+  (List.getD w 0 0 * List.getD w 4 0 + List.getD w 1 0 * List.getD w 5 0 + List.getD w 2 0 * List.getD w 6 0 +
+      List.getD w 3 0 * List.getD w 7 0) %
+    4
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.q4
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.beta4 : ObeliskV6.Forms.SpinOrbit475.Word8 →
+  ObeliskV6.Forms.SpinOrbit475.Word8 → Nat :=
+fun (u v : ObeliskV6.Forms.SpinOrbit475.Word8) =>
+  (List.getD u 0 0 * List.getD v 4 0 + List.getD u 4 0 * List.getD v 0 0 + List.getD u 1 0 * List.getD v 5 0 +
+              List.getD u 5 0 * List.getD v 1 0 +
+            List.getD u 2 0 * List.getD v 6 0 +
+          List.getD u 6 0 * List.getD v 2 0 +
+        List.getD u 3 0 * List.getD v 7 0 +
+      List.getD u 7 0 * List.getD v 3 0) %
+    4
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.beta4
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.nu475 : ObeliskV6.Forms.SpinOrbit475.Word8 :=
+[0, 0, 0, 0, 0, 2, 2, 0]
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.nu475
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.orbit475Gens : List ObeliskV6.Forms.SpinOrbit475.Word8 :=
+[[1, 1, 0, 0, 1, 1, 0, 0], [3, 3, 2, 2, 1, 1, 0, 0], [3, 1, 0, 0, 3, 1, 0, 0], [3, 0, 3, 0, 1, 0, 1, 0],
+  [3, 0, 2, 1, 1, 0, 0, 1]]
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.orbit475Gens
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.getDigit : Nat → Nat → Nat :=
+fun (w i : Nat) => w >>> (2 * i) &&& 3
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.getDigit
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.addPacked : Nat → Nat → Nat :=
+fun (u v : Nat) =>
+  List.foldl
+    (fun (acc i : Nat) =>
+      acc ||| ((ObeliskV6.Forms.SpinOrbit475.getDigit u i + ObeliskV6.Forms.SpinOrbit475.getDigit v i) % 4) <<< (2 * i))
+    0 (List.range 8)
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.addPacked
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.packWord : ObeliskV6.Forms.SpinOrbit475.Word8 → Nat :=
+fun (l : ObeliskV6.Forms.SpinOrbit475.Word8) =>
+  List.foldl (fun (acc i : Nat) => acc ||| (List.getD l i 0 % 4) <<< (2 * i)) 0 (List.range 8)
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.packWord
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.q4P : Nat → Nat :=
+fun (w : Nat) =>
+  (ObeliskV6.Forms.SpinOrbit475.getDigit w 0 * ObeliskV6.Forms.SpinOrbit475.getDigit w 4 +
+          ObeliskV6.Forms.SpinOrbit475.getDigit w 1 * ObeliskV6.Forms.SpinOrbit475.getDigit w 5 +
+        ObeliskV6.Forms.SpinOrbit475.getDigit w 2 * ObeliskV6.Forms.SpinOrbit475.getDigit w 6 +
+      ObeliskV6.Forms.SpinOrbit475.getDigit w 3 * ObeliskV6.Forms.SpinOrbit475.getDigit w 7) %
+    4
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.q4P
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.beta4P : Nat → Nat → Nat :=
+fun (u v : Nat) =>
+  (ObeliskV6.Forms.SpinOrbit475.getDigit u 0 * ObeliskV6.Forms.SpinOrbit475.getDigit v 4 +
+                  ObeliskV6.Forms.SpinOrbit475.getDigit u 4 * ObeliskV6.Forms.SpinOrbit475.getDigit v 0 +
+                ObeliskV6.Forms.SpinOrbit475.getDigit u 1 * ObeliskV6.Forms.SpinOrbit475.getDigit v 5 +
+              ObeliskV6.Forms.SpinOrbit475.getDigit u 5 * ObeliskV6.Forms.SpinOrbit475.getDigit v 1 +
+            ObeliskV6.Forms.SpinOrbit475.getDigit u 2 * ObeliskV6.Forms.SpinOrbit475.getDigit v 6 +
+          ObeliskV6.Forms.SpinOrbit475.getDigit u 6 * ObeliskV6.Forms.SpinOrbit475.getDigit v 2 +
+        ObeliskV6.Forms.SpinOrbit475.getDigit u 3 * ObeliskV6.Forms.SpinOrbit475.getDigit v 7 +
+      ObeliskV6.Forms.SpinOrbit475.getDigit u 7 * ObeliskV6.Forms.SpinOrbit475.getDigit v 3) %
+    4
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.beta4P
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.orbit475GensP : List Nat :=
+List.map ObeliskV6.Forms.SpinOrbit475.packWord ObeliskV6.Forms.SpinOrbit475.orbit475Gens
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.orbit475GensP
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.expandGenP : List Nat → Nat → List Nat :=
+fun (words : List Nat) (g : Nat) =>
+  have g2 := ObeliskV6.Forms.SpinOrbit475.addPacked g g;
+  have g3 := ObeliskV6.Forms.SpinOrbit475.addPacked g2 g;
+  List.foldl
+    (fun (acc : List Nat) (w : Nat) =>
+      have l1 := if acc.contains w = true then acc else w :: acc;
+      have w1 := ObeliskV6.Forms.SpinOrbit475.addPacked w g;
+      have l2 := if l1.contains w1 = true then l1 else w1 :: l1;
+      have w2 := ObeliskV6.Forms.SpinOrbit475.addPacked w g2;
+      have l3 := if l2.contains w2 = true then l2 else w2 :: l2;
+      have w3 := ObeliskV6.Forms.SpinOrbit475.addPacked w g3;
+      if l3.contains w3 = true then l3 else w3 :: l3)
+    [] words
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.expandGenP
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.orbit475P : List Nat :=
+List.foldl ObeliskV6.Forms.SpinOrbit475.expandGenP [0] ObeliskV6.Forms.SpinOrbit475.orbit475GensP
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.orbit475P
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.nu475P : Nat :=
+ObeliskV6.Forms.SpinOrbit475.packWord ObeliskV6.Forms.SpinOrbit475.nu475
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.nu475P
+
+/--
+info: 'ObeliskV6.Forms.SpinOrbit475.orbit475_size' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.SpinOrbit475.orbit475_size
+
+/--
+info: ObeliskV6.Forms.SpinOrbit475.orbit475_size :
+  ObeliskV6.Forms.SpinOrbit475.orbit475P.length = 256 ∧ ObeliskV6.Forms.SpinOrbit475.orbit475P.Nodup
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.SpinOrbit475.orbit475_size
+
+/--
+info: 'ObeliskV6.Forms.SpinOrbit475.orbit475_closed' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.SpinOrbit475.orbit475_closed
+
+/--
+info: ObeliskV6.Forms.SpinOrbit475.orbit475_closed :
+  have cs := ObeliskV6.Forms.SpinOrbit475.orbit475P;
+  have gs := ObeliskV6.Forms.SpinOrbit475.orbit475GensP;
+  cs.contains 0 = true ∧
+    (cs.all fun (u : Nat) => gs.all fun (g : Nat) => cs.contains (ObeliskV6.Forms.SpinOrbit475.addPacked u g)) = true
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.SpinOrbit475.orbit475_closed
+
+/--
+info: 'ObeliskV6.Forms.SpinOrbit475.orbit475_self_dual_odd' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.SpinOrbit475.orbit475_self_dual_odd
+
+/--
+info: ObeliskV6.Forms.SpinOrbit475.orbit475_self_dual_odd :
+  have cs := ObeliskV6.Forms.SpinOrbit475.orbit475P;
+  have gs := ObeliskV6.Forms.SpinOrbit475.orbit475GensP;
+  (cs.all fun (u : Nat) => gs.all fun (g : Nat) => ObeliskV6.Forms.SpinOrbit475.beta4P u g == 0) = true ∧
+    (gs.all fun (u : Nat) => gs.all fun (v : Nat) => ObeliskV6.Forms.SpinOrbit475.beta4P u v == 0) = true ∧
+      (cs.all fun (u : Nat) => ObeliskV6.Forms.SpinOrbit475.q4P u == 0 || ObeliskV6.Forms.SpinOrbit475.q4P u == 2) =
+          true ∧
+        (cs.any fun (u : Nat) => ObeliskV6.Forms.SpinOrbit475.q4P u == 2) = true
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.SpinOrbit475.orbit475_self_dual_odd
+
+/--
+info: 'ObeliskV6.Forms.SpinOrbit475.orbit475_non_product_chiral_supports' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.SpinOrbit475.orbit475_non_product_chiral_supports
+
+/--
+info: ObeliskV6.Forms.SpinOrbit475.orbit475_non_product_chiral_supports :
+  have cs := ObeliskV6.Forms.SpinOrbit475.orbit475P;
+  cs.contains (ObeliskV6.Forms.SpinOrbit475.packWord [1, 1, 0, 0, 1, 1, 0, 0]) = true ∧
+    cs.contains (ObeliskV6.Forms.SpinOrbit475.packWord [0, 0, 1, 1, 0, 0, 1, 1]) = true ∧
+      cs.contains (ObeliskV6.Forms.SpinOrbit475.packWord [1, 0, 1, 0, 3, 0, 3, 0]) = true ∧
+        cs.contains (ObeliskV6.Forms.SpinOrbit475.packWord [0, 1, 0, 1, 0, 3, 0, 3]) = true ∧
+          cs.contains (ObeliskV6.Forms.SpinOrbit475.packWord [1, 0, 1, 0, 1, 0, 1, 0]) = false
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.SpinOrbit475.orbit475_non_product_chiral_supports
+
+/--
+info: 'ObeliskV6.Forms.SpinOrbit475.orbit475_ramond_shift' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.SpinOrbit475.orbit475_ramond_shift
+
+/--
+info: ObeliskV6.Forms.SpinOrbit475.orbit475_ramond_shift :
+  have cs := ObeliskV6.Forms.SpinOrbit475.orbit475P;
+  have nu := ObeliskV6.Forms.SpinOrbit475.nu475P;
+  (cs.all fun (c : Nat) => ObeliskV6.Forms.SpinOrbit475.beta4P nu c == ObeliskV6.Forms.SpinOrbit475.q4P c) = true
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.SpinOrbit475.orbit475_ramond_shift
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.blockKind : Nat → Nat → Nat :=
+fun (a b : Nat) =>
+  match a % 4, b % 4 with
+  | 0, 0 => 0
+  | 2, 2 => 1
+  | 0, 2 => 2
+  | 2, 0 => 2
+  | 1, 1 => 3
+  | 3, 3 => 3
+  | 1, 3 => 4
+  | 3, 1 => 4
+  | 0, 1 => 5
+  | 0, 3 => 5
+  | 1, 0 => 5
+  | 3, 0 => 5
+  | x, x_1 => 6
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.blockKind
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.sortInsert : Nat → List Nat → List Nat :=
+fun (x : Nat) (x_1 : List Nat) => List.brecOn x_1 (ObeliskV6.Forms.SpinOrbit475.sortInsert._f x)
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.sortInsert
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.sortList : List Nat → List Nat :=
+fun (x : List Nat) => List.brecOn x ObeliskV6.Forms.SpinOrbit475.sortList._f
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.sortList
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.wordMonomialP : Nat → List Nat :=
+fun (c : Nat) =>
+  have s := ObeliskV6.Forms.SpinOrbit475.addPacked c ObeliskV6.Forms.SpinOrbit475.nu475P;
+  ObeliskV6.Forms.SpinOrbit475.sortList
+    [ObeliskV6.Forms.SpinOrbit475.blockKind (ObeliskV6.Forms.SpinOrbit475.getDigit s 0)
+        (ObeliskV6.Forms.SpinOrbit475.getDigit s 4),
+      ObeliskV6.Forms.SpinOrbit475.blockKind (ObeliskV6.Forms.SpinOrbit475.getDigit s 1)
+        (ObeliskV6.Forms.SpinOrbit475.getDigit s 5),
+      ObeliskV6.Forms.SpinOrbit475.blockKind (ObeliskV6.Forms.SpinOrbit475.getDigit s 2)
+        (ObeliskV6.Forms.SpinOrbit475.getDigit s 6),
+      ObeliskV6.Forms.SpinOrbit475.blockKind (ObeliskV6.Forms.SpinOrbit475.getDigit s 3)
+        (ObeliskV6.Forms.SpinOrbit475.getDigit s 7)]
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.wordMonomialP
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.wordSignP : Nat → Int :=
+fun (c : Nat) => if (ObeliskV6.Forms.SpinOrbit475.q4P c == 0) = true then 1 else -1
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.wordSignP
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.addTerm : List Nat → Int → List (List Nat × Int) → List (List Nat × Int) :=
+fun (m : List Nat) (sgn : Int) (x : List (List Nat × Int)) =>
+  List.brecOn x (ObeliskV6.Forms.SpinOrbit475.addTerm._f m sgn)
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.addTerm
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.monomialCensus : List (List Nat × Int) :=
+List.filter (fun (kv : List Nat × Int) => kv.snd != 0)
+  (List.foldl
+    (fun (acc : List (List Nat × Int)) (c : Nat) =>
+      ObeliskV6.Forms.SpinOrbit475.addTerm (ObeliskV6.Forms.SpinOrbit475.wordMonomialP c)
+        (ObeliskV6.Forms.SpinOrbit475.wordSignP c) acc)
+    [] ObeliskV6.Forms.SpinOrbit475.orbit475P)
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.monomialCensus
+
+/--
+info: 'ObeliskV6.Forms.SpinOrbit475.orbit475_monomial_census' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.SpinOrbit475.orbit475_monomial_census
+
+/--
+info: ObeliskV6.Forms.SpinOrbit475.orbit475_monomial_census :
+  ObeliskV6.Forms.SpinOrbit475.monomialCensus.length = 6 ∧
+    ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([0, 0, 2, 2], 8) = true ∧
+      ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([0, 1, 2, 2], 16) = true ∧
+        ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([0, 2, 3, 4], -32) = true ∧
+          ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([1, 1, 2, 2], 8) = true ∧
+            ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([1, 2, 3, 4], -32) = true ∧
+              ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([3, 3, 4, 4], 32) = true
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.SpinOrbit475.orbit475_monomial_census
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.blockT00 : Rat → Rat → Rat → Rat → Rat → Rat → Rat :=
+fun (A B C Ab Bb Cb : Rat) => (A ^ 3 * Ab ^ 3 + 3 * A * Ab * B ^ 2 * Bb ^ 2 + C ^ 3 * Cb ^ 3) / 2
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.blockT00
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.blockT22 : Rat → Rat → Rat → Rat → Rat → Rat → Rat :=
+fun (A B C Ab Bb Cb : Rat) => (A ^ 3 * Ab ^ 3 + 3 * A * Ab * B ^ 2 * Bb ^ 2 - C ^ 3 * Cb ^ 3) / 2
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.blockT22
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.blockT02 : Rat → Rat → Rat → Rat → Rat :=
+fun (A B Ab Bb : Rat) => B * Bb * (3 * A ^ 2 * Ab ^ 2 + B ^ 2 * Bb ^ 2) / 2
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.blockT02
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.blockT11 : Rat → Rat → Rat → Rat → Rat :=
+fun (A B Ab Bb : Rat) => Ab * B * (3 * A ^ 2 * Bb ^ 2 + Ab ^ 2 * B ^ 2) / 2
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.blockT11
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.blockT13 : Rat → Rat → Rat → Rat → Rat :=
+fun (A B Ab Bb : Rat) => A * Bb * (A ^ 2 * Bb ^ 2 + 3 * Ab ^ 2 * B ^ 2) / 2
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.blockT13
+
+/--
+info: def ObeliskV6.Forms.SpinOrbit475.orbit475GroupedPoly : Rat → Rat → Rat → Rat → Rat → Rat :=
+fun (t00 t22 t02 t11 t13 : Rat) =>
+  8 * t00 ^ 2 * t02 ^ 2 + 16 * t00 * t22 * t02 ^ 2 + 8 * t22 ^ 2 * t02 ^ 2 - 32 * t00 * t02 * t11 * t13 -
+      32 * t22 * t02 * t11 * t13 +
+    32 * t11 ^ 2 * t13 ^ 2
+-/
+#guard_msgs in
+#print ObeliskV6.Forms.SpinOrbit475.orbit475GroupedPoly
+
+/--
+info: 'ObeliskV6.Forms.SpinOrbit475.orbit475_grouped_eq_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.SpinOrbit475.orbit475_grouped_eq_square
+
+/--
+info: ObeliskV6.Forms.SpinOrbit475.orbit475_grouped_eq_square (t00 t22 t02 t11 t13 : Rat) :
+  ObeliskV6.Forms.SpinOrbit475.orbit475GroupedPoly t00 t22 t02 t11 t13 = 8 * ((t00 + t22) * t02 - 2 * t11 * t13) ^ 2
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.SpinOrbit475.orbit475_grouped_eq_square
+
+/--
+info: 'ObeliskV6.Forms.SpinOrbit475.orbit475_witten_index_all_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Forms.SpinOrbit475.orbit475_witten_index_all_weights
+
+/--
+info: ObeliskV6.Forms.SpinOrbit475.orbit475_witten_index_all_weights (A B C Ab Bb Cb eta6 etab6 : Rat)
+  (hjac : 2 * eta6 = A * B * (A ^ 4 - B ^ 4)) (hjacb : 2 * etab6 = Ab * Bb * (Ab ^ 4 - Bb ^ 4)) :
+  ObeliskV6.Forms.SpinOrbit475.orbit475GroupedPoly (ObeliskV6.Forms.SpinOrbit475.blockT00 A B C Ab Bb Cb)
+      (ObeliskV6.Forms.SpinOrbit475.blockT22 A B C Ab Bb Cb) (ObeliskV6.Forms.SpinOrbit475.blockT02 A B Ab Bb)
+      (ObeliskV6.Forms.SpinOrbit475.blockT11 A B Ab Bb) (ObeliskV6.Forms.SpinOrbit475.blockT13 A B Ab Bb) =
+    288 * eta6 ^ 2 * etab6 ^ 2
+-/
+#guard_msgs in
+#check ObeliskV6.Forms.SpinOrbit475.orbit475_witten_index_all_weights

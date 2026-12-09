@@ -1,0 +1,788 @@
+{
+ "exact": {
+  "hosts": {
+   "Cone3D": {
+    "0": {
+     "first_coefficient": [
+      "0",
+      "1/1120",
+      "-1/1120",
+      "0"
+     ],
+     "first_order": 2,
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "separates",
+     "zero_generator": false
+    },
+    "1": {
+     "first_coefficient": [
+      "0",
+      "13/20160",
+      "-2507/2882880",
+      "9/40040"
+     ],
+     "first_order": 2,
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "separates",
+     "zero_generator": false
+    },
+    "1/4": {
+     "first_coefficient": [
+      "0",
+      "67/80640",
+      "-10229/11531520",
+      "9/160160"
+     ],
+     "first_order": 2,
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "separates",
+     "zero_generator": false
+    },
+    "4": {
+     "first_coefficient": [
+      "0",
+      "-1/10080",
+      "-1153/1441440",
+      "9/10010"
+     ],
+     "first_order": 2,
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "separates",
+     "zero_generator": false
+    },
+    "geometry": {
+     "diagonal": "equal halves",
+     "has_partner": true,
+     "links": 112,
+     "sha256": "b3086a16628fc4560484ee61aa0d68dba850e4057bc23d95286d4e571159ae9a",
+     "sites": 72,
+     "total_conductance": "56",
+     "total_volume": "32"
+    },
+    "ties_at_every_strength": false
+   },
+   "Cone3DExactArea": {
+    "0": {
+     "first_coefficient": [
+      "0",
+      "-1/3520",
+      "1/3520",
+      "0"
+     ],
+     "first_order": 2,
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "separates",
+     "zero_generator": false
+    },
+    "1": {
+     "first_coefficient": [
+      "0",
+      "-59/110880",
+      "443/1441440",
+      "9/40040"
+     ],
+     "first_order": 2,
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "separates",
+     "zero_generator": false
+    },
+    "1/4": {
+     "first_coefficient": [
+      "0",
+      "-307/887040",
+      "3343/11531520",
+      "9/160160"
+     ],
+     "first_order": 2,
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "separates",
+     "zero_generator": false
+    },
+    "4": {
+     "first_coefficient": [
+      "0",
+      "-283/221760",
+      "1087/2882880",
+      "9/10010"
+     ],
+     "first_order": 2,
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "separates",
+     "zero_generator": false
+    },
+    "geometry": {
+     "diagonal": "ring-weighted triangle integrals",
+     "has_partner": true,
+     "links": 112,
+     "sha256": "55dbd2fbd7cd7de674eb446c08f011b76210d1e78fc281a468645ddb2239b01b",
+     "sites": 72,
+     "total_conductance": "56",
+     "total_volume": "32"
+    },
+    "ties_at_every_strength": false
+   },
+   "FlatMeridian": {
+    "0": {
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "tie",
+     "zero_generator": false
+    },
+    "1": {
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "tie",
+     "zero_generator": false
+    },
+    "1/4": {
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "tie",
+     "zero_generator": false
+    },
+    "4": {
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "tie",
+     "zero_generator": false
+    },
+    "geometry": {
+     "diagonal": "equal halves",
+     "has_partner": true,
+     "links": 112,
+     "sha256": "c2860df43fb68ac948316ed84daaed840948786e92e2d11cfd47e6828515e8c3",
+     "sites": 72,
+     "total_conductance": "112",
+     "total_volume": "64"
+    },
+    "ties_at_every_strength": true
+   },
+   "MatchedCylinder": {
+    "0": {
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "tie",
+     "zero_generator": false
+    },
+    "1": {
+     "verdict": "n/a"
+    },
+    "1/4": {
+     "verdict": "n/a"
+    },
+    "4": {
+     "verdict": "n/a"
+    },
+    "geometry": {
+     "diagonal": "whole rectangular cells",
+     "has_partner": false,
+     "links": 112,
+     "sha256": "ddb5069f77dccafdf3e6ef6ea438d8e1551eadee08b23467455f8cc8b06f28e2",
+     "sites": 64,
+     "total_conductance": "56",
+     "total_volume": "32"
+    },
+    "ties_at_every_strength": null
+   },
+   "MonotoneNull": {
+    "0": {
+     "reading_evolves_on_its_own": true,
+     "same_start": true,
+     "verdict": "tie",
+     "zero_generator": true
+    },
+    "1": {
+     "reading_evolves_on_its_own": true,
+     "same_start": true,
+     "verdict": "tie",
+     "zero_generator": false
+    },
+    "1/4": {
+     "reading_evolves_on_its_own": true,
+     "same_start": true,
+     "verdict": "tie",
+     "zero_generator": false
+    },
+    "4": {
+     "reading_evolves_on_its_own": true,
+     "same_start": true,
+     "verdict": "tie",
+     "zero_generator": false
+    },
+    "geometry": {
+     "diagonal": "equal halves",
+     "has_partner": true,
+     "links": 0,
+     "sha256": "fd04ee1ab0aa130c55b7038c6e6cfbc97aeb67fa24dc2cfa27cc505c13e44b34",
+     "sites": 72,
+     "total_conductance": "0",
+     "total_volume": "32"
+    },
+    "ties_at_every_strength": true
+   },
+   "OrderedTable": {
+    "0": {
+     "first_coefficient": [
+      "1/8",
+      "-1/8",
+      "-1/8",
+      "1/8"
+     ],
+     "first_order": 3,
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "separates",
+     "zero_generator": false
+    },
+    "1": {
+     "verdict": "n/a"
+    },
+    "1/4": {
+     "verdict": "n/a"
+    },
+    "4": {
+     "verdict": "n/a"
+    },
+    "geometry": {
+     "diagonal": "weight 1",
+     "has_partner": false,
+     "links": 56,
+     "sha256": "646f90d0bcda1b2f62187c3511922a14ace69f89098d206a026d69cd1ebf2f65",
+     "sites": 36,
+     "total_conductance": "56",
+     "total_volume": "36"
+    },
+    "ties_at_every_strength": null
+   },
+   "OrderedTableHalfDiagonal": {
+    "0": {
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "tie",
+     "zero_generator": false
+    },
+    "1": {
+     "verdict": "n/a"
+    },
+    "1/4": {
+     "verdict": "n/a"
+    },
+    "4": {
+     "verdict": "n/a"
+    },
+    "geometry": {
+     "diagonal": "weight 1/2",
+     "has_partner": false,
+     "links": 56,
+     "sha256": "066c97c75bbcf9eb39ff843bf44447000eb378453f5d61858f01bad8e9663c8c",
+     "sites": 36,
+     "total_conductance": "56",
+     "total_volume": "32"
+    },
+    "ties_at_every_strength": null
+   },
+   "WeightedTable": {
+    "0": {
+     "first_coefficient": [
+      "-41/80640",
+      "-977/1108800",
+      "3979/7761600",
+      "11/12544"
+     ],
+     "first_order": 1,
+     "reading_evolves_on_its_own": false,
+     "same_start": true,
+     "verdict": "separates",
+     "zero_generator": false
+    },
+    "1": {
+     "verdict": "n/a"
+    },
+    "1/4": {
+     "verdict": "n/a"
+    },
+    "4": {
+     "verdict": "n/a"
+    },
+    "geometry": {
+     "diagonal": "folded ring weight",
+     "has_partner": false,
+     "links": 56,
+     "sha256": "b42c80a20e07d2121c168f1b7b3cffe612cbb8ea2fffec31efa0d253a1b2bdb3",
+     "sites": 36,
+     "total_conductance": "56",
+     "total_volume": "32"
+    },
+    "ties_at_every_strength": null
+   }
+  },
+  "lattice": 8,
+  "lumping": {
+   "equal_density_is_preserved": false,
+   "pair_averaged_generator_is_table": true,
+   "preparations_agree": true,
+   "reading_agrees": true,
+   "surface_cell_weight_is_its_ring_weight": true,
+   "table_weight_is_x_plus_y_off_surface": true
+  },
+  "monotone_null": {
+   "null_positive_on_every_off_surface_cell": true,
+   "null_zero_on_every_surface_cell": true
+  }
+ },
+ "full": {
+  "bins": 4,
+  "cone_and_the_weighted_table": {
+   "equal_density_is_preserved": false,
+   "float_gap_cone_g4096": 0.0022508877351663276,
+   "float_gap_cone_g64": 0.002235883505521068,
+   "float_gap_table": 0.0022511295121418126,
+   "pair_averaged_generator_is_table": true,
+   "preparations_agree": true,
+   "reading_agrees": true,
+   "surface_cell_weight_is_its_ring_weight": true,
+   "table_weight_is_x_plus_y_off_surface": true
+  },
+  "hosts": {
+   "Cone3D": {
+    "geometry": {
+     "diagonal": "equal halves",
+     "has_partner": true,
+     "links": 112,
+     "sha256": "b3086a16628fc4560484ee61aa0d68dba850e4057bc23d95286d4e571159ae9a",
+     "sites": 72,
+     "total_conductance": "56",
+     "total_volume": "32"
+    },
+    "runs": {
+     "0": {
+      "first_coefficient": [
+       "0",
+       "1/1120",
+       "-1/1120",
+       "0"
+      ],
+      "first_order": 2,
+      "float_gap_t1": 0.0030386888275347745,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "separates",
+      "why": "exact: derivative 2 of the pooled gap at time 0 is nonzero",
+      "zero_generator": false
+     },
+     "1": {
+      "first_coefficient": [
+       "0",
+       "13/20160",
+       "-2507/2882880",
+       "9/40040"
+      ],
+      "first_order": 2,
+      "float_gap_t1": 0.002060479710758997,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "separates",
+      "why": "exact: derivative 2 of the pooled gap at time 0 is nonzero",
+      "zero_generator": false
+     },
+     "1/4": {
+      "first_coefficient": [
+       "0",
+       "67/80640",
+       "-10229/11531520",
+       "9/160160"
+      ],
+      "first_order": 2,
+      "float_gap_t1": 0.002520675906354386,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "separates",
+      "why": "exact: derivative 2 of the pooled gap at time 0 is nonzero",
+      "zero_generator": false
+     },
+     "4": {
+      "first_coefficient": [
+       "0",
+       "-1/10080",
+       "-1153/1441440",
+       "9/10010"
+      ],
+      "first_order": 2,
+      "float_gap_t1": 0.0020638768355079984,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "separates",
+      "why": "exact: derivative 2 of the pooled gap at time 0 is nonzero",
+      "zero_generator": false
+     }
+    },
+    "sites": 72,
+    "ties_at_every_strength": false,
+    "what": "exterior and interior of the round cone, ring weight r, mirror partners"
+   },
+   "Cone3DExactArea": {
+    "geometry": {
+     "diagonal": "ring-weighted triangle integrals",
+     "has_partner": true,
+     "links": 112,
+     "sha256": "55dbd2fbd7cd7de674eb446c08f011b76210d1e78fc281a468645ddb2239b01b",
+     "sites": 72,
+     "total_conductance": "56",
+     "total_volume": "32"
+    },
+    "runs": {
+     "0": {
+      "first_coefficient": [
+       "0",
+       "-1/3520",
+       "1/3520",
+       "0"
+      ],
+      "first_order": 2,
+      "float_gap_t1": 0.0027618048183548362,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "separates",
+      "why": "exact: derivative 2 of the pooled gap at time 0 is nonzero",
+      "zero_generator": false
+     },
+     "1": {
+      "first_coefficient": [
+       "0",
+       "-59/110880",
+       "443/1441440",
+       "9/40040"
+      ],
+      "first_order": 2,
+      "float_gap_t1": 0.0019629597937659456,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "separates",
+      "why": "exact: derivative 2 of the pooled gap at time 0 is nonzero",
+      "zero_generator": false
+     },
+     "1/4": {
+      "first_coefficient": [
+       "0",
+       "-307/887040",
+       "3343/11531520",
+       "9/160160"
+      ],
+      "first_order": 2,
+      "float_gap_t1": 0.002316194616505705,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "separates",
+      "why": "exact: derivative 2 of the pooled gap at time 0 is nonzero",
+      "zero_generator": false
+     },
+     "4": {
+      "first_coefficient": [
+       "0",
+       "-283/221760",
+       "1087/2882880",
+       "9/10010"
+      ],
+      "first_order": 2,
+      "float_gap_t1": 0.0020543412409674095,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "separates",
+      "why": "exact: derivative 2 of the pooled gap at time 0 is nonzero",
+      "zero_generator": false
+     }
+    },
+    "sites": 72,
+    "ties_at_every_strength": false,
+    "what": "round cone with each diagonal triangle weighted by its integrated ring volume, same transport links as Cone3D"
+   },
+   "FlatMeridian": {
+    "geometry": {
+     "diagonal": "equal halves",
+     "has_partner": true,
+     "links": 112,
+     "sha256": "c2860df43fb68ac948316ed84daaed840948786e92e2d11cfd47e6828515e8c3",
+     "sites": 72,
+     "total_conductance": "112",
+     "total_volume": "64"
+    },
+    "runs": {
+     "0": {
+      "float_gap_t1": 2.40692882291782e-16,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "tie",
+      "why": "exact: the two pooled readings are equal at every time",
+      "zero_generator": false
+     },
+     "1": {
+      "float_gap_t1": 1.791264619271926e-15,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "tie",
+      "why": "exact: the two pooled readings are equal at every time",
+      "zero_generator": false
+     },
+     "1/4": {
+      "float_gap_t1": 2.8508554024420096e-15,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "tie",
+      "why": "exact: the two pooled readings are equal at every time",
+      "zero_generator": false
+     },
+     "4": {
+      "float_gap_t1": 4.090694796787808e-15,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "tie",
+      "why": "exact: the two pooled readings are equal at every time",
+      "zero_generator": false
+     }
+    },
+    "sites": 72,
+    "ties_at_every_strength": true,
+    "what": "the same two triangles as a flat slice, every weight 1, mirror partners"
+   },
+   "MatchedCylinder": {
+    "geometry": {
+     "diagonal": "whole rectangular cells",
+     "has_partner": false,
+     "links": 112,
+     "sha256": "ddb5069f77dccafdf3e6ef6ea438d8e1551eadee08b23467455f8cc8b06f28e2",
+     "sites": 64,
+     "total_conductance": "56",
+     "total_volume": "32"
+    },
+    "runs": {
+     "0": {
+      "float_gap_t1": 2.6161798422075222e-15,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "tie",
+      "why": "exact: the two pooled readings are equal at every time",
+      "zero_generator": false
+     },
+     "1": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     },
+     "1/4": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     },
+     "4": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     }
+    },
+    "sites": 64,
+    "ties_at_every_strength": null,
+    "what": "ring weight r on the full rectangle, no 45-degree surface, no mirror"
+   },
+   "MonotoneNull": {
+    "geometry": {
+     "diagonal": "equal halves",
+     "has_partner": true,
+     "links": 0,
+     "sha256": "fd04ee1ab0aa130c55b7038c6e6cfbc97aeb67fa24dc2cfa27cc505c13e44b34",
+     "sites": 72,
+     "total_conductance": "0",
+     "total_volume": "32"
+    },
+    "runs": {
+     "0": {
+      "float_gap_t1": 2.7755575615628914e-17,
+      "reading_evolves_on_its_own": true,
+      "same_start": true,
+      "verdict": "tie",
+      "why": "exact: the generator is zero and the two pooled readings start equal",
+      "zero_generator": true
+     },
+     "1": {
+      "float_gap_t1": 4.6629367034256575e-15,
+      "reading_evolves_on_its_own": true,
+      "same_start": true,
+      "verdict": "tie",
+      "why": "exact: the two pooled readings are equal at every time, because the reading evolves on its own from equal starts",
+      "zero_generator": false
+     },
+     "1/4": {
+      "float_gap_t1": 1.1310397063368782e-15,
+      "reading_evolves_on_its_own": true,
+      "same_start": true,
+      "verdict": "tie",
+      "why": "exact: the two pooled readings are equal at every time, because the reading evolves on its own from equal starts",
+      "zero_generator": false
+     },
+     "4": {
+      "float_gap_t1": 1.90056304028019e-14,
+      "reading_evolves_on_its_own": true,
+      "same_start": true,
+      "verdict": "tie",
+      "why": "exact: the two pooled readings are equal at every time, because the reading evolves on its own from equal starts",
+      "zero_generator": false
+     }
+    },
+    "sites": 72,
+    "ties_at_every_strength": true,
+    "what": "the round cone's sites with no transport at all"
+   },
+   "OrderedTable": {
+    "geometry": {
+     "diagonal": "weight 1",
+     "has_partner": false,
+     "links": 56,
+     "sha256": "646f90d0bcda1b2f62187c3511922a14ace69f89098d206a026d69cd1ebf2f65",
+     "sites": 36,
+     "total_conductance": "56",
+     "total_volume": "36"
+    },
+    "runs": {
+     "0": {
+      "first_coefficient": [
+       "1/8",
+       "-1/8",
+       "-1/8",
+       "1/8"
+      ],
+      "first_order": 3,
+      "float_gap_t1": 0.006970054223900884,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "separates",
+      "why": "exact: derivative 3 of the pooled gap at time 0 is nonzero",
+      "zero_generator": false
+     },
+     "1": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     },
+     "1/4": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     },
+     "4": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     }
+    },
+    "sites": 36,
+    "ties_at_every_strength": null,
+    "what": "ordered pairs with unit links and unit site weights off the diagonal, diagonal weight 1"
+   },
+   "OrderedTableHalfDiagonal": {
+    "geometry": {
+     "diagonal": "weight 1/2",
+     "has_partner": false,
+     "links": 56,
+     "sha256": "066c97c75bbcf9eb39ff843bf44447000eb378453f5d61858f01bad8e9663c8c",
+     "sites": 36,
+     "total_conductance": "56",
+     "total_volume": "32"
+    },
+    "runs": {
+     "0": {
+      "float_gap_t1": 2.3830763751231387e-16,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "tie",
+      "why": "exact: the two pooled readings are equal at every time",
+      "zero_generator": false
+     },
+     "1": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     },
+     "1/4": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     },
+     "4": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     }
+    },
+    "sites": 36,
+    "ties_at_every_strength": null,
+    "what": "ordered pairs with unit links and unit site weights off the diagonal, diagonal weight 1/2"
+   },
+   "WeightedTable": {
+    "geometry": {
+     "diagonal": "folded ring weight",
+     "has_partner": false,
+     "links": 56,
+     "sha256": "b42c80a20e07d2121c168f1b7b3cffe612cbb8ea2fffec31efa0d253a1b2bdb3",
+     "sites": 36,
+     "total_conductance": "56",
+     "total_volume": "32"
+    },
+    "runs": {
+     "0": {
+      "first_coefficient": [
+       "-41/80640",
+       "-977/1108800",
+       "3979/7761600",
+       "11/12544"
+      ],
+      "first_order": 1,
+      "float_gap_t1": 0.0022511295121418126,
+      "reading_evolves_on_its_own": false,
+      "same_start": true,
+      "verdict": "separates",
+      "why": "exact: derivative 1 of the pooled gap at time 0 is nonzero",
+      "zero_generator": false
+     },
+     "1": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     },
+     "1/4": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     },
+     "4": {
+      "verdict": "n/a",
+      "why": "the host has no mirror partner to exchange with"
+     }
+    },
+    "sites": 36,
+    "ties_at_every_strength": null,
+    "what": "ONE field on one table of pairs; weights and links are the cone's folded across the mirror (x + y off the surface); no second field"
+   }
+  },
+  "lattice": 8,
+  "law": "transport, with partner exchange at strength g",
+  "strengths": [
+   "0",
+   "1/4",
+   "1",
+   "4"
+  ],
+  "time_convention": "At physical time 1, evolve for (n/4)^2 generator units with exchange g/(n/4)^2. first_coefficient is the unscaled derivative Q L^k d in generator time at zero.",
+  "two_setpoint_against_monotone_null": {
+   "copied_inputs": {
+    "M": -1.04006211,
+    "g_r": 0.25359259,
+    "g_v": 0.14314555
+   },
+   "difference_port_change_from_overlaps": -0.00574917,
+   "difference_port_change_published": -0.00574917,
+   "formula_reproduces_published": true,
+   "geometry_theorem": "Obelisk.strict_exterior_apex_order",
+   "null_positive_on_every_off_surface_cell": true,
+   "null_zero_on_every_surface_cell": true,
+   "point_field": "1/(1 + squared apex distance)",
+   "source": "candidates/two-setpoint/results.md (rounded published inputs)",
+   "verdict": "Rounded-input arithmetic agrees. The nearer setpoint has the greater point-field value, and coincident setpoints have equal values by construction."
+  }
+ }
+}

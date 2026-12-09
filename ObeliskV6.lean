@@ -13,6 +13,7 @@ import ObeliskV6.Forms.Bilinear
 import ObeliskV6.Forms.PrimeSquare
 import ObeliskV6.Forms.Mu4
 import ObeliskV6.Forms.Orthogonal
+import ObeliskV6.Forms.SpinOrbit475
 import ObeliskV6.Fusion.Ising
 import ObeliskV6.Fusion.Convolution
 import ObeliskV6.Fusion.TermCount
@@ -23,6 +24,7 @@ import ObeliskV6.Bridges.IsingExchange
 import ObeliskV6.Bridges.Meridian
 import ObeliskV6.Bridges.Exchange
 import ObeliskV6.Bridges.CellKernel
+import ObeliskV6.Bridges.PermanentBridge
 import ObeliskV6.Analysis.Bethe
 import ObeliskV6.Analysis.BetheN
 import ObeliskV6.Analysis.BetheBlock
@@ -31,6 +33,19 @@ import ObeliskV6.Analysis.BetheCited
 import ObeliskV6.Smoke.Wick
 import ObeliskV6.Analysis.FoldBit
 import ObeliskV6.Analysis.LogBarrier
+import ObeliskV6.Analysis.Substrate.Quadratic
+import ObeliskV6.Analysis.Substrate.Form
+import ObeliskV6.Analysis.Substrate.FormalReality
+import ObeliskV6.Analysis.Substrate.SpinFactor
+import ObeliskV6.Analysis.Substrate.Metric
+import ObeliskV6.Analysis.Substrate.Spectral
+import ObeliskV6.Analysis.Substrate.Setpoints
+import ObeliskV6.Analysis.Substrate.Polarity
+import ObeliskV6.Analysis.Substrate.Dual
+import ObeliskV6.Analysis.Substrate.Circular
+import ObeliskV6.Analysis.Substrate.Volumes
+import ObeliskV6.Analysis.Substrate.AutDimension
+import ObeliskV6.Analysis.Substrate.PrimitivesBridge
 import ObeliskV6.Analysis.V3.Canon.Axioms
 import ObeliskV6.Analysis.V3.Canon.AxiomsSlice2
 import ObeliskV6.Analysis.V3.Canon.Contraction

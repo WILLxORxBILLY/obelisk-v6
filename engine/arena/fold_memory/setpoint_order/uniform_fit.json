@@ -1,0 +1,64 @@
+{
+  "fit": "N=4 equal-half cone, pooled channel; fitted rates and internal volumes",
+  "clock_multiplier": 16,
+  "ports": [
+    {
+      "setpoint_depth": "3/8",
+      "bin": 1,
+      "traces": [
+        "private-E",
+        "private-I"
+      ]
+    },
+    {
+      "setpoint_depth": "1/2",
+      "bin": 2,
+      "traces": [
+        "shared-E",
+        "shared-I"
+      ]
+    }
+  ],
+  "volumes": {
+    "private-E": "0.1875",
+    "private-I": "0.1875",
+    "private1": "0.71624788699514658826112",
+    "private2": "1.20049733947670623333406",
+    "private3": "0.59575477352814717840482",
+    "shared-E": "0.3125",
+    "shared-I": "0.3125",
+    "shared1": "4.1875"
+  },
+  "edges": [
+    [
+      "private-E",
+      "private1",
+      "0.55502183780073336038961"
+    ],
+    [
+      "private-I",
+      "private1",
+      "0.55502183780073336038961"
+    ],
+    [
+      "private1",
+      "private2",
+      "1.97517086437069436167526"
+    ],
+    [
+      "private2",
+      "private3",
+      "0.41753126920227428830466"
+    ],
+    [
+      "shared-E",
+      "shared1",
+      "1.78799010247564935064935"
+    ],
+    [
+      "shared-I",
+      "shared1",
+      "1.78799010247564935064935"
+    ]
+  ]
+}

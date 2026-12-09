@@ -1,0 +1,36 @@
+# What the two-window aperture can read
+
+With the aperture, clock and noise floor fixed before the run, the equal-half cone separates from the unfitted unit-capacity, unit-rate flat sheets at **t=1/16**. A homogeneous flat rival with three fitted parameters is never resolved (see below). The open cylinder never crosses the transient threshold through **t=1/4**, despite a raw gap at **3/32**. Cutting the cylinder along the same diagonal gives exact equality at every time, because the cut cylinder is the cone host itself: the cone and the cell domain fill the unit cylinder (primitive 4) and the cut is the surface Γ. That equality checks the construction; it is not a rival matching the cone. These findings concern one instrument that writes and sums both finite windows. Access to those windows from a cell through its two point setpoints still requires a physical coupling law. [Frozen forecast](forecast.md) · [All reads at 16, 32 and 64 bins](returns.json) · [Deep replay](replay.py)
+
+## Equilibrium accounts for the old late reading
+
+For one initially uniform pulse on B, write bᵢ for the volume on the pad within connected compartment i, and vᵢ for its total volume. Heat conservation leaves the compartment with uniform temperature bᵢ/vᵢ. Its share of the total pulse that returns to the pad is bᵢ²/(vᵢ Σ bⱼ). The equal-temperature pulse and the choice of aperture are features of this instrument. They supply no rule for whole-band emission.
+
+The two ring-weighted windows have volumes 7/128 and 1/128. The sealed cone compartments have continuum volumes 1/3 and 1/6. Their combined equilibrium reading is **153/1024**. A single open cylinder and homogeneous flat sheets both give **1/8**. The integrated-area cone realizes its continuum value exactly on the three meshes. The equal-half cone uses the finite compartment volumes in the forecast. The replay computes each host's components from its exact edges and verifies these fractions, including the finite-grid correction, before comparing its return.
+
+In the earlier fold-lane run the B return at t=2 and 256 bins was 0.149415 on the cone, against 0.125000 on the rivals (floats). At four decimal places these readings equal the predicted equilibrium shares, 0.1494 and 0.1250. Ring volume and sealing account for the late gap. At t=1/32 the cone read 0.382295, inside both previously calibrated rival ranges, [0.320218, 0.387859] for the two-rate flat sheets and [0.379811, 0.385798] for the cylinder. That early experiment matched both rivals. The new experiment freezes all diffusivities at one. The original readings come from the chat “The memory cost of folding a cone” (01a242c2-3b2c-7fd1-9d44-dda0e3a605f5).
+
+## Intermediate observations
+
+Every displayed reading in the table is a **float at 64 bins**, rounded to six decimals. The fraction is heat on B divided by total launched heat. Δgap is the change since the previous intermediate read in the signed cone-minus-rival gap. Matched-cut returns equal the corresponding cone column. The archived data also give every tick for the ordered tables, folded weighted table and null.
+
+| Time | Equal-half cone | Integrated-area cone | Flat sheets | Open cylinder | Δgap vs flat | Δgap vs open |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1/32 | 0.382522 | 0.382522 | 0.371870 | 0.382508 | — | — |
+| 2/32 | 0.257431 | 0.257430 | 0.238711 | 0.256852 | +0.008067 | +0.000564 |
+| 3/32 | 0.204509 | 0.204507 | 0.181747 | 0.201955 | +0.004043 | +0.001976 |
+| 4/32 | 0.179064 | 0.179060 | 0.154353 | 0.173456 | +0.001948 | +0.003054 |
+| 5/32 | 0.166028 | 0.166023 | 0.140477 | 0.157047 | +0.000841 | +0.003373 |
+| 6/32 | 0.159051 | 0.159045 | 0.133247 | 0.146899 | +0.000253 | +0.003170 |
+| 7/32 | 0.155181 | 0.155173 | 0.129420 | 0.140298 | -0.000044 | +0.002730 |
+| 8/32 | 0.152963 | 0.152955 | 0.127376 | 0.135848 | -0.000175 | +0.002233 |
+
+Against flat sheets the raw gap already clears the 0.002 threshold at the first sample. At the second sample its change is 0.008067, above 0.004 plus mesh drift and numerical allowance. This is the first eligible transient. Part of it is volume arithmetic: a model with the cone's pad weights (7/8 and 1/8) and compartment equilibria but the flat sheets' normalized relaxation gives a change of 0.003717 at the second sample, below the 0.004 threshold by itself; the remaining 0.004350 comes from the shape of the relaxation (float, 64 bins, referee computation). Against the open cylinder the raw gap reaches 0.002555 at the third tick. The largest change is 0.003373, short of the frozen threshold. Ticks six through eight also fail the required distance of 0.01 from equilibrium. The forecast of a detectable open-cylinder transient therefore fails on this window. These outcomes concern the sampled clock and noise floor. Mesh drift between the two finest grids is an empirical resolution check.
+
+**Fitted homogeneous rival (float, referee computation, not in the gate).** Two sealed flat sheets with rates 1.087 and 0.0594 and an exterior pad weight of 0.9387, fitted to the first five cone reads at 64 bins, stay within 0.0019 of the cone at all eight reads at 32 and 64 bins. Under the frozen decision rules no raw tick and no joint tick resolves them. Two rates with the equal pad split leave the cone resolved, with residuals of 0.0051 (raw) and 0.0053 (change). So the t=1/16 detection holds against the declared unfitted sheets, not against every homogeneous flat model.
+
+**Matched seal, exact at each stated size.** Starting from the open cylinder, split its diagonal site volumes and give each original face to the side on which its off-diagonal endpoint lies. This recovers exactly the native cone's volumes, face conductances and aperture under the same coordinates. The replay checks the full rational dictionaries for equal halves and integrated areas at each N. Equal initial conditions and identical generators imply identical returns at every time. The raw difference from the open cylinder can arise from sealing the diagonal alone. Because the cone and the cell domain fill the unit cylinder and the cut is Γ, this sealed cylinder is the cone host, not a rival; a rival would have to cut along a different surface.
+
+**Numerical method.** The clock uses the physical generator with jump rate N² times face conductance divided by site volume. The replay builds a stochastic step P=I+L/λ with a power-of-two λ at least as large as every exit rate. Poisson-weighted powers of P give the heat action. Each substep has Poisson mean at most 32 and omitted tail below 10⁻¹⁶. Finite-time readings use floating-point arithmetic. The decision allowance is 10⁻⁸. Equilibrium and equality of the matched generators use rational arithmetic.
+
+**Independent reproduction.** A fresh reviewer used the symmetric form of the generator and SciPy’s matrix exponential action on every native host, at all eight ticks on all three meshes. The reviewer recovered the same primary decisions. The flat sheets pass both tests at ticks two and three. The open cylinder passes the raw test at ticks three through five and the change test at none. The reviewer also reconstructed both cut cylinders from the rectangular graph and checked the component equilibria independently in fractions.

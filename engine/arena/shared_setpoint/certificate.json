@@ -1,0 +1,96 @@
+{
+  "cone_gram_squared_off_diagonal": "16/73",
+  "cone_mass_11_12_22": [
+    "3/65536",
+    "1/32768",
+    "73/786432"
+  ],
+  "cone_meridional_stiffness_unnormalized_11_12_22": [
+    "13837/768",
+    "9221/768",
+    "84131/2304"
+  ],
+  "cone_total_stiffness_over_mass_entry_bounds": [
+    [
+      "197344904667/500000",
+      "197344912151/500000"
+    ],
+    [
+      "394255942597/1000000",
+      "98563987571/250000"
+    ],
+    [
+      "196993538429/500000",
+      "393987081411/1000000"
+    ]
+  ],
+  "fixed_hat_cone_cell_1_angular_energy_over_flat_lower_bound": "1024/729",
+  "compact_cell_port": {
+    "dimension": 2,
+    "prepared_state": "compact unit vector z",
+    "compact_footprint_drive": "sqrt(G) u",
+    "raw_amplitude_return": "sqrt(G) z",
+    "whitened_cell_probability": "abs(z_i)^2",
+    "full_match": "equal G and A",
+    "fixed_hat_match": "equal G and A modulo a scalar times G"
+  },
+  "full_flat_match": {
+    "T_bounds": [
+      "4183/5",
+      "83679/100"
+    ],
+    "shared_half_width_bounds": [
+      "4233/100000",
+      "847/20000"
+    ],
+    "private_to_shared_width_bounds": [
+      [
+        "2364/3125",
+        "756539/1000000"
+      ],
+      [
+        "1356903/1000000",
+        "1357041/1000000"
+      ]
+    ],
+    "angular_energy_bounds": [
+      393199,
+      393201
+    ]
+  },
+  "angular_bin": {
+    "input": "normalized interior state",
+    "output": "binary position click",
+    "threshold": "1/256",
+    "cone": "3375/4096",
+    "full_flat": "0",
+    "fixed_hat_flat": "3375/4096"
+  },
+  "meridional_slab": {
+    "offsets_from_shared": [
+      "1/128",
+      "1/64"
+    ],
+    "cone": "0",
+    "either_flat_native_probability_bounds": [
+      [
+        "41/500",
+        "21/250"
+      ],
+      [
+        "61/1000",
+        "63/1000"
+      ]
+    ],
+    "either_flat_effect_eigenvalue_bounds": [
+      [
+        "11/2000",
+        "13/2000"
+      ],
+      [
+        "12/125",
+        "49/500"
+      ]
+    ]
+  }
+}

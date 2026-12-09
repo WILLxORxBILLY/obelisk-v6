@@ -1,0 +1,88 @@
+d = 2 gate:
+  GTVW left pair 1-2                 |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+  GTVW right pair 1-2                |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+  Enriques left pair 1-2             |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  Enriques right pair 1-2            |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  GTVW left, k = 1: field sizes {'G+': 16, 'G-': 16, 'Gh-': 16, 'Gh+': 16}, su(2) action [True, True, True, True]
+  pole-3 Gram matrix: {('G+', 'G-'): 2.0, ('G-', 'G+'): 2.0, ('Gh-', 'Gh+'): -2.0, ('Gh+', 'Gh-'): -2.0}
+  negative control (one sign of (4.4) flipped): N=1 fails, as required
+  negative control (one sign of G^- hat flipped): N=4 closure fails, as required
+gate passed
+
+d = 4, the seven orbits with a perfect matching on both sides:
+orbit 92:
+  left pair 1-2                      |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+  left pair 3-4                      |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+  right pair 1-2                     |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+  right pair 3-4                     |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+orbit 402:
+  left pair 1-2                      |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  left pair 3-4                      |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+  right pair 1-2                     |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  right pair 3-4                     |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+orbit 468:
+  left pair 1-2                      |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  left pair 3-4                      |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  right pair 1-2                     |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  right pair 3-4                     |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+orbit 475:
+  left pair 1-2                      |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+  left pair 3-4                      |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+  right pair 1-3                     |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+  right pair 2-4                     |P-| = 32  |P+| = 32  su(2)_1 coords [0, 1, 2, 3, 4, 5] cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [0, 1, 2, 3, 4, 5] of [0, 1, 2, 3, 4, 5]
+orbit 824:
+  left pair 1-2                      |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  left pair 3-4                      |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  right pair 1-2                     |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  right pair 3-4                     |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+orbit 864:
+  left pair 1-2                      |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  left pair 3-4                      |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  right pair 1-2                     |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  right pair 3-4                     |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+orbit 931:
+  left pair 1-2                      |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  left pair 3-4                      |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  right pair 1-3                     |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+  right pair 2-4                     |P-| = 32  |P+| =  0  su(2)_1 coords -              cocycle (2.12): True
+      (4.4) gives N=1, c=6: True   small N=4 closes for k in [] of []
+
+small N=4 closes on every matched pair (left, right):
+  orbit   92: left True  right True  -> N=(4,4), c=12
+  orbit  402: left False right False -> no
+  orbit  468: left False right False -> no
+  orbit  475: left True  right True  -> N=(4,4), c=12
+  orbit  824: left False right False -> no
+  orbit  864: left False right False -> no
+  orbit  931: left False right False -> no

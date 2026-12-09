@@ -1662,3 +1662,97 @@ info: ObeliskV6.Fusion.KramersWannier.commutes_four :
 -/
 #guard_msgs in
 #check ObeliskV6.Fusion.KramersWannier.commutes_four
+
+/-! ## ObeliskV6.Fusion.TermCount — `ObeliskV6/Fusion/TermCount.lean` -/
+
+/--
+info: 'ObeliskV6.Fusion.TermCount.count_multiples_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.TermCount.count_multiples_step
+
+/--
+info: ObeliskV6.Fusion.TermCount.count_multiples_step (q d : Nat) (hd : 0 < d) :
+  (List.filter (fun (x : Nat) => x % d == 0) (List.range ((q + 1) * d))).length =
+    (List.filter (fun (x : Nat) => x % d == 0) (List.range (q * d))).length + 1
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.TermCount.count_multiples_step
+
+/--
+info: 'ObeliskV6.Fusion.TermCount.count_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.TermCount.count_multiples
+
+/--
+info: ObeliskV6.Fusion.TermCount.count_multiples (q d : Nat) (hd : 0 < d) :
+  (List.filter (fun (x : Nat) => x % d == 0) (List.range (q * d))).length = q
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.TermCount.count_multiples
+
+/--
+info: 'ObeliskV6.Fusion.TermCount.homCount_eq_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.TermCount.homCount_eq_gcd
+
+/--
+info: ObeliskV6.Fusion.TermCount.homCount_eq_gcd (m N : Nat) (_hm : 0 < m) (hN : 0 < N) :
+  ObeliskV6.Fusion.TermCount.homCount m N = m.gcd N
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.TermCount.homCount_eq_gcd
+
+/--
+info: 'ObeliskV6.Fusion.TermCount.foldl_mul_eq' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.TermCount.foldl_mul_eq
+
+/--
+info: ObeliskV6.Fusion.TermCount.foldl_mul_eq (acc : Nat) (l : List Nat) :
+  List.foldl (fun (x1 x2 : Nat) => x1 * x2) acc l = acc * List.foldl (fun (x1 x2 : Nat) => x1 * x2) 1 l
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.TermCount.foldl_mul_eq
+
+/--
+info: 'ObeliskV6.Fusion.TermCount.nat_mul_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.TermCount.nat_mul_eq_one_iff
+
+/--
+info: ObeliskV6.Fusion.TermCount.nat_mul_eq_one_iff (a b : Nat) : a * b = 1 ↔ a = 1 ∧ b = 1
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.TermCount.nat_mul_eq_one_iff
+
+/--
+info: 'ObeliskV6.Fusion.TermCount.foldl_mul_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.TermCount.foldl_mul_eq_one_iff
+
+/--
+info: ObeliskV6.Fusion.TermCount.foldl_mul_eq_one_iff (l : List Nat) (hpos : ∀ (x : Nat), x ∈ l → 0 < x) :
+  List.foldl (fun (x1 x2 : Nat) => x1 * x2) 1 l = 1 ↔ ∀ (x : Nat), x ∈ l → x = 1
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.TermCount.foldl_mul_eq_one_iff
+
+/--
+info: 'ObeliskV6.Fusion.TermCount.one_term_iff_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Fusion.TermCount.one_term_iff_all
+
+/--
+info: ObeliskV6.Fusion.TermCount.one_term_iff_all (N : Nat) (hN : 2 ≤ N) (H : Nat × List Nat)
+  (ht : ∀ (t : Nat), t ∈ H.snd → 0 < t) :
+  ObeliskV6.Fusion.TermCount.terms N H = 1 ↔ H.fst = 0 ∧ ∀ (t : Nat), t ∈ H.snd → t.gcd N = 1
+-/
+#guard_msgs in
+#check ObeliskV6.Fusion.TermCount.one_term_iff_all

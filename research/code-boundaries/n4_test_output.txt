@@ -1,0 +1,20 @@
+d = 2 gate (Table 3 representatives):
+GTVW = M2|T                  su(2)_1^3 on blocks [1, 2]     left [(1, 2)]       N=4   right [(1, 2)]       N=4
+Enriques = F1|M1             su(2)_1^3 on blocks -          left [(1, 2)]       no   right [(1, 2)]       no
+gate passed
+
+d = 4, the seven orbits with a perfect matching on both sides:
+orbit 92 (rank 2, size 3)    su(2)_1^3 on blocks [1, 2, 3, 4] left [(1, 2), (3, 4)] N=4   right [(1, 2), (3, 4)] N=4
+orbit 402 (rank 3, size 48)  su(2)_1^3 on blocks [3, 4]     left [(1, 2), (3, 4)] no   right [(1, 2), (3, 4)] no
+orbit 468 (rank 3, size 96)  su(2)_1^3 on blocks -          left [(1, 2), (3, 4)] no   right [(1, 2), (3, 4)] no
+orbit 475 (rank 3, size 6)   su(2)_1^3 on blocks [1, 2, 3, 4] left [(1, 2), (3, 4)] N=4   right [(1, 3), (2, 4)] N=4
+orbit 824 (rank 4, size 192) su(2)_1^3 on blocks -          left [(1, 2), (3, 4)] no   right [(1, 2), (3, 4)] no
+orbit 864 (rank 4, size 192) su(2)_1^3 on blocks -          left [(1, 2), (3, 4)] no   right [(1, 2), (3, 4)] no
+orbit 931 (rank 4, size 192) su(2)_1^3 on blocks -          left [(1, 2), (3, 4)] no   right [(1, 3), (2, 4)] no
+
+orbits whose N=(2,2) extends to small N=(4,4): 2 of 7
+Proposition 6.5 check: B4 has no (2e_j; 2e_j), weight-one algebra abelian, as stated.
+
+GTVW x GTVW          orbit size   3  is catalogue orbit ['92']
+GTVW x Enriques      orbit size  48  is catalogue orbit ['402']
+Enriques x Enriques  orbit size 192  is catalogue orbit ['824']

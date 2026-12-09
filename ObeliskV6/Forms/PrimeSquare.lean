@@ -57,4 +57,163 @@ def lagr4 (k : Nat) : List (List Nat) :=
 /-- ℤ/4 with `q = k x²/8`, `k` odd: **no** Lagrangian (`q(2) = k/2` is not an integer). -/
 theorem z4_none : [1, 3, 5, 7].all (fun k => (lagr4 k).length == 0) = true := by decide +kernel
 
+/-! ## General prime `p` and `k` prime to `p` -/
+
+/-- Core-only primality predicate (`p ≥ 2` and no proper divisors). -/
+def IsPrime (p : Nat) : Prop := 2 ≤ p ∧ ∀ d : Nat, d ∣ p → d = 1 ∨ d = p
+
+theorem prime_coprime_of_not_dvd {p x : Nat} (hp : IsPrime p) (hnd : ¬ (p ∣ x)) :
+    Nat.Coprime p x := by
+  rw [Nat.Coprime]
+  rcases hp.2 (Nat.gcd p x) (Nat.gcd_dvd_left p x) with h1 | hp_eq
+  · exact h1
+  · exfalso
+    apply hnd
+    have := Nat.gcd_dvd_right p x
+    rwa [hp_eq] at this
+
+/-- **Every prime `p`, every `k` coprime to `p`:** `p² ∣ k·x²` if and only if `p ∣ x`. -/
+theorem prime_sq_isotropic_iff (p k x : Nat) (hp : IsPrime p) (hk : Nat.Coprime k p) :
+    (p * p) ∣ k * (x * x) ↔ p ∣ x := by
+  constructor
+  · intro hd
+    have hp_dvd_p2 : p ∣ p * p := ⟨p, rfl⟩
+    have hp_dvd : p ∣ k * (x * x) := Nat.dvd_trans hp_dvd_p2 hd
+    have hp_xx : p ∣ x * x := hk.symm.dvd_of_dvd_mul_left hp_dvd
+    exact Classical.byContradiction fun hnd => by
+      have hcop := prime_coprime_of_not_dvd hp hnd
+      have hp_x : p ∣ x := hcop.dvd_of_dvd_mul_left hp_xx
+      exact hnd hp_x
+  · rintro ⟨i, rfl⟩
+    exact pZ_isotropic p k i
+
+theorem filter_range_p2_iso (p k : Nat) (hp : IsPrime p) (hk : Nat.Coprime k p) :
+    (List.range (p * p)).filter (fun x => k * x * x % (p * p) == 0) =
+      (List.range p).map (fun i => p * i) := by
+  have hp_pos : 0 < p := by have := hp.1; omega
+  have hpred : ∀ x : Nat, (k * x * x % (p * p) == 0) = (x % p == 0) := by
+    intro x
+    apply Bool.eq_iff_iff.mpr
+    simp only [beq_iff_eq, ← Nat.dvd_iff_mod_eq_zero, Nat.mul_assoc k x x]
+    exact prime_sq_isotropic_iff p k x hp hk
+  have h1 : (List.range (p * p)).filter (fun x => k * x * x % (p * p) == 0) =
+      (List.range (p * p)).filter (fun x => x % p == 0) :=
+    List.filter_congr (fun x _ => hpred x)
+  rw [h1]
+  have hstep : ∀ q : Nat,
+      (List.range (q * p)).filter (fun x => x % p == 0) =
+        (List.range q).map (fun i => p * i) := by
+    intro q
+    induction q with
+    | zero => simp
+    | succ q ih =>
+      have hsplit : List.range ((q + 1) * p) =
+          List.range (q * p) ++ (List.range p).map (fun r => q * p + r) := by
+        rw [Nat.add_mul, Nat.one_mul, List.range_add]
+      rw [hsplit, List.filter_append, ih, List.range_succ, List.map_append, List.map_singleton]
+      congr 1
+      rcases Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hp_pos) with ⟨p', rfl⟩
+      change ((List.range (p' + 1)).map (fun r => q * (p' + 1) + r)).filter
+          (fun x => x % (p' + 1) == 0) = [(p' + 1) * q]
+      rw [List.range_succ_eq_map, List.map_cons, List.filter_cons]
+      have h0 : ((q * (p' + 1) + 0) % (p' + 1) == 0) = true := by simp [Nat.mul_mod_left]
+      rw [h0]
+      simp only [↓reduceIte, Nat.add_zero]
+      have hemp : (((List.range p').map Nat.succ).map (fun r => q * (p' + 1) + r)).filter
+          (fun x => x % (p' + 1) == 0) = [] := by
+        rw [List.filter_eq_nil_iff]
+        intro x hx
+        rw [List.mem_map] at hx
+        obtain ⟨r, hr, rfl⟩ := hx
+        rw [List.mem_map] at hr
+        obtain ⟨j, hj, rfl⟩ := hr
+        have hj' : j < p' := List.mem_range.mp hj
+        have hmod : (q * (p' + 1) + (j + 1)) % (p' + 1) = j + 1 := by
+          rw [Nat.add_mod, Nat.mul_mod_left, Nat.zero_add, Nat.mod_mod,
+              Nat.mod_eq_of_lt (by omega)]
+        simp [hmod]
+      rw [hemp, Nat.mul_comm]
+  exact hstep p
+
+theorem subs_full_length {α : Type} :
+    ∀ l : List α, (subs l).filter (fun s => s.length == l.length) = [l]
+  | [] => rfl
+  | x :: xs => by
+    simp only [subs, List.filter_append]
+    have hleft : ∀ L : List (List α),
+        (L.map (x :: ·)).filter (fun s => s.length == xs.length + 1) =
+          (L.filter (fun s => s.length == xs.length)).map (x :: ·) := by
+      intro L
+      induction L with
+      | nil => rfl
+      | cons s ss ih =>
+        have hbeq : ((x :: s).length == xs.length + 1) = (s.length == xs.length) := by
+          apply Bool.eq_iff_iff.mpr
+          simp
+        simp only [List.map_cons, List.filter_cons, hbeq]
+        cases h : (s.length == xs.length)
+        · simp [ih]
+        · simp [ih]
+    have hright : (subs xs).filter (fun s => s.length == (x :: xs).length) = [] := by
+      rw [List.filter_eq_nil_iff]
+      intro s hs hbad
+      have hlen : s.length ≤ xs.length := by
+        clear hleft hbad
+        induction xs generalizing s with
+        | nil =>
+          simp only [subs, List.mem_singleton] at hs
+          subst hs; exact Nat.le_refl 0
+        | cons y ys ihy =>
+          simp only [subs, List.mem_append, List.mem_map] at hs
+          rcases hs with ⟨t, ht, rfl⟩ | ht
+          · simp only [List.length_cons]
+            exact Nat.succ_le_succ (ihy t ht)
+          · exact Nat.le_trans (ihy s ht) (Nat.le_succ _)
+      have heq : s.length = xs.length + 1 := beq_iff_eq.mp hbad
+      omega
+    rw [List.length_cons, hleft (subs xs), subs_full_length xs]
+    change [x :: xs] ++ (subs xs).filter (fun s => s.length == (x :: xs).length) = [x :: xs]
+    rw [hright]
+    rfl
+
+/-- **Every prime `p`, every `k` coprime to `p`:** `(ℤ/p², k·x²/p²)` has **exactly one** Lagrangian
+subgroup, namely `pℤ/p² = [0, p, 2p, …, (p−1)p]`. -/
+theorem p2_unique_all (p k : Nat) (hp : IsPrime p) (hk : Nat.Coprime k p) :
+    lagrP2 p k = [(List.range p).map (fun i => p * i)] := by
+  have hp_pos : 0 < p := by have := hp.1; omega
+  unfold lagrP2
+  rw [filter_range_p2_iso p k hp hk]
+  let L0 := (List.range p).map (fun i => p * i)
+  have hlen : L0.length = p := by simp [L0]
+  have hfil : (subs L0).filter (fun L =>
+      L.length == p && L.contains 0 && L.all (fun x => L.all (fun y => L.contains ((x + y) % (p * p))))) =
+      ((subs L0).filter (fun L => L.length == L0.length)).filter (fun L =>
+        L.contains 0 && L.all (fun x => L.all (fun y => L.contains ((x + y) % (p * p))))) := by
+    rw [List.filter_filter, hlen]
+    exact List.filter_congr (fun L _ => by
+      cases (L.length == p) <;> simp)
+  rw [hfil, subs_full_length L0, List.filter_cons, List.filter_nil]
+  have h0 : L0.contains 0 = true := by
+    rw [List.contains_iff_mem]
+    exact List.mem_map.mpr ⟨0, List.mem_range.mpr hp_pos, Nat.mul_zero p⟩
+  have hcl : L0.all (fun x => L0.all (fun y => L0.contains ((x + y) % (p * p)))) = true := by
+    rw [List.all_eq_true]
+    intro x hx
+    rw [List.all_eq_true]
+    intro y hy
+    rw [List.contains_iff_mem]
+    obtain ⟨i, _, rfl⟩ := List.mem_map.mp hx
+    obtain ⟨j, _, rfl⟩ := List.mem_map.mp hy
+    refine List.mem_map.mpr ⟨(i + j) % p, List.mem_range.mpr (Nat.mod_lt _ hp_pos), ?_⟩
+    have hdiv := Nat.mod_add_div (i + j) p
+    have heq : p * i + p * j = p * ((i + j) % p) + (p * p) * ((i + j) / p) := by
+      calc p * i + p * j = p * (i + j) := (Nat.mul_add p i j).symm
+        _ = p * ((i + j) % p + p * ((i + j) / p)) := by rw [hdiv]
+        _ = p * ((i + j) % p) + (p * p) * ((i + j) / p) := by
+            rw [Nat.mul_add, ← Nat.mul_assoc]
+    rw [heq, Nat.add_mul_mod_self_left,
+        Nat.mod_eq_of_lt (Nat.mul_lt_mul_of_pos_left (Nat.mod_lt _ hp_pos) hp_pos)]
+  rw [h0, hcl]
+  rfl
+
 end ObeliskV6.Forms.PrimeSquare

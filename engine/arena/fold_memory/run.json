@@ -1,0 +1,65 @@
+{
+  "claim_id": "sealed-mirror-heat-kernel",
+  "mathematics": {
+    "assertion_tested": "Exact host ranks and corner ratios; Bessel determinant residues, coefficient identities, convex cofactor checks and both counterexample conventions.",
+    "coefficient_domain": "Rational and integer arithmetic; rank lower bounds modulo 65537 with characteristic-zero upper bounds.",
+    "conventions": "Sealed observable generator, volume-weighted unordered pair fold, unit corner indicators.",
+    "inputs": [
+      "arena/hosts.py",
+      "arena/fold_memory/forecast.md",
+      "arena/fold_memory/ranks.py",
+      "arena/fold_memory/ranks.json",
+      "arena/fold_memory/residues.py",
+      "arena/fold_memory/polynomial.md"
+    ],
+    "bounds": {
+      "host_sizes": [
+        2,
+        3,
+        4,
+        8,
+        16,
+        32
+      ],
+      "equal_half_residue_sizes": [
+        4,
+        8,
+        16,
+        32,
+        33,
+        64,
+        128,
+        256
+      ],
+      "convex_symbolic_sizes": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "non_claims": [
+      "Full nonconstant rank at untested equal-half sizes; experimental observability of every hidden direction."
+    ]
+  },
+  "execution_artifacts": [
+    "arena/hosts.py",
+    "arena/fold_memory/forecast.md",
+    "arena/fold_memory/ranks.py",
+    "arena/fold_memory/ranks.json",
+    "arena/fold_memory/residues.py",
+    "arena/fold_memory/polynomial.md"
+  ],
+  "software": [
+    {
+      "name": "CPython",
+      "version": "3.9.6"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

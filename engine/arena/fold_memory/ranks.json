@@ -1,0 +1,629 @@
+{
+  "16": {
+    "Cone3D": {
+      "addresses": 136,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 62962,
+      "rank_Q": 135,
+      "single_cell_scaling": {
+        "mid_surface": "19639/22595465",
+        "next_to_tip": "127/3825",
+        "rim": "2701/9819719",
+        "tip": "13/135",
+        "tip_to_rim": "19161/2751839"
+      },
+      "tip_rim_squared_ratios": [
+        "13/135",
+        "2701/9819719"
+      ]
+    },
+    "Cone3DExactArea": {
+      "addresses": 136,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 50657,
+      "rank_Q": 135,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "180223/1516445177"
+      ]
+    },
+    "FlatMeridian": {
+      "addresses": 136,
+      "kernel_dimension": 136,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "MatchedCylinder": {
+      "addresses": 136,
+      "kernel_dimension": 16,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 3395,
+      "rank_Q": 120,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "961/9819719"
+      ]
+    },
+    "MonotoneNull": {
+      "addresses": 136,
+      "kernel_dimension": 136,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        null,
+        null
+      ]
+    },
+    "OrderedTable": {
+      "addresses": 136,
+      "kernel_dimension": 136,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "OrderedTableHalfDiagonal": {
+      "addresses": 136,
+      "kernel_dimension": 136,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "TwoRateFlat": {
+      "addresses": 136,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 12022,
+      "rank_Q": 135,
+      "tip_rim_squared_ratios": [
+        "1/9",
+        "1/9"
+      ]
+    },
+    "WeightedTable": {
+      "addresses": 136,
+      "kernel_dimension": 136,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    }
+  },
+  "2": {
+    "Cone3D": {
+      "addresses": 3,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 65535,
+      "rank_Q": 2,
+      "tip_rim_squared_ratios": [
+        "13/135",
+        "13/175"
+      ]
+    },
+    "Cone3DExactArea": {
+      "addresses": 3,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 45876,
+      "rank_Q": 2,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "7/125"
+      ]
+    },
+    "FlatMeridian": {
+      "addresses": 3,
+      "kernel_dimension": 3,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "MatchedCylinder": {
+      "addresses": 3,
+      "kernel_dimension": 2,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 43691,
+      "rank_Q": 1,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "9/175"
+      ]
+    },
+    "MonotoneNull": {
+      "addresses": 3,
+      "kernel_dimension": 3,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        null,
+        null
+      ]
+    },
+    "OrderedTable": {
+      "addresses": 3,
+      "kernel_dimension": 3,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "OrderedTableHalfDiagonal": {
+      "addresses": 3,
+      "kernel_dimension": 3,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "TwoRateFlat": {
+      "addresses": 3,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 2,
+      "rank_Q": 2,
+      "tip_rim_squared_ratios": [
+        "1/9",
+        "1/9"
+      ]
+    },
+    "WeightedTable": {
+      "addresses": 3,
+      "kernel_dimension": 3,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    }
+  },
+  "3": {
+    "Cone3D": {
+      "addresses": 6,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 50488,
+      "rank_Q": 5,
+      "tip_rim_squared_ratios": [
+        "13/135",
+        "49/3159"
+      ]
+    },
+    "Cone3DExactArea": {
+      "addresses": 6,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 44942,
+      "rank_Q": 5,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "202/22113"
+      ]
+    },
+    "FlatMeridian": {
+      "addresses": 6,
+      "kernel_dimension": 6,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "MatchedCylinder": {
+      "addresses": 6,
+      "kernel_dimension": 3,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 53886,
+      "rank_Q": 3,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "25/3159"
+      ]
+    },
+    "MonotoneNull": {
+      "addresses": 6,
+      "kernel_dimension": 6,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        null,
+        null
+      ]
+    },
+    "OrderedTable": {
+      "addresses": 6,
+      "kernel_dimension": 6,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "OrderedTableHalfDiagonal": {
+      "addresses": 6,
+      "kernel_dimension": 6,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "TwoRateFlat": {
+      "addresses": 6,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 65521,
+      "rank_Q": 5,
+      "tip_rim_squared_ratios": [
+        "1/9",
+        "1/9"
+      ]
+    },
+    "WeightedTable": {
+      "addresses": 6,
+      "kernel_dimension": 6,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    }
+  },
+  "32": {
+    "Cone3D": {
+      "addresses": 528,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 17237,
+      "rank_Q": 527,
+      "single_cell_scaling": {
+        "mid_surface": "5910019/25712035965",
+        "next_to_tip": "127/3825",
+        "rim": "11533/178234375",
+        "tip": "13/135",
+        "tip_to_rim": "54643/15726837"
+      },
+      "tip_rim_squared_ratios": [
+        "13/135",
+        "11533/178234375"
+      ]
+    },
+    "Cone3DExactArea": {
+      "addresses": 528,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 49919,
+      "rank_Q": 527,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "1963123/72346953125"
+      ]
+    },
+    "FlatMeridian": {
+      "addresses": 528,
+      "kernel_dimension": 528,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "MatchedCylinder": {
+      "addresses": 528,
+      "kernel_dimension": 32,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 16974,
+      "rank_Q": 496,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "3969/178234375"
+      ]
+    },
+    "MonotoneNull": {
+      "addresses": 528,
+      "kernel_dimension": 528,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        null,
+        null
+      ]
+    },
+    "OrderedTable": {
+      "addresses": 528,
+      "kernel_dimension": 528,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "OrderedTableHalfDiagonal": {
+      "addresses": 528,
+      "kernel_dimension": 528,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "TwoRateFlat": {
+      "addresses": 528,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 13568,
+      "rank_Q": 527,
+      "tip_rim_squared_ratios": [
+        "1/9",
+        "1/9"
+      ]
+    },
+    "WeightedTable": {
+      "addresses": 528,
+      "kernel_dimension": 528,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    }
+  },
+  "4": {
+    "Cone3D": {
+      "addresses": 10,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 7847,
+      "rank_Q": 9,
+      "tip_rim_squared_ratios": [
+        "13/135",
+        "109/16055"
+      ]
+    },
+    "Cone3DExactArea": {
+      "addresses": 10,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 29850,
+      "rank_Q": 9,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "127/35321"
+      ]
+    },
+    "FlatMeridian": {
+      "addresses": 10,
+      "kernel_dimension": 10,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "MatchedCylinder": {
+      "addresses": 10,
+      "kernel_dimension": 4,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 10178,
+      "rank_Q": 6,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "49/16055"
+      ]
+    },
+    "MonotoneNull": {
+      "addresses": 10,
+      "kernel_dimension": 10,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        null,
+        null
+      ]
+    },
+    "OrderedTable": {
+      "addresses": 10,
+      "kernel_dimension": 10,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "OrderedTableHalfDiagonal": {
+      "addresses": 10,
+      "kernel_dimension": 10,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "TwoRateFlat": {
+      "addresses": 10,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 65089,
+      "rank_Q": 9,
+      "tip_rim_squared_ratios": [
+        "1/9",
+        "1/9"
+      ]
+    },
+    "WeightedTable": {
+      "addresses": 10,
+      "kernel_dimension": 10,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    }
+  },
+  "8": {
+    "Cone3D": {
+      "addresses": 36,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 52762,
+      "rank_Q": 35,
+      "single_cell_scaling": {
+        "mid_surface": "31363/9985437",
+        "next_to_tip": "127/3825",
+        "rim": "589/470119",
+        "tip": "13/135",
+        "tip_to_rim": "691/49205"
+      },
+      "tip_rim_squared_ratios": [
+        "13/135",
+        "589/470119"
+      ]
+    },
+    "Cone3DExactArea": {
+      "addresses": 36,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 26183,
+      "rank_Q": 35,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "68573/118940107"
+      ]
+    },
+    "FlatMeridian": {
+      "addresses": 36,
+      "kernel_dimension": 36,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "MatchedCylinder": {
+      "addresses": 36,
+      "kernel_dimension": 8,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 45094,
+      "rank_Q": 28,
+      "tip_rim_squared_ratios": [
+        "1/135",
+        "225/470119"
+      ]
+    },
+    "MonotoneNull": {
+      "addresses": 36,
+      "kernel_dimension": 36,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        null,
+        null
+      ]
+    },
+    "OrderedTable": {
+      "addresses": 36,
+      "kernel_dimension": 36,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "OrderedTableHalfDiagonal": {
+      "addresses": 36,
+      "kernel_dimension": 36,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    },
+    "TwoRateFlat": {
+      "addresses": 36,
+      "kernel_dimension": 1,
+      "nonzero_rows_exist": true,
+      "pivot_product_mod_65537": 32624,
+      "rank_Q": 35,
+      "tip_rim_squared_ratios": [
+        "1/9",
+        "1/9"
+      ]
+    },
+    "WeightedTable": {
+      "addresses": 36,
+      "kernel_dimension": 36,
+      "nonzero_rows_exist": false,
+      "pivot_product_mod_65537": 1,
+      "rank_Q": 0,
+      "tip_rim_squared_ratios": [
+        "0",
+        "0"
+      ]
+    }
+  }
+}

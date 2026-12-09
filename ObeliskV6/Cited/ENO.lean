@@ -70,7 +70,8 @@ for a generator `x`, `ψ(ix, jx) = ψ(x, x)^{ij} = 1`. So `C(ℤ/n)` is the set 
 and `τ(H, 1) = H ⊕ H^⊥ = dℤ/n ⊕ (n/d)ℤ/n = L_d`.
 
 Not captured: nothing; for this fact both sides are finite sets that Lean enumerates. The
-statement is decidable for each `n`. It is cited, and not proved, for general `n`. -/
+statement is decidable for each `n`. Originally cited only, it is now discharged unconditionally
+for every `n : Nat` by `Prop_10_3_cyclic_all` via `ObeliskV6.Forms.Hyperbolic.all_are_Ld_all`. -/
 def Prop_10_3_cyclic (n : Nat) : Prop :=
   (lagrangians n).all (fun L => (divisors n).any (fun d => Ldlist n d == L)) = true
 
@@ -79,6 +80,11 @@ instance (n : Nat) : Decidable (Prop_10_3_cyclic n) := by unfold Prop_10_3_cycli
 /-- The kernel checks the cited fact for `n = 1, …, 7`. -/
 theorem Prop_10_3_cyclic_checked : ∀ n ∈ [1, 2, 3, 4, 5, 6, 7], Prop_10_3_cyclic n := by
   decide +kernel
+
+/-- **Discharged for all `n`:** `ObeliskV6.Forms.Hyperbolic.all_are_Ld_all` proves
+`Prop_10_3_cyclic n` unconditionally in Lean core for every `n : Nat`. -/
+theorem Prop_10_3_cyclic_all (n : Nat) : Prop_10_3_cyclic n :=
+  all_are_Ld_all n
 
 /-- **ENO Cor. 1.2, Section 6, Prop. 10.8, for a faithful `ℤ/2`-extension of `Vec_{ℤ/2}`.**
 `c1` is the class of the grade-1 component `C₁`, and `k` is the number of simple objects of `C₁`.

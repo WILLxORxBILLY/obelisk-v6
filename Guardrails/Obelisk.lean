@@ -76,6 +76,15 @@ import Obelisk.Readings.EdgeParity
 import Obelisk.Readings.ReturnedArrival
 import Obelisk.Readings.SetpointPairing
 import Obelisk.Readings.CliffordCube
+import Obelisk.Readings.JointReading
+import Obelisk.Readings.NullPermanent
+import Obelisk.Readings.ProductChannel
+import Obelisk.Readings.Observability
+import Obelisk.Readings.RingChains
+import Obelisk.Readings.ConeReductions
+import Obelisk.Readings.ConeSpectralPBH
+import Obelisk.Readings.ConePBHClosure
+import Obelisk.Readings.ConeJointPBH
 
 /-! # Guardrails for the library `Obelisk`. See `Guardrails.lean` for the rules. -/
 
@@ -28259,3 +28268,9309 @@ info: Obelisk.CliffordCube.action_symmetric {α : Type} [Lean.Grind.Field α] (v
 -/
 #guard_msgs in
 #check Obelisk.CliffordCube.action_symmetric
+
+/-! ## Obelisk.Readings.Pairing.Chain — `Obelisk/Readings/Pairing/Chain.lean` -/
+
+/--
+info: @[reducible] def ObeliskPairing.Chain.Chain.EndResponse.Cfg : Type :=
+List Bool
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.Cfg
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.cfgs : Nat → List ObeliskPairing.Chain.Chain.EndResponse.Cfg :=
+fun (x : Nat) => Nat.brecOn x ObeliskPairing.Chain.Chain.EndResponse.cfgs._f
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.cfgs
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.ok : ObeliskPairing.Chain.Chain.EndResponse.Cfg → Bool :=
+fun (x : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => List.brecOn x ObeliskPairing.Chain.Chain.EndResponse.ok._f
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.ok
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.fib : Nat → Nat :=
+fun (x : Nat) => Nat.brecOn x ObeliskPairing.Chain.Chain.EndResponse.fib._f
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.fib
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.cfgs_length' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.cfgs_length
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.cfgs_length (L : Nat) :
+  (ObeliskPairing.Chain.Chain.EndResponse.cfgs L).length = ObeliskPairing.Chain.Chain.EndResponse.fib (L + 2)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.cfgs_length
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.ok_tail' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.ok_tail
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.ok_tail (x : Bool) (t : ObeliskPairing.Chain.Chain.EndResponse.Cfg) :
+  ObeliskPairing.Chain.Chain.EndResponse.ok (x :: t) = true → ObeliskPairing.Chain.Chain.EndResponse.ok t = true
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.ok_tail
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.ok_false_cons' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.ok_false_cons
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.ok_false_cons (t : ObeliskPairing.Chain.Chain.EndResponse.Cfg) :
+  ObeliskPairing.Chain.Chain.EndResponse.ok t = true → ObeliskPairing.Chain.Chain.EndResponse.ok (false :: t) = true
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.ok_false_cons
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.mem_cfgs' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.mem_cfgs
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.mem_cfgs (L : Nat) (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) :
+  c ∈ ObeliskPairing.Chain.Chain.EndResponse.cfgs L ↔
+    List.length c = L ∧ ObeliskPairing.Chain.Chain.EndResponse.ok c = true
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.mem_cfgs
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.dec : Nat → ObeliskPairing.Chain.Chain.EndResponse.Cfg → List Nat :=
+fun (x : Nat) (x_1 : ObeliskPairing.Chain.Chain.EndResponse.Cfg) =>
+  List.brecOn (motive := fun (x : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => Nat → List Nat) x_1
+    ObeliskPairing.Chain.Chain.EndResponse.dec._f x
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.dec
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.pop : ObeliskPairing.Chain.Chain.EndResponse.Cfg → Nat :=
+fun (x : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => List.brecOn x ObeliskPairing.Chain.Chain.EndResponse.pop._f
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.pop
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.diff : ObeliskPairing.Chain.Chain.EndResponse.Cfg →
+  ObeliskPairing.Chain.Chain.EndResponse.Cfg → Nat :=
+fun (x x_1 : ObeliskPairing.Chain.Chain.EndResponse.Cfg) =>
+  List.brecOn (motive := fun (x : ObeliskPairing.Chain.Chain.EndResponse.Cfg) =>
+    ObeliskPairing.Chain.Chain.EndResponse.Cfg → Nat) x ObeliskPairing.Chain.Chain.EndResponse.diff._f x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.diff
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.adj : ObeliskPairing.Chain.Chain.EndResponse.Cfg →
+  ObeliskPairing.Chain.Chain.EndResponse.Cfg → Bool :=
+fun (c d : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => ObeliskPairing.Chain.Chain.EndResponse.diff c d == 1
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.adj
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.diff_parity' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.diff_parity
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.diff_parity (c d : ObeliskPairing.Chain.Chain.EndResponse.Cfg) :
+  2 ≤ ObeliskPairing.Chain.Chain.EndResponse.diff c d ∨
+    (ObeliskPairing.Chain.Chain.EndResponse.pop c + ObeliskPairing.Chain.Chain.EndResponse.pop d +
+          ObeliskPairing.Chain.Chain.EndResponse.diff c d) %
+        2 =
+      0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.diff_parity
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.adj_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.adj_parity
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.adj_parity {c d : ObeliskPairing.Chain.Chain.EndResponse.Cfg}
+  (h : ObeliskPairing.Chain.Chain.EndResponse.adj c d = true) :
+  ObeliskPairing.Chain.Chain.EndResponse.pop d % 2 = (ObeliskPairing.Chain.Chain.EndResponse.pop c + 1) % 2
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.adj_parity
+
+/--
+info: @[reducible] def ObeliskPairing.Chain.Chain.EndResponse.St : Type :=
+List (ObeliskPairing.Chain.Chain.EndResponse.Cfg × Int)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.St
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.init : Nat →
+  ObeliskPairing.Chain.Chain.EndResponse.Cfg → ObeliskPairing.Chain.Chain.EndResponse.St :=
+fun (L : Nat) (a : ObeliskPairing.Chain.Chain.EndResponse.Cfg) =>
+  List.map (fun (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => (c, if c = a then 1 else 0))
+    (ObeliskPairing.Chain.Chain.EndResponse.cfgs L)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.init
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.step : Nat →
+  ObeliskPairing.Chain.Chain.EndResponse.St → ObeliskPairing.Chain.Chain.EndResponse.St :=
+fun (L : Nat) (s : ObeliskPairing.Chain.Chain.EndResponse.St) =>
+  List.map
+    (fun (d : ObeliskPairing.Chain.Chain.EndResponse.Cfg) =>
+      (d,
+        (List.map
+            (fun (x : ObeliskPairing.Chain.Chain.EndResponse.Cfg × Int) =>
+              if ObeliskPairing.Chain.Chain.EndResponse.adj x.fst d = true then x.snd else 0)
+            s).sum))
+    (ObeliskPairing.Chain.Chain.EndResponse.cfgs L)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.step
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.walks : Nat →
+  ObeliskPairing.Chain.Chain.EndResponse.Cfg → Nat → ObeliskPairing.Chain.Chain.EndResponse.St :=
+fun (L : Nat) (a : ObeliskPairing.Chain.Chain.EndResponse.Cfg) (x : Nat) =>
+  Nat.brecOn x (ObeliskPairing.Chain.Chain.EndResponse.walks._f L a)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.walks
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.recv : ObeliskPairing.Chain.Chain.EndResponse.Cfg → Bool :=
+fun (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => List.getLast? c != some true
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.recv
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.pair : ObeliskPairing.Chain.Chain.EndResponse.St →
+  ObeliskPairing.Chain.Chain.EndResponse.St → Int :=
+fun (A B : ObeliskPairing.Chain.Chain.EndResponse.St) =>
+  (List.zipWith
+      (fun (x y : ObeliskPairing.Chain.Chain.EndResponse.Cfg × Int) =>
+        if ObeliskPairing.Chain.Chain.EndResponse.recv x.fst = true then x.snd * y.snd else 0)
+      A B).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.pair
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.pascal : Nat → List Int :=
+fun (x : Nat) => Nat.brecOn x ObeliskPairing.Chain.Chain.EndResponse.pascal._f
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.pascal
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.a : Nat → ObeliskPairing.Chain.Chain.EndResponse.Cfg :=
+fun (L : Nat) => List.replicate L false
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.a
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.b : Nat → ObeliskPairing.Chain.Chain.EndResponse.Cfg :=
+fun (L : Nat) => true :: List.replicate (L - 1) false
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.b
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.entry : Nat → Nat → Int :=
+fun (L k : Nat) =>
+  (List.map
+      (fun (r : Nat) =>
+        (if (k - r) % 2 = 0 then 1 else -1) * (ObeliskPairing.Chain.Chain.EndResponse.pascal k).getD r 0 *
+          ObeliskPairing.Chain.Chain.EndResponse.pair
+            (ObeliskPairing.Chain.Chain.EndResponse.walks L (ObeliskPairing.Chain.Chain.EndResponse.a L) r)
+            (ObeliskPairing.Chain.Chain.EndResponse.walks L (ObeliskPairing.Chain.Chain.EndResponse.b L) (k - r)))
+      (List.range (k + 1))).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.entry
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.sum_eq_zero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.sum_eq_zero
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.sum_eq_zero (l : List Int) : (∀ (x : Int), x ∈ l → x = 0) → l.sum = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.sum_eq_zero
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.exists_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.exists_ne_zero
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.exists_ne_zero {l : List Int} (h : l.sum ≠ 0) : ∃ (x : Int), x ∈ l ∧ x ≠ 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.exists_ne_zero
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.Par : Nat → ObeliskPairing.Chain.Chain.EndResponse.St → Prop :=
+fun (p : Nat) (s : ObeliskPairing.Chain.Chain.EndResponse.St) =>
+  ∀ (x : ObeliskPairing.Chain.Chain.EndResponse.Cfg × Int),
+    x ∈ s → x.snd ≠ 0 → ObeliskPairing.Chain.Chain.EndResponse.pop x.fst % 2 = p % 2
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.Par
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.par_init' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.par_init
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.par_init (L : Nat) (a : ObeliskPairing.Chain.Chain.EndResponse.Cfg) :
+  ObeliskPairing.Chain.Chain.EndResponse.Par (ObeliskPairing.Chain.Chain.EndResponse.pop a)
+    (ObeliskPairing.Chain.Chain.EndResponse.init L a)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.par_init
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.par_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.par_step
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.par_step {L p : Nat} {s : ObeliskPairing.Chain.Chain.EndResponse.St}
+  (h : ObeliskPairing.Chain.Chain.EndResponse.Par p s) :
+  ObeliskPairing.Chain.Chain.EndResponse.Par (p + 1) (ObeliskPairing.Chain.Chain.EndResponse.step L s)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.par_step
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.par_walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.par_walks
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.par_walks (L : Nat) (a : ObeliskPairing.Chain.Chain.EndResponse.Cfg) (r : Nat) :
+  ObeliskPairing.Chain.Chain.EndResponse.Par (ObeliskPairing.Chain.Chain.EndResponse.pop a + r)
+    (ObeliskPairing.Chain.Chain.EndResponse.walks L a r)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.par_walks
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.walks_form' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.walks_form
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.walks_form (L : Nat) (a : ObeliskPairing.Chain.Chain.EndResponse.Cfg) (r : Nat) :
+  ∃ (w : ObeliskPairing.Chain.Chain.EndResponse.Cfg → Int),
+    ObeliskPairing.Chain.Chain.EndResponse.walks L a r =
+      List.map (fun (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => (c, w c))
+        (ObeliskPairing.Chain.Chain.EndResponse.cfgs L)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.walks_form
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.zipWith_map_same' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.zipWith_map_same
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.zipWith_map_same {α β γ δ : Type} (f : β → γ → δ) (g : α → β) (h : α → γ)
+  (l : List α) : List.zipWith f (List.map g l) (List.map h l) = List.map (fun (c : α) => f (g c) (h c)) l
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.zipWith_map_same
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.pair_zero' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.pair_zero
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.pair_zero {L p q : Nat} {A B : ObeliskPairing.Chain.Chain.EndResponse.St}
+  (hA : ObeliskPairing.Chain.Chain.EndResponse.Par p A) (hB : ObeliskPairing.Chain.Chain.EndResponse.Par q B)
+  (hpq : (p + q) % 2 = 1)
+  (fA :
+    ∃ (w : ObeliskPairing.Chain.Chain.EndResponse.Cfg → Int),
+      A =
+        List.map (fun (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => (c, w c))
+          (ObeliskPairing.Chain.Chain.EndResponse.cfgs L))
+  (fB :
+    ∃ (w : ObeliskPairing.Chain.Chain.EndResponse.Cfg → Int),
+      B =
+        List.map (fun (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => (c, w c))
+          (ObeliskPairing.Chain.Chain.EndResponse.cfgs L)) :
+  ObeliskPairing.Chain.Chain.EndResponse.pair A B = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.pair_zero
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.pop_replicate' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.pop_replicate
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.pop_replicate (n : Nat) :
+  ObeliskPairing.Chain.Chain.EndResponse.pop (List.replicate n false) = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.pop_replicate
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.pop_a' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.pop_a
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.pop_a (L : Nat) :
+  ObeliskPairing.Chain.Chain.EndResponse.pop (ObeliskPairing.Chain.Chain.EndResponse.a L) = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.pop_a
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.pop_b' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.pop_b
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.pop_b (L : Nat) :
+  ObeliskPairing.Chain.Chain.EndResponse.pop (ObeliskPairing.Chain.Chain.EndResponse.b L) = 1
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.pop_b
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.even_orders_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.even_orders_vanish
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.even_orders_vanish (L k : Nat) (hk : k % 2 = 0) :
+  ObeliskPairing.Chain.Chain.EndResponse.entry L k = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.even_orders_vanish
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.dfact : Nat → Int :=
+fun (x : Nat) => Nat.brecOn x ObeliskPairing.Chain.Chain.EndResponse.dfact._f
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.dfact
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.below_first_order' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.below_first_order
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.below_first_order (L : Nat) :
+  L ∈ [1, 2, 3, 4, 5, 6, 7] →
+    ∀ (k : Nat), k ∈ List.range (2 * L - 1) → ObeliskPairing.Chain.Chain.EndResponse.entry L k = 0
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.below_first_order
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.first_order' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.first_order
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.first_order (L : Nat) :
+  L ∈ [1, 2, 3, 4, 5, 6, 7] →
+    ObeliskPairing.Chain.Chain.EndResponse.entry L (2 * L - 1) =
+      -ObeliskPairing.Chain.Chain.EndResponse.dfact (2 * L - 1)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.first_order
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.secondVals : List Int :=
+[-4, -30, -350, -4914, -78804, -1414842, -28102230]
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.secondVals
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.second_order_values' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.second_order_values
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.second_order_values :
+  List.map (fun (i : Nat) => ObeliskPairing.Chain.Chain.EndResponse.entry (i + 1) (2 * i + 3)) (List.range 7) =
+    ObeliskPairing.Chain.Chain.EndResponse.secondVals
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.second_order_values
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.oddHarm : Nat → Int × Int :=
+fun (x : Nat) => Nat.brecOn x ObeliskPairing.Chain.Chain.EndResponse.oddHarm._f
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.oddHarm
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.second_order' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.second_order
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.second_order (L : Nat) :
+  L ∈ [1, 2, 3, 4, 5, 6, 7] →
+    12 * (ObeliskPairing.Chain.Chain.EndResponse.oddHarm (L - 1)).snd *
+        ObeliskPairing.Chain.Chain.EndResponse.secondVals.getD (L - 1) 0 =
+      -ObeliskPairing.Chain.Chain.EndResponse.dfact (2 * L + 1) *
+        ((3 * (↑L : Int) * (↑L : Int) + 2 * (↑L : Int) + 11) *
+            (ObeliskPairing.Chain.Chain.EndResponse.oddHarm (L - 1)).snd -
+          3 * (ObeliskPairing.Chain.Chain.EndResponse.oddHarm (L - 1)).fst)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.second_order
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.third_order_values' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.third_order_values
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.third_order_values :
+  List.map (fun (i : Nat) => ObeliskPairing.Chain.Chain.EndResponse.entry (i + 1) (2 * i + 5)) (List.range 6) =
+    [-16, -252, -6615, -169290, -4516941, -125968440]
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.third_order_values
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.fourth_order_values' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.fourth_order_values
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.fourth_order_values :
+  List.map (fun (i : Nat) => ObeliskPairing.Chain.Chain.EndResponse.entry (i + 1) (2 * i + 7)) (List.range 6) =
+    [-64, -2040, -120450, -5274984, -224695276, -9404409724]
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.fourth_order_values
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.diffN : List Nat → List Nat → Nat :=
+fun (x x_1 : List Nat) =>
+  List.brecOn (motive := fun (x : List Nat) => List Nat → Nat) x ObeliskPairing.Chain.Chain.EndResponse.diffN._f x_1
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.diffN
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.exchange_is_flip' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.exchange_is_flip
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.exchange_is_flip (L : Nat) :
+  L ∈ List.range 8 →
+    ∀ (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg),
+      c ∈ ObeliskPairing.Chain.Chain.EndResponse.cfgs L →
+        ∀ (d : ObeliskPairing.Chain.Chain.EndResponse.Cfg),
+          d ∈ ObeliskPairing.Chain.Chain.EndResponse.cfgs L →
+            ObeliskPairing.Chain.Chain.EndResponse.adj c d =
+              (ObeliskPairing.Chain.Chain.EndResponse.diffN (ObeliskPairing.Chain.Chain.EndResponse.dec 0 c)
+                  (ObeliskPairing.Chain.Chain.EndResponse.dec 0 d) ==
+                2)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.exchange_is_flip
+
+/--
+info: @[reducible] def ObeliskPairing.Chain.Chain.EndResponse.Mat : Type :=
+List (List Int)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.Mat
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.Hm : Nat → ObeliskPairing.Chain.Chain.EndResponse.Mat :=
+fun (L : Nat) =>
+  List.map
+    (fun (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) =>
+      List.map
+        (fun (d : ObeliskPairing.Chain.Chain.EndResponse.Cfg) =>
+          if ObeliskPairing.Chain.Chain.EndResponse.adj c d = true then 1 else 0)
+        (ObeliskPairing.Chain.Chain.EndResponse.cfgs L))
+    (ObeliskPairing.Chain.Chain.EndResponse.cfgs L)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.Hm
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.Pm : Nat → ObeliskPairing.Chain.Chain.EndResponse.Mat :=
+fun (L : Nat) =>
+  List.map
+    (fun (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) =>
+      List.map
+        (fun (d : ObeliskPairing.Chain.Chain.EndResponse.Cfg) =>
+          if c = d ∧ ObeliskPairing.Chain.Chain.EndResponse.recv c = true then 1 else 0)
+        (ObeliskPairing.Chain.Chain.EndResponse.cfgs L))
+    (ObeliskPairing.Chain.Chain.EndResponse.cfgs L)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.Pm
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.mmul : ObeliskPairing.Chain.Chain.EndResponse.Mat →
+  ObeliskPairing.Chain.Chain.EndResponse.Mat → ObeliskPairing.Chain.Chain.EndResponse.Mat :=
+fun (A B : ObeliskPairing.Chain.Chain.EndResponse.Mat) =>
+  List.map
+    (fun (row : List Int) =>
+      List.foldl
+        (fun (acc : List Int) (x : Int × List Int) =>
+          List.zipWith (fun (x1 x2 : Int) => x1 + x2) acc (List.map (fun (x_1 : Int) => x.fst * x_1) x.snd))
+        (List.replicate (List.length A) 0) (row.zip B))
+    A
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.mmul
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.comm : ObeliskPairing.Chain.Chain.EndResponse.Mat →
+  ObeliskPairing.Chain.Chain.EndResponse.Mat → ObeliskPairing.Chain.Chain.EndResponse.Mat :=
+fun (H X : ObeliskPairing.Chain.Chain.EndResponse.Mat) =>
+  List.zipWith (List.zipWith fun (x1 x2 : Int) => x1 - x2) (ObeliskPairing.Chain.Chain.EndResponse.mmul H X)
+    (ObeliskPairing.Chain.Chain.EndResponse.mmul X H)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.comm
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.adk : Nat → Nat → ObeliskPairing.Chain.Chain.EndResponse.Mat :=
+fun (L x : Nat) => Nat.brecOn x (ObeliskPairing.Chain.Chain.EndResponse.adk._f L)
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.adk
+
+/--
+info: def ObeliskPairing.Chain.Chain.EndResponse.entryC : Nat → Nat → Int :=
+fun (L k : Nat) =>
+  (List.map
+      (fun (x : ObeliskPairing.Chain.Chain.EndResponse.Cfg × Int) =>
+        if x.fst = ObeliskPairing.Chain.Chain.EndResponse.b L then x.snd else 0)
+      ((ObeliskPairing.Chain.Chain.EndResponse.cfgs L).zip
+        (List.headD (ObeliskPairing.Chain.Chain.EndResponse.adk L k) []))).sum
+-/
+#guard_msgs in
+#print ObeliskPairing.Chain.Chain.EndResponse.entryC
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.a_is_first' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.a_is_first
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.a_is_first (L : Nat) :
+  L ∈ List.range 9 →
+    (ObeliskPairing.Chain.Chain.EndResponse.cfgs L).head? = some (ObeliskPairing.Chain.Chain.EndResponse.a L)
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.a_is_first
+
+/--
+info: 'ObeliskPairing.Chain.Chain.EndResponse.entry_is_commutator' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskPairing.Chain.Chain.EndResponse.entry_is_commutator
+
+/--
+info: ObeliskPairing.Chain.Chain.EndResponse.entry_is_commutator (L : Nat) :
+  L ∈ [1, 2, 3, 4] →
+    ∀ (k : Nat),
+      k ∈ List.range (2 * L + 6) →
+        ObeliskPairing.Chain.Chain.EndResponse.entryC L k = ObeliskPairing.Chain.Chain.EndResponse.entry L k
+-/
+#guard_msgs in
+#check ObeliskPairing.Chain.Chain.EndResponse.entry_is_commutator
+
+/-! ## Obelisk.Readings.VolumeLaws — `Obelisk/Readings/VolumeLaws.lean` -/
+
+/--
+info: 'Obelisk.Volume.partition_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Volume.partition_ratio
+
+/--
+info: Obelisk.Volume.partition_ratio (t y : Rat) :
+  Obelisk.Volume.interiorMass t y * 2 = Obelisk.Volume.exteriorMass t y * t ∧
+    (Obelisk.Volume.interiorMass t y + Obelisk.Volume.exteriorMass t y) * 2 = Obelisk.Volume.exteriorMass t y * (2 + t)
+-/
+#guard_msgs in
+#check Obelisk.Volume.partition_ratio
+
+/--
+info: 'Obelisk.Volume.partition_scale_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Volume.partition_scale_free
+
+/--
+info: Obelisk.Volume.partition_scale_free (t y : Rat) (hy : y ≠ 0) :
+  Obelisk.Volume.interiorMass t y / y ^ 3 = Obelisk.Volume.interiorMass t 1 ∧
+    Obelisk.Volume.exteriorMass t y / y ^ 3 = Obelisk.Volume.exteriorMass t 1
+-/
+#guard_msgs in
+#check Obelisk.Volume.partition_scale_free
+
+/--
+info: 'Obelisk.Volume.sum_meets_unit_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Volume.sum_meets_unit_cylinder
+
+/--
+info: Obelisk.Volume.sum_meets_unit_cylinder (t : Rat) :
+  Obelisk.Volume.interiorMass t 1 + Obelisk.Volume.exteriorMass t 1 = Obelisk.Volume.affineIntegral 0 1 0 1 ↔
+    t = 1 ∨ t = -3
+-/
+#guard_msgs in
+#check Obelisk.Volume.sum_meets_unit_cylinder
+
+/-! ## Obelisk.Readings.JointReading — `Obelisk/Readings/JointReading.lean` -/
+
+/--
+info: def Obelisk.Readings.JointReading.reflectAngle : Obelisk.Pt Rat Rat → Obelisk.Pt Rat Rat :=
+fun (p : Obelisk.Pt Rat Rat) => Obelisk.relabel (fun (θ : Rat) => -θ) p
+-/
+#guard_msgs in
+#print Obelisk.Readings.JointReading.reflectAngle
+
+/--
+info: 'Obelisk.Readings.JointReading.reflectAngle_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.reflectAngle_involutive
+
+/--
+info: Obelisk.Readings.JointReading.reflectAngle_involutive (p : Obelisk.Pt Rat Rat) :
+  Obelisk.Readings.JointReading.reflectAngle (Obelisk.Readings.JointReading.reflectAngle p) = p
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.reflectAngle_involutive
+
+/--
+info: 'Obelisk.Readings.JointReading.reflectAngle_commutes_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.reflectAngle_commutes_swap
+
+/--
+info: Obelisk.Readings.JointReading.reflectAngle_commutes_swap (p : Obelisk.Pt Rat Rat) :
+  Obelisk.Readings.JointReading.reflectAngle (Obelisk.swap p) =
+    Obelisk.swap (Obelisk.Readings.JointReading.reflectAngle p)
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.reflectAngle_commutes_swap
+
+/--
+info: 'Obelisk.Readings.JointReading.reflectAngle_commutes_contract' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.reflectAngle_commutes_contract
+
+/--
+info: Obelisk.Readings.JointReading.reflectAngle_commutes_contract (c : Rat) (p : Obelisk.Pt Rat Rat) :
+  Obelisk.Readings.JointReading.reflectAngle (Obelisk.contract c p) =
+    Obelisk.contract c (Obelisk.Readings.JointReading.reflectAngle p)
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.reflectAngle_commutes_contract
+
+/--
+info: 'Obelisk.Readings.JointReading.reflectAngle_preserves_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.reflectAngle_preserves_cone
+
+/--
+info: Obelisk.Readings.JointReading.reflectAngle_preserves_cone (p : Obelisk.Pt Rat Rat) :
+  Obelisk.InCone (Obelisk.Readings.JointReading.reflectAngle p) ↔ Obelisk.InCone p
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.reflectAngle_preserves_cone
+
+/--
+info: 'Obelisk.Readings.JointReading.reflectAngle_preserves_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.reflectAngle_preserves_interior
+
+/--
+info: Obelisk.Readings.JointReading.reflectAngle_preserves_interior (p : Obelisk.Pt Rat Rat) :
+  Obelisk.InInterior (Obelisk.Readings.JointReading.reflectAngle p) ↔ Obelisk.InInterior p
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.reflectAngle_preserves_interior
+
+/--
+info: 'Obelisk.Readings.JointReading.reflectAngle_preserves_interface' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.reflectAngle_preserves_interface
+
+/--
+info: Obelisk.Readings.JointReading.reflectAngle_preserves_interface (p : Obelisk.Pt Rat Rat) :
+  Obelisk.OnLateralInterface (Obelisk.Readings.JointReading.reflectAngle p) ↔ Obelisk.OnLateralInterface p
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.reflectAngle_preserves_interface
+
+/--
+info: 'Obelisk.Readings.JointReading.reflectAngle_preserves_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.reflectAngle_preserves_cell
+
+/--
+info: Obelisk.Readings.JointReading.reflectAngle_preserves_cell (p : Obelisk.Pt Rat Rat) :
+  Obelisk.IsCell (Obelisk.Readings.JointReading.reflectAngle p) ↔ Obelisk.IsCell p
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.reflectAngle_preserves_cell
+
+/--
+info: def Obelisk.Readings.JointReading.shiftAngle : Rat → Obelisk.Pt Rat Rat → Obelisk.Pt Rat Rat :=
+fun (α : Rat) (p : Obelisk.Pt Rat Rat) => Obelisk.relabel (fun (θ : Rat) => θ + α) p
+-/
+#guard_msgs in
+#print Obelisk.Readings.JointReading.shiftAngle
+
+/--
+info: def Obelisk.Readings.JointReading.IsOrientBit : Int → Prop :=
+fun (ε : Int) => ε = 1 ∨ ε = -1
+-/
+#guard_msgs in
+#print Obelisk.Readings.JointReading.IsOrientBit
+
+/--
+info: def Obelisk.Readings.JointReading.actSigmaOrient : Int → Int :=
+fun (ε : Int) => -ε
+-/
+#guard_msgs in
+#print Obelisk.Readings.JointReading.actSigmaOrient
+
+/--
+info: def Obelisk.Readings.JointReading.actSwapOrient : Int → Int :=
+fun (ε : Int) => ε
+-/
+#guard_msgs in
+#print Obelisk.Readings.JointReading.actSwapOrient
+
+/--
+info: def Obelisk.Readings.JointReading.actShiftOrient : Int → Int :=
+fun (ε : Int) => ε
+-/
+#guard_msgs in
+#print Obelisk.Readings.JointReading.actShiftOrient
+
+/--
+info: 'Obelisk.Readings.JointReading.orient_bit_sq' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.orient_bit_sq
+
+/--
+info: Obelisk.Readings.JointReading.orient_bit_sq {ε : Int} (hε : Obelisk.Readings.JointReading.IsOrientBit ε) : ε * ε = 1
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.orient_bit_sq
+
+/--
+info: 'Obelisk.Readings.JointReading.actSigmaOrient_preserves' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.actSigmaOrient_preserves
+
+/--
+info: Obelisk.Readings.JointReading.actSigmaOrient_preserves {ε : Int} (hε : Obelisk.Readings.JointReading.IsOrientBit ε) :
+  Obelisk.Readings.JointReading.IsOrientBit (Obelisk.Readings.JointReading.actSigmaOrient ε)
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.actSigmaOrient_preserves
+
+/--
+info: 'Obelisk.Readings.JointReading.actSigmaOrient_ne' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.actSigmaOrient_ne
+
+/--
+info: Obelisk.Readings.JointReading.actSigmaOrient_ne {ε : Int} (hε : Obelisk.Readings.JointReading.IsOrientBit ε) :
+  Obelisk.Readings.JointReading.actSigmaOrient ε ≠ ε
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.actSigmaOrient_ne
+
+/--
+info: def Obelisk.Readings.JointReading.jointReading : Rat → Int → Rat × Rat × Rat × Int :=
+fun (t : Rat) (ε : Int) =>
+  (Obelisk.Volume.interiorMass t 1, Obelisk.Volume.exteriorMass t 1,
+    Obelisk.Volume.interiorMass t 1 + Obelisk.Volume.exteriorMass t 1, ε)
+-/
+#guard_msgs in
+#print Obelisk.Readings.JointReading.jointReading
+
+/--
+info: 'Obelisk.Readings.JointReading.jointReading_scale_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.jointReading_scale_free
+
+/--
+info: Obelisk.Readings.JointReading.jointReading_scale_free (t y : Rat) (hy : y ≠ 0) (ε : Int) :
+  (Obelisk.Volume.interiorMass t y / y ^ 3, Obelisk.Volume.exteriorMass t y / y ^ 3,
+      (Obelisk.Volume.interiorMass t y + Obelisk.Volume.exteriorMass t y) / y ^ 3, ε) =
+    Obelisk.Readings.JointReading.jointReading t ε
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.jointReading_scale_free
+
+/--
+info: 'Obelisk.Readings.JointReading.jointReading_separates_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.jointReading_separates_cutoff
+
+/--
+info: Obelisk.Readings.JointReading.jointReading_separates_cutoff {t t' : Rat} (ε ε' : Int) (ht : t ≠ t') :
+  Obelisk.Readings.JointReading.jointReading t ε ≠ Obelisk.Readings.JointReading.jointReading t' ε'
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.jointReading_separates_cutoff
+
+/--
+info: 'Obelisk.Readings.JointReading.jointReading_separates_orientation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.jointReading_separates_orientation
+
+/--
+info: Obelisk.Readings.JointReading.jointReading_separates_orientation (t : Rat) {ε ε' : Int} (hε : ε ≠ ε') :
+  Obelisk.Readings.JointReading.jointReading t ε ≠ Obelisk.Readings.JointReading.jointReading t ε'
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.jointReading_separates_orientation
+
+/--
+info: 'Obelisk.Readings.JointReading.swap_odd_vanishes_on_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.swap_odd_vanishes_on_fixed
+
+/--
+info: Obelisk.Readings.JointReading.swap_odd_vanishes_on_fixed (f : Obelisk.Pt Rat Rat → Rat)
+  (hodd : ∀ (q : Obelisk.Pt Rat Rat), f (Obelisk.swap q) = -f q) (p : Obelisk.Pt Rat Rat) (hfix : Obelisk.swap p = p) :
+  f p = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.swap_odd_vanishes_on_fixed
+
+/--
+info: 'Obelisk.Readings.JointReading.keying_A_survives_interface_where_partner_odd_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.JointReading.keying_A_survives_interface_where_partner_odd_vanishes
+
+/--
+info: Obelisk.Readings.JointReading.keying_A_survives_interface_where_partner_odd_vanishes (f : Obelisk.Pt Rat Rat → Rat)
+  (hodd : ∀ (q : Obelisk.Pt Rat Rat), f (Obelisk.swap q) = -f q) (p : Obelisk.Pt Rat Rat)
+  (hb : Obelisk.OnLateralInterface p) :
+  f p = 0 ∧ Obelisk.Readings.JointReading.jointReading 1 1 ≠ Obelisk.Readings.JointReading.jointReading 1 (-1)
+-/
+#guard_msgs in
+#check Obelisk.Readings.JointReading.keying_A_survives_interface_where_partner_odd_vanishes
+
+/-! ## Obelisk.Readings.NullPermanent — `Obelisk/Readings/NullPermanent.lean` -/
+
+/--
+info: def Obelisk.Readings.NullPermanent.factRat : Nat → Rat :=
+fun (x : Nat) => Nat.brecOn x Obelisk.Readings.NullPermanent.factRat._f
+-/
+#guard_msgs in
+#print Obelisk.Readings.NullPermanent.factRat
+
+/--
+info: def Obelisk.Readings.NullPermanent.minor0 : Nat → (Nat → Nat → Rat) → Nat → Nat → Rat :=
+fun (j : Nat) (M : Nat → Nat → Rat) (r c : Nat) => M (r + 1) (if c < j then c else c + 1)
+-/
+#guard_msgs in
+#print Obelisk.Readings.NullPermanent.minor0
+
+/--
+info: def Obelisk.Readings.NullPermanent.permLap : Nat → (Nat → Nat → Rat) → Rat :=
+fun (x : Nat) (x_1 : Nat → Nat → Rat) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Nat → Rat) → Rat) x Obelisk.Readings.NullPermanent.permLap._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.NullPermanent.permLap
+
+/--
+info: 'Obelisk.Readings.NullPermanent.permLap_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.NullPermanent.permLap_congr
+
+/--
+info: Obelisk.Readings.NullPermanent.permLap_congr (n : Nat) (M₁ M₂ : Nat → Nat → Rat)
+  (h : ∀ (r c : Nat), r < n → c < n → M₁ r c = M₂ r c) :
+  Obelisk.Readings.NullPermanent.permLap n M₁ = Obelisk.Readings.NullPermanent.permLap n M₂
+-/
+#guard_msgs in
+#check Obelisk.Readings.NullPermanent.permLap_congr
+
+/--
+info: 'Obelisk.Readings.NullPermanent.permLap_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.NullPermanent.permLap_ones
+
+/--
+info: Obelisk.Readings.NullPermanent.permLap_ones (n : Nat) :
+  (Obelisk.Readings.NullPermanent.permLap n fun (x x_1 : Nat) => 1) = Obelisk.Readings.NullPermanent.factRat n
+-/
+#guard_msgs in
+#check Obelisk.Readings.NullPermanent.permLap_ones
+
+/--
+info: 'Obelisk.Readings.NullPermanent.permLap_lastCol' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.NullPermanent.permLap_lastCol
+
+/--
+info: Obelisk.Readings.NullPermanent.permLap_lastCol (m : Nat) (c : Nat → Rat) :
+  (Obelisk.Readings.NullPermanent.permLap (m + 1) fun (r col : Nat) => if col = m then 1 + c r else 1) =
+    Obelisk.Readings.NullPermanent.factRat (m + 1) + Obelisk.sumTo (m + 1) c * Obelisk.Readings.NullPermanent.factRat m
+-/
+#guard_msgs in
+#check Obelisk.Readings.NullPermanent.permLap_lastCol
+
+/--
+info: 'Obelisk.Readings.NullPermanent.permLap_border' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.NullPermanent.permLap_border
+
+/--
+info: Obelisk.Readings.NullPermanent.permLap_border (m : Nat) (T : Nat → Nat → Rat)
+  (hsupp : ∀ (a b : Nat), 0 < a → a < m + 2 → b < m + 1 → T a b = 0) :
+  (Obelisk.Readings.NullPermanent.permLap (m + 2) fun (a b : Nat) => 1 + T a b) =
+    Obelisk.Readings.NullPermanent.factRat (m + 2) +
+        ((Obelisk.sumTo (m + 1) fun (j : Nat) => T 0 j) + T 0 (m + 1) +
+            Obelisk.sumTo (m + 1) fun (r : Nat) => T (r + 1) (m + 1)) *
+          Obelisk.Readings.NullPermanent.factRat (m + 1) +
+      ((Obelisk.sumTo (m + 1) fun (j : Nat) => T 0 j) * Obelisk.sumTo (m + 1) fun (r : Nat) => T (r + 1) (m + 1)) *
+        Obelisk.Readings.NullPermanent.factRat m
+-/
+#guard_msgs in
+#check Obelisk.Readings.NullPermanent.permLap_border
+
+/--
+info: 'Obelisk.Readings.NullPermanent.perm_border_hook_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.NullPermanent.perm_border_hook_level
+
+/--
+info: Obelisk.Readings.NullPermanent.perm_border_hook_level (m : Nat) (T : Nat → Nat → Rat)
+  (hsupp : ∀ (a b : Nat), 0 < a → a < m + 2 → b < m + 1 → T a b = 0)
+  (hrow0 : (Obelisk.sumTo (m + 1) fun (j : Nat) => T 0 j) = 0)
+  (htot :
+    ((Obelisk.sumTo (m + 1) fun (j : Nat) => T 0 j) + T 0 (m + 1) +
+        Obelisk.sumTo (m + 1) fun (r : Nat) => T (r + 1) (m + 1)) =
+      0) :
+  (Obelisk.Readings.NullPermanent.permLap (m + 2) fun (a b : Nat) => 1 + T a b) =
+    Obelisk.Readings.NullPermanent.factRat (m + 2)
+-/
+#guard_msgs in
+#check Obelisk.Readings.NullPermanent.perm_border_hook_level
+
+/--
+info: def Obelisk.Readings.NullPermanent.nullPlane : Nat → Rat → Rat → Obelisk.EndpointKernel.Grid :=
+fun (k : Nat) (s u : Rat) =>
+  Obelisk.Readings.CellPermanent.onCells fun (a b : Nat) =>
+    s * Obelisk.Readings.CellPermanent.hook k a b + u * Obelisk.Readings.CellPermanent.topRow k a b
+-/
+#guard_msgs in
+#print Obelisk.Readings.NullPermanent.nullPlane
+
+/--
+info: 'Obelisk.Readings.NullPermanent.nullPlane_supp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.NullPermanent.nullPlane_supp
+
+/--
+info: Obelisk.Readings.NullPermanent.nullPlane_supp (k : Nat) (s u : Rat) (a b : Nat) (ha0 : 0 < a) (_ha : a < k + 2)
+  (hb : b < k + 1) : Obelisk.Readings.NullPermanent.nullPlane k s u a b = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.NullPermanent.nullPlane_supp
+
+/--
+info: 'Obelisk.Readings.NullPermanent.nullPlane_row0_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.NullPermanent.nullPlane_row0_prefix
+
+/--
+info: Obelisk.Readings.NullPermanent.nullPlane_row0_prefix (k : Nat) (hk : 1 ≤ k) (s u : Rat) :
+  (Obelisk.sumTo (k + 1) fun (j : Nat) => Obelisk.Readings.NullPermanent.nullPlane k s u 0 j) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.NullPermanent.nullPlane_row0_prefix
+
+/--
+info: 'Obelisk.Readings.NullPermanent.nullPlane_col_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.NullPermanent.nullPlane_col_suffix
+
+/--
+info: Obelisk.Readings.NullPermanent.nullPlane_col_suffix (k : Nat) (hk : 1 ≤ k) (s u : Rat) :
+  (Obelisk.sumTo (k + 1) fun (r : Nat) => Obelisk.Readings.NullPermanent.nullPlane k s u (r + 1) (k + 1)) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.NullPermanent.nullPlane_col_suffix
+
+/--
+info: 'Obelisk.Readings.NullPermanent.perm_null_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.NullPermanent.perm_null_plane
+
+/--
+info: Obelisk.Readings.NullPermanent.perm_null_plane (k : Nat) (hk : 1 ≤ k) (s u : Rat) :
+  (Obelisk.Readings.NullPermanent.permLap (k + 2) fun (a b : Nat) =>
+      1 + Obelisk.Readings.NullPermanent.nullPlane k s u a b) =
+    Obelisk.Readings.NullPermanent.factRat (k + 2) + u * Obelisk.Readings.NullPermanent.factRat (k + 1)
+-/
+#guard_msgs in
+#check Obelisk.Readings.NullPermanent.perm_null_plane
+
+/--
+info: 'Obelisk.Readings.NullPermanent.perm_hook_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.NullPermanent.perm_hook_line
+
+/--
+info: Obelisk.Readings.NullPermanent.perm_hook_line (k : Nat) (hk : 1 ≤ k) (s : Rat) :
+  (Obelisk.Readings.NullPermanent.permLap (k + 2) fun (a b : Nat) =>
+      1 + Obelisk.Readings.NullPermanent.nullPlane k s 0 a b) =
+    Obelisk.Readings.NullPermanent.factRat (k + 2)
+-/
+#guard_msgs in
+#check Obelisk.Readings.NullPermanent.perm_hook_line
+
+/-! ## Obelisk.Readings.ProductChannel — `Obelisk/Readings/ProductChannel.lean` -/
+
+/--
+info: def Obelisk.Readings.ProductChannel.Side.flip : Obelisk.Readings.ProductChannel.Side →
+  Obelisk.Readings.ProductChannel.Side :=
+fun (x : Obelisk.Readings.ProductChannel.Side) =>
+  match x with
+  | Obelisk.Readings.ProductChannel.Side.E => Obelisk.Readings.ProductChannel.Side.I
+  | Obelisk.Readings.ProductChannel.Side.I => Obelisk.Readings.ProductChannel.Side.E
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.Side.flip
+
+/--
+info: 'Obelisk.Readings.ProductChannel.Side.flip_flip' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.Side.flip_flip
+
+/--
+info: Obelisk.Readings.ProductChannel.Side.flip_flip (s : Obelisk.Readings.ProductChannel.Side) : s.flip.flip = s
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.Side.flip_flip
+
+/--
+info: def Obelisk.Readings.ProductChannel.validSite : Nat → Obelisk.Readings.ProductChannel.Side → Nat → Nat → Prop :=
+fun (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  match s with
+  | Obelisk.Readings.ProductChannel.Side.E => j ≤ i ∧ i < n
+  | Obelisk.Readings.ProductChannel.Side.I => i ≤ j ∧ j < n
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.validSite
+
+/--
+info: @[reducible] def Obelisk.Readings.ProductChannel.Vec : Type :=
+Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.Vec
+
+/--
+info: def Obelisk.Readings.ProductChannel.zeroVec : Obelisk.Readings.ProductChannel.Vec :=
+fun (x : Obelisk.Readings.ProductChannel.Side) (x_1 x_2 : Nat) => 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.zeroVec
+
+/--
+info: def Obelisk.Readings.ProductChannel.addVec : Obelisk.Readings.ProductChannel.Vec →
+  Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec :=
+fun (u v : Obelisk.Readings.ProductChannel.Vec) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  u s i j + v s i j
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.addVec
+
+/--
+info: def Obelisk.Readings.ProductChannel.subVec : Obelisk.Readings.ProductChannel.Vec →
+  Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec :=
+fun (u v : Obelisk.Readings.ProductChannel.Vec) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  u s i j - v s i j
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.subVec
+
+/--
+info: def Obelisk.Readings.ProductChannel.scaleVec : Rat →
+  Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec :=
+fun (c : Rat) (v : Obelisk.Readings.ProductChannel.Vec) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  c * v s i j
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.scaleVec
+
+/--
+info: def Obelisk.Readings.ProductChannel.unitVec : Obelisk.Readings.ProductChannel.Side →
+  Nat → Nat → Obelisk.Readings.ProductChannel.Vec :=
+fun (s₀ : Obelisk.Readings.ProductChannel.Side) (i₀ j₀ : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  if s = s₀ ∧ i = i₀ ∧ j = j₀ then 1 else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.unitVec
+
+/--
+info: def Obelisk.Readings.ProductChannel.partnerVec : Obelisk.Readings.ProductChannel.Vec →
+  Obelisk.Readings.ProductChannel.Vec :=
+fun (v : Obelisk.Readings.ProductChannel.Vec) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) => v s.flip j i
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.partnerVec
+
+/--
+info: def Obelisk.Readings.ProductChannel.evenPart : Obelisk.Readings.ProductChannel.Vec →
+  Obelisk.Readings.ProductChannel.Vec :=
+fun (v : Obelisk.Readings.ProductChannel.Vec) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  1 / 2 * (v s i j + v s.flip j i)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.evenPart
+
+/--
+info: def Obelisk.Readings.ProductChannel.oddPart : Obelisk.Readings.ProductChannel.Vec →
+  Obelisk.Readings.ProductChannel.Vec :=
+fun (v : Obelisk.Readings.ProductChannel.Vec) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  1 / 2 * (v s i j - v s.flip j i)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.oddPart
+
+/--
+info: 'Obelisk.Readings.ProductChannel.partnerVec_involutive' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.partnerVec_involutive
+
+/--
+info: Obelisk.Readings.ProductChannel.partnerVec_involutive (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ProductChannel.partnerVec (Obelisk.Readings.ProductChannel.partnerVec v) = v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.partnerVec_involutive
+
+/--
+info: 'Obelisk.Readings.ProductChannel.even_add_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.even_add_odd
+
+/--
+info: Obelisk.Readings.ProductChannel.even_add_odd (v : Obelisk.Readings.ProductChannel.Vec)
+  (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+  Obelisk.Readings.ProductChannel.evenPart v s i j + Obelisk.Readings.ProductChannel.oddPart v s i j = v s i j
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.even_add_odd
+
+/--
+info: 'Obelisk.Readings.ProductChannel.partnerVec_oddPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.partnerVec_oddPart
+
+/--
+info: Obelisk.Readings.ProductChannel.partnerVec_oddPart (v : Obelisk.Readings.ProductChannel.Vec)
+  (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+  Obelisk.Readings.ProductChannel.partnerVec (Obelisk.Readings.ProductChannel.oddPart v) s i j =
+    -Obelisk.Readings.ProductChannel.oddPart v s i j
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.partnerVec_oddPart
+
+/--
+info: 'Obelisk.Readings.ProductChannel.rat_div_eq_of_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.rat_div_eq_of_mul_eq
+
+/--
+info: Obelisk.Readings.ProductChannel.rat_div_eq_of_mul_eq (a b c d : Rat) (hb : b ≠ 0) (hd : d ≠ 0) (h : a * d = c * b) :
+  a / b = c / d
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.rat_div_eq_of_mul_eq
+
+/--
+info: 'Obelisk.Readings.ProductChannel.rat_neg_div_mul_neg_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.rat_neg_div_mul_neg_div
+
+/--
+info: Obelisk.Readings.ProductChannel.rat_neg_div_mul_neg_div (a b c d : Rat) (hb : b ≠ 0) (hd : d ≠ 0) :
+  -(a / b) * -(c / d) = a * c / (b * d)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.rat_neg_div_mul_neg_div
+
+/--
+info: 'Obelisk.Readings.ProductChannel.rat_neg_div_mul_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.rat_neg_div_mul_div
+
+/--
+info: Obelisk.Readings.ProductChannel.rat_neg_div_mul_div (a b c d : Rat) (hb : b ≠ 0) (hd : d ≠ 0) :
+  -(a / b) * (c / d) = -(a * c) / (b * d)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.rat_neg_div_mul_div
+
+/--
+info: 'Obelisk.Readings.ProductChannel.rat_neg_one_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.rat_neg_one_div
+
+/--
+info: Obelisk.Readings.ProductChannel.rat_neg_one_div (b : Rat) (hb : b ≠ 0) : -(1 / b) = -1 / b
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.rat_neg_one_div
+
+/--
+info: 'Obelisk.Readings.ProductChannel.rat_add_div_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.rat_add_div_eq
+
+/--
+info: Obelisk.Readings.ProductChannel.rat_add_div_eq (a b c d : Rat) (hb : b ≠ 0) (hd : d ≠ 0) :
+  a / b + c / d = (a * d + c * b) / (b * d)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.rat_add_div_eq
+
+/--
+info: 'Obelisk.Readings.ProductChannel.evenPart_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.evenPart_idem
+
+/--
+info: Obelisk.Readings.ProductChannel.evenPart_idem (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ProductChannel.evenPart (Obelisk.Readings.ProductChannel.evenPart v) =
+    Obelisk.Readings.ProductChannel.evenPart v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.evenPart_idem
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumTo_add_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumTo_add_eq
+
+/--
+info: Obelisk.Readings.ProductChannel.sumTo_add_eq (m : Nat) (f g : Nat → Rat) :
+  (Obelisk.sumTo m fun (k : Nat) => f k + g k) = Obelisk.sumTo m f + Obelisk.sumTo m g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumTo_add_eq
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumTo_sub_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumTo_sub_eq
+
+/--
+info: Obelisk.Readings.ProductChannel.sumTo_sub_eq (m : Nat) (f g : Nat → Rat) :
+  (Obelisk.sumTo m fun (k : Nat) => f k - g k) = Obelisk.sumTo m f - Obelisk.sumTo m g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumTo_sub_eq
+
+/--
+info: def Obelisk.Readings.ProductChannel.sumRange : Nat → Nat → (Nat → Rat) → Rat :=
+fun (a m : Nat) (f : Nat → Rat) => Obelisk.sumTo m fun (k : Nat) => f (a + k)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.sumRange
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumRange_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumRange_congr
+
+/--
+info: Obelisk.Readings.ProductChannel.sumRange_congr (a m : Nat) (f g : Nat → Rat)
+  (h : ∀ (k : Nat), a ≤ k → k < a + m → f k = g k) :
+  Obelisk.Readings.ProductChannel.sumRange a m f = Obelisk.Readings.ProductChannel.sumRange a m g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumRange_congr
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumRange_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumRange_add
+
+/--
+info: Obelisk.Readings.ProductChannel.sumRange_add (a m : Nat) (f g : Nat → Rat) :
+  (Obelisk.Readings.ProductChannel.sumRange a m fun (k : Nat) => f k + g k) =
+    Obelisk.Readings.ProductChannel.sumRange a m f + Obelisk.Readings.ProductChannel.sumRange a m g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumRange_add
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumRange_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumRange_sub
+
+/--
+info: Obelisk.Readings.ProductChannel.sumRange_sub (a m : Nat) (f g : Nat → Rat) :
+  (Obelisk.Readings.ProductChannel.sumRange a m fun (k : Nat) => f k - g k) =
+    Obelisk.Readings.ProductChannel.sumRange a m f - Obelisk.Readings.ProductChannel.sumRange a m g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumRange_sub
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumRange_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumRange_mul
+
+/--
+info: Obelisk.Readings.ProductChannel.sumRange_mul (a m : Nat) (c : Rat) (f : Nat → Rat) :
+  (Obelisk.Readings.ProductChannel.sumRange a m fun (k : Nat) => c * f k) =
+    c * Obelisk.Readings.ProductChannel.sumRange a m f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumRange_mul
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumRange_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumRange_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.sumRange_zero (a m : Nat) (f : Nat → Rat)
+  (h : ∀ (k : Nat), a ≤ k → k < a + m → f k = 0) : Obelisk.Readings.ProductChannel.sumRange a m f = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumRange_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumTo_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumTo_split
+
+/--
+info: Obelisk.Readings.ProductChannel.sumTo_split (a b : Nat) (f : Nat → Rat) :
+  Obelisk.sumTo (a + b) f = Obelisk.sumTo a f + Obelisk.Readings.ProductChannel.sumRange a b f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumTo_split
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumTo_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumTo_comm
+
+/--
+info: Obelisk.Readings.ProductChannel.sumTo_comm (n m : Nat) (f : Nat → Nat → Rat) :
+  (Obelisk.sumTo n fun (i : Nat) => Obelisk.sumTo m fun (j : Nat) => f i j) =
+    Obelisk.sumTo m fun (j : Nat) => Obelisk.sumTo n fun (i : Nat) => f i j
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumTo_comm
+
+/--
+info: def Obelisk.Readings.ProductChannel.sumSites : Nat → (Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat) → Rat :=
+fun (n : Nat) (f : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat) =>
+  Obelisk.sumTo n fun (i : Nat) =>
+    Obelisk.sumTo n fun (j : Nat) =>
+      (if j ≤ i then f Obelisk.Readings.ProductChannel.Side.E i j else 0) +
+        if i ≤ j then f Obelisk.Readings.ProductChannel.Side.I i j else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.sumSites
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumSites_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumSites_add
+
+/--
+info: Obelisk.Readings.ProductChannel.sumSites_add (n : Nat) (f g : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat) :
+  (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      f s i j + g s i j) =
+    Obelisk.Readings.ProductChannel.sumSites n f + Obelisk.Readings.ProductChannel.sumSites n g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumSites_add
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumSites_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumSites_sub
+
+/--
+info: Obelisk.Readings.ProductChannel.sumSites_sub (n : Nat) (f g : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat) :
+  (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      f s i j - g s i j) =
+    Obelisk.Readings.ProductChannel.sumSites n f - Obelisk.Readings.ProductChannel.sumSites n g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumSites_sub
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumSites_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumSites_mul
+
+/--
+info: Obelisk.Readings.ProductChannel.sumSites_mul (n : Nat) (c : Rat)
+  (f : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat) :
+  (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      c * f s i j) =
+    c * Obelisk.Readings.ProductChannel.sumSites n f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumSites_mul
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumSites_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumSites_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.sumSites_zero (n : Nat) (f : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat)
+  (h :
+    ∀ (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat),
+      Obelisk.Readings.ProductChannel.validSite n s i j → f s i j = 0) :
+  Obelisk.Readings.ProductChannel.sumSites n f = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumSites_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumSites_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumSites_congr
+
+/--
+info: Obelisk.Readings.ProductChannel.sumSites_congr (n : Nat) (f g : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat)
+  (h :
+    ∀ (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat),
+      Obelisk.Readings.ProductChannel.validSite n s i j → f s i j = g s i j) :
+  Obelisk.Readings.ProductChannel.sumSites n f = Obelisk.Readings.ProductChannel.sumSites n g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumSites_congr
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumSites_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumSites_unit
+
+/--
+info: Obelisk.Readings.ProductChannel.sumSites_unit (n : Nat) (s₀ : Obelisk.Readings.ProductChannel.Side) (i₀ j₀ : Nat)
+  (hs₀ : Obelisk.Readings.ProductChannel.validSite n s₀ i₀ j₀)
+  (g : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat) :
+  (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      Obelisk.Readings.ProductChannel.unitVec s₀ i₀ j₀ s i j * g s i j) =
+    g s₀ i₀ j₀
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumSites_unit
+
+/--
+info: def Obelisk.Readings.ProductChannel.margI : Nat → Obelisk.Readings.ProductChannel.Vec → Nat → Rat :=
+fun (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (i : Nat) =>
+  if i < n then
+    Obelisk.sumTo n fun (j : Nat) =>
+      (if j ≤ i then v Obelisk.Readings.ProductChannel.Side.E i j else 0) +
+        if i ≤ j then v Obelisk.Readings.ProductChannel.Side.I i j else 0
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.margI
+
+/--
+info: def Obelisk.Readings.ProductChannel.margJ : Nat → Obelisk.Readings.ProductChannel.Vec → Nat → Rat :=
+fun (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (j : Nat) =>
+  if j < n then
+    Obelisk.sumTo n fun (i : Nat) =>
+      (if j ≤ i then v Obelisk.Readings.ProductChannel.Side.E i j else 0) +
+        if i ≤ j then v Obelisk.Readings.ProductChannel.Side.I i j else 0
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.margJ
+
+/--
+info: def Obelisk.Readings.ProductChannel.finePooled : Nat → Obelisk.Readings.ProductChannel.Vec → Nat → Rat :=
+fun (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) =>
+  1 / 2 * (Obelisk.Readings.ProductChannel.margI n v k + Obelisk.Readings.ProductChannel.margJ n v k)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.finePooled
+
+/--
+info: def Obelisk.Readings.ProductChannel.coarsePooled : Nat → Obelisk.Readings.ProductChannel.Vec → Nat → Rat :=
+fun (m : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (b : Nat) =>
+  if b < 4 then
+    Obelisk.Readings.ProductChannel.sumRange (b * m) m (Obelisk.Readings.ProductChannel.finePooled (4 * m) v)
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.coarsePooled
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margI_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margI_partner
+
+/--
+info: Obelisk.Readings.ProductChannel.margI_partner (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.partnerVec v) k =
+    Obelisk.Readings.ProductChannel.margJ n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margI_partner
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margJ_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margJ_partner
+
+/--
+info: Obelisk.Readings.ProductChannel.margJ_partner (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.partnerVec v) k =
+    Obelisk.Readings.ProductChannel.margI n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margJ_partner
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margI_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margI_add
+
+/--
+info: Obelisk.Readings.ProductChannel.margI_add (n : Nat) (u v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.addVec u v) k =
+    Obelisk.Readings.ProductChannel.margI n u k + Obelisk.Readings.ProductChannel.margI n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margI_add
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margJ_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margJ_add
+
+/--
+info: Obelisk.Readings.ProductChannel.margJ_add (n : Nat) (u v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.addVec u v) k =
+    Obelisk.Readings.ProductChannel.margJ n u k + Obelisk.Readings.ProductChannel.margJ n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margJ_add
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margI_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margI_scale
+
+/--
+info: Obelisk.Readings.ProductChannel.margI_scale (n : Nat) (c : Rat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.scaleVec c v) k =
+    c * Obelisk.Readings.ProductChannel.margI n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margI_scale
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margJ_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margJ_scale
+
+/--
+info: Obelisk.Readings.ProductChannel.margJ_scale (n : Nat) (c : Rat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.scaleVec c v) k =
+    c * Obelisk.Readings.ProductChannel.margJ n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margJ_scale
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_add
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_add (n : Nat) (u v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.addVec u v) k =
+    Obelisk.Readings.ProductChannel.finePooled n u k + Obelisk.Readings.ProductChannel.finePooled n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_add
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_sub
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_sub (n : Nat) (u v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.subVec u v) k =
+    Obelisk.Readings.ProductChannel.finePooled n u k - Obelisk.Readings.ProductChannel.finePooled n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_sub
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_scale
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_scale (n : Nat) (c : Rat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.scaleVec c v) k =
+    c * Obelisk.Readings.ProductChannel.finePooled n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_scale
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_eq_sumSites' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_eq_sumSites
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_eq_sumSites (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat)
+  (hk : k < n) :
+  Obelisk.Readings.ProductChannel.finePooled n v k =
+    Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      ((if i = k then 1 / 2 else 0) + if j = k then 1 / 2 else 0) * v s i j
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_eq_sumSites
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_unit
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_unit (n : Nat) (s₀ : Obelisk.Readings.ProductChannel.Side) (i₀ j₀ : Nat)
+  (hs₀ : Obelisk.Readings.ProductChannel.validSite n s₀ i₀ j₀) (k : Nat) (hk : k < n) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.unitVec s₀ i₀ j₀) k =
+    (if i₀ = k then 1 / 2 else 0) + if j₀ = k then 1 / 2 else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_unit
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sensor_partner_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sensor_partner_invariant
+
+/--
+info: Obelisk.Readings.ProductChannel.sensor_partner_invariant (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.partnerVec v) k =
+    Obelisk.Readings.ProductChannel.finePooled n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sensor_partner_invariant
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_oddPart_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_oddPart_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_oddPart_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.oddPart v) k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_oddPart_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margI_evenPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margI_evenPart
+
+/--
+info: Obelisk.Readings.ProductChannel.margI_evenPart (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.evenPart v) k =
+    Obelisk.Readings.ProductChannel.finePooled n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margI_evenPart
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margJ_evenPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margJ_evenPart
+
+/--
+info: Obelisk.Readings.ProductChannel.margJ_evenPart (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.evenPart v) k =
+    Obelisk.Readings.ProductChannel.finePooled n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margJ_evenPart
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_evenPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_evenPart
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_evenPart (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.evenPart v) k =
+    Obelisk.Readings.ProductChannel.finePooled n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_evenPart
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margI_evenPart_fn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margI_evenPart_fn
+
+/--
+info: Obelisk.Readings.ProductChannel.margI_evenPart_fn (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.evenPart v) =
+    Obelisk.Readings.ProductChannel.finePooled n v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margI_evenPart_fn
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margJ_evenPart_fn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margJ_evenPart_fn
+
+/--
+info: Obelisk.Readings.ProductChannel.margJ_evenPart_fn (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.evenPart v) =
+    Obelisk.Readings.ProductChannel.finePooled n v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margJ_evenPart_fn
+
+/--
+info: def Obelisk.Readings.ProductChannel.iterOp : (Obelisk.Readings.ProductChannel.Vec →
+    Obelisk.Readings.ProductChannel.Vec) →
+  Nat → Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec :=
+fun (T : Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec) (x : Nat)
+    (x_1 : Obelisk.Readings.ProductChannel.Vec) =>
+  Nat.brecOn (motive := fun (x : Nat) => Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec) x
+    (Obelisk.Readings.ProductChannel.iterOp._f T) x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.iterOp
+
+/--
+info: 'Obelisk.Readings.ProductChannel.comm_kills_odd_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.comm_kills_odd_iter
+
+/--
+info: Obelisk.Readings.ProductChannel.comm_kills_odd_iter (n : Nat)
+  (T : Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec)
+  (hcomm :
+    ∀ (w : Obelisk.Readings.ProductChannel.Vec),
+      Obelisk.Readings.ProductChannel.partnerVec (T w) = T (Obelisk.Readings.ProductChannel.partnerVec w))
+  (hodd_map :
+    ∀ (w : Obelisk.Readings.ProductChannel.Vec),
+      Obelisk.Readings.ProductChannel.partnerVec w = Obelisk.Readings.ProductChannel.scaleVec (-1) w →
+        T (Obelisk.Readings.ProductChannel.scaleVec (-1) w) = Obelisk.Readings.ProductChannel.scaleVec (-1) (T w))
+  (v : Obelisk.Readings.ProductChannel.Vec) (r k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n
+      (Obelisk.Readings.ProductChannel.iterOp T r (Obelisk.Readings.ProductChannel.oddPart v)) k =
+    0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.comm_kills_odd_iter
+
+/--
+info: def Obelisk.Readings.ProductChannel.radUp : Bool → Nat → Rat :=
+fun (ring : Bool) (i : Nat) => if ring = true then (↑(2 * (i + 1)) : Rat) / (↑(2 * i + 1) : Rat) else 1
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.radUp
+
+/--
+info: def Obelisk.Readings.ProductChannel.radDn : Bool → Nat → Rat :=
+fun (ring : Bool) (i : Nat) => if ring = true then (↑(2 * i) : Rat) / (↑(2 * i + 1) : Rat) else 1
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.radDn
+
+/--
+info: def Obelisk.Readings.ProductChannel.dipole : Obelisk.Readings.ProductChannel.Side →
+  Nat → Nat → Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat → Obelisk.Readings.ProductChannel.Vec :=
+fun (s₁ : Obelisk.Readings.ProductChannel.Side) (i₁ j₁ : Nat) (s₂ : Obelisk.Readings.ProductChannel.Side) (i₂ j₂ : Nat)
+    (rate : Rat) =>
+  Obelisk.Readings.ProductChannel.addVec
+    (Obelisk.Readings.ProductChannel.scaleVec rate (Obelisk.Readings.ProductChannel.unitVec s₂ i₂ j₂))
+    (Obelisk.Readings.ProductChannel.scaleVec (-rate) (Obelisk.Readings.ProductChannel.unitVec s₁ i₁ j₁))
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.dipole
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_dipole' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_dipole
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_dipole (n : Nat) (s₁ : Obelisk.Readings.ProductChannel.Side) (i₁ j₁ : Nat)
+  (s₂ : Obelisk.Readings.ProductChannel.Side) (i₂ j₂ : Nat) (h₁ : Obelisk.Readings.ProductChannel.validSite n s₁ i₁ j₁)
+  (h₂ : Obelisk.Readings.ProductChannel.validSite n s₂ i₂ j₂) (rate : Rat) (k : Nat) (hk : k < n) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.dipole s₁ i₁ j₁ s₂ i₂ j₂ rate) k =
+    rate *
+      (((if i₂ = k then 1 / 2 else 0) + if j₂ = k then 1 / 2 else 0) -
+        ((if i₁ = k then 1 / 2 else 0) + if j₁ = k then 1 / 2 else 0))
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_dipole
+
+/--
+info: def Obelisk.Readings.ProductChannel.colL0 : Bool →
+  Nat → Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec :=
+fun (ring : Bool) (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  have dm := if i = j then 2 else 1;
+  match s with
+  | Obelisk.Readings.ProductChannel.Side.E =>
+    Obelisk.Readings.ProductChannel.addVec
+      (Obelisk.Readings.ProductChannel.addVec
+        (if i + 1 < n then
+          Obelisk.Readings.ProductChannel.dipole Obelisk.Readings.ProductChannel.Side.E i j
+            Obelisk.Readings.ProductChannel.Side.E (i + 1) j (dm * Obelisk.Readings.ProductChannel.radUp ring i)
+        else Obelisk.Readings.ProductChannel.zeroVec)
+        (if j < i then
+          Obelisk.Readings.ProductChannel.dipole Obelisk.Readings.ProductChannel.Side.E i j
+            Obelisk.Readings.ProductChannel.Side.E (i - 1) j (dm * Obelisk.Readings.ProductChannel.radDn ring i)
+        else Obelisk.Readings.ProductChannel.zeroVec))
+      (Obelisk.Readings.ProductChannel.addVec
+        (if j + 1 ≤ i then
+          Obelisk.Readings.ProductChannel.dipole Obelisk.Readings.ProductChannel.Side.E i j
+            Obelisk.Readings.ProductChannel.Side.E i (j + 1) dm
+        else Obelisk.Readings.ProductChannel.zeroVec)
+        (if 0 < j then
+          Obelisk.Readings.ProductChannel.dipole Obelisk.Readings.ProductChannel.Side.E i j
+            Obelisk.Readings.ProductChannel.Side.E i (j - 1) dm
+        else Obelisk.Readings.ProductChannel.zeroVec))
+  | Obelisk.Readings.ProductChannel.Side.I =>
+    Obelisk.Readings.ProductChannel.addVec
+      (Obelisk.Readings.ProductChannel.addVec
+        (if i + 1 ≤ j then
+          Obelisk.Readings.ProductChannel.dipole Obelisk.Readings.ProductChannel.Side.I i j
+            Obelisk.Readings.ProductChannel.Side.I (i + 1) j (dm * Obelisk.Readings.ProductChannel.radUp ring i)
+        else Obelisk.Readings.ProductChannel.zeroVec)
+        (if 0 < i then
+          Obelisk.Readings.ProductChannel.dipole Obelisk.Readings.ProductChannel.Side.I i j
+            Obelisk.Readings.ProductChannel.Side.I (i - 1) j (dm * Obelisk.Readings.ProductChannel.radDn ring i)
+        else Obelisk.Readings.ProductChannel.zeroVec))
+      (Obelisk.Readings.ProductChannel.addVec
+        (if j + 1 < n then
+          Obelisk.Readings.ProductChannel.dipole Obelisk.Readings.ProductChannel.Side.I i j
+            Obelisk.Readings.ProductChannel.Side.I i (j + 1) dm
+        else Obelisk.Readings.ProductChannel.zeroVec)
+        (if i < j then
+          Obelisk.Readings.ProductChannel.dipole Obelisk.Readings.ProductChannel.Side.I i j
+            Obelisk.Readings.ProductChannel.Side.I i (j - 1) dm
+        else Obelisk.Readings.ProductChannel.zeroVec))
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.colL0
+
+/--
+info: def Obelisk.Readings.ProductChannel.exchRate : Bool → Nat → Nat → Rat :=
+fun (ring : Bool) (i j : Nat) => if (!ring || i == j) = true then 1 else (↑(i + j + 1) : Rat) / (↑(2 * i + 1) : Rat)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.exchRate
+
+/--
+info: def Obelisk.Readings.ProductChannel.colL1 : Bool →
+  Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec :=
+fun (ring : Bool) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  Obelisk.Readings.ProductChannel.dipole s i j s.flip j i (Obelisk.Readings.ProductChannel.exchRate ring i j)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.colL1
+
+/--
+info: def Obelisk.Readings.ProductChannel.applyCols : Nat →
+  (Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec) →
+    Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec :=
+fun (n : Nat) (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec)
+    (v : Obelisk.Readings.ProductChannel.Vec) (s' : Obelisk.Readings.ProductChannel.Side) (i' j' : Nat) =>
+  Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+    v s i j * col s i j s' i' j'
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.applyCols
+
+/--
+info: def Obelisk.Readings.ProductChannel.L0 : Bool →
+  Nat → Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec :=
+fun (ring : Bool) (n : Nat) =>
+  Obelisk.Readings.ProductChannel.applyCols n (Obelisk.Readings.ProductChannel.colL0 ring n)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.L0
+
+/--
+info: def Obelisk.Readings.ProductChannel.L1 : Bool →
+  Nat → Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec :=
+fun (ring : Bool) (n : Nat) => Obelisk.Readings.ProductChannel.applyCols n (Obelisk.Readings.ProductChannel.colL1 ring)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.L1
+
+/--
+info: def Obelisk.Readings.ProductChannel.Lg : Bool →
+  Nat → Rat → Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec :=
+fun (ring : Bool) (n : Nat) (g : Rat) (v : Obelisk.Readings.ProductChannel.Vec) =>
+  Obelisk.Readings.ProductChannel.addVec (Obelisk.Readings.ProductChannel.L0 ring n v)
+    (Obelisk.Readings.ProductChannel.scaleVec g (Obelisk.Readings.ProductChannel.L1 ring n v))
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.Lg
+
+/--
+info: 'Obelisk.Readings.ProductChannel.applyCols_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.applyCols_add
+
+/--
+info: Obelisk.Readings.ProductChannel.applyCols_add (n : Nat)
+  (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec)
+  (u v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ProductChannel.applyCols n col (Obelisk.Readings.ProductChannel.addVec u v) =
+    Obelisk.Readings.ProductChannel.addVec (Obelisk.Readings.ProductChannel.applyCols n col u)
+      (Obelisk.Readings.ProductChannel.applyCols n col v)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.applyCols_add
+
+/--
+info: 'Obelisk.Readings.ProductChannel.applyCols_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.applyCols_scale
+
+/--
+info: Obelisk.Readings.ProductChannel.applyCols_scale (n : Nat)
+  (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec) (c : Rat)
+  (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ProductChannel.applyCols n col (Obelisk.Readings.ProductChannel.scaleVec c v) =
+    Obelisk.Readings.ProductChannel.scaleVec c (Obelisk.Readings.ProductChannel.applyCols n col v)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.applyCols_scale
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margI_applyCols' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margI_applyCols
+
+/--
+info: Obelisk.Readings.ProductChannel.margI_applyCols (n : Nat)
+  (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec)
+  (v : Obelisk.Readings.ProductChannel.Vec) (r : Nat) (hr : r < n) :
+  Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.applyCols n col v) r =
+    Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      v s i j * Obelisk.Readings.ProductChannel.margI n (col s i j) r
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margI_applyCols
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margJ_applyCols' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margJ_applyCols
+
+/--
+info: Obelisk.Readings.ProductChannel.margJ_applyCols (n : Nat)
+  (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec)
+  (v : Obelisk.Readings.ProductChannel.Vec) (c : Nat) (hc : c < n) :
+  Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.applyCols n col v) c =
+    Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      v s i j * Obelisk.Readings.ProductChannel.margJ n (col s i j) c
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margJ_applyCols
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_applyCols' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_applyCols
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_applyCols (n : Nat)
+  (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec)
+  (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) (hk : k < n) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.applyCols n col v) k =
+    Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      v s i j * Obelisk.Readings.ProductChannel.finePooled n (col s i j) k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_applyCols
+
+/--
+info: 'Obelisk.Readings.ProductChannel.validSite_flip' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.validSite_flip
+
+/--
+info: Obelisk.Readings.ProductChannel.validSite_flip (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat)
+  (h : Obelisk.Readings.ProductChannel.validSite n s i j) : Obelisk.Readings.ProductChannel.validSite n s.flip j i
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.validSite_flip
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_L1_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_L1_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_L1_zero (ring : Bool) (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (k : Nat) : Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L1 ring n v) k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_L1_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.second_order_affine_in_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.second_order_affine_in_g
+
+/--
+info: Obelisk.Readings.ProductChannel.second_order_affine_in_g (ring : Bool) (n : Nat) (g : Rat)
+  (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n
+      (Obelisk.Readings.ProductChannel.Lg ring n g (Obelisk.Readings.ProductChannel.Lg ring n g v)) k =
+    Obelisk.Readings.ProductChannel.finePooled n
+        (Obelisk.Readings.ProductChannel.L0 ring n (Obelisk.Readings.ProductChannel.L0 ring n v)) k +
+      g *
+        Obelisk.Readings.ProductChannel.finePooled n
+          (Obelisk.Readings.ProductChannel.L0 ring n (Obelisk.Readings.ProductChannel.L1 ring n v)) k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.second_order_affine_in_g
+
+/--
+info: def Obelisk.Readings.ProductChannel.flux1D : Bool → (Nat → Rat) → Nat → Rat :=
+fun (ring : Bool) (u : Nat → Rat) (l : Nat) =>
+  Obelisk.Readings.ProductChannel.radUp ring l * u l - Obelisk.Readings.ProductChannel.radDn ring (l + 1) * u (l + 1)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.flux1D
+
+/--
+info: def Obelisk.Readings.ProductChannel.K1D : Bool → Nat → (Nat → Rat) → Nat → Rat :=
+fun (ring : Bool) (n : Nat) (u : Nat → Rat) (k : Nat) =>
+  if k < n then
+    (if 0 < k then Obelisk.Readings.ProductChannel.flux1D ring u (k - 1) else 0) -
+      if k + 1 < n then Obelisk.Readings.ProductChannel.flux1D ring u k else 0
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.K1D
+
+/--
+info: def Obelisk.Readings.ProductChannel.colK1D : Bool → Nat → Nat → Nat → Rat :=
+fun (ring : Bool) (n c k : Nat) =>
+  (if c + 1 < n then
+      Obelisk.Readings.ProductChannel.radUp ring c * ((if c + 1 = k then 1 else 0) - if c = k then 1 else 0)
+    else 0) +
+    if 0 < c then Obelisk.Readings.ProductChannel.radDn ring c * ((if c - 1 = k then 1 else 0) - if c = k then 1 else 0)
+    else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.colK1D
+
+/--
+info: 'Obelisk.Readings.ProductChannel.K1D_eq_sum_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.K1D_eq_sum_col
+
+/--
+info: Obelisk.Readings.ProductChannel.K1D_eq_sum_col (ring : Bool) (n : Nat) (u : Nat → Rat) (k : Nat) (hk : k < n) :
+  Obelisk.Readings.ProductChannel.K1D ring n u k =
+    Obelisk.sumTo n fun (c : Nat) => u c * Obelisk.Readings.ProductChannel.colK1D ring n c k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.K1D_eq_sum_col
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumRange_K1D_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumRange_K1D_telescope
+
+/--
+info: Obelisk.Readings.ProductChannel.sumRange_K1D_telescope (ring : Bool) (n a m : Nat) (hm : 0 < m) (ham : a + m ≤ n)
+  (u : Nat → Rat) :
+  Obelisk.Readings.ProductChannel.sumRange a m (Obelisk.Readings.ProductChannel.K1D ring n u) =
+    (if 0 < a then Obelisk.Readings.ProductChannel.flux1D ring u (a - 1) else 0) -
+      if a + m < n then Obelisk.Readings.ProductChannel.flux1D ring u (a + m - 1) else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumRange_K1D_telescope
+
+/--
+info: def Obelisk.Readings.ProductChannel.Af : Bool → Nat → Obelisk.Readings.ProductChannel.Vec → Nat → Rat :=
+fun (ring : Bool) (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) =>
+  1 / 2 *
+    (Obelisk.Readings.ProductChannel.K1D ring n (Obelisk.Readings.ProductChannel.margI n v) k +
+      Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ProductChannel.margJ n v) k)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.Af
+
+/--
+info: def Obelisk.Readings.ProductChannel.colDf : Bool → Nat → Obelisk.Readings.ProductChannel.Side → Nat → Nat → Nat → Rat :=
+fun (ring : Bool) (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j k : Nat) =>
+  if (ring && i == j) = true then
+    have sgn :=
+      match s with
+      | Obelisk.Readings.ProductChannel.Side.E => 1
+      | Obelisk.Readings.ProductChannel.Side.I => -1;
+    have amp := sgn / (↑(2 * (2 * i + 1)) : Rat);
+    (if i + 1 < n then amp * ((if i + 1 = k then 1 else 0) - if i = k then 1 else 0) else 0) +
+      if 0 < i then amp * ((if i - 1 = k then 1 else 0) - if i = k then 1 else 0) else 0
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.colDf
+
+/--
+info: def Obelisk.Readings.ProductChannel.Df : Bool → Nat → Obelisk.Readings.ProductChannel.Vec → Nat → Rat :=
+fun (ring : Bool) (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) =>
+  if k < n then
+    Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      v s i j * Obelisk.Readings.ProductChannel.colDf ring n s i j k
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.Df
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_colL0' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_colL0
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_colL0 (ring : Bool) (n : Nat) (s : Obelisk.Readings.ProductChannel.Side)
+  (i j : Nat) (hs : Obelisk.Readings.ProductChannel.validSite n s i j) (k : Nat) (hk : k < n) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.colL0 ring n s i j) k =
+    1 / 2 * (Obelisk.Readings.ProductChannel.colK1D ring n i k + Obelisk.Readings.ProductChannel.colK1D false n j k) +
+      Obelisk.Readings.ProductChannel.colDf ring n s i j k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_colL0
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_L0_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_L0_decomp
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_L0_decomp (ring : Bool) (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 ring n v) k =
+    Obelisk.Readings.ProductChannel.Af ring n v k + Obelisk.Readings.ProductChannel.Df ring n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_L0_decomp
+
+/--
+info: 'Obelisk.Readings.ProductChannel.Df_flat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.Df_flat_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.Df_flat_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.Df false n v k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.Df_flat_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.P3_flat_autonomous' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.P3_flat_autonomous
+
+/--
+info: Obelisk.Readings.ProductChannel.P3_flat_autonomous (n : Nat) (g : Rat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.Lg false n g v) k =
+    Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ProductChannel.finePooled n v) k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.P3_flat_autonomous
+
+/--
+info: 'Obelisk.Readings.ProductChannel.K1D_zero_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.K1D_zero_of_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.K1D_zero_of_zero (ring : Bool) (n : Nat) (u : Nat → Rat)
+  (hu : ∀ (c : Nat), c < n → u c = 0) (k : Nat) : Obelisk.Readings.ProductChannel.K1D ring n u k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.K1D_zero_of_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.P3_flat_all_orders_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.P3_flat_all_orders_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.P3_flat_all_orders_zero (n : Nat) (g : Rat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (hv : ∀ (c : Nat), c < n → Obelisk.Readings.ProductChannel.finePooled n v c = 0) (r k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n
+      (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.Lg false n g) r v) k =
+    0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.P3_flat_all_orders_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.Df_evenPart_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.Df_evenPart_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.Df_evenPart_zero (ring : Bool) (n : Nat) (w : Obelisk.Readings.ProductChannel.Vec)
+  (k : Nat) : Obelisk.Readings.ProductChannel.Df ring n (Obelisk.Readings.ProductChannel.evenPart w) k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.Df_evenPart_zero
+
+/--
+info: def Obelisk.Readings.ProductChannel.Lee : Nat →
+  Rat → Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec :=
+fun (n : Nat) (g : Rat) (w : Obelisk.Readings.ProductChannel.Vec) =>
+  Obelisk.Readings.ProductChannel.evenPart
+    (Obelisk.Readings.ProductChannel.Lg true n g (Obelisk.Readings.ProductChannel.evenPart w))
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.Lee
+
+/--
+info: 'Obelisk.Readings.ProductChannel.P2_cone_even_autonomous' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.P2_cone_even_autonomous
+
+/--
+info: Obelisk.Readings.ProductChannel.P2_cone_even_autonomous (n : Nat) (g : Rat) (w : Obelisk.Readings.ProductChannel.Vec)
+  (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.Lee n g w) k =
+    1 / 2 *
+      (Obelisk.Readings.ProductChannel.K1D true n
+          (Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.evenPart w)) k +
+        Obelisk.Readings.ProductChannel.K1D false n
+          (Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.evenPart w)) k)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.P2_cone_even_autonomous
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumRange_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumRange_odd
+
+/--
+info: Obelisk.Readings.ProductChannel.sumRange_odd (a m : Nat) :
+  (Obelisk.Readings.ProductChannel.sumRange a m fun (k : Nat) => (↑(2 * k + 1) : Rat)) = (↑(m * (2 * a + m)) : Rat)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumRange_odd
+
+/--
+info: def Obelisk.Readings.ProductChannel.rho : Bool → Nat → Nat → Rat :=
+fun (ring : Bool) (m i : Nat) =>
+  if 2 * m ≤ i ∧ i < 3 * m then if ring = true then (↑(2 * i + 1) : Rat) / (↑(5 * m * m) : Rat) else 1 / (↑m : Rat)
+  else
+    if 3 * m ≤ i ∧ i < 4 * m then
+      if ring = true then -((↑(2 * i + 1) : Rat) / (↑(7 * m * m) : Rat)) else -(1 / (↑m : Rat))
+    else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.rho
+
+/--
+info: def Obelisk.Readings.ProductChannel.tau : Nat → Nat → Rat :=
+fun (m j : Nat) => if j < m then 1 / (↑(2 * m) : Rat) else if j < 2 * m then -(1 / (↑(2 * m) : Rat)) else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.tau
+
+/--
+info: def Obelisk.Readings.ProductChannel.delta : Bool → Nat → Obelisk.Readings.ProductChannel.Vec :=
+fun (ring : Bool) (m : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  match s with
+  | Obelisk.Readings.ProductChannel.Side.E =>
+    Obelisk.Readings.ProductChannel.rho ring m i * Obelisk.Readings.ProductChannel.tau m j
+  | Obelisk.Readings.ProductChannel.Side.I => 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.delta
+
+/--
+info: def Obelisk.Readings.ProductChannel.seedWeight : Bool → Nat → Nat → Rat :=
+fun (ring : Bool) (n i : Nat) => if ring = true then (↑(2 * i + 1) : Rat) / (↑(2 * n) : Rat) else 1
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.seedWeight
+
+/--
+info: def Obelisk.Readings.ProductChannel.blockPrep : Bool → Nat → Nat → Nat → Obelisk.Readings.ProductChannel.Vec :=
+fun (ring : Bool) (m a b : Nat) =>
+  have n := 4 * m;
+  have tot :=
+    Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      if s = Obelisk.Readings.ProductChannel.Side.E ∧ a * m ≤ j ∧ j < (a + 1) * m ∧ b * m ≤ i ∧ i < (b + 1) * m then
+        Obelisk.Readings.ProductChannel.seedWeight ring n i
+      else 0;
+  fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  if s = Obelisk.Readings.ProductChannel.Side.E ∧ a * m ≤ j ∧ j < (a + 1) * m ∧ b * m ≤ i ∧ i < (b + 1) * m then
+    1 / 2 * Obelisk.Readings.ProductChannel.seedWeight ring n i / tot
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.blockPrep
+
+/--
+info: def Obelisk.Readings.ProductChannel.prepI : Bool → Nat → Obelisk.Readings.ProductChannel.Vec :=
+fun (ring : Bool) (m : Nat) =>
+  Obelisk.Readings.ProductChannel.addVec (Obelisk.Readings.ProductChannel.blockPrep ring m 0 2)
+    (Obelisk.Readings.ProductChannel.blockPrep ring m 1 3)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.prepI
+
+/--
+info: def Obelisk.Readings.ProductChannel.prepII : Bool → Nat → Obelisk.Readings.ProductChannel.Vec :=
+fun (ring : Bool) (m : Nat) =>
+  Obelisk.Readings.ProductChannel.addVec (Obelisk.Readings.ProductChannel.blockPrep ring m 0 3)
+    (Obelisk.Readings.ProductChannel.blockPrep ring m 1 2)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ProductChannel.prepII
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumTo_indicator_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumTo_indicator_range
+
+/--
+info: Obelisk.Readings.ProductChannel.sumTo_indicator_range (n a m : Nat) (h : a + m ≤ n) (f : Nat → Rat) :
+  (Obelisk.sumTo n fun (k : Nat) => if a ≤ k ∧ k < a + m then f k else 0) =
+    Obelisk.Readings.ProductChannel.sumRange a m f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumTo_indicator_range
+
+/--
+info: 'Obelisk.Readings.ProductChannel.blockPrep_eq_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.blockPrep_eq_closed
+
+/--
+info: Obelisk.Readings.ProductChannel.blockPrep_eq_closed (ring : Bool) (m a b : Nat) (hm : 0 < m) (hab : a + 1 ≤ b)
+  (hb4 : b + 1 ≤ 4) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+  Obelisk.Readings.ProductChannel.blockPrep ring m a b s i j =
+    if s = Obelisk.Readings.ProductChannel.Side.E ∧ a * m ≤ j ∧ j < (a + 1) * m ∧ b * m ≤ i ∧ i < (b + 1) * m then
+      (if ring = true then (↑(2 * i + 1) : Rat) / (↑((2 * b + 1) * m * m) : Rat) else 1 / (↑m : Rat)) *
+        (1 / (↑(2 * m) : Rat))
+    else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.blockPrep_eq_closed
+
+/--
+info: 'Obelisk.Readings.ProductChannel.delta_eq_prepI_sub_prepII' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.delta_eq_prepI_sub_prepII
+
+/--
+info: Obelisk.Readings.ProductChannel.delta_eq_prepI_sub_prepII (ring : Bool) (m : Nat) (hm : 0 < m) :
+  Obelisk.Readings.ProductChannel.delta ring m =
+    Obelisk.Readings.ProductChannel.subVec (Obelisk.Readings.ProductChannel.prepI ring m)
+      (Obelisk.Readings.ProductChannel.prepII ring m)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.delta_eq_prepI_sub_prepII
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumTo_rho_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumTo_rho_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.sumTo_rho_zero (ring : Bool) (m : Nat) (hm : 0 < m) :
+  Obelisk.sumTo (4 * m) (Obelisk.Readings.ProductChannel.rho ring m) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumTo_rho_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumTo_tau_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumTo_tau_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.sumTo_tau_zero (m : Nat) :
+  Obelisk.sumTo (4 * m) (Obelisk.Readings.ProductChannel.tau m) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumTo_tau_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.sumTo_j_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.sumTo_j_tau
+
+/--
+info: Obelisk.Readings.ProductChannel.sumTo_j_tau (m : Nat) (hm : 0 < m) :
+  (Obelisk.sumTo (4 * m) fun (j : Nat) => (↑j : Rat) * Obelisk.Readings.ProductChannel.tau m j) = -((↑m : Rat) / 2)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.sumTo_j_tau
+
+/--
+info: 'Obelisk.Readings.ProductChannel.delta_not_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.delta_not_odd
+
+/--
+info: Obelisk.Readings.ProductChannel.delta_not_odd (ring : Bool) (m : Nat) (hm : 0 < m) :
+  Obelisk.Readings.ProductChannel.evenPart (Obelisk.Readings.ProductChannel.delta ring m)
+        Obelisk.Readings.ProductChannel.Side.E (2 * m) 0 ≠
+      0 ∧
+    Obelisk.Readings.ProductChannel.oddPart (Obelisk.Readings.ProductChannel.delta ring m)
+        Obelisk.Readings.ProductChannel.Side.E (2 * m) 0 ≠
+      0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.delta_not_odd
+
+/--
+info: 'Obelisk.Readings.ProductChannel.delta_diag_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.delta_diag_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.delta_diag_zero (ring : Bool) (m : Nat) (s : Obelisk.Readings.ProductChannel.Side)
+  (i : Nat) : Obelisk.Readings.ProductChannel.delta ring m s i i = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.delta_diag_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margI_delta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margI_delta_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.margI_delta_zero (ring : Bool) (m i : Nat) :
+  Obelisk.Readings.ProductChannel.margI (4 * m) (Obelisk.Readings.ProductChannel.delta ring m) i = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margI_delta_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margJ_delta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margJ_delta_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.margJ_delta_zero (ring : Bool) (m : Nat) (hm : 0 < m) (j : Nat) :
+  Obelisk.Readings.ProductChannel.margJ (4 * m) (Obelisk.Readings.ProductChannel.delta ring m) j = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margJ_delta_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_delta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_delta_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_delta_zero (ring : Bool) (m : Nat) (hm : 0 < m) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled (4 * m) (Obelisk.Readings.ProductChannel.delta ring m) k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_delta_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.Df_delta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.Df_delta_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.Df_delta_zero (ring : Bool) (m k : Nat) :
+  Obelisk.Readings.ProductChannel.Df ring (4 * m) (Obelisk.Readings.ProductChannel.delta ring m) k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.Df_delta_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_Lg_delta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_Lg_delta_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_Lg_delta_zero (ring : Bool) (m : Nat) (hm : 0 < m) (g : Rat) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled (4 * m)
+      (Obelisk.Readings.ProductChannel.Lg ring (4 * m) g (Obelisk.Readings.ProductChannel.delta ring m)) k =
+    0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_Lg_delta_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.P2_even_carrier_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.P2_even_carrier_vanishes
+
+/--
+info: Obelisk.Readings.ProductChannel.P2_even_carrier_vanishes (m : Nat) (hm : 0 < m) (g : Rat) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled (4 * m)
+        (Obelisk.Readings.ProductChannel.Lee (4 * m) g
+          (Obelisk.Readings.ProductChannel.Lee (4 * m) g
+            (Obelisk.Readings.ProductChannel.evenPart (Obelisk.Readings.ProductChannel.delta true m))))
+        k =
+      0 ∧
+    Obelisk.Readings.ProductChannel.finePooled (4 * m)
+        (Obelisk.Readings.ProductChannel.Lee (4 * m) g
+          (Obelisk.Readings.ProductChannel.evenPart
+            (Obelisk.Readings.ProductChannel.Lg true (4 * m) g
+              (Obelisk.Readings.ProductChannel.oddPart (Obelisk.Readings.ProductChannel.delta true m)))))
+        k =
+      0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.P2_even_carrier_vanishes
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margI_colL0_offDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margI_colL0_offDiag
+
+/--
+info: Obelisk.Readings.ProductChannel.margI_colL0_offDiag (ring : Bool) (n i j : Nat) (hji : j < i) (hi : i < n) (r : Nat)
+  (hr : r < n) :
+  Obelisk.Readings.ProductChannel.margI n
+      (Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.E i j) r =
+    Obelisk.Readings.ProductChannel.colK1D ring n i r
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margI_colL0_offDiag
+
+/--
+info: 'Obelisk.Readings.ProductChannel.margJ_colL0_offDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.margJ_colL0_offDiag
+
+/--
+info: Obelisk.Readings.ProductChannel.margJ_colL0_offDiag (ring : Bool) (n i j : Nat) (hji : j < i) (hi : i < n) (c : Nat)
+  (hc : c < n) :
+  Obelisk.Readings.ProductChannel.margJ n
+      (Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.E i j) c =
+    Obelisk.Readings.ProductChannel.colK1D false n j c
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.margJ_colL0_offDiag
+
+/--
+info: 'Obelisk.Readings.ProductChannel.Af_L0_delta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.Af_L0_delta_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.Af_L0_delta_zero (m : Nat) (hm : 0 < m) (k : Nat) :
+  Obelisk.Readings.ProductChannel.Af true (4 * m)
+      (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)) k =
+    0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.Af_L0_delta_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.L0_delta_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.L0_delta_diag
+
+/--
+info: Obelisk.Readings.ProductChannel.L0_delta_diag (m : Nat) (hm : 0 < m) (s : Obelisk.Readings.ProductChannel.Side)
+  (k : Nat) (hk : k < 4 * m) :
+  Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m) s k k =
+    match s with
+    | Obelisk.Readings.ProductChannel.Side.I => 0
+    | Obelisk.Readings.ProductChannel.Side.E =>
+      if k = 2 * m - 1 then -(2 / (↑(5 * m * m) : Rat))
+      else if k = 2 * m then -((↑(4 * m + 1) : Rat) / (↑(10 * m * m * m) : Rat)) else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.L0_delta_diag
+
+/--
+info: 'Obelisk.Readings.ProductChannel.finePooled_L0_sq_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.finePooled_L0_sq_delta
+
+/--
+info: Obelisk.Readings.ProductChannel.finePooled_L0_sq_delta (m : Nat) (hm : 0 < m) (k : Nat) (hk : k < 4 * m) :
+  Obelisk.Readings.ProductChannel.finePooled (4 * m)
+      (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+        (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+      k =
+    -(2 / (↑(5 * m * m) : Rat)) *
+        Obelisk.Readings.ProductChannel.colDf true (4 * m) Obelisk.Readings.ProductChannel.Side.E (2 * m - 1)
+          (2 * m - 1) k +
+      -((↑(4 * m + 1) : Rat) / (↑(10 * m * m * m) : Rat)) *
+        Obelisk.Readings.ProductChannel.colDf true (4 * m) Obelisk.Readings.ProductChannel.Side.E (2 * m) (2 * m) k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.finePooled_L0_sq_delta
+
+/--
+info: 'Obelisk.Readings.ProductChannel.P1_S0_m1' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.P1_S0_m1
+
+/--
+info: Obelisk.Readings.ProductChannel.P1_S0_m1 :
+  Obelisk.Readings.ProductChannel.coarsePooled 1
+        (Obelisk.Readings.ProductChannel.L0 true 4
+          (Obelisk.Readings.ProductChannel.L0 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+        0 =
+      -1 / 15 ∧
+    Obelisk.Readings.ProductChannel.coarsePooled 1
+          (Obelisk.Readings.ProductChannel.L0 true 4
+            (Obelisk.Readings.ProductChannel.L0 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+          1 =
+        1 / 12 ∧
+      Obelisk.Readings.ProductChannel.coarsePooled 1
+            (Obelisk.Readings.ProductChannel.L0 true 4
+              (Obelisk.Readings.ProductChannel.L0 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+            2 =
+          1 / 30 ∧
+        Obelisk.Readings.ProductChannel.coarsePooled 1
+            (Obelisk.Readings.ProductChannel.L0 true 4
+              (Obelisk.Readings.ProductChannel.L0 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+            3 =
+          -1 / 20
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.P1_S0_m1
+
+/--
+info: 'Obelisk.Readings.ProductChannel.P1_S0_ge2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.P1_S0_ge2
+
+/--
+info: Obelisk.Readings.ProductChannel.P1_S0_ge2 (m : Nat) (hm : 2 ≤ m) :
+  have amp := 1 / (↑(20 * m * m * m * (4 * m - 1)) : Rat);
+  Obelisk.Readings.ProductChannel.coarsePooled m
+        (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+          (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+        0 =
+      0 ∧
+    Obelisk.Readings.ProductChannel.coarsePooled m
+          (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+            (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+          1 =
+        amp ∧
+      Obelisk.Readings.ProductChannel.coarsePooled m
+            (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+              (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+            2 =
+          -amp ∧
+        Obelisk.Readings.ProductChannel.coarsePooled m
+            (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+              (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+            3 =
+          0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.P1_S0_ge2
+
+/--
+info: 'Obelisk.Readings.ProductChannel.L1_delta_diag_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.L1_delta_diag_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.L1_delta_diag_zero (m : Nat) (s : Obelisk.Readings.ProductChannel.Side) (k : Nat) :
+  Obelisk.Readings.ProductChannel.L1 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m) s k k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.L1_delta_diag_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.Df_L1_delta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.Df_L1_delta_zero
+
+/--
+info: Obelisk.Readings.ProductChannel.Df_L1_delta_zero (m k : Nat) :
+  Obelisk.Readings.ProductChannel.Df true (4 * m)
+      (Obelisk.Readings.ProductChannel.L1 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)) k =
+    0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.Df_L1_delta_zero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.marg_L1_delta_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.marg_L1_delta_upper
+
+/--
+info: Obelisk.Readings.ProductChannel.marg_L1_delta_upper (m : Nat) (hm : 0 < m) (k : Nat) (hlo : 2 * m ≤ k)
+  (hhi : k < 4 * m) :
+  (Obelisk.Readings.ProductChannel.margI (4 * m)
+        (Obelisk.Readings.ProductChannel.L1 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)) k =
+      if k < 3 * m then 1 / (↑(10 * m) : Rat) else -(1 / (↑(14 * m) : Rat))) ∧
+    Obelisk.Readings.ProductChannel.margJ (4 * m)
+        (Obelisk.Readings.ProductChannel.L1 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)) k =
+      if k < 3 * m then -(1 / (↑(10 * m) : Rat)) else 1 / (↑(14 * m) : Rat)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.marg_L1_delta_upper
+
+/--
+info: 'Obelisk.Readings.ProductChannel.P1_r1_bin3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.P1_r1_bin3
+
+/--
+info: Obelisk.Readings.ProductChannel.P1_r1_bin3 (m : Nat) (hm : 0 < m) :
+  Obelisk.Readings.ProductChannel.coarsePooled m
+      (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+        (Obelisk.Readings.ProductChannel.L1 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+      3 =
+    (↑(3 * (m + 1)) : Rat) / (↑(35 * m * (36 * m * m - 1)) : Rat)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.P1_r1_bin3
+
+/--
+info: 'Obelisk.Readings.ProductChannel.P1_r1_m1' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.P1_r1_m1
+
+/--
+info: Obelisk.Readings.ProductChannel.P1_r1_m1 :
+  Obelisk.Readings.ProductChannel.coarsePooled 1
+        (Obelisk.Readings.ProductChannel.L0 true 4
+          (Obelisk.Readings.ProductChannel.L1 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+        0 =
+      0 ∧
+    Obelisk.Readings.ProductChannel.coarsePooled 1
+          (Obelisk.Readings.ProductChannel.L0 true 4
+            (Obelisk.Readings.ProductChannel.L1 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+          1 =
+        -1 / 350 ∧
+      Obelisk.Readings.ProductChannel.coarsePooled 1
+            (Obelisk.Readings.ProductChannel.L0 true 4
+              (Obelisk.Readings.ProductChannel.L1 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+            2 =
+          -1 / 490 ∧
+        Obelisk.Readings.ProductChannel.coarsePooled 1
+            (Obelisk.Readings.ProductChannel.L0 true 4
+              (Obelisk.Readings.ProductChannel.L1 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+            3 =
+          6 / 1225
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.P1_r1_m1
+
+/--
+info: 'Obelisk.Readings.ProductChannel.coarsePooled_second_order_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.coarsePooled_second_order_affine
+
+/--
+info: Obelisk.Readings.ProductChannel.coarsePooled_second_order_affine (ring : Bool) (m : Nat) (g : Rat)
+  (v : Obelisk.Readings.ProductChannel.Vec) (b : Nat) :
+  Obelisk.Readings.ProductChannel.coarsePooled m
+      (Obelisk.Readings.ProductChannel.Lg ring (4 * m) g (Obelisk.Readings.ProductChannel.Lg ring (4 * m) g v)) b =
+    Obelisk.Readings.ProductChannel.coarsePooled m
+        (Obelisk.Readings.ProductChannel.L0 ring (4 * m) (Obelisk.Readings.ProductChannel.L0 ring (4 * m) v)) b +
+      g *
+        Obelisk.Readings.ProductChannel.coarsePooled m
+          (Obelisk.Readings.ProductChannel.L0 ring (4 * m) (Obelisk.Readings.ProductChannel.L1 ring (4 * m) v)) b
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.coarsePooled_second_order_affine
+
+/--
+info: 'Obelisk.Readings.ProductChannel.P1_order_two_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.P1_order_two_nonzero
+
+/--
+info: Obelisk.Readings.ProductChannel.P1_order_two_nonzero (m : Nat) (hm : 0 < m) (g : Rat) :
+  ∃ (b : Nat),
+    b < 4 ∧
+      Obelisk.Readings.ProductChannel.coarsePooled m
+          (Obelisk.Readings.ProductChannel.Lg true (4 * m) g
+            (Obelisk.Readings.ProductChannel.Lg true (4 * m) g (Obelisk.Readings.ProductChannel.delta true m)))
+          b ≠
+        0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.P1_order_two_nonzero
+
+/--
+info: 'Obelisk.Readings.ProductChannel.P1_prep_diff_order_two_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ProductChannel.P1_prep_diff_order_two_nonzero
+
+/--
+info: Obelisk.Readings.ProductChannel.P1_prep_diff_order_two_nonzero (m : Nat) (hm : 0 < m) (g : Rat) :
+  ∃ (b : Nat),
+    b < 4 ∧
+      Obelisk.Readings.ProductChannel.coarsePooled m
+          (Obelisk.Readings.ProductChannel.Lg true (4 * m) g
+            (Obelisk.Readings.ProductChannel.Lg true (4 * m) g
+              (Obelisk.Readings.ProductChannel.subVec (Obelisk.Readings.ProductChannel.prepI true m)
+                (Obelisk.Readings.ProductChannel.prepII true m))))
+          b ≠
+        0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ProductChannel.P1_prep_diff_order_two_nonzero
+
+/-! ## Obelisk.Readings.Observability — `Obelisk/Readings/Observability.lean` -/
+
+/--
+info: def Obelisk.Readings.Observability.bondCoord : (Nat → Rat) → Nat → Rat :=
+fun (f : Nat → Rat) (j : Nat) => -Obelisk.sumTo (j + 1) f
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.bondCoord
+
+/--
+info: 'Obelisk.Readings.Observability.bondCoord_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.bondCoord_congr
+
+/--
+info: Obelisk.Readings.Observability.bondCoord_congr (f g : Nat → Rat) (j : Nat) (h : ∀ (k : Nat), k ≤ j → f k = g k) :
+  Obelisk.Readings.Observability.bondCoord f j = Obelisk.Readings.Observability.bondCoord g j
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.bondCoord_congr
+
+/--
+info: 'Obelisk.Readings.Observability.bondCoord_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.bondCoord_add
+
+/--
+info: Obelisk.Readings.Observability.bondCoord_add (f g : Nat → Rat) (j : Nat) :
+  Obelisk.Readings.Observability.bondCoord (fun (k : Nat) => f k + g k) j =
+    Obelisk.Readings.Observability.bondCoord f j + Obelisk.Readings.Observability.bondCoord g j
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.bondCoord_add
+
+/--
+info: 'Obelisk.Readings.Observability.bondCoord_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.bondCoord_sub
+
+/--
+info: Obelisk.Readings.Observability.bondCoord_sub (f g : Nat → Rat) (j : Nat) :
+  Obelisk.Readings.Observability.bondCoord (fun (k : Nat) => f k - g k) j =
+    Obelisk.Readings.Observability.bondCoord f j - Obelisk.Readings.Observability.bondCoord g j
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.bondCoord_sub
+
+/--
+info: 'Obelisk.Readings.Observability.bondCoord_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.bondCoord_mul
+
+/--
+info: Obelisk.Readings.Observability.bondCoord_mul (c : Rat) (f : Nat → Rat) (j : Nat) :
+  Obelisk.Readings.Observability.bondCoord (fun (k : Nat) => c * f k) j =
+    c * Obelisk.Readings.Observability.bondCoord f j
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.bondCoord_mul
+
+/--
+info: 'Obelisk.Readings.Observability.sumTo_eq_sumRange_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.sumTo_eq_sumRange_zero
+
+/--
+info: Obelisk.Readings.Observability.sumTo_eq_sumRange_zero (m : Nat) (f : Nat → Rat) :
+  Obelisk.sumTo m f = Obelisk.Readings.ProductChannel.sumRange 0 m f
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.sumTo_eq_sumRange_zero
+
+/--
+info: 'Obelisk.Readings.Observability.sumTo_K1D_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.sumTo_K1D_zero
+
+/--
+info: Obelisk.Readings.Observability.sumTo_K1D_zero (ring : Bool) (n : Nat) (u : Nat → Rat) :
+  Obelisk.sumTo n (Obelisk.Readings.ProductChannel.K1D ring n u) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.sumTo_K1D_zero
+
+/--
+info: 'Obelisk.Readings.Observability.bondCoord_K1D' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.bondCoord_K1D
+
+/--
+info: Obelisk.Readings.Observability.bondCoord_K1D (ring : Bool) (n : Nat) (u : Nat → Rat) (j : Nat) (hj : j + 1 < n) :
+  Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ProductChannel.K1D ring n u) j =
+    Obelisk.Readings.ProductChannel.flux1D ring u j
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.bondCoord_K1D
+
+/--
+info: 'Obelisk.Readings.Observability.mean_zero_eq_zero_of_bondCoord_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.mean_zero_eq_zero_of_bondCoord_zero
+
+/--
+info: Obelisk.Readings.Observability.mean_zero_eq_zero_of_bondCoord_zero (n : Nat) (f : Nat → Rat)
+  (hsum : Obelisk.sumTo n f = 0) (hb : ∀ (j : Nat), j + 1 < n → Obelisk.Readings.Observability.bondCoord f j = 0)
+  (k : Nat) : k < n → f k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.mean_zero_eq_zero_of_bondCoord_zero
+
+/--
+info: 'Obelisk.Readings.Observability.exists_ne_zero_of_bondCoord_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.exists_ne_zero_of_bondCoord_ne_zero
+
+/--
+info: Obelisk.Readings.Observability.exists_ne_zero_of_bondCoord_ne_zero (n : Nat) (f : Nat → Rat) (j : Nat) (hj : j + 1 < n)
+  (hb : Obelisk.Readings.Observability.bondCoord f j ≠ 0) : ∃ (k : Nat), k < n ∧ f k ≠ 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.exists_ne_zero_of_bondCoord_ne_zero
+
+/--
+info: def Obelisk.Readings.Observability.iterK1D : Bool → Nat → Nat → (Nat → Rat) → Nat → Rat :=
+fun (ring : Bool) (n x : Nat) (x_1 : Nat → Rat) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Rat) → Nat → Rat) x (Obelisk.Readings.Observability.iterK1D._f ring n)
+    x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.iterK1D
+
+/--
+info: 'Obelisk.Readings.Observability.K1D_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.K1D_congr
+
+/--
+info: Obelisk.Readings.Observability.K1D_congr (ring : Bool) (n : Nat) (u v : Nat → Rat) (h : ∀ (c : Nat), c < n → u c = v c)
+  (k : Nat) : Obelisk.Readings.ProductChannel.K1D ring n u k = Obelisk.Readings.ProductChannel.K1D ring n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.K1D_congr
+
+/--
+info: 'Obelisk.Readings.Observability.flat_iter_autonomous' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.flat_iter_autonomous
+
+/--
+info: Obelisk.Readings.Observability.flat_iter_autonomous (n : Nat) (g : Rat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (k b : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n
+      (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.Lg false n g) k v) b =
+    Obelisk.Readings.Observability.iterK1D false n k (Obelisk.Readings.ProductChannel.finePooled n v) b
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.flat_iter_autonomous
+
+/--
+info: 'Obelisk.Readings.Observability.flat_blind_iff_ker_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.flat_blind_iff_ker_R
+
+/--
+info: Obelisk.Readings.Observability.flat_blind_iff_ker_R (n : Nat) (g : Rat) (v : Obelisk.Readings.ProductChannel.Vec) :
+  (∀ (k b : Nat),
+      b < n →
+        Obelisk.Readings.ProductChannel.finePooled n
+            (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.Lg false n g) k v) b =
+          0) ↔
+    ∀ (b : Nat), b < n → Obelisk.Readings.ProductChannel.finePooled n v b = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.flat_blind_iff_ker_R
+
+/--
+info: def Obelisk.Readings.Observability.diagEmbed : (Nat → Rat) → Obelisk.Readings.ProductChannel.Vec :=
+fun (u : Nat → Rat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  if s = Obelisk.Readings.ProductChannel.Side.E ∧ i = j then u i else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.diagEmbed
+
+/--
+info: 'Obelisk.Readings.Observability.finePooled_diagEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.finePooled_diagEmbed
+
+/--
+info: Obelisk.Readings.Observability.finePooled_diagEmbed (n : Nat) (u : Nat → Rat) (k : Nat) (hk : k < n) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.Observability.diagEmbed u) k = u k
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.finePooled_diagEmbed
+
+/--
+info: @[reducible] def Obelisk.Readings.Observability.CylGrid : Type :=
+Nat → Nat → Rat
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.CylGrid
+
+/--
+info: def Obelisk.Readings.Observability.cylZero : Obelisk.Readings.Observability.CylGrid :=
+fun (x x_1 : Nat) => 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylZero
+
+/--
+info: def Obelisk.Readings.Observability.cylAdd : Obelisk.Readings.Observability.CylGrid →
+  Obelisk.Readings.Observability.CylGrid → Obelisk.Readings.Observability.CylGrid :=
+fun (u v : Obelisk.Readings.Observability.CylGrid) (i j : Nat) => u i j + v i j
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylAdd
+
+/--
+info: def Obelisk.Readings.Observability.cylScale : Rat →
+  Obelisk.Readings.Observability.CylGrid → Obelisk.Readings.Observability.CylGrid :=
+fun (c : Rat) (u : Obelisk.Readings.Observability.CylGrid) (i j : Nat) => c * u i j
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylScale
+
+/--
+info: def Obelisk.Readings.Observability.cylUnit : Nat → Nat → Obelisk.Readings.Observability.CylGrid :=
+fun (i₀ j₀ i j : Nat) => if i = i₀ ∧ j = j₀ then 1 else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylUnit
+
+/--
+info: def Obelisk.Readings.Observability.cylDipole : Nat → Nat → Nat → Nat → Rat → Obelisk.Readings.Observability.CylGrid :=
+fun (i₁ j₁ i₂ j₂ : Nat) (rate : Rat) =>
+  Obelisk.Readings.Observability.cylAdd
+    (Obelisk.Readings.Observability.cylScale rate (Obelisk.Readings.Observability.cylUnit i₂ j₂))
+    (Obelisk.Readings.Observability.cylScale (-rate) (Obelisk.Readings.Observability.cylUnit i₁ j₁))
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylDipole
+
+/--
+info: def Obelisk.Readings.Observability.cylMargI : Nat → Obelisk.Readings.Observability.CylGrid → Nat → Rat :=
+fun (n : Nat) (u : Obelisk.Readings.Observability.CylGrid) (i : Nat) =>
+  if i < n then Obelisk.sumTo n fun (j : Nat) => u i j else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylMargI
+
+/--
+info: def Obelisk.Readings.Observability.cylMargJ : Nat → Obelisk.Readings.Observability.CylGrid → Nat → Rat :=
+fun (n : Nat) (u : Obelisk.Readings.Observability.CylGrid) (j : Nat) =>
+  if j < n then Obelisk.sumTo n fun (i : Nat) => u i j else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylMargJ
+
+/--
+info: def Obelisk.Readings.Observability.cylR : Nat → Obelisk.Readings.Observability.CylGrid → Nat → Rat :=
+fun (n : Nat) (u : Obelisk.Readings.Observability.CylGrid) (k : Nat) =>
+  1 / 2 * (Obelisk.Readings.Observability.cylMargI n u k + Obelisk.Readings.Observability.cylMargJ n u k)
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylR
+
+/--
+info: def Obelisk.Readings.Observability.cylColL : Nat → Nat → Nat → Obelisk.Readings.Observability.CylGrid :=
+fun (n i j : Nat) =>
+  Obelisk.Readings.Observability.cylAdd
+    (Obelisk.Readings.Observability.cylAdd
+      (if i + 1 < n then
+        Obelisk.Readings.Observability.cylDipole i j (i + 1) j (Obelisk.Readings.ProductChannel.radUp true i)
+      else Obelisk.Readings.Observability.cylZero)
+      (if 0 < i then
+        Obelisk.Readings.Observability.cylDipole i j (i - 1) j (Obelisk.Readings.ProductChannel.radDn true i)
+      else Obelisk.Readings.Observability.cylZero))
+    (Obelisk.Readings.Observability.cylAdd
+      (if j + 1 < n then Obelisk.Readings.Observability.cylDipole i j i (j + 1) 1
+      else Obelisk.Readings.Observability.cylZero)
+      (if 0 < j then Obelisk.Readings.Observability.cylDipole i j i (j - 1) 1
+      else Obelisk.Readings.Observability.cylZero))
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylColL
+
+/--
+info: def Obelisk.Readings.Observability.cylL : Nat →
+  Obelisk.Readings.Observability.CylGrid → Obelisk.Readings.Observability.CylGrid :=
+fun (n : Nat) (u : Obelisk.Readings.Observability.CylGrid) (i' j' : Nat) =>
+  Obelisk.sumTo n fun (i : Nat) =>
+    Obelisk.sumTo n fun (j : Nat) => u i j * Obelisk.Readings.Observability.cylColL n i j i' j'
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylL
+
+/--
+info: def Obelisk.Readings.Observability.iterCylL : Nat →
+  Nat → Obelisk.Readings.Observability.CylGrid → Obelisk.Readings.Observability.CylGrid :=
+fun (n x : Nat) (x_1 : Obelisk.Readings.Observability.CylGrid) =>
+  Nat.brecOn (motive := fun (x : Nat) =>
+    Obelisk.Readings.Observability.CylGrid → Obelisk.Readings.Observability.CylGrid) x
+    (Obelisk.Readings.Observability.iterCylL._f n) x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.iterCylL
+
+/--
+info: def Obelisk.Readings.Observability.cylD : Nat → Obelisk.Readings.Observability.CylGrid → Nat → Rat :=
+fun (n : Nat) (u : Obelisk.Readings.Observability.CylGrid) (k : Nat) =>
+  1 / 2 *
+    (Obelisk.Readings.ProductChannel.K1D true n (Obelisk.Readings.Observability.cylMargI n u) k -
+      Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.Observability.cylMargI n u) k)
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylD
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargI_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargI_add
+
+/--
+info: Obelisk.Readings.Observability.cylMargI_add (n : Nat) (u v : Obelisk.Readings.Observability.CylGrid) (i : Nat) :
+  Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylAdd u v) i =
+    Obelisk.Readings.Observability.cylMargI n u i + Obelisk.Readings.Observability.cylMargI n v i
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargI_add
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargJ_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargJ_add
+
+/--
+info: Obelisk.Readings.Observability.cylMargJ_add (n : Nat) (u v : Obelisk.Readings.Observability.CylGrid) (j : Nat) :
+  Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylAdd u v) j =
+    Obelisk.Readings.Observability.cylMargJ n u j + Obelisk.Readings.Observability.cylMargJ n v j
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargJ_add
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargI_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargI_zero
+
+/--
+info: Obelisk.Readings.Observability.cylMargI_zero (n i : Nat) :
+  Obelisk.Readings.Observability.cylMargI n Obelisk.Readings.Observability.cylZero i = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargI_zero
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargJ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargJ_zero
+
+/--
+info: Obelisk.Readings.Observability.cylMargJ_zero (n j : Nat) :
+  Obelisk.Readings.Observability.cylMargJ n Obelisk.Readings.Observability.cylZero j = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargJ_zero
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargI_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargI_unit
+
+/--
+info: Obelisk.Readings.Observability.cylMargI_unit (n i₀ j₀ : Nat) (hi₀ : i₀ < n) (hj₀ : j₀ < n) (r : Nat) (hr : r < n) :
+  Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylUnit i₀ j₀) r = if i₀ = r then 1 else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargI_unit
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargJ_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargJ_unit
+
+/--
+info: Obelisk.Readings.Observability.cylMargJ_unit (n i₀ j₀ : Nat) (hi₀ : i₀ < n) (hj₀ : j₀ < n) (c : Nat) (hc : c < n) :
+  Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylUnit i₀ j₀) c = if j₀ = c then 1 else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargJ_unit
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargI_dipole' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargI_dipole
+
+/--
+info: Obelisk.Readings.Observability.cylMargI_dipole (n i₁ j₁ i₂ j₂ : Nat) (hi₁ : i₁ < n) (hj₁ : j₁ < n) (hi₂ : i₂ < n)
+  (hj₂ : j₂ < n) (rate : Rat) (r : Nat) (hr : r < n) :
+  Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylDipole i₁ j₁ i₂ j₂ rate) r =
+    rate * ((if i₂ = r then 1 else 0) - if i₁ = r then 1 else 0)
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargI_dipole
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargJ_dipole' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargJ_dipole
+
+/--
+info: Obelisk.Readings.Observability.cylMargJ_dipole (n i₁ j₁ i₂ j₂ : Nat) (hi₁ : i₁ < n) (hj₁ : j₁ < n) (hi₂ : i₂ < n)
+  (hj₂ : j₂ < n) (rate : Rat) (c : Nat) (hc : c < n) :
+  Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylDipole i₁ j₁ i₂ j₂ rate) c =
+    rate * ((if j₂ = c then 1 else 0) - if j₁ = c then 1 else 0)
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargJ_dipole
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargI_colL' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargI_colL
+
+/--
+info: Obelisk.Readings.Observability.cylMargI_colL (n i j : Nat) (hi : i < n) (hj : j < n) (r : Nat) (hr : r < n) :
+  Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylColL n i j) r =
+    Obelisk.Readings.ProductChannel.colK1D true n i r
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargI_colL
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargJ_colL' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargJ_colL
+
+/--
+info: Obelisk.Readings.Observability.cylMargJ_colL (n i j : Nat) (hi : i < n) (hj : j < n) (c : Nat) (hc : c < n) :
+  Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylColL n i j) c =
+    Obelisk.Readings.ProductChannel.colK1D false n j c
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargJ_colL
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargI_cylL_autonomous' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargI_cylL_autonomous
+
+/--
+info: Obelisk.Readings.Observability.cylMargI_cylL_autonomous (n : Nat) (u : Obelisk.Readings.Observability.CylGrid)
+  (r : Nat) :
+  Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylL n u) r =
+    Obelisk.Readings.ProductChannel.K1D true n (Obelisk.Readings.Observability.cylMargI n u) r
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargI_cylL_autonomous
+
+/--
+info: 'Obelisk.Readings.Observability.cylMargJ_cylL_autonomous' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylMargJ_cylL_autonomous
+
+/--
+info: Obelisk.Readings.Observability.cylMargJ_cylL_autonomous (n : Nat) (u : Obelisk.Readings.Observability.CylGrid)
+  (c : Nat) :
+  Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylL n u) c =
+    Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.Observability.cylMargJ n u) c
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylMargJ_cylL_autonomous
+
+/--
+info: 'Obelisk.Readings.Observability.cylR_cylL_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylR_cylL_decomp
+
+/--
+info: Obelisk.Readings.Observability.cylR_cylL_decomp (n : Nat) (u : Obelisk.Readings.Observability.CylGrid) (k : Nat) :
+  Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.cylL n u) k =
+    Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.Observability.cylR n u) k +
+      Obelisk.Readings.Observability.cylD n u k
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylR_cylL_decomp
+
+/--
+info: 'Obelisk.Readings.Observability.bondCoord_cylD' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.bondCoord_cylD
+
+/--
+info: Obelisk.Readings.Observability.bondCoord_cylD (n : Nat) (u : Obelisk.Readings.Observability.CylGrid) (j : Nat)
+  (hj : j + 1 < n) :
+  Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.cylD n u) j =
+    Obelisk.Readings.Observability.cylMargI n u j / (↑(2 * (2 * j + 1)) : Rat) +
+      Obelisk.Readings.Observability.cylMargI n u (j + 1) / (↑(2 * (2 * j + 3)) : Rat)
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.bondCoord_cylD
+
+/--
+info: 'Obelisk.Readings.Observability.sumTo_alt_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.sumTo_alt_odd
+
+/--
+info: Obelisk.Readings.Observability.sumTo_alt_odd (n : Nat) :
+  (Obelisk.sumTo n fun (i : Nat) => (if i % 2 = 0 then 1 else -1) * (↑(2 * i + 1) : Rat)) =
+    if n % 2 = 1 then (↑n : Rat) else -(↑n : Rat)
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.sumTo_alt_odd
+
+/--
+info: 'Obelisk.Readings.Observability.cylinder_blind_iff_zero_marginals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylinder_blind_iff_zero_marginals
+
+/--
+info: Obelisk.Readings.Observability.cylinder_blind_iff_zero_marginals (n : Nat) (hn : 2 ≤ n)
+  (u : Obelisk.Readings.Observability.CylGrid) :
+  (∀ (k : Nat),
+      k < n →
+        Obelisk.Readings.Observability.cylR n u k = 0 ∧
+          Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.cylL n u) k = 0) ↔
+    ∀ (i : Nat),
+      i < n → Obelisk.Readings.Observability.cylMargI n u i = 0 ∧ Obelisk.Readings.Observability.cylMargJ n u i = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylinder_blind_iff_zero_marginals
+
+/--
+info: 'Obelisk.Readings.Observability.cylinder_rank_freezes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylinder_rank_freezes
+
+/--
+info: Obelisk.Readings.Observability.cylinder_rank_freezes (n : Nat) (hn : 2 ≤ n)
+  (u : Obelisk.Readings.Observability.CylGrid) :
+  (∀ (k : Nat),
+      k < n →
+        Obelisk.Readings.Observability.cylR n u k = 0 ∧
+          Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.cylL n u) k = 0) ↔
+    ∀ (r k : Nat), k < n → Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.iterCylL n r u) k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylinder_rank_freezes
+
+/--
+info: def Obelisk.Readings.Observability.cylMargSol : (Nat → Rat) → Nat → Rat :=
+fun (β : Nat → Rat) (x : Nat) => Nat.brecOn x (Obelisk.Readings.Observability.cylMargSol._f β)
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylMargSol
+
+/--
+info: def Obelisk.Readings.Observability.cylTargetMarg : Nat → (Nat → Rat) → Nat → Rat :=
+fun (n : Nat) (β : Nat → Rat) (i : Nat) =>
+  have c0 :=
+    -Obelisk.sumTo n (Obelisk.Readings.Observability.cylMargSol β) / if n % 2 = 1 then (↑n : Rat) else -(↑n : Rat);
+  Obelisk.Readings.Observability.cylMargSol β i + (if i % 2 = 0 then 1 else -1) * (↑(2 * i + 1) : Rat) * c0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylTargetMarg
+
+/--
+info: def Obelisk.Readings.Observability.cylBorderWitness : (Nat → Rat) → Obelisk.Readings.Observability.CylGrid :=
+fun (m : Nat → Rat) (i j : Nat) => if 0 < i ∧ j = 0 then m i else if i = 0 ∧ 0 < j then -m j else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.cylBorderWitness
+
+/--
+info: 'Obelisk.Readings.Observability.cylinder_first_rung_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cylinder_first_rung_surjective
+
+/--
+info: Obelisk.Readings.Observability.cylinder_first_rung_surjective (n : Nat) (hn : 2 ≤ n) (β : Nat → Rat) :
+  ∃ (u : Obelisk.Readings.Observability.CylGrid),
+    (∀ (k : Nat), k < n → Obelisk.Readings.Observability.cylR n u k = 0) ∧
+      ∀ (j : Nat),
+        j + 1 < n → Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.cylD n u) j = β j
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cylinder_first_rung_surjective
+
+/--
+info: def Obelisk.Readings.Observability.coneD : Nat → Obelisk.Readings.ProductChannel.Vec → Nat → Rat :=
+fun (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) =>
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 true n v) k -
+    Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ProductChannel.finePooled n v) k
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.coneD
+
+/--
+info: 'Obelisk.Readings.Observability.finePooled_L0_cone_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.finePooled_L0_cone_decomp
+
+/--
+info: Obelisk.Readings.Observability.finePooled_L0_cone_decomp (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 true n v) k =
+    Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ProductChannel.finePooled n v) k +
+      Obelisk.Readings.Observability.coneD n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.finePooled_L0_cone_decomp
+
+/--
+info: 'Obelisk.Readings.Observability.coneD_eq_axis_add_Df' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.coneD_eq_axis_add_Df
+
+/--
+info: Obelisk.Readings.Observability.coneD_eq_axis_add_Df (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.Observability.coneD n v k =
+    1 / 2 *
+        (Obelisk.Readings.ProductChannel.K1D true n (Obelisk.Readings.ProductChannel.margI n v) k -
+          Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ProductChannel.margI n v) k) +
+      Obelisk.Readings.ProductChannel.Df true n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.coneD_eq_axis_add_Df
+
+/--
+info: 'Obelisk.Readings.Observability.sumTo_colDf_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.sumTo_colDf_zero
+
+/--
+info: Obelisk.Readings.Observability.sumTo_colDf_zero (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat)
+  (hs : Obelisk.Readings.ProductChannel.validSite n s i j) :
+  (Obelisk.sumTo n fun (k : Nat) => Obelisk.Readings.ProductChannel.colDf true n s i j k) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.sumTo_colDf_zero
+
+/--
+info: 'Obelisk.Readings.Observability.sumTo_Df_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.sumTo_Df_zero
+
+/--
+info: Obelisk.Readings.Observability.sumTo_Df_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.sumTo n (Obelisk.Readings.ProductChannel.Df true n v) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.sumTo_Df_zero
+
+/--
+info: 'Obelisk.Readings.Observability.sumTo_coneD_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.sumTo_coneD_zero
+
+/--
+info: Obelisk.Readings.Observability.sumTo_coneD_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.sumTo n (Obelisk.Readings.Observability.coneD n v) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.sumTo_coneD_zero
+
+/--
+info: 'Obelisk.Readings.Observability.bondCoord_colDf' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.bondCoord_colDf
+
+/--
+info: Obelisk.Readings.Observability.bondCoord_colDf (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j r : Nat)
+  (hr : r + 1 < n) :
+  Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ProductChannel.colDf true n s i j) r =
+    have sgn :=
+      match s with
+      | Obelisk.Readings.ProductChannel.Side.E => 1
+      | Obelisk.Readings.ProductChannel.Side.I => -1;
+    if i = j then
+      if i = r then sgn / (↑(2 * (2 * r + 1)) : Rat) else if i = r + 1 then -(sgn / (↑(2 * (2 * r + 3)) : Rat)) else 0
+    else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.bondCoord_colDf
+
+/--
+info: 'Obelisk.Readings.Observability.bondCoord_Df' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.bondCoord_Df
+
+/--
+info: Obelisk.Readings.Observability.bondCoord_Df (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (j : Nat)
+  (hj : j + 1 < n) :
+  Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ProductChannel.Df true n v) j =
+    (v Obelisk.Readings.ProductChannel.Side.E j j - v Obelisk.Readings.ProductChannel.Side.I j j) /
+        (↑(2 * (2 * j + 1)) : Rat) +
+      (v Obelisk.Readings.ProductChannel.Side.I (j + 1) (j + 1) -
+          v Obelisk.Readings.ProductChannel.Side.E (j + 1) (j + 1)) /
+        (↑(2 * (2 * j + 3)) : Rat)
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.bondCoord_Df
+
+/--
+info: 'Obelisk.Readings.Observability.bondCoord_coneD' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.bondCoord_coneD
+
+/--
+info: Obelisk.Readings.Observability.bondCoord_coneD (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (j : Nat)
+  (hj : j + 1 < n) :
+  Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.coneD n v) j =
+    (Obelisk.Readings.ProductChannel.margI n v j + v Obelisk.Readings.ProductChannel.Side.E j j -
+          v Obelisk.Readings.ProductChannel.Side.I j j) /
+        (↑(2 * (2 * j + 1)) : Rat) +
+      (Obelisk.Readings.ProductChannel.margI n v (j + 1) - v Obelisk.Readings.ProductChannel.Side.E (j + 1) (j + 1) +
+          v Obelisk.Readings.ProductChannel.Side.I (j + 1) (j + 1)) /
+        (↑(2 * (2 * j + 3)) : Rat)
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.bondCoord_coneD
+
+/--
+info: def Obelisk.Readings.Observability.oddDiagWitness : Nat → (Nat → Rat) → Obelisk.Readings.ProductChannel.Vec :=
+fun (n : Nat) (β : Nat → Rat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  if i = j ∧ i + 1 < n then
+    have c := (↑(2 * i + 1) : Rat) * Obelisk.Readings.ProductChannel.sumRange i (n - 1 - i) β;
+    match s with
+    | Obelisk.Readings.ProductChannel.Side.E => c
+    | Obelisk.Readings.ProductChannel.Side.I => -c
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.oddDiagWitness
+
+/--
+info: 'Obelisk.Readings.Observability.cone_first_rung_odd_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cone_first_rung_odd_surjective
+
+/--
+info: Obelisk.Readings.Observability.cone_first_rung_odd_surjective (n : Nat) (hn : 2 ≤ n) (β : Nat → Rat) :
+  have v := Obelisk.Readings.Observability.oddDiagWitness n β;
+  Obelisk.Readings.ProductChannel.partnerVec v = Obelisk.Readings.ProductChannel.scaleVec (-1) v ∧
+    (∀ (k : Nat), k < n → Obelisk.Readings.ProductChannel.finePooled n v k = 0) ∧
+      ∀ (j : Nat),
+        j + 1 < n → Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.coneD n v) j = β j
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cone_first_rung_odd_surjective
+
+/--
+info: 'Obelisk.Readings.Observability.cone_even_ker_dark_order1' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cone_even_ker_dark_order1
+
+/--
+info: Obelisk.Readings.Observability.cone_even_ker_dark_order1 (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (heven : Obelisk.Readings.ProductChannel.partnerVec v = v)
+  (hker : ∀ (k : Nat), k < n → Obelisk.Readings.ProductChannel.finePooled n v k = 0) (k : Nat) :
+  k < n → Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 true n v) k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cone_even_ker_dark_order1
+
+/--
+info: 'Obelisk.Readings.Observability.margI_colL0_offDiag_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.margI_colL0_offDiag_I
+
+/--
+info: Obelisk.Readings.Observability.margI_colL0_offDiag_I (ring : Bool) (n i j : Nat) (hij : i < j) (hj : j < n) (r : Nat)
+  (hr : r < n) :
+  Obelisk.Readings.ProductChannel.margI n
+      (Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.I i j) r =
+    Obelisk.Readings.ProductChannel.colK1D ring n i r
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.margI_colL0_offDiag_I
+
+/--
+info: 'Obelisk.Readings.Observability.margJ_colL0_offDiag_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.margJ_colL0_offDiag_I
+
+/--
+info: Obelisk.Readings.Observability.margJ_colL0_offDiag_I (ring : Bool) (n i j : Nat) (hij : i < j) (hj : j < n) (c : Nat)
+  (hc : c < n) :
+  Obelisk.Readings.ProductChannel.margJ n
+      (Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.I i j) c =
+    Obelisk.Readings.ProductChannel.colK1D false n j c
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.margJ_colL0_offDiag_I
+
+/--
+info: 'Obelisk.Readings.Observability.offDiag_preserves_zero_marginals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.offDiag_preserves_zero_marginals
+
+/--
+info: Obelisk.Readings.Observability.offDiag_preserves_zero_marginals (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (hdiag : ∀ (s : Obelisk.Readings.ProductChannel.Side) (k : Nat), k < n → v s k k = 0)
+  (hmI : ∀ (r : Nat), r < n → Obelisk.Readings.ProductChannel.margI n v r = 0)
+  (hmJ : ∀ (c : Nat), c < n → Obelisk.Readings.ProductChannel.margJ n v c = 0) :
+  (∀ (r : Nat), r < n → Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.L0 true n v) r = 0) ∧
+    ∀ (c : Nat), c < n → Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.L0 true n v) c = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.offDiag_preserves_zero_marginals
+
+/--
+info: def Obelisk.Readings.Observability.extPlaq : Nat → Nat → Obelisk.Readings.ProductChannel.Vec :=
+fun (i j : Nat) =>
+  Obelisk.Readings.ProductChannel.addVec
+    (Obelisk.Readings.ProductChannel.subVec
+      (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.E i j)
+      (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.E i (j + 1)))
+    (Obelisk.Readings.ProductChannel.subVec
+      (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.E (i + 1) (j + 1))
+      (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.E (i + 1) j))
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.extPlaq
+
+/--
+info: def Obelisk.Readings.Observability.intPlaq : Nat → Nat → Obelisk.Readings.ProductChannel.Vec :=
+fun (i j : Nat) =>
+  Obelisk.Readings.ProductChannel.addVec
+    (Obelisk.Readings.ProductChannel.subVec
+      (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.I i j)
+      (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.I i (j + 1)))
+    (Obelisk.Readings.ProductChannel.subVec
+      (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.I (i + 1) (j + 1))
+      (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.I (i + 1) j))
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.intPlaq
+
+/--
+info: 'Obelisk.Readings.Observability.extPlaq_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.extPlaq_propagates
+
+/--
+info: Obelisk.Readings.Observability.extPlaq_propagates (n i j : Nat) (hji : j + 1 ≤ i) (hi : i + 1 < n) :
+  have d := i - (j + 1);
+  (∀ (r : Nat),
+      r ≤ d →
+        ∀ (k : Nat),
+          k < n →
+            Obelisk.Readings.ProductChannel.finePooled n
+                (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) r
+                  (Obelisk.Readings.Observability.extPlaq i j))
+                k =
+              0) ∧
+    Obelisk.Readings.Observability.bondCoord
+          (Obelisk.Readings.Observability.coneD n
+            (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) d
+              (Obelisk.Readings.Observability.extPlaq i j)))
+          i =
+        -(1 / (↑(2 * (2 * i + 1)) : Rat)) ∧
+      ∃ (k : Nat),
+        k < n ∧
+          Obelisk.Readings.ProductChannel.finePooled n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (d + 1)
+                (Obelisk.Readings.Observability.extPlaq i j))
+              k ≠
+            0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.extPlaq_propagates
+
+/--
+info: 'Obelisk.Readings.Observability.intPlaq_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.intPlaq_propagates
+
+/--
+info: Obelisk.Readings.Observability.intPlaq_propagates (n i j : Nat) (hij : i + 1 ≤ j) (hj : j + 1 < n) :
+  have d := j - (i + 1);
+  (∀ (r : Nat),
+      r ≤ d →
+        ∀ (k : Nat),
+          k < n →
+            Obelisk.Readings.ProductChannel.finePooled n
+                (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) r
+                  (Obelisk.Readings.Observability.intPlaq i j))
+                k =
+              0) ∧
+    Obelisk.Readings.Observability.bondCoord
+          (Obelisk.Readings.Observability.coneD n
+            (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) d
+              (Obelisk.Readings.Observability.intPlaq i j)))
+          i =
+        -(1 / (↑(2 * (2 * i + 3)) : Rat)) ∧
+      ∃ (k : Nat),
+        k < n ∧
+          Obelisk.Readings.ProductChannel.finePooled n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (d + 1)
+                (Obelisk.Readings.Observability.intPlaq i j))
+              k ≠
+            0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.intPlaq_propagates
+
+/--
+info: def Obelisk.Readings.Observability.evenDiag : Nat → Obelisk.Readings.ProductChannel.Vec :=
+fun (k : Nat) =>
+  Obelisk.Readings.ProductChannel.addVec
+    (Obelisk.Readings.ProductChannel.addVec
+      (Obelisk.Readings.ProductChannel.addVec
+        (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.E k k)
+        (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.I k k))
+      (Obelisk.Readings.ProductChannel.addVec
+        (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.E (k + 1) (k + 1))
+        (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.I (k + 1) (k + 1))))
+    (Obelisk.Readings.ProductChannel.addVec
+      (Obelisk.Readings.ProductChannel.scaleVec (-2)
+        (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.E (k + 1) k))
+      (Obelisk.Readings.ProductChannel.scaleVec (-2)
+        (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.I k (k + 1))))
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.evenDiag
+
+/--
+info: 'Obelisk.Readings.Observability.evenDiag_even_kerR' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.evenDiag_even_kerR
+
+/--
+info: Obelisk.Readings.Observability.evenDiag_even_kerR (n k : Nat) (hk : k + 1 < n) :
+  Obelisk.Readings.ProductChannel.partnerVec (Obelisk.Readings.Observability.evenDiag k) =
+      Obelisk.Readings.Observability.evenDiag k ∧
+    (∀ (b : Nat), b < n → Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.Observability.evenDiag k) b = 0) ∧
+      ∀ (b : Nat),
+        b < n → Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.Observability.evenDiag k) b = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.evenDiag_even_kerR
+
+/--
+info: 'Obelisk.Readings.Observability.evenDiag_dark_order1' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.evenDiag_dark_order1
+
+/--
+info: Obelisk.Readings.Observability.evenDiag_dark_order1 (n k : Nat) (hk : k + 1 < n) (b : Nat) :
+  b < n →
+    Obelisk.Readings.ProductChannel.finePooled n
+        (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)) b =
+      0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.evenDiag_dark_order1
+
+/--
+info: 'Obelisk.Readings.Observability.margI_L0_even_kerR_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.margI_L0_even_kerR_zero
+
+/--
+info: Obelisk.Readings.Observability.margI_L0_even_kerR_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (heven : Obelisk.Readings.ProductChannel.partnerVec v = v)
+  (hmI : ∀ (r : Nat), r < n → Obelisk.Readings.ProductChannel.margI n v r = 0) (r : Nat) (hr : r < n) :
+  Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.L0 true n v) r = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.margI_L0_even_kerR_zero
+
+/--
+info: 'Obelisk.Readings.Observability.L0_evenDiag_diagDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.L0_evenDiag_diagDiff
+
+/--
+info: Obelisk.Readings.Observability.L0_evenDiag_diagDiff (n k a : Nat) (hk : k + 1 < n) (ha : a < n) :
+  Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)
+        Obelisk.Readings.ProductChannel.Side.E a a -
+      Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)
+        Obelisk.Readings.ProductChannel.Side.I a a =
+    if a = k then if k = 0 then -(4 / 3) else -((↑(2 * (2 * k + 5)) : Rat) / (↑((2 * k + 1) * (2 * k + 3)) : Rat))
+    else
+      if a = k + 1 then
+        if k + 2 = n then 4 / (↑((2 * k + 1) * (2 * k + 3)) : Rat)
+        else -((↑(2 * (2 * (↑k : Int) - 1)) : Rat) / (↑((2 * k + 1) * (2 * k + 3)) : Rat))
+      else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.L0_evenDiag_diagDiff
+
+/--
+info: def Obelisk.Readings.Observability.evenDiagBond : Nat → Nat → Nat → Rat :=
+fun (n k j : Nat) =>
+  if j + 1 = k then (↑(2 * k + 5) : Rat) / (↑((2 * k + 1) * (2 * k + 1) * (2 * k + 3)) : Rat)
+  else
+    if j = k then
+      if k = 0 ∧ k + 2 = n then -(8 / 9)
+      else
+        if k = 0 then -(7 / 9)
+        else
+          if k + 2 = n then
+            -((↑(4 * k * k + 20 * k + 17) : Rat) / (↑((2 * k + 1) * (2 * k + 1) * (2 * k + 3) * (2 * k + 3)) : Rat))
+          else -((↑(16 * (k + 1)) : Rat) / (↑((2 * k + 1) * (2 * k + 1) * (2 * k + 3) * (2 * k + 3)) : Rat))
+    else
+      if j = k + 1 then
+        if k + 2 = n then 0 else -((↑(2 * (↑k : Int) - 1) : Rat) / (↑((2 * k + 1) * (2 * k + 3) * (2 * k + 3)) : Rat))
+      else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Observability.evenDiagBond
+
+/--
+info: 'Obelisk.Readings.Observability.bondCoord_coneD_L0_evenDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.bondCoord_coneD_L0_evenDiag
+
+/--
+info: Obelisk.Readings.Observability.bondCoord_coneD_L0_evenDiag (n k j : Nat) (hk : k + 1 < n) (hj : j + 1 < n) :
+  Obelisk.Readings.Observability.bondCoord
+      (Obelisk.Readings.Observability.coneD n
+        (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)))
+      j =
+    Obelisk.Readings.Observability.evenDiagBond n k j
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.bondCoord_coneD_L0_evenDiag
+
+/--
+info: 'Obelisk.Readings.Observability.even_order2_full_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.even_order2_full_rank
+
+/--
+info: Obelisk.Readings.Observability.even_order2_full_rank (n : Nat) (hn : 2 ≤ n) (c : Nat → Rat)
+  (hrel :
+    ∀ (j : Nat),
+      j + 1 < n →
+        (Obelisk.sumTo (n - 1) fun (k : Nat) =>
+            c k *
+              Obelisk.Readings.Observability.bondCoord
+                (Obelisk.Readings.Observability.coneD n
+                  (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)))
+                j) =
+          0)
+  (k : Nat) : k < n - 1 → c k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.even_order2_full_rank
+
+/--
+info: 'Obelisk.Readings.Observability.cone_second_rung_W1_full_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.cone_second_rung_W1_full_rank
+
+/--
+info: Obelisk.Readings.Observability.cone_second_rung_W1_full_rank (n : Nat) (hn : 2 ≤ n) :
+  (∀ (k : Nat),
+      k + 1 < n →
+        Obelisk.Readings.ProductChannel.partnerVec (Obelisk.Readings.Observability.evenDiag k) =
+            Obelisk.Readings.Observability.evenDiag k ∧
+          (∀ (a : Nat),
+              a < n → Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.Observability.evenDiag k) a = 0) ∧
+            ∀ (a : Nat),
+              a < n →
+                Obelisk.Readings.ProductChannel.finePooled n
+                    (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)) a =
+                  0) ∧
+    ∀ (c : Nat → Rat),
+      (∀ (j : Nat),
+          j + 1 < n →
+            (Obelisk.sumTo (n - 1) fun (k : Nat) =>
+                c k *
+                  Obelisk.Readings.Observability.bondCoord
+                    (Obelisk.Readings.Observability.coneD n
+                      (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)))
+                    j) =
+              0) →
+        ∀ (k : Nat), k + 1 < n → c k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.cone_second_rung_W1_full_rank
+
+/--
+info: 'Obelisk.Readings.Observability.evenclosure_quartic_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Observability.evenclosure_quartic_residual
+
+/--
+info: Obelisk.Readings.Observability.evenclosure_quartic_residual (m : Nat) :
+  have n := (↑(m + 5) : Rat);
+  have A := -(1 / (2 * (2 * n - 5) * (2 * n - 3)));
+  have B := (6 * n - 23) / (2 * (2 * n - 7) * (2 * n - 5) ^ 2);
+  have D := -((6 * n - 1) / (2 * (2 * n - 3) ^ 2 * (2 * n - 1)));
+  have T := (6 * n - 17) / (2 * (2 * n - 3) ^ 2 * (2 * n - 5));
+  have lam := (6 * n - 17) / (2 * n - 3);
+  T + lam * A = 0 ∧
+    D + lam * B =
+        (48 * (↑m : Rat) ^ 4 + 544 * (↑m : Rat) ^ 3 + 2152 * (↑m : Rat) ^ 2 + 3416 * (↑m : Rat) + 1779) /
+          ((2 * (↑m : Rat) + 3) * (2 * (↑m : Rat) + 5) ^ 2 * (2 * (↑m : Rat) + 7) ^ 2 * (2 * (↑m : Rat) + 9)) ∧
+      0 < D + lam * B
+-/
+#guard_msgs in
+#check Obelisk.Readings.Observability.evenclosure_quartic_residual
+
+/-! ## Obelisk.Readings.RingChains — `Obelisk/Readings/RingChains.lean` -/
+
+/--
+info: def Obelisk.Readings.RingChains.ringTE : Nat → Nat → Nat → Rat :=
+fun (b r c : Nat) =>
+  if b ≤ 1 then if r = 0 ∧ c = 0 then -4 else 0
+  else
+    if r = c then if r = 0 then -3 else if r + 1 = b then -(2 * (4 * (↑b : Rat) - 1) / (2 * (↑b : Rat) - 1)) else -4
+    else if r = c + 1 then 1 else if c = r + 1 then if c + 1 = b then 2 else 1 else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.ringTE
+
+/--
+info: def Obelisk.Readings.RingChains.ringTI : Nat → Nat → Nat → Rat :=
+fun (b r c : Nat) =>
+  if b ≤ 1 then if r = 0 ∧ c = 0 then -2 else 0
+  else
+    if r = c then if r + 1 = b then -(2 * (4 * (↑b : Rat) - 3) / (2 * (↑b : Rat) - 1)) else -4
+    else
+      if r = c + 1 then 2 * ((↑c : Rat) + 1) / (2 * (↑c : Rat) + 1)
+      else
+        if c = r + 1 then
+          if c + 1 = b then 4 * ((↑r : Rat) + 1) / (2 * (↑r : Rat) + 3) else 2 * ((↑r : Rat) + 1) / (2 * (↑r : Rat) + 3)
+        else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.ringTI
+
+/--
+info: def Obelisk.Readings.RingChains.ringSensor : Nat → Nat → Rat :=
+fun (b q : Nat) => if q + 1 = b then 1 else 1 / 2
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.ringSensor
+
+/--
+info: def Obelisk.Readings.RingChains.dot : Nat → (Nat → Rat) → (Nat → Rat) → Rat :=
+fun (b : Nat) (u v : Nat → Rat) => Obelisk.sumTo b fun (q : Nat) => u q * v q
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.dot
+
+/--
+info: def Obelisk.Readings.RingChains.matVec : Nat → (Nat → Nat → Rat) → (Nat → Rat) → Nat → Rat :=
+fun (b : Nat) (M : Nat → Nat → Rat) (v : Nat → Rat) (r : Nat) => Obelisk.sumTo b fun (c : Nat) => M r c * v c
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.matVec
+
+/--
+info: def Obelisk.Readings.RingChains.iterMat : Nat → (Nat → Nat → Rat) → Nat → (Nat → Rat) → Nat → Rat :=
+fun (b : Nat) (M : Nat → Nat → Rat) (x : Nat) (x_1 : Nat → Rat) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Rat) → Nat → Rat) x (Obelisk.Readings.RingChains.iterMat._f b M) x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.iterMat
+
+/--
+info: def Obelisk.Readings.RingChains.shiftMat : (Nat → Nat → Rat) → Rat → Nat → Nat → Rat :=
+fun (M : Nat → Nat → Rat) (α : Rat) (r c : Nat) => M r c + if r = c then α else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.shiftMat
+
+/--
+info: 'Obelisk.Readings.RingChains.ringTE_eq_colL0' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.RingChains.ringTE_eq_colL0
+
+/--
+info: Obelisk.Readings.RingChains.ringTE_eq_colL0 (b r c : Nat) (hb : 1 ≤ b) (hr : r < b) (hc : c < b) :
+  Obelisk.Readings.RingChains.ringTE b r c =
+    Obelisk.Readings.ProductChannel.colL0 true (b + 1) Obelisk.Readings.ProductChannel.Side.E (b - 1) c
+      Obelisk.Readings.ProductChannel.Side.E (b - 1) r
+-/
+#guard_msgs in
+#check Obelisk.Readings.RingChains.ringTE_eq_colL0
+
+/--
+info: 'Obelisk.Readings.RingChains.ringTI_eq_colL0' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.RingChains.ringTI_eq_colL0
+
+/--
+info: Obelisk.Readings.RingChains.ringTI_eq_colL0 (b r c : Nat) (hb : 1 ≤ b) (hr : r < b) (hc : c < b) :
+  Obelisk.Readings.RingChains.ringTI b r c =
+    Obelisk.Readings.ProductChannel.colL0 true (b + 1) Obelisk.Readings.ProductChannel.Side.I c (b - 1)
+      Obelisk.Readings.ProductChannel.Side.I r (b - 1)
+-/
+#guard_msgs in
+#check Obelisk.Readings.RingChains.ringTI_eq_colL0
+
+/--
+info: 'Obelisk.Readings.RingChains.ringSensor_eq_finePooled' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.RingChains.ringSensor_eq_finePooled
+
+/--
+info: Obelisk.Readings.RingChains.ringSensor_eq_finePooled (b : Nat) (hb : 1 ≤ b) (wE wI : Nat → Rat) :
+  have v := fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+    match s with
+    | Obelisk.Readings.ProductChannel.Side.E => if i = b - 1 ∧ j < b then wE j else 0
+    | Obelisk.Readings.ProductChannel.Side.I => if j = b - 1 ∧ i < b then wI i else 0;
+  Obelisk.Readings.ProductChannel.finePooled (b + 1) v (b - 1) =
+    Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b) wE +
+      Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b) wI
+-/
+#guard_msgs in
+#check Obelisk.Readings.RingChains.ringSensor_eq_finePooled
+
+/--
+info: @[reducible] def Obelisk.Readings.RingChains.QPoly : Type :=
+List Rat
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.QPoly
+
+/--
+info: def Obelisk.Readings.RingChains.qCoeff : Obelisk.Readings.RingChains.QPoly → Nat → Rat :=
+fun (x : Obelisk.Readings.RingChains.QPoly) (x_1 : Nat) =>
+  List.brecOn (motive := fun (x : Obelisk.Readings.RingChains.QPoly) => Nat → Rat) x
+    Obelisk.Readings.RingChains.qCoeff._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qCoeff
+
+/--
+info: def Obelisk.Readings.RingChains.qTrim : Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly :=
+fun (x : Obelisk.Readings.RingChains.QPoly) => List.brecOn x Obelisk.Readings.RingChains.qTrim._f
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qTrim
+
+/--
+info: def Obelisk.Readings.RingChains.qAdd : Obelisk.Readings.RingChains.QPoly →
+  Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly :=
+fun (x x_1 : Obelisk.Readings.RingChains.QPoly) =>
+  List.brecOn (motive := fun (x : Obelisk.Readings.RingChains.QPoly) =>
+    Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly) x Obelisk.Readings.RingChains.qAdd._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qAdd
+
+/--
+info: def Obelisk.Readings.RingChains.qNeg : Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly :=
+fun (p : Obelisk.Readings.RingChains.QPoly) => List.map (fun (a : Rat) => -a) p
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qNeg
+
+/--
+info: def Obelisk.Readings.RingChains.qSub : Obelisk.Readings.RingChains.QPoly →
+  Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly :=
+fun (p q : Obelisk.Readings.RingChains.QPoly) => Obelisk.Readings.RingChains.qAdd p (Obelisk.Readings.RingChains.qNeg q)
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qSub
+
+/--
+info: def Obelisk.Readings.RingChains.qScale : Rat → Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly :=
+fun (c : Rat) (p : Obelisk.Readings.RingChains.QPoly) => List.map (fun (a : Rat) => c * a) p
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qScale
+
+/--
+info: def Obelisk.Readings.RingChains.qMulX : Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly :=
+fun (p : Obelisk.Readings.RingChains.QPoly) => 0 :: p
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qMulX
+
+/--
+info: def Obelisk.Readings.RingChains.qMul : Obelisk.Readings.RingChains.QPoly →
+  Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly :=
+fun (x x_1 : Obelisk.Readings.RingChains.QPoly) =>
+  List.brecOn (motive := fun (x : Obelisk.Readings.RingChains.QPoly) =>
+    Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly) x Obelisk.Readings.RingChains.qMul._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qMul
+
+/--
+info: def Obelisk.Readings.RingChains.qConst : Rat → Obelisk.Readings.RingChains.QPoly :=
+fun (c : Rat) => [c]
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qConst
+
+/--
+info: def Obelisk.Readings.RingChains.qX : Obelisk.Readings.RingChains.QPoly :=
+[0, 1]
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qX
+
+/--
+info: def Obelisk.Readings.RingChains.qEval : Obelisk.Readings.RingChains.QPoly → Rat → Rat :=
+fun (p : Obelisk.Readings.RingChains.QPoly) (x : Rat) => List.brecOn p (Obelisk.Readings.RingChains.qEval._f x)
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qEval
+
+/--
+info: def Obelisk.Readings.RingChains.evalMat : Nat →
+  (Nat → Nat → Rat) → Obelisk.Readings.RingChains.QPoly → (Nat → Rat) → Nat → Rat :=
+fun (b : Nat) (M : Nat → Nat → Rat) (x : Obelisk.Readings.RingChains.QPoly) (x_1 : Nat → Rat) =>
+  List.brecOn (motive := fun (x : Obelisk.Readings.RingChains.QPoly) => (Nat → Rat) → Nat → Rat) x
+    (Obelisk.Readings.RingChains.evalMat._f b M) x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.evalMat
+
+/--
+info: def Obelisk.Readings.RingChains.qEq : Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly → Prop :=
+fun (p q : Obelisk.Readings.RingChains.QPoly) =>
+  ∀ (k : Nat), Obelisk.Readings.RingChains.qCoeff p k = Obelisk.Readings.RingChains.qCoeff q k
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qEq
+
+/--
+info: def Obelisk.Readings.RingChains.stdBasis : Nat → Nat → Rat :=
+fun (k q : Nat) => if q = k then 1 else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.stdBasis
+
+/--
+info: def Obelisk.Readings.RingChains.tridiagPoly : (Nat → Rat) →
+  (Nat → Rat) → (Nat → Rat) → Nat → Obelisk.Readings.RingChains.QPoly :=
+fun (d l u : Nat → Rat) (x : Nat) => Nat.brecOn x (Obelisk.Readings.RingChains.tridiagPoly._f d l u)
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.tridiagPoly
+
+/--
+info: def Obelisk.Readings.RingChains.subProd : (Nat → Rat) → Nat → Rat :=
+fun (l : Nat → Rat) (x : Nat) => Nat.brecOn x (Obelisk.Readings.RingChains.subProd._f l)
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.subProd
+
+/--
+info: 'Obelisk.Readings.RingChains.tridiag_cayley_hamilton' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.RingChains.tridiag_cayley_hamilton
+
+/--
+info: Obelisk.Readings.RingChains.tridiag_cayley_hamilton (b : Nat) (hb : 1 ≤ b) (M : Nat → Nat → Rat) (d l u : Nat → Rat)
+  (htridiag :
+    ∀ (r c : Nat),
+      r < b → c < b → M r c = if r = c then d r else if r = c + 1 then l c else if c = r + 1 then u r else 0)
+  (hl : ∀ (q : Nat), q + 1 < b → l q ≠ 0) (w : Nat → Rat) (r : Nat) :
+  r < b → Obelisk.Readings.RingChains.evalMat b M (Obelisk.Readings.RingChains.tridiagPoly d l u b) w r = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.RingChains.tridiag_cayley_hamilton
+
+/--
+info: 'Obelisk.Readings.RingChains.blind_extend_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.RingChains.blind_extend_all
+
+/--
+info: Obelisk.Readings.RingChains.blind_extend_all (b d : Nat) (M : Nat → Nat → Rat) (p : Obelisk.Readings.RingChains.QPoly)
+  (hdeg :
+    (∀ (j : Nat), d < j → Obelisk.Readings.RingChains.qCoeff p j = 0) ∧ Obelisk.Readings.RingChains.qCoeff p d = 1)
+  (hann : ∀ (w : Nat → Rat) (r : Nat), r < b → Obelisk.Readings.RingChains.evalMat b M p w r = 0) (u w : Nat → Rat)
+  (hinit : ∀ (j : Nat), j < d → Obelisk.Readings.RingChains.dot b u (Obelisk.Readings.RingChains.iterMat b M j w) = 0)
+  (j : Nat) : Obelisk.Readings.RingChains.dot b u (Obelisk.Readings.RingChains.iterMat b M j w) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.RingChains.blind_extend_all
+
+/--
+info: 'Obelisk.Readings.RingChains.sensor_TE_plus2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.RingChains.sensor_TE_plus2
+
+/--
+info: Obelisk.Readings.RingChains.sensor_TE_plus2 (b : Nat) (hb : 2 ≤ b) (w : Nat → Rat) :
+  Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+      (Obelisk.Readings.RingChains.matVec b
+        (Obelisk.Readings.RingChains.shiftMat (Obelisk.Readings.RingChains.ringTE b) 2) w) =
+    1 / 2 * w (b - 2) - (2 * (↑b : Rat) + 1) / (2 * (↑b : Rat) - 1) * w (b - 1)
+-/
+#guard_msgs in
+#check Obelisk.Readings.RingChains.sensor_TE_plus2
+
+/--
+info: 'Obelisk.Readings.RingChains.sensor_TI_plus2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.RingChains.sensor_TI_plus2
+
+/--
+info: Obelisk.Readings.RingChains.sensor_TI_plus2 (b : Nat) (hb : 2 ≤ b) (w : Nat → Rat) :
+  Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+      (Obelisk.Readings.RingChains.matVec b
+        (Obelisk.Readings.RingChains.shiftMat (Obelisk.Readings.RingChains.ringTI b) 2) w) =
+    ((↑b : Rat) - 1) / (2 * (↑b : Rat) - 3) * w (b - 2) - (2 * (↑b : Rat) - 2) / (2 * (↑b : Rat) - 1) * w (b - 1)
+-/
+#guard_msgs in
+#check Obelisk.Readings.RingChains.sensor_TI_plus2
+
+/--
+info: 'Obelisk.Readings.RingChains.ring_TE_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.RingChains.ring_TE_cyclic
+
+/--
+info: Obelisk.Readings.RingChains.ring_TE_cyclic (b : Nat) (hb : 1 ≤ b) (w : Nat → Rat)
+  (hblind :
+    ∀ (j : Nat),
+      j < b →
+        Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+            (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTE b) j w) =
+          0)
+  (q : Nat) : q < b → w q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.RingChains.ring_TE_cyclic
+
+/--
+info: 'Obelisk.Readings.RingChains.ring_TI_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.RingChains.ring_TI_cyclic
+
+/--
+info: Obelisk.Readings.RingChains.ring_TI_cyclic (b : Nat) (hb : 1 ≤ b) (w : Nat → Rat)
+  (hblind :
+    ∀ (j : Nat),
+      j < b →
+        Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+            (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTI b) j w) =
+          0)
+  (q : Nat) : q < b → w q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.RingChains.ring_TI_cyclic
+
+/--
+info: @[reducible] def Obelisk.Readings.RingChains.ZPoly : Type :=
+List Int
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.ZPoly
+
+/--
+info: def Obelisk.Readings.RingChains.zCoeff : Obelisk.Readings.RingChains.ZPoly → Nat → Int :=
+fun (x : Obelisk.Readings.RingChains.ZPoly) (x_1 : Nat) =>
+  List.brecOn (motive := fun (x : Obelisk.Readings.RingChains.ZPoly) => Nat → Int) x
+    Obelisk.Readings.RingChains.zCoeff._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zCoeff
+
+/--
+info: def Obelisk.Readings.RingChains.zAdd : Obelisk.Readings.RingChains.ZPoly →
+  Obelisk.Readings.RingChains.ZPoly → Obelisk.Readings.RingChains.ZPoly :=
+fun (x x_1 : Obelisk.Readings.RingChains.ZPoly) =>
+  List.brecOn (motive := fun (x : Obelisk.Readings.RingChains.ZPoly) =>
+    Obelisk.Readings.RingChains.ZPoly → Obelisk.Readings.RingChains.ZPoly) x Obelisk.Readings.RingChains.zAdd._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zAdd
+
+/--
+info: def Obelisk.Readings.RingChains.zNeg : Obelisk.Readings.RingChains.ZPoly → Obelisk.Readings.RingChains.ZPoly :=
+fun (p : Obelisk.Readings.RingChains.ZPoly) => List.map (fun (a : Int) => -a) p
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zNeg
+
+/--
+info: def Obelisk.Readings.RingChains.zSub : Obelisk.Readings.RingChains.ZPoly →
+  Obelisk.Readings.RingChains.ZPoly → Obelisk.Readings.RingChains.ZPoly :=
+fun (p q : Obelisk.Readings.RingChains.ZPoly) => Obelisk.Readings.RingChains.zAdd p (Obelisk.Readings.RingChains.zNeg q)
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zSub
+
+/--
+info: def Obelisk.Readings.RingChains.zScale : Int → Obelisk.Readings.RingChains.ZPoly → Obelisk.Readings.RingChains.ZPoly :=
+fun (c : Int) (p : Obelisk.Readings.RingChains.ZPoly) => List.map (fun (a : Int) => c * a) p
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zScale
+
+/--
+info: def Obelisk.Readings.RingChains.zMulX : Obelisk.Readings.RingChains.ZPoly → Obelisk.Readings.RingChains.ZPoly :=
+fun (p : Obelisk.Readings.RingChains.ZPoly) => 0 :: p
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zMulX
+
+/--
+info: def Obelisk.Readings.RingChains.zMul : Obelisk.Readings.RingChains.ZPoly →
+  Obelisk.Readings.RingChains.ZPoly → Obelisk.Readings.RingChains.ZPoly :=
+fun (x x_1 : Obelisk.Readings.RingChains.ZPoly) =>
+  List.brecOn (motive := fun (x : Obelisk.Readings.RingChains.ZPoly) =>
+    Obelisk.Readings.RingChains.ZPoly → Obelisk.Readings.RingChains.ZPoly) x Obelisk.Readings.RingChains.zMul._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zMul
+
+/--
+info: def Obelisk.Readings.RingChains.zToQ : Obelisk.Readings.RingChains.ZPoly → Obelisk.Readings.RingChains.QPoly :=
+fun (p : Obelisk.Readings.RingChains.ZPoly) => List.map (fun (a : Int) => (↑a : Rat)) p
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zToQ
+
+/--
+info: def Obelisk.Readings.RingChains.sumToZ : Nat → (Nat → Int) → Int :=
+fun (x : Nat) (x_1 : Nat → Int) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → Int) → Int) x Obelisk.Readings.RingChains.sumToZ._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.sumToZ
+
+/--
+info: def Obelisk.Readings.RingChains.matAE : Nat → Nat → Nat → Rat :=
+fun (b : Nat) => Obelisk.Readings.RingChains.shiftMat (Obelisk.Readings.RingChains.ringTE b) 4
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.matAE
+
+/--
+info: def Obelisk.Readings.RingChains.matAI : Nat → Nat → Nat → Rat :=
+fun (b : Nat) => Obelisk.Readings.RingChains.shiftMat (Obelisk.Readings.RingChains.ringTI b) 4
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.matAI
+
+/--
+info: def Obelisk.Readings.RingChains.dAE : Nat → Nat → Rat :=
+fun (b r : Nat) => if r = 0 then 1 else if r + 1 = b then -(2 / (2 * (↑b : Rat) - 1)) else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.dAE
+
+/--
+info: def Obelisk.Readings.RingChains.lAE : Nat → Rat :=
+fun (x : Nat) => 1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.lAE
+
+/--
+info: def Obelisk.Readings.RingChains.uAE : Nat → Nat → Rat :=
+fun (b r : Nat) => if r + 2 = b then 2 else 1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.uAE
+
+/--
+info: def Obelisk.Readings.RingChains.dAI : Nat → Nat → Rat :=
+fun (b r : Nat) => if r + 1 = b then 2 / (2 * (↑b : Rat) - 1) else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.dAI
+
+/--
+info: def Obelisk.Readings.RingChains.lAI : Nat → Rat :=
+fun (c : Nat) => 2 * ((↑c : Rat) + 1) / (2 * (↑c : Rat) + 1)
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.lAI
+
+/--
+info: def Obelisk.Readings.RingChains.uAI : Nat → Nat → Rat :=
+fun (b r : Nat) =>
+  if r + 2 = b then 4 * ((↑r : Rat) + 1) / (2 * (↑r : Rat) + 3) else 2 * ((↑r : Rat) + 1) / (2 * (↑r : Rat) + 3)
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.uAI
+
+/--
+info: def Obelisk.Readings.RingChains.charpolyAE : Nat → Obelisk.Readings.RingChains.QPoly :=
+fun (b : Nat) =>
+  if b ≤ 1 then [0, 1]
+  else
+    Obelisk.Readings.RingChains.tridiagPoly (Obelisk.Readings.RingChains.dAE b) Obelisk.Readings.RingChains.lAE
+      (Obelisk.Readings.RingChains.uAE b) b
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.charpolyAE
+
+/--
+info: def Obelisk.Readings.RingChains.charpolyAI : Nat → Obelisk.Readings.RingChains.QPoly :=
+fun (b : Nat) =>
+  if b ≤ 1 then [-2, 1]
+  else
+    Obelisk.Readings.RingChains.tridiagPoly (Obelisk.Readings.RingChains.dAI b) Obelisk.Readings.RingChains.lAI
+      (Obelisk.Readings.RingChains.uAI b) b
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.charpolyAI
+
+/--
+info: def Obelisk.Readings.RingChains.zPolyEPrefix : Nat → Obelisk.Readings.RingChains.ZPoly :=
+fun (x : Nat) => Nat.brecOn x Obelisk.Readings.RingChains.zPolyEPrefix._f
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zPolyEPrefix
+
+/--
+info: def Obelisk.Readings.RingChains.zPolyE : Nat → Obelisk.Readings.RingChains.ZPoly :=
+fun (b : Nat) =>
+  Obelisk.Readings.RingChains.zSub
+    (Obelisk.Readings.RingChains.zAdd
+      (Obelisk.Readings.RingChains.zScale (2 * (↑b : Int) - 1)
+        (Obelisk.Readings.RingChains.zMulX (Obelisk.Readings.RingChains.zPolyEPrefix (b - 1))))
+      (Obelisk.Readings.RingChains.zScale 2 (Obelisk.Readings.RingChains.zPolyEPrefix (b - 1))))
+    (Obelisk.Readings.RingChains.zScale (2 * (2 * (↑b : Int) - 1)) (Obelisk.Readings.RingChains.zPolyEPrefix (b - 2)))
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zPolyE
+
+/--
+info: def Obelisk.Readings.RingChains.zPolyMIPrefix : Nat → Obelisk.Readings.RingChains.ZPoly :=
+fun (x : Nat) => Nat.brecOn x Obelisk.Readings.RingChains.zPolyMIPrefix._f
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zPolyMIPrefix
+
+/--
+info: def Obelisk.Readings.RingChains.zPolyMI : Nat → Obelisk.Readings.RingChains.ZPoly :=
+fun (b : Nat) =>
+  Obelisk.Readings.RingChains.zSub
+    (Obelisk.Readings.RingChains.zSub
+      (Obelisk.Readings.RingChains.zScale (2 * (↑b : Int) - 1)
+        (Obelisk.Readings.RingChains.zMulX (Obelisk.Readings.RingChains.zPolyMIPrefix (b - 1))))
+      (Obelisk.Readings.RingChains.zPolyMIPrefix (b - 1)))
+    (Obelisk.Readings.RingChains.zScale (2 * ((↑b : Int) - 1) * ((↑b : Int) - 1))
+      (Obelisk.Readings.RingChains.zPolyMIPrefix (b - 2)))
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zPolyMI
+
+/--
+info: def Obelisk.Readings.RingChains.zScalePow2 : Nat →
+  Obelisk.Readings.RingChains.ZPoly → Obelisk.Readings.RingChains.ZPoly :=
+fun (b : Nat) (p : Obelisk.Readings.RingChains.ZPoly) =>
+  List.map (fun (k : Nat) => 2 ^ (b - k) * Obelisk.Readings.RingChains.zCoeff p k) (List.range (b + 1))
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zScalePow2
+
+/--
+info: def Obelisk.Readings.RingChains.zPolyI : Nat → Obelisk.Readings.RingChains.ZPoly :=
+fun (b : Nat) => Obelisk.Readings.RingChains.zScalePow2 b (Obelisk.Readings.RingChains.zPolyMI b)
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.zPolyI
+
+/--
+info: def Obelisk.Readings.RingChains.oddProd : Nat → Int :=
+fun (x : Nat) => Nat.brecOn x Obelisk.Readings.RingChains.oddProd._f
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.oddProd
+
+/--
+info: def Obelisk.Readings.RingChains.qShift : Nat → Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly :=
+fun (x : Nat) (x_1 : Obelisk.Readings.RingChains.QPoly) =>
+  Nat.brecOn (motive := fun (x : Nat) => Obelisk.Readings.RingChains.QPoly → Obelisk.Readings.RingChains.QPoly) x
+    Obelisk.Readings.RingChains.qShift._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.RingChains.qShift
+
+/--
+info: 'Obelisk.Readings.RingChains.ring_charpoly_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.RingChains.ring_charpoly_coprime
+
+/--
+info: Obelisk.Readings.RingChains.ring_charpoly_coprime (b : Nat) (hb : 1 ≤ b) :
+  ∃ (U : Obelisk.Readings.RingChains.QPoly),
+    ∃ (V : Obelisk.Readings.RingChains.QPoly),
+      Obelisk.Readings.RingChains.qEq
+        (Obelisk.Readings.RingChains.qAdd
+          (Obelisk.Readings.RingChains.qMul U (Obelisk.Readings.RingChains.charpolyAE b))
+          (Obelisk.Readings.RingChains.qMul V (Obelisk.Readings.RingChains.charpolyAI b)))
+        [1]
+-/
+#guard_msgs in
+#check Obelisk.Readings.RingChains.ring_charpoly_coprime
+
+/--
+info: 'Obelisk.Readings.RingChains.ring_pair_observable' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.RingChains.ring_pair_observable
+
+/--
+info: Obelisk.Readings.RingChains.ring_pair_observable (b : Nat) (hb : 1 ≤ b) (wE wI : Nat → Rat)
+  (hblind :
+    ∀ (j : Nat),
+      j < 2 * b →
+        Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+              (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTE b) j wE) +
+            Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+              (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTI b) j wI) =
+          0)
+  (q : Nat) : q < b → wE q = 0 ∧ wI q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.RingChains.ring_pair_observable
+
+/-! ## Obelisk.Readings.ConeReductions — `Obelisk/Readings/ConeReductions.lean` -/
+
+/--
+info: def Obelisk.Readings.ConeReductions.sumToG : {α : Type} → [Lean.Grind.CommRing α] → Nat → (Nat → α) → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (x : Nat) (x_1 : Nat → α) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → α) → α) x Obelisk.Readings.ConeReductions.sumToG._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.sumToG
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_succ' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_succ
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_succ {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → α) :
+  Obelisk.Readings.ConeReductions.sumToG (n + 1) f = Obelisk.Readings.ConeReductions.sumToG n f + f n
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_succ
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_congr' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_congr
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → α)
+  (h : ∀ (i : Nat), i < n → f i = g i) :
+  Obelisk.Readings.ConeReductions.sumToG n f = Obelisk.Readings.ConeReductions.sumToG n g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_congr
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → α)
+  (h : ∀ (i : Nat), i < n → f i = 0) : Obelisk.Readings.ConeReductions.sumToG n f = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_add
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => f i + g i) =
+    Obelisk.Readings.ConeReductions.sumToG n f + Obelisk.Readings.ConeReductions.sumToG n g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_add
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_sub
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_sub {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => f i - g i) =
+    Obelisk.Readings.ConeReductions.sumToG n f - Obelisk.Readings.ConeReductions.sumToG n g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_sub
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_neg
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_neg {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => -f i) = -Obelisk.Readings.ConeReductions.sumToG n f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_neg
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_mul_left
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_mul_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (c : α) (f : Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => c * f i) = c * Obelisk.Readings.ConeReductions.sumToG n f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_mul_left
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_mul_right
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_mul_right {α : Type} [Lean.Grind.CommRing α] (n : Nat) (c : α) (f : Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => f i * c) = Obelisk.Readings.ConeReductions.sumToG n f * c
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_mul_right
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_single
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_single {α : Type} [Lean.Grind.CommRing α] (n k : Nat) (f : Nat → α) (hk : k < n)
+  (hz : ∀ (j : Nat), j < n → j ≠ k → f j = 0) : Obelisk.Readings.ConeReductions.sumToG n f = f k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_single
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_comm
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_comm {α : Type} [Lean.Grind.CommRing α] (n m : Nat) (f : Nat → Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) =>
+      Obelisk.Readings.ConeReductions.sumToG m fun (j : Nat) => f i j) =
+    Obelisk.Readings.ConeReductions.sumToG m fun (j : Nat) =>
+      Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => f i j
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_comm
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_shift
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_shift {α : Type} [Lean.Grind.CommRing α] (m : Nat) (f : Nat → α) :
+  Obelisk.Readings.ConeReductions.sumToG (m + 1) f =
+    f 0 + Obelisk.Readings.ConeReductions.sumToG m fun (i : Nat) => f (i + 1)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_shift
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_split_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_split_last
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_split_last {α : Type} [Lean.Grind.CommRing α] (n : Nat) (hn : 1 ≤ n)
+  (f : Nat → α) :
+  Obelisk.Readings.ConeReductions.sumToG n f = Obelisk.Readings.ConeReductions.sumToG (n - 1) f + f (n - 1)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_split_last
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_eq_sumTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_eq_sumTo
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_eq_sumTo (n : Nat) (f : Nat → Rat) :
+  Obelisk.Readings.ConeReductions.sumToG n f = Obelisk.sumTo n f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_eq_sumTo
+
+/--
+info: def Obelisk.Readings.ConeReductions.PO : {α : Type} → [Lean.Grind.CommRing α] → α → Nat → Nat → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (half : α) (n k j : Nat) =>
+  if k < n ∧ j < n then if k + 1 = n then if j + 1 = n then 1 else half else if k = j then half else 0 else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.PO
+
+/--
+info: def Obelisk.Readings.ConeReductions.POInv : {α : Type} → [Lean.Grind.CommRing α] → Nat → Nat → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (n j k : Nat) =>
+  if j < n ∧ k < n then if j + 1 = n then if k + 1 = n then 1 else -1 else if j = k then 2 else 0 else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.POInv
+
+/--
+info: def Obelisk.Readings.ConeReductions.POApply : {α : Type} → [Lean.Grind.CommRing α] → α → Nat → (Nat → α) → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (v : Nat → α) (k : Nat) =>
+  if k < n then
+    Obelisk.Readings.ConeReductions.sumToG n fun (j : Nat) => Obelisk.Readings.ConeReductions.PO half n k j * v j
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.POApply
+
+/--
+info: def Obelisk.Readings.ConeReductions.POInvApply : {α : Type} → [Lean.Grind.CommRing α] → Nat → (Nat → α) → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (n : Nat) (y : Nat → α) (j : Nat) =>
+  if j < n then
+    Obelisk.Readings.ConeReductions.sumToG n fun (k : Nat) => Obelisk.Readings.ConeReductions.POInv n j k * y k
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.POInvApply
+
+/--
+info: 'Obelisk.Readings.ConeReductions.PO_eq_half_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.PO_eq_half_indicator
+
+/--
+info: Obelisk.Readings.ConeReductions.PO_eq_half_indicator {α : Type} [Lean.Grind.CommRing α] (half : α)
+  (hhalf : 2 * half = 1) (n k j : Nat) (hk : k < n) (hj : j < n) :
+  Obelisk.Readings.ConeReductions.PO half n k j = half * ((if k + 1 = n then 1 else 0) + if k = j then 1 else 0)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.PO_eq_half_indicator
+
+/--
+info: 'Obelisk.Readings.ConeReductions.POApply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.POApply_eq
+
+/--
+info: Obelisk.Readings.ConeReductions.POApply_eq {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (hn : 1 ≤ n)
+  (v : Nat → α) (k : Nat) (hk : k < n) :
+  Obelisk.Readings.ConeReductions.POApply half n v k =
+    if k + 1 = n then (Obelisk.Readings.ConeReductions.sumToG (n - 1) fun (j : Nat) => half * v j) + v (n - 1)
+    else half * v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.POApply_eq
+
+/--
+info: 'Obelisk.Readings.ConeReductions.POInvApply_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.POInvApply_eq
+
+/--
+info: Obelisk.Readings.ConeReductions.POInvApply_eq {α : Type} [Lean.Grind.CommRing α] (n : Nat) (hn : 1 ≤ n) (y : Nat → α)
+  (j : Nat) (hj : j < n) :
+  Obelisk.Readings.ConeReductions.POInvApply n y j =
+    if j + 1 = n then y (n - 1) - Obelisk.Readings.ConeReductions.sumToG (n - 1) y else 2 * y j
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.POInvApply_eq
+
+/--
+info: 'Obelisk.Readings.ConeReductions.PO_mul_POInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.PO_mul_POInv
+
+/--
+info: Obelisk.Readings.ConeReductions.PO_mul_POInv {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+  (n : Nat) (hn : 1 ≤ n) (k l : Nat) (hk : k < n) (hl : l < n) :
+  (Obelisk.Readings.ConeReductions.sumToG n fun (j : Nat) =>
+      Obelisk.Readings.ConeReductions.PO half n k j * Obelisk.Readings.ConeReductions.POInv n j l) =
+    if k = l then 1 else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.PO_mul_POInv
+
+/--
+info: 'Obelisk.Readings.ConeReductions.POInv_mul_PO' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.POInv_mul_PO
+
+/--
+info: Obelisk.Readings.ConeReductions.POInv_mul_PO {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+  (n : Nat) (hn : 1 ≤ n) (j l : Nat) (hj : j < n) (hl : l < n) :
+  (Obelisk.Readings.ConeReductions.sumToG n fun (k : Nat) =>
+      Obelisk.Readings.ConeReductions.POInv n j k * Obelisk.Readings.ConeReductions.PO half n k l) =
+    if j = l then 1 else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.POInv_mul_PO
+
+/--
+info: 'Obelisk.Readings.ConeReductions.POApply_POInvApply' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.POApply_POInvApply
+
+/--
+info: Obelisk.Readings.ConeReductions.POApply_POInvApply {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+  (n : Nat) (hn : 1 ≤ n) (y : Nat → α) (k : Nat) (hk : k < n) :
+  Obelisk.Readings.ConeReductions.POApply half n (Obelisk.Readings.ConeReductions.POInvApply n y) k = y k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.POApply_POInvApply
+
+/--
+info: 'Obelisk.Readings.ConeReductions.POInvApply_POApply' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.POInvApply_POApply
+
+/--
+info: Obelisk.Readings.ConeReductions.POInvApply_POApply {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+  (n : Nat) (hn : 1 ≤ n) (v : Nat → α) (j : Nat) (hj : j < n) :
+  Obelisk.Readings.ConeReductions.POInvApply n (Obelisk.Readings.ConeReductions.POApply half n v) j = v j
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.POInvApply_POApply
+
+/--
+info: 'Obelisk.Readings.ConeReductions.POApply_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.POApply_eq_zero_iff
+
+/--
+info: Obelisk.Readings.ConeReductions.POApply_eq_zero_iff {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+  (n : Nat) (hn : 1 ≤ n) (v : Nat → α) :
+  (∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.POApply half n v k = 0) ↔ ∀ (j : Nat), j < n → v j = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.POApply_eq_zero_iff
+
+/--
+info: def Obelisk.Readings.ConeReductions.inTri : Nat → Nat → Nat → Prop :=
+fun (n p q : Nat) => q ≤ p ∧ p < n
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.inTri
+
+/--
+info: def Obelisk.Readings.ConeReductions.inIntTri : Nat → Nat → Nat → Prop :=
+fun (n p q : Nat) => q ≤ p ∧ p + 1 < n
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.inIntTri
+
+/--
+info: def Obelisk.Readings.ConeReductions.inOuterTri : Nat → Nat → Nat → Prop :=
+fun (n p q : Nat) => q ≤ p ∧ p + 1 = n
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.inOuterTri
+
+/--
+info: def Obelisk.Readings.ConeReductions.sumTri : {α : Type} → [Lean.Grind.CommRing α] → Nat → (Nat → Nat → α) → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → Nat → α) =>
+  Obelisk.Readings.ConeReductions.sumToG n fun (p : Nat) =>
+    Obelisk.Readings.ConeReductions.sumToG (p + 1) fun (q : Nat) => f p q
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.sumTri
+
+/--
+info: def Obelisk.Readings.ConeReductions.sumIntTri : {α : Type} → [Lean.Grind.CommRing α] → Nat → (Nat → Nat → α) → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → Nat → α) =>
+  Obelisk.Readings.ConeReductions.sumToG (n - 1) fun (p : Nat) =>
+    Obelisk.Readings.ConeReductions.sumToG (p + 1) fun (q : Nat) => f p q
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.sumIntTri
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumTri_congr' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumTri_congr
+
+/--
+info: Obelisk.Readings.ConeReductions.sumTri_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → Nat → α)
+  (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → f p q = g p q) :
+  Obelisk.Readings.ConeReductions.sumTri n f = Obelisk.Readings.ConeReductions.sumTri n g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumTri_congr
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumIntTri_congr' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumIntTri_congr
+
+/--
+info: Obelisk.Readings.ConeReductions.sumIntTri_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → Nat → α)
+  (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inIntTri n p q → f p q = g p q) :
+  Obelisk.Readings.ConeReductions.sumIntTri n f = Obelisk.Readings.ConeReductions.sumIntTri n g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumIntTri_congr
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumTri_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumTri_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.sumTri_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → Nat → α)
+  (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → f p q = 0) :
+  Obelisk.Readings.ConeReductions.sumTri n f = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumTri_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumIntTri_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumIntTri_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.sumIntTri_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → Nat → α)
+  (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inIntTri n p q → f p q = 0) :
+  Obelisk.Readings.ConeReductions.sumIntTri n f = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumIntTri_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumTri_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumTri_add
+
+/--
+info: Obelisk.Readings.ConeReductions.sumTri_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) => f p q + g p q) =
+    Obelisk.Readings.ConeReductions.sumTri n f + Obelisk.Readings.ConeReductions.sumTri n g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumTri_add
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumIntTri_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumIntTri_add
+
+/--
+info: Obelisk.Readings.ConeReductions.sumIntTri_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumIntTri n fun (p q : Nat) => f p q + g p q) =
+    Obelisk.Readings.ConeReductions.sumIntTri n f + Obelisk.Readings.ConeReductions.sumIntTri n g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumIntTri_add
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumTri_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumTri_sub
+
+/--
+info: Obelisk.Readings.ConeReductions.sumTri_sub {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) => f p q - g p q) =
+    Obelisk.Readings.ConeReductions.sumTri n f - Obelisk.Readings.ConeReductions.sumTri n g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumTri_sub
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumTri_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumTri_mul_left
+
+/--
+info: Obelisk.Readings.ConeReductions.sumTri_mul_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (c : α)
+  (f : Nat → Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) => c * f p q) =
+    c * Obelisk.Readings.ConeReductions.sumTri n f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumTri_mul_left
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumIntTri_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumIntTri_mul_left
+
+/--
+info: Obelisk.Readings.ConeReductions.sumIntTri_mul_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (c : α)
+  (f : Nat → Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumIntTri n fun (p q : Nat) => c * f p q) =
+    c * Obelisk.Readings.ConeReductions.sumIntTri n f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumIntTri_mul_left
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumTri_split_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumTri_split_outer
+
+/--
+info: Obelisk.Readings.ConeReductions.sumTri_split_outer {α : Type} [Lean.Grind.CommRing α] (n : Nat) (hn : 1 ≤ n)
+  (f : Nat → Nat → α) :
+  Obelisk.Readings.ConeReductions.sumTri n f =
+    Obelisk.Readings.ConeReductions.sumIntTri n f +
+      Obelisk.Readings.ConeReductions.sumToG n fun (q : Nat) => f (n - 1) q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumTri_split_outer
+
+/--
+info: def Obelisk.Readings.ConeReductions.triP : {α : Type} → [Lean.Grind.CommRing α] → α → Nat → (Nat → Nat → α) → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (u : Nat → Nat → α) (k : Nat) =>
+  if k < n then
+    half *
+      Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+        ((if p = k then 1 else 0) + if q = k then 1 else 0) * u p q
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.triP
+
+/--
+info: def Obelisk.Readings.ConeReductions.triPI : {α : Type} →
+  [Lean.Grind.CommRing α] → α → Nat → (Nat → Nat → α) → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (u : Nat → Nat → α) (k : Nat) =>
+  if k < n then
+    half *
+      Obelisk.Readings.ConeReductions.sumIntTri n fun (p q : Nat) =>
+        ((if p = k then 1 else 0) + if q = k then 1 else 0) * u p q
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.triPI
+
+/--
+info: def Obelisk.Readings.ConeReductions.triPO : {α : Type} →
+  [Lean.Grind.CommRing α] → α → Nat → (Nat → Nat → α) → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (u : Nat → Nat → α) (k : Nat) =>
+  Obelisk.Readings.ConeReductions.POApply half n (fun (j : Nat) => u (n - 1) j) k
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.triPO
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triP_congr' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triP_congr
+
+/--
+info: Obelisk.Readings.ConeReductions.triP_congr {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (u v : Nat → Nat → α)
+  (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → u p q = v p q) (k : Nat) :
+  Obelisk.Readings.ConeReductions.triP half n u k = Obelisk.Readings.ConeReductions.triP half n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triP_congr
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triPI_congr' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triPI_congr
+
+/--
+info: Obelisk.Readings.ConeReductions.triPI_congr {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat)
+  (u v : Nat → Nat → α) (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inIntTri n p q → u p q = v p q) (k : Nat) :
+  Obelisk.Readings.ConeReductions.triPI half n u k = Obelisk.Readings.ConeReductions.triPI half n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triPI_congr
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triPI_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triPI_add
+
+/--
+info: Obelisk.Readings.ConeReductions.triPI_add {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (u v : Nat → Nat → α)
+  (k : Nat) :
+  Obelisk.Readings.ConeReductions.triPI half n (fun (p q : Nat) => u p q + v p q) k =
+    Obelisk.Readings.ConeReductions.triPI half n u k + Obelisk.Readings.ConeReductions.triPI half n v k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triPI_add
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triPI_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triPI_scale
+
+/--
+info: Obelisk.Readings.ConeReductions.triPI_scale {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (c : α)
+  (u : Nat → Nat → α) (k : Nat) :
+  Obelisk.Readings.ConeReductions.triPI half n (fun (p q : Nat) => c * u p q) k =
+    c * Obelisk.Readings.ConeReductions.triPI half n u k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triPI_scale
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triP_eq_triPI_add_triPO' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triP_eq_triPI_add_triPO
+
+/--
+info: Obelisk.Readings.ConeReductions.triP_eq_triPI_add_triPO {α : Type} [Lean.Grind.CommRing α] (half : α)
+  (hhalf : 2 * half = 1) (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → α) (k : Nat) (hk : k < n) :
+  Obelisk.Readings.ConeReductions.triP half n u k =
+    Obelisk.Readings.ConeReductions.triPI half n u k + Obelisk.Readings.ConeReductions.triPO half n u k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triP_eq_triPI_add_triPO
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triPI_last_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triPI_last_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.triPI_last_zero {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (hn : 1 ≤ n)
+  (u : Nat → Nat → α) : Obelisk.Readings.ConeReductions.triPI half n u (n - 1) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triPI_last_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumToG_triPI_eq_sumIntTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumToG_triPI_eq_sumIntTri
+
+/--
+info: Obelisk.Readings.ConeReductions.sumToG_triPI_eq_sumIntTri {α : Type} [Lean.Grind.CommRing α] (half : α)
+  (hhalf : 2 * half = 1) (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → α) :
+  (Obelisk.Readings.ConeReductions.sumToG (n - 1) fun (k : Nat) => Obelisk.Readings.ConeReductions.triPI half n u k) =
+    Obelisk.Readings.ConeReductions.sumIntTri n u
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumToG_triPI_eq_sumIntTri
+
+/--
+info: 'Obelisk.Readings.ConeReductions.POInvApply_triPI_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.POInvApply_triPI_eq
+
+/--
+info: Obelisk.Readings.ConeReductions.POInvApply_triPI_eq {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+  (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → α) (j : Nat) (hj : j < n) :
+  Obelisk.Readings.ConeReductions.POInvApply n (Obelisk.Readings.ConeReductions.triPI half n u) j =
+    if j + 1 = n then -Obelisk.Readings.ConeReductions.sumIntTri n u
+    else 2 * Obelisk.Readings.ConeReductions.triPI half n u j
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.POInvApply_triPI_eq
+
+/--
+info: def Obelisk.Readings.ConeReductions.triOp : {α : Type} →
+  [Lean.Grind.CommRing α] → Nat → (Nat → Nat → Nat → Nat → α) → (Nat → Nat → α) → Nat → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (n : Nat) (C : Nat → Nat → Nat → Nat → α) (v : Nat → Nat → α) (p q : Nat) =>
+  Obelisk.Readings.ConeReductions.sumTri n fun (a b : Nat) => C p q a b * v a b
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.triOp
+
+/--
+info: def Obelisk.Readings.ConeReductions.schurOp : {α : Type} →
+  [Lean.Grind.CommRing α] → α → Nat → (Nat → Nat → Nat → Nat → α) → (Nat → Nat → α) → Nat → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (C : Nat → Nat → Nat → Nat → α) (vI : Nat → Nat → α)
+    (p q : Nat) =>
+  (Obelisk.Readings.ConeReductions.sumIntTri n fun (a b : Nat) => C p q a b * vI a b) -
+    Obelisk.Readings.ConeReductions.sumToG n fun (j : Nat) =>
+      C p q (n - 1) j * Obelisk.Readings.ConeReductions.POInvApply n (Obelisk.Readings.ConeReductions.triPI half n vI) j
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.schurOp
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triOp_congr' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triOp_congr
+
+/--
+info: Obelisk.Readings.ConeReductions.triOp_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (C : Nat → Nat → Nat → Nat → α)
+  (u v : Nat → Nat → α) (h : ∀ (a b : Nat), Obelisk.Readings.ConeReductions.inTri n a b → u a b = v a b) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.triOp n C u p q = Obelisk.Readings.ConeReductions.triOp n C v p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triOp_congr
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triOp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triOp_add
+
+/--
+info: Obelisk.Readings.ConeReductions.triOp_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (C : Nat → Nat → Nat → Nat → α)
+  (u v : Nat → Nat → α) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.triOp n C (fun (a b : Nat) => u a b + v a b) p q =
+    Obelisk.Readings.ConeReductions.triOp n C u p q + Obelisk.Readings.ConeReductions.triOp n C v p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triOp_add
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triOp_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triOp_scale
+
+/--
+info: Obelisk.Readings.ConeReductions.triOp_scale {α : Type} [Lean.Grind.CommRing α] (n : Nat) (C : Nat → Nat → Nat → Nat → α)
+  (c : α) (u : Nat → Nat → α) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.triOp n C (fun (a b : Nat) => c * u a b) p q =
+    c * Obelisk.Readings.ConeReductions.triOp n C u p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triOp_scale
+
+/--
+info: 'Obelisk.Readings.ConeReductions.schurOp_congr' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.schurOp_congr
+
+/--
+info: Obelisk.Readings.ConeReductions.schurOp_congr {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat)
+  (C : Nat → Nat → Nat → Nat → α) (u v : Nat → Nat → α)
+  (h : ∀ (a b : Nat), Obelisk.Readings.ConeReductions.inIntTri n a b → u a b = v a b) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.schurOp half n C u p q = Obelisk.Readings.ConeReductions.schurOp half n C v p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.schurOp_congr
+
+/--
+info: 'Obelisk.Readings.ConeReductions.schurOp_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.schurOp_add
+
+/--
+info: Obelisk.Readings.ConeReductions.schurOp_add {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat)
+  (C : Nat → Nat → Nat → Nat → α) (u v : Nat → Nat → α) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.schurOp half n C (fun (a b : Nat) => u a b + v a b) p q =
+    Obelisk.Readings.ConeReductions.schurOp half n C u p q + Obelisk.Readings.ConeReductions.schurOp half n C v p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.schurOp_add
+
+/--
+info: 'Obelisk.Readings.ConeReductions.schurOp_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.schurOp_scale
+
+/--
+info: Obelisk.Readings.ConeReductions.schurOp_scale {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat)
+  (C : Nat → Nat → Nat → Nat → α) (c : α) (u : Nat → Nat → α) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.schurOp half n C (fun (a b : Nat) => c * u a b) p q =
+    c * Obelisk.Readings.ConeReductions.schurOp half n C u p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.schurOp_scale
+
+/--
+info: 'Obelisk.Readings.ConeReductions.schur_eigen_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.schur_eigen_reduction
+
+/--
+info: Obelisk.Readings.ConeReductions.schur_eigen_reduction {α : Type} [Lean.Grind.CommRing α] (half : α)
+  (hhalf : 2 * half = 1) (n : Nat) (hn : 2 ≤ n) (C : Nat → Nat → Nat → Nat → α) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.triOp n C v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP half n v k = 0) :
+  (∀ (j : Nat),
+      j < n →
+        v (n - 1) j =
+          -Obelisk.Readings.ConeReductions.POInvApply n (Obelisk.Readings.ConeReductions.triPI half n v) j) ∧
+    (∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inIntTri n p q →
+          Obelisk.Readings.ConeReductions.schurOp half n C v p q = lam * v p q) ∧
+      ((∀ (uI : Nat → Nat → α),
+          (∀ (p q : Nat),
+              Obelisk.Readings.ConeReductions.inIntTri n p q →
+                Obelisk.Readings.ConeReductions.schurOp half n C uI p q = lam * uI p q) →
+            ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inIntTri n p q → uI p q = 0) →
+        ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.schur_eigen_reduction
+
+/--
+info: @[reducible] def Obelisk.Readings.ConeReductions.RingPoly : Type → Type :=
+fun (α : Type) => List α
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.RingPoly
+
+/--
+info: def Obelisk.Readings.ConeReductions.polyCoeff : {α : Type} →
+  [Lean.Grind.CommRing α] → Obelisk.Readings.ConeReductions.RingPoly α → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (p : Obelisk.Readings.ConeReductions.RingPoly α) (k : Nat) =>
+  List.brecOn (motive := fun (p : Obelisk.Readings.ConeReductions.RingPoly α) => Nat → α) p
+    Obelisk.Readings.ConeReductions.polyCoeff._f k
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.polyCoeff
+
+/--
+info: def Obelisk.Readings.ConeReductions.polyAdd : {α : Type} →
+  [Lean.Grind.CommRing α] →
+    Obelisk.Readings.ConeReductions.RingPoly α →
+      Obelisk.Readings.ConeReductions.RingPoly α → Obelisk.Readings.ConeReductions.RingPoly α :=
+fun {α : Type} [Lean.Grind.CommRing α] (x x_1 : Obelisk.Readings.ConeReductions.RingPoly α) =>
+  List.brecOn (motive := fun (x : Obelisk.Readings.ConeReductions.RingPoly α) =>
+    Obelisk.Readings.ConeReductions.RingPoly α → Obelisk.Readings.ConeReductions.RingPoly α) x
+    Obelisk.Readings.ConeReductions.polyAdd._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.polyAdd
+
+/--
+info: def Obelisk.Readings.ConeReductions.polyNeg : {α : Type} →
+  [Lean.Grind.CommRing α] → Obelisk.Readings.ConeReductions.RingPoly α → Obelisk.Readings.ConeReductions.RingPoly α :=
+fun {α : Type} [Lean.Grind.CommRing α] (p : Obelisk.Readings.ConeReductions.RingPoly α) =>
+  List.map (fun (a : α) => -a) p
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.polyNeg
+
+/--
+info: def Obelisk.Readings.ConeReductions.polySub : {α : Type} →
+  [Lean.Grind.CommRing α] →
+    Obelisk.Readings.ConeReductions.RingPoly α →
+      Obelisk.Readings.ConeReductions.RingPoly α → Obelisk.Readings.ConeReductions.RingPoly α :=
+fun {α : Type} [Lean.Grind.CommRing α] (p q : Obelisk.Readings.ConeReductions.RingPoly α) =>
+  Obelisk.Readings.ConeReductions.polyAdd p (Obelisk.Readings.ConeReductions.polyNeg q)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.polySub
+
+/--
+info: def Obelisk.Readings.ConeReductions.polyScale : {α : Type} →
+  [Lean.Grind.CommRing α] →
+    α → Obelisk.Readings.ConeReductions.RingPoly α → Obelisk.Readings.ConeReductions.RingPoly α :=
+fun {α : Type} [Lean.Grind.CommRing α] (c : α) (p : Obelisk.Readings.ConeReductions.RingPoly α) =>
+  List.map (fun (a : α) => c * a) p
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.polyScale
+
+/--
+info: def Obelisk.Readings.ConeReductions.polyMulX : {α : Type} →
+  [Lean.Grind.CommRing α] → Obelisk.Readings.ConeReductions.RingPoly α → Obelisk.Readings.ConeReductions.RingPoly α :=
+fun {α : Type} [Lean.Grind.CommRing α] (p : Obelisk.Readings.ConeReductions.RingPoly α) => 0 :: p
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.polyMulX
+
+/--
+info: def Obelisk.Readings.ConeReductions.polyMul : {α : Type} →
+  [Lean.Grind.CommRing α] →
+    Obelisk.Readings.ConeReductions.RingPoly α →
+      Obelisk.Readings.ConeReductions.RingPoly α → Obelisk.Readings.ConeReductions.RingPoly α :=
+fun {α : Type} [Lean.Grind.CommRing α] (x x_1 : Obelisk.Readings.ConeReductions.RingPoly α) =>
+  List.brecOn (motive := fun (x : Obelisk.Readings.ConeReductions.RingPoly α) =>
+    Obelisk.Readings.ConeReductions.RingPoly α → Obelisk.Readings.ConeReductions.RingPoly α) x
+    Obelisk.Readings.ConeReductions.polyMul._f x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.polyMul
+
+/--
+info: def Obelisk.Readings.ConeReductions.polyEval : {α : Type} →
+  [Lean.Grind.CommRing α] → Obelisk.Readings.ConeReductions.RingPoly α → α → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (p : Obelisk.Readings.ConeReductions.RingPoly α) (x : α) =>
+  List.brecOn p (Obelisk.Readings.ConeReductions.polyEval._f x)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.polyEval
+
+/--
+info: def Obelisk.Readings.ConeReductions.polyEq : {α : Type} →
+  [Lean.Grind.CommRing α] →
+    Obelisk.Readings.ConeReductions.RingPoly α → Obelisk.Readings.ConeReductions.RingPoly α → Prop :=
+fun {α : Type} [Lean.Grind.CommRing α] (p q : Obelisk.Readings.ConeReductions.RingPoly α) =>
+  ∀ (k : Nat), Obelisk.Readings.ConeReductions.polyCoeff p k = Obelisk.Readings.ConeReductions.polyCoeff q k
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.polyEq
+
+/--
+info: 'Obelisk.Readings.ConeReductions.polyEval_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.polyEval_add
+
+/--
+info: Obelisk.Readings.ConeReductions.polyEval_add {α : Type} [Lean.Grind.CommRing α]
+  (p q : Obelisk.Readings.ConeReductions.RingPoly α) (x : α) :
+  Obelisk.Readings.ConeReductions.polyEval (Obelisk.Readings.ConeReductions.polyAdd p q) x =
+    Obelisk.Readings.ConeReductions.polyEval p x + Obelisk.Readings.ConeReductions.polyEval q x
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.polyEval_add
+
+/--
+info: 'Obelisk.Readings.ConeReductions.polyEval_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.polyEval_scale
+
+/--
+info: Obelisk.Readings.ConeReductions.polyEval_scale {α : Type} [Lean.Grind.CommRing α] (c : α)
+  (p : Obelisk.Readings.ConeReductions.RingPoly α) (x : α) :
+  Obelisk.Readings.ConeReductions.polyEval (Obelisk.Readings.ConeReductions.polyScale c p) x =
+    c * Obelisk.Readings.ConeReductions.polyEval p x
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.polyEval_scale
+
+/--
+info: 'Obelisk.Readings.ConeReductions.polyEval_mulX' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.polyEval_mulX
+
+/--
+info: Obelisk.Readings.ConeReductions.polyEval_mulX {α : Type} [Lean.Grind.CommRing α]
+  (p : Obelisk.Readings.ConeReductions.RingPoly α) (x : α) :
+  Obelisk.Readings.ConeReductions.polyEval (Obelisk.Readings.ConeReductions.polyMulX p) x =
+    x * Obelisk.Readings.ConeReductions.polyEval p x
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.polyEval_mulX
+
+/--
+info: 'Obelisk.Readings.ConeReductions.polyEval_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.polyEval_mul
+
+/--
+info: Obelisk.Readings.ConeReductions.polyEval_mul {α : Type} [Lean.Grind.CommRing α]
+  (p q : Obelisk.Readings.ConeReductions.RingPoly α) (x : α) :
+  Obelisk.Readings.ConeReductions.polyEval (Obelisk.Readings.ConeReductions.polyMul p q) x =
+    Obelisk.Readings.ConeReductions.polyEval p x * Obelisk.Readings.ConeReductions.polyEval q x
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.polyEval_mul
+
+/--
+info: 'Obelisk.Readings.ConeReductions.polyCoeff_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.polyCoeff_add
+
+/--
+info: Obelisk.Readings.ConeReductions.polyCoeff_add {α : Type} [Lean.Grind.CommRing α]
+  (p q : Obelisk.Readings.ConeReductions.RingPoly α) (k : Nat) :
+  Obelisk.Readings.ConeReductions.polyCoeff (Obelisk.Readings.ConeReductions.polyAdd p q) k =
+    Obelisk.Readings.ConeReductions.polyCoeff p k + Obelisk.Readings.ConeReductions.polyCoeff q k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.polyCoeff_add
+
+/--
+info: 'Obelisk.Readings.ConeReductions.polyCoeff_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.polyCoeff_scale
+
+/--
+info: Obelisk.Readings.ConeReductions.polyCoeff_scale {α : Type} [Lean.Grind.CommRing α] (c : α)
+  (p : Obelisk.Readings.ConeReductions.RingPoly α) (k : Nat) :
+  Obelisk.Readings.ConeReductions.polyCoeff (Obelisk.Readings.ConeReductions.polyScale c p) k =
+    c * Obelisk.Readings.ConeReductions.polyCoeff p k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.polyCoeff_scale
+
+/--
+info: 'Obelisk.Readings.ConeReductions.polyCoeff_beyond' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.polyCoeff_beyond
+
+/--
+info: Obelisk.Readings.ConeReductions.polyCoeff_beyond {α : Type} [Lean.Grind.CommRing α]
+  (p : Obelisk.Readings.ConeReductions.RingPoly α) (k : Nat) (hk : List.length p ≤ k) :
+  Obelisk.Readings.ConeReductions.polyCoeff p k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.polyCoeff_beyond
+
+/--
+info: 'Obelisk.Readings.ConeReductions.polyEval_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.polyEval_congr
+
+/--
+info: Obelisk.Readings.ConeReductions.polyEval_congr {α : Type} [Lean.Grind.CommRing α]
+  (p q : Obelisk.Readings.ConeReductions.RingPoly α) (h : Obelisk.Readings.ConeReductions.polyEq p q) (x : α) :
+  Obelisk.Readings.ConeReductions.polyEval p x = Obelisk.Readings.ConeReductions.polyEval q x
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.polyEval_congr
+
+/--
+info: def Obelisk.Readings.ConeReductions.evalMat2 : {α : Type} →
+  [Lean.Grind.CommRing α] →
+    ((Nat → Nat → α) → Nat → Nat → α) → Obelisk.Readings.ConeReductions.RingPoly α → (Nat → Nat → α) → Nat → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (T : (Nat → Nat → α) → Nat → Nat → α)
+    (x : Obelisk.Readings.ConeReductions.RingPoly α) (x_1 : Nat → Nat → α) =>
+  List.brecOn (motive := fun (x : Obelisk.Readings.ConeReductions.RingPoly α) => (Nat → Nat → α) → Nat → Nat → α) x
+    (Obelisk.Readings.ConeReductions.evalMat2._f T) x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.evalMat2
+
+/--
+info: 'Obelisk.Readings.ConeReductions.evalMat2_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.evalMat2_eigen
+
+/--
+info: Obelisk.Readings.ConeReductions.evalMat2_eigen {α : Type} [Lean.Grind.CommRing α] (dom : Nat → Nat → Prop)
+  (T : (Nat → Nat → α) → Nat → Nat → α)
+  (hT_congr :
+    ∀ (u v : Nat → Nat → α), (∀ (a b : Nat), dom a b → u a b = v a b) → ∀ (p q : Nat), dom p q → T u p q = T v p q)
+  (hT_scale : ∀ (c : α) (u : Nat → Nat → α) (p q : Nat), dom p q → T (fun (a b : Nat) => c * u a b) p q = c * T u p q)
+  (lam : α) (v : Nat → Nat → α) (heig : ∀ (p q : Nat), dom p q → T v p q = lam * v p q)
+  (f : Obelisk.Readings.ConeReductions.RingPoly α) (p q : Nat) :
+  dom p q → Obelisk.Readings.ConeReductions.evalMat2 T f v p q = Obelisk.Readings.ConeReductions.polyEval f lam * v p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.evalMat2_eigen
+
+/--
+info: 'Obelisk.Readings.ConeReductions.tri_eq_zero_of_int_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.tri_eq_zero_of_int_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.tri_eq_zero_of_int_zero {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat)
+  (v : Nat → Nat → α)
+  (hvO :
+    ∀ (j : Nat),
+      j < n →
+        v (n - 1) j = -Obelisk.Readings.ConeReductions.POInvApply n (Obelisk.Readings.ConeReductions.triPI half n v) j)
+  (hvI : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inIntTri n p q → v p q = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.tri_eq_zero_of_int_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.schur_coprime_excludes_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.schur_coprime_excludes_root
+
+/--
+info: Obelisk.Readings.ConeReductions.schur_coprime_excludes_root {α : Type} [Lean.Grind.CommRing α] (half : α)
+  (hhalf : 2 * half = 1) (n : Nat) (hn : 2 ≤ n) (C : Nat → Nat → Nat → Nat → α) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.triOp n C v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP half n v k = 0)
+  (f h U V : Obelisk.Readings.ConeReductions.RingPoly α) (hroot : Obelisk.Readings.ConeReductions.polyEval f lam = 0)
+  (hh :
+    ∀ (uI : Nat → Nat → α) (p q : Nat),
+      Obelisk.Readings.ConeReductions.inIntTri n p q →
+        Obelisk.Readings.ConeReductions.evalMat2 (Obelisk.Readings.ConeReductions.schurOp half n C) h uI p q = 0)
+  (hbez :
+    Obelisk.Readings.ConeReductions.polyEq
+      (Obelisk.Readings.ConeReductions.polyAdd (Obelisk.Readings.ConeReductions.polyMul U f)
+        (Obelisk.Readings.ConeReductions.polyMul V h))
+      [1])
+  (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.schur_coprime_excludes_root
+
+/--
+info: 'Obelisk.Readings.ConeReductions.schur_coprime_excludes_eigenvector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.schur_coprime_excludes_eigenvector
+
+/--
+info: Obelisk.Readings.ConeReductions.schur_coprime_excludes_eigenvector {α : Type} [Lean.Grind.CommRing α] (half : α)
+  (hhalf : 2 * half = 1) (n : Nat) (hn : 2 ≤ n) (C : Nat → Nat → Nat → Nat → α) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.triOp n C v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP half n v k = 0)
+  (f h U V : Obelisk.Readings.ConeReductions.RingPoly α)
+  (hf :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.evalMat2 (Obelisk.Readings.ConeReductions.triOp n C) f v p q = 0)
+  (hh :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inIntTri n p q →
+        Obelisk.Readings.ConeReductions.evalMat2 (Obelisk.Readings.ConeReductions.schurOp half n C) h v p q = 0)
+  (hbez :
+    Obelisk.Readings.ConeReductions.polyEq
+      (Obelisk.Readings.ConeReductions.polyAdd (Obelisk.Readings.ConeReductions.polyMul U f)
+        (Obelisk.Readings.ConeReductions.polyMul V h))
+      [1])
+  (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.schur_coprime_excludes_eigenvector
+
+/--
+info: 'Obelisk.Readings.ConeReductions.schur_coprime_excludes_nonzero_eigenvector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.schur_coprime_excludes_nonzero_eigenvector
+
+/--
+info: Obelisk.Readings.ConeReductions.schur_coprime_excludes_nonzero_eigenvector {α : Type} [Lean.Grind.CommRing α] (half : α)
+  (hhalf : 2 * half = 1) (n : Nat) (hn : 2 ≤ n) (C : Nat → Nat → Nat → Nat → α) (lam : α)
+  (hlam : ∀ (x : α), lam * x = 0 → x = 0) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.triOp n C v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP half n v k = 0)
+  (f h U V : Obelisk.Readings.ConeReductions.RingPoly α)
+  (hf :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.evalMat2 (Obelisk.Readings.ConeReductions.triOp n C)
+            (Obelisk.Readings.ConeReductions.polyMulX f) v p q =
+          0)
+  (hh :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inIntTri n p q →
+        Obelisk.Readings.ConeReductions.evalMat2 (Obelisk.Readings.ConeReductions.schurOp half n C) h v p q = 0)
+  (hbez :
+    Obelisk.Readings.ConeReductions.polyEq
+      (Obelisk.Readings.ConeReductions.polyAdd (Obelisk.Readings.ConeReductions.polyMul U f)
+        (Obelisk.Readings.ConeReductions.polyMul V h))
+      [1])
+  (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.schur_coprime_excludes_nonzero_eigenvector
+
+/--
+info: def Obelisk.Readings.ConeReductions.coneR : Nat → Nat → Rat :=
+fun (n p : Nat) => (↑(2 * p + 1) : Rat) / (↑(2 * n) : Rat)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.coneR
+
+/--
+info: def Obelisk.Readings.ConeReductions.coneRH : Nat → Nat → Rat :=
+fun (n p : Nat) => (↑(p + 1) : Rat) / (↑n : Rat)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.coneRH
+
+/--
+info: def Obelisk.Readings.ConeReductions.volE : Nat → Nat → Nat → Rat :=
+fun (n p q : Nat) =>
+  if p = q then Obelisk.Readings.ConeReductions.coneR n p / 2 else Obelisk.Readings.ConeReductions.coneR n p
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.volE
+
+/--
+info: def Obelisk.Readings.ConeReductions.volIT : Nat → Nat → Nat → Rat :=
+fun (n p q : Nat) =>
+  if p = q then Obelisk.Readings.ConeReductions.coneR n q / 2 else Obelisk.Readings.ConeReductions.coneR n q
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.volIT
+
+/--
+info: def Obelisk.Readings.ConeReductions.sheetLE : Nat → (Nat → Nat → Rat) → Nat → Nat → Rat :=
+fun (n : Nat) (u : Nat → Nat → Rat) (p q : Nat) =>
+  if q ≤ p ∧ p < n then
+    (((if p + 1 < n then
+            Obelisk.Readings.ConeReductions.coneRH n p *
+              (u (p + 1) q / Obelisk.Readings.ConeReductions.volE n (p + 1) q -
+                u p q / Obelisk.Readings.ConeReductions.volE n p q)
+          else 0) +
+          if q < p then
+            Obelisk.Readings.ConeReductions.coneRH n (p - 1) *
+              (u (p - 1) q / Obelisk.Readings.ConeReductions.volE n (p - 1) q -
+                u p q / Obelisk.Readings.ConeReductions.volE n p q)
+          else 0) +
+        if q + 1 ≤ p then
+          Obelisk.Readings.ConeReductions.coneR n p *
+            (u p (q + 1) / Obelisk.Readings.ConeReductions.volE n p (q + 1) -
+              u p q / Obelisk.Readings.ConeReductions.volE n p q)
+        else 0) +
+      if 0 < q then
+        Obelisk.Readings.ConeReductions.coneR n p *
+          (u p (q - 1) / Obelisk.Readings.ConeReductions.volE n p (q - 1) -
+            u p q / Obelisk.Readings.ConeReductions.volE n p q)
+      else 0
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.sheetLE
+
+/--
+info: def Obelisk.Readings.ConeReductions.sheetLIT : Nat → (Nat → Nat → Rat) → Nat → Nat → Rat :=
+fun (n : Nat) (u : Nat → Nat → Rat) (p q : Nat) =>
+  if q ≤ p ∧ p < n then
+    (((if p + 1 < n then
+            Obelisk.Readings.ConeReductions.coneR n q *
+              (u (p + 1) q / Obelisk.Readings.ConeReductions.volIT n (p + 1) q -
+                u p q / Obelisk.Readings.ConeReductions.volIT n p q)
+          else 0) +
+          if q < p then
+            Obelisk.Readings.ConeReductions.coneR n q *
+              (u (p - 1) q / Obelisk.Readings.ConeReductions.volIT n (p - 1) q -
+                u p q / Obelisk.Readings.ConeReductions.volIT n p q)
+          else 0) +
+        if q + 1 ≤ p then
+          Obelisk.Readings.ConeReductions.coneRH n q *
+            (u p (q + 1) / Obelisk.Readings.ConeReductions.volIT n p (q + 1) -
+              u p q / Obelisk.Readings.ConeReductions.volIT n p q)
+        else 0) +
+      if 0 < q then
+        Obelisk.Readings.ConeReductions.coneRH n (q - 1) *
+          (u p (q - 1) / Obelisk.Readings.ConeReductions.volIT n p (q - 1) -
+            u p q / Obelisk.Readings.ConeReductions.volIT n p q)
+      else 0
+  else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.sheetLIT
+
+/--
+info: def Obelisk.Readings.ConeReductions.sheetLEKernel : Nat → Nat → Nat → Nat → Nat → Rat :=
+fun (n p q a b : Nat) =>
+  Obelisk.Readings.ConeReductions.sheetLE n (fun (x y : Nat) => if x = a ∧ y = b then 1 else 0) p q
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.sheetLEKernel
+
+/--
+info: def Obelisk.Readings.ConeReductions.sheetLITKernel : Nat → Nat → Nat → Nat → Nat → Rat :=
+fun (n p q a b : Nat) =>
+  Obelisk.Readings.ConeReductions.sheetLIT n (fun (x y : Nat) => if x = a ∧ y = b then 1 else 0) p q
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.sheetLITKernel
+
+/--
+info: def Obelisk.Readings.ConeReductions.liftKernel : {α : Type} →
+  (Rat → α) → (Nat → Nat → Nat → Nat → Rat) → Nat → Nat → Nat → Nat → α :=
+fun {α : Type} (φ : Rat → α) (C : Nat → Nat → Nat → Nat → Rat) (p q a b : Nat) => φ (C p q a b)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.liftKernel
+
+/--
+info: 'Obelisk.Readings.ConeReductions.coneR_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.coneR_pos
+
+/--
+info: Obelisk.Readings.ConeReductions.coneR_pos (n p : Nat) (hn : 1 ≤ n) : 0 < Obelisk.Readings.ConeReductions.coneR n p
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.coneR_pos
+
+/--
+info: 'Obelisk.Readings.ConeReductions.coneRH_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.coneRH_pos
+
+/--
+info: Obelisk.Readings.ConeReductions.coneRH_pos (n p : Nat) (hn : 1 ≤ n) : 0 < Obelisk.Readings.ConeReductions.coneRH n p
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.coneRH_pos
+
+/--
+info: 'Obelisk.Readings.ConeReductions.volE_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.volE_pos
+
+/--
+info: Obelisk.Readings.ConeReductions.volE_pos (n p q : Nat) (hn : 1 ≤ n) : 0 < Obelisk.Readings.ConeReductions.volE n p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.volE_pos
+
+/--
+info: 'Obelisk.Readings.ConeReductions.volIT_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.volIT_pos
+
+/--
+info: Obelisk.Readings.ConeReductions.volIT_pos (n p q : Nat) (hn : 1 ≤ n) : 0 < Obelisk.Readings.ConeReductions.volIT n p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.volIT_pos
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumSites_E_eq_sumTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumSites_E_eq_sumTri
+
+/--
+info: Obelisk.Readings.ConeReductions.sumSites_E_eq_sumTri (n : Nat) (f : Nat → Nat → Rat) :
+  (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      match s with
+      | Obelisk.Readings.ProductChannel.Side.E => f i j
+      | Obelisk.Readings.ProductChannel.Side.I => 0) =
+    Obelisk.Readings.ConeReductions.sumTri n f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumSites_E_eq_sumTri
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumSites_I_eq_sumTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumSites_I_eq_sumTri
+
+/--
+info: Obelisk.Readings.ConeReductions.sumSites_I_eq_sumTri (n : Nat) (f : Nat → Nat → Rat) :
+  (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      match s with
+      | Obelisk.Readings.ProductChannel.Side.E => 0
+      | Obelisk.Readings.ProductChannel.Side.I => f j i) =
+    Obelisk.Readings.ConeReductions.sumTri n f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumSites_I_eq_sumTri
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sumTri_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sumTri_single
+
+/--
+info: Obelisk.Readings.ConeReductions.sumTri_single {α : Type} [Lean.Grind.CommRing α] (n a₀ b₀ : Nat) (f : Nat → Nat → α)
+  (ha₀ : a₀ < n) (hb₀ : b₀ ≤ a₀)
+  (hz : ∀ (a b : Nat), Obelisk.Readings.ConeReductions.inTri n a b → ¬(a = a₀ ∧ b = b₀) → f a b = 0) :
+  Obelisk.Readings.ConeReductions.sumTri n f = f a₀ b₀
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sumTri_single
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sheetLE_eq_triOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sheetLE_eq_triOp
+
+/--
+info: Obelisk.Readings.ConeReductions.sheetLE_eq_triOp (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (p q : Nat)
+  (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+  Obelisk.Readings.ConeReductions.sheetLE n u p q =
+    Obelisk.Readings.ConeReductions.triOp n (Obelisk.Readings.ConeReductions.sheetLEKernel n) u p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sheetLE_eq_triOp
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sheetLIT_eq_triOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sheetLIT_eq_triOp
+
+/--
+info: Obelisk.Readings.ConeReductions.sheetLIT_eq_triOp (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (p q : Nat)
+  (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+  Obelisk.Readings.ConeReductions.sheetLIT n u p q =
+    Obelisk.Readings.ConeReductions.triOp n (Obelisk.Readings.ConeReductions.sheetLITKernel n) u p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sheetLIT_eq_triOp
+
+/--
+info: 'Obelisk.Readings.ConeReductions.L0_E_eq_sheetLE' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.L0_E_eq_sheetLE
+
+/--
+info: Obelisk.Readings.ConeReductions.L0_E_eq_sheetLE (n : Nat) (hn : 1 ≤ n) (v : Obelisk.Readings.ProductChannel.Vec)
+  (p q : Nat) (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+  Obelisk.Readings.ProductChannel.L0 true n v Obelisk.Readings.ProductChannel.Side.E p q =
+    Obelisk.Readings.ConeReductions.sheetLE n (fun (a b : Nat) => v Obelisk.Readings.ProductChannel.Side.E a b) p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.L0_E_eq_sheetLE
+
+/--
+info: 'Obelisk.Readings.ConeReductions.L0_I_eq_sheetLIT' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.L0_I_eq_sheetLIT
+
+/--
+info: Obelisk.Readings.ConeReductions.L0_I_eq_sheetLIT (n : Nat) (hn : 1 ≤ n) (v : Obelisk.Readings.ProductChannel.Vec)
+  (p q : Nat) (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+  Obelisk.Readings.ProductChannel.L0 true n v Obelisk.Readings.ProductChannel.Side.I q p =
+    Obelisk.Readings.ConeReductions.sheetLIT n (fun (a b : Nat) => v Obelisk.Readings.ProductChannel.Side.I b a) p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.L0_I_eq_sheetLIT
+
+/--
+info: 'Obelisk.Readings.ConeReductions.finePooled_eq_triP' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.finePooled_eq_triP
+
+/--
+info: Obelisk.Readings.ConeReductions.finePooled_eq_triP (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n v k =
+    Obelisk.Readings.ConeReductions.triP (1 / 2) n (fun (a b : Nat) => v Obelisk.Readings.ProductChannel.Side.E a b) k +
+      Obelisk.Readings.ConeReductions.triP (1 / 2) n (fun (a b : Nat) => v Obelisk.Readings.ProductChannel.Side.I b a) k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.finePooled_eq_triP
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sheetLE_dirichlet_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sheetLE_dirichlet_energy
+
+/--
+info: Obelisk.Readings.ConeReductions.sheetLE_dirichlet_energy (n : Nat) (u : Nat → Nat → Rat) :
+  have x := fun (p q : Nat) => u p q / Obelisk.Readings.ConeReductions.volE n p q;
+  (-Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+        x p q * Obelisk.Readings.ConeReductions.sheetLE n u p q) =
+    (Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+        if p + 1 < n then Obelisk.Readings.ConeReductions.coneRH n p * (x (p + 1) q - x p q) ^ 2 else 0) +
+      Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+        if q + 1 ≤ p then Obelisk.Readings.ConeReductions.coneR n p * (x p (q + 1) - x p q) ^ 2 else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sheetLE_dirichlet_energy
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sheetLIT_dirichlet_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sheetLIT_dirichlet_energy
+
+/--
+info: Obelisk.Readings.ConeReductions.sheetLIT_dirichlet_energy (n : Nat) (u : Nat → Nat → Rat) :
+  have y := fun (p q : Nat) => u p q / Obelisk.Readings.ConeReductions.volIT n p q;
+  (-Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+        y p q * Obelisk.Readings.ConeReductions.sheetLIT n u p q) =
+    (Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+        if p + 1 < n then Obelisk.Readings.ConeReductions.coneR n q * (y (p + 1) q - y p q) ^ 2 else 0) +
+      Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+        if q + 1 ≤ p then Obelisk.Readings.ConeReductions.coneRH n q * (y p (q + 1) - y p q) ^ 2 else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sheetLIT_dirichlet_energy
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sheetLE_ker_eq_span_volE' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sheetLE_ker_eq_span_volE
+
+/--
+info: Obelisk.Readings.ConeReductions.sheetLE_ker_eq_span_volE (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat)
+  (hker :
+    ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLE n u p q = 0) :
+  ∃ (c : Rat),
+    ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → u p q = c * Obelisk.Readings.ConeReductions.volE n p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sheetLE_ker_eq_span_volE
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sheetLIT_ker_eq_span_volIT' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sheetLIT_ker_eq_span_volIT
+
+/--
+info: Obelisk.Readings.ConeReductions.sheetLIT_ker_eq_span_volIT (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat)
+  (hker :
+    ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLIT n u p q = 0) :
+  ∃ (c : Rat),
+    ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → u p q = c * Obelisk.Readings.ConeReductions.volIT n p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sheetLIT_ker_eq_span_volIT
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triP_volE_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triP_volE_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.triP_volE_zero (n : Nat) (hn : 1 ≤ n) :
+  Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.volE n) 0 = (↑n : Rat) / 4
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triP_volE_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triP_volIT_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triP_volIT_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.triP_volIT_zero (n : Nat) (hn : 1 ≤ n) :
+  Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.volIT n) 0 = 1 / 4
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triP_volIT_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triP_volE_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triP_volE_last
+
+/--
+info: Obelisk.Readings.ConeReductions.triP_volE_last (n : Nat) (hn : 1 ≤ n) :
+  Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.volE n) (n - 1) =
+    (2 * (↑n : Rat) - 1) / 4
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triP_volE_last
+
+/--
+info: 'Obelisk.Readings.ConeReductions.triP_volIT_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.triP_volIT_last
+
+/--
+info: Obelisk.Readings.ConeReductions.triP_volIT_last (n : Nat) (hn : 1 ≤ n) :
+  Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.volIT n) (n - 1) = (↑n : Rat) / 4
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.triP_volIT_last
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sheetLE_zero_mode_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sheetLE_zero_mode_visible
+
+/--
+info: Obelisk.Readings.ConeReductions.sheetLE_zero_mode_visible (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat)
+  (hker :
+    ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLE n u p q = 0)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n u k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri n p q → u p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sheetLE_zero_mode_visible
+
+/--
+info: 'Obelisk.Readings.ConeReductions.sheetLIT_zero_mode_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.sheetLIT_zero_mode_visible
+
+/--
+info: Obelisk.Readings.ConeReductions.sheetLIT_zero_mode_visible (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat)
+  (hker :
+    ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLIT n u p q = 0)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n u k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri n p q → u p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.sheetLIT_zero_mode_visible
+
+/--
+info: 'Obelisk.Readings.ConeReductions.cone_L0_ker_cap_finePooled_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.cone_L0_ker_cap_finePooled_eq_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.cone_L0_ker_cap_finePooled_eq_zero (n : Nat) (hn : 2 ≤ n)
+  (v : Obelisk.Readings.ProductChannel.Vec)
+  (hker :
+    ∀ (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat),
+      Obelisk.Readings.ProductChannel.validSite n s i j → Obelisk.Readings.ProductChannel.L0 true n v s i j = 0)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ProductChannel.finePooled n v k = 0)
+  (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+  Obelisk.Readings.ProductChannel.validSite n s i j → v s i j = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.cone_L0_ker_cap_finePooled_eq_zero
+
+/--
+info: def Obelisk.Readings.ConeReductions.iterFn : {V : Type} → (V → V) → Nat → V → V :=
+fun {V : Type} (T : V → V) (x : Nat) (x_1 : V) =>
+  Nat.brecOn (motive := fun (x : Nat) => V → V) x (Obelisk.Readings.ConeReductions.iterFn._f T) x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.iterFn
+
+/--
+info: def Obelisk.Readings.ConeReductions.iterFnK : {α : Type} → ((Nat → α) → Nat → α) → Nat → (Nat → α) → Nat → α :=
+fun {α : Type} (K : (Nat → α) → Nat → α) (x : Nat) (x_1 : Nat → α) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → α) → Nat → α) x (Obelisk.Readings.ConeReductions.iterFnK._f K) x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.iterFnK
+
+/--
+info: def Obelisk.Readings.ConeReductions.defectOp : {α : Type} →
+  [Lean.Grind.CommRing α] → {V : Type} → (V → Nat → α) → (V → V) → ((Nat → α) → Nat → α) → V → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α) (L : V → V) (K : (Nat → α) → Nat → α) (v : V)
+    (m : Nat) =>
+  R (L v) m - K (R v) m
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.defectOp
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterFn_zero' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterFn_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.iterFn_zero {V : Type} (T : V → V) (v : V) :
+  Obelisk.Readings.ConeReductions.iterFn T 0 v = v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterFn_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterFn_succ' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterFn_succ
+
+/--
+info: Obelisk.Readings.ConeReductions.iterFn_succ {V : Type} (T : V → V) (j : Nat) (v : V) :
+  Obelisk.Readings.ConeReductions.iterFn T (j + 1) v = T (Obelisk.Readings.ConeReductions.iterFn T j v)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterFn_succ
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterFn_succ_apply' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterFn_succ_apply
+
+/--
+info: Obelisk.Readings.ConeReductions.iterFn_succ_apply {V : Type} (T : V → V) (j : Nat) (v : V) :
+  Obelisk.Readings.ConeReductions.iterFn T j (T v) = Obelisk.Readings.ConeReductions.iterFn T (j + 1) v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterFn_succ_apply
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterFnK_zero' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterFnK_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.iterFnK_zero {α : Type} [Lean.Grind.CommRing α] (K : (Nat → α) → Nat → α)
+  (a : Nat → α) : Obelisk.Readings.ConeReductions.iterFnK K 0 a = a
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterFnK_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterFnK_succ' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterFnK_succ
+
+/--
+info: Obelisk.Readings.ConeReductions.iterFnK_succ {α : Type} [Lean.Grind.CommRing α] (K : (Nat → α) → Nat → α) (j : Nat)
+  (a : Nat → α) :
+  Obelisk.Readings.ConeReductions.iterFnK K (j + 1) a = K (Obelisk.Readings.ConeReductions.iterFnK K j a)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterFnK_succ
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterFnK_congr' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterFnK_congr
+
+/--
+info: Obelisk.Readings.ConeReductions.iterFnK_congr {α : Type} [Lean.Grind.CommRing α] (K : (Nat → α) → Nat → α) (n : Nat)
+  (hK_congr : ∀ (a b : Nat → α), (∀ (r : Nat), r < n → a r = b r) → ∀ (m : Nat), m < n → K a m = K b m) (j : Nat)
+  (a b : Nat → α) (hab : ∀ (r : Nat), r < n → a r = b r) (m : Nat) :
+  m < n → Obelisk.Readings.ConeReductions.iterFnK K j a m = Obelisk.Readings.ConeReductions.iterFnK K j b m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterFnK_congr
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterFnK_add' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterFnK_add
+
+/--
+info: Obelisk.Readings.ConeReductions.iterFnK_add {α : Type} [Lean.Grind.CommRing α] (K : (Nat → α) → Nat → α) (n : Nat)
+  (hK_congr : ∀ (a b : Nat → α), (∀ (r : Nat), r < n → a r = b r) → ∀ (m : Nat), m < n → K a m = K b m)
+  (hK_add : ∀ (a b : Nat → α) (m : Nat), m < n → K (fun (r : Nat) => a r + b r) m = K a m + K b m) (j : Nat)
+  (a b : Nat → α) (m : Nat) :
+  m < n →
+    Obelisk.Readings.ConeReductions.iterFnK K j (fun (r : Nat) => a r + b r) m =
+      Obelisk.Readings.ConeReductions.iterFnK K j a m + Obelisk.Readings.ConeReductions.iterFnK K j b m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterFnK_add
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterFnK_zero_of_zero' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterFnK_zero_of_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.iterFnK_zero_of_zero {α : Type} [Lean.Grind.CommRing α] (K : (Nat → α) → Nat → α)
+  (n : Nat) (hK_zero : ∀ (a : Nat → α), (∀ (r : Nat), r < n → a r = 0) → ∀ (m : Nat), m < n → K a m = 0) (j : Nat)
+  (a : Nat → α) (ha : ∀ (r : Nat), r < n → a r = 0) (m : Nat) :
+  m < n → Obelisk.Readings.ConeReductions.iterFnK K j a m = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterFnK_zero_of_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iter_R_L_recur' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iter_R_L_recur
+
+/--
+info: Obelisk.Readings.ConeReductions.iter_R_L_recur {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+  (L : V → V) (K : (Nat → α) → Nat → α) (v : V) (j m : Nat) :
+  R (Obelisk.Readings.ConeReductions.iterFn L (j + 1) v) m =
+    K (R (Obelisk.Readings.ConeReductions.iterFn L j v)) m +
+      Obelisk.Readings.ConeReductions.defectOp R L K (Obelisk.Readings.ConeReductions.iterFn L j v) m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iter_R_L_recur
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iter_R_L_recur_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iter_R_L_recur_two
+
+/--
+info: Obelisk.Readings.ConeReductions.iter_R_L_recur_two {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+  (L : V → V) (K : (Nat → α) → Nat → α) (n : Nat)
+  (hK_congr : ∀ (a b : Nat → α), (∀ (r : Nat), r < n → a r = b r) → ∀ (m : Nat), m < n → K a m = K b m)
+  (hK_add : ∀ (a b : Nat → α) (m : Nat), m < n → K (fun (r : Nat) => a r + b r) m = K a m + K b m) (v : V) (j m : Nat)
+  (hm : m < n) :
+  R (Obelisk.Readings.ConeReductions.iterFn L (j + 2) v) m =
+    K (K (R (Obelisk.Readings.ConeReductions.iterFn L j v))) m +
+        K (Obelisk.Readings.ConeReductions.defectOp R L K (Obelisk.Readings.ConeReductions.iterFn L j v)) m +
+      Obelisk.Readings.ConeReductions.defectOp R L K (Obelisk.Readings.ConeReductions.iterFn L (j + 1) v) m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iter_R_L_recur_two
+
+/--
+info: def Obelisk.Readings.ConeReductions.InBlindFlag : {α : Type} →
+  [Lean.Grind.CommRing α] → {V : Type} → (V → Nat → α) → (V → V) → Nat → Nat → V → Prop :=
+fun {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α) (L : V → V) (n k : Nat) (v : V) =>
+  ∀ (j : Nat), j ≤ k → ∀ (m : Nat), m < n → R (Obelisk.Readings.ConeReductions.iterFn L j v) m = 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.InBlindFlag
+
+/--
+info: 'Obelisk.Readings.ConeReductions.R_L_eq_D_of_ker_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.R_L_eq_D_of_ker_R
+
+/--
+info: Obelisk.Readings.ConeReductions.R_L_eq_D_of_ker_R {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+  (L : V → V) (K : (Nat → α) → Nat → α) (n : Nat)
+  (hK_zero : ∀ (a : Nat → α), (∀ (r : Nat), r < n → a r = 0) → ∀ (m : Nat), m < n → K a m = 0) (v : V)
+  (hv : ∀ (m : Nat), m < n → R v m = 0) (m : Nat) :
+  m < n → R (L v) m = Obelisk.Readings.ConeReductions.defectOp R L K v m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.R_L_eq_D_of_ker_R
+
+/--
+info: 'Obelisk.Readings.ConeReductions.blind_ker_D_step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.blind_ker_D_step1
+
+/--
+info: Obelisk.Readings.ConeReductions.blind_ker_D_step1 {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+  (L : V → V) (K : (Nat → α) → Nat → α) (n : Nat)
+  (hK_zero : ∀ (a : Nat → α), (∀ (r : Nat), r < n → a r = 0) → ∀ (m : Nat), m < n → K a m = 0) (v : V)
+  (hv : Obelisk.Readings.ConeReductions.InBlindFlag R L n 1 v) (m : Nat) :
+  m < n → Obelisk.Readings.ConeReductions.defectOp R L K v m = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.blind_ker_D_step1
+
+/--
+info: 'Obelisk.Readings.ConeReductions.blind_ker_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.blind_ker_D
+
+/--
+info: Obelisk.Readings.ConeReductions.blind_ker_D {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α) (L : V → V)
+  (K : (Nat → α) → Nat → α) (n : Nat)
+  (hK_zero : ∀ (a : Nat → α), (∀ (r : Nat), r < n → a r = 0) → ∀ (m : Nat), m < n → K a m = 0) (k : Nat) (v : V)
+  (hv : Obelisk.Readings.ConeReductions.InBlindFlag R L n k v) (j : Nat) :
+  j < k →
+    ∀ (m : Nat),
+      m < n → Obelisk.Readings.ConeReductions.defectOp R L K (Obelisk.Readings.ConeReductions.iterFn L j v) m = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.blind_ker_D
+
+/--
+info: 'Obelisk.Readings.ConeReductions.blindFlag_step_L' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.blindFlag_step_L
+
+/--
+info: Obelisk.Readings.ConeReductions.blindFlag_step_L {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+  (L : V → V) (n k : Nat) (hk : 1 ≤ k) (v : V) (hv : Obelisk.Readings.ConeReductions.InBlindFlag R L n k v) :
+  Obelisk.Readings.ConeReductions.InBlindFlag R L n (k - 1) (L v)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.blindFlag_step_L
+
+/--
+info: 'Obelisk.Readings.ConeReductions.blindFlag_iff_R_and_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.blindFlag_iff_R_and_D
+
+/--
+info: Obelisk.Readings.ConeReductions.blindFlag_iff_R_and_D {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+  (L : V → V) (K : (Nat → α) → Nat → α) (n : Nat)
+  (hK_zero : ∀ (a : Nat → α), (∀ (r : Nat), r < n → a r = 0) → ∀ (m : Nat), m < n → K a m = 0) (k : Nat) (v : V) :
+  Obelisk.Readings.ConeReductions.InBlindFlag R L n k v ↔
+    (∀ (m : Nat), m < n → R v m = 0) ∧
+      ∀ (j : Nat),
+        j < k →
+          ∀ (m : Nat),
+            m < n → Obelisk.Readings.ConeReductions.defectOp R L K (Obelisk.Readings.ConeReductions.iterFn L j v) m = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.blindFlag_iff_R_and_D
+
+/--
+info: def Obelisk.Readings.ConeReductions.matVecG : {α : Type} →
+  [Lean.Grind.CommRing α] → Nat → (Nat → Nat → α) → (Nat → α) → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α) (a : Nat → α) (m : Nat) =>
+  Obelisk.Readings.ConeReductions.sumToG n fun (r : Nat) => M m r * a r
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.matVecG
+
+/--
+info: def Obelisk.Readings.ConeReductions.KT : {α : Type} → (Nat → Nat → α) → Nat → Nat → α :=
+fun {α : Type} (M : Nat → Nat → α) (r m : Nat) => M m r
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.KT
+
+/--
+info: def Obelisk.Readings.ConeReductions.iterMatG : {α : Type} →
+  [Lean.Grind.CommRing α] → Nat → (Nat → Nat → α) → Nat → (Nat → α) → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α) (x : Nat) (x_1 : Nat → α) =>
+  Nat.brecOn (motive := fun (x : Nat) => (Nat → α) → Nat → α) x (Obelisk.Readings.ConeReductions.iterMatG._f n M) x_1
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.iterMatG
+
+/--
+info: def Obelisk.Readings.ConeReductions.dotG : {α : Type} → [Lean.Grind.CommRing α] → Nat → (Nat → α) → (Nat → α) → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (n : Nat) (u w : Nat → α) =>
+  Obelisk.Readings.ConeReductions.sumToG n fun (r : Nat) => u r * w r
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.dotG
+
+/--
+info: 'Obelisk.Readings.ConeReductions.matVecG_congr' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.matVecG_congr
+
+/--
+info: Obelisk.Readings.ConeReductions.matVecG_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+  (a b : Nat → α) (hab : ∀ (r : Nat), r < n → a r = b r) (m : Nat) :
+  Obelisk.Readings.ConeReductions.matVecG n M a m = Obelisk.Readings.ConeReductions.matVecG n M b m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.matVecG_congr
+
+/--
+info: 'Obelisk.Readings.ConeReductions.matVecG_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.matVecG_add
+
+/--
+info: Obelisk.Readings.ConeReductions.matVecG_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+  (a b : Nat → α) (m : Nat) :
+  Obelisk.Readings.ConeReductions.matVecG n M (fun (r : Nat) => a r + b r) m =
+    Obelisk.Readings.ConeReductions.matVecG n M a m + Obelisk.Readings.ConeReductions.matVecG n M b m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.matVecG_add
+
+/--
+info: 'Obelisk.Readings.ConeReductions.matVecG_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.matVecG_sub
+
+/--
+info: Obelisk.Readings.ConeReductions.matVecG_sub {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+  (a b : Nat → α) (m : Nat) :
+  Obelisk.Readings.ConeReductions.matVecG n M (fun (r : Nat) => a r - b r) m =
+    Obelisk.Readings.ConeReductions.matVecG n M a m - Obelisk.Readings.ConeReductions.matVecG n M b m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.matVecG_sub
+
+/--
+info: 'Obelisk.Readings.ConeReductions.matVecG_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.matVecG_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.matVecG_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+  (a : Nat → α) (ha : ∀ (r : Nat), r < n → a r = 0) (m : Nat) : Obelisk.Readings.ConeReductions.matVecG n M a m = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.matVecG_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.matVecG_sumToG' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.matVecG_sumToG
+
+/--
+info: Obelisk.Readings.ConeReductions.matVecG_sumToG {α : Type} [Lean.Grind.CommRing α] (n k : Nat) (M F : Nat → Nat → α)
+  (m : Nat) :
+  Obelisk.Readings.ConeReductions.matVecG n M
+      (fun (r : Nat) => Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => F i r) m =
+    Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => Obelisk.Readings.ConeReductions.matVecG n M (F i) m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.matVecG_sumToG
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterMatG_zero' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterMatG_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.iterMatG_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+  (a : Nat → α) : Obelisk.Readings.ConeReductions.iterMatG n M 0 a = a
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterMatG_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterMatG_succ' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterMatG_succ
+
+/--
+info: Obelisk.Readings.ConeReductions.iterMatG_succ {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α) (p : Nat)
+  (a : Nat → α) :
+  Obelisk.Readings.ConeReductions.iterMatG n M (p + 1) a =
+    Obelisk.Readings.ConeReductions.matVecG n M (Obelisk.Readings.ConeReductions.iterMatG n M p a)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterMatG_succ
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterMatG_succ_apply' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterMatG_succ_apply
+
+/--
+info: Obelisk.Readings.ConeReductions.iterMatG_succ_apply {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+  (p : Nat) (a : Nat → α) (m : Nat) :
+  Obelisk.Readings.ConeReductions.iterMatG n M p (Obelisk.Readings.ConeReductions.matVecG n M a) m =
+    Obelisk.Readings.ConeReductions.iterMatG n M (p + 1) a m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterMatG_succ_apply
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterMatG_congr' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterMatG_congr
+
+/--
+info: Obelisk.Readings.ConeReductions.iterMatG_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+  (p : Nat) (a b : Nat → α) (hab : ∀ (r : Nat), r < n → a r = b r) (m : Nat) :
+  m < n → Obelisk.Readings.ConeReductions.iterMatG n M p a m = Obelisk.Readings.ConeReductions.iterMatG n M p b m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterMatG_congr
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterMatG_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterMatG_add
+
+/--
+info: Obelisk.Readings.ConeReductions.iterMatG_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α) (p : Nat)
+  (a b : Nat → α) (m : Nat) :
+  Obelisk.Readings.ConeReductions.iterMatG n M p (fun (r : Nat) => a r + b r) m =
+    Obelisk.Readings.ConeReductions.iterMatG n M p a m + Obelisk.Readings.ConeReductions.iterMatG n M p b m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterMatG_add
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterMatG_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterMatG_sub
+
+/--
+info: Obelisk.Readings.ConeReductions.iterMatG_sub {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α) (p : Nat)
+  (a b : Nat → α) (m : Nat) :
+  Obelisk.Readings.ConeReductions.iterMatG n M p (fun (r : Nat) => a r - b r) m =
+    Obelisk.Readings.ConeReductions.iterMatG n M p a m - Obelisk.Readings.ConeReductions.iterMatG n M p b m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterMatG_sub
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterMatG_zero_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterMatG_zero_of_zero
+
+/--
+info: Obelisk.Readings.ConeReductions.iterMatG_zero_of_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+  (p : Nat) (a : Nat → α) (ha : ∀ (r : Nat), r < n → a r = 0) (m : Nat) :
+  m < n → Obelisk.Readings.ConeReductions.iterMatG n M p a m = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterMatG_zero_of_zero
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterMatG_sumToG' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterMatG_sumToG
+
+/--
+info: Obelisk.Readings.ConeReductions.iterMatG_sumToG {α : Type} [Lean.Grind.CommRing α] (n k : Nat) (M : Nat → Nat → α)
+  (p : Nat) (F : Nat → Nat → α) (m : Nat) :
+  Obelisk.Readings.ConeReductions.iterMatG n M p
+      (fun (r : Nat) => Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => F i r) m =
+    Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => Obelisk.Readings.ConeReductions.iterMatG n M p (F i) m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterMatG_sumToG
+
+/--
+info: 'Obelisk.Readings.ConeReductions.dotG_congr_left' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.dotG_congr_left
+
+/--
+info: Obelisk.Readings.ConeReductions.dotG_congr_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (u₁ u₂ w : Nat → α)
+  (h : ∀ (r : Nat), r < n → u₁ r = u₂ r) :
+  Obelisk.Readings.ConeReductions.dotG n u₁ w = Obelisk.Readings.ConeReductions.dotG n u₂ w
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.dotG_congr_left
+
+/--
+info: 'Obelisk.Readings.ConeReductions.dotG_congr_right' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.dotG_congr_right
+
+/--
+info: Obelisk.Readings.ConeReductions.dotG_congr_right {α : Type} [Lean.Grind.CommRing α] (n : Nat) (u w₁ w₂ : Nat → α)
+  (h : ∀ (r : Nat), r < n → w₁ r = w₂ r) :
+  Obelisk.Readings.ConeReductions.dotG n u w₁ = Obelisk.Readings.ConeReductions.dotG n u w₂
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.dotG_congr_right
+
+/--
+info: 'Obelisk.Readings.ConeReductions.dotG_add_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.dotG_add_left
+
+/--
+info: Obelisk.Readings.ConeReductions.dotG_add_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (u₁ u₂ w : Nat → α) :
+  Obelisk.Readings.ConeReductions.dotG n (fun (r : Nat) => u₁ r + u₂ r) w =
+    Obelisk.Readings.ConeReductions.dotG n u₁ w + Obelisk.Readings.ConeReductions.dotG n u₂ w
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.dotG_add_left
+
+/--
+info: 'Obelisk.Readings.ConeReductions.dotG_sub_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.dotG_sub_left
+
+/--
+info: Obelisk.Readings.ConeReductions.dotG_sub_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (u₁ u₂ w : Nat → α) :
+  Obelisk.Readings.ConeReductions.dotG n (fun (r : Nat) => u₁ r - u₂ r) w =
+    Obelisk.Readings.ConeReductions.dotG n u₁ w - Obelisk.Readings.ConeReductions.dotG n u₂ w
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.dotG_sub_left
+
+/--
+info: 'Obelisk.Readings.ConeReductions.dotG_sumToG_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.dotG_sumToG_left
+
+/--
+info: Obelisk.Readings.ConeReductions.dotG_sumToG_left {α : Type} [Lean.Grind.CommRing α] (n k : Nat) (F : Nat → Nat → α)
+  (w : Nat → α) :
+  Obelisk.Readings.ConeReductions.dotG n
+      (fun (r : Nat) => Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => F i r) w =
+    Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => Obelisk.Readings.ConeReductions.dotG n (F i) w
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.dotG_sumToG_left
+
+/--
+info: 'Obelisk.Readings.ConeReductions.dotG_sumToG_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.dotG_sumToG_right
+
+/--
+info: Obelisk.Readings.ConeReductions.dotG_sumToG_right {α : Type} [Lean.Grind.CommRing α] (n k : Nat) (u : Nat → α)
+  (F : Nat → Nat → α) :
+  (Obelisk.Readings.ConeReductions.dotG n u fun (r : Nat) =>
+      Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => F i r) =
+    Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => Obelisk.Readings.ConeReductions.dotG n u (F i)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.dotG_sumToG_right
+
+/--
+info: 'Obelisk.Readings.ConeReductions.dotG_matVecG_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.dotG_matVecG_adjoint
+
+/--
+info: Obelisk.Readings.ConeReductions.dotG_matVecG_adjoint {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+  (a w : Nat → α) :
+  Obelisk.Readings.ConeReductions.dotG n (Obelisk.Readings.ConeReductions.matVecG n M a) w =
+    Obelisk.Readings.ConeReductions.dotG n a
+      (Obelisk.Readings.ConeReductions.matVecG n (Obelisk.Readings.ConeReductions.KT M) w)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.dotG_matVecG_adjoint
+
+/--
+info: 'Obelisk.Readings.ConeReductions.dotG_iterMatG_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.dotG_iterMatG_adjoint
+
+/--
+info: Obelisk.Readings.ConeReductions.dotG_iterMatG_adjoint {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+  (p : Nat) (a w : Nat → α) :
+  Obelisk.Readings.ConeReductions.dotG n (Obelisk.Readings.ConeReductions.iterMatG n M p a) w =
+    Obelisk.Readings.ConeReductions.dotG n a
+      (Obelisk.Readings.ConeReductions.iterMatG n (Obelisk.Readings.ConeReductions.KT M) p w)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.dotG_iterMatG_adjoint
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iter_R_L_expand_mat' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iter_R_L_expand_mat
+
+/--
+info: Obelisk.Readings.ConeReductions.iter_R_L_expand_mat {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+  (L : V → V) (n : Nat) (Kmat : Nat → Nat → α) (v : V) (t m : Nat) :
+  R (Obelisk.Readings.ConeReductions.iterFn L t v) m =
+    Obelisk.Readings.ConeReductions.iterMatG n Kmat t (R v) m +
+      Obelisk.Readings.ConeReductions.sumToG t fun (j : Nat) =>
+        Obelisk.Readings.ConeReductions.iterMatG n Kmat (t - 1 - j)
+          (Obelisk.Readings.ConeReductions.defectOp R L (Obelisk.Readings.ConeReductions.matVecG n Kmat)
+            (Obelisk.Readings.ConeReductions.iterFn L j v))
+          m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iter_R_L_expand_mat
+
+/--
+info: def Obelisk.Readings.ConeReductions.evalKrylov : {α : Type} →
+  [Lean.Grind.CommRing α] → {V : Type} → Nat → Nat → (V → Nat → α) → (V → V) → (Nat → Nat → α) → V → α :=
+fun {α : Type} [Lean.Grind.CommRing α] {V : Type} (k n : Nat) (R : V → Nat → α) (L : V → V) (w : Nat → Nat → α)
+    (v : V) =>
+  Obelisk.Readings.ConeReductions.sumToG (k + 1) fun (t : Nat) =>
+    Obelisk.Readings.ConeReductions.dotG n (R (Obelisk.Readings.ConeReductions.iterFn L t v)) (w t)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.evalKrylov
+
+/--
+info: def Obelisk.Readings.ConeReductions.evalRD : {α : Type} →
+  [Lean.Grind.CommRing α] →
+    {V : Type} → Nat → Nat → (V → Nat → α) → (V → V) → (Nat → Nat → α) → (Nat → α) → (Nat → Nat → α) → V → α :=
+fun {α : Type} [Lean.Grind.CommRing α] {V : Type} (k n : Nat) (R : V → Nat → α) (L : V → V) (Kmat : Nat → Nat → α)
+    (w0 : Nat → α) (u : Nat → Nat → α) (v : V) =>
+  Obelisk.Readings.ConeReductions.dotG n (R v) w0 +
+    Obelisk.Readings.ConeReductions.sumToG k fun (j : Nat) =>
+      Obelisk.Readings.ConeReductions.dotG n
+        (Obelisk.Readings.ConeReductions.defectOp R L (Obelisk.Readings.ConeReductions.matVecG n Kmat)
+          (Obelisk.Readings.ConeReductions.iterFn L j v))
+        (u j)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.evalRD
+
+/--
+info: def Obelisk.Readings.ConeReductions.w0OfKrylov : {α : Type} →
+  [Lean.Grind.CommRing α] → Nat → Nat → (Nat → Nat → α) → (Nat → Nat → α) → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (k n : Nat) (Kmat w : Nat → Nat → α) (r : Nat) =>
+  Obelisk.Readings.ConeReductions.sumToG (k + 1) fun (t : Nat) =>
+    Obelisk.Readings.ConeReductions.iterMatG n (Obelisk.Readings.ConeReductions.KT Kmat) t (w t) r
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.w0OfKrylov
+
+/--
+info: def Obelisk.Readings.ConeReductions.uOfKrylov : {α : Type} →
+  [Lean.Grind.CommRing α] → Nat → Nat → (Nat → Nat → α) → (Nat → Nat → α) → Nat → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (k n : Nat) (Kmat w : Nat → Nat → α) (j r : Nat) =>
+  Obelisk.Readings.ConeReductions.sumToG (k - j) fun (s : Nat) =>
+    Obelisk.Readings.ConeReductions.iterMatG n (Obelisk.Readings.ConeReductions.KT Kmat) s (w (j + 1 + s)) r
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.uOfKrylov
+
+/--
+info: def Obelisk.Readings.ConeReductions.wOfRD : {α : Type} →
+  [Lean.Grind.CommRing α] → Nat → Nat → (Nat → Nat → α) → (Nat → α) → (Nat → Nat → α) → Nat → Nat → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (k n : Nat) (Kmat : Nat → Nat → α) (w0 : Nat → α) (u : Nat → Nat → α)
+    (t r : Nat) =>
+  if k = 0 then if t = 0 then w0 r else 0
+  else
+    if t = 0 then w0 r - Obelisk.Readings.ConeReductions.matVecG n (Obelisk.Readings.ConeReductions.KT Kmat) (u 0) r
+    else
+      if t < k then
+        u (t - 1) r - Obelisk.Readings.ConeReductions.matVecG n (Obelisk.Readings.ConeReductions.KT Kmat) (u t) r
+      else if t = k then u (k - 1) r else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.wOfRD
+
+/--
+info: 'Obelisk.Readings.ConeReductions.krylov_span_in_RD' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.krylov_span_in_RD
+
+/--
+info: Obelisk.Readings.ConeReductions.krylov_span_in_RD {α : Type} [Lean.Grind.CommRing α] {V : Type} (k n : Nat)
+  (R : V → Nat → α) (L : V → V) (Kmat w : Nat → Nat → α) (v : V) :
+  Obelisk.Readings.ConeReductions.evalKrylov k n R L w v =
+    Obelisk.Readings.ConeReductions.evalRD k n R L Kmat (Obelisk.Readings.ConeReductions.w0OfKrylov k n Kmat w)
+      (Obelisk.Readings.ConeReductions.uOfKrylov k n Kmat w) v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.krylov_span_in_RD
+
+/--
+info: 'Obelisk.Readings.ConeReductions.RD_span_in_krylov' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.RD_span_in_krylov
+
+/--
+info: Obelisk.Readings.ConeReductions.RD_span_in_krylov {α : Type} [Lean.Grind.CommRing α] {V : Type} (k n : Nat)
+  (R : V → Nat → α) (L : V → V) (Kmat : Nat → Nat → α) (w0 : Nat → α) (u : Nat → Nat → α) (v : V) :
+  Obelisk.Readings.ConeReductions.evalRD k n R L Kmat w0 u v =
+    Obelisk.Readings.ConeReductions.evalKrylov k n R L (Obelisk.Readings.ConeReductions.wOfRD k n Kmat w0 u) v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.RD_span_in_krylov
+
+/--
+info: 'Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_u
+
+/--
+info: Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_u {α : Type} [Lean.Grind.CommRing α] (k n : Nat)
+  (Kmat : Nat → Nat → α) (w0 : Nat → α) (u : Nat → Nat → α) (j : Nat) :
+  j < k →
+    ∀ (r : Nat),
+      r < n →
+        Obelisk.Readings.ConeReductions.uOfKrylov k n Kmat (Obelisk.Readings.ConeReductions.wOfRD k n Kmat w0 u) j r =
+          u j r
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_u
+
+/--
+info: 'Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_w0' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_w0
+
+/--
+info: Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_w0 {α : Type} [Lean.Grind.CommRing α] (k n : Nat)
+  (Kmat : Nat → Nat → α) (w0 : Nat → α) (u : Nat → Nat → α) (r : Nat) :
+  r < n →
+    Obelisk.Readings.ConeReductions.w0OfKrylov k n Kmat (Obelisk.Readings.ConeReductions.wOfRD k n Kmat w0 u) r = w0 r
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_w0
+
+/--
+info: 'Obelisk.Readings.ConeReductions.rdToKrylov_krylovToRD' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.rdToKrylov_krylovToRD
+
+/--
+info: Obelisk.Readings.ConeReductions.rdToKrylov_krylovToRD {α : Type} [Lean.Grind.CommRing α] (k n : Nat)
+  (Kmat w : Nat → Nat → α) (t : Nat) :
+  t ≤ k →
+    ∀ (r : Nat),
+      r < n →
+        Obelisk.Readings.ConeReductions.wOfRD k n Kmat (Obelisk.Readings.ConeReductions.w0OfKrylov k n Kmat w)
+            (Obelisk.Readings.ConeReductions.uOfKrylov k n Kmat w) t r =
+          w t r
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.rdToKrylov_krylovToRD
+
+/--
+info: 'Obelisk.Readings.ConeReductions.krylov_rowSpace_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.krylov_rowSpace_equiv
+
+/--
+info: Obelisk.Readings.ConeReductions.krylov_rowSpace_equiv {α : Type} [Lean.Grind.CommRing α] {V : Type} (k n : Nat)
+  (R : V → Nat → α) (L : V → V) (Kmat : Nat → Nat → α) (Φ : V → α) :
+  (∃ (w : Nat → Nat → α), ∀ (v : V), Φ v = Obelisk.Readings.ConeReductions.evalKrylov k n R L w v) ↔
+    ∃ (w0 : Nat → α), ∃ (u : Nat → Nat → α), ∀ (v : V), Φ v = Obelisk.Readings.ConeReductions.evalRD k n R L Kmat w0 u v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.krylov_rowSpace_equiv
+
+/--
+info: 'Obelisk.Readings.ConeReductions.krylov_linear_indep_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.krylov_linear_indep_equiv
+
+/--
+info: Obelisk.Readings.ConeReductions.krylov_linear_indep_equiv {α : Type} [Lean.Grind.CommRing α] {V : Type} (k n : Nat)
+  (R : V → Nat → α) (L : V → V) (Kmat : Nat → Nat → α) :
+  (∃ (w : Nat → Nat → α),
+      (∃ (t : Nat), ∃ (r : Nat), t ≤ k ∧ r < n ∧ w t r ≠ 0) ∧
+        ∀ (v : V), Obelisk.Readings.ConeReductions.evalKrylov k n R L w v = 0) ↔
+    ∃ (w0 : Nat → α),
+      ∃ (u : Nat → Nat → α),
+        ((∃ (r : Nat), r < n ∧ w0 r ≠ 0) ∨ ∃ (j : Nat), ∃ (r : Nat), j < k ∧ r < n ∧ u j r ≠ 0) ∧
+          ∀ (v : V), Obelisk.Readings.ConeReductions.evalRD k n R L Kmat w0 u v = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.krylov_linear_indep_equiv
+
+/--
+info: def Obelisk.Readings.ConeReductions.coneKmat : Nat → Nat → Nat → Rat :=
+fun (n m r : Nat) => Obelisk.Readings.ProductChannel.colK1D false n r m
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.coneKmat
+
+/--
+info: 'Obelisk.Readings.ConeReductions.matVecG_coneKmat_eq_K1D' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.matVecG_coneKmat_eq_K1D
+
+/--
+info: Obelisk.Readings.ConeReductions.matVecG_coneKmat_eq_K1D (n : Nat) (a : Nat → Rat) (m : Nat) (hm : m < n) :
+  Obelisk.Readings.ConeReductions.matVecG n (Obelisk.Readings.ConeReductions.coneKmat n) a m =
+    Obelisk.Readings.ProductChannel.K1D false n a m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.matVecG_coneKmat_eq_K1D
+
+/--
+info: 'Obelisk.Readings.ConeReductions.defectOp_cone_eq_coneD' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.defectOp_cone_eq_coneD
+
+/--
+info: Obelisk.Readings.ConeReductions.defectOp_cone_eq_coneD (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (m : Nat)
+  (hm : m < n) :
+  Obelisk.Readings.ConeReductions.defectOp (Obelisk.Readings.ProductChannel.finePooled n)
+      (Obelisk.Readings.ProductChannel.L0 true n)
+      (Obelisk.Readings.ConeReductions.matVecG n (Obelisk.Readings.ConeReductions.coneKmat n)) v m =
+    Obelisk.Readings.Observability.coneD n v m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.defectOp_cone_eq_coneD
+
+/--
+info: 'Obelisk.Readings.ConeReductions.iterFn_L0_eq_iterOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.iterFn_L0_eq_iterOp
+
+/--
+info: Obelisk.Readings.ConeReductions.iterFn_L0_eq_iterOp (n j : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ConeReductions.iterFn (Obelisk.Readings.ProductChannel.L0 true n) j v =
+    Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.iterFn_L0_eq_iterOp
+
+/--
+info: 'Obelisk.Readings.ConeReductions.cone_iter_R_L_recur' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.cone_iter_R_L_recur
+
+/--
+info: Obelisk.Readings.ConeReductions.cone_iter_R_L_recur (n j : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (m : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n
+      (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (j + 1) v) m =
+    Obelisk.Readings.ProductChannel.K1D false n
+        (Obelisk.Readings.ProductChannel.finePooled n
+          (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v))
+        m +
+      Obelisk.Readings.Observability.coneD n
+        (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v) m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.cone_iter_R_L_recur
+
+/--
+info: 'Obelisk.Readings.ConeReductions.cone_iter_R_L_recur_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.cone_iter_R_L_recur_two
+
+/--
+info: Obelisk.Readings.ConeReductions.cone_iter_R_L_recur_two (n j : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (m : Nat)
+  (hm : m < n) :
+  Obelisk.Readings.ProductChannel.finePooled n
+      (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (j + 2) v) m =
+    Obelisk.Readings.ProductChannel.K1D false n
+          (Obelisk.Readings.ProductChannel.K1D false n
+            (Obelisk.Readings.ProductChannel.finePooled n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v)))
+          m +
+        Obelisk.Readings.ProductChannel.K1D false n
+          (Obelisk.Readings.Observability.coneD n
+            (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v))
+          m +
+      Obelisk.Readings.Observability.coneD n
+        (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (j + 1) v) m
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.cone_iter_R_L_recur_two
+
+/--
+info: def Obelisk.Readings.ConeReductions.ConeBlindFlag : Nat → Nat → Obelisk.Readings.ProductChannel.Vec → Prop :=
+fun (n k : Nat) (v : Obelisk.Readings.ProductChannel.Vec) =>
+  ∀ (j : Nat),
+    j ≤ k →
+      ∀ (m : Nat),
+        m < n →
+          Obelisk.Readings.ProductChannel.finePooled n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v) m =
+            0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.ConeBlindFlag
+
+/--
+info: 'Obelisk.Readings.ConeReductions.cone_blind_ker_D_step1' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.cone_blind_ker_D_step1
+
+/--
+info: Obelisk.Readings.ConeReductions.cone_blind_ker_D_step1 (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (hv : Obelisk.Readings.ConeReductions.ConeBlindFlag n 1 v) (m : Nat) :
+  m < n → Obelisk.Readings.Observability.coneD n v m = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.cone_blind_ker_D_step1
+
+/--
+info: 'Obelisk.Readings.ConeReductions.cone_blind_ker_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.cone_blind_ker_D
+
+/--
+info: Obelisk.Readings.ConeReductions.cone_blind_ker_D (n k : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (hv : Obelisk.Readings.ConeReductions.ConeBlindFlag n k v) (j : Nat) :
+  j < k →
+    ∀ (m : Nat),
+      m < n →
+        Obelisk.Readings.Observability.coneD n
+            (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v) m =
+          0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.cone_blind_ker_D
+
+/--
+info: 'Obelisk.Readings.ConeReductions.cone_blindFlag_iff_R_and_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.cone_blindFlag_iff_R_and_D
+
+/--
+info: Obelisk.Readings.ConeReductions.cone_blindFlag_iff_R_and_D (n k : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ConeReductions.ConeBlindFlag n k v ↔
+    (∀ (m : Nat), m < n → Obelisk.Readings.ProductChannel.finePooled n v m = 0) ∧
+      ∀ (j : Nat),
+        j < k →
+          ∀ (m : Nat),
+            m < n →
+              Obelisk.Readings.Observability.coneD n
+                  (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v) m =
+                0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.cone_blindFlag_iff_R_and_D
+
+/--
+info: def Obelisk.Readings.ConeReductions.evalConeKrylov : Nat →
+  Nat → (Nat → Nat → Rat) → Obelisk.Readings.ProductChannel.Vec → Rat :=
+fun (k n : Nat) (w : Nat → Nat → Rat) (v : Obelisk.Readings.ProductChannel.Vec) =>
+  Obelisk.Readings.ConeReductions.sumToG (k + 1) fun (t : Nat) =>
+    Obelisk.Readings.ConeReductions.dotG n
+      (Obelisk.Readings.ProductChannel.finePooled n
+        (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) t v))
+      (w t)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.evalConeKrylov
+
+/--
+info: def Obelisk.Readings.ConeReductions.evalConeRD : Nat →
+  Nat → (Nat → Rat) → (Nat → Nat → Rat) → Obelisk.Readings.ProductChannel.Vec → Rat :=
+fun (k n : Nat) (w0 : Nat → Rat) (u : Nat → Nat → Rat) (v : Obelisk.Readings.ProductChannel.Vec) =>
+  Obelisk.Readings.ConeReductions.dotG n (Obelisk.Readings.ProductChannel.finePooled n v) w0 +
+    Obelisk.Readings.ConeReductions.sumToG k fun (j : Nat) =>
+      Obelisk.Readings.ConeReductions.dotG n
+        (Obelisk.Readings.Observability.coneD n
+          (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v))
+        (u j)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeReductions.evalConeRD
+
+/--
+info: 'Obelisk.Readings.ConeReductions.evalConeKrylov_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.evalConeKrylov_eq
+
+/--
+info: Obelisk.Readings.ConeReductions.evalConeKrylov_eq (k n : Nat) (w : Nat → Nat → Rat)
+  (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ConeReductions.evalConeKrylov k n w v =
+    Obelisk.Readings.ConeReductions.evalKrylov k n (Obelisk.Readings.ProductChannel.finePooled n)
+      (Obelisk.Readings.ProductChannel.L0 true n) w v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.evalConeKrylov_eq
+
+/--
+info: 'Obelisk.Readings.ConeReductions.evalConeRD_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.evalConeRD_eq
+
+/--
+info: Obelisk.Readings.ConeReductions.evalConeRD_eq (k n : Nat) (w0 : Nat → Rat) (u : Nat → Nat → Rat)
+  (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ConeReductions.evalConeRD k n w0 u v =
+    Obelisk.Readings.ConeReductions.evalRD k n (Obelisk.Readings.ProductChannel.finePooled n)
+      (Obelisk.Readings.ProductChannel.L0 true n) (Obelisk.Readings.ConeReductions.coneKmat n) w0 u v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.evalConeRD_eq
+
+/--
+info: 'Obelisk.Readings.ConeReductions.cone_krylov_span_in_RD' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.cone_krylov_span_in_RD
+
+/--
+info: Obelisk.Readings.ConeReductions.cone_krylov_span_in_RD (k n : Nat) (w : Nat → Nat → Rat)
+  (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ConeReductions.evalConeKrylov k n w v =
+    Obelisk.Readings.ConeReductions.evalConeRD k n
+      (Obelisk.Readings.ConeReductions.w0OfKrylov k n (Obelisk.Readings.ConeReductions.coneKmat n) w)
+      (Obelisk.Readings.ConeReductions.uOfKrylov k n (Obelisk.Readings.ConeReductions.coneKmat n) w) v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.cone_krylov_span_in_RD
+
+/--
+info: 'Obelisk.Readings.ConeReductions.cone_RD_span_in_krylov' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.cone_RD_span_in_krylov
+
+/--
+info: Obelisk.Readings.ConeReductions.cone_RD_span_in_krylov (k n : Nat) (w0 : Nat → Rat) (u : Nat → Nat → Rat)
+  (v : Obelisk.Readings.ProductChannel.Vec) :
+  Obelisk.Readings.ConeReductions.evalConeRD k n w0 u v =
+    Obelisk.Readings.ConeReductions.evalConeKrylov k n
+      (Obelisk.Readings.ConeReductions.wOfRD k n (Obelisk.Readings.ConeReductions.coneKmat n) w0 u) v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.cone_RD_span_in_krylov
+
+/--
+info: 'Obelisk.Readings.ConeReductions.cone_krylov_rowSpace_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.cone_krylov_rowSpace_equiv
+
+/--
+info: Obelisk.Readings.ConeReductions.cone_krylov_rowSpace_equiv (k n : Nat) (Φ : Obelisk.Readings.ProductChannel.Vec → Rat) :
+  (∃ (w : Nat → Nat → Rat),
+      ∀ (v : Obelisk.Readings.ProductChannel.Vec), Φ v = Obelisk.Readings.ConeReductions.evalConeKrylov k n w v) ↔
+    ∃ (w0 : Nat → Rat),
+      ∃ (u : Nat → Nat → Rat),
+        ∀ (v : Obelisk.Readings.ProductChannel.Vec), Φ v = Obelisk.Readings.ConeReductions.evalConeRD k n w0 u v
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.cone_krylov_rowSpace_equiv
+
+/--
+info: 'Obelisk.Readings.ConeReductions.cone_krylov_linear_indep_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeReductions.cone_krylov_linear_indep_equiv
+
+/--
+info: Obelisk.Readings.ConeReductions.cone_krylov_linear_indep_equiv (k n : Nat) :
+  (∃ (w : Nat → Nat → Rat),
+      (∃ (t : Nat), ∃ (r : Nat), t ≤ k ∧ r < n ∧ w t r ≠ 0) ∧
+        ∀ (v : Obelisk.Readings.ProductChannel.Vec), Obelisk.Readings.ConeReductions.evalConeKrylov k n w v = 0) ↔
+    ∃ (w0 : Nat → Rat),
+      ∃ (u : Nat → Nat → Rat),
+        ((∃ (r : Nat), r < n ∧ w0 r ≠ 0) ∨ ∃ (j : Nat), ∃ (r : Nat), j < k ∧ r < n ∧ u j r ≠ 0) ∧
+          ∀ (v : Obelisk.Readings.ProductChannel.Vec), Obelisk.Readings.ConeReductions.evalConeRD k n w0 u v = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeReductions.cone_krylov_linear_indep_equiv
+
+/-! ## Obelisk.Readings.ConeSpectralPBH — `Obelisk/Readings/ConeSpectralPBH.lean` -/
+
+/--
+info: def Obelisk.Readings.ConeSpectralPBH.sheetE_Vec : (Nat → Nat → Rat) → Obelisk.Readings.ProductChannel.Vec :=
+fun (u : Nat → Nat → Rat) (s : Obelisk.Readings.ProductChannel.Side) (p q : Nat) =>
+  match s with
+  | Obelisk.Readings.ProductChannel.Side.E => u p q
+  | Obelisk.Readings.ProductChannel.Side.I => 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeSpectralPBH.sheetE_Vec
+
+/--
+info: def Obelisk.Readings.ConeSpectralPBH.sheetIT_Vec : (Nat → Nat → Rat) → Obelisk.Readings.ProductChannel.Vec :=
+fun (u : Nat → Nat → Rat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  match s with
+  | Obelisk.Readings.ProductChannel.Side.E => 0
+  | Obelisk.Readings.ProductChannel.Side.I => u j i
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeSpectralPBH.sheetIT_Vec
+
+/--
+info: def Obelisk.Readings.ConeSpectralPBH.coneDE : Nat → (Nat → Nat → Rat) → Nat → Rat :=
+fun (n : Nat) (u : Nat → Nat → Rat) (k : Nat) =>
+  Obelisk.Readings.Observability.coneD n (Obelisk.Readings.ConeSpectralPBH.sheetE_Vec u) k
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeSpectralPBH.coneDE
+
+/--
+info: def Obelisk.Readings.ConeSpectralPBH.coneDIT : Nat → (Nat → Nat → Rat) → Nat → Rat :=
+fun (n : Nat) (u : Nat → Nat → Rat) (k : Nat) =>
+  Obelisk.Readings.Observability.coneD n (Obelisk.Readings.ConeSpectralPBH.sheetIT_Vec u) k
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeSpectralPBH.coneDIT
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.finePooled_sheetE_Vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.finePooled_sheetE_Vec
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.finePooled_sheetE_Vec (n : Nat) (u : Nat → Nat → Rat) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ConeSpectralPBH.sheetE_Vec u) k =
+    Obelisk.Readings.ConeReductions.triP (1 / 2) n u k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.finePooled_sheetE_Vec
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.finePooled_sheetIT_Vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.finePooled_sheetIT_Vec
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.finePooled_sheetIT_Vec (n : Nat) (u : Nat → Nat → Rat) (k : Nat) :
+  Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ConeSpectralPBH.sheetIT_Vec u) k =
+    Obelisk.Readings.ConeReductions.triP (1 / 2) n u k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.finePooled_sheetIT_Vec
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_E
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_E (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (p q : Nat)
+  (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+  Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.ConeSpectralPBH.sheetE_Vec u)
+      Obelisk.Readings.ProductChannel.Side.E p q =
+    Obelisk.Readings.ConeReductions.sheetLE n u p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_E
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_I
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_I (n : Nat) (u : Nat → Nat → Rat) (p q : Nat) :
+  Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.ConeSpectralPBH.sheetE_Vec u)
+      Obelisk.Readings.ProductChannel.Side.I p q =
+    0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_I
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_I
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_I (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (p q : Nat)
+  (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+  Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.ConeSpectralPBH.sheetIT_Vec u)
+      Obelisk.Readings.ProductChannel.Side.I q p =
+    Obelisk.Readings.ConeReductions.sheetLIT n u p q
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_I
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_E
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_E (n : Nat) (u : Nat → Nat → Rat) (p q : Nat) :
+  Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.ConeSpectralPBH.sheetIT_Vec u)
+      Obelisk.Readings.ProductChannel.Side.E p q =
+    0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_E
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.triP_sheetLE_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.triP_sheetLE_decomp
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.triP_sheetLE_decomp (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (k : Nat) :
+  Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.sheetLE n u) k =
+    Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ConeReductions.triP (1 / 2) n u) k +
+      Obelisk.Readings.ConeSpectralPBH.coneDE n u k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.triP_sheetLE_decomp
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.triP_sheetLIT_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.triP_sheetLIT_decomp
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.triP_sheetLIT_decomp (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (k : Nat) :
+  Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.sheetLIT n u) k =
+    Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ConeReductions.triP (1 / 2) n u) k +
+      Obelisk.Readings.ConeSpectralPBH.coneDIT n u k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.triP_sheetLIT_decomp
+
+/--
+info: def Obelisk.Readings.ConeSpectralPBH.schurLift : Nat → (Nat → Nat → Rat) → Nat → Nat → Rat :=
+fun (n : Nat) (vI : Nat → Nat → Rat) (p q : Nat) =>
+  if p + 1 = n then -Obelisk.Readings.ConeReductions.POInvApply n (Obelisk.Readings.ConeReductions.triPI (1 / 2) n vI) q
+  else vI p q
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeSpectralPBH.schurLift
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.triP_schurLift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.triP_schurLift_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.triP_schurLift_zero (n : Nat) (hn : 1 ≤ n) (vI : Nat → Nat → Rat) (k : Nat)
+  (hk : k < n) : Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeSpectralPBH.schurLift n vI) k = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.triP_schurLift_zero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LE
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LE (n : Nat) (hn : 2 ≤ n) (vI : Nat → Nat → Rat) (lam : Rat)
+  (hS :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inIntTri n p q →
+        Obelisk.Readings.ConeReductions.schurOp (1 / 2) n (Obelisk.Readings.ConeReductions.sheetLEKernel n) vI p q =
+          lam * vI p q) :
+  have v := Obelisk.Readings.ConeSpectralPBH.schurLift n vI;
+  (∀ (k : Nat),
+      k < n →
+        Obelisk.Readings.ConeReductions.POApply (1 / 2) n
+            (fun (j : Nat) => Obelisk.Readings.ConeReductions.sheetLE n v (n - 1) j - lam * v (n - 1) j) k =
+          Obelisk.Readings.ConeSpectralPBH.coneDE n v k) ∧
+    ((∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLE n v p q = lam * v p q) ↔
+      ∀ (k : Nat), k < n → Obelisk.Readings.ConeSpectralPBH.coneDE n v k = 0)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LE
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LIT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LIT
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LIT (n : Nat) (hn : 2 ≤ n) (vI : Nat → Nat → Rat) (lam : Rat)
+  (hS :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inIntTri n p q →
+        Obelisk.Readings.ConeReductions.schurOp (1 / 2) n (Obelisk.Readings.ConeReductions.sheetLITKernel n) vI p q =
+          lam * vI p q) :
+  have v := Obelisk.Readings.ConeSpectralPBH.schurLift n vI;
+  (∀ (k : Nat),
+      k < n →
+        Obelisk.Readings.ConeReductions.POApply (1 / 2) n
+            (fun (j : Nat) => Obelisk.Readings.ConeReductions.sheetLIT n v (n - 1) j - lam * v (n - 1) j) k =
+          Obelisk.Readings.ConeSpectralPBH.coneDIT n v k) ∧
+    ((∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLIT n v p q = lam * v p q) ↔
+      ∀ (k : Nat), k < n → Obelisk.Readings.ConeSpectralPBH.coneDIT n v k = 0)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LIT
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDE_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDE_density
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDE_density (n : Nat) (hn : 2 ≤ n) (u : Nat → Nat → Rat) (j : Nat)
+  (hj : j + 1 < n) :
+  have x := fun (p q : Nat) => u p q / Obelisk.Readings.ConeReductions.volE n p q;
+  Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ConeSpectralPBH.coneDE n u) j =
+    (Obelisk.sumTo (j + 1) fun (q : Nat) => x j q + x (j + 1) q) / (↑(4 * n) : Rat)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDE_density
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDIT_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDIT_density
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDIT_density (n : Nat) (hn : 2 ≤ n) (u : Nat → Nat → Rat) (j : Nat)
+  (hj : j + 1 < n) :
+  have y := fun (p q : Nat) => u p q / Obelisk.Readings.ConeReductions.volIT n p q;
+  Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ConeSpectralPBH.coneDIT n u) j =
+    (Obelisk.Readings.ProductChannel.sumRange (j + 1) (n - (j + 1)) fun (p : Nat) => y p j + y p (j + 1)) /
+      (↑(4 * n) : Rat)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDIT_density
+
+/--
+info: def Obelisk.Readings.ConeSpectralPBH.RatHom.id : Obelisk.Readings.ConeSpectralPBH.RatHom Rat :=
+{ toFun := fun (x : Rat) => x, map_zero := Obelisk.Readings.ConeSpectralPBH.RatHom.id._proof_1,
+  map_one := Obelisk.Readings.ConeSpectralPBH.RatHom.id._proof_2,
+  map_add := Obelisk.Readings.ConeSpectralPBH.RatHom.id._proof_3,
+  map_mul := Obelisk.Readings.ConeSpectralPBH.RatHom.id._proof_4 }
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeSpectralPBH.RatHom.id
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.RatHom.map_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.RatHom.map_neg
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.RatHom.map_neg {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (a : Rat) : φ.toFun (-a) = -φ.toFun a
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.RatHom.map_neg
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.RatHom.map_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.RatHom.map_sub
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.RatHom.map_sub {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (a b : Rat) : φ.toFun (a - b) = φ.toFun a - φ.toFun b
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.RatHom.map_sub
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.RatHom.map_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.RatHom.map_half
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.RatHom.map_half {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) : φ.toFun 2 * φ.toFun (1 / 2) = 1
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.RatHom.map_half
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.RatHom.mul_inv_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.RatHom.mul_inv_cancel
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.RatHom.mul_inv_cancel {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (r : Rat) (hr : r ≠ 0) : φ.toFun r * φ.toFun (1 / r) = 1
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.RatHom.mul_inv_cancel
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.RatHom.reg_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.RatHom.reg_of_ne_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.RatHom.reg_of_ne_zero {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (r : Rat) (hr : r ≠ 0) (x : α) (hx : φ.toFun r * x = 0) : x = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.RatHom.reg_of_ne_zero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTo
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTo {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (m : Nat) (f : Nat → Rat) :
+  φ.toFun (Obelisk.sumTo m f) = Obelisk.Readings.ConeReductions.sumToG m fun (i : Nat) => φ.toFun (f i)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTo
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumRange
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumRange {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (a len : Nat) (f : Nat → Rat) :
+  φ.toFun (Obelisk.Readings.ProductChannel.sumRange a len f) =
+    Obelisk.Readings.ConeReductions.sumToG len fun (i : Nat) => φ.toFun (f (a + i))
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumRange
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTri' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTri
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTri {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (f : Nat → Nat → Rat) :
+  φ.toFun (Obelisk.Readings.ConeReductions.sumTri n f) =
+    Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) => φ.toFun (f p q)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTri
+
+/--
+info: def Obelisk.Readings.ConeSpectralPBH.sumRangeG : {α : Type} → [Lean.Grind.CommRing α] → Nat → Nat → (Nat → α) → α :=
+fun {α : Type} [Lean.Grind.CommRing α] (a len : Nat) (f : Nat → α) =>
+  Obelisk.Readings.ConeReductions.sumToG len fun (i : Nat) => f (a + i)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeSpectralPBH.sumRangeG
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sumRangeG_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sumRangeG_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sumRangeG_zero {α : Type} [Lean.Grind.CommRing α] (a len : Nat) (f : Nat → α)
+  (h : ∀ (i : Nat), a ≤ i → i < a + len → f i = 0) : Obelisk.Readings.ConeSpectralPBH.sumRangeG a len f = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sumRangeG_zero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sumRangeG_congr' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sumRangeG_congr
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sumRangeG_congr {α : Type} [Lean.Grind.CommRing α] (a len : Nat) (f g : Nat → α)
+  (h : ∀ (i : Nat), a ≤ i → i < a + len → f i = g i) :
+  Obelisk.Readings.ConeSpectralPBH.sumRangeG a len f = Obelisk.Readings.ConeSpectralPBH.sumRangeG a len g
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sumRangeG_congr
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sumRangeG_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sumRangeG_single
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sumRangeG_single {α : Type} [Lean.Grind.CommRing α] (a len k : Nat) (f : Nat → α)
+  (hlo : a ≤ k) (hhi : k < a + len) (hz : ∀ (i : Nat), a ≤ i → i < a + len → i ≠ k → f i = 0) :
+  Obelisk.Readings.ConeSpectralPBH.sumRangeG a len f = f k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sumRangeG_single
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sumToG_split_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sumToG_split_add
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sumToG_split_add {α : Type} [Lean.Grind.CommRing α] (a b : Nat) (f : Nat → α) :
+  Obelisk.Readings.ConeReductions.sumToG (a + b) f =
+    Obelisk.Readings.ConeReductions.sumToG a f + Obelisk.Readings.ConeSpectralPBH.sumRangeG a b f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sumToG_split_add
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sumToG_split_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sumToG_split_at
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sumToG_split_at {α : Type} [Lean.Grind.CommRing α] (m k : Nat) (hk : k ≤ m)
+  (f : Nat → α) :
+  Obelisk.Readings.ConeReductions.sumToG m f =
+    Obelisk.Readings.ConeReductions.sumToG k f + Obelisk.Readings.ConeSpectralPBH.sumRangeG k (m - k) f
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sumToG_split_at
+
+/--
+info: def Obelisk.Readings.ConeSpectralPBH.triBasis : Nat → Nat → Nat → Nat → Rat :=
+fun (a b p q : Nat) => if p = a ∧ q = b then 1 else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeSpectralPBH.triBasis
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_eigen_density_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_eigen_density_eq
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_eigen_density_eq {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 1 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+            q =
+          lam * v p q)
+  (p q : Nat) (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+  have x := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b);
+  (if p = q then φ.toFun (1 / 2) else 1) * φ.toFun (↑(2 * p + 1) : Rat) * lam * x p q =
+    (((if p + 1 < n then φ.toFun (↑(2 * (p + 1)) : Rat) * (x (p + 1) q - x p q) else 0) +
+          if q < p then φ.toFun (↑(2 * p) : Rat) * (x (p - 1) q - x p q) else 0) +
+        if q + 1 ≤ p then φ.toFun (↑(2 * p + 1) : Rat) * (x p (q + 1) - x p q) else 0) +
+      if 0 < q then φ.toFun (↑(2 * p + 1) : Rat) * (x p (q - 1) - x p q) else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_eigen_density_eq
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLIT_eigen_density_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLIT_eigen_density_eq
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLIT_eigen_density_eq {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 1 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+            q =
+          lam * v p q)
+  (p q : Nat) (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+  have y := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b);
+  (if p = q then φ.toFun (1 / 2) else 1) * φ.toFun (↑(2 * q + 1) : Rat) * lam * y p q =
+    (((if p + 1 < n then φ.toFun (↑(2 * q + 1) : Rat) * (y (p + 1) q - y p q) else 0) +
+          if q < p then φ.toFun (↑(2 * q + 1) : Rat) * (y (p - 1) q - y p q) else 0) +
+        if q + 1 ≤ p then φ.toFun (↑(2 * (q + 1)) : Rat) * (y p (q + 1) - y p q) else 0) +
+      if 0 < q then φ.toFun (↑(2 * q) : Rat) * (y p (q - 1) - y p q) else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLIT_eigen_density_eq
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_defect_density_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_defect_density_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_defect_density_zero {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+  (hj : j + 1 < n) :
+  have x := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b);
+  (Obelisk.Readings.ConeReductions.sumToG (j + 1) fun (q : Nat) => x j q + x (j + 1) q) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_defect_density_zero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_defect_density_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_defect_density_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_defect_density_zero {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+  (hj : j + 1 < n) :
+  have y := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b);
+  (Obelisk.Readings.ConeSpectralPBH.sumRangeG (j + 1) (n - (j + 1)) fun (p : Nat) => y p j + y p (j + 1)) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_defect_density_zero
+
+/--
+info: def Obelisk.Readings.ConeSpectralPBH.PrefixZero : {α : Type} → [Lean.Grind.CommRing α] → (Nat → Nat → α) → Nat → Prop :=
+fun {α : Type} [Lean.Grind.CommRing α] (x : Nat → Nat → α) (j : Nat) =>
+  (∀ (a b : Nat), a < j → b ≤ a → x a b = 0) ∧ ∀ (q : Nat), q < j → x j q = 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeSpectralPBH.PrefixZero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_step_of_prefix_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_step_of_prefix_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_step_of_prefix_zero {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+  (hj : j + 1 < n)
+  (hpref :
+    Obelisk.Readings.ConeSpectralPBH.PrefixZero
+      (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b)) j) :
+  have x := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b);
+  (∀ (q : Nat), q + 1 < j → x (j + 1) q = 0) ∧
+    (0 < j → φ.toFun (↑(2 * (j + 1)) : Rat) * x (j + 1) (j - 1) = -φ.toFun (↑(2 * j + 1) : Rat) * x j j) ∧
+      φ.toFun (↑(2 * (j + 1)) : Rat) * x (j + 1) j =
+          (φ.toFun (1 / 2) * φ.toFun (↑(2 * j + 1) : Rat) * lam + φ.toFun (↑(2 * (j + 1)) : Rat) +
+              if 0 < j then φ.toFun (↑(2 * j + 1) : Rat) else 0) *
+            x j j ∧
+        (φ.toFun (↑(8 * (j + 1)) : Rat) + φ.toFun (↑(2 * j + 1) : Rat) * lam) * x j j = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_step_of_prefix_zero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_prefix_zero_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_prefix_zero_succ
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_prefix_zero_succ {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+  (hj : j + 1 < n)
+  (hpref :
+    Obelisk.Readings.ConeSpectralPBH.PrefixZero
+      (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b)) j)
+  (hxjj : v j j * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n j j) = 0) :
+  Obelisk.Readings.ConeSpectralPBH.PrefixZero
+    (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b)) (j + 1)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_prefix_zero_succ
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_zero_of_prefix_zero_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_zero_of_prefix_zero_last
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_zero_of_prefix_zero_last {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 1 ≤ n) (v : Nat → Nat → α)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0)
+  (hpref :
+    Obelisk.Readings.ConeSpectralPBH.PrefixZero
+      (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b)) (n - 1))
+  (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_zero_of_prefix_zero_last
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_no_other_eigenvalue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_no_other_eigenvalue
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_no_other_eigenvalue {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0)
+  (hreg :
+    ∀ (j : Nat),
+      j + 1 < n → ∀ (z : α), (φ.toFun (↑(8 * (j + 1)) : Rat) + φ.toFun (↑(2 * j + 1) : Rat) * lam) * z = 0 → z = 0)
+  (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_no_other_eigenvalue
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_neg8_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_neg8_eq_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_neg8_eq_zero {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+            q =
+          φ.toFun (-8) * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_neg8_eq_zero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_upper_j_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_upper_j_eq_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_upper_j_eq_zero {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+  (hj : j + 1 < n) (hj_up : n - 1 ≤ 2 * j)
+  (hpref :
+    Obelisk.Readings.ConeSpectralPBH.PrefixZero
+      (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b)) j) :
+  v j j * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n j j) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_upper_j_eq_zero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_eigenvalue_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_eigenvalue_restriction
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_eigenvalue_restriction {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0)
+  (hnonzero : ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ v p q ≠ 0) :
+  ∃ (j : Nat), 0 < j ∧ 2 * j < n - 1 ∧ φ.toFun (↑(8 * (j + 1)) : Rat) + φ.toFun (↑(2 * j + 1) : Rat) * lam = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_eigenvalue_restriction
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n2
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n2 {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (lam : α) (v : Nat → Nat → α)
+  (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri 2 p q →
+        Obelisk.Readings.ConeReductions.triOp 2
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel 2)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < 2 → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) 2 v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri 2 p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n2
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n3
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n3 {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (lam : α) (v : Nat → Nat → α)
+  (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri 3 p q →
+        Obelisk.Readings.ConeReductions.triOp 3
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel 3)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < 3 → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) 3 v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri 3 p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n3
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_rat_eigenvalue_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_rat_eigenvalue_restriction
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_rat_eigenvalue_restriction (n : Nat) (hn : 2 ≤ n) (lam : Rat)
+  (v : Nat → Nat → Rat)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLE n v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n v k = 0)
+  (hnonzero : ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ v p q ≠ 0) :
+  ∃ (j : Nat), 0 < j ∧ 2 * j < n - 1 ∧ lam = -((↑(8 * (j + 1)) : Rat) / (↑(2 * j + 1) : Rat))
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_rat_eigenvalue_restriction
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n2
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n2 (lam : Rat) (v : Nat → Nat → Rat)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri 2 p q → Obelisk.Readings.ConeReductions.sheetLE 2 v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < 2 → Obelisk.Readings.ConeReductions.triP (1 / 2) 2 v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri 2 p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n2
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n3
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n3 (lam : Rat) (v : Nat → Nat → Rat)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri 3 p q → Obelisk.Readings.ConeReductions.sheetLE 3 v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < 3 → Obelisk.Readings.ConeReductions.triP (1 / 2) 3 v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri 3 p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n3
+
+/--
+info: def Obelisk.Readings.ConeSpectralPBH.SuffixZero : {α : Type} →
+  [Lean.Grind.CommRing α] → Nat → (Nat → Nat → α) → Nat → Prop :=
+fun {α : Type} [Lean.Grind.CommRing α] (n : Nat) (y : Nat → Nat → α) (m : Nat) =>
+  (∀ (a b : Nat), m ≤ b → b ≤ a → a < n → y a b = 0) ∧ ∀ (p : Nat), m ≤ p → p < n → 0 < m → y p (m - 1) = 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeSpectralPBH.SuffixZero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLIT_step_of_suffix_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLIT_step_of_suffix_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLIT_step_of_suffix_zero {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+  (hj : j + 1 < n)
+  (hsuf :
+    Obelisk.Readings.ConeSpectralPBH.SuffixZero n
+      (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) (j + 2)) :
+  have y := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b);
+  (∀ (p : Nat), j + 3 ≤ p → p < n → y p j = 0) ∧
+    (j + 2 < n → φ.toFun (↑(2 * (j + 1)) : Rat) * y (j + 2) j = -φ.toFun (↑(2 * j + 3) : Rat) * y (j + 1) (j + 1)) ∧
+      φ.toFun (↑(2 * (j + 1)) : Rat) * y (j + 1) j =
+          (φ.toFun (1 / 2) * φ.toFun (↑(2 * j + 3) : Rat) * lam + φ.toFun (↑(2 * (j + 1)) : Rat) +
+              if j + 2 < n then φ.toFun (↑(2 * j + 3) : Rat) else 0) *
+            y (j + 1) (j + 1) ∧
+        (φ.toFun (↑(8 * (j + 1)) : Rat) + φ.toFun (↑(2 * j + 3) : Rat) * lam) * y (j + 1) (j + 1) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLIT_step_of_suffix_zero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLIT_suffix_zero_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLIT_suffix_zero_pred
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLIT_suffix_zero_pred {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 1 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+            q =
+          lam * v p q)
+  (j : Nat) (hj : j + 1 < n)
+  (hsuf :
+    Obelisk.Readings.ConeSpectralPBH.SuffixZero n
+      (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) (j + 2))
+  (hjj : v (j + 1) (j + 1) * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n (j + 1) (j + 1)) = 0) :
+  Obelisk.Readings.ConeSpectralPBH.SuffixZero n
+    (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) (j + 1)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLIT_suffix_zero_pred
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLIT_zero_of_suffix_zero_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLIT_zero_of_suffix_zero_one
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLIT_zero_of_suffix_zero_one {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 1 ≤ n) (v : Nat → Nat → α)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0)
+  (hsuf :
+    Obelisk.Readings.ConeSpectralPBH.SuffixZero n
+      (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) 1)
+  (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLIT_zero_of_suffix_zero_one
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_lower_j_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_lower_j_eq_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_lower_j_eq_zero {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+  (hj_low : 2 * j + 2 < n)
+  (hsuf :
+    Obelisk.Readings.ConeSpectralPBH.SuffixZero n
+      (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) (j + 2)) :
+  v (j + 1) (j + 1) * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n (j + 1) (j + 1)) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_lower_j_eq_zero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_eigenvalue_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_eigenvalue_restriction
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_eigenvalue_restriction {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0)
+  (hnonzero : ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ v p q ≠ 0) :
+  ∃ (j : Nat), j + 1 < n ∧ n ≤ 2 * j + 2 ∧ φ.toFun (↑(8 * (j + 1)) : Rat) + φ.toFun (↑(2 * j + 3) : Rat) * lam = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_eigenvalue_restriction
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_n2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_n2
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_n2 {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (lam : α) (v : Nat → Nat → α)
+  (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri 2 p q →
+        Obelisk.Readings.ConeReductions.triOp 2
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel 2)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < 2 → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) 2 v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri 2 p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_n2
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_rat_eigenvalue_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_rat_eigenvalue_restriction
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_rat_eigenvalue_restriction (n : Nat) (hn : 2 ≤ n) (lam : Rat)
+  (v : Nat → Nat → Rat)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLIT n v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n v k = 0)
+  (hnonzero : ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ v p q ≠ 0) :
+  ∃ (j : Nat), j + 1 < n ∧ n ≤ 2 * j + 2 ∧ lam = -((↑(8 * (j + 1)) : Rat) / (↑(2 * j + 3) : Rat))
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_rat_eigenvalue_restriction
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_rat_n2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_rat_n2
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_rat_n2 (lam : Rat) (v : Nat → Nat → Rat)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri 2 p q → Obelisk.Readings.ConeReductions.sheetLIT 2 v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < 2 → Obelisk.Readings.ConeReductions.triP (1 / 2) 2 v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri 2 p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_rat_n2
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_candidates_disjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_candidates_disjoint
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_candidates_disjoint {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (h01 : 1 ≠ 0) (j1 j2 : Nat) (lam : α)
+  (hE : φ.toFun (↑(8 * (j1 + 1)) : Rat) + φ.toFun (↑(2 * j1 + 1) : Rat) * lam = 0)
+  (hI : φ.toFun (↑(8 * (j2 + 1)) : Rat) + φ.toFun (↑(2 * j2 + 3) : Rat) * lam = 0) : False
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_candidates_disjoint
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_rat_candidates_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_rat_candidates_separated
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_rat_candidates_separated (j1 j2 : Nat) :
+  -((↑(8 * (j1 + 1)) : Rat) / (↑(2 * j1 + 1) : Rat)) < -4 ∧ -4 < -((↑(8 * (j2 + 1)) : Rat) / (↑(2 * j2 + 3) : Rat))
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_rat_candidates_separated
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLE_n2_nonzero_eig_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLE_n2_nonzero_eig_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLE_n2_nonzero_eig_zero (lam : Rat) (u : Nat → Nat → Rat)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri 2 p q → Obelisk.Readings.ConeReductions.sheetLE 2 u p q = lam * u p q)
+  (hne0 : lam ≠ 0) (hpoly : 3 * lam * lam + 23 * lam + 40 ≠ 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri 2 p q → u p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLE_n2_nonzero_eig_zero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.sheetLIT_n2_nonzero_eig_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.sheetLIT_n2_nonzero_eig_zero
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.sheetLIT_n2_nonzero_eig_zero (lam : Rat) (u : Nat → Nat → Rat)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri 2 p q → Obelisk.Readings.ConeReductions.sheetLIT 2 u p q = lam * u p q)
+  (hne0 : lam ≠ 0) (hpoly : 3 * lam * lam + 19 * lam + 24 ≠ 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri 2 p q → u p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.sheetLIT_n2_nonzero_eig_zero
+
+/--
+info: 'Obelisk.Readings.ConeSpectralPBH.cone_pbh_n2' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeSpectralPBH.cone_pbh_n2
+
+/--
+info: Obelisk.Readings.ConeSpectralPBH.cone_pbh_n2 (lam : Rat) (v : Obelisk.Readings.ProductChannel.Vec)
+  (heig :
+    ∀ (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat),
+      Obelisk.Readings.ProductChannel.validSite 2 s i j →
+        Obelisk.Readings.ProductChannel.L0 true 2 v s i j = lam * v s i j)
+  (hblind : ∀ (k : Nat), k < 2 → Obelisk.Readings.ProductChannel.finePooled 2 v k = 0)
+  (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+  Obelisk.Readings.ProductChannel.validSite 2 s i j → v s i j = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeSpectralPBH.cone_pbh_n2
+
+/-! ## Obelisk.Readings.ConePBHClosure — `Obelisk/Readings/ConePBHClosure.lean` -/
+
+/--
+info: def Obelisk.Readings.ConePBHClosure.antiA : Nat → Nat → Rat :=
+fun (j d : Nat) =>
+  Nat.rec 1 (fun (k : Nat) (prev : Rat) => -((↑(2 * (j + k) + 1) : Rat) / (↑(2 * (j + k + 1)) : Rat)) * prev) d
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConePBHClosure.antiA
+
+/--
+info: def Obelisk.Readings.ConePBHClosure.antiB : Nat → Nat → Rat :=
+fun (j d : Nat) => (↑(4 * d + 1) : Rat) / (↑(2 * j + 1) : Rat) * Obelisk.Readings.ConePBHClosure.antiA j (d + 1)
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConePBHClosure.antiB
+
+/--
+info: def Obelisk.Readings.ConePBHClosure.edgeB : Nat → Rat :=
+fun (j : Nat) =>
+  -((↑(3 * j + 1) : Rat) * (↑(4 * j + 1) : Rat) / ((↑(2 * j + 1) : Rat) * (↑(2 * j + 1) : Rat))) *
+    Obelisk.Readings.ConePBHClosure.antiA j j
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConePBHClosure.edgeB
+
+/--
+info: def Obelisk.Readings.ConePBHClosure.edgeSensor : Nat → Rat :=
+fun (j : Nat) =>
+  (↑(4 * j + 1) : Rat) * Obelisk.Readings.ConePBHClosure.antiA j j +
+    (↑(4 * j + 3) : Rat) * Obelisk.Readings.ConePBHClosure.edgeB j
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConePBHClosure.edgeSensor
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.antiA_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.antiA_zero
+
+/--
+info: Obelisk.Readings.ConePBHClosure.antiA_zero (j : Nat) : Obelisk.Readings.ConePBHClosure.antiA j 0 = 1
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.antiA_zero
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.antiA_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.antiA_succ
+
+/--
+info: Obelisk.Readings.ConePBHClosure.antiA_succ (j k : Nat) :
+  Obelisk.Readings.ConePBHClosure.antiA j (k + 1) =
+    -((↑(2 * (j + k) + 1) : Rat) / (↑(2 * (j + k + 1)) : Rat)) * Obelisk.Readings.ConePBHClosure.antiA j k
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.antiA_succ
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.antiB_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.antiB_eq
+
+/--
+info: Obelisk.Readings.ConePBHClosure.antiB_eq (j d : Nat) :
+  Obelisk.Readings.ConePBHClosure.antiB j d =
+    (↑(4 * d + 1) : Rat) / (↑(2 * j + 1) : Rat) * Obelisk.Readings.ConePBHClosure.antiA j (d + 1)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.antiB_eq
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.antiB_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.antiB_pred
+
+/--
+info: Obelisk.Readings.ConePBHClosure.antiB_pred (j d : Nat) (hd : 1 ≤ d) :
+  Obelisk.Readings.ConePBHClosure.antiB j (d - 1) =
+    (↑(4 * (d - 1) + 1) : Rat) / (↑(2 * j + 1) : Rat) * Obelisk.Readings.ConePBHClosure.antiA j d
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.antiB_pred
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.antiA_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.antiA_ne_zero
+
+/--
+info: Obelisk.Readings.ConePBHClosure.antiA_ne_zero (j d : Nat) : Obelisk.Readings.ConePBHClosure.antiA j d ≠ 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.antiA_ne_zero
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.antiB_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.antiB_zero
+
+/--
+info: Obelisk.Readings.ConePBHClosure.antiB_zero (j : Nat) :
+  Obelisk.Readings.ConePBHClosure.antiB j 0 = -(1 / (↑(2 * (j + 1)) : Rat))
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.antiB_zero
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.lam_eq_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.lam_eq_candidate
+
+/--
+info: Obelisk.Readings.ConePBHClosure.lam_eq_candidate {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (j : Nat) (lam : α)
+  (hlam : φ.toFun (↑(2 * j + 1) : Rat) * lam + φ.toFun (↑(8 * (j + 1)) : Rat) = 0) :
+  lam = φ.toFun (-((↑(8 * (j + 1)) : Rat) / (↑(2 * j + 1) : Rat)))
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.lam_eq_candidate
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.parallel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.parallel_identity
+
+/--
+info: Obelisk.Readings.ConePBHClosure.parallel_identity (j d : Nat) (hd : 1 ≤ d) (hj : d < j) :
+  have p := j + d;
+  have δ := (↑(2 * j + 1) : Rat);
+  have w := (↑(2 * p + 1) : Rat);
+  have s := (↑(2 * (p + 1)) : Rat);
+  have u := (↑(2 * p) : Rat);
+  have lam := -((↑(8 * (j + 1)) : Rat) / δ);
+  have A := Obelisk.Readings.ConePBHClosure.antiA j d;
+  have B := Obelisk.Readings.ConePBHClosure.antiB j (d - 1);
+  have t := Obelisk.Readings.ConePBHClosure.antiB j d;
+  w * lam * A = s * (t - A) + u * (0 - A) + w * (B - A) + w * (0 - A)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.parallel_identity
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.edge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.edge_identity
+
+/--
+info: Obelisk.Readings.ConePBHClosure.edge_identity (j : Nat) (hj : 1 ≤ j) :
+  have p := 2 * j;
+  have δ := (↑(2 * j + 1) : Rat);
+  have w := (↑(2 * p + 1) : Rat);
+  have s := (↑(2 * (p + 1)) : Rat);
+  have u := (↑(2 * p) : Rat);
+  have lam := -((↑(8 * (j + 1)) : Rat) / δ);
+  have A := Obelisk.Readings.ConePBHClosure.antiA j j;
+  have B := Obelisk.Readings.ConePBHClosure.antiB j (j - 1);
+  have t := Obelisk.Readings.ConePBHClosure.edgeB j;
+  w * lam * A = s * (t - A) + u * (0 - A) + w * (B - A)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.edge_identity
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.edgeSensor_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.edgeSensor_formula
+
+/--
+info: Obelisk.Readings.ConePBHClosure.edgeSensor_formula (j : Nat) :
+  Obelisk.Readings.ConePBHClosure.edgeSensor j * ((↑(2 * j + 1) : Rat) * (↑(2 * j + 1) : Rat)) =
+    Obelisk.Readings.ConePBHClosure.antiA j j * (↑(4 * j + 1) : Rat) * -(↑(8 * j * j + 9 * j + 2) : Rat)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.edgeSensor_formula
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.edgeSensor_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.edgeSensor_ne_zero
+
+/--
+info: Obelisk.Readings.ConePBHClosure.edgeSensor_ne_zero (j : Nat) : Obelisk.Readings.ConePBHClosure.edgeSensor j ≠ 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.edgeSensor_ne_zero
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.sheetLE_blind_max_j_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.sheetLE_blind_max_j_eq_zero
+
+/--
+info: Obelisk.Readings.ConePBHClosure.sheetLE_blind_max_j_eq_zero {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (j : Nat) (hj : 1 ≤ j) (lam : α) (v : Nat → Nat → α)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri (2 * j + 2) p q →
+        Obelisk.Readings.ConeReductions.triOp (2 * j + 2)
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun
+              (Obelisk.Readings.ConeReductions.sheetLEKernel (2 * j + 2)))
+            v p q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < 2 * j + 2 → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) (2 * j + 2) v k = 0)
+  (hlam : φ.toFun (↑(2 * j + 1) : Rat) * lam + φ.toFun (↑(8 * (j + 1)) : Rat) = 0)
+  (hpref :
+    Obelisk.Readings.ConeSpectralPBH.PrefixZero
+      (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE (2 * j + 2) a b)) j) :
+  v j j * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE (2 * j + 2) j j) = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.sheetLE_blind_max_j_eq_zero
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.sheetLE_pbh_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.sheetLE_pbh_n4
+
+/--
+info: Obelisk.Readings.ConePBHClosure.sheetLE_pbh_n4 {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (lam : α) (v : Nat → Nat → α)
+  (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri 4 p q →
+        Obelisk.Readings.ConeReductions.triOp 4
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel 4)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < 4 → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) 4 v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri 4 p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.sheetLE_pbh_n4
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_n4' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_n4
+
+/--
+info: Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_n4 (lam : Rat) (v : Nat → Nat → Rat)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri 4 p q → Obelisk.Readings.ConeReductions.sheetLE 4 v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < 4 → Obelisk.Readings.ConeReductions.triP (1 / 2) 4 v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri 4 p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_n4
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.sheetLE_pbh_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.sheetLE_pbh_all
+
+/--
+info: Obelisk.Readings.ConePBHClosure.sheetLE_pbh_all {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.sheetLE_pbh_all
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_all
+
+/--
+info: Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_all (n : Nat) (hn : 2 ≤ n) (lam : Rat) (v : Nat → Nat → Rat)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLE n v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_all
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_all
+
+/--
+info: Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_all {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+  (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+            q =
+          lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_all
+
+/--
+info: 'Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_rat_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_rat_all
+
+/--
+info: Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_rat_all (n : Nat) (hn : 2 ≤ n) (lam : Rat) (v : Nat → Nat → Rat)
+  (heig :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLIT n v p q = lam * v p q)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n v k = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_rat_all
+
+/-! ## Obelisk.Readings.ConeJointPBH — `Obelisk/Readings/ConeJointPBH.lean` -/
+
+/--
+info: def Obelisk.Readings.ConeJointPBH.HasSheetEig : {α : Type} →
+  [inst : Lean.Grind.CommRing α] →
+    Obelisk.Readings.ConeSpectralPBH.RatHom α → Nat → α → (Nat → Nat → Nat → Nat → Rat) → Prop :=
+fun {α : Type} [Lean.Grind.CommRing α] (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (lam : α)
+    (K : Nat → Nat → Nat → Nat → Rat) =>
+  ∃ (u : Nat → Nat → α),
+    (∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n (Obelisk.Readings.ConeReductions.liftKernel φ.toFun K) u p q =
+            lam * u p q) ∧
+      ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ u p q ≠ 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.ConeJointPBH.HasSheetEig
+
+/--
+info: 'Obelisk.Readings.ConeJointPBH.triP_eq_raw_masses' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeJointPBH.triP_eq_raw_masses
+
+/--
+info: Obelisk.Readings.ConeJointPBH.triP_eq_raw_masses {α : Type} [Lean.Grind.CommRing α] (half : α) (n k : Nat) (hk : k < n)
+  (u : Nat → Nat → α) :
+  Obelisk.Readings.ConeReductions.triP half n u k =
+    half *
+      ((Obelisk.Readings.ConeReductions.sumToG (k + 1) fun (q : Nat) => u k q) +
+        Obelisk.Readings.ConeSpectralPBH.sumRangeG k (n - k) fun (p : Nat) => u p k)
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeJointPBH.triP_eq_raw_masses
+
+/--
+info: 'Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero
+
+/--
+info: Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (uE uI : Nat → Nat → α)
+  (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+  (heigI :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) uI p
+            q =
+          lam * uI p q)
+  (hsum :
+    ∀ (k : Nat),
+      k < n →
+        Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uE k +
+            Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uI k =
+          0)
+  (hE0 : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → uE p q = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri n p q → uI p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero
+
+/--
+info: 'Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero_E
+
+/--
+info: Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero_E {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (uE uI : Nat → Nat → α)
+  (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+  (heigE :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) uE p
+            q =
+          lam * uE p q)
+  (hsum :
+    ∀ (k : Nat),
+      k < n →
+        Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uE k +
+            Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uI k =
+          0)
+  (hI0 : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → uI p q = 0) (p q : Nat) :
+  Obelisk.Readings.ConeReductions.inTri n p q → uE p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero_E
+
+/--
+info: 'Obelisk.Readings.ConeJointPBH.sheets_pbh_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeJointPBH.sheets_pbh_of_disjoint
+
+/--
+info: Obelisk.Readings.ConeJointPBH.sheets_pbh_of_disjoint {α : Type} [Lean.Grind.CommRing α]
+  (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (uE uI : Nat → Nat → α)
+  (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+  (heigE :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) uE p
+            q =
+          lam * uE p q)
+  (heigI :
+    ∀ (p q : Nat),
+      Obelisk.Readings.ConeReductions.inTri n p q →
+        Obelisk.Readings.ConeReductions.triOp n
+            (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) uI p
+            q =
+          lam * uI p q)
+  (hsum :
+    ∀ (k : Nat),
+      k < n →
+        Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uE k +
+            Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uI k =
+          0)
+  (hdisj :
+    ¬(Obelisk.Readings.ConeJointPBH.HasSheetEig φ n lam (Obelisk.Readings.ConeReductions.sheetLEKernel n) ∧
+        Obelisk.Readings.ConeJointPBH.HasSheetEig φ n lam (Obelisk.Readings.ConeReductions.sheetLITKernel n))) :
+  (∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → uE p q = 0) ∧
+    ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → uI p q = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeJointPBH.sheets_pbh_of_disjoint
+
+/--
+info: 'Obelisk.Readings.ConeJointPBH.cone_pbh_of_sheet_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.ConeJointPBH.cone_pbh_of_sheet_disjoint
+
+/--
+info: Obelisk.Readings.ConeJointPBH.cone_pbh_of_sheet_disjoint (n : Nat) (hn : 2 ≤ n) (lam : Rat)
+  (v : Obelisk.Readings.ProductChannel.Vec)
+  (heig :
+    ∀ (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat),
+      Obelisk.Readings.ProductChannel.validSite n s i j →
+        Obelisk.Readings.ProductChannel.L0 true n v s i j = lam * v s i j)
+  (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ProductChannel.finePooled n v k = 0)
+  (hmode :
+    lam = 0 ∨
+      ¬((∃ (u : Nat → Nat → Rat),
+            (∀ (p q : Nat),
+                Obelisk.Readings.ConeReductions.inTri n p q →
+                  Obelisk.Readings.ConeReductions.sheetLE n u p q = lam * u p q) ∧
+              ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ u p q ≠ 0) ∧
+          ∃ (w : Nat → Nat → Rat),
+            (∀ (p q : Nat),
+                Obelisk.Readings.ConeReductions.inTri n p q →
+                  Obelisk.Readings.ConeReductions.sheetLIT n w p q = lam * w p q) ∧
+              ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ w p q ≠ 0))
+  (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+  Obelisk.Readings.ProductChannel.validSite n s i j → v s i j = 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.ConeJointPBH.cone_pbh_of_sheet_disjoint

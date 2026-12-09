@@ -1,0 +1,88 @@
+{
+  "value_only_cone": "2401/4453",
+  "value_only_matched_flat_outer_bounds": [
+    "53641/100000",
+    "26823/50000"
+  ],
+  "value_only_matched_flat_from_width_bounds": [
+    "201984553864129/376547053864129",
+    "202019858330161/376582358330161"
+  ],
+  "one_shared_pad_late_to_early_power": {
+    "cone": [
+      "4571/25000",
+      "91473/500000"
+    ],
+    "matched_flat": [
+      "89279/500000",
+      "178729/1000000"
+    ]
+  },
+  "local_mixed_port_beta_bounds": [
+    "-715857/1010546288",
+    "-704679/1010725136"
+  ],
+  "one_active_mode": "1",
+  "homogeneous_value_only_rematch": {
+    "inward_shape_parameter_bracket": [
+      "-1/20",
+      "-3/100"
+    ],
+    "residual_T1_minus_T2_at_left": [
+      "1.969",
+      "2.094"
+    ],
+    "residual_T1_minus_T2_at_right": [
+      "-4.062",
+      "-3.941"
+    ],
+    "private_to_shared_width_ratios": [
+      [
+        "0.75110",
+        "0.77904"
+      ],
+      [
+        "1.33194",
+        "1.34547"
+      ]
+    ],
+    "tangential_energy_T_at_root": [
+      "844.827",
+      "875.597"
+    ],
+    "angular_energy_E_at_root": [
+      "393157.737",
+      "393189.797"
+    ],
+    "half_widths_at_root": {
+      "shared_s": [
+        "0.041389",
+        "0.042137"
+      ],
+      "angular_x": [
+        "0.002762",
+        "0.002763"
+      ],
+      "private_1_s": [
+        "0.031088",
+        "0.032826"
+      ],
+      "private_2_s": [
+        "0.055128",
+        "0.056694"
+      ]
+    },
+    "physical_pad_half_side": "1/1024",
+    "value_only_ratio_at_a_root": "2401/4453"
+  },
+  "assigned_pair_table_rivals": {
+    "OrderedTable": "2401/4453",
+    "FlatMeridian": "2401/4453",
+    "MatchedCylinder": "2401/4453",
+    "Cone3D": "2401/4453",
+    "MonotoneNull": "2401/4453",
+    "WeightedTable": "2401/4453",
+    "OrderedTableHalfDiagonal": "2401/4453",
+    "Cone3DExactArea": "2401/4453"
+  }
+}

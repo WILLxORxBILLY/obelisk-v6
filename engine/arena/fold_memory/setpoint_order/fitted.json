@@ -1,0 +1,125 @@
+{
+  "fit": "N=4 equal-half cone; arbitrary fitted conductances; two disconnected paths with split pad endpoints",
+  "clock_multiplier": 16,
+  "ports": [
+    {
+      "setpoint_depth": "3/8",
+      "bin": 1,
+      "traces": [
+        "private-E",
+        "private-I"
+      ]
+    },
+    {
+      "setpoint_depth": "1/2",
+      "bin": 2,
+      "traces": [
+        "shared-E",
+        "shared-I"
+      ]
+    }
+  ],
+  "volumes": {
+    "private-E": "0.1875",
+    "private-I": "0.1875",
+    "private1": "0.93175484685406259064042",
+    "private2": "1.49555342359064627480772",
+    "private3": "0.08519172955529113455186",
+    "shared-E": "0.3125",
+    "shared-I": "0.3125",
+    "shared1": "2.39509500725468944416504",
+    "shared2": "1.27372033982734426439319",
+    "shared3": "0.51868465291796629144177"
+  },
+  "edges": [
+    [
+      "private-E",
+      "private1",
+      "1.12223821580003342246234"
+    ],
+    [
+      "private-I",
+      "private1",
+      "1.12223821580003342246234"
+    ],
+    [
+      "private1",
+      "private2",
+      "6.23450403990629046287209"
+    ],
+    [
+      "private2",
+      "private3",
+      "0.22239444102268051088228"
+    ],
+    [
+      "shared-E",
+      "shared1",
+      "0.57069561658288689008663"
+    ],
+    [
+      "shared-I",
+      "shared1",
+      "0.57069561658288689008663"
+    ],
+    [
+      "shared1",
+      "shared2",
+      "1.36306112071371038202636"
+    ],
+    [
+      "shared2",
+      "shared3",
+      "0.39632935242008981090525"
+    ]
+  ],
+  "verification": {
+    "initial_return": "16/15",
+    "equilibrium": "10/77",
+    "interval_denominator": 10000000000,
+    "fitted_return_intervals": [
+      [
+        2826077466,
+        2826077467
+      ],
+      [
+        1839220974,
+        1839220975
+      ],
+      [
+        1552066316,
+        1552066317
+      ],
+      [
+        1437034361,
+        1437034362
+      ],
+      [
+        1382280476,
+        1382280477
+      ],
+      [
+        1352695354,
+        1352695355
+      ],
+      [
+        1335081609,
+        1335081610
+      ],
+      [
+        1323847704,
+        1323847705
+      ]
+    ],
+    "absolute_error_upper_numerators": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  }
+}

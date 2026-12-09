@@ -1,0 +1,1 @@
+Primitive determinant polynomial is irreducible modulo 113; degree preserved at 31. Therefore irreducible over Q and has no rational roots.

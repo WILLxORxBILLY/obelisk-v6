@@ -195,4 +195,28 @@ theorem cone_exterior_cylinder_volumes :
   simp only [exteriorMass, interiorMass, affineIntegral, Rat.div_def]
   grind
 
+/-- At every scale the two masses and their sum stand in `t : 2 : (2+t)`.
+Cross-multiplied, so the identity holds when either mass is zero. -/
+theorem partition_ratio (t y : Rat) :
+    interiorMass t y * 2 = exteriorMass t y * t ∧
+    (interiorMass t y + exteriorMass t y) * 2 =
+      exteriorMass t y * (2 + t) := by
+  simp only [interiorMass, exteriorMass, Rat.div_def]
+  grind
+
+/-- Dividing out `y³` leaves a function of the cutoff alone. -/
+theorem partition_scale_free (t y : Rat) (hy : y ≠ 0) :
+    interiorMass t y / y ^ 3 = interiorMass t 1 ∧
+    exteriorMass t y / y ^ 3 = exteriorMass t 1 := by
+  simp only [interiorMass, exteriorMass, Rat.div_def]
+  grind
+
+/-- The sum of the two fields equals the unit cylinder iff `t = 1` or `t = -3`.
+A nonnegative cutoff keeps only the shared unit. -/
+theorem sum_meets_unit_cylinder (t : Rat) :
+    interiorMass t 1 + exteriorMass t 1 = affineIntegral 0 1 0 1 ↔
+      t = 1 ∨ t = -3 := by
+  simp only [interiorMass, exteriorMass, affineIntegral, Rat.div_def]
+  grind
+
 end Obelisk.Volume

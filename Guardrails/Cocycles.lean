@@ -2535,3 +2535,122 @@ info: ObeliskV6.Cocycles.OrderThree.frustrated_not_trivial (c12 c23 c31 : Bool) 
 -/
 #guard_msgs in
 #check ObeliskV6.Cocycles.OrderThree.frustrated_not_trivial
+
+/-! ## ObeliskV6.Cocycles.Cyclic — `ObeliskV6/Cocycles/Cyclic.lean` -/
+
+/--
+info: def ObeliskV6.Cocycles.Cyclic.relabel : {n : Nat} → Nat → (Fin n → Fin n → Fin n → Int) → Fin n → Fin n → Fin n → Int :=
+fun {n : Nat} (k : Nat) (f : Fin n → Fin n → Fin n → Int) (a b c : Fin n) =>
+  have hn := ⋯;
+  f ⟨k * (↑a : Nat) % n, ⋯⟩ ⟨k * (↑b : Nat) % n, ⋯⟩ ⟨k * (↑c : Nat) % n, ⋯⟩
+-/
+#guard_msgs in
+#print ObeliskV6.Cocycles.Cyclic.relabel
+
+/--
+info: def ObeliskV6.Cocycles.Cyclic.betaRelabel : {n : Nat} → Nat → Fin n → Fin n → Int :=
+fun {n : Nat} (k : Nat) (x y : Fin n) => -((↑k : Int) * (↑(↑x : Nat) : Int) * (↑(k * (↑y : Nat) / n) : Int))
+-/
+#guard_msgs in
+#print ObeliskV6.Cocycles.Cyclic.betaRelabel
+
+/--
+info: 'ObeliskV6.Cocycles.Cyclic.carry_mul_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Cyclic.carry_mul_identity
+
+/--
+info: ObeliskV6.Cocycles.Cyclic.carry_mul_identity (n k b c : Nat) (hn : 0 < n) :
+  ObeliskV6.Cocycles.Cyclic.Q n (k * b % n) (k * c % n) + k * b / n + k * c / n =
+    k * ObeliskV6.Cocycles.Cyclic.Q n b c + k * ((b + c) % n) / n
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Cyclic.carry_mul_identity
+
+/--
+info: 'ObeliskV6.Cocycles.Cyclic.relabel_alg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Cyclic.relabel_alg
+
+/--
+info: ObeliskV6.Cocycles.Cyclic.relabel_alg (n k a b kaMod kaDiv abMod abDiv Qk Qbc kbDiv kcDiv kabDiv : Int)
+  (hcarry : Qk + kbDiv + kcDiv = k * Qbc + kabDiv) (hka : kaMod + n * kaDiv = k * a) (hab : abMod + n * abDiv = a + b) :
+  -(kaMod * Qk) -
+      (k * k * -(a * Qbc) + (-(k * b * kcDiv) - -(k * abMod * kcDiv) + -(k * a * kabDiv) - -(k * a * kbDiv))) =
+    n * (kaDiv * Qk + k * abDiv * kcDiv)
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Cyclic.relabel_alg
+
+/--
+info: 'ObeliskV6.Cocycles.Cyclic.relabel_h_cohomologous_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Cyclic.relabel_h_cohomologous_sq
+
+/--
+info: ObeliskV6.Cocycles.Cyclic.relabel_h_cohomologous_sq {n : Nat} (k : Nat) (a b c : Fin n) :
+  (ObeliskV6.Cocycles.Cyclic.relabel k ObeliskV6.Cocycles.Cyclic.h a b c -
+        ((↑k : Int) * (↑k : Int) * ObeliskV6.Cocycles.Cyclic.h a b c +
+          ObeliskV6.Cocycles.cob (ObeliskV6.Cocycles.Cyclic.betaRelabel k) a b c)) %
+      (↑n : Int) =
+    0
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Cyclic.relabel_h_cohomologous_sq
+
+/--
+info: 'ObeliskV6.Cocycles.Cyclic.h_order_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Cyclic.h_order_exact
+
+/--
+info: ObeliskV6.Cocycles.Cyclic.h_order_exact {n : Nat} (hn : 0 < n) (m : Int) :
+  (∃ (β : Fin n → Fin n → Int),
+      ∀ (a b c : Fin n), (m * ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % (↑n : Int) = 0) ↔
+    (↑n : Int) ∣ m
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Cyclic.h_order_exact
+
+/--
+info: 'ObeliskV6.Cocycles.Cyclic.relabel_neg_h_iff_sq_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Cyclic.relabel_neg_h_iff_sq_neg_one
+
+/--
+info: ObeliskV6.Cocycles.Cyclic.relabel_neg_h_iff_sq_neg_one {n : Nat} (hn : 0 < n) (k : Nat) :
+  (∃ (β : Fin n → Fin n → Int),
+      ∀ (a b c : Fin n),
+        (ObeliskV6.Cocycles.Cyclic.relabel k ObeliskV6.Cocycles.Cyclic.h a b c -
+              (-ObeliskV6.Cocycles.Cyclic.h a b c + ObeliskV6.Cocycles.cob β a b c)) %
+            (↑n : Int) =
+          0) ↔
+    (k * k + 1) % n = 0
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Cyclic.relabel_neg_h_iff_sq_neg_one
+
+/--
+info: 'ObeliskV6.Cocycles.Cyclic.chiral_iff_no_sqrt_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Cyclic.chiral_iff_no_sqrt_neg_one
+
+/--
+info: ObeliskV6.Cocycles.Cyclic.chiral_iff_no_sqrt_neg_one {n : Nat} (hn : 0 < n) :
+  (∀ (k : Nat),
+      ¬∃ (β : Fin n → Fin n → Int),
+          ∀ (a b c : Fin n),
+            (ObeliskV6.Cocycles.Cyclic.relabel k ObeliskV6.Cocycles.Cyclic.h a b c -
+                  (-ObeliskV6.Cocycles.Cyclic.h a b c + ObeliskV6.Cocycles.cob β a b c)) %
+                (↑n : Int) =
+              0) ↔
+    ∀ (k : Nat), k < n → (k * k + 1) % n ≠ 0
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Cyclic.chiral_iff_no_sqrt_neg_one

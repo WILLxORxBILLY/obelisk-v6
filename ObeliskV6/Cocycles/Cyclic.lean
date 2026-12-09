@@ -232,4 +232,177 @@ theorem lemma5_not_coboundary_Q :
     ¬ ∃ β : Fin 2 → Fin 2 → Rat, ∀ a b c, ∃ m : Int, (h a b c : Rat) / 2 - cob β a b c = m :=
   h_not_coboundary_Q (by decide)
 
+/-! ## 6. General-`n` chirality and automorphism action (`relabel_k h ≡ k² h + δβ mod n`) -/
+
+/-- Pull back a 3-cochain along multiplication by `k` on `ℤ/n`. -/
+def relabel (k : Nat) (f : Fin n → Fin n → Fin n → Int) (a b c : Fin n) : Int :=
+  have hn : 0 < n := Nat.lt_of_le_of_lt (Nat.zero_le _) a.isLt
+  f ⟨(k * a.val) % n, Nat.mod_lt _ hn⟩
+    ⟨(k * b.val) % n, Nat.mod_lt _ hn⟩
+    ⟨(k * c.val) % n, Nat.mod_lt _ hn⟩
+
+/-- Explicit 2-cochain witness `β_k(x, y) = −k · x · ⌊k y / n⌋` on `Fin n`. -/
+def betaRelabel (k : Nat) (x y : Fin n) : Int :=
+  -((k : Int) * (x.val : Int) * (((k * y.val) / n : Nat) : Int))
+
+/-- Carry identity for multiplication by `k`:
+`⌊((kb mod n) + (kc mod n))/n⌋ + ⌊kb/n⌋ + ⌊kc/n⌋ = k·⌊(b+c)/n⌋ + ⌊k·((b+c) mod n)/n⌋`. -/
+theorem carry_mul_identity (n k b c : Nat) (hn : 0 < n) :
+    Q n ((k * b) % n) ((k * c) % n) + (k * b) / n + (k * c) / n =
+      k * Q n b c + (k * ((b + c) % n)) / n := by
+  unfold Q
+  have h1 := Nat.mod_add_div (k * b) n
+  have h2 := Nat.mod_add_div (k * c) n
+  have h3 := Nat.mod_add_div (((k * b) % n) + ((k * c) % n)) n
+  have h4 := Nat.mod_add_div (b + c) n
+  have h5 := Nat.mod_add_div (k * ((b + c) % n)) n
+  have eqL : k * (b + c) =
+      (((k * b) % n + (k * c) % n) % n) +
+        n * (((k * b) % n + (k * c) % n) / n + (k * b) / n + (k * c) / n) := by
+    have step1 : k * (b + c) = ((k * b) % n + n * ((k * b) / n)) + ((k * c) % n + n * ((k * c) / n)) := by
+      rw [h1, h2, Nat.mul_add]
+    have step2 : (k * b) % n + (k * c) % n =
+        ((k * b) % n + (k * c) % n) % n + n * (((k * b) % n + (k * c) % n) / n) := h3.symm
+    grind
+  have eqR : k * (b + c) =
+      ((k * ((b + c) % n)) % n) +
+        n * (k * ((b + c) / n) + (k * ((b + c) % n)) / n) := by
+    have step1 : k * (b + c) = k * ((b + c) % n + n * ((b + c) / n)) := by rw [h4]
+    have step2 : k * ((b + c) % n) =
+        (k * ((b + c) % n)) % n + n * ((k * ((b + c) % n)) / n) := h5.symm
+    grind
+  have dL : (k * (b + c)) / n =
+      ((k * b) % n + (k * c) % n) / n + (k * b) / n + (k * c) / n := by
+    rw [eqL, Nat.add_mul_div_left _ _ hn, Nat.div_eq_of_lt (Nat.mod_lt _ hn)]
+    omega
+  have dR : (k * (b + c)) / n =
+      k * ((b + c) / n) + (k * ((b + c) % n)) / n := by
+    rw [eqR, Nat.add_mul_div_left _ _ hn, Nat.div_eq_of_lt (Nat.mod_lt _ hn)]
+    omega
+  omega
+
+theorem relabel_alg (n k a b kaMod kaDiv abMod abDiv Qk Qbc kbDiv kcDiv kabDiv : Int)
+    (hcarry : Qk + kbDiv + kcDiv = k * Qbc + kabDiv)
+    (hka : kaMod + n * kaDiv = k * a)
+    (hab : abMod + n * abDiv = a + b) :
+    -(kaMod * Qk) -
+      (k * k * -(a * Qbc) +
+        (-(k * b * kcDiv) - -(k * abMod * kcDiv) + -(k * a * kabDiv) - -(k * a * kbDiv))) =
+      n * (kaDiv * Qk + k * abDiv * kcDiv) := by
+  have e1 : kaMod = k * a - n * kaDiv := by omega
+  have e2 : abMod = a + b - n * abDiv := by omega
+  have e3 : Qk = k * Qbc + kabDiv - kbDiv - kcDiv := by omega
+  subst e1 e2 e3
+  grind
+
+/-- **Every `n ≥ 1`, every `k ≥ 0`:** `relabel_k h ≡ k² h + δ(β_k) (mod n)` at every tuple `(a,b,c)`. -/
+theorem relabel_h_cohomologous_sq (k : Nat) (a b c : Fin n) :
+    (relabel k h a b c - ((k : Int) * k * h a b c + cob (betaRelabel k) a b c)) % (n : Int) = 0 := by
+  have hn : 0 < n := Nat.lt_of_le_of_lt (Nat.zero_le _) a.isLt
+  have hcarry : ((Q n ((k * b.val) % n) ((k * c.val) % n) : Nat) : Int) +
+      (((k * b.val) / n : Nat) : Int) + (((k * c.val) / n : Nat) : Int) =
+      (k : Int) * ((Q n b.val c.val : Nat) : Int) +
+        (((k * ((b.val + c.val) % n)) / n : Nat) : Int) := by
+    exact_mod_cast carry_mul_identity n k b.val c.val hn
+  have hka : (((k * a.val) % n : Nat) : Int) + (n : Int) * (((k * a.val) / n : Nat) : Int) =
+      (k : Int) * (a.val : Int) := by
+    exact_mod_cast Nat.mod_add_div (k * a.val) n
+  have hab : (((a.val + b.val) % n : Nat) : Int) + (n : Int) * (((a.val + b.val) / n : Nat) : Int) =
+      (a.val : Int) + (b.val : Int) := by
+    exact_mod_cast Nat.mod_add_div (a.val + b.val) n
+  unfold relabel h cob betaRelabel
+  simp only [Fin.val_add]
+  have hdvd : (n : Int) ∣
+      (-((((k * a.val) % n : Nat) : Int) * ((Q n ((k * b.val) % n) ((k * c.val) % n) : Nat) : Int)) -
+        ((k : Int) * (k : Int) * -((a.val : Int) * ((Q n b.val c.val : Nat) : Int)) +
+          (-((k : Int) * (b.val : Int) * (((k * c.val) / n : Nat) : Int)) -
+           -((k : Int) * (((a.val + b.val) % n : Nat) : Int) * (((k * c.val) / n : Nat) : Int)) +
+           -((k : Int) * (a.val : Int) * (((k * ((b.val + c.val) % n)) / n : Nat) : Int)) -
+           -((k : Int) * (a.val : Int) * (((k * b.val) / n : Nat) : Int))))) :=
+    ⟨(((k * a.val) / n : Nat) : Int) * ((Q n ((k * b.val) % n) ((k * c.val) % n) : Nat) : Int) +
+     (k : Int) * (((a.val + b.val) / n : Nat) : Int) * (((k * c.val) / n : Nat) : Int),
+     relabel_alg _ _ _ _ _ _ _ _ _ _ _ _ _ hcarry hka hab⟩
+  exact Int.emod_eq_zero_of_dvd hdvd
+
+/-- **Exact order `n` of `[h]` (`n ≥ 1`):** `m · h` is a coboundary mod `n` iff `n ∣ m`. -/
+theorem h_order_exact (hn : 0 < n) (m : Int) :
+    (∃ β : Fin n → Fin n → Int, ∀ a b c, (m * h a b c - cob β a b c) % (n : Int) = 0) ↔
+      (n : Int) ∣ m := by
+  constructor
+  · rintro ⟨β, hβ⟩
+    by_cases hn1 : n = 1
+    · subst hn1; exact Int.one_dvd m
+    · let one : Fin n := ⟨1, by omega⟩
+      have hd := fsum_dvd (n : Int) (fun b => m * h one b one - cob β one b one)
+        (fun b => Int.dvd_of_emod_eq_zero (hβ one b one))
+      have hz : fsum n (fun b => cob β one b one) = 0 := loop_kills_coboundary β one one
+      have hv0 : fsum n (fun b => h one b one) = -1 := (loop_value one one).trans (by
+        show -(((1 : Nat) : Int) * ((1 : Nat) : Int)) = -1; rfl)
+      have hv : fsum n (fun b => m * h one b one) = -m := by
+        rw [fsum_mul, hv0]; omega
+      rw [fsum_sub, hz, hv, Int.sub_zero] at hd
+      exact Int.dvd_neg.mp hd
+  · rintro ⟨q, rfl⟩
+    refine ⟨fun _ _ => 0, fun a b c => ?_⟩
+    have h0 : cob (fun (_ _ : Fin n) => (0 : Int)) a b c = 0 := by simp [cob]
+    rw [h0, Int.sub_zero]
+    exact Int.emod_eq_zero_of_dvd ⟨q * h a b c, by grind⟩
+
+/-- **Automorphism vs mirror (`n ≥ 1`, any `k ≥ 0`):** `relabel_k h` is cohomologous to `−h` mod `n`
+if and only if `n ∣ (k² + 1)`. -/
+theorem relabel_neg_h_iff_sq_neg_one (hn : 0 < n) (k : Nat) :
+    (∃ β : Fin n → Fin n → Int, ∀ a b c, (relabel k h a b c - (-h a b c + cob β a b c)) % (n : Int) = 0) ↔
+      (k * k + 1) % n = 0 := by
+  have hiff : ((n : Int) ∣ (((k : Int) * k + 1) : Int)) ↔ (k * k + 1) % n = 0 := by
+    have hcast : (((k * k + 1 : Nat) : Int)) = (k : Int) * k + 1 := by push_cast; rfl
+    rw [← hcast, Int.dvd_iff_emod_eq_zero]
+    exact_mod_cast Iff.rfl
+  rw [← hiff, ← h_order_exact hn ((k : Int) * k + 1)]
+  constructor
+  · rintro ⟨β, hβ⟩
+    refine ⟨fun x y => β x y - betaRelabel k x y, fun a b c => ?_⟩
+    have d1 := Int.dvd_of_emod_eq_zero (hβ a b c)
+    have d2 := Int.dvd_of_emod_eq_zero (relabel_h_cohomologous_sq k a b c (n := n))
+    have hcob : cob (fun x y => β x y - betaRelabel k x y) a b c =
+        cob β a b c - cob (betaRelabel k) a b c := by
+      unfold cob; grind
+    have eq1 : (((k : Int) * k + 1) * h a b c - cob (fun x y => β x y - betaRelabel k x y) a b c) =
+        (relabel k h a b c - (-h a b c + cob β a b c)) -
+          (relabel k h a b c - ((k : Int) * k * h a b c + cob (betaRelabel k) a b c)) := by
+      rw [hcob]; grind
+    rw [eq1]
+    exact Int.emod_eq_zero_of_dvd (Int.dvd_sub d1 d2)
+  · rintro ⟨β, hβ⟩
+    refine ⟨fun x y => β x y + betaRelabel k x y, fun a b c => ?_⟩
+    have d1 := Int.dvd_of_emod_eq_zero (hβ a b c)
+    have d2 := Int.dvd_of_emod_eq_zero (relabel_h_cohomologous_sq k a b c (n := n))
+    have hcob : cob (fun x y => β x y + betaRelabel k x y) a b c =
+        cob β a b c + cob (betaRelabel k) a b c := by
+      unfold cob; grind
+    have eq1 : (relabel k h a b c - (-h a b c + cob (fun x y => β x y + betaRelabel k x y) a b c)) =
+        (relabel k h a b c - ((k : Int) * k * h a b c + cob (betaRelabel k) a b c)) +
+          (((k : Int) * k + 1) * h a b c - cob β a b c) := by
+      rw [hcob]; grind
+    rw [eq1]
+    exact Int.emod_eq_zero_of_dvd (Int.dvd_add d2 d1)
+
+/-- **All-`n` chirality theorem:** no relabelling `a ↦ k a` carries `h` to `−h` modulo coboundaries
+mod `n` if and only if `−1` is not a square mod `n` (`∀ k < n, (k² + 1) mod n ≠ 0`). -/
+theorem chiral_iff_no_sqrt_neg_one (hn : 0 < n) :
+    (∀ k : Nat, ¬ ∃ β : Fin n → Fin n → Int,
+      ∀ a b c, (relabel k h a b c - (-h a b c + cob β a b c)) % (n : Int) = 0) ↔
+      (∀ k : Nat, k < n → (k * k + 1) % n ≠ 0) := by
+  constructor
+  · intro hch k _ hk
+    exact hch k ((relabel_neg_h_iff_sq_neg_one hn k).mpr hk)
+  · intro hns k hrel
+    have hk := (relabel_neg_h_iff_sq_neg_one hn k).mp hrel
+    let r := k % n
+    have hr : r < n := Nat.mod_lt k hn
+    have hmod : (r * r + 1) % n = (k * k + 1) % n := by
+      have e1 : (r * r) % n = (k * k) % n := by
+        rw [Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod]
+      rw [Nat.add_mod, e1, ← Nat.add_mod]
+    exact hns r hr (hmod.trans hk)
+
 end ObeliskV6.Cocycles.Cyclic

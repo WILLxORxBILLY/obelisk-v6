@@ -1,0 +1,70 @@
+{
+  "spatial": {
+    "Cone3D": {
+      "cross_ratio_floor_millionths": 1755384,
+      "pattern": "ABCD"
+    },
+    "Cone3DExactArea": {
+      "cross_ratio_floor_millionths": 346746,
+      "pattern": "ABCD"
+    },
+    "FlatMeridian": {
+      "cross_ratio_floor_millionths": null,
+      "pattern": "AABB"
+    },
+    "MatchedCylinder": {
+      "cross_ratio_floor_millionths": null,
+      "pattern": "AABB"
+    },
+    "MonotoneNull": {
+      "cross_ratio_floor_millionths": null,
+      "pattern": "AA00"
+    },
+    "OrderedTable": {
+      "cross_ratio_floor_millionths": null,
+      "pattern": "AABB"
+    },
+    "OrderedTableHalfDiagonal": {
+      "cross_ratio_floor_millionths": null,
+      "pattern": "AABB"
+    },
+    "WeightedTable": {
+      "cross_ratio_floor_millionths": -57100,
+      "pattern": "ABCD"
+    }
+  },
+  "temporal": {
+    "Cone3D": {
+      "cross_ratio_floor_millionths": -1538176,
+      "pattern": "ABCD"
+    },
+    "Cone3DExactArea": {
+      "cross_ratio_floor_millionths": 112265,
+      "pattern": "ABCD"
+    },
+    "FlatMeridian": {
+      "cross_ratio_floor_millionths": 269369,
+      "pattern": "ABCD"
+    },
+    "MatchedCylinder": {
+      "cross_ratio_floor_millionths": 136117,
+      "pattern": "ABCD"
+    },
+    "MonotoneNull": {
+      "cross_ratio_floor_millionths": null,
+      "pattern": "AAAA"
+    },
+    "OrderedTable": {
+      "cross_ratio_floor_millionths": 1386885,
+      "pattern": "ABCD"
+    },
+    "OrderedTableHalfDiagonal": {
+      "cross_ratio_floor_millionths": 269369,
+      "pattern": "ABCD"
+    },
+    "WeightedTable": {
+      "cross_ratio_floor_millionths": 369401,
+      "pattern": "ABCD"
+    }
+  }
+}

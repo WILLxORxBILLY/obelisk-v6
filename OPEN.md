@@ -5,9 +5,12 @@ header says the same.
 
 ## Between the primitives and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion
-  ring) with an object of `Obelisk/`. The two files that join the libraries do it under a stated
-  choice: `Bridges.Meridian` (a grid of levels on one meridian) and `Bridges.Exchange` (a labelling
-  of grid points by `ℤ/n ⊕ ℤ/n`). The primitives give order and no group law.
+  ring) with an object of `Obelisk/` without a declared choice. Five files under `ObeliskV6/Bridges/`
+  join the libraries under stated choices or cited hypotheses: `Bridges.Meridian` (a grid of levels
+  on one meridian), `Bridges.CellKernel` (missing squares on that grid), `Bridges.Exchange` (a
+  labelling of grid points by `ℤ/n ⊕ ℤ/n`), `Bridges.IsingExchange` (taking `Cited.ENO.GradeOneClass`),
+  and `Bridges.PermanentBridge` (linking `Readings.NullPermanent` to `Tables.perm`). The primitives
+  give order and no group law.
 - Under that labelling the boundary is the diagonal and is not a Lagrangian subgroup
   (`Bridges.Exchange.diagonal_not_isotropic`). So "a Lagrangian subgroup is a way the two fields
   meet" is not a theorem here, and under this labelling it is false of the boundary itself. At
@@ -27,14 +30,12 @@ header says the same.
   that over all tables on the cells they are exactly the combinations of `topRow` and `hook`. The
   signs `(n−1)(n−2)/2 + 1` positive and `2n − 4` negative are computed exactly for `n = 3, …, 7`
   and not proved.
-- Not in Lean (computed exactly for `n = 3, …, 7`, and by a short hand argument for every `n`):
-  `perm(J + s·hook + u·topRow) = n! + u·(n − 1)!`. So every `σ_k` with `k ≥ 2` vanishes on the
-  whole null space of `σ₂` on the cells. Hand argument: both tables live on row 0 and the last
-  column (the cells nearest `A` and the cells on the cylinder), so a matching uses at most two of
-  their entries, and `σ₂` of such a table is (row-0 sum without the last column) × (last-column
-  sum without row 0), whose first factor is 0. The tables on row 0 and the last column with total
-  0 and that first factor 0 form a family of dimension `2n − 3`: the "hook" family of the
-  level-space work on L-gct-086 (see "Bethe permanent and L-gct-086" below).
+- Proved in Lean core (`Obelisk.Readings.NullPermanent` + `ObeliskV6.Bridges.PermanentBridge`):
+  `perm(J + s·hook + u·topRow) = n! + u·(n − 1)!` for every `n = k + 2 ≥ 3` (`perm_null_plane`),
+  and `perm(J + T) = n!` for every border-hook perturbation `T` on row 0 and column `n − 1` with
+  zero total and zero interior row-0 sum (`perm_border_hook_level`). Still prose, not formalized:
+  the `(2n − 3)` dimension count of the border-hook family and the formal identification of higher
+  elementary permanent coefficients `σ_k` (`k ≥ 2`).
 - `Obelisk.Readings.CellTouching` tries the touching rules that use only the setpoints (intervals
   meet; a shared setpoint depth). Under both, every two cells are two steps apart, so the
   commutator cone says nothing after two commutators. A cone exists once a scale is chosen:
@@ -63,7 +64,7 @@ header says the same.
 - Every Lean file of obelisk-v5 `main` (`cfbdb4f`) is now here, with the Lean files of v5 PRs #70
   and #71, of the branch `claude/project-thread-m20e8n`, and of the v5 locality workspace
   (`Readings/Pairing/`; see `README.md`). The Lean of obelisk-v3 is here as
-  `ObeliskV6/Analysis/V3/` (37 modules, own geometry, namespaces `ObeliskV3`, `ObeliskV3M`).
+  `ObeliskV6/Analysis/V3/` (38 modules, own geometry, namespaces `ObeliskV3`, `ObeliskV3M`).
   The Lean of obelisk v1 (`obelisk-theory`) is here as `ObeliskV6/Analysis/V1/` (115 modules,
   namespace `ObeliskV1`), with the five modules of v1 branch `claude/polarity-axes-488038`
   (`Polarity`, `GapSelection`, `Collapse`, `MirrorMeasure`, `FourChannels`) that v3 kept unbuilt.
@@ -99,20 +100,82 @@ header says the same.
   entropy. That the loss is the entropy the fold adds is the standard qubit identity, not a
   theorem here. The two numeric values (`0.143156` and `0.176398` bits) are a check in the module
   header, not theorems.
+- `Analysis.Substrate` (13 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+  `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
+  `PrimitivesBridge`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
+  `QuadraticLaw E` (`x² = 2τ(x)x − q(x)e`), it proves `u ∘ v ∈ ℝ e` on `ker τ`,
+  positive-definiteness of the trace bilinear form, operator-trace identity
+  `Tr(L_{x ∘ y}) = dim E · metric` (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`,
+  `trace_leftMul_mul`, `leftTraceForm_eq_trace_leftMul_mul`), cone angle `cos² θ = 1/2`
+  (`unit_idempotent_cos_sq`), equal-length orthogonal exterior setpoint arms
+  (`setpoint_arm_norm_sq`, `setpoint_arm_orthogonal`), arbitrary-dimension convex polarity
+  `CylinderBall = (ConeBall)°` (`cylinder_iff_polar`), flat lateral first fundamental forms
+  (`coneChart_flat`, `cylinderChart_flat`), non-vacuity on `ℝ³` (`spin3Law_formallyReal`),
+  `MeasureTheory` pushforward volumes `π/3, 2π/3, π` (`1 : 2 : 3`) on `Spin3`
+  (`derived_volume_1_2_3`), group isomorphism `Aut₁(J) ≃* SO(ker τ)` (`autOneEquivSpecialOrth`),
+  dimension forcing `dim(ker τ) = 2` and `dim E = 3` from nontrivial abelian `Aut₁(J)`
+  (`finrank_traceKer_eq_two_of_autOne_nontrivial_abelian`,
+  `finrank_eq_three_of_autOne_nontrivial_abelian`), canonical `QuadraticLaw` + normalized trace
+  extraction `τ(x) = Tr(L_x) / dim E` from the pure subspace condition
+  `∀ x, ∃ a b : ℝ, x² = a • x + b • e` with `e ≠ 0` (`SubspaceQuadraticLaw.toQuadraticLaw`,
+  `trace_leftMul`, `SubspaceQuadraticLaw.trace_eq_normalized_leftMul_trace`), and an explicit
+  apex-centered meridian bridge to `Obelisk/Primitives.lean` (`PrimitivesBridge`: `meridianField`
+  maps `Obelisk.apex` to `0`, identifies `Obelisk.swap` with Jordan multiplication `L(μ θ)`
+  (`meridianField_swap_eq_mul`), classifies `InInterior` (`J.norm > 0`), `OnLateralInterface`
+  (rank-1 `c₊` ray, `J.norm = 0`), `IsCell` (`J.norm ≤ 0`), and `InStrictExterior`
+  (`Substrate.Exterior`), and proves the cross-meridian bilinearity no-go
+  `no_bilinear_mul_for_l1PlanewiseSquare` showing the `ℓ₁` square-pyramid planewise square map
+  satisfies `sq x ∈ ℝ e + ℝ x` globally yet admits no bilinear product).
+  Scope / not in Lean here: `Obelisk/Primitives.lean` indexes meridians by a bare type `Θ` with no
+  cross-meridian linear structure, so linear primitives and pooled readings alone underdetermine
+  cross-meridian bilinearity (`mul_add`); deriving `QuadraticLaw` from a convex cone with unit `e`
+  requires an added cross-meridian symmetry hypothesis (e.g. boundary-ray transitivity of cone
+  automorphisms fixing `e`, via compact-stabilizer Haar averaging), and `1 : 2 : 3` (`1 : d : d + 1`
+  across general gauge cones) characterizes horizontal dimension `d = 2` rather than circularity.
 
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule
   category (ENO arXiv:0909.3140v2, Section 6, Cor. 1.2, Prop. 10.8, Ex. 9.4).
 
-## Checked for small cases only
-- `Forms.Hyperbolic`: each `L_d` has `n` elements, and every Lagrangian subgroup is an `L_d`:
-  `n ≤ 7`. For general `n` the second is `Cited.ENO.Prop_10_3_cyclic` (ENO Prop. 10.3). The first
-  has no proof and no citation for general `n`.
-- `Forms.PrimeSquare`: one Lagrangian subgroup of `(ℤ/p², kx²/p²)`: `p = 3, 5, 7`.
-- `Fusion.TermCount`: `#Hom(ℤ/m, ℤ/N) = gcd(m, N)`: `m, N ≤ 12`. The one-term rule: 8 homology
-  types, `N = 2, 3`.
+## Generalizations of earlier small-case checks (and one remaining small-case check)
+- `Forms.Hyperbolic`: `Ld_size_all` and `all_are_Ld_all` now prove `|L_d| = n` and exhaustive
+  classification `L = L_d` for every `n` (discharging `Cited.ENO.Prop_10_3_cyclic_all`).
+- `Forms.PrimeSquare`: `p2_unique_all` now proves uniqueness of the Lagrangian subgroup of
+  `(ℤ/p², kx²/p²)` for every prime `p`.
+- `Fusion.TermCount`: `homCount_eq_gcd` and `one_term_iff_all` now prove `#Hom(ℤ/m, ℤ/N) = gcd(m, N)`
+  and the one-term rule for every `m, N ≥ 1`.
 - `Cocycles.Hexagon`: no braiding for `h` on ℤ/3. For other odd `n`: not proved.
+
+## Track T: `Cone3D(n)` product-channel & observability (proved for all `n` vs remaining bottleneck)
+- **Proved for all `n` in Lean 4 core (`Obelisk.Readings.ProductChannel`, `Obelisk.Readings.Observability`, `Obelisk.Readings.RingChains`, `Obelisk.Readings.ConeReductions`, `Obelisk.Readings.ConeSpectralPBH`, `Obelisk.Readings.ConePBHClosure`, `Obelisk.Readings.ConeJointPBH`)**:
+  - `ProductChannel` (all `n = 4m ≥ 4`, all finite `g`): `finePooled_L1_zero` (`Q_fine L_1 = 0`), strict affinity `Q_4 L(g)^2 δ = S_0 + g r_1` (Check R), closed-form nonzero order-2 separation `P1_prep_diff_order_two_nonzero`, block factorization `P2`, and all-order flat tie `P3_flat_all_orders_zero`.
+  - **Algebraic observability vs numerical conditioning & rival scope**: `Track T` studies exact algebraic Kalman observability `⋂_{k ≥ 0} ker(R L^k)` for a known generator `L` over `ℚ`. On the half-diagonal two-sided hosts and welded cylinder, `Cone3D(n)` achieves `0` blind dimensions (at tested sizes and in the single-sheet / core-chain theorems below) against `n²` on `FlatMeridian(n)` and `(n − 1)²` on `MatchedCylinder(n)` (`OrderedTable` with full diagonal cells and `WeightedTable` also have `0` blind, whereas `OrderedTableHalfDiagonal` has `C(n, 2)` blind). In floating-point / noisy measurements, full fine-cell Krylov inversion is exponentially ill-conditioned (`κ ~ 9.14^n`), while low-order derivatives (`P1`) and slow continuum pairing modes remain well-conditioned.
+  - `FlatMeridian(n)` (all `n ≥ 1`, all finite `g`): `R L(g)^k = K^k R`, dynamic blind space `= ker R` (`flat_iter_autonomous`, `flat_blind_iff_ker_R`).
+  - `MatchedCylinder(n)` (all `n ≥ 2, g = 0`): rank freezes at `2n − 1` after `k = 1`, blind dim `(n − 1)^2` (`cylinder_rank_freezes`, `cylinder_first_rung_surjective`).
+  - `Cone3D(n)` first two rungs & propagation (all `n ≥ 2, g = 0`): `R L_0 = K R + D`, order-1 odd surjectivity and even darkness (`cone_first_rung_odd_surjective`, `cone_even_ker_dark_order1`), plaquette propagation from distance `d` (`extPlaq_propagates`, `intPlaq_propagates`), and order-2 full even / `W_1` closure (`rank [R; R L_0; R L_0^2] = 3n − 2`, `even_order2_full_rank`, `cone_second_rung_W1_full_rank`).
+  - **Core Lemma `(M-ring)`** (all `b ≥ 1`, `n = b + 1 ≥ 2, g = 0`): single-chain cyclicity of `s` for both core ring chains `T_E` and `T_I` (`ring_TE_cyclic`, `ring_TI_cyclic`), 2-adic spectral coprimality `gcd(charpoly(T_E + 4I), charpoly(T_I + 4I)) = 1` (`ring_charpoly_coprime`), and full joint Krylov rank `2b` (`ring_pair_observable`).
+  - **Exact M2 reductions (`Obelisk.Readings.ConeReductions`, `proved for all n`)**:
+    - Exact Schur reduction on `T_n = I ⊔ O` with invertible lower-triangular outer sensor block `P_O` (`det(P_O) = 2^{−(n−1)}`, `POInvApply_triPI_eq`, `schur_eigen_reduction`, `schur_coprime_excludes_nonzero_eigenvector`): any `P`-blind eigenvector `(C v = λ v, P v = 0)` on `T_n` reduces to an eigenvector of the `n(n − 1)/2 × n(n − 1)/2` Schur operator `S_C = C_II − C_IO P_O^{-1} P_I` with the same eigenvalue `λ` (and cannot exist when `gcd(χ(C), χ(S_C)) = 1`).
+    - Exact sheet split (`L0_E_eq_sheetLE`, `L0_I_eq_sheetLIT`, `finePooled_eq_triP`) and exact Krylov–defect row-space / linear-independence equivalence (`cone_krylov_rowSpace_equiv`, `cone_krylov_linear_indep_equiv`).
+    - Two-sheet `λ = 0` closure on `Cone3D(n)` (`∀ n ≥ 2`): `ker(L_0) ∩ ker(R) = {0}` via exact `2 × 2` boundary determinant `(n − 1)^2 / 16 > 0` (`cone_L0_ker_cap_finePooled_eq_zero`).
+  - **Unconditional Single-Sheet PBH Closure for BOTH Sheets (`Obelisk.Readings.ConeSpectralPBH`, `Obelisk.Readings.ConePBHClosure`, `proved for all n ≥ 2`, arbitrary integral domain `α` with `RatHom α`, including `ℚ, ℝ, ℂ` and `λ = 0`)**:
+    - Exact bond-coordinate `R L_0 = K R + D` identities (`bondCoord_coneDE_density`, `bondCoord_coneDIT_density`), Schur-lift outer-row defect compatibility (`schur_outer_defect_compat_LE`, `schur_outer_defect_compat_LIT`), and maximal-index two-cell boundary closure (`sheetLE_blind_max_j_eq_zero`, `sheetLE_pbh_n4`).
+    - **Full `sheetLE` single-sheet PBH for all `n ≥ 2`** (`sheetLE_pbh_all`, `sheetLE_pbh_rat_all`): summing the density eigenvalue equations across each row `p` telescopes all horizontal fluxes to zero; combined with `coneDE = 0` and `triP(n − 1) = 0`, the row sums `S(p)` satisfy a 1D balance whose only solution is `S ≡ 0` for every `λ` (including `λ = 0`), forcing `x(p, p) = 0` everywhere on the diagonal and `v = 0` on `T_n` via `sheetLE_prefix_zero_succ`.
+    - **Full `sheetLIT` single-sheet PBH for all `n ≥ 2`** (`sheetLIT_pbh_all`, `sheetLIT_pbh_rat_all`): exact column mirror on `C(q) = ∑_{p=q}^{n-1} y(p, q)` with `coneDIT = 0` and `triP(0) = 0`, forcing `C ≡ 0`, `y(q, q) = 0` on the diagonal, and `v = 0` on `T_n` via `sheetLIT_suffix_zero_pred`.
+    - **Exact two-sheet `Cone3D(2)` PBH over `ℚ`** (`cone_pbh_n2`, via exact Bezout identity `(3λ + 7)(3λ² + 23λ + 40) − (3λ + 11)(3λ² + 19λ + 24) = 16`).
+    - **Formal Two-Sheet Reduction Eliminating Simplicity `(S1)` (`Obelisk.Readings.ConeJointPBH`, `proved for all n ≥ 2`)**: `triP_eq_raw_masses` (bin `k` of `triP` equals half the sum of raw row mass `k` and raw column mass `k` with zero diagonal correction), `sheets_pbh_of_one_zero` / `sheets_pbh_of_one_zero_E`, `sheets_pbh_of_disjoint` (polymorphic over `[Lean.Grind.CommRing α]` with `RatHom α` + integral domain), and `cone_pbh_of_sheet_disjoint` (for `Cone3D(n)`, `L_0 v = λ v ∧ finePooled v = 0 ∧ (λ = 0 ∨ no shared sheet eigenvalue at λ) ⇒ v = 0`, formally removing simplicity `(S1)`).
+- **Exact computational certificates (`exact over Q at sizes`)**:
+  - `engine/arena/certs/pbh/` (`verify_schur.py`, `REPORT.md`): at `g = 0`, `det(P_O) = 2^{−(n−1)}`, `gcd(χ(L_E), χ(S_E)) = 1`, `gcd(χ(L_I^T), χ(S_IT)) = 1`, and `gcd(χ(L_E)/x, χ(L_I^T)/x) = 1` over `ℚ` verified at `n = 2..18`.
+  - `engine/arena/certs/allg/` (`ALLG.md`, `allg_main.py`, `verify_witness.py`): `Cone3D(n)` observability matrix `O_{n+2}(g)` has full column rank `N = n² + n` for **every rational partner strength `g ∈ ℚ`** (`exact over Q at sizes` `n = 4, 5, 6`, via irreducible `ℚ[g]` minor determinants of degrees `31, 57, 96` with no rational roots; plus symbolic `ℚ(g)` rank `6, 12` at `n = 2, 3`).
+- **Remaining open bottleneck & concrete obstructions (`conjectural` for general `n`; `exact over Q at sizes` `n ≤ 18` at `g = 0`, `n ≤ 6` for all `g ∈ ℚ`; `modular-exact at sizes` `n ≤ 14`)**:
+  - **What remains open for general `n`** (Gap #1 single-sheet PBH `(S3)` is **CLOSED** for both sheets for all `n ≥ 2`, and simplicity `(S1)` is **eliminated** by `cone_pbh_of_sheet_disjoint`):
+    1. **Two-sheet joint PBH for `n ≥ 3`** (`L_E u = λ u, L_I^T v = λ v, triP(u + v) = 0, λ ≠ 0 ⇒ u = v = 0`): equivalently, excluding cross-sheet cancellation at a shared nonzero eigenvalue `λ` — which follows directly from **`(S2)`** (`gcd(χ(L_E)/x, χ(L_I^T)/x) = 1`, verified `exact over Q at sizes` `n = 2..18`) via `cone_pbh_of_sheet_disjoint` (or via a direct non-spectral / 2D joint-PBH proof).
+    2. Full `Cone3D(n)` Krylov staircase `min(n + k(n − 1), n(n + 1))` for `k ≥ 3` and Core Lemma `(M)` for general `n` (and `allg` for general `n`).
+  - **Proved mathematical obstructions (do not reopen failed proof templates)**:
+    1. **2-adic / fixed-prime modular separation fails on 2D sheets**: `χ(L_E)/x ≡ χ(L_I)/x (mod 2)` (`n = 2..5`), and `χ(S_E)` / `χ(S_IT)` factor with small factors mod small primes `p`, so fixed-prime congruences cannot prove `S2` for all `n`.
+    2. **`S_C` is non-symmetric and non-interlacing**: the Schur update `− C_IO P_O^{-1} P_I` has rank `≤ n − 1`, is supported on row `p = n − 2`, and couples boundary indices globally, breaking self-adjointness, Sturm eigenvalue interlacing, and global interval separation (`engine/arena/certs/pbh/REPORT.md`).
+    3. **Rayleigh bounds, uncoupled 1D mass balance, raw-mass `triP`, higher flat moments, and raw Green's form do not close two-sheet joint PBH**: at `n = 6`, the `sheetLE` spectrum reaches `≈ −7.59`; the coupled 1D mass-balance system `(S, C, δ)` alone has `2n` equations in `3n − 1` unknowns; `triP_eq_raw_masses` shows `triP` weights cells by raw mass (not `1/vol`) and is annihilated by mean-zero 2-cycles; higher `q`-moments along flat rows do not close because vertical flux introduces a new moment field; raw Green's form `(L_E u)·v − u·(L_I^T v)` does not cancel into a pure boundary/sensor form; and for `n = 3..6` both `χ(L_E)/x` and `χ(L_I^T)/x` are full-degree `n(n + 1)/2 − 1` irreducible polynomials over `ℚ` (with strictly higher `(2n − 1)`-adic denominators on `L_E` than `L_I^T`, e.g. `5² vs 5¹`, `7³ vs 7¹`, `11⁵ vs 11¹`).
 
 ## Cited, with no Lean statement
 - `Cocycles.Cyclic`: that `h` generates `H³(ℤ/n, U(1))`.
@@ -129,7 +192,6 @@ header says the same.
 
 ## Argued, not proved
 - `Tables`: the signature of `Q` on the whole space; permutation invariance of the permanent.
-- `Fusion.TermCount`: the one-term rule for every `N ≥ 2`.
 - Lattice points of a rational circular cone (`research/cone-lattice-deficit/`): the count loses
   `κ(a)·T^{3/2}` against the volume terms, with `κ` in closed form (`κ ≈ 2.1764` at slope 1). A
   proof sketch and exact counts to `T = 20,000`; re-checked at five slopes on 7 December. Not in
@@ -144,9 +206,8 @@ header says the same.
   equal) and `Fusion.Convolution.S` (weaker assumptions). `Cocycles.Hexagon.hex2` repeats
   `Cocycles.BraidedZ2.hexOK` in another encoding.
 - The blueprint chapters follow the layers of `ObeliskV6/`. `Obelisk/` has no blueprint chapter.
-- The guard files were generated by scripts that are not in the repository. A generator for the
-  Bethe modules exists outside it; as written, it rewrites the whole of `Guardrails/Analysis.lean`
-  from the Bethe modules only and would drop the entries of `FoldBit` and `LogBarrier`.
+- Guard generation is now in-repo via `scripts/guardgen.py` (which appends `#print`,
+  `#print axioms`, and `#check` guards non-destructively without touching existing entries).
 - The same fact under two names: `Readings.Block` and `Readings.MatrixChart` both give
   `2 · det = permAt − 2`; `Readings.Block.tie_iff_det_zero` and `Analysis.Bethe.ratio_eq_two_iff`
   both state the 2×2 tie.
@@ -162,17 +223,20 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   Only the counts are here (`Forms.Hyperbolic`, `Forms.Bilinear`).
 - The signed swap `(a, α) ↦ (α, −a)` and the plain swap are in `Readings.Block` for one copy of
   `ℤ/n`. For a general finite abelian `A`: not done.
-- Chirality: `Cocycles.Z3.mirror_not_relabelling` proves `h` and `−h` are different classes not
-  related by any relabelling, for `n = 3`. For general `n` (a relabelling `a ↦ ka` multiplies the
-  class by `k²`, *cited*): not done.
-- PR #3 (open): "the label sector is the open constrained chain; end response". It computes when
-  and how much a local write at one end is felt at the other (kernel-checked for `L ≤ 7`), the
-  only computed local-Hamiltonian response so far. Its allowed band comes from a ratio rule
-  (`ρ = 2`); its file name collides with Lemma 8.
-- PR #2 (open, Python): spin boundaries as self-dual codes in `(ℤ/4)^{2d}`; two supersymmetric
+- Chirality: `Cocycles.Z3.mirror_not_relabelling` covers `n = 3`, and `Cocycles.Cyclic` now
+  proves the general-`n` relabelling law `relabel_h_cohomologous_sq` (`a ↦ ka` scales `h` by `k²`),
+  exact order `h_order_exact`, and `chiral_iff_no_sqrt_neg_one`. That `h` generates `H³(ℤ/n, U(1))`
+  remains cited.
+- Open constrained chain end-response (formerly PR #3, now closed and ported into
+  `Obelisk/Readings/Pairing/Chain.lean` `EndResponse`): proves `even_orders_vanish` for all `L`
+  and closed-form responses at orders `2L + 1`, `2L + 3`, `2L + 5` (with `L ≤ 7` checks). Its
+  allowed band comes from a ratio rule (`ρ = 2`).
+- Spin boundaries as self-dual codes in `(ℤ/4)^{2d}` (formerly PR #2, now closed and landed in
+  `research/code-boundaries/` with Orbit 475's all-weight Witten index `Z₁₁ = 288` proved in
+  `ObeliskV6/Forms/SpinOrbit475.lean`); two supersymmetric
   boundaries compared; *candidate*: the junction of two boundaries `C, D` has squared size
   `4^d / |C ∩ D|`, which is 2 for the pair studied, the squared size of `N` in Lemma 3. Its source
-  paper (arXiv:2612.06187) was not read here.
+  paper (arXiv:2612.06187) was not read in full here.
 - A fermion target with a checkable count (arXiv:2011.11165: one boson-only order and two
   fermion-only orders), cited only on the PR #3 branch.
 - Which braided structures on ℤ/2 are symmetric, and the one fermion: now in Lean
@@ -202,7 +266,8 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   Lean. Which graph the fields give is open: the setpoint-only rules give no cone
   (`CellTouching`); a ratio rule gives one (`ScaleCone`). *Candidate*: `ρ` is a unit of the
   scale gauge, as the slope is, and not a free parameter.
-- No law of time is recorded (unitary or heat).
+- No law of time is chosen by the primitives (heat transport and unitary evolutions are carried only
+  as declared readings in `Obelisk/Readings/` and `engine/`).
 
 ### Readings that need a metric or a measure
 - The interface turns by `(2 − √2)π` once round the axis, concentrated at `A`; the two holonomy
@@ -252,8 +317,10 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - Crossings plus nestings depend only on the two endpoint lists; crossing minus nesting vanishes
   for every product density on the staircase.
 - The flat fold law with half-weight boundary cells (v1 `TheWall.lean`; false with whole cells).
-- The mirror as a sheared swap of boundary data, the shear set by ring weight; pooled readings
-  separate pairings only through ring weight.
+- The mirror as a sheared swap of boundary data, the shear set by ring weight; on the equal-half
+  two-sided host, ring weight suffices for pooled readings to separate pairings (anisotropic flat
+  rates or full-weight diagonal tables also separate, so ring weight is sufficient rather than
+  globally necessary across all conventions).
 - Which cells act on the interior (activation).
 
 ### Bethe permanent and L-gct-086
@@ -461,6 +528,31 @@ Paths are under `tree/` on that branch.
 - meridian (`MEANING.md`, `notes/`): ArkenOS's orienting board of October–November, not Obelisk
   mathematics. Its 1,269-file
   `collection/` was not read file by file.
+
+### Empirical tests in obelisk-v2's lab (21–23 November; never merged)
+The code is on obelisk-v2 branch `archive/mac-local-20261207` under `tree/lab/`; the results
+were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-20261209`,
+`tree/.codex/memories/MEMORY.md`). All *computed*, by agents; none reviewed.
+- One-sector L3 census (`lab/one_sector_census`): an 8-sector ring, weights in `{0, 1/8, 1/4}`,
+  four opposite-pair sums and one addressed local return, over all 4,801 ambiguous
+  configurations with equal probe budgets. Adaptive choice recovered L3 in 1,046/4,801; fixed
+  probes 305/4,801. A matched Bayesian policy with the same access tied on all 314 signatures.
+  126 signatures (2,455 scaffolds) can never be resolved with one address.
+- Operativity reading (`lab/operativity_readings`): a valid zero reading is evidence; a blocked
+  reading is not (prior union `0` then local `+1` settles at `(3/7, −1/7)`; blocking the union
+  gives `(1/2, 0)`). In a Gaussian realisation the matched Bayesian solver ties the feedback
+  loop, so any advantage has to come from what is acquired, not from inference.
+- Disjoint-patch feedback loop (`lab/constraint_field`): local relaxation equals sequential
+  Gaussian conditioning (46 checks, largest gap `5.4e−10`).
+- Oxford battery inverse (`lab/battery_inverse`): six voltage readings, five unseen cells, 150
+  discharges. Field ensemble RMSE 9.71 mAh against 13.82 conventional; cell-level sign-flip
+  `p = 0.19`. The gain follows the charge-based representation; removing the cone overlap term
+  moved 9.71 to 10.28, and a conventional solver reproduced the field. No cone-specific
+  advantage shown.
+- IANA time-zone replay (`lab/alpha_research`): the conical certificate procedure tied an
+  ordinary interval reconciler (6,589 range calls each). The remaining headroom over a simple
+  historical learner is at most 3.9%. Verdict of that review: evidence for feedback under overlap
+  and for higher-order observability, none for cone-specific superiority.
 
 ### Candidate laws from obelisk-v1 to v3 (each answers an open choice; none is forced)
 - The qubit chart (v3 `Lenses/QubitChart.lean`, no Mathlib): squared coherence `= d·(r + D)`;

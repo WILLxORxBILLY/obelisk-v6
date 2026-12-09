@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 8506 theorems, 2675 definitions locked, 1 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9208 theorems, 2996 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -11056,6 +11056,4069 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
       Obelisk.CliffordCube.dot v.length (Obelisk.CliffordCube.action v g) f
   ```
 
+### Obelisk.Readings.Pairing.Chain
+`Obelisk/Readings/Pairing/Chain.lean`
+Definitions locked: `Cfg`, `cfgs`, `ok`, `fib`, `dec`, `pop`, `diff`, `adj`, `St`, `init`, `step`, `walks`, `recv`, `pair`, `pascal`, `a`, `b`, `entry`, `Par`, `dfact`, `secondVals`, `oddHarm`, `diffN`, `Mat`, `Hm`, `Pm`, `mmul`, `comm`, `adk`, `entryC`.
+- `ObeliskPairing.Chain.Chain.EndResponse.cfgs_length` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.cfgs_length (L : Nat) :
+    (ObeliskPairing.Chain.Chain.EndResponse.cfgs L).length = ObeliskPairing.Chain.Chain.EndResponse.fib (L + 2)
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.ok_tail` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.ok_tail (x : Bool) (t : ObeliskPairing.Chain.Chain.EndResponse.Cfg) :
+    ObeliskPairing.Chain.Chain.EndResponse.ok (x :: t) = true → ObeliskPairing.Chain.Chain.EndResponse.ok t = true
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.ok_false_cons` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.ok_false_cons (t : ObeliskPairing.Chain.Chain.EndResponse.Cfg) :
+    ObeliskPairing.Chain.Chain.EndResponse.ok t = true → ObeliskPairing.Chain.Chain.EndResponse.ok (false :: t) = true
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.mem_cfgs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.mem_cfgs (L : Nat) (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) :
+    c ∈ ObeliskPairing.Chain.Chain.EndResponse.cfgs L ↔
+      List.length c = L ∧ ObeliskPairing.Chain.Chain.EndResponse.ok c = true
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.diff_parity` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.diff_parity (c d : ObeliskPairing.Chain.Chain.EndResponse.Cfg) :
+    2 ≤ ObeliskPairing.Chain.Chain.EndResponse.diff c d ∨
+      (ObeliskPairing.Chain.Chain.EndResponse.pop c + ObeliskPairing.Chain.Chain.EndResponse.pop d +
+            ObeliskPairing.Chain.Chain.EndResponse.diff c d) %
+          2 =
+        0
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.adj_parity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.adj_parity {c d : ObeliskPairing.Chain.Chain.EndResponse.Cfg}
+    (h : ObeliskPairing.Chain.Chain.EndResponse.adj c d = true) :
+    ObeliskPairing.Chain.Chain.EndResponse.pop d % 2 = (ObeliskPairing.Chain.Chain.EndResponse.pop c + 1) % 2
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.sum_eq_zero` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.sum_eq_zero (l : List Int) : (∀ (x : Int), x ∈ l → x = 0) → l.sum = 0
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.exists_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.exists_ne_zero {l : List Int} (h : l.sum ≠ 0) : ∃ (x : Int), x ∈ l ∧ x ≠ 0
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.par_init` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.par_init (L : Nat) (a : ObeliskPairing.Chain.Chain.EndResponse.Cfg) :
+    ObeliskPairing.Chain.Chain.EndResponse.Par (ObeliskPairing.Chain.Chain.EndResponse.pop a)
+      (ObeliskPairing.Chain.Chain.EndResponse.init L a)
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.par_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.par_step {L p : Nat} {s : ObeliskPairing.Chain.Chain.EndResponse.St}
+    (h : ObeliskPairing.Chain.Chain.EndResponse.Par p s) :
+    ObeliskPairing.Chain.Chain.EndResponse.Par (p + 1) (ObeliskPairing.Chain.Chain.EndResponse.step L s)
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.par_walks` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.par_walks (L : Nat) (a : ObeliskPairing.Chain.Chain.EndResponse.Cfg) (r : Nat) :
+    ObeliskPairing.Chain.Chain.EndResponse.Par (ObeliskPairing.Chain.Chain.EndResponse.pop a + r)
+      (ObeliskPairing.Chain.Chain.EndResponse.walks L a r)
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.walks_form` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.walks_form (L : Nat) (a : ObeliskPairing.Chain.Chain.EndResponse.Cfg) (r : Nat) :
+    ∃ (w : ObeliskPairing.Chain.Chain.EndResponse.Cfg → Int),
+      ObeliskPairing.Chain.Chain.EndResponse.walks L a r =
+        List.map (fun (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => (c, w c))
+          (ObeliskPairing.Chain.Chain.EndResponse.cfgs L)
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.zipWith_map_same` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.zipWith_map_same {α β γ δ : Type} (f : β → γ → δ) (g : α → β) (h : α → γ)
+    (l : List α) : List.zipWith f (List.map g l) (List.map h l) = List.map (fun (c : α) => f (g c) (h c)) l
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.pair_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.pair_zero {L p q : Nat} {A B : ObeliskPairing.Chain.Chain.EndResponse.St}
+    (hA : ObeliskPairing.Chain.Chain.EndResponse.Par p A) (hB : ObeliskPairing.Chain.Chain.EndResponse.Par q B)
+    (hpq : (p + q) % 2 = 1)
+    (fA :
+      ∃ (w : ObeliskPairing.Chain.Chain.EndResponse.Cfg → Int),
+        A =
+          List.map (fun (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => (c, w c))
+            (ObeliskPairing.Chain.Chain.EndResponse.cfgs L))
+    (fB :
+      ∃ (w : ObeliskPairing.Chain.Chain.EndResponse.Cfg → Int),
+        B =
+          List.map (fun (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg) => (c, w c))
+            (ObeliskPairing.Chain.Chain.EndResponse.cfgs L)) :
+    ObeliskPairing.Chain.Chain.EndResponse.pair A B = 0
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.pop_replicate` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.pop_replicate (n : Nat) :
+    ObeliskPairing.Chain.Chain.EndResponse.pop (List.replicate n false) = 0
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.pop_a` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.pop_a (L : Nat) :
+    ObeliskPairing.Chain.Chain.EndResponse.pop (ObeliskPairing.Chain.Chain.EndResponse.a L) = 0
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.pop_b` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.pop_b (L : Nat) :
+    ObeliskPairing.Chain.Chain.EndResponse.pop (ObeliskPairing.Chain.Chain.EndResponse.b L) = 1
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.even_orders_vanish` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.even_orders_vanish (L k : Nat) (hk : k % 2 = 0) :
+    ObeliskPairing.Chain.Chain.EndResponse.entry L k = 0
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.below_first_order` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.below_first_order (L : Nat) :
+    L ∈ [1, 2, 3, 4, 5, 6, 7] →
+      ∀ (k : Nat), k ∈ List.range (2 * L - 1) → ObeliskPairing.Chain.Chain.EndResponse.entry L k = 0
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.first_order` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.first_order (L : Nat) :
+    L ∈ [1, 2, 3, 4, 5, 6, 7] →
+      ObeliskPairing.Chain.Chain.EndResponse.entry L (2 * L - 1) =
+        -ObeliskPairing.Chain.Chain.EndResponse.dfact (2 * L - 1)
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.second_order_values` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.second_order_values :
+    List.map (fun (i : Nat) => ObeliskPairing.Chain.Chain.EndResponse.entry (i + 1) (2 * i + 3)) (List.range 7) =
+      ObeliskPairing.Chain.Chain.EndResponse.secondVals
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.second_order` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.second_order (L : Nat) :
+    L ∈ [1, 2, 3, 4, 5, 6, 7] →
+      12 * (ObeliskPairing.Chain.Chain.EndResponse.oddHarm (L - 1)).snd *
+          ObeliskPairing.Chain.Chain.EndResponse.secondVals.getD (L - 1) 0 =
+        -ObeliskPairing.Chain.Chain.EndResponse.dfact (2 * L + 1) *
+          ((3 * (↑L : Int) * (↑L : Int) + 2 * (↑L : Int) + 11) *
+              (ObeliskPairing.Chain.Chain.EndResponse.oddHarm (L - 1)).snd -
+            3 * (ObeliskPairing.Chain.Chain.EndResponse.oddHarm (L - 1)).fst)
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.third_order_values` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.third_order_values :
+    List.map (fun (i : Nat) => ObeliskPairing.Chain.Chain.EndResponse.entry (i + 1) (2 * i + 5)) (List.range 6) =
+      [-16, -252, -6615, -169290, -4516941, -125968440]
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.fourth_order_values` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.fourth_order_values :
+    List.map (fun (i : Nat) => ObeliskPairing.Chain.Chain.EndResponse.entry (i + 1) (2 * i + 7)) (List.range 6) =
+      [-64, -2040, -120450, -5274984, -224695276, -9404409724]
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.exchange_is_flip` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.exchange_is_flip (L : Nat) :
+    L ∈ List.range 8 →
+      ∀ (c : ObeliskPairing.Chain.Chain.EndResponse.Cfg),
+        c ∈ ObeliskPairing.Chain.Chain.EndResponse.cfgs L →
+          ∀ (d : ObeliskPairing.Chain.Chain.EndResponse.Cfg),
+            d ∈ ObeliskPairing.Chain.Chain.EndResponse.cfgs L →
+              ObeliskPairing.Chain.Chain.EndResponse.adj c d =
+                (ObeliskPairing.Chain.Chain.EndResponse.diffN (ObeliskPairing.Chain.Chain.EndResponse.dec 0 c)
+                    (ObeliskPairing.Chain.Chain.EndResponse.dec 0 d) ==
+                  2)
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.a_is_first` (axioms: none)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.a_is_first (L : Nat) :
+    L ∈ List.range 9 →
+      (ObeliskPairing.Chain.Chain.EndResponse.cfgs L).head? = some (ObeliskPairing.Chain.Chain.EndResponse.a L)
+  ```
+- `ObeliskPairing.Chain.Chain.EndResponse.entry_is_commutator` (axioms: propext)
+
+  ```lean
+  ObeliskPairing.Chain.Chain.EndResponse.entry_is_commutator (L : Nat) :
+    L ∈ [1, 2, 3, 4] →
+      ∀ (k : Nat),
+        k ∈ List.range (2 * L + 6) →
+          ObeliskPairing.Chain.Chain.EndResponse.entryC L k = ObeliskPairing.Chain.Chain.EndResponse.entry L k
+  ```
+
+### Obelisk.Readings.VolumeLaws
+`Obelisk/Readings/VolumeLaws.lean`
+- `Obelisk.Volume.partition_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Volume.partition_ratio (t y : Rat) :
+    Obelisk.Volume.interiorMass t y * 2 = Obelisk.Volume.exteriorMass t y * t ∧
+      (Obelisk.Volume.interiorMass t y + Obelisk.Volume.exteriorMass t y) * 2 = Obelisk.Volume.exteriorMass t y * (2 + t)
+  ```
+- `Obelisk.Volume.partition_scale_free` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Volume.partition_scale_free (t y : Rat) (hy : y ≠ 0) :
+    Obelisk.Volume.interiorMass t y / y ^ 3 = Obelisk.Volume.interiorMass t 1 ∧
+      Obelisk.Volume.exteriorMass t y / y ^ 3 = Obelisk.Volume.exteriorMass t 1
+  ```
+- `Obelisk.Volume.sum_meets_unit_cylinder` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Volume.sum_meets_unit_cylinder (t : Rat) :
+    Obelisk.Volume.interiorMass t 1 + Obelisk.Volume.exteriorMass t 1 = Obelisk.Volume.affineIntegral 0 1 0 1 ↔
+      t = 1 ∨ t = -3
+  ```
+
+### Obelisk.Readings.JointReading
+`Obelisk/Readings/JointReading.lean`
+Definitions locked: `reflectAngle`, `shiftAngle`, `IsOrientBit`, `actSigmaOrient`, `actSwapOrient`, `actShiftOrient`, `jointReading`.
+- `Obelisk.Readings.JointReading.reflectAngle_involutive` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.reflectAngle_involutive (p : Obelisk.Pt Rat Rat) :
+    Obelisk.Readings.JointReading.reflectAngle (Obelisk.Readings.JointReading.reflectAngle p) = p
+  ```
+- `Obelisk.Readings.JointReading.reflectAngle_commutes_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.reflectAngle_commutes_swap (p : Obelisk.Pt Rat Rat) :
+    Obelisk.Readings.JointReading.reflectAngle (Obelisk.swap p) =
+      Obelisk.swap (Obelisk.Readings.JointReading.reflectAngle p)
+  ```
+- `Obelisk.Readings.JointReading.reflectAngle_commutes_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.reflectAngle_commutes_contract (c : Rat) (p : Obelisk.Pt Rat Rat) :
+    Obelisk.Readings.JointReading.reflectAngle (Obelisk.contract c p) =
+      Obelisk.contract c (Obelisk.Readings.JointReading.reflectAngle p)
+  ```
+- `Obelisk.Readings.JointReading.reflectAngle_preserves_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.reflectAngle_preserves_cone (p : Obelisk.Pt Rat Rat) :
+    Obelisk.InCone (Obelisk.Readings.JointReading.reflectAngle p) ↔ Obelisk.InCone p
+  ```
+- `Obelisk.Readings.JointReading.reflectAngle_preserves_interior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.reflectAngle_preserves_interior (p : Obelisk.Pt Rat Rat) :
+    Obelisk.InInterior (Obelisk.Readings.JointReading.reflectAngle p) ↔ Obelisk.InInterior p
+  ```
+- `Obelisk.Readings.JointReading.reflectAngle_preserves_interface` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.reflectAngle_preserves_interface (p : Obelisk.Pt Rat Rat) :
+    Obelisk.OnLateralInterface (Obelisk.Readings.JointReading.reflectAngle p) ↔ Obelisk.OnLateralInterface p
+  ```
+- `Obelisk.Readings.JointReading.reflectAngle_preserves_cell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.reflectAngle_preserves_cell (p : Obelisk.Pt Rat Rat) :
+    Obelisk.IsCell (Obelisk.Readings.JointReading.reflectAngle p) ↔ Obelisk.IsCell p
+  ```
+- `Obelisk.Readings.JointReading.orient_bit_sq` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.JointReading.orient_bit_sq {ε : Int} (hε : Obelisk.Readings.JointReading.IsOrientBit ε) : ε * ε = 1
+  ```
+- `Obelisk.Readings.JointReading.actSigmaOrient_preserves` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.JointReading.actSigmaOrient_preserves {ε : Int} (hε : Obelisk.Readings.JointReading.IsOrientBit ε) :
+    Obelisk.Readings.JointReading.IsOrientBit (Obelisk.Readings.JointReading.actSigmaOrient ε)
+  ```
+- `Obelisk.Readings.JointReading.actSigmaOrient_ne` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.JointReading.actSigmaOrient_ne {ε : Int} (hε : Obelisk.Readings.JointReading.IsOrientBit ε) :
+    Obelisk.Readings.JointReading.actSigmaOrient ε ≠ ε
+  ```
+- `Obelisk.Readings.JointReading.jointReading_scale_free` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.jointReading_scale_free (t y : Rat) (hy : y ≠ 0) (ε : Int) :
+    (Obelisk.Volume.interiorMass t y / y ^ 3, Obelisk.Volume.exteriorMass t y / y ^ 3,
+        (Obelisk.Volume.interiorMass t y + Obelisk.Volume.exteriorMass t y) / y ^ 3, ε) =
+      Obelisk.Readings.JointReading.jointReading t ε
+  ```
+- `Obelisk.Readings.JointReading.jointReading_separates_cutoff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.jointReading_separates_cutoff {t t' : Rat} (ε ε' : Int) (ht : t ≠ t') :
+    Obelisk.Readings.JointReading.jointReading t ε ≠ Obelisk.Readings.JointReading.jointReading t' ε'
+  ```
+- `Obelisk.Readings.JointReading.jointReading_separates_orientation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.jointReading_separates_orientation (t : Rat) {ε ε' : Int} (hε : ε ≠ ε') :
+    Obelisk.Readings.JointReading.jointReading t ε ≠ Obelisk.Readings.JointReading.jointReading t ε'
+  ```
+- `Obelisk.Readings.JointReading.swap_odd_vanishes_on_fixed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.swap_odd_vanishes_on_fixed (f : Obelisk.Pt Rat Rat → Rat)
+    (hodd : ∀ (q : Obelisk.Pt Rat Rat), f (Obelisk.swap q) = -f q) (p : Obelisk.Pt Rat Rat) (hfix : Obelisk.swap p = p) :
+    f p = 0
+  ```
+- `Obelisk.Readings.JointReading.keying_A_survives_interface_where_partner_odd_vanishes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.JointReading.keying_A_survives_interface_where_partner_odd_vanishes (f : Obelisk.Pt Rat Rat → Rat)
+    (hodd : ∀ (q : Obelisk.Pt Rat Rat), f (Obelisk.swap q) = -f q) (p : Obelisk.Pt Rat Rat)
+    (hb : Obelisk.OnLateralInterface p) :
+    f p = 0 ∧ Obelisk.Readings.JointReading.jointReading 1 1 ≠ Obelisk.Readings.JointReading.jointReading 1 (-1)
+  ```
+
+### Obelisk.Readings.NullPermanent
+`Obelisk/Readings/NullPermanent.lean`
+Definitions locked: `factRat`, `minor0`, `permLap`, `nullPlane`.
+- `Obelisk.Readings.NullPermanent.permLap_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.NullPermanent.permLap_congr (n : Nat) (M₁ M₂ : Nat → Nat → Rat)
+    (h : ∀ (r c : Nat), r < n → c < n → M₁ r c = M₂ r c) :
+    Obelisk.Readings.NullPermanent.permLap n M₁ = Obelisk.Readings.NullPermanent.permLap n M₂
+  ```
+- `Obelisk.Readings.NullPermanent.permLap_ones` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.NullPermanent.permLap_ones (n : Nat) :
+    (Obelisk.Readings.NullPermanent.permLap n fun (x x_1 : Nat) => 1) = Obelisk.Readings.NullPermanent.factRat n
+  ```
+- `Obelisk.Readings.NullPermanent.permLap_lastCol` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.NullPermanent.permLap_lastCol (m : Nat) (c : Nat → Rat) :
+    (Obelisk.Readings.NullPermanent.permLap (m + 1) fun (r col : Nat) => if col = m then 1 + c r else 1) =
+      Obelisk.Readings.NullPermanent.factRat (m + 1) + Obelisk.sumTo (m + 1) c * Obelisk.Readings.NullPermanent.factRat m
+  ```
+- `Obelisk.Readings.NullPermanent.permLap_border` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.NullPermanent.permLap_border (m : Nat) (T : Nat → Nat → Rat)
+    (hsupp : ∀ (a b : Nat), 0 < a → a < m + 2 → b < m + 1 → T a b = 0) :
+    (Obelisk.Readings.NullPermanent.permLap (m + 2) fun (a b : Nat) => 1 + T a b) =
+      Obelisk.Readings.NullPermanent.factRat (m + 2) +
+          ((Obelisk.sumTo (m + 1) fun (j : Nat) => T 0 j) + T 0 (m + 1) +
+              Obelisk.sumTo (m + 1) fun (r : Nat) => T (r + 1) (m + 1)) *
+            Obelisk.Readings.NullPermanent.factRat (m + 1) +
+        ((Obelisk.sumTo (m + 1) fun (j : Nat) => T 0 j) * Obelisk.sumTo (m + 1) fun (r : Nat) => T (r + 1) (m + 1)) *
+          Obelisk.Readings.NullPermanent.factRat m
+  ```
+- `Obelisk.Readings.NullPermanent.perm_border_hook_level` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.NullPermanent.perm_border_hook_level (m : Nat) (T : Nat → Nat → Rat)
+    (hsupp : ∀ (a b : Nat), 0 < a → a < m + 2 → b < m + 1 → T a b = 0)
+    (hrow0 : (Obelisk.sumTo (m + 1) fun (j : Nat) => T 0 j) = 0)
+    (htot :
+      ((Obelisk.sumTo (m + 1) fun (j : Nat) => T 0 j) + T 0 (m + 1) +
+          Obelisk.sumTo (m + 1) fun (r : Nat) => T (r + 1) (m + 1)) =
+        0) :
+    (Obelisk.Readings.NullPermanent.permLap (m + 2) fun (a b : Nat) => 1 + T a b) =
+      Obelisk.Readings.NullPermanent.factRat (m + 2)
+  ```
+- `Obelisk.Readings.NullPermanent.nullPlane_supp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.NullPermanent.nullPlane_supp (k : Nat) (s u : Rat) (a b : Nat) (ha0 : 0 < a) (_ha : a < k + 2)
+    (hb : b < k + 1) : Obelisk.Readings.NullPermanent.nullPlane k s u a b = 0
+  ```
+- `Obelisk.Readings.NullPermanent.nullPlane_row0_prefix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.NullPermanent.nullPlane_row0_prefix (k : Nat) (hk : 1 ≤ k) (s u : Rat) :
+    (Obelisk.sumTo (k + 1) fun (j : Nat) => Obelisk.Readings.NullPermanent.nullPlane k s u 0 j) = 0
+  ```
+- `Obelisk.Readings.NullPermanent.nullPlane_col_suffix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.NullPermanent.nullPlane_col_suffix (k : Nat) (hk : 1 ≤ k) (s u : Rat) :
+    (Obelisk.sumTo (k + 1) fun (r : Nat) => Obelisk.Readings.NullPermanent.nullPlane k s u (r + 1) (k + 1)) = 0
+  ```
+- `Obelisk.Readings.NullPermanent.perm_null_plane` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.NullPermanent.perm_null_plane (k : Nat) (hk : 1 ≤ k) (s u : Rat) :
+    (Obelisk.Readings.NullPermanent.permLap (k + 2) fun (a b : Nat) =>
+        1 + Obelisk.Readings.NullPermanent.nullPlane k s u a b) =
+      Obelisk.Readings.NullPermanent.factRat (k + 2) + u * Obelisk.Readings.NullPermanent.factRat (k + 1)
+  ```
+- `Obelisk.Readings.NullPermanent.perm_hook_line` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.NullPermanent.perm_hook_line (k : Nat) (hk : 1 ≤ k) (s : Rat) :
+    (Obelisk.Readings.NullPermanent.permLap (k + 2) fun (a b : Nat) =>
+        1 + Obelisk.Readings.NullPermanent.nullPlane k s 0 a b) =
+      Obelisk.Readings.NullPermanent.factRat (k + 2)
+  ```
+
+### Obelisk.Readings.ProductChannel
+`Obelisk/Readings/ProductChannel.lean`
+Definitions locked: `flip`, `validSite`, `Vec`, `zeroVec`, `addVec`, `subVec`, `scaleVec`, `unitVec`, `partnerVec`, `evenPart`, `oddPart`, `sumRange`, `sumSites`, `margI`, `margJ`, `finePooled`, `coarsePooled`, `iterOp`, `radUp`, `radDn`, `dipole`, `colL0`, `exchRate`, `colL1`, `applyCols`, `L0`, `L1`, `Lg`, `flux1D`, `K1D`, `colK1D`, `Af`, `colDf`, `Df`, `Lee`, `rho`, `tau`, `delta`, `seedWeight`, `blockPrep`, `prepI`, `prepII`.
+- `Obelisk.Readings.ProductChannel.Side.flip_flip` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.Side.flip_flip (s : Obelisk.Readings.ProductChannel.Side) : s.flip.flip = s
+  ```
+- `Obelisk.Readings.ProductChannel.partnerVec_involutive` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.partnerVec_involutive (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ProductChannel.partnerVec (Obelisk.Readings.ProductChannel.partnerVec v) = v
+  ```
+- `Obelisk.Readings.ProductChannel.even_add_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.even_add_odd (v : Obelisk.Readings.ProductChannel.Vec)
+    (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+    Obelisk.Readings.ProductChannel.evenPart v s i j + Obelisk.Readings.ProductChannel.oddPart v s i j = v s i j
+  ```
+- `Obelisk.Readings.ProductChannel.partnerVec_oddPart` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.partnerVec_oddPart (v : Obelisk.Readings.ProductChannel.Vec)
+    (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+    Obelisk.Readings.ProductChannel.partnerVec (Obelisk.Readings.ProductChannel.oddPart v) s i j =
+      -Obelisk.Readings.ProductChannel.oddPart v s i j
+  ```
+- `Obelisk.Readings.ProductChannel.rat_div_eq_of_mul_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.rat_div_eq_of_mul_eq (a b c d : Rat) (hb : b ≠ 0) (hd : d ≠ 0) (h : a * d = c * b) :
+    a / b = c / d
+  ```
+- `Obelisk.Readings.ProductChannel.rat_neg_div_mul_neg_div` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.rat_neg_div_mul_neg_div (a b c d : Rat) (hb : b ≠ 0) (hd : d ≠ 0) :
+    -(a / b) * -(c / d) = a * c / (b * d)
+  ```
+- `Obelisk.Readings.ProductChannel.rat_neg_div_mul_div` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.rat_neg_div_mul_div (a b c d : Rat) (hb : b ≠ 0) (hd : d ≠ 0) :
+    -(a / b) * (c / d) = -(a * c) / (b * d)
+  ```
+- `Obelisk.Readings.ProductChannel.rat_neg_one_div` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.rat_neg_one_div (b : Rat) (hb : b ≠ 0) : -(1 / b) = -1 / b
+  ```
+- `Obelisk.Readings.ProductChannel.rat_add_div_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.rat_add_div_eq (a b c d : Rat) (hb : b ≠ 0) (hd : d ≠ 0) :
+    a / b + c / d = (a * d + c * b) / (b * d)
+  ```
+- `Obelisk.Readings.ProductChannel.evenPart_idem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.evenPart_idem (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ProductChannel.evenPart (Obelisk.Readings.ProductChannel.evenPart v) =
+      Obelisk.Readings.ProductChannel.evenPart v
+  ```
+- `Obelisk.Readings.ProductChannel.sumTo_add_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumTo_add_eq (m : Nat) (f g : Nat → Rat) :
+    (Obelisk.sumTo m fun (k : Nat) => f k + g k) = Obelisk.sumTo m f + Obelisk.sumTo m g
+  ```
+- `Obelisk.Readings.ProductChannel.sumTo_sub_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumTo_sub_eq (m : Nat) (f g : Nat → Rat) :
+    (Obelisk.sumTo m fun (k : Nat) => f k - g k) = Obelisk.sumTo m f - Obelisk.sumTo m g
+  ```
+- `Obelisk.Readings.ProductChannel.sumRange_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumRange_congr (a m : Nat) (f g : Nat → Rat)
+    (h : ∀ (k : Nat), a ≤ k → k < a + m → f k = g k) :
+    Obelisk.Readings.ProductChannel.sumRange a m f = Obelisk.Readings.ProductChannel.sumRange a m g
+  ```
+- `Obelisk.Readings.ProductChannel.sumRange_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumRange_add (a m : Nat) (f g : Nat → Rat) :
+    (Obelisk.Readings.ProductChannel.sumRange a m fun (k : Nat) => f k + g k) =
+      Obelisk.Readings.ProductChannel.sumRange a m f + Obelisk.Readings.ProductChannel.sumRange a m g
+  ```
+- `Obelisk.Readings.ProductChannel.sumRange_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumRange_sub (a m : Nat) (f g : Nat → Rat) :
+    (Obelisk.Readings.ProductChannel.sumRange a m fun (k : Nat) => f k - g k) =
+      Obelisk.Readings.ProductChannel.sumRange a m f - Obelisk.Readings.ProductChannel.sumRange a m g
+  ```
+- `Obelisk.Readings.ProductChannel.sumRange_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumRange_mul (a m : Nat) (c : Rat) (f : Nat → Rat) :
+    (Obelisk.Readings.ProductChannel.sumRange a m fun (k : Nat) => c * f k) =
+      c * Obelisk.Readings.ProductChannel.sumRange a m f
+  ```
+- `Obelisk.Readings.ProductChannel.sumRange_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumRange_zero (a m : Nat) (f : Nat → Rat)
+    (h : ∀ (k : Nat), a ≤ k → k < a + m → f k = 0) : Obelisk.Readings.ProductChannel.sumRange a m f = 0
+  ```
+- `Obelisk.Readings.ProductChannel.sumTo_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumTo_split (a b : Nat) (f : Nat → Rat) :
+    Obelisk.sumTo (a + b) f = Obelisk.sumTo a f + Obelisk.Readings.ProductChannel.sumRange a b f
+  ```
+- `Obelisk.Readings.ProductChannel.sumTo_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumTo_comm (n m : Nat) (f : Nat → Nat → Rat) :
+    (Obelisk.sumTo n fun (i : Nat) => Obelisk.sumTo m fun (j : Nat) => f i j) =
+      Obelisk.sumTo m fun (j : Nat) => Obelisk.sumTo n fun (i : Nat) => f i j
+  ```
+- `Obelisk.Readings.ProductChannel.sumSites_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumSites_add (n : Nat) (f g : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat) :
+    (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+        f s i j + g s i j) =
+      Obelisk.Readings.ProductChannel.sumSites n f + Obelisk.Readings.ProductChannel.sumSites n g
+  ```
+- `Obelisk.Readings.ProductChannel.sumSites_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumSites_sub (n : Nat) (f g : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat) :
+    (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+        f s i j - g s i j) =
+      Obelisk.Readings.ProductChannel.sumSites n f - Obelisk.Readings.ProductChannel.sumSites n g
+  ```
+- `Obelisk.Readings.ProductChannel.sumSites_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumSites_mul (n : Nat) (c : Rat)
+    (f : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat) :
+    (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+        c * f s i j) =
+      c * Obelisk.Readings.ProductChannel.sumSites n f
+  ```
+- `Obelisk.Readings.ProductChannel.sumSites_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumSites_zero (n : Nat) (f : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat)
+    (h :
+      ∀ (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat),
+        Obelisk.Readings.ProductChannel.validSite n s i j → f s i j = 0) :
+    Obelisk.Readings.ProductChannel.sumSites n f = 0
+  ```
+- `Obelisk.Readings.ProductChannel.sumSites_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumSites_congr (n : Nat) (f g : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat)
+    (h :
+      ∀ (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat),
+        Obelisk.Readings.ProductChannel.validSite n s i j → f s i j = g s i j) :
+    Obelisk.Readings.ProductChannel.sumSites n f = Obelisk.Readings.ProductChannel.sumSites n g
+  ```
+- `Obelisk.Readings.ProductChannel.sumSites_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumSites_unit (n : Nat) (s₀ : Obelisk.Readings.ProductChannel.Side) (i₀ j₀ : Nat)
+    (hs₀ : Obelisk.Readings.ProductChannel.validSite n s₀ i₀ j₀)
+    (g : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat) :
+    (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+        Obelisk.Readings.ProductChannel.unitVec s₀ i₀ j₀ s i j * g s i j) =
+      g s₀ i₀ j₀
+  ```
+- `Obelisk.Readings.ProductChannel.margI_partner` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margI_partner (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.partnerVec v) k =
+      Obelisk.Readings.ProductChannel.margJ n v k
+  ```
+- `Obelisk.Readings.ProductChannel.margJ_partner` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margJ_partner (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.partnerVec v) k =
+      Obelisk.Readings.ProductChannel.margI n v k
+  ```
+- `Obelisk.Readings.ProductChannel.margI_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margI_add (n : Nat) (u v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.addVec u v) k =
+      Obelisk.Readings.ProductChannel.margI n u k + Obelisk.Readings.ProductChannel.margI n v k
+  ```
+- `Obelisk.Readings.ProductChannel.margJ_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margJ_add (n : Nat) (u v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.addVec u v) k =
+      Obelisk.Readings.ProductChannel.margJ n u k + Obelisk.Readings.ProductChannel.margJ n v k
+  ```
+- `Obelisk.Readings.ProductChannel.margI_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margI_scale (n : Nat) (c : Rat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.scaleVec c v) k =
+      c * Obelisk.Readings.ProductChannel.margI n v k
+  ```
+- `Obelisk.Readings.ProductChannel.margJ_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margJ_scale (n : Nat) (c : Rat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.scaleVec c v) k =
+      c * Obelisk.Readings.ProductChannel.margJ n v k
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_add (n : Nat) (u v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.addVec u v) k =
+      Obelisk.Readings.ProductChannel.finePooled n u k + Obelisk.Readings.ProductChannel.finePooled n v k
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_sub (n : Nat) (u v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.subVec u v) k =
+      Obelisk.Readings.ProductChannel.finePooled n u k - Obelisk.Readings.ProductChannel.finePooled n v k
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_scale (n : Nat) (c : Rat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.scaleVec c v) k =
+      c * Obelisk.Readings.ProductChannel.finePooled n v k
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_eq_sumSites` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_eq_sumSites (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat)
+    (hk : k < n) :
+    Obelisk.Readings.ProductChannel.finePooled n v k =
+      Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+        ((if i = k then 1 / 2 else 0) + if j = k then 1 / 2 else 0) * v s i j
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_unit (n : Nat) (s₀ : Obelisk.Readings.ProductChannel.Side) (i₀ j₀ : Nat)
+    (hs₀ : Obelisk.Readings.ProductChannel.validSite n s₀ i₀ j₀) (k : Nat) (hk : k < n) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.unitVec s₀ i₀ j₀) k =
+      (if i₀ = k then 1 / 2 else 0) + if j₀ = k then 1 / 2 else 0
+  ```
+- `Obelisk.Readings.ProductChannel.sensor_partner_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sensor_partner_invariant (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.partnerVec v) k =
+      Obelisk.Readings.ProductChannel.finePooled n v k
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_oddPart_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_oddPart_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.oddPart v) k = 0
+  ```
+- `Obelisk.Readings.ProductChannel.margI_evenPart` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margI_evenPart (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.evenPart v) k =
+      Obelisk.Readings.ProductChannel.finePooled n v k
+  ```
+- `Obelisk.Readings.ProductChannel.margJ_evenPart` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margJ_evenPart (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.evenPart v) k =
+      Obelisk.Readings.ProductChannel.finePooled n v k
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_evenPart` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_evenPart (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.evenPart v) k =
+      Obelisk.Readings.ProductChannel.finePooled n v k
+  ```
+- `Obelisk.Readings.ProductChannel.margI_evenPart_fn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margI_evenPart_fn (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.evenPart v) =
+      Obelisk.Readings.ProductChannel.finePooled n v
+  ```
+- `Obelisk.Readings.ProductChannel.margJ_evenPart_fn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margJ_evenPart_fn (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.evenPart v) =
+      Obelisk.Readings.ProductChannel.finePooled n v
+  ```
+- `Obelisk.Readings.ProductChannel.comm_kills_odd_iter` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.comm_kills_odd_iter (n : Nat)
+    (T : Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec)
+    (hcomm :
+      ∀ (w : Obelisk.Readings.ProductChannel.Vec),
+        Obelisk.Readings.ProductChannel.partnerVec (T w) = T (Obelisk.Readings.ProductChannel.partnerVec w))
+    (hodd_map :
+      ∀ (w : Obelisk.Readings.ProductChannel.Vec),
+        Obelisk.Readings.ProductChannel.partnerVec w = Obelisk.Readings.ProductChannel.scaleVec (-1) w →
+          T (Obelisk.Readings.ProductChannel.scaleVec (-1) w) = Obelisk.Readings.ProductChannel.scaleVec (-1) (T w))
+    (v : Obelisk.Readings.ProductChannel.Vec) (r k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n
+        (Obelisk.Readings.ProductChannel.iterOp T r (Obelisk.Readings.ProductChannel.oddPart v)) k =
+      0
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_dipole` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_dipole (n : Nat) (s₁ : Obelisk.Readings.ProductChannel.Side) (i₁ j₁ : Nat)
+    (s₂ : Obelisk.Readings.ProductChannel.Side) (i₂ j₂ : Nat) (h₁ : Obelisk.Readings.ProductChannel.validSite n s₁ i₁ j₁)
+    (h₂ : Obelisk.Readings.ProductChannel.validSite n s₂ i₂ j₂) (rate : Rat) (k : Nat) (hk : k < n) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.dipole s₁ i₁ j₁ s₂ i₂ j₂ rate) k =
+      rate *
+        (((if i₂ = k then 1 / 2 else 0) + if j₂ = k then 1 / 2 else 0) -
+          ((if i₁ = k then 1 / 2 else 0) + if j₁ = k then 1 / 2 else 0))
+  ```
+- `Obelisk.Readings.ProductChannel.applyCols_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.applyCols_add (n : Nat)
+    (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec)
+    (u v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ProductChannel.applyCols n col (Obelisk.Readings.ProductChannel.addVec u v) =
+      Obelisk.Readings.ProductChannel.addVec (Obelisk.Readings.ProductChannel.applyCols n col u)
+        (Obelisk.Readings.ProductChannel.applyCols n col v)
+  ```
+- `Obelisk.Readings.ProductChannel.applyCols_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.applyCols_scale (n : Nat)
+    (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec) (c : Rat)
+    (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ProductChannel.applyCols n col (Obelisk.Readings.ProductChannel.scaleVec c v) =
+      Obelisk.Readings.ProductChannel.scaleVec c (Obelisk.Readings.ProductChannel.applyCols n col v)
+  ```
+- `Obelisk.Readings.ProductChannel.margI_applyCols` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margI_applyCols (n : Nat)
+    (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec)
+    (v : Obelisk.Readings.ProductChannel.Vec) (r : Nat) (hr : r < n) :
+    Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.applyCols n col v) r =
+      Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+        v s i j * Obelisk.Readings.ProductChannel.margI n (col s i j) r
+  ```
+- `Obelisk.Readings.ProductChannel.margJ_applyCols` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margJ_applyCols (n : Nat)
+    (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec)
+    (v : Obelisk.Readings.ProductChannel.Vec) (c : Nat) (hc : c < n) :
+    Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.applyCols n col v) c =
+      Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+        v s i j * Obelisk.Readings.ProductChannel.margJ n (col s i j) c
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_applyCols` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_applyCols (n : Nat)
+    (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec)
+    (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) (hk : k < n) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.applyCols n col v) k =
+      Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+        v s i j * Obelisk.Readings.ProductChannel.finePooled n (col s i j) k
+  ```
+- `Obelisk.Readings.ProductChannel.validSite_flip` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.validSite_flip (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat)
+    (h : Obelisk.Readings.ProductChannel.validSite n s i j) : Obelisk.Readings.ProductChannel.validSite n s.flip j i
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_L1_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_L1_zero (ring : Bool) (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (k : Nat) : Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L1 ring n v) k = 0
+  ```
+- `Obelisk.Readings.ProductChannel.second_order_affine_in_g` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.second_order_affine_in_g (ring : Bool) (n : Nat) (g : Rat)
+    (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n
+        (Obelisk.Readings.ProductChannel.Lg ring n g (Obelisk.Readings.ProductChannel.Lg ring n g v)) k =
+      Obelisk.Readings.ProductChannel.finePooled n
+          (Obelisk.Readings.ProductChannel.L0 ring n (Obelisk.Readings.ProductChannel.L0 ring n v)) k +
+        g *
+          Obelisk.Readings.ProductChannel.finePooled n
+            (Obelisk.Readings.ProductChannel.L0 ring n (Obelisk.Readings.ProductChannel.L1 ring n v)) k
+  ```
+- `Obelisk.Readings.ProductChannel.K1D_eq_sum_col` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.K1D_eq_sum_col (ring : Bool) (n : Nat) (u : Nat → Rat) (k : Nat) (hk : k < n) :
+    Obelisk.Readings.ProductChannel.K1D ring n u k =
+      Obelisk.sumTo n fun (c : Nat) => u c * Obelisk.Readings.ProductChannel.colK1D ring n c k
+  ```
+- `Obelisk.Readings.ProductChannel.sumRange_K1D_telescope` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumRange_K1D_telescope (ring : Bool) (n a m : Nat) (hm : 0 < m) (ham : a + m ≤ n)
+    (u : Nat → Rat) :
+    Obelisk.Readings.ProductChannel.sumRange a m (Obelisk.Readings.ProductChannel.K1D ring n u) =
+      (if 0 < a then Obelisk.Readings.ProductChannel.flux1D ring u (a - 1) else 0) -
+        if a + m < n then Obelisk.Readings.ProductChannel.flux1D ring u (a + m - 1) else 0
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_colL0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_colL0 (ring : Bool) (n : Nat) (s : Obelisk.Readings.ProductChannel.Side)
+    (i j : Nat) (hs : Obelisk.Readings.ProductChannel.validSite n s i j) (k : Nat) (hk : k < n) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.colL0 ring n s i j) k =
+      1 / 2 * (Obelisk.Readings.ProductChannel.colK1D ring n i k + Obelisk.Readings.ProductChannel.colK1D false n j k) +
+        Obelisk.Readings.ProductChannel.colDf ring n s i j k
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_L0_decomp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_L0_decomp (ring : Bool) (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 ring n v) k =
+      Obelisk.Readings.ProductChannel.Af ring n v k + Obelisk.Readings.ProductChannel.Df ring n v k
+  ```
+- `Obelisk.Readings.ProductChannel.Df_flat_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.Df_flat_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.Df false n v k = 0
+  ```
+- `Obelisk.Readings.ProductChannel.P3_flat_autonomous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.P3_flat_autonomous (n : Nat) (g : Rat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.Lg false n g v) k =
+      Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ProductChannel.finePooled n v) k
+  ```
+- `Obelisk.Readings.ProductChannel.K1D_zero_of_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.K1D_zero_of_zero (ring : Bool) (n : Nat) (u : Nat → Rat)
+    (hu : ∀ (c : Nat), c < n → u c = 0) (k : Nat) : Obelisk.Readings.ProductChannel.K1D ring n u k = 0
+  ```
+- `Obelisk.Readings.ProductChannel.P3_flat_all_orders_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.P3_flat_all_orders_zero (n : Nat) (g : Rat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (hv : ∀ (c : Nat), c < n → Obelisk.Readings.ProductChannel.finePooled n v c = 0) (r k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n
+        (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.Lg false n g) r v) k =
+      0
+  ```
+- `Obelisk.Readings.ProductChannel.Df_evenPart_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.Df_evenPart_zero (ring : Bool) (n : Nat) (w : Obelisk.Readings.ProductChannel.Vec)
+    (k : Nat) : Obelisk.Readings.ProductChannel.Df ring n (Obelisk.Readings.ProductChannel.evenPart w) k = 0
+  ```
+- `Obelisk.Readings.ProductChannel.P2_cone_even_autonomous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.P2_cone_even_autonomous (n : Nat) (g : Rat) (w : Obelisk.Readings.ProductChannel.Vec)
+    (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.Lee n g w) k =
+      1 / 2 *
+        (Obelisk.Readings.ProductChannel.K1D true n
+            (Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.evenPart w)) k +
+          Obelisk.Readings.ProductChannel.K1D false n
+            (Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.evenPart w)) k)
+  ```
+- `Obelisk.Readings.ProductChannel.sumRange_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumRange_odd (a m : Nat) :
+    (Obelisk.Readings.ProductChannel.sumRange a m fun (k : Nat) => (↑(2 * k + 1) : Rat)) = (↑(m * (2 * a + m)) : Rat)
+  ```
+- `Obelisk.Readings.ProductChannel.sumTo_indicator_range` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumTo_indicator_range (n a m : Nat) (h : a + m ≤ n) (f : Nat → Rat) :
+    (Obelisk.sumTo n fun (k : Nat) => if a ≤ k ∧ k < a + m then f k else 0) =
+      Obelisk.Readings.ProductChannel.sumRange a m f
+  ```
+- `Obelisk.Readings.ProductChannel.blockPrep_eq_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.blockPrep_eq_closed (ring : Bool) (m a b : Nat) (hm : 0 < m) (hab : a + 1 ≤ b)
+    (hb4 : b + 1 ≤ 4) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+    Obelisk.Readings.ProductChannel.blockPrep ring m a b s i j =
+      if s = Obelisk.Readings.ProductChannel.Side.E ∧ a * m ≤ j ∧ j < (a + 1) * m ∧ b * m ≤ i ∧ i < (b + 1) * m then
+        (if ring = true then (↑(2 * i + 1) : Rat) / (↑((2 * b + 1) * m * m) : Rat) else 1 / (↑m : Rat)) *
+          (1 / (↑(2 * m) : Rat))
+      else 0
+  ```
+- `Obelisk.Readings.ProductChannel.delta_eq_prepI_sub_prepII` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.delta_eq_prepI_sub_prepII (ring : Bool) (m : Nat) (hm : 0 < m) :
+    Obelisk.Readings.ProductChannel.delta ring m =
+      Obelisk.Readings.ProductChannel.subVec (Obelisk.Readings.ProductChannel.prepI ring m)
+        (Obelisk.Readings.ProductChannel.prepII ring m)
+  ```
+- `Obelisk.Readings.ProductChannel.sumTo_rho_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumTo_rho_zero (ring : Bool) (m : Nat) (hm : 0 < m) :
+    Obelisk.sumTo (4 * m) (Obelisk.Readings.ProductChannel.rho ring m) = 0
+  ```
+- `Obelisk.Readings.ProductChannel.sumTo_tau_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumTo_tau_zero (m : Nat) :
+    Obelisk.sumTo (4 * m) (Obelisk.Readings.ProductChannel.tau m) = 0
+  ```
+- `Obelisk.Readings.ProductChannel.sumTo_j_tau` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.sumTo_j_tau (m : Nat) (hm : 0 < m) :
+    (Obelisk.sumTo (4 * m) fun (j : Nat) => (↑j : Rat) * Obelisk.Readings.ProductChannel.tau m j) = -((↑m : Rat) / 2)
+  ```
+- `Obelisk.Readings.ProductChannel.delta_not_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.delta_not_odd (ring : Bool) (m : Nat) (hm : 0 < m) :
+    Obelisk.Readings.ProductChannel.evenPart (Obelisk.Readings.ProductChannel.delta ring m)
+          Obelisk.Readings.ProductChannel.Side.E (2 * m) 0 ≠
+        0 ∧
+      Obelisk.Readings.ProductChannel.oddPart (Obelisk.Readings.ProductChannel.delta ring m)
+          Obelisk.Readings.ProductChannel.Side.E (2 * m) 0 ≠
+        0
+  ```
+- `Obelisk.Readings.ProductChannel.delta_diag_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.delta_diag_zero (ring : Bool) (m : Nat) (s : Obelisk.Readings.ProductChannel.Side)
+    (i : Nat) : Obelisk.Readings.ProductChannel.delta ring m s i i = 0
+  ```
+- `Obelisk.Readings.ProductChannel.margI_delta_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margI_delta_zero (ring : Bool) (m i : Nat) :
+    Obelisk.Readings.ProductChannel.margI (4 * m) (Obelisk.Readings.ProductChannel.delta ring m) i = 0
+  ```
+- `Obelisk.Readings.ProductChannel.margJ_delta_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margJ_delta_zero (ring : Bool) (m : Nat) (hm : 0 < m) (j : Nat) :
+    Obelisk.Readings.ProductChannel.margJ (4 * m) (Obelisk.Readings.ProductChannel.delta ring m) j = 0
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_delta_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_delta_zero (ring : Bool) (m : Nat) (hm : 0 < m) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled (4 * m) (Obelisk.Readings.ProductChannel.delta ring m) k = 0
+  ```
+- `Obelisk.Readings.ProductChannel.Df_delta_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.Df_delta_zero (ring : Bool) (m k : Nat) :
+    Obelisk.Readings.ProductChannel.Df ring (4 * m) (Obelisk.Readings.ProductChannel.delta ring m) k = 0
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_Lg_delta_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_Lg_delta_zero (ring : Bool) (m : Nat) (hm : 0 < m) (g : Rat) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled (4 * m)
+        (Obelisk.Readings.ProductChannel.Lg ring (4 * m) g (Obelisk.Readings.ProductChannel.delta ring m)) k =
+      0
+  ```
+- `Obelisk.Readings.ProductChannel.P2_even_carrier_vanishes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.P2_even_carrier_vanishes (m : Nat) (hm : 0 < m) (g : Rat) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled (4 * m)
+          (Obelisk.Readings.ProductChannel.Lee (4 * m) g
+            (Obelisk.Readings.ProductChannel.Lee (4 * m) g
+              (Obelisk.Readings.ProductChannel.evenPart (Obelisk.Readings.ProductChannel.delta true m))))
+          k =
+        0 ∧
+      Obelisk.Readings.ProductChannel.finePooled (4 * m)
+          (Obelisk.Readings.ProductChannel.Lee (4 * m) g
+            (Obelisk.Readings.ProductChannel.evenPart
+              (Obelisk.Readings.ProductChannel.Lg true (4 * m) g
+                (Obelisk.Readings.ProductChannel.oddPart (Obelisk.Readings.ProductChannel.delta true m)))))
+          k =
+        0
+  ```
+- `Obelisk.Readings.ProductChannel.margI_colL0_offDiag` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margI_colL0_offDiag (ring : Bool) (n i j : Nat) (hji : j < i) (hi : i < n) (r : Nat)
+    (hr : r < n) :
+    Obelisk.Readings.ProductChannel.margI n
+        (Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.E i j) r =
+      Obelisk.Readings.ProductChannel.colK1D ring n i r
+  ```
+- `Obelisk.Readings.ProductChannel.margJ_colL0_offDiag` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.margJ_colL0_offDiag (ring : Bool) (n i j : Nat) (hji : j < i) (hi : i < n) (c : Nat)
+    (hc : c < n) :
+    Obelisk.Readings.ProductChannel.margJ n
+        (Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.E i j) c =
+      Obelisk.Readings.ProductChannel.colK1D false n j c
+  ```
+- `Obelisk.Readings.ProductChannel.Af_L0_delta_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.Af_L0_delta_zero (m : Nat) (hm : 0 < m) (k : Nat) :
+    Obelisk.Readings.ProductChannel.Af true (4 * m)
+        (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)) k =
+      0
+  ```
+- `Obelisk.Readings.ProductChannel.L0_delta_diag` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.L0_delta_diag (m : Nat) (hm : 0 < m) (s : Obelisk.Readings.ProductChannel.Side)
+    (k : Nat) (hk : k < 4 * m) :
+    Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m) s k k =
+      match s with
+      | Obelisk.Readings.ProductChannel.Side.I => 0
+      | Obelisk.Readings.ProductChannel.Side.E =>
+        if k = 2 * m - 1 then -(2 / (↑(5 * m * m) : Rat))
+        else if k = 2 * m then -((↑(4 * m + 1) : Rat) / (↑(10 * m * m * m) : Rat)) else 0
+  ```
+- `Obelisk.Readings.ProductChannel.finePooled_L0_sq_delta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.finePooled_L0_sq_delta (m : Nat) (hm : 0 < m) (k : Nat) (hk : k < 4 * m) :
+    Obelisk.Readings.ProductChannel.finePooled (4 * m)
+        (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+          (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+        k =
+      -(2 / (↑(5 * m * m) : Rat)) *
+          Obelisk.Readings.ProductChannel.colDf true (4 * m) Obelisk.Readings.ProductChannel.Side.E (2 * m - 1)
+            (2 * m - 1) k +
+        -((↑(4 * m + 1) : Rat) / (↑(10 * m * m * m) : Rat)) *
+          Obelisk.Readings.ProductChannel.colDf true (4 * m) Obelisk.Readings.ProductChannel.Side.E (2 * m) (2 * m) k
+  ```
+- `Obelisk.Readings.ProductChannel.P1_S0_m1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.P1_S0_m1 :
+    Obelisk.Readings.ProductChannel.coarsePooled 1
+          (Obelisk.Readings.ProductChannel.L0 true 4
+            (Obelisk.Readings.ProductChannel.L0 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+          0 =
+        -1 / 15 ∧
+      Obelisk.Readings.ProductChannel.coarsePooled 1
+            (Obelisk.Readings.ProductChannel.L0 true 4
+              (Obelisk.Readings.ProductChannel.L0 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+            1 =
+          1 / 12 ∧
+        Obelisk.Readings.ProductChannel.coarsePooled 1
+              (Obelisk.Readings.ProductChannel.L0 true 4
+                (Obelisk.Readings.ProductChannel.L0 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+              2 =
+            1 / 30 ∧
+          Obelisk.Readings.ProductChannel.coarsePooled 1
+              (Obelisk.Readings.ProductChannel.L0 true 4
+                (Obelisk.Readings.ProductChannel.L0 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+              3 =
+            -1 / 20
+  ```
+- `Obelisk.Readings.ProductChannel.P1_S0_ge2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.P1_S0_ge2 (m : Nat) (hm : 2 ≤ m) :
+    have amp := 1 / (↑(20 * m * m * m * (4 * m - 1)) : Rat);
+    Obelisk.Readings.ProductChannel.coarsePooled m
+          (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+            (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+          0 =
+        0 ∧
+      Obelisk.Readings.ProductChannel.coarsePooled m
+            (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+              (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+            1 =
+          amp ∧
+        Obelisk.Readings.ProductChannel.coarsePooled m
+              (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+                (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+              2 =
+            -amp ∧
+          Obelisk.Readings.ProductChannel.coarsePooled m
+              (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+                (Obelisk.Readings.ProductChannel.L0 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+              3 =
+            0
+  ```
+- `Obelisk.Readings.ProductChannel.L1_delta_diag_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.L1_delta_diag_zero (m : Nat) (s : Obelisk.Readings.ProductChannel.Side) (k : Nat) :
+    Obelisk.Readings.ProductChannel.L1 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m) s k k = 0
+  ```
+- `Obelisk.Readings.ProductChannel.Df_L1_delta_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.Df_L1_delta_zero (m k : Nat) :
+    Obelisk.Readings.ProductChannel.Df true (4 * m)
+        (Obelisk.Readings.ProductChannel.L1 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)) k =
+      0
+  ```
+- `Obelisk.Readings.ProductChannel.marg_L1_delta_upper` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.marg_L1_delta_upper (m : Nat) (hm : 0 < m) (k : Nat) (hlo : 2 * m ≤ k)
+    (hhi : k < 4 * m) :
+    (Obelisk.Readings.ProductChannel.margI (4 * m)
+          (Obelisk.Readings.ProductChannel.L1 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)) k =
+        if k < 3 * m then 1 / (↑(10 * m) : Rat) else -(1 / (↑(14 * m) : Rat))) ∧
+      Obelisk.Readings.ProductChannel.margJ (4 * m)
+          (Obelisk.Readings.ProductChannel.L1 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)) k =
+        if k < 3 * m then -(1 / (↑(10 * m) : Rat)) else 1 / (↑(14 * m) : Rat)
+  ```
+- `Obelisk.Readings.ProductChannel.P1_r1_bin3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.P1_r1_bin3 (m : Nat) (hm : 0 < m) :
+    Obelisk.Readings.ProductChannel.coarsePooled m
+        (Obelisk.Readings.ProductChannel.L0 true (4 * m)
+          (Obelisk.Readings.ProductChannel.L1 true (4 * m) (Obelisk.Readings.ProductChannel.delta true m)))
+        3 =
+      (↑(3 * (m + 1)) : Rat) / (↑(35 * m * (36 * m * m - 1)) : Rat)
+  ```
+- `Obelisk.Readings.ProductChannel.P1_r1_m1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.P1_r1_m1 :
+    Obelisk.Readings.ProductChannel.coarsePooled 1
+          (Obelisk.Readings.ProductChannel.L0 true 4
+            (Obelisk.Readings.ProductChannel.L1 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+          0 =
+        0 ∧
+      Obelisk.Readings.ProductChannel.coarsePooled 1
+            (Obelisk.Readings.ProductChannel.L0 true 4
+              (Obelisk.Readings.ProductChannel.L1 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+            1 =
+          -1 / 350 ∧
+        Obelisk.Readings.ProductChannel.coarsePooled 1
+              (Obelisk.Readings.ProductChannel.L0 true 4
+                (Obelisk.Readings.ProductChannel.L1 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+              2 =
+            -1 / 490 ∧
+          Obelisk.Readings.ProductChannel.coarsePooled 1
+              (Obelisk.Readings.ProductChannel.L0 true 4
+                (Obelisk.Readings.ProductChannel.L1 true 4 (Obelisk.Readings.ProductChannel.delta true 1)))
+              3 =
+            6 / 1225
+  ```
+- `Obelisk.Readings.ProductChannel.coarsePooled_second_order_affine` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.coarsePooled_second_order_affine (ring : Bool) (m : Nat) (g : Rat)
+    (v : Obelisk.Readings.ProductChannel.Vec) (b : Nat) :
+    Obelisk.Readings.ProductChannel.coarsePooled m
+        (Obelisk.Readings.ProductChannel.Lg ring (4 * m) g (Obelisk.Readings.ProductChannel.Lg ring (4 * m) g v)) b =
+      Obelisk.Readings.ProductChannel.coarsePooled m
+          (Obelisk.Readings.ProductChannel.L0 ring (4 * m) (Obelisk.Readings.ProductChannel.L0 ring (4 * m) v)) b +
+        g *
+          Obelisk.Readings.ProductChannel.coarsePooled m
+            (Obelisk.Readings.ProductChannel.L0 ring (4 * m) (Obelisk.Readings.ProductChannel.L1 ring (4 * m) v)) b
+  ```
+- `Obelisk.Readings.ProductChannel.P1_order_two_nonzero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.P1_order_two_nonzero (m : Nat) (hm : 0 < m) (g : Rat) :
+    ∃ (b : Nat),
+      b < 4 ∧
+        Obelisk.Readings.ProductChannel.coarsePooled m
+            (Obelisk.Readings.ProductChannel.Lg true (4 * m) g
+              (Obelisk.Readings.ProductChannel.Lg true (4 * m) g (Obelisk.Readings.ProductChannel.delta true m)))
+            b ≠
+          0
+  ```
+- `Obelisk.Readings.ProductChannel.P1_prep_diff_order_two_nonzero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ProductChannel.P1_prep_diff_order_two_nonzero (m : Nat) (hm : 0 < m) (g : Rat) :
+    ∃ (b : Nat),
+      b < 4 ∧
+        Obelisk.Readings.ProductChannel.coarsePooled m
+            (Obelisk.Readings.ProductChannel.Lg true (4 * m) g
+              (Obelisk.Readings.ProductChannel.Lg true (4 * m) g
+                (Obelisk.Readings.ProductChannel.subVec (Obelisk.Readings.ProductChannel.prepI true m)
+                  (Obelisk.Readings.ProductChannel.prepII true m))))
+            b ≠
+          0
+  ```
+
+### Obelisk.Readings.Observability
+`Obelisk/Readings/Observability.lean`
+Definitions locked: `bondCoord`, `iterK1D`, `diagEmbed`, `CylGrid`, `cylZero`, `cylAdd`, `cylScale`, `cylUnit`, `cylDipole`, `cylMargI`, `cylMargJ`, `cylR`, `cylColL`, `cylL`, `iterCylL`, `cylD`, `cylMargSol`, `cylTargetMarg`, `cylBorderWitness`, `coneD`, `oddDiagWitness`, `extPlaq`, `intPlaq`, `evenDiag`, `evenDiagBond`.
+- `Obelisk.Readings.Observability.bondCoord_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_congr (f g : Nat → Rat) (j : Nat) (h : ∀ (k : Nat), k ≤ j → f k = g k) :
+    Obelisk.Readings.Observability.bondCoord f j = Obelisk.Readings.Observability.bondCoord g j
+  ```
+- `Obelisk.Readings.Observability.bondCoord_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_add (f g : Nat → Rat) (j : Nat) :
+    Obelisk.Readings.Observability.bondCoord (fun (k : Nat) => f k + g k) j =
+      Obelisk.Readings.Observability.bondCoord f j + Obelisk.Readings.Observability.bondCoord g j
+  ```
+- `Obelisk.Readings.Observability.bondCoord_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_sub (f g : Nat → Rat) (j : Nat) :
+    Obelisk.Readings.Observability.bondCoord (fun (k : Nat) => f k - g k) j =
+      Obelisk.Readings.Observability.bondCoord f j - Obelisk.Readings.Observability.bondCoord g j
+  ```
+- `Obelisk.Readings.Observability.bondCoord_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_mul (c : Rat) (f : Nat → Rat) (j : Nat) :
+    Obelisk.Readings.Observability.bondCoord (fun (k : Nat) => c * f k) j =
+      c * Obelisk.Readings.Observability.bondCoord f j
+  ```
+- `Obelisk.Readings.Observability.sumTo_eq_sumRange_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_eq_sumRange_zero (m : Nat) (f : Nat → Rat) :
+    Obelisk.sumTo m f = Obelisk.Readings.ProductChannel.sumRange 0 m f
+  ```
+- `Obelisk.Readings.Observability.sumTo_K1D_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_K1D_zero (ring : Bool) (n : Nat) (u : Nat → Rat) :
+    Obelisk.sumTo n (Obelisk.Readings.ProductChannel.K1D ring n u) = 0
+  ```
+- `Obelisk.Readings.Observability.bondCoord_K1D` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_K1D (ring : Bool) (n : Nat) (u : Nat → Rat) (j : Nat) (hj : j + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ProductChannel.K1D ring n u) j =
+      Obelisk.Readings.ProductChannel.flux1D ring u j
+  ```
+- `Obelisk.Readings.Observability.mean_zero_eq_zero_of_bondCoord_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.mean_zero_eq_zero_of_bondCoord_zero (n : Nat) (f : Nat → Rat)
+    (hsum : Obelisk.sumTo n f = 0) (hb : ∀ (j : Nat), j + 1 < n → Obelisk.Readings.Observability.bondCoord f j = 0)
+    (k : Nat) : k < n → f k = 0
+  ```
+- `Obelisk.Readings.Observability.exists_ne_zero_of_bondCoord_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.exists_ne_zero_of_bondCoord_ne_zero (n : Nat) (f : Nat → Rat) (j : Nat) (hj : j + 1 < n)
+    (hb : Obelisk.Readings.Observability.bondCoord f j ≠ 0) : ∃ (k : Nat), k < n ∧ f k ≠ 0
+  ```
+- `Obelisk.Readings.Observability.K1D_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.K1D_congr (ring : Bool) (n : Nat) (u v : Nat → Rat) (h : ∀ (c : Nat), c < n → u c = v c)
+    (k : Nat) : Obelisk.Readings.ProductChannel.K1D ring n u k = Obelisk.Readings.ProductChannel.K1D ring n v k
+  ```
+- `Obelisk.Readings.Observability.flat_iter_autonomous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.flat_iter_autonomous (n : Nat) (g : Rat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (k b : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n
+        (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.Lg false n g) k v) b =
+      Obelisk.Readings.Observability.iterK1D false n k (Obelisk.Readings.ProductChannel.finePooled n v) b
+  ```
+- `Obelisk.Readings.Observability.flat_blind_iff_ker_R` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.flat_blind_iff_ker_R (n : Nat) (g : Rat) (v : Obelisk.Readings.ProductChannel.Vec) :
+    (∀ (k b : Nat),
+        b < n →
+          Obelisk.Readings.ProductChannel.finePooled n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.Lg false n g) k v) b =
+            0) ↔
+      ∀ (b : Nat), b < n → Obelisk.Readings.ProductChannel.finePooled n v b = 0
+  ```
+- `Obelisk.Readings.Observability.finePooled_diagEmbed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.finePooled_diagEmbed (n : Nat) (u : Nat → Rat) (k : Nat) (hk : k < n) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.Observability.diagEmbed u) k = u k
+  ```
+- `Obelisk.Readings.Observability.cylMargI_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_add (n : Nat) (u v : Obelisk.Readings.Observability.CylGrid) (i : Nat) :
+    Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylAdd u v) i =
+      Obelisk.Readings.Observability.cylMargI n u i + Obelisk.Readings.Observability.cylMargI n v i
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_add (n : Nat) (u v : Obelisk.Readings.Observability.CylGrid) (j : Nat) :
+    Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylAdd u v) j =
+      Obelisk.Readings.Observability.cylMargJ n u j + Obelisk.Readings.Observability.cylMargJ n v j
+  ```
+- `Obelisk.Readings.Observability.cylMargI_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_zero (n i : Nat) :
+    Obelisk.Readings.Observability.cylMargI n Obelisk.Readings.Observability.cylZero i = 0
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_zero (n j : Nat) :
+    Obelisk.Readings.Observability.cylMargJ n Obelisk.Readings.Observability.cylZero j = 0
+  ```
+- `Obelisk.Readings.Observability.cylMargI_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_unit (n i₀ j₀ : Nat) (hi₀ : i₀ < n) (hj₀ : j₀ < n) (r : Nat) (hr : r < n) :
+    Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylUnit i₀ j₀) r = if i₀ = r then 1 else 0
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_unit (n i₀ j₀ : Nat) (hi₀ : i₀ < n) (hj₀ : j₀ < n) (c : Nat) (hc : c < n) :
+    Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylUnit i₀ j₀) c = if j₀ = c then 1 else 0
+  ```
+- `Obelisk.Readings.Observability.cylMargI_dipole` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_dipole (n i₁ j₁ i₂ j₂ : Nat) (hi₁ : i₁ < n) (hj₁ : j₁ < n) (hi₂ : i₂ < n)
+    (hj₂ : j₂ < n) (rate : Rat) (r : Nat) (hr : r < n) :
+    Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylDipole i₁ j₁ i₂ j₂ rate) r =
+      rate * ((if i₂ = r then 1 else 0) - if i₁ = r then 1 else 0)
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_dipole` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_dipole (n i₁ j₁ i₂ j₂ : Nat) (hi₁ : i₁ < n) (hj₁ : j₁ < n) (hi₂ : i₂ < n)
+    (hj₂ : j₂ < n) (rate : Rat) (c : Nat) (hc : c < n) :
+    Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylDipole i₁ j₁ i₂ j₂ rate) c =
+      rate * ((if j₂ = c then 1 else 0) - if j₁ = c then 1 else 0)
+  ```
+- `Obelisk.Readings.Observability.cylMargI_colL` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_colL (n i j : Nat) (hi : i < n) (hj : j < n) (r : Nat) (hr : r < n) :
+    Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylColL n i j) r =
+      Obelisk.Readings.ProductChannel.colK1D true n i r
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_colL` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_colL (n i j : Nat) (hi : i < n) (hj : j < n) (c : Nat) (hc : c < n) :
+    Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylColL n i j) c =
+      Obelisk.Readings.ProductChannel.colK1D false n j c
+  ```
+- `Obelisk.Readings.Observability.cylMargI_cylL_autonomous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargI_cylL_autonomous (n : Nat) (u : Obelisk.Readings.Observability.CylGrid)
+    (r : Nat) :
+    Obelisk.Readings.Observability.cylMargI n (Obelisk.Readings.Observability.cylL n u) r =
+      Obelisk.Readings.ProductChannel.K1D true n (Obelisk.Readings.Observability.cylMargI n u) r
+  ```
+- `Obelisk.Readings.Observability.cylMargJ_cylL_autonomous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylMargJ_cylL_autonomous (n : Nat) (u : Obelisk.Readings.Observability.CylGrid)
+    (c : Nat) :
+    Obelisk.Readings.Observability.cylMargJ n (Obelisk.Readings.Observability.cylL n u) c =
+      Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.Observability.cylMargJ n u) c
+  ```
+- `Obelisk.Readings.Observability.cylR_cylL_decomp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylR_cylL_decomp (n : Nat) (u : Obelisk.Readings.Observability.CylGrid) (k : Nat) :
+    Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.cylL n u) k =
+      Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.Observability.cylR n u) k +
+        Obelisk.Readings.Observability.cylD n u k
+  ```
+- `Obelisk.Readings.Observability.bondCoord_cylD` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_cylD (n : Nat) (u : Obelisk.Readings.Observability.CylGrid) (j : Nat)
+    (hj : j + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.cylD n u) j =
+      Obelisk.Readings.Observability.cylMargI n u j / (↑(2 * (2 * j + 1)) : Rat) +
+        Obelisk.Readings.Observability.cylMargI n u (j + 1) / (↑(2 * (2 * j + 3)) : Rat)
+  ```
+- `Obelisk.Readings.Observability.sumTo_alt_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_alt_odd (n : Nat) :
+    (Obelisk.sumTo n fun (i : Nat) => (if i % 2 = 0 then 1 else -1) * (↑(2 * i + 1) : Rat)) =
+      if n % 2 = 1 then (↑n : Rat) else -(↑n : Rat)
+  ```
+- `Obelisk.Readings.Observability.cylinder_blind_iff_zero_marginals` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylinder_blind_iff_zero_marginals (n : Nat) (hn : 2 ≤ n)
+    (u : Obelisk.Readings.Observability.CylGrid) :
+    (∀ (k : Nat),
+        k < n →
+          Obelisk.Readings.Observability.cylR n u k = 0 ∧
+            Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.cylL n u) k = 0) ↔
+      ∀ (i : Nat),
+        i < n → Obelisk.Readings.Observability.cylMargI n u i = 0 ∧ Obelisk.Readings.Observability.cylMargJ n u i = 0
+  ```
+- `Obelisk.Readings.Observability.cylinder_rank_freezes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylinder_rank_freezes (n : Nat) (hn : 2 ≤ n)
+    (u : Obelisk.Readings.Observability.CylGrid) :
+    (∀ (k : Nat),
+        k < n →
+          Obelisk.Readings.Observability.cylR n u k = 0 ∧
+            Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.cylL n u) k = 0) ↔
+      ∀ (r k : Nat), k < n → Obelisk.Readings.Observability.cylR n (Obelisk.Readings.Observability.iterCylL n r u) k = 0
+  ```
+- `Obelisk.Readings.Observability.cylinder_first_rung_surjective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cylinder_first_rung_surjective (n : Nat) (hn : 2 ≤ n) (β : Nat → Rat) :
+    ∃ (u : Obelisk.Readings.Observability.CylGrid),
+      (∀ (k : Nat), k < n → Obelisk.Readings.Observability.cylR n u k = 0) ∧
+        ∀ (j : Nat),
+          j + 1 < n → Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.cylD n u) j = β j
+  ```
+- `Obelisk.Readings.Observability.finePooled_L0_cone_decomp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.finePooled_L0_cone_decomp (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 true n v) k =
+      Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ProductChannel.finePooled n v) k +
+        Obelisk.Readings.Observability.coneD n v k
+  ```
+- `Obelisk.Readings.Observability.coneD_eq_axis_add_Df` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.coneD_eq_axis_add_Df (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.Observability.coneD n v k =
+      1 / 2 *
+          (Obelisk.Readings.ProductChannel.K1D true n (Obelisk.Readings.ProductChannel.margI n v) k -
+            Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ProductChannel.margI n v) k) +
+        Obelisk.Readings.ProductChannel.Df true n v k
+  ```
+- `Obelisk.Readings.Observability.sumTo_colDf_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_colDf_zero (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat)
+    (hs : Obelisk.Readings.ProductChannel.validSite n s i j) :
+    (Obelisk.sumTo n fun (k : Nat) => Obelisk.Readings.ProductChannel.colDf true n s i j k) = 0
+  ```
+- `Obelisk.Readings.Observability.sumTo_Df_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_Df_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.sumTo n (Obelisk.Readings.ProductChannel.Df true n v) = 0
+  ```
+- `Obelisk.Readings.Observability.sumTo_coneD_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.sumTo_coneD_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.sumTo n (Obelisk.Readings.Observability.coneD n v) = 0
+  ```
+- `Obelisk.Readings.Observability.bondCoord_colDf` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_colDf (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j r : Nat)
+    (hr : r + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ProductChannel.colDf true n s i j) r =
+      have sgn :=
+        match s with
+        | Obelisk.Readings.ProductChannel.Side.E => 1
+        | Obelisk.Readings.ProductChannel.Side.I => -1;
+      if i = j then
+        if i = r then sgn / (↑(2 * (2 * r + 1)) : Rat) else if i = r + 1 then -(sgn / (↑(2 * (2 * r + 3)) : Rat)) else 0
+      else 0
+  ```
+- `Obelisk.Readings.Observability.bondCoord_Df` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_Df (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (j : Nat)
+    (hj : j + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ProductChannel.Df true n v) j =
+      (v Obelisk.Readings.ProductChannel.Side.E j j - v Obelisk.Readings.ProductChannel.Side.I j j) /
+          (↑(2 * (2 * j + 1)) : Rat) +
+        (v Obelisk.Readings.ProductChannel.Side.I (j + 1) (j + 1) -
+            v Obelisk.Readings.ProductChannel.Side.E (j + 1) (j + 1)) /
+          (↑(2 * (2 * j + 3)) : Rat)
+  ```
+- `Obelisk.Readings.Observability.bondCoord_coneD` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_coneD (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (j : Nat)
+    (hj : j + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.coneD n v) j =
+      (Obelisk.Readings.ProductChannel.margI n v j + v Obelisk.Readings.ProductChannel.Side.E j j -
+            v Obelisk.Readings.ProductChannel.Side.I j j) /
+          (↑(2 * (2 * j + 1)) : Rat) +
+        (Obelisk.Readings.ProductChannel.margI n v (j + 1) - v Obelisk.Readings.ProductChannel.Side.E (j + 1) (j + 1) +
+            v Obelisk.Readings.ProductChannel.Side.I (j + 1) (j + 1)) /
+          (↑(2 * (2 * j + 3)) : Rat)
+  ```
+- `Obelisk.Readings.Observability.cone_first_rung_odd_surjective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cone_first_rung_odd_surjective (n : Nat) (hn : 2 ≤ n) (β : Nat → Rat) :
+    have v := Obelisk.Readings.Observability.oddDiagWitness n β;
+    Obelisk.Readings.ProductChannel.partnerVec v = Obelisk.Readings.ProductChannel.scaleVec (-1) v ∧
+      (∀ (k : Nat), k < n → Obelisk.Readings.ProductChannel.finePooled n v k = 0) ∧
+        ∀ (j : Nat),
+          j + 1 < n → Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.Observability.coneD n v) j = β j
+  ```
+- `Obelisk.Readings.Observability.cone_even_ker_dark_order1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cone_even_ker_dark_order1 (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (heven : Obelisk.Readings.ProductChannel.partnerVec v = v)
+    (hker : ∀ (k : Nat), k < n → Obelisk.Readings.ProductChannel.finePooled n v k = 0) (k : Nat) :
+    k < n → Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 true n v) k = 0
+  ```
+- `Obelisk.Readings.Observability.margI_colL0_offDiag_I` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.margI_colL0_offDiag_I (ring : Bool) (n i j : Nat) (hij : i < j) (hj : j < n) (r : Nat)
+    (hr : r < n) :
+    Obelisk.Readings.ProductChannel.margI n
+        (Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.I i j) r =
+      Obelisk.Readings.ProductChannel.colK1D ring n i r
+  ```
+- `Obelisk.Readings.Observability.margJ_colL0_offDiag_I` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.margJ_colL0_offDiag_I (ring : Bool) (n i j : Nat) (hij : i < j) (hj : j < n) (c : Nat)
+    (hc : c < n) :
+    Obelisk.Readings.ProductChannel.margJ n
+        (Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.I i j) c =
+      Obelisk.Readings.ProductChannel.colK1D false n j c
+  ```
+- `Obelisk.Readings.Observability.offDiag_preserves_zero_marginals` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.offDiag_preserves_zero_marginals (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (hdiag : ∀ (s : Obelisk.Readings.ProductChannel.Side) (k : Nat), k < n → v s k k = 0)
+    (hmI : ∀ (r : Nat), r < n → Obelisk.Readings.ProductChannel.margI n v r = 0)
+    (hmJ : ∀ (c : Nat), c < n → Obelisk.Readings.ProductChannel.margJ n v c = 0) :
+    (∀ (r : Nat), r < n → Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.L0 true n v) r = 0) ∧
+      ∀ (c : Nat), c < n → Obelisk.Readings.ProductChannel.margJ n (Obelisk.Readings.ProductChannel.L0 true n v) c = 0
+  ```
+- `Obelisk.Readings.Observability.extPlaq_propagates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.extPlaq_propagates (n i j : Nat) (hji : j + 1 ≤ i) (hi : i + 1 < n) :
+    have d := i - (j + 1);
+    (∀ (r : Nat),
+        r ≤ d →
+          ∀ (k : Nat),
+            k < n →
+              Obelisk.Readings.ProductChannel.finePooled n
+                  (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) r
+                    (Obelisk.Readings.Observability.extPlaq i j))
+                  k =
+                0) ∧
+      Obelisk.Readings.Observability.bondCoord
+            (Obelisk.Readings.Observability.coneD n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) d
+                (Obelisk.Readings.Observability.extPlaq i j)))
+            i =
+          -(1 / (↑(2 * (2 * i + 1)) : Rat)) ∧
+        ∃ (k : Nat),
+          k < n ∧
+            Obelisk.Readings.ProductChannel.finePooled n
+                (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (d + 1)
+                  (Obelisk.Readings.Observability.extPlaq i j))
+                k ≠
+              0
+  ```
+- `Obelisk.Readings.Observability.intPlaq_propagates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.intPlaq_propagates (n i j : Nat) (hij : i + 1 ≤ j) (hj : j + 1 < n) :
+    have d := j - (i + 1);
+    (∀ (r : Nat),
+        r ≤ d →
+          ∀ (k : Nat),
+            k < n →
+              Obelisk.Readings.ProductChannel.finePooled n
+                  (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) r
+                    (Obelisk.Readings.Observability.intPlaq i j))
+                  k =
+                0) ∧
+      Obelisk.Readings.Observability.bondCoord
+            (Obelisk.Readings.Observability.coneD n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) d
+                (Obelisk.Readings.Observability.intPlaq i j)))
+            i =
+          -(1 / (↑(2 * (2 * i + 3)) : Rat)) ∧
+        ∃ (k : Nat),
+          k < n ∧
+            Obelisk.Readings.ProductChannel.finePooled n
+                (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (d + 1)
+                  (Obelisk.Readings.Observability.intPlaq i j))
+                k ≠
+              0
+  ```
+- `Obelisk.Readings.Observability.evenDiag_even_kerR` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.evenDiag_even_kerR (n k : Nat) (hk : k + 1 < n) :
+    Obelisk.Readings.ProductChannel.partnerVec (Obelisk.Readings.Observability.evenDiag k) =
+        Obelisk.Readings.Observability.evenDiag k ∧
+      (∀ (b : Nat), b < n → Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.Observability.evenDiag k) b = 0) ∧
+        ∀ (b : Nat),
+          b < n → Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.Observability.evenDiag k) b = 0
+  ```
+- `Obelisk.Readings.Observability.evenDiag_dark_order1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.evenDiag_dark_order1 (n k : Nat) (hk : k + 1 < n) (b : Nat) :
+    b < n →
+      Obelisk.Readings.ProductChannel.finePooled n
+          (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)) b =
+        0
+  ```
+- `Obelisk.Readings.Observability.margI_L0_even_kerR_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.margI_L0_even_kerR_zero (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (heven : Obelisk.Readings.ProductChannel.partnerVec v = v)
+    (hmI : ∀ (r : Nat), r < n → Obelisk.Readings.ProductChannel.margI n v r = 0) (r : Nat) (hr : r < n) :
+    Obelisk.Readings.ProductChannel.margI n (Obelisk.Readings.ProductChannel.L0 true n v) r = 0
+  ```
+- `Obelisk.Readings.Observability.L0_evenDiag_diagDiff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.L0_evenDiag_diagDiff (n k a : Nat) (hk : k + 1 < n) (ha : a < n) :
+    Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)
+          Obelisk.Readings.ProductChannel.Side.E a a -
+        Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)
+          Obelisk.Readings.ProductChannel.Side.I a a =
+      if a = k then if k = 0 then -(4 / 3) else -((↑(2 * (2 * k + 5)) : Rat) / (↑((2 * k + 1) * (2 * k + 3)) : Rat))
+      else
+        if a = k + 1 then
+          if k + 2 = n then 4 / (↑((2 * k + 1) * (2 * k + 3)) : Rat)
+          else -((↑(2 * (2 * (↑k : Int) - 1)) : Rat) / (↑((2 * k + 1) * (2 * k + 3)) : Rat))
+        else 0
+  ```
+- `Obelisk.Readings.Observability.bondCoord_coneD_L0_evenDiag` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.bondCoord_coneD_L0_evenDiag (n k j : Nat) (hk : k + 1 < n) (hj : j + 1 < n) :
+    Obelisk.Readings.Observability.bondCoord
+        (Obelisk.Readings.Observability.coneD n
+          (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)))
+        j =
+      Obelisk.Readings.Observability.evenDiagBond n k j
+  ```
+- `Obelisk.Readings.Observability.even_order2_full_rank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.even_order2_full_rank (n : Nat) (hn : 2 ≤ n) (c : Nat → Rat)
+    (hrel :
+      ∀ (j : Nat),
+        j + 1 < n →
+          (Obelisk.sumTo (n - 1) fun (k : Nat) =>
+              c k *
+                Obelisk.Readings.Observability.bondCoord
+                  (Obelisk.Readings.Observability.coneD n
+                    (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)))
+                  j) =
+            0)
+    (k : Nat) : k < n - 1 → c k = 0
+  ```
+- `Obelisk.Readings.Observability.cone_second_rung_W1_full_rank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.cone_second_rung_W1_full_rank (n : Nat) (hn : 2 ≤ n) :
+    (∀ (k : Nat),
+        k + 1 < n →
+          Obelisk.Readings.ProductChannel.partnerVec (Obelisk.Readings.Observability.evenDiag k) =
+              Obelisk.Readings.Observability.evenDiag k ∧
+            (∀ (a : Nat),
+                a < n → Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.Observability.evenDiag k) a = 0) ∧
+              ∀ (a : Nat),
+                a < n →
+                  Obelisk.Readings.ProductChannel.finePooled n
+                      (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)) a =
+                    0) ∧
+      ∀ (c : Nat → Rat),
+        (∀ (j : Nat),
+            j + 1 < n →
+              (Obelisk.sumTo (n - 1) fun (k : Nat) =>
+                  c k *
+                    Obelisk.Readings.Observability.bondCoord
+                      (Obelisk.Readings.Observability.coneD n
+                        (Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.Observability.evenDiag k)))
+                      j) =
+                0) →
+          ∀ (k : Nat), k + 1 < n → c k = 0
+  ```
+- `Obelisk.Readings.Observability.evenclosure_quartic_residual` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Observability.evenclosure_quartic_residual (m : Nat) :
+    have n := (↑(m + 5) : Rat);
+    have A := -(1 / (2 * (2 * n - 5) * (2 * n - 3)));
+    have B := (6 * n - 23) / (2 * (2 * n - 7) * (2 * n - 5) ^ 2);
+    have D := -((6 * n - 1) / (2 * (2 * n - 3) ^ 2 * (2 * n - 1)));
+    have T := (6 * n - 17) / (2 * (2 * n - 3) ^ 2 * (2 * n - 5));
+    have lam := (6 * n - 17) / (2 * n - 3);
+    T + lam * A = 0 ∧
+      D + lam * B =
+          (48 * (↑m : Rat) ^ 4 + 544 * (↑m : Rat) ^ 3 + 2152 * (↑m : Rat) ^ 2 + 3416 * (↑m : Rat) + 1779) /
+            ((2 * (↑m : Rat) + 3) * (2 * (↑m : Rat) + 5) ^ 2 * (2 * (↑m : Rat) + 7) ^ 2 * (2 * (↑m : Rat) + 9)) ∧
+        0 < D + lam * B
+  ```
+
+### Obelisk.Readings.RingChains
+`Obelisk/Readings/RingChains.lean`
+Definitions locked: `ringTE`, `ringTI`, `ringSensor`, `dot`, `matVec`, `iterMat`, `shiftMat`, `QPoly`, `qCoeff`, `qTrim`, `qAdd`, `qNeg`, `qSub`, `qScale`, `qMulX`, `qMul`, `qConst`, `qX`, `qEval`, `evalMat`, `qEq`, `stdBasis`, `tridiagPoly`, `subProd`, `ZPoly`, `zCoeff`, `zAdd`, `zNeg`, `zSub`, `zScale`, `zMulX`, `zMul`, `zToQ`, `sumToZ`, `matAE`, `matAI`, `dAE`, `lAE`, `uAE`, `dAI`, `lAI`, `uAI`, `charpolyAE`, `charpolyAI`, `zPolyEPrefix`, `zPolyE`, `zPolyMIPrefix`, `zPolyMI`, `zScalePow2`, `zPolyI`, `oddProd`, `qShift`.
+- `Obelisk.Readings.RingChains.ringTE_eq_colL0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ringTE_eq_colL0 (b r c : Nat) (hb : 1 ≤ b) (hr : r < b) (hc : c < b) :
+    Obelisk.Readings.RingChains.ringTE b r c =
+      Obelisk.Readings.ProductChannel.colL0 true (b + 1) Obelisk.Readings.ProductChannel.Side.E (b - 1) c
+        Obelisk.Readings.ProductChannel.Side.E (b - 1) r
+  ```
+- `Obelisk.Readings.RingChains.ringTI_eq_colL0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ringTI_eq_colL0 (b r c : Nat) (hb : 1 ≤ b) (hr : r < b) (hc : c < b) :
+    Obelisk.Readings.RingChains.ringTI b r c =
+      Obelisk.Readings.ProductChannel.colL0 true (b + 1) Obelisk.Readings.ProductChannel.Side.I c (b - 1)
+        Obelisk.Readings.ProductChannel.Side.I r (b - 1)
+  ```
+- `Obelisk.Readings.RingChains.ringSensor_eq_finePooled` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ringSensor_eq_finePooled (b : Nat) (hb : 1 ≤ b) (wE wI : Nat → Rat) :
+    have v := fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+      match s with
+      | Obelisk.Readings.ProductChannel.Side.E => if i = b - 1 ∧ j < b then wE j else 0
+      | Obelisk.Readings.ProductChannel.Side.I => if j = b - 1 ∧ i < b then wI i else 0;
+    Obelisk.Readings.ProductChannel.finePooled (b + 1) v (b - 1) =
+      Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b) wE +
+        Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b) wI
+  ```
+- `Obelisk.Readings.RingChains.tridiag_cayley_hamilton` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.tridiag_cayley_hamilton (b : Nat) (hb : 1 ≤ b) (M : Nat → Nat → Rat) (d l u : Nat → Rat)
+    (htridiag :
+      ∀ (r c : Nat),
+        r < b → c < b → M r c = if r = c then d r else if r = c + 1 then l c else if c = r + 1 then u r else 0)
+    (hl : ∀ (q : Nat), q + 1 < b → l q ≠ 0) (w : Nat → Rat) (r : Nat) :
+    r < b → Obelisk.Readings.RingChains.evalMat b M (Obelisk.Readings.RingChains.tridiagPoly d l u b) w r = 0
+  ```
+- `Obelisk.Readings.RingChains.blind_extend_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.blind_extend_all (b d : Nat) (M : Nat → Nat → Rat) (p : Obelisk.Readings.RingChains.QPoly)
+    (hdeg :
+      (∀ (j : Nat), d < j → Obelisk.Readings.RingChains.qCoeff p j = 0) ∧ Obelisk.Readings.RingChains.qCoeff p d = 1)
+    (hann : ∀ (w : Nat → Rat) (r : Nat), r < b → Obelisk.Readings.RingChains.evalMat b M p w r = 0) (u w : Nat → Rat)
+    (hinit : ∀ (j : Nat), j < d → Obelisk.Readings.RingChains.dot b u (Obelisk.Readings.RingChains.iterMat b M j w) = 0)
+    (j : Nat) : Obelisk.Readings.RingChains.dot b u (Obelisk.Readings.RingChains.iterMat b M j w) = 0
+  ```
+- `Obelisk.Readings.RingChains.sensor_TE_plus2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.sensor_TE_plus2 (b : Nat) (hb : 2 ≤ b) (w : Nat → Rat) :
+    Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+        (Obelisk.Readings.RingChains.matVec b
+          (Obelisk.Readings.RingChains.shiftMat (Obelisk.Readings.RingChains.ringTE b) 2) w) =
+      1 / 2 * w (b - 2) - (2 * (↑b : Rat) + 1) / (2 * (↑b : Rat) - 1) * w (b - 1)
+  ```
+- `Obelisk.Readings.RingChains.sensor_TI_plus2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.sensor_TI_plus2 (b : Nat) (hb : 2 ≤ b) (w : Nat → Rat) :
+    Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+        (Obelisk.Readings.RingChains.matVec b
+          (Obelisk.Readings.RingChains.shiftMat (Obelisk.Readings.RingChains.ringTI b) 2) w) =
+      ((↑b : Rat) - 1) / (2 * (↑b : Rat) - 3) * w (b - 2) - (2 * (↑b : Rat) - 2) / (2 * (↑b : Rat) - 1) * w (b - 1)
+  ```
+- `Obelisk.Readings.RingChains.ring_TE_cyclic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ring_TE_cyclic (b : Nat) (hb : 1 ≤ b) (w : Nat → Rat)
+    (hblind :
+      ∀ (j : Nat),
+        j < b →
+          Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+              (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTE b) j w) =
+            0)
+    (q : Nat) : q < b → w q = 0
+  ```
+- `Obelisk.Readings.RingChains.ring_TI_cyclic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ring_TI_cyclic (b : Nat) (hb : 1 ≤ b) (w : Nat → Rat)
+    (hblind :
+      ∀ (j : Nat),
+        j < b →
+          Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+              (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTI b) j w) =
+            0)
+    (q : Nat) : q < b → w q = 0
+  ```
+- `Obelisk.Readings.RingChains.ring_charpoly_coprime` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ring_charpoly_coprime (b : Nat) (hb : 1 ≤ b) :
+    ∃ (U : Obelisk.Readings.RingChains.QPoly),
+      ∃ (V : Obelisk.Readings.RingChains.QPoly),
+        Obelisk.Readings.RingChains.qEq
+          (Obelisk.Readings.RingChains.qAdd
+            (Obelisk.Readings.RingChains.qMul U (Obelisk.Readings.RingChains.charpolyAE b))
+            (Obelisk.Readings.RingChains.qMul V (Obelisk.Readings.RingChains.charpolyAI b)))
+          [1]
+  ```
+- `Obelisk.Readings.RingChains.ring_pair_observable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.RingChains.ring_pair_observable (b : Nat) (hb : 1 ≤ b) (wE wI : Nat → Rat)
+    (hblind :
+      ∀ (j : Nat),
+        j < 2 * b →
+          Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+                (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTE b) j wE) +
+              Obelisk.Readings.RingChains.dot b (Obelisk.Readings.RingChains.ringSensor b)
+                (Obelisk.Readings.RingChains.iterMat b (Obelisk.Readings.RingChains.ringTI b) j wI) =
+            0)
+    (q : Nat) : q < b → wE q = 0 ∧ wI q = 0
+  ```
+
+### Obelisk.Readings.ConeReductions
+`Obelisk/Readings/ConeReductions.lean`
+Definitions locked: `sumToG`, `PO`, `POInv`, `POApply`, `POInvApply`, `inTri`, `inIntTri`, `inOuterTri`, `sumTri`, `sumIntTri`, `triP`, `triPI`, `triPO`, `triOp`, `schurOp`, `RingPoly`, `polyCoeff`, `polyAdd`, `polyNeg`, `polySub`, `polyScale`, `polyMulX`, `polyMul`, `polyEval`, `polyEq`, `evalMat2`, `coneR`, `coneRH`, `volE`, `volIT`, `sheetLE`, `sheetLIT`, `sheetLEKernel`, `sheetLITKernel`, `liftKernel`, `iterFn`, `iterFnK`, `defectOp`, `InBlindFlag`, `matVecG`, `KT`, `iterMatG`, `dotG`, `evalKrylov`, `evalRD`, `w0OfKrylov`, `uOfKrylov`, `wOfRD`, `coneKmat`, `ConeBlindFlag`, `evalConeKrylov`, `evalConeRD`.
+- `Obelisk.Readings.ConeReductions.sumToG_succ` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_succ {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → α) :
+    Obelisk.Readings.ConeReductions.sumToG (n + 1) f = Obelisk.Readings.ConeReductions.sumToG n f + f n
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → α)
+    (h : ∀ (i : Nat), i < n → f i = g i) :
+    Obelisk.Readings.ConeReductions.sumToG n f = Obelisk.Readings.ConeReductions.sumToG n g
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → α)
+    (h : ∀ (i : Nat), i < n → f i = 0) : Obelisk.Readings.ConeReductions.sumToG n f = 0
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => f i + g i) =
+      Obelisk.Readings.ConeReductions.sumToG n f + Obelisk.Readings.ConeReductions.sumToG n g
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_sub {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => f i - g i) =
+      Obelisk.Readings.ConeReductions.sumToG n f - Obelisk.Readings.ConeReductions.sumToG n g
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_neg {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => -f i) = -Obelisk.Readings.ConeReductions.sumToG n f
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_mul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_mul_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (c : α) (f : Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => c * f i) = c * Obelisk.Readings.ConeReductions.sumToG n f
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_mul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_mul_right {α : Type} [Lean.Grind.CommRing α] (n : Nat) (c : α) (f : Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => f i * c) = Obelisk.Readings.ConeReductions.sumToG n f * c
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_single {α : Type} [Lean.Grind.CommRing α] (n k : Nat) (f : Nat → α) (hk : k < n)
+    (hz : ∀ (j : Nat), j < n → j ≠ k → f j = 0) : Obelisk.Readings.ConeReductions.sumToG n f = f k
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_comm {α : Type} [Lean.Grind.CommRing α] (n m : Nat) (f : Nat → Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) =>
+        Obelisk.Readings.ConeReductions.sumToG m fun (j : Nat) => f i j) =
+      Obelisk.Readings.ConeReductions.sumToG m fun (j : Nat) =>
+        Obelisk.Readings.ConeReductions.sumToG n fun (i : Nat) => f i j
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_shift` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_shift {α : Type} [Lean.Grind.CommRing α] (m : Nat) (f : Nat → α) :
+    Obelisk.Readings.ConeReductions.sumToG (m + 1) f =
+      f 0 + Obelisk.Readings.ConeReductions.sumToG m fun (i : Nat) => f (i + 1)
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_split_last` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_split_last {α : Type} [Lean.Grind.CommRing α] (n : Nat) (hn : 1 ≤ n)
+    (f : Nat → α) :
+    Obelisk.Readings.ConeReductions.sumToG n f = Obelisk.Readings.ConeReductions.sumToG (n - 1) f + f (n - 1)
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_eq_sumTo` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_eq_sumTo (n : Nat) (f : Nat → Rat) :
+    Obelisk.Readings.ConeReductions.sumToG n f = Obelisk.sumTo n f
+  ```
+- `Obelisk.Readings.ConeReductions.PO_eq_half_indicator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.PO_eq_half_indicator {α : Type} [Lean.Grind.CommRing α] (half : α)
+    (hhalf : 2 * half = 1) (n k j : Nat) (hk : k < n) (hj : j < n) :
+    Obelisk.Readings.ConeReductions.PO half n k j = half * ((if k + 1 = n then 1 else 0) + if k = j then 1 else 0)
+  ```
+- `Obelisk.Readings.ConeReductions.POApply_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.POApply_eq {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (hn : 1 ≤ n)
+    (v : Nat → α) (k : Nat) (hk : k < n) :
+    Obelisk.Readings.ConeReductions.POApply half n v k =
+      if k + 1 = n then (Obelisk.Readings.ConeReductions.sumToG (n - 1) fun (j : Nat) => half * v j) + v (n - 1)
+      else half * v k
+  ```
+- `Obelisk.Readings.ConeReductions.POInvApply_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.POInvApply_eq {α : Type} [Lean.Grind.CommRing α] (n : Nat) (hn : 1 ≤ n) (y : Nat → α)
+    (j : Nat) (hj : j < n) :
+    Obelisk.Readings.ConeReductions.POInvApply n y j =
+      if j + 1 = n then y (n - 1) - Obelisk.Readings.ConeReductions.sumToG (n - 1) y else 2 * y j
+  ```
+- `Obelisk.Readings.ConeReductions.PO_mul_POInv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.PO_mul_POInv {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+    (n : Nat) (hn : 1 ≤ n) (k l : Nat) (hk : k < n) (hl : l < n) :
+    (Obelisk.Readings.ConeReductions.sumToG n fun (j : Nat) =>
+        Obelisk.Readings.ConeReductions.PO half n k j * Obelisk.Readings.ConeReductions.POInv n j l) =
+      if k = l then 1 else 0
+  ```
+- `Obelisk.Readings.ConeReductions.POInv_mul_PO` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.POInv_mul_PO {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+    (n : Nat) (hn : 1 ≤ n) (j l : Nat) (hj : j < n) (hl : l < n) :
+    (Obelisk.Readings.ConeReductions.sumToG n fun (k : Nat) =>
+        Obelisk.Readings.ConeReductions.POInv n j k * Obelisk.Readings.ConeReductions.PO half n k l) =
+      if j = l then 1 else 0
+  ```
+- `Obelisk.Readings.ConeReductions.POApply_POInvApply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.POApply_POInvApply {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+    (n : Nat) (hn : 1 ≤ n) (y : Nat → α) (k : Nat) (hk : k < n) :
+    Obelisk.Readings.ConeReductions.POApply half n (Obelisk.Readings.ConeReductions.POInvApply n y) k = y k
+  ```
+- `Obelisk.Readings.ConeReductions.POInvApply_POApply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.POInvApply_POApply {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+    (n : Nat) (hn : 1 ≤ n) (v : Nat → α) (j : Nat) (hj : j < n) :
+    Obelisk.Readings.ConeReductions.POInvApply n (Obelisk.Readings.ConeReductions.POApply half n v) j = v j
+  ```
+- `Obelisk.Readings.ConeReductions.POApply_eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.POApply_eq_zero_iff {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+    (n : Nat) (hn : 1 ≤ n) (v : Nat → α) :
+    (∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.POApply half n v k = 0) ↔ ∀ (j : Nat), j < n → v j = 0
+  ```
+- `Obelisk.Readings.ConeReductions.sumTri_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumTri_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → Nat → α)
+    (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → f p q = g p q) :
+    Obelisk.Readings.ConeReductions.sumTri n f = Obelisk.Readings.ConeReductions.sumTri n g
+  ```
+- `Obelisk.Readings.ConeReductions.sumIntTri_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumIntTri_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → Nat → α)
+    (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inIntTri n p q → f p q = g p q) :
+    Obelisk.Readings.ConeReductions.sumIntTri n f = Obelisk.Readings.ConeReductions.sumIntTri n g
+  ```
+- `Obelisk.Readings.ConeReductions.sumTri_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumTri_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → Nat → α)
+    (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → f p q = 0) :
+    Obelisk.Readings.ConeReductions.sumTri n f = 0
+  ```
+- `Obelisk.Readings.ConeReductions.sumIntTri_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumIntTri_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → Nat → α)
+    (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inIntTri n p q → f p q = 0) :
+    Obelisk.Readings.ConeReductions.sumIntTri n f = 0
+  ```
+- `Obelisk.Readings.ConeReductions.sumTri_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumTri_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) => f p q + g p q) =
+      Obelisk.Readings.ConeReductions.sumTri n f + Obelisk.Readings.ConeReductions.sumTri n g
+  ```
+- `Obelisk.Readings.ConeReductions.sumIntTri_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumIntTri_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumIntTri n fun (p q : Nat) => f p q + g p q) =
+      Obelisk.Readings.ConeReductions.sumIntTri n f + Obelisk.Readings.ConeReductions.sumIntTri n g
+  ```
+- `Obelisk.Readings.ConeReductions.sumTri_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumTri_sub {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f g : Nat → Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) => f p q - g p q) =
+      Obelisk.Readings.ConeReductions.sumTri n f - Obelisk.Readings.ConeReductions.sumTri n g
+  ```
+- `Obelisk.Readings.ConeReductions.sumTri_mul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumTri_mul_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (c : α)
+    (f : Nat → Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) => c * f p q) =
+      c * Obelisk.Readings.ConeReductions.sumTri n f
+  ```
+- `Obelisk.Readings.ConeReductions.sumIntTri_mul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumIntTri_mul_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (c : α)
+    (f : Nat → Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumIntTri n fun (p q : Nat) => c * f p q) =
+      c * Obelisk.Readings.ConeReductions.sumIntTri n f
+  ```
+- `Obelisk.Readings.ConeReductions.sumTri_split_outer` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumTri_split_outer {α : Type} [Lean.Grind.CommRing α] (n : Nat) (hn : 1 ≤ n)
+    (f : Nat → Nat → α) :
+    Obelisk.Readings.ConeReductions.sumTri n f =
+      Obelisk.Readings.ConeReductions.sumIntTri n f +
+        Obelisk.Readings.ConeReductions.sumToG n fun (q : Nat) => f (n - 1) q
+  ```
+- `Obelisk.Readings.ConeReductions.triP_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triP_congr {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (u v : Nat → Nat → α)
+    (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → u p q = v p q) (k : Nat) :
+    Obelisk.Readings.ConeReductions.triP half n u k = Obelisk.Readings.ConeReductions.triP half n v k
+  ```
+- `Obelisk.Readings.ConeReductions.triPI_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triPI_congr {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat)
+    (u v : Nat → Nat → α) (h : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inIntTri n p q → u p q = v p q) (k : Nat) :
+    Obelisk.Readings.ConeReductions.triPI half n u k = Obelisk.Readings.ConeReductions.triPI half n v k
+  ```
+- `Obelisk.Readings.ConeReductions.triPI_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triPI_add {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (u v : Nat → Nat → α)
+    (k : Nat) :
+    Obelisk.Readings.ConeReductions.triPI half n (fun (p q : Nat) => u p q + v p q) k =
+      Obelisk.Readings.ConeReductions.triPI half n u k + Obelisk.Readings.ConeReductions.triPI half n v k
+  ```
+- `Obelisk.Readings.ConeReductions.triPI_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triPI_scale {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (c : α)
+    (u : Nat → Nat → α) (k : Nat) :
+    Obelisk.Readings.ConeReductions.triPI half n (fun (p q : Nat) => c * u p q) k =
+      c * Obelisk.Readings.ConeReductions.triPI half n u k
+  ```
+- `Obelisk.Readings.ConeReductions.triP_eq_triPI_add_triPO` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triP_eq_triPI_add_triPO {α : Type} [Lean.Grind.CommRing α] (half : α)
+    (hhalf : 2 * half = 1) (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → α) (k : Nat) (hk : k < n) :
+    Obelisk.Readings.ConeReductions.triP half n u k =
+      Obelisk.Readings.ConeReductions.triPI half n u k + Obelisk.Readings.ConeReductions.triPO half n u k
+  ```
+- `Obelisk.Readings.ConeReductions.triPI_last_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triPI_last_zero {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat) (hn : 1 ≤ n)
+    (u : Nat → Nat → α) : Obelisk.Readings.ConeReductions.triPI half n u (n - 1) = 0
+  ```
+- `Obelisk.Readings.ConeReductions.sumToG_triPI_eq_sumIntTri` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumToG_triPI_eq_sumIntTri {α : Type} [Lean.Grind.CommRing α] (half : α)
+    (hhalf : 2 * half = 1) (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → α) :
+    (Obelisk.Readings.ConeReductions.sumToG (n - 1) fun (k : Nat) => Obelisk.Readings.ConeReductions.triPI half n u k) =
+      Obelisk.Readings.ConeReductions.sumIntTri n u
+  ```
+- `Obelisk.Readings.ConeReductions.POInvApply_triPI_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.POInvApply_triPI_eq {α : Type} [Lean.Grind.CommRing α] (half : α) (hhalf : 2 * half = 1)
+    (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → α) (j : Nat) (hj : j < n) :
+    Obelisk.Readings.ConeReductions.POInvApply n (Obelisk.Readings.ConeReductions.triPI half n u) j =
+      if j + 1 = n then -Obelisk.Readings.ConeReductions.sumIntTri n u
+      else 2 * Obelisk.Readings.ConeReductions.triPI half n u j
+  ```
+- `Obelisk.Readings.ConeReductions.triOp_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triOp_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (C : Nat → Nat → Nat → Nat → α)
+    (u v : Nat → Nat → α) (h : ∀ (a b : Nat), Obelisk.Readings.ConeReductions.inTri n a b → u a b = v a b) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.triOp n C u p q = Obelisk.Readings.ConeReductions.triOp n C v p q
+  ```
+- `Obelisk.Readings.ConeReductions.triOp_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triOp_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (C : Nat → Nat → Nat → Nat → α)
+    (u v : Nat → Nat → α) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.triOp n C (fun (a b : Nat) => u a b + v a b) p q =
+      Obelisk.Readings.ConeReductions.triOp n C u p q + Obelisk.Readings.ConeReductions.triOp n C v p q
+  ```
+- `Obelisk.Readings.ConeReductions.triOp_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triOp_scale {α : Type} [Lean.Grind.CommRing α] (n : Nat) (C : Nat → Nat → Nat → Nat → α)
+    (c : α) (u : Nat → Nat → α) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.triOp n C (fun (a b : Nat) => c * u a b) p q =
+      c * Obelisk.Readings.ConeReductions.triOp n C u p q
+  ```
+- `Obelisk.Readings.ConeReductions.schurOp_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.schurOp_congr {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat)
+    (C : Nat → Nat → Nat → Nat → α) (u v : Nat → Nat → α)
+    (h : ∀ (a b : Nat), Obelisk.Readings.ConeReductions.inIntTri n a b → u a b = v a b) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.schurOp half n C u p q = Obelisk.Readings.ConeReductions.schurOp half n C v p q
+  ```
+- `Obelisk.Readings.ConeReductions.schurOp_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.schurOp_add {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat)
+    (C : Nat → Nat → Nat → Nat → α) (u v : Nat → Nat → α) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.schurOp half n C (fun (a b : Nat) => u a b + v a b) p q =
+      Obelisk.Readings.ConeReductions.schurOp half n C u p q + Obelisk.Readings.ConeReductions.schurOp half n C v p q
+  ```
+- `Obelisk.Readings.ConeReductions.schurOp_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.schurOp_scale {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat)
+    (C : Nat → Nat → Nat → Nat → α) (c : α) (u : Nat → Nat → α) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.schurOp half n C (fun (a b : Nat) => c * u a b) p q =
+      c * Obelisk.Readings.ConeReductions.schurOp half n C u p q
+  ```
+- `Obelisk.Readings.ConeReductions.schur_eigen_reduction` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.schur_eigen_reduction {α : Type} [Lean.Grind.CommRing α] (half : α)
+    (hhalf : 2 * half = 1) (n : Nat) (hn : 2 ≤ n) (C : Nat → Nat → Nat → Nat → α) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.triOp n C v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP half n v k = 0) :
+    (∀ (j : Nat),
+        j < n →
+          v (n - 1) j =
+            -Obelisk.Readings.ConeReductions.POInvApply n (Obelisk.Readings.ConeReductions.triPI half n v) j) ∧
+      (∀ (p q : Nat),
+          Obelisk.Readings.ConeReductions.inIntTri n p q →
+            Obelisk.Readings.ConeReductions.schurOp half n C v p q = lam * v p q) ∧
+        ((∀ (uI : Nat → Nat → α),
+            (∀ (p q : Nat),
+                Obelisk.Readings.ConeReductions.inIntTri n p q →
+                  Obelisk.Readings.ConeReductions.schurOp half n C uI p q = lam * uI p q) →
+              ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inIntTri n p q → uI p q = 0) →
+          ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0)
+  ```
+- `Obelisk.Readings.ConeReductions.polyEval_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.polyEval_add {α : Type} [Lean.Grind.CommRing α]
+    (p q : Obelisk.Readings.ConeReductions.RingPoly α) (x : α) :
+    Obelisk.Readings.ConeReductions.polyEval (Obelisk.Readings.ConeReductions.polyAdd p q) x =
+      Obelisk.Readings.ConeReductions.polyEval p x + Obelisk.Readings.ConeReductions.polyEval q x
+  ```
+- `Obelisk.Readings.ConeReductions.polyEval_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.polyEval_scale {α : Type} [Lean.Grind.CommRing α] (c : α)
+    (p : Obelisk.Readings.ConeReductions.RingPoly α) (x : α) :
+    Obelisk.Readings.ConeReductions.polyEval (Obelisk.Readings.ConeReductions.polyScale c p) x =
+      c * Obelisk.Readings.ConeReductions.polyEval p x
+  ```
+- `Obelisk.Readings.ConeReductions.polyEval_mulX` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.polyEval_mulX {α : Type} [Lean.Grind.CommRing α]
+    (p : Obelisk.Readings.ConeReductions.RingPoly α) (x : α) :
+    Obelisk.Readings.ConeReductions.polyEval (Obelisk.Readings.ConeReductions.polyMulX p) x =
+      x * Obelisk.Readings.ConeReductions.polyEval p x
+  ```
+- `Obelisk.Readings.ConeReductions.polyEval_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.polyEval_mul {α : Type} [Lean.Grind.CommRing α]
+    (p q : Obelisk.Readings.ConeReductions.RingPoly α) (x : α) :
+    Obelisk.Readings.ConeReductions.polyEval (Obelisk.Readings.ConeReductions.polyMul p q) x =
+      Obelisk.Readings.ConeReductions.polyEval p x * Obelisk.Readings.ConeReductions.polyEval q x
+  ```
+- `Obelisk.Readings.ConeReductions.polyCoeff_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.polyCoeff_add {α : Type} [Lean.Grind.CommRing α]
+    (p q : Obelisk.Readings.ConeReductions.RingPoly α) (k : Nat) :
+    Obelisk.Readings.ConeReductions.polyCoeff (Obelisk.Readings.ConeReductions.polyAdd p q) k =
+      Obelisk.Readings.ConeReductions.polyCoeff p k + Obelisk.Readings.ConeReductions.polyCoeff q k
+  ```
+- `Obelisk.Readings.ConeReductions.polyCoeff_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.polyCoeff_scale {α : Type} [Lean.Grind.CommRing α] (c : α)
+    (p : Obelisk.Readings.ConeReductions.RingPoly α) (k : Nat) :
+    Obelisk.Readings.ConeReductions.polyCoeff (Obelisk.Readings.ConeReductions.polyScale c p) k =
+      c * Obelisk.Readings.ConeReductions.polyCoeff p k
+  ```
+- `Obelisk.Readings.ConeReductions.polyCoeff_beyond` (axioms: propext)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.polyCoeff_beyond {α : Type} [Lean.Grind.CommRing α]
+    (p : Obelisk.Readings.ConeReductions.RingPoly α) (k : Nat) (hk : List.length p ≤ k) :
+    Obelisk.Readings.ConeReductions.polyCoeff p k = 0
+  ```
+- `Obelisk.Readings.ConeReductions.polyEval_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.polyEval_congr {α : Type} [Lean.Grind.CommRing α]
+    (p q : Obelisk.Readings.ConeReductions.RingPoly α) (h : Obelisk.Readings.ConeReductions.polyEq p q) (x : α) :
+    Obelisk.Readings.ConeReductions.polyEval p x = Obelisk.Readings.ConeReductions.polyEval q x
+  ```
+- `Obelisk.Readings.ConeReductions.evalMat2_eigen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.evalMat2_eigen {α : Type} [Lean.Grind.CommRing α] (dom : Nat → Nat → Prop)
+    (T : (Nat → Nat → α) → Nat → Nat → α)
+    (hT_congr :
+      ∀ (u v : Nat → Nat → α), (∀ (a b : Nat), dom a b → u a b = v a b) → ∀ (p q : Nat), dom p q → T u p q = T v p q)
+    (hT_scale : ∀ (c : α) (u : Nat → Nat → α) (p q : Nat), dom p q → T (fun (a b : Nat) => c * u a b) p q = c * T u p q)
+    (lam : α) (v : Nat → Nat → α) (heig : ∀ (p q : Nat), dom p q → T v p q = lam * v p q)
+    (f : Obelisk.Readings.ConeReductions.RingPoly α) (p q : Nat) :
+    dom p q → Obelisk.Readings.ConeReductions.evalMat2 T f v p q = Obelisk.Readings.ConeReductions.polyEval f lam * v p q
+  ```
+- `Obelisk.Readings.ConeReductions.tri_eq_zero_of_int_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.tri_eq_zero_of_int_zero {α : Type} [Lean.Grind.CommRing α] (half : α) (n : Nat)
+    (v : Nat → Nat → α)
+    (hvO :
+      ∀ (j : Nat),
+        j < n →
+          v (n - 1) j = -Obelisk.Readings.ConeReductions.POInvApply n (Obelisk.Readings.ConeReductions.triPI half n v) j)
+    (hvI : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inIntTri n p q → v p q = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeReductions.schur_coprime_excludes_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.schur_coprime_excludes_root {α : Type} [Lean.Grind.CommRing α] (half : α)
+    (hhalf : 2 * half = 1) (n : Nat) (hn : 2 ≤ n) (C : Nat → Nat → Nat → Nat → α) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.triOp n C v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP half n v k = 0)
+    (f h U V : Obelisk.Readings.ConeReductions.RingPoly α) (hroot : Obelisk.Readings.ConeReductions.polyEval f lam = 0)
+    (hh :
+      ∀ (uI : Nat → Nat → α) (p q : Nat),
+        Obelisk.Readings.ConeReductions.inIntTri n p q →
+          Obelisk.Readings.ConeReductions.evalMat2 (Obelisk.Readings.ConeReductions.schurOp half n C) h uI p q = 0)
+    (hbez :
+      Obelisk.Readings.ConeReductions.polyEq
+        (Obelisk.Readings.ConeReductions.polyAdd (Obelisk.Readings.ConeReductions.polyMul U f)
+          (Obelisk.Readings.ConeReductions.polyMul V h))
+        [1])
+    (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeReductions.schur_coprime_excludes_eigenvector` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.schur_coprime_excludes_eigenvector {α : Type} [Lean.Grind.CommRing α] (half : α)
+    (hhalf : 2 * half = 1) (n : Nat) (hn : 2 ≤ n) (C : Nat → Nat → Nat → Nat → α) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.triOp n C v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP half n v k = 0)
+    (f h U V : Obelisk.Readings.ConeReductions.RingPoly α)
+    (hf :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.evalMat2 (Obelisk.Readings.ConeReductions.triOp n C) f v p q = 0)
+    (hh :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inIntTri n p q →
+          Obelisk.Readings.ConeReductions.evalMat2 (Obelisk.Readings.ConeReductions.schurOp half n C) h v p q = 0)
+    (hbez :
+      Obelisk.Readings.ConeReductions.polyEq
+        (Obelisk.Readings.ConeReductions.polyAdd (Obelisk.Readings.ConeReductions.polyMul U f)
+          (Obelisk.Readings.ConeReductions.polyMul V h))
+        [1])
+    (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeReductions.schur_coprime_excludes_nonzero_eigenvector` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.schur_coprime_excludes_nonzero_eigenvector {α : Type} [Lean.Grind.CommRing α] (half : α)
+    (hhalf : 2 * half = 1) (n : Nat) (hn : 2 ≤ n) (C : Nat → Nat → Nat → Nat → α) (lam : α)
+    (hlam : ∀ (x : α), lam * x = 0 → x = 0) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.triOp n C v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP half n v k = 0)
+    (f h U V : Obelisk.Readings.ConeReductions.RingPoly α)
+    (hf :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.evalMat2 (Obelisk.Readings.ConeReductions.triOp n C)
+              (Obelisk.Readings.ConeReductions.polyMulX f) v p q =
+            0)
+    (hh :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inIntTri n p q →
+          Obelisk.Readings.ConeReductions.evalMat2 (Obelisk.Readings.ConeReductions.schurOp half n C) h v p q = 0)
+    (hbez :
+      Obelisk.Readings.ConeReductions.polyEq
+        (Obelisk.Readings.ConeReductions.polyAdd (Obelisk.Readings.ConeReductions.polyMul U f)
+          (Obelisk.Readings.ConeReductions.polyMul V h))
+        [1])
+    (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeReductions.coneR_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.coneR_pos (n p : Nat) (hn : 1 ≤ n) : 0 < Obelisk.Readings.ConeReductions.coneR n p
+  ```
+- `Obelisk.Readings.ConeReductions.coneRH_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.coneRH_pos (n p : Nat) (hn : 1 ≤ n) : 0 < Obelisk.Readings.ConeReductions.coneRH n p
+  ```
+- `Obelisk.Readings.ConeReductions.volE_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.volE_pos (n p q : Nat) (hn : 1 ≤ n) : 0 < Obelisk.Readings.ConeReductions.volE n p q
+  ```
+- `Obelisk.Readings.ConeReductions.volIT_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.volIT_pos (n p q : Nat) (hn : 1 ≤ n) : 0 < Obelisk.Readings.ConeReductions.volIT n p q
+  ```
+- `Obelisk.Readings.ConeReductions.sumSites_E_eq_sumTri` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumSites_E_eq_sumTri (n : Nat) (f : Nat → Nat → Rat) :
+    (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+        match s with
+        | Obelisk.Readings.ProductChannel.Side.E => f i j
+        | Obelisk.Readings.ProductChannel.Side.I => 0) =
+      Obelisk.Readings.ConeReductions.sumTri n f
+  ```
+- `Obelisk.Readings.ConeReductions.sumSites_I_eq_sumTri` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumSites_I_eq_sumTri (n : Nat) (f : Nat → Nat → Rat) :
+    (Obelisk.Readings.ProductChannel.sumSites n fun (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+        match s with
+        | Obelisk.Readings.ProductChannel.Side.E => 0
+        | Obelisk.Readings.ProductChannel.Side.I => f j i) =
+      Obelisk.Readings.ConeReductions.sumTri n f
+  ```
+- `Obelisk.Readings.ConeReductions.sumTri_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sumTri_single {α : Type} [Lean.Grind.CommRing α] (n a₀ b₀ : Nat) (f : Nat → Nat → α)
+    (ha₀ : a₀ < n) (hb₀ : b₀ ≤ a₀)
+    (hz : ∀ (a b : Nat), Obelisk.Readings.ConeReductions.inTri n a b → ¬(a = a₀ ∧ b = b₀) → f a b = 0) :
+    Obelisk.Readings.ConeReductions.sumTri n f = f a₀ b₀
+  ```
+- `Obelisk.Readings.ConeReductions.sheetLE_eq_triOp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sheetLE_eq_triOp (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (p q : Nat)
+    (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+    Obelisk.Readings.ConeReductions.sheetLE n u p q =
+      Obelisk.Readings.ConeReductions.triOp n (Obelisk.Readings.ConeReductions.sheetLEKernel n) u p q
+  ```
+- `Obelisk.Readings.ConeReductions.sheetLIT_eq_triOp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sheetLIT_eq_triOp (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (p q : Nat)
+    (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+    Obelisk.Readings.ConeReductions.sheetLIT n u p q =
+      Obelisk.Readings.ConeReductions.triOp n (Obelisk.Readings.ConeReductions.sheetLITKernel n) u p q
+  ```
+- `Obelisk.Readings.ConeReductions.L0_E_eq_sheetLE` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.L0_E_eq_sheetLE (n : Nat) (hn : 1 ≤ n) (v : Obelisk.Readings.ProductChannel.Vec)
+    (p q : Nat) (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+    Obelisk.Readings.ProductChannel.L0 true n v Obelisk.Readings.ProductChannel.Side.E p q =
+      Obelisk.Readings.ConeReductions.sheetLE n (fun (a b : Nat) => v Obelisk.Readings.ProductChannel.Side.E a b) p q
+  ```
+- `Obelisk.Readings.ConeReductions.L0_I_eq_sheetLIT` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.L0_I_eq_sheetLIT (n : Nat) (hn : 1 ≤ n) (v : Obelisk.Readings.ProductChannel.Vec)
+    (p q : Nat) (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+    Obelisk.Readings.ProductChannel.L0 true n v Obelisk.Readings.ProductChannel.Side.I q p =
+      Obelisk.Readings.ConeReductions.sheetLIT n (fun (a b : Nat) => v Obelisk.Readings.ProductChannel.Side.I b a) p q
+  ```
+- `Obelisk.Readings.ConeReductions.finePooled_eq_triP` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.finePooled_eq_triP (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n v k =
+      Obelisk.Readings.ConeReductions.triP (1 / 2) n (fun (a b : Nat) => v Obelisk.Readings.ProductChannel.Side.E a b) k +
+        Obelisk.Readings.ConeReductions.triP (1 / 2) n (fun (a b : Nat) => v Obelisk.Readings.ProductChannel.Side.I b a) k
+  ```
+- `Obelisk.Readings.ConeReductions.sheetLE_dirichlet_energy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sheetLE_dirichlet_energy (n : Nat) (u : Nat → Nat → Rat) :
+    have x := fun (p q : Nat) => u p q / Obelisk.Readings.ConeReductions.volE n p q;
+    (-Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+          x p q * Obelisk.Readings.ConeReductions.sheetLE n u p q) =
+      (Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+          if p + 1 < n then Obelisk.Readings.ConeReductions.coneRH n p * (x (p + 1) q - x p q) ^ 2 else 0) +
+        Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+          if q + 1 ≤ p then Obelisk.Readings.ConeReductions.coneR n p * (x p (q + 1) - x p q) ^ 2 else 0
+  ```
+- `Obelisk.Readings.ConeReductions.sheetLIT_dirichlet_energy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sheetLIT_dirichlet_energy (n : Nat) (u : Nat → Nat → Rat) :
+    have y := fun (p q : Nat) => u p q / Obelisk.Readings.ConeReductions.volIT n p q;
+    (-Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+          y p q * Obelisk.Readings.ConeReductions.sheetLIT n u p q) =
+      (Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+          if p + 1 < n then Obelisk.Readings.ConeReductions.coneR n q * (y (p + 1) q - y p q) ^ 2 else 0) +
+        Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) =>
+          if q + 1 ≤ p then Obelisk.Readings.ConeReductions.coneRH n q * (y p (q + 1) - y p q) ^ 2 else 0
+  ```
+- `Obelisk.Readings.ConeReductions.sheetLE_ker_eq_span_volE` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sheetLE_ker_eq_span_volE (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat)
+    (hker :
+      ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLE n u p q = 0) :
+    ∃ (c : Rat),
+      ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → u p q = c * Obelisk.Readings.ConeReductions.volE n p q
+  ```
+- `Obelisk.Readings.ConeReductions.sheetLIT_ker_eq_span_volIT` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sheetLIT_ker_eq_span_volIT (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat)
+    (hker :
+      ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLIT n u p q = 0) :
+    ∃ (c : Rat),
+      ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → u p q = c * Obelisk.Readings.ConeReductions.volIT n p q
+  ```
+- `Obelisk.Readings.ConeReductions.triP_volE_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triP_volE_zero (n : Nat) (hn : 1 ≤ n) :
+    Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.volE n) 0 = (↑n : Rat) / 4
+  ```
+- `Obelisk.Readings.ConeReductions.triP_volIT_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triP_volIT_zero (n : Nat) (hn : 1 ≤ n) :
+    Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.volIT n) 0 = 1 / 4
+  ```
+- `Obelisk.Readings.ConeReductions.triP_volE_last` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triP_volE_last (n : Nat) (hn : 1 ≤ n) :
+    Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.volE n) (n - 1) =
+      (2 * (↑n : Rat) - 1) / 4
+  ```
+- `Obelisk.Readings.ConeReductions.triP_volIT_last` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.triP_volIT_last (n : Nat) (hn : 1 ≤ n) :
+    Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.volIT n) (n - 1) = (↑n : Rat) / 4
+  ```
+- `Obelisk.Readings.ConeReductions.sheetLE_zero_mode_visible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sheetLE_zero_mode_visible (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat)
+    (hker :
+      ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLE n u p q = 0)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n u k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri n p q → u p q = 0
+  ```
+- `Obelisk.Readings.ConeReductions.sheetLIT_zero_mode_visible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.sheetLIT_zero_mode_visible (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat)
+    (hker :
+      ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLIT n u p q = 0)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n u k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri n p q → u p q = 0
+  ```
+- `Obelisk.Readings.ConeReductions.cone_L0_ker_cap_finePooled_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.cone_L0_ker_cap_finePooled_eq_zero (n : Nat) (hn : 2 ≤ n)
+    (v : Obelisk.Readings.ProductChannel.Vec)
+    (hker :
+      ∀ (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat),
+        Obelisk.Readings.ProductChannel.validSite n s i j → Obelisk.Readings.ProductChannel.L0 true n v s i j = 0)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ProductChannel.finePooled n v k = 0)
+    (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+    Obelisk.Readings.ProductChannel.validSite n s i j → v s i j = 0
+  ```
+- `Obelisk.Readings.ConeReductions.iterFn_zero` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterFn_zero {V : Type} (T : V → V) (v : V) :
+    Obelisk.Readings.ConeReductions.iterFn T 0 v = v
+  ```
+- `Obelisk.Readings.ConeReductions.iterFn_succ` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterFn_succ {V : Type} (T : V → V) (j : Nat) (v : V) :
+    Obelisk.Readings.ConeReductions.iterFn T (j + 1) v = T (Obelisk.Readings.ConeReductions.iterFn T j v)
+  ```
+- `Obelisk.Readings.ConeReductions.iterFn_succ_apply` (axioms: propext)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterFn_succ_apply {V : Type} (T : V → V) (j : Nat) (v : V) :
+    Obelisk.Readings.ConeReductions.iterFn T j (T v) = Obelisk.Readings.ConeReductions.iterFn T (j + 1) v
+  ```
+- `Obelisk.Readings.ConeReductions.iterFnK_zero` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterFnK_zero {α : Type} [Lean.Grind.CommRing α] (K : (Nat → α) → Nat → α)
+    (a : Nat → α) : Obelisk.Readings.ConeReductions.iterFnK K 0 a = a
+  ```
+- `Obelisk.Readings.ConeReductions.iterFnK_succ` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterFnK_succ {α : Type} [Lean.Grind.CommRing α] (K : (Nat → α) → Nat → α) (j : Nat)
+    (a : Nat → α) :
+    Obelisk.Readings.ConeReductions.iterFnK K (j + 1) a = K (Obelisk.Readings.ConeReductions.iterFnK K j a)
+  ```
+- `Obelisk.Readings.ConeReductions.iterFnK_congr` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterFnK_congr {α : Type} [Lean.Grind.CommRing α] (K : (Nat → α) → Nat → α) (n : Nat)
+    (hK_congr : ∀ (a b : Nat → α), (∀ (r : Nat), r < n → a r = b r) → ∀ (m : Nat), m < n → K a m = K b m) (j : Nat)
+    (a b : Nat → α) (hab : ∀ (r : Nat), r < n → a r = b r) (m : Nat) :
+    m < n → Obelisk.Readings.ConeReductions.iterFnK K j a m = Obelisk.Readings.ConeReductions.iterFnK K j b m
+  ```
+- `Obelisk.Readings.ConeReductions.iterFnK_add` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterFnK_add {α : Type} [Lean.Grind.CommRing α] (K : (Nat → α) → Nat → α) (n : Nat)
+    (hK_congr : ∀ (a b : Nat → α), (∀ (r : Nat), r < n → a r = b r) → ∀ (m : Nat), m < n → K a m = K b m)
+    (hK_add : ∀ (a b : Nat → α) (m : Nat), m < n → K (fun (r : Nat) => a r + b r) m = K a m + K b m) (j : Nat)
+    (a b : Nat → α) (m : Nat) :
+    m < n →
+      Obelisk.Readings.ConeReductions.iterFnK K j (fun (r : Nat) => a r + b r) m =
+        Obelisk.Readings.ConeReductions.iterFnK K j a m + Obelisk.Readings.ConeReductions.iterFnK K j b m
+  ```
+- `Obelisk.Readings.ConeReductions.iterFnK_zero_of_zero` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterFnK_zero_of_zero {α : Type} [Lean.Grind.CommRing α] (K : (Nat → α) → Nat → α)
+    (n : Nat) (hK_zero : ∀ (a : Nat → α), (∀ (r : Nat), r < n → a r = 0) → ∀ (m : Nat), m < n → K a m = 0) (j : Nat)
+    (a : Nat → α) (ha : ∀ (r : Nat), r < n → a r = 0) (m : Nat) :
+    m < n → Obelisk.Readings.ConeReductions.iterFnK K j a m = 0
+  ```
+- `Obelisk.Readings.ConeReductions.iter_R_L_recur` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iter_R_L_recur {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+    (L : V → V) (K : (Nat → α) → Nat → α) (v : V) (j m : Nat) :
+    R (Obelisk.Readings.ConeReductions.iterFn L (j + 1) v) m =
+      K (R (Obelisk.Readings.ConeReductions.iterFn L j v)) m +
+        Obelisk.Readings.ConeReductions.defectOp R L K (Obelisk.Readings.ConeReductions.iterFn L j v) m
+  ```
+- `Obelisk.Readings.ConeReductions.iter_R_L_recur_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iter_R_L_recur_two {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+    (L : V → V) (K : (Nat → α) → Nat → α) (n : Nat)
+    (hK_congr : ∀ (a b : Nat → α), (∀ (r : Nat), r < n → a r = b r) → ∀ (m : Nat), m < n → K a m = K b m)
+    (hK_add : ∀ (a b : Nat → α) (m : Nat), m < n → K (fun (r : Nat) => a r + b r) m = K a m + K b m) (v : V) (j m : Nat)
+    (hm : m < n) :
+    R (Obelisk.Readings.ConeReductions.iterFn L (j + 2) v) m =
+      K (K (R (Obelisk.Readings.ConeReductions.iterFn L j v))) m +
+          K (Obelisk.Readings.ConeReductions.defectOp R L K (Obelisk.Readings.ConeReductions.iterFn L j v)) m +
+        Obelisk.Readings.ConeReductions.defectOp R L K (Obelisk.Readings.ConeReductions.iterFn L (j + 1) v) m
+  ```
+- `Obelisk.Readings.ConeReductions.R_L_eq_D_of_ker_R` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.R_L_eq_D_of_ker_R {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+    (L : V → V) (K : (Nat → α) → Nat → α) (n : Nat)
+    (hK_zero : ∀ (a : Nat → α), (∀ (r : Nat), r < n → a r = 0) → ∀ (m : Nat), m < n → K a m = 0) (v : V)
+    (hv : ∀ (m : Nat), m < n → R v m = 0) (m : Nat) :
+    m < n → R (L v) m = Obelisk.Readings.ConeReductions.defectOp R L K v m
+  ```
+- `Obelisk.Readings.ConeReductions.blind_ker_D_step1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.blind_ker_D_step1 {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+    (L : V → V) (K : (Nat → α) → Nat → α) (n : Nat)
+    (hK_zero : ∀ (a : Nat → α), (∀ (r : Nat), r < n → a r = 0) → ∀ (m : Nat), m < n → K a m = 0) (v : V)
+    (hv : Obelisk.Readings.ConeReductions.InBlindFlag R L n 1 v) (m : Nat) :
+    m < n → Obelisk.Readings.ConeReductions.defectOp R L K v m = 0
+  ```
+- `Obelisk.Readings.ConeReductions.blind_ker_D` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.blind_ker_D {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α) (L : V → V)
+    (K : (Nat → α) → Nat → α) (n : Nat)
+    (hK_zero : ∀ (a : Nat → α), (∀ (r : Nat), r < n → a r = 0) → ∀ (m : Nat), m < n → K a m = 0) (k : Nat) (v : V)
+    (hv : Obelisk.Readings.ConeReductions.InBlindFlag R L n k v) (j : Nat) :
+    j < k →
+      ∀ (m : Nat),
+        m < n → Obelisk.Readings.ConeReductions.defectOp R L K (Obelisk.Readings.ConeReductions.iterFn L j v) m = 0
+  ```
+- `Obelisk.Readings.ConeReductions.blindFlag_step_L` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.blindFlag_step_L {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+    (L : V → V) (n k : Nat) (hk : 1 ≤ k) (v : V) (hv : Obelisk.Readings.ConeReductions.InBlindFlag R L n k v) :
+    Obelisk.Readings.ConeReductions.InBlindFlag R L n (k - 1) (L v)
+  ```
+- `Obelisk.Readings.ConeReductions.blindFlag_iff_R_and_D` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.blindFlag_iff_R_and_D {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+    (L : V → V) (K : (Nat → α) → Nat → α) (n : Nat)
+    (hK_zero : ∀ (a : Nat → α), (∀ (r : Nat), r < n → a r = 0) → ∀ (m : Nat), m < n → K a m = 0) (k : Nat) (v : V) :
+    Obelisk.Readings.ConeReductions.InBlindFlag R L n k v ↔
+      (∀ (m : Nat), m < n → R v m = 0) ∧
+        ∀ (j : Nat),
+          j < k →
+            ∀ (m : Nat),
+              m < n → Obelisk.Readings.ConeReductions.defectOp R L K (Obelisk.Readings.ConeReductions.iterFn L j v) m = 0
+  ```
+- `Obelisk.Readings.ConeReductions.matVecG_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.matVecG_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+    (a b : Nat → α) (hab : ∀ (r : Nat), r < n → a r = b r) (m : Nat) :
+    Obelisk.Readings.ConeReductions.matVecG n M a m = Obelisk.Readings.ConeReductions.matVecG n M b m
+  ```
+- `Obelisk.Readings.ConeReductions.matVecG_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.matVecG_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+    (a b : Nat → α) (m : Nat) :
+    Obelisk.Readings.ConeReductions.matVecG n M (fun (r : Nat) => a r + b r) m =
+      Obelisk.Readings.ConeReductions.matVecG n M a m + Obelisk.Readings.ConeReductions.matVecG n M b m
+  ```
+- `Obelisk.Readings.ConeReductions.matVecG_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.matVecG_sub {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+    (a b : Nat → α) (m : Nat) :
+    Obelisk.Readings.ConeReductions.matVecG n M (fun (r : Nat) => a r - b r) m =
+      Obelisk.Readings.ConeReductions.matVecG n M a m - Obelisk.Readings.ConeReductions.matVecG n M b m
+  ```
+- `Obelisk.Readings.ConeReductions.matVecG_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.matVecG_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+    (a : Nat → α) (ha : ∀ (r : Nat), r < n → a r = 0) (m : Nat) : Obelisk.Readings.ConeReductions.matVecG n M a m = 0
+  ```
+- `Obelisk.Readings.ConeReductions.matVecG_sumToG` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.matVecG_sumToG {α : Type} [Lean.Grind.CommRing α] (n k : Nat) (M F : Nat → Nat → α)
+    (m : Nat) :
+    Obelisk.Readings.ConeReductions.matVecG n M
+        (fun (r : Nat) => Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => F i r) m =
+      Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => Obelisk.Readings.ConeReductions.matVecG n M (F i) m
+  ```
+- `Obelisk.Readings.ConeReductions.iterMatG_zero` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterMatG_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+    (a : Nat → α) : Obelisk.Readings.ConeReductions.iterMatG n M 0 a = a
+  ```
+- `Obelisk.Readings.ConeReductions.iterMatG_succ` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterMatG_succ {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α) (p : Nat)
+    (a : Nat → α) :
+    Obelisk.Readings.ConeReductions.iterMatG n M (p + 1) a =
+      Obelisk.Readings.ConeReductions.matVecG n M (Obelisk.Readings.ConeReductions.iterMatG n M p a)
+  ```
+- `Obelisk.Readings.ConeReductions.iterMatG_succ_apply` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterMatG_succ_apply {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+    (p : Nat) (a : Nat → α) (m : Nat) :
+    Obelisk.Readings.ConeReductions.iterMatG n M p (Obelisk.Readings.ConeReductions.matVecG n M a) m =
+      Obelisk.Readings.ConeReductions.iterMatG n M (p + 1) a m
+  ```
+- `Obelisk.Readings.ConeReductions.iterMatG_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterMatG_congr {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+    (p : Nat) (a b : Nat → α) (hab : ∀ (r : Nat), r < n → a r = b r) (m : Nat) :
+    m < n → Obelisk.Readings.ConeReductions.iterMatG n M p a m = Obelisk.Readings.ConeReductions.iterMatG n M p b m
+  ```
+- `Obelisk.Readings.ConeReductions.iterMatG_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterMatG_add {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α) (p : Nat)
+    (a b : Nat → α) (m : Nat) :
+    Obelisk.Readings.ConeReductions.iterMatG n M p (fun (r : Nat) => a r + b r) m =
+      Obelisk.Readings.ConeReductions.iterMatG n M p a m + Obelisk.Readings.ConeReductions.iterMatG n M p b m
+  ```
+- `Obelisk.Readings.ConeReductions.iterMatG_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterMatG_sub {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α) (p : Nat)
+    (a b : Nat → α) (m : Nat) :
+    Obelisk.Readings.ConeReductions.iterMatG n M p (fun (r : Nat) => a r - b r) m =
+      Obelisk.Readings.ConeReductions.iterMatG n M p a m - Obelisk.Readings.ConeReductions.iterMatG n M p b m
+  ```
+- `Obelisk.Readings.ConeReductions.iterMatG_zero_of_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterMatG_zero_of_zero {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+    (p : Nat) (a : Nat → α) (ha : ∀ (r : Nat), r < n → a r = 0) (m : Nat) :
+    m < n → Obelisk.Readings.ConeReductions.iterMatG n M p a m = 0
+  ```
+- `Obelisk.Readings.ConeReductions.iterMatG_sumToG` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterMatG_sumToG {α : Type} [Lean.Grind.CommRing α] (n k : Nat) (M : Nat → Nat → α)
+    (p : Nat) (F : Nat → Nat → α) (m : Nat) :
+    Obelisk.Readings.ConeReductions.iterMatG n M p
+        (fun (r : Nat) => Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => F i r) m =
+      Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => Obelisk.Readings.ConeReductions.iterMatG n M p (F i) m
+  ```
+- `Obelisk.Readings.ConeReductions.dotG_congr_left` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.dotG_congr_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (u₁ u₂ w : Nat → α)
+    (h : ∀ (r : Nat), r < n → u₁ r = u₂ r) :
+    Obelisk.Readings.ConeReductions.dotG n u₁ w = Obelisk.Readings.ConeReductions.dotG n u₂ w
+  ```
+- `Obelisk.Readings.ConeReductions.dotG_congr_right` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.dotG_congr_right {α : Type} [Lean.Grind.CommRing α] (n : Nat) (u w₁ w₂ : Nat → α)
+    (h : ∀ (r : Nat), r < n → w₁ r = w₂ r) :
+    Obelisk.Readings.ConeReductions.dotG n u w₁ = Obelisk.Readings.ConeReductions.dotG n u w₂
+  ```
+- `Obelisk.Readings.ConeReductions.dotG_add_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.dotG_add_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (u₁ u₂ w : Nat → α) :
+    Obelisk.Readings.ConeReductions.dotG n (fun (r : Nat) => u₁ r + u₂ r) w =
+      Obelisk.Readings.ConeReductions.dotG n u₁ w + Obelisk.Readings.ConeReductions.dotG n u₂ w
+  ```
+- `Obelisk.Readings.ConeReductions.dotG_sub_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.dotG_sub_left {α : Type} [Lean.Grind.CommRing α] (n : Nat) (u₁ u₂ w : Nat → α) :
+    Obelisk.Readings.ConeReductions.dotG n (fun (r : Nat) => u₁ r - u₂ r) w =
+      Obelisk.Readings.ConeReductions.dotG n u₁ w - Obelisk.Readings.ConeReductions.dotG n u₂ w
+  ```
+- `Obelisk.Readings.ConeReductions.dotG_sumToG_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.dotG_sumToG_left {α : Type} [Lean.Grind.CommRing α] (n k : Nat) (F : Nat → Nat → α)
+    (w : Nat → α) :
+    Obelisk.Readings.ConeReductions.dotG n
+        (fun (r : Nat) => Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => F i r) w =
+      Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => Obelisk.Readings.ConeReductions.dotG n (F i) w
+  ```
+- `Obelisk.Readings.ConeReductions.dotG_sumToG_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.dotG_sumToG_right {α : Type} [Lean.Grind.CommRing α] (n k : Nat) (u : Nat → α)
+    (F : Nat → Nat → α) :
+    (Obelisk.Readings.ConeReductions.dotG n u fun (r : Nat) =>
+        Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => F i r) =
+      Obelisk.Readings.ConeReductions.sumToG k fun (i : Nat) => Obelisk.Readings.ConeReductions.dotG n u (F i)
+  ```
+- `Obelisk.Readings.ConeReductions.dotG_matVecG_adjoint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.dotG_matVecG_adjoint {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+    (a w : Nat → α) :
+    Obelisk.Readings.ConeReductions.dotG n (Obelisk.Readings.ConeReductions.matVecG n M a) w =
+      Obelisk.Readings.ConeReductions.dotG n a
+        (Obelisk.Readings.ConeReductions.matVecG n (Obelisk.Readings.ConeReductions.KT M) w)
+  ```
+- `Obelisk.Readings.ConeReductions.dotG_iterMatG_adjoint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.dotG_iterMatG_adjoint {α : Type} [Lean.Grind.CommRing α] (n : Nat) (M : Nat → Nat → α)
+    (p : Nat) (a w : Nat → α) :
+    Obelisk.Readings.ConeReductions.dotG n (Obelisk.Readings.ConeReductions.iterMatG n M p a) w =
+      Obelisk.Readings.ConeReductions.dotG n a
+        (Obelisk.Readings.ConeReductions.iterMatG n (Obelisk.Readings.ConeReductions.KT M) p w)
+  ```
+- `Obelisk.Readings.ConeReductions.iter_R_L_expand_mat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iter_R_L_expand_mat {α : Type} [Lean.Grind.CommRing α] {V : Type} (R : V → Nat → α)
+    (L : V → V) (n : Nat) (Kmat : Nat → Nat → α) (v : V) (t m : Nat) :
+    R (Obelisk.Readings.ConeReductions.iterFn L t v) m =
+      Obelisk.Readings.ConeReductions.iterMatG n Kmat t (R v) m +
+        Obelisk.Readings.ConeReductions.sumToG t fun (j : Nat) =>
+          Obelisk.Readings.ConeReductions.iterMatG n Kmat (t - 1 - j)
+            (Obelisk.Readings.ConeReductions.defectOp R L (Obelisk.Readings.ConeReductions.matVecG n Kmat)
+              (Obelisk.Readings.ConeReductions.iterFn L j v))
+            m
+  ```
+- `Obelisk.Readings.ConeReductions.krylov_span_in_RD` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.krylov_span_in_RD {α : Type} [Lean.Grind.CommRing α] {V : Type} (k n : Nat)
+    (R : V → Nat → α) (L : V → V) (Kmat w : Nat → Nat → α) (v : V) :
+    Obelisk.Readings.ConeReductions.evalKrylov k n R L w v =
+      Obelisk.Readings.ConeReductions.evalRD k n R L Kmat (Obelisk.Readings.ConeReductions.w0OfKrylov k n Kmat w)
+        (Obelisk.Readings.ConeReductions.uOfKrylov k n Kmat w) v
+  ```
+- `Obelisk.Readings.ConeReductions.RD_span_in_krylov` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.RD_span_in_krylov {α : Type} [Lean.Grind.CommRing α] {V : Type} (k n : Nat)
+    (R : V → Nat → α) (L : V → V) (Kmat : Nat → Nat → α) (w0 : Nat → α) (u : Nat → Nat → α) (v : V) :
+    Obelisk.Readings.ConeReductions.evalRD k n R L Kmat w0 u v =
+      Obelisk.Readings.ConeReductions.evalKrylov k n R L (Obelisk.Readings.ConeReductions.wOfRD k n Kmat w0 u) v
+  ```
+- `Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_u` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_u {α : Type} [Lean.Grind.CommRing α] (k n : Nat)
+    (Kmat : Nat → Nat → α) (w0 : Nat → α) (u : Nat → Nat → α) (j : Nat) :
+    j < k →
+      ∀ (r : Nat),
+        r < n →
+          Obelisk.Readings.ConeReductions.uOfKrylov k n Kmat (Obelisk.Readings.ConeReductions.wOfRD k n Kmat w0 u) j r =
+            u j r
+  ```
+- `Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_w0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.krylovToRD_rdToKrylov_w0 {α : Type} [Lean.Grind.CommRing α] (k n : Nat)
+    (Kmat : Nat → Nat → α) (w0 : Nat → α) (u : Nat → Nat → α) (r : Nat) :
+    r < n →
+      Obelisk.Readings.ConeReductions.w0OfKrylov k n Kmat (Obelisk.Readings.ConeReductions.wOfRD k n Kmat w0 u) r = w0 r
+  ```
+- `Obelisk.Readings.ConeReductions.rdToKrylov_krylovToRD` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.rdToKrylov_krylovToRD {α : Type} [Lean.Grind.CommRing α] (k n : Nat)
+    (Kmat w : Nat → Nat → α) (t : Nat) :
+    t ≤ k →
+      ∀ (r : Nat),
+        r < n →
+          Obelisk.Readings.ConeReductions.wOfRD k n Kmat (Obelisk.Readings.ConeReductions.w0OfKrylov k n Kmat w)
+              (Obelisk.Readings.ConeReductions.uOfKrylov k n Kmat w) t r =
+            w t r
+  ```
+- `Obelisk.Readings.ConeReductions.krylov_rowSpace_equiv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.krylov_rowSpace_equiv {α : Type} [Lean.Grind.CommRing α] {V : Type} (k n : Nat)
+    (R : V → Nat → α) (L : V → V) (Kmat : Nat → Nat → α) (Φ : V → α) :
+    (∃ (w : Nat → Nat → α), ∀ (v : V), Φ v = Obelisk.Readings.ConeReductions.evalKrylov k n R L w v) ↔
+      ∃ (w0 : Nat → α), ∃ (u : Nat → Nat → α), ∀ (v : V), Φ v = Obelisk.Readings.ConeReductions.evalRD k n R L Kmat w0 u v
+  ```
+- `Obelisk.Readings.ConeReductions.krylov_linear_indep_equiv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.krylov_linear_indep_equiv {α : Type} [Lean.Grind.CommRing α] {V : Type} (k n : Nat)
+    (R : V → Nat → α) (L : V → V) (Kmat : Nat → Nat → α) :
+    (∃ (w : Nat → Nat → α),
+        (∃ (t : Nat), ∃ (r : Nat), t ≤ k ∧ r < n ∧ w t r ≠ 0) ∧
+          ∀ (v : V), Obelisk.Readings.ConeReductions.evalKrylov k n R L w v = 0) ↔
+      ∃ (w0 : Nat → α),
+        ∃ (u : Nat → Nat → α),
+          ((∃ (r : Nat), r < n ∧ w0 r ≠ 0) ∨ ∃ (j : Nat), ∃ (r : Nat), j < k ∧ r < n ∧ u j r ≠ 0) ∧
+            ∀ (v : V), Obelisk.Readings.ConeReductions.evalRD k n R L Kmat w0 u v = 0
+  ```
+- `Obelisk.Readings.ConeReductions.matVecG_coneKmat_eq_K1D` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.matVecG_coneKmat_eq_K1D (n : Nat) (a : Nat → Rat) (m : Nat) (hm : m < n) :
+    Obelisk.Readings.ConeReductions.matVecG n (Obelisk.Readings.ConeReductions.coneKmat n) a m =
+      Obelisk.Readings.ProductChannel.K1D false n a m
+  ```
+- `Obelisk.Readings.ConeReductions.defectOp_cone_eq_coneD` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.defectOp_cone_eq_coneD (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (m : Nat)
+    (hm : m < n) :
+    Obelisk.Readings.ConeReductions.defectOp (Obelisk.Readings.ProductChannel.finePooled n)
+        (Obelisk.Readings.ProductChannel.L0 true n)
+        (Obelisk.Readings.ConeReductions.matVecG n (Obelisk.Readings.ConeReductions.coneKmat n)) v m =
+      Obelisk.Readings.Observability.coneD n v m
+  ```
+- `Obelisk.Readings.ConeReductions.iterFn_L0_eq_iterOp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.iterFn_L0_eq_iterOp (n j : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ConeReductions.iterFn (Obelisk.Readings.ProductChannel.L0 true n) j v =
+      Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v
+  ```
+- `Obelisk.Readings.ConeReductions.cone_iter_R_L_recur` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.cone_iter_R_L_recur (n j : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (m : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n
+        (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (j + 1) v) m =
+      Obelisk.Readings.ProductChannel.K1D false n
+          (Obelisk.Readings.ProductChannel.finePooled n
+            (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v))
+          m +
+        Obelisk.Readings.Observability.coneD n
+          (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v) m
+  ```
+- `Obelisk.Readings.ConeReductions.cone_iter_R_L_recur_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.cone_iter_R_L_recur_two (n j : Nat) (v : Obelisk.Readings.ProductChannel.Vec) (m : Nat)
+    (hm : m < n) :
+    Obelisk.Readings.ProductChannel.finePooled n
+        (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (j + 2) v) m =
+      Obelisk.Readings.ProductChannel.K1D false n
+            (Obelisk.Readings.ProductChannel.K1D false n
+              (Obelisk.Readings.ProductChannel.finePooled n
+                (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v)))
+            m +
+          Obelisk.Readings.ProductChannel.K1D false n
+            (Obelisk.Readings.Observability.coneD n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v))
+            m +
+        Obelisk.Readings.Observability.coneD n
+          (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) (j + 1) v) m
+  ```
+- `Obelisk.Readings.ConeReductions.cone_blind_ker_D_step1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.cone_blind_ker_D_step1 (n : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (hv : Obelisk.Readings.ConeReductions.ConeBlindFlag n 1 v) (m : Nat) :
+    m < n → Obelisk.Readings.Observability.coneD n v m = 0
+  ```
+- `Obelisk.Readings.ConeReductions.cone_blind_ker_D` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.cone_blind_ker_D (n k : Nat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (hv : Obelisk.Readings.ConeReductions.ConeBlindFlag n k v) (j : Nat) :
+    j < k →
+      ∀ (m : Nat),
+        m < n →
+          Obelisk.Readings.Observability.coneD n
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v) m =
+            0
+  ```
+- `Obelisk.Readings.ConeReductions.cone_blindFlag_iff_R_and_D` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.cone_blindFlag_iff_R_and_D (n k : Nat) (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ConeReductions.ConeBlindFlag n k v ↔
+      (∀ (m : Nat), m < n → Obelisk.Readings.ProductChannel.finePooled n v m = 0) ∧
+        ∀ (j : Nat),
+          j < k →
+            ∀ (m : Nat),
+              m < n →
+                Obelisk.Readings.Observability.coneD n
+                    (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true n) j v) m =
+                  0
+  ```
+- `Obelisk.Readings.ConeReductions.evalConeKrylov_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.evalConeKrylov_eq (k n : Nat) (w : Nat → Nat → Rat)
+    (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ConeReductions.evalConeKrylov k n w v =
+      Obelisk.Readings.ConeReductions.evalKrylov k n (Obelisk.Readings.ProductChannel.finePooled n)
+        (Obelisk.Readings.ProductChannel.L0 true n) w v
+  ```
+- `Obelisk.Readings.ConeReductions.evalConeRD_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.evalConeRD_eq (k n : Nat) (w0 : Nat → Rat) (u : Nat → Nat → Rat)
+    (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ConeReductions.evalConeRD k n w0 u v =
+      Obelisk.Readings.ConeReductions.evalRD k n (Obelisk.Readings.ProductChannel.finePooled n)
+        (Obelisk.Readings.ProductChannel.L0 true n) (Obelisk.Readings.ConeReductions.coneKmat n) w0 u v
+  ```
+- `Obelisk.Readings.ConeReductions.cone_krylov_span_in_RD` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.cone_krylov_span_in_RD (k n : Nat) (w : Nat → Nat → Rat)
+    (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ConeReductions.evalConeKrylov k n w v =
+      Obelisk.Readings.ConeReductions.evalConeRD k n
+        (Obelisk.Readings.ConeReductions.w0OfKrylov k n (Obelisk.Readings.ConeReductions.coneKmat n) w)
+        (Obelisk.Readings.ConeReductions.uOfKrylov k n (Obelisk.Readings.ConeReductions.coneKmat n) w) v
+  ```
+- `Obelisk.Readings.ConeReductions.cone_RD_span_in_krylov` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.cone_RD_span_in_krylov (k n : Nat) (w0 : Nat → Rat) (u : Nat → Nat → Rat)
+    (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ConeReductions.evalConeRD k n w0 u v =
+      Obelisk.Readings.ConeReductions.evalConeKrylov k n
+        (Obelisk.Readings.ConeReductions.wOfRD k n (Obelisk.Readings.ConeReductions.coneKmat n) w0 u) v
+  ```
+- `Obelisk.Readings.ConeReductions.cone_krylov_rowSpace_equiv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.cone_krylov_rowSpace_equiv (k n : Nat) (Φ : Obelisk.Readings.ProductChannel.Vec → Rat) :
+    (∃ (w : Nat → Nat → Rat),
+        ∀ (v : Obelisk.Readings.ProductChannel.Vec), Φ v = Obelisk.Readings.ConeReductions.evalConeKrylov k n w v) ↔
+      ∃ (w0 : Nat → Rat),
+        ∃ (u : Nat → Nat → Rat),
+          ∀ (v : Obelisk.Readings.ProductChannel.Vec), Φ v = Obelisk.Readings.ConeReductions.evalConeRD k n w0 u v
+  ```
+- `Obelisk.Readings.ConeReductions.cone_krylov_linear_indep_equiv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeReductions.cone_krylov_linear_indep_equiv (k n : Nat) :
+    (∃ (w : Nat → Nat → Rat),
+        (∃ (t : Nat), ∃ (r : Nat), t ≤ k ∧ r < n ∧ w t r ≠ 0) ∧
+          ∀ (v : Obelisk.Readings.ProductChannel.Vec), Obelisk.Readings.ConeReductions.evalConeKrylov k n w v = 0) ↔
+      ∃ (w0 : Nat → Rat),
+        ∃ (u : Nat → Nat → Rat),
+          ((∃ (r : Nat), r < n ∧ w0 r ≠ 0) ∨ ∃ (j : Nat), ∃ (r : Nat), j < k ∧ r < n ∧ u j r ≠ 0) ∧
+            ∀ (v : Obelisk.Readings.ProductChannel.Vec), Obelisk.Readings.ConeReductions.evalConeRD k n w0 u v = 0
+  ```
+
+### Obelisk.Readings.ConeSpectralPBH
+`Obelisk/Readings/ConeSpectralPBH.lean`
+Definitions locked: `sheetE_Vec`, `sheetIT_Vec`, `coneDE`, `coneDIT`, `schurLift`, `id`, `sumRangeG`, `triBasis`, `PrefixZero`, `SuffixZero`.
+- `Obelisk.Readings.ConeSpectralPBH.finePooled_sheetE_Vec` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.finePooled_sheetE_Vec (n : Nat) (u : Nat → Nat → Rat) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ConeSpectralPBH.sheetE_Vec u) k =
+      Obelisk.Readings.ConeReductions.triP (1 / 2) n u k
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.finePooled_sheetIT_Vec` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.finePooled_sheetIT_Vec (n : Nat) (u : Nat → Nat → Rat) (k : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ConeSpectralPBH.sheetIT_Vec u) k =
+      Obelisk.Readings.ConeReductions.triP (1 / 2) n u k
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_E` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_E (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (p q : Nat)
+    (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+    Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.ConeSpectralPBH.sheetE_Vec u)
+        Obelisk.Readings.ProductChannel.Side.E p q =
+      Obelisk.Readings.ConeReductions.sheetLE n u p q
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_I` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.L0_sheetE_Vec_I (n : Nat) (u : Nat → Nat → Rat) (p q : Nat) :
+    Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.ConeSpectralPBH.sheetE_Vec u)
+        Obelisk.Readings.ProductChannel.Side.I p q =
+      0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_I` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_I (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (p q : Nat)
+    (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+    Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.ConeSpectralPBH.sheetIT_Vec u)
+        Obelisk.Readings.ProductChannel.Side.I q p =
+      Obelisk.Readings.ConeReductions.sheetLIT n u p q
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_E` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.L0_sheetIT_Vec_E (n : Nat) (u : Nat → Nat → Rat) (p q : Nat) :
+    Obelisk.Readings.ProductChannel.L0 true n (Obelisk.Readings.ConeSpectralPBH.sheetIT_Vec u)
+        Obelisk.Readings.ProductChannel.Side.E p q =
+      0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.triP_sheetLE_decomp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.triP_sheetLE_decomp (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (k : Nat) :
+    Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.sheetLE n u) k =
+      Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ConeReductions.triP (1 / 2) n u) k +
+        Obelisk.Readings.ConeSpectralPBH.coneDE n u k
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.triP_sheetLIT_decomp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.triP_sheetLIT_decomp (n : Nat) (hn : 1 ≤ n) (u : Nat → Nat → Rat) (k : Nat) :
+    Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeReductions.sheetLIT n u) k =
+      Obelisk.Readings.ProductChannel.K1D false n (Obelisk.Readings.ConeReductions.triP (1 / 2) n u) k +
+        Obelisk.Readings.ConeSpectralPBH.coneDIT n u k
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.triP_schurLift_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.triP_schurLift_zero (n : Nat) (hn : 1 ≤ n) (vI : Nat → Nat → Rat) (k : Nat)
+    (hk : k < n) : Obelisk.Readings.ConeReductions.triP (1 / 2) n (Obelisk.Readings.ConeSpectralPBH.schurLift n vI) k = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LE` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LE (n : Nat) (hn : 2 ≤ n) (vI : Nat → Nat → Rat) (lam : Rat)
+    (hS :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inIntTri n p q →
+          Obelisk.Readings.ConeReductions.schurOp (1 / 2) n (Obelisk.Readings.ConeReductions.sheetLEKernel n) vI p q =
+            lam * vI p q) :
+    have v := Obelisk.Readings.ConeSpectralPBH.schurLift n vI;
+    (∀ (k : Nat),
+        k < n →
+          Obelisk.Readings.ConeReductions.POApply (1 / 2) n
+              (fun (j : Nat) => Obelisk.Readings.ConeReductions.sheetLE n v (n - 1) j - lam * v (n - 1) j) k =
+            Obelisk.Readings.ConeSpectralPBH.coneDE n v k) ∧
+      ((∀ (p q : Nat),
+          Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLE n v p q = lam * v p q) ↔
+        ∀ (k : Nat), k < n → Obelisk.Readings.ConeSpectralPBH.coneDE n v k = 0)
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LIT` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.schur_outer_defect_compat_LIT (n : Nat) (hn : 2 ≤ n) (vI : Nat → Nat → Rat) (lam : Rat)
+    (hS :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inIntTri n p q →
+          Obelisk.Readings.ConeReductions.schurOp (1 / 2) n (Obelisk.Readings.ConeReductions.sheetLITKernel n) vI p q =
+            lam * vI p q) :
+    have v := Obelisk.Readings.ConeSpectralPBH.schurLift n vI;
+    (∀ (k : Nat),
+        k < n →
+          Obelisk.Readings.ConeReductions.POApply (1 / 2) n
+              (fun (j : Nat) => Obelisk.Readings.ConeReductions.sheetLIT n v (n - 1) j - lam * v (n - 1) j) k =
+            Obelisk.Readings.ConeSpectralPBH.coneDIT n v k) ∧
+      ((∀ (p q : Nat),
+          Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLIT n v p q = lam * v p q) ↔
+        ∀ (k : Nat), k < n → Obelisk.Readings.ConeSpectralPBH.coneDIT n v k = 0)
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDE_density` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDE_density (n : Nat) (hn : 2 ≤ n) (u : Nat → Nat → Rat) (j : Nat)
+    (hj : j + 1 < n) :
+    have x := fun (p q : Nat) => u p q / Obelisk.Readings.ConeReductions.volE n p q;
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ConeSpectralPBH.coneDE n u) j =
+      (Obelisk.sumTo (j + 1) fun (q : Nat) => x j q + x (j + 1) q) / (↑(4 * n) : Rat)
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDIT_density` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.bondCoord_coneDIT_density (n : Nat) (hn : 2 ≤ n) (u : Nat → Nat → Rat) (j : Nat)
+    (hj : j + 1 < n) :
+    have y := fun (p q : Nat) => u p q / Obelisk.Readings.ConeReductions.volIT n p q;
+    Obelisk.Readings.Observability.bondCoord (Obelisk.Readings.ConeSpectralPBH.coneDIT n u) j =
+      (Obelisk.Readings.ProductChannel.sumRange (j + 1) (n - (j + 1)) fun (p : Nat) => y p j + y p (j + 1)) /
+        (↑(4 * n) : Rat)
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.RatHom.map_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.RatHom.map_neg {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (a : Rat) : φ.toFun (-a) = -φ.toFun a
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.RatHom.map_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.RatHom.map_sub {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (a b : Rat) : φ.toFun (a - b) = φ.toFun a - φ.toFun b
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.RatHom.map_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.RatHom.map_half {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) : φ.toFun 2 * φ.toFun (1 / 2) = 1
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.RatHom.mul_inv_cancel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.RatHom.mul_inv_cancel {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (r : Rat) (hr : r ≠ 0) : φ.toFun r * φ.toFun (1 / r) = 1
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.RatHom.reg_of_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.RatHom.reg_of_ne_zero {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (r : Rat) (hr : r ≠ 0) (x : α) (hx : φ.toFun r * x = 0) : x = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTo` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTo {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (m : Nat) (f : Nat → Rat) :
+    φ.toFun (Obelisk.sumTo m f) = Obelisk.Readings.ConeReductions.sumToG m fun (i : Nat) => φ.toFun (f i)
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumRange` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumRange {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (a len : Nat) (f : Nat → Rat) :
+    φ.toFun (Obelisk.Readings.ProductChannel.sumRange a len f) =
+      Obelisk.Readings.ConeReductions.sumToG len fun (i : Nat) => φ.toFun (f (a + i))
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTri` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.RatHom.map_sumTri {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (f : Nat → Nat → Rat) :
+    φ.toFun (Obelisk.Readings.ConeReductions.sumTri n f) =
+      Obelisk.Readings.ConeReductions.sumTri n fun (p q : Nat) => φ.toFun (f p q)
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sumRangeG_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sumRangeG_zero {α : Type} [Lean.Grind.CommRing α] (a len : Nat) (f : Nat → α)
+    (h : ∀ (i : Nat), a ≤ i → i < a + len → f i = 0) : Obelisk.Readings.ConeSpectralPBH.sumRangeG a len f = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sumRangeG_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sumRangeG_congr {α : Type} [Lean.Grind.CommRing α] (a len : Nat) (f g : Nat → α)
+    (h : ∀ (i : Nat), a ≤ i → i < a + len → f i = g i) :
+    Obelisk.Readings.ConeSpectralPBH.sumRangeG a len f = Obelisk.Readings.ConeSpectralPBH.sumRangeG a len g
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sumRangeG_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sumRangeG_single {α : Type} [Lean.Grind.CommRing α] (a len k : Nat) (f : Nat → α)
+    (hlo : a ≤ k) (hhi : k < a + len) (hz : ∀ (i : Nat), a ≤ i → i < a + len → i ≠ k → f i = 0) :
+    Obelisk.Readings.ConeSpectralPBH.sumRangeG a len f = f k
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sumToG_split_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sumToG_split_add {α : Type} [Lean.Grind.CommRing α] (a b : Nat) (f : Nat → α) :
+    Obelisk.Readings.ConeReductions.sumToG (a + b) f =
+      Obelisk.Readings.ConeReductions.sumToG a f + Obelisk.Readings.ConeSpectralPBH.sumRangeG a b f
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sumToG_split_at` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sumToG_split_at {α : Type} [Lean.Grind.CommRing α] (m k : Nat) (hk : k ≤ m)
+    (f : Nat → α) :
+    Obelisk.Readings.ConeReductions.sumToG m f =
+      Obelisk.Readings.ConeReductions.sumToG k f + Obelisk.Readings.ConeSpectralPBH.sumRangeG k (m - k) f
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_eigen_density_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_eigen_density_eq {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 1 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+              q =
+            lam * v p q)
+    (p q : Nat) (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+    have x := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b);
+    (if p = q then φ.toFun (1 / 2) else 1) * φ.toFun (↑(2 * p + 1) : Rat) * lam * x p q =
+      (((if p + 1 < n then φ.toFun (↑(2 * (p + 1)) : Rat) * (x (p + 1) q - x p q) else 0) +
+            if q < p then φ.toFun (↑(2 * p) : Rat) * (x (p - 1) q - x p q) else 0) +
+          if q + 1 ≤ p then φ.toFun (↑(2 * p + 1) : Rat) * (x p (q + 1) - x p q) else 0) +
+        if 0 < q then φ.toFun (↑(2 * p + 1) : Rat) * (x p (q - 1) - x p q) else 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLIT_eigen_density_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLIT_eigen_density_eq {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 1 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+              q =
+            lam * v p q)
+    (p q : Nat) (hpq : Obelisk.Readings.ConeReductions.inTri n p q) :
+    have y := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b);
+    (if p = q then φ.toFun (1 / 2) else 1) * φ.toFun (↑(2 * q + 1) : Rat) * lam * y p q =
+      (((if p + 1 < n then φ.toFun (↑(2 * q + 1) : Rat) * (y (p + 1) q - y p q) else 0) +
+            if q < p then φ.toFun (↑(2 * q + 1) : Rat) * (y (p - 1) q - y p q) else 0) +
+          if q + 1 ≤ p then φ.toFun (↑(2 * (q + 1)) : Rat) * (y p (q + 1) - y p q) else 0) +
+        if 0 < q then φ.toFun (↑(2 * q) : Rat) * (y p (q - 1) - y p q) else 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_defect_density_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_defect_density_zero {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+    (hj : j + 1 < n) :
+    have x := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b);
+    (Obelisk.Readings.ConeReductions.sumToG (j + 1) fun (q : Nat) => x j q + x (j + 1) q) = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_defect_density_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_defect_density_zero {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+    (hj : j + 1 < n) :
+    have y := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b);
+    (Obelisk.Readings.ConeSpectralPBH.sumRangeG (j + 1) (n - (j + 1)) fun (p : Nat) => y p j + y p (j + 1)) = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_step_of_prefix_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_step_of_prefix_zero {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+    (hj : j + 1 < n)
+    (hpref :
+      Obelisk.Readings.ConeSpectralPBH.PrefixZero
+        (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b)) j) :
+    have x := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b);
+    (∀ (q : Nat), q + 1 < j → x (j + 1) q = 0) ∧
+      (0 < j → φ.toFun (↑(2 * (j + 1)) : Rat) * x (j + 1) (j - 1) = -φ.toFun (↑(2 * j + 1) : Rat) * x j j) ∧
+        φ.toFun (↑(2 * (j + 1)) : Rat) * x (j + 1) j =
+            (φ.toFun (1 / 2) * φ.toFun (↑(2 * j + 1) : Rat) * lam + φ.toFun (↑(2 * (j + 1)) : Rat) +
+                if 0 < j then φ.toFun (↑(2 * j + 1) : Rat) else 0) *
+              x j j ∧
+          (φ.toFun (↑(8 * (j + 1)) : Rat) + φ.toFun (↑(2 * j + 1) : Rat) * lam) * x j j = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_prefix_zero_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_prefix_zero_succ {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+    (hj : j + 1 < n)
+    (hpref :
+      Obelisk.Readings.ConeSpectralPBH.PrefixZero
+        (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b)) j)
+    (hxjj : v j j * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n j j) = 0) :
+    Obelisk.Readings.ConeSpectralPBH.PrefixZero
+      (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b)) (j + 1)
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_zero_of_prefix_zero_last` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_zero_of_prefix_zero_last {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 1 ≤ n) (v : Nat → Nat → α)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0)
+    (hpref :
+      Obelisk.Readings.ConeSpectralPBH.PrefixZero
+        (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b)) (n - 1))
+    (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_no_other_eigenvalue` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_no_other_eigenvalue {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0)
+    (hreg :
+      ∀ (j : Nat),
+        j + 1 < n → ∀ (z : α), (φ.toFun (↑(8 * (j + 1)) : Rat) + φ.toFun (↑(2 * j + 1) : Rat) * lam) * z = 0 → z = 0)
+    (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_neg8_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_neg8_eq_zero {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+              q =
+            φ.toFun (-8) * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_upper_j_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_upper_j_eq_zero {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+    (hj : j + 1 < n) (hj_up : n - 1 ≤ 2 * j)
+    (hpref :
+      Obelisk.Readings.ConeSpectralPBH.PrefixZero
+        (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n a b)) j) :
+    v j j * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE n j j) = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_eigenvalue_restriction` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_eigenvalue_restriction {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0)
+    (hnonzero : ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ v p q ≠ 0) :
+    ∃ (j : Nat), 0 < j ∧ 2 * j < n - 1 ∧ φ.toFun (↑(8 * (j + 1)) : Rat) + φ.toFun (↑(2 * j + 1) : Rat) * lam = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n2 {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (lam : α) (v : Nat → Nat → α)
+    (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri 2 p q →
+          Obelisk.Readings.ConeReductions.triOp 2
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel 2)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < 2 → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) 2 v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri 2 p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_n3 {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (lam : α) (v : Nat → Nat → α)
+    (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri 3 p q →
+          Obelisk.Readings.ConeReductions.triOp 3
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel 3)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < 3 → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) 3 v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri 3 p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_rat_eigenvalue_restriction` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_blind_rat_eigenvalue_restriction (n : Nat) (hn : 2 ≤ n) (lam : Rat)
+    (v : Nat → Nat → Rat)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLE n v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n v k = 0)
+    (hnonzero : ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ v p q ≠ 0) :
+    ∃ (j : Nat), 0 < j ∧ 2 * j < n - 1 ∧ lam = -((↑(8 * (j + 1)) : Rat) / (↑(2 * j + 1) : Rat))
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n2 (lam : Rat) (v : Nat → Nat → Rat)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri 2 p q → Obelisk.Readings.ConeReductions.sheetLE 2 v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < 2 → Obelisk.Readings.ConeReductions.triP (1 / 2) 2 v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri 2 p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_pbh_rat_n3 (lam : Rat) (v : Nat → Nat → Rat)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri 3 p q → Obelisk.Readings.ConeReductions.sheetLE 3 v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < 3 → Obelisk.Readings.ConeReductions.triP (1 / 2) 3 v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri 3 p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLIT_step_of_suffix_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLIT_step_of_suffix_zero {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+    (hj : j + 1 < n)
+    (hsuf :
+      Obelisk.Readings.ConeSpectralPBH.SuffixZero n
+        (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) (j + 2)) :
+    have y := fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b);
+    (∀ (p : Nat), j + 3 ≤ p → p < n → y p j = 0) ∧
+      (j + 2 < n → φ.toFun (↑(2 * (j + 1)) : Rat) * y (j + 2) j = -φ.toFun (↑(2 * j + 3) : Rat) * y (j + 1) (j + 1)) ∧
+        φ.toFun (↑(2 * (j + 1)) : Rat) * y (j + 1) j =
+            (φ.toFun (1 / 2) * φ.toFun (↑(2 * j + 3) : Rat) * lam + φ.toFun (↑(2 * (j + 1)) : Rat) +
+                if j + 2 < n then φ.toFun (↑(2 * j + 3) : Rat) else 0) *
+              y (j + 1) (j + 1) ∧
+          (φ.toFun (↑(8 * (j + 1)) : Rat) + φ.toFun (↑(2 * j + 3) : Rat) * lam) * y (j + 1) (j + 1) = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLIT_suffix_zero_pred` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLIT_suffix_zero_pred {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 1 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+              q =
+            lam * v p q)
+    (j : Nat) (hj : j + 1 < n)
+    (hsuf :
+      Obelisk.Readings.ConeSpectralPBH.SuffixZero n
+        (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) (j + 2))
+    (hjj : v (j + 1) (j + 1) * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n (j + 1) (j + 1)) = 0) :
+    Obelisk.Readings.ConeSpectralPBH.SuffixZero n
+      (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) (j + 1)
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLIT_zero_of_suffix_zero_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLIT_zero_of_suffix_zero_one {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 1 ≤ n) (v : Nat → Nat → α)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0)
+    (hsuf :
+      Obelisk.Readings.ConeSpectralPBH.SuffixZero n
+        (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) 1)
+    (p q : Nat) : Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_lower_j_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_lower_j_eq_zero {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (j : Nat)
+    (hj_low : 2 * j + 2 < n)
+    (hsuf :
+      Obelisk.Readings.ConeSpectralPBH.SuffixZero n
+        (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n a b)) (j + 2)) :
+    v (j + 1) (j + 1) * φ.toFun (1 / Obelisk.Readings.ConeReductions.volIT n (j + 1) (j + 1)) = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_eigenvalue_restriction` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_eigenvalue_restriction {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0)
+    (hnonzero : ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ v p q ≠ 0) :
+    ∃ (j : Nat), j + 1 < n ∧ n ≤ 2 * j + 2 ∧ φ.toFun (↑(8 * (j + 1)) : Rat) + φ.toFun (↑(2 * j + 3) : Rat) * lam = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_n2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_n2 {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (lam : α) (v : Nat → Nat → α)
+    (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri 2 p q →
+          Obelisk.Readings.ConeReductions.triOp 2
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel 2)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < 2 → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) 2 v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri 2 p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_rat_eigenvalue_restriction` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLIT_blind_rat_eigenvalue_restriction (n : Nat) (hn : 2 ≤ n) (lam : Rat)
+    (v : Nat → Nat → Rat)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLIT n v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n v k = 0)
+    (hnonzero : ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ v p q ≠ 0) :
+    ∃ (j : Nat), j + 1 < n ∧ n ≤ 2 * j + 2 ∧ lam = -((↑(8 * (j + 1)) : Rat) / (↑(2 * j + 3) : Rat))
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_rat_n2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLIT_pbh_rat_n2 (lam : Rat) (v : Nat → Nat → Rat)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri 2 p q → Obelisk.Readings.ConeReductions.sheetLIT 2 v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < 2 → Obelisk.Readings.ConeReductions.triP (1 / 2) 2 v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri 2 p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_candidates_disjoint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_candidates_disjoint {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (h01 : 1 ≠ 0) (j1 j2 : Nat) (lam : α)
+    (hE : φ.toFun (↑(8 * (j1 + 1)) : Rat) + φ.toFun (↑(2 * j1 + 1) : Rat) * lam = 0)
+    (hI : φ.toFun (↑(8 * (j2 + 1)) : Rat) + φ.toFun (↑(2 * j2 + 3) : Rat) * lam = 0) : False
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_rat_candidates_separated` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_sheetLIT_rat_candidates_separated (j1 j2 : Nat) :
+    -((↑(8 * (j1 + 1)) : Rat) / (↑(2 * j1 + 1) : Rat)) < -4 ∧ -4 < -((↑(8 * (j2 + 1)) : Rat) / (↑(2 * j2 + 3) : Rat))
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLE_n2_nonzero_eig_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLE_n2_nonzero_eig_zero (lam : Rat) (u : Nat → Nat → Rat)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri 2 p q → Obelisk.Readings.ConeReductions.sheetLE 2 u p q = lam * u p q)
+    (hne0 : lam ≠ 0) (hpoly : 3 * lam * lam + 23 * lam + 40 ≠ 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri 2 p q → u p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.sheetLIT_n2_nonzero_eig_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.sheetLIT_n2_nonzero_eig_zero (lam : Rat) (u : Nat → Nat → Rat)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri 2 p q → Obelisk.Readings.ConeReductions.sheetLIT 2 u p q = lam * u p q)
+    (hne0 : lam ≠ 0) (hpoly : 3 * lam * lam + 19 * lam + 24 ≠ 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri 2 p q → u p q = 0
+  ```
+- `Obelisk.Readings.ConeSpectralPBH.cone_pbh_n2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeSpectralPBH.cone_pbh_n2 (lam : Rat) (v : Obelisk.Readings.ProductChannel.Vec)
+    (heig :
+      ∀ (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat),
+        Obelisk.Readings.ProductChannel.validSite 2 s i j →
+          Obelisk.Readings.ProductChannel.L0 true 2 v s i j = lam * v s i j)
+    (hblind : ∀ (k : Nat), k < 2 → Obelisk.Readings.ProductChannel.finePooled 2 v k = 0)
+    (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+    Obelisk.Readings.ProductChannel.validSite 2 s i j → v s i j = 0
+  ```
+
+### Obelisk.Readings.ConePBHClosure
+`Obelisk/Readings/ConePBHClosure.lean`
+Definitions locked: `antiA`, `antiB`, `edgeB`, `edgeSensor`.
+- `Obelisk.Readings.ConePBHClosure.antiA_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.antiA_zero (j : Nat) : Obelisk.Readings.ConePBHClosure.antiA j 0 = 1
+  ```
+- `Obelisk.Readings.ConePBHClosure.antiA_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.antiA_succ (j k : Nat) :
+    Obelisk.Readings.ConePBHClosure.antiA j (k + 1) =
+      -((↑(2 * (j + k) + 1) : Rat) / (↑(2 * (j + k + 1)) : Rat)) * Obelisk.Readings.ConePBHClosure.antiA j k
+  ```
+- `Obelisk.Readings.ConePBHClosure.antiB_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.antiB_eq (j d : Nat) :
+    Obelisk.Readings.ConePBHClosure.antiB j d =
+      (↑(4 * d + 1) : Rat) / (↑(2 * j + 1) : Rat) * Obelisk.Readings.ConePBHClosure.antiA j (d + 1)
+  ```
+- `Obelisk.Readings.ConePBHClosure.antiB_pred` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.antiB_pred (j d : Nat) (hd : 1 ≤ d) :
+    Obelisk.Readings.ConePBHClosure.antiB j (d - 1) =
+      (↑(4 * (d - 1) + 1) : Rat) / (↑(2 * j + 1) : Rat) * Obelisk.Readings.ConePBHClosure.antiA j d
+  ```
+- `Obelisk.Readings.ConePBHClosure.antiA_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.antiA_ne_zero (j d : Nat) : Obelisk.Readings.ConePBHClosure.antiA j d ≠ 0
+  ```
+- `Obelisk.Readings.ConePBHClosure.antiB_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.antiB_zero (j : Nat) :
+    Obelisk.Readings.ConePBHClosure.antiB j 0 = -(1 / (↑(2 * (j + 1)) : Rat))
+  ```
+- `Obelisk.Readings.ConePBHClosure.lam_eq_candidate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.lam_eq_candidate {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (j : Nat) (lam : α)
+    (hlam : φ.toFun (↑(2 * j + 1) : Rat) * lam + φ.toFun (↑(8 * (j + 1)) : Rat) = 0) :
+    lam = φ.toFun (-((↑(8 * (j + 1)) : Rat) / (↑(2 * j + 1) : Rat)))
+  ```
+- `Obelisk.Readings.ConePBHClosure.parallel_identity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.parallel_identity (j d : Nat) (hd : 1 ≤ d) (hj : d < j) :
+    have p := j + d;
+    have δ := (↑(2 * j + 1) : Rat);
+    have w := (↑(2 * p + 1) : Rat);
+    have s := (↑(2 * (p + 1)) : Rat);
+    have u := (↑(2 * p) : Rat);
+    have lam := -((↑(8 * (j + 1)) : Rat) / δ);
+    have A := Obelisk.Readings.ConePBHClosure.antiA j d;
+    have B := Obelisk.Readings.ConePBHClosure.antiB j (d - 1);
+    have t := Obelisk.Readings.ConePBHClosure.antiB j d;
+    w * lam * A = s * (t - A) + u * (0 - A) + w * (B - A) + w * (0 - A)
+  ```
+- `Obelisk.Readings.ConePBHClosure.edge_identity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.edge_identity (j : Nat) (hj : 1 ≤ j) :
+    have p := 2 * j;
+    have δ := (↑(2 * j + 1) : Rat);
+    have w := (↑(2 * p + 1) : Rat);
+    have s := (↑(2 * (p + 1)) : Rat);
+    have u := (↑(2 * p) : Rat);
+    have lam := -((↑(8 * (j + 1)) : Rat) / δ);
+    have A := Obelisk.Readings.ConePBHClosure.antiA j j;
+    have B := Obelisk.Readings.ConePBHClosure.antiB j (j - 1);
+    have t := Obelisk.Readings.ConePBHClosure.edgeB j;
+    w * lam * A = s * (t - A) + u * (0 - A) + w * (B - A)
+  ```
+- `Obelisk.Readings.ConePBHClosure.edgeSensor_formula` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.edgeSensor_formula (j : Nat) :
+    Obelisk.Readings.ConePBHClosure.edgeSensor j * ((↑(2 * j + 1) : Rat) * (↑(2 * j + 1) : Rat)) =
+      Obelisk.Readings.ConePBHClosure.antiA j j * (↑(4 * j + 1) : Rat) * -(↑(8 * j * j + 9 * j + 2) : Rat)
+  ```
+- `Obelisk.Readings.ConePBHClosure.edgeSensor_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.edgeSensor_ne_zero (j : Nat) : Obelisk.Readings.ConePBHClosure.edgeSensor j ≠ 0
+  ```
+- `Obelisk.Readings.ConePBHClosure.sheetLE_blind_max_j_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.sheetLE_blind_max_j_eq_zero {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (j : Nat) (hj : 1 ≤ j) (lam : α) (v : Nat → Nat → α)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri (2 * j + 2) p q →
+          Obelisk.Readings.ConeReductions.triOp (2 * j + 2)
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun
+                (Obelisk.Readings.ConeReductions.sheetLEKernel (2 * j + 2)))
+              v p q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < 2 * j + 2 → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) (2 * j + 2) v k = 0)
+    (hlam : φ.toFun (↑(2 * j + 1) : Rat) * lam + φ.toFun (↑(8 * (j + 1)) : Rat) = 0)
+    (hpref :
+      Obelisk.Readings.ConeSpectralPBH.PrefixZero
+        (fun (a b : Nat) => v a b * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE (2 * j + 2) a b)) j) :
+    v j j * φ.toFun (1 / Obelisk.Readings.ConeReductions.volE (2 * j + 2) j j) = 0
+  ```
+- `Obelisk.Readings.ConePBHClosure.sheetLE_pbh_n4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.sheetLE_pbh_n4 {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (lam : α) (v : Nat → Nat → α)
+    (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri 4 p q →
+          Obelisk.Readings.ConeReductions.triOp 4
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel 4)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < 4 → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) 4 v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri 4 p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_n4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_n4 (lam : Rat) (v : Nat → Nat → Rat)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri 4 p q → Obelisk.Readings.ConeReductions.sheetLE 4 v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < 4 → Obelisk.Readings.ConeReductions.triP (1 / 2) 4 v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri 4 p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConePBHClosure.sheetLE_pbh_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.sheetLE_pbh_all {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.sheetLE_pbh_rat_all (n : Nat) (hn : 2 ≤ n) (lam : Rat) (v : Nat → Nat → Rat)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLE n v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_all {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (v : Nat → Nat → α)
+    (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) v p
+              q =
+            lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+- `Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_rat_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConePBHClosure.sheetLIT_pbh_rat_all (n : Nat) (hn : 2 ≤ n) (lam : Rat) (v : Nat → Nat → Rat)
+    (heig :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q → Obelisk.Readings.ConeReductions.sheetLIT n v p q = lam * v p q)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ConeReductions.triP (1 / 2) n v k = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri n p q → v p q = 0
+  ```
+
+### Obelisk.Readings.ConeJointPBH
+`Obelisk/Readings/ConeJointPBH.lean`
+Definitions locked: `HasSheetEig`.
+- `Obelisk.Readings.ConeJointPBH.triP_eq_raw_masses` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeJointPBH.triP_eq_raw_masses {α : Type} [Lean.Grind.CommRing α] (half : α) (n k : Nat) (hk : k < n)
+    (u : Nat → Nat → α) :
+    Obelisk.Readings.ConeReductions.triP half n u k =
+      half *
+        ((Obelisk.Readings.ConeReductions.sumToG (k + 1) fun (q : Nat) => u k q) +
+          Obelisk.Readings.ConeSpectralPBH.sumRangeG k (n - k) fun (p : Nat) => u p k)
+  ```
+- `Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (uE uI : Nat → Nat → α)
+    (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+    (heigI :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) uI p
+              q =
+            lam * uI p q)
+    (hsum :
+      ∀ (k : Nat),
+        k < n →
+          Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uE k +
+              Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uI k =
+            0)
+    (hE0 : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → uE p q = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri n p q → uI p q = 0
+  ```
+- `Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero_E` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeJointPBH.sheets_pbh_of_one_zero_E {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (uE uI : Nat → Nat → α)
+    (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+    (heigE :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) uE p
+              q =
+            lam * uE p q)
+    (hsum :
+      ∀ (k : Nat),
+        k < n →
+          Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uE k +
+              Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uI k =
+            0)
+    (hI0 : ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → uI p q = 0) (p q : Nat) :
+    Obelisk.Readings.ConeReductions.inTri n p q → uE p q = 0
+  ```
+- `Obelisk.Readings.ConeJointPBH.sheets_pbh_of_disjoint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeJointPBH.sheets_pbh_of_disjoint {α : Type} [Lean.Grind.CommRing α]
+    (φ : Obelisk.Readings.ConeSpectralPBH.RatHom α) (n : Nat) (hn : 2 ≤ n) (lam : α) (uE uI : Nat → Nat → α)
+    (hdom : ∀ (a b : α), a * b = 0 → a = 0 ∨ b = 0)
+    (heigE :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLEKernel n)) uE p
+              q =
+            lam * uE p q)
+    (heigI :
+      ∀ (p q : Nat),
+        Obelisk.Readings.ConeReductions.inTri n p q →
+          Obelisk.Readings.ConeReductions.triOp n
+              (Obelisk.Readings.ConeReductions.liftKernel φ.toFun (Obelisk.Readings.ConeReductions.sheetLITKernel n)) uI p
+              q =
+            lam * uI p q)
+    (hsum :
+      ∀ (k : Nat),
+        k < n →
+          Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uE k +
+              Obelisk.Readings.ConeReductions.triP (φ.toFun (1 / 2)) n uI k =
+            0)
+    (hdisj :
+      ¬(Obelisk.Readings.ConeJointPBH.HasSheetEig φ n lam (Obelisk.Readings.ConeReductions.sheetLEKernel n) ∧
+          Obelisk.Readings.ConeJointPBH.HasSheetEig φ n lam (Obelisk.Readings.ConeReductions.sheetLITKernel n))) :
+    (∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → uE p q = 0) ∧
+      ∀ (p q : Nat), Obelisk.Readings.ConeReductions.inTri n p q → uI p q = 0
+  ```
+- `Obelisk.Readings.ConeJointPBH.cone_pbh_of_sheet_disjoint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.ConeJointPBH.cone_pbh_of_sheet_disjoint (n : Nat) (hn : 2 ≤ n) (lam : Rat)
+    (v : Obelisk.Readings.ProductChannel.Vec)
+    (heig :
+      ∀ (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat),
+        Obelisk.Readings.ProductChannel.validSite n s i j →
+          Obelisk.Readings.ProductChannel.L0 true n v s i j = lam * v s i j)
+    (hblind : ∀ (k : Nat), k < n → Obelisk.Readings.ProductChannel.finePooled n v k = 0)
+    (hmode :
+      lam = 0 ∨
+        ¬((∃ (u : Nat → Nat → Rat),
+              (∀ (p q : Nat),
+                  Obelisk.Readings.ConeReductions.inTri n p q →
+                    Obelisk.Readings.ConeReductions.sheetLE n u p q = lam * u p q) ∧
+                ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ u p q ≠ 0) ∧
+            ∃ (w : Nat → Nat → Rat),
+              (∀ (p q : Nat),
+                  Obelisk.Readings.ConeReductions.inTri n p q →
+                    Obelisk.Readings.ConeReductions.sheetLIT n w p q = lam * w p q) ∧
+                ∃ (p : Nat), ∃ (q : Nat), Obelisk.Readings.ConeReductions.inTri n p q ∧ w p q ≠ 0))
+    (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) :
+    Obelisk.Readings.ProductChannel.validSite n s i j → v s i j = 0
+  ```
+
 ## Sums
 
 ### Sums
@@ -11919,6 +15982,69 @@ Definitions locked: `w`, `H1`, `H2`, `om2`, `hex2`, `omN`, `hexN`, `ansatz`, `bE
                   ObeliskV6.Cocycles.OrderThree.flip g3 g1 c31 = false
   ```
 
+### ObeliskV6.Cocycles.Cyclic
+`ObeliskV6/Cocycles/Cyclic.lean`
+Definitions locked: `relabel`, `betaRelabel`.
+- `ObeliskV6.Cocycles.Cyclic.carry_mul_identity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.carry_mul_identity (n k b c : Nat) (hn : 0 < n) :
+    ObeliskV6.Cocycles.Cyclic.Q n (k * b % n) (k * c % n) + k * b / n + k * c / n =
+      k * ObeliskV6.Cocycles.Cyclic.Q n b c + k * ((b + c) % n) / n
+  ```
+- `ObeliskV6.Cocycles.Cyclic.relabel_alg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.relabel_alg (n k a b kaMod kaDiv abMod abDiv Qk Qbc kbDiv kcDiv kabDiv : Int)
+    (hcarry : Qk + kbDiv + kcDiv = k * Qbc + kabDiv) (hka : kaMod + n * kaDiv = k * a) (hab : abMod + n * abDiv = a + b) :
+    -(kaMod * Qk) -
+        (k * k * -(a * Qbc) + (-(k * b * kcDiv) - -(k * abMod * kcDiv) + -(k * a * kabDiv) - -(k * a * kbDiv))) =
+      n * (kaDiv * Qk + k * abDiv * kcDiv)
+  ```
+- `ObeliskV6.Cocycles.Cyclic.relabel_h_cohomologous_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.relabel_h_cohomologous_sq {n : Nat} (k : Nat) (a b c : Fin n) :
+    (ObeliskV6.Cocycles.Cyclic.relabel k ObeliskV6.Cocycles.Cyclic.h a b c -
+          ((↑k : Int) * (↑k : Int) * ObeliskV6.Cocycles.Cyclic.h a b c +
+            ObeliskV6.Cocycles.cob (ObeliskV6.Cocycles.Cyclic.betaRelabel k) a b c)) %
+        (↑n : Int) =
+      0
+  ```
+- `ObeliskV6.Cocycles.Cyclic.h_order_exact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.h_order_exact {n : Nat} (hn : 0 < n) (m : Int) :
+    (∃ (β : Fin n → Fin n → Int),
+        ∀ (a b c : Fin n), (m * ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % (↑n : Int) = 0) ↔
+      (↑n : Int) ∣ m
+  ```
+- `ObeliskV6.Cocycles.Cyclic.relabel_neg_h_iff_sq_neg_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.relabel_neg_h_iff_sq_neg_one {n : Nat} (hn : 0 < n) (k : Nat) :
+    (∃ (β : Fin n → Fin n → Int),
+        ∀ (a b c : Fin n),
+          (ObeliskV6.Cocycles.Cyclic.relabel k ObeliskV6.Cocycles.Cyclic.h a b c -
+                (-ObeliskV6.Cocycles.Cyclic.h a b c + ObeliskV6.Cocycles.cob β a b c)) %
+              (↑n : Int) =
+            0) ↔
+      (k * k + 1) % n = 0
+  ```
+- `ObeliskV6.Cocycles.Cyclic.chiral_iff_no_sqrt_neg_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Cyclic.chiral_iff_no_sqrt_neg_one {n : Nat} (hn : 0 < n) :
+    (∀ (k : Nat),
+        ¬∃ (β : Fin n → Fin n → Int),
+            ∀ (a b c : Fin n),
+              (ObeliskV6.Cocycles.Cyclic.relabel k ObeliskV6.Cocycles.Cyclic.h a b c -
+                    (-ObeliskV6.Cocycles.Cyclic.h a b c + ObeliskV6.Cocycles.cob β a b c)) %
+                  (↑n : Int) =
+                0) ↔
+      ∀ (k : Nat), k < n → (k * k + 1) % n ≠ 0
+  ```
+
 ## Forms
 
 ### Forms: finite enumeration
@@ -12206,6 +16332,240 @@ Definitions locked: `q`, `lin`, `isSymmetry`, `symmetries`, `identityRel`, `exch
     (ObeliskV6.Forms.Orthogonal.symmetries.all fun (g : (Nat × Nat) × Nat × Nat) =>
         (ObeliskV6.Forms.Orthogonal.kerCount g == 1) == (g == ObeliskV6.Forms.Orthogonal.exchangeRel)) =
       true
+  ```
+
+### ObeliskV6.Forms.Hyperbolic
+`ObeliskV6/Forms/Hyperbolic.lean`
+Definitions locked: `mulP`.
+- `ObeliskV6.Forms.Hyperbolic.filter_flatMap` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.filter_flatMap {α β : Type} (p : β → Bool) (f : α → List β) (l : List α) :
+    List.filter p (List.flatMap f l) = List.flatMap (fun (a : α) => List.filter p (f a)) l
+  ```
+- `ObeliskV6.Forms.Hyperbolic.length_flatMap_const` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.length_flatMap_const {α β : Type} (c : Nat) (f : α → List β) (l : List α) :
+    (∀ (a : α), a ∈ l → (f a).length = c) → (List.flatMap f l).length = l.length * c
+  ```
+- `ObeliskV6.Forms.Hyperbolic.flatMap_ite_filter` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.flatMap_ite_filter {α β : Type} (p : α → Bool) (g : α → List β) (l : List α) :
+    List.flatMap (fun (a : α) => if p a = true then g a else []) l = List.flatMap g (List.filter p l)
+  ```
+- `ObeliskV6.Forms.Hyperbolic.count_mult_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.count_mult_step (q m : Nat) (hm : 0 < m) :
+    (List.filter (fun (x : Nat) => x % m == 0) (List.range ((q + 1) * m))).length =
+      (List.filter (fun (x : Nat) => x % m == 0) (List.range (q * m))).length + 1
+  ```
+- `ObeliskV6.Forms.Hyperbolic.count_mult` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.count_mult (q m : Nat) (hm : 0 < m) :
+    (List.filter (fun (x : Nat) => x % m == 0) (List.range (q * m))).length = q
+  ```
+- `ObeliskV6.Forms.Hyperbolic.Ld_size_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.Ld_size_all (n d : Nat) (hn : 0 < n) (hd : d ∣ n) :
+    (ObeliskV6.Forms.Hyperbolic.Ldlist n d).length = n
+  ```
+- `ObeliskV6.Forms.Hyperbolic.nat_bezout_mod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.nat_bezout_mod (n : Nat) (hn : 0 < n) (s g a : Nat) :
+    g + a ≤ s → ∃ (u : Nat), ∃ (v : Nat), (u * g + v * a) % n = g.gcd a % n
+  ```
+- `ObeliskV6.Forms.Hyperbolic.mulP_fst` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.mulP_fst (n : Nat) (hn : 0 < n) (x : Nat × Nat) (u : Nat) :
+    (ObeliskV6.Forms.Hyperbolic.mulP n u x).fst = u * x.fst % n
+  ```
+- `ObeliskV6.Forms.Hyperbolic.mulP_mem` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.mulP_mem (n : Nat) (L : List (Nat × Nat)) (h0 : (0, 0) ∈ L)
+    (hcl : ∀ (x : Nat × Nat), x ∈ L → ∀ (y : Nat × Nat), y ∈ L → ObeliskV6.Forms.addP n x y ∈ L) (x : Nat × Nat)
+    (hx : x ∈ L) (u : Nat) : ObeliskV6.Forms.Hyperbolic.mulP n u x ∈ L
+  ```
+- `ObeliskV6.Forms.Hyperbolic.choose_sublist` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.choose_sublist {α : Type} (k : Nat) (U L : List α) :
+    L ∈ ObeliskV6.Forms.choose k U → L.Sublist U ∧ L.length = k
+  ```
+- `ObeliskV6.Forms.Hyperbolic.range_nodup` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.range_nodup (n : Nat) : (List.range n).Nodup
+  ```
+- `ObeliskV6.Forms.Hyperbolic.nodup_pair_right` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.nodup_pair_right (a : Nat) (l : List Nat) :
+    l.Nodup → (List.map (fun (b : Nat) => (a, b)) l).Nodup
+  ```
+- `ObeliskV6.Forms.Hyperbolic.allPairs_nodup` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.allPairs_nodup (n : Nat) : (ObeliskV6.Forms.allPairs n).Nodup
+  ```
+- `ObeliskV6.Forms.Hyperbolic.nodup_sublist_subset_length_le` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.nodup_sublist_subset_length_le {α : Type} (U L₁ L₂ : List α) :
+    U.Nodup → L₁.Sublist U → L₂.Sublist U → (∀ (x : α), x ∈ L₁ → x ∈ L₂) → L₁.length ≤ L₂.length
+  ```
+- `ObeliskV6.Forms.Hyperbolic.sublist_eq_of_subset_of_length` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.sublist_eq_of_subset_of_length {α : Type} (U L₁ L₂ : List α) :
+    U.Nodup → L₁.Sublist U → L₂.Sublist U → (∀ (x : α), x ∈ L₁ → x ∈ L₂) → L₂.length ≤ L₁.length → L₁ = L₂
+  ```
+- `ObeliskV6.Forms.Hyperbolic.foldl_gcd_dvd` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.foldl_gcd_dvd (xs : List (Nat × Nat)) (g : Nat) :
+    List.foldl (fun (acc : Nat) (z : Nat × Nat) => acc.gcd z.fst) g xs ∣ g
+  ```
+- `ObeliskV6.Forms.Hyperbolic.fold_gcd_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.fold_gcd_witness (n : Nat) (hn : 0 < n) (L : List (Nat × Nat)) (h0 : (0, 0) ∈ L)
+    (hcl : ∀ (x : Nat × Nat), x ∈ L → ∀ (y : Nat × Nat), y ∈ L → ObeliskV6.Forms.addP n x y ∈ L) (M : List (Nat × Nat))
+    (g : Nat) :
+    (∀ (x : Nat × Nat), x ∈ M → x ∈ L) →
+      g ∣ n →
+        (∃ (b : Nat), (g % n, b) ∈ L) →
+          have d := List.foldl (fun (acc : Nat) (x : Nat × Nat) => acc.gcd x.fst) g M;
+          d ∣ n ∧ (∀ (x : Nat × Nat), x ∈ M → d ∣ x.fst) ∧ ∃ (b : Nat), (d % n, b) ∈ L
+  ```
+- `ObeliskV6.Forms.Hyperbolic.all_are_Ld_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Hyperbolic.all_are_Ld_all (n : Nat) :
+    ((ObeliskV6.Forms.Hyperbolic.lagrangians n).all fun (L : List (Nat × Nat)) =>
+        (ObeliskV6.Forms.Hyperbolic.divisors n).any fun (d : Nat) => ObeliskV6.Forms.Hyperbolic.Ldlist n d == L) =
+      true
+  ```
+
+### ObeliskV6.Forms.PrimeSquare
+`ObeliskV6/Forms/PrimeSquare.lean`
+Definitions locked: `IsPrime`.
+- `ObeliskV6.Forms.PrimeSquare.prime_coprime_of_not_dvd` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PrimeSquare.prime_coprime_of_not_dvd {p x : Nat} (hp : ObeliskV6.Forms.PrimeSquare.IsPrime p)
+    (hnd : ¬p ∣ x) : p.Coprime x
+  ```
+- `ObeliskV6.Forms.PrimeSquare.prime_sq_isotropic_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PrimeSquare.prime_sq_isotropic_iff (p k x : Nat) (hp : ObeliskV6.Forms.PrimeSquare.IsPrime p)
+    (hk : k.Coprime p) : p * p ∣ k * (x * x) ↔ p ∣ x
+  ```
+- `ObeliskV6.Forms.PrimeSquare.filter_range_p2_iso` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PrimeSquare.filter_range_p2_iso (p k : Nat) (hp : ObeliskV6.Forms.PrimeSquare.IsPrime p)
+    (hk : k.Coprime p) :
+    List.filter (fun (x : Nat) => k * x * x % (p * p) == 0) (List.range (p * p)) =
+      List.map (fun (i : Nat) => p * i) (List.range p)
+  ```
+- `ObeliskV6.Forms.PrimeSquare.subs_full_length` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PrimeSquare.subs_full_length {α : Type} (l : List α) :
+    List.filter (fun (s : List α) => s.length == l.length) (ObeliskV6.Forms.subs l) = [l]
+  ```
+- `ObeliskV6.Forms.PrimeSquare.p2_unique_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PrimeSquare.p2_unique_all (p k : Nat) (hp : ObeliskV6.Forms.PrimeSquare.IsPrime p) (hk : k.Coprime p) :
+    ObeliskV6.Forms.PrimeSquare.lagrP2 p k = [List.map (fun (i : Nat) => p * i) (List.range p)]
+  ```
+
+### ObeliskV6.Forms.SpinOrbit475
+`ObeliskV6/Forms/SpinOrbit475.lean`
+Definitions locked: `Word8`, `addW`, `smulW`, `q4`, `beta4`, `nu475`, `orbit475Gens`, `getDigit`, `addPacked`, `packWord`, `q4P`, `beta4P`, `orbit475GensP`, `expandGenP`, `orbit475P`, `nu475P`, `blockKind`, `sortInsert`, `sortList`, `wordMonomialP`, `wordSignP`, `addTerm`, `monomialCensus`, `blockT00`, `blockT22`, `blockT02`, `blockT11`, `blockT13`, `orbit475GroupedPoly`.
+- `ObeliskV6.Forms.SpinOrbit475.orbit475_size` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.SpinOrbit475.orbit475_size :
+    ObeliskV6.Forms.SpinOrbit475.orbit475P.length = 256 ∧ ObeliskV6.Forms.SpinOrbit475.orbit475P.Nodup
+  ```
+- `ObeliskV6.Forms.SpinOrbit475.orbit475_closed` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.SpinOrbit475.orbit475_closed :
+    have cs := ObeliskV6.Forms.SpinOrbit475.orbit475P;
+    have gs := ObeliskV6.Forms.SpinOrbit475.orbit475GensP;
+    cs.contains 0 = true ∧
+      (cs.all fun (u : Nat) => gs.all fun (g : Nat) => cs.contains (ObeliskV6.Forms.SpinOrbit475.addPacked u g)) = true
+  ```
+- `ObeliskV6.Forms.SpinOrbit475.orbit475_self_dual_odd` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.SpinOrbit475.orbit475_self_dual_odd :
+    have cs := ObeliskV6.Forms.SpinOrbit475.orbit475P;
+    have gs := ObeliskV6.Forms.SpinOrbit475.orbit475GensP;
+    (cs.all fun (u : Nat) => gs.all fun (g : Nat) => ObeliskV6.Forms.SpinOrbit475.beta4P u g == 0) = true ∧
+      (gs.all fun (u : Nat) => gs.all fun (v : Nat) => ObeliskV6.Forms.SpinOrbit475.beta4P u v == 0) = true ∧
+        (cs.all fun (u : Nat) => ObeliskV6.Forms.SpinOrbit475.q4P u == 0 || ObeliskV6.Forms.SpinOrbit475.q4P u == 2) =
+            true ∧
+          (cs.any fun (u : Nat) => ObeliskV6.Forms.SpinOrbit475.q4P u == 2) = true
+  ```
+- `ObeliskV6.Forms.SpinOrbit475.orbit475_non_product_chiral_supports` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.SpinOrbit475.orbit475_non_product_chiral_supports :
+    have cs := ObeliskV6.Forms.SpinOrbit475.orbit475P;
+    cs.contains (ObeliskV6.Forms.SpinOrbit475.packWord [1, 1, 0, 0, 1, 1, 0, 0]) = true ∧
+      cs.contains (ObeliskV6.Forms.SpinOrbit475.packWord [0, 0, 1, 1, 0, 0, 1, 1]) = true ∧
+        cs.contains (ObeliskV6.Forms.SpinOrbit475.packWord [1, 0, 1, 0, 3, 0, 3, 0]) = true ∧
+          cs.contains (ObeliskV6.Forms.SpinOrbit475.packWord [0, 1, 0, 1, 0, 3, 0, 3]) = true ∧
+            cs.contains (ObeliskV6.Forms.SpinOrbit475.packWord [1, 0, 1, 0, 1, 0, 1, 0]) = false
+  ```
+- `ObeliskV6.Forms.SpinOrbit475.orbit475_ramond_shift` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.SpinOrbit475.orbit475_ramond_shift :
+    have cs := ObeliskV6.Forms.SpinOrbit475.orbit475P;
+    have nu := ObeliskV6.Forms.SpinOrbit475.nu475P;
+    (cs.all fun (c : Nat) => ObeliskV6.Forms.SpinOrbit475.beta4P nu c == ObeliskV6.Forms.SpinOrbit475.q4P c) = true
+  ```
+- `ObeliskV6.Forms.SpinOrbit475.orbit475_monomial_census` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SpinOrbit475.orbit475_monomial_census :
+    ObeliskV6.Forms.SpinOrbit475.monomialCensus.length = 6 ∧
+      ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([0, 0, 2, 2], 8) = true ∧
+        ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([0, 1, 2, 2], 16) = true ∧
+          ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([0, 2, 3, 4], -32) = true ∧
+            ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([1, 1, 2, 2], 8) = true ∧
+              ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([1, 2, 3, 4], -32) = true ∧
+                ObeliskV6.Forms.SpinOrbit475.monomialCensus.contains ([3, 3, 4, 4], 32) = true
+  ```
+- `ObeliskV6.Forms.SpinOrbit475.orbit475_grouped_eq_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SpinOrbit475.orbit475_grouped_eq_square (t00 t22 t02 t11 t13 : Rat) :
+    ObeliskV6.Forms.SpinOrbit475.orbit475GroupedPoly t00 t22 t02 t11 t13 = 8 * ((t00 + t22) * t02 - 2 * t11 * t13) ^ 2
+  ```
+- `ObeliskV6.Forms.SpinOrbit475.orbit475_witten_index_all_weights` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SpinOrbit475.orbit475_witten_index_all_weights (A B C Ab Bb Cb eta6 etab6 : Rat)
+    (hjac : 2 * eta6 = A * B * (A ^ 4 - B ^ 4)) (hjacb : 2 * etab6 = Ab * Bb * (Ab ^ 4 - Bb ^ 4)) :
+    ObeliskV6.Forms.SpinOrbit475.orbit475GroupedPoly (ObeliskV6.Forms.SpinOrbit475.blockT00 A B C Ab Bb Cb)
+        (ObeliskV6.Forms.SpinOrbit475.blockT22 A B C Ab Bb Cb) (ObeliskV6.Forms.SpinOrbit475.blockT02 A B Ab Bb)
+        (ObeliskV6.Forms.SpinOrbit475.blockT11 A B Ab Bb) (ObeliskV6.Forms.SpinOrbit475.blockT13 A B Ab Bb) =
+      288 * eta6 ^ 2 * etab6 ^ 2
   ```
 
 ## Fusion
@@ -12816,6 +17176,52 @@ Definitions locked: `homCount`, `terms`, `S3`, `L31`, `RP3`, `S1S2`, `T3`, `oneT
       true
   ```
 
+### ObeliskV6.Fusion.TermCount
+`ObeliskV6/Fusion/TermCount.lean`
+- `ObeliskV6.Fusion.TermCount.count_multiples_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.TermCount.count_multiples_step (q d : Nat) (hd : 0 < d) :
+    (List.filter (fun (x : Nat) => x % d == 0) (List.range ((q + 1) * d))).length =
+      (List.filter (fun (x : Nat) => x % d == 0) (List.range (q * d))).length + 1
+  ```
+- `ObeliskV6.Fusion.TermCount.count_multiples` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.TermCount.count_multiples (q d : Nat) (hd : 0 < d) :
+    (List.filter (fun (x : Nat) => x % d == 0) (List.range (q * d))).length = q
+  ```
+- `ObeliskV6.Fusion.TermCount.homCount_eq_gcd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.TermCount.homCount_eq_gcd (m N : Nat) (_hm : 0 < m) (hN : 0 < N) :
+    ObeliskV6.Fusion.TermCount.homCount m N = m.gcd N
+  ```
+- `ObeliskV6.Fusion.TermCount.foldl_mul_eq` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Fusion.TermCount.foldl_mul_eq (acc : Nat) (l : List Nat) :
+    List.foldl (fun (x1 x2 : Nat) => x1 * x2) acc l = acc * List.foldl (fun (x1 x2 : Nat) => x1 * x2) 1 l
+  ```
+- `ObeliskV6.Fusion.TermCount.nat_mul_eq_one_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.TermCount.nat_mul_eq_one_iff (a b : Nat) : a * b = 1 ↔ a = 1 ∧ b = 1
+  ```
+- `ObeliskV6.Fusion.TermCount.foldl_mul_eq_one_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.TermCount.foldl_mul_eq_one_iff (l : List Nat) (hpos : ∀ (x : Nat), x ∈ l → 0 < x) :
+    List.foldl (fun (x1 x2 : Nat) => x1 * x2) 1 l = 1 ↔ ∀ (x : Nat), x ∈ l → x = 1
+  ```
+- `ObeliskV6.Fusion.TermCount.one_term_iff_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.TermCount.one_term_iff_all (N : Nat) (hN : 2 ≤ N) (H : Nat × List Nat)
+    (ht : ∀ (t : Nat), t ∈ H.snd → 0 < t) :
+    ObeliskV6.Fusion.TermCount.terms N H = 1 ↔ H.fst = 0 ∧ ∀ (t : Nat), t ∈ H.snd → t.gcd N = 1
+  ```
+
 ## Tables
 
 ### Tables: the totals part and the hidden part (Lemma 1)
@@ -12954,6 +17360,14 @@ Definitions locked: `Prop_10_3_cyclic`, `GradeOneClass`.
   ```lean
   ObeliskV6.Cited.ENO.Prop_10_3_cyclic_checked (n : Nat) :
     n ∈ [1, 2, 3, 4, 5, 6, 7] → ObeliskV6.Cited.ENO.Prop_10_3_cyclic n
+  ```
+
+### ObeliskV6.Cited.ENO
+`ObeliskV6/Cited/ENO.lean`
+- `ObeliskV6.Cited.ENO.Prop_10_3_cyclic_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cited.ENO.Prop_10_3_cyclic_all (n : Nat) : ObeliskV6.Cited.ENO.Prop_10_3_cyclic n
   ```
 
 ## Bridges
@@ -13360,6 +17774,36 @@ Definitions locked: `cellSample`.
   ObeliskV6.Bridges.CellKernel.cell_kernel_count (n : Nat) :
     (∀ (a b : Nat), (a, b) ∈ Obelisk.EndpointKernel.corners n ↔ 0 < a ∧ a < b ∧ b < n) ∧
       2 * (Obelisk.EndpointKernel.corners n).length = (n - 1) * (n - 2)
+  ```
+
+### ObeliskV6.Bridges.PermanentBridge
+`ObeliskV6/Bridges/PermanentBridge.lean`
+- `ObeliskV6.Bridges.PermanentBridge.factRat_eq_fact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PermanentBridge.factRat_eq_fact (n : Nat) :
+    Obelisk.Readings.NullPermanent.factRat n = (↑(ObeliskV6.Tables.fact n) : Rat)
+  ```
+- `ObeliskV6.Bridges.PermanentBridge.permLap_eq_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PermanentBridge.permLap_eq_perm (n : Nat) (t : Nat → Nat → Int) :
+    (Obelisk.Readings.NullPermanent.permLap n fun (r c : Nat) => (↑(t r c) : Rat)) = (↑(ObeliskV6.Tables.perm n t) : Rat)
+  ```
+- `ObeliskV6.Bridges.PermanentBridge.perm_border_tables` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PermanentBridge.perm_border_tables (m : Nat) (T : Nat → Nat → Int)
+    (hsupp : ∀ (a b : Nat), 0 < a → a < m + 2 → b < m + 1 → T a b = 0) :
+    (↑(ObeliskV6.Tables.perm (m + 2) fun (a b : Nat) => 1 + T a b) : Rat) =
+      (↑(ObeliskV6.Tables.fact (m + 2)) : Rat) +
+          (↑((ObeliskV6.Tables.S (m + 1) fun (j : Nat) => T 0 j) + T 0 (m + 1) +
+                  ObeliskV6.Tables.S (m + 1) fun (r : Nat) => T (r + 1) (m + 1)) :
+              Rat) *
+            (↑(ObeliskV6.Tables.fact (m + 1)) : Rat) +
+        (↑(ObeliskV6.Tables.S (m + 1) fun (j : Nat) => T 0 j) : Rat) *
+            (↑(ObeliskV6.Tables.S (m + 1) fun (r : Nat) => T (r + 1) (m + 1)) : Rat) *
+          (↑(ObeliskV6.Tables.fact m) : Rat)
   ```
 
 ## Analysis
@@ -13861,7 +18305,7 @@ Definitions locked: `marg`, `thr`, `C4At`, `Covered`, `coveredCount`, `NarangPer
     (h : ObeliskV6.Analysis.Bethe.C4At (ObeliskV6.Analysis.Bethe.thr A δ) i i' j j') :
     (1 - 6 * δ) / (1 + 2 * δ) ≤ min (A i j * A i' j') (A i j' * A i' j) / max (A i j * A i' j') (A i j' * A i' j)
   ```
-- `ObeliskV6.Analysis.Bethe.block_angle_stability` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Bethe.block_angle_stability` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.Bethe.NarangPerkins45`)
 
   ```lean
   ObeliskV6.Analysis.Bethe.block_angle_stability (hNP : ObeliskV6.Analysis.Bethe.NarangPerkins45) {α : ℝ} (hα0 : 0 < α)
@@ -13905,7 +18349,7 @@ Definitions locked: `marg`, `thr`, `C4At`, `Covered`, `coveredCount`, `NarangPer
   ObeliskV6.Analysis.Bethe.one_le_of_forall_angle {x δ : ℝ} (hδ : 0 < δ)
     (h : ∀ (δ' : ℝ), 0 < δ' → δ' ≤ δ → (1 - 6 * δ') / (1 + 2 * δ') ≤ x) : 1 ≤ x
   ```
-- `ObeliskV6.Analysis.Bethe.perm_eq_two_pow_mul_bethe_only_if` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Bethe.perm_eq_two_pow_mul_bethe_only_if` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.Bethe.NarangPerkins45`)
 
   ```lean
   ObeliskV6.Analysis.Bethe.perm_eq_two_pow_mul_bethe_only_if {n : ℕ} (hNP : ObeliskV6.Analysis.Bethe.NarangPerkins45)
@@ -66453,4 +70897,1795 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV3M.ApexLadder.real_sigma_contract {Θ : Type} (c : ℝ) (p : ObeliskV3.Pt ℝ Θ) (c0 : 0 < c) (r0 : 0 < p.r)
     (d0 : 0 < ObeliskV3.D p.h) : ObeliskV3.sigma Real.log (ObeliskV3.contract c p) = ObeliskV3.sigma Real.log p
+  ```
+
+### ObeliskV6.Analysis.Substrate.Quadratic
+`ObeliskV6/Analysis/Substrate/Quadratic.lean`
+Definitions locked: `beta`.
+- `Obelisk.Substrate.mul_add_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_add_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) : J.mul x (y + z) = J.mul x y + J.mul x z
+  ```
+- `Obelisk.Substrate.mul_smul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_smul_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x y : E) : J.mul x (c • y) = c • J.mul x y
+  ```
+- `Obelisk.Substrate.mul_zero_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_zero_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : J.mul 0 x = 0
+  ```
+- `Obelisk.Substrate.mul_zero_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_zero_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : J.mul x 0 = 0
+  ```
+- `Obelisk.Substrate.mul_neg_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_neg_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) : J.mul x (-y) = -J.mul x y
+  ```
+- `Obelisk.Substrate.mul_neg_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_neg_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y : E) : J.mul (-x) y = -J.mul x y
+  ```
+- `Obelisk.Substrate.mul_sub_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_sub_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) : J.mul x (y - z) = J.mul x y - J.mul x z
+  ```
+- `Obelisk.Substrate.mul_sub_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_sub_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y z : E) : J.mul (x - y) z = J.mul x z - J.mul y z
+  ```
+- `Obelisk.Substrate.unit_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.unit_ne_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) : J.e ≠ 0
+  ```
+- `Obelisk.Substrate.norm_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.norm_smul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (c : ℝ) (x : E) : J.norm (c • x) = c ^ 2 * J.norm x
+  ```
+- `Obelisk.Substrate.norm_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.norm_unit.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E) :
+    J.norm J.e = 1
+  ```
+- `Obelisk.Substrate.square_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.square_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) : J.mul u u = -J.norm u • J.e
+  ```
+- `Obelisk.Substrate.mul_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u v : E) (hu : (J.trace : E → ℝ) u = 0) (hv : (J.trace : E → ℝ) v = 0) :
+    J.mul u v = ((J.norm u + J.norm v - J.norm (u + v)) / 2) • J.e
+  ```
+- `Obelisk.Substrate.beta_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.beta_self.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (u : E) : Obelisk.Substrate.beta J u u = -J.norm u
+  ```
+- `Obelisk.Substrate.mul_eq_beta_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_eq_beta_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u v : E) (hu : (J.trace : E → ℝ) u = 0) (hv : (J.trace : E → ℝ) v = 0) :
+    J.mul u v = Obelisk.Substrate.beta J u v • J.e
+  ```
+
+### ObeliskV6.Analysis.Substrate.Form
+`ObeliskV6/Analysis/Substrate/Form.lean`
+Definitions locked: `companion`, `normMap`, `form`.
+- `Obelisk.Substrate.normMap_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.normMap_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : (Obelisk.Substrate.normMap J : E → ℝ) x = J.norm x
+  ```
+- `Obelisk.Substrate.normMap_polar` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.normMap_polar.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) :
+    QuadraticMap.polar (⇑(Obelisk.Substrate.normMap J) : E → ℝ) x y = J.norm (x + y) - J.norm x - J.norm y
+  ```
+- `Obelisk.Substrate.form_eq_beta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_eq_beta.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y : E) : Obelisk.Substrate.form J x y = Obelisk.Substrate.beta J x y
+  ```
+- `Obelisk.Substrate.form_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_self.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x : E) : Obelisk.Substrate.form J x x = -J.norm x
+  ```
+- `Obelisk.Substrate.form_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_comm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y : E) : Obelisk.Substrate.form J x y = Obelisk.Substrate.form J y x
+  ```
+- `Obelisk.Substrate.form_add_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_add_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) :
+    Obelisk.Substrate.form J (x + y) z = Obelisk.Substrate.form J x z + Obelisk.Substrate.form J y z
+  ```
+- `Obelisk.Substrate.form_add_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_add_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) :
+    Obelisk.Substrate.form J x (y + z) = Obelisk.Substrate.form J x y + Obelisk.Substrate.form J x z
+  ```
+- `Obelisk.Substrate.form_smul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_smul_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x y : E) :
+    Obelisk.Substrate.form J (c • x) y = c * Obelisk.Substrate.form J x y
+  ```
+- `Obelisk.Substrate.form_smul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_smul_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x y : E) :
+    Obelisk.Substrate.form J x (c • y) = c * Obelisk.Substrate.form J x y
+  ```
+- `Obelisk.Substrate.form_zero_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_zero_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : Obelisk.Substrate.form J 0 x = 0
+  ```
+- `Obelisk.Substrate.form_zero_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_zero_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : Obelisk.Substrate.form J x 0 = 0
+  ```
+
+### ObeliskV6.Analysis.Substrate.FormalReality
+`ObeliskV6/Analysis/Substrate/FormalReality.lean`
+Definitions locked: `FormallyReal`.
+- `Obelisk.Substrate.FormallyReal.eq_zero_of_two_squares` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.FormallyReal.eq_zero_of_two_squares.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x y : E)
+    (hxy : J.mul x x + J.mul y y = 0) : x = 0 ∧ y = 0
+  ```
+- `Obelisk.Substrate.unit_square_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.unit_square_smul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) : J.mul (c • J.e) (c • J.e) = c ^ 2 • J.e
+  ```
+- `Obelisk.Substrate.form_eq_zero_iff_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_eq_zero_iff_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) {u : E} (hu : (J.trace : E → ℝ) u = 0) :
+    Obelisk.Substrate.form J u u = 0 ↔ u = 0
+  ```
+- `Obelisk.Substrate.form_nonneg_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_nonneg_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) {u : E} (hu : (J.trace : E → ℝ) u = 0) :
+    0 ≤ Obelisk.Substrate.form J u u
+  ```
+- `Obelisk.Substrate.form_pos_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_pos_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) {u : E} (hu : (J.trace : E → ℝ) u = 0)
+    (hu0 : u ≠ 0) : 0 < Obelisk.Substrate.form J u u
+  ```
+
+### ObeliskV6.Analysis.Substrate.SpinFactor
+`ObeliskV6/Analysis/Substrate/SpinFactor.lean`
+Definitions locked: `pairLaw`, `Spin3`, `spin3Law`.
+- `Obelisk.Substrate.pairLaw_formallyReal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairLaw_formallyReal : Obelisk.Substrate.FormallyReal Obelisk.Substrate.pairLaw
+  ```
+- `Obelisk.Substrate.spin3Law_formallyReal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3Law_formallyReal : Obelisk.Substrate.FormallyReal Obelisk.Substrate.spin3Law
+  ```
+
+### ObeliskV6.Analysis.Substrate.Metric
+`ObeliskV6/Analysis/Substrate/Metric.lean`
+Definitions locked: `horizontal`, `metric`, `metricCore`, `leftTraceForm`.
+- `Obelisk.Substrate.trace_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.trace_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : (J.trace : E → ℝ) (Obelisk.Substrate.horizontal J x) = 0
+  ```
+- `Obelisk.Substrate.horizontal_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_add.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) :
+    Obelisk.Substrate.horizontal J (x + y) = Obelisk.Substrate.horizontal J x + Obelisk.Substrate.horizontal J y
+  ```
+- `Obelisk.Substrate.horizontal_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_sub.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) :
+    Obelisk.Substrate.horizontal J (x - y) = Obelisk.Substrate.horizontal J x - Obelisk.Substrate.horizontal J y
+  ```
+- `Obelisk.Substrate.horizontal_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_smul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x : E) :
+    Obelisk.Substrate.horizontal J (c • x) = c • Obelisk.Substrate.horizontal J x
+  ```
+- `Obelisk.Substrate.horizontal_e` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_e.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) : Obelisk.Substrate.horizontal J J.e = 0
+  ```
+- `Obelisk.Substrate.horizontal_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {u : E} (hu : (J.trace : E → ℝ) u = 0) : Obelisk.Substrate.horizontal J u = u
+  ```
+- `Obelisk.Substrate.horizontal_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) :
+    Obelisk.Substrate.horizontal J (Obelisk.Substrate.horizontal J x) = Obelisk.Substrate.horizontal J x
+  ```
+- `Obelisk.Substrate.metric_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_comm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y : E) : Obelisk.Substrate.metric J x y = Obelisk.Substrate.metric J y x
+  ```
+- `Obelisk.Substrate.metric_add_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_add_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) :
+    Obelisk.Substrate.metric J (x + y) z = Obelisk.Substrate.metric J x z + Obelisk.Substrate.metric J y z
+  ```
+- `Obelisk.Substrate.metric_smul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_smul_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x y : E) :
+    Obelisk.Substrate.metric J (c • x) y = c * Obelisk.Substrate.metric J x y
+  ```
+- `Obelisk.Substrate.metric_add_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_add_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) :
+    Obelisk.Substrate.metric J x (y + z) = Obelisk.Substrate.metric J x y + Obelisk.Substrate.metric J x z
+  ```
+- `Obelisk.Substrate.metric_smul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_smul_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x y : E) :
+    Obelisk.Substrate.metric J x (c • y) = c * Obelisk.Substrate.metric J x y
+  ```
+- `Obelisk.Substrate.metric_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_self.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x : E) :
+    Obelisk.Substrate.metric J x x =
+      (J.trace : E → ℝ) x ^ 2 +
+        Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J x)
+  ```
+- `Obelisk.Substrate.metric_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_nonneg.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x : E) :
+    0 ≤ Obelisk.Substrate.metric J x x
+  ```
+- `Obelisk.Substrate.metric_eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_eq_zero_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x : E) :
+    Obelisk.Substrate.metric J x x = 0 ↔ x = 0
+  ```
+- `Obelisk.Substrate.metricCore_inner` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metricCore_inner.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x y : E) :
+    inner ℝ x y = Obelisk.Substrate.metric J x y
+  ```
+- `Obelisk.Substrate.leftTraceForm_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.leftTraceForm_self.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) :
+    Obelisk.Substrate.leftTraceForm J x x =
+      3 *
+        ((J.trace : E → ℝ) x ^ 2 +
+          Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J x))
+  ```
+
+### ObeliskV6.Analysis.Substrate.Spectral
+`ObeliskV6/Analysis/Substrate/Spectral.lean`
+Definitions locked: `spectralIdempotent`.
+- `Obelisk.Substrate.horizontal_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_mul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u v : E) (hu : (J.trace : E → ℝ) u = 0) (hv : (J.trace : E → ℝ) v = 0) :
+    J.mul u v = Obelisk.Substrate.form J u v • J.e
+  ```
+- `Obelisk.Substrate.spectral_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_square.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) : J.mul u u = J.e
+  ```
+- `Obelisk.Substrate.spectral_idempotent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_idempotent.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (hn : Obelisk.Substrate.form J u u = 1)
+    (s : ℝ) (hs : s = 1 ∨ s = -1) :
+    J.mul (Obelisk.Substrate.spectralIdempotent J u s) (Obelisk.Substrate.spectralIdempotent J u s) =
+      Obelisk.Substrate.spectralIdempotent J u s
+  ```
+- `Obelisk.Substrate.spectral_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_sum.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (u : E) : Obelisk.Substrate.spectralIdempotent J u 1 + Obelisk.Substrate.spectralIdempotent J u (-1) = J.e
+  ```
+- `Obelisk.Substrate.spectral_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_orthogonal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    J.mul (Obelisk.Substrate.spectralIdempotent J u 1) (Obelisk.Substrate.spectralIdempotent J u (-1)) = 0
+  ```
+- `Obelisk.Substrate.spectral_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_trace.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (s : ℝ) :
+    (J.trace : E → ℝ) (Obelisk.Substrate.spectralIdempotent J u s) = 1 / 2
+  ```
+- `Obelisk.Substrate.spectral_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (s : ℝ) :
+    Obelisk.Substrate.horizontal J (Obelisk.Substrate.spectralIdempotent J u s) = (s / 2) • u
+  ```
+- `Obelisk.Substrate.spectral_leftTraceForm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_leftTraceForm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (hn : Obelisk.Substrate.form J u u = 1)
+    (s t : ℝ) :
+    Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.spectralIdempotent J u s)
+        (Obelisk.Substrate.spectralIdempotent J u t) =
+      3 * (1 + s * t) / 4
+  ```
+- `Obelisk.Substrate.spectral_leftTraceForm_cross` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_leftTraceForm_cross.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.spectralIdempotent J u 1)
+        (Obelisk.Substrate.spectralIdempotent J u (-1)) =
+      0
+  ```
+- `Obelisk.Substrate.unit_idempotent_cos_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.unit_idempotent_cos_sq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    Obelisk.Substrate.leftTraceForm J J.e (Obelisk.Substrate.spectralIdempotent J u 1) ^ 2 /
+        (Obelisk.Substrate.leftTraceForm J J.e J.e *
+          Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.spectralIdempotent J u 1)
+            (Obelisk.Substrate.spectralIdempotent J u 1)) =
+      1 / 2
+  ```
+
+### ObeliskV6.Analysis.Substrate.Setpoints
+`ObeliskV6/Analysis/Substrate/Setpoints.lean`
+Definitions locked: `Exterior`, `traceSetpoint`, `splitSetpoint`, `traceArm`, `splitArm`.
+- `Obelisk.Substrate.trace_arm_decomposition` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.trace_arm_decomposition.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (lp lm : ℝ) :
+    lp • Obelisk.Substrate.spectralIdempotent J u 1 + lm • Obelisk.Substrate.spectralIdempotent J u (-1) =
+      Obelisk.Substrate.traceSetpoint J u lp lm + Obelisk.Substrate.traceArm J u lp lm
+  ```
+- `Obelisk.Substrate.split_arm_decomposition` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.split_arm_decomposition.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (lp lm : ℝ) :
+    lp • Obelisk.Substrate.spectralIdempotent J u 1 + lm • Obelisk.Substrate.spectralIdempotent J u (-1) =
+      Obelisk.Substrate.splitSetpoint J u lp lm + Obelisk.Substrate.splitArm J u lm
+  ```
+- `Obelisk.Substrate.traceArm_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.traceArm_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (lp lm : ℝ) :
+    Obelisk.Substrate.horizontal J (Obelisk.Substrate.traceArm J u lp lm) = -lm • u
+  ```
+- `Obelisk.Substrate.spectral_difference_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_difference_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) :
+    Obelisk.Substrate.horizontal J
+        (Obelisk.Substrate.spectralIdempotent J u (-1) - Obelisk.Substrate.spectralIdempotent J u 1) =
+      -u
+  ```
+- `Obelisk.Substrate.traceArm_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.traceArm_trace.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (lp lm : ℝ) :
+    (J.trace : E → ℝ) (Obelisk.Substrate.traceArm J u lp lm) = 0
+  ```
+- `Obelisk.Substrate.traceArm_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.traceArm_form.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (hn : Obelisk.Substrate.form J u u = 1)
+    (lp lm : ℝ) :
+    Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J (Obelisk.Substrate.traceArm J u lp lm))
+        (Obelisk.Substrate.horizontal J (Obelisk.Substrate.traceArm J u lp lm)) =
+      lm ^ 2
+  ```
+- `Obelisk.Substrate.setpoint_arm_norm_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.setpoint_arm_norm_sq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (hn : Obelisk.Substrate.form J u u = 1)
+    (lp lm : ℝ) :
+    Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.traceArm J u lp lm) (Obelisk.Substrate.traceArm J u lp lm) =
+      Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.splitArm J u lm) (Obelisk.Substrate.splitArm J u lm)
+  ```
+- `Obelisk.Substrate.setpoint_arm_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.setpoint_arm_orthogonal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (hn : Obelisk.Substrate.form J u u = 1)
+    (lp lm : ℝ) :
+    Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.traceArm J u lp lm) (Obelisk.Substrate.splitArm J u lm) = 0
+  ```
+
+### ObeliskV6.Analysis.Substrate.Polarity
+`ObeliskV6/Analysis/Substrate/Polarity.lean`
+Definitions locked: `radius`, `ConeBall`, `CylinderBall`, `Rim`, `lateralRadialSetpoint`, `lateralAxialSetpoint`.
+- `Obelisk.Substrate.radius_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.radius_nonneg.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : 0 ≤ Obelisk.Substrate.radius J x
+  ```
+- `Obelisk.Substrate.radius_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.radius_sq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (h : Obelisk.Substrate.FormallyReal J) (x : E) :
+    Obelisk.Substrate.radius J x ^ 2 =
+      Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J x)
+  ```
+- `Obelisk.Substrate.mem_cone_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mem_cone_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x : E) : x ∈ Obelisk.Substrate.ConeBall J ↔ |(J.trace : E → ℝ) x| + Obelisk.Substrate.radius J x ≤ 1
+  ```
+- `Obelisk.Substrate.mem_cylinder_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mem_cylinder_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) :
+    x ∈ Obelisk.Substrate.CylinderBall J ↔ max |(J.trace : E → ℝ) x| (Obelisk.Substrate.radius J x) ≤ 1
+  ```
+- `Obelisk.Substrate.mem_rim_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mem_rim_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x : E) : x ∈ Obelisk.Substrate.Rim J ↔ (J.trace : E → ℝ) x = 0 ∧ Obelisk.Substrate.radius J x = 1
+  ```
+- `Obelisk.Substrate.cone_subset_cylinder` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_subset_cylinder.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) :
+    x ∈ Obelisk.Substrate.ConeBall J → x ∈ Obelisk.Substrate.CylinderBall J
+  ```
+- `Obelisk.Substrate.rim_subset_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.rim_subset_cone.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : x ∈ Obelisk.Substrate.Rim J → x ∈ Obelisk.Substrate.ConeBall J
+  ```
+- `Obelisk.Substrate.rim_subset_cylinder` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.rim_subset_cylinder.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : x ∈ Obelisk.Substrate.Rim J → x ∈ Obelisk.Substrate.CylinderBall J
+  ```
+- `Obelisk.Substrate.cone_boundary_subset_cylinder_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_boundary_subset_cylinder_boundary.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) (hx : |(J.trace : E → ℝ) x| + Obelisk.Substrate.radius J x = 1) :
+    max |(J.trace : E → ℝ) x| (Obelisk.Substrate.radius J x) ≤ 1
+  ```
+- `Obelisk.Substrate.cylinder_boundary_subset_cone_boundary_of_rim` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinder_boundary_subset_cone_boundary_of_rim.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) (hx : x ∈ Obelisk.Substrate.Rim J) :
+    |(J.trace : E → ℝ) x| + Obelisk.Substrate.radius J x = 1
+  ```
+- `Obelisk.Substrate.common_rim` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.common_rim.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x : E) (hr : Obelisk.Substrate.radius J x ≠ 0) (hcone : |(J.trace : E → ℝ) x| + Obelisk.Substrate.radius J x = 1)
+    (hcyl : max |(J.trace : E → ℝ) x| (Obelisk.Substrate.radius J x) = 1) : x ∈ Obelisk.Substrate.Rim J
+  ```
+- `Obelisk.Substrate.cone_radius_eq_one_of_rim` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_radius_eq_one_of_rim.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x : E)
+    (hx : x ∈ Obelisk.Substrate.Rim J) :
+    Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J x) = 1
+  ```
+- `Obelisk.Substrate.lateralRadialSetpoint_on_cone_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.lateralRadialSetpoint_on_cone_boundary.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {α : ℝ} {u : E} (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    |(J.trace : E → ℝ) (Obelisk.Substrate.lateralRadialSetpoint J α u)| +
+        Obelisk.Substrate.radius J (Obelisk.Substrate.lateralRadialSetpoint J α u) =
+      1
+  ```
+- `Obelisk.Substrate.lateralAxialSetpoint_on_cone_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.lateralAxialSetpoint_on_cone_boundary.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {ρ : ℝ} {u : E} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    |(J.trace : E → ℝ) (Obelisk.Substrate.lateralAxialSetpoint J ρ u)| +
+        Obelisk.Substrate.radius J (Obelisk.Substrate.lateralAxialSetpoint J ρ u) =
+      1
+  ```
+- `Obelisk.Substrate.lateral_setpoint_arms_equal_and_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.lateral_setpoint_arms_equal_and_orthogonal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (α ρ : ℝ) {u : E} (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    have x := α • J.e + ρ • u;
+    have armR := x - Obelisk.Substrate.lateralRadialSetpoint J α u;
+    have armV := x - Obelisk.Substrate.lateralAxialSetpoint J ρ u;
+    Obelisk.Substrate.leftTraceForm J armR armR = 3 * (α + ρ - 1) ^ 2 ∧
+      Obelisk.Substrate.leftTraceForm J armV armV = 3 * (α + ρ - 1) ^ 2 ∧ Obelisk.Substrate.leftTraceForm J armR armV = 0
+  ```
+
+### ObeliskV6.Analysis.Substrate.Dual
+`ObeliskV6/Analysis/Substrate/Dual.lean`
+- `Obelisk.Substrate.form_add_both` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_add_both.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z w : E) :
+    Obelisk.Substrate.form J (x + y) (z + w) =
+      Obelisk.Substrate.form J x z + Obelisk.Substrate.form J x w + Obelisk.Substrate.form J y z +
+        Obelisk.Substrate.form J y w
+  ```
+- `Obelisk.Substrate.form_sub_both` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_sub_both.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z w : E) :
+    Obelisk.Substrate.form J (x - y) (z - w) =
+      Obelisk.Substrate.form J x z - Obelisk.Substrate.form J x w - Obelisk.Substrate.form J y z +
+        Obelisk.Substrate.form J y w
+  ```
+- `Obelisk.Substrate.form_neg_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_neg_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) : Obelisk.Substrate.form J (-x) y = -Obelisk.Substrate.form J x y
+  ```
+- `Obelisk.Substrate.form_neg_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_neg_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) : Obelisk.Substrate.form J x (-y) = -Obelisk.Substrate.form J x y
+  ```
+- `Obelisk.Substrate.metric_cauchy_schwarz` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_cauchy_schwarz.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x y : E) :
+    Obelisk.Substrate.metric J x y * Obelisk.Substrate.metric J x y ≤
+      Obelisk.Substrate.metric J x x * Obelisk.Substrate.metric J y y
+  ```
+- `Obelisk.Substrate.form_mul_le_mul_sqrt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_mul_le_mul_sqrt.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) {u v : E} (hu : (J.trace : E → ℝ) u = 0)
+    (hv : (J.trace : E → ℝ) v = 0) :
+    Obelisk.Substrate.form J u v * Obelisk.Substrate.form J u v ≤
+      Obelisk.Substrate.form J u u * Obelisk.Substrate.form J v v
+  ```
+- `Obelisk.Substrate.form_le_radius_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_le_radius_mul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x y : E) :
+    Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J y) ≤
+      Obelisk.Substrate.radius J x * Obelisk.Substrate.radius J y
+  ```
+- `Obelisk.Substrate.metric_le_of_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_le_of_cone.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) {x y : E}
+    (hx : |(J.trace : E → ℝ) x| + Obelisk.Substrate.radius J x ≤ 1) (hy : y ∈ Obelisk.Substrate.CylinderBall J) :
+    Obelisk.Substrate.metric J x y ≤ 1
+  ```
+- `Obelisk.Substrate.cylinder_iff_polar` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinder_iff_polar.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (y : E) :
+    y ∈ Obelisk.Substrate.CylinderBall J ↔ ∀ x ∈ Obelisk.Substrate.ConeBall J, Obelisk.Substrate.metric J x y ≤ 1
+  ```
+
+### ObeliskV6.Analysis.Substrate.Circular
+`ObeliskV6/Analysis/Substrate/Circular.lean`
+Definitions locked: `tangent`, `coneForm`, `cylinderForm`, `coneChart`.
+- `Obelisk.Substrate.spin3_horizontal_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3_horizontal_form (x y : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.form Obelisk.Substrate.spin3Law (Obelisk.Substrate.horizontal Obelisk.Substrate.spin3Law x)
+        (Obelisk.Substrate.horizontal Obelisk.Substrate.spin3Law y) =
+      x.2.1 * y.2.1 + x.2.2 * y.2.2
+  ```
+- `Obelisk.Substrate.spin3_leftTraceForm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3_leftTraceForm (x y : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law x y = 3 * (x.1 * y.1 + x.2.1 * y.2.1 + x.2.2 * y.2.2)
+  ```
+- `Obelisk.Substrate.tangent_inner` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.tangent_inner (a b c a' b' c' : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent a b c)
+        (Obelisk.Substrate.tangent a' b' c') =
+      3 * (a * a' + b * b' + c * c')
+  ```
+- `Obelisk.Substrate.cone_s_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_s_form (s θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent 1 (Real.cos θ) (Real.sin θ))
+        (Obelisk.Substrate.tangent 1 (Real.cos θ) (Real.sin θ)) =
+      6
+  ```
+- `Obelisk.Substrate.cone_s_cross` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_s_cross (s θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent 1 (Real.cos θ) (Real.sin θ))
+        (Obelisk.Substrate.tangent 0 (-s * Real.sin θ) (s * Real.cos θ)) =
+      0
+  ```
+- `Obelisk.Substrate.cone_theta_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_theta_form (s θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law
+        (Obelisk.Substrate.tangent 0 (-s * Real.sin θ) (s * Real.cos θ))
+        (Obelisk.Substrate.tangent 0 (-s * Real.sin θ) (s * Real.cos θ)) =
+      3 * s ^ 2
+  ```
+- `Obelisk.Substrate.cylinder_t_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinder_t_form (t θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent 1 0 0)
+        (Obelisk.Substrate.tangent 1 0 0) =
+      3
+  ```
+- `Obelisk.Substrate.cylinder_cross` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinder_cross (t θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent 1 0 0)
+        (Obelisk.Substrate.tangent 0 (-Real.sin θ) (Real.cos θ)) =
+      0
+  ```
+- `Obelisk.Substrate.cylinder_theta_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinder_theta_form (t θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent 0 (-Real.sin θ) (Real.cos θ))
+        (Obelisk.Substrate.tangent 0 (-Real.sin θ) (Real.cos θ)) =
+      3
+  ```
+- `Obelisk.Substrate.coneForm_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coneForm_det (s : ℝ) (hs : s ≠ 0) :
+    (Obelisk.Substrate.coneForm s).1 * (Obelisk.Substrate.coneForm s).2.2 - (Obelisk.Substrate.coneForm s).2.1 ^ 2 ≠ 0
+  ```
+- `Obelisk.Substrate.cylinderForm_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinderForm_det :
+    Obelisk.Substrate.cylinderForm.1 * Obelisk.Substrate.cylinderForm.2.2 - Obelisk.Substrate.cylinderForm.2.1 ^ 2 ≠ 0
+  ```
+- `Obelisk.Substrate.coneChart_flat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coneChart_flat (s θ : ℝ) (hs : 0 < s) :
+    (Obelisk.Substrate.coneForm s).1 / √6 ^ 2 = 1 ∧ (Obelisk.Substrate.coneForm s).2.2 * √2 ^ 2 / s ^ 2 = 6
+  ```
+- `Obelisk.Substrate.cylinderChart_flat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinderChart_flat : Obelisk.Substrate.cylinderForm = (3, 0, 3)
+  ```
+
+### ObeliskV6.Analysis.Substrate.Volumes
+`ObeliskV6/Analysis/Substrate/Volumes.lean`
+Definitions locked: `fromV1`, `spinCone`, `spinCylinder`, `spinHalfBall`, `halfBall`, `spinVolume`.
+- `Obelisk.Substrate.horizontal_norm_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_norm_eq (p : ObeliskV1.Point) :
+    ‖p.1‖ =
+      √(((Obelisk.Substrate.fromV1 : ObeliskV1.Point → Obelisk.Substrate.Spin3) p).2.1 ^ 2 +
+          ((Obelisk.Substrate.fromV1 : ObeliskV1.Point → Obelisk.Substrate.Spin3) p).2.2 ^ 2)
+  ```
+- `Obelisk.Substrate.fromV1_continuous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.fromV1_continuous : Continuous (⇑Obelisk.Substrate.fromV1 : ObeliskV1.Point → Obelisk.Substrate.Spin3)
+  ```
+- `Obelisk.Substrate.fromV1_symm_continuous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.fromV1_symm_continuous :
+    Continuous (⇑Obelisk.Substrate.fromV1.symm : Obelisk.Substrate.Spin3 → ObeliskV1.Point)
+  ```
+- `Obelisk.Substrate.spinCone_preimage` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCone_preimage :
+    Obelisk.Substrate.spinCone =
+      (⇑Obelisk.Substrate.fromV1.symm : Obelisk.Substrate.Spin3 → ObeliskV1.Point) ⁻¹' ObeliskV1.cone
+  ```
+- `Obelisk.Substrate.spinCylinder_preimage` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCylinder_preimage :
+    Obelisk.Substrate.spinCylinder =
+      (⇑Obelisk.Substrate.fromV1.symm : Obelisk.Substrate.Spin3 → ObeliskV1.Point) ⁻¹' ObeliskV1.cylinder
+  ```
+- `Obelisk.Substrate.spinHalfBall_preimage` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinHalfBall_preimage :
+    Obelisk.Substrate.spinHalfBall =
+      (⇑Obelisk.Substrate.fromV1.symm : Obelisk.Substrate.Spin3 → ObeliskV1.Point) ⁻¹' Obelisk.Substrate.halfBall
+  ```
+- `Obelisk.Substrate.spinCone_volume` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCone_volume :
+    (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinCone =
+      ENNReal.ofReal (Real.pi / 3)
+  ```
+- `Obelisk.Substrate.spinCylinder_volume` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCylinder_volume :
+    (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinCylinder =
+      ENNReal.ofReal Real.pi
+  ```
+- `Obelisk.Substrate.halfBall_volume` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.halfBall_volume :
+    (MeasureTheory.volume : Set ObeliskV1.Point → ENNReal) Obelisk.Substrate.halfBall = ENNReal.ofReal (2 * Real.pi / 3)
+  ```
+- `Obelisk.Substrate.spinHalfBall_volume` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinHalfBall_volume :
+    (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinHalfBall =
+      ENNReal.ofReal (2 * Real.pi / 3)
+  ```
+- `Obelisk.Substrate.spin_volume_ratio_1_2_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin_volume_ratio_1_2_3 :
+    (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinCone =
+        ENNReal.ofReal (Real.pi / 3) ∧
+      (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinHalfBall =
+          ENNReal.ofReal (2 * Real.pi / 3) ∧
+        (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinCylinder =
+          ENNReal.ofReal Real.pi
+  ```
+- `Obelisk.Substrate.spin3_radius_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3_radius_eq (p : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.radius Obelisk.Substrate.spin3Law p = √(p.2.1 ^ 2 + p.2.2 ^ 2)
+  ```
+- `Obelisk.Substrate.spin3_metric_self_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3_metric_self_eq (p : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.metric Obelisk.Substrate.spin3Law p p = p.1 ^ 2 + p.2.1 ^ 2 + p.2.2 ^ 2
+  ```
+- `Obelisk.Substrate.spinCone_eq_coneBall` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCone_eq_coneBall :
+    Obelisk.Substrate.spinCone =
+      {p : Obelisk.Substrate.Spin3 |
+        p ∈ Obelisk.Substrate.ConeBall Obelisk.Substrate.spin3Law ∧
+          0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p}
+  ```
+- `Obelisk.Substrate.spinHalfBall_eq_metricBall` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinHalfBall_eq_metricBall :
+    Obelisk.Substrate.spinHalfBall =
+      {p : Obelisk.Substrate.Spin3 |
+        0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p ∧
+          Obelisk.Substrate.metric Obelisk.Substrate.spin3Law p p ≤ 1}
+  ```
+- `Obelisk.Substrate.spinCylinder_eq_cylinderBall` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCylinder_eq_cylinderBall :
+    Obelisk.Substrate.spinCylinder =
+      {p : Obelisk.Substrate.Spin3 |
+        p ∈ Obelisk.Substrate.CylinderBall Obelisk.Substrate.spin3Law ∧
+          0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p}
+  ```
+- `Obelisk.Substrate.derived_volume_1_2_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.derived_volume_1_2_3 :
+    (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal)
+          {p : Obelisk.Substrate.Spin3 |
+            p ∈ Obelisk.Substrate.ConeBall Obelisk.Substrate.spin3Law ∧
+              0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p} =
+        ENNReal.ofReal (Real.pi / 3) ∧
+      (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal)
+            {p : Obelisk.Substrate.Spin3 |
+              0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p ∧
+                Obelisk.Substrate.metric Obelisk.Substrate.spin3Law p p ≤ 1} =
+          ENNReal.ofReal (2 * Real.pi / 3) ∧
+        (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal)
+            {p : Obelisk.Substrate.Spin3 |
+              p ∈ Obelisk.Substrate.CylinderBall Obelisk.Substrate.spin3Law ∧
+                0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p} =
+          ENNReal.ofReal Real.pi
+  ```
+
+### ObeliskV6.Analysis.Substrate.AutDimension
+`ObeliskV6/Analysis/Substrate/AutDimension.lean`
+Definitions locked: `traceKer`, `IsAut`, `IsAutOne`, `autSubgroup`, `autOneSubgroup`, `traceSplit`, `extendKerEquiv`, `IsOrth`, `IsSpecialOrth`, `specialOrthSubgroup`, `restrictKer`, `autOneEquivSpecialOrth`, `leftMul`, `headTail`, `splitTwo`, `planeRot`, `coordRot`, `coordOf`, `basisRot`, `axisSwap`, `transverseRot`, `coeffA`, `coeffB`, `toQuadraticLaw`.
+- `Obelisk.Substrate.mul_unit_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_unit_smul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x : E) : J.mul (c • J.e) x = c • x
+  ```
+- `Obelisk.Substrate.mul_expand` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_expand.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y : E) :
+    J.mul x y =
+      ((J.trace : E → ℝ) x * (J.trace : E → ℝ) y +
+              Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J y)) •
+            J.e +
+          (J.trace : E → ℝ) x • Obelisk.Substrate.horizontal J y +
+        (J.trace : E → ℝ) y • Obelisk.Substrate.horizontal J x
+  ```
+- `Obelisk.Substrate.trace_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.trace_mul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y : E) :
+    (J.trace : E → ℝ) (J.mul x y) =
+      (J.trace : E → ℝ) x * (J.trace : E → ℝ) y +
+        Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J y)
+  ```
+- `Obelisk.Substrate.IsAut.symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.IsAut.symm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAut J f) : Obelisk.Substrate.IsAut J f.symm
+  ```
+- `Obelisk.Substrate.IsAutOne.isAut` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.IsAutOne.isAut.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAutOne J f) :
+    Obelisk.Substrate.IsAut J f
+  ```
+- `Obelisk.Substrate.det_symm_of_det_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.det_symm_of_det_one.{u_2} {M : Type u_2} [AddCommGroup M] [Module ℝ M] (f : M ≃ₗ[ℝ] M)
+    (hf : (LinearMap.det : (M →ₗ[ℝ] M) → ℝ) (↑f : M →ₗ[ℝ] M) = 1) :
+    (LinearMap.det : (M →ₗ[ℝ] M) → ℝ) (↑f.symm : M →ₗ[ℝ] M) = 1
+  ```
+- `Obelisk.Substrate.aut_trace_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.aut_trace_eq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAut J f) (x : E) : (J.trace : E → ℝ) ((f : E → E) x) = (J.trace : E → ℝ) x
+  ```
+- `Obelisk.Substrate.aut_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.aut_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAut J f) (x : E) :
+    Obelisk.Substrate.horizontal J ((f : E → E) x) = (f : E → E) (Obelisk.Substrate.horizontal J x)
+  ```
+- `Obelisk.Substrate.aut_preserves_ker` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.aut_preserves_ker.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAut J f) {u : E}
+    (hu : (J.trace : E → ℝ) u = 0) : (J.trace : E → ℝ) ((f : E → E) u) = 0
+  ```
+- `Obelisk.Substrate.aut_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.aut_form.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAut J f) {u v : E} (hu : (J.trace : E → ℝ) u = 0)
+    (hv : (J.trace : E → ℝ) v = 0) :
+    Obelisk.Substrate.form J ((f : E → E) u) ((f : E → E) v) = Obelisk.Substrate.form J u v
+  ```
+- `Obelisk.Substrate.traceSplit_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.traceSplit_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) :
+    (Obelisk.Substrate.traceSplit J : E → ℝ × ↥(Obelisk.Substrate.traceKer J)) x =
+      ((J.trace : E → ℝ) x, ⟨Obelisk.Substrate.horizontal J x, ⋯⟩)
+  ```
+- `Obelisk.Substrate.traceSplit_symm_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.traceSplit_symm_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (p : ℝ × ↥(Obelisk.Substrate.traceKer J)) :
+    ((Obelisk.Substrate.traceSplit J).symm : ℝ × ↥(Obelisk.Substrate.traceKer J) → E) p = p.1 • J.e + (↑p.2 : E)
+  ```
+- `Obelisk.Substrate.finrank_eq_traceKer_add_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.finrank_eq_traceKer_add_one.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E] :
+    Module.finrank ℝ E = Module.finrank ℝ ↥(Obelisk.Substrate.traceKer J) + 1
+  ```
+- `Obelisk.Substrate.extendKerEquiv_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.extendKerEquiv_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (g : ↥(Obelisk.Substrate.traceKer J) ≃ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J))
+    (x : E) :
+    (Obelisk.Substrate.extendKerEquiv J g : E → E) x =
+      (J.trace : E → ℝ) x • J.e +
+        (↑((g : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J))
+              ⟨Obelisk.Substrate.horizontal J x, ⋯⟩) :
+          E)
+  ```
+- `Obelisk.Substrate.extendKerEquiv_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.extendKerEquiv_unit.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (g : ↥(Obelisk.Substrate.traceKer J) ≃ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)) :
+    (Obelisk.Substrate.extendKerEquiv J g : E → E) J.e = J.e
+  ```
+- `Obelisk.Substrate.extendKerEquiv_on_ker` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.extendKerEquiv_on_ker.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (g : ↥(Obelisk.Substrate.traceKer J) ≃ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J))
+    (u : ↥(Obelisk.Substrate.traceKer J)) :
+    (Obelisk.Substrate.extendKerEquiv J g : E → E) (↑u : E) =
+      (↑((g : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J)) u) : E)
+  ```
+- `Obelisk.Substrate.extendKerEquiv_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.extendKerEquiv_mul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (g h : ↥(Obelisk.Substrate.traceKer J) ≃ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)) :
+    Obelisk.Substrate.extendKerEquiv J (g * h) =
+      Obelisk.Substrate.extendKerEquiv J g * Obelisk.Substrate.extendKerEquiv J h
+  ```
+- `Obelisk.Substrate.extendKerEquiv_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.extendKerEquiv_injective.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) : Function.Injective (Obelisk.Substrate.extendKerEquiv J)
+  ```
+- `Obelisk.Substrate.extendKerEquiv_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.extendKerEquiv_det.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E]
+    (g : ↥(Obelisk.Substrate.traceKer J) ≃ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)) :
+    (LinearMap.det : (E →ₗ[ℝ] E) → ℝ) (↑(Obelisk.Substrate.extendKerEquiv J g) : E →ₗ[ℝ] E) =
+      (LinearMap.det : (↥(Obelisk.Substrate.traceKer J) →ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)) → ℝ)
+        (↑g : ↥(Obelisk.Substrate.traceKer J) →ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J))
+  ```
+- `Obelisk.Substrate.extend_isAut` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.extend_isAut.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    {g : ↥(Obelisk.Substrate.traceKer J) ≃ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)} (hg : Obelisk.Substrate.IsOrth J g) :
+    Obelisk.Substrate.IsAut J (Obelisk.Substrate.extendKerEquiv J g)
+  ```
+- `Obelisk.Substrate.extend_isAutOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.extend_isAutOne.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E]
+    {g : ↥(Obelisk.Substrate.traceKer J) ≃ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)}
+    (hg : Obelisk.Substrate.IsSpecialOrth J g) : Obelisk.Substrate.IsAutOne J (Obelisk.Substrate.extendKerEquiv J g)
+  ```
+- `Obelisk.Substrate.restrictKer_coe` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.restrictKer_coe.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAut J f)
+    (u : ↥(Obelisk.Substrate.traceKer J)) :
+    (↑((Obelisk.Substrate.restrictKer J hf : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J)) u) : E) =
+      (f : E → E) (↑u : E)
+  ```
+- `Obelisk.Substrate.restrict_isOrth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.restrict_isOrth.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAut J f) :
+    Obelisk.Substrate.IsOrth J (Obelisk.Substrate.restrictKer J hf)
+  ```
+- `Obelisk.Substrate.extend_restrict` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.extend_restrict.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAut J f) (x : E) :
+    (Obelisk.Substrate.extendKerEquiv J (Obelisk.Substrate.restrictKer J hf) : E → E) x = (f : E → E) x
+  ```
+- `Obelisk.Substrate.restrict_extend` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.restrict_extend.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {g : ↥(Obelisk.Substrate.traceKer J) ≃ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)}
+    (hg : Obelisk.Substrate.IsOrth J g) (u : ↥(Obelisk.Substrate.traceKer J)) :
+    (Obelisk.Substrate.restrictKer J ⋯ : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J)) u =
+      (g : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J)) u
+  ```
+- `Obelisk.Substrate.restrict_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.restrict_det.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    [FiniteDimensional ℝ E] {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAut J f) :
+    (LinearMap.det : (↥(Obelisk.Substrate.traceKer J) →ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)) → ℝ)
+        (↑(Obelisk.Substrate.restrictKer J hf) : ↥(Obelisk.Substrate.traceKer J) →ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)) =
+      (LinearMap.det : (E →ₗ[ℝ] E) → ℝ) (↑f : E →ₗ[ℝ] E)
+  ```
+- `Obelisk.Substrate.restrict_isSpecialOrth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.restrict_isSpecialOrth.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E] {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAutOne J f) :
+    Obelisk.Substrate.IsSpecialOrth J (Obelisk.Substrate.restrictKer J ⋯)
+  ```
+- `Obelisk.Substrate.mul_on_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_on_split.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x : E) (c : ℝ) (u : ↥(Obelisk.Substrate.traceKer J)) :
+    J.mul x (c • J.e + (↑u : E)) =
+      ((J.trace : E → ℝ) x * c + Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (↑u : E)) • J.e +
+          c • Obelisk.Substrate.horizontal J x +
+        (J.trace : E → ℝ) x • (↑u : E)
+  ```
+- `Obelisk.Substrate.leftMul_conj_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.leftMul_conj_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) (p : ℝ × ↥(Obelisk.Substrate.traceKer J)) :
+    (((Obelisk.Substrate.traceSplit J).conj : Module.End ℝ E → Module.End ℝ (ℝ × ↥(Obelisk.Substrate.traceKer J)))
+            (Obelisk.Substrate.leftMul J x) :
+          ℝ × ↥(Obelisk.Substrate.traceKer J) → ℝ × ↥(Obelisk.Substrate.traceKer J))
+        p =
+      ((J.trace : E → ℝ) x * p.1 + Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (↑p.2 : E),
+        ⟨p.1 • Obelisk.Substrate.horizontal J x + (J.trace : E → ℝ) x • (↑p.2 : E), ⋯⟩)
+  ```
+- `Obelisk.Substrate.trace_leftMul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.trace_leftMul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E] (x : E) :
+    (LinearMap.trace ℝ E : (E →ₗ[ℝ] E) → ℝ) (Obelisk.Substrate.leftMul J x) =
+      (↑(Module.finrank ℝ E) : ℝ) * (J.trace : E → ℝ) x
+  ```
+- `Obelisk.Substrate.autOne_eq_refl_of_finrank_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.autOne_eq_refl_of_finrank_eq_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E]
+    (h0 : Module.finrank ℝ ↥(Obelisk.Substrate.traceKer J) = 0) {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAutOne J f) :
+    f = 1
+  ```
+- `Obelisk.Substrate.autOne_eq_refl_of_finrank_eq_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.autOne_eq_refl_of_finrank_eq_one.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E]
+    (h1 : Module.finrank ℝ ↥(Obelisk.Substrate.traceKer J) = 1) {f : E ≃ₗ[ℝ] E} (hf : Obelisk.Substrate.IsAutOne J f) :
+    f = 1
+  ```
+- `Obelisk.Substrate.headTail_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.headTail_apply (m : ℕ) (f : Fin (m + 1) → ℝ) :
+    (Obelisk.Substrate.headTail m : (Fin (m + 1) → ℝ) → ℝ × (Fin m → ℝ)) f = (f 0, Fin.tail f)
+  ```
+- `Obelisk.Substrate.splitTwo_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.splitTwo_apply (k : ℕ) (f : Fin (k + 2) → ℝ) :
+    (Obelisk.Substrate.splitTwo k : (Fin (k + 2) → ℝ) → ℝ × ℝ × (Fin k → ℝ)) f =
+      (f 0, f 1, fun (i : Fin k) => f i.succ.succ)
+  ```
+- `Obelisk.Substrate.planeRot_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.planeRot_apply (p : ℝ × ℝ) : (Obelisk.Substrate.planeRot : ℝ × ℝ → ℝ × ℝ) p = (-p.2, p.1)
+  ```
+- `Obelisk.Substrate.planeRot_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.planeRot_det :
+    (LinearMap.det : (ℝ × ℝ →ₗ[ℝ] ℝ × ℝ) → ℝ) (↑Obelisk.Substrate.planeRot : ℝ × ℝ →ₗ[ℝ] ℝ × ℝ) = 1
+  ```
+- `Obelisk.Substrate.coordRot_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coordRot_apply (k : ℕ) (p : ℝ × ℝ × (Fin k → ℝ)) :
+    (Obelisk.Substrate.coordRot k : ℝ × ℝ × (Fin k → ℝ) → ℝ × ℝ × (Fin k → ℝ)) p = (-p.2.1, p.1, p.2.2)
+  ```
+- `Obelisk.Substrate.coordRot_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coordRot_det (k : ℕ) :
+    (LinearMap.det : (ℝ × ℝ × (Fin k → ℝ) →ₗ[ℝ] ℝ × ℝ × (Fin k → ℝ)) → ℝ)
+        (↑(Obelisk.Substrate.coordRot k) : ℝ × ℝ × (Fin k → ℝ) →ₗ[ℝ] ℝ × ℝ × (Fin k → ℝ)) =
+      1
+  ```
+- `Obelisk.Substrate.coord_basisRot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coord_basisRot.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J))
+    (x : ↥(Obelisk.Substrate.traceKer J)) :
+    (Obelisk.Substrate.coordOf J b : ↥(Obelisk.Substrate.traceKer J) → ℝ × ℝ × (Fin k → ℝ))
+        ((Obelisk.Substrate.basisRot J b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J)) x) =
+      (Obelisk.Substrate.coordRot k : ℝ × ℝ × (Fin k → ℝ) → ℝ × ℝ × (Fin k → ℝ))
+        ((Obelisk.Substrate.coordOf J b : ↥(Obelisk.Substrate.traceKer J) → ℝ × ℝ × (Fin k → ℝ)) x)
+  ```
+- `Obelisk.Substrate.coordOf_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coordOf_single.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J))
+    (i : Fin (k + 2)) :
+    (Obelisk.Substrate.coordOf J b : ↥(Obelisk.Substrate.traceKer J) → ℝ × ℝ × (Fin k → ℝ))
+        ((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) i) =
+      (if i = 0 then 1 else 0, if i = 1 then 1 else 0, fun (j : Fin k) => if i = j.succ.succ then 1 else 0)
+  ```
+- `Obelisk.Substrate.fin_succ_succ_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.fin_succ_succ_ne_zero {k : ℕ} (j : Fin k) : 0 ≠ j.succ.succ
+  ```
+- `Obelisk.Substrate.fin_succ_succ_ne_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.fin_succ_succ_ne_one {k : ℕ} (j : Fin k) : 1 ≠ j.succ.succ
+  ```
+- `Obelisk.Substrate.basisRot_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.basisRot_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J)) :
+    (Obelisk.Substrate.basisRot J b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J))
+        ((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) 0) =
+      (b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) 1
+  ```
+- `Obelisk.Substrate.basisRot_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.basisRot_one.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    {k : ℕ} (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J)) :
+    (Obelisk.Substrate.basisRot J b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J))
+        ((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) 1) =
+      -(b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) 0
+  ```
+- `Obelisk.Substrate.basisRot_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.basisRot_two.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    {k : ℕ} (hk : 1 ≤ k) (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J)) :
+    (Obelisk.Substrate.basisRot J b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J))
+        ((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) ⟨2, ⋯⟩) =
+      (b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) ⟨2, ⋯⟩
+  ```
+- `Obelisk.Substrate.axisSwap_basis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.axisSwap_basis.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (hk : 1 ≤ k)
+    (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J)) (i : Fin (k + 2)) :
+    (Obelisk.Substrate.axisSwap J hk b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J))
+        ((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) i) =
+      (b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) ((Equiv.swap ⟨1, ⋯⟩ ⟨2, ⋯⟩ : Fin (k + 2) → Fin (k + 2)) i)
+  ```
+- `Obelisk.Substrate.axisSwap_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.axisSwap_sq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    {k : ℕ} (hk : 1 ≤ k) (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J)) :
+    Obelisk.Substrate.axisSwap J hk b * Obelisk.Substrate.axisSwap J hk b = 1
+  ```
+- `Obelisk.Substrate.basisRot_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.basisRot_det.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    {k : ℕ} (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J)) :
+    (LinearMap.det : (↥(Obelisk.Substrate.traceKer J) →ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)) → ℝ)
+        (↑(Obelisk.Substrate.basisRot J b) : ↥(Obelisk.Substrate.traceKer J) →ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)) =
+      1
+  ```
+- `Obelisk.Substrate.transverseRot_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.transverseRot_det.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (hk : 1 ≤ k)
+    (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J)) :
+    (LinearMap.det : (↥(Obelisk.Substrate.traceKer J) →ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)) → ℝ)
+        (↑(Obelisk.Substrate.transverseRot J hk b) :
+          ↥(Obelisk.Substrate.traceKer J) →ₗ[ℝ] ↥(Obelisk.Substrate.traceKer J)) =
+      1
+  ```
+- `Obelisk.Substrate.form_sum_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_sum_left.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {ι : Type u_2} (s : Finset ι) (u : ι → E) (v : E) :
+    Obelisk.Substrate.form J (∑ i ∈ s, u i) v = ∑ i ∈ s, Obelisk.Substrate.form J (u i) v
+  ```
+- `Obelisk.Substrate.form_sum_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_sum_right.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {ι : Type u_2} (s : Finset ι) (u : E) (v : ι → E) :
+    Obelisk.Substrate.form J u (∑ i ∈ s, v i) = ∑ i ∈ s, Obelisk.Substrate.form J u (v i)
+  ```
+- `Obelisk.Substrate.form_eq_dot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_eq_dot.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {ι : Type u_2} [Fintype ι] [DecidableEq ι]
+    (b : Module.Basis ι ℝ ↥(Obelisk.Substrate.traceKer J))
+    (hb :
+      ∀ (i j : ι),
+        Obelisk.Substrate.form J (↑((b : ι → ↥(Obelisk.Substrate.traceKer J)) i) : E)
+            (↑((b : ι → ↥(Obelisk.Substrate.traceKer J)) j) : E) =
+          if i = j then 1 else 0)
+    (u v : ↥(Obelisk.Substrate.traceKer J)) :
+    Obelisk.Substrate.form J (↑u : E) (↑v : E) =
+      ∑ i : ι,
+        (b.equivFun : ↥(Obelisk.Substrate.traceKer J) → ι → ℝ) u i *
+          (b.equivFun : ↥(Obelisk.Substrate.traceKer J) → ι → ℝ) v i
+  ```
+- `Obelisk.Substrate.sum_eq_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.sum_eq_split (k : ℕ) (f g : Fin (k + 2) → ℝ) :
+    ∑ i : Fin (k + 2), f i * g i = f 0 * g 0 + f 1 * g 1 + ∑ i : Fin k, f i.succ.succ * g i.succ.succ
+  ```
+- `Obelisk.Substrate.split_dot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.split_dot (k : ℕ) (f g : Fin (k + 2) → ℝ) :
+    ∑ i : Fin (k + 2), f i * g i =
+      ((Obelisk.Substrate.splitTwo k : (Fin (k + 2) → ℝ) → ℝ × ℝ × (Fin k → ℝ)) f).1 *
+            ((Obelisk.Substrate.splitTwo k : (Fin (k + 2) → ℝ) → ℝ × ℝ × (Fin k → ℝ)) g).1 +
+          ((Obelisk.Substrate.splitTwo k : (Fin (k + 2) → ℝ) → ℝ × ℝ × (Fin k → ℝ)) f).2.1 *
+            ((Obelisk.Substrate.splitTwo k : (Fin (k + 2) → ℝ) → ℝ × ℝ × (Fin k → ℝ)) g).2.1 +
+        ∑ j : Fin k,
+          ((Obelisk.Substrate.splitTwo k : (Fin (k + 2) → ℝ) → ℝ × ℝ × (Fin k → ℝ)) f).2.2 j *
+            ((Obelisk.Substrate.splitTwo k : (Fin (k + 2) → ℝ) → ℝ × ℝ × (Fin k → ℝ)) g).2.2 j
+  ```
+- `Obelisk.Substrate.coordRot_preserves_dot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coordRot_preserves_dot (k : ℕ) (p q : ℝ × ℝ × (Fin k → ℝ)) :
+    ((Obelisk.Substrate.coordRot k : ℝ × ℝ × (Fin k → ℝ) → ℝ × ℝ × (Fin k → ℝ)) p).1 *
+            ((Obelisk.Substrate.coordRot k : ℝ × ℝ × (Fin k → ℝ) → ℝ × ℝ × (Fin k → ℝ)) q).1 +
+          ((Obelisk.Substrate.coordRot k : ℝ × ℝ × (Fin k → ℝ) → ℝ × ℝ × (Fin k → ℝ)) p).2.1 *
+            ((Obelisk.Substrate.coordRot k : ℝ × ℝ × (Fin k → ℝ) → ℝ × ℝ × (Fin k → ℝ)) q).2.1 +
+        ∑ j : Fin k,
+          ((Obelisk.Substrate.coordRot k : ℝ × ℝ × (Fin k → ℝ) → ℝ × ℝ × (Fin k → ℝ)) p).2.2 j *
+            ((Obelisk.Substrate.coordRot k : ℝ × ℝ × (Fin k → ℝ) → ℝ × ℝ × (Fin k → ℝ)) q).2.2 j =
+      p.1 * q.1 + p.2.1 * q.2.1 + ∑ j : Fin k, p.2.2 j * q.2.2 j
+  ```
+- `Obelisk.Substrate.basisRot_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.basisRot_form.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J))
+    (hb :
+      ∀ (i j : Fin (k + 2)),
+        Obelisk.Substrate.form J (↑((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) i) : E)
+            (↑((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) j) : E) =
+          if i = j then 1 else 0)
+    (u v : ↥(Obelisk.Substrate.traceKer J)) :
+    Obelisk.Substrate.form J
+        (↑((Obelisk.Substrate.basisRot J b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J)) u) : E)
+        (↑((Obelisk.Substrate.basisRot J b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J)) v) : E) =
+      Obelisk.Substrate.form J (↑u : E) (↑v : E)
+  ```
+- `Obelisk.Substrate.equivFun_axisSwap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.equivFun_axisSwap.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (hk : 1 ≤ k)
+    (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J)) (u : ↥(Obelisk.Substrate.traceKer J))
+    (i : Fin (k + 2)) :
+    (b.equivFun : ↥(Obelisk.Substrate.traceKer J) → Fin (k + 2) → ℝ)
+        ((Obelisk.Substrate.axisSwap J hk b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J)) u) i =
+      (b.equivFun : ↥(Obelisk.Substrate.traceKer J) → Fin (k + 2) → ℝ) u
+        ((Equiv.swap ⟨1, ⋯⟩ ⟨2, ⋯⟩ : Fin (k + 2) → Fin (k + 2)) i)
+  ```
+- `Obelisk.Substrate.axisSwap_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.axisSwap_form.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (hk : 1 ≤ k)
+    (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J))
+    (hb :
+      ∀ (i j : Fin (k + 2)),
+        Obelisk.Substrate.form J (↑((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) i) : E)
+            (↑((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) j) : E) =
+          if i = j then 1 else 0)
+    (u v : ↥(Obelisk.Substrate.traceKer J)) :
+    Obelisk.Substrate.form J
+        (↑((Obelisk.Substrate.axisSwap J hk b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J)) u) : E)
+        (↑((Obelisk.Substrate.axisSwap J hk b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J)) v) :
+          E) =
+      Obelisk.Substrate.form J (↑u : E) (↑v : E)
+  ```
+- `Obelisk.Substrate.transverseRot_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.transverseRot_form.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (hk : 1 ≤ k)
+    (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J))
+    (hb :
+      ∀ (i j : Fin (k + 2)),
+        Obelisk.Substrate.form J (↑((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) i) : E)
+            (↑((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) j) : E) =
+          if i = j then 1 else 0)
+    (u v : ↥(Obelisk.Substrate.traceKer J)) :
+    Obelisk.Substrate.form J
+        (↑((Obelisk.Substrate.transverseRot J hk b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J))
+              u) :
+          E)
+        (↑((Obelisk.Substrate.transverseRot J hk b : ↥(Obelisk.Substrate.traceKer J) → ↥(Obelisk.Substrate.traceKer J))
+              v) :
+          E) =
+      Obelisk.Substrate.form J (↑u : E) (↑v : E)
+  ```
+- `Obelisk.Substrate.basisRot_isSpecialOrth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.basisRot_isSpecialOrth.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J))
+    (hb :
+      ∀ (i j : Fin (k + 2)),
+        Obelisk.Substrate.form J (↑((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) i) : E)
+            (↑((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) j) : E) =
+          if i = j then 1 else 0) :
+    Obelisk.Substrate.IsSpecialOrth J (Obelisk.Substrate.basisRot J b)
+  ```
+- `Obelisk.Substrate.transverseRot_isSpecialOrth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.transverseRot_isSpecialOrth.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (hk : 1 ≤ k)
+    (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J))
+    (hb :
+      ∀ (i j : Fin (k + 2)),
+        Obelisk.Substrate.form J (↑((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) i) : E)
+            (↑((b : Fin (k + 2) → ↥(Obelisk.Substrate.traceKer J)) j) : E) =
+          if i = j then 1 else 0) :
+    Obelisk.Substrate.IsSpecialOrth J (Obelisk.Substrate.transverseRot J hk b)
+  ```
+- `Obelisk.Substrate.basisRot_transverse_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.basisRot_transverse_ne.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {k : ℕ} (hk : 1 ≤ k)
+    (b : Module.Basis (Fin (k + 2)) ℝ ↥(Obelisk.Substrate.traceKer J)) :
+    Obelisk.Substrate.basisRot J b * Obelisk.Substrate.transverseRot J hk b ≠
+      Obelisk.Substrate.transverseRot J hk b * Obelisk.Substrate.basisRot J b
+  ```
+- `Obelisk.Substrate.exists_form_orthonormal_basis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.exists_form_orthonormal_basis.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E] (hfr : Obelisk.Substrate.FormallyReal J) :
+    ∃ (b : Module.Basis (Fin (Module.finrank ℝ ↥(Obelisk.Substrate.traceKer J))) ℝ ↥(Obelisk.Substrate.traceKer J)),
+      ∀ (i j : Fin (Module.finrank ℝ ↥(Obelisk.Substrate.traceKer J))),
+        Obelisk.Substrate.form J
+            (↑((b : Fin (Module.finrank ℝ ↥(Obelisk.Substrate.traceKer J)) → ↥(Obelisk.Substrate.traceKer J)) i) : E)
+            (↑((b : Fin (Module.finrank ℝ ↥(Obelisk.Substrate.traceKer J)) → ↥(Obelisk.Substrate.traceKer J)) j) : E) =
+          if i = j then 1 else 0
+  ```
+- `Obelisk.Substrate.exists_noncommuting_autOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.exists_noncommuting_autOne.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E] (hfr : Obelisk.Substrate.FormallyReal J)
+    (h3 : 3 ≤ Module.finrank ℝ ↥(Obelisk.Substrate.traceKer J)) :
+    ∃ (f : E ≃ₗ[ℝ] E) (g : E ≃ₗ[ℝ] E), Obelisk.Substrate.IsAutOne J f ∧ Obelisk.Substrate.IsAutOne J g ∧ f * g ≠ g * f
+  ```
+- `Obelisk.Substrate.finrank_traceKer_eq_two_of_autOne_nontrivial_abelian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.finrank_traceKer_eq_two_of_autOne_nontrivial_abelian.{u_1} {E : Type u_1} [AddCommGroup E]
+    [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E] (hfr : Obelisk.Substrate.FormallyReal J)
+    (hnon : ∃ (f : E ≃ₗ[ℝ] E), Obelisk.Substrate.IsAutOne J f ∧ f ≠ 1)
+    (hab : ∀ (f g : E ≃ₗ[ℝ] E), Obelisk.Substrate.IsAutOne J f → Obelisk.Substrate.IsAutOne J g → f * g = g * f) :
+    Module.finrank ℝ ↥(Obelisk.Substrate.traceKer J) = 2
+  ```
+- `Obelisk.Substrate.finrank_eq_three_of_autOne_nontrivial_abelian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.finrank_eq_three_of_autOne_nontrivial_abelian.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E] (hfr : Obelisk.Substrate.FormallyReal J)
+    (hnon : ∃ (f : E ≃ₗ[ℝ] E), Obelisk.Substrate.IsAutOne J f ∧ f ≠ 1)
+    (hab : ∀ (f g : E ≃ₗ[ℝ] E), Obelisk.Substrate.IsAutOne J f → Obelisk.Substrate.IsAutOne J g → f * g = g * f) :
+    Module.finrank ℝ E = 3
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.mul_add_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.mul_add_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) (x y z : E) : S.mul x (y + z) = S.mul x y + S.mul x z
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.mul_smul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.mul_smul_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) (c : ℝ) (x y : E) : S.mul x (c • y) = c • S.mul x y
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.mul_e_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.mul_e_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) (x : E) : S.mul x S.e = x
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.smul_e_inj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.smul_e_inj.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) {c₁ c₂ : ℝ} (h : c₁ • S.e = c₂ • S.e) : c₁ = c₂
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.square_coeff_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.square_coeff_unique.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) {x : E} (hx : ¬∃ (c : ℝ), x = c • S.e) {a₁ b₁ a₂ b₂ : ℝ}
+    (h : a₁ • x + b₁ • S.e = a₂ • x + b₂ • S.e) : a₁ = a₂ ∧ b₁ = b₂
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.coeffA_smul_e` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.coeffA_smul_e.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) (c : ℝ) : S.coeffA (c • S.e) = 2 * c
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.coeffB_smul_e` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.coeffB_smul_e.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) (c : ℝ) : S.coeffB (c • S.e) = -c ^ 2
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.mul_self_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.mul_self_eq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) (x : E) : S.mul x x = S.coeffA x • x + S.coeffB x • S.e
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.coeffA_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.coeffA_unique.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) {x : E} (hx : ¬∃ (c : ℝ), x = c • S.e) {a b : ℝ}
+    (h : S.mul x x = a • x + b • S.e) : a = S.coeffA x
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.coeffA_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.coeffA_smul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) (r : ℝ) (x : E) : S.coeffA (r • x) = r * S.coeffA x
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.coeffA_add_smul_e` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.coeffA_add_smul_e.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) (x : E) (c : ℝ) : S.coeffA (x + c • S.e) = S.coeffA x + 2 * c
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.two_mul_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.two_mul_eq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) (x y : E) :
+    2 • S.mul x y =
+      (S.coeffA (x + y) - S.coeffA x) • x + (S.coeffA (x + y) - S.coeffA y) • y +
+        (S.coeffB (x + y) - S.coeffB x - S.coeffB y) • S.e
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.coeffA_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.coeffA_add.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (S : Obelisk.Substrate.SubspaceQuadraticLaw E) (x y : E) : S.coeffA (x + y) = S.coeffA x + S.coeffA y
+  ```
+- `Obelisk.Substrate.SubspaceQuadraticLaw.trace_eq_normalized_leftMul_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.SubspaceQuadraticLaw.trace_eq_normalized_leftMul_trace.{u_1} {E : Type u_1} [AddCommGroup E]
+    [Module ℝ E] (S : Obelisk.Substrate.SubspaceQuadraticLaw E) [FiniteDimensional ℝ E] (x : E) :
+    (S.toQuadraticLaw.trace : E → ℝ) x =
+      (LinearMap.trace ℝ E : (E →ₗ[ℝ] E) → ℝ) (Obelisk.Substrate.leftMul S.toQuadraticLaw x) / (↑(Module.finrank ℝ E) : ℝ)
+  ```
+
+### ObeliskV6.Analysis.Substrate.PrimitivesBridge
+`ObeliskV6/Analysis/Substrate/PrimitivesBridge.lean`
+Definitions locked: `meridianField`, `spin3CircleDir`, `l1PlanewiseSquare`.
+- `Obelisk.Substrate.eq_trace_smul_add_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.eq_trace_smul_add_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : (J.trace : E → ℝ) x • J.e + Obelisk.Substrate.horizontal J x = x
+  ```
+- `Obelisk.Substrate.mul_decomp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_decomp.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y : E) :
+    J.mul x y =
+      ((J.trace : E → ℝ) x * (J.trace : E → ℝ) y +
+              Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J y)) •
+            J.e +
+          (J.trace : E → ℝ) x • Obelisk.Substrate.horizontal J y +
+        (J.trace : E → ℝ) y • Obelisk.Substrate.horizontal J x
+  ```
+- `Obelisk.Substrate.trace_mul_eq_metric` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.trace_mul_eq_metric.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) : (J.trace : E → ℝ) (J.mul x y) = Obelisk.Substrate.metric J x y
+  ```
+- `Obelisk.Substrate.trace_leftMul_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.trace_leftMul_mul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E] (x y : E) :
+    (LinearMap.trace ℝ E : (E →ₗ[ℝ] E) → ℝ) (Obelisk.Substrate.leftMul J (J.mul x y)) =
+      (↑(Module.finrank ℝ E) : ℝ) * Obelisk.Substrate.metric J x y
+  ```
+- `Obelisk.Substrate.leftTraceForm_eq_trace_leftMul_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.leftTraceForm_eq_trace_leftMul_mul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) [FiniteDimensional ℝ E] (hdim : Module.finrank ℝ E = 3) (x y : E) :
+    Obelisk.Substrate.leftTraceForm J x y =
+      (LinearMap.trace ℝ E : (E →ₗ[ℝ] E) → ℝ) (Obelisk.Substrate.leftMul J (J.mul x y))
+  ```
+- `Obelisk.Substrate.spin3_leftTraceForm_eq_trace_leftMul_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3_leftTraceForm_eq_trace_leftMul_mul (x y : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law x y =
+      (LinearMap.trace ℝ Obelisk.Substrate.Spin3 : (Obelisk.Substrate.Spin3 →ₗ[ℝ] Obelisk.Substrate.Spin3) → ℝ)
+        (Obelisk.Substrate.leftMul Obelisk.Substrate.spin3Law (Obelisk.Substrate.spin3Law.mul x y))
+  ```
+- `Obelisk.Substrate.meridianField_apex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.meridianField_apex.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ) (θ : Θ) :
+    Obelisk.Substrate.meridianField J μ (Obelisk.apex θ) = 0
+  ```
+- `Obelisk.Substrate.trace_meridianField` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.trace_meridianField.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ)
+    (p : Obelisk.Pt ℝ Θ) : (J.trace : E → ℝ) (Obelisk.Substrate.meridianField J μ p) = Obelisk.ThreeOrders.x p
+  ```
+- `Obelisk.Substrate.horizontal_meridianField` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_meridianField.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ)
+    (p : Obelisk.Pt ℝ Θ) :
+    Obelisk.Substrate.horizontal J (Obelisk.Substrate.meridianField J μ p) = Obelisk.ThreeOrders.y p • μ.dir p.θ
+  ```
+- `Obelisk.Substrate.meridianField_eq_spectral` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.meridianField_eq_spectral.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ)
+    (p : Obelisk.Pt ℝ Θ) :
+    Obelisk.Substrate.meridianField J μ p =
+      (1 - p.h + p.r) • Obelisk.Substrate.spectralIdempotent J (μ.dir p.θ) 1 +
+        (1 - p.h - p.r) • Obelisk.Substrate.spectralIdempotent J (μ.dir p.θ) (-1)
+  ```
+- `Obelisk.Substrate.norm_meridianField` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.norm_meridianField.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ)
+    (p : Obelisk.Pt ℝ Θ) : J.norm (Obelisk.Substrate.meridianField J μ p) = (1 - p.h) ^ 2 - p.r ^ 2
+  ```
+- `Obelisk.Substrate.meridianField_swap_eq_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.meridianField_swap_eq_mul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ)
+    (p : Obelisk.Pt ℝ Θ) :
+    Obelisk.Substrate.meridianField J μ (Obelisk.swap p) = J.mul (μ.dir p.θ) (Obelisk.Substrate.meridianField J μ p)
+  ```
+- `Obelisk.Substrate.onLateralInterface_spectral` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.onLateralInterface_spectral.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ) (p : Obelisk.Pt ℝ Θ)
+    (hp : Obelisk.OnLateralInterface p) :
+    Obelisk.Substrate.meridianField J μ p = (2 * (1 - p.h)) • Obelisk.Substrate.spectralIdempotent J (μ.dir p.θ) 1 ∧
+      J.norm (Obelisk.Substrate.meridianField J μ p) = 0
+  ```
+- `Obelisk.Substrate.inInterior_norm_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.inInterior_norm_pos.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ) (p : Obelisk.Pt ℝ Θ)
+    (hp : Obelisk.InInterior p) : 0 < J.norm (Obelisk.Substrate.meridianField J μ p)
+  ```
+- `Obelisk.Substrate.isCell_norm_nonpos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.isCell_norm_nonpos.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ) (p : Obelisk.Pt ℝ Θ)
+    (hp : Obelisk.IsCell p) : J.norm (Obelisk.Substrate.meridianField J μ p) ≤ 0
+  ```
+- `Obelisk.Substrate.inStrictExterior_to_substrate_exterior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.inStrictExterior_to_substrate_exterior.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ) (p : Obelisk.Pt ℝ Θ)
+    (hp : Obelisk.InStrictExterior p) : Obelisk.Substrate.Exterior J (Obelisk.Substrate.meridianField J μ p)
+  ```
+- `Obelisk.Substrate.spin3_swap_eq_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3_swap_eq_mul (p : Obelisk.Pt ℝ ℝ) :
+    Obelisk.Substrate.meridianField Obelisk.Substrate.spin3Law Obelisk.Substrate.spin3CircleDir (Obelisk.swap p) =
+      Obelisk.Substrate.spin3Law.mul (0, Real.cos p.θ, Real.sin p.θ)
+        (Obelisk.Substrate.meridianField Obelisk.Substrate.spin3Law Obelisk.Substrate.spin3CircleDir p)
+  ```
+- `Obelisk.Substrate.l1PlanewiseSquare_in_span` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.l1PlanewiseSquare_in_span (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.l1PlanewiseSquare x =
+      (2 * x.1) • x + ((|x.2.1| + |x.2.2|) ^ 2 - x.1 ^ 2) • Obelisk.Substrate.spin3Law.e
+  ```
+- `Obelisk.Substrate.l1PlanewiseSquare_agrees_on_axes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.l1PlanewiseSquare_agrees_on_axes (α r : ℝ) :
+    Obelisk.Substrate.l1PlanewiseSquare (α, r, 0) = Obelisk.Substrate.spin3Law.mul (α, r, 0) (α, r, 0) ∧
+      Obelisk.Substrate.l1PlanewiseSquare (α, 0, r) = Obelisk.Substrate.spin3Law.mul (α, 0, r) (α, 0, r)
+  ```
+- `Obelisk.Substrate.l1PlanewiseSquare_not_parallelogram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.l1PlanewiseSquare_not_parallelogram :
+    Obelisk.Substrate.l1PlanewiseSquare ((0, 1, 0) + (0, 0, 1)) +
+        Obelisk.Substrate.l1PlanewiseSquare ((0, 1, 0) - (0, 0, 1)) ≠
+      2 • Obelisk.Substrate.l1PlanewiseSquare (0, 1, 0) + 2 • Obelisk.Substrate.l1PlanewiseSquare (0, 0, 1)
+  ```
+- `Obelisk.Substrate.no_bilinear_mul_for_l1PlanewiseSquare` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.no_bilinear_mul_for_l1PlanewiseSquare
+    (mul : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3)
+    (hadd_l : ∀ (x y z : Obelisk.Substrate.Spin3), mul (x + y) z = mul x z + mul y z)
+    (hadd_r : ∀ (x y z : Obelisk.Substrate.Spin3), mul x (y + z) = mul x y + mul x z)
+    (hsmul_l : ∀ (c : ℝ) (x y : Obelisk.Substrate.Spin3), mul (c • x) y = c • mul x y)
+    (hsmul_r : ∀ (c : ℝ) (x y : Obelisk.Substrate.Spin3), mul x (c • y) = c • mul x y) :
+    (fun (x : Obelisk.Substrate.Spin3) => mul x x) ≠ Obelisk.Substrate.l1PlanewiseSquare
   ```

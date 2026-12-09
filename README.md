@@ -96,7 +96,15 @@ Lean core only, no Mathlib.
   - **New in v6:** the setpoint counterexample in general form (`SetpointPairing`): two admissible
     preparations with the same endpoint record and different pairings, and no label. A concrete
     case was already in `Counterexamples` (`fourBin_paired_pooled_witness`). With pairings read as
-    configurations of cells, these limit `NonInvertibility` to fusion-rule models.
+    configurations of cells, these limit `NonInvertibility` to fusion-rule models. Also new in v6:
+    the scale-free joint volume-and-orientation reading (`JointReading`, Keying A `ε_θ`); exact
+    border-hook and null-plane permanent identities (`NullPermanent`); all-`n = 4m`, all-finite-`g`
+    order-2 product-channel separation and flat tie (`ProductChannel`, propositions `P1–P3` and
+    Check R); and general-`n` Krylov observability, 1D core ring-chain 2-adic coprimality `(M-ring)`,
+    outer-ring Schur reduction `(PBH-S)`, unconditional all-`n ≥ 2` single-sheet PBH closure for
+    both `sheetLE` and `sheetLIT`, and the two-sheet joint PBH reduction eliminating simplicity
+    `(S1)` (`Observability`, `RingChains`, `ConeReductions`, `ConeSpectralPBH`, `ConePBHClosure`,
+    `ConeJointPBH`).
   - **`Readings/Pairing/`**, from the v5 locality workspace (kept unbuilt on branch
     `archive/arkenos-locality` until now): cells as sites touching by a ratio `ρ`, a concrete
     Pauli instance of the locality axioms, cell configurations as endpoint singlet states, the
@@ -117,8 +125,8 @@ cocycles that are not coboundaries, Lagrangian subgroups of small metric groups,
 fusion ring, and others. [`lemmas/README.md`](lemmas/README.md) indexes them by lemma number and
 [`lemmas/DEFINITIONS.md`](lemmas/DEFINITIONS.md) quotes a source for each technical term.
 
-**These layers are not statements about the primitives.** Only three files join the two libraries,
-and each states the choice it makes to do so:
+**These layers are not statements about the primitives.** Five files under `ObeliskV6/Bridges/`
+join the libraries, and each states the choice or hypothesis it makes to do so:
 
 - `Bridges/Meridian.lean` chooses `n` setpoint levels on one meridian. On that grid the exterior
   cells are the pairs `a ≤ b`, the boundary is `a = b`, the interior is `b < a`, and the swap is
@@ -132,6 +140,10 @@ and each states the choice it makes to do so:
   values `0` and `1/2` on it), the form of a boundary at which the fermion condenses (a reading;
   the physics is cited). The primitives give order only and no group law, so this labelling
   is a choice.
+- `Bridges/IsingExchange.lean` places the grade-1 component of the Ising fusion ring at the `e ↔ m`
+  exchange under the cited hypothesis `Cited.ENO.GradeOneClass`.
+- `Bridges/PermanentBridge.lean` connects `Obelisk.Readings.NullPermanent`'s border-hook Laplace
+  expansion directly to `ObeliskV6.Tables.perm`.
 
 ### `ObeliskV6/Analysis/`: real analysis on Mathlib
 
@@ -142,6 +154,24 @@ The one layer that may import Mathlib and Physlib.
   "only if" direction and the stability theorem take Narang–Perkins Lemma 4.5 as a named
   hypothesis. Scripts and searches for L-gct-086: [`research/l-gct-086/`](research/l-gct-086/).
 - `FoldBit` and `LogBarrier`: readings in a chosen qubit chart and a chosen barrier.
+- `Substrate/` (13 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+  `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
+  `PrimitivesBridge`): metric-free quadratic emergence over `ℝ`. From a formally real quadratic
+  multiplication law `x ∘ x = 2τ(x) x − q(x) e` alone (or from the pure subspace condition
+  `x ∘ x ∈ ℝ e + ℝ x` with `e ≠ 0`, `SubspaceQuadraticLaw.toQuadraticLaw`), derives the
+  positive-definite trace inner product and operator-trace identity `Tr(L_{x ∘ y}) = dim E · metric`
+  (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`), spectral idempotents at fixed cone angle
+  `cos² θ = 1/2` (`unit_idempotent_cos_sq`), equal-length orthogonal exterior setpoint arms
+  (`setpoint_arm_norm_sq`, `setpoint_arm_orthogonal`), arbitrary-dimension convex polarity
+  `CylinderBall = (ConeBall)°` (`cylinder_iff_polar`), flat lateral unrolling (`coneChart_flat`,
+  `cylinderChart_flat`), `Aut₁(J) ≃* SO(ker τ)` and dimension forcing `dim(ker τ) = 2, dim E = 3`
+  from nontrivial abelian `Aut₁(J)` (`autOneEquivSpecialOrth`,
+  `finrank_eq_three_of_autOne_nontrivial_abelian`), non-vacuity and `MeasureTheory` `1 : 2 : 3`
+  volumes (`π/3, 2π/3, π`) on `Spin3` (`spin3Law_formallyReal`, `derived_volume_1_2_3`), and the
+  explicit apex-centered meridian chart bridging `Obelisk/Primitives.lean` to `Obelisk.Substrate`
+  (`meridianField_swap_eq_mul`: `Obelisk.swap = L(μ θ)`, spectral sign classification of
+  `InInterior` / `OnLateralInterface` / `IsCell` / `InStrictExterior`, and the `ℓ₁` cross-meridian
+  bilinearity no-go `no_bilinear_mul_for_l1PlanewiseSquare`).
 - `V1/`: the Lean of obelisk v1 (`obelisk-theory`, `theory/proofs/lean/Obelisk`), 115 modules,
   namespace `ObeliskV1`, including the five modules of v1 branch `claude/polarity-axes-488038`.
   Proofs unchanged except local fixes for Lean 4.36; quotations of the owner in comments are
@@ -151,8 +181,17 @@ The one layer that may import Mathlib and Physlib.
   and `ObeliskV3M`, proofs unchanged except local fixes for
   the newer Mathlib. v3 has its own geometry; nothing there is stated on `Obelisk/Primitives.lean`.
 
-### `research/`: records, not Lean
+### `engine/` and `research/`: executable certificates and catalogues, not Lean
 
+- [`engine/arena/`](engine/arena/): zero-dependency exact `Fraction` and modular Krylov transport,
+  product-channel, observability, PBH Schur, and all-`g` certificate suite (`check_certs.py` runs
+  inside `scripts/check.sh`), with matched rival and null controls.
+- [`engine/unitary/`](engine/unitary/) and [`engine/seam/`](engine/seam/): `ApexReference` unitary
+  system, Wilczek–Zee holonomy probe, 1+1D Dirac/wave runners, and free-fermion scattering seam
+  scripts.
+- [`research/code-boundaries/`](research/code-boundaries/): exact classification of two- and
+  four-block odd self-dual codes over `ℤ/4` (with Orbit 475's all-weight Witten index `Z₁₁ = 288`
+  proved in Lean at `ObeliskV6/Forms/SpinOrbit475.lean`).
 - [`research/l-gct-086/`](research/l-gct-086/): exact checks and the numerical searches for
   4×4 level spaces.
 - [`research/cone-lattice-deficit/`](research/cone-lattice-deficit/): lattice points in a rational

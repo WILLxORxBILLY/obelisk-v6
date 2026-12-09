@@ -37,3 +37,17 @@ info: ObeliskV6.Cited.ENO.Prop_10_3_cyclic_checked (n : Nat) :
 -/
 #guard_msgs in
 #check ObeliskV6.Cited.ENO.Prop_10_3_cyclic_checked
+
+/-! ## ObeliskV6.Cited.ENO — `ObeliskV6/Cited/ENO.lean` -/
+
+/--
+info: 'ObeliskV6.Cited.ENO.Prop_10_3_cyclic_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cited.ENO.Prop_10_3_cyclic_all
+
+/--
+info: ObeliskV6.Cited.ENO.Prop_10_3_cyclic_all (n : Nat) : ObeliskV6.Cited.ENO.Prop_10_3_cyclic n
+-/
+#guard_msgs in
+#check ObeliskV6.Cited.ENO.Prop_10_3_cyclic_all
