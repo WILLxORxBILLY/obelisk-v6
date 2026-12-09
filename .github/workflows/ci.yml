@@ -18,7 +18,10 @@ on:
         default: false
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # A push to main gets a group of its own, named by its head commit, so a later push never
+  # cancels or displaces its run: the head commit of every push to main gets a full kernel replay.
+  # Pull requests and manual runs keep one run per ref; there a newer run cancels the older one.
+  group: ${{ github.workflow }}-${{ github.event_name == 'push' && github.sha || github.ref }}
   cancel-in-progress: true
 
 permissions:
