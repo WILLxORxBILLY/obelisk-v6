@@ -33,6 +33,17 @@ import ObeliskV6.Analysis.BetheCited
 import ObeliskV6.Smoke.Wick
 import ObeliskV6.Analysis.FoldBit
 import ObeliskV6.Analysis.LogBarrier
+import ObeliskV6.Analysis.Substrate.Quadratic
+import ObeliskV6.Analysis.Substrate.Form
+import ObeliskV6.Analysis.Substrate.FormalReality
+import ObeliskV6.Analysis.Substrate.SpinFactor
+import ObeliskV6.Analysis.Substrate.Metric
+import ObeliskV6.Analysis.Substrate.Spectral
+import ObeliskV6.Analysis.Substrate.Setpoints
+import ObeliskV6.Analysis.Substrate.Polarity
+import ObeliskV6.Analysis.Substrate.Dual
+import ObeliskV6.Analysis.Substrate.Circular
+import ObeliskV6.Analysis.Substrate.Volumes
 import ObeliskV6.Analysis.V3.Canon.Axioms
 import ObeliskV6.Analysis.V3.Canon.AxiomsSlice2
 import ObeliskV6.Analysis.V3.Canon.Contraction

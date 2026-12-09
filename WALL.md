@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 8962 theorems, 2930 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9084 theorems, 2964 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -70593,4 +70593,937 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV3M.ApexLadder.real_sigma_contract {Θ : Type} (c : ℝ) (p : ObeliskV3.Pt ℝ Θ) (c0 : 0 < c) (r0 : 0 < p.r)
     (d0 : 0 < ObeliskV3.D p.h) : ObeliskV3.sigma Real.log (ObeliskV3.contract c p) = ObeliskV3.sigma Real.log p
+  ```
+
+### ObeliskV6.Analysis.Substrate.Quadratic
+`ObeliskV6/Analysis/Substrate/Quadratic.lean`
+Definitions locked: `beta`.
+- `Obelisk.Substrate.mul_add_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_add_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) : J.mul x (y + z) = J.mul x y + J.mul x z
+  ```
+- `Obelisk.Substrate.mul_smul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_smul_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x y : E) : J.mul x (c • y) = c • J.mul x y
+  ```
+- `Obelisk.Substrate.mul_zero_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_zero_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : J.mul 0 x = 0
+  ```
+- `Obelisk.Substrate.mul_zero_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_zero_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : J.mul x 0 = 0
+  ```
+- `Obelisk.Substrate.mul_neg_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_neg_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) : J.mul x (-y) = -J.mul x y
+  ```
+- `Obelisk.Substrate.mul_neg_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_neg_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y : E) : J.mul (-x) y = -J.mul x y
+  ```
+- `Obelisk.Substrate.mul_sub_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_sub_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) : J.mul x (y - z) = J.mul x y - J.mul x z
+  ```
+- `Obelisk.Substrate.mul_sub_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_sub_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y z : E) : J.mul (x - y) z = J.mul x z - J.mul y z
+  ```
+- `Obelisk.Substrate.unit_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.unit_ne_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) : J.e ≠ 0
+  ```
+- `Obelisk.Substrate.norm_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.norm_smul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (c : ℝ) (x : E) : J.norm (c • x) = c ^ 2 * J.norm x
+  ```
+- `Obelisk.Substrate.norm_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.norm_unit.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E) :
+    J.norm J.e = 1
+  ```
+- `Obelisk.Substrate.square_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.square_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) : J.mul u u = -J.norm u • J.e
+  ```
+- `Obelisk.Substrate.mul_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u v : E) (hu : (J.trace : E → ℝ) u = 0) (hv : (J.trace : E → ℝ) v = 0) :
+    J.mul u v = ((J.norm u + J.norm v - J.norm (u + v)) / 2) • J.e
+  ```
+- `Obelisk.Substrate.beta_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.beta_self.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (u : E) : Obelisk.Substrate.beta J u u = -J.norm u
+  ```
+- `Obelisk.Substrate.mul_eq_beta_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_eq_beta_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u v : E) (hu : (J.trace : E → ℝ) u = 0) (hv : (J.trace : E → ℝ) v = 0) :
+    J.mul u v = Obelisk.Substrate.beta J u v • J.e
+  ```
+
+### ObeliskV6.Analysis.Substrate.Form
+`ObeliskV6/Analysis/Substrate/Form.lean`
+Definitions locked: `companion`, `normMap`, `form`.
+- `Obelisk.Substrate.normMap_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.normMap_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : (Obelisk.Substrate.normMap J : E → ℝ) x = J.norm x
+  ```
+- `Obelisk.Substrate.normMap_polar` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.normMap_polar.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) :
+    QuadraticMap.polar (⇑(Obelisk.Substrate.normMap J) : E → ℝ) x y = J.norm (x + y) - J.norm x - J.norm y
+  ```
+- `Obelisk.Substrate.form_eq_beta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_eq_beta.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y : E) : Obelisk.Substrate.form J x y = Obelisk.Substrate.beta J x y
+  ```
+- `Obelisk.Substrate.form_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_self.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x : E) : Obelisk.Substrate.form J x x = -J.norm x
+  ```
+- `Obelisk.Substrate.form_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_comm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y : E) : Obelisk.Substrate.form J x y = Obelisk.Substrate.form J y x
+  ```
+- `Obelisk.Substrate.form_add_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_add_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) :
+    Obelisk.Substrate.form J (x + y) z = Obelisk.Substrate.form J x z + Obelisk.Substrate.form J y z
+  ```
+- `Obelisk.Substrate.form_add_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_add_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) :
+    Obelisk.Substrate.form J x (y + z) = Obelisk.Substrate.form J x y + Obelisk.Substrate.form J x z
+  ```
+- `Obelisk.Substrate.form_smul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_smul_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x y : E) :
+    Obelisk.Substrate.form J (c • x) y = c * Obelisk.Substrate.form J x y
+  ```
+- `Obelisk.Substrate.form_smul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_smul_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x y : E) :
+    Obelisk.Substrate.form J x (c • y) = c * Obelisk.Substrate.form J x y
+  ```
+- `Obelisk.Substrate.form_zero_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_zero_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : Obelisk.Substrate.form J 0 x = 0
+  ```
+- `Obelisk.Substrate.form_zero_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_zero_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : Obelisk.Substrate.form J x 0 = 0
+  ```
+
+### ObeliskV6.Analysis.Substrate.FormalReality
+`ObeliskV6/Analysis/Substrate/FormalReality.lean`
+Definitions locked: `FormallyReal`.
+- `Obelisk.Substrate.FormallyReal.eq_zero_of_two_squares` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.FormallyReal.eq_zero_of_two_squares.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x y : E)
+    (hxy : J.mul x x + J.mul y y = 0) : x = 0 ∧ y = 0
+  ```
+- `Obelisk.Substrate.unit_square_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.unit_square_smul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) : J.mul (c • J.e) (c • J.e) = c ^ 2 • J.e
+  ```
+- `Obelisk.Substrate.form_eq_zero_iff_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_eq_zero_iff_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) {u : E} (hu : (J.trace : E → ℝ) u = 0) :
+    Obelisk.Substrate.form J u u = 0 ↔ u = 0
+  ```
+- `Obelisk.Substrate.form_nonneg_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_nonneg_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) {u : E} (hu : (J.trace : E → ℝ) u = 0) :
+    0 ≤ Obelisk.Substrate.form J u u
+  ```
+- `Obelisk.Substrate.form_pos_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_pos_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) {u : E} (hu : (J.trace : E → ℝ) u = 0)
+    (hu0 : u ≠ 0) : 0 < Obelisk.Substrate.form J u u
+  ```
+
+### ObeliskV6.Analysis.Substrate.SpinFactor
+`ObeliskV6/Analysis/Substrate/SpinFactor.lean`
+Definitions locked: `pairLaw`, `Spin3`, `spin3Law`.
+- `Obelisk.Substrate.pairLaw_formallyReal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairLaw_formallyReal : Obelisk.Substrate.FormallyReal Obelisk.Substrate.pairLaw
+  ```
+- `Obelisk.Substrate.spin3Law_formallyReal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3Law_formallyReal : Obelisk.Substrate.FormallyReal Obelisk.Substrate.spin3Law
+  ```
+
+### ObeliskV6.Analysis.Substrate.Metric
+`ObeliskV6/Analysis/Substrate/Metric.lean`
+Definitions locked: `horizontal`, `metric`, `metricCore`, `leftTraceForm`.
+- `Obelisk.Substrate.trace_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.trace_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : (J.trace : E → ℝ) (Obelisk.Substrate.horizontal J x) = 0
+  ```
+- `Obelisk.Substrate.horizontal_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_add.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) :
+    Obelisk.Substrate.horizontal J (x + y) = Obelisk.Substrate.horizontal J x + Obelisk.Substrate.horizontal J y
+  ```
+- `Obelisk.Substrate.horizontal_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_sub.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) :
+    Obelisk.Substrate.horizontal J (x - y) = Obelisk.Substrate.horizontal J x - Obelisk.Substrate.horizontal J y
+  ```
+- `Obelisk.Substrate.horizontal_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_smul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x : E) :
+    Obelisk.Substrate.horizontal J (c • x) = c • Obelisk.Substrate.horizontal J x
+  ```
+- `Obelisk.Substrate.horizontal_e` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_e.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) : Obelisk.Substrate.horizontal J J.e = 0
+  ```
+- `Obelisk.Substrate.horizontal_of_trace_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_of_trace_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {u : E} (hu : (J.trace : E → ℝ) u = 0) : Obelisk.Substrate.horizontal J u = u
+  ```
+- `Obelisk.Substrate.horizontal_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) :
+    Obelisk.Substrate.horizontal J (Obelisk.Substrate.horizontal J x) = Obelisk.Substrate.horizontal J x
+  ```
+- `Obelisk.Substrate.metric_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_comm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x y : E) : Obelisk.Substrate.metric J x y = Obelisk.Substrate.metric J y x
+  ```
+- `Obelisk.Substrate.metric_add_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_add_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) :
+    Obelisk.Substrate.metric J (x + y) z = Obelisk.Substrate.metric J x z + Obelisk.Substrate.metric J y z
+  ```
+- `Obelisk.Substrate.metric_smul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_smul_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x y : E) :
+    Obelisk.Substrate.metric J (c • x) y = c * Obelisk.Substrate.metric J x y
+  ```
+- `Obelisk.Substrate.metric_add_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_add_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z : E) :
+    Obelisk.Substrate.metric J x (y + z) = Obelisk.Substrate.metric J x y + Obelisk.Substrate.metric J x z
+  ```
+- `Obelisk.Substrate.metric_smul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_smul_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (c : ℝ) (x y : E) :
+    Obelisk.Substrate.metric J x (c • y) = c * Obelisk.Substrate.metric J x y
+  ```
+- `Obelisk.Substrate.metric_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_self.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x : E) :
+    Obelisk.Substrate.metric J x x =
+      (J.trace : E → ℝ) x ^ 2 +
+        Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J x)
+  ```
+- `Obelisk.Substrate.metric_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_nonneg.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x : E) :
+    0 ≤ Obelisk.Substrate.metric J x x
+  ```
+- `Obelisk.Substrate.metric_eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_eq_zero_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x : E) :
+    Obelisk.Substrate.metric J x x = 0 ↔ x = 0
+  ```
+- `Obelisk.Substrate.metricCore_inner` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metricCore_inner.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x y : E) :
+    inner ℝ x y = Obelisk.Substrate.metric J x y
+  ```
+- `Obelisk.Substrate.leftTraceForm_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.leftTraceForm_self.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) :
+    Obelisk.Substrate.leftTraceForm J x x =
+      3 *
+        ((J.trace : E → ℝ) x ^ 2 +
+          Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J x))
+  ```
+
+### ObeliskV6.Analysis.Substrate.Spectral
+`ObeliskV6/Analysis/Substrate/Spectral.lean`
+Definitions locked: `spectralIdempotent`.
+- `Obelisk.Substrate.horizontal_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_mul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u v : E) (hu : (J.trace : E → ℝ) u = 0) (hv : (J.trace : E → ℝ) v = 0) :
+    J.mul u v = Obelisk.Substrate.form J u v • J.e
+  ```
+- `Obelisk.Substrate.spectral_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_square.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) : J.mul u u = J.e
+  ```
+- `Obelisk.Substrate.spectral_idempotent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_idempotent.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (hn : Obelisk.Substrate.form J u u = 1)
+    (s : ℝ) (hs : s = 1 ∨ s = -1) :
+    J.mul (Obelisk.Substrate.spectralIdempotent J u s) (Obelisk.Substrate.spectralIdempotent J u s) =
+      Obelisk.Substrate.spectralIdempotent J u s
+  ```
+- `Obelisk.Substrate.spectral_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_sum.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (u : E) : Obelisk.Substrate.spectralIdempotent J u 1 + Obelisk.Substrate.spectralIdempotent J u (-1) = J.e
+  ```
+- `Obelisk.Substrate.spectral_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_orthogonal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    J.mul (Obelisk.Substrate.spectralIdempotent J u 1) (Obelisk.Substrate.spectralIdempotent J u (-1)) = 0
+  ```
+- `Obelisk.Substrate.spectral_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_trace.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (s : ℝ) :
+    (J.trace : E → ℝ) (Obelisk.Substrate.spectralIdempotent J u s) = 1 / 2
+  ```
+- `Obelisk.Substrate.spectral_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (s : ℝ) :
+    Obelisk.Substrate.horizontal J (Obelisk.Substrate.spectralIdempotent J u s) = (s / 2) • u
+  ```
+- `Obelisk.Substrate.spectral_leftTraceForm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_leftTraceForm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (hn : Obelisk.Substrate.form J u u = 1)
+    (s t : ℝ) :
+    Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.spectralIdempotent J u s)
+        (Obelisk.Substrate.spectralIdempotent J u t) =
+      3 * (1 + s * t) / 4
+  ```
+- `Obelisk.Substrate.spectral_leftTraceForm_cross` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_leftTraceForm_cross.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.spectralIdempotent J u 1)
+        (Obelisk.Substrate.spectralIdempotent J u (-1)) =
+      0
+  ```
+- `Obelisk.Substrate.unit_idempotent_cos_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.unit_idempotent_cos_sq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    Obelisk.Substrate.leftTraceForm J J.e (Obelisk.Substrate.spectralIdempotent J u 1) ^ 2 /
+        (Obelisk.Substrate.leftTraceForm J J.e J.e *
+          Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.spectralIdempotent J u 1)
+            (Obelisk.Substrate.spectralIdempotent J u 1)) =
+      1 / 2
+  ```
+
+### ObeliskV6.Analysis.Substrate.Setpoints
+`ObeliskV6/Analysis/Substrate/Setpoints.lean`
+Definitions locked: `Exterior`, `traceSetpoint`, `splitSetpoint`, `traceArm`, `splitArm`.
+- `Obelisk.Substrate.trace_arm_decomposition` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.trace_arm_decomposition.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (lp lm : ℝ) :
+    lp • Obelisk.Substrate.spectralIdempotent J u 1 + lm • Obelisk.Substrate.spectralIdempotent J u (-1) =
+      Obelisk.Substrate.traceSetpoint J u lp lm + Obelisk.Substrate.traceArm J u lp lm
+  ```
+- `Obelisk.Substrate.split_arm_decomposition` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.split_arm_decomposition.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (lp lm : ℝ) :
+    lp • Obelisk.Substrate.spectralIdempotent J u 1 + lm • Obelisk.Substrate.spectralIdempotent J u (-1) =
+      Obelisk.Substrate.splitSetpoint J u lp lm + Obelisk.Substrate.splitArm J u lm
+  ```
+- `Obelisk.Substrate.traceArm_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.traceArm_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (lp lm : ℝ) :
+    Obelisk.Substrate.horizontal J (Obelisk.Substrate.traceArm J u lp lm) = -lm • u
+  ```
+- `Obelisk.Substrate.spectral_difference_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spectral_difference_horizontal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) :
+    Obelisk.Substrate.horizontal J
+        (Obelisk.Substrate.spectralIdempotent J u (-1) - Obelisk.Substrate.spectralIdempotent J u 1) =
+      -u
+  ```
+- `Obelisk.Substrate.traceArm_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.traceArm_trace.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (lp lm : ℝ) :
+    (J.trace : E → ℝ) (Obelisk.Substrate.traceArm J u lp lm) = 0
+  ```
+- `Obelisk.Substrate.traceArm_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.traceArm_form.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (hn : Obelisk.Substrate.form J u u = 1)
+    (lp lm : ℝ) :
+    Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J (Obelisk.Substrate.traceArm J u lp lm))
+        (Obelisk.Substrate.horizontal J (Obelisk.Substrate.traceArm J u lp lm)) =
+      lm ^ 2
+  ```
+- `Obelisk.Substrate.setpoint_arm_norm_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.setpoint_arm_norm_sq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (hn : Obelisk.Substrate.form J u u = 1)
+    (lp lm : ℝ) :
+    Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.traceArm J u lp lm) (Obelisk.Substrate.traceArm J u lp lm) =
+      Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.splitArm J u lm) (Obelisk.Substrate.splitArm J u lm)
+  ```
+- `Obelisk.Substrate.setpoint_arm_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.setpoint_arm_orthogonal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (u : E) (hu : (J.trace : E → ℝ) u = 0) (hn : Obelisk.Substrate.form J u u = 1)
+    (lp lm : ℝ) :
+    Obelisk.Substrate.leftTraceForm J (Obelisk.Substrate.traceArm J u lp lm) (Obelisk.Substrate.splitArm J u lm) = 0
+  ```
+
+### ObeliskV6.Analysis.Substrate.Polarity
+`ObeliskV6/Analysis/Substrate/Polarity.lean`
+Definitions locked: `radius`, `ConeBall`, `CylinderBall`, `Rim`, `lateralRadialSetpoint`, `lateralAxialSetpoint`.
+- `Obelisk.Substrate.radius_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.radius_nonneg.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : 0 ≤ Obelisk.Substrate.radius J x
+  ```
+- `Obelisk.Substrate.radius_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.radius_sq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (h : Obelisk.Substrate.FormallyReal J) (x : E) :
+    Obelisk.Substrate.radius J x ^ 2 =
+      Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J x)
+  ```
+- `Obelisk.Substrate.mem_cone_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mem_cone_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x : E) : x ∈ Obelisk.Substrate.ConeBall J ↔ |(J.trace : E → ℝ) x| + Obelisk.Substrate.radius J x ≤ 1
+  ```
+- `Obelisk.Substrate.mem_cylinder_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mem_cylinder_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) :
+    x ∈ Obelisk.Substrate.CylinderBall J ↔ max |(J.trace : E → ℝ) x| (Obelisk.Substrate.radius J x) ≤ 1
+  ```
+- `Obelisk.Substrate.mem_rim_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mem_rim_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x : E) : x ∈ Obelisk.Substrate.Rim J ↔ (J.trace : E → ℝ) x = 0 ∧ Obelisk.Substrate.radius J x = 1
+  ```
+- `Obelisk.Substrate.cone_subset_cylinder` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_subset_cylinder.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) :
+    x ∈ Obelisk.Substrate.ConeBall J → x ∈ Obelisk.Substrate.CylinderBall J
+  ```
+- `Obelisk.Substrate.rim_subset_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.rim_subset_cone.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : x ∈ Obelisk.Substrate.Rim J → x ∈ Obelisk.Substrate.ConeBall J
+  ```
+- `Obelisk.Substrate.rim_subset_cylinder` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.rim_subset_cylinder.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) : x ∈ Obelisk.Substrate.Rim J → x ∈ Obelisk.Substrate.CylinderBall J
+  ```
+- `Obelisk.Substrate.cone_boundary_subset_cylinder_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_boundary_subset_cylinder_boundary.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) (hx : |(J.trace : E → ℝ) x| + Obelisk.Substrate.radius J x = 1) :
+    max |(J.trace : E → ℝ) x| (Obelisk.Substrate.radius J x) ≤ 1
+  ```
+- `Obelisk.Substrate.cylinder_boundary_subset_cone_boundary_of_rim` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinder_boundary_subset_cone_boundary_of_rim.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x : E) (hx : x ∈ Obelisk.Substrate.Rim J) :
+    |(J.trace : E → ℝ) x| + Obelisk.Substrate.radius J x = 1
+  ```
+- `Obelisk.Substrate.common_rim` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.common_rim.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (J : Obelisk.Substrate.QuadraticLaw E)
+    (x : E) (hr : Obelisk.Substrate.radius J x ≠ 0) (hcone : |(J.trace : E → ℝ) x| + Obelisk.Substrate.radius J x = 1)
+    (hcyl : max |(J.trace : E → ℝ) x| (Obelisk.Substrate.radius J x) = 1) : x ∈ Obelisk.Substrate.Rim J
+  ```
+- `Obelisk.Substrate.cone_radius_eq_one_of_rim` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_radius_eq_one_of_rim.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x : E)
+    (hx : x ∈ Obelisk.Substrate.Rim J) :
+    Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J x) = 1
+  ```
+- `Obelisk.Substrate.lateralRadialSetpoint_on_cone_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.lateralRadialSetpoint_on_cone_boundary.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {α : ℝ} {u : E} (hα0 : 0 ≤ α) (hα1 : α ≤ 1) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    |(J.trace : E → ℝ) (Obelisk.Substrate.lateralRadialSetpoint J α u)| +
+        Obelisk.Substrate.radius J (Obelisk.Substrate.lateralRadialSetpoint J α u) =
+      1
+  ```
+- `Obelisk.Substrate.lateralAxialSetpoint_on_cone_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.lateralAxialSetpoint_on_cone_boundary.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {ρ : ℝ} {u : E} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    |(J.trace : E → ℝ) (Obelisk.Substrate.lateralAxialSetpoint J ρ u)| +
+        Obelisk.Substrate.radius J (Obelisk.Substrate.lateralAxialSetpoint J ρ u) =
+      1
+  ```
+- `Obelisk.Substrate.lateral_setpoint_arms_equal_and_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.lateral_setpoint_arms_equal_and_orthogonal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (α ρ : ℝ) {u : E} (hu : (J.trace : E → ℝ) u = 0)
+    (hn : Obelisk.Substrate.form J u u = 1) :
+    have x := α • J.e + ρ • u;
+    have armR := x - Obelisk.Substrate.lateralRadialSetpoint J α u;
+    have armV := x - Obelisk.Substrate.lateralAxialSetpoint J ρ u;
+    Obelisk.Substrate.leftTraceForm J armR armR = 3 * (α + ρ - 1) ^ 2 ∧
+      Obelisk.Substrate.leftTraceForm J armV armV = 3 * (α + ρ - 1) ^ 2 ∧ Obelisk.Substrate.leftTraceForm J armR armV = 0
+  ```
+
+### ObeliskV6.Analysis.Substrate.Dual
+`ObeliskV6/Analysis/Substrate/Dual.lean`
+- `Obelisk.Substrate.form_add_both` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_add_both.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z w : E) :
+    Obelisk.Substrate.form J (x + y) (z + w) =
+      Obelisk.Substrate.form J x z + Obelisk.Substrate.form J x w + Obelisk.Substrate.form J y z +
+        Obelisk.Substrate.form J y w
+  ```
+- `Obelisk.Substrate.form_sub_both` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_sub_both.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y z w : E) :
+    Obelisk.Substrate.form J (x - y) (z - w) =
+      Obelisk.Substrate.form J x z - Obelisk.Substrate.form J x w - Obelisk.Substrate.form J y z +
+        Obelisk.Substrate.form J y w
+  ```
+- `Obelisk.Substrate.form_neg_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_neg_left.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) : Obelisk.Substrate.form J (-x) y = -Obelisk.Substrate.form J x y
+  ```
+- `Obelisk.Substrate.form_neg_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_neg_right.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (x y : E) : Obelisk.Substrate.form J x (-y) = -Obelisk.Substrate.form J x y
+  ```
+- `Obelisk.Substrate.metric_cauchy_schwarz` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_cauchy_schwarz.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x y : E) :
+    Obelisk.Substrate.metric J x y * Obelisk.Substrate.metric J x y ≤
+      Obelisk.Substrate.metric J x x * Obelisk.Substrate.metric J y y
+  ```
+- `Obelisk.Substrate.form_mul_le_mul_sqrt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_mul_le_mul_sqrt.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) {u v : E} (hu : (J.trace : E → ℝ) u = 0)
+    (hv : (J.trace : E → ℝ) v = 0) :
+    Obelisk.Substrate.form J u v * Obelisk.Substrate.form J u v ≤
+      Obelisk.Substrate.form J u u * Obelisk.Substrate.form J v v
+  ```
+- `Obelisk.Substrate.form_le_radius_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.form_le_radius_mul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (x y : E) :
+    Obelisk.Substrate.form J (Obelisk.Substrate.horizontal J x) (Obelisk.Substrate.horizontal J y) ≤
+      Obelisk.Substrate.radius J x * Obelisk.Substrate.radius J y
+  ```
+- `Obelisk.Substrate.metric_le_of_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.metric_le_of_cone.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) {x y : E}
+    (hx : |(J.trace : E → ℝ) x| + Obelisk.Substrate.radius J x ≤ 1) (hy : y ∈ Obelisk.Substrate.CylinderBall J) :
+    Obelisk.Substrate.metric J x y ≤ 1
+  ```
+- `Obelisk.Substrate.cylinder_iff_polar` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinder_iff_polar.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) (h : Obelisk.Substrate.FormallyReal J) (y : E) :
+    y ∈ Obelisk.Substrate.CylinderBall J ↔ ∀ x ∈ Obelisk.Substrate.ConeBall J, Obelisk.Substrate.metric J x y ≤ 1
+  ```
+
+### ObeliskV6.Analysis.Substrate.Circular
+`ObeliskV6/Analysis/Substrate/Circular.lean`
+Definitions locked: `tangent`, `coneForm`, `cylinderForm`, `coneChart`.
+- `Obelisk.Substrate.spin3_horizontal_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3_horizontal_form (x y : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.form Obelisk.Substrate.spin3Law (Obelisk.Substrate.horizontal Obelisk.Substrate.spin3Law x)
+        (Obelisk.Substrate.horizontal Obelisk.Substrate.spin3Law y) =
+      x.2.1 * y.2.1 + x.2.2 * y.2.2
+  ```
+- `Obelisk.Substrate.spin3_leftTraceForm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3_leftTraceForm (x y : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law x y = 3 * (x.1 * y.1 + x.2.1 * y.2.1 + x.2.2 * y.2.2)
+  ```
+- `Obelisk.Substrate.tangent_inner` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.tangent_inner (a b c a' b' c' : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent a b c)
+        (Obelisk.Substrate.tangent a' b' c') =
+      3 * (a * a' + b * b' + c * c')
+  ```
+- `Obelisk.Substrate.cone_s_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_s_form (s θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent 1 (Real.cos θ) (Real.sin θ))
+        (Obelisk.Substrate.tangent 1 (Real.cos θ) (Real.sin θ)) =
+      6
+  ```
+- `Obelisk.Substrate.cone_s_cross` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_s_cross (s θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent 1 (Real.cos θ) (Real.sin θ))
+        (Obelisk.Substrate.tangent 0 (-s * Real.sin θ) (s * Real.cos θ)) =
+      0
+  ```
+- `Obelisk.Substrate.cone_theta_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cone_theta_form (s θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law
+        (Obelisk.Substrate.tangent 0 (-s * Real.sin θ) (s * Real.cos θ))
+        (Obelisk.Substrate.tangent 0 (-s * Real.sin θ) (s * Real.cos θ)) =
+      3 * s ^ 2
+  ```
+- `Obelisk.Substrate.cylinder_t_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinder_t_form (t θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent 1 0 0)
+        (Obelisk.Substrate.tangent 1 0 0) =
+      3
+  ```
+- `Obelisk.Substrate.cylinder_cross` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinder_cross (t θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent 1 0 0)
+        (Obelisk.Substrate.tangent 0 (-Real.sin θ) (Real.cos θ)) =
+      0
+  ```
+- `Obelisk.Substrate.cylinder_theta_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinder_theta_form (t θ : ℝ) :
+    Obelisk.Substrate.leftTraceForm Obelisk.Substrate.spin3Law (Obelisk.Substrate.tangent 0 (-Real.sin θ) (Real.cos θ))
+        (Obelisk.Substrate.tangent 0 (-Real.sin θ) (Real.cos θ)) =
+      3
+  ```
+- `Obelisk.Substrate.coneForm_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coneForm_det (s : ℝ) (hs : s ≠ 0) :
+    (Obelisk.Substrate.coneForm s).1 * (Obelisk.Substrate.coneForm s).2.2 - (Obelisk.Substrate.coneForm s).2.1 ^ 2 ≠ 0
+  ```
+- `Obelisk.Substrate.cylinderForm_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinderForm_det :
+    Obelisk.Substrate.cylinderForm.1 * Obelisk.Substrate.cylinderForm.2.2 - Obelisk.Substrate.cylinderForm.2.1 ^ 2 ≠ 0
+  ```
+- `Obelisk.Substrate.coneChart_flat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coneChart_flat (s θ : ℝ) (hs : 0 < s) :
+    (Obelisk.Substrate.coneForm s).1 / √6 ^ 2 = 1 ∧ (Obelisk.Substrate.coneForm s).2.2 * √2 ^ 2 / s ^ 2 = 6
+  ```
+- `Obelisk.Substrate.cylinderChart_flat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cylinderChart_flat : Obelisk.Substrate.cylinderForm = (3, 0, 3)
+  ```
+
+### ObeliskV6.Analysis.Substrate.Volumes
+`ObeliskV6/Analysis/Substrate/Volumes.lean`
+Definitions locked: `fromV1`, `spinCone`, `spinCylinder`, `spinHalfBall`, `halfBall`, `spinVolume`.
+- `Obelisk.Substrate.horizontal_norm_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.horizontal_norm_eq (p : ObeliskV1.Point) :
+    ‖p.1‖ =
+      √(((Obelisk.Substrate.fromV1 : ObeliskV1.Point → Obelisk.Substrate.Spin3) p).2.1 ^ 2 +
+          ((Obelisk.Substrate.fromV1 : ObeliskV1.Point → Obelisk.Substrate.Spin3) p).2.2 ^ 2)
+  ```
+- `Obelisk.Substrate.fromV1_continuous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.fromV1_continuous : Continuous (⇑Obelisk.Substrate.fromV1 : ObeliskV1.Point → Obelisk.Substrate.Spin3)
+  ```
+- `Obelisk.Substrate.fromV1_symm_continuous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.fromV1_symm_continuous :
+    Continuous (⇑Obelisk.Substrate.fromV1.symm : Obelisk.Substrate.Spin3 → ObeliskV1.Point)
+  ```
+- `Obelisk.Substrate.spinCone_preimage` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCone_preimage :
+    Obelisk.Substrate.spinCone =
+      (⇑Obelisk.Substrate.fromV1.symm : Obelisk.Substrate.Spin3 → ObeliskV1.Point) ⁻¹' ObeliskV1.cone
+  ```
+- `Obelisk.Substrate.spinCylinder_preimage` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCylinder_preimage :
+    Obelisk.Substrate.spinCylinder =
+      (⇑Obelisk.Substrate.fromV1.symm : Obelisk.Substrate.Spin3 → ObeliskV1.Point) ⁻¹' ObeliskV1.cylinder
+  ```
+- `Obelisk.Substrate.spinHalfBall_preimage` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinHalfBall_preimage :
+    Obelisk.Substrate.spinHalfBall =
+      (⇑Obelisk.Substrate.fromV1.symm : Obelisk.Substrate.Spin3 → ObeliskV1.Point) ⁻¹' Obelisk.Substrate.halfBall
+  ```
+- `Obelisk.Substrate.spinCone_volume` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCone_volume :
+    (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinCone =
+      ENNReal.ofReal (Real.pi / 3)
+  ```
+- `Obelisk.Substrate.spinCylinder_volume` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCylinder_volume :
+    (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinCylinder =
+      ENNReal.ofReal Real.pi
+  ```
+- `Obelisk.Substrate.halfBall_volume` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.halfBall_volume :
+    (MeasureTheory.volume : Set ObeliskV1.Point → ENNReal) Obelisk.Substrate.halfBall = ENNReal.ofReal (2 * Real.pi / 3)
+  ```
+- `Obelisk.Substrate.spinHalfBall_volume` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinHalfBall_volume :
+    (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinHalfBall =
+      ENNReal.ofReal (2 * Real.pi / 3)
+  ```
+- `Obelisk.Substrate.spin_volume_ratio_1_2_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin_volume_ratio_1_2_3 :
+    (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinCone =
+        ENNReal.ofReal (Real.pi / 3) ∧
+      (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinHalfBall =
+          ENNReal.ofReal (2 * Real.pi / 3) ∧
+        (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal) Obelisk.Substrate.spinCylinder =
+          ENNReal.ofReal Real.pi
+  ```
+- `Obelisk.Substrate.spin3_radius_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3_radius_eq (p : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.radius Obelisk.Substrate.spin3Law p = √(p.2.1 ^ 2 + p.2.2 ^ 2)
+  ```
+- `Obelisk.Substrate.spin3_metric_self_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spin3_metric_self_eq (p : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.metric Obelisk.Substrate.spin3Law p p = p.1 ^ 2 + p.2.1 ^ 2 + p.2.2 ^ 2
+  ```
+- `Obelisk.Substrate.spinCone_eq_coneBall` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCone_eq_coneBall :
+    Obelisk.Substrate.spinCone =
+      {p : Obelisk.Substrate.Spin3 |
+        p ∈ Obelisk.Substrate.ConeBall Obelisk.Substrate.spin3Law ∧
+          0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p}
+  ```
+- `Obelisk.Substrate.spinHalfBall_eq_metricBall` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinHalfBall_eq_metricBall :
+    Obelisk.Substrate.spinHalfBall =
+      {p : Obelisk.Substrate.Spin3 |
+        0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p ∧
+          Obelisk.Substrate.metric Obelisk.Substrate.spin3Law p p ≤ 1}
+  ```
+- `Obelisk.Substrate.spinCylinder_eq_cylinderBall` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinCylinder_eq_cylinderBall :
+    Obelisk.Substrate.spinCylinder =
+      {p : Obelisk.Substrate.Spin3 |
+        p ∈ Obelisk.Substrate.CylinderBall Obelisk.Substrate.spin3Law ∧
+          0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p}
+  ```
+- `Obelisk.Substrate.derived_volume_1_2_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.derived_volume_1_2_3 :
+    (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal)
+          {p : Obelisk.Substrate.Spin3 |
+            p ∈ Obelisk.Substrate.ConeBall Obelisk.Substrate.spin3Law ∧
+              0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p} =
+        ENNReal.ofReal (Real.pi / 3) ∧
+      (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal)
+            {p : Obelisk.Substrate.Spin3 |
+              0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p ∧
+                Obelisk.Substrate.metric Obelisk.Substrate.spin3Law p p ≤ 1} =
+          ENNReal.ofReal (2 * Real.pi / 3) ∧
+        (Obelisk.Substrate.spinVolume : Set Obelisk.Substrate.Spin3 → ENNReal)
+            {p : Obelisk.Substrate.Spin3 |
+              p ∈ Obelisk.Substrate.CylinderBall Obelisk.Substrate.spin3Law ∧
+                0 ≤ (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) p} =
+          ENNReal.ofReal Real.pi
   ```
