@@ -415,3 +415,583 @@ info: ObeliskV6.Tables.ones_positive :
 -/
 #guard_msgs in
 #check ObeliskV6.Tables.ones_positive
+
+/-! ## ObeliskV6.Tables — `ObeliskV6/Tables.lean` -/
+
+/--
+info: def ObeliskV6.Tables.S : Nat → (Nat → Int) → Int :=
+fun (x : Nat) (x_1 : Nat → Int) => Nat.brecOn (motive := fun (x : Nat) => (Nat → Int) → Int) x ObeliskV6.Tables.S._f x_1
+-/
+#guard_msgs in
+#print ObeliskV6.Tables.S
+
+/--
+info: 'ObeliskV6.Tables.S_ext' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_ext
+
+/--
+info: ObeliskV6.Tables.S_ext {k : Nat} {f g : Nat → Int} (h : ∀ (i : Nat), i < k → f i = g i) :
+  ObeliskV6.Tables.S k f = ObeliskV6.Tables.S k g
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_ext
+
+/--
+info: 'ObeliskV6.Tables.S_add' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_add
+
+/--
+info: ObeliskV6.Tables.S_add (k : Nat) (f g : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => f i + g i) = ObeliskV6.Tables.S k f + ObeliskV6.Tables.S k g
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_add
+
+/--
+info: 'ObeliskV6.Tables.S_neg' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_neg
+
+/--
+info: ObeliskV6.Tables.S_neg (k : Nat) (f : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => -f i) = -ObeliskV6.Tables.S k f
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_neg
+
+/--
+info: 'ObeliskV6.Tables.S_sub' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_sub
+
+/--
+info: ObeliskV6.Tables.S_sub (k : Nat) (f g : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => f i - g i) = ObeliskV6.Tables.S k f - ObeliskV6.Tables.S k g
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_sub
+
+/--
+info: 'ObeliskV6.Tables.S_mul' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_mul
+
+/--
+info: ObeliskV6.Tables.S_mul (k : Nat) (c : Int) (f : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => c * f i) = c * ObeliskV6.Tables.S k f
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_mul
+
+/--
+info: 'ObeliskV6.Tables.S_mul_right' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_mul_right
+
+/--
+info: ObeliskV6.Tables.S_mul_right (k : Nat) (c : Int) (f : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => f i * c) = ObeliskV6.Tables.S k f * c
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_mul_right
+
+/--
+info: 'ObeliskV6.Tables.S_ind' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_ind
+
+/--
+info: ObeliskV6.Tables.S_ind (k j : Nat) :
+  (ObeliskV6.Tables.S k fun (b : Nat) => if b = j then 1 else 0) = if j < k then 1 else 0
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_ind
+
+/--
+info: 'ObeliskV6.Tables.S_const' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_const
+
+/--
+info: ObeliskV6.Tables.S_const (k : Nat) (c : Int) : (ObeliskV6.Tables.S k fun (x : Nat) => c) = (↑k : Int) * c
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_const
+
+/--
+info: 'ObeliskV6.Tables.S_zero' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_zero
+
+/--
+info: ObeliskV6.Tables.S_zero (k : Nat) : (ObeliskV6.Tables.S k fun (x : Nat) => 0) = 0
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_zero
+
+/--
+info: 'ObeliskV6.Tables.S_pick' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_pick
+
+/--
+info: ObeliskV6.Tables.S_pick (k a : Nat) (f : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => (if a = i then 1 else 0) * f i) = if a < k then f a else 0
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_pick
+
+/--
+info: 'ObeliskV6.Tables.S_pick'' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_pick'
+
+/--
+info: ObeliskV6.Tables.S_pick' (k a : Nat) (f : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => f i * if a = i then 1 else 0) = if a < k then f a else 0
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_pick'
+
+/--
+info: 'ObeliskV6.Tables.S_swap' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_swap
+
+/--
+info: ObeliskV6.Tables.S_swap (k l : Nat) (f : Nat → Nat → Int) :
+  (ObeliskV6.Tables.S k fun (b : Nat) => ObeliskV6.Tables.S l fun (i : Nat) => f i b) =
+    ObeliskV6.Tables.S l fun (i : Nat) => ObeliskV6.Tables.S k fun (b : Nat) => f i b
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_swap
+
+/--
+info: 'ObeliskV6.Tables.comb_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.comb_eval
+
+/--
+info: ObeliskV6.Tables.comb_eval (m : Nat) (c : Nat → Nat → Int) (a b : Nat) :
+  ObeliskV6.Tables.comb m c a b =
+    ((ObeliskV6.Tables.ind (a < m) * ObeliskV6.Tables.ind (b < m) * c a b -
+          ObeliskV6.Tables.ind (a < m) * ObeliskV6.Tables.ind (b = m) * ObeliskV6.Tables.S m fun (j : Nat) => c a j) -
+        ObeliskV6.Tables.ind (a = m) * ObeliskV6.Tables.ind (b < m) * ObeliskV6.Tables.S m fun (i : Nat) => c i b) +
+      ObeliskV6.Tables.ind (a = m) * ObeliskV6.Tables.ind (b = m) *
+        ObeliskV6.Tables.S m fun (i : Nat) => ObeliskV6.Tables.S m fun (j : Nat) => c i j
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.comb_eval
+
+/--
+info: 'ObeliskV6.Tables.S_dprod' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_dprod
+
+/--
+info: ObeliskV6.Tables.S_dprod (n m : Nat) (a b : Nat → Int) :
+  (ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S m fun (k : Nat) => a i * b k) =
+    ObeliskV6.Tables.S n a * ObeliskV6.Tables.S m b
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_dprod
+
+/--
+info: 'ObeliskV6.Tables.S_diag' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_diag
+
+/--
+info: ObeliskV6.Tables.S_diag (n : Nat) (g : Nat → Nat → Int) :
+  (ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => if i = k then g i k else 0) =
+    ObeliskV6.Tables.S n fun (i : Nat) => g i i
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_diag
+
+/--
+info: 'ObeliskV6.Tables.S_tri' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_tri
+
+/--
+info: ObeliskV6.Tables.S_tri (n : Nat) (g : Nat → Nat → Int) :
+  (ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => g i k) =
+    ((ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => if i < k then g i k else 0) +
+        ObeliskV6.Tables.S n fun (i : Nat) => g i i) +
+      ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => if i < k then g k i else 0
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_tri
+
+/--
+info: 'ObeliskV6.Tables.S_pairs' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_pairs
+
+/--
+info: ObeliskV6.Tables.S_pairs (n : Nat) (g : Nat → Nat → Int) :
+  (ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => if i < k then g i k + g k i else 0) =
+    (ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => g i k) -
+      ObeliskV6.Tables.S n fun (i : Nat) => g i i
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_pairs
+
+/--
+info: 'ObeliskV6.Tables.sq_nonneg'' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.sq_nonneg'
+
+/--
+info: ObeliskV6.Tables.sq_nonneg' (x : Int) : 0 ≤ x * x
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.sq_nonneg'
+
+/--
+info: 'ObeliskV6.Tables.S_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_nonneg
+
+/--
+info: ObeliskV6.Tables.S_nonneg {k : Nat} {f : Nat → Int} (h : ∀ (i : Nat), i < k → 0 ≤ f i) : 0 ≤ ObeliskV6.Tables.S k f
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_nonneg
+
+/--
+info: 'ObeliskV6.Tables.S_sq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_sq_add
+
+/--
+info: ObeliskV6.Tables.S_sq_add (k : Nat) (x y : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => (x i + y i) * (x i + y i)) =
+    ((ObeliskV6.Tables.S k fun (i : Nat) => x i * x i) + 2 * ObeliskV6.Tables.S k fun (i : Nat) => x i * y i) +
+      ObeliskV6.Tables.S k fun (i : Nat) => y i * y i
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_sq_add
+
+/--
+info: 'ObeliskV6.Tables.S_add3' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_add3
+
+/--
+info: ObeliskV6.Tables.S_add3 (k : Nat) (f g h : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => f i + 2 * g i + h i) =
+    ObeliskV6.Tables.S k f + 2 * ObeliskV6.Tables.S k g + ObeliskV6.Tables.S k h
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_add3
+
+/--
+info: 'ObeliskV6.Tables.B_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.B_formula
+
+/--
+info: ObeliskV6.Tables.B_formula (n : Nat) (t u : Nat → Nat → Int) :
+  2 * ObeliskV6.Tables.B n t u =
+    ((2 * (ObeliskV6.Tables.total n t * ObeliskV6.Tables.total n u) -
+          2 * ObeliskV6.Tables.S n fun (a : Nat) => ObeliskV6.Tables.rowSum n t a * ObeliskV6.Tables.rowSum n u a) -
+        2 * ObeliskV6.Tables.S n fun (b : Nat) => ObeliskV6.Tables.colSum n t b * ObeliskV6.Tables.colSum n u b) +
+      2 * ObeliskV6.Tables.S n fun (a : Nat) => ObeliskV6.Tables.S n fun (b : Nat) => t a b * u a b
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.B_formula
+
+/--
+info: 'ObeliskV6.Tables.S_row_tot' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_row_tot
+
+/--
+info: ObeliskV6.Tables.S_row_tot (n : Nat) (x : Int) (s : Nat → Int) :
+  (ObeliskV6.Tables.S n fun (b : Nat) => x + s b) = (↑n : Int) * x + ObeliskV6.Tables.S n s
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_row_tot
+
+/--
+info: 'ObeliskV6.Tables.S_col_tot' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_col_tot
+
+/--
+info: ObeliskV6.Tables.S_col_tot (n : Nat) (r : Nat → Int) (y : Int) :
+  (ObeliskV6.Tables.S n fun (a : Nat) => r a + y) = ObeliskV6.Tables.S n r + (↑n : Int) * y
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_col_tot
+
+/--
+info: 'ObeliskV6.Tables.S_aff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_aff
+
+/--
+info: ObeliskV6.Tables.S_aff (k : Nat) (c d : Int) (f : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => c * f i + d) = c * ObeliskV6.Tables.S k f + (↑k : Int) * d
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_aff
+
+/--
+info: 'ObeliskV6.Tables.S_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_quad
+
+/--
+info: ObeliskV6.Tables.S_quad (k : Nat) (c d : Int) (f : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => (c * f i + d) * (c * f i + d)) =
+    (c * c * ObeliskV6.Tables.S k fun (i : Nat) => f i * f i) + 2 * c * d * ObeliskV6.Tables.S k f + (↑k : Int) * d * d
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_quad
+
+/--
+info: 'ObeliskV6.Tables.S_quad'' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_quad'
+
+/--
+info: ObeliskV6.Tables.S_quad' (k : Nat) (c d : Int) (f : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (i : Nat) => (d + c * f i) * (d + c * f i)) =
+    (c * c * ObeliskV6.Tables.S k fun (i : Nat) => f i * f i) + 2 * c * d * ObeliskV6.Tables.S k f + (↑k : Int) * d * d
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_quad'
+
+/--
+info: 'ObeliskV6.Tables.S_inner_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_inner_sq
+
+/--
+info: ObeliskV6.Tables.S_inner_sq (k : Nat) (x : Int) (s : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (b : Nat) => (x + s b) * (x + s b)) =
+    (ObeliskV6.Tables.S k fun (b : Nat) => s b * s b) + 2 * x * ObeliskV6.Tables.S k s + (↑k : Int) * x * x
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_inner_sq
+
+/--
+info: 'ObeliskV6.Tables.S_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_outer
+
+/--
+info: ObeliskV6.Tables.S_outer {n' : Int} (k : Nat) (A B : Int) (r : Nat → Int) :
+  (ObeliskV6.Tables.S k fun (a : Nat) => A + 2 * r a * B + n' * r a * r a) =
+    (↑k : Int) * A + 2 * B * ObeliskV6.Tables.S k r + n' * ObeliskV6.Tables.S k fun (a : Nat) => r a * r a
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_outer
+
+/--
+info: def ObeliskV6.Tables.permAux : (Nat → Nat → Int) → Nat → Nat → List Nat → Int :=
+fun (t : Nat → Nat → Int) (x x_1 : Nat) (x_2 : List Nat) =>
+  Nat.brecOn (motive := fun (x : Nat) => Nat → List Nat → Int) x (ObeliskV6.Tables.permAux._f t) x_1 x_2
+-/
+#guard_msgs in
+#print ObeliskV6.Tables.permAux
+
+/--
+info: def ObeliskV6.Tables.fact : Nat → Nat :=
+fun (x : Nat) => Nat.brecOn x ObeliskV6.Tables.fact._f
+-/
+#guard_msgs in
+#print ObeliskV6.Tables.fact
+
+/--
+info: 'ObeliskV6.Tables.lsum_cons' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.lsum_cons
+
+/--
+info: ObeliskV6.Tables.lsum_cons (x : Nat) (l : List Nat) (g : Nat → Int) :
+  ObeliskV6.Tables.lsum (x :: l) g = g x + ObeliskV6.Tables.lsum l g
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.lsum_cons
+
+/--
+info: 'ObeliskV6.Tables.lsum_congr' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.lsum_congr
+
+/--
+info: ObeliskV6.Tables.lsum_congr {l : List Nat} {f g : Nat → Int} (h : ∀ (c : Nat), c ∈ l → f c = g c) :
+  ObeliskV6.Tables.lsum l f = ObeliskV6.Tables.lsum l g
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.lsum_congr
+
+/--
+info: 'ObeliskV6.Tables.lsum_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.lsum_const
+
+/--
+info: ObeliskV6.Tables.lsum_const (l : List Nat) (v : Int) :
+  (ObeliskV6.Tables.lsum l fun (x : Nat) => v) = (↑l.length : Int) * v
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.lsum_const
+
+/--
+info: 'ObeliskV6.Tables.lsum_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.lsum_mul_right
+
+/--
+info: ObeliskV6.Tables.lsum_mul_right (l : List Nat) (g : Nat → Int) (k : Int) :
+  (ObeliskV6.Tables.lsum l fun (c : Nat) => g c * k) = ObeliskV6.Tables.lsum l g * k
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.lsum_mul_right
+
+/--
+info: 'ObeliskV6.Tables.lsum_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.lsum_erase
+
+/--
+info: ObeliskV6.Tables.lsum_erase {l : List Nat} {c : Nat} (g : Nat → Int) (hc : c ∈ l) :
+  ObeliskV6.Tables.lsum l g = g c + ObeliskV6.Tables.lsum (l.erase c) g
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.lsum_erase
+
+/--
+info: 'ObeliskV6.Tables.lsum_append1' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.lsum_append1
+
+/--
+info: ObeliskV6.Tables.lsum_append1 (l : List Nat) (x : Nat) (g : Nat → Int) :
+  ObeliskV6.Tables.lsum (l ++ [x]) g = ObeliskV6.Tables.lsum l g + g x
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.lsum_append1
+
+/--
+info: 'ObeliskV6.Tables.lsum_range' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.lsum_range
+
+/--
+info: ObeliskV6.Tables.lsum_range (n : Nat) (g : Nat → Int) : ObeliskV6.Tables.lsum (List.range n) g = ObeliskV6.Tables.S n g
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.lsum_range
+
+/--
+info: 'ObeliskV6.Tables.lsum_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.lsum_pairs
+
+/--
+info: ObeliskV6.Tables.lsum_pairs (l : List Nat) (f g : Nat → Int) (k B : Int) :
+  (ObeliskV6.Tables.lsum l fun (c : Nat) => f c * (k * (B - g c))) =
+    k * (ObeliskV6.Tables.lsum l f * B - ObeliskV6.Tables.lsum l fun (c : Nat) => f c * g c)
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.lsum_pairs
+
+/--
+info: 'ObeliskV6.Tables.ones_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.ones_perm
+
+/--
+info: ObeliskV6.Tables.ones_perm (t : Nat → Nat → Int) (k row : Nat) (cols : List Nat) :
+  (∀ (r c : Nat), row ≤ r → t r c = 1) →
+    cols.length = k → ObeliskV6.Tables.permAux t k row cols = (↑(ObeliskV6.Tables.fact k) : Int)
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.ones_perm
+
+/--
+info: 'ObeliskV6.Tables.perm_two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.perm_two_rows
+
+/--
+info: ObeliskV6.Tables.perm_two_rows (m : Nat) (t : Nat → Nat → Int) (ht : ∀ (r c : Nat), 2 ≤ r → t r c = 1) :
+  ObeliskV6.Tables.perm (m + 2) t =
+    (↑(ObeliskV6.Tables.fact m) : Int) *
+      (ObeliskV6.Tables.lsum (List.range (m + 2)) (t 0) * ObeliskV6.Tables.lsum (List.range (m + 2)) (t 1) -
+        ObeliskV6.Tables.lsum (List.range (m + 2)) fun (c : Nat) => t 0 c * t 1 c)
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.perm_two_rows
+
+/--
+info: 'ObeliskV6.Tables.S_tail2' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.S_tail2
+
+/--
+info: ObeliskV6.Tables.S_tail2 (m : Nat) (f : Nat → Int) (h : ∀ (j : Nat), 2 ≤ j → f j = 1) :
+  ObeliskV6.Tables.S (m + 2) f = f 0 + f 1 + (↑m : Int)
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.S_tail2
+
+/--
+info: 'ObeliskV6.Tables.ops_far' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Tables.ops_far
+
+/--
+info: ObeliskV6.Tables.ops_far (s : Int) (r c : Nat) (h : 2 ≤ r ∨ 2 ≤ c) : ObeliskV6.Tables.onesPlusSquare s r c = 1
+-/
+#guard_msgs in
+#check ObeliskV6.Tables.ops_far

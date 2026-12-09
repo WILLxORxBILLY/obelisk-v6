@@ -32,7 +32,7 @@ the meridian plane `ℝ J.e ⊕ ℝ (μ p.θ)` with apex at the origin `0 ∈ E`
    `Obelisk.swap p = (1 - h, θ, 1 - r)` acts identically as Jordan left-multiplication
    `J.mul (μ p.θ)` by the meridian unit `μ p.θ` (fixing the `c₊` boundary ray `Γ₀` and negating the
    `c₋` eigenvalue).
-3. **Domain dictionary (`onLateralInterface_iff_rank_one`, `inInterior_norm_pos`,
+3. **Domain dictionary (`onLateralInterface_spectral`, `inInterior_norm_pos`,
    `isCell_norm_nonpos`, `inStrictExterior_to_substrate_exterior`)**: `InInterior`,
    `OnLateralInterface`, `IsCell`, and `InStrictExterior` translate into the sign of `λ₋ = 1 - h - r`
    (and of `J.norm`), mapping `Obelisk.InStrictExterior` into `Obelisk.Substrate.Exterior`, with

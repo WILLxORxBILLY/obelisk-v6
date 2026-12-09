@@ -19,7 +19,7 @@ In `M_4 = (ℤ/4)⁸` (`d = 4` blocks `(a₁,a₂,a₃,a₄; b₁,b₂,b₃,b₄
      `β(ν, c) ≡ q(c) (mod 4)` for all `256` words `c ∈ orbit475`.
 
 2. **Exact all-weight algebraic Witten index (`Z₁₁ = 288`, removing the `(q³, q̄³)` truncation):**
-   * `orbit475_ramond_polynomial_square`: summing `(-1)^{q(c)/2} Π_{i=1}^4 T_{(cᵢ+νᵢ) mod 4, (c_{4+i}+ν_{4+i}) mod 4}`
+   * `orbit475_monomial_census` and `orbit475_grouped_eq_square`: summing `(-1)^{q(c)/2} Π_{i=1}^4 T_{(cᵢ+νᵢ) mod 4, (c_{4+i}+ν_{4+i}) mod 4}`
      over all `256` words of `orbit475` cancels every odd-coset block `T_{0,1}, T_{1,2}` and
      collapses identically to `8 · ((T₀₀ + T₂₂) · T₀₂ − 2 · T₁₁ · T₁₃)²`.
    * `orbit475_witten_index_all_weights`: substituting the exact `D₃*` half-period theta blocks

@@ -17,7 +17,8 @@ from layers import LAYERS, PRIM  # the declared order; `Smoke` is not a result a
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 BLOCK = re.compile(r"/--\ninfo: (.*?)\n-/\n#guard_msgs in\n(#\w+(?: \w+)?) (\S+)\n", re.S)
-SECTION = re.compile(r"/-! ## (.*?) — `(.*?)` -/\n")
+# Two header forms exist in the guard files: `## Title — `path`` and the older `## `path``.
+SECTION = re.compile(r"/-! ## (?:(.*?) — `(.*?)`|`(.*?)`) -/\n")
 STANDARD = ["propext", "Classical.choice", "Quot.sound"]
 CITED = re.compile(r"ObeliskV6\.(?:Cited\.[\w.]+|Analysis\.Bethe\.NarangPerkins45)")
 
@@ -43,8 +44,9 @@ def read(layer: str):
                 order.append(name) if name not in order else None
             else:
                 defs.append(name)
-        out.append((m.group(1) if m else layer, m.group(2) if m else "", defs,
-                    [(n, stmt.get(n, ""), axioms.get(n)) for n in order]))
+        title = (m.group(1) or m.group(3)) if m else layer
+        path = (m.group(2) or m.group(3)) if m else ""
+        out.append((title, path, defs, [(n, stmt.get(n, ""), axioms.get(n)) for n in order]))
     return out
 
 
@@ -60,12 +62,23 @@ def cited_hypotheses(statement: str):
 
 def render():
     body, n_def, n_thm, n_cond, bad = [], 0, 0, 0, []
+    # Some modules are guarded twice (an older block and a later whole-module block). Every block
+    # is checked by the build, but a name is listed and counted here once, at its first entry.
+    seen_def, seen_thm, repeats = set(), set(), 0
     for layer in [PRIM] + [name for name, _ in LAYERS]:
         sections = read(layer)
         if not sections:
             continue
         body.append(f"\n## {layer}\n")
         for title, path, defs, thms in sections:
+            repeats += len(defs) + len(thms)
+            defs = [d for d in dict.fromkeys(defs) if d not in seen_def]
+            thms = [t for t in thms if t[0] not in seen_thm]
+            seen_def.update(defs)
+            seen_thm.update(n for n, _, _ in thms)
+            repeats -= len(defs) + len(thms)
+            if not defs and not thms:
+                continue
             body.append(f"\n### {title}\n")
             if path:
                 body.append(f"`{path}`\n")
@@ -104,6 +117,8 @@ def render():
     ]
     for b in bad:
         print("  VIOLATION", b)
+    if repeats and "--check" not in sys.argv:
+        print(f"wall: {repeats} guard entries repeat an earlier one; each name is listed and counted once")
     return "\n".join(head) + "".join(body), bool(bad)
 
 

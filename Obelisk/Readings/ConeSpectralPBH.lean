@@ -31,7 +31,8 @@ meridian pooled sensor `finePooled`, cone defect `coneD`, single-sheet operators
    * Unconditional PBH closure of `sheetLE 2` and `sheetLE 3` (`sheetLE_pbh_n2`, `sheetLE_pbh_n3`).
 4. **General-`n` Triangular Spectral-Restriction & Partial PBH Closure for `sheetLIT`**:
    * Backward-in-`q` parameterization forces any blind nonzero-eigenvalue pair `(λ, v)` to satisfy
-     `φ(2j + 3) * λ + φ(8(j + 1)) = 0` for some `0 ≤ j < n - 1` (`sheetLIT_blind_no_other_eigenvalue`).
+     `φ(2j + 3) * λ + φ(8(j + 1)) = 0` for some `0 ≤ j < n - 1` (`sheetLIT_blind_eigenvalue_restriction`,
+     which states it together with the lower-`j` exclusion below as `n ≤ 2j + 2`).
    * Exact exclusion of `0 ≤ j ≤ (n - 3)/2` (`sheetLIT_blind_lower_j_eq_zero`) via anti-diagonal
      support vanishing and single-term `triP` nonvanishing at `k = 2j + 2`.
    * Unconditional PBH closure of `sheetLIT 2` (`sheetLIT_pbh_n2`) and full two-sheet `Cone3D(2)`

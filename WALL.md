@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9208 theorems, 2996 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9194 theorems, 2933 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -2163,7 +2163,7 @@ Definitions locked: `det2`, `chart`, `detAt`.
 
 ### Reading: the block [[1 − h, r], [r, 1 − h]] of a point, its permanent and Bethe value
 `Obelisk/Readings/Block.lean`
-Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`, `om`, `mul2`, `Psd2`, `endpointRatio`, `InClosedCylinder`, `spatialPair`, `RingWeighted`, `UniformWeighted`, `pairDeparture`, `State`, `pooled`, `toPartners`, `sqRadius`, `sqDistApexCart`, `halfTurn`, `reading`, `InConeCart`, `secondMoment`, `contractSample`, `evolve`, `transcript`, `mul`, `smul`, `e`, `sy`, `sx`, `c`, `s1`, `r`, `r3`, `s2`, `elts`, `mul`, `inv`, `act`, `probe`, `decode`, `inH`, `inKlein`, `coset`, `card`, `inConjugate`, `depthBelowA`, `throughA`, `siteReading`, `transfer`, `MirrorOrbit`, `mirrorOrbit`, `orbitPairTest`, `flux`, `transportRate`, `pairedReading`, `pooledMean`, `mirrorEdge`, `fourBinPreparation`, `mirrorStretch`, `annulus`, `affineIntegral`, `exteriorMass`, `interiorMass`, `archimedesRadiusSq`, `archimedesInverseSq`, `exteriorHeightMass`, `exteriorHeightMoment`, `jet`, `perturbation`, `density`, `slicePrimitive`, `chartSq`, `blockDet`, `cellBox`, `BlochFor`, `run`, `foldNext`, `foldPrev`, `foldQ`, `FoldPattern`, `foldHeatRows`, `foldRowAction`, `foldBesselRow`, `equalHalfFoldKernelConjecture`, `q`, `atGrid`, `g`, `w`, `t`, `x`, `d`, `sum`, `y`, `B`, `E`, `Ai`, `Aj`, `border`, `rect`, `D`, `interiorShare`, `exteriorShare`, `normalTurn`, `generatorTurn`, `sheetResidual`, `pairInvariant`, `hiddenJet`, `clearedGenerator`, `tau`, `shear`, `swap`, `IsDelta`, `IsDeltaPrime`, `nb`, `prodL`, `fold`, `temp`, `sealedL`, `mode`, `wall`, `linearPart`, `secondPart`, `flux`, `bulkRow`, `sealRow`, `interiorRow`, `coupledTick`, `coupledTicks`, `weightedSetpointPort`, `portPencil`, `squaredFoldDifference`, `foldHomogeneous`, `sumBelow`, `pairingDim`, `Invertible`, `isingN`, `ising`, `spectator`, `coupled`, `mode`, `line`, `squares`, `laplacian`, `law`, `spin3`, `dot`, `bump`, `sumTo`, `unit`, `mode`, `wall`, `flux`, `entry`, `msum`, `mmul`, `jmul`, `E`, `num`, `B`, `tr`, `perm2`, `perm3`, `sigma2_3`, `balanced`, `blockDet`, `Amt`, `walkInit`, `walkStep`, `walk`, `tot`, `kappa`, `arrivalBy`, `unitCell`, `distanceSq`, `reflected`, `foldedRatio`, `reflectLine`, `signedSlice`, `dualSlice`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `Bounded`, `Crossed`, `touches`, `Cone`, `three`, `Adm`, `cv`, `ValidE`, `tN`, `tc`, `fc`, `tsw`, `exch`, `dep`, `lab`, `admits`, `InstLegal`, `bools`, `nonadjL`, `good`, `tupleOf`, `Mat`, `states`, `single1`, `Hm`, `Pm`, `sumL`, `mmul`, `msub`, `comm`, `adPow`, `entry`, `dfact`, `H1`, `M1_0`, `M1_1`, `H2`, `M2_0`, `M2_1`, `M2_2`, `M2_3`, `H3`, `M3_0`, `M3_1`, `M3_2`, `M3_3`, `M3_4`, `M3_5`, `H4`, `M4_0`, `M4_1`, `M4_2`, `M4_3`, `M4_4`, `M4_5`, `M4_6`, `M4_7`, `H5`, `M5_0`, `M5_1`, `M5_2`, `M5_3`, `M5_4`, `M5_5`, `M5_6`, `M5_7`, `M5_8`, `M5_9`, `xs`, `ys`, `AdmR`, `OneExchange`, `OneBit`, `maskT`, `oneBitT`, `Vec`, `Mat`, `V2`, `M2`, `TV`, `sum`, `mv`, `dotK`, `app2`, `dotV`, `one2`, `tens`, `kron`, `addT`, `dotT`, `sysT`, `sysK`, `Fm`, `mm`, `PiP`, `Zm`, `e0`, `e1`, `q0`, `q1`, `HK2`, `h2`, `b2`, `Hterm`, `rd`, `rd1`, `zflip`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `trivialAlg`, `onlyZeroAlg`, `listAlg`, `chainAdj`, `chainH`, `ipS`, `ip`, `lk`, `Comb`, `InSpan`, `port`, `coef`, `gated`, `Hpow`, `sg`, `bit`, `psiA`, `psiB`, `psi`, `cs2`, `ss16`, `zz`, `Oz`, `m2`, `g2`, `Hl`, `aAB`, `sw12`, `Hs`, `Ht`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `transcript`, `sumRange`, `par`, `cross`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `OpSupp`, `maj`, `single`, `fZero`, `fBr`, `FSupp`, `fsingle`, `MSt`, `gsum`, `coefC`, `gprod`, `readC`, `pairVal`, `ovl`, `herm`, `pairF`, `A4`, `B4`, `C4`, `B4plus`, `G`, `R`, `adj`, `tm`, `Lsep`, `Lint`, `Lcpl`, `Hsep`, `Hint`, `Hcpl`, `port`, `P04`, `adF`, `adPowF`, `A6`, `B6`, `C6`, `readW`, `wRe`, `wIm`, `onG`, `Bounded`, `rho2`, `sg`, `prodL`, `tswap`, `Psi`, `d4`, `u4`, `ofL`, `bits`, `Vec`, `sumF`, `ipV`, `zeroV`, `vec`, `admL`, `legalL`, `swapL`, `P10`, `Herm`, `G`, `gadd`, `gmul`, `gconj`, `gI`, `gneg`, `gsmul`, `ip`, `tpOf`, `nmOf`, `tp`, `nm`, `realV`, `par`, `cross`, `sgn`, `MSt`, `gsum`, `coefC`, `ovl`, `A4`, `B4`, `C4`, `L`, `State`, `Term`, `dot`, `ofList`, `LA`, `LB`, `LC`, `ovlS`, `aA`, `aB`, `aC`, `gact`, `gstr`, `e`, `sAi`, `sBi`, `sCi`, `sA`, `sB`, `sC`, `pauliExp`, `Tm`, `applyT`, `Bounded`, `touches`, `rho2`, `L`, `State`, `Term`, `dot`, `sgn`, `kap`, `step`, `read`, `ofList`, `LA`, `LB`, `LC`, `rA`, `rB`, `rC`, `swap2`, `Zq`, `portZ0`, `Hpure`, `it`, `tr`, `nbhd`, `ball`, `IsLocal`, `adjSep`, `adjSym`, `L`, `State`, `Term`, `dot`, `sgn`, `kap`, `step`, `read`, `sys`, `relabel`, `tmap`, `pi12`, `ofList`, `LA`, `LB`, `LC`, `rA`, `rB`, `rC`, `swap2`, `Zq`, `portZ0`, `portX0`, `portZ0Z1`, `Hsym`, `Hpure`, `Hdep`, `Hxx`, `Hsep`, `driveZ0`, `zeroD`, `tr`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `comap`, `Bounded`, `touches`, `Cone`, `rho2`, `depthOf`, `cellOf`, `cellAlg`, `shared`, `eb`, `siteFac`, `unitsCoeff`, `swapOp`, `T01`, `T12`, `Hswap`, `Z0`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `adj`, `edgeMask`, `chainLabels`, `term`, `chainH`, `zOp`, `adF`, `adPowF`, `front`, `L`, `State`, `Term`, `dot`, `sgn`, `kap`, `step`, `read`, `sys`, `ofList`, `LA`, `LB`, `LC`, `rA`, `rB`, `rC`, `swap2`, `Zq`, `portZ0`, `portX0`, `portW0`, `Sg`, `chi`, `fixedBy`, `tau`, `it`, `tr`, `Eig`, `exH`, `ZSW12`, `Hcoup`, `Hdep`, `portX0W1`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `comap`, `Bounded`, `touches`, `Cone`, `rho2`, `sg`, `prodL`, `tswap`, `Psi`, `Adm`, `Legal`, `amp`, `swapAll`, `swap2`, `ent`, `swapBits`, `Hend`, `fI`, `pairsI`, `ZL0`, `dI`, `uI`, `d4`, `u4`, `ofL`, `KV`, `admB`, `bits`, `legalSwap01`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `transcript`, `adj`, `Lsep`, `tm`, `Hsep`, `Z0`, `St`, `LA`, `LB`, `LC`, `readF`, `read`, `on03`, `adF`, `adPowF`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `Adm`, `Site`, `Supp`, `adjP`, `adjAll`, `start`, `rho2`, `P235`, `Inv235`, `cm`, `cn`, `SInv`, `P4569`, `Cfg`, `Vec`, `VOp`, `upd`, `vzero`, `vadd`, `vneg`, `oZero`, `oAdd`, `oNeg`, `oComp`, `oBr`, `munit`, `Additive`, `Comm`, `unitAlg`, `swapRow`, `swapOp`, `S23`, `S35`, `Hop`, `port`, `σt`, `vt`, `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `Adm`, `touches`, `LegalSwap`, `Window`, `rho2`, `rho3`, `Walk`, `Bits`, `CubeEdge`, `OddWeight`, `MirrorEdge`, `Prep`, `radialRecord`, `verticalRecord`, `prepP`, `prepQ`, `Word`, `State`, `combine`, `part`, `dot`, `normSq`, `action`.
+Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`, `om`, `mul2`, `Psd2`.
 - `Obelisk.Readings.Block.perm_eq` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -2454,6 +2454,9 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
         (Obelisk.Readings.Block.block pt).snd.snd.snd ↔
       pt.r ≤ 1 - pt.h
   ```
+
+### Obelisk/Recovery.lean
+`Obelisk/Recovery.lean`
 - `Obelisk.recovery_iff_constant_on_fibres` (axioms: Classical.choice)
 
   ```lean
@@ -2461,6 +2464,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     (∃ (decode : { y : Y // ∃ (x : X), read x = y } → Z), ∀ (x : X), decode ⟨read x, ⋯⟩ = target x) ↔
       ∀ (x x' : X), read x = read x' → target x = target x'
   ```
+
+### Obelisk/EndpointGains.lean
+`Obelisk/EndpointGains.lean`
+Definitions locked: `endpointRatio`.
 - `Obelisk.product_weight_cancels` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -2485,6 +2492,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     have d := j / 2;
     Obelisk.endpointRatio a b c d = 1 ∧ Obelisk.endpointRatio a ((b + c) / 2) ((b + c) / 2) d = 16 / 25
   ```
+
+### Obelisk/DualNorms.lean
+`Obelisk/DualNorms.lean`
+Definitions locked: `InClosedCylinder`, `spatialPair`.
 - `Obelisk.cone_unit_ball` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -2559,6 +2570,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
   Obelisk.top_disk_approached {Θ : Type} (r : Rat) (θ : Θ) (hr : 0 ≤ r) (hr1 : r ≤ 1) (ε : Rat) (hε : 0 < ε) :
     ∃ (q : Obelisk.Pt Rat Θ), q.r = r ∧ q.θ = θ ∧ (Obelisk.InCone q ∨ Obelisk.IsCell q) ∧ 0 < 1 - q.h ∧ 1 - q.h < ε
   ```
+
+### Obelisk/Readings/Hierarchy.lean
+`Obelisk/Readings/Hierarchy.lean`
+Definitions locked: `RingWeighted`, `UniformWeighted`, `pairDeparture`.
 - `Obelisk.meridional_partner_departure` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -2589,6 +2604,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
   ```lean
   Obelisk.flat_not_ringWeighted : ¬Obelisk.RingWeighted (Obelisk.FlatMeridianPt Rat)
   ```
+
+### Obelisk/Readings/Obstructions.lean
+`Obelisk/Readings/Obstructions.lean`
+Definitions locked: `State`, `pooled`, `toPartners`, `sqRadius`, `sqDistApexCart`, `halfTurn`, `reading`, `InConeCart`, `secondMoment`, `contractSample`.
 - `Obelisk.pooled_blind_to_partner_relabel` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -2760,6 +2779,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     (hpos : ∀ (e : Rat × Obelisk.Pt Rat Θ), e ∈ s → 0 ≤ e.fst) (h : Obelisk.secondMoment s = 0)
     (e : Rat × Obelisk.Pt Rat Θ) : e ∈ s → e.fst * Obelisk.sqDistApex e.snd = 0
   ```
+
+### Obelisk/Readings/BlindEvolution.lean
+`Obelisk/Readings/BlindEvolution.lean`
+Definitions locked: `evolve`, `transcript`.
 - `Obelisk.evolve_commutes` (axioms: propext)
 
   ```lean
@@ -2816,6 +2839,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     (sumRead : ∀ (u v : X), read (u + v) = read u + read v) (negRead : ∀ (v : X), read (-v) = -read v) (n : Nat) (x δ : X)
     (odd : s δ = -δ) : read (Obelisk.evolve step n (x + δ)) = read (Obelisk.evolve step n x)
   ```
+
+### Obelisk/Readings/MeridianSymmetry.lean
+`Obelisk/Readings/MeridianSymmetry.lean`
+Definitions locked: `mul`, `smul`, `e`, `sy`, `sx`, `c`, `s1`, `r`, `r3`, `s2`, `elts`, `mul`, `inv`, `act`, `probe`, `decode`, `inH`, `inKlein`, `coset`, `card`, `inConjugate`, `depthBelowA`, `throughA`.
 - `Obelisk.MeridianSymmetry.Sign.mul_assoc` (axioms: none)
 
   ```lean
@@ -3176,6 +3203,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
                   (Obelisk.halfTurn (Obelisk.MeridianSymmetry.throughA p)).u = -y ∧
                     (Obelisk.halfTurn (Obelisk.MeridianSymmetry.throughA p)).v = 0
   ```
+
+### Obelisk/Readings/MirrorQuotient.lean
+`Obelisk/Readings/MirrorQuotient.lean`
+Definitions locked: `siteReading`, `transfer`, `MirrorOrbit`, `mirrorOrbit`, `orbitPairTest`.
 - `Obelisk.siteReading_transfer` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -3192,6 +3223,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
         Obelisk.siteReading test (Obelisk.transfer p (Obelisk.Meridional2D.partner p) a s) = Obelisk.siteReading test s) ↔
       ∃ (f : Obelisk.MirrorOrbit H → α), ∀ (p : H), test p = f (Obelisk.mirrorOrbit p)
   ```
+
+### Obelisk/Readings/FiniteTransport.lean
+`Obelisk/Readings/FiniteTransport.lean`
+Definitions locked: `flux`, `transportRate`, `pairedReading`, `pooledMean`, `mirrorEdge`.
 - `Obelisk.reading_transportRate` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -3224,6 +3259,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     Obelisk.pooledMean w (Obelisk.transportRate (List.map (Obelisk.mirrorEdge vol g) reps ++ edges) vol amount) =
       Obelisk.pooledMean w (Obelisk.transportRate edges vol amount)
   ```
+
+### Obelisk/Readings/Counterexamples.lean
+`Obelisk/Readings/Counterexamples.lean`
+Definitions locked: `fourBinPreparation`.
 - `Obelisk.asymmetric_reading_detects_mirror_exchange` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -3253,6 +3292,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
         ∀ (s : Obelisk.State (Obelisk.FlatMeridianPt Rat) Rat),
           (f fun (w : Rat → Rat) => Obelisk.pooledMean w s) = Obelisk.pairedReading (fun (x1 x2 : Rat) => x1 * x2) s
   ```
+
+### Obelisk/Readings/SurfaceReading.lean
+`Obelisk/Readings/SurfaceReading.lean`
+Definitions locked: `mirrorStretch`.
 - `Obelisk.mirror_stretch_reciprocal` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -3300,6 +3343,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     (read fun (p : { p : Obelisk.Pt Rat Θ // Obelisk.OnLateralInterface p }) => base p.val + f p.val) =
       read fun (p : { p : Obelisk.Pt Rat Θ // Obelisk.OnLateralInterface p }) => base p.val
   ```
+
+### Obelisk/Readings/VolumeLaws.lean
+`Obelisk/Readings/VolumeLaws.lean`
+Definitions locked: `annulus`, `affineIntegral`, `exteriorMass`, `interiorMass`, `archimedesRadiusSq`, `archimedesInverseSq`, `exteriorHeightMass`, `exteriorHeightMoment`.
 - `Obelisk.Volume.cylindrical_ratio_slices` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -3426,6 +3473,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
         Obelisk.Volume.affineIntegral 0 1 0 1 = 3 * Obelisk.Volume.interiorMass 1 1 ∧
           Obelisk.Volume.interiorMass 1 1 + Obelisk.Volume.exteriorMass 1 1 = Obelisk.Volume.affineIntegral 0 1 0 1
   ```
+
+### Obelisk/Readings/InteriorGradients.lean
+`Obelisk/Readings/InteriorGradients.lean`
+Definitions locked: `jet`, `perturbation`, `density`, `slicePrimitive`.
 - `Obelisk.InteriorGradient.interior_jet` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -3494,6 +3545,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
                   true ↔
                 0 < e * (Obelisk.InteriorGradient.jet (1 / 5) (Obelisk.InteriorGradient.perturbation (2 / 5))).snd)
   ```
+
+### Obelisk/Readings/ArchimedesChart.lean
+`Obelisk/Readings/ArchimedesChart.lean`
+Definitions locked: `chartSq`, `blockDet`, `cellBox`.
 - `Obelisk.ArchimedesChart.chart_distance` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -3601,6 +3656,9 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     (iso : ∀ (p q : Rat), a ≤ p → p ≤ b → a ≤ q → q ≤ b → (g p - g q) ^ 2 = (p - q) ^ 2) :
     (∀ (q : Rat), a ≤ q → q ≤ b → g q = g a + (q - a)) ∨ ∀ (q : Rat), a ≤ q → q ≤ b → g q = g a - (q - a)
   ```
+
+### Obelisk/Readings/BandIdentity.lean
+`Obelisk/Readings/BandIdentity.lean`
 - `Obelisk.coherent_strip_swap` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -3625,6 +3683,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     g * (x * a + y * c) * (h * (u * b + v * d)) - g * (x * b + y * d) * (h * (u * a + v * c)) =
       g * h * (a * d - b * c) * (x * v - y * u)
   ```
+
+### Obelisk/Readings/BlochHalfBall.lean
+`Obelisk/Readings/BlochHalfBall.lean`
+Definitions locked: `BlochFor`.
 - `Obelisk.BlochHalfBall.transverseSq_eq_departure_mul` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -3668,6 +3730,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
   Obelisk.BlochHalfBall.blochFor_sampleCell :
     Obelisk.BlochHalfBall.BlochFor Obelisk.sampleCell (1 / 2) (1 / 4) (1 / 2) ∧ Obelisk.IsCell Obelisk.sampleCell
   ```
+
+### Obelisk/Readings/Ceiling.lean
+`Obelisk/Readings/Ceiling.lean`
+Definitions locked: `run`.
 - `Obelisk.Ceiling.intertwined_readings` (axioms: propext)
 
   ```lean
@@ -3703,6 +3769,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
   Obelisk.Ceiling.two_node_chain_pos (a0 a1 lam : Rat) (h0 : 0 < a0) (h1 : 0 < a1) (hl : 0 < lam) :
     0 < a0 * (a0 + a1) ∧ 0 < a1 * (a0 + a1) ∧ 0 < lam * a0 * a1
   ```
+
+### Obelisk/Readings/FoldKernel.lean
+`Obelisk/Readings/FoldKernel.lean`
+Definitions locked: `foldNext`, `foldPrev`, `foldQ`, `FoldPattern`, `foldHeatRows`, `foldRowAction`, `foldBesselRow`, `equalHalfFoldKernelConjecture`.
 - `Obelisk.fold_hidden_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -3736,6 +3806,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
                 (∀ (i : Fin (n + 1)), f (Obelisk.foldNext i) i + f i (Obelisk.foldPrev i) = 2 * f i i) →
                   ∃ (c : Rat), ∀ (j : Fin (n + 1)), f 0 j = c
   ```
+
+### Obelisk/Readings/EqualHalfGrid.lean
+`Obelisk/Readings/EqualHalfGrid.lean`
+Definitions locked: `q`, `atGrid`, `g`, `w`, `t`, `x`, `d`, `sum`, `y`, `B`, `E`, `Ai`, `Aj`, `border`, `rect`, `D`.
 - `Obelisk.EqualHalfGrid.q_diff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -4003,6 +4077,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     (safe : ∀ (i j : Fin (n + 1)), j ≤ i → (Obelisk.foldHeatRows f i j).fst = (Obelisk.foldHeatRows f i j).snd) :
     ∃ (c : Rat), ∀ (i j : Fin (n + 1)), f i j = c
   ```
+
+### Obelisk/Readings/FortyFive.lean
+`Obelisk/Readings/FortyFive.lean`
+Definitions locked: `interiorShare`, `exteriorShare`, `normalTurn`, `generatorTurn`, `sheetResidual`, `pairInvariant`, `hiddenJet`, `clearedGenerator`.
 - `Obelisk.FortyFive.two_ne_zero` (axioms: propext)
 
   ```lean
@@ -4301,6 +4379,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     (hA : A ≠ 0) (e : Nat → Nat → α) :
     (∀ (i j : Nat), A * e i (j + 1) = B * e (i + 1) j) ↔ ∀ (i j : Nat), e i j * A ^ j = e (i + j) 0 * B ^ j
   ```
+
+### Obelisk/Readings/MirrorCoupling.lean
+`Obelisk/Readings/MirrorCoupling.lean`
+Definitions locked: `tau`, `shear`, `swap`, `IsDelta`, `IsDeltaPrime`.
 - `Obelisk.MirrorCoupling.defect_coeff_X` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -4350,6 +4432,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     Obelisk.MirrorCoupling.IsDeltaPrime β (β, 1, 0, -1) ∧
       ¬Obelisk.MirrorCoupling.IsDeltaPrime β (Obelisk.MirrorCoupling.tau ρ (β, 1, 0, -1))
   ```
+
+### Obelisk/Readings/PairFold.lean
+`Obelisk/Readings/PairFold.lean`
+Definitions locked: `nb`, `prodL`, `fold`, `temp`, `sealedL`.
 - `Obelisk.PairFold.fold_intertwines` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -4376,6 +4462,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
   Obelisk.PairFold.quadratic_split (x y : Rat) :
     x ^ 2 + y ^ 2 = x ^ 2 + y ^ 2 ∧ y ^ 2 - x ^ 2 = (y - x) * (y + x) ∧ (y - x) ^ 2 = x ^ 2 + y ^ 2 - 2 * (x * y)
   ```
+
+### Obelisk/Readings/SealedApex.lean
+`Obelisk/Readings/SealedApex.lean`
+Definitions locked: `mode`, `wall`, `linearPart`, `secondPart`, `flux`, `bulkRow`, `sealRow`, `interiorRow`.
 - `Obelisk.SealedApex.harmonic` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -4441,6 +4531,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
   Obelisk.SealedApex.integrated_lattice_residual (n i : Nat) (away : i + 1 < n) :
     (Obelisk.SealedApex.interiorRow n i i true fun (a b : Rat) => a * b) = -1 / 12
   ```
+
+### Obelisk/Readings/SetpointSignal.lean
+`Obelisk/Readings/SetpointSignal.lean`
+Definitions locked: `coupledTick`, `coupledTicks`, `weightedSetpointPort`, `portPencil`.
 - `Obelisk.setpoint_signal_factors` (axioms: none)
 
   ```lean
@@ -4558,6 +4652,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
         Obelisk.portPencil h port (fun (x : X → Rat) (x_1 : X) => 0) back inside drive (e, fun (x : Y) => 0)) :
     (port t.fst = fun (x : Z) => 0) ∧ t.snd = fun (x : Y) => 0
   ```
+
+### Obelisk/Readings/SmoothFold.lean
+`Obelisk/Readings/SmoothFold.lean`
+Definitions locked: `squaredFoldDifference`, `foldHomogeneous`.
 - `Obelisk.squared_fold_kernel_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -4577,6 +4675,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
   Obelisk.smooth_fold_axis_balance (y slope curvature : Rat) :
     2 * slope + (2 * slope + 4 * y ^ 2 * curvature) + 2 * slope = 4 * slope + (2 * slope + 4 * y ^ 2 * curvature)
   ```
+
+### Obelisk/Readings/NonInvertibility.lean
+`Obelisk/Readings/NonInvertibility.lean`
+Definitions locked: `sumBelow`, `pairingDim`, `Invertible`, `isingN`, `ising`.
 - `Obelisk.Sandwich.sumBelow_ge_first` (axioms: propext, Quot.sound)
 
   ```lean
@@ -4611,6 +4713,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
   ```lean
   Obelisk.Sandwich.ising_psi_invertible : Obelisk.Sandwich.ising.Invertible 2
   ```
+
+### Obelisk/Readings/Spectator.lean
+`Obelisk/Readings/Spectator.lean`
+Definitions locked: `spectator`, `coupled`.
 - `Obelisk.Sandwich.spectator_reads` (axioms: propext)
 
   ```lean
@@ -4634,6 +4740,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     Obelisk.Sandwich.coupled.read (Obelisk.Sandwich.coupled.run (0, 0) [0]) ≠
       Obelisk.Sandwich.coupled.read (Obelisk.Sandwich.coupled.run (0, 1) [0])
   ```
+
+### Obelisk/Readings/SealedJordan.lean
+`Obelisk/Readings/SealedJordan.lean`
+Definitions locked: `mode`, `line`, `squares`, `laplacian`, `law`, `spin3`, `dot`, `bump`, `sumTo`, `unit`, `mode`, `wall`, `flux`, `entry`, `msum`, `mmul`, `jmul`, `E`, `num`, `B`, `tr`.
 - `Obelisk.SealedJordan.form_add_right` (axioms: none)
 
   ```lean
@@ -4990,6 +5100,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
               Obelisk.SealedJordan.Sym.jmul n (Obelisk.SealedJordan.Sym.B i j) (Obelisk.SealedJordan.Sym.B i j) k l) =
       if k = l ∧ k < n then (Obelisk.SealedJordan.Sym.num n + 1) / 2 else 0
   ```
+
+### Obelisk/Readings/PermanentLevel.lean
+`Obelisk/Readings/PermanentLevel.lean`
+Definitions locked: `perm2`, `perm3`, `sigma2_3`, `balanced`, `blockDet`.
 - `Obelisk.PermanentCone.perm2_expand` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -5080,6 +5194,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
         (1 + s * i) (1 + s * (-1 + i)) (1 + s * -i) (1 + s * 1) =
       6
   ```
+
+### Obelisk/Readings/Walk.lean
+`Obelisk/Readings/Walk.lean`
+Definitions locked: `Amt`, `walkInit`, `walkStep`, `walk`, `tot`, `kappa`, `arrivalBy`, `unitCell`.
 - `Obelisk.walk_support` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -5162,6 +5280,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     Obelisk.arrivalBy (Obelisk.kappa a pD pX) (Obelisk.unitCell 0 0) k s =
       Obelisk.arrivalBy (Obelisk.kappa a pD pX) (fun (x x_1 : Nat) => 0) k s
   ```
+
+### Obelisk/Readings/SlopeMetric.lean
+`Obelisk/Readings/SlopeMetric.lean`
+Definitions locked: `distanceSq`, `reflected`, `foldedRatio`, `reflectLine`, `signedSlice`, `dualSlice`.
 - `Obelisk.Slope.isometry_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -5268,6 +5390,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
       ((∀ (p : Obelisk.Pt Rat Θ), Obelisk.Slope.slopeSwap m m⁻¹ p = Obelisk.Slope.reflectLine m p) ↔ m = 1) ∧
         ((∀ (r D : Rat), Obelisk.Slope.dualSlice 1 m r D ↔ Obelisk.Slope.signedSlice m r D) ↔ m = 1)
   ```
+
+### Obelisk/Readings/Pairing/CellSites.lean
+`Obelisk/Readings/Pairing/CellSites.lean`
+Definitions locked: `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `Bounded`, `Crossed`, `touches`, `Cone`, `three`.
 - `ObeliskPairing.CellSites.Locality.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -5393,6 +5519,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
         k (fun (s : Nat) => s = 1) u) :
     u ≤ 3 ^ k
   ```
+
+### Obelisk/Readings/Pairing/Chain.lean
+`Obelisk/Readings/Pairing/Chain.lean`
+Definitions locked: `Adm`, `cv`, `ValidE`, `tN`, `tc`, `fc`, `tsw`, `exch`, `dep`, `lab`, `admits`, `InstLegal`, `bools`, `nonadjL`, `good`, `tupleOf`, `Mat`, `states`, `single1`, `Hm`, `Pm`, `sumL`, `mmul`, `msub`, `comm`, `adPow`, `entry`, `dfact`, `H1`, `M1_0`, `M1_1`, `H2`, `M2_0`, `M2_1`, `M2_2`, `M2_3`, `H3`, `M3_0`, `M3_1`, `M3_2`, `M3_3`, `M3_4`, `M3_5`, `H4`, `M4_0`, `M4_1`, `M4_2`, `M4_3`, `M4_4`, `M4_5`, `M4_6`, `M4_7`, `H5`, `M5_0`, `M5_1`, `M5_2`, `M5_3`, `M5_4`, `M5_5`, `M5_6`, `M5_7`, `M5_8`, `M5_9`, `xs`, `ys`, `AdmR`, `OneExchange`, `OneBit`, `maskT`, `oneBitT`.
 - `ObeliskPairing.Chain.Chain.cv_of` (axioms: none)
 
   ```lean
@@ -6290,6 +6420,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
             ObeliskPairing.Chain.Chain.maskT (ObeliskPairing.Chain.Chain.tupleOf (ObeliskPairing.Chain.Chain.fc c'))) =
         true
   ```
+
+### Obelisk/Readings/Pairing/FMove.lean
+`Obelisk/Readings/Pairing/FMove.lean`
+Definitions locked: `Vec`, `Mat`, `V2`, `M2`, `TV`, `sum`, `mv`, `dotK`, `app2`, `dotV`, `one2`, `tens`, `kron`, `addT`, `dotT`, `sysT`, `sysK`, `Fm`, `mm`, `PiP`, `Zm`, `e0`, `e1`, `q0`, `q1`, `HK2`, `h2`, `b2`, `Hterm`, `rd`, `rd1`, `zflip`.
 - `ObeliskPairing.FMove.FMove.list_sum_mul` (axioms: propext)
 
   ```lean
@@ -6708,6 +6842,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
               (ObeliskPairing.FMove.FMove.tens pK ObeliskPairing.FMove.FMove.q0)).run
           (ObeliskPairing.FMove.FMove.tens y ObeliskPairing.FMove.FMove.q0) us)
   ```
+
+### Obelisk/Readings/Pairing/LocalityCounterexamples.lean
+`Obelisk/Readings/Pairing/LocalityCounterexamples.lean`
+Definitions locked: `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `trivialAlg`, `onlyZeroAlg`, `listAlg`, `chainAdj`, `chainH`.
 - `ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -6824,6 +6962,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     ¬ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal
         ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.chainAdj fun (s : Nat) => s = 0 ∨ s = 1 ∨ s = 2
   ```
+
+### Obelisk/Readings/Pairing/Locked.lean
+`Obelisk/Readings/Pairing/Locked.lean`
+Definitions locked: `ipS`, `ip`, `lk`, `Comb`, `InSpan`, `port`, `coef`, `gated`, `Hpow`, `sg`, `bit`, `psiA`, `psiB`, `psi`, `cs2`, `ss16`, `zz`, `Oz`, `m2`, `g2`, `Hl`, `aAB`, `sw12`, `Hs`, `Ht`.
 - `ObeliskPairing.Locked.Locked.sum_map_zero` (axioms: propext)
 
   ```lean
@@ -7117,6 +7259,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
                 (ObeliskPairing.Locked.Locked.Ht ObeliskPairing.Locked.Locked.aAB)) =
             -20
   ```
+
+### Obelisk/Readings/Pairing/Majorana.lean
+`Obelisk/Readings/Pairing/Majorana.lean`
+Definitions locked: `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `transcript`, `sumRange`, `par`, `cross`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `OpSupp`, `maj`, `single`, `fZero`, `fBr`, `FSupp`, `fsingle`, `MSt`, `gsum`, `coefC`, `gprod`, `readC`, `pairVal`, `ovl`, `herm`, `pairF`, `A4`, `B4`, `C4`, `B4plus`, `G`, `R`, `adj`, `tm`, `Lsep`, `Lint`, `Lcpl`, `Hsep`, `Hint`, `Hcpl`, `port`, `P04`, `adF`, `adPowF`, `A6`, `B6`, `C6`, `readW`, `wRe`, `wIm`, `onG`.
 - `ObeliskPairing.Majorana.Majorana.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -7789,6 +7935,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
                 ObeliskPairing.Majorana.Majorana.Hcpl 2 ObeliskPairing.Majorana.Majorana.port) =
             0
   ```
+
+### Obelisk/Readings/Pairing/NoGate.lean
+`Obelisk/Readings/Pairing/NoGate.lean`
+Definitions locked: `Bounded`, `rho2`, `sg`, `prodL`, `tswap`, `Psi`, `d4`, `u4`, `ofL`, `bits`, `Vec`, `sumF`, `ipV`, `zeroV`, `vec`, `admL`, `legalL`, `swapL`, `P10`, `Herm`.
 - `ObeliskPairing.NoGate.NoGate.no_hermitian_gate` (axioms: none)
 
   ```lean
@@ -7886,6 +8036,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
           ObeliskPairing.NoGate.NoGate.vec (ObeliskPairing.NoGate.NoGate.swapL 0 1 [0, 1, 2, 3]) ∧
         T (ObeliskPairing.NoGate.NoGate.vec [0, 2, 1, 3]) = ObeliskPairing.NoGate.NoGate.zeroV)
   ```
+
+### Obelisk/Readings/Pairing/NoLink.lean
+`Obelisk/Readings/Pairing/NoLink.lean`
+Definitions locked: `G`, `gadd`, `gmul`, `gconj`, `gI`, `gneg`, `gsmul`, `ip`, `tpOf`, `nmOf`, `tp`, `nm`, `realV`, `par`, `cross`, `sgn`, `MSt`, `gsum`, `coefC`, `ovl`, `A4`, `B4`, `C4`, `L`, `State`, `Term`, `dot`, `ofList`, `LA`, `LB`, `LC`, `ovlS`, `aA`, `aB`, `aC`, `gact`, `gstr`, `e`, `sAi`, `sBi`, `sCi`, `sA`, `sB`, `sC`, `pauliExp`, `Tm`, `applyT`.
 - `ObeliskPairing.NoLink.NoLink.maj_density_half` (axioms: propext)
 
   ```lean
@@ -8120,6 +8274,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
               ObeliskPairing.NoLink.NoLink.nm (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aA) *
                 ObeliskPairing.NoLink.NoLink.nm (ObeliskPairing.NoLink.NoLink.applyT ObeliskPairing.NoLink.NoLink.aB)
   ```
+
+### Obelisk/Readings/Pairing/PairingCounterexamples.lean
+`Obelisk/Readings/Pairing/PairingCounterexamples.lean`
+Definitions locked: `Bounded`, `touches`, `rho2`, `L`, `State`, `Term`, `dot`, `sgn`, `kap`, `step`, `read`, `ofList`, `LA`, `LB`, `LC`, `rA`, `rB`, `rC`, `swap2`, `Zq`, `portZ0`, `Hpure`, `it`, `tr`, `nbhd`, `ball`, `IsLocal`, `adjSep`, `adjSym`.
 - `ObeliskPairing.PairingCounterexamples.PairingCounterexamples.common_value_touches` (axioms: none)
 
   ```lean
@@ -8246,6 +8404,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
             ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rB k =
           0
   ```
+
+### Obelisk/Readings/Pairing/PairingSpectator.lean
+`Obelisk/Readings/Pairing/PairingSpectator.lean`
+Definitions locked: `L`, `State`, `Term`, `dot`, `sgn`, `kap`, `step`, `read`, `sys`, `relabel`, `tmap`, `pi12`, `ofList`, `LA`, `LB`, `LC`, `rA`, `rB`, `rC`, `swap2`, `Zq`, `portZ0`, `portX0`, `portZ0Z1`, `Hsym`, `Hpure`, `Hdep`, `Hxx`, `Hsep`, `driveZ0`, `zeroD`, `tr`.
 - `ObeliskPairing.PairingSpectator.Spectator.spectator` (axioms: propext)
 
   ```lean
@@ -8486,6 +8648,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
           ObeliskPairing.PairingSpectator.Spectator.portZ0 ObeliskPairing.PairingSpectator.Spectator.rC 2 =
         -4
   ```
+
+### Obelisk/Readings/Pairing/Pairings.lean
+`Obelisk/Readings/Pairing/Pairings.lean`
+Definitions locked: `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `comap`, `Bounded`, `touches`, `Cone`, `rho2`, `depthOf`, `cellOf`, `cellAlg`, `shared`, `eb`, `siteFac`, `unitsCoeff`, `swapOp`, `T01`, `T12`, `Hswap`, `Z0`.
 - `ObeliskPairing.Pairings.Pairings.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -8790,6 +8956,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
   ObeliskPairing.Pairings.Pairings.swap_Z0_reaches_partner :
     ObeliskPairing.Pairings.Pairings.Acts 27 1 3 ∧ ObeliskPairing.Pairings.Pairings.cellOf 3 = 3
   ```
+
+### Obelisk/Readings/Pairing/PauliInstance.lean
+`Obelisk/Readings/Pairing/PauliInstance.lean`
+Definitions locked: `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `adj`, `edgeMask`, `chainLabels`, `term`, `chainH`, `zOp`, `adF`, `adPowF`, `front`.
 - `ObeliskPairing.PauliInstance.LocalityInstance.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -9184,6 +9354,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
           (ObeliskPairing.PauliInstance.LocalityInstance.zOp 6))
         fun (s : Nat) => s ≤ 2
   ```
+
+### Obelisk/Readings/Pairing/SignOdd.lean
+`Obelisk/Readings/Pairing/SignOdd.lean`
+Definitions locked: `L`, `State`, `Term`, `dot`, `sgn`, `kap`, `step`, `read`, `sys`, `ofList`, `LA`, `LB`, `LC`, `rA`, `rB`, `rC`, `swap2`, `Zq`, `portZ0`, `portX0`, `portW0`, `Sg`, `chi`, `fixedBy`, `tau`, `it`, `tr`, `Eig`, `exH`, `ZSW12`, `Hcoup`, `Hdep`, `portX0W1`.
 - `ObeliskPairing.SignOdd.SignOdd.dot_xor_left` (axioms: propext)
 
   ```lean
@@ -9623,6 +9797,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
           ObeliskPairing.SignOdd.SignOdd.rA 1 =
         -2
   ```
+
+### Obelisk/Readings/Pairing/SingletBridge.lean
+`Obelisk/Readings/Pairing/SingletBridge.lean`
+Definitions locked: `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `comap`, `Bounded`, `touches`, `Cone`, `rho2`, `sg`, `prodL`, `tswap`, `Psi`, `Adm`, `Legal`, `amp`, `swapAll`, `swap2`, `ent`, `swapBits`, `Hend`, `fI`, `pairsI`, `ZL0`, `dI`, `uI`, `d4`, `u4`, `ofL`, `KV`, `admB`, `bits`, `legalSwap01`.
 - `ObeliskPairing.SingletBridge.Bridge.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -10078,6 +10256,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
         (ObeliskPairing.SingletBridge.Bridge.bits 7) (ObeliskPairing.SingletBridge.Bridge.bits 4) =
       0
   ```
+
+### Obelisk/Readings/Pairing/SupportApplied.lean
+`Obelisk/Readings/Pairing/SupportApplied.lean`
+Definitions locked: `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `sumRange`, `boxSum`, `dot`, `sgn`, `kap`, `opZero`, `opAdd`, `brTerm`, `opBr`, `Acts`, `OpSupp`, `pauli`, `single`, `transcript`, `adj`, `Lsep`, `tm`, `Hsep`, `Z0`, `St`, `LA`, `LB`, `LC`, `readF`, `read`, `on03`, `adF`, `adPowF`.
 - `ObeliskPairing.SupportApplied.SupportApplied.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -10467,6 +10649,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
             ObeliskPairing.SupportApplied.SupportApplied.Hsep 2 ObeliskPairing.SupportApplied.SupportApplied.Z0) =
         -16
   ```
+
+### Obelisk/Readings/Pairing/ValueSites.lean
+`Obelisk/Readings/Pairing/ValueSites.lean`
+Definitions locked: `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `Adm`, `Site`, `Supp`, `adjP`, `adjAll`, `start`, `rho2`, `P235`, `Inv235`, `cm`, `cn`, `SInv`, `P4569`, `Cfg`, `Vec`, `VOp`, `upd`, `vzero`, `vadd`, `vneg`, `oZero`, `oAdd`, `oNeg`, `oComp`, `oBr`, `munit`, `Additive`, `Comm`, `unitAlg`, `swapRow`, `swapOp`, `S23`, `S35`, `Hop`, `port`, `σt`, `vt`.
 - `ObeliskPairing.ValueSites.ValueSites.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -10828,6 +11014,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
         ObeliskPairing.ValueSites.ValueSites.Hop ObeliskPairing.ValueSites.ValueSites.port ≠
       ObeliskPairing.ValueSites.ValueSites.oZero
   ```
+
+### Obelisk/Readings/Pairing/ValueWindow.lean
+`Obelisk/Readings/Pairing/ValueWindow.lean`
+Definitions locked: `nbhd`, `ball`, `IsLocal`, `ad`, `adPow`, `Adm`, `touches`, `LegalSwap`, `Window`, `rho2`, `rho3`.
 - `ObeliskPairing.ValueWindow.Locality.ad_supp` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -10960,6 +11150,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
   ObeliskPairing.ValueWindow.ValueWindow.nw_1_3 :
     ¬ObeliskPairing.ValueWindow.ValueWindow.Window ObeliskPairing.ValueWindow.ValueWindow.rho3 1 3
   ```
+
+### Obelisk/Readings/EdgeParity.lean
+`Obelisk/Readings/EdgeParity.lean`
+Definitions locked: `Walk`, `Bits`, `CubeEdge`, `OddWeight`, `MirrorEdge`.
 - `Obelisk.EdgeParity.walk_parity` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -10989,12 +11183,19 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (label : Obelisk.Pt α Θ → Bool) (p : Obelisk.Pt α Θ)
     (hp : Obelisk.OnLateralInterface p) : label (Obelisk.swap p) ≠ !label p
   ```
+
+### Obelisk/Readings/ReturnedArrival.lean
+`Obelisk/Readings/ReturnedArrival.lean`
 - `Obelisk.ReturnedArrival.first_bin_arrival` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   Obelisk.ReturnedArrival.first_bin_arrival (e : Nat → Nat → Rat) (a pD pX : Rat) (empty0 : e 0 1 = 0)
     (empty1 : e 1 2 = 0) : Obelisk.arrivalBy (Obelisk.kappa a pD pX) e 2 1 = pX * e 2 3
   ```
+
+### Obelisk/Readings/SetpointPairing.lean
+`Obelisk/Readings/SetpointPairing.lean`
+Definitions locked: `Prep`, `radialRecord`, `verticalRecord`, `prepP`, `prepQ`.
 - `Obelisk.SetpointPairing.setpoint_pairing_without_labels` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -11018,6 +11219,10 @@ Definitions locked: `det2`, `block`, `colSwap`, `perm`, `det`, `bethe2`, `bethe`
     [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (b c : α) (θ : Θ) (hcb : c < b) :
     ¬Obelisk.IsCell (Obelisk.ofPair b c θ)
   ```
+
+### Obelisk/Readings/CliffordCube.lean
+`Obelisk/Readings/CliffordCube.lean`
+Definitions locked: `Word`, `State`, `combine`, `part`, `dot`, `normSq`, `action`.
 - `Obelisk.CliffordCube.action_linear` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -15149,6 +15354,80 @@ Definitions locked: `S`, `lift`, `fsum`.
     (↑(ObeliskV6.Sums.fsum n f) : Rat) = ObeliskV6.Sums.fsum n fun (b : Fin n) => (↑(f b) : Rat)
   ```
 
+### ObeliskV6.Sums
+`ObeliskV6/Sums.lean`
+- `ObeliskV6.Sums.S_succ` (axioms: none)
+
+  ```lean
+  ObeliskV6.Sums.S_succ {α : Type} [Lean.Grind.CommRing α] (k : Nat) (f : Nat → α) :
+    ObeliskV6.Sums.S (k + 1) f = ObeliskV6.Sums.S k f + f k
+  ```
+- `ObeliskV6.Sums.S_ext` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Sums.S_ext {α : Type} [Lean.Grind.CommRing α] {k : Nat} {f g : Nat → α} (h : ∀ (i : Nat), i < k → f i = g i) :
+    ObeliskV6.Sums.S k f = ObeliskV6.Sums.S k g
+  ```
+- `ObeliskV6.Sums.S_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Sums.S_add {α : Type} [Lean.Grind.CommRing α] (k : Nat) (f g : Nat → α) :
+    (ObeliskV6.Sums.S k fun (i : Nat) => f i + g i) = ObeliskV6.Sums.S k f + ObeliskV6.Sums.S k g
+  ```
+- `ObeliskV6.Sums.S_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Sums.S_sub {α : Type} [Lean.Grind.CommRing α] (k : Nat) (f g : Nat → α) :
+    (ObeliskV6.Sums.S k fun (i : Nat) => f i - g i) = ObeliskV6.Sums.S k f - ObeliskV6.Sums.S k g
+  ```
+- `ObeliskV6.Sums.S_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Sums.S_mul {α : Type} [Lean.Grind.CommRing α] (k : Nat) (c : α) (f : Nat → α) :
+    (ObeliskV6.Sums.S k fun (i : Nat) => c * f i) = c * ObeliskV6.Sums.S k f
+  ```
+- `ObeliskV6.Sums.S_succ_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Sums.S_succ_left {α : Type} [Lean.Grind.CommRing α] (m : Nat) (f : Nat → α) :
+    ObeliskV6.Sums.S (m + 1) f = f 0 + ObeliskV6.Sums.S m fun (i : Nat) => f (i + 1)
+  ```
+- `ObeliskV6.Sums.S_rot1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Sums.S_rot1 {α : Type} [Lean.Grind.CommRing α] (m : Nat) (f : Nat → α) :
+    (ObeliskV6.Sums.S (m + 1) fun (i : Nat) => f ((i + 1) % (m + 1))) = ObeliskV6.Sums.S (m + 1) f
+  ```
+- `ObeliskV6.Sums.lift_pt` (axioms: none)
+
+  ```lean
+  ObeliskV6.Sums.lift_pt {α : Type} [Lean.Grind.CommRing α] {n : Nat} (f : Fin n → α) (i : Nat) (hi : i < n) :
+    ObeliskV6.Sums.lift n f i = f ⟨i, hi⟩
+  ```
+- `ObeliskV6.Sums.fsum_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Sums.fsum_add {α : Type} [Lean.Grind.CommRing α] {n : Nat} (f g : Fin n → α) :
+    (ObeliskV6.Sums.fsum n fun (b : Fin n) => f b + g b) = ObeliskV6.Sums.fsum n f + ObeliskV6.Sums.fsum n g
+  ```
+- `ObeliskV6.Sums.fsum_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Sums.fsum_sub {α : Type} [Lean.Grind.CommRing α] {n : Nat} (f g : Fin n → α) :
+    (ObeliskV6.Sums.fsum n fun (b : Fin n) => f b - g b) = ObeliskV6.Sums.fsum n f - ObeliskV6.Sums.fsum n g
+  ```
+- `ObeliskV6.Sums.fsum_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Sums.fsum_mul {α : Type} [Lean.Grind.CommRing α] {n : Nat} (c : α) (f : Fin n → α) :
+    (ObeliskV6.Sums.fsum n fun (b : Fin n) => c * f b) = c * ObeliskV6.Sums.fsum n f
+  ```
+- `ObeliskV6.Sums.fadd_comm` (axioms: none)
+
+  ```lean
+  ObeliskV6.Sums.fadd_comm {n : Nat} (a b : Fin n) : a + b = b + a
+  ```
+
 ## Cocycles
 
 ### Cocycles: the coboundary and the loop sum
@@ -15501,7 +15780,7 @@ Definitions locked: `om`, `br`, `bits`, `hexOK`, `candidates`, `sols`, `plain`, 
 
 ### Cocycles: `h` on `ℤ/3` admits no braiding (Lemma 10)
 `ObeliskV6/Cocycles/Hexagon.lean`
-Definitions locked: `w`, `H1`, `H2`, `om2`, `hex2`, `omN`, `hexN`, `ansatz`, `bExp`, `symmetric`, `kappa`, `cob1`, `cob`, `loop`, `Q`, `h`, `relabel`, `G`, `add`, `zero`, `v`, `allG`, `pi`, `d4`, `cob`, `slant`, `J`, `cobQ`, `slantQ`, `JQ`, `om`, `br`, `bits`, `hexOK`, `candidates`, `sols`, `plain`, `ω`, `swap`, `swap6`, `w`, `H1`, `H2`, `om2`, `hex2`, `omN`, `hexN`, `ansatz`, `bExp`, `symmetric`, `kappa`, `cob1`, `par`, `uniform`, `xorW`, `chi`, `flip`.
+Definitions locked: `w`, `H1`, `H2`, `om2`, `hex2`, `omN`, `hexN`, `ansatz`.
 - `ObeliskV6.Cocycles.Hexagon.no_braiding` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -15525,6 +15804,10 @@ Definitions locked: `w`, `H1`, `H2`, `om2`, `hex2`, `omN`, `hexN`, `ansatz`, `bE
           true ∧
         (List.filter (fun (p : Nat × Nat) => p.fst == 2) (ObeliskV6.Cocycles.Hexagon.ansatz 4)).length = 4
   ```
+
+### ObeliskV6/Cocycles/SymmetricZ2.lean
+`ObeliskV6/Cocycles/SymmetricZ2.lean`
+Definitions locked: `bExp`, `symmetric`, `kappa`, `cob1`.
 - `ObeliskV6.Cocycles.SymmetricZ2.symmetric_two` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -15577,59 +15860,13 @@ Definitions locked: `w`, `H1`, `H2`, `om2`, `hex2`, `omN`, `hexN`, `ansatz`, `bE
   ObeliskV6.Cocycles.SymmetricZ2.kappa_not_coboundary (c : Fin 2 → Fin 2) :
     ¬∀ (a b : Fin 2), ObeliskV6.Cocycles.SymmetricZ2.cob1 c a b = ObeliskV6.Cocycles.SymmetricZ2.kappa a b
   ```
-- `ObeliskV6.Cocycles.loop_kills_coboundary` (axioms: propext, Classical.choice, Quot.sound)
 
-  ```lean
-  ObeliskV6.Cocycles.loop_kills_coboundary {α : Type} [Lean.Grind.CommRing α] {n : Nat} (β : Fin n → Fin n → α)
-    (a c : Fin n) : ObeliskV6.Cocycles.loop (ObeliskV6.Cocycles.cob β) a c = 0
-  ```
+### ObeliskV6/Cocycles/Cyclic.lean
+`ObeliskV6/Cocycles/Cyclic.lean`
 - `ObeliskV6.Cocycles.Cyclic.div_ind` (axioms: propext, Quot.sound)
 
   ```lean
   ObeliskV6.Cocycles.Cyclic.div_ind (n x : Nat) (hn : 0 < n) (hx : x < 2 * n) : x / n = if n ≤ x then 1 else 0
-  ```
-- `ObeliskV6.Cocycles.Cyclic.count_wrap` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.count_wrap (n c : Nat) (hc : c ≤ n) (m : Nat) :
-    (ObeliskV6.Sums.S m fun (i : Nat) => if n ≤ i + c then 1 else 0) = (↑(m + c - n) : Int)
-  ```
-- `ObeliskV6.Cocycles.Cyclic.loop_value` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.loop_value {n : Nat} (a c : Fin n) :
-    ObeliskV6.Cocycles.loop ObeliskV6.Cocycles.Cyclic.h a c = -((↑(↑a : Nat) : Int) * (↑(↑c : Nat) : Int))
-  ```
-- `ObeliskV6.Cocycles.Cyclic.h_not_coboundary_at` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.h_not_coboundary_at {n : Nat} (a c : Fin n)
-    (hac : ¬(↑n : Int) ∣ (↑(↑a : Nat) : Int) * (↑(↑c : Nat) : Int)) :
-    ¬∃ (β : Fin n → Fin n → Int),
-        ∀ (b : Fin n), (ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % (↑n : Int) = 0
-  ```
-- `ObeliskV6.Cocycles.Cyclic.h_not_coboundary` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.h_not_coboundary {n : Nat} (hn : 2 ≤ n) :
-    ¬∃ (β : Fin n → Fin n → Int),
-        ∀ (a b c : Fin n), (ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % (↑n : Int) = 0
-  ```
-- `ObeliskV6.Cocycles.Cyclic.h_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.h_not_coboundary_Q {n : Nat} (hn : 2 ≤ n) :
-    ¬∃ (β : Fin n → Fin n → Rat),
-        ∀ (a b c : Fin n),
-          ∃ (m : Int),
-            (↑(ObeliskV6.Cocycles.Cyclic.h a b c) : Rat) / (↑n : Rat) - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)
-  ```
-- `ObeliskV6.Cocycles.Cyclic.q_assoc` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.q_assoc (n b c d : Nat) (hn : 0 < n) :
-    ObeliskV6.Cocycles.Cyclic.Q n b c + ObeliskV6.Cocycles.Cyclic.Q n ((b + c) % n) d =
-      ObeliskV6.Cocycles.Cyclic.Q n c d + ObeliskV6.Cocycles.Cyclic.Q n b ((c + d) % n)
   ```
 - `ObeliskV6.Cocycles.Cyclic.pent_alg` (axioms: propext, Classical.choice, Quot.sound)
 
@@ -15637,285 +15874,10 @@ Definitions locked: `w`, `H1`, `H2`, `om2`, `hex2`, `omN`, `hexN`, `ansatz`, `bE
   ObeliskV6.Cocycles.Cyclic.pent_alg (a b n M Qab Qcd Qbc X1 X2 : Int) (h1 : Qbc + X1 = Qcd + X2)
     (h2 : M + n * Qab = a + b) : -(b * Qcd) - -(M * Qcd) + -(a * X1) - -(a * X2) + -(a * Qbc) = -(n * Qab * Qcd)
   ```
-- `ObeliskV6.Cocycles.Cyclic.h_pentagon_exact` (axioms: propext, Classical.choice, Quot.sound)
 
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.h_pentagon_exact {n : Nat} (a b c d : Fin n) :
-    ObeliskV6.Cocycles.Cyclic.h b c d - ObeliskV6.Cocycles.Cyclic.h (a + b) c d +
-            ObeliskV6.Cocycles.Cyclic.h a (b + c) d -
-          ObeliskV6.Cocycles.Cyclic.h a b (c + d) +
-        ObeliskV6.Cocycles.Cyclic.h a b c =
-      -((↑n : Int) * (↑(ObeliskV6.Cocycles.Cyclic.Q n (↑a : Nat) (↑b : Nat)) : Int) *
-          (↑(ObeliskV6.Cocycles.Cyclic.Q n (↑c : Nat) (↑d : Nat)) : Int))
-  ```
-- `ObeliskV6.Cocycles.Cyclic.h_pentagon` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.h_pentagon {n : Nat} (a b c d : Fin n) :
-    (ObeliskV6.Cocycles.Cyclic.h b c d - ObeliskV6.Cocycles.Cyclic.h (a + b) c d +
-              ObeliskV6.Cocycles.Cyclic.h a (b + c) d -
-            ObeliskV6.Cocycles.Cyclic.h a b (c + d) +
-          ObeliskV6.Cocycles.Cyclic.h a b c) %
-        (↑n : Int) =
-      0
-  ```
-- `ObeliskV6.Cocycles.Cyclic.lemma0_h` (axioms: none)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.lemma0_h (a b c : Fin 3) :
-    ObeliskV6.Cocycles.Cyclic.h a b c = -((↑(↑a : Nat) : Int) * if (↑b : Nat) + (↑c : Nat) ≥ 3 then 1 else 0)
-  ```
-- `ObeliskV6.Cocycles.Cyclic.lemma0_pentagon` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.lemma0_pentagon (a b c d : Fin 3) :
-    (ObeliskV6.Cocycles.Cyclic.h b c d + ObeliskV6.Cocycles.Cyclic.h a (b + c) d + ObeliskV6.Cocycles.Cyclic.h a b c -
-          (ObeliskV6.Cocycles.Cyclic.h (a + b) c d + ObeliskV6.Cocycles.Cyclic.h a b (c + d))) %
-        3 =
-      0
-  ```
-- `ObeliskV6.Cocycles.Cyclic.lemma0_loop` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.lemma0_loop (a c : Fin 3) :
-    (ObeliskV6.Cocycles.loop ObeliskV6.Cocycles.Cyclic.h a c + (↑(↑a : Nat) : Int) * (↑(↑c : Nat) : Int)) % 3 = 0
-  ```
-- `ObeliskV6.Cocycles.Cyclic.lemma0_not_coboundary` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.lemma0_not_coboundary :
-    ¬∃ (β : Fin 3 → Fin 3 → Int),
-        ∀ (a b c : Fin 3), (ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % 3 = 0
-  ```
-- `ObeliskV6.Cocycles.Cyclic.lemma5_h` (axioms: none)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.lemma5_h (a b c : Fin 2) :
-    ObeliskV6.Cocycles.Cyclic.h a b c = -((↑(↑a : Nat) : Int) * (↑(↑b : Nat) : Int) * (↑(↑c : Nat) : Int))
-  ```
-- `ObeliskV6.Cocycles.Cyclic.lemma5_omega_mod2` (axioms: none)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.lemma5_omega_mod2 (a b c : Fin 2) :
-    (ObeliskV6.Cocycles.Cyclic.h a b c - (↑(↑a : Nat) : Int) * (↑(↑b : Nat) : Int) * (↑(↑c : Nat) : Int)) % 2 = 0
-  ```
-- `ObeliskV6.Cocycles.Cyclic.lemma5_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Cyclic.lemma5_not_coboundary_Q :
-    ¬∃ (β : Fin 2 → Fin 2 → Rat),
-        ∀ (a b c : Fin 2),
-          ∃ (m : Int), (↑(ObeliskV6.Cocycles.Cyclic.h a b c) : Rat) / 2 - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)
-  ```
-- `ObeliskV6.Cocycles.Z3.loop_explicit` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z3.loop_explicit (f : Fin 3 → Fin 3 → Fin 3 → Int) (a c : Fin 3) :
-    ObeliskV6.Cocycles.loop f a c = f a 0 c + f a 1 c + f a 2 c
-  ```
-- `ObeliskV6.Cocycles.Z3.not_coboundary_at` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z3.not_coboundary_at (a c : Fin 3) (hac : (↑(↑a : Nat) : Int) * (↑(↑c : Nat) : Int) % 3 ≠ 0) :
-    ¬∃ (β : Fin 3 → Fin 3 → Int),
-        ∀ (b : Fin 3), (ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % 3 = 0
-  ```
-- `ObeliskV6.Cocycles.Z3.not_coboundary_QZ` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z3.not_coboundary_QZ :
-    ¬∃ (β : Fin 3 → Fin 3 → Rat),
-        ∀ (a b c : Fin 3),
-          ∃ (z : Int), (↑(ObeliskV6.Cocycles.Cyclic.h a b c) : Rat) / 3 - ObeliskV6.Cocycles.cob β a b c = (↑z : Rat)
-  ```
-- `ObeliskV6.Cocycles.Z3.three_dvd_loop` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z3.three_dvd_loop (g : Fin 3 → Fin 3 → Fin 3 → Int) (β : Fin 3 → Fin 3 → Int) (a c : Fin 3)
-    (hβ : ∀ (b : Fin 3), (g a b c - ObeliskV6.Cocycles.cob β a b c) % 3 = 0) : 3 ∣ ObeliskV6.Cocycles.loop g a c
-  ```
-- `ObeliskV6.Cocycles.Z3.mirror_not_relabelling` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z3.mirror_not_relabelling (k : Fin 3) (hk : k ≠ 0) :
-    ¬∃ (β : Fin 3 → Fin 3 → Int),
-        ∀ (a b c : Fin 3),
-          (ObeliskV6.Cocycles.Z3.relabel k ObeliskV6.Cocycles.Cyclic.h a b c - -ObeliskV6.Cocycles.Cyclic.h a b c -
-                ObeliskV6.Cocycles.cob β a b c) %
-              3 =
-            0
-  ```
-- `ObeliskV6.Cocycles.Z3.mirror_not_cohomologous` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z3.mirror_not_cohomologous :
-    ¬∃ (β : Fin 3 → Fin 3 → Int),
-        ∀ (a b c : Fin 3),
-          (ObeliskV6.Cocycles.Cyclic.h a b c - -ObeliskV6.Cocycles.Cyclic.h a b c - ObeliskV6.Cocycles.cob β a b c) % 3 =
-            0
-  ```
-- `ObeliskV6.Cocycles.Z2xZ2.pi_cocycle` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z2xZ2.pi_cocycle :
-    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
-        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
-          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
-            ObeliskV6.Cocycles.Z2xZ2.allG.all fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
-              ObeliskV6.Cocycles.Z2xZ2.allG.all fun (e : ObeliskV6.Cocycles.Z2xZ2.G) =>
-                ObeliskV6.Cocycles.Z2xZ2.d4 ObeliskV6.Cocycles.Z2xZ2.pi a b c d e % 2 == 0) =
-      true
-  ```
-- `ObeliskV6.Cocycles.Z2xZ2.J_kills_coboundary` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z2xZ2.J_kills_coboundary
-    (β : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Int)
-    (g k : ObeliskV6.Cocycles.Z2xZ2.G) : ObeliskV6.Cocycles.Z2xZ2.J (ObeliskV6.Cocycles.Z2xZ2.cob β) g k = 0
-  ```
-- `ObeliskV6.Cocycles.Z2xZ2.J_mod` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z2xZ2.J_mod
-    (f f' :
-      ObeliskV6.Cocycles.Z2xZ2.G →
-        ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Int)
-    (g k : ObeliskV6.Cocycles.Z2xZ2.G) (h : ∀ (a b c d : ObeliskV6.Cocycles.Z2xZ2.G), (f a b c d - f' a b c d) % 2 = 0) :
-    (ObeliskV6.Cocycles.Z2xZ2.J f g k - ObeliskV6.Cocycles.Z2xZ2.J f' g k) % 2 = 0
-  ```
-- `ObeliskV6.Cocycles.Z2xZ2.J_pi` (axioms: none)
-
-  ```lean
-  ObeliskV6.Cocycles.Z2xZ2.J_pi :
-    ObeliskV6.Cocycles.Z2xZ2.J ObeliskV6.Cocycles.Z2xZ2.pi (true, false) (false, true) % 2 = 1
-  ```
-- `ObeliskV6.Cocycles.Z2xZ2.pi_not_coboundary` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z2xZ2.pi_not_coboundary :
-    ¬∃ (β : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Int),
-        ∀ (a b c d : ObeliskV6.Cocycles.Z2xZ2.G),
-          (ObeliskV6.Cocycles.Z2xZ2.pi a b c d - ObeliskV6.Cocycles.Z2xZ2.cob β a b c d) % 2 = 0
-  ```
-- `ObeliskV6.Cocycles.Z2xZ2.JQ_kills_coboundary` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z2xZ2.JQ_kills_coboundary
-    (β : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Rat)
-    (g k : ObeliskV6.Cocycles.Z2xZ2.G) : ObeliskV6.Cocycles.Z2xZ2.JQ (ObeliskV6.Cocycles.Z2xZ2.cobQ β) g k = 0
-  ```
-- `ObeliskV6.Cocycles.Z2xZ2.pi_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.Z2xZ2.pi_not_coboundary_Q :
-    ¬∃ (β : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Rat),
-        ∀ (a b c d : ObeliskV6.Cocycles.Z2xZ2.G),
-          ∃ (m : Int),
-            (↑(ObeliskV6.Cocycles.Z2xZ2.pi a b c d) : Rat) / 2 - ObeliskV6.Cocycles.Z2xZ2.cobQ β a b c d = (↑m : Rat)
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.braidings` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.braidings : ObeliskV6.Cocycles.BraidedZ2.sols = [(0, 0), (0, 4), (1, 2), (1, 6)]
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.twist_is_q_sq` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.twist_is_q_sq :
-    (ObeliskV6.Cocycles.BraidedZ2.sols.all fun (p : Nat × Nat) => 4 * p.fst % 8 == 2 * p.snd % 8) = true
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.two_plain_two_twisted` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.two_plain_two_twisted :
-    List.filter ObeliskV6.Cocycles.BraidedZ2.plain ObeliskV6.Cocycles.BraidedZ2.sols = [(0, 0), (0, 4)] ∧
-      List.filter (fun (p : Nat × Nat) => !ObeliskV6.Cocycles.BraidedZ2.plain p) ObeliskV6.Cocycles.BraidedZ2.sols =
-          [(1, 2), (1, 6)] ∧
-        ((List.filter ObeliskV6.Cocycles.BraidedZ2.plain ObeliskV6.Cocycles.BraidedZ2.sols).all fun (p : Nat × Nat) =>
-              p.fst == 0) =
-            true ∧
-          ((List.filter (fun (p : Nat × Nat) => !ObeliskV6.Cocycles.BraidedZ2.plain p)
-                  ObeliskV6.Cocycles.BraidedZ2.sols).all
-              fun (p : Nat × Nat) => p.fst == 1) =
-            true
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.omega_cocycle` (axioms: none)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.omega_cocycle (a b c d : Fin 2) :
-    (ObeliskV6.Cocycles.BraidedZ2.ω b c d - ObeliskV6.Cocycles.BraidedZ2.ω (a + b) c d +
-              ObeliskV6.Cocycles.BraidedZ2.ω a (b + c) d -
-            ObeliskV6.Cocycles.BraidedZ2.ω a b (c + d) +
-          ObeliskV6.Cocycles.BraidedZ2.ω a b c) %
-        2 =
-      0
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.h_eq_neg_omega` (axioms: none)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.h_eq_neg_omega (a b c : Fin 2) :
-    ObeliskV6.Cocycles.Cyclic.h a b c = -ObeliskV6.Cocycles.BraidedZ2.ω a b c
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.omega_not_coboundary` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.omega_not_coboundary :
-    ¬∃ (β : Fin 2 → Fin 2 → Int),
-        ∀ (a b c : Fin 2), (ObeliskV6.Cocycles.BraidedZ2.ω a b c - ObeliskV6.Cocycles.cob β a b c) % 2 = 0
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.omega_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.omega_not_coboundary_Q :
-    ¬∃ (β : Fin 2 → Fin 2 → Rat),
-        ∀ (a b c : Fin 2),
-          ∃ (m : Int), (↑(ObeliskV6.Cocycles.BraidedZ2.ω a b c) : Rat) / 2 - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.swap_closed` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.swap_closed :
-    List.map ObeliskV6.Cocycles.BraidedZ2.swap ObeliskV6.Cocycles.BraidedZ2.sols = [(1, 2), (1, 6), (0, 4), (0, 0)] ∧
-      ((List.map ObeliskV6.Cocycles.BraidedZ2.swap ObeliskV6.Cocycles.BraidedZ2.sols).all fun (p : Nat × Nat) =>
-          ObeliskV6.Cocycles.BraidedZ2.sols.contains p) =
-        true
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.swap_exchanges` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.swap_exchanges :
-    (ObeliskV6.Cocycles.BraidedZ2.sols.all fun (p : Nat × Nat) =>
-        ObeliskV6.Cocycles.BraidedZ2.plain (ObeliskV6.Cocycles.BraidedZ2.swap p) ==
-          !ObeliskV6.Cocycles.BraidedZ2.plain p) =
-      true
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.swap_twice` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.swap_twice :
-    (ObeliskV6.Cocycles.BraidedZ2.sols.all fun (p : Nat × Nat) =>
-        ObeliskV6.Cocycles.BraidedZ2.plain (ObeliskV6.Cocycles.BraidedZ2.swap (ObeliskV6.Cocycles.BraidedZ2.swap p)) ==
-          ObeliskV6.Cocycles.BraidedZ2.plain p) =
-      true
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.swap_sq_not_id` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.swap_sq_not_id :
-    (ObeliskV6.Cocycles.BraidedZ2.sols.all fun (p : Nat × Nat) =>
-        ObeliskV6.Cocycles.BraidedZ2.swap (ObeliskV6.Cocycles.BraidedZ2.swap p) != p) =
-      true
-  ```
-- `ObeliskV6.Cocycles.BraidedZ2.swap6_exchanges` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Cocycles.BraidedZ2.swap6_exchanges :
-    (ObeliskV6.Cocycles.BraidedZ2.sols.all fun (p : Nat × Nat) =>
-        ObeliskV6.Cocycles.BraidedZ2.sols.contains (ObeliskV6.Cocycles.BraidedZ2.swap6 p) &&
-          ObeliskV6.Cocycles.BraidedZ2.plain (ObeliskV6.Cocycles.BraidedZ2.swap6 p) ==
-            !ObeliskV6.Cocycles.BraidedZ2.plain p) =
-      true
-  ```
+### ObeliskV6/Cocycles/OrderThree.lean
+`ObeliskV6/Cocycles/OrderThree.lean`
+Definitions locked: `par`, `uniform`, `xorW`, `chi`, `flip`.
 - `ObeliskV6.Cocycles.OrderThree.pairwise_kernel` (axioms: propext, Quot.sound)
 
   ```lean
@@ -16800,7 +16762,7 @@ Definitions locked: `S`, `conv`, `delta`, `C`, `zmod`, `z2cube`.
 
 ### Fusion: term count of the KOZ fusion rule (Lemma 11)
 `ObeliskV6/Fusion/TermCount.lean`
-Definitions locked: `homCount`, `terms`, `S3`, `L31`, `RP3`, `S1S2`, `T3`, `oneTermRule`, `sumL`, `fus`, `isUnit`, `dsq`, `allL`, `mkDeg`, `respects`, `deg`, `grade`, `S`, `conv`, `delta`, `C`, `zmod`, `z2cube`, `homCount`, `terms`, `S3`, `L31`, `RP3`, `S1S2`, `T3`, `oneTermRule`, `bit`, `D`, `eta`, `one`, `shiftState`, `T`, `H`, `mul`, `tr`, `allEq`.
+Definitions locked: `homCount`, `terms`, `S3`, `L31`, `RP3`, `S1S2`, `T3`, `oneTermRule`.
 - `ObeliskV6.Fusion.TermCount.hom_count_gcd` (axioms: none)
 
   ```lean
@@ -16830,56 +16792,9 @@ Definitions locked: `homCount`, `terms`, `S3`, `L31`, `RP3`, `S1S2`, `T3`, `oneT
           (ObeliskV6.Fusion.TermCount.terms N H == 1) == ObeliskV6.Fusion.TermCount.oneTermRule N H) =
       true
   ```
-- `ObeliskV6.Fusion.Ising.fus_unit` (axioms: none)
 
-  ```lean
-  ObeliskV6.Fusion.Ising.fus_unit (y z : ObeliskV6.Fusion.Ising.L) :
-    ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.one y z = if y = z then 1 else 0
-  ```
-- `ObeliskV6.Fusion.Ising.fus_comm` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.fus_comm (x y z : ObeliskV6.Fusion.Ising.L) :
-    ObeliskV6.Fusion.Ising.fus x y z = ObeliskV6.Fusion.Ising.fus y x z
-  ```
-- `ObeliskV6.Fusion.Ising.fus_assoc` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.fus_assoc (x y z w : ObeliskV6.Fusion.Ising.L) :
-    (ObeliskV6.Fusion.Ising.sumL fun (u : ObeliskV6.Fusion.Ising.L) =>
-        ObeliskV6.Fusion.Ising.fus x y u * ObeliskV6.Fusion.Ising.fus u z w) =
-      ObeliskV6.Fusion.Ising.sumL fun (u : ObeliskV6.Fusion.Ising.L) =>
-        ObeliskV6.Fusion.Ising.fus y z u * ObeliskV6.Fusion.Ising.fus x u w
-  ```
-- `ObeliskV6.Fusion.Ising.based_selfdual` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.based_selfdual (x y : ObeliskV6.Fusion.Ising.L) :
-    ObeliskV6.Fusion.Ising.fus x y ObeliskV6.Fusion.Ising.L.one = if x = y then 1 else 0
-  ```
-- `ObeliskV6.Fusion.Ising.eta_inverse` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.eta_inverse :
-    ObeliskV6.Fusion.Ising.isUnit (ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.eta ObeliskV6.Fusion.Ising.L.eta) =
-      true
-  ```
-- `ObeliskV6.Fusion.Ising.N_no_inverse` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.N_no_inverse (y : ObeliskV6.Fusion.Ising.L) :
-    ObeliskV6.Fusion.Ising.isUnit (ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N y) = false
-  ```
-- `ObeliskV6.Fusion.Ising.N_N_two` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.N_N_two :
-    ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.one = 1 ∧
-      ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.eta = 1 ∧
-        ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N = 0 ∧
-          ObeliskV6.Fusion.Ising.sumL (ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N) =
-            2
-  ```
+### ObeliskV6/Fusion/Ising.lean
+`ObeliskV6/Fusion/Ising.lean`
 - `ObeliskV6.Fusion.Ising.sq_eq_one` (axioms: propext, Quot.sound)
 
   ```lean
@@ -16890,59 +16805,9 @@ Definitions locked: `homCount`, `terms`, `S3`, `L31`, `RP3`, `S1S2`, `T3`, `oneT
   ```lean
   ObeliskV6.Fusion.Ising.sq_ne_two (n : Nat) : n * n ≠ 2
   ```
-- `ObeliskV6.Fusion.Ising.no_nat_size` (axioms: propext, Quot.sound)
 
-  ```lean
-  ObeliskV6.Fusion.Ising.no_nat_size :
-    ¬∃ (d : ObeliskV6.Fusion.Ising.L → Nat),
-        d ObeliskV6.Fusion.Ising.L.one = 1 ∧
-          ∀ (x y : ObeliskV6.Fusion.Ising.L),
-            d x * d y =
-              ObeliskV6.Fusion.Ising.sumL fun (z : ObeliskV6.Fusion.Ising.L) => ObeliskV6.Fusion.Ising.fus x y z * d z
-  ```
-- `ObeliskV6.Fusion.Ising.dsq_rules` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.dsq_rules :
-    ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta * ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta =
-        ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.one ∧
-      ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.N =
-        ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.one + ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta
-  ```
-- `ObeliskV6.Fusion.Ising.dsq_N_from_rules` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.dsq_N_from_rules :
-    ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.N =
-      ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.one *
-          ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.one +
-        ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.eta *
-          ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta
-  ```
-- `ObeliskV6.Fusion.Ising.total_four` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.total_four : ObeliskV6.Fusion.Ising.sumL ObeliskV6.Fusion.Ising.dsq = 4
-  ```
-- `ObeliskV6.Fusion.Ising.grading_unique` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.grading_unique (a b c : Bool)
-    (h : ObeliskV6.Fusion.Ising.respects (ObeliskV6.Fusion.Ising.mkDeg a b c) = true) :
-    (a, b, c) = (false, false, false) ∨ (a, b, c) = (false, false, true)
-  ```
-- `ObeliskV6.Fusion.Ising.deg_respects` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.deg_respects : ObeliskV6.Fusion.Ising.respects ObeliskV6.Fusion.Ising.deg = true
-  ```
-- `ObeliskV6.Fusion.Ising.grade_counts` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Ising.grade_counts :
-    ObeliskV6.Fusion.Ising.grade false = [ObeliskV6.Fusion.Ising.L.one, ObeliskV6.Fusion.Ising.L.eta] ∧
-      ObeliskV6.Fusion.Ising.grade true = [ObeliskV6.Fusion.Ising.L.N]
-  ```
+### ObeliskV6/Fusion/Convolution.lean
+`ObeliskV6/Fusion/Convolution.lean`
 - `ObeliskV6.Fusion.Convolution.S_pick` (axioms: propext, Quot.sound)
 
   ```lean
@@ -16968,123 +16833,10 @@ Definitions locked: `homCount`, `terms`, `S3`, `L31`, `RP3`, `S1S2`, `T3`, `oneT
     (ObeliskV6.Fusion.Convolution.S m fun (i : Nat) => a i - c * b i) =
       ObeliskV6.Fusion.Convolution.S m a - c * ObeliskV6.Fusion.Convolution.S m b
   ```
-- `ObeliskV6.Fusion.Convolution.C_absorbs` (axioms: propext, Quot.sound)
 
-  ```lean
-  ObeliskV6.Fusion.Convolution.C_absorbs (op : Nat → Nat → Nat) (n h : Nat) (hh : h < n) (k : Nat) :
-    ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C (ObeliskV6.Fusion.Convolution.delta h) k =
-      ObeliskV6.Fusion.Convolution.C k
-  ```
-- `ObeliskV6.Fusion.Convolution.C_sq` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.C_sq (op : Nat → Nat → Nat) (n k : Nat) :
-    ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C ObeliskV6.Fusion.Convolution.C k =
-      (↑n : Int) * ObeliskV6.Fusion.Convolution.C k
-  ```
-- `ObeliskV6.Fusion.Convolution.C_annihilates` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.C_annihilates (op : Nat → Nat → Nat) (n : Nat) (hn : 0 < n) (k : Nat) :
-    ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C
-        (fun (i : Nat) => ObeliskV6.Fusion.Convolution.C i - (↑n : Int) * ObeliskV6.Fusion.Convolution.delta 0 i) k =
-      0
-  ```
-- `ObeliskV6.Fusion.Convolution.factors_nonzero` (axioms: propext)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.factors_nonzero (n : Nat) (_hn : 1 < n) :
-    ObeliskV6.Fusion.Convolution.C 1 ≠ 0 ∧
-      ObeliskV6.Fusion.Convolution.C 1 - (↑n : Int) * ObeliskV6.Fusion.Convolution.delta 0 1 ≠ 0
-  ```
-- `ObeliskV6.Fusion.Convolution.no_inverse` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.no_inverse {α : Type} [Add α] [Zero α] [Mul α] [One α] (h10 : 1 ≠ 0) (op : Nat → Nat → Nat)
-    (n : Nat) (hn : 1 < n) (c : α) :
-    ¬∃ (u : Nat → α),
-        ∀ (k : Nat),
-          k < n → ObeliskV6.Fusion.Convolution.conv op n (fun (x : Nat) => c) u k = ObeliskV6.Fusion.Convolution.delta 0 k
-  ```
-- `ObeliskV6.Fusion.Convolution.C_no_inverse` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.C_no_inverse (op : Nat → Nat → Nat) (n : Nat) (hn : 1 < n) :
-    ¬∃ (u : Nat → Int),
-        ∀ (k : Nat),
-          k < n →
-            ObeliskV6.Fusion.Convolution.conv op n ObeliskV6.Fusion.Convolution.C u k =
-              ObeliskV6.Fusion.Convolution.delta 0 k
-  ```
-- `ObeliskV6.Fusion.Convolution.trivial_H_invertible` (axioms: propext)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.trivial_H_invertible (op : Nat → Nat → Nat) :
-    ObeliskV6.Fusion.Convolution.C 0 = ObeliskV6.Fusion.Convolution.delta 0 0 ∧
-      ObeliskV6.Fusion.Convolution.conv op 1 ObeliskV6.Fusion.Convolution.C ObeliskV6.Fusion.Convolution.C 0 =
-        ObeliskV6.Fusion.Convolution.delta 0 0
-  ```
-- `ObeliskV6.Fusion.Convolution.delta0_unit` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.delta0_unit (op : Nat → Nat → Nat) (n : Nat) (hn : 0 < n) (f : Nat → Int) (k : Nat) :
-    ObeliskV6.Fusion.Convolution.conv op n f (ObeliskV6.Fusion.Convolution.delta 0) k = f (op k 0)
-  ```
-- `ObeliskV6.Fusion.Convolution.zmod_unit` (axioms: propext)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.zmod_unit (n k : Nat) (hk : k < n) : ObeliskV6.Fusion.Convolution.zmod n k 0 = k
-  ```
-- `ObeliskV6.Fusion.Convolution.z2cube_unit` (axioms: propext)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.z2cube_unit :
-    ((List.range 8).all fun (k : Nat) => ObeliskV6.Fusion.Convolution.z2cube k 0 == k) = true
-  ```
-- `ObeliskV6.Fusion.Convolution.rule_n2` (axioms: none)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.rule_n2 :
-    ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod 2) 2 ObeliskV6.Fusion.Convolution.C
-          ObeliskV6.Fusion.Convolution.C 0 =
-        2 * ObeliskV6.Fusion.Convolution.C 0 ∧
-      ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod 2) 2 ObeliskV6.Fusion.Convolution.C
-          ObeliskV6.Fusion.Convolution.C 1 =
-        2 * ObeliskV6.Fusion.Convolution.C 1
-  ```
-- `ObeliskV6.Fusion.Convolution.small_cases` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.small_cases :
-    ([2, 3, 4].all fun (n : Nat) =>
-        (List.range n).all fun (k : Nat) =>
-          ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod n) n ObeliskV6.Fusion.Convolution.C
-                ObeliskV6.Fusion.Convolution.C k ==
-              (↑n : Int) &&
-            ObeliskV6.Fusion.Convolution.conv (ObeliskV6.Fusion.Convolution.zmod n) n ObeliskV6.Fusion.Convolution.C
-                (fun (i : Nat) => ObeliskV6.Fusion.Convolution.C i - (↑n : Int) * ObeliskV6.Fusion.Convolution.delta 0 i)
-                k ==
-              0) =
-      true
-  ```
-- `ObeliskV6.Fusion.Convolution.T3_square` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.T3_square (k : Nat) :
-    ObeliskV6.Fusion.Convolution.conv ObeliskV6.Fusion.Convolution.z2cube 8 ObeliskV6.Fusion.Convolution.C
-        ObeliskV6.Fusion.Convolution.C k =
-      8 * ObeliskV6.Fusion.Convolution.C k
-  ```
-- `ObeliskV6.Fusion.Convolution.T3_no_inverse` (axioms: propext, Quot.sound)
-
-  ```lean
-  ObeliskV6.Fusion.Convolution.T3_no_inverse :
-    ¬∃ (u : Nat → Int),
-        ∀ (k : Nat),
-          k < 8 →
-            ObeliskV6.Fusion.Convolution.conv ObeliskV6.Fusion.Convolution.z2cube 8 ObeliskV6.Fusion.Convolution.C u k =
-              ObeliskV6.Fusion.Convolution.delta 0 k
-  ```
+### ObeliskV6/Fusion/KramersWannier.lean
+`ObeliskV6/Fusion/KramersWannier.lean`
+Definitions locked: `bit`, `D`, `eta`, `one`, `shiftState`, `T`, `H`, `mul`, `tr`, `allEq`.
 - `ObeliskV6.Fusion.KramersWannier.dtd_three` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -17348,6 +17100,278 @@ Definitions locked: `S`, `rowSum`, `colSum`, `Hidden`, `ind`, `sq`, `comb`, `tot
   ```lean
   ObeliskV6.Tables.ones_positive :
     ObeliskV6.Tables.Q 3 (ObeliskV6.Tables.totals (fun (x : Nat) => 1) fun (x : Nat) => 0) = 18
+  ```
+
+### ObeliskV6.Tables
+`ObeliskV6/Tables.lean`
+- `ObeliskV6.Tables.S_ext` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_ext {k : Nat} {f g : Nat → Int} (h : ∀ (i : Nat), i < k → f i = g i) :
+    ObeliskV6.Tables.S k f = ObeliskV6.Tables.S k g
+  ```
+- `ObeliskV6.Tables.S_add` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_add (k : Nat) (f g : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => f i + g i) = ObeliskV6.Tables.S k f + ObeliskV6.Tables.S k g
+  ```
+- `ObeliskV6.Tables.S_neg` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_neg (k : Nat) (f : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => -f i) = -ObeliskV6.Tables.S k f
+  ```
+- `ObeliskV6.Tables.S_sub` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_sub (k : Nat) (f g : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => f i - g i) = ObeliskV6.Tables.S k f - ObeliskV6.Tables.S k g
+  ```
+- `ObeliskV6.Tables.S_mul` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Tables.S_mul (k : Nat) (c : Int) (f : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => c * f i) = c * ObeliskV6.Tables.S k f
+  ```
+- `ObeliskV6.Tables.S_mul_right` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Tables.S_mul_right (k : Nat) (c : Int) (f : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => f i * c) = ObeliskV6.Tables.S k f * c
+  ```
+- `ObeliskV6.Tables.S_ind` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_ind (k j : Nat) :
+    (ObeliskV6.Tables.S k fun (b : Nat) => if b = j then 1 else 0) = if j < k then 1 else 0
+  ```
+- `ObeliskV6.Tables.S_const` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Tables.S_const (k : Nat) (c : Int) : (ObeliskV6.Tables.S k fun (x : Nat) => c) = (↑k : Int) * c
+  ```
+- `ObeliskV6.Tables.S_zero` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Tables.S_zero (k : Nat) : (ObeliskV6.Tables.S k fun (x : Nat) => 0) = 0
+  ```
+- `ObeliskV6.Tables.S_pick` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_pick (k a : Nat) (f : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => (if a = i then 1 else 0) * f i) = if a < k then f a else 0
+  ```
+- `ObeliskV6.Tables.S_pick'` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_pick' (k a : Nat) (f : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => f i * if a = i then 1 else 0) = if a < k then f a else 0
+  ```
+- `ObeliskV6.Tables.S_swap` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_swap (k l : Nat) (f : Nat → Nat → Int) :
+    (ObeliskV6.Tables.S k fun (b : Nat) => ObeliskV6.Tables.S l fun (i : Nat) => f i b) =
+      ObeliskV6.Tables.S l fun (i : Nat) => ObeliskV6.Tables.S k fun (b : Nat) => f i b
+  ```
+- `ObeliskV6.Tables.comb_eval` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.comb_eval (m : Nat) (c : Nat → Nat → Int) (a b : Nat) :
+    ObeliskV6.Tables.comb m c a b =
+      ((ObeliskV6.Tables.ind (a < m) * ObeliskV6.Tables.ind (b < m) * c a b -
+            ObeliskV6.Tables.ind (a < m) * ObeliskV6.Tables.ind (b = m) * ObeliskV6.Tables.S m fun (j : Nat) => c a j) -
+          ObeliskV6.Tables.ind (a = m) * ObeliskV6.Tables.ind (b < m) * ObeliskV6.Tables.S m fun (i : Nat) => c i b) +
+        ObeliskV6.Tables.ind (a = m) * ObeliskV6.Tables.ind (b = m) *
+          ObeliskV6.Tables.S m fun (i : Nat) => ObeliskV6.Tables.S m fun (j : Nat) => c i j
+  ```
+- `ObeliskV6.Tables.S_dprod` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_dprod (n m : Nat) (a b : Nat → Int) :
+    (ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S m fun (k : Nat) => a i * b k) =
+      ObeliskV6.Tables.S n a * ObeliskV6.Tables.S m b
+  ```
+- `ObeliskV6.Tables.S_diag` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_diag (n : Nat) (g : Nat → Nat → Int) :
+    (ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => if i = k then g i k else 0) =
+      ObeliskV6.Tables.S n fun (i : Nat) => g i i
+  ```
+- `ObeliskV6.Tables.S_tri` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_tri (n : Nat) (g : Nat → Nat → Int) :
+    (ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => g i k) =
+      ((ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => if i < k then g i k else 0) +
+          ObeliskV6.Tables.S n fun (i : Nat) => g i i) +
+        ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => if i < k then g k i else 0
+  ```
+- `ObeliskV6.Tables.S_pairs` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_pairs (n : Nat) (g : Nat → Nat → Int) :
+    (ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => if i < k then g i k + g k i else 0) =
+      (ObeliskV6.Tables.S n fun (i : Nat) => ObeliskV6.Tables.S n fun (k : Nat) => g i k) -
+        ObeliskV6.Tables.S n fun (i : Nat) => g i i
+  ```
+- `ObeliskV6.Tables.sq_nonneg'` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Tables.sq_nonneg' (x : Int) : 0 ≤ x * x
+  ```
+- `ObeliskV6.Tables.S_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_nonneg {k : Nat} {f : Nat → Int} (h : ∀ (i : Nat), i < k → 0 ≤ f i) : 0 ≤ ObeliskV6.Tables.S k f
+  ```
+- `ObeliskV6.Tables.S_sq_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_sq_add (k : Nat) (x y : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => (x i + y i) * (x i + y i)) =
+      ((ObeliskV6.Tables.S k fun (i : Nat) => x i * x i) + 2 * ObeliskV6.Tables.S k fun (i : Nat) => x i * y i) +
+        ObeliskV6.Tables.S k fun (i : Nat) => y i * y i
+  ```
+- `ObeliskV6.Tables.S_add3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_add3 (k : Nat) (f g h : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => f i + 2 * g i + h i) =
+      ObeliskV6.Tables.S k f + 2 * ObeliskV6.Tables.S k g + ObeliskV6.Tables.S k h
+  ```
+- `ObeliskV6.Tables.B_formula` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.B_formula (n : Nat) (t u : Nat → Nat → Int) :
+    2 * ObeliskV6.Tables.B n t u =
+      ((2 * (ObeliskV6.Tables.total n t * ObeliskV6.Tables.total n u) -
+            2 * ObeliskV6.Tables.S n fun (a : Nat) => ObeliskV6.Tables.rowSum n t a * ObeliskV6.Tables.rowSum n u a) -
+          2 * ObeliskV6.Tables.S n fun (b : Nat) => ObeliskV6.Tables.colSum n t b * ObeliskV6.Tables.colSum n u b) +
+        2 * ObeliskV6.Tables.S n fun (a : Nat) => ObeliskV6.Tables.S n fun (b : Nat) => t a b * u a b
+  ```
+- `ObeliskV6.Tables.S_row_tot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_row_tot (n : Nat) (x : Int) (s : Nat → Int) :
+    (ObeliskV6.Tables.S n fun (b : Nat) => x + s b) = (↑n : Int) * x + ObeliskV6.Tables.S n s
+  ```
+- `ObeliskV6.Tables.S_col_tot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_col_tot (n : Nat) (r : Nat → Int) (y : Int) :
+    (ObeliskV6.Tables.S n fun (a : Nat) => r a + y) = ObeliskV6.Tables.S n r + (↑n : Int) * y
+  ```
+- `ObeliskV6.Tables.S_aff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_aff (k : Nat) (c d : Int) (f : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => c * f i + d) = c * ObeliskV6.Tables.S k f + (↑k : Int) * d
+  ```
+- `ObeliskV6.Tables.S_quad` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_quad (k : Nat) (c d : Int) (f : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => (c * f i + d) * (c * f i + d)) =
+      (c * c * ObeliskV6.Tables.S k fun (i : Nat) => f i * f i) + 2 * c * d * ObeliskV6.Tables.S k f + (↑k : Int) * d * d
+  ```
+- `ObeliskV6.Tables.S_quad'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_quad' (k : Nat) (c d : Int) (f : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (i : Nat) => (d + c * f i) * (d + c * f i)) =
+      (c * c * ObeliskV6.Tables.S k fun (i : Nat) => f i * f i) + 2 * c * d * ObeliskV6.Tables.S k f + (↑k : Int) * d * d
+  ```
+- `ObeliskV6.Tables.S_inner_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_inner_sq (k : Nat) (x : Int) (s : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (b : Nat) => (x + s b) * (x + s b)) =
+      (ObeliskV6.Tables.S k fun (b : Nat) => s b * s b) + 2 * x * ObeliskV6.Tables.S k s + (↑k : Int) * x * x
+  ```
+- `ObeliskV6.Tables.S_outer` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_outer {n' : Int} (k : Nat) (A B : Int) (r : Nat → Int) :
+    (ObeliskV6.Tables.S k fun (a : Nat) => A + 2 * r a * B + n' * r a * r a) =
+      (↑k : Int) * A + 2 * B * ObeliskV6.Tables.S k r + n' * ObeliskV6.Tables.S k fun (a : Nat) => r a * r a
+  ```
+- `ObeliskV6.Tables.lsum_cons` (axioms: none)
+
+  ```lean
+  ObeliskV6.Tables.lsum_cons (x : Nat) (l : List Nat) (g : Nat → Int) :
+    ObeliskV6.Tables.lsum (x :: l) g = g x + ObeliskV6.Tables.lsum l g
+  ```
+- `ObeliskV6.Tables.lsum_congr` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Tables.lsum_congr {l : List Nat} {f g : Nat → Int} (h : ∀ (c : Nat), c ∈ l → f c = g c) :
+    ObeliskV6.Tables.lsum l f = ObeliskV6.Tables.lsum l g
+  ```
+- `ObeliskV6.Tables.lsum_const` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.lsum_const (l : List Nat) (v : Int) :
+    (ObeliskV6.Tables.lsum l fun (x : Nat) => v) = (↑l.length : Int) * v
+  ```
+- `ObeliskV6.Tables.lsum_mul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.lsum_mul_right (l : List Nat) (g : Nat → Int) (k : Int) :
+    (ObeliskV6.Tables.lsum l fun (c : Nat) => g c * k) = ObeliskV6.Tables.lsum l g * k
+  ```
+- `ObeliskV6.Tables.lsum_erase` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.lsum_erase {l : List Nat} {c : Nat} (g : Nat → Int) (hc : c ∈ l) :
+    ObeliskV6.Tables.lsum l g = g c + ObeliskV6.Tables.lsum (l.erase c) g
+  ```
+- `ObeliskV6.Tables.lsum_append1` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.lsum_append1 (l : List Nat) (x : Nat) (g : Nat → Int) :
+    ObeliskV6.Tables.lsum (l ++ [x]) g = ObeliskV6.Tables.lsum l g + g x
+  ```
+- `ObeliskV6.Tables.lsum_range` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.lsum_range (n : Nat) (g : Nat → Int) : ObeliskV6.Tables.lsum (List.range n) g = ObeliskV6.Tables.S n g
+  ```
+- `ObeliskV6.Tables.lsum_pairs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.lsum_pairs (l : List Nat) (f g : Nat → Int) (k B : Int) :
+    (ObeliskV6.Tables.lsum l fun (c : Nat) => f c * (k * (B - g c))) =
+      k * (ObeliskV6.Tables.lsum l f * B - ObeliskV6.Tables.lsum l fun (c : Nat) => f c * g c)
+  ```
+- `ObeliskV6.Tables.ones_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.ones_perm (t : Nat → Nat → Int) (k row : Nat) (cols : List Nat) :
+    (∀ (r c : Nat), row ≤ r → t r c = 1) →
+      cols.length = k → ObeliskV6.Tables.permAux t k row cols = (↑(ObeliskV6.Tables.fact k) : Int)
+  ```
+- `ObeliskV6.Tables.perm_two_rows` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.perm_two_rows (m : Nat) (t : Nat → Nat → Int) (ht : ∀ (r c : Nat), 2 ≤ r → t r c = 1) :
+    ObeliskV6.Tables.perm (m + 2) t =
+      (↑(ObeliskV6.Tables.fact m) : Int) *
+        (ObeliskV6.Tables.lsum (List.range (m + 2)) (t 0) * ObeliskV6.Tables.lsum (List.range (m + 2)) (t 1) -
+          ObeliskV6.Tables.lsum (List.range (m + 2)) fun (c : Nat) => t 0 c * t 1 c)
+  ```
+- `ObeliskV6.Tables.S_tail2` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.S_tail2 (m : Nat) (f : Nat → Int) (h : ∀ (j : Nat), 2 ≤ j → f j = 1) :
+    ObeliskV6.Tables.S (m + 2) f = f 0 + f 1 + (↑m : Int)
+  ```
+- `ObeliskV6.Tables.ops_far` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Tables.ops_far (s : Int) (r c : Nat) (h : 2 ≤ r ∨ 2 ≤ c) : ObeliskV6.Tables.onesPlusSquare s r c = 1
   ```
 
 ## Cited
@@ -18458,7 +18482,7 @@ Definitions locked: `loss`, `Z`, `X`, `fold`, `site`.
 
 ### Analysis: the Hessian of the unit-slope log-barrier at (1, 0)
 `ObeliskV6/Analysis/LogBarrier.lean`
-Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `pairB`, `InPairRange`, `ofPair`, `D`, `InCone`, `OnConicalSurface`, `IsExteriorSite`, `radialSetpoint`, `verticalSetpoint`, `TwoSetpointAdmissible`, `IsCell`, `InCellDomain`, `departure`, `radialArm`, `verticalArm`, `forwardDifference`, `dG`, `vProduct`, `OperativeOnClosedSpan`, `OperativeOnHalfOpenWindow`, `Absent`, `Inoperative`, `MalformedDomain`, `MissingData`, `Underspecified`, `SignUndetermined`, `Evaluable`, `readingDG`, `gapOf`, `stepWithHistory`, `stepWithoutHistory`, `InEo`, `InIo`, `InGamma0`, `InInterior`, `swap`, `sqNorm`, `transverseSq`, `purityTwice`, `dephase`, `partialDephase`, `zRot`, `scale`, `diagonal`, `dot`, `Represents`, `kappaWitness`, `mulRe`, `mulIm`, `RPt`, `Btriv`, `Bplus`, `Bminus`, `chiralGrading`, `scatter`, `leftChiralReflection`, `apexChainB`, `apexZeroVec`, `tap`, `Point`, `cone`, `apexPt`, `rd`, `mirror`, `unitSq`, `outsideRD`, `insideRD`, `surfaceRD`, `mirrorPt`, `halfMirror`, `sqd`, `cornerMap`, `foldPair`, `imbalance`, `oneSided`, `foldSum`, `foldImb`, `foldSumL`, `swapSetoid`, `swapFold`, `push`, `blochTable`, `blochDiag`, `transposeAvg`, `TwoPositive`, `E00`, `E01`, `E10`, `E11`, `InConeM`, `IsExteriorSiteM`, `radialSetpointM`, `verticalSetpointM`, `TwoSetpointAdmissibleM`, `IsCellM`, `departureM`, `radialArmM`, `verticalArmM`, `footM`, `midSetpointsM`, `swapM`, `InEoM`, `InIoM`, `sqDist`, `reflectM`, `InClosedOutM`, `Kslice`, `dualSlice`, `mirror`, `Q`, `chan`, `S3`, `R3`, `stretch`, `futureGap`, `rawChange`, `gram`, `depthMeasure`, `radialMeasure`, `angleMeasure`, `coneMeasure`, `chartMeasure`, `mode`, `paired`, `pairing`, `Collapsed`, `collapse`, `Place`, `halfTurn`, `pos`, `flipE`, `reading`, `readingMoment`, `cosMoment`, `sinMoment`, `mixW`, `mixPl`, `halfTurnConfig`, `axialSpread`, `flipL`, `nsq`, `risk`, `alphaStar`, `jac`, `W`, `IsCellWeighting`, `landR`, `landV`, `landBoth`, `landPair`, `angleProfile`, `heightProfile`, `radiusProfile`, `mass`, `angleHeight`, `angleRadius`, `rect`, `wA`, `wB`, `moment`, `straddle`, `cumHeight`, `quadV`, `form4`, `exForm`, `sCoord`, `ellCoord`, `witnessCov`, `witnessCoupling`, `witnessHamiltonian`, `quarter`, `mirrorDeriv`, `basisPoint`, `basisIndex`, `Splus`, `Sminus`, `Pce`, `W`, `K`, `KH`, `R`, `Pfull`, `N`, `eta`, `Xu`, `KM`, `coneOver`, `flip`, `turn`, `reading`, `objective`, `evenPart`, `oddPart`, `dualEncode`, `sumDir`, `diffDir`, `recordMatrix`, `agreeMixture`, `disagreeMixture`, `calibratedEncode`, `ruleRotation`, `kappa`, `block`, `diagSum`, `stokesJ`, `rad`, `pauliX`, `pauliY`, `pauliZ`, `rho`, `stokesQ`, `pairStokes`, `zPhase`, `projN`, `h2`, `shadowH`, `blochNorm`, `anchoredGaugeP2`, `rowTot`, `colTot`, `mass`, `ZeroTotals`, `totals`, `square`, `squares`, `cornerSquare`, `fillTable`, `TriCell`, `extend`, `triTotals`, `restrict`, `sumDiff`, `prod`, `IsProduct`, `indep`, `remainder`, `outBack`, `sharedInfo`, `ptDecEq`, `cell`, `radialLanding`, `verticalLanding`, `r2`, `pairW`, `connection`, `pairW'`, `Kmove`, `kraus`, `codeProj`, `postState`, `channelLift`, `effect`, `stochKraus`, `form`, `reach`, `back`, `Lossless`, `IsTop`, `arrival`, `surf`, `ret`, `lossK`, `smearF`, `smearK`, `axisLoop`, `IsAxisTop`, `areaK`, `apertureA`, `wSame`, `wOpp`, `region`, `downSet`, `acrossSet`, `sharpDensity`, `sharpArrival`, `smearArrival`, `latticeArrival`, `restAlong`, `ringArea`, `antiF`, `smearArrival3`, `smear3Closed`, `stepRate`, `capShare`, `kindRate`, `pooled`, `kindRateUptake`, `pooledUptake`, `shareA`, `shareB`, `twoShares`, `mix1`, `mix2`, `hardKind`, `softKind`, `hardSoft`, `allHard`, `allSoft`, `mixNineTenths`, `relEnt`, `sharedInfo`, `dShared`, `wallRefl`, `wallReflLin`, `wallReflIsom`, `wallReflPt`, `wallReflEquiv`, `WallEquivariant`, `WallPolarized`, `wallReflPtLin`, `current`, `PositiveLoop`, `wInner`, `backStep`, `kern`, `hiv`, `lov`, `driveLoop`, `sqNorm`, `triRate`, `realRate`, `lineRate`, `ringRate`, `swapRate`, `onewayRate`, `triLoop`, `piStep`, `piStepOpenThenClose`, `excitation`, `calRelax`, `productGate`, `badGate`, `exchange`, `fatigueStep`, `refStep`, `share`, `arrow`, `chainLean`, `rateQ`, `litN`, `newPi`, `drive`, `margin`, `lawStep`, `rf`, `refl`, `refl`, `refl`, `ringDist`, `cum`, `readR`, `depX`, `depAll`, `newRead`, `lawInputs`, `IsLawTraj`, `flow`, `lawPre`, `lawRun`, `e4Params`, `e4Start`, `e5Params`, `e5Start`, `surfaceK`, `strip`, `slice`, `lateralPerHeight`, `volumePerHeight`, `cellDom`, `cellDomS`, `PushSeparates`, `unionRule`, `Hereditary`, `ConeHereditary`, `IsClosureRule`, `unionCl`, `distA`, `Sec`, `secW`, `sectorCl`, `sectorSpace`, `ADom`, `TurnedIn`, `TurnedOut`, `ADrewIn`, `ADrewOut`, `shadowSpaceAt`, `sectorSpaceAt`, `nearApex`, `iceCream`, `iceCreamSet`, `icL`, `icR`, `basePt`, `cellQ`, `cellQ'`, `TiltDom`, `TiltDominated`, `pt`, `placesAt`, `placesOfAt`, `Ceased`, `Appeared`, `Persists`, `DrewIn`, `DrewOut`, `tanTilt`, `TiltRose`, `TiltFell`, `Turned`, `GrowthEventDep`, `ShrinkEventDep`, `GrowthEventTilt`, `ShrinkEventTilt`, `coneTube`, `obliqueCone`, `cellP`, `cellP'`, `moveModel`, `turnModel`, `fwdProd`, `bwdProd`, `unitRate`, `simRate`, `fieldRate`, `cubicH`, `twoRate`, `lagTable`, `relEnt`, `entProd`, `onewayRing`, `ratResp`, `rootResp`, `spanOf`, `Mρ`, `Bmat`, `OwnDirection`, `restrictDir`, `SingleRay`, `K2`, `loopMapP`, `g8`, `plainStep`, `plainIter`, `steppedNoLoss`, `steppedLoss`, `leakIter`, `levyArea`, `headingPath`, `rectInc`, `diffProduct`, `InSlice`, `RuleAt`, `RuleOnSlice`, `extend`, `kernelMatrix`, `Q`, `segA`, `baseCap`, `rotFun`, `conjVec`, `rotLin`, `rotIsom`, `coneOver`, `carvedClosed`, `paired`, `pairing`, `Collapsed`, `collapse`, `flipEquiv`, `side`, `signal`, `spread`, `moment`, `flipL`, `separationSq`, `separation`, `departure`, `gap`, `setpointDepth`, `point`, `triangleArea`, `toPlace`, `move`, `linked`, `applyRates`, `quietStep`, `quiet`, `conductance`, `uptake`, `forwardSteps`, `cycleSteps`, `ringDir`, `ringPt`, `configuration`, `configuration`, `step`, `witnessCell`, `pathWind`, `PointField`, `Generator`, `kernelGen`, `append`, `reweight`, `emptyInnards`, `pairKernel`, `pairGen`, `readResultant`, `triDir`, `qAxis`, `qLeft`, `qRight`, `qBase`, `IAxis`, `ISym`, `IBase`, `shapeField`, `onPlaces`, `combinedGen`, `placeValue`, `FollowsResponse`, `Responds`, `responseRun`, `readResp`, `triLattice`, `placeData`, `FollowsResponseGrad`, `FollowsCoupled`, `coupledRun`, `weightFromState`, `witnessCoupled`, `oneLattice`, `occ`, `FollowsOccStep`, `FollowsOccSlide`, `SingleSited`, `CellSupported`, `ofOcc`, `WallPlace`, `wallLattice`, `occState`, `unlift`, `pl`, `surf`, `liftB`, `patchNum`, `famBack`, `midB`, `upB`, `exB`, `exE`, `exBc`, `hyp1`, `famBackD`, `surfF`, `hub`, `arr`, `arrA`, `liftF`, `surfMap`, `rd`, `mirror`, `unitSq`, `outsideRD`, `insideRD`, `surfaceRD`, `mirrorPt`, `halfMirror`, `sqd`, `cornerMap`, `placeMirror`, `cellSq`, `IsState`, `toPt`, `pure`, `halfHalf`, `halfCoherent`, `blockState`, `K`, `dual`, `dualW`, `blockM`, `blockQ`, `tri`, `castK`, `mid`, `mLine`, `latA`, `rk1`, `placeT`, `Place`, `coneK`, `coneA`, `backK`, `contM`, `tExp`, `muC`, `contM3`, `coneSys`, `shareP`, `kEff`, `lift`, `dirCone`, `halfDual`, `resultant`, `field`, `contentDual`, `CAdmits`, `gradForm`, `qMir`, `q2`, `wAB`, `CAdmittedHeld`, `CAdmittedCur`, `wVer`, `wVer'`, `negBase`, `effFact`, `qS`, `contentStep`, `contentRun`, `sameCells`, `sameSF`, `stepHeld`, `contentAdmitted`, `wAlt`, `changedAlt`, `HasState`, `Dynamics`, `H1_SurfaceAsymptoticLimit`, `answer`, `placeRate`, `patchE`, `placeE`, `j11`, `j12`, `j21`, `j22`, `IsRun`, `silentV`, `litV`, `LowerLens`, `UpperLens`, `loopRate`, `ModelCells`, `restRun`, `leaveCells`, `runModel`, `tRunModel`, `twoCellsModel`, `relDepCone`, `relDepRoom`, `netFlow`, `flowStep`, `flowRun`, `total`, `Settled`, `Balanced`, `Linked`, `Connected`, `driftRate`, `collectProfile`, `easeRate`, `easeOf`, `inPlaceStep`, `inPlaceRun`, `weightedSq`, `stepWeight`, `InWall`, `InWallStrict`, `exprRegion`, `mkPl`, `exprRegionStrict`, `admitted`, `limitFacts`, `excluded`, `tilt`, `tiltFacts`, `sliceLine`, `mirrorPt`, `mirrorInnards`, `State`, `turnR`, `turnL`, `step`, `walk`, `occ`, `total`, `Settled`, `odds`, `FieldTurning`, `keep`, `IsFixed`, `toCells`, `ofCells`, `fixedEquiv`, `toModelCells`, `MagnitudeIllustration`, `withState`, `staleOver`, `persuasionOver`, `FollowsStep`, `FollowsContentHeld`, `blochDiag`, `transposeAvg`, `TwoPositive`, `E00`, `E01`, `E10`, `E11`, `push`, `pushL`, `shear`, `shearDelta`, `shearL`, `Kslice`, `dualSlice`, `mirror`, `Q`, `downLen`, `acrossLen`, `rateRatio`, `foldedProd`, `vel`, `lineRate`, `mixRate`, `flux`, `TangentAt`, `totU`, `kappa`, `relEnt`, `sharedInfo`, `chan`, `S3`, `R3`, `dom`, `mirrorMap`, `sumOf`, `prodOf`, `dep`, `dirOf`, `mirrorField`, `stretch`, `mirrorPow`, `fieldChan`, `surf`, `normalPt`, `rad`, `dirCos`, `moment2`, `halfAngle`, `placeHalfTurn`, `flipSpace`, `refsHalfTurn`, `fieldFlip`, `futureGap`, `rawChange`, `piNext`, `GSt`, `gateRate`, `gatedLaw`, `gatedHistory`, `FollowsGated`, `piRun`, `witnessInputs`, `witnessPlace`, `coneRadius`, `Outside`, `departure`, `globalDir`, `outputDir`, `localDir`, `inputDir`, `OlderEncodingFixedRay`, `example`, `Applicable`, `Point`, `cone`, `cylinder`, `apexPt`, `droppedAt`, `keptCells`, `relEnt`, `Stochastic`, `push`, `relEntG`, `sharedInfo`, `kron`, `push2`, `u12`, `Potential`, `pot`, `depAlong`, `halfSqAlong`, `Plane`, `hDep`, `hPot`, `Contracts`, `stepMap`, `coneProject`, `FollowsProjects`, `GradStep`, `beyondPot`, `leavePlace`, `factDual`, `outerDual`, `Admits`, `factDualW`, `AdmittedHeld`, `AdmittedCur`, `qOpp`, `factsAcc`, `factsWithdrawn`, `oppSurface`, `orientStep`, `Plane`, `roundCone`, `pair`, `dual`, `e0`, `fromA`, `Opp`, `slab`, `trunc`, `Excludes`, `dualIn`, `exprInterior`, `irv`, `iotaE`, `IRV`, `iota`, `dirVec`, `toPoint`, `RayDom`, `Dominated`, `pt`, `placesOf`, `ExpressedIn`, `Ceased`, `Appeared`, `Persists`, `Inward`, `Outward`, `ShrinkEvent`, `GrowthEvent`, `OuterLE`, `carvedCore`, `towardA`, `mirror`, `Outermost`, `drawn`, `gapOf`, `Encloses`, `DomResp`, `CdirFun`, `Cdir`, `shadowFun`, `shadowCl`, `Reach`, `reachFun`, `reachCl`, `shadowOf`, `tube`, `hullSpace`, `shadowSpace`, `q1`, `SCyl`, `plA`, `MA`, `plB`, `MB`, `Line15`, `coupledStep`, `DoorShut`, `Settled`, `WeakLoop`, `settledState`, `scalarLoop`, `k45`, `quietThen`, `responseAfter`, `Memoryless`, `hiddenStep`, `chargeStep`, `recoveryStep`, `memoryStep`, `Accretes`, `decaySys`, `stepWithA`, `lockStep`, `plainRate`, `plainRest`, `storeRate`, `hypHard`, `stirRate`, `releaseOverPush`, `IsGradientRun`, `kappa`, `slide`, `dep`, `coef`, `arrT`, `ind`, `D`, `Acell`, `Bcell`, `turnArr`, `lin`, `dnL`, `acL`, `readings`, `c0`, `c1`, `c2`, `c3`, `sq`, `part`, `dg`, `totalGap`, `toSlice`, `landing`, `addArr`, `circ`, `DownLink`, `AcLink`, `links`, `fieldAt`, `collectRate`, `passRate`, `axisFact`, `plS`, `plE`, `summedField`, `rowSE`, `tilt`, `exitRate`, `exitThreshold`, `secCellP`, `secCellP'`, `secNbP`, `highCell`, `relDepPlace`, `aOf`, `g`, `G`, `F`, `L`, `ρstar`, `twoLevel`, `margin`, `RestA`, `sroot`, `eDiv`, `eLit`, `rhoDiv`, `rhoLit`, `rhoQuad`, `departure`, `Amt`, `init`, `step`, `walk`, `tot`, `downTot`, `acrossTot`, `jointSum`, `cellSum`, `walkRem`, `EndsAt`, `quarter`, `mirrorDeriv`, `basisPoint`, `basisIndex`, `stdNorm`, `w01`, `half`, `zeroL2`, `mk`, `IsCell`, `relDep`, `surfPt`, `depFun`, `tiltNb`, `mvSlide`, `mvSlideIter`, `mvToward`, `mvDown`, `downPl`, `downNbPl`, `downPl'`, `mvTurn`, `slideHalf`, `mvRise`, `dsq`, `push`, `downCell`, `downCell'`, `downNb`, `pullTargets`, `pullCell`, `pullCell'`, `pullNb`, `Eform`, `sweepForm`, `dnR`, `acR`, `prodPat`, `Dt`, `Bt`, `cutP`, `cutQ`, `Bh`, `fitA`, `fitB`, `fitP`, `outBack`, `Good`, `round`, `applyEv`, `applyAll`, `adoptComb`, `newerComb`, `Capped`, `Idem`, `onePi`, `schedW`, `schedRun`, `schedSF`, `schedP`, `triStart`, `accum`, `insideOutcomes`, `ev`, `chainAsc`, `unitStart`, `orderM`, `outsideOutcomes`, `starStart`, `starSched`, `starConf`, `minGate`, `strength`, `Reaches`, `AdoptsPersuader`, `AdoptsCurrent`, `exPi`, `exAct`, `exW`, `exSF`, `exP`, `PiFollows`, `roInputs`, `roPi`, `roW`, `roHeld`, `roSF`, `roP`, `InflowFree`, `standModel`, `brPi`, `brW`, `brHeld`, `brFrom`, `brSF`, `brP`, `cbW`, `cbHeld`, `cbSF`, `cbP`, `transport`, `frozenSF`, `frozenLaw`, `block`, `Agg`, `Local`, `nodeState`, `aggSum`, `aggMean`, `aggMax`, `countTrue`, `aggMajority`, `aggThreshold`, `linResp`, `affResp`, `HasNodeLaw`, `run2`, `kick`, `thrResp`, `switchOn`, `openRun`, `opposite`, `pos`, `Linked`, `Connected`, `OnSurface`, `AtSepOne`, `ObeysLaw`, `toFixedCells`, `ofFixedCells`, `SliceIx`, `mk'`, `toPlace`, `Adjacent`, `sliceGrid`, `coneOver`, `flip`, `turn`, `reading`, `isAt`, `isntAt`, `both`, `neither`, `poleW`, `neitherW`, `bothW`, `placeBothWeight`, `table`, `viaBoth`, `viaNeither`, `rot`, `swapM`, `qf`, `rd`, `wave`, `law`, `rdv`, `HasOrder`, `planeTurn`, `answerOne`, `clip`, `pos`, `reply`, `cOf`, `ceil`, `quad`, `apex`, `corner`, `block`, `replyU`, `sqResp`, `rootResp`, `exLam`, `exF`, `diagT`, `memEff`, `field3`, `endsRate`, `diffRate1`, `stepTable`, `read2`, `law2`, `stackRead`, `rowTot`, `colTot`, `grand`, `prod`, `act`, `Conserving`, `tick`, `tickRun`, `actRun`, `ZeroTotals`, `productPart`, `remainder`, `sqDiff`, `rectRate`, `sweepI`, `sweepJ`, `mixed`, `stepMat`, `alongI`, `alongJ`, `sweepIRun`, `sweepJRun`, `coneRate`, `nb3`, `triStep`, `p00`, `p10`, `w0`, `arrive`, `heard`, `hearing`, `replyOf`, `onePlace`, `sharedW`, `replyT`, `reachE`, `diag`, `countSys`, `densSys`, `sharedT`, `fullT`, `unitForm`, `sharedSys`, `residual`, `residualVolume`, `cylinderNorm`, `coneSurface`, `OnOrOutside`, `downRay`, `acrossRay`, `DropMeets`, `AcrossMeets`, `Law`, `LawSolid`, `downPt`, `acrossPt`, `hq`, `vol`, `area`, `gram3`, `latA3`, `diagE`, `IsAreaBound`, `hsum`, `volP`, `wA`, `axisT`, `lastCell`, `gramCut`, `cutW`, `axisTcut`, `Dg`, `gapN`, `diagAB`, `wip`, `tm`, `symF`, `coef`, `perp`, `pat`, `conePsi`, `Distinguishes`, `TimeConstant`, `posterior`, `recvRun`, `FollowsSignal`, `frozenSF`, `copySF`, `signalInputs`, `noiseBase`, `noiseAmp`, `noiseInputs`, `slideStep`, `slideBy`, `St`, `slideLaw`, `history`, `FollowsSlide`, `runPlace`, `restCell`, `runCells`, `region`, `staleness`, `transport`, `frozenAt0`, `olderVersionModel`, `basePlace`, `twoCells`, `twoCellsSF`, `L2Val`, `Mem`, `number`, `OpThroughout`, `OffSomewhere`, `L2Pos`, `L2Zero`, `rawChange`, `L3`, `L3Readable`, `ReadingDefined`, `Incompatible`, `WellFormed`, `IsAbsent`, `IsInoperative`, `IsUnsigned`, `outcome`, `verdict`, `stokesJ`, `rad`, `stokesQ`, `jonesStokes`, `h2`, `shadowH`, `projN`, `takenIn`, `ramp`, `rampRest`, `jump`, `plainShare`, `plainIntake`, `plainFit`, `axisSys`, `dens`, `total`, `keep`, `cutχ`, `S`, `Mbar`, `colPat`, `Vcol`, `z00`, `z10`, `z11`, `arriving`, `returned`, `placeRate`, `storeRate`, `lostIn`, `lostOut`, `losses`, `totalSupply`, `totalRate`, `SurfaceLine`, `MediumBudget`, `FlowsNonneg`, `total`, `witnessBook`, `witnessRate`, `witnessRun`, `netIn`, `loopMap`, `quad`, `normSq`, `IsRayleighBound`, `HasEigen`, `Irreducible`, `loopM`, `nbRate`, `wallRate`, `zext`, `gd`, `prodP`, `Frect`, `Qw`, `alpha`, `beta`, `ell`, `fRec`, `gRec`, `one`, `DnN`, `AcN`, `ind`, `ext1`, `halfRate`, `sqRate`, `fold`, `halfRate4`, `two`, `half`, `s0`, `x10`, `trunkWith`, `trunk`, `nbRate`, `rectRate`, `coneRate`, `wallRate`, `halfRate4`, `pl`, `fold`, `rowTot`, `colTot`, `grand`, `prod`, `productPart`, `relEnt`, `sharedInfo`, `dShared`, `ringP`, `ringQ`, `flatOne`, `ringRate`, `p00`, `p10`, `p11`, `pat2`, `runE`, `ringRun`, `Updates`, `ExcitedWithoutBound`, `FollowsMemoryless`, `FollowsLaw`, `lawRun`, `twoPartStep`, `UpdatesLasting`, `wStep`, `growing`, `wRun`, `sepSq`, `sep`, `Decays`, `sepKernel`, `invSq`, `falloffGen`, `wsum`, `totalWeight`, `p0`, `JNear`, `JFar`, `oneWaySys`, `backSys`, `aimStep`, `aimBy`, `surfPlace`, `TargetRule`, `FollowsTarget`, `aimRule`, `coneRule`, `VersionBlind`, `FollowsNothing`, `FollowsStrength`, `FollowsAim`, `tRunPlace`, `tRunCells`, `wQ`, `wT`, `wP`, `wP'`, `wSF`, `wAim`, `wRate`, `wStart`, `wRun`, `wRunSF`, `stepRunPlace`, `stepRun`, `agentSrc`, `cellSrc`, `toCoreAgents`, `toCoreAgentsCell`, `SolelyMovedBy`, `FollowsAgents`, `FollowsPrevail`, `cfMoves`, `cfLow`, `cfPat`, `cfAV`, `cfRun`, `oneAgentAV`, `Engaged`, `FollowsDormant`, `wDist`, `clipDep`, `clipRate`, `clipBy`, `excluded`, `FollowsConstraint`, `cP`, `wFloor`, `cRun`, `cSF`, `Near`, `mHeld`, `mSF`, `mConf`, `FollowsRankTop`, `outPlace`, `hMv`, `LatticeRule`, `LatticeRuleNat`, `LineState`, `lineStep`, `lineWalk`, `occ`, `FiniteTotal`, `total`, `imbalanceOf`, `NoMemory`, `nmLaw`, `ClosedLaw`, `nmR`, `nmRate`, `nmProfile`, `fieldTotal`, `lineLinks`, `lazyStep`, `lazyWalk`, `depthA`, `lform`, `sep`, `nform`, `OutBelow`, `Apart`, `Crossing`, `Nested`, `Precedes`, `OnOut`, `tanHalf`, `TanClosed`, `WedgeBounded`, `wedge`, `halfWidth`, `WedgesApart`, `unionGap`, `vcone`, `sweep`, `lpair`, `reflectA`, `reflectPt`, `exprInteriorL`, `irvL`, `reflectLin`, `NeverRaises`, `ContainsTargets`, `NeighbourSeparates`, `downTargets`, `upSet`, `downSet`, `gfpBox`, `lfpBox`, `restStore`, `restShare`, `sentBack`, `arrivals`, `returnAt`, `sendMap`, `storeRateW`, `retState`, `placeRateW`, `AtRest`, `least`, `greatest`, `topStore`, `RespectsDirections`, `sub`, `restsEquiv`, `book`, `clamp01`, `memPatch`, `memSystem`, `lipD`, `lipK`, `tame`, `tameBound`, `field`, `IsFlow`, `lipM`, `sqPatch`, `sqSystem`, `litW`, `silentFlow`, `litFlow`, `ofRun`, `sendOf`, `storeOf`, `pack`, `step`, `run`, `top`, `restState`, `InBox`, `clampB`, `boxMap`, `famPatch`, `famSystem`, `foldQ`, `eMid`, `eUp`, `zMid`, `zUp`, `c049W`, `restrictState`, `chart`, `sigma`.
+Definitions locked: `barrier`.
 - `ObeliskV6.Analysis.LogBarrier.hasDerivAt_barrier_D` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -18505,6 +18529,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
           deriv (fun (r : ℝ) => deriv (fun (r' : ℝ) => ObeliskV6.Analysis.LogBarrier.barrier 1 r') r) 0] =
       2 • 1
   ```
+
+### ObeliskV6/Analysis/V3/Canon/Contraction.lean
+`ObeliskV6/Analysis/V3/Canon/Contraction.lean`
+Definitions locked: `contract`.
 - `ObeliskV3.contract_keeps_θ` (axioms: none)
 
   ```lean
@@ -18659,6 +18687,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (c : α) (c0 : 0 < c) (c1 : c ≤ 1) (p : ObeliskV3.Pt α Θ)
     (hp : ObeliskV3.IsExteriorSite p) : ObeliskV3.IsExteriorSite (ObeliskV3.contract c p)
   ```
+
+### ObeliskV6/Analysis/V3/Canon/Fields.lean
+`ObeliskV6/Analysis/V3/Canon/Fields.lean`
+Definitions locked: `InGamma`, `IsApexPoint`, `pairA`, `pairB`, `InPairRange`, `ofPair`.
 - `ObeliskV3.ofPair_pair` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -18872,6 +18904,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       ObeliskV3.pairB p < 1 ∧
         ¬ObeliskV3.IsApexPoint (ObeliskV3.radialSetpoint p) ∧ ¬ObeliskV3.IsApexPoint (ObeliskV3.verticalSetpoint p)
   ```
+
+### ObeliskV6/Analysis/V3/Canon/Geometry.lean
+`ObeliskV6/Analysis/V3/Canon/Geometry.lean`
+Definitions locked: `D`, `InCone`, `OnConicalSurface`, `IsExteriorSite`, `radialSetpoint`, `verticalSetpoint`, `TwoSetpointAdmissible`, `IsCell`, `InCellDomain`, `departure`, `radialArm`, `verticalArm`.
 - `ObeliskV3.radialSetpoint_keeps_θ_h` (axioms: none)
 
   ```lean
@@ -19068,6 +19104,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
           ObeliskV3.radialSetpoint { r := 1 - h, θ := θ, h := h } = { r := 1 - h, θ := θ, h := h } ∧
             ObeliskV3.verticalSetpoint { r := 1 - h, θ := θ, h := h } = { r := 1 - h, θ := θ, h := h }
   ```
+
+### ObeliskV6/Analysis/V3/Canon/Measurement.lean
+`ObeliskV6/Analysis/V3/Canon/Measurement.lean`
+Definitions locked: `forwardDifference`, `dG`, `vProduct`, `OperativeOnClosedSpan`, `OperativeOnHalfOpenWindow`, `Absent`, `Inoperative`, `MalformedDomain`, `MissingData`, `Underspecified`, `SignUndetermined`, `Evaluable`, `readingDG`.
 - `ObeliskV3.gap_eq_volume_outside_cone` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -19258,6 +19298,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV3.inoperative_and_underspecified_together :
     ∃ (i : ObeliskV3.TwoEndpointInput ℕ ℤ), ObeliskV3.Inoperative i ∧ ObeliskV3.Underspecified i
   ```
+
+### ObeliskV6/Analysis/V3/Canon/State.lean
+`ObeliskV6/Analysis/V3/Canon/State.lean`
+Definitions locked: `gapOf`, `stepWithHistory`, `stepWithoutHistory`.
 - `ObeliskV3.gap_depends_on_configuration_only` (axioms: propext)
 
   ```lean
@@ -19296,6 +19340,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ∃ (x : ObeliskV3.ToyState) (y : ObeliskV3.ToyState),
       g x.cfg = g y.cfg ∧ g x.stepWithHistory.cfg ≠ g y.stepWithHistory.cfg
   ```
+
+### ObeliskV6/Analysis/V3/Canon/Swap.lean
+`ObeliskV6/Analysis/V3/Canon/Swap.lean`
+Definitions locked: `InEo`, `InIo`, `InGamma0`, `InInterior`, `swap`.
 - `ObeliskV3.swap_keeps_θ` (axioms: none)
 
   ```lean
@@ -19502,6 +19550,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : ObeliskV3.Pt α Θ)
     (hp : ObeliskV3.InEo p ∨ ObeliskV3.InIo p ∨ ObeliskV3.InGamma0 p) : (ObeliskV3.swap p).r = p.r ↔ ObeliskV3.InGamma0 p
   ```
+
+### ObeliskV6/Analysis/V3/Lenses/QubitChart.lean
+`ObeliskV6/Analysis/V3/Lenses/QubitChart.lean`
+Definitions locked: `sqNorm`, `transverseSq`, `purityTwice`, `dephase`, `partialDephase`, `zRot`, `scale`, `diagonal`, `dot`, `Represents`.
 - `ObeliskV3.represents_z` (axioms: none)
 
   ```lean
@@ -19724,6 +19776,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (a v : ObeliskV3.Bloch α) (b : α) (az0 : 0 ≤ a.z) (b0 : 0 ≤ b)
     (ha : a.transverseSq ≤ b ^ 2) (hv : v.sqNorm ≤ 1) (hz : 0 ≤ v.z) : 0 ≤ a.dot v + b
   ```
+
+### ObeliskV6/Analysis/V3/Acquisition.lean
+`ObeliskV6/Analysis/V3/Acquisition.lean`
+Definitions locked: `kappaWitness`, `mulRe`, `mulIm`.
 - `ObeliskV3M.Acquisition.sq_sqrt_two` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -20346,6 +20402,9 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV3M.Acquisition.bayes_classification_accuracy_rational : 1 / 2 * (1 / 2) + 1 / 2 * (3 / 4) = 5 / 8
   ```
+
+### ObeliskV6/Analysis/V3/ApexEmbedding.lean
+`ObeliskV6/Analysis/V3/ApexEmbedding.lean`
 - `ObeliskV3M.ApexEmbedding.lift_sum` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -20427,6 +20486,14 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV3M.ApexEmbedding.step_posSemidef.{u_2} {d : Type u_2} [Fintype d] [DecidableEq d] (X P Q : Matrix d d ℂ)
     (hP : P.PosSemidef) (hQ : Q.PosSemidef) : (X * P * X.conjTranspose + Q).PosSemidef
   ```
+
+### ObeliskV6/Analysis/V3/Bridge.lean
+`ObeliskV6/Analysis/V3/Bridge.lean`
+Definitions locked: `RPt`.
+
+### ObeliskV6/Analysis/V3/ChiralScattering.lean
+`ObeliskV6/Analysis/V3/ChiralScattering.lean`
+Definitions locked: `Btriv`, `Bplus`, `Bminus`, `chiralGrading`, `scatter`, `leftChiralReflection`, `apexChainB`, `apexZeroVec`.
 - `ObeliskV3M.ChiralScattering.gram_plus_eq_triv` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -20569,6 +20636,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (hR : ((↑k0 : ℂ) • 1 + W * W.conjTranspose + Complex.I • K) * Rres = 1) :
     (τ * ObeliskV3M.ChiralScattering.scatter W Rres).conjTranspose = τ * ObeliskV3M.ChiralScattering.scatter W Rres
   ```
+
+### ObeliskV6/Analysis/V3/CoherentMixture.lean
+`ObeliskV6/Analysis/V3/CoherentMixture.lean`
+Definitions locked: `tap`.
 - `ObeliskV3M.CoherentMixture.conjTranspose_real` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -20725,6 +20796,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         (ObeliskV3M.CoherentMixture.tap ((↑√ζ : ℂ) - 1) b).conjTranspose *
           ObeliskV3M.CoherentMixture.tap ((↑√ζ : ℂ) - 1) b).PosSemidef
   ```
+
+### ObeliskV6/Analysis/V3/ConeMirror.lean
+`ObeliskV6/Analysis/V3/ConeMirror.lean`
+Definitions locked: `Point`, `cone`, `apexPt`, `rd`, `mirror`, `unitSq`, `outsideRD`, `insideRD`, `surfaceRD`, `mirrorPt`, `halfMirror`, `sqd`, `cornerMap`.
 - `ObeliskV3M.ConeMirror.mirror_involutive` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -20810,6 +20885,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
           ObeliskV3M.ConeMirror.sqd a b) ↔
       k = 1
   ```
+
+### ObeliskV6/Analysis/V3/Folds.lean
+`ObeliskV6/Analysis/V3/Folds.lean`
+Definitions locked: `foldPair`, `imbalance`, `oneSided`, `foldSum`, `foldImb`, `foldSumL`, `swapSetoid`, `swapFold`, `push`, `blochTable`, `blochDiag`, `transposeAvg`, `TwoPositive`, `E00`, `E01`, `E10`, `E11`.
 - `ObeliskV3M.Folds.foldPair_comm` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -21063,6 +21142,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV3M.Folds.transposeAvg_not_twoPositive : ¬ObeliskV3M.Folds.TwoPositive ObeliskV3M.Folds.transposeAvg
   ```
+
+### ObeliskV6/Analysis/V3/FortyFive.lean
+`ObeliskV6/Analysis/V3/FortyFive.lean`
+Definitions locked: `InConeM`, `IsExteriorSiteM`, `radialSetpointM`, `verticalSetpointM`, `TwoSetpointAdmissibleM`, `IsCellM`, `departureM`, `radialArmM`, `verticalArmM`, `footM`, `midSetpointsM`, `swapM`, `InEoM`, `InIoM`, `sqDist`, `reflectM`, `InClosedOutM`, `Kslice`, `dualSlice`, `mirror`, `Q`.
 - `ObeliskV3M.FortyFive.inConeM_one` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -21352,6 +21435,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV3M.FortyFive.arctan_eq_quarter_pi_iff (m : ℝ) : Real.arctan m = Real.pi / 4 ↔ m = 1
   ```
+
+### ObeliskV6/Analysis/V3/FourChannels.lean
+`ObeliskV6/Analysis/V3/FourChannels.lean`
+Definitions locked: `chan`, `S3`, `R3`, `stretch`.
 - `ObeliskV3M.FourChannels.chan_apply` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -21663,6 +21750,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV3M.FourChannels.hidden_component_stays_hidden.{u_1} {n : Type u_1} [Fintype n] [DecidableEq n]
     (B G P : Matrix n n ℂ) (t : ℂ) (hB : B * P = 0) (hC : Commute G P) : B * NormedSpace.exp (t • G) * P = 0
   ```
+
+### ObeliskV6/Analysis/V3/GapSelection.lean
+`ObeliskV6/Analysis/V3/GapSelection.lean`
+Definitions locked: `futureGap`, `rawChange`.
 - `ObeliskV3M.GapSelection.iterate_comm` (axioms: propext, Quot.sound)
 
   ```lean
@@ -21811,6 +21902,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (hv : ∀ (i : Fin k), (σ : E → E) (v i) = c i • v i) (hprod : ∏ i : Fin k, c i = -1) :
     (iteratedFDeriv ℝ k (ObeliskV3M.GapSelection.futureGap Φ G T) x₀ : (Fin k → E) → ℝ) v = 0
   ```
+
+### ObeliskV6/Analysis/V3/GramChart.lean
+`ObeliskV6/Analysis/V3/GramChart.lean`
+Definitions locked: `gram`, `depthMeasure`, `radialMeasure`, `angleMeasure`, `coneMeasure`, `chartMeasure`, `mode`.
 - `ObeliskV3M.GramChart.integral_prod_modes` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -21898,6 +21993,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       ObeliskV3M.GramChart.gram (ObeliskV3M.GramChart.chartMeasure ((fun (x : ℝ) => x ^ 2 / 2) '' Set.Icc d₀ d₁) R)
         (ObeliskV3M.GramChart.mode gt F A) i j
   ```
+
+### ObeliskV6/Analysis/V3/HalfTurn.lean
+`ObeliskV6/Analysis/V3/HalfTurn.lean`
+Definitions locked: `paired`, `pairing`, `Collapsed`, `collapse`, `Place`, `halfTurn`, `pos`, `flipE`, `reading`, `readingMoment`, `cosMoment`, `sinMoment`, `mixW`, `mixPl`, `halfTurnConfig`, `axialSpread`, `flipL`.
 - `ObeliskV3M.HalfTurn.collapse_eq_iff` (axioms: propext, Quot.sound)
 
   ```lean
@@ -22271,6 +22370,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV3M.HalfTurn.pair_erased_tilt (p q : ℝ) (hpq : 0 < p + q) (s : ℝ) :
     p / (p + q) = (1 + (p - q) / (p + q)) / 2 ∧ Real.binEntropy ((1 + -s) / 2) = Real.binEntropy ((1 + s) / 2)
   ```
+
+### ObeliskV6/Analysis/V3/HilbertStructure.lean
+`ObeliskV6/Analysis/V3/HilbertStructure.lean`
+Definitions locked: `nsq`, `risk`, `alphaStar`.
 - `ObeliskV3M.HilbertStructure.star_dot_self` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -22404,6 +22507,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       ObeliskV3M.HilbertStructure.risk d D τsq E (ObeliskV3M.HilbertStructure.alphaStar d D τsq E) <
         ObeliskV3M.HilbertStructure.risk d D τsq E 1
   ```
+
+### ObeliskV6/Analysis/V3/HysteresisRegulator.lean
+`ObeliskV6/Analysis/V3/HysteresisRegulator.lean`
+Definitions locked: `jac`.
 - `ObeliskV3M.HysteresisRegulator.equilibrium_unique` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -22432,6 +22539,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV3M.HysteresisRegulator.origin_patch_det_neg (w : ℝ) (hw : 1 < w) : !![-1, w; w, -1].det < 0
   ```
+
+### ObeliskV6/Analysis/V3/Landing.lean
+`ObeliskV6/Analysis/V3/Landing.lean`
+Definitions locked: `W`, `IsCellWeighting`, `landR`, `landV`, `landBoth`, `landPair`, `angleProfile`, `heightProfile`, `radiusProfile`, `mass`, `angleHeight`, `angleRadius`, `rect`, `wA`, `wB`, `moment`, `straddle`, `cumHeight`.
 - `ObeliskV3M.Landing.landR_apply` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -22702,6 +22813,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV3M.Landing.running_total_all (N : ℕ) (e : ℕ → ℕ → ℝ) :
     ∑ c ∈ Finset.range N, (∑ b ∈ Finset.range N, e c b - ∑ a ∈ Finset.range N, e a c) = 0
   ```
+
+### ObeliskV6/Analysis/V3/MediatedAcquisition.lean
+`ObeliskV6/Analysis/V3/MediatedAcquisition.lean`
+Definitions locked: `quadV`, `form4`, `exForm`, `sCoord`, `ellCoord`, `witnessCov`, `witnessCoupling`, `witnessHamiltonian`.
 - `ObeliskV3M.MediatedAcquisition.quadV_zero` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -23013,6 +23128,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         (1 + 2) =
       ObeliskV3M.MediatedAcquisition.witnessCoupling 0 1
   ```
+
+### ObeliskV6/Analysis/V3/MirrorMeasure.lean
+`ObeliskV6/Analysis/V3/MirrorMeasure.lean`
+Definitions locked: `quarter`, `mirrorDeriv`, `basisPoint`, `basisIndex`.
 - `ObeliskV3M.MirrorMeasure.isOpen_quarter` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -23082,6 +23201,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         ObeliskV3M.MirrorMeasure.quarter MeasureTheory.volume ↔
       MeasureTheory.IntegrableOn f ObeliskV3M.MirrorMeasure.quarter MeasureTheory.volume
   ```
+
+### ObeliskV6/Analysis/V3/NonGaussianPorts.lean
+`ObeliskV6/Analysis/V3/NonGaussianPorts.lean`
+Definitions locked: `Splus`, `Sminus`, `Pce`.
 - `ObeliskV3M.NonGaussianPorts.robbins_pointwise` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -23296,6 +23419,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (w₁ * (a₁ + (d₁ - d) ^ 2) + w₂ * (a₂ + (d₂ - d) ^ 2)) / (w₁ + w₂) + ν =
       (w₁ * (a₁ + ν + (d₁ - d) ^ 2) + w₂ * (a₂ + ν + (d₂ - d) ^ 2)) / (w₁ + w₂)
   ```
+
+### ObeliskV6/Analysis/V3/PolarBridge.lean
+`ObeliskV6/Analysis/V3/PolarBridge.lean`
+Definitions locked: `W`, `K`, `KH`, `R`, `Pfull`, `N`, `eta`, `Xu`, `KM`.
 - `ObeliskV3M.PolarBridge.PolarData.Pc_herm` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -23464,6 +23591,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
             (Sum.elim 0 (Pi.single i 1)) =
           0
   ```
+
+### ObeliskV6/Analysis/V3/Polarity.lean
+`ObeliskV6/Analysis/V3/Polarity.lean`
+Definitions locked: `coneOver`, `flip`, `turn`, `reading`.
 - `ObeliskV3M.Polarity.cone_eq_coneOver` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -23532,6 +23663,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (u : E) (p : E × ℝ) :
     ObeliskV3M.Polarity.reading ((g : E → E) u) (ObeliskV3M.Polarity.turn g p) = ObeliskV3M.Polarity.reading u p
   ```
+
+### ObeliskV6/Analysis/V3/ReciprocalObserver.lean
+`ObeliskV6/Analysis/V3/ReciprocalObserver.lean`
+Definitions locked: `objective`, `evenPart`, `oddPart`.
 - `ObeliskV3M.ReciprocalObserver.write_back` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -23677,6 +23812,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       s ⬝ᵥ (K ^ t).mulVec (ObeliskV3M.ReciprocalObserver.oddPart σ v) = 0 ∧
         s ⬝ᵥ (K ^ t).mulVec v = s ⬝ᵥ (K ^ t).mulVec (ObeliskV3M.ReciprocalObserver.evenPart σ v)
   ```
+
+### ObeliskV6/Analysis/V3/ReferentialComputation.lean
+`ObeliskV6/Analysis/V3/ReferentialComputation.lean`
+Definitions locked: `dualEncode`, `sumDir`, `diffDir`, `recordMatrix`, `agreeMixture`, `disagreeMixture`, `calibratedEncode`, `ruleRotation`.
 - `ObeliskV3M.ReferentialComputation.sum_diff_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -23889,6 +24028,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV3M.ReferentialComputation.rule_rotation_tracks_rule_sign (θ₀ σ : ℝ) (hσ : σ * σ = 1) :
     ObeliskV3M.ReferentialComputation.ruleRotation (σ * θ₀) 1 0 = (↑(-σ * Real.sin θ₀) : ℂ)
   ```
+
+### ObeliskV6/Analysis/V3/ShannonCells.lean
+`ObeliskV6/Analysis/V3/ShannonCells.lean`
+Definitions locked: `kappa`, `block`, `diagSum`.
 - `ObeliskV3M.ShannonCells.sum_shift` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -23950,6 +24093,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
           ObeliskV3M.ShannonCells.block s (L + a) (L + a + b) -
         ObeliskV3M.ShannonCells.block s L (L + a + b + c)
   ```
+
+### ObeliskV6/Analysis/V3/StokesMatrix.lean
+`ObeliskV6/Analysis/V3/StokesMatrix.lean`
+Definitions locked: `stokesJ`, `rad`, `pauliX`, `pauliY`, `pauliZ`, `rho`, `stokesQ`, `pairStokes`, `zPhase`, `projN`, `h2`, `shadowH`, `blochNorm`.
 - `ObeliskV3M.StokesMatrix.rho_eq_stokesJ` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -24258,6 +24405,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         1 ↔
       v.sqNorm = 1 ∧ n.dot v = 0
   ```
+
+### ObeliskV6/Analysis/V3/TheoremR1AndAdjoint.lean
+`ObeliskV6/Analysis/V3/TheoremR1AndAdjoint.lean`
+Definitions locked: `anchoredGaugeP2`.
 - `ObeliskV3M.TheoremR1AndAdjoint.involution_min_hidden_dim_lower` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -24404,6 +24555,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     have delta := 1 + 2 * inner ℝ v rv;
     delta = 2 * inner ℝ v (v + rv) - 1 ∧ lam * delta = ‖rv‖ ^ 2 - g ^ 2 / 4 * π
   ```
+
+### ObeliskV6/Analysis/V3/TotalsAndPairings.lean
+`ObeliskV6/Analysis/V3/TotalsAndPairings.lean`
+Definitions locked: `rowTot`, `colTot`, `mass`, `ZeroTotals`, `totals`, `square`, `squares`, `cornerSquare`, `fillTable`, `TriCell`, `extend`, `triTotals`, `restrict`, `sumDiff`, `prod`, `IsProduct`, `indep`, `remainder`, `outBack`, `sharedInfo`, `ptDecEq`, `cell`, `radialLanding`, `verticalLanding`.
 - `ObeliskV3M.TotalsAndPairings.sum_rowTot` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -24905,6 +25060,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                   ObeliskV3M.TotalsAndPairings.verticalLanding hA hB θ U =
                     ObeliskV3M.TotalsAndPairings.verticalLanding hA hB θ T
   ```
+
+### ObeliskV6/Analysis/V3/TransportAndInstruments.lean
+`ObeliskV6/Analysis/V3/TransportAndInstruments.lean`
+Definitions locked: `r2`, `pairW`, `connection`, `pairW'`, `Kmove`, `kraus`, `codeProj`, `postState`, `channelLift`, `effect`, `stochKraus`.
 - `ObeliskV3M.TransportAndInstruments.star_r2` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -25329,6 +25488,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     [DecidableEq k₁] (Fo : Matrix n k₁ ℂ) (ho : Fo.conjTranspose * Fo = 1) :
     1 - (Fo.conjTranspose * Fo).conjTranspose * (Fo.conjTranspose * Fo) = 0
   ```
+
+### ObeliskV6/Analysis/V1/AnyMedium.lean
+`ObeliskV6/Analysis/V1/AnyMedium.lean`
+Definitions locked: `form`, `reach`, `back`, `Lossless`, `IsTop`, `arrival`, `surf`, `ret`, `lossK`, `smearF`, `smearK`, `axisLoop`, `IsAxisTop`, `areaK`.
 - `ObeliskV1.AnyMedium.form_symm` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -26035,6 +26198,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
             2 / 3 - 1 / (6 * (↑n : ℝ) ^ 2)) ∧
         ObeliskV1.AnyMedium.IsAxisTop ObeliskV1.AnyMedium.areaK (2 / 3 - 1 / (6 * (↑n : ℝ) ^ 2))
   ```
+
+### ObeliskV6/Analysis/V1/Aperture.lean
+`ObeliskV6/Analysis/V1/Aperture.lean`
+Definitions locked: `apertureA`.
 - `ObeliskV1.Interior.aperture_selfDual_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -26063,6 +26230,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         Real.pi =
       ObeliskV1.Interior.F (d / (lam * (1 - h)))
   ```
+
+### ObeliskV6/Analysis/V1/Arrangement.lean
+`ObeliskV6/Analysis/V1/Arrangement.lean`
+Definitions locked: `wSame`, `wOpp`.
 - `ObeliskV1.Interior.carved_union_pair` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -26264,6 +26435,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                 Φ (ObeliskV1.Interior.iotaE {ObeliskV1.Interior.toPoint p})
                   (ObeliskV1.Interior.iotaE {ObeliskV1.Interior.toPoint q})
   ```
+
+### ObeliskV6/Analysis/V1/ArrivalProfile.lean
+`ObeliskV6/Analysis/V1/ArrivalProfile.lean`
+Definitions locked: `region`, `downSet`, `acrossSet`, `sharpDensity`, `sharpArrival`, `smearArrival`, `latticeArrival`, `restAlong`, `ringArea`, `antiF`, `smearArrival3`, `smear3Closed`.
 - `ObeliskV1.ArrivalProfile.law_iff_region` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -26697,6 +26872,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.ArrivalProfile.total3_across_value :
     ∫⁻ (ρ : ℝ) in Set.Icc 0 1, ENNReal.ofReal ((1 - ρ ^ 2) / 2) = ENNReal.ofReal (1 / 3)
   ```
+
+### ObeliskV6/Analysis/V1/ArrivalShare.lean
+`ObeliskV6/Analysis/V1/ArrivalShare.lean`
+Definitions locked: `stepRate`, `capShare`, `kindRate`, `pooled`, `kindRateUptake`, `pooledUptake`, `shareA`, `shareB`, `twoShares`, `mix1`, `mix2`, `hardKind`, `softKind`, `hardSoft`, `allHard`, `allSoft`, `mixNineTenths`.
 - `ObeliskV1.ArrivalShare.storeOnly_share_continuousAt` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -26967,6 +27146,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ObeliskV1.ArrivalShare.kindRate 1 1 ObeliskV1.ArrivalShare.mixNineTenths ObeliskV1.ArrivalShare.hardSoft s = 0 ↔
       s = 1 / 3 ∨ s = 9 / 5
   ```
+
+### ObeliskV6/Analysis/V1/ArrowRate.lean
+`ObeliskV6/Analysis/V1/ArrowRate.lean`
+Definitions locked: `relEnt`, `sharedInfo`, `dShared`.
 - `ObeliskV1.ArrowRate.rate_dpi_identity` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -27305,6 +27488,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (hu : ObeliskV1.TheWall.fold (w t₀) = ObeliskV1.RectangleSplit.prod u u) :
     HasDerivAt (fun (t : ℝ) => ObeliskV1.ArrowRate.sharedInfo (ObeliskV1.TheWall.fold (w t))) 0 t₀
   ```
+
+### ObeliskV6/Analysis/V1/Attraction.lean
+`ObeliskV6/Analysis/V1/Attraction.lean`
+Definitions locked: `wallRefl`, `wallReflLin`, `wallReflIsom`, `wallReflPt`, `wallReflEquiv`, `WallEquivariant`, `WallPolarized`, `wallReflPtLin`.
 - `ObeliskV1.Interior.inner_wallRefl_left` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -27745,6 +27932,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       (MeasureTheory.volume : Set ObeliskV1.Point → ENNReal)
         (ObeliskV1.Interior.unionRule ObeliskV1.Interior.sweep {p, q'})
   ```
+
+### ObeliskV6/Analysis/V1/BalancedOrDriven.lean
+`ObeliskV6/Analysis/V1/BalancedOrDriven.lean`
+Definitions locked: `current`, `PositiveLoop`, `wInner`, `backStep`, `kern`, `hiv`, `lov`, `driveLoop`, `sqNorm`, `triRate`, `realRate`, `lineRate`, `ringRate`, `swapRate`, `onewayRate`, `triLoop`.
 - `ObeliskV1.DriftDiffusion.BalancedOrDriven.current_antisymm` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -28532,6 +28723,9 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
           ObeliskV1.DriftDiffusion.BalancedOrDriven.triRate 0 2 =
         1
   ```
+
+### ObeliskV6/Analysis/V1/Boundary.lean
+`ObeliskV6/Analysis/V1/Boundary.lean`
 - `ObeliskV1.Interior.plane_null` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -28612,6 +28806,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         ∀ (p : ObeliskV1.Place),
           p.height = 1 → 0 < p.departure → ObeliskV1.Interior.iotaE {ObeliskV1.Interior.toPoint p} = 1 / 2
   ```
+
+### ObeliskV6/Analysis/V1/CandidateLawFacts.lean
+`ObeliskV6/Analysis/V1/CandidateLawFacts.lean`
+Definitions locked: `piStep`, `piStepOpenThenClose`, `excitation`, `calRelax`, `productGate`, `badGate`, `exchange`, `fatigueStep`, `refStep`, `share`, `arrow`, `chainLean`, `rateQ`, `litN`, `newPi`, `drive`, `margin`, `lawStep`, `rf`, `refl`, `refl`, `refl`, `ringDist`, `cum`, `readR`, `depX`, `depAll`, `newRead`, `lawInputs`, `IsLawTraj`, `flow`, `lawPre`, `lawRun`, `e4Params`, `e4Start`, `e5Params`, `e5Start`.
 - `ObeliskV1.CandidateLawFacts.mix_mem_Icc` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -29273,6 +29471,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
           ObeliskV1.CandidateLawFacts.Sp.M) =
       1
   ```
+
+### ObeliskV6/Analysis/V1/CastGeometry.lean
+`ObeliskV6/Analysis/V1/CastGeometry.lean`
+Definitions locked: `surfaceK`, `strip`, `slice`, `lateralPerHeight`, `volumePerHeight`.
 - `ObeliskV1.CastGeometry.drop_meets_iff_of_onOrOutside` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -29478,6 +29680,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.CastGeometry.slice_ratio {h : ℝ} (h1 : h < 1) :
     ObeliskV1.CastGeometry.lateralPerHeight h / ObeliskV1.CastGeometry.volumePerHeight h = 2 * √2 / (1 - h)
   ```
+
+### ObeliskV6/Analysis/V1/CellAdmissibility.lean
+`ObeliskV6/Analysis/V1/CellAdmissibility.lean`
+Definitions locked: `cellDom`, `cellDomS`, `PushSeparates`.
 - `ObeliskV1.Interior.cellDom_subset_slab` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -29932,6 +30138,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ¬ObeliskV1.Interior.ContainsTargets ObeliskV1.Interior.Sec
         (fun (x : ObeliskV1.Point) => x ∈ ObeliskV1.Interior.cellDom) ObeliskV1.Interior.pullTargets
   ```
+
+### ObeliskV6/Analysis/V1/CellRules.lean
+`ObeliskV6/Analysis/V1/CellRules.lean`
+Definitions locked: `unionRule`, `Hereditary`, `ConeHereditary`, `IsClosureRule`, `unionCl`, `distA`, `Sec`, `secW`, `sectorCl`, `sectorSpace`, `ADom`, `TurnedIn`, `TurnedOut`, `ADrewIn`, `ADrewOut`, `shadowSpaceAt`, `sectorSpaceAt`, `nearApex`, `iceCream`, `iceCreamSet`, `icL`, `icR`, `basePt`, `cellQ`, `cellQ'`.
 - `ObeliskV1.Interior.mem_unionRule` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -30806,6 +31016,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       ObeliskV1.Interior.gapOf (convexHull ℝ) {ObeliskV1.Interior.toPoint ObeliskV1.Interior.cellQ} ≤
         (√(5 ^ 2 - 1) - Real.arccos (1 / 5)) / 3
   ```
+
+### ObeliskV6/Analysis/V1/Cells.lean
+`ObeliskV6/Analysis/V1/Cells.lean`
+Definitions locked: `TiltDom`, `TiltDominated`, `pt`, `placesAt`, `placesOfAt`, `Ceased`, `Appeared`, `Persists`, `DrewIn`, `DrewOut`, `tanTilt`, `TiltRose`, `TiltFell`, `Turned`, `GrowthEventDep`, `ShrinkEventDep`, `GrowthEventTilt`, `ShrinkEventTilt`, `coneTube`, `obliqueCone`, `cellP`, `cellP'`, `moveModel`, `turnModel`.
 - `ObeliskV1.Interior.tiltDom_of_rayDom` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -31272,6 +31486,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                   ObeliskV1.Interior.irv (ObeliskV1.Interior.turnModel.placesAt false) <
                     ObeliskV1.Interior.irv (ObeliskV1.Interior.turnModel.placesAt true)
   ```
+
+### ObeliskV6/Analysis/V1/CheckBalancedLoops.lean
+`ObeliskV6/Analysis/V1/CheckBalancedLoops.lean`
+Definitions locked: `fwdProd`, `bwdProd`, `unitRate`, `simRate`, `fieldRate`, `cubicH`, `twoRate`, `lagTable`, `relEnt`, `entProd`, `onewayRing`.
 - `ObeliskV1.TheoristCheck.T4.prod_shift_closed` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -31834,6 +32052,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.TheoristCheck.T4.onewayRing_not_balanced (m : ℕ) {π : Fin (m + 3) → ℝ} (hπ : ∀ (i : Fin (m + 3)), 0 < π i) :
     ¬ObeliskV1.DriftDiffusion.Balanced (ObeliskV1.TheoristCheck.T4.onewayRing (m + 3)) π
   ```
+
+### ObeliskV6/Analysis/V1/CheckLoopSwitch.lean
+`ObeliskV6/Analysis/V1/CheckLoopSwitch.lean`
+Definitions locked: `ratResp`, `rootResp`.
 - `ObeliskV1.TheoristCheck.T1.hasDerivAt_tanh` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -32113,6 +32335,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (he : ∀ (x : X), 0 ≤ e x) (he' : ∀ (x : X), 0 ≤ e' x) (hne : e ≠ 0) (hne' : e' ≠ 0)
     (hfe : ObeliskV1.SurfaceLoop.loopMap T f g e = e) (hfe' : ObeliskV1.SurfaceLoop.loopMap T f g e' = e') : e = e'
   ```
+
+### ObeliskV6/Analysis/V1/CheckRoundTrip.lean
+`ObeliskV6/Analysis/V1/CheckRoundTrip.lean`
+Definitions locked: `spanOf`, `Mρ`, `Bmat`, `OwnDirection`, `restrictDir`, `SingleRay`, `K2`, `loopMapP`, `g8`.
 - `ObeliskV1.TheoristCheck.T2.rq_expand` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -32525,6 +32751,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
           HasDerivAt ObeliskV1.TheoristCheck.T2.g8 8 (1 / 8 * 8) ∧
             ObeliskV1.TheoristCheck.T2.g8 (1 / 8 * 8) / (1 / 8 * 8) = 8 ∧ 8 * (1 / 8) = 1
   ```
+
+### ObeliskV6/Analysis/V1/CheckStoreMemoryMedium.lean
+`ObeliskV6/Analysis/V1/CheckStoreMemoryMedium.lean`
+Definitions locked: `plainStep`, `plainIter`, `steppedNoLoss`, `steppedLoss`, `leakIter`, `levyArea`, `headingPath`.
 - `ObeliskV1.TheoristCheck.T3.room_times_speed` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -32932,6 +33162,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ∑ k ∈ Finset.range (t + 2), ObeliskV1.MediumWalk.tot (ObeliskV1.MediumWalk.walkRem a (Real.exp (-γ)) pD pX t) k <
       pD + pX
   ```
+
+### ObeliskV6/Analysis/V1/CheckWavesInsideCone.lean
+`ObeliskV6/Analysis/V1/CheckWavesInsideCone.lean`
+Definitions locked: `rectInc`, `diffProduct`, `InSlice`, `RuleAt`, `RuleOnSlice`, `extend`, `kernelMatrix`, `Q`.
 - `ObeliskV1.TheoristCheck.T5.latticeRule_iff_unit_rectInc` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -33212,6 +33446,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV1.TheoristCheck.T5.base_circle_in_Q : (0, 1) ∈ ObeliskV1.TheoristCheck.T5.Q
   ```
+
+### ObeliskV6/Analysis/V1/CircleSegment.lean
+`ObeliskV6/Analysis/V1/CircleSegment.lean`
+Definitions locked: `segA`, `baseCap`, `rotFun`, `conjVec`, `rotLin`, `rotIsom`, `coneOver`, `carvedClosed`.
 - `ObeliskV1.Interior.inner_e0` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -33397,6 +33635,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
           ObeliskV1.Interior.segA p.height p.departure * √(1 - ObeliskV1.Interior.segA p.height p.departure ^ 2)) /
         Real.pi
   ```
+
+### ObeliskV6/Analysis/V1/Collapse.lean
+`ObeliskV6/Analysis/V1/Collapse.lean`
+Definitions locked: `paired`, `pairing`, `Collapsed`, `collapse`, `flipEquiv`, `side`, `signal`, `spread`, `moment`, `flipL`.
 - `ObeliskV1.Collapse.paired_equivalence` (axioms: none)
 
   ```lean
@@ -33774,6 +34016,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV1.Collapse.pair_erased_tilt_even (s : ℝ) : Real.binEntropy ((1 + -s) / 2) = Real.binEntropy ((1 + s) / 2)
   ```
+
+### ObeliskV6/Analysis/V1/ConeDynamics.lean
+`ObeliskV6/Analysis/V1/ConeDynamics.lean`
+Definitions locked: `separationSq`, `separation`, `departure`, `gap`, `setpointDepth`, `point`, `triangleArea`, `toPlace`, `move`, `linked`, `applyRates`, `quietStep`, `quiet`, `conductance`, `uptake`, `forwardSteps`, `cycleSteps`, `ringDir`, `ringPt`, `configuration`, `configuration`, `step`, `witnessCell`, `pathWind`.
 - `ObeliskV1.ConeDynamics.sqrt_two_pos` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -34214,6 +34460,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.ConeDynamics.cell_azimuth_wind_zero (c : ObeliskV1.ConeDynamics.Cell) (n : ℕ) :
     ObeliskV1.ConeDynamics.pathWind (List.replicate n c.theta) = 0
   ```
+
+### ObeliskV6/Analysis/V1/ConeField.lean
+`ObeliskV6/Analysis/V1/ConeField.lean`
+Definitions locked: `PointField`, `Generator`, `kernelGen`, `append`, `reweight`, `emptyInnards`, `pairKernel`, `pairGen`, `readResultant`, `triDir`, `qAxis`, `qLeft`, `qRight`, `qBase`, `IAxis`, `ISym`, `IBase`, `shapeField`, `onPlaces`, `combinedGen`, `placeValue`, `FollowsResponse`, `Responds`, `responseRun`, `readResp`, `triLattice`, `placeData`, `FollowsResponseGrad`, `FollowsCoupled`, `coupledRun`, `weightFromState`, `witnessCoupled`, `oneLattice`, `occ`, `FollowsOccStep`, `FollowsOccSlide`, `SingleSited`, `CellSupported`, `ofOcc`, `WallPlace`, `wallLattice`, `occState`.
 - `ObeliskV1.ConeField.Innards.ext'` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -34746,6 +34996,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
               l ∈ (ObeliskV1.ConeField.occState C).exprState y n ∧
                 ObeliskV1.SlideLaw.slideBy (rate l n) (↑y : ObeliskV1.Place) = (↑x : ObeliskV1.Place)}
   ```
+
+### ObeliskV6/Analysis/V1/ConeFlow.lean
+`ObeliskV6/Analysis/V1/ConeFlow.lean`
+Definitions locked: `unlift`.
 - `ObeliskV1.ConeFlow.endsAt_greatest_upper` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -35508,6 +35762,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
             ∀ (k l : Fin n), Z t (Sum.inr k) = Z t (Sum.inr l))
     (t : ℝ) : 0 ≤ t → ∀ (x : ObeliskV1.ConeSwitch.Place n), Z t (Sum.inl x) = 0
   ```
+
+### ObeliskV6/Analysis/V1/ConeFolds.lean
+`ObeliskV6/Analysis/V1/ConeFolds.lean`
+Definitions locked: `pl`, `surf`, `liftB`, `patchNum`, `famBack`, `midB`, `upB`, `exB`, `exE`, `exBc`, `hyp1`, `famBackD`, `surfF`.
 - `ObeliskV1.ConeFolds.pl_comm` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -36085,6 +36343,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         (v k + (∑ l : Fin n, v l) / (↑n : ℝ)))
       0
   ```
+
+### ObeliskV6/Analysis/V1/ConeLitState.lean
+`ObeliskV6/Analysis/V1/ConeLitState.lean`
+Definitions locked: `hub`, `arr`, `arrA`, `liftF`, `surfMap`.
 - `ObeliskV1.ConeLitState.castK_down_pos` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -37130,6 +37392,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         e) :
     StrictAnti (ObeliskV1.ConeLitState.arr n p e)
   ```
+
+### ObeliskV6/Analysis/V1/ConeMirror.lean
+`ObeliskV6/Analysis/V1/ConeMirror.lean`
+Definitions locked: `rd`, `mirror`, `unitSq`, `outsideRD`, `insideRD`, `surfaceRD`, `mirrorPt`, `halfMirror`, `sqd`, `cornerMap`, `placeMirror`, `cellSq`.
 - `ObeliskV1.ConeMirror.mirror_involutive` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -37426,6 +37692,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ObeliskV1.DriftDiffusion.flowRun τ (ObeliskV1.TheWall.sqRate p q) U t ∘ Prod.swap =
       ObeliskV1.DriftDiffusion.flowRun τ (ObeliskV1.TheWall.sqRate p q) U t
   ```
+
+### ObeliskV6/Analysis/V1/ConeStateSpace.lean
+`ObeliskV6/Analysis/V1/ConeStateSpace.lean`
+Definitions locked: `IsState`, `toPt`, `pure`, `halfHalf`, `halfCoherent`, `blockState`, `K`, `dual`, `dualW`, `blockM`, `blockQ`.
 - `ObeliskV1.ConeStateSpace.block_identity` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -37680,6 +37950,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.ConeStateSpace.block_psd_iff (t z x : ℝ) :
     (ObeliskV1.ConeStateSpace.blockM t z x).PosSemidef ↔ ∀ (u0 u1 : ℝ), 0 ≤ ObeliskV1.ConeStateSpace.blockQ t z x u0 u1
   ```
+
+### ObeliskV6/Analysis/V1/ConeSwitch.lean
+`ObeliskV6/Analysis/V1/ConeSwitch.lean`
+Definitions locked: `tri`, `castK`, `mid`, `mLine`, `latA`, `rk1`, `placeT`, `Place`, `coneK`, `coneA`, `backK`, `contM`, `tExp`, `muC`, `contM3`.
 - `ObeliskV1.ConeSwitch.sum_lt` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -38219,6 +38493,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       ∀ (μ' : ℝ) (u : Fin n → ℝ),
         ObeliskV1.SurfaceLoop.HasEigen (ObeliskV1.ConeSwitch.latA n p) μ' u → μ' ≤ ObeliskV1.ConeSwitch.muC p
   ```
+
+### ObeliskV6/Analysis/V1/ConeWithStores.lean
+`ObeliskV6/Analysis/V1/ConeWithStores.lean`
+Definitions locked: `coneSys`, `shareP`, `kEff`, `lift`.
 - `ObeliskV1.ConeWithStores.place_nonempty` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -38699,6 +38977,9 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         fun (x : ObeliskV1.ConeSwitch.Place 2) => 3) =
       fun (x : ObeliskV1.ConeSwitch.Place 2) => 3
   ```
+
+### ObeliskV6/Analysis/V1/Consequences.lean
+`ObeliskV6/Analysis/V1/Consequences.lean`
 - `ObeliskV1.Consequences.symmDiff_cone_eq_residual` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -38763,6 +39044,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.Consequences.selfDual_only_slope_one (k : ℝ) (hk : 0 < k) :
     ObeliskV1.Interior.dual (ObeliskV1.Interior.roundCone k) = ObeliskV1.Interior.roundCone k ↔ k = 1
   ```
+
+### ObeliskV6/Analysis/V1/ContentLink.lean
+`ObeliskV6/Analysis/V1/ContentLink.lean`
+Definitions locked: `dirCone`, `halfDual`, `resultant`, `field`, `contentDual`, `CAdmits`, `gradForm`, `qMir`, `q2`, `wAB`, `CAdmittedHeld`, `CAdmittedCur`, `wVer`, `wVer'`, `negBase`, `effFact`, `qS`, `contentStep`, `contentRun`, `sameCells`, `sameSF`, `stepHeld`, `contentAdmitted`, `wAlt`, `changedAlt`.
 - `ObeliskV1.ContentLink.mem_contentDual_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -39311,6 +39596,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.ContentLink.tsum_changedAlt :
     ∑' (n : ℕ), (MeasureTheory.volume : Set ObeliskV1.Point → ENNReal) (ObeliskV1.ContentLink.changedAlt n) = ⊤
   ```
+
+### ObeliskV6/Analysis/V1/Core.lean
+`ObeliskV6/Analysis/V1/Core.lean`
+Definitions locked: `HasState`, `Dynamics`, `H1_SurfaceAsymptoticLimit`.
 - `ObeliskV1.Spaces.space_injective` (axioms: none)
 
   ```lean
@@ -39323,6 +39612,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.Configurations.stateless_of_unexpressed.{u_1, u_2, u_3} {M : Type u_1} {Ct : Type u_2} {Ex : Type u_3}
     (C : ObeliskV1.Configurations M Ct Ex) (c : Ct) (s : M) (h : ∀ e ∈ C.config s, C.expresses e ≠ c) : ¬C.HasState c s
   ```
+
+### ObeliskV6/Analysis/V1/CoupledMemory.lean
+`ObeliskV6/Analysis/V1/CoupledMemory.lean`
+Definitions locked: `answer`, `placeRate`, `patchE`, `placeE`, `j11`, `j12`, `j21`, `j22`, `IsRun`, `silentV`, `litV`, `LowerLens`, `UpperLens`, `loopRate`.
 - `ObeliskV1.CoupledMemory.answer_of_pos` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -39792,6 +40085,9 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
           HasDerivAt (ObeliskV1.CoupledMemory.answer 3) (3 / 4) (2 / 3 * (3 / 2)) ∧
             3 / 4 * (2 / 3) < 1 ∧ ¬3 / 4 * (1 - 3 / 4 * (2 / 3)) < 1 * 1 * (3 / 2) * (3 / 4 - 1)
   ```
+
+### ObeliskV6/Analysis/V1/Coverage.lean
+`ObeliskV6/Analysis/V1/Coverage.lean`
 - `ObeliskV1.window_cover` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -39799,6 +40095,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (hfin : {r : M | u < r ∧ r ≤ s ∧ L r ≠ L s}.Finite) :
     ∃ (W : ObeliskV1.Window M), W.stop = s ∧ ∀ (r : M), W.Mem r → L r = L s
   ```
+
+### ObeliskV6/Analysis/V1/CylinderModel.lean
+`ObeliskV6/Analysis/V1/CylinderModel.lean`
+Definitions locked: `ModelCells`, `restRun`, `leaveCells`, `runModel`, `tRunModel`, `twoCellsModel`.
 - `ObeliskV1.CylinderModel.ModelCells.inWall` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -40221,6 +40521,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       (∀ (n : ℕ), 0 < (C.place l n).departure ∧ (C.place l n).departure ≤ (C.place l 0).height) ∧
         Filter.Tendsto (fun (n : ℕ) => (C.place l n).departure) Filter.atTop (nhds 0)
   ```
+
+### ObeliskV6/Analysis/V1/DepartureMeasures.lean
+`ObeliskV6/Analysis/V1/DepartureMeasures.lean`
+Definitions locked: `relDepCone`, `relDepRoom`.
 - `ObeliskV1.DepartureMeasures.relDepCone_eq_relDep` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -40403,6 +40707,9 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                 ObeliskV1.DepartureMeasures.relDepCone P₂ < ObeliskV1.DepartureMeasures.relDepCone P₁ ∧
                   ObeliskV1.DepartureMeasures.relDepRoom P₁ < ObeliskV1.DepartureMeasures.relDepRoom P₂)
   ```
+
+### ObeliskV6/Analysis/V1/DiminishingReturns.lean
+`ObeliskV6/Analysis/V1/DiminishingReturns.lean`
 - `ObeliskV1.Interior.exprInterior_union` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -40614,6 +40921,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ObeliskV1.Interior.iotaE (↑(insert e T) : Set ObeliskV1.Point) - ObeliskV1.Interior.iotaE (↑T : Set ObeliskV1.Point) ≤
       ObeliskV1.Interior.iotaE (↑(insert e S) : Set ObeliskV1.Point) - ObeliskV1.Interior.iotaE (↑S : Set ObeliskV1.Point)
   ```
+
+### ObeliskV6/Analysis/V1/DriftDiffusion.lean
+`ObeliskV6/Analysis/V1/DriftDiffusion.lean`
+Definitions locked: `netFlow`, `flowStep`, `flowRun`, `total`, `Settled`, `Balanced`, `Linked`, `Connected`, `driftRate`, `collectProfile`, `easeRate`, `easeOf`, `inPlaceStep`, `inPlaceRun`, `weightedSq`.
 - `ObeliskV1.DriftDiffusion.sum_netFlow` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -40895,6 +41206,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ObeliskV1.DriftDiffusion.weightedSq π (ObeliskV1.DriftDiffusion.flowStep τ k u) ≤
       ObeliskV1.DriftDiffusion.weightedSq π u
   ```
+
+### ObeliskV6/Analysis/V1/DriftDiffusionConvergence.lean
+`ObeliskV6/Analysis/V1/DriftDiffusionConvergence.lean`
+Definitions locked: `stepWeight`.
 - `ObeliskV1.DriftDiffusion.netFlow_sub` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -41052,6 +41367,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     Filter.Tendsto (fun (n : ℕ) => ObeliskV1.DriftDiffusion.flowRun τ k u0 n i) Filter.atTop
       (nhds (ObeliskV1.DriftDiffusion.total u0 / ObeliskV1.DriftDiffusion.total π * π i))
   ```
+
+### ObeliskV6/Analysis/V1/Expressionspace.lean
+`ObeliskV6/Analysis/V1/Expressionspace.lean`
+Definitions locked: `InWall`, `InWallStrict`, `exprRegion`, `mkPl`, `exprRegionStrict`.
 - `ObeliskV1.Expressionspace.InWall.isCell` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -41697,6 +42016,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (hmem : ObeliskV1.Interior.toPoint P ∈ ObeliskV1.Interior.Sec (ObeliskV1.Interior.toPoint O)) :
     ObeliskV1.Interior.toPoint O = ObeliskV1.Interior.toPoint P
   ```
+
+### ObeliskV6/Analysis/V1/FactSaturation.lean
+`ObeliskV6/Analysis/V1/FactSaturation.lean`
+Definitions locked: `admitted`, `limitFacts`, `excluded`, `tilt`, `tiltFacts`.
 - `ObeliskV1.FactSaturation.isClosed_factDual` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -42024,6 +42347,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       (MeasureTheory.volume : Set ObeliskV1.Point → ENNReal)
         (ObeliskV1.FactSaturation.excluded ObeliskV1.FactSaturation.tiltFacts n)
   ```
+
+### ObeliskV6/Analysis/V1/FieldReadings.lean
+`ObeliskV6/Analysis/V1/FieldReadings.lean`
+Definitions locked: `sliceLine`, `mirrorPt`, `mirrorInnards`.
 - `ObeliskV1.FieldReadings.reading_pos` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -42104,6 +42431,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         (ObeliskV1.TwoPartState.falloffGen (ObeliskV1.FieldReadings.mirrorInnards I)) =
       ObeliskV1.LatticeDynamics.collectRate (ObeliskV1.LinkedPlaces.sliceGrid N) β (ObeliskV1.TwoPartState.falloffGen I)
   ```
+
+### ObeliskV6/Analysis/V1/FieldWave.lean
+`ObeliskV6/Analysis/V1/FieldWave.lean`
+Definitions locked: `State`, `turnR`, `turnL`, `step`, `walk`, `occ`, `total`, `Settled`, `odds`, `FieldTurning`, `keep`.
 - `ObeliskV1.FieldWave.turn_sum` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -42364,6 +42695,9 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         ObeliskV1.FieldWave.occ (ObeliskV1.FieldWave.walk 4 aR aL u 2) 2 ≠
           ObeliskV1.FieldWave.occ (ObeliskV1.FieldWave.walk 4 aR aL v 2) 2
   ```
+
+### ObeliskV6/Analysis/V1/FiniteSandwich.lean
+`ObeliskV6/Analysis/V1/FiniteSandwich.lean`
 - `ObeliskV1.Interior.iotaE_finset_le_sum` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -42385,6 +42719,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         ObeliskV1.Interior.iotaE (↑S : Set ObeliskV1.Point) ∧
       ObeliskV1.Interior.iotaE (↑S : Set ObeliskV1.Point) ≤ min 1 (∑ p ∈ S, ObeliskV1.Interior.iotaE {p})
   ```
+
+### ObeliskV6/Analysis/V1/FixedCells.lean
+`ObeliskV6/Analysis/V1/FixedCells.lean`
+Definitions locked: `IsFixed`, `toCells`, `ofCells`, `fixedEquiv`, `toModelCells`, `MagnitudeIllustration`, `withState`, `staleOver`, `persuasionOver`, `FollowsStep`, `FollowsContentHeld`.
 - `ObeliskV1.FixedPlaces.cells_ext` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -42929,6 +43267,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       (∀ (vj : ℕ → ℕ), ObeliskV1.GatedSlide.FollowsGated (ObeliskV1.SignalNoise.noiseInputs vj) C.toCells π) ∧
         ¬ObeliskV1.FixedPlaces.IsFixed C.toCells
   ```
+
+### ObeliskV6/Analysis/V1/FoldBridge.lean
+`ObeliskV6/Analysis/V1/FoldBridge.lean`
+Definitions locked: `blochDiag`, `transposeAvg`, `TwoPositive`, `E00`, `E01`, `E10`, `E11`.
 - `ObeliskV1.FoldBridge.row_zero_of_diag_zero` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -43036,6 +43378,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV1.FoldBridge.transposeAvg_not_twoPositive : ¬ObeliskV1.FoldBridge.TwoPositive ObeliskV1.FoldBridge.transposeAvg
   ```
+
+### ObeliskV6/Analysis/V1/FoldClosure.lean
+`ObeliskV6/Analysis/V1/FoldClosure.lean`
+Definitions locked: `push`, `pushL`, `shear`, `shearDelta`, `shearL`.
 - `ObeliskV1.FoldClosure.closure_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -43142,6 +43488,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         ObeliskV1.FoldClosure.pushL Prod.fst ∘ₗ ObeliskV1.FoldClosure.shearL =
           Lbar ∘ₗ ObeliskV1.FoldClosure.pushL Prod.fst
   ```
+
+### ObeliskV6/Analysis/V1/FoldCondition.lean
+`ObeliskV6/Analysis/V1/FoldCondition.lean`
+Definitions locked: `Kslice`, `dualSlice`, `mirror`, `Q`, `downLen`, `acrossLen`, `rateRatio`, `foldedProd`, `vel`, `lineRate`, `mixRate`, `flux`, `TangentAt`, `totU`, `kappa`, `relEnt`, `sharedInfo`.
 - `ObeliskV1.FoldCondition.dualSlice_K` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -43476,6 +43826,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
               (ObeliskV1.FoldCondition.foldedProd u))))
       0 0
   ```
+
+### ObeliskV6/Analysis/V1/FourChannels.lean
+`ObeliskV6/Analysis/V1/FourChannels.lean`
+Definitions locked: `chan`, `S3`, `R3`, `dom`, `mirrorMap`, `sumOf`, `prodOf`, `dep`, `dirOf`, `mirrorField`, `stretch`, `mirrorPow`, `fieldChan`, `surf`, `normalPt`, `rad`, `dirCos`, `moment2`.
 - `ObeliskV1.FourChannels.chan_apply` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -44337,6 +44691,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         (a + b + c + d) * (2 * Real.log 2) ↔
       a = b ∧ b = c ∧ c = d
   ```
+
+### ObeliskV6/Analysis/V1/GapSelection.lean
+`ObeliskV6/Analysis/V1/GapSelection.lean`
+Definitions locked: `halfAngle`, `placeHalfTurn`, `flipSpace`, `refsHalfTurn`, `fieldFlip`, `futureGap`, `rawChange`.
 - `ObeliskV1.GapSelection.global_halfTurn` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -44727,6 +45085,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       ObeliskV1.GapSelection.futureGap (fun (x : ℝ) => x) (fun (x : ℝ) => |x|) 1 (0 + δ) =
         ObeliskV1.GapSelection.futureGap (fun (x : ℝ) => x) (fun (x : ℝ) => |x|) 1 (0 - δ)
   ```
+
+### ObeliskV6/Analysis/V1/GatedSlide.lean
+`ObeliskV6/Analysis/V1/GatedSlide.lean`
+Definitions locked: `piNext`, `GSt`, `gateRate`, `gatedLaw`, `gatedHistory`, `FollowsGated`, `piRun`, `witnessInputs`, `witnessPlace`.
 - `ObeliskV1.GatedSlide.FollowsGated.pi_succ` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -44992,6 +45354,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         () ∈ C.present 0 ∧
           π () 0 = 0 ∧ 0 < π () 1 ∧ (C.place () 1).departure < (C.place () 0).departure ∧ C.place () 1 ≠ C.place () 0
   ```
+
+### ObeliskV6/Analysis/V1/Geometry.lean
+`ObeliskV6/Analysis/V1/Geometry.lean`
+Definitions locked: `coneRadius`, `Outside`, `departure`, `globalDir`, `outputDir`, `localDir`, `inputDir`, `OlderEncodingFixedRay`, `example`, `Applicable`, `Point`, `cone`, `cylinder`, `apexPt`.
 - `ObeliskV1.Place.departure_nonneg` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -45077,6 +45443,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (MeasureTheory.volume : Set ObeliskV1.Point → ENNReal) (ObeliskV1.cylinder \ ObeliskV1.cone) =
       ENNReal.ofReal (2 * Real.pi / 3)
   ```
+
+### ObeliskV6/Analysis/V1/Heredity.lean
+`ObeliskV6/Analysis/V1/Heredity.lean`
+Definitions locked: `droppedAt`, `keptCells`.
 - `ObeliskV1.Interior.Sec_cone` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -45352,6 +45722,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         (ObeliskV1.Interior.unionRule ObeliskV1.Interior.sweep {ObeliskV1.Interior.towardA t p}) ≤
       (MeasureTheory.volume : Set ObeliskV1.Point → ENNReal) (ObeliskV1.Interior.unionRule ObeliskV1.Interior.sweep {p})
   ```
+
+### ObeliskV6/Analysis/V1/HiddenInformation.lean
+`ObeliskV6/Analysis/V1/HiddenInformation.lean`
+Definitions locked: `relEnt`, `Stochastic`, `push`, `relEntG`, `sharedInfo`, `kron`, `push2`, `u12`.
 - `ObeliskV1.HiddenInformation.gibbs_pt` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -45856,6 +46230,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                   ObeliskV1.RectangleSplit.stepMat (1 / 10) (ObeliskV1.TheWall.sqRate (fun (x : ℕ) => 1) fun (x : ℕ) => 1)
                     z z'
   ```
+
+### ObeliskV6/Analysis/V1/InsideInfluence.lean
+`ObeliskV6/Analysis/V1/InsideInfluence.lean`
+Definitions locked: `Potential`, `pot`, `depAlong`, `halfSqAlong`, `Plane`, `hDep`, `hPot`, `Contracts`, `stepMap`, `coneProject`, `FollowsProjects`, `GradStep`, `beyondPot`, `leavePlace`.
 - `ObeliskV1.InsideInfluence.Candidate.pot_nonneg` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -46256,6 +46634,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         ObeliskV1.MoveKinds.IsCell ObeliskV1.InsideInfluence.leavePlace ∧
           ¬ObeliskV1.Expressionspace.InWall ObeliskV1.InsideInfluence.leavePlace
   ```
+
+### ObeliskV6/Analysis/V1/InsideToOutside.lean
+`ObeliskV6/Analysis/V1/InsideToOutside.lean`
+Definitions locked: `factDual`, `outerDual`, `Admits`, `factDualW`, `AdmittedHeld`, `AdmittedCur`, `qOpp`, `factsAcc`, `factsWithdrawn`, `oppSurface`, `orientStep`.
 - `ObeliskV1.InsideToOutside.mem_factDual_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -46702,6 +47084,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         ObeliskV1.InsideToOutside.orientStep {ObeliskV1.InsideToOutside.qOpp} r (ObeliskV1.Factspace.basePlace 0) ≠
           ObeliskV1.Factspace.basePlace 0
   ```
+
+### ObeliskV6/Analysis/V1/Interior.lean
+`ObeliskV6/Analysis/V1/Interior.lean`
+Definitions locked: `Plane`, `roundCone`, `pair`, `dual`, `e0`, `fromA`, `Opp`, `slab`, `trunc`, `Excludes`, `dualIn`, `exprInterior`, `irv`, `iotaE`, `IRV`, `iota`, `dirVec`, `toPoint`, `RayDom`, `Dominated`, `pt`, `placesOf`, `ExpressedIn`, `Ceased`, `Appeared`, `Persists`, `Inward`, `Outward`, `ShrinkEvent`, `GrowthEvent`, `OuterLE`, `carvedCore`, `towardA`, `mirror`, `Outermost`, `drawn`, `gapOf`, `Encloses`, `DomResp`, `CdirFun`, `Cdir`, `shadowFun`, `shadowCl`, `Reach`, `reachFun`, `reachCl`, `shadowOf`, `tube`, `hullSpace`, `shadowSpace`, `q1`, `SCyl`, `plA`, `MA`, `plB`, `MB`.
 - `ObeliskV1.Interior.mem_cone_iff_roundCone` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -47999,6 +48385,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         0 < ObeliskV1.Interior.gapOf (convexHull ℝ) (ObeliskV1.Interior.placesOf ObeliskV1.Interior.MA Set.univ)) ∧
       ∀ (_s : ℕ), 0 < ObeliskV1.Interior.irv (ObeliskV1.Interior.placesOf ObeliskV1.Interior.MA Set.univ)
   ```
+
+### ObeliskV6/Analysis/V1/InteriorDynamics.lean
+`ObeliskV6/Analysis/V1/InteriorDynamics.lean`
+Definitions locked: `Line15`, `coupledStep`, `DoorShut`, `Settled`, `WeakLoop`, `settledState`, `scalarLoop`, `k45`, `quietThen`, `responseAfter`, `Memoryless`, `hiddenStep`, `chargeStep`, `recoveryStep`, `memoryStep`, `Accretes`, `decaySys`, `stepWithA`, `lockStep`.
 - `ObeliskV1.InteriorDynamics.line15_iff_injective` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -48320,6 +48710,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       (∀ (p : ℝ), 1 < p → ObeliskV1.InteriorDynamics.lockStep p (-1) ≠ -1) ∧
         ∀ p < -1, ObeliskV1.InteriorDynamics.lockStep p 1 ≠ 1
   ```
+
+### ObeliskV6/Analysis/V1/InteriorStore.lean
+`ObeliskV6/Analysis/V1/InteriorStore.lean`
+Definitions locked: `plainRate`, `plainRest`, `storeRate`, `hypHard`, `stirRate`, `releaseOverPush`, `IsGradientRun`.
 - `ObeliskV1.InteriorStore.antitoneOn_Ici_of_hasDerivAt` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -48605,6 +48999,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (h : ObeliskV1.InteriorStore.IsGradientRun F g u) (hb : Bornology.IsBounded (u '' Set.Ici 0)) (ε : ℝ) :
     0 < ε → ∀ (T : ℝ), ∃ (t : ℝ), T ≤ t ∧ ‖g (u t)‖ < ε
   ```
+
+### ObeliskV6/Analysis/V1/KeepsTime.lean
+`ObeliskV6/Analysis/V1/KeepsTime.lean`
+Definitions locked: `kappa`, `slide`, `dep`, `coef`, `arrT`, `ind`, `D`, `Acell`, `Bcell`, `turnArr`.
 - `ObeliskV1.KeepsTime.kappa_zero` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -48969,6 +49367,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         1
       else 0
   ```
+
+### ObeliskV6/Analysis/V1/LandingKernel.lean
+`ObeliskV6/Analysis/V1/LandingKernel.lean`
+Definitions locked: `lin`, `dnL`, `acL`, `readings`, `c0`, `c1`, `c2`, `c3`, `sq`, `part`, `dg`, `totalGap`, `toSlice`, `landing`, `addArr`, `circ`, `DownLink`, `AcLink`, `links`.
 - `ObeliskV1.LandingKernel.lin_apply` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -49469,6 +49871,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (ObeliskV1.LandingKernel.links n).card + 1 =
       Fintype.card (ObeliskV1.ConeSwitch.Place n) + Fintype.card (ObeliskV1.ConeSwitch.Place (n - 2))
   ```
+
+### ObeliskV6/Analysis/V1/LatticeDynamics.lean
+`ObeliskV6/Analysis/V1/LatticeDynamics.lean`
+Definitions locked: `fieldAt`, `collectRate`, `passRate`, `axisFact`, `plS`, `plE`, `summedField`, `rowSE`.
 - `ObeliskV1.LatticeDynamics.connected_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -49701,6 +50107,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
               (ObeliskV1.LatticeDynamics.fieldAt (ObeliskV1.LinkedPlaces.sliceGrid N) φ)) *
         Real.exp (β * φ ((ObeliskV1.LinkedPlaces.sliceGrid N).pos a))
   ```
+
+### ObeliskV6/Analysis/V1/LevelMotionFacts.lean
+`ObeliskV6/Analysis/V1/LevelMotionFacts.lean`
+Definitions locked: `tilt`, `exitRate`, `exitThreshold`, `secCellP`, `secCellP'`, `secNbP`, `highCell`.
 - `ObeliskV1.LevelMotionFacts.depth_eq` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -50264,6 +50674,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                     {(ObeliskV1.ConeDynamics.witnessCell.move 1 (Real.log (5 / 4)) ⋯ ⋯).point,
                       ObeliskV1.Interior.toPoint nb})
   ```
+
+### ObeliskV6/Analysis/V1/Lipschitz.lean
+`ObeliskV6/Analysis/V1/Lipschitz.lean`
+Definitions locked: `relDepPlace`, `aOf`, `g`, `G`, `F`, `L`, `ρstar`.
 - `ObeliskV1.Interior.relDepPlace_height` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -50426,6 +50840,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (hc : ∀ (ρ₁ ρ₂ : ℝ), 0 ≤ ρ₁ → 0 ≤ ρ₂ → |ObeliskV1.Interior.F ρ₂ - ObeliskV1.Interior.F ρ₁| ≤ c * |ρ₂ - ρ₁|) :
     ObeliskV1.Interior.L ≤ c
   ```
+
+### ObeliskV6/Analysis/V1/LitPatchRests.lean
+`ObeliskV6/Analysis/V1/LitPatchRests.lean`
+Definitions locked: `twoLevel`.
 - `ObeliskV1.LitPatchRests.twoLevel_of_mem` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -50619,6 +51037,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                       ObeliskV1.LitPatchRests.twoLevel S (93 / 10) (1 / 100) ∧
                     ¬∃ (u : ℝ), e = fun (x : ObeliskV1.ConeSwitch.Place n) => u
   ```
+
+### ObeliskV6/Analysis/V1/MarginFacts.lean
+`ObeliskV6/Analysis/V1/MarginFacts.lean`
+Definitions locked: `margin`, `RestA`, `sroot`, `eDiv`, `eLit`, `rhoDiv`, `rhoLit`, `rhoQuad`.
 - `ObeliskV1.MarginFacts.restA_core` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -50826,6 +51248,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       MonotoneOn e (Set.Ici 0) ∧
         Filter.Tendsto ρ Filter.atTop (nhds (2 / 3)) ∧ Filter.Tendsto e Filter.atTop (nhds (3 / 2))
   ```
+
+### ObeliskV6/Analysis/V1/MediumWalk.lean
+`ObeliskV6/Analysis/V1/MediumWalk.lean`
+Definitions locked: `departure`, `Amt`, `init`, `step`, `walk`, `tot`, `downTot`, `acrossTot`, `jointSum`, `cellSum`, `walkRem`.
 - `ObeliskV1.MediumWalk.departure_after_steps` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -51115,6 +51541,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         ObeliskV1.MediumWalk.jointSum (fun (x : ℝ) => -x) (ObeliskV1.MediumWalk.walkRem 0 (1 / 2) 1 0 0) 2 = -1 / 2 ∧
           ObeliskV1.MediumWalk.jointSum (fun (x : ℝ) => -x) (ObeliskV1.MediumWalk.walkRem 0 (1 / 2) 1 0 1) 3 = -1 / 4
   ```
+
+### ObeliskV6/Analysis/V1/MemoryDivide.lean
+`ObeliskV6/Analysis/V1/MemoryDivide.lean`
+Definitions locked: `EndsAt`.
 - `ObeliskV1.MemoryDivide.monotoneOn_of_deriv_nonneg'` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -51505,6 +51935,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                   |ρ' 0 - ρ 0| < ε →
                     |e' 0 - e 0| < ε → Filter.Tendsto ρ' Filter.atTop (nhds 0) ∧ Filter.Tendsto e' Filter.atTop (nhds 0)
   ```
+
+### ObeliskV6/Analysis/V1/MirrorMeasure.lean
+`ObeliskV6/Analysis/V1/MirrorMeasure.lean`
+Definitions locked: `quarter`, `mirrorDeriv`, `basisPoint`, `basisIndex`.
 - `ObeliskV1.MirrorMeasure.isOpen_quarter` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -51571,6 +52005,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         ObeliskV1.MirrorMeasure.quarter MeasureTheory.volume ↔
       MeasureTheory.IntegrableOn f ObeliskV1.MirrorMeasure.quarter MeasureTheory.volume
   ```
+
+### ObeliskV6/Analysis/V1/Model.lean
+`ObeliskV6/Analysis/V1/Model.lean`
+Definitions locked: `stdNorm`, `w01`, `half`, `zeroL2`, `mk`.
 - `ObeliskV1.model_reading` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -51612,6 +52050,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV1.slant_sqrt_two : √(1 ^ 2 + 1 ^ 2) = √2
   ```
+
+### ObeliskV6/Analysis/V1/MoveKinds.lean
+`ObeliskV6/Analysis/V1/MoveKinds.lean`
+Definitions locked: `IsCell`, `relDep`, `surfPt`, `depFun`, `tiltNb`, `mvSlide`, `mvSlideIter`, `mvToward`, `mvDown`, `downPl`, `downNbPl`, `downPl'`, `mvTurn`, `slideHalf`, `mvRise`.
 - `ObeliskV1.MoveKinds.axisDist_split` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -53100,6 +53542,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         (ObeliskV1.Interior.unionRule ObeliskV1.Interior.sweep
           {ObeliskV1.Interior.toPoint (ObeliskV1.MoveKinds.mvRise P h' hh h1 hd)})
   ```
+
+### ObeliskV6/Analysis/V1/NeverRaisesInstances.lean
+`ObeliskV6/Analysis/V1/NeverRaisesInstances.lean`
+Definitions locked: `dsq`, `push`, `downCell`, `downCell'`, `downNb`, `pullTargets`, `pullCell`, `pullCell'`, `pullNb`, `Eform`, `sweepForm`.
 - `ObeliskV1.Interior.ball_combo_subset` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -53763,6 +54209,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         (-(1 / 3) * (Real.arccos (t / r) * (3 - 3 * t + t ^ 2) + t * ObeliskV1.Interior.Eform (r / t) * (3 - 2 * t))) t ∧
       -(1 / 3) * (Real.arccos (t / r) * (3 - 3 * t + t ^ 2) + t * ObeliskV1.Interior.Eform (r / t) * (3 - 2 * t)) < 0
   ```
+
+### ObeliskV6/Analysis/V1/OutAndBack.lean
+`ObeliskV6/Analysis/V1/OutAndBack.lean`
+Definitions locked: `dnR`, `acR`, `prodPat`, `Dt`, `Bt`, `cutP`, `cutQ`, `Bh`, `fitA`, `fitB`, `fitP`, `outBack`, `Good`, `round`.
 - `ObeliskV1.OutAndBack.prodPat_eq_prod` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -54391,6 +54841,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ∑ z : ObeliskV1.ConeSwitch.Place n, (ObeliskV1.OutAndBack.round σ)^[k] e z =
       σ ^ k * ∑ z : ObeliskV1.ConeSwitch.Place n, e z
   ```
+
+### ObeliskV6/Analysis/V1/OutsideComplexity.lean
+`ObeliskV6/Analysis/V1/OutsideComplexity.lean`
+Definitions locked: `applyEv`, `applyAll`, `adoptComb`, `newerComb`, `Capped`, `Idem`, `onePi`, `schedW`, `schedRun`, `schedSF`, `schedP`, `triStart`, `accum`, `insideOutcomes`, `ev`, `chainAsc`, `unitStart`, `orderM`, `outsideOutcomes`, `starStart`, `starSched`, `starConf`.
 - `ObeliskV1.OutsideComplexity.applyAll_nil` (axioms: none)
 
   ```lean
@@ -54876,6 +55330,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (P : ObeliskV1.PersuasionCoupling.PersuasionLaw S g) (hA : P.AdoptsPersuader) :
     Antitone fun (n : ℕ) => (Set.range fun (l : Label) => S.held l n).encard
   ```
+
+### ObeliskV6/Analysis/V1/PersuasionCoupling.lean
+`ObeliskV6/Analysis/V1/PersuasionCoupling.lean`
+Definitions locked: `minGate`, `strength`, `Reaches`, `AdoptsPersuader`, `AdoptsCurrent`, `exPi`, `exAct`, `exW`, `exSF`, `exP`, `PiFollows`, `roInputs`, `roPi`, `roW`, `roHeld`, `roSF`, `roP`, `InflowFree`, `standModel`, `brPi`, `brW`, `brHeld`, `brFrom`, `brSF`, `brP`, `cbW`, `cbHeld`, `cbSF`, `cbP`, `transport`, `frozenSF`, `frozenLaw`.
 - `ObeliskV1.PersuasionCoupling.PersuasionGate.zero_right` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -55540,6 +55998,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       ObeliskV1.GatedSlide.FollowsGated G C.toCells π ∧
         P.π = π ∧ P.w = w ∧ P.PiFollows G ∧ C.present 0 = St ∧ ∀ l ∈ St, C.place l 0 = P0 l
   ```
+
+### ObeliskV6/Analysis/V1/PixelNodes.lean
+`ObeliskV6/Analysis/V1/PixelNodes.lean`
+Definitions locked: `block`, `Agg`, `Local`, `nodeState`, `aggSum`, `aggMean`, `aggMax`, `countTrue`, `aggMajority`, `aggThreshold`, `linResp`, `affResp`, `HasNodeLaw`, `run2`, `kick`, `thrResp`, `switchOn`, `openRun`, `opposite`.
 - `ObeliskV1.PixelNodes.mem_block` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -55876,6 +56338,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
           (ObeliskV1.PixelNodes.nodeState ObeliskV1.PixelNodes.aggSum id σ k)) ↔
       ∀ (p : P), ObeliskV1.TwoPartState.FollowsLaw resp (v p) (σ p)
   ```
+
+### ObeliskV6/Analysis/V1/PlaceLattice.lean
+`ObeliskV6/Analysis/V1/PlaceLattice.lean`
+Definitions locked: `pos`, `Linked`, `Connected`, `OnSurface`, `AtSepOne`, `ObeysLaw`, `toFixedCells`, `ofFixedCells`, `SliceIx`, `mk'`, `toPlace`, `Adjacent`, `sliceGrid`.
 - `ObeliskV1.LinkedPlaces.PlaceLattice.linked_symm` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -56080,6 +56546,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (L : ObeliskV1.LinkedPlaces.PlaceLattice ι) {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
     (hclosed : ∀ (i : ι), ∃ (j : ι), ObeliskV1.SlideLaw.slideBy r (L.place i) = L.place j) (i : ι) : L.OnSurface i
   ```
+
+### ObeliskV6/Analysis/V1/Polarity.lean
+`ObeliskV6/Analysis/V1/Polarity.lean`
+Definitions locked: `coneOver`, `flip`, `turn`, `reading`, `isAt`, `isntAt`, `both`, `neither`, `poleW`, `neitherW`, `bothW`, `placeBothWeight`, `table`, `viaBoth`, `viaNeither`, `rot`, `swapM`, `qf`, `rd`, `wave`, `law`, `rdv`, `HasOrder`, `planeTurn`.
 - `ObeliskV1.Polarity.cone_eq_coneOver` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -56853,6 +57323,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV1.Polarity.best_linear_attained (A B C : ℝ) (hC : 0 < C) : A - 2 * (B / C) * B + (B / C) ^ 2 * C = A - B ^ 2 / C
   ```
+
+### ObeliskV6/Analysis/V1/ProductReply.lean
+`ObeliskV6/Analysis/V1/ProductReply.lean`
+Definitions locked: `answerOne`, `clip`, `pos`, `reply`, `cOf`, `ceil`, `quad`, `apex`, `corner`, `block`, `replyU`.
 - `ObeliskV1.ProductReply.Ans.nonneg` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -57407,6 +57881,9 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV1.ProductReply.answerOne_continuous : Continuous ObeliskV1.ProductReply.answerOne.g
   ```
+
+### ObeliskV6/Analysis/V1/ReachInSweep.lean
+`ObeliskV6/Analysis/V1/ReachInSweep.lean`
 - `ObeliskV1.Interior.reach_mem_sweep` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -57464,6 +57941,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ¬ObeliskV1.Interior.unionRule ObeliskV1.Interior.sweep {(2 • ObeliskV1.Interior.dirVec 0, 1 / 2)} ⊆
         ObeliskV1.Interior.drawn ObeliskV1.Interior.reachCl {(2 • ObeliskV1.Interior.dirVec 0, 1 / 2)}
   ```
+
+### ObeliskV6/Analysis/V1/RecordSharpenings.lean
+`ObeliskV6/Analysis/V1/RecordSharpenings.lean`
+Definitions locked: `sqResp`, `rootResp`, `exLam`, `exF`, `diagT`, `memEff`, `field3`, `endsRate`, `diffRate1`, `stepTable`, `read2`, `law2`, `stackRead`.
 - `ObeliskV1.RecordSharpenings.loopMap_unit_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -57909,6 +58390,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     1 = ObeliskV1.CoupledMemory.answer 2 (1 * 1 + 0) ∧
       HasDerivAt (ObeliskV1.CoupledMemory.answer 2) (1 / 2) 1 ∧ 1 = 1 * (1 / 2) * 1 + 1 / 2
   ```
+
+### ObeliskV6/Analysis/V1/RectangleSplit.lean
+`ObeliskV6/Analysis/V1/RectangleSplit.lean`
+Definitions locked: `rowTot`, `colTot`, `grand`, `prod`, `act`, `Conserving`, `tick`, `tickRun`, `actRun`, `ZeroTotals`, `productPart`, `remainder`, `sqDiff`, `rectRate`, `sweepI`, `sweepJ`, `mixed`, `stepMat`, `alongI`, `alongJ`, `sweepIRun`, `sweepJRun`, `coneRate`, `nb3`, `triStep`, `p00`, `p10`, `w0`.
 - `ObeliskV1.RectangleSplit.sum_rowTot` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -58407,6 +58892,9 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                 (ObeliskV1.RectangleSplit.triStep τ e)) =
             F fun (k : Fin 3) => (ObeliskV1.LandingKernel.dnL k : (ObeliskV1.ConeSwitch.Place 3 → ℝ) → ℝ) e
   ```
+
+### ObeliskV6/Analysis/V1/RelDeparture.lean
+`ObeliskV6/Analysis/V1/RelDeparture.lean`
 - `ObeliskV1.Interior.segA_eq_aOf` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -58438,6 +58926,9 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (hd : 0 ≤ p.departure) :
     ObeliskV1.Interior.iotaE {ObeliskV1.Interior.toPoint p} = ObeliskV1.Interior.F (p.departure / (1 - p.height))
   ```
+
+### ObeliskV6/Analysis/V1/RelDepartureRecovery.lean
+`ObeliskV6/Analysis/V1/RelDepartureRecovery.lean`
 - `ObeliskV1.Interior.strictMonoOn_F` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -58467,6 +58958,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       ObeliskV1.Interior.iotaE {ObeliskV1.Interior.toPoint p} = ObeliskV1.Interior.iotaE {ObeliskV1.Interior.toPoint q}) :
     p.departure = q.departure
   ```
+
+### ObeliskV6/Analysis/V1/ReplyConservation.lean
+`ObeliskV6/Analysis/V1/ReplyConservation.lean`
+Definitions locked: `arrive`, `heard`, `hearing`, `replyOf`, `onePlace`, `sharedW`, `replyT`, `reachE`, `diag`, `countSys`, `densSys`.
 - `ObeliskV1.ReplyConservation.total_heard` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -59066,6 +59561,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         e) :
     e = 0
   ```
+
+### ObeliskV6/Analysis/V1/ReplyCount.lean
+`ObeliskV6/Analysis/V1/ReplyCount.lean`
+Definitions locked: `sharedT`, `fullT`, `unitForm`, `sharedSys`.
 - `ObeliskV1.ReplyCount.K_zero_of_feed` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -59561,6 +60060,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         fun (x : ObeliskV1.ConeSwitch.Place n) => u) ↔
       ((ObeliskV1.WholeSystemRuns.famSystem hκ hl γ).sendMap fun (x : Unit) => u) = fun (x : Unit) => u
   ```
+
+### ObeliskV6/Analysis/V1/Residual.lean
+`ObeliskV6/Analysis/V1/Residual.lean`
+Definitions locked: `residual`, `residualVolume`, `cylinderNorm`.
 - `ObeliskV1.StateSpace.residualVolume_eq` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -59587,6 +60090,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.change_within_room (S₀ S₁ : ObeliskV1.StateSpace) (h₀ : S₀.carrier ⊆ ObeliskV1.cylinder)
     (h₁ : S₁.carrier ⊆ ObeliskV1.cylinder) : |S₀.residualVolume - S₁.residualVolume| ≤ 2 * Real.pi / 3
   ```
+
+### ObeliskV6/Analysis/V1/RightAngleLaw.lean
+`ObeliskV6/Analysis/V1/RightAngleLaw.lean`
+Definitions locked: `coneSurface`, `OnOrOutside`, `downRay`, `acrossRay`, `DropMeets`, `AcrossMeets`, `Law`, `LawSolid`, `downPt`, `acrossPt`.
 - `ObeliskV1.RightAngleLaw.norm_smul_of_nonneg` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -59757,6 +60264,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV1.RightAngleLaw.not_law_of_one_lt {p : ObeliskV1.Point} (h : 1 < ‖p.1‖) : ¬ObeliskV1.RightAngleLaw.Law p
   ```
+
+### ObeliskV6/Analysis/V1/RoundTheAxis.lean
+`ObeliskV6/Analysis/V1/RoundTheAxis.lean`
+Definitions locked: `hq`, `vol`, `area`, `gram3`, `latA3`, `diagE`, `IsAreaBound`, `hsum`, `volP`, `wA`, `axisT`, `lastCell`, `gramCut`, `cutW`, `axisTcut`, `Dg`, `gapN`, `diagAB`.
 - `ObeliskV1.RoundTheAxis.ite_t` (axioms: propext)
 
   ```lean
@@ -60329,6 +60840,9 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
             ObeliskV1.RoundTheAxis.IsAreaBound (ObeliskV1.RoundTheAxis.gram3 n p) (ObeliskV1.RoundTheAxis.area n) lam →
               Λ < lam
   ```
+
+### ObeliskV6/Analysis/V1/ShadowKernel.lean
+`ObeliskV6/Analysis/V1/ShadowKernel.lean`
 - `ObeliskV1.ShadowKernel.shadow_running` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -60343,6 +60857,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.ShadowKernel.div_total (N : ℕ) (e : ℕ → ℕ → ℤ) :
     ∑ c ∈ Finset.range N, (∑ b ∈ Finset.range N, e c b - ∑ a ∈ Finset.range N, e a c) = 0
   ```
+
+### ObeliskV6/Analysis/V1/ShapeNearSwitch.lean
+`ObeliskV6/Analysis/V1/ShapeNearSwitch.lean`
+Definitions locked: `wip`, `tm`, `symF`, `coef`, `perp`, `pat`, `conePsi`.
 - `ObeliskV1.ShapeNearSwitch.wip_self` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -60929,6 +61447,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                   u y =
               σ * (1 / 4) * u x
   ```
+
+### ObeliskV6/Analysis/V1/SignalNoise.lean
+`ObeliskV6/Analysis/V1/SignalNoise.lean`
+Definitions locked: `Distinguishes`, `TimeConstant`, `posterior`, `recvRun`, `FollowsSignal`, `frozenSF`, `copySF`, `signalInputs`, `noiseBase`, `noiseAmp`, `noiseInputs`.
 - `ObeliskV1.SignalNoise.not_distinguishes_of_eq` (axioms: none)
 
   ```lean
@@ -61202,6 +61724,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                             ObeliskV1.SignalNoise.recvRun upd x0 fun (n : ℕ) =>
                               ObeliskV1.SignalNoise.noiseAmp () n (vj' n)
   ```
+
+### ObeliskV6/Analysis/V1/SlideLaw.lean
+`ObeliskV6/Analysis/V1/SlideLaw.lean`
+Definitions locked: `slideStep`, `slideBy`, `St`, `slideLaw`, `history`, `FollowsSlide`, `runPlace`, `restCell`, `runCells`, `region`.
 - `ObeliskV1.SlideLaw.slideBy_of_mem` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -61545,6 +62071,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (hd : 0 < (C.place l 0).departure) :
     ObeliskV1.H1_SurfaceAsymptoticLimit fun (n : ℕ) => ObeliskV1.Interior.unionGap D.region (C.placesAt n)
   ```
+
+### ObeliskV6/Analysis/V1/StaleFactspace.lean
+`ObeliskV6/Analysis/V1/StaleFactspace.lean`
+Definitions locked: `staleness`, `transport`, `frozenAt0`, `olderVersionModel`, `basePlace`, `twoCells`, `twoCellsSF`.
 - `ObeliskV1.Factspace.StaleFactspace.held_succ_of_not_persuaded` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -61683,6 +62213,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (ObeliskV1.Factspace.twoCellsSF version).staleness false n = n ∧
       (ObeliskV1.Factspace.twoCellsSF version).staleness true n = 0
   ```
+
+### ObeliskV6/Analysis/V1/StateLaw.lean
+`ObeliskV6/Analysis/V1/StateLaw.lean`
+Definitions locked: `L2Val`, `Mem`, `number`, `OpThroughout`, `OffSomewhere`, `L2Pos`, `L2Zero`, `rawChange`, `L3`, `L3Readable`, `ReadingDefined`, `Incompatible`, `WellFormed`, `IsAbsent`, `IsInoperative`, `IsUnsigned`, `outcome`, `verdict`.
 - `ObeliskV1.Normalization.eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -61825,6 +62359,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (h₀ : D.gapStart = some (trueGap D.W.start)) (h₁ : D.gapStop = some (trueGap D.W.stop)) :
     D.L3 n = some (n.toFun (trueGap D.W.start - trueGap D.W.stop))
   ```
+
+### ObeliskV6/Analysis/V1/StokesCone.lean
+`ObeliskV6/Analysis/V1/StokesCone.lean`
+Definitions locked: `stokesJ`, `rad`, `stokesQ`, `jonesStokes`, `h2`, `shadowH`, `projN`.
 - `ObeliskV1.StokesCone.rad_nonneg` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -62470,6 +63008,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (T K : Matrix (Fin 2) (Fin 2) ℂ) {v : Fin 2 → ℂ} (hv : J.mulVec v = 0) :
     0 ≤ (star v ⬝ᵥ (T * C * T.conjTranspose - (K * J + J * K.conjTranspose)).mulVec v).re
   ```
+
+### ObeliskV6/Analysis/V1/StoreRestRise.lean
+`ObeliskV6/Analysis/V1/StoreRestRise.lean`
+Definitions locked: `takenIn`, `ramp`, `rampRest`, `jump`, `plainShare`, `plainIntake`, `plainFit`.
 - `ObeliskV1.StoreRestRise.takenIn_eq_leak` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -62731,6 +63273,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                             ObeliskV1.StoreRestRise.takenIn (ObeliskV1.StoreRestRise.ramp s0 w) I0 s <
                           ε * (ObeliskV1.StoreRestRise.plainIntake (ObeliskV1.StoreRestRise.plainFit I0 T0) I1 - T0)
   ```
+
+### ObeliskV6/Analysis/V1/StoresRoundTheAxis.lean
+`ObeliskV6/Analysis/V1/StoresRoundTheAxis.lean`
+Definitions locked: `axisSys`, `dens`, `total`, `keep`, `cutχ`, `S`, `Mbar`, `colPat`, `Vcol`, `z00`, `z10`, `z11`.
 - `ObeliskV1.StoresRoundTheAxis.wA_pos` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -63290,6 +63836,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       e ObeliskV1.StoresRoundTheAxis.z11 < e ObeliskV1.StoresRoundTheAxis.z10 ∧
         e ObeliskV1.StoresRoundTheAxis.z10 < e ObeliskV1.StoresRoundTheAxis.z00
   ```
+
+### ObeliskV6/Analysis/V1/SurfaceBook.lean
+`ObeliskV6/Analysis/V1/SurfaceBook.lean`
+Definitions locked: `arriving`, `returned`, `placeRate`, `storeRate`, `lostIn`, `lostOut`, `losses`, `totalSupply`, `totalRate`, `SurfaceLine`, `MediumBudget`, `FlowsNonneg`, `total`, `witnessBook`, `witnessRate`, `witnessRun`.
 - `ObeliskV1.SurfaceBook.Book.surfaceLine_of_share` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -63418,6 +63968,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                 (∀ (t : ℝ) (s : Unit), 0 ≤ r.σ t s) ∧
                   (∀ (t : ℝ), ¬(r.book t).MediumBudget) ∧ ∀ (M : ℝ), ∃ (t : ℝ), 0 ≤ t ∧ M < r.total t
   ```
+
+### ObeliskV6/Analysis/V1/SurfaceLoop.lean
+`ObeliskV6/Analysis/V1/SurfaceLoop.lean`
+Definitions locked: `netIn`, `loopMap`, `quad`, `normSq`, `IsRayleighBound`, `HasEigen`, `Irreducible`, `loopM`.
 - `ObeliskV1.SurfaceLoop.pressure_tau_one_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -63796,6 +64350,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ```lean
   ObeliskV1.SurfaceLoop.onset_rises (lam lam' : ℝ) (h0 : 0 < lam) (h : lam ≤ lam') : 1 / lam' ≤ 1 / lam
   ```
+
+### ObeliskV6/Analysis/V1/TheWall.lean
+`ObeliskV6/Analysis/V1/TheWall.lean`
+Definitions locked: `nbRate`, `wallRate`, `zext`, `gd`, `prodP`, `Frect`, `Qw`, `alpha`, `beta`, `ell`, `fRec`, `gRec`, `one`, `DnN`, `AcN`, `ind`, `ext1`, `halfRate`, `sqRate`, `fold`, `halfRate4`, `two`, `half`, `s0`, `x10`.
 - `ObeliskV1.TheWall.zext_place` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -64635,6 +65193,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ((∀ (r h : ℝ), HasDerivAt (fun (r' : ℝ) => ψ r' h) 0 r) ∧ ∀ (t : ℝ), HasDerivAt (fun (r' : ℝ) => φ r' t) (ψ t t) t) ↔
       ∃ (P : ℝ → ℝ), Differentiable ℝ P ∧ ∃ (c : ℝ), ∀ (r h : ℝ), φ r h = P r + P h + c
   ```
+
+### ObeliskV6/Analysis/V1/Trunk.lean
+`ObeliskV6/Analysis/V1/Trunk.lean`
+Definitions locked: `trunkWith`, `trunk`, `nbRate`, `rectRate`, `coneRate`, `wallRate`, `halfRate4`, `pl`, `fold`, `rowTot`, `colTot`, `grand`, `prod`, `productPart`, `relEnt`, `sharedInfo`, `dShared`, `ringP`, `ringQ`, `flatOne`, `ringRate`, `p00`, `p10`, `p11`, `pat2`, `runE`, `ringRun`.
 - `ObeliskV1.Trunk.trunk_eq_densSys` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -65168,6 +65730,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         (fun (t : ℝ) => ObeliskV1.Trunk.Arrow.sharedInfo (ObeliskV1.Trunk.Arrow.fold (ObeliskV1.Trunk.Arrow.ringRun t)))
         (Set.Ici 0)
   ```
+
+### ObeliskV6/Analysis/V1/TwoPartState.lean
+`ObeliskV6/Analysis/V1/TwoPartState.lean`
+Definitions locked: `Updates`, `ExcitedWithoutBound`, `FollowsMemoryless`, `FollowsLaw`, `lawRun`, `twoPartStep`, `UpdatesLasting`, `wStep`, `growing`, `wRun`, `sepSq`, `sep`, `Decays`, `sepKernel`, `invSq`, `falloffGen`, `wsum`, `totalWeight`, `p0`, `JNear`, `JFar`, `oneWaySys`, `backSys`.
 - `ObeliskV1.TwoPartState.excitation_change_is_update` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -65528,6 +66094,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (hN 0).2 () = (hF 0).2 () ∧
       (hN 1).2 () = 4 / 5 ∧ (hF 1).2 () = 4 / 5 ∧ (hN 2).2 () = 4 / 5 ∧ (hF 2).2 () = 1 / 2 ∧ (hN 2).2 () ≠ (hF 2).2 ()
   ```
+
+### ObeliskV6/Analysis/V1/VersionCandidates.lean
+`ObeliskV6/Analysis/V1/VersionCandidates.lean`
+Definitions locked: `aimStep`, `aimBy`, `surfPlace`, `TargetRule`, `FollowsTarget`, `aimRule`, `coneRule`, `VersionBlind`, `FollowsNothing`, `FollowsStrength`, `FollowsAim`, `tRunPlace`, `tRunCells`, `wQ`, `wT`, `wP`, `wP'`, `wSF`, `wAim`, `wRate`, `wStart`, `wRun`, `wRunSF`.
 - `ObeliskV1.VersionCandidates.aimBy_of_mem` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -66193,6 +66763,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
                         (MeasureTheory.volume : Set ObeliskV1.Point → ENNReal)
                           (ObeliskV1.Interior.unionRule D.region (ObeliskV1.VersionCandidates.wRun.placesAt 0))
   ```
+
+### ObeliskV6/Analysis/V1/VersionReadings2.lean
+`ObeliskV6/Analysis/V1/VersionReadings2.lean`
+Definitions locked: `stepRunPlace`, `stepRun`, `agentSrc`, `cellSrc`, `toCoreAgents`, `toCoreAgentsCell`, `SolelyMovedBy`, `FollowsAgents`, `FollowsPrevail`, `cfMoves`, `cfLow`, `cfPat`, `cfAV`, `cfRun`, `oneAgentAV`, `Engaged`, `FollowsDormant`, `wDist`, `clipDep`, `clipRate`, `clipBy`, `excluded`, `FollowsConstraint`, `cP`, `wFloor`, `cRun`, `cSF`, `Near`, `mHeld`, `mSF`, `mConf`, `FollowsRankTop`, `outPlace`, `hMv`.
 - `ObeliskV1.VersionReadings2.stepRunPlace_isCell` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -66751,6 +67325,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
         (MeasureTheory.volume : Set ObeliskV1.Point → ENNReal)
           (ObeliskV1.Interior.unionRule D.region (ObeliskV1.VersionCandidates.wRun.placesAt 1))
   ```
+
+### ObeliskV6/Analysis/V1/WaveOnLattice.lean
+`ObeliskV6/Analysis/V1/WaveOnLattice.lean`
+Definitions locked: `LatticeRule`, `LatticeRuleNat`, `LineState`, `lineStep`, `lineWalk`, `occ`, `FiniteTotal`, `total`, `imbalanceOf`.
 - `ObeliskV1.WaveOnLattice.int_const_of_succ` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -66949,6 +67527,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     Filter.Tendsto (fun (t : ℕ) => ObeliskV1.WaveOnLattice.imbalanceOf (ObeliskV1.WaveOnLattice.lineWalk a u₀ t))
       Filter.atTop (nhds 0)
   ```
+
+### ObeliskV6/Analysis/V1/WaveToFlow.lean
+`ObeliskV6/Analysis/V1/WaveToFlow.lean`
+Definitions locked: `NoMemory`, `nmLaw`, `ClosedLaw`, `nmR`, `nmRate`, `nmProfile`, `fieldTotal`, `lineLinks`, `lazyStep`, `lazyWalk`.
 - `ObeliskV1.WaveToFlow.turnR_nm` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -67331,6 +67913,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.WaveToFlow.uniform_closed_iff {N : ℕ} (hN : 1 ≤ N) (a : ℝ) :
     (ObeliskV1.WaveToFlow.ClosedLaw N (fun (x : ℕ) => a) fun (x : ℕ) => a) ↔ a = 1 / 2
   ```
+
+### ObeliskV6/Analysis/V1/WedgeLorentz.lean
+`ObeliskV6/Analysis/V1/WedgeLorentz.lean`
+Definitions locked: `depthA`, `lform`, `sep`, `nform`, `OutBelow`, `Apart`, `Crossing`, `Nested`, `Precedes`, `OnOut`.
 - `ObeliskV1.WedgeLorentz.lform_eq_neg_lpair` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -67799,6 +68385,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
   ObeliskV1.WedgeLorentz.precedes_iff_reach (p q : ObeliskV1.Point) :
     ObeliskV1.WedgeLorentz.Precedes p q ↔ ObeliskV1.Interior.Reach q p
   ```
+
+### ObeliskV6/Analysis/V1/Wedges.lean
+`ObeliskV6/Analysis/V1/Wedges.lean`
+Definitions locked: `tanHalf`, `TanClosed`, `WedgeBounded`, `wedge`, `halfWidth`, `WedgesApart`, `unionGap`.
 - `ObeliskV1.Interior.cone_subset_tanHalf` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -68180,6 +68770,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ObeliskV1.Interior.unionGap ObeliskV1.Interior.sweep (insert p Y) =
       ObeliskV1.Interior.unionGap ObeliskV1.Interior.sweep {p} + ObeliskV1.Interior.unionGap ObeliskV1.Interior.sweep Y
   ```
+
+### ObeliskV6/Analysis/V1/WeekFacts.lean
+`ObeliskV6/Analysis/V1/WeekFacts.lean`
+Definitions locked: `vcone`, `sweep`, `lpair`, `reflectA`, `reflectPt`, `exprInteriorL`, `irvL`, `reflectLin`, `NeverRaises`, `ContainsTargets`, `NeighbourSeparates`, `downTargets`.
 - `ObeliskV1.Interior.towardA_eq_lineMap` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -68505,6 +69099,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ObeliskV1.Interior.NeverRaises ObeliskV1.Interior.sweep (fun (x : ObeliskV1.Point) => x ∈ ObeliskV1.Interior.slab)
       ObeliskV1.Interior.downTargets
   ```
+
+### ObeliskV6/Analysis/V1/WholeSystem.lean
+`ObeliskV6/Analysis/V1/WholeSystem.lean`
+Definitions locked: `upSet`, `downSet`, `gfpBox`, `lfpBox`, `restStore`, `restShare`, `sentBack`, `arrivals`, `returnAt`, `sendMap`, `storeRateW`, `retState`, `placeRateW`, `AtRest`, `least`, `greatest`, `topStore`, `RespectsDirections`, `sub`, `restsEquiv`, `book`, `clamp01`, `memPatch`, `memSystem`.
 - `ObeliskV1.WholeSystem.gfpBox_spec` (axioms: none)
 
   ```lean
@@ -68973,6 +69571,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     ObeliskV1.WholeSystem.memSystem.AtRest (fun (x : Unit) => τ) e σ ↔
       σ () = 0 ∧ e () = 0 ∨ σ () = 2 / 5 ∧ e () = 1 / 2 ∨ σ () = 2 / 3 ∧ e () = 3 / 2
   ```
+
+### ObeliskV6/Analysis/V1/WholeSystemExistence.lean
+`ObeliskV6/Analysis/V1/WholeSystemExistence.lean`
+Definitions locked: `lipD`, `lipK`, `tame`, `tameBound`.
 - `ObeliskV1.WholeSystemExistence.le_of_deriv_nonpos_above` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -69310,6 +69912,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
               ∀ (ρ' e' : ℝ → ℝ),
                 ObeliskV1.CoupledMemory.IsRun τ ρ' e' → ρ' 0 = ρ0 → e' 0 = e0 → ∀ (t : ℝ), 0 ≤ t → ρ' t = ρ t ∧ e' t = e t
   ```
+
+### ObeliskV6/Analysis/V1/WholeSystemFlow.lean
+`ObeliskV6/Analysis/V1/WholeSystemFlow.lean`
+Definitions locked: `field`, `IsFlow`, `lipM`, `sqPatch`, `sqSystem`, `litW`, `silentFlow`, `litFlow`, `ofRun`.
 - `ObeliskV1.WholeSystemFlow.nonneg_of_deriv_ge` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -69881,6 +70487,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     {ρ e : ℝ → ℝ} (hrun : ObeliskV1.CoupledMemory.IsRun τ ρ e) (hρ0 : 0 ≤ ρ 0) (hρ1 : ρ 0 < 2 / 5) (he0 : 0 ≤ e 0)
     (he1 : e 0 < 1 / 2) : Filter.Tendsto ρ Filter.atTop (nhds 0) ∧ Filter.Tendsto e Filter.atTop (nhds 0)
   ```
+
+### ObeliskV6/Analysis/V1/WholeSystemRuns.lean
+`ObeliskV6/Analysis/V1/WholeSystemRuns.lean`
+Definitions locked: `sendOf`, `storeOf`, `pack`, `step`, `run`, `top`, `restState`, `InBox`, `clampB`, `boxMap`, `famPatch`, `famSystem`, `foldQ`, `eMid`, `eUp`, `zMid`, `zUp`, `c049W`, `restrictState`.
 - `ObeliskV1.WholeSystemRuns.iterate_monotone_of_le_map` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -70784,6 +71394,10 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
       ObeliskV1.WholeSystemRuns.run (ObeliskV1.WholeSystem.System.sub dX dS W δ) h
         (fun (x : { x : X // dX x = δ }) => c (↑x : X)) (ObeliskV1.WholeSystemRuns.restrictState dX dS δ z0) n
   ```
+
+### ObeliskV6/Analysis/V3/Canon/LogChart.lean
+`ObeliskV6/Analysis/V3/Canon/LogChart.lean`
+Definitions locked: `chart`, `sigma`.
 - `ObeliskV3.swap_contract_comm` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -70855,6 +71469,9 @@ Definitions locked: `barrier`, `contract`, `InGamma`, `IsApexPoint`, `pairA`, `p
     (hlog : ∀ (x y : α), 0 < x → 0 < y → ℓ (x * y) = ℓ x + ℓ y) (c : α) (p : ObeliskV3.Pt α Θ) (c0 : 0 < c) (r0 : 0 < p.r)
     (d0 : 0 < ObeliskV3.D p.h) : ObeliskV3.sigma ℓ (ObeliskV3.contract c p) = ObeliskV3.sigma ℓ p
   ```
+
+### ObeliskV6/Analysis/V3/ApexLadder.lean
+`ObeliskV6/Analysis/V3/ApexLadder.lean`
 - `ObeliskV3M.ApexLadder.ladder_periodic` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -72688,4 +73305,18 @@ Definitions locked: `meridianField`, `spin3CircleDir`, `l1PlanewiseSquare`.
     (hsmul_l : ∀ (c : ℝ) (x y : Obelisk.Substrate.Spin3), mul (c • x) y = c • mul x y)
     (hsmul_r : ∀ (c : ℝ) (x y : Obelisk.Substrate.Spin3), mul x (c • y) = c • mul x y) :
     (fun (x : Obelisk.Substrate.Spin3) => mul x x) ≠ Obelisk.Substrate.l1PlanewiseSquare
+  ```
+
+### ObeliskV6.Analysis.FoldBit
+`ObeliskV6/Analysis/FoldBit.lean`
+- `ObeliskV6.Analysis.FoldBit.half_mem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.half_mem {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) : (1 + x) / 2 ∈ Set.Icc 2⁻¹ 1
+  ```
+- `ObeliskV6.Analysis.FoldBit.site_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.FoldBit.site_eq (x y : ℝ) :
+    ObeliskV6.Analysis.FoldBit.site x y = !![(1 + x) / 2, √(y ^ 2 - x ^ 2) / 2; √(y ^ 2 - x ^ 2) / 2, (1 - x) / 2]
   ```

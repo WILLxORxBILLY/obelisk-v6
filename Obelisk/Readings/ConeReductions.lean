@@ -30,7 +30,7 @@ meridian pooled sensor `finePooled`, and cone defect `coneD` from `ProductChanne
    * Corrected blind-flag theorem (`blind_ker_D_step1`, `blind_ker_D`) and exact Krylov
      kernel equivalence (`blindFlag_iff_R_and_D` for all `k ≥ 1`).
    * Explicit row-space span inclusions (`krylov_span_in_RD`, `RD_span_in_krylov`) with
-     explicit triangular invertibility (`krylovToRD_rdToKrylov`, `rdToKrylov_krylovToRD`)
+     explicit triangular invertibility (`krylovToRD_rdToKrylov_u`, `krylovToRD_rdToKrylov_w0`, `rdToKrylov_krylovToRD`)
      and row-space / linear-independence equivalence (`krylov_rowSpace_equiv`).
    * Direct instantiation to `Cone3D(n)` via `Observability.finePooled_L0_cone_decomp`.
 -/

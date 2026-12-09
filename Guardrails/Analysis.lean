@@ -119033,3 +119033,30 @@ info: Obelisk.Substrate.no_bilinear_mul_for_l1PlanewiseSquare
 -/
 #guard_msgs in
 #check Obelisk.Substrate.no_bilinear_mul_for_l1PlanewiseSquare
+
+/-! ## ObeliskV6.Analysis.FoldBit — `ObeliskV6/Analysis/FoldBit.lean` -/
+
+/--
+info: 'ObeliskV6.Analysis.FoldBit.half_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.FoldBit.half_mem
+
+/--
+info: ObeliskV6.Analysis.FoldBit.half_mem {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) : (1 + x) / 2 ∈ Set.Icc 2⁻¹ 1
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.FoldBit.half_mem
+
+/--
+info: 'ObeliskV6.Analysis.FoldBit.site_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.FoldBit.site_eq
+
+/--
+info: ObeliskV6.Analysis.FoldBit.site_eq (x y : ℝ) :
+  ObeliskV6.Analysis.FoldBit.site x y = !![(1 + x) / 2, √(y ^ 2 - x ^ 2) / 2; √(y ^ 2 - x ^ 2) / 2, (1 - x) / 2]
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.FoldBit.site_eq
