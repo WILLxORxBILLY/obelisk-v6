@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4214 theorems, 2374 definitions locked, 20 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4221 theorems, 2385 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1257 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1264 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 411 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23008,6 +23008,10 @@ Definitions locked: `ThreeGlobalForms`, `SpinDependence`, `DualitySquare`, `Tria
 `core/ObeliskV6/Cited/PremetricLightCone.lean`
 Definitions locked: `ClosureSymmetryGivesMetric`, `ReciprocityExcludesEuclidean`.
 
+### ObeliskV6.Cited.PointedBraided
+`core/ObeliskV6/Cited/PointedBraided.lean`
+Definitions locked: `PreMetricEquivalence`, `Fractionalization`, `MaxwellSL2R`.
+
 ## Bridges
 
 ### Bridges: the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
@@ -28454,6 +28458,72 @@ Definitions locked: `over`, `hyperbolic`, `MetricDatum`, `toricDatum`.
     ObeliskV6.Bridges.ToricDatum.toricDatum.qA ObeliskV6.Bridges.LadderBoundaries.gXZ = 1 ∧
       ObeliskV6.Bridges.ToricDatum.toricDatum.qA ObeliskV6.Bridges.LadderBoundaries.gX = 0 ∧
         ObeliskV6.Cited.FusionTwo.klein.Nontrivial
+  ```
+
+### ObeliskV6.Bridges.ToricAction
+`core/ObeliskV6/Bridges/ToricAction.lean`
+Definitions locked: `rho`, `hList`, `normMap`, `kerNorm`, `imNorm`, `RhoDatum`, `toricRhoDatum`, `NondegQuadratic`.
+- `ObeliskV6.Bridges.ToricAction.rho_preserves_q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ToricAction.rho_preserves_q :
+    (ObeliskV6.Bridges.ToricAction.hList.all fun (h : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Bridges.OneFormSandwich.qf (ObeliskV6.Bridges.ToricAction.rho h a) ==
+            ObeliskV6.Bridges.OneFormSandwich.qf a) =
+      true
+  ```
+- `ObeliskV6.Bridges.ToricAction.rho_hom` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ToricAction.rho_hom :
+    (ObeliskV6.Bridges.ToricAction.hList.all fun (h : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Bridges.ToricAction.hList.all fun (h' : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Bridges.ToricAction.rho (ObeliskV6.Cocycles.Z2xZ2.add h h') a ==
+              ObeliskV6.Bridges.ToricAction.rho h (ObeliskV6.Bridges.ToricAction.rho h' a)) =
+      true
+  ```
+- `ObeliskV6.Bridges.ToricAction.rho_is_mirror` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ToricAction.rho_is_mirror :
+    ObeliskV6.Bridges.ToricAction.rho (false, true) ObeliskV6.Bridges.LadderBoundaries.gX =
+        ObeliskV6.Bridges.LadderBoundaries.gZ ∧
+      ObeliskV6.Bridges.ToricAction.rho (false, true) ObeliskV6.Bridges.LadderBoundaries.gZ =
+          ObeliskV6.Bridges.LadderBoundaries.gX ∧
+        ObeliskV6.Bridges.ToricAction.rho (false, true) ObeliskV6.Bridges.LadderBoundaries.gXZ =
+          ObeliskV6.Bridges.LadderBoundaries.gXZ
+  ```
+- `ObeliskV6.Bridges.ToricAction.kernel_eq_image` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ToricAction.kernel_eq_image :
+    ObeliskV6.Bridges.ToricAction.kerNorm = [ObeliskV6.Cocycles.Z2xZ2.zero, ObeliskV6.Bridges.LadderBoundaries.gXZ] ∧
+      ObeliskV6.Bridges.ToricAction.imNorm = [ObeliskV6.Cocycles.Z2xZ2.zero, ObeliskV6.Bridges.LadderBoundaries.gXZ]
+  ```
+- `ObeliskV6.Bridges.ToricAction.fractionalization_unique` (axioms: none; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedBraided.Fractionalization`)
+
+  ```lean
+  ObeliskV6.Bridges.ToricAction.fractionalization_unique (existsFrac uniqueFrac : Prop)
+    (h :
+      ObeliskV6.Cited.PointedBraided.Fractionalization
+        (ObeliskV6.Bridges.ToricAction.kerNorm = ObeliskV6.Bridges.ToricAction.imNorm)
+        (ObeliskV6.Bridges.ToricAction.kerNorm = ObeliskV6.Bridges.ToricAction.imNorm) existsFrac uniqueFrac) :
+    existsFrac ∧ uniqueFrac
+  ```
+- `ObeliskV6.Bridges.ToricAction.qf_nondeg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ToricAction.qf_nondeg :
+    ObeliskV6.Bridges.ToricAction.NondegQuadratic ObeliskV6.Bridges.OneFormSandwich.qf
+  ```
+- `ObeliskV6.Bridges.ToricAction.toric_category` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedBraided.PreMetricEquivalence`)
+
+  ```lean
+  ObeliskV6.Bridges.ToricAction.toric_category (fromGroup : (ObeliskV6.Cocycles.Z2xZ2.G → Int) → Prop)
+    (h : ObeliskV6.Cited.PointedBraided.PreMetricEquivalence ObeliskV6.Bridges.ToricAction.NondegQuadratic fromGroup) :
+    fromGroup ObeliskV6.Bridges.OneFormSandwich.qf
   ```
 
 ## Analysis

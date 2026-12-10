@@ -1337,7 +1337,10 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   four dimensions is conformally invariant, so flat space and a de Sitter patch give the same
   response; scale and curvature are not determined. **Next:** the general wedge-self-adjoint
   `J` with `J² = −1` (the cited reconstruction, in Lean for a family); the response selected by
-  the substrate, not only admitted.
+  the substrate, not only admitted. On the `SL(2, ℝ)` action: Arbalestrier–Argurio–Galati–Paznokas
+  (arXiv:2510.19551 §5.1.1, quoted in `Cited.PointedBraided`) state it on the Symmetry TFT's two bulk
+  2-forms; its action on the boundary doublet `(F, H)` used here remains this repository's
+  definition (no source found stating it there).
 - **The four distinctions as four states** (`Bridges.FourStates`; the lattice order is an added
   structure). No commutative merge respects both dualities (`no_equivariant_merge`). The
   two-faced merge `R(x, y) = (x ⊓ y, x ⊔ y)` sends `(is, is not)` to `(neither, both)`, is
@@ -1359,9 +1362,13 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   over each boson, mutual sign across. `q(a) = ω(a, a)` is ENO's hyperbolic form on
   `ℤ/2 ⊕ (ℤ/2)*`, nondegenerate, with the toric code's spins (`toric_metric`); `toricDatum` is the
   Theorem A datum with that metric group as `A` in place of `Vect`, `H = ⟨sy⟩ ↪ Klein`, `ρ`
-  trivial, `π` nonzero and `π|_H = 0`. **The gap:** the passage from a metric group to its
-  nondegenerate braided fusion category (Joyal–Street) is not quoted here; **next:** quote it,
-  and a nontrivial `ρ` (the mirror acting as `e ↔ m` on `A`) with its lifting obstruction.
+  trivial, `π` nonzero and `π|_H = 0`. Both gaps are now closed (`Bridges.ToricAction`,
+  `Cited.PointedBraided`): `ρ(sy) = e ↔ m` (the mirror) preserves `q` and is a homomorphism; the
+  twisted `H³` and `H²` of `ℤ/2` with coefficients `A` vanish (`kernel_eq_image`), so by
+  Barkeshli–Bonderson–Cheng–Wang the action fractionalizes uniquely; `toricRhoDatum` is the datum
+  with that `ρ` (`H = ⟨sy⟩` unchanged); and under Drinfeld–Gelaki–Nikshych–Ostrik Prop. 2.41
+  (Joyal–Street) the metric group is the toric code's (`toric_category`). **Next:** the resulting
+  2-category's fusion of its components with the mirror acting.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality

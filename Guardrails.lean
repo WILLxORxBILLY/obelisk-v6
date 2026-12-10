@@ -216,6 +216,7 @@ import Guardrails.ObeliskV6.Bridges.SharedPortShadow
 import Guardrails.ObeliskV6.Bridges.SignedWords
 import Guardrails.ObeliskV6.Bridges.SpinBoundary
 import Guardrails.ObeliskV6.Bridges.SwapShadow
+import Guardrails.ObeliskV6.Bridges.ToricAction
 import Guardrails.ObeliskV6.Bridges.ToricDatum
 import Guardrails.ObeliskV6.Bridges.TwoCategory
 import Guardrails.ObeliskV6.Bridges.TwoCategoryDatum
@@ -225,6 +226,7 @@ import Guardrails.ObeliskV6.Cited.FusionTwo
 import Guardrails.ObeliskV6.Cited.HigherDefects
 import Guardrails.ObeliskV6.Cited.OkadaTachikawa
 import Guardrails.ObeliskV6.Cited.OneFormDefects
+import Guardrails.ObeliskV6.Cited.PointedBraided
 import Guardrails.ObeliskV6.Cited.PremetricLightCone
 import Guardrails.ObeliskV6.Cited.ZSMV
 import Guardrails.ObeliskV6.Cocycles.BraidedZ2
