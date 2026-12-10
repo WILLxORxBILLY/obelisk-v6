@@ -453,6 +453,14 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   In any ring, for involutions $U_i$: $(U_1 - U_2 + U_3)^2 = 3 - 2S_3$, and with a central $s$, $s^2 = 2$, $L_1^2 + L_2^2 = 2\sqrt2\,(2\sqrt2 - S_4)$. Saturation forces the untested pairs ($C_{13} = -\tfrac12$ at $n = 3$; $C_{13} = C_{24} = 0$ at $n = 4$, step $\pi/4$) and the round cone. The sign class $\prod \varepsilon_i$ is invariant under relabelling, and commuting ports reach only $n - 2$ in the negative class.
 \end{theorem}
 
+\begin{theorem}[Sparse data and the Gram completion]
+  \label{thm:em-gram-completion}
+  \lean{ObeliskV6.Forms.GramCompletion.det_completion, ObeliskV6.Forms.GramCompletion.valid_c_le, ObeliskV6.Forms.GramCompletion.unique_iff, ObeliskV6.Forms.GramCompletion.forced_scalar, ObeliskV6.Forms.GramCompletion.fair_not_enough}
+  \leanok
+  \uses{thm:em-sufficiency}
+  With certified $c_{12} = a$, $c_{23} = b$: $\det G = (1 - a^2)(1 - b^2) - (c - ab)^2$, and the untested $c_{13}$ is fixed exactly when $(1 - a^2)(1 - b^2) = 0$; then $U_1 = aU_2$ and the untested anticommutator is $2ab$. Fair relations alone leave it free: $Z \otimes I$, $X \otimes I$, $Z \otimes Z$.
+\end{theorem}
+
 \begin{theorem}[The two fields fold into the cone]
   \label{thm:em-fold}
   \lean{ObeliskV6.Bridges.FoldCone.fold_det, ObeliskV6.Bridges.FoldCone.tensor_split, ObeliskV6.Bridges.FoldCone.real_never_interior, ObeliskV6.Bridges.FoldCone.conj_real, ObeliskV6.Bridges.FoldCone.conj_norm, ObeliskV6.Bridges.FoldCone.real_norm, ObeliskV6.Bridges.FoldCone.conj_interior, ObeliskV6.Bridges.FoldCone.conj_boundary}

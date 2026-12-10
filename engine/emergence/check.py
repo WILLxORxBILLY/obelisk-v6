@@ -966,6 +966,30 @@ def cert_signed_cycle():
           f"n versus n - 2 by sign class for n = 3..8")
 
 
+def cert_gram_completion():
+    """Lean: ObeliskV6.Forms.GramCompletion. Exact rational: det G = (1 - a^2)(1 - b^2) - (c - ab)^2
+    on a grid; the completion set {c : det >= 0} on a fine rational grid has one point exactly when
+    (1 - a^2)(1 - b^2) = 0."""
+    from fractions import Fraction as Q
+    vals = [Q(k, 4) for k in range(-4, 5)]
+    n = 0
+    for a in vals:
+        for b in vals:
+            for c in vals:
+                det = 1 + 2 * a * b * c - a * a - b * b - c * c
+                assert det == (1 - a * a) * (1 - b * b) - (c - a * b) ** 2
+            D = (1 - a * a) * (1 - b * b)
+            grid = [Q(k, 64) for k in range(-64, 65)]
+            ok = [c for c in grid if (1 - a * a) * (1 - b * b) - (c - a * b) ** 2 >= 0]
+            if D == 0:
+                assert all(c == a * b for c in ok)
+            else:
+                assert len(ok) > 1
+            n += 1
+    print(f"gram completion: {n} certified pairs (a, b): the untested entry is fixed exactly when "
+          f"(1 - a^2)(1 - b^2) = 0")
+
+
 def main():
     try:
         cert_swaps()
@@ -987,6 +1011,7 @@ def main():
         cert_causal()
         cert_shared_ports()
         cert_signed_cycle()
+        cert_gram_completion()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1

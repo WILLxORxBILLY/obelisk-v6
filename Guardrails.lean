@@ -326,6 +326,7 @@ import Guardrails.ObeliskV6.Forms.ComplexChange
 import Guardrails.ObeliskV6.Forms.Diagonal
 import Guardrails.ObeliskV6.Forms.Enum
 import Guardrails.ObeliskV6.Forms.Gauss
+import Guardrails.ObeliskV6.Forms.GramCompletion
 import Guardrails.ObeliskV6.Forms.HarmonicQuadruple
 import Guardrails.ObeliskV6.Forms.HarmonicResponse
 import Guardrails.ObeliskV6.Forms.Hermitian

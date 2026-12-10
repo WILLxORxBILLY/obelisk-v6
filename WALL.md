@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5276 theorems, 3042 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5283 theorems, 3050 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1890 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1897 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 729 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23273,6 +23273,79 @@ Definitions locked: `A`, `sgnAt`, `cycleSum`, `signClass`, `flipAt`.
               ObeliskV6.Forms.SignedCycle.cycleSum n e a ==
                 if (ObeliskV6.Forms.SignedCycle.signClass n e == 1) = true then (↑n : Int) else (↑n : Int) - 2) =
       true
+  ```
+
+### ObeliskV6.Forms.GramCompletion
+`core/ObeliskV6/Forms/GramCompletion.lean`
+Definitions locked: `Valid`, `mul4`, `kron`, `Zm`, `Xm`, `Im`, `anti4`, `all4`.
+- `ObeliskV6.Forms.GramCompletion.det_completion` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.GramCompletion.det_completion (a b c : Rat) :
+    ObeliskV6.Forms.ResponseSufficiency.gramDet a b c = (1 - a * a) * (1 - b * b) - (c - a * b) * (c - a * b)
+  ```
+- `ObeliskV6.Forms.GramCompletion.sq_nn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.GramCompletion.sq_nn (x : Rat) : 0 ≤ x * x
+  ```
+- `ObeliskV6.Forms.GramCompletion.valid_c_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.GramCompletion.valid_c_le (a b c : Rat) (ha : a * a < 1)
+    (h : ObeliskV6.Forms.GramCompletion.Valid a b c) : c * c ≤ 1
+  ```
+- `ObeliskV6.Forms.GramCompletion.unique_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.GramCompletion.unique_iff (a b : Rat) (ha : a * a ≤ 1) (hb : b * b ≤ 1) :
+    (∀ (c c' : Rat), ObeliskV6.Forms.GramCompletion.Valid a b c → ObeliskV6.Forms.GramCompletion.Valid a b c' → c = c') ↔
+      (1 - a * a) * (1 - b * b) = 0
+  ```
+- `ObeliskV6.Forms.GramCompletion.ma` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.GramCompletion.ma {R : Type} [Lean.Grind.Ring R] (a b c : R) : a * b * c = a * (b * c)
+  ```
+- `ObeliskV6.Forms.GramCompletion.forced_scalar` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.GramCompletion.forced_scalar {R : Type} [Lean.Grind.Ring R] (U1 U2 U3 a b : R)
+    (ha : ∀ (x : R), a * x = x * a) (haa : a * a = 1) (h1 : U1 * U1 = 1) (h2 : U2 * U2 = 1)
+    (h12 : U1 * U2 + U2 * U1 = a + a) (h23 : U2 * U3 + U3 * U2 = b + b) (reduced : ∀ (x : R), x * x = 0 → x = 0) :
+    U1 = a * U2 ∧ U1 * U3 + U3 * U1 = a * b + a * b
+  ```
+- `ObeliskV6.Forms.GramCompletion.fair_not_enough` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.GramCompletion.fair_not_enough :
+    (ObeliskV6.Forms.GramCompletion.all4 fun (r c : Nat) =>
+          ObeliskV6.Forms.GramCompletion.anti4
+              (ObeliskV6.Forms.GramCompletion.kron ObeliskV6.Forms.GramCompletion.Zm ObeliskV6.Forms.GramCompletion.Im)
+              (ObeliskV6.Forms.GramCompletion.kron ObeliskV6.Forms.GramCompletion.Xm ObeliskV6.Forms.GramCompletion.Im) r
+              c ==
+            0) =
+        true ∧
+      (ObeliskV6.Forms.GramCompletion.all4 fun (r c : Nat) =>
+            ObeliskV6.Forms.GramCompletion.anti4
+                (ObeliskV6.Forms.GramCompletion.kron ObeliskV6.Forms.GramCompletion.Xm ObeliskV6.Forms.GramCompletion.Im)
+                (ObeliskV6.Forms.GramCompletion.kron ObeliskV6.Forms.GramCompletion.Zm ObeliskV6.Forms.GramCompletion.Zm)
+                r c ==
+              0) =
+          true ∧
+        (ObeliskV6.Forms.GramCompletion.all4 fun (r c : Nat) =>
+              ObeliskV6.Forms.GramCompletion.anti4
+                  (ObeliskV6.Forms.GramCompletion.kron ObeliskV6.Forms.GramCompletion.Zm
+                    ObeliskV6.Forms.GramCompletion.Im)
+                  (ObeliskV6.Forms.GramCompletion.kron ObeliskV6.Forms.GramCompletion.Zm
+                    ObeliskV6.Forms.GramCompletion.Zm)
+                  r c ==
+                2 *
+                  ObeliskV6.Forms.GramCompletion.kron ObeliskV6.Forms.GramCompletion.Im ObeliskV6.Forms.GramCompletion.Zm
+                    r c) =
+            true ∧
+          ObeliskV6.Forms.GramCompletion.kron ObeliskV6.Forms.GramCompletion.Im ObeliskV6.Forms.GramCompletion.Zm 0 0 ≠
+            ObeliskV6.Forms.GramCompletion.kron ObeliskV6.Forms.GramCompletion.Im ObeliskV6.Forms.GramCompletion.Zm 1 1
   ```
 
 ## Fusion

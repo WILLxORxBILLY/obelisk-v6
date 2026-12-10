@@ -331,6 +331,13 @@ says the same.
   class reaches only `n − 2` (`Forms.SignedCycle`). **Next:** general `n` with step `π/n`; the
   saturation step from a faithful state (positivity of `⟨L²⟩`).
 
+- **Sparse data and the Gram completion.** With two certified pairs `c₁₂ = a`, `c₂₃ = b`,
+  `det G = (1 − a²)(1 − b²) − (c − ab)²`; the untested `c₁₃` is fixed exactly when
+  `(1 − a²)(1 − b²) = 0`, and then (in a ring with no nonzero square-zero element) `U₁ = aU₂` and the
+  untested anticommutator is `2ab`; fair relations alone leave it free (`Z ⊗ I`, `X ⊗ I`, `Z ⊗ Z`)
+  (`Forms.GramCompletion`). **Next:** any pattern of certified pairs (unique PSD completion);
+  the Clifford-core mechanism (`k − 1` anchors).
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket

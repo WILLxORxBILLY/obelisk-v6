@@ -266,3 +266,4 @@ import ObeliskV6.Bridges.PortTransport
 import ObeliskV6.Forms.SignedCycle
 import ObeliskV6.Bridges.QuaternionClass
 import ObeliskV6.Bridges.Information.SeedClifford
+import ObeliskV6.Forms.GramCompletion
