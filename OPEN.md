@@ -499,6 +499,14 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   unbiased pairings of `TY(ℤ/n)` have squared overlap `1/d_m² = 1/n` (`ty_unbiased`): the angle
   `arccos(1/√n)` is the line's dimension, with no angle put in. **Next:** the recoupling matrix
   of `TY(ℤ/n)` as a character table over `ℤ[ζ_n]` and its unitarity, which is the cited step.
+- **Computed exactly** (`engine/sandwich/code_boundaries.py`, in the full gate): the two-block
+  code boundaries of `(ℤ/4)^4`: 67 self-dual codes (45 odd, 22 even); the annulus counts
+  `|C ∩ D|` over the 2025 ordered odd pairs are 1, 2, 4, 8, 16 with multiplicities 432, 720, 612,
+  216, 45; the residual fusion `A(C) = K^⊥/K` (`K` the bosonic part of `C`) is the same for all
+  45: `ℤ/2 × ℤ/2` with `q = 0, 0, 0, 1/2`, the anyons `1, e, m, f` of the ℤ/2 toric code. **Next:**
+  the same in Lean for a chosen pair (GTVW and one Enriques code, `|C ∩ D| = 8`) by `decide`; the
+  Ramond supertrace sign that separates boundaries the count ties; the swap `Φ` with Hadamard as
+  e–m duality on the planar code at `L = 3`, joined to `Bridges.Exchange`.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality

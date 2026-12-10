@@ -1,0 +1,30 @@
+{
+ "annulus_histogram": {
+  "1": 432,
+  "16": 45,
+  "2": 720,
+  "4": 612,
+  "8": 216
+ },
+ "code_orders": [
+  16
+ ],
+ "codes": 67,
+ "even": 22,
+ "null_control_self_dual_for_zero_form": 0,
+ "odd": 45,
+ "ordered_pairs": 2025,
+ "residual_signatures": [
+  {
+   "K_order": 8,
+   "order": 4,
+   "q": [
+    0,
+    0,
+    0,
+    2
+   ],
+   "type": "Z2xZ2"
+  }
+ ]
+}

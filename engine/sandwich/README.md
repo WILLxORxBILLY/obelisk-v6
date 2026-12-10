@@ -1,0 +1,17 @@
+# engine/sandwich: exact certificates on the sandwich side
+
+`code_boundaries.py` (checked by `check.py`, run in the full gate): the gapped boundaries of the
+bulk `(ℤ/4)^4` with `q(a, b) = a·b mod 4` as self-dual codes (setting of Sammani–Sebbar,
+arXiv:2612.06187v1, also replayed in `research/code-boundaries/`). Exhaustive, in integers:
+
+- 67 self-dual codes: 45 odd (spin boundaries), 22 even;
+- annulus counts `|C ∩ D|` over the 2025 ordered pairs of odd codes: values 1, 2, 4, 8, 16 occur
+  432, 720, 612, 216, 45 times;
+- residual fusion `A(C) = K^⊥/K`, `K` the bosonic part of `C`: for every odd code it is
+  `ℤ/2 × ℤ/2` with `q = 0, 0, 0, 1/2` (in units of 1, the stored values are in units of 1/4):
+  the four anyons `1, e, m, f` of the ℤ/2 toric code, the same object for all 45.
+- null control: for the zero form no subgroup is self-dual.
+
+```bash
+python3 engine/sandwich/check.py
+```
