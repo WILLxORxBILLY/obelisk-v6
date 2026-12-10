@@ -153,9 +153,150 @@ def cert_memory_rank():
     print("four-preparation table: rank 1 at lambda = 0, rank 3 at lambda in {1/100, 1/3, 2/3, 3/4, 9/10, 1}")
 
 
+# ---- the stabiliser area law on three cells (exact Gaussian integers) ----
+
+def cmul(x, y):
+    return (x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+
+def cadd(x, y):
+    return (x[0] + y[0], x[1] + y[1])
+
+
+def mmul(A, B):
+    n = len(A)
+    return [[_dot(A[i], [B[k][j] for k in range(n)]) for j in range(n)] for i in range(n)]
+
+
+def _dot(r, c):
+    acc = (0, 0)
+    for x, y in zip(r, c):
+        acc = cadd(acc, cmul(x, y))
+    return acc
+
+
+def kron(A, B):
+    return [[cmul(a, b) for a in ra for b in rb] for ra in A for rb in B]
+
+
+ONE_CELL = {(0, 0): [[(1, 0), (0, 0)], [(0, 0), (1, 0)]], (0, 1): [[(1, 0), (0, 0)], [(0, 0), (-1, 0)]],
+            (1, 0): [[(0, 0), (1, 0)], [(1, 0), (0, 0)]], (1, 1): [[(0, 0), (-1, 0)], [(1, 0), (0, 0)]]}
+
+
+def hword(v, n):
+    """i^{q(v)} W(v), v = (a, b) bit tuples; Hermitian, squares to I."""
+    a, b = v
+    M = [[(1, 0)]]
+    for i in range(n):
+        M = kron(M, ONE_CELL[(a[i], b[i])])
+    q = sum(a[i] * b[i] for i in range(n)) % 4
+    ph = [(1, 0), (0, 1), (-1, 0), (0, -1)][q]
+    return [[cmul(ph, x) for x in row] for row in M]
+
+
+def symp(v, w, n):
+    return sum(v[0][i] * w[1][i] + v[1][i] * w[0][i] for i in range(n)) % 2
+
+
+def vadd(v, w):
+    return (tuple((x + y) % 2 for x, y in zip(v[0], w[0])), tuple((x + y) % 2 for x, y in zip(v[1], w[1])))
+
+
+def span(gens, n):
+    zero = (tuple([0] * n), tuple([0] * n))
+    S = {zero}
+    for g in gens:
+        S |= {vadd(s, g) for s in S}
+    return frozenset(S)
+
+
+def lagrangians(n):
+    from itertools import product as P
+    vecs = [(a, b) for a in P((0, 1), repeat=n) for b in P((0, 1), repeat=n)]
+    vecs = [v for v in vecs if any(v[0]) or any(v[1])]
+    found = set()
+    def grow(gens):
+        if len(gens) == n:
+            found.add(span(gens, n))
+            return
+        S = span(gens, n)
+        for v in vecs:
+            if v not in S and all(symp(v, g, n) == 0 for g in gens):
+                if not gens or v > gens[-1]:
+                    grow(gens + [v])
+    grow([])
+    return found
+
+
+def reduced(P, keep, n):
+    """Partial trace of the 2^n x 2^n matrix P onto the cells in `keep` (cell 0 is the major index)."""
+    from itertools import product as Pr
+    rest = [i for i in range(n) if i not in keep]
+    def idx(kbits, rbits):
+        bits = [0] * n
+        for i, c in enumerate(keep):
+            bits[c] = kbits[i]
+        for i, c in enumerate(rest):
+            bits[c] = rbits[i]
+        return sum(bits[i] << (n - 1 - i) for i in range(n))
+    K = list(Pr((0, 1), repeat=len(keep)))
+    R = list(Pr((0, 1), repeat=len(rest)))
+    out = []
+    for kr in K:
+        row = []
+        for kc in K:
+            acc = (0, 0)
+            for r in R:
+                acc = cadd(acc, P[idx(kr, r)][idx(kc, r)])
+            row.append(acc)
+        out.append(row)
+    return out
+
+
+def cert_area_law():
+    """Three cells: for every Lagrangian subgroup L (135 of them) and every cut A, the reduced state of
+    the joint fixed direction (all signs +) is flat: rho_A^2 = 2^{-S} rho_A with
+    S = |A| - dim L_A = (dim L - dim L_A - dim L_B)/2, half the number of independent crossing words
+    (Lean: Bridges.Information.AreaLaw at two cells)."""
+    n = 3
+    Ls = lagrangians(n)
+    assert len(Ls) == 135, len(Ls)
+    from itertools import combinations
+    I8 = [[(1, 0) if i == j else (0, 0) for j in range(8)] for i in range(8)]
+    seen = {}
+    for L in Ls:
+        gens = []
+        for v in sorted(L):
+            if v not in span(gens, n):
+                gens.append(v)
+        # 8P = prod (I + h(g))
+        M = I8
+        for g in gens:
+            hg = hword(g, n)
+            M = mmul(M, [[cadd(I8[i][j], hg[i][j]) for j in range(8)] for i in range(8)])
+        for k in (1, 2):
+            for A in combinations(range(n), k):
+                B = [i for i in range(n) if i not in A]
+                dA = (len([v for v in L if all(v[0][i] == 0 and v[1][i] == 0 for i in B)])).bit_length() - 1
+                dB = (len([v for v in L if all(v[0][i] == 0 and v[1][i] == 0 for i in A)])).bit_length() - 1
+                S = len(A) - dA
+                assert 2 * S == n - dA - dB
+                R = reduced(M, list(A), n)       # = 8 rho_A
+                R2 = mmul(R, R)                  # = 64 rho_A^2
+                # rho_A^2 = 2^{-S} rho_A  <=>  R2 = 8 * 2^{-S} * R
+                f = 8 >> S
+                assert all(R2[i][j] == (f * R[i][j][0], f * R[i][j][1]) for i in range(len(R)) for j in range(len(R))), (L, A)
+                tr = sum(R[i][i][0] for i in range(len(R)))
+                assert tr == 8
+                seen[S] = seen.get(S, 0) + 1
+    print(f"area law, three cells: 135 Lagrangians x 6 cuts, every reduced state flat with entropy S = |A| - dim L_A "
+          f"= half the crossing words (counts by S: {dict(sorted(seen.items()))})")
+
+
 if __name__ == "__main__":
     cert_chi()
     cert_parity()
     cert_order()
     cert_memory_rank()
+    cert_area_law()
     print("engine/information: ALL PASSED")

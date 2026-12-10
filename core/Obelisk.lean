@@ -219,3 +219,5 @@ import ObeliskV6.Bridges.Games.GHZ
 import ObeliskV6.Bridges.Games.MagicSquare
 import ObeliskV6.Bridges.Information.TestLadder
 import ObeliskV6.Bridges.ModularCover
+import ObeliskV6.Bridges.Information.ResponseScale
+import ObeliskV6.Bridges.Information.AreaLaw

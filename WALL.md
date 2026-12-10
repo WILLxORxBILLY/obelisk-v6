@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4310 theorems, 2466 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4328 theorems, 2474 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1343 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1348 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 421 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 434 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -29351,6 +29351,63 @@ Definitions locked: `negT`, `T`, `Ti`, `U`, `Ui`, `Gen`, `detI`.
         ObeliskV6.Forms.HarmonicQuadruple.M2.one
   ```
 
+### ObeliskV6.Bridges.Information.ResponseScale
+`core/ObeliskV6/Bridges/Information/ResponseScale.lean`
+Definitions locked: `eqDiag`, `eqOff`.
+- `ObeliskV6.Bridges.Information.ResponseScale.response_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ResponseScale.response_iff (a b c α l : Rat) :
+    b * (α * α - l * l) + 2 * a * α - c = 0 ∧ b * (2 * α * l) + 2 * a * l = 0 ↔
+      ObeliskV6.Bridges.Information.ResponseScale.eqDiag a b c α l = 0 ∧
+        ObeliskV6.Bridges.Information.ResponseScale.eqOff a b α l = 0
+  ```
+- `ObeliskV6.Bridges.Information.ResponseScale.response_determined` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ResponseScale.response_determined (a b c α l : Rat) (hb : b ≠ 0) (hl : l ≠ 0) :
+    ObeliskV6.Bridges.Information.ResponseScale.eqDiag a b c α l = 0 ∧
+        ObeliskV6.Bridges.Information.ResponseScale.eqOff a b α l = 0 ↔
+      b * α + a = 0 ∧ b * b * (l * l) = -(a * a + b * c)
+  ```
+- `ObeliskV6.Bridges.Information.ResponseScale.scale_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ResponseScale.scale_invariant (a b c α l t : Rat) (ht : t ≠ 0) :
+    ObeliskV6.Bridges.Information.ResponseScale.eqDiag (t * a) (t * b) (t * c) α l = 0 ∧
+        ObeliskV6.Bridges.Information.ResponseScale.eqOff (t * a) (t * b) α l = 0 ↔
+      ObeliskV6.Bridges.Information.ResponseScale.eqDiag a b c α l = 0 ∧
+        ObeliskV6.Bridges.Information.ResponseScale.eqOff a b α l = 0
+  ```
+
+### ObeliskV6.Bridges.Information.AreaLaw
+`core/ObeliskV6/Bridges/Information/AreaLaw.lean`
+Definitions locked: `normSq`, `red1`, `purity16`, `onFirst`, `onSecond`.
+- `ObeliskV6.Bridges.Information.AreaLaw.cell_purity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.AreaLaw.cell_purity :
+    (ObeliskV6.Bridges.ManyCells.lagrangians.all fun (L : List Nat) =>
+        ObeliskV6.Bridges.ManyCells.bools.all fun (e : Bool) =>
+          ObeliskV6.Bridges.ManyCells.bools.all fun (e' : Bool) =>
+            ObeliskV6.Bridges.Information.AreaLaw.purity16 L e e' ==
+              if ObeliskV6.Bridges.ManyCells.isProduct L = true then 16 else 8) =
+      true
+  ```
+- `ObeliskV6.Bridges.Information.AreaLaw.crossing_count` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Information.AreaLaw.crossing_count :
+    (ObeliskV6.Bridges.ManyCells.lagrangians.all fun (L : List Nat) =>
+        if ObeliskV6.Bridges.ManyCells.isProduct L = true then
+          (ObeliskV6.Bridges.Information.AreaLaw.onFirst L).length == 2 &&
+            (ObeliskV6.Bridges.Information.AreaLaw.onSecond L).length == 2
+        else
+          (ObeliskV6.Bridges.Information.AreaLaw.onFirst L).length == 1 &&
+            (ObeliskV6.Bridges.Information.AreaLaw.onSecond L).length == 1) =
+      true
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -36236,4 +36293,103 @@ Definitions locked: `S`.
   ObeliskV6.Analysis.Information.OneBitApprox.approx_sharp (δ : ℚ) :
     ((1 + δ) / 2) ^ 2 + ((1 - δ) / 2) ^ 2 = (1 + δ ^ 2) / 2 ∧
       (|(1 + δ) / 2 - (1 - δ) / 2| + |(1 - δ) / 2 - (1 + δ) / 2|) / 2 = |δ|
+  ```
+
+### ObeliskV6.Analysis.Information.ScaleAndArea
+`ObeliskV6/Analysis/Information/ScaleAndArea.lean`
+Definitions locked: `scale`.
+- `ObeliskV6.Analysis.Information.ScaleAndArea.scale_interior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.scale_interior {c : ℝ} (hc : 0 < c)
+    {A : ObeliskV6.Analysis.Information.HilbertDisk.F} (hA : A.Interior) :
+    (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A).Interior
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.lor_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.lor_scale (c : ℝ) (A B : ObeliskV6.Analysis.Information.HilbertDisk.F) :
+    ObeliskV6.Analysis.Information.HilbertDisk.lor (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A) B =
+      c * ObeliskV6.Analysis.Information.HilbertDisk.lor A B
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.det_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.det_scale (c : ℝ) (A : ObeliskV6.Analysis.Information.HilbertDisk.F) :
+    (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A).det = c ^ 2 * A.det
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.disc_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.disc_scale (c : ℝ) (A B : ObeliskV6.Analysis.Information.HilbertDisk.F) :
+    ObeliskV6.Analysis.Information.HilbertDisk.disc (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A) B =
+      c ^ 2 * ObeliskV6.Analysis.Information.HilbertDisk.disc A B
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.sqrt_disc_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.sqrt_disc_scale {c : ℝ} (hc : 0 < c)
+    (A B : ObeliskV6.Analysis.Information.HilbertDisk.F) :
+    √(ObeliskV6.Analysis.Information.HilbertDisk.disc (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A) B) =
+      c * √(ObeliskV6.Analysis.Information.HilbertDisk.disc A B)
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.lam_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.lam_scale {c : ℝ} (hc : 0 < c)
+    (A B : ObeliskV6.Analysis.Information.HilbertDisk.F) :
+    ObeliskV6.Analysis.Information.HilbertDisk.lamHi (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A) B =
+        c * ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B ∧
+      ObeliskV6.Analysis.Information.HilbertDisk.lamLo (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A) B =
+        c * ObeliskV6.Analysis.Information.HilbertDisk.lamLo A B
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.hilbert_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.hilbert_scale {c : ℝ} (hc : 0 < c)
+    {A B : ObeliskV6.Analysis.Information.HilbertDisk.F} (hA : A.Interior) (hB : B.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.hilbert (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A) B =
+      ObeliskV6.Analysis.Information.HilbertDisk.hilbert A B
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.hilbert_scale_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.hilbert_scale_right {c : ℝ} (hc : 0 < c)
+    {A B : ObeliskV6.Analysis.Information.HilbertDisk.F} (hA : A.Interior) (hB : B.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.hilbert A (ObeliskV6.Analysis.Information.ScaleAndArea.scale c B) =
+      ObeliskV6.Analysis.Information.HilbertDisk.hilbert A B
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.dmax_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.dmax_scale {c : ℝ} (hc : 0 < c)
+    {A B : ObeliskV6.Analysis.Information.HilbertDisk.F} (hA : A.Interior) (hB : B.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.dmax (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A) B =
+      Real.log c + ObeliskV6.Analysis.Information.HilbertDisk.dmax A B
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.hmax_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.hmax_scale {c : ℝ} (hc : 0 < c)
+    (A B : ObeliskV6.Analysis.Information.HilbertDisk.F) :
+    ObeliskV6.Analysis.Information.HilbertDisk.lamLo (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A) B =
+      c * ObeliskV6.Analysis.Information.HilbertDisk.lamLo A B
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.trace_fixes_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.trace_fixes_scale {c : ℝ} (A : ObeliskV6.Analysis.Information.HilbertDisk.F)
+    (hA : A.t = 1 / 2) (hcA : (ObeliskV6.Analysis.Information.ScaleAndArea.scale c A).t = 1 / 2) : c = 1
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.purity_half_entropy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.purity_half_entropy {r : ℝ} (hr : (1 + r ^ 2) / 2 = 1 / 2) :
+    ObeliskV6.Analysis.Information.FormEntropy.shannon r = Real.log 2
+  ```
+- `ObeliskV6.Analysis.Information.ScaleAndArea.purity_one_entropy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ScaleAndArea.purity_one_entropy {r : ℝ} (h0 : 0 ≤ r) (hr : (1 + r ^ 2) / 2 = 1) :
+    ObeliskV6.Analysis.Information.FormEntropy.shannon r = 0
   ```

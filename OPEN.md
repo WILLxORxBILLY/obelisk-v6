@@ -981,6 +981,32 @@ Proved:
   (`fourth_point_cross_ratio`, `fourth_point_determines`), and cross-ratios are invariant
   (`PortCrossRatio.crossRatio_map`). Composition: `S² = −I` and `(ST)³ = −I`, the modular
   relations (`composition_S`, `composition_ST`).
+- `ObeliskV6/Bridges/Information/ResponseScale` (core), `ObeliskV6/Analysis/Information/ScaleAndArea`
+  (Mathlib) and `ObeliskV6/Bridges/Information/AreaLaw` (core): **the scale, and entropy proportional
+  to area.** The interior generator of `Bridges.DualityResponse` fixes its response in the plane of
+  `1` and `J` up to the sign of `λ` (`response_determined`: `α = −a/b`, `b²λ² = −(a² + bc)`), so
+  there is no continuous family for an entropy to select from; rescaling the generator changes
+  nothing (`scale_invariant`). Rescaling a form, `A ↦ cA`: the Hilbert distance, every cross-ratio and
+  every entropy of a normalised state are invariant (`hilbert_scale`, `hilbert_scale_right`) and so
+  cannot fix the scale; `D_max` shifts by `log c` and the largest removable multiple scales by `c`
+  (`dmax_scale`, `hmax_scale`), and they stop carrying the scale exactly when the trace is fixed
+  (`trace_fixes_scale`). On two cells one cell of a joint fixed direction has purity `1` (the 9
+  product Lagrangians) or `½` (the 6 entangled), so entropy `0` or one bit (`cell_purity`,
+  `purity_one_entropy`, `purity_half_entropy`), and that entropy is half the number of independent
+  words crossing the cut (`crossing_count`); on three cells, for all 135 Lagrangians and every cut,
+  the reduced state is flat with entropy `|A| − dim L_A = (dim L − dim L_A − dim L_B)/2`
+  (`engine/information/check.py`, exact). The entropy is half the crossing count, not the count.
+- **What this gives of a Jacobson-type step, and what is missing.** Given: an exact entropy
+  proportional to area (half the crossing words, per cut, on stabiliser boundaries); a light cone from
+  the interior generator (`Bridges.DualityResponse`); and the precise location of the scale freedom
+  (projective quantities are blind to it; the trace fixes it). Missing, as targets: (i) a clock and a
+  heat: an exact `δQ = T dS` across a cut, with `Q` defined from the response (the seam split of
+  `SeamSplit` is the per-mode identity to start from) and `T` defined operationally; (ii) the area
+  law for every `n` in Lean (the three-cell check is exact; the proof needs the symplectic rank count
+  over `𝔽₂`); (iii) a link from the crossing count to an area of the light cone's cuts (a volume or
+  clock normalisation that sets the trace); (iv) an entropy whose stationarity under variations of
+  the boundary state gives a field equation. None of the present quantities fixes the conformal
+  factor; only a normalisation does.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.

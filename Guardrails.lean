@@ -139,6 +139,7 @@ import Guardrails.ObeliskV6.Analysis.Information.OneBitApprox
 import Guardrails.ObeliskV6.Analysis.Information.OneBitBarrier
 import Guardrails.ObeliskV6.Analysis.Information.OneBitRefine
 import Guardrails.ObeliskV6.Analysis.Information.PathChain
+import Guardrails.ObeliskV6.Analysis.Information.ScaleAndArea
 import Guardrails.ObeliskV6.Analysis.Information.SeamCut
 import Guardrails.ObeliskV6.Analysis.Information.SeamShannon
 import Guardrails.ObeliskV6.Analysis.Information.SeamSplit
@@ -195,12 +196,14 @@ import Guardrails.ObeliskV6.Bridges.Games.ResponseGame
 import Guardrails.ObeliskV6.Bridges.Games.ThreeStrategy
 import Guardrails.ObeliskV6.Bridges.Games.TwoCells
 import Guardrails.ObeliskV6.Bridges.HermitianBoundary
+import Guardrails.ObeliskV6.Bridges.Information.AreaLaw
 import Guardrails.ObeliskV6.Bridges.Information.ChiSquare
 import Guardrails.ObeliskV6.Bridges.Information.CrossRatioOdds
 import Guardrails.ObeliskV6.Bridges.Information.EntropicOrder
 import Guardrails.ObeliskV6.Bridges.Information.FoldDefect
 import Guardrails.ObeliskV6.Bridges.Information.OneBit
 import Guardrails.ObeliskV6.Bridges.Information.OneBitHarmonic
+import Guardrails.ObeliskV6.Bridges.Information.ResponseScale
 import Guardrails.ObeliskV6.Bridges.Information.SharedSeed
 import Guardrails.ObeliskV6.Bridges.Information.TestLadder
 import Guardrails.ObeliskV6.Bridges.IsingExchange
