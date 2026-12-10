@@ -133,6 +133,7 @@ import Guardrails.ObeliskV6.Analysis.Information.AreaLawN
 import Guardrails.ObeliskV6.Analysis.Information.BlochBall
 import Guardrails.ObeliskV6.Analysis.Information.BoostTemperature
 import Guardrails.ObeliskV6.Analysis.Information.BoundaryEntropy
+import Guardrails.ObeliskV6.Analysis.Information.CausalAction
 import Guardrails.ObeliskV6.Analysis.Information.Conditional
 import Guardrails.ObeliskV6.Analysis.Information.CrossRatioInfo
 import Guardrails.ObeliskV6.Analysis.Information.EntropicOrder
@@ -140,6 +141,8 @@ import Guardrails.ObeliskV6.Analysis.Information.FiniteWedge
 import Guardrails.ObeliskV6.Analysis.Information.FirstLaw
 import Guardrails.ObeliskV6.Analysis.Information.FoldChannel
 import Guardrails.ObeliskV6.Analysis.Information.FormEntropy
+import Guardrails.ObeliskV6.Analysis.Information.FormTemperature
+import Guardrails.ObeliskV6.Analysis.Information.HiddenVariation
 import Guardrails.ObeliskV6.Analysis.Information.HilbertDisk
 import Guardrails.ObeliskV6.Analysis.Information.HilbertTriangle
 import Guardrails.ObeliskV6.Analysis.Information.MarkovCut

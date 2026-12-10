@@ -193,3 +193,6 @@ import ObeliskV6.Bridges.MirrorExtension
 import ObeliskV6.Bridges.MirrorTwoCategory
 import ObeliskV6.Bridges.ConeField
 import ObeliskV6.Bridges.NullVacuum
+import ObeliskV6.Analysis.Information.CausalAction
+import ObeliskV6.Analysis.Information.HiddenVariation
+import ObeliskV6.Analysis.Information.FormTemperature

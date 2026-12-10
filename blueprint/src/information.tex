@@ -247,3 +247,55 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \uses{thm:em-lorentz, thm:em-causal, thm:inf-hilbert, thm:inf-first-law}
   A boost of rapidity $\eta$ multiplies $t \pm z$ by $e^{\pm\eta}$ and keeps the determinant. A qubit state of Bloch length $r$ is the normalised boost of the centre by rapidity $\ell = \log\frac{1+r}{1-r}$; its modular Hamiltonian is $-\ell$ times the boost generator, and $\ell$ is the Hilbert distance from the centre. Every $\beta \ge 0$ occurs, at $r = \tanh(\beta/2)$, so the temperature is set by the state and not by the boost; flat states have $\beta = 0$. Unruh's $2\pi$ would need a vacuum condition, which is not yet built.
 \end{theorem}
+
+\begin{theorem}[The vacuum the derivation's symmetries select]
+  \label{thm:inf-vacuum}
+  \lean{ObeliskV6.Bridges.Information.VacuumWords.invariant_lagrangians, ObeliskV6.Bridges.Information.VacuumWords.invariant_states, ObeliskV6.Analysis.Information.FiniteWedge.boost_fixes, ObeliskV6.Analysis.Information.FiniteWedge.swap_fixes, ObeliskV6.Analysis.Information.FiniteWedge.exchange_iff_half, ObeliskV6.Analysis.Information.FiniteWedge.reduced_eq, ObeliskV6.Analysis.Information.FiniteWedge.half_flat}
+  \leanok
+  \uses{thm:inf-area-two, thm:inf-boost, thm:em-lagrangians}
+  Of the $15$ Lagrangian subgroups of two cells, $3$ are kept by the swap of the cells and the exchange of the two dualities, and as states exactly $4$ joint fixed directions are kept, all entangled with a flat cell. On the states $\sqrt p\,|00\rangle + \sqrt{1-p}\,|11\rangle$ opposite boosts and the swap keep every $p$, and the exchange keeps exactly $p = \tfrac12$, where the modular parameter is $0$.
+\end{theorem}
+
+\begin{theorem}[Where $2\pi$ would sit]
+  \label{thm:inf-wedge}
+  \lean{ObeliskV6.Analysis.Information.FiniteWedge.reflection_is_imaginary_boost, ObeliskV6.Analysis.Information.FiniteWedge.odds_eq, ObeliskV6.Analysis.Information.FiniteWedge.bw_iff, ObeliskV6.Analysis.Information.FiniteWedge.bw_strict}
+  \leanok
+  \uses{thm:inf-vacuum}
+  The boost of rapidity $i\pi$ multiplies $t \pm z$ by $-1$: it is the reflection of the wedge, which fixes the generator's normalisation. One cell's modular parameter is $\log\frac{p}{1-p}$; it is $2\pi$ exactly at $p = e^{2\pi}/(1+e^{2\pi})$, strictly between flat and pure, so no stabiliser state has it.
+\end{theorem}
+
+\section{The causal action}
+
+\begin{theorem}[The causal action is a collision deficit]
+  \label{thm:inf-causal}
+  \lean{ObeliskV6.Analysis.Information.CausalAction.collision_eq, ObeliskV6.Analysis.Information.CausalAction.action_div, ObeliskV6.Analysis.Information.CausalAction.two_mul_action, ObeliskV6.Analysis.Information.CausalAction.action_nonneg, ObeliskV6.Analysis.Information.CausalAction.action_eq_zero_iff, ObeliskV6.Analysis.Information.CausalAction.action_two, ObeliskV6.Analysis.Information.CausalAction.action_two_div, ObeliskV6.Analysis.Information.CausalAction.action_two_pos_iff}
+  \leanok
+  \uses{thm:inf-one-bit}
+  On eigenvalue moduli $a_1, \dots, a_N$ with $W = \sum a_i$, Finster's Lagrangian $L = \sum a_i^2 - W^2/N$ satisfies $L/W^2 = 2^{-H_2(p)} - 1/N$ for the spectral weights $p = a/W$, and $2NL = \sum_{i,j}(a_i - a_j)^2$, so $L \ge 0$ with equality exactly at equal moduli. At $N = 2$, $L/W^2 = C - \tfrac12$: the action is positive exactly below one bit.
+\end{theorem}
+
+\begin{theorem}[The causal action of two dualities]
+  \label{thm:inf-causal-dualities}
+  \lean{ObeliskV6.Analysis.Information.CausalAction.comm_entries, ObeliskV6.Analysis.Information.CausalAction.half_trace, ObeliskV6.Analysis.Information.CausalAction.det_AB, ObeliskV6.Analysis.Information.CausalAction.comm_sq, ObeliskV6.Analysis.Information.CausalAction.hyperbolic_action, ObeliskV6.Analysis.Information.CausalAction.elliptic_action, ObeliskV6.Analysis.Information.CausalAction.odds_hyperbolic}
+  \leanok
+  \uses{thm:inf-causal, thm:em-shared-port, thm:em-harmonic}
+  For traceless involutions $A, B$ with $g = \operatorname{tr}(AB)/2$: $\det AB = 1$ and $[A,B]^2 = 4(g^2-1)I$. For $|g| > 1$ the eigenvalues of $AB$ are real with product $1$ and the action is $2(g^2 - 1)$; for $|g| \le 1$ they have modulus $1$ and the action is $0$. So $L = \tfrac12\max(q, 0)$ with $[A,B]^2 = qI$. With eigenvalues $e^{\pm d}$ the spectral odds are $e^{2d}$, the composite's multiplier, and $L/W^2 = \tfrac12\tanh^2 d$.
+\end{theorem}
+
+\section{Hidden predictive variation}
+
+\begin{theorem}[The parallelogram defect is the variation the boundary bit leaves out]
+  \label{thm:inf-hidden}
+  \lean{ObeliskV6.Analysis.Information.HiddenVariation.compress_plus, ObeliskV6.Analysis.Information.HiddenVariation.compress_minus, ObeliskV6.Analysis.Information.HiddenVariation.C_comm_U, ObeliskV6.Analysis.Information.HiddenVariation.variation_le, ObeliskV6.Analysis.Information.HiddenVariation.variation_attained, ObeliskV6.Analysis.Information.HiddenVariation.condEnt_le, ObeliskV6.Analysis.Information.HiddenVariation.condEnt_centred}
+  \leanok
+  \uses{thm:inf-shannon}
+  For involutions $U, V$ and $C = (UV+VU)/2$: $P_a V P_a = a P_a C P_a$ and $C$ commutes with $U$, so the next response in sector $a$ is $(1 + ab\langle C\rangle)/2$. On Jordan blocks with $C = c_k$, two states of one sector differ in next response by at most $\Delta = (\max c - \min c)/2$, attained at the extreme blocks. A fair hidden choice between two states with next responses $p, q$ has $H(Z \mid B) \le h((1 + |p-q|)/2)$, with equality at $\tfrac12 \pm \delta/2$; so $I(Z; B \mid A = a) \ge \log 2 - h(\tfrac12 + \Delta/2)$.
+\end{theorem}
+
+\begin{theorem}[Distance from the centre, rapidity and inverse temperature are one quantity]
+  \label{thm:inf-form-temperature}
+  \lean{ObeliskV6.Analysis.Information.FormTemperature.one_quantity, ObeliskV6.Analysis.Information.FormTemperature.to_boundary, ObeliskV6.Analysis.Information.FormTemperature.boundary_unreachable, ObeliskV6.Analysis.Information.FormTemperature.every_beta, ObeliskV6.Analysis.Information.FormTemperature.at_two_pi, ObeliskV6.Analysis.Information.FormTemperature.distance_two_pi}
+  \leanok
+  \uses{thm:inf-hilbert, thm:inf-boost, thm:inf-wedge}
+  For a state of Bloch length $0 \le r < 1$ the Hilbert distance from $\omega$, the rapidity of the boost it is, and its modular inverse temperature against that boost are all $\ell = \log\frac{1+r}{1-r}$. The quantity tends to $\infty$ as $r \to 1$, no boundary state is at finite distance, every $\beta \ge 0$ is attained at $r = \tanh(\beta/2)$, and it is $2\pi$ exactly at $r = \tanh\pi$.
+\end{theorem}

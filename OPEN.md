@@ -1066,6 +1066,26 @@ Proved:
   (`first_law_le`) and to first order `δS = δ⟨K⟩` (`first_law`). For the flat reduced states of the
   area law `K` is constant on the support, so `δ⟨K⟩ = δS = 0` under every support-preserving
   perturbation (`flat_stationary`): the entropy is stationary there.
+- **The causal action reads the commutator of two dualities** (`Analysis.Information.CausalAction`,
+  a reading taking Finster's causal Lagrangian on eigenvalue moduli). At every spin dimension
+  `L/W² = 2^{−H₂(p)} − 1/(2n)` for the spectral weights `p`, `L ≥ 0`, and `L = 0` exactly at equal
+  moduli (`2N·L = Σᵢⱼ (aᵢ − aⱼ)²`). At `n = 1`, `L/W² = C − ½`, so `L > 0` exactly below one bit:
+  the hypothesis of the one-bit theorem. On a two-weight law `C > ½` says one weight is a
+  majority, so it is the same threshold read on a different law: there the responses, here the
+  spectral weights of `xy`. For two dualities `A, B` (traceless involutions), `[A, B]² = 4(g² − 1)I`
+  with `g = tr(AB)/2`. The action is `2(g² − 1)` when `|g| > 1` (real eigenvalues `e^{±d}`) and `0`
+  when `|g| ≤ 1` (unit-modulus pair). So `L = ½ max(q, 0)` with `[A, B]² = qI`: zero exactly
+  when the commutator squares to zero (a shared port) or to a negative. The spectral law of `AB`
+  has odds `e^{2d}`, the composite's multiplier, and `L/W² = ½ tanh² d`.
+- **The parallelogram defect, read as information** (`Analysis.Information.HiddenVariation`; the
+  geometric identity `D = 4Δ` is the quadratic-form lane's). For two sharp ports `U, V`,
+  `P_a V P_a = a P_a C P_a` with `C = (UV + VU)/2`, and `C` commutes with `U`. So the next
+  response in sector `a` is `(1 + ab⟨C⟩)/2`, and the current outcome fixes it exactly when `C` is
+  a scalar. In Jordan's block form, two states of one sector differ in next response by at most
+  `Δ`, attained at the extreme blocks. A fair hidden choice between them puts
+  `I(Z; B | A = a) ≥ log 2 − h(½ + Δ/2) = log 2 − h(½ + D/8)` into the next outcome, sharp at the
+  centred pair. The proof is concavity of `h` plus the best guess of `Z` succeeding with
+  probability `(1 + |p − q|)/2`. The reduction to blocks is cited (Jordan, Halmos), not proved.
 - **What this gives of a Jacobson-type step, and what is missing.** In hand: entropy proportional to
   area, exactly and on every number of cells (half the crossing words); the first law `δS = δ⟨K⟩`
   with `K` the modular Hamiltonian; a light cone from the interior generator
@@ -1100,7 +1120,11 @@ Proved:
   Bisognano–Wichmann gives the boost at `β = 2π`, so Schmidt odds `e^{2π}` at each cut. Both
   steps are field-theoretic: no state on finitely many cells takes them, since every stabiliser
   state has a flat or a pure cell and the symmetric vacuum is flat (`VacuumWords`, `FiniteWedge`).
-  Given both, one positivity fixes the orientation and the `2π`;
+  Given both, one positivity fixes the orientation and the `2π`. `FormTemperature.one_quantity`
+  bundles the three readings into one number: Hilbert distance from `ω`, boost rapidity and inverse
+  temperature. That number is finite exactly inside, tends to `∞` at the boundary, takes every
+  `β ≥ 0`, and is `2π` exactly at `r = tanh π`. Placing the one-cell cut there is the Bisognano–Wichmann
+  statement, which needs the two steps above and is not assumed;
   (ii) a link from the crossing count of a cut to the area of a cut of the light cone (a volume or
   clock normalisation that sets the trace); (iii) an entropy whose stationarity under variations of
   the boundary state gives a field equation; (iv) done up to the two facts about words, which are

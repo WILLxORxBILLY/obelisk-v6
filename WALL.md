@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4736 theorems, 2736 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4765 theorems, 2741 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1897 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1644 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 489 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 518 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -39993,4 +39993,232 @@ Definitions locked: `flip`, `flipPerm`, `sgn`, `chi`, `parity`, `unif`, `binEnt`
     ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Games.ParityFit.parity 1)
         ObeliskV6.Analysis.Games.ParityFit.unif =
       Real.log 2
+  ```
+
+### ObeliskV6.Analysis.Information.CausalAction
+`ObeliskV6/Analysis/Information/CausalAction.lean`
+Definitions locked: `W`, `action`, `collision`.
+- `ObeliskV6.Analysis.Information.CausalAction.collision_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.collision_eq.{u_1} {ι : Type u_1} [Fintype ι] {p : ι → ℝ}
+    (h : 0 < ObeliskV6.Analysis.Information.CausalAction.collision p) :
+    2 ^ (- -Real.logb 2 (ObeliskV6.Analysis.Information.CausalAction.collision p)) =
+      ObeliskV6.Analysis.Information.CausalAction.collision p
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.action_div` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.action_div.{u_1} {ι : Type u_1} [Fintype ι] {a : ι → ℝ}
+    (hW : ObeliskV6.Analysis.Information.CausalAction.W a ≠ 0) :
+    ObeliskV6.Analysis.Information.CausalAction.action a / ObeliskV6.Analysis.Information.CausalAction.W a ^ 2 =
+      (ObeliskV6.Analysis.Information.CausalAction.collision fun (i : ι) =>
+          a i / ObeliskV6.Analysis.Information.CausalAction.W a) -
+        1 / (↑(Fintype.card ι) : ℝ)
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.two_mul_action` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.two_mul_action.{u_1} {ι : Type u_1} [Fintype ι] (a : ι → ℝ) :
+    2 * (↑(Fintype.card ι) : ℝ) * ObeliskV6.Analysis.Information.CausalAction.action a = ∑ i : ι, ∑ j : ι, (a i - a j) ^ 2
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.action_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.action_nonneg.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (a : ι → ℝ) :
+    0 ≤ ObeliskV6.Analysis.Information.CausalAction.action a
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.action_eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.action_eq_zero_iff.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι]
+    (a : ι → ℝ) : ObeliskV6.Analysis.Information.CausalAction.action a = 0 ↔ ∀ (i j : ι), a i = a j
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.action_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.action_two (a b : ℝ) :
+    ObeliskV6.Analysis.Information.CausalAction.action ![a, b] = (a - b) ^ 2 / 2
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.action_two_div` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.action_two_div {a b : ℝ} (hW : a + b ≠ 0) :
+    ObeliskV6.Analysis.Information.CausalAction.action ![a, b] / (a + b) ^ 2 =
+      (a / (a + b)) ^ 2 + (b / (a + b)) ^ 2 - 1 / 2
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.action_two_pos_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.action_two_pos_iff {a b : ℝ} (hW : 0 < a + b) :
+    0 < ObeliskV6.Analysis.Information.CausalAction.action ![a, b] ↔ 1 / 2 < (a / (a + b)) ^ 2 + (b / (a + b)) ^ 2
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.comm_entries` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.comm_entries (a b c a' b' c' : ℝ) :
+    !![a, b; c, -a] * !![a', b'; c', -a'] - !![a', b'; c', -a'] * !![a, b; c, -a] =
+      !![b * c' - c * b', 2 * (a * b' - b * a'); 2 * (c * a' - a * c'), -(b * c' - c * b')]
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.half_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.half_trace (a b c a' b' c' : ℝ) :
+    (!![a, b; c, -a] * !![a', b'; c', -a']).trace / 2 = a * a' + (b * c' + c * b') / 2
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.det_AB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.det_AB {a b c a' b' c' : ℝ} (hA : a ^ 2 + b * c = 1)
+    (hB : a' ^ 2 + b' * c' = 1) : (!![a, b; c, -a] * !![a', b'; c', -a']).det = 1
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.comm_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.comm_sq {a b c a' b' c' : ℝ} (hA : a ^ 2 + b * c = 1)
+    (hB : a' ^ 2 + b' * c' = 1) :
+    (b * c' - c * b') ^ 2 + 2 * (a * b' - b * a') * (2 * (c * a' - a * c')) =
+      4 * ((a * a' + (b * c' + c * b') / 2) ^ 2 - 1)
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.hyperbolic_action` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.hyperbolic_action {g : ℝ} (hg : 1 < g ^ 2) :
+    have s := √(g ^ 2 - 1);
+    (g + s) * (g - s) = 1 ∧
+      (g + s) ^ 2 - 2 * g * (g + s) + 1 = 0 ∧
+        (g - s) ^ 2 - 2 * g * (g - s) + 1 = 0 ∧
+          ObeliskV6.Analysis.Information.CausalAction.action ![|g + s|, |g - s|] = 2 * (g ^ 2 - 1)
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.elliptic_action` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.elliptic_action {g : ℝ} (hg : g ^ 2 ≤ 1) :
+    have z := { re := g, im := √(1 - g ^ 2) };
+    z ^ 2 - 2 * (↑g : ℂ) * z + 1 = 0 ∧
+      ‖z‖ = 1 ∧
+        ‖(starRingEnd ℂ : ℂ → ℂ) z‖ = 1 ∧
+          ObeliskV6.Analysis.Information.CausalAction.action ![‖z‖, ‖(starRingEnd ℂ : ℂ → ℂ) z‖] = 0
+  ```
+- `ObeliskV6.Analysis.Information.CausalAction.odds_hyperbolic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CausalAction.odds_hyperbolic (d : ℝ) :
+    Real.exp d / Real.exp (-d) = Real.exp (2 * d) ∧
+      ObeliskV6.Analysis.Information.CausalAction.action ![Real.exp d, Real.exp (-d)] / (Real.exp d + Real.exp (-d)) ^ 2 =
+        Real.tanh d ^ 2 / 2
+  ```
+
+### ObeliskV6.Analysis.Information.HiddenVariation
+`ObeliskV6/Analysis/Information/HiddenVariation.lean`
+Definitions locked: `resp`, `condEnt`.
+- `ObeliskV6.Analysis.Information.HiddenVariation.compress_plus` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HiddenVariation.compress_plus.{u_1} {R : Type u_1} [Ring R] (U V : R) (hU : U * U = 1) :
+    (1 + U) * (U * V + V * U) * (1 + U) = (1 + U) * V * (1 + U) + (1 + U) * V * (1 + U)
+  ```
+- `ObeliskV6.Analysis.Information.HiddenVariation.compress_minus` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HiddenVariation.compress_minus.{u_1} {R : Type u_1} [Ring R] (U V : R) (hU : U * U = 1) :
+    (1 - U) * (U * V + V * U) * (1 - U) = -((1 - U) * V * (1 - U) + (1 - U) * V * (1 - U))
+  ```
+- `ObeliskV6.Analysis.Information.HiddenVariation.C_comm_U` (axioms: none)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HiddenVariation.C_comm_U.{u_1} {R : Type u_1} [Ring R] (U V : R) (hU : U * U = 1) :
+    U * (U * V + V * U) = (U * V + V * U) * U
+  ```
+- `ObeliskV6.Analysis.Information.HiddenVariation.variation_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HiddenVariation.variation_le.{u_1} {κ : Type u_1} [Fintype κ] {a M m : ℝ} (ha : |a| = 1)
+    {c w w' : κ → ℝ} (hc : ∀ (k : κ), m ≤ c k ∧ c k ≤ M) (hw : ∀ (k : κ), 0 ≤ w k) (hw' : ∀ (k : κ), 0 ≤ w' k)
+    (hs : ∑ k : κ, w k = 1) (hs' : ∑ k : κ, w' k = 1) :
+    |ObeliskV6.Analysis.Information.HiddenVariation.resp a c w -
+          ObeliskV6.Analysis.Information.HiddenVariation.resp a c w'| ≤
+      (M - m) / 2
+  ```
+- `ObeliskV6.Analysis.Information.HiddenVariation.variation_attained` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HiddenVariation.variation_attained.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {a : ℝ} (ha : |a| = 1) (c : κ → ℝ) (i j : κ) :
+    |ObeliskV6.Analysis.Information.HiddenVariation.resp a c (Pi.single i 1) -
+          ObeliskV6.Analysis.Information.HiddenVariation.resp a c (Pi.single j 1)| =
+      |c i - c j| / 2
+  ```
+- `ObeliskV6.Analysis.Information.HiddenVariation.binEntropy_max` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HiddenVariation.binEntropy_max (x : ℝ) :
+    Real.binEntropy x = Real.binEntropy (max x (1 - x))
+  ```
+- `ObeliskV6.Analysis.Information.HiddenVariation.condEnt_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HiddenVariation.condEnt_le {p q : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (hq0 : 0 < q)
+    (hq1 : q < 1) : ObeliskV6.Analysis.Information.HiddenVariation.condEnt p q ≤ Real.binEntropy ((1 + |p - q|) / 2)
+  ```
+- `ObeliskV6.Analysis.Information.HiddenVariation.condEnt_centred` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HiddenVariation.condEnt_centred {δ : ℝ} (h0 : 0 ≤ δ) (h1 : δ < 1) :
+    ObeliskV6.Analysis.Information.HiddenVariation.condEnt (1 / 2 + δ / 2) (1 / 2 - δ / 2) =
+      Real.binEntropy ((1 + |1 / 2 + δ / 2 - (1 / 2 - δ / 2)|) / 2)
+  ```
+
+### ObeliskV6.Analysis.Information.FormTemperature
+`ObeliskV6/Analysis/Information/FormTemperature.lean`
+- `ObeliskV6.Analysis.Information.FormTemperature.one_quantity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FormTemperature.one_quantity {x z r : ℝ} (hr : r ^ 2 = x ^ 2 + z ^ 2) (h0 : 0 ≤ r)
+    (h1 : r < 1) :
+    have ℓ := ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r;
+    ObeliskV6.Analysis.Information.HilbertDisk.hilbert (ObeliskV6.Analysis.Information.HilbertDisk.state x z)
+          ObeliskV6.Analysis.Information.HilbertDisk.omega =
+        ℓ ∧
+      (1 + r) / 2 = Real.exp ℓ / (Real.exp ℓ + 1) ∧
+        (1 - r) / 2 = 1 / (Real.exp ℓ + 1) ∧ -Real.log ((1 + r) / 2) - -Real.log ((1 - r) / 2) = -ℓ
+  ```
+- `ObeliskV6.Analysis.Information.FormTemperature.to_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FormTemperature.to_boundary :
+    Filter.Tendsto ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds (nhdsWithin 1 (Set.Iio 1)) Filter.atTop
+  ```
+- `ObeliskV6.Analysis.Information.FormTemperature.boundary_unreachable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FormTemperature.boundary_unreachable {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hd : B.det = 0) (l : ℝ) : ¬∀ (u v : ℝ), A.val u v ≤ l * B.val u v
+  ```
+- `ObeliskV6.Analysis.Information.FormTemperature.every_beta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FormTemperature.every_beta {β : ℝ} (hβ : 0 ≤ β) :
+    ∃ (r : ℝ),
+      0 ≤ r ∧
+        r < 1 ∧
+          ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r = β ∧
+            ObeliskV6.Analysis.Information.HilbertDisk.hilbert (ObeliskV6.Analysis.Information.HilbertDisk.state r 0)
+                ObeliskV6.Analysis.Information.HilbertDisk.omega =
+              β
+  ```
+- `ObeliskV6.Analysis.Information.FormTemperature.at_two_pi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FormTemperature.at_two_pi {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) :
+    ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r = 2 * Real.pi ↔ r = Real.tanh Real.pi
+  ```
+- `ObeliskV6.Analysis.Information.FormTemperature.distance_two_pi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FormTemperature.distance_two_pi {x z : ℝ} (hr : Real.tanh Real.pi ^ 2 = x ^ 2 + z ^ 2)
+    (h0 : 0 ≤ Real.tanh Real.pi) :
+    ObeliskV6.Analysis.Information.HilbertDisk.hilbert (ObeliskV6.Analysis.Information.HilbertDisk.state x z)
+        ObeliskV6.Analysis.Information.HilbertDisk.omega =
+      2 * Real.pi
   ```
