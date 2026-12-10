@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4027 theorems, 2272 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4055 theorems, 2278 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1805 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1127 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1147 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 389 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 397 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -26919,6 +26919,135 @@ Definitions locked: `m`, `ad`, `sc`, `I2`, `br`, `Xr`, `Zr`, `Jr`, `Jinv`, `fram
         ObeliskV6.Bridges.Games.CrossRatio.crossNum a b c d * ObeliskV6.Bridges.Games.CrossRatio.crossDen a' b' c' d'
   ```
 
+### ObeliskV6.Bridges.Information.OneBit
+`core/ObeliskV6/Bridges/Information/OneBit.lean`
+Definitions locked: `lsum`, `Law`, `C`, `Symmetric`, `sharpW`, `sharp`.
+- `ObeliskV6.Bridges.Information.OneBit.lsum_cons` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.lsum_cons (a : Rat) (l : List Rat) (f : Rat → Rat) :
+    ObeliskV6.Bridges.Information.OneBit.lsum (a :: l) f = f a + ObeliskV6.Bridges.Information.OneBit.lsum l f
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.lsum_nil` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.lsum_nil (f : Rat → Rat) : ObeliskV6.Bridges.Information.OneBit.lsum [] f = 0
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.lsum_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.lsum_nonneg {l : List Rat} {f : Rat → Rat} (h : ∀ (a : Rat), a ∈ l → 0 ≤ f a) :
+    0 ≤ ObeliskV6.Bridges.Information.OneBit.lsum l f
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.sq_le_of_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.sq_le_of_le {x M : Rat} (h0 : 0 ≤ x) (h1 : x ≤ M) : x * x ≤ M * x
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.lsum_sq_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.lsum_sq_le (l : List Rat) (f : Rat → Rat) (M : Rat)
+    (h0 : ∀ (a : Rat), a ∈ l → 0 ≤ f a) (h1 : ∀ (a : Rat), a ∈ l → f a ≤ M) :
+    (ObeliskV6.Bridges.Information.OneBit.lsum l fun (u : Rat) => f u * f u) ≤
+      M * ObeliskV6.Bridges.Information.OneBit.lsum l f
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.collision_le_max` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.collision_le_max (μ : ObeliskV6.Bridges.Information.OneBit.Law) (M : Rat)
+    (h : ∀ (u : Rat), μ.w u ≤ M) : μ.C ≤ M
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.exists_majority` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.exists_majority (μ : ObeliskV6.Bridges.Information.OneBit.Law) (hC : 1 / 2 < μ.C) :
+    ∃ (u : Rat), 1 / 2 < μ.w u
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.lsum_erase` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.lsum_erase (l : List Rat) (f : Rat → Rat) {a : Rat} (ha : a ∈ l) :
+    ObeliskV6.Bridges.Information.OneBit.lsum l f = f a + ObeliskV6.Bridges.Information.OneBit.lsum (l.erase a) f
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.le_lsum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.le_lsum (l : List Rat) (f : Rat → Rat) (h0 : ∀ (a : Rat), 0 ≤ f a) {a : Rat}
+    (ha : a ∈ l) : f a ≤ ObeliskV6.Bridges.Information.OneBit.lsum l f
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.two_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.two_le (l : List Rat) (f : Rat → Rat) (hl : l.Nodup) (h0 : ∀ (a : Rat), 0 ≤ f a)
+    {a b : Rat} (ha : a ∈ l) (hb : b ∈ l) (hab : a ≠ b) : f a + f b ≤ ObeliskV6.Bridges.Information.OneBit.lsum l f
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.mem_of_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.mem_of_pos (μ : ObeliskV6.Bridges.Information.OneBit.Law) {u : Rat}
+    (h : 0 < μ.w u) : u ∈ μ.atoms
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.majority_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.majority_unique (μ : ObeliskV6.Bridges.Information.OneBit.Law) {a b : Rat}
+    (ha : 1 / 2 < μ.w a) (hb : 1 / 2 < μ.w b) : a = b
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.self_inverse` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.self_inverse {u : Rat} (h0 : u ≠ 0) (h : u = u⁻¹) : u = 1 ∨ u = -1
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.one_bit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.one_bit (μ : ObeliskV6.Bridges.Information.OneBit.Law) (hsym : μ.Symmetric)
+    (hC : 1 / 2 < μ.C) (hid : μ.w 1 ≤ 1 / 2) : 1 / 2 < μ.w (-1)
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.one_bit_sharp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.one_bit_sharp :
+    ObeliskV6.Bridges.Information.OneBit.sharp.Symmetric ∧
+      ObeliskV6.Bridges.Information.OneBit.sharp.C = 1 / 2 ∧
+        ObeliskV6.Bridges.Information.OneBit.sharp.w 1 = 0 ∧ ObeliskV6.Bridges.Information.OneBit.sharp.w (-1) = 0
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.one_bit_not_necessary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.one_bit_not_necessary :
+    have w := fun (u : Rat) => if u = -1 then 3 / 5 else if u = 2 ∨ u = 1 / 2 then 1 / 5 else 0;
+    (ObeliskV6.Bridges.Information.OneBit.lsum [-1, 2, 1 / 2] fun (u : Rat) => w u * w u) = 11 / 25 ∧ 1 / 2 < w (-1)
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.lsum_sq_le_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.lsum_sq_le_sq (l : List Rat) (f : Rat → Rat) (h0 : ∀ (a : Rat), a ∈ l → 0 ≤ f a) :
+    (ObeliskV6.Bridges.Information.OneBit.lsum l fun (u : Rat) => f u * f u) ≤
+      ObeliskV6.Bridges.Information.OneBit.lsum l f * ObeliskV6.Bridges.Information.OneBit.lsum l f
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.collision_le_two_point` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.collision_le_two_point (μ : ObeliskV6.Bridges.Information.OneBit.Law) {a : Rat}
+    (ha : a ∈ μ.atoms) : μ.C ≤ μ.w a * μ.w a + (1 - μ.w a) * (1 - μ.w a)
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.two_point_attains` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.two_point_attains (m : Rat) :
+    (ObeliskV6.Bridges.Information.OneBit.lsum [-1, 1] fun (u : Rat) =>
+        (if u = -1 then m else 1 - m) * if u = -1 then m else 1 - m) =
+      m * m + (1 - m) * (1 - m)
+  ```
+- `ObeliskV6.Bridges.Information.OneBit.contraction_stays` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBit.contraction_stays (C m t : Rat) (hC : C ≤ m) (hm : m ≤ 1) (hC0 : 0 ≤ C)
+    (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : C ≤ (1 - t) * (1 - t) * C + 2 * t * (1 - t) * m + t * t
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -33572,4 +33701,61 @@ Definitions locked: `evenLaw`, `credit`.
     0 < ObeliskV6.Analysis.Games.credit p o b ↔
       ObeliskV6.Analysis.Information.Shannon.relEnt p b <
         ObeliskV6.Analysis.Information.Shannon.relEnt p ObeliskV6.Analysis.Games.evenLaw
+  ```
+
+### ObeliskV6.Analysis.Information.OneBitBarrier
+`ObeliskV6/Analysis/Information/OneBitBarrier.lean`
+- `ObeliskV6.Analysis.Information.OneBitBarrier.barrier` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitBarrier.barrier (A : Finset ℝ) (h0 : 0 ∉ A) (h1 : 1 ∈ A) (hm1 : -1 ∈ A)
+    (w : ℝ → ℝ → ℝ) (hnn : ∀ (t a : ℝ), 0 ≤ w t a) (htot : ∀ (t : ℝ), ∑ a ∈ A, w t a = 1)
+    (hcont : ∀ (a : ℝ), Continuous fun (t : ℝ) => w t a) (hstart : ∀ a ∈ A, w 0 a = if a = 1 then 1 else 0)
+    (hend : ∀ a ∈ A, w 1 a = if a = -1 then 1 else 0) : ∃ t ∈ Set.Icc 0 1, ∑ a ∈ A, w t a ^ 2 ≤ 1 / 2
+  ```
+- `ObeliskV6.Analysis.Information.OneBitBarrier.straight_path` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitBarrier.straight_path (t : ℝ) :
+    1 / 2 ≤ (1 - t) ^ 2 + t ^ 2 ∧ ((1 - t) ^ 2 + t ^ 2 = 1 / 2 ↔ t = 1 / 2)
+  ```
+- `ObeliskV6.Analysis.Information.OneBitBarrier.collision_entropy_ge_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitBarrier.collision_entropy_ge_one {C : ℝ} (hC : 0 < C) (h : C ≤ 1 / 2) :
+    1 ≤ -Real.logb 2 C
+  ```
+- `ObeliskV6.Analysis.Information.OneBitBarrier.two_point_collision` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitBarrier.two_point_collision (p : ℝ) :
+    -Real.log ((1 - p) ^ 2 + p ^ 2) = ObeliskV6.Analysis.Information.FormEntropy.collision (1 - 2 * p)
+  ```
+- `ObeliskV6.Analysis.Information.OneBitBarrier.barrier_iff_center` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitBarrier.barrier_iff_center (p : ℝ) : (1 - p) ^ 2 + p ^ 2 = 1 / 2 ↔ 1 - 2 * p = 0
+  ```
+- `ObeliskV6.Analysis.Information.OneBitBarrier.same_bit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitBarrier.same_bit :
+    ObeliskV6.Analysis.Information.Shannon.ent ![1 / 2, 1 / 2] = Real.log 2 ∧
+      ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost 0 = Real.log 2
+  ```
+- `ObeliskV6.Analysis.Information.OneBitBarrier.coherent_path` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitBarrier.coherent_path (t : ℝ) :
+    Real.sin (Real.pi * t) ^ 2 + 0 ^ 2 + Real.cos (Real.pi * t) ^ 2 = 1 ^ 2 ∧
+      ObeliskV6.Analysis.Information.FormEntropy.shannon 1 = 0 ∧
+        ObeliskV6.Analysis.Information.BlochBall.readEnt (Real.sin (Real.pi * (1 / 2)), 0, Real.cos (Real.pi * (1 / 2)))
+            (0, 0, 1) =
+          Real.log 2
+  ```
+- `ObeliskV6.Analysis.Information.OneBitBarrier.purity_dominant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitBarrier.purity_dominant (r : ℝ) :
+    1 / 2 < (1 + r ^ 2) / 2 ↔ (1 + r) / 2 ≠ (1 - r) / 2
   ```

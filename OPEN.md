@@ -841,6 +841,31 @@ Proved:
   (`protocol_exact`); what crosses the cut is the pair, four joint states (`joint_states`). With the
   seed free the message costs one bit; counting every register that crosses the cut it costs four
   states.
+- `ObeliskV6/Bridges/Information/OneBit` (core, ℚ) and `ObeliskV6/Analysis/Information/OneBitBarrier`
+  (Mathlib): **the one-bit theorem.** With the ports normalised to `{0, ∞}` and the probe to `1`, a
+  response is a nonzero multiplier (`1` leaves the probe, `−1` is harmonic conjugation), and swapping
+  the ports sends `u` to `u⁻¹`. For a finitely supported law symmetric under `u ↦ u⁻¹`, with
+  collision probability `C > ½` (collision entropy below one bit) and `w(1) ≤ ½`, harmonic
+  conjugation is the unique majority, `w(−1) > ½` (`one_bit`). Sharp: `½δ₂ + ½δ_{1/2}` is symmetric
+  with `C = ½` and weight `0` at `±1` (`one_bit_sharp`); not necessary: `0.6δ₋₁ + 0.2δ₂ + 0.2δ_{1/2}`
+  has `C = 0.44` and a harmonic majority (`one_bit_not_necessary`). The majority's weight `m`
+  satisfies `C ≤ m² + (1 − m)²`, i.e. `m ≥ (1 + √(2C − 1))/2` (`collision_le_two_point`, attained by
+  `m δ₋₁ + (1 − m)δ₁`). Contracting toward the majority keeps the collision `≥ C`
+  (`contraction_stays`), so below one bit the laws with majority at `+1` and at `−1` each contract to
+  their endpoint. **Barrier:** every continuous path of laws from `δ₁` to `δ₋₁` meets collision
+  `≤ ½` (`barrier`), and the straight path stays `≥ ½`, touching it only at its midpoint
+  (`straight_path`): one bit is the exact minimax. **The same bit as the fold's:** a response law
+  `(1 − p, p)` on `{±1}` has the spectral collision entropy `FormEntropy.collision (1 − 2p)`
+  (`two_point_collision`); the barrier is the centre `m = 0` (`barrier_iff_center`), the even law,
+  whose Shannon entropy `log 2` is the fold's cost of a sure law `foldCost 0` (`same_bit`): one
+  quantity read from the two ends, the barrier at `h_max = 1`, the fold's payment at `h_max = 0`.
+  **Quantum:** the coherent path `cos(πt/2)|I⟩ + sin(πt/2)|H⟩` stays pure (spectral entropy `0`)
+  while its reading in `{I, H}` is a fair bit at the midpoint (`coherent_path`); purity `> ½` is
+  exactly a unique dominant eigenray (`purity_dominant`). Next: identify the multiplier `−1` with the
+  involution of an exterior element once the Emergence lane's statement lands; the refinements of
+  the derivation that need inverse-pair bookkeeping (harmonic mass `> 2/3` when the identity is
+  absent; the `11/32` threshold at identity mass `¼`; the reduction without symmetry, `C + R > 1`;
+  approximate symmetry, `C > (1 + δ²)/2`).
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.
