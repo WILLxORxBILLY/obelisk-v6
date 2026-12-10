@@ -213,3 +213,4 @@ import ObeliskV6.Bridges.MirrorFusion
 import ObeliskV6.Bridges.FusionRings
 import ObeliskV6.Bridges.KramersWannierSeams
 import ObeliskV6.Bridges.TwoCategory
+import ObeliskV6.Analysis.Substrate.PairingInfinite
