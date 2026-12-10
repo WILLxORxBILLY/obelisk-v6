@@ -356,13 +356,27 @@ Next:
   hosts, not the cone from the cylinder. The fold's fibre `(0,1)` partners escape at rates `4` and
   `3` on `Cone3D(n)` for `n = 3..8` (`3` and `5/3` at `n = 2`); every fibre's rates agree on
   `FlatMeridian`.
-- **Next.** The escape rates `4` and `3` in Lean for every `n ≥ 3`, with "a fibre-supported
-  intertwining kernel with `0 < w < 1` needs equal rates", so the fold is not Markov under any
-  nondegenerate preparation at any size. The two exits where the fold is memoryless (weight `r²`,
-  angular order `½`) as a residual identity. The entropy test for strong lumpability and closure ⇔
-  lumpability with the coarsest closed partition; the entropy it needs (`H(Z_{t+1}|Z_t)`,
-  `H(Z_{t+1}|X_t)`, strict concavity of `−x log x`) is the Information lane's, used from there.
-  The continuous-time divider of `e^{tL}` (not rational): an interval-certified bound.
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.FoldMemory`).** On `Cone3D(n)`, every `n ≥ 3`,
+  the partners of fibre `(0,1)` escape at rates exactly `4` and `3` (`cone_fibre01_rates`; `3` and
+  `5/3` at `n = 2`), partners are never linked, and so no share `0 < w < 1` meets the fibre condition
+  a Rogers–Pitman preparation needs (`cone_fold_no_preparation`): no nondegenerate preparation makes
+  the grid's fold evolve on its own, at any size. On `FlatMeridian` every share meets it
+  (`flat_fold_preparation`).
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Lumpable`).** A pooled reading closes (one table
+  on the blocks carries it from every start) exactly when the table is strongly lumpable
+  (Kemeny–Snell), `lumpable_iff_closes`.
+- **Proved in Lean core (`ObeliskV6.Bridges.DefectShadow`, on `KramersWannierSeams` and
+  `MirrorFusion`).** The defect's shadow is blind to the seams: `X_j D` and `D Z_j Z_{j+1}` have the
+  same uniform shadow for every site (`seam_shadow_blind_three/four`). The mirror `L` is
+  non-invertible but positive, and its process is divisible (`mirror_shadow_divisible`): what makes
+  the defect's shadow indivisible is its signs, not its non-invertibility alone.
+- **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
+  exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
+  `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every
+  `t` iff lumpable, aperiodicity not needed): it needs conditional entropy and strict concavity of
+  `−x log x`, which the Information lane owns; this lane supplies `Lumpable` and will state the
+  theorem against the Information lane's entropy once it lands. The continuous-time divider of
+  `e^{tL}` (not rational): an interval-certified bound.
 
 ## Cited, with no Lean statement
 - `Cocycles.Z3`: that `h` is the boundary associator of Kapustin–Saulina §5.3.

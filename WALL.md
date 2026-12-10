@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 2780 theorems, 1570 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 2795 theorems, 1579 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -23,8 +23,8 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
-| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1702 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 423 |
+| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1714 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 426 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 319 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 136 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -16077,6 +16077,102 @@ Definitions locked: `guessPay`, `measurePay`, `value`, `valueAt`, `step`.
       Obelisk.OnLateralInterface p
   ```
 
+### Obelisk.Readings.Dynamics.FoldMemory
+`Obelisk/Readings/Dynamics/FoldMemory.lean`
+Definitions locked: `escape`, `prep01`, `FibreCondition`.
+- `Obelisk.Readings.Dynamics.FoldMemory.applyCols_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FoldMemory.applyCols_unit (n : Nat)
+    (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec)
+    (s₀ : Obelisk.Readings.ProductChannel.Side) (i₀ j₀ : Nat) (h : Obelisk.Readings.ProductChannel.validSite n s₀ i₀ j₀) :
+    Obelisk.Readings.ProductChannel.applyCols n col (Obelisk.Readings.ProductChannel.unitVec s₀ i₀ j₀) = col s₀ i₀ j₀
+  ```
+- `Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates (n : Nat) (hn : 3 ≤ n) :
+    Obelisk.Readings.Dynamics.FoldMemory.escape true n Obelisk.Readings.ProductChannel.Side.I 0 1 = 4 ∧
+      Obelisk.Readings.Dynamics.FoldMemory.escape true n Obelisk.Readings.ProductChannel.Side.E 1 0 = 3
+  ```
+- `Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates_two :
+    Obelisk.Readings.Dynamics.FoldMemory.escape true 2 Obelisk.Readings.ProductChannel.Side.I 0 1 = 3 ∧
+      Obelisk.Readings.Dynamics.FoldMemory.escape true 2 Obelisk.Readings.ProductChannel.Side.E 1 0 = 5 / 3
+  ```
+- `Obelisk.Readings.Dynamics.FoldMemory.flat_fibre01_rates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FoldMemory.flat_fibre01_rates (n : Nat) (hn : 3 ≤ n) :
+    Obelisk.Readings.Dynamics.FoldMemory.escape false n Obelisk.Readings.ProductChannel.Side.I 0 1 = 3 ∧
+      Obelisk.Readings.Dynamics.FoldMemory.escape false n Obelisk.Readings.ProductChannel.Side.E 1 0 = 3
+  ```
+- `Obelisk.Readings.Dynamics.FoldMemory.fibre01_unlinked` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FoldMemory.fibre01_unlinked (ring : Bool) (n : Nat) :
+    Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.E 1 0
+          Obelisk.Readings.ProductChannel.Side.I 0 1 =
+        0 ∧
+      Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.I 0 1
+          Obelisk.Readings.ProductChannel.Side.E 1 0 =
+        0
+  ```
+- `Obelisk.Readings.Dynamics.FoldMemory.L0_prep01` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FoldMemory.L0_prep01 (ring : Bool) (n : Nat) (hn : 2 ≤ n) (w : Rat) :
+    Obelisk.Readings.ProductChannel.L0 ring n (Obelisk.Readings.Dynamics.FoldMemory.prep01 w)
+          Obelisk.Readings.ProductChannel.Side.I 0 1 =
+        -w * Obelisk.Readings.Dynamics.FoldMemory.escape ring n Obelisk.Readings.ProductChannel.Side.I 0 1 ∧
+      Obelisk.Readings.ProductChannel.L0 ring n (Obelisk.Readings.Dynamics.FoldMemory.prep01 w)
+          Obelisk.Readings.ProductChannel.Side.E 1 0 =
+        -(1 - w) * Obelisk.Readings.Dynamics.FoldMemory.escape ring n Obelisk.Readings.ProductChannel.Side.E 1 0
+  ```
+- `Obelisk.Readings.Dynamics.FoldMemory.cone_fold_no_preparation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FoldMemory.cone_fold_no_preparation (n : Nat) (hn : 3 ≤ n) (w : Rat) (hw0 : 0 < w)
+    (hw1 : w < 1) : ¬∃ (q : Rat), Obelisk.Readings.Dynamics.FoldMemory.FibreCondition true n w q
+  ```
+- `Obelisk.Readings.Dynamics.FoldMemory.flat_fold_preparation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FoldMemory.flat_fold_preparation (n : Nat) (hn : 3 ≤ n) (w : Rat) :
+    Obelisk.Readings.Dynamics.FoldMemory.FibreCondition false n w (-3)
+  ```
+
+### Obelisk.Readings.Dynamics.Lumpable
+`Obelisk/Readings/Dynamics/Lumpable.lean`
+Definitions locked: `blockMass`, `Lumpable`, `pool`, `stepV`, `Closes`, `unitAt`.
+- `Obelisk.Readings.Dynamics.stepV_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.stepV_unit (N : Nat) (K : Obelisk.Readings.Dynamics.ChanceTable) (j : Nat) (hj : j < N)
+    (i : Nat) : Obelisk.Readings.Dynamics.stepV N K (Obelisk.Readings.Dynamics.unitAt j) i = K i j
+  ```
+- `Obelisk.Readings.Dynamics.pool_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.pool_unit (N : Nat) (q : Nat → Nat) (j : Nat) (hj : j < N) (c : Nat) :
+    Obelisk.Readings.Dynamics.pool N q (Obelisk.Readings.Dynamics.unitAt j) c = if q j = c then 1 else 0
+  ```
+- `Obelisk.Readings.Dynamics.sum_blocks_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.sum_blocks_single (B : Nat) (f : Nat → Rat) (c₀ : Nat) (hc : c₀ < B) (x : Rat) :
+    (Obelisk.sumTo B fun (c : Nat) => if c₀ = c then f c * x else 0) = f c₀ * x
+  ```
+- `Obelisk.Readings.Dynamics.lumpable_iff_closes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.lumpable_iff_closes (N B : Nat) (q : Nat → Nat) (K : Obelisk.Readings.Dynamics.ChanceTable)
+    (hq : ∀ (j : Nat), j < N → q j < B) :
+    Obelisk.Readings.Dynamics.Lumpable N q K ↔ Obelisk.Readings.Dynamics.Closes N B q K
+  ```
+
 ## Sums
 
 ### Sums
@@ -19413,6 +19509,62 @@ Definitions locked: `checkTEq`, `shadow`, `DD`, `shadowTwice`, `shadowProcess`, 
   ```lean
   ObeliskV6.Bridges.DefectShadow.eta_shadow_divides_four :
     Obelisk.Readings.Dynamics.DividesFrom 16 (ObeliskV6.Bridges.DefectShadow.etaT 4) Obelisk.Readings.Dynamics.idT
+  ```
+
+### ObeliskV6.Bridges.DefectShadow
+`ObeliskV6/Bridges/DefectShadow.lean`
+- `ObeliskV6.Bridges.DefectShadow.seam_shadow_blind_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.seam_shadow_blind_three :
+    ((List.range 3).all fun (j : Nat) =>
+        (List.range 8).all fun (i : Nat) =>
+          (List.range 8).all fun (k : Nat) =>
+            ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+                    (ObeliskV6.Fusion.KramersWannier.D 3) i k *
+                  ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+                    (ObeliskV6.Fusion.KramersWannier.D 3) i k ==
+                1 &&
+              ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+                    (ObeliskV6.Bridges.KramersWannierSeams.ZZop 3 j) i k *
+                  ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+                    (ObeliskV6.Bridges.KramersWannierSeams.ZZop 3 j) i k ==
+                1) =
+      true
+  ```
+- `ObeliskV6.Bridges.DefectShadow.seam_shadow_blind_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.seam_shadow_blind_four :
+    ((List.range 4).all fun (j : Nat) =>
+        (List.range 16).all fun (i : Nat) =>
+          (List.range 16).all fun (k : Nat) =>
+            ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+                    (ObeliskV6.Fusion.KramersWannier.D 4) i k *
+                  ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+                    (ObeliskV6.Fusion.KramersWannier.D 4) i k ==
+                1 &&
+              ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+                    (ObeliskV6.Bridges.KramersWannierSeams.ZZop 4 j) i k *
+                  ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+                    (ObeliskV6.Bridges.KramersWannierSeams.ZZop 4 j) i k ==
+                1) =
+      true
+  ```
+- `ObeliskV6.Bridges.DefectShadow.mirror_shadow_divisible` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.mirror_shadow_divisible :
+    (∀ (f : Obelisk.MeridianSymmetry.Plane → Int),
+        (∀ (p : Obelisk.MeridianSymmetry.Plane), 0 ≤ f p) →
+          ∀ (p : Obelisk.MeridianSymmetry.Plane), 0 ≤ ObeliskV6.Bridges.MirrorFusion.L f p) ∧
+      (∀ (c : Int) (p : Obelisk.MeridianSymmetry.Plane),
+          ObeliskV6.Bridges.MirrorFusion.L (fun (x : Obelisk.MeridianSymmetry.Plane) => c) p = 2 * c) ∧
+        ∀ (f : Obelisk.MeridianSymmetry.Plane → Int),
+          ObeliskV6.Bridges.MirrorFusion.HalfTurnEven f →
+            ∀ (p : Obelisk.MeridianSymmetry.Plane),
+              ObeliskV6.Bridges.MirrorFusion.L (ObeliskV6.Bridges.MirrorFusion.L f) p =
+                2 * (f p + ObeliskV6.Bridges.MirrorFusion.T Obelisk.MeridianSymmetry.sx f p)
   ```
 
 ## Analysis

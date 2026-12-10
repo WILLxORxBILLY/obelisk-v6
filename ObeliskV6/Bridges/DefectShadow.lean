@@ -1,4 +1,6 @@
 import ObeliskV6.Fusion.KramersWannier
+import ObeliskV6.Bridges.KramersWannierSeams
+import ObeliskV6.Bridges.MirrorFusion
 import Obelisk.Readings.Dynamics.Divisible
 
 /-!
@@ -20,6 +22,17 @@ With `V = 2^{−N/2} D`:
   **indivisible** (`defect_shadow_indivisible_three/four`). Every one of its tables is stochastic.
 * Contrast, the invertible symmetry `η`: its shadow is itself, `η · η = 1`, and the shadow process
   `1, η, 1` is joined at each step by the stochastic table `η` (`eta_shadow_divides_three/four`).
+
+Built on the seams (`Bridges.KramersWannierSeams`) and the mirror (`Bridges.MirrorFusion`):
+* **The shadow is blind to the seams.** The defect carries the seam flip `X_j` to the domain-wall
+  reading `Z_j Z_{j+1}` (`intertwine_three/four`); the shadow of `X_j D` and of `D Z_j Z_{j+1}` is
+  the same uniform table for every site `j` (`seam_shadow_blind_three/four`). Which seam was
+  flipped is held only in the signs.
+* **Non-invertible is not enough; the signs are.** The mirror `L` on the half-turn quotient is
+  non-invertible too (`MirrorFusion.mirror_not_invertible`), but its entries are non-negative:
+  `L/2` is a positive average of two branches, and `(L/2)² = (1 + T_{sx})/2` is that same average
+  applied twice (`mirror_shadow_divisible`). So the mirror's process is divisible, joined at every
+  step by its own one-step table, while the defect's signed process is not.
 
 So exactly where the defect fails to be invertible (`D†D = 1 + η`, not `1`), its shadow is uniform
 and its stochastic process cannot be divided at the defect: the information it keeps is in the lag,
@@ -160,5 +173,43 @@ theorem eta_shadow_divides_three : DividesFrom 8 (etaT 3) idT :=
   ⟨etaT 3, etaT_stochastic_three, fun i k hi hk => (eta_squares_three i k hi hk).symm⟩
 theorem eta_shadow_divides_four : DividesFrom 16 (etaT 4) idT :=
   ⟨etaT 4, etaT_stochastic_four, fun i k hi hk => (eta_squares_four i k hi hk).symm⟩
+
+/-! ## On the seams: the shadow cannot tell which seam was flipped -/
+
+open ObeliskV6.Bridges.KramersWannierSeams in
+/-- Every entry of `X_j D` and of `D Z_j Z_{j+1}` is `±1` (3 sites, every `j`): both shadows are
+the uniform table, the shadow of `D` itself. -/
+theorem seam_shadow_blind_three :
+    (List.range 3).all (fun j => (List.range 8).all fun i => (List.range 8).all fun k =>
+      mul 8 (Xop j) (D 3) i k * mul 8 (Xop j) (D 3) i k == 1 &&
+      mul 8 (D 3) (ZZop 3 j) i k * mul 8 (D 3) (ZZop 3 j) i k == 1) = true := by
+  decide +kernel
+
+open ObeliskV6.Bridges.KramersWannierSeams in
+/-- The same on 4 sites. -/
+theorem seam_shadow_blind_four :
+    (List.range 4).all (fun j => (List.range 16).all fun i => (List.range 16).all fun k =>
+      mul 16 (Xop j) (D 4) i k * mul 16 (Xop j) (D 4) i k == 1 &&
+      mul 16 (D 4) (ZZop 4 j) i k * mul 16 (D 4) (ZZop 4 j) i k == 1) = true := by
+  decide +kernel
+
+/-! ## The mirror: non-invertible, positive, divisible -/
+
+open Obelisk.MeridianSymmetry in
+/-- **The mirror's shadow divides.** `L` keeps non-negative functions non-negative, sends a
+constant `c` to `2c` (so `L/2` is an average), and `L (L f) = 2 (f + T_{sx} f)` on half-turn-even
+`f`: the two-step average is the one-step average applied twice. -/
+theorem mirror_shadow_divisible :
+    (∀ f : Plane → Int, (∀ p, 0 ≤ f p) → ∀ p, 0 ≤ MirrorFusion.L f p) ∧
+    (∀ (c : Int) (p : Plane), MirrorFusion.L (fun _ => c) p = 2 * c) ∧
+    (∀ f : Plane → Int, MirrorFusion.HalfTurnEven f → ∀ p,
+      MirrorFusion.L (MirrorFusion.L f) p = 2 * (f p + MirrorFusion.T sx f p)) := by
+  refine ⟨fun f hf p => ?_, fun c p => ?_, fun f hf p => MirrorFusion.mirror_square f hf p⟩
+  · unfold MirrorFusion.L
+    have h1 := hf (act s1 p)
+    have h2 := hf (act (s1.mul sy) p)
+    omega
+  · show c + c = 2 * c
+    omega
 
 end ObeliskV6.Bridges.DefectShadow
