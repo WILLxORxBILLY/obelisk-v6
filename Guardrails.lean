@@ -123,6 +123,8 @@ import Guardrails.ObeliskV6.Analysis.Information.CrossRatioInfo
 import Guardrails.ObeliskV6.Analysis.Information.EntropicOrder
 import Guardrails.ObeliskV6.Analysis.Information.FoldChannel
 import Guardrails.ObeliskV6.Analysis.Information.FormEntropy
+import Guardrails.ObeliskV6.Analysis.Information.HilbertDisk
+import Guardrails.ObeliskV6.Analysis.Information.SeamCut
 import Guardrails.ObeliskV6.Analysis.Information.SeamShannon
 import Guardrails.ObeliskV6.Analysis.Information.SeamSplit
 import Guardrails.ObeliskV6.Analysis.Information.Shannon

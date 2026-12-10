@@ -114,3 +114,5 @@ import ObeliskV6.Forms.TracelessThree
 import ObeliskV6.Analysis.Substrate.ThreeFixed
 import ObeliskV6.Bridges.LadderBoundaries
 import ObeliskV6.Bridges.ReadingShadow
+import ObeliskV6.Analysis.Information.HilbertDisk
+import ObeliskV6.Analysis.Information.SeamCut

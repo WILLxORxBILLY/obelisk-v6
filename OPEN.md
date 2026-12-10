@@ -687,6 +687,20 @@ Proved:
   (`crossRatio_axis_degenerate`), the log-odds diverges (`logOdds_tendsto_atTop`), and the fold's cost
   stays finite, tending to one bit at `h_max → 0` (`foldCost_tendsto`); `χ = 1` exactly at `m = m'`
   (`crossRatio_axis_one_iff`).
+- `ObeliskV6/Analysis/Information/SeamCut` (Mathlib): **the price of a cut is a sum of conditional
+  mutual informations.** The far-past combination of `SeamCells.column_far`, computed from a law, is
+  `I(ω_{<L} ; ω_k | ω_{[L,k)})` (`far_eq_cmi`), so `≥ 0` (`far_nonneg`); with `cut_identity` the
+  price of cutting at span `m` is `Σ_k I(ω_{<k−m} ; ω_k | window)`.
+- `ObeliskV6/Analysis/Information/HilbertDisk` (Mathlib): **the interior's own distance.** For two
+  positive definite forms the pencil `A − λB` meets the boundary at two real positive parameters
+  `λ₋ ≤ λ₊` (`disc_nonneg`, `lor_pos`, `lamLo_pos`, `pencil_factor`), with `λ₋ ≤ t_A/t_B ≤ λ₊`
+  (`ratio_between`). `hilbert A B = log(λ₊/λ₋) ≥ 0`. `λ₊` is the least `λ` with `A ≤ λB`
+  (`lamHi_isLeast`), so `log λ₊ = D_max(A ‖ B)`, and `λ₋(A,B) λ₊(B,A) = 1`: **`hilbert A B =
+  D_max(A ‖ B) + D_max(B ‖ A)`** (`hilbert_eq_dmax`). For a state and `ω`: `λ± = 1 ± r`, so
+  `λ₋ = h_max`, `hilbert ρ ω = log((2 − h_max)/h_max) = ℓ(r)` (`hilbert_state_omega`), the same
+  log-odds as on an axis, and `D_max(ω ‖ ρ) = −log h_max` (`dmax_omega_state`). No `λ` has
+  `A ≤ λB` for a boundary form `B` (`no_dmax_to_boundary`): the boundary is at infinite distance
+  from inside, while `h_max → 0` and the fold's cost tends to one bit.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.
@@ -694,8 +708,9 @@ Proved:
   (`Readings.Games.MeasureGuess`, joined to `BaseNorm`).
 
 Next:
-- The cut identity's Shannon half: `D(p ‖ q_m)` for the order-`m` Markov reduction is the
-  right side of `SeamCells.cut_identity` computed from block entropies.
+- The chain-rule step `Σ_k I(ω_{<k−m} ; ω_k | window) = D(p ‖ q_m)` with `q_m` written out; the
+  triangle inequality for `HilbertDisk.hilbert`, and its value for two states in terms of spectra and
+  overlap (`cosh(d/2) = ⟨ρ,ρ'⟩/√(det ρ det ρ')`).
 - The second-order statement `I(1/n² + εt) = n² Q(t) ε² + O(ε³)` with logarithms.
 - `|M|` in the matrix chart as the fourth name of the fold.
 - Prefix-sign transform = Kramers–Wannier on the seams (`Bridges.KramersWannierSeams` exists): read

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3678 theorems, 2006 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3714 theorems, 2019 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1791 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 881 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 300 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 336 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -30460,4 +30460,264 @@ Definitions locked: `twoLaw`.
   ```lean
   ObeliskV6.Analysis.Substrate.ThreeFixed.three_fixes (A : Matrix (Fin 3) (Fin 3) ℝ) :
     ∃ (v : Fin 3 → ℝ), v ≠ 0 ∧ ∃ (l : ℝ), A.mulVec v = l • v
+  ```
+
+### ObeliskV6.Analysis.Information.HilbertDisk
+`ObeliskV6/Analysis/Information/HilbertDisk.lean`
+Definitions locked: `F`, `val`, `det`, `Interior`, `sub`, `lor`, `disc`, `lamLo`, `lamHi`, `dmax`, `hilbert`, `state`, `omega`.
+- `ObeliskV6.Analysis.Information.HilbertDisk.pencil_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.pencil_det (A B : ObeliskV6.Analysis.Information.HilbertDisk.F) (l : ℝ) :
+    (A.sub l B).det = B.det * l ^ 2 - 2 * ObeliskV6.Analysis.Information.HilbertDisk.lor A B * l + A.det
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.val_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.val_sub (A B : ObeliskV6.Analysis.Information.HilbertDisk.F) (l u v : ℝ) :
+    (A.sub l B).val u v = A.val u v - l * B.val u v
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.complete` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.complete (Q : ObeliskV6.Analysis.Information.HilbertDisk.F) (u v : ℝ) :
+    (Q.t + Q.z) * Q.val u v = ((Q.t + Q.z) * u + Q.x * v) ^ 2 + Q.det * v ^ 2
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.tz_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.tz_pos {Q : ObeliskV6.Analysis.Information.HilbertDisk.F} (h : Q.Interior) :
+    0 < Q.t + Q.z
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.val_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.val_pos {Q : ObeliskV6.Analysis.Information.HilbertDisk.F} (h : Q.Interior)
+    {u v : ℝ} (huv : u ≠ 0 ∨ v ≠ 0) : 0 < Q.val u v
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.quad_nonpos_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.quad_nonpos_root {a b c l : ℝ} (hc : 0 < c)
+    (h : c * l ^ 2 - 2 * b * l + a ≤ 0) : a * c ≤ b ^ 2
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.quad_at_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.quad_at_ratio (A B : ObeliskV6.Analysis.Information.HilbertDisk.F)
+    (hB : 0 < B.t) : (A.sub (A.t / B.t) B).det ≤ 0
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.disc_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.disc_nonneg {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hB : B.Interior) : 0 ≤ ObeliskV6.Analysis.Information.HilbertDisk.disc A B
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.lor_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.lor_pos {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) : 0 < ObeliskV6.Analysis.Information.HilbertDisk.lor A B
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.sqrt_disc_lt_lor` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.sqrt_disc_lt_lor {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) :
+    √(ObeliskV6.Analysis.Information.HilbertDisk.disc A B) < ObeliskV6.Analysis.Information.HilbertDisk.lor A B
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.lamLo_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.lamLo_pos {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) : 0 < ObeliskV6.Analysis.Information.HilbertDisk.lamLo A B
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.lamLo_le_lamHi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.lamLo_le_lamHi {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hB : B.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.lamLo A B ≤ ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.lamHi_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.lamHi_pos {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) : 0 < ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.pencil_factor` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.pencil_factor {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hB : B.Interior) (l : ℝ) :
+    (A.sub l B).det =
+      B.det * (l - ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B) *
+        (l - ObeliskV6.Analysis.Information.HilbertDisk.lamLo A B)
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.det_at_lamHi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.det_at_lamHi {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hB : B.Interior) : (A.sub (ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B) B).det = 0
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.det_at_lamLo` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.det_at_lamLo {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hB : B.Interior) : (A.sub (ObeliskV6.Analysis.Information.HilbertDisk.lamLo A B) B).det = 0
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.ratio_between` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.ratio_between {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hB : B.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.lamLo A B ≤ A.t / B.t ∧
+      A.t / B.t ≤ ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.nonpos_of_det_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.nonpos_of_det_zero {C : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hd : C.det = 0) (ht : C.t ≤ 0) (u v : ℝ) : C.val u v ≤ 0
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.le_lamHi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.le_lamHi {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hB : B.Interior) (u v : ℝ) : A.val u v ≤ ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B * B.val u v
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.exists_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.exists_root (C : ObeliskV6.Analysis.Information.HilbertDisk.F)
+    (hd : C.det = 0) : ∃ (u : ℝ) (v : ℝ), (u ≠ 0 ∨ v ≠ 0) ∧ C.val u v = 0
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.lamHi_attained` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.lamHi_attained {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hB : B.Interior) :
+    ∃ (u : ℝ) (v : ℝ), (u ≠ 0 ∨ v ≠ 0) ∧ A.val u v = ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B * B.val u v
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.lamHi_isLeast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.lamHi_isLeast {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hB : B.Interior) :
+    IsLeast {l : ℝ | ∀ (u v : ℝ), A.val u v ≤ l * B.val u v} (ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B)
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.lor_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.lor_comm (A B : ObeliskV6.Analysis.Information.HilbertDisk.F) :
+    ObeliskV6.Analysis.Information.HilbertDisk.lor B A = ObeliskV6.Analysis.Information.HilbertDisk.lor A B
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.disc_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.disc_comm (A B : ObeliskV6.Analysis.Information.HilbertDisk.F) :
+    ObeliskV6.Analysis.Information.HilbertDisk.disc B A = ObeliskV6.Analysis.Information.HilbertDisk.disc A B
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.lamLo_mul_lamHi_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.lamLo_mul_lamHi_swap {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.lamLo A B * ObeliskV6.Analysis.Information.HilbertDisk.lamHi B A = 1
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.hilbert_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.hilbert_nonneg {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) : 0 ≤ ObeliskV6.Analysis.Information.HilbertDisk.hilbert A B
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.hilbert_eq_dmax` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.hilbert_eq_dmax {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.hilbert A B =
+      ObeliskV6.Analysis.Information.HilbertDisk.dmax A B + ObeliskV6.Analysis.Information.HilbertDisk.dmax B A
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.omega_interior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.omega_interior : ObeliskV6.Analysis.Information.HilbertDisk.omega.Interior
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.state_interior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.state_interior {x z r : ℝ} (hr : r ^ 2 = x ^ 2 + z ^ 2) (h0 : 0 ≤ r)
+    (h1 : r < 1) : (ObeliskV6.Analysis.Information.HilbertDisk.state x z).Interior
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.state_lam` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.state_lam {x z r : ℝ} (hr : r ^ 2 = x ^ 2 + z ^ 2) (h0 : 0 ≤ r)
+    (h1 : r < 1) :
+    ObeliskV6.Analysis.Information.HilbertDisk.lamHi (ObeliskV6.Analysis.Information.HilbertDisk.state x z)
+          ObeliskV6.Analysis.Information.HilbertDisk.omega =
+        1 + r ∧
+      ObeliskV6.Analysis.Information.HilbertDisk.lamLo (ObeliskV6.Analysis.Information.HilbertDisk.state x z)
+          ObeliskV6.Analysis.Information.HilbertDisk.omega =
+        1 - r
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.hilbert_state_omega` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.hilbert_state_omega {x z r : ℝ} (hr : r ^ 2 = x ^ 2 + z ^ 2) (h0 : 0 ≤ r)
+    (h1 : r < 1) :
+    ObeliskV6.Analysis.Information.HilbertDisk.hilbert (ObeliskV6.Analysis.Information.HilbertDisk.state x z)
+          ObeliskV6.Analysis.Information.HilbertDisk.omega =
+        Real.log ((2 - (1 - r)) / (1 - r)) ∧
+      ObeliskV6.Analysis.Information.HilbertDisk.hilbert (ObeliskV6.Analysis.Information.HilbertDisk.state x z)
+          ObeliskV6.Analysis.Information.HilbertDisk.omega =
+        ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.dmax_omega_state` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.dmax_omega_state {x z r : ℝ} (hr : r ^ 2 = x ^ 2 + z ^ 2) (h0 : 0 ≤ r)
+    (h1 : r < 1) :
+    ObeliskV6.Analysis.Information.HilbertDisk.dmax ObeliskV6.Analysis.Information.HilbertDisk.omega
+        (ObeliskV6.Analysis.Information.HilbertDisk.state x z) =
+      -Real.log (1 - r)
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.no_dmax_to_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.no_dmax_to_boundary {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hd : B.det = 0) (l : ℝ) : ¬∀ (u v : ℝ), A.val u v ≤ l * B.val u v
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.hilbert_tendsto_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.hilbert_tendsto_boundary :
+    Filter.Tendsto ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds (nhdsWithin 1 (Set.Iio 1)) Filter.atTop
+  ```
+
+### ObeliskV6.Analysis.Information.SeamCut
+`ObeliskV6/Analysis/Information/SeamCut.lean`
+- `ObeliskV6.Analysis.Information.SeamCut.far_eq_cmi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.SeamCut.far_eq_cmi.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
+    (P : (Fin n → α) → ℝ) (L k : ℕ) (hL : L ≤ k) (hk : k < n) :
+    ObeliskV6.Analysis.Information.SeamShannon.blockEnt P L (k + 1) -
+            ObeliskV6.Analysis.Information.SeamShannon.blockEnt P L k -
+          ObeliskV6.Analysis.Information.SeamShannon.blockEnt P 0 (k + 1) +
+        ObeliskV6.Analysis.Information.SeamShannon.blockEnt P 0 k =
+      ObeliskV6.Analysis.Information.SeamShannon.cmi (ObeliskV6.Analysis.Information.SeamShannon.blockMap 0 L)
+        (ObeliskV6.Analysis.Information.SeamShannon.blockMap L k) (fun (ω : Fin n → α) => ω ⟨k, hk⟩) P
+  ```
+- `ObeliskV6.Analysis.Information.SeamCut.far_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.SeamCut.far_nonneg.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
+    {P : (Fin n → α) → ℝ} (hP : ∀ (ω : Fin n → α), 0 ≤ P ω) (L k : ℕ) (hL : L ≤ k) (hk : k < n) :
+    0 ≤
+      ObeliskV6.Analysis.Information.SeamShannon.blockEnt P L (k + 1) -
+            ObeliskV6.Analysis.Information.SeamShannon.blockEnt P L k -
+          ObeliskV6.Analysis.Information.SeamShannon.blockEnt P 0 (k + 1) +
+        ObeliskV6.Analysis.Information.SeamShannon.blockEnt P 0 k
   ```
