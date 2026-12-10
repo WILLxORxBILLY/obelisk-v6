@@ -17,8 +17,8 @@ non-invertible object `D` implementing the mirror.
 
 1. *No non-invertible object over `A = Vect`.* An extension of `2Vect^π_K` keeps the
    endomorphisms of the unit, `Vect`; by Johnson-Freyd–Yu Theorem A every simple object of such a
-   fusion 2-category is invertible (`no_noninvertible_over_vect`). So `D` cannot be added to the
-   Klein datum as it stands; the mirror can enter only as an invertible object, or after a
+   fusion 2-category is invertible (quoted in `Cited.FusionExtensions`; used here in prose). So
+   `D` cannot be added to the Klein datum as it stands; the mirror can enter only as an invertible object, or after a
    subgroup is gauged (3. below), which changes the invertible objects.
 2. *The mirror does not preserve `π`.* `mirror_moves_pi`: `(swap*π − π)/2` is not a coboundary
    over `ℚ/ℤ`. Detector: the loop sum `J` of `Cocycles.Z2xZ2` at `(X, Z)` is `0` for `swap*π`
@@ -32,14 +32,16 @@ non-invertible object `D` implementing the mirror.
    is `πₛ` up to the coboundary of an explicit 3-cochain `Bs` (`pt_restricts`;
    over `ℚ/ℤ`: `piS_extends`). So `2Vect^{πₛ}_K` extends to the pointed `2Vect^{π̃}_{D₈}`,
    `π̃ = pt/2`, in which the mirror is an invertible object.
-3. *The non-invertible mirror: gauge `⟨X⟩` in `D₈`.* With `H = ⟨X⟩ ⊂ D₈`, Décoppet–Yu's
-   criterion for a Tambara–Yamagami defect holds (`tyData_holds`): `H` is not normal, its normal
+3. *The non-invertible mirror: gauge `⟨X⟩` in `D₈`.* With `H = ⟨X⟩ ⊂ D₈`, the conditions of
+   Décoppet–Yu's Prop. 5.3.4, computed from the group data `d8X` by the cited module, hold
+   (`d8X_conditions`), and `π̃` is a cocycle (`d8X_cocycle`). In detail: `H` is not normal, its normal
    closure is `K` (`closure_is_K`), so the grading group is `D₈/K = ℤ/2`; every odd element
    conjugates `X` to `Z` (`conj_odd`); `H\G₋/H` is one double coset (`one_double_coset`);
    `H ∩ gHg⁻¹ = {e}` and `H · gHg⁻¹ = K` with four distinct products (`exact_factorization`);
-   and `π̃` vanishes on `H` as a cochain (`pt_on_X`), so `ψ = 0`. Under the citation
-   `C(D₈, ⟨X⟩, π̃, 0)` has a Tambara–Yamagami defect `D` (`mirror_ty_defect`), and
-   `D □ D = V_[e] ⊞ V_[Z]` (`mirror_ty_fusion`): the mirror fused with itself gives the
+   and `π̃` vanishes on `H` as a cochain (`pt_on_X`), so `ψ = 0`. These results are conditional
+   on Décoppet–Yu. Under Prop. 5.3.4, `C(D₈, ⟨X⟩, π̃, 0)` has a Tambara–Yamagami defect `D`
+   (`mirror_ty_defect`). Under Prop. 5.3.7, applied to every odd `g` with `gHg⁻¹` computed,
+   `D □ D = V_[e] ⊞ V_[Z]` (`mirror_ty_fusion`); every odd `g` gives the same list (`conj_H`). the mirror fused with itself gives the
    component of the unit and the component of `Z = mXm⁻¹`, the boundary it exchanges with `X`.
    Its even part `C(K, ⟨X⟩, πₛ, 0)` has two components (`even_components`): `⟨X⟩` has two cosets in
    `K`, `x₂ = 0` and `x₂ = 1`.
@@ -58,12 +60,6 @@ open ObeliskV6.Bridges.MirrorExtension
 open ObeliskV6.Cited.FusionExtensions
 
 /-! ## Boundary 1: over `A = Vect` every simple object is invertible -/
-
-/-- Under Johnson-Freyd–Yu Theorem A: any fusion 2-category whose unit has endomorphisms `Vect`
-(as any extension of the Klein datum does) has only invertible simple objects. -/
-theorem no_noninvertible_over_vect (unitIsVect allInvertible : Prop)
-    (hJFY : Grouplike unitIsVect allInvertible) (h : unitIsVect) : allInvertible :=
-  hJFY h
 
 /-! ## Boundary 2: the mirror moves `π` -/
 
@@ -264,17 +260,24 @@ def tyData : Bool :=
 
 theorem tyData_holds : tyData = true := by decide
 
+/-- The group data `(D₈, ⟨X⟩, π̃, 0)` in the form of `Cited.FusionExtensions`. -/
+def d8X : TYGroupData D := ⟨allD, mul, inv, one, (fun g => g.2), Hset.contains, pt⟩
+
+theorem d8X_conditions : d8X.conditions = true := by decide +kernel
+
+theorem d8X_cocycle : d8X.IsCocycle := fun a b c d e => pt_cocycle a b c d e
+
 /-- **Under Décoppet–Yu Prop. 5.3.4, `C(D₈, ⟨X⟩, π̃, 0)` has a Tambara–Yamagami defect.** -/
-theorem mirror_ty_defect (hasDefect : Prop)
-    (hDY : TYDefectCriterion (tyData = true) hasDefect) : hasDefect :=
-  hDY tyData_holds
+theorem mirror_ty_defect (hasDefect : TYGroupData D → Prop)
+    (hDY : TYDefectCriterion d8X hasDefect) : hasDefect d8X :=
+  hDY d8X_cocycle d8X_conditions
 
 /-- **Under Décoppet–Yu Prop. 5.3.7, `D □ D = V_[e] ⊞ V_[Z]`.** -/
 theorem mirror_ty_fusion (fusionIs : List D → Prop)
-    (hDY : TYDefectFusion (Hset.map (conj mirror)) fusionIs) : fusionIs [one, iota Z] := by
-  have e : Hset.map (conj mirror) = [one, iota Z] := by decide
-  rw [TYDefectFusion, e] at hDY
-  exact hDY
+    (hDY : TYDefectFusion d8X fusionIs) : fusionIs [one, iota Z] := by
+  have e : d8X.conjH mirror = [one, iota Z] := by decide
+  have h := hDY mirror (by decide) rfl
+  rwa [e] at h
 
 /-- The even part has two components: `k, k'` lie in one double coset of `⟨X⟩` in `K` exactly
 when `k₂ = k'₂`. -/

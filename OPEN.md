@@ -2186,12 +2186,16 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
-- **A non-invertible object over the Klein datum.** No fusion 2-category whose
-  unit has endomorphisms `Vect` has a non-invertible simple object (Johnson-Freyd–Yu Theorem A,
-  quoted in `Cited.FusionExtensions`; `Bridges.MirrorTwoCategory.no_noninvertible_over_vect`). Every
-  extension of `2Vect^π_K` keeps `ΩC = Vect`, so no `D` with `D □ D^♯` a sum of condensation objects
-  is added to `TwoCategoryDatum`'s datum as it stands. What is true: after gauging `⟨X⟩` in `D₈`
-  the mirror is a Tambara–Yamagami defect (`mirror_ty_defect`), and the invertible objects change.
+- **A mirror object over the Klein datum.** A mirror object over the Klein datum with a `Vect`
+  unit, the first item of the target T4, does not exist. The witness is
+  `Bridges.MirrorTwoCategory.mirror_moves_pi`: the swap does not preserve `π`, since
+  `(swap*π − π)/2` is not a coboundary over `ℚ/ℤ`. So the mirror is not a symmetry of `2Vect^π_K`,
+  invertible or not. Independently, over a `Vect` unit every simple object is invertible
+  (Johnson-Freyd–Yu Theorem A, quoted in `Cited.FusionExtensions`).
+  What is true, conditional on Décoppet–Yu Props. 5.3.4 and 5.3.7: the symmetric class `πₛ`
+  extends to `D₈`. For `(D₈, ⟨X⟩, π̃, 0)` the conditions of Prop. 5.3.4 are computed and checked
+  (`d8X_conditions`, `d8X_cocycle`), so gauging `⟨X⟩` makes the mirror a Tambara–Yamagami defect
+  (`mirror_ty_defect`), with `D □ D = V_[e] ⊞ V_[Z]` (`mirror_ty_fusion`).
 - **The mirror preserving the Klein datum's π.** The swap does not preserve `π = ω ⌣ σ`:
   `(swap*π − π)/2` is not a coboundary over `ℚ/ℤ` (`Bridges.MirrorTwoCategory.mirror_moves_pi`;
   detector `J` at `(X, Z)`: `0` for `swap*π`, `1` for `π`). In mod-2 terms `π = x₁x₂³/2`,

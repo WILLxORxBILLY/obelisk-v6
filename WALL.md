@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4850 theorems, 2814 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4851 theorems, 2824 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1938 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1676 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1677 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 530 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23906,7 +23906,7 @@ Definitions locked: `JordanLocalTomography`, `BlochBallThree`, `ReconstructionBy
 
 ### ObeliskV6.Cited.FusionExtensions
 `core/ObeliskV6/Cited/FusionExtensions.lean`
-Definitions locked: `Grouplike`, `TYDefectCriterion`, `TYDefectFusion`.
+Definitions locked: `TYGroupData`, `Hl`, `conj`, `conjH`, `evens`, `odds`, `closeStep`, `normalClosure`, `conditions`, `IsCocycle`, `TYDefectCriterion`, `TYDefectFusion`.
 
 ## Bridges
 
@@ -32370,13 +32370,7 @@ Definitions locked: `D`, `sw`, `mul`, `one`, `inv`, `iota`, `mirror`, `allD`, `b
 
 ### ObeliskV6.Bridges.MirrorTwoCategory
 `core/ObeliskV6/Bridges/MirrorTwoCategory.lean`
-Definitions locked: `piMove`, `piS`, `x`, `d5`, `xx`, `pt`, `BsSupport`, `Bs`, `conj`, `Hset`, `odd`, `tyData`.
-- `ObeliskV6.Bridges.MirrorTwoCategory.no_noninvertible_over_vect` (axioms: none; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.Grouplike`)
-
-  ```lean
-  ObeliskV6.Bridges.MirrorTwoCategory.no_noninvertible_over_vect (unitIsVect allInvertible : Prop)
-    (hJFY : ObeliskV6.Cited.FusionExtensions.Grouplike unitIsVect allInvertible) (h : unitIsVect) : allInvertible
-  ```
+Definitions locked: `piMove`, `piS`, `x`, `d5`, `xx`, `pt`, `BsSupport`, `Bs`, `conj`, `Hset`, `odd`, `tyData`, `d8X`.
 - `ObeliskV6.Bridges.MirrorTwoCategory.piS_swap` (axioms: propext, Quot.sound)
 
   ```lean
@@ -32644,23 +32638,29 @@ Definitions locked: `piMove`, `piS`, `x`, `d5`, `xx`, `pt`, `BsSupport`, `Bs`, `
   ```lean
   ObeliskV6.Bridges.MirrorTwoCategory.tyData_holds : ObeliskV6.Bridges.MirrorTwoCategory.tyData = true
   ```
-- `ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect` (axioms: none; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectCriterion`)
+- `ObeliskV6.Bridges.MirrorTwoCategory.d8X_conditions` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect (hasDefect : Prop)
-    (hDY :
-      ObeliskV6.Cited.FusionExtensions.TYDefectCriterion (ObeliskV6.Bridges.MirrorTwoCategory.tyData = true) hasDefect) :
-    hasDefect
+  ObeliskV6.Bridges.MirrorTwoCategory.d8X_conditions : ObeliskV6.Bridges.MirrorTwoCategory.d8X.conditions = true
   ```
-- `ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion` (axioms: none; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectFusion`)
+- `ObeliskV6.Bridges.MirrorTwoCategory.d8X_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.d8X_cocycle : ObeliskV6.Bridges.MirrorTwoCategory.d8X.IsCocycle
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectCriterion`, `ObeliskV6.Cited.FusionExtensions.TYGroupData`)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect
+    (hasDefect : ObeliskV6.Cited.FusionExtensions.TYGroupData ObeliskV6.Bridges.MirrorExtension.D → Prop)
+    (hDY : ObeliskV6.Cited.FusionExtensions.TYDefectCriterion ObeliskV6.Bridges.MirrorTwoCategory.d8X hasDefect) :
+    hasDefect ObeliskV6.Bridges.MirrorTwoCategory.d8X
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion` (axioms: propext; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectFusion`)
 
   ```lean
   ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion (fusionIs : List ObeliskV6.Bridges.MirrorExtension.D → Prop)
-    (hDY :
-      ObeliskV6.Cited.FusionExtensions.TYDefectFusion
-        (List.map (ObeliskV6.Bridges.MirrorTwoCategory.conj ObeliskV6.Bridges.MirrorExtension.mirror)
-          ObeliskV6.Bridges.MirrorTwoCategory.Hset)
-        fusionIs) :
+    (hDY : ObeliskV6.Cited.FusionExtensions.TYDefectFusion ObeliskV6.Bridges.MirrorTwoCategory.d8X fusionIs) :
     fusionIs
       [ObeliskV6.Bridges.MirrorExtension.one,
         ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝]

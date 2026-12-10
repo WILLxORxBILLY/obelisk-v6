@@ -8,19 +8,6 @@ set_option pp.coercions.types true
 /-! ## ObeliskV6.Bridges.MirrorTwoCategory — `core/ObeliskV6/Bridges/MirrorTwoCategory.lean` -/
 
 /--
-info: 'ObeliskV6.Bridges.MirrorTwoCategory.no_noninvertible_over_vect' does not depend on any axioms
--/
-#guard_msgs in
-#print axioms ObeliskV6.Bridges.MirrorTwoCategory.no_noninvertible_over_vect
-
-/--
-info: ObeliskV6.Bridges.MirrorTwoCategory.no_noninvertible_over_vect (unitIsVect allInvertible : Prop)
-  (hJFY : ObeliskV6.Cited.FusionExtensions.Grouplike unitIsVect allInvertible) (h : unitIsVect) : allInvertible
--/
-#guard_msgs in
-#check ObeliskV6.Bridges.MirrorTwoCategory.no_noninvertible_over_vect
-
-/--
 info: def ObeliskV6.Bridges.MirrorTwoCategory.piMove : ObeliskV6.Cocycles.Z2xZ2.G →
   ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Int :=
 fun (a b c d : ObeliskV6.Cocycles.Z2xZ2.G) =>
@@ -578,33 +565,64 @@ info: ObeliskV6.Bridges.MirrorTwoCategory.tyData_holds : ObeliskV6.Bridges.Mirro
 #check ObeliskV6.Bridges.MirrorTwoCategory.tyData_holds
 
 /--
-info: 'ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect' does not depend on any axioms
+info: def ObeliskV6.Bridges.MirrorTwoCategory.d8X : ObeliskV6.Cited.FusionExtensions.TYGroupData
+  ObeliskV6.Bridges.MirrorExtension.D :=
+{ elts := ObeliskV6.Bridges.MirrorExtension.allD, mul := ObeliskV6.Bridges.MirrorExtension.mul,
+  inv := ObeliskV6.Bridges.MirrorExtension.inv, one := ObeliskV6.Bridges.MirrorExtension.one,
+  odd := fun (g : ObeliskV6.Bridges.MirrorExtension.D) => g.snd,
+  inH := ObeliskV6.Bridges.MirrorTwoCategory.Hset.contains, pi := ObeliskV6.Bridges.MirrorTwoCategory.pt }
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.MirrorTwoCategory.d8X
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.d8X_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.d8X_conditions
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.d8X_conditions : ObeliskV6.Bridges.MirrorTwoCategory.d8X.conditions = true
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.d8X_conditions
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.d8X_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.d8X_cocycle
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.d8X_cocycle : ObeliskV6.Bridges.MirrorTwoCategory.d8X.IsCocycle
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.d8X_cocycle
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
 #print axioms ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect
 
 /--
-info: ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect (hasDefect : Prop)
-  (hDY :
-    ObeliskV6.Cited.FusionExtensions.TYDefectCriterion (ObeliskV6.Bridges.MirrorTwoCategory.tyData = true) hasDefect) :
-  hasDefect
+info: ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect
+  (hasDefect : ObeliskV6.Cited.FusionExtensions.TYGroupData ObeliskV6.Bridges.MirrorExtension.D → Prop)
+  (hDY : ObeliskV6.Cited.FusionExtensions.TYDefectCriterion ObeliskV6.Bridges.MirrorTwoCategory.d8X hasDefect) :
+  hasDefect ObeliskV6.Bridges.MirrorTwoCategory.d8X
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect
 
 /--
-info: 'ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion' does not depend on any axioms
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion' depends on axioms: [propext]
 -/
 #guard_msgs in
 #print axioms ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion
 
 /--
 info: ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion (fusionIs : List ObeliskV6.Bridges.MirrorExtension.D → Prop)
-  (hDY :
-    ObeliskV6.Cited.FusionExtensions.TYDefectFusion
-      (List.map (ObeliskV6.Bridges.MirrorTwoCategory.conj ObeliskV6.Bridges.MirrorExtension.mirror)
-        ObeliskV6.Bridges.MirrorTwoCategory.Hset)
-      fusionIs) :
+  (hDY : ObeliskV6.Cited.FusionExtensions.TYDefectFusion ObeliskV6.Bridges.MirrorTwoCategory.d8X fusionIs) :
   fusionIs
     [ObeliskV6.Bridges.MirrorExtension.one,
       ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝]
