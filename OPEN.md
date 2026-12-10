@@ -212,6 +212,36 @@ says the same.
   averaging). The equivalence with the parallelogram law for `N²`, and the converse, are not in
   Lean either.
 
+## Games between the two fields
+
+Proved (`Obelisk/Readings/Games/`, core only):
+- `Tables`: game tables; zero-sum, common-interest and gradient tables; exact potentials. The
+  cocycle criterion `gradient_iff_cocycle`: a table is a gradient exactly when every triangle sum
+  vanishes (the full simplex has no first cohomology). A zero-sum symmetric game has an exact
+  potential exactly when its table is a gradient. Rock–paper–scissors is the smallest table with
+  a cyclic part (`rps_not_gradient`, `two_strategies_gradient`).
+- `Swap`: each field chooses a setpoint depth; the play is a point and the boundary is the set of
+  plays where the two choices agree. A payoff is zero-sum between the fields exactly when it is odd
+  under the swap `Φ`, of common interest exactly when it is even, and every payoff splits uniquely
+  into the two. A zero-sum game is a draw on the boundary. Join with `EndpointKernel`: a zero-sum
+  table is fixed by its endpoint totals exactly when it is a gradient, so the totals see the
+  transitive part and lose the cyclic part.
+- `Split`: every zero-sum table on `n` strategies is its rating's gradient plus a cyclic part with
+  zero row sums, the two orthogonal; triangle sums read only the cyclic part.
+
+Next:
+- The replicator flow of a zero-sum game conserves the relative entropy to an interior rest point
+  (Mathlib side, `ObeliskV6/Analysis/Games/`). It needs a relative entropy; it uses the
+  Information lane's definition once that is on `main`.
+- The measure-or-guess game: the guess payoff `|D|` and the measure payoff `Obelisk.BaseNorm`'s
+  `max(|D|, k|v|)`; the value of measuring is zero exactly on the convex cone, so on exterior sites
+  exactly on the boundary, and the boundary is the rest set of the replicator on {measure, guess}.
+- An evolutionarily stable set for the two-port game, with swap-covariance, as an exact
+  certificate under `engine/games/`.
+- Replicator step as Bayes' rule; Kelly growth as a channel rate.
+- When the Sandwich lane's cochain complex on the boundary's intervals is on `main`, restate the
+  cocycle criterion on it.
+
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule

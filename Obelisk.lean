@@ -88,3 +88,6 @@ import Obelisk.Readings.Pairing.SingletBridge
 import Obelisk.Readings.Pairing.SupportApplied
 import Obelisk.Readings.Pairing.ValueSites
 import Obelisk.Readings.Pairing.ValueWindow
+import Obelisk.Readings.Games.Tables
+import Obelisk.Readings.Games.Swap
+import Obelisk.Readings.Games.Split
