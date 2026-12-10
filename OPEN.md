@@ -319,6 +319,46 @@ Next:
     5. **Radial chain modes as eigenvectors of the grid.** **The free radial chain's modes (the Legendre recurrence) are not eigenvectors of `Cone3D`** (exact at `n = 4`, `g = 0, 1, 4`, symbolic in the eigenvalue; `check_legendre_not_eigenbasis`): lift a non-constant mode of the free radial chain to the grid as a density of radius alone, with eigenvalue `λ ≠ 0`. At the interior half of the cell at `A`, `("I", 0, 0)`, which has no radial link, the lift is nonzero and `L u = 0`; at `("E", 0, 0)` the rate is `λ`, and at `("I", 0, 1)` it is `(1 + g) λ`. So the lift is not an eigenvector at any of the three partner strengths. Off the diagonal the radial departure rates do equal the free chain's; on a diagonal half they are twice it.
     6. **Moving primes to separate the sheet spectra.** **A prime in `(n, 2n − 1]` does not separate the two sheet spectra, by Newton-polygon slopes or by residues** (`exact over Q at sizes` `n = 3..25`, `g = 0`; `engine/arena/certs/s2/newton_probe.py`, `REPORT.md` and log beside it; `n = 3, 4, 5` rerun by `check_certs.py` `check_s2_bertrand_prime_route_fails`). The kill rules were written into the script before its first run. Write `f_E = χ(L_E)/x`, `f_I = χ(L_I^T)/x`. *Slopes:* at every `n` in `3..25` and every prime `p` in `(n, 2n − 1]` (83 pairs), both `f_E` and `f_I` have roots of `p`-adic valuation `−1` and roots of valuation `0`, so no such prime separates the two root sets by valuation. First witness `n = 3`, `p = 5`: root valuations `{−1: 2, 0: 2, 1: 1}` on `f_E` and `{−1: 1, 0: 4}` on `f_I`. The different powers of `p` in the denominators recorded in obstruction 3 (`5²` against `5¹`) are these counts; they are not a separation. *Residues:* at 73 of the 83 pairs the residual polynomials at valuation `0` have a common factor over `F_p` (at `n = 3`, `p = 5`: both numerators have the root `−1` modulo 5). The 10 pairs where every shared valuation has coprime residual polynomials all have `p = 2n − 1` (`n = 6, 7, 9, 10, 12, 15, 16, 19, 22, 24`); `p = 2n − 1` is prime and still fails at `n = 3, 4, 21`; and at every `n` with `2n − 1` composite (`5, 8, 11, 13, 14, 17, 18, 20, 23, 25`) no prime in the interval works. This is not obstruction 1: there one prime was fixed for all `n`; here the prime moves with `n`. What would reopen it: an invariant finer than the first-order residue at one prime, or a different family of primes. Not proved for every `n`.
 
+## Dynamics: indivisible processes (Barandes)
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Divisible`).** A stochastic table on a finite set,
+  a process given by its tables, *divisible* (every earlier time joined to every later one by a
+  stochastic table), *indivisible*, and *semigroup*; a semigroup of stochastic tables is divisible
+  (`Semigroup.divisible`), one table iterated is a semigroup (`iterate_semigroup`). What an earlier
+  table has forgotten (two equal columns) no table brings back (`no_join_of_columns`). The 2×2 law:
+  `sym2 a · sym2 b = sym2 (ab)` and `sym2 μ₁ → sym2 μ₂` is divisible exactly when `μ₂ = c μ₁` with
+  `|c| ≤ 1` (`sym2_divides_iff`). The two-cell witness (v3 canon 4.7): `I → [[½,½],[½,½]] → swap`,
+  every table stochastic, no table at all joins the last two (`twoCell_indivisible`); its divisible
+  counterpart `k ↦ sym2 (r^k)` (`geomProcess_divisible`); the classical four-state cycle with labels
+  `0,0,1,1` reproduces all three tables (`cycle_reproduces`) while its hidden process is divisible.
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.PooledReading`).** On `FlatMeridian(n)` the pooled
+  reading is a semigroup of its own (`flat_reading_semigroup`, from `flat_iter_autonomous`) and
+  closes (`R L = M R`, `flat_reading_closes`). On `Cone3D(n)`, every `n ≥ 2`, `g = 0`, two states
+  share a reading and not the next one, so no map `M`, linear or not, has `R L₀ = M R`
+  (`cone_no_reading_step`).
+- **Proved in Lean core (`ObeliskV6.Bridges.DefectShadow`).** The Kramers–Wannier defect at 3 and 4
+  sites: the shadow `|V|²` of `V = 2^{−N/2} D` is uniform, the shadow `½|V²|²` of `V² = (1 + η)T`
+  is not, so no table joins them and the shadow process `1, |V|², ½|V²|²` is indivisible
+  (`defect_shadow_indivisible_three/four`); the invertible `η` divides (`eta_shadow_divides_*`).
+  The defect's shadow carries no information at one time; its memory is in the lag.
+- **Exact certificate (`engine/dynamics/divider.py`, gate `engine/dynamics/check.py`).** With the
+  rational step `P = I + hL` in place of `e^{tL}`, the read process `G(k) = R P^k J` and its only
+  candidate divider `G(t) G(s)^{-1}`, all in `Fraction`: pooled reading and fold both divisible on
+  `FlatMeridian` (n = 4; pooled also n = 8), both indivisible on `Cone3D` (n = 4: pooled entry
+  ≈ −0.0078, fold ≈ −1.52; n = 8 pooled ≈ −0.0019 at `h = 1/32`, s = 32, t = 36; exact fractions in
+  `certs/divider.json`). Rivals: `Cone3DExactArea` and `MatchedCylinder` are indivisible for both
+  readings, `OrderedTableHalfDiagonal` divisible for both, `WeightedTable` indivisible pooled and
+  divisible folded. So the indivisibility separates the flat host from the curved and two-rate
+  hosts, not the cone from the cylinder. The fold's fibre `(0,1)` partners escape at rates `4` and
+  `3` on `Cone3D(n)` for `n = 3..8` (`3` and `5/3` at `n = 2`); every fibre's rates agree on
+  `FlatMeridian`.
+- **Next.** The escape rates `4` and `3` in Lean for every `n ≥ 3`, with "a fibre-supported
+  intertwining kernel with `0 < w < 1` needs equal rates", so the fold is not Markov under any
+  nondegenerate preparation at any size. The two exits where the fold is memoryless (weight `r²`,
+  angular order `½`) as a residual identity. The entropy test for strong lumpability and closure ⇔
+  lumpability with the coarsest closed partition; the entropy it needs (`H(Z_{t+1}|Z_t)`,
+  `H(Z_{t+1}|X_t)`, strict concavity of `−x log x`) is the Information lane's, used from there.
+  The continuous-time divider of `e^{tL}` (not rational): an interval-certified bound.
+
 ## Cited, with no Lean statement
 - `Cocycles.Z3`: that `h` is the boundary associator of Kapustin–Saulina §5.3.
 - `Cocycles.Z2xZ2`: that a class in `H⁴(BG, ℂ×)` is one of the data of a fusion 2-category.
@@ -467,7 +507,8 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - Arena tests named but not run: a polarity ring at two depths; one interior–exterior link at the
   cell at `A` against mid-boundary (`1/n` against `1/log n`); refinement toward `A` for the exponent
   `4.405`; the fold in the angular sectors `m = 1/2, 0, 3/2`.
-- The fold as `|M|` in the matrix chart; the folded heat table is indivisible (Barandes's sense);
+- The fold as `|M|` in the matrix chart; the folded heat table is indivisible (Barandes's sense;
+  exact at `n = 4` for the rational step, see "Dynamics");
   no partner split makes the fold Markov, and the residual is a difference of inverse-square
   potentials; the two exceptions are weight `r²` and angular order `1/2` (a sign flip once round
   the axis).
@@ -702,7 +743,8 @@ Paths are under `tree/` on that branch.
   Kramers–Wannier defect on a periodic Ising chain. Now exact in Lean for 3 and 4 sites,
   `ObeliskV6/Fusion/KramersWannier.lean`: `D†D = 1 + η`, `D` kills `η`-odd states,
   `D² = (1 + η)T`, `[H, D] = 0` at criticality (ESTABLISHED LITERATURE). `|D|²` is uniform, so the
-  stochastic shadow of the defect carries no information. The same file's Barandes check (a
+  stochastic shadow of the defect carries no single-time information; exactly there its shadow
+  process is indivisible (`Bridges.DefectShadow`), so the information is in the lag. The same file's Barandes check (a
   unitary's `|U_ij|²` gives a stochastic map that is indivisible only for some time pairs) is
   *computed* for one qubit only.
 - quantum-obelisk (`physics/lightcone_phi4.py`): a light-cone box scheme for 1+1D `φ⁴`, second-order
@@ -843,8 +885,8 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 
 ### Further checkable statements (from a literature pass on causal fermion systems)
 - For `n = 1`, `H = ℂ²`: `F = {x : det x ≤ 0}`; the lightlike class is empty.
-- Divisibility of 2×2 symmetric stochastic maps: from `t′` to `t` exactly when
-  `μ(t)/μ(t′) ∈ [−1, 1]`; for a non-invertible fold, decide divisibility by linear programming,
+- Divisibility of 2×2 symmetric stochastic maps (now proved, `Dynamics.Divisible.sym2_divides_iff`);
+  for a non-invertible fold, decide divisibility by linear programming,
   and find the smallest indivisible fold of a divisible process for `N = 2, 3`.
 - For finite causal fermion systems with `n = 1` on `N` points, whether the causal relation is a
   2D order.

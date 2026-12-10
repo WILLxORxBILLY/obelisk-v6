@@ -1,0 +1,22 @@
+# Dynamics: exact divisibility certificates
+
+`divider.py` builds, in `Fraction` only, the read process `G(k) = R P^k J` of the arena heat law, with the
+rational step `P = I + hL` (a stochastic table, checked) in place of `e^{tL}`, for two readings: the pooled
+reading (`fine_pooled`) and the fold (forget which field a site is in). For each pair of times it computes the
+only candidate divider `G(t) G(s)^{-1}`; one negative entry certifies that the read process is indivisible in
+Barandes's sense. It also records the escape rates of the fold's partners.
+
+Result (`certs/divider.json`; `check.py` recomputes it and runs in the full gate):
+
+| Host | pooled n = 4 | fold n = 4 | pooled n = 8 |
+|---|---|---|---|
+| FlatMeridian | divisible | divisible | divisible |
+| Cone3D | indivisible (≈ −0.0078) | indivisible (≈ −1.52) | indivisible (≈ −0.0019) |
+| Cone3DExactArea | indivisible | indivisible | |
+| MatchedCylinder | indivisible | indivisible | |
+| OrderedTableHalfDiagonal | divisible | divisible | |
+| WeightedTable | indivisible | divisible | |
+
+Fold fibre `(0, 1)` on `Cone3D(n)`: partner escape rates `4` and `3` for `n = 3..8` (`3` and `5/3` at `n = 2`);
+on `FlatMeridian` every fibre's partners escape at equal rates. The Lean side is
+`Obelisk.Readings.Dynamics.{Divisible, PooledReading}` and `ObeliskV6.Bridges.DefectShadow`.
