@@ -49,6 +49,7 @@ import ObeliskV6.Analysis.Substrate.AutDimension
 import ObeliskV6.Analysis.Substrate.Necessity
 import ObeliskV6.Analysis.Substrate.BoundarySymmetry
 import ObeliskV6.Analysis.Substrate.PairingSpace
+import ObeliskV6.Analysis.Substrate.PairingMirrors
 import ObeliskV6.Analysis.Substrate.PrimitivesBridge
 import ObeliskV6.Analysis.V3.Canon.Axioms
 import ObeliskV6.Analysis.V3.Canon.AxiomsSlice2

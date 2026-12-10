@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9304 theorems, 3082 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9314 theorems, 3087 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -74496,4 +74496,71 @@ Definitions locked: `pairingOp`, `chanOne`, `chanPsi`, `rootHalf`, `recoupling`,
 
   ```lean
   Obelisk.Substrate.pairingSpace_card : Fintype.card (Fin 2) = Obelisk.Sandwich.ising.pairingDim 1
+  ```
+
+### ObeliskV6.Analysis.Substrate.PairingMirrors
+`ObeliskV6/Analysis/Substrate/PairingMirrors.lean`
+Definitions locked: `recouplingOf`, `axisOp`, `mirrorOne`, `mirrorAxis`, `pairRotation`.
+- `Obelisk.Substrate.recouplingOf_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.recouplingOf_mul_self (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.recouplingOf d s = 1
+  ```
+- `Obelisk.Substrate.recouplingOf_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.recouplingOf_conj (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.recouplingOf d s =
+      Obelisk.Substrate.axisOp (2 / d ^ 2 - 1) (2 * s / d ^ 2)
+  ```
+- `Obelisk.Substrate.pairingOp_mirrorOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_mirrorOne (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairingOp (Obelisk.Substrate.mirrorOne x) =
+      Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.pairingOp x * Obelisk.Substrate.axisOp 1 0
+  ```
+- `Obelisk.Substrate.pairingOp_mirrorAxis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_mirrorAxis (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairingOp (Obelisk.Substrate.mirrorAxis u v x) =
+      Obelisk.Substrate.axisOp u v * Obelisk.Substrate.pairingOp x * Obelisk.Substrate.axisOp u v
+  ```
+- `Obelisk.Substrate.pairRotation_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_apply (u v : ℝ) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairRotation u v x =
+      (x.1, (2 * u ^ 2 - 1) * x.2.1 - 2 * u * v * x.2.2, 2 * u * v * x.2.1 + (2 * u ^ 2 - 1) * x.2.2)
+  ```
+- `Obelisk.Substrate.pairRotation_ising` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairRotation 0 1 x = (x.1, -x.2.1, -x.2.2)
+  ```
+- `Obelisk.Substrate.pairRotation_ising_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising_sq (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairRotation 0 1 (Obelisk.Substrate.pairRotation 0 1 x) = x
+  ```
+- `Obelisk.Substrate.mirror_trace_identity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirror_trace_identity (t : ℝ) (ht : 2 + t ≠ 0) :
+    2 * (2 * (2 / (2 + t) - 1) ^ 2 - 1) = 2 - 16 * (1 + t) / (2 + t) ^ 2
+  ```
+- `Obelisk.Substrate.two_lt_of_lt_neg_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.two_lt_of_lt_neg_one (t : ℝ) (h1 : -2 < t) (h2 : t < -1) : 2 < 2 - 16 * (1 + t) / (2 + t) ^ 2
+  ```
+- `Obelisk.Substrate.exists_coprime_between` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.exists_coprime_between (n : ℕ) (hn : 5 ≤ n) (h6 : n ≠ 6) (h10 : n ≠ 10) :
+    ∃ (j : ℕ), j.Coprime n ∧ n < 3 * j ∧ 2 * j < n
   ```
