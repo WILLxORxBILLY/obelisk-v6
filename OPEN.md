@@ -587,6 +587,26 @@ Proved (`Obelisk/Readings/Games/`, core only):
   among the interior ones). **Four rest points**: a game whose advantage is quadratic in the mix
   (three players, or a three-port game along an edge) has a quartic `x y Q` and up to four rest
   points, whose own cross-ratio is a second modulus independent of the pole.
+- `ObeliskV6/Bridges/Games/ThreeStrategy` (join with `Forms.TracelessThree`, the rung `n = 3`).
+  **The rest points of a three-strategy game are the fixed points of the quadratic map
+  `x ↦ x ∘ Ax`** of the plane (`rest_iff`), as an agent's ports are the fixed points of a linear
+  map: the three corners, one on each edge (each edge is a two-port game and its rest condition is
+  that game's cubic, `edge_cubic`) and one inside, `1 + 2 + 4 = 7` (the standard count for a
+  quadratic map; 3232 of the 15625 certified games have all seven distinct). The pole is the line
+  `x₁ + x₂ + x₃ = 0`. **The invariants**: corners and pole line are a projective frame, so the
+  invariants are the game's own data relative to it, five numbers: the three edge cross-ratios
+  `χ_ij = −a_ji/a_ij` and **two** more, the position of the interior rest point (the expected
+  "one more" is two); `reconstruct`: with them the game is fixed up to scale (certificate: each of
+  2896 invariant tuples is one game up to scale), the sign of the scale remaining. **Rock–paper–
+  scissors**: `x₁x₂x₃` is conserved (`rps_product_rate`), and `x₁x₂x₃ = m³ − m s + d` in the
+  `n = 3` invariants `s = tr(Y²)/2`, `d = det Y` of `Y = diag(x) − mI` (`product_invariants`): the
+  conserved relative entropy to the centre is `−log 3 − (1/3) log(1/27 − s/3 + d)` at total one.
+  **It is not a commutator flow of the rung `n = 3`** (`not_commutator`, `rps_moves`): a `B`
+  fixing the corners and the centre is scalar; only a population-free fitness gives a linear
+  motion (`constant_fitness_linear`). **Linking in the plane** (`inside_iff_linked`,
+  `third_edge`): the interior rest point is inside the triangle exactly when on two edges (then all
+  three) the corners separate its cevian foot from the edge's pole point. Exact certificate
+  `engine/games/three_strategy.py`, in the full gate.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

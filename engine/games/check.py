@@ -1,7 +1,7 @@
 """Full-gate check: recompute the games certificates and compare with certs/*.json."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import two_port_ess, port_graph, triangle_graph, commutator, cubic
+import two_port_ess, port_graph, triangle_graph, commutator, cubic, three_strategy
 
 here = os.path.dirname(os.path.abspath(__file__))
 
@@ -35,9 +35,14 @@ ok5 = ok5 and all(cu[k] == 0 for k in ("rest_mismatch", "disc_mismatch", "linked
                                        "swap_mismatch", "stability_mismatch", "hessian_mismatch",
                                        "form_class_mismatch", "kl_mismatch")) \
     and cu["interior_cross_ratios_up_to_inversion"] > 1
+ok6, ts = same(three_strategy, "three_strategy.json")
+ok6 = ok6 and all(ts[k] == 0 for k in ("candidate_not_rest", "reconstruct_failures", "same_invariants_not_multiple",
+                                       "conservation_failures", "rps_invariant_failure", "linking_mismatch")) \
+    and ts["count_histogram"].get("7", 0) > 0 and ts["zero_sum_with_interior_rest"] > 0
 print("engine/games: two-port ESS certificate", "OK" if ok1 else "FAILED")
+print("engine/games: three-strategy certificate", "OK" if ok6 else "FAILED")
 print("engine/games: cubic of a game certificate", "OK" if ok5 else "FAILED")
 print("engine/games: commutator flow certificate", "OK" if ok4 else "FAILED")
 print("engine/games: triangles, stars and linking certificate", "OK" if ok3 else "FAILED")
 print("engine/games: port-graph congestion certificate", "OK" if ok2 else "FAILED")
-sys.exit(0 if ok1 and ok2 and ok3 and ok4 and ok5 else 1)
+sys.exit(0 if ok1 and ok2 and ok3 and ok4 and ok5 and ok6 else 1)

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3714 theorems, 2019 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3731 theorems, 2033 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1791 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 881 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 898 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 336 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -24516,6 +24516,156 @@ Definitions locked: `perm`.
           ∀ (q : Rat),
             ObeliskV6.Bridges.ReadingShadow.perm (ObeliskV6.Bridges.FlowShadow.flow A 1 q) = 0 ↔
               2 * (q * q) * (A.a * A.a) = 1)
+  ```
+
+### ObeliskV6.Bridges.Games.ThreeStrategy
+`core/ObeliskV6/Bridges/Games/ThreeStrategy.lean`
+Definitions locked: `V3`, `quad`, `Rest`, `meanPay`, `field`, `shift`, `dot`, `row1`, `row2`, `zdGame`, `rps`, `popY`, `cornersAgent`, `footPoleAgent`.
+- `ObeliskV6.Bridges.Games.ThreeStrategy.rest_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.rest_iff (A : ObeliskV6.Forms.TracelessThree.M3)
+    (x : ObeliskV6.Bridges.Games.ThreeStrategy.V3) (h1 : x.fst + x.snd.fst + x.snd.snd = 1) :
+    ObeliskV6.Bridges.Games.ThreeStrategy.field A x = (0, 0, 0) ↔ ObeliskV6.Bridges.Games.ThreeStrategy.Rest A x
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.corner_rest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.corner_rest (A : ObeliskV6.Forms.TracelessThree.M3) :
+    ObeliskV6.Bridges.Games.ThreeStrategy.Rest A (1, 0, 0) ∧
+      ObeliskV6.Bridges.Games.ThreeStrategy.Rest A (0, 1, 0) ∧ ObeliskV6.Bridges.Games.ThreeStrategy.Rest A (0, 0, 1)
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.edge_cubic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.edge_cubic (A : ObeliskV6.Forms.TracelessThree.M3) (x1 x2 : Rat) :
+    ObeliskV6.Bridges.Games.ThreeStrategy.Rest A (x1, x2, 0) ↔
+      Obelisk.Games.cubicC (A.a11 - A.a21) (A.a12 - A.a22) x1 x2 = 0
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.interior_rest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.interior_rest (A : ObeliskV6.Forms.TracelessThree.M3)
+    (x : ObeliskV6.Bridges.Games.ThreeStrategy.V3) (μ : Rat) (h : A.app x = (μ, μ, μ)) :
+    ObeliskV6.Bridges.Games.ThreeStrategy.Rest A x
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.shift_quad` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.shift_quad (A : ObeliskV6.Forms.TracelessThree.M3)
+    (c x : ObeliskV6.Bridges.Games.ThreeStrategy.V3) :
+    ObeliskV6.Forms.TracelessThree.cross x
+        (ObeliskV6.Bridges.Games.ThreeStrategy.quad (ObeliskV6.Bridges.Games.ThreeStrategy.shift A c) x) =
+      ObeliskV6.Forms.TracelessThree.cross x (ObeliskV6.Bridges.Games.ThreeStrategy.quad A x)
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.shift_rest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.shift_rest (A : ObeliskV6.Forms.TracelessThree.M3)
+    (c x : ObeliskV6.Bridges.Games.ThreeStrategy.V3) :
+    ObeliskV6.Bridges.Games.ThreeStrategy.Rest (ObeliskV6.Bridges.Games.ThreeStrategy.shift A c) x ↔
+      ObeliskV6.Bridges.Games.ThreeStrategy.Rest A x
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.kernel_parallel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.kernel_parallel (r1 r2 u : ObeliskV6.Bridges.Games.ThreeStrategy.V3)
+    (h1 : ObeliskV6.Bridges.Games.ThreeStrategy.dot r1 u = 0) (h2 : ObeliskV6.Bridges.Games.ThreeStrategy.dot r2 u = 0) :
+    ObeliskV6.Forms.TracelessThree.cross u (ObeliskV6.Forms.TracelessThree.cross r1 r2) = (0, 0, 0)
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.rows_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.rows_iff (c12 c23 c31 : Rat) (u x : ObeliskV6.Bridges.Games.ThreeStrategy.V3) :
+    ((ObeliskV6.Bridges.Games.ThreeStrategy.zdGame c12 c23 c31 u).app x).fst =
+          ((ObeliskV6.Bridges.Games.ThreeStrategy.zdGame c12 c23 c31 u).app x).snd.fst ∧
+        ((ObeliskV6.Bridges.Games.ThreeStrategy.zdGame c12 c23 c31 u).app x).snd.fst =
+          ((ObeliskV6.Bridges.Games.ThreeStrategy.zdGame c12 c23 c31 u).app x).snd.snd ↔
+      ObeliskV6.Bridges.Games.ThreeStrategy.dot (ObeliskV6.Bridges.Games.ThreeStrategy.row1 c12 c23 c31 x) u = 0 ∧
+        ObeliskV6.Bridges.Games.ThreeStrategy.dot (ObeliskV6.Bridges.Games.ThreeStrategy.row2 c12 c23 c31 x) u = 0
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.reconstruct` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.reconstruct (c12 c23 c31 : Rat) (u x : ObeliskV6.Bridges.Games.ThreeStrategy.V3)
+    (h :
+      ((ObeliskV6.Bridges.Games.ThreeStrategy.zdGame c12 c23 c31 u).app x).fst =
+          ((ObeliskV6.Bridges.Games.ThreeStrategy.zdGame c12 c23 c31 u).app x).snd.fst ∧
+        ((ObeliskV6.Bridges.Games.ThreeStrategy.zdGame c12 c23 c31 u).app x).snd.fst =
+          ((ObeliskV6.Bridges.Games.ThreeStrategy.zdGame c12 c23 c31 u).app x).snd.snd) :
+    ObeliskV6.Forms.TracelessThree.cross u
+        (ObeliskV6.Forms.TracelessThree.cross (ObeliskV6.Bridges.Games.ThreeStrategy.row1 c12 c23 c31 x)
+          (ObeliskV6.Bridges.Games.ThreeStrategy.row2 c12 c23 c31 x)) =
+      (0, 0, 0)
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.rps_product_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.rps_product_rate (x : ObeliskV6.Bridges.Games.ThreeStrategy.V3) :
+    x.snd.fst * x.snd.snd *
+            (ObeliskV6.Bridges.Games.ThreeStrategy.field ObeliskV6.Bridges.Games.ThreeStrategy.rps x).fst +
+          x.fst * x.snd.snd *
+            (ObeliskV6.Bridges.Games.ThreeStrategy.field ObeliskV6.Bridges.Games.ThreeStrategy.rps x).snd.fst +
+        x.fst * x.snd.fst *
+          (ObeliskV6.Bridges.Games.ThreeStrategy.field ObeliskV6.Bridges.Games.ThreeStrategy.rps x).snd.snd =
+      0
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.product_invariants` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.product_invariants (x : ObeliskV6.Bridges.Games.ThreeStrategy.V3) :
+    x.fst * x.snd.fst * x.snd.snd =
+      (x.fst + x.snd.fst + x.snd.snd) / 3 * ((x.fst + x.snd.fst + x.snd.snd) / 3) *
+            ((x.fst + x.snd.fst + x.snd.snd) / 3) -
+          (x.fst + x.snd.fst + x.snd.snd) / 3 *
+            ObeliskV6.Forms.TracelessThree.s3 (ObeliskV6.Bridges.Games.ThreeStrategy.popY x) +
+        ObeliskV6.Forms.TracelessThree.det3 (ObeliskV6.Bridges.Games.ThreeStrategy.popY x)
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.not_commutator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.not_commutator (B : ObeliskV6.Forms.TracelessThree.M3)
+    (h1 : ObeliskV6.Forms.TracelessThree.Fixes B (1, 0, 0)) (h2 : ObeliskV6.Forms.TracelessThree.Fixes B (0, 1, 0))
+    (h3 : ObeliskV6.Forms.TracelessThree.Fixes B (0, 0, 1)) (h4 : ObeliskV6.Forms.TracelessThree.Fixes B (1, 1, 1)) :
+    B.a12 = 0 ∧ B.a13 = 0 ∧ B.a21 = 0 ∧ B.a23 = 0 ∧ B.a31 = 0 ∧ B.a32 = 0 ∧ B.a11 = B.a22 ∧ B.a22 = B.a33
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.rps_moves` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.rps_moves :
+    ¬ObeliskV6.Bridges.Games.ThreeStrategy.Rest ObeliskV6.Bridges.Games.ThreeStrategy.rps (1, 2, 0)
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.constant_fitness_linear` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.constant_fitness_linear (f x : ObeliskV6.Bridges.Games.ThreeStrategy.V3) :
+    (x.fst * f.fst, x.snd.fst * f.snd.fst, x.snd.snd * f.snd.snd) =
+      { a11 := f.fst, a12 := 0, a13 := 0, a21 := 0, a22 := f.snd.fst, a23 := 0, a31 := 0, a32 := 0, a33 := f.snd.snd }.app
+        x
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.resultant_foot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.resultant_foot (u v : Rat) :
+    Obelisk.SharedPorts.resultant ObeliskV6.Bridges.Games.ThreeStrategy.cornersAgent
+        (ObeliskV6.Bridges.Games.ThreeStrategy.footPoleAgent u v) =
+      -(u * v)
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.inside_iff_linked` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.inside_iff_linked (x : ObeliskV6.Bridges.Games.ThreeStrategy.V3) :
+    0 < x.fst * x.snd.fst ∧ 0 < x.snd.fst * x.snd.snd ↔
+      Obelisk.SharedPorts.Linked ObeliskV6.Bridges.Games.ThreeStrategy.cornersAgent
+          (ObeliskV6.Bridges.Games.ThreeStrategy.footPoleAgent x.fst x.snd.fst) ∧
+        Obelisk.SharedPorts.Linked ObeliskV6.Bridges.Games.ThreeStrategy.cornersAgent
+          (ObeliskV6.Bridges.Games.ThreeStrategy.footPoleAgent x.snd.fst x.snd.snd)
+  ```
+- `ObeliskV6.Bridges.Games.ThreeStrategy.third_edge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ThreeStrategy.third_edge (x : ObeliskV6.Bridges.Games.ThreeStrategy.V3)
+    (h1 : 0 < x.fst * x.snd.fst) (h2 : 0 < x.snd.fst * x.snd.snd) : 0 < x.fst * x.snd.snd
   ```
 
 ## Analysis

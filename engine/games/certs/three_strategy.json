@@ -1,0 +1,20 @@
+{
+ "candidate_not_rest": 0,
+ "conservation_failures": 0,
+ "count_histogram": {
+  "3": 601,
+  "4": 1712,
+  "5": 4512,
+  "6": 5568,
+  "7": 3232
+ },
+ "distinct_invariant_tuples": 2896,
+ "games": 15625,
+ "interior_inside": 2352,
+ "interior_outside": 7056,
+ "linking_mismatch": 0,
+ "reconstruct_failures": 0,
+ "rps_invariant_failure": 0,
+ "same_invariants_not_multiple": 0,
+ "zero_sum_with_interior_rest": 16
+}

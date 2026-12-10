@@ -53,3 +53,12 @@ is stable exactly when `κ = p − q < 0`; the Hessian is definite and blind to 
 588 with a repeated rest point, 182 with the third on the pole, 441 interior stable, 441 interior
 unstable, 700 with the third outside the mixes; the interior games carry 12 distinct cross-ratios
 up to inversion.
+
+`three_strategy.py` (fractions only) takes every zero-diagonal three-strategy game with payoffs in
+`-2..2` (15625 games). The corners, the edge rest points and the interior rest point are all fixed
+points of `Q(x) = x ∘ Ax`; 3232 games have all seven distinct. The three edge cross-ratios and the
+interior rest point reconstruct the game up to scale (2896 distinct invariant tuples, each a
+single game up to scale). Zero-sum games with an interior rest point conserve the relative entropy
+to it; rock-paper-scissors' conserved product is `m³ − m s + d` in the `n = 3` invariants; an
+interior rest point is inside the triangle exactly when it is linked on two edges. The Lean side
+is `ObeliskV6.Bridges.Games.ThreeStrategy`.

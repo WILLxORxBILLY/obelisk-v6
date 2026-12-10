@@ -168,6 +168,7 @@ import Guardrails.ObeliskV6.Bridges.FusionRings
 import Guardrails.ObeliskV6.Bridges.FusionShadow
 import Guardrails.ObeliskV6.Bridges.Games.Commutator
 import Guardrails.ObeliskV6.Bridges.Games.CrossRatio
+import Guardrails.ObeliskV6.Bridges.Games.ThreeStrategy
 import Guardrails.ObeliskV6.Bridges.Information.ChiSquare
 import Guardrails.ObeliskV6.Bridges.Information.CrossRatioOdds
 import Guardrails.ObeliskV6.Bridges.Information.EntropicOrder
