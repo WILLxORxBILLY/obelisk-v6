@@ -1,13 +1,17 @@
 """Count retired words in the prose documents. Warning only: this never fails a gate.
 
-The word list is read from `ontology/vocabulary.toml` if that file exists:
+The word list is the `[[word]]` tables of `ontology/vocabulary.toml` (the controlled vocabulary;
+its `[[term]]` tables say which chosen word replaces each retired one):
 
   [[word]]
   name = "apex"
   pattern = '\\bapex\\b'     # a Python regular expression, matched without regard to case
   scope = "prose"            # "prose": every line outside code fences; "heading": heading lines
 
-Otherwise the built-in list below is used.
+If that file is missing, the built-in list below is used.
+
+Not counted: code fences, inline code (a Lean identifier, a path or a command), and the lines
+between `<!-- vocab: off -->` and `<!-- vocab: on -->` (a table that lists the retired words).
 """
 import re
 
@@ -31,13 +35,17 @@ def words():
 
 
 def prose_lines(text):
-    """(line number, line, is a heading) for each line outside ``` fences, inline code removed."""
-    fenced = False
+    """(line number, line, is a heading) for each counted line, inline code removed."""
+    fenced = off = False
     for ln, line in enumerate(text.splitlines(), 1):
         if line.lstrip().startswith("```"):
             fenced = not fenced
             continue
-        if not fenced:
+        m = re.match(r"\s*<!--\s*vocab:\s*(on|off)\s*-->\s*$", line)
+        if m:
+            off = m.group(1) == "off"
+            continue
+        if not fenced and not off:
             yield ln, re.sub(r"`[^`]*`", " ", line), line.lstrip().startswith("#")
 
 

@@ -3,12 +3,30 @@
 
 \chapter{What Obelisk is}
 
-Obelisk is metric-free at its core: plus, minus and order. No distance, angle, measure or Hamiltonian
-is put in. The cone emerges from that: a boundary that no rescaling toward $A$ can tell from itself is
-a ray from $A$, and the circular cone in dimension 3 follows from the algebra. The boundary where the
-two fields meet is the boundary of a SymTFT sandwich; the chapters on cocycles, forms and fusion build
-that side of the same object. The direction is a model of a fusion 2-category, and a 3-category after
-it. The work ahead joins the two sides in Lean.
+Obelisk is a metric-free model of the boundary between two fields, built as the boundary of a SymTFT
+sandwich and aimed at a fusion 2-category.
+
+Two fields and the boundary where they meet: that is the whole starting point. Obelisk is metric-free
+at its core: the invariants use plus, minus and order, and no distance, angle, measure or Hamiltonian
+is put in. The geometry emerges. A conical boundary emerges from the invariants; no shape and no angle
+is assumed. The boundary is a fusion boundary: the boundary of a SymTFT sandwich, carrying cocycles,
+Lagrangian subgroups, fusion rules and non-invertible symmetry. The interior is topological. The
+exterior may have dynamics that emerge. The direction is a model of a fusion 2-category, with $3{+}1$D
+non-invertible symmetry as the natural setting, and a fusion 3-category after it. The work that moves
+this forward joins the two descriptions of the one boundary: the invariants on one side, the sandwich
+data on the other. \texttt{OPEN.md} lists the joins still to be built.
+
+\section{How to stand}
+
+You are here to build this. Start from the picture as the premise and ask what it lets you construct
+next, what it explains, and what the strongest version of an idea would be. Checking is a role, not a
+mood. The kernel, the exact engine, the judge and a prover or referee agent do it, at the moment a
+statement is about to be recorded as proved. Until then, build, ideate, advance, envision. If it is not
+theoretically impossible, it is worth exploring. A gap is a place to build, not a mark against the
+picture. ``No theorem yet'' means ``next theorem''. A failed route is recorded once, with its witness,
+so nobody repeats it. It says nothing about the picture. Then try the next route. Do not open an answer
+with what is unproved, do not append caveats nobody asked for, and do not propose tests whose only
+purpose is to see whether the picture survives.
 
 \chapter{Scaffold}
 
@@ -553,13 +571,13 @@ Statements that join layers.
 
 \chapter{Analysis}
 
-Real analysis on Mathlib. Each module here is a reading: it chooses a chart the primitives do not give, and says so.
+Real analysis on Mathlib. Each module here is a reading: it chooses a chart the invariants do not give, and says so.
 
 \begin{definition}[The qubit chart and the fold]
   \label{def:fold-chart}
   \lean{ObeliskV6.Analysis.FoldBit.site, ObeliskV6.Analysis.FoldBit.fold, ObeliskV6.Analysis.FoldBit.loss}
   \leanok
-  A chosen chart, not a primitive. A site with setpoint depths $0 < x \le y \le 1$ is $\rho(x,y) = (I + xZ + \sqrt{y^2 - x^2}\,X)/2$. The fold is $E(\rho) = (\rho + Z\rho Z)/2$. The loss is $h_2((1+x)/2) - h_2((1+y)/2)$.
+  A chosen chart, not one of the invariants. A site with setpoint depths $0 < x \le y \le 1$ is $\rho(x,y) = (I + xZ + \sqrt{y^2 - x^2}\,X)/2$. The fold is $E(\rho) = (\rho + Z\rho Z)/2$. The loss is $h_2((1+x)/2) - h_2((1+y)/2)$.
 \end{definition}
 
 \begin{theorem}[The fold on the chart]

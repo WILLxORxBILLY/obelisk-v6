@@ -1,16 +1,18 @@
 # OPEN: what is next to build
 
+Obelisk is a metric-free model of the boundary between two fields, built as the boundary of a SymTFT sandwich and aimed at a fusion 2-category. Stand as a builder: a gap is the next theorem, and a closed route is recorded once with its witness (`AGENTS.md`).
+
 `WALL.md` lists what is proved. This file lists what comes next, starting with the joins between
-the primitives, the emergent cone and the sandwich data. Each item names the module whose header
+the invariants, the emergent boundary and the sandwich data. Each item names the module whose header
 says the same.
 
-## Between the primitives and the cited mathematics
+## Between the invariants and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion
   ring) with an object of `Obelisk/` without a declared choice. Five files under `ObeliskV6/Bridges/`
   join the libraries under stated choices or cited hypotheses: `Bridges.Meridian` (a grid of levels
   on one meridian), `Bridges.CellKernel` (missing squares on that grid), `Bridges.Exchange` (a
   labelling of grid points by `ℤ/n ⊕ ℤ/n`), `Bridges.IsingExchange` (taking `Cited.ENO.GradeOneClass`),
-  and `Bridges.PermanentBridge` (linking `Readings.NullPermanent` to `Tables.perm`). The primitives
+  and `Bridges.PermanentBridge` (linking `Readings.NullPermanent` to `Tables.perm`). The invariants
   give order and no group law.
 - Under that labelling the boundary is the diagonal and is not a Lagrangian subgroup
   (`Bridges.Exchange.diagonal_not_isotropic`). So "a Lagrangian subgroup is a way the two fields
@@ -25,12 +27,12 @@ says the same.
   `ObeliskV6.Tables`, whose split is on the full square; the two counts are compared in the
   module header, not in a theorem.
 
-- A join with no grid and no labelling (`Analysis.Substrate.PairingSpace`): the emergent cone's
-  law `spin3Law` is exactly the real symmetric operators on the two-dimensional pairing space of
+- A join with no grid and no labelling (`Analysis.Substrate.PairingSpace`): the law of the
+  emergent boundary, `spin3Law`, is exactly the real symmetric operators on the two-dimensional pairing space of
   the Ising line `N` (four endpoints, one basis vector for each channel of `N ⊗ N = 1 + ψ`), with
   the symmetrised operator product (`pairingOp_mul`), identity as unit, half the operator trace
   as trace and the determinant as norm. The two channel projectors are the two idempotents of one
-  meridian plane and lie on the boundary of the cone (`channels_frame`). Changing which endpoints
+  meridian plane and lie on the emergent boundary (`channels_frame`). Changing which endpoints
   go together is conjugation by the Ising recoupling matrix, an automorphism of the law that
   carries one meridian to the one at a right angle (`pairingOp_repair`, `repair_isAut`,
   `repair_channels`). The Ising fusion rules hold in the law with `1 ↦ e`, `ψ ↦ σ_z`,
@@ -41,7 +43,7 @@ says the same.
   with complex recoupling data, where the law is the four-dimensional one of `abelian_needed`.
 
 - The two pairing mirrors (`Analysis.Substrate.PairingMirrors`): for a line with two fusion
-  channels and quantum dimension `d`, each way of pairing four endpoints gives a mirror of the cone,
+  channels and quantum dimension `d`, each way of pairing four endpoints gives a mirror of the emergent boundary,
   and the two mirrors meet at an angle of cosine `2/d² − 1` (`recouplingOf_conj`,
   `pairingOp_mirrorAxis`, `pairRotation_apply`). For the Ising line they are at a right angle and
   their product is the half-turn (`pairRotation_ising`). With `d² = 2 + t`, twice the cosine of
@@ -55,9 +57,9 @@ says the same.
   (`~/Developer/lean-push/pairing-mirrors`, the conjecturer bot's claim, run at levels it did not
   use). **Next:** the levels `k = 4, 8`, where the cosine of the double angle is `−7/9` and `−3/5`
   (rational and not in `{0, ±1/2, ±1}`); and the same statement as "no power of `pairRotation` is
-  the identity". With those, in this family only the Ising line gives the cone a finite symmetry.
+  the identity". With those, in this family only the Ising line gives the emergent boundary a finite symmetry.
 
-## About the primitives
+## About the invariants
 - `Obelisk.Readings.CellPermanent` and `CellRadical` prove that on tables of total zero on the
   cells, the null directions of `σ₂` are exactly the multiples of `hook`, for every `n ≥ 3`, and
   that over all tables on the cells they are exactly the combinations of `topRow` and `hook`. The
@@ -71,18 +73,18 @@ says the same.
   elementary permanent coefficients `σ_k` (`k ≥ 2`).
 - `Obelisk.Readings.CellTouching` tries the touching rules that use only the setpoints (intervals
   meet; a shared setpoint depth). Under both, every two cells are two steps apart, so the
-  commutator cone says nothing after two commutators. A cone exists once a scale is chosen:
+  commutator cone says nothing after two commutators. A commutator cone exists once a scale is chosen:
   grid levels (`grid_cone_commutes`), or a touching ratio `ρ` (`Obelisk.Readings.ScaleCone`).
   The ratio rule removes no cell, is unchanged by every rescaling toward `A` (the continuous
-  family, no discrete levels), and gives a cone in scale: `k` commutators reach at most a factor
+  family, no discrete levels), and gives a commutator cone in scale: `k` commutators reach at most a factor
   `ρ ^ k` in each setpoint depth, so `A` is reached in no finite number of steps. The value of
-  `ρ` is not given by the primitives.
-- `Obelisk.SwapFields` is stated for fields on all points. It is not restricted to the cone and
-  the cells, and says nothing about which fields occur.
+  `ρ` is not given by the invariants.
+- `Obelisk.SwapFields` is stated for functions on all points. It is not restricted to the closed
+  region `C` and the cells, and says nothing about which functions occur.
 - `Obelisk.ScaleGauge` derives the ray shape of the boundary from invariance under rescaling about
   `A`. It takes the boundary as a graph `r = φ(d)` over depth, one per meridian. It does not
   derive why there is a boundary, nor the invariance itself: that is the reading of `A` as the
-  centre of a scale gauge.
+  centre of the rescalings.
 - The rescalings form a continuous family (`contract c`, `0 < c ≤ 1`). A fixed factor (for
   example `1/2`) gives shells by powers of that factor. One factor gives self-similarity, not a
   fractal with a non-integer dimension; that would need two or more contractions. Nothing here
@@ -93,7 +95,7 @@ says the same.
   `Obelisk.ScaleGauge`). Statement 6 (volume ratios) needs measure and is not. Statement 7 (a
   Euclidean metric from the log-barrier): `Analysis.LogBarrier` proves only that at unit slope the
   second partials of `−log(D² − r²)` at `(1, 0)` form `2 · I`. Not proved: the Fréchet Hessian,
-  any other point, and that this Hessian is the cone's metric. The v5 file was not read.
+  any other point, and that this Hessian is the metric of the closed region `C`. The v5 file was not read.
 - Every Lean file of obelisk-v5 `main` (`cfbdb4f`) is now here, with the Lean files of v5 PRs #70
   and #71, of the branch `claude/project-thread-m20e8n`, and of the v5 locality workspace
   (`Readings/Pairing/`; see `README.md`). The Lean of obelisk-v3 is here as
@@ -106,14 +108,14 @@ says the same.
   replace them), v1's older originals and `formalization/` copies, and the October research Lean
   tests (`Deep`, `Deep2`).
   Still not here: the v3 footprint coupling. None of the v1 or v3 modules is stated on
-  `Obelisk/Primitives.lean`; restating any of them on the primitives is open, one by one.
+  `Obelisk/Primitives.lean`; restating any of them on the invariants is open, one by one.
 
 ## Analysis: the Bethe permanent
 - Proved: the Bethe permanent of an `n × n` matrix and its existence (`BetheN`); the support lemma
   and deletion off `M(A)`; relabelling; block multiplicativity of `per` and `bethe`; Theorem A,
   "if" (`BetheBlock.perm_eq_two_pow_mul_bethe`); the cycle lemma and `bethe = max(w₁, w₂)` on a
   single cycle (`BetheCycle`). The 2×2 pieces are in `Bethe`. The symmetric block
-  `D·I + r(cos θ σ_z + sin θ σ_x)` has `ad − bc = D² − r²`: equal weights exactly on the cone
+  `D·I + r(cos θ σ_z + sin θ σ_x)` has `ad − bc = D² − r²`: equal weights exactly on the lines
   `r = ±D`, a cone in the plane of the matrix's own entries, not the boundary of `Obelisk`.
 - Proved with one cited hypothesis, `BetheCited.NarangPerkins45` (Narang–Perkins
   arXiv:2608.31061, Lemma 4.5): Theorem A, "only if"
@@ -126,7 +128,7 @@ says the same.
 - Not in Lean: the permanent of a single cycle.
 ## Readings in Analysis
 - `Analysis.FoldBit` chooses the qubit chart: a site `(x, y)` is `(I + x Z + √(y² − x²) X)/2`.
-  The primitives do not give this chart; nothing here says it is the right one or the only one.
+  The invariants do not give this chart; nothing here says it is the right one or the only one.
   The fold `(ρ + Z ρ Z)/2` sends the site `(x, y)` to `(x, x)`. Proved: the loss
   `h₂((1+x)/2) − h₂((1+y)/2)` is `≥ 0`, is `0` only at `x = y`, is `< log 2` for `0 < x`, and has
   zero cell mass; the matrix facts and the eigenvalues `(1 ± y)/2`. Not in Lean: von Neumann
@@ -139,7 +141,7 @@ says the same.
   `QuadraticLaw E` (`x² = 2τ(x)x − q(x)e`), it proves `u ∘ v ∈ ℝ e` on `ker τ`,
   positive-definiteness of the trace bilinear form, operator-trace identity
   `Tr(L_{x ∘ y}) = dim E · metric` (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`,
-  `trace_leftMul_mul`, `leftTraceForm_eq_trace_leftMul_mul`), cone angle `cos² θ = 1/2`
+  `trace_leftMul_mul`, `leftTraceForm_eq_trace_leftMul_mul`), idempotent angle `cos² θ = 1/2` in the derived metric
   (`unit_idempotent_cos_sq`), equal-length orthogonal exterior setpoint arms
   (`setpoint_arm_norm_sq`, `setpoint_arm_orthogonal`), arbitrary-dimension convex polarity
   `CylinderBall = (ConeBall)°` (`cylinder_iff_polar`), flat lateral first fundamental forms
@@ -152,7 +154,7 @@ says the same.
   extraction `τ(x) = Tr(L_x) / dim E` from the pure subspace condition
   `∀ x, ∃ a b : ℝ, x² = a • x + b • e` with `e ≠ 0` (`SubspaceQuadraticLaw.toQuadraticLaw`,
   `trace_leftMul`, `SubspaceQuadraticLaw.trace_eq_normalized_leftMul_trace`), and an explicit
-  apex-centered meridian bridge to `Obelisk/Primitives.lean` (`PrimitivesBridge`: `meridianField`
+  meridian join, centred at the point `A`, to `Obelisk/Primitives.lean` (`PrimitivesBridge`: `meridianField`
   maps `Obelisk.apex` to `0`, identifies `Obelisk.swap` with Jordan multiplication `L(μ θ)`
   (`meridianField_swap_eq_mul`), classifies `InInterior` (`J.norm > 0`), `OnLateralInterface`
   (rank-1 `c₊` ray, `J.norm = 0`), `IsCell` (`J.norm ≤ 0`), and `InStrictExterior`
@@ -160,7 +162,7 @@ says the same.
   `no_bilinear_mul_for_l1PlanewiseSquare` showing the `ℓ₁` square-pyramid planewise square map
   satisfies `sq x ∈ ℝ e + ℝ x` globally yet admits no bilinear product).
   Scope / not in Lean here: `Obelisk/Primitives.lean` indexes meridians by a bare type `Θ` with no
-  cross-meridian linear structure, so linear primitives and pooled readings alone underdetermine
+  cross-meridian linear structure, so linear invariants and pooled readings alone underdetermine
   cross-meridian bilinearity (`mul_add`); deriving `QuadraticLaw` from a convex cone with unit `e`
   requires an added cross-meridian symmetry hypothesis (e.g. boundary-ray transitivity of cone
   automorphisms fixing `e`, via compact-stabilizer Haar averaging), and `1 : 2 : 3` (`1 : d : d + 1`
@@ -247,7 +249,7 @@ says the same.
     2. **`S_C` is non-symmetric and non-interlacing**: the Schur update `− C_IO P_O^{-1} P_I` has rank `≤ n − 1`, is supported on row `p = n − 2`, and couples boundary indices globally, breaking self-adjointness, Sturm eigenvalue interlacing, and global interval separation (`engine/arena/certs/pbh/REPORT.md`).
     3. **Rayleigh bounds, uncoupled 1D mass balance, raw-mass `triP`, higher flat moments, and raw Green's form do not close two-sheet joint PBH**: at `n = 6`, the `sheetLE` spectrum reaches `≈ −7.59`; the coupled 1D mass-balance system `(S, C, δ)` alone has `2n` equations in `3n − 1` unknowns; `triP_eq_raw_masses` shows `triP` weights cells by raw mass (not `1/vol`) and is annihilated by mean-zero 2-cycles; higher `q`-moments along flat rows do not close because vertical flux introduces a new moment field; raw Green's form `(L_E u)·v − u·(L_I^T v)` does not cancel into a pure boundary/sensor form; and for `n = 3..6` both `χ(L_E)/x` and `χ(L_I^T)/x` are full-degree `n(n + 1)/2 − 1` irreducible polynomials over `ℚ` (with strictly higher `(2n − 1)`-adic denominators on `L_E` than `L_I^T`, e.g. `5² vs 5¹`, `7³ vs 7¹`, `11⁵ vs 11¹`).
     4. **Outer-layer deletion is not an induction step** (`exact over Q at sizes` `n = 4, 5, 6`, `g = 0`; `engine/arena/check_certs.py` `check_outer_layer_deletion_fails`): deleting every site with an index `n − 1` does not leave `Cone3D(n − 1)`. Off the diagonal the inner block of `L_0` equals the smaller generator, so no scalar can repair it, and on the inner face the diagonals differ by the deleted link (at `n = 4`, site `("E", 2, 0)`: `−3` against `−9/5`). The Schur complement of the outer block adds return paths between non-neighbours (into `("I", 0, n − 2)` from `("I", 2, n − 2)`: `16/159` at `n = 4`, `104/3033` at `n = 5`, against `0`). The inner bins of the sensor still read outer sites. Not proved for every `n`.
-    5. **The free radial chain's modes (the Legendre recurrence) are not eigenvectors of `Cone3D`** (exact at `n = 4`, `g = 0, 1, 4`, symbolic in the eigenvalue; `check_legendre_not_eigenbasis`): lift a non-constant mode of the free radial chain to the cone as a density of radius alone, with eigenvalue `λ ≠ 0`. At the interior half of the apex cell `("I", 0, 0)`, which has no radial link, the lift is nonzero and `L u = 0`; at `("E", 0, 0)` the rate is `λ`, and at `("I", 0, 1)` it is `(1 + g) λ`. So the lift is not an eigenvector at any of the three partner strengths. Off the diagonal the radial departure rates do equal the free chain's; on a diagonal half they are twice it.
+    5. **The free radial chain's modes (the Legendre recurrence) are not eigenvectors of `Cone3D`** (exact at `n = 4`, `g = 0, 1, 4`, symbolic in the eigenvalue; `check_legendre_not_eigenbasis`): lift a non-constant mode of the free radial chain to the grid as a density of radius alone, with eigenvalue `λ ≠ 0`. At the interior half of the cell at `A`, `("I", 0, 0)`, which has no radial link, the lift is nonzero and `L u = 0`; at `("E", 0, 0)` the rate is `λ`, and at `("I", 0, 1)` it is `(1 + g) λ`. So the lift is not an eigenvector at any of the three partner strengths. Off the diagonal the radial departure rates do equal the free chain's; on a diagonal half they are twice it.
     6. **A prime in `(n, 2n − 1]` does not separate the two sheet spectra, by Newton-polygon slopes or by residues** (`exact over Q at sizes` `n = 3..25`, `g = 0`; `engine/arena/certs/s2/newton_probe.py`, `REPORT.md` and log beside it; `n = 3, 4, 5` rerun by `check_certs.py` `check_s2_bertrand_prime_route_fails`). The kill rules were written into the script before its first run. Write `f_E = χ(L_E)/x`, `f_I = χ(L_I^T)/x`. *Slopes:* at every `n` in `3..25` and every prime `p` in `(n, 2n − 1]` (83 pairs), both `f_E` and `f_I` have roots of `p`-adic valuation `−1` and roots of valuation `0`, so no such prime separates the two root sets by valuation. First witness `n = 3`, `p = 5`: root valuations `{−1: 2, 0: 2, 1: 1}` on `f_E` and `{−1: 1, 0: 4}` on `f_I`. The different powers of `p` in the denominators recorded in obstruction 3 (`5²` against `5¹`) are these counts; they are not a separation. *Residues:* at 73 of the 83 pairs the residual polynomials at valuation `0` have a common factor over `F_p` (at `n = 3`, `p = 5`: both numerators have the root `−1` modulo 5). The 10 pairs where every shared valuation has coprime residual polynomials all have `p = 2n − 1` (`n = 6, 7, 9, 10, 12, 15, 16, 19, 22, 24`); `p = 2n − 1` is prime and still fails at `n = 3, 4, 21`; and at every `n` with `2n − 1` composite (`5, 8, 11, 13, 14, 17, 18, 20, 23, 25`) no prime in the interval works. This is not obstruction 1: there one prime was fixed for all `n`; here the prime moves with `n`. What would reopen it: an invariant finer than the first-order residue at one prime, or a different family of primes. Not proved for every `n`.
 
 ## Cited, with no Lean statement
@@ -269,9 +271,9 @@ says the same.
   proof sketch and exact counts to `T = 20,000`; re-checked at five slopes on 7 December. Not in
   Lean. Related results exist (lattice points in 3D bodies with lines of zero curvature: Krätzel,
   Nowak, Popov); whether this formula is among them is not checked. It needs two structures the
-  primitives do not have: a round cross-section (`x² + y²`) and a lattice. A lattice fixes the
+  invariants do not have: a round cross-section (`x² + y²`) and a lattice. A lattice fixes the
   ratio of radial and vertical units, which `Obelisk/ScaleGauge.lean` proves is a choice of unit;
-  so the slope that the deficit singles out is a fact about that choice, not about the cone.
+  so the slope that the deficit singles out is a fact about that choice, not about the boundary.
 
 ## Structure
 - Two more sums beside `Sums.S`: `Tables.S` (over `Int`; `Tables.S_eq_Sums` states they are
@@ -288,10 +290,10 @@ says the same.
 
 Results, candidates and questions from obelisk-v1 to v5, the v5 research notes and the open pull
 requests. Nothing here is proved in this repository unless a module is named. Tags: *cited*
-(established mathematics), *candidate* (a formal candidate bridge), *reading*.
+(established mathematics), *candidate* (a formal candidate join), *reading*.
 
 ### Symmetry and fusion
-- The Pontryagin-square / discrete-theta data of the walls (Lagrangian subgroups of `A ⊕ Â`).
+- The Pontryagin-square / discrete-theta data of the gapped boundary conditions (Lagrangian subgroups of `A ⊕ Â`).
   Only the counts are here (`Forms.Hyperbolic`, `Forms.Bilinear`).
 - The signed swap `(a, α) ↦ (α, −a)` and the plain swap are in `Readings.Block` for one copy of
   `ℤ/n`. For a general finite abelian `A`: not done.
@@ -315,16 +317,16 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - Which braided structures on ℤ/2 are symmetric, and the one fermion: now in Lean
   (`Cocycles.SymmetricZ2`, from a 6 December report on arXiv:2411.05907 Theorem B). Theorem B
   itself stays cited.
-- *Candidate*: if the cone continued past `A`, the mirror would become a two-branch line of
+- *Candidate*: if the boundary continued past `A`, the mirror would become a two-branch line of
   quantum dimension 2 (Bhardwaj–Tachikawa, §5.3, as read in the v5 notes). The group theory it
   rests on is in Lean (`Readings.MeridianSymmetry`: the order-8 reflection group, the half-turn
   subgroup not normal, the three double cosets of sizes 2, 2, 4); the line itself is not.
 - Bulk from boundary through the enriched centre (arXiv:2606.19137), and the question whether two
-  histories with the same seam shape that a later probe tells apart are the same state.
+  histories with the same boundary shape that a later probe tells apart are the same state.
 - The entropic order parameter of JHEP06(2026)083. Its fusion data is cited in `Fusion.Ising` and
   `Cocycles.Hexagon`; the entropic part is not used.
 - What `Readings.CliffordCube` is for. Its source branch is named `codex/clifford-cone`, but the
-  file states no link to the cone. It proves that weighted Huang matrices on the n-cube are
+  file states no link to the boundary. It proves that weighted Huang matrices on the n-cube are
   linear, symmetric, and square to `|v|²·I` (Huang 2019, with all weights 1). A reading on cells
   is not stated.
 - Whether the setpoint matchings of `Readings.SetpointPairing` and the fusion channels of
@@ -336,19 +338,19 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 ### Locality and dynamics
 - Lieb–Robinson on the fields. `Readings.Locality` and `Readings.CellTouching` are about cells.
   The analytic bound for a given interaction graph (*cited*: Lieb–Robinson; Hastings) is not in
-  Lean. Which graph the fields give is open: the setpoint-only rules give no cone
+  Lean. Which graph the fields give is open: the setpoint-only rules give no commutator cone
   (`CellTouching`); a ratio rule gives one (`ScaleCone`). *Candidate*: `ρ` is a unit of the
-  scale gauge, as the slope is, and not a free parameter.
-- No law of time is chosen by the primitives (heat transport and unitary evolutions are carried only
+  rescaling toward `A`, as the slope is, and not a free parameter.
+- No law of time is chosen by the invariants (heat transport and unitary evolutions are carried only
   as declared readings in `Obelisk/Readings/` and `engine/`).
 
 ### Readings that need a metric or a measure
-- The interface turns by `(2 − √2)π` once round the axis, concentrated at `A`; the two holonomy
-  axes (surface normal, generator) agree exactly at slope 1. *Candidate*: this is the number of
+- The boundary turns by `(2 − √2)π` once round the axis, concentrated at `A`; the two holonomy
+  axes (normal to the boundary, generator) agree exactly at slope 1. *Candidate*: this is the number of
   the gauge at `A`. Rival: a flat ring with a flux at `A`, separated by the spacing of exponents.
 - At `A`: solid-angle ratio `1 + √2` between the two fields; the contact at `A` reflects with
   amplitude `tan(π/8)` (`R² = 3 − 2√2`); scaling exponents `4.40533, 8.44711`.
-- The cone from the gradient of the boundary: `xz` carries zero flux through `x² + y² = k²z²`
+- The shape from the gradient of the boundary: `xz` carries zero flux through `x² + y² = k²z²`
   exactly when `k² = 1`. Now in Lean as a reading (`Readings.SealedJordan.only_unit_law_seals`,
   `sealed_iff`; v5 PR 71). Not shown: that a boundary which seals some mode must be a cone.
 - Volume laws: `(1 − h)/r` uniform on the exterior cells (so `−log` of it is `Exp(1)`); slice
@@ -363,7 +365,7 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - The general fold identity: for inverse metric `[[α, β], [β, α]]` the hidden term is
   `α(x F_y − y F_x) + β(x F_x − y F_y)`; in invariant form `F_y/y − F_x/x = 2(x² − y²) ∂_p Φ`.
 - Arena tests named but not run: a polarity ring at two depths; one interior–exterior link at the
-  apex cell against mid-boundary (`1/n` against `1/log n`); refinement toward `A` for the exponent
+  cell at `A` against mid-boundary (`1/n` against `1/log n`); refinement toward `A` for the exponent
   `4.405`; the fold in the angular sectors `m = 1/2, 0, 3/2`.
 - The fold as `|M|` in the matrix chart; the folded heat table is indivisible (Barandes's sense);
   no partner split makes the fold Markov, and the residual is a difference of inverse-square
@@ -377,11 +379,11 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   of the matrix chart. *Candidate*, not stated in Lean.
 - Kinematic space (Czech et al., arXiv:1505.05515) already has intervals as points, the two null
   arms and the mixed second difference (`Obelisk.Plaquette`, `Obelisk.BandInversion`). What it
-  does not have: the fold as a conditional expectation (`Analysis.FoldBit`), a cone norm that is
-  not quadratic (`Obelisk.BaseNorm`), a cone that is an output (`Obelisk.ScaleGauge`), and a
+  does not have: the fold as a conditional expectation (`Analysis.FoldBit`), a norm of the closed region `C` that is
+  not quadratic (`Obelisk.BaseNorm`), a boundary shape that is an output (`Obelisk.ScaleGauge`), and a
   topological interior (not here).
 
-### Statements about the primitives from obelisk-v1 to v3 (no metric needed)
+### Statements about the invariants from obelisk-v1 to v3 (no metric needed)
 - Now in Lean (carried from v5): recovery on fibres (`Obelisk.Recovery`), blindness that lasts
   (`Readings.BlindEvolution`), the gain-free cross-ratio (`Obelisk.EndpointGains`), the dual
   norms (`Obelisk.DualNorms`), the interior-gradient change (`Readings.InteriorGradients`), the
@@ -424,49 +426,49 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   entry at row 1, column 3 has `per = 4`, `bethe = 1` (ratio `√2⁴`) but does not split. A line in
   one session's chat gave the wrong condition ("every plaquette zero"); `J₄` (ratio 2.9596 < 4)
   and `[[1, 2], [2, 3]]` (1.75 < 2) refute it. No file held that line.
-- The block in the cone's own unit `[[1 − h, k·r], [k·r, 1 − h]]`, `k = 1/m`: `bethe = baseNorm²`
+- The block in the boundary's own unit `[[1 − h, k·r], [k·r, 1 − h]]`, `k = 1/m`: `bethe = baseNorm²`
   and `per/bethe = 2` exactly on `r = m(1 − h)` at every slope (hand check; *candidate*).
 
 ### From obelisk-v5's pages (obelisk-v5 main `cfbdb4f`, private)
-All of these need a field law, a metric or a host, which v6's primitives do not give. Grades are
+All of these need a field law, a metric or a host, which v6's invariants do not give. Grades are
 v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelisk-v5 `arena/`).
 - Single-port ceiling (*proved on paper*; classical: Stieltjes, Cauer, Gantmacher–Krein,
   Gauss–Radau, *cited*): one reciprocal port with a zero atom is reproduced by a positive chain
   of `⌈k/2⌉ + 1` nodes (equal heat reads) or `k + 1` (any `k` linear reads). Lean core:
   `Readings.Ceiling`. A block chain (block Lanczos, hand proof) also covers different send and
-  read sites, so those separate the cone only from a restricted rival class.
+  read sites, so those separate the cone host only from a restricted rival class.
 - Two-site cell (*computed*): drive one setpoint, read the other; some cells have non-real
-  transfer zeros on every connected host (`−4.382 ± 0.519i`, `−1.019 ± 0.303i` on Cone3D(4),
+  transfer zeros on every connected host (`−4.382 ± 0.519i`, `−1.019 ± 0.303i` on `Cone3D(4)`,
   pads 1→2). Positive chains and trees with point pads have only real zeros. Flat sheets share
   it, so it shows "not 1-D", not "cone". Next: a declared planar-network rival class
   (Curtis–Ingerman–Morrow) or a two-port ceiling.
 - The coupling at `A` as one family (*computed*): conductivity contrast `κ` keeps a
-  non-integer exponent that moves with `κ` (45°, sector one: 0.892739 at `κ = 2`, 0.726275 at
+  non-integer exponent that moves with `κ` (slope 1, sector one: 0.892739 at `κ = 2`, 0.726275 at
   `κ = 100`); a finite contact conductance flows to the sealed exponents (crossover at `ρ ~ R`); a
   bounded δ flows to welded; the scale-free `c/ρ` gives 1.1438 at `c = −1` and turns complex past
   `c* ≈ 0.337`. Near the weld, three sector exponents tell δ, series resistance and contrast apart;
   the three-sector invariant tends to 5/6 near equal conductivity, between 5/8 and 10/9.
-- Sealed exponents at 45° (*computed* four ways; Kondratiev, Kozlov–Maz'ya–Rossmann, *cited*):
+- Sealed exponents at slope 1 (*computed* four ways; Kondratiev, Kozlov–Maz'ya–Rossmann, *cited*):
   interior `m = 0, 1, 2`: 4.40533, 2, 3.63324; exterior: 3.61178, 0.72179, 1.77561; flat 2, 1, 2.
-  Interior `m = 1` is 2 only at 45° (*proved on paper*). *Candidate, possibly new*: 45° is the only
+  Interior `m = 1` is 2 only at slope 1 (*proved on paper*). *Candidate, possibly new*: slope 1 gives the only
   circular cone with a nonconstant harmonic-polynomial sealed mode of degree ≤ 2. With a fixed-value
   top face, sector one gives 2 for sealed and welded alike.
 - Sealed fold memory (*proved on paper*, smooth): the fold-safe class is the functions of distance
-  from `A`, constant at the outer wall; only constants off 45°; a nonzero δ contact leaves only the
+  from `A`, constant at the outer face; only constants off slope 1; a nonzero δ contact leaves only the
   zero drive. Energy ratios 27/1445 and 133/7481 on all three hosts. v5's decisions 6–7 hold for
   the amplitude (Rogers–Pitman) fold only; under the volume-weighted fold, weight `r²` still leaks.
 - To prove: the sealed pooled cone–flat gap 0.0028389 is positive.
-- Grazing: the echo's `k^(−1/4)` is the law of grazing `A` (a 50° cone gives the same), not a 45°
+- Grazing: the echo's `k^(−1/4)` is the law of grazing `A` (a 50° cone gives the same), not a slope-1
   signature (Babich–Dement'ev–Samokish–Smyshlyaev 2000, *cited*). Lead:
   `Δθ_graze(α) = 2π − 2 arccos(−cot²α)` reads the half-angle without depth; needs a frozen test.
 - Did not survive in v5: `α` as a cone effect; the counts 19/71/271 as a fingerprint; the
-  scan-line kernel as an apex effect; the sealed cylinder as a rival.
+  scan-line kernel as an effect of the point `A`; the sealed cylinder as a rival.
 - Write, reset, return (*exact at stated size*): the unwritten cells 12 and 34 read opposite
-  preferences on the cone; held-out prediction of a fifteenth write; the native bulk cap (0 against
+  preferences on the cone host; held-out prediction of a fifteenth write; the native bulk cap (0 against
   ≥ 1/3888) is erased by every instantaneous endpoint-port host. The four-bin opposite signs
   vanish at 8, 16, 32 bins.
 - v3's one sealed matched-rival memory test (`hysteretic_relation`) failed: Kalman and echo-state
-  rivals won 5 of 5. v3's `gradient_budget_probe` predicts exponent 1 on the cone, 0 on the
+  rivals won 5 of 5. v3's `gradient_budget_probe` predicts exponent 1 on the cone host, 0 on the
   cylinder: not pre-registered.
 - v5's decision menu (items 1–23: contact, clock, isotropy, `A`, top face, body, direction on Γ,
   continuation past `A`, zero weight, measures, instruments, the comparison rule, nonlinear or
@@ -475,12 +477,12 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
 - Unmerged v5 branches (results pending ratification in v5; all on GitHub in obelisk-v5):
   - `codex/return-identification`: a four-pad rival matches every isolated two-pad sweep but
     moves the joint current contrast from −1/3 to −2/5 (the missing reading is a mutual
-    conductance); a signed four-bin surface pairing contrast, strictly positive on the cone under
+    conductance); a signed four-bin pairing contrast on the boundary, strictly positive on the cone host under
     the homogeneous normal-dipole law and zero at leading order for flat sheets and cylinders with
-    remote grounded walls; the cone opening from two surface pads; one empty-pad calibration fixes
+    remote grounded outer faces; the opening of the cone host from two pads on the boundary; one empty-pad calibration fixes
     a uniform contact stiffness. The blind trial's coarse-to-fine forecasts failed.
   - `codex/capacity-blind-run`: blinded capacity dry run at four bins; settling qualification
-    caught both slow-ballast controls; both cones exceeded the connected interval.
+    caught both slow-ballast controls; both cone hosts exceeded the connected interval.
   - `codex/one-pulse-thermal-cut`: an all-time upper bound for a calibrated connecting path and a
     lower bound for separated pads; one remote thermometer separates connected from sealed with a
     sharp minimum heat budget (insulated model).
@@ -488,33 +490,33 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
     switched positive-contact model; ceiling 3.000001 per unit heat at either pad (16, 32 bins).
   - The encounter loop (*computed*, 5 December; unreviewed). Two results on one task (one unknown
     qubit; whether X or Z is wanted is told only after the write). They use different hosts and
-    different baselines, so both can hold, and neither shows a cone beating coherent memory.
+    different baselines, so both can hold, and neither shows a cone host beating coherent memory.
     Both are simulations. The memory baseline of (2) keeps its coherence while it waits: storage
     dephasing and loss are not modelled, so the negative holds only against an ideal memory.
-    (1) First: on the equal-half cone, one selected policy scores 75.13 % against the 75 %
+    (1) First: on the equal-half cone host, one selected policy scores 75.13 % against the 75 %
     ceiling for measuring early and keeping one classical bit. The same file names an ideal intact
     quantum memory (85.36 %) as the stronger rival (`backup/codex-encounter-loop-20261205`,
     `arena/encounter_loop/README.md`). (2) Second, citing (1): on MonotoneNull (not a cone), with
     13 noisy simulated devices, ordinary coherent two-mode memory (83.18 %) won all 2,496 matched
-    accuracy/resource comparisons. No cone was in that matched comparison. At 2,000 calibration
+    accuracy/resource comparisons. No cone host was in that matched comparison. At 2,000 calibration
     counts every native fit there beat the 75 % early-measurement ceiling. (2) is in the owner's Codex research folder
     (`2026-12-04-obelisk-loop/MATCHED-COMPARISON-VERDICT.md`), not in any commit.
   - `codex/four-block-pairing` (pushed 7 December): the four-block odd ℤ/4 gluing codes, 935 orbits,
-    7 with perfect matchings in both chiralities, and a boundary-pair bridge. Only the
+    7 with perfect matchings in both chiralities, and a boundary-pair join. Only the
     supersymmetric stratum had a fresh reviewer.
   - `codex/edge-parity` (pushed 7 December): walk parity for cube and strict mirror edges, now
     `Obelisk/Readings/EdgeParity.lean`.
   - `backup/codex-encounter-loop-20261205` (unreviewed snapshot): a direct four-pad imprint
     survives write/reset/hold/return on all eight hosts but loses to a calibrated immediate
-    receiver; one open cross probe reveals the hidden coupling bit; cones keep more history
-    directions than flat (44 against 24) but a small generic receiver dominates; a balanced
+    receiver; one open cross probe reveals the hidden coupling bit; cone hosts keep more history
+    directions than flat ones (44 against 24) but a small generic receiver dominates; a balanced
     four-mode encoding keeps 8/9 of the input after one write/reset on every host.
   - `backup/codex-setpoint-ports-20261205`: a later snapshot of `codex/return-identification`.
   - `claude/foundations`: a record of the owner's earlier statements and a 19-item ballot of
     standing labels, unsettled. v6 takes none of them.
 
 ### From obelisk-v3's open pull requests #16–#22 (notes on private obelisk-v5 branch `archive/v6-private-notes-20261207`; not merged in v3)
-v3's geometry, not the locked primitives. Agent work of 5 December; none reviewed.
+v3's geometry, not the locked invariants. Agent work of 5 December; none reviewed.
 - #19: on either hemisphere, v3's Mapping A is a volume-preserving bijection from the Bloch
   half-ball onto the cell domain; Hilbert–Schmidt qubit states push forward to uniform volume, two
   to one. *Computed* (Jacobian check). Same family as `Readings.VolumeLaws`.
@@ -526,14 +528,14 @@ v3's geometry, not the locked primitives. Agent work of 5 December; none reviewe
 - #22: one involution `g ↦ −g` explains three sign ceilings (gauge: blind; time reversal: the
   sign is the arrow of time; reflection: the sign is the even–odd dependence); cost law
   `f(T) ≤ I ≤ f(√(1−F))` (*argued*). Sealed real-data test (USGS, 19 sites): *mixed*, as forecast.
-- #18 and #21: in `(log r, log D)` the contraction is a translation, the swap a mirror, and they
+- #18 and #21: in `(log r, log D)` the rescaling toward `A` is a translation, the swap a mirror, and they
   commute: the symmetry is `(scalings) × ℤ/2`, not dihedral. Now in Lean:
   `ObeliskV6/Analysis/V3/Canon/LogChart.lean`, `ObeliskV6/Analysis/V3/ApexLadder.lean` (ladder
   periodicity, Mellin dilation). Not in Lean: the Mellin–Poisson law and the hiding bound (a
-  summed readout sees the apex phase only at about `e^{−π²/ℓ}`), *computed* to `5e−14`.
+  summed readout sees the phase at `A` only at about `e^{−π²/ℓ}`), *computed* to `5e−14`.
 - #17: one *computed* result besides the figures. After evolution under v3's `H_A`, the intensity
   on the axis near `A` follows `I ∝ ρ^{−2.06}` over three decades (slope −2.07 and −2.06 at
-  `u = 0.15, 0.3`), which matches `|g|²` for the apex mode `g = χ(ρ)/(Ωρ)`. The evolved state is
+  `u = 0.15, 0.3`), which matches `|g|²` for the mode at `A`, `g = χ(ρ)/(Ωρ)`. The evolved state is
   ill-conditioned (it differs between two machines), so no cell fraction is claimed.
 - #16: tooling checks of v3's engine (gradients, rendering, a Fock-space check). No result.
 - A claim made in a 4 December session and in no repository: for the Bures measure, the reference
@@ -563,10 +565,10 @@ Paths are under `tree/` on that branch.
   for `n ≥ 4`. The dimension count rules out full rank in the single-diagonal model.
 - Cone-shadow audit (`Downloads/Product-Projection Dynamics and Cone-Shadow Audit.md`, literature
   audit): the Hilbert–Schmidt shadow of qutrit states is a circular cone of slope `1/√3` (30°),
-  self-dual about the centroid `I/3`; self-duality about the apex needs slope 1 (45°) under the
+  self-dual about the centroid `I/3`; self-duality about its vertex needs slope 1 under the
   Euclidean pairing (ESTABLISHED LITERATURE: Goyal et al.; Bengtsson–Weis–Życzkowski; Zhou–Chen).
   By `ScaleGauge`, which slope is self-dual depends on the unit that pairs height with radius, so
-  this is a statement about that pairing, not a reason for 45°. The audit found no published
+  this is a statement about that pairing, not a reason for slope 1. The audit found no published
   link between relative-entropy projection onto product states and reflection in a Lorentz cone.
   Also: continuous-time local generators keep product states; synchronous discrete-time mixtures
   make correlation at every finite step (Guo–Bai–Du–Li 2014).
@@ -580,7 +582,7 @@ Paths are under `tree/` on that branch.
   identical activations), and the memory write and the activation reading used different notions
   of an active cell when footprints overlap (share 0, write term 0.062). The noisy-memory note
   separates a moment-driven memory (no chance switching) from a sample-path memory and gives
-  finite-horizon retention bounds. Both concern v3's engine, not the primitives.
+  finite-horizon retention bounds. Both concern v3's engine, not the invariants.
 - Acoustic bench (`Downloads/obelisk-exterior-evidence/`): a frozen physical protocol. Its runs
   record no capture or an invalid capture (9 of 24 timing marks). No physical result exists.
 
@@ -594,7 +596,7 @@ Paths are under `tree/` on that branch.
   *computed* for one qubit only.
 - quantum-obelisk (`physics/lightcone_phi4.py`): a light-cone box scheme for 1+1D `φ⁴`, second-order
   convergent; the discrete stress-energy flux is not conserved cell by cell (`O(h²)` residual).
-  *Computed*. No link to the primitives is claimed.
+  *Computed*. No link to the invariants is claimed.
 - quantum-obelisk (`claude/great-carson-90rwii`, `notebooks/sharp_bounds_notebook.py`): corrects an
   earlier sharp-bound claim. The resolvent-kernel supremum tends to `π`, not
   `((1 + √2)/2)²`. *Computed*; the earlier claim is in no repository read so far.
@@ -621,7 +623,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   discharges. Field ensemble RMSE 9.71 mAh against 13.82 conventional; cell-level sign-flip
   `p = 0.19`. The gain follows the charge-based representation; removing the cone overlap term
   moved 9.71 to 10.28, and a conventional solver given the same constraints reproduced the field.
-- IANA time-zone replay (`lab/alpha_research`): the conical certificate procedure tied an
+- IANA time-zone replay (`lab/alpha_research`): v2's cone-certificate procedure tied an
   ordinary interval reconciler (6,589 range calls each). The remaining headroom over a simple
   historical learner is at most 3.9%. That review found evidence for feedback under overlap and
   for higher-order observability.
@@ -634,26 +636,26 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   mechanism suites as passing that the list above leaves out: `boundary_babbling/` (mirror
   spin-echo, 83.9% against 3.5%), `complement_acquisition.py` (29/29) and
   `constraint_field_reference/` (61/61). Those are ledger entries, not results of this repository.
-- How to read these tests. In Obelisk the cone is not a part added to a model: it emerges from the
-  fields, the boundary and the setpoints, and the geometry constrains the system. These tests
+- How to read these tests. In Obelisk the geometry is not a part added to a model: it emerges from the
+  fields, the boundary and the setpoints, and it constrains the system. These tests
   instead inserted cone terms by hand and asked what each term adds to accuracy (an ablation). A
   null result there says nothing about the emergent geometry. *Open:* tests that derive the
-  geometry from the primitives and measure what it forbids or forces, not what a hand-inserted
+  geometry from the invariants and measure what it forbids or forces, not what a hand-inserted
   term adds.
 
 ### Candidate laws from obelisk-v1 to v3 (each answers an open choice; none is forced)
 - The qubit chart (v3 `Lenses/QubitChart.lean`, no Mathlib): squared coherence `= d·(r + D)`;
-  full dephasing lands on the radial setpoint; the vertical setpoint encodes purity; contraction
+  full dephasing lands on the radial setpoint; the vertical setpoint encodes purity; rescaling toward `A`
   is depolarizing. `Analysis.FoldBit` uses a chart of this kind.
 - The positive-matrix cone (v1 `ConeStateSpace.lean`, v3 `StokesMatrix.lean`): a point is in the
-  cone exactly when `½[[t + z, x], [x, t − z]]`, `t = 1 − h`, is positive (`Readings.MatrixChart`
+  closed region `C` exactly when `½[[t + z, x], [x, t − z]]`, `t = 1 − h`, is positive (`Readings.MatrixChart`
   has the determinant form). The two pictures meet through the mirror: a cell's squared coherence
   `(r² − D²)/4` is its mirror partner's determinant.
 - The one-bit setpoint ledger: returned + lost + mixedness = 1 bit (rests on the chart).
 - The native lobe profile (two peaks at the two setpoints); it fills only `r ≤ 2(1 − h)`.
 - The square-root bridge `B = Q√G` for contact and clock (v3 `PolarBridge.lean`).
-- The apex extension with one real parameter `α`: no bounded internal term changes `α`;
-  contraction acts as `α ↦ α/c`. Every interior and boundary point carries the same family, so
+- The extension at `A` with one real parameter `α`: no bounded internal term changes `α`;
+  rescaling toward `A` acts as `α ↦ α/c`. Every interior and boundary point carries the same family, so
   `A` is not special in having it, and a finite `α` is not a heat law in the declared volume.
 - Mediated memory M1–M5 (stiffness `F − B H⁻¹ Bᵀ`; a write is readable at the same port exactly
   when `Bᵀ v ≠ 0`), reflection memory R1–R3 (one involution out and back needs exactly
@@ -664,29 +666,29 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
-- Overlaps cannot see the cone: a volume-preserving cylinder twin `(r, D) ↦ (R r/D, D³/3R²)`
+- Overlaps cannot tell the closed region `C` from a cylinder: a volume-preserving cylinder twin `(r, D) ↦ (R r/D, D³/3R²)`
   reproduces them. Geometry enters only through gradients.
 - Geometry does not force memory; endpoint-only transport is a flat cocycle.
 - Amounts alone cannot make coherence (v1 `FoldBridge.lean`).
 - A point has zero capacity in three dimensions: `A` cannot enter as a prescribed value.
 - The Archimedes map and the fold do not join.
 - Hidden memory is not hysteresis; conservation does not fix the boundary; memory is not from the
-  shape (straightening the cone keeps it).
+  shape (straightening the boundary keeps it).
 - A hidden site can reverse an observed loop sign; order `m` needs `m` synchronized
   coordinates; consistent pairwise tables can have no joint law; local charts do not fix joint
   states.
-- A real 3D chart cannot serve pairs of cells. The "45° in Hilbert space" of an equal-norm
-  isometric pairing is not the cone's. A model whose modes live only inside has no mirror
+- A real 3D chart cannot serve pairs of cells. The "slope 1 in Hilbert space" of an equal-norm
+  isometric pairing is not the boundary's. A model whose modes live only inside has no mirror
   operator. A co-moving readout cancels the law it reads. Statics do not fix memory. Arc
   averaging kills harmonics. The fold forgets at most one bit.
 - Every reading of one cell's two setpoints is a function of the cell's two eigenvalues, so no
-  one-cell reading can tell the cone from anything else. The sealed cylinder was the cone itself.
+  one-cell reading can tell the closed region `C` from anything else. The sealed cylinder rival was the closed region `C` itself.
 - Axisymmetric fields on the boundary are isospectral to a flat disk of radius `√2`.
 - No positive partner split makes the fold Markov; the residual is a difference of
   inverse-square potentials; the two ways out are weight `r²` and angular order `1/2`.
-- An earlier fold theorem used `r = 1` as a no-flow hypothesis; that hypothesis is a wall, so
+- An earlier fold theorem used `r = 1` as a no-flow hypothesis; that hypothesis puts in a sealed outer face, so
   the proof does not stand as written.
-- With pairings read as configurations of cells (as the Lean primitives define them), pairing
+- With pairings read as configurations of cells (as the Lean invariants define them), pairing
   information does not need a non-invertible label: two admissible preparations with the same
   endpoint record differ in pairing, with no label (`Readings.Counterexamples`,
   `fourBin_paired_pooled_witness`, on the flat slice, where the joint test `x·y` separates them;
@@ -694,10 +696,10 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   "non-invertible label" only for pairings read as vectors of a fusion space. Which reading
   Obelisk uses is open.
 - Boundary-cone dynamics of 12 November, a v1-era model of opposed groups on a cone, not the v6
-  primitives (claude.ai documents "Obelisk Part 3" and "Part 4", with `obelisk_testbed_v2.py`
+  invariants (claude.ai documents "Obelisk Part 3" and "Part 4", with `obelisk_testbed_v2.py`
   and `v3.py`; in the owner's Claude data export). The run outputs in the chat show no rotation
   without a directed term; the count of 215 runs is from the chat's summary and was not
-  recounted. With no directed term, a contested seam did not rotate around the cone. It pinned, or it went around
+  recounted. With no directed term, a contested seam did not rotate around that cone. It pinned, or it went around
   about once and the system collapsed. Rotation needed a directed bias (threshold 0.3 to 1.0). So
   attention moving away from exhausted seams does not by itself drive a cycle in that model.
 - Seam heat and information flow are not functions of the cohomology class (classical cochain
@@ -745,10 +747,10 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   preparation; it can only be cited. Three SymTFT papers put the fermions on the outer boundary
   and keep the bulk bosonic. No source found has the swap exchange a bosonic side and a fermionic
   side.
-- Derived interface dynamics between two phases (a stochastic field-theory derivation): the
-  fluctuations inside the phases are as large as those of the surface, so the surface cannot be
+- Derived dynamics of the boundary between two phases (a stochastic field-theory derivation): the
+  fluctuations inside the phases are as large as those of the boundary, so the boundary cannot be
   treated alone. A source for the exterior, not for the core.
-- A boundary's shape alone does not give the bulk; the seam must carry its record.
+- A boundary's shape alone does not give the bulk; the boundary must carry its record.
 - Chirality as a fold: for `σ² = 1`, the fold `E(x) = (x + σxσ)/2` erases `1 − H(p)` bits of
   handedness (one bit for a pure handedness). Not in Lean as such; `Analysis.FoldBit` has the
   qubit form of the loss.
@@ -775,7 +777,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Zero-departure cells: weight zero, half or full.
 - Orientation about the axis: may one be declared (headed or unoriented).
 - Law of time: heat, wave or unitary.
-- Whether the cone continues past `A`.
+- Whether the boundary continues past `A`.
 - Whether a pairing is a configuration of cells or a vector of a fusion space. On the first
   reading, pairing information needs no non-invertible label (`Readings.Counterexamples`,
   `Readings.SetpointPairing`); on the second, it needs one (`Readings.NonInvertibility`). Nothing is decided.
@@ -783,10 +785,10 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   threshold `2√2`, the small-gap theorem; v2's B1–B12; pairs against triples): in this
   repository or beside it.
 
-### Questions the primitives leave open
-- The header of the locked `Obelisk/Primitives.lean` still reads "Unit 45° conical interface" and
-  lists `A` as a primitive. Only the owner can change the locked file.
-- Is the setpoint rule a primitive, or the picture of the table statement? What do the setpoints
+### Questions the invariants leave open
+- The header of the locked `Obelisk/Primitives.lean` still reads `Unit 45° conical interface` and
+  lists `A` as one of the invariants. Only the owner can change the locked file.
+- Is the setpoint rule one of the invariants, or the picture of the table statement? What do the setpoints
   measure: geometry, or totals?
 - Boundary roughness; an interior that is topological and an exterior with emergent dynamics: no
   statement here.

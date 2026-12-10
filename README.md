@@ -1,60 +1,62 @@
-# obelisk-v6
-
-Lean 4 formalization for Obelisk. Every statement listed in [`WALL.md`](WALL.md) is checked by
-the Lean kernel with at most the three standard axioms (`propext`, `Classical.choice`,
-`Quot.sound`). What is next to build is in [`OPEN.md`](OPEN.md).
+# Obelisk
 
 ## What Obelisk is
 
-- Obelisk is metric-free at its core: plus, minus and order. No distance, angle, measure or
+Obelisk is a metric-free model of the boundary between two fields, built as the boundary of a SymTFT
+sandwich and aimed at a fusion 2-category.
+
+- Two fields and the boundary where they meet. That is the whole starting point.
+- Metric-free at its core: the invariants use plus, minus and order. No distance, angle, measure or
   Hamiltonian is put in.
-- The cone emerges from that. A boundary that no rescaling toward `A` can tell from itself is a ray
-  from `A` (`Obelisk/ScaleGauge.lean`), and the circular cone in dimension 3 follows from the algebra
-  (`ObeliskV6/Analysis/Substrate/`).
-- The boundary where the two fields meet is the boundary of a SymTFT sandwich. The layers
-  `Cocycles → Forms → Fusion → Tables → Cited → Bridges` are that side of the same object.
-- The two sides are being joined in Lean. The emergent cone's law is the operators on the pairing
-  space of the Ising line (`Substrate/PairingSpace.lean`), with the fusion rules and the change of
-  pairing inside it; the same for any line with two fusion channels is under way
-  (`Substrate/PairingMirrors.lean`).
-- The direction is a model of a fusion 2-category, and a 3-category after it.
+- The geometry emerges. A conical boundary emerges from the invariants; no shape and no angle is assumed.
+- The boundary is a fusion boundary: the boundary of a SymTFT sandwich, carrying cocycles, Lagrangian
+  subgroups, fusion rules and non-invertible symmetry.
+- The interior is topological. The exterior may have dynamics that emerge.
+- The direction is a model of a fusion 2-category, with 3+1D non-invertible symmetry as the natural
+  setting, and a fusion 3-category after it.
+- The work that moves this forward joins the two descriptions of the one boundary: the invariants on one
+  side, the sandwich data on the other. `OPEN.md` lists the joins still to be built.
+
+This repository is the Lean 4 formalization. Every statement listed in [`WALL.md`](WALL.md) is checked by
+the Lean kernel with at most the three standard axioms (`propext`, `Classical.choice`,
+`Quot.sound`). What is next to build is in [`OPEN.md`](OPEN.md).
 
 ## What is here
 
-### `Obelisk/`: the primitives and theorems about them
+### `Obelisk/`: the invariants and theorems about them
 
 Lean core only, no Mathlib.
 
 - **`Primitives.lean`** is the locked file, byte-identical to obelisk-v5's (SHA-256 `8a2bfb28…`,
   checked by `scripts/check_primitives.sh` on every run; changing it is the owner's decision).
-  It defines a point `(r, θ, h)`, the reference `A` at `r = 0`, `h = 1`, the cone, the interior,
-  the boundary `r = 1 − h` (the boundary written in its own unit; its header's "unit 45°" says
-  the same, and no angle is imposed: see `ScaleGauge.lean` and `BaseNorm.lean`), the exterior sites, the two setpoints of a point, and the
-  two-setpoint rule for a cell. It uses plus, minus and order.
-- **Theorems about the primitives.** These use plus, minus, times and order. None mentions a
+  It defines a point `(r, θ, h)`, the point `A` at `r = 0`, `h = 1`, the closed region `C`
+  (`InCone`), the interior field, the boundary `r = 1 − h` (slope 1: the boundary written in its
+  own unit; no angle is imposed: see `ScaleGauge.lean` and `BaseNorm.lean`), the exterior field,
+  the two setpoints of a point, and the two-setpoint rule for a cell. It uses plus, minus and order.
+- **Theorems about the invariants.** These use plus, minus, times and order. None mentions a
   distance, an angle or a measure.
   - `ThreeOrders.lean`: read through its two setpoints `(x, y)`, a point is an exterior cell
     exactly when `0 < x ≤ y ≤ 1`, on the boundary when `0 < x = y ≤ 1`, in the interior when
     `0 ≤ y < x ≤ 1`.
   - `ImpliedBoundary.lean`: no cylinder is typed in. The two-setpoint rule gives `r ≤ 1` for
     every cell, and every point with `r = 1`, `0 ≤ h < 1` is a cell.
-  - `Apex.lean`: `A` is the one point of each meridian of the cone that lies in neither field.
+  - `Apex.lean`: `A` is the one point of each meridian of the closed region `C` that lies in neither field.
   - `Symmetry.lean`: any relabelling of `θ` keeps every predicate and commutes with the swap.
   - `Geometry.lean`, `DomainBoundary.lean`, `Contraction.lean`: the swap `Φ` of the two
-    setpoints, the two domains and their boundary, and contraction toward `A` (from obelisk-v5).
-  - `SwapFields.lean`: fields on points under `Φ`. Any field splits into an even and an odd
-    part; an odd field is zero on the boundary; two fields on the two sides glue freely; an even
-    field is one field on the exterior side.
+    setpoints, the two fields and their boundary, and rescaling toward `A` (from obelisk-v5).
+  - `SwapFields.lean`: functions on points under `Φ`. Any function splits into an even and an odd
+    part; an odd function is zero on the boundary; two functions on the two sides glue freely; an
+    even function is one function on the exterior side.
   - `Pairs.lean`, `EndpointKernel.lean`, `BandInversion.lean`: totals taken at the two setpoints
     do not fix how weight is paired between them. What they miss is spanned by
     `(n − 1)(n − 2) / 2` unit squares (from obelisk-v5).
-  - `BaseNorm.lean`: the cone's own norm, built from the cone and depth alone, is
+  - `BaseNorm.lean`: the norm of the closed region `C`, built from `C` and depth alone, is
     `max(|D|, |v|/m)`. The two-setpoint rule cuts out its unit ball, the two arms have equal norm,
     and the swap of setpoint depths preserves it, at every slope. (v5 PR 69's hand proofs, now in
     Lean.)
   - `ScaleGauge.lean`: a boundary that no rescaling toward `A` can tell apart from itself is a
-    ray from `A`: the shape emerges. No slope and no angle is a property of it: in its own unit
-    every cone has the locked cells and the locked swap; the whole system is one copy of itself inside the cells with
+    ray from `A`: the shape of the boundary emerges. No slope and no angle is a property of
+    it: in its own unit a boundary of any slope has the locked cells and the locked swap; the whole system is one copy of itself inside the cells with
     `y ≤ c`, for every `0 < c ≤ 1`.
   - `Plaquette.lean`: a reading on cells is zero around every unit square of cells exactly when
     it is a function of the radial setpoint plus a function of the vertical setpoint, which is
@@ -65,9 +67,9 @@ Lean core only, no Mathlib.
     not the geometry.
   - `Recovery.lean`, `EndpointGains.lean`, `DualNorms.lean` (from obelisk-v5): a target is
     recovered from a reading exactly when it is constant on the reading's fibres; the
-    endpoint-resolved 2×2 cross-ratio does not depend on unknown gains; the cone and the cylinder
-    are the unit balls of two dual norms built from sums and maxima.
-- **`Readings/`**: each file adds one thing the primitives do not give and says so in its first
+    endpoint-resolved 2×2 cross-ratio does not depend on unknown gains; the closed region `C` and
+    the cylinder are the unit balls of two dual norms built from sums and maxima.
+- **`Readings/`**: each file adds one thing the invariants do not give and says so in its first
   lines. Nothing else in `Obelisk/` may import them (`scripts/layers.py` checks this).
   - `Readings/Distance.lean` adds a squared distance in a meridian.
   - `Readings/Locality.lean` adds a Hamiltonian and a relation saying which sites touch. It
@@ -75,11 +77,11 @@ Lean core only, no Mathlib.
     of the Lieb–Robinson bound.
   - `Readings/CellTouching.lean` applies it to cells. If cells touch when their setpoint
     intervals meet, or when they share a setpoint depth, every two cells are two steps apart and
-    the cone says nothing after two commutators. With a chosen scale (grid levels) the cone is
-    real: one level per commutator.
+    the commutator cone says nothing after two commutators. With a chosen scale (grid levels) the
+    commutator cone is real: one level per commutator.
   - `Readings/ScaleCone.lean`: if cells touch when their setpoint depths are within a fixed
     ratio `ρ`, the rule is unchanged by every rescaling toward `A`, and `k` commutators reach at
-    most a factor `ρ ^ k` in depth. A cone in scale; `A` is infinitely many steps away.
+    most a factor `ρ ^ k` in depth. A commutator cone in scale; `A` is infinitely many steps away.
   - `Readings/PermanentCone.lean` adds the 2 × 2 permanent: `perm(J + t) = 2 + 2(s² − p² − q²)`
     for the unit square `s` and the two profiles `p, q`. Read on a point, it is above 2 exactly in
     the interior, equal to 2 exactly on the boundary, below 2 exactly outside, and `perm − 2` is
@@ -107,7 +109,7 @@ Lean core only, no Mathlib.
     (`PermanentLevel`); walk parity for cube and mirror edges (`EdgeParity`, from v5 branch
     `codex/edge-parity`); the first returned arrival (`ReturnedArrival`, from the December 2031
     research folder); weighted Huang matrices on the n-cube (`CliffordCube`, from an uncommitted
-    Codex worktree `codex/clifford-cone`; no bridge to the primitives is claimed). v5's vocabulary ("wall", "sealed", "45°") stays in those files as v5's.
+    Codex worktree `codex/clifford-cone`; no join to the invariants is claimed). v5's vocabulary (`wall`, `sealed`, `45°`) stays in those files as v5's.
   - **New in v6:** the setpoint counterexample in general form (`SetpointPairing`): two admissible
     preparations with the same endpoint record and different pairings, and no label. A concrete
     case was already in `Counterexamples` (`fourBin_paired_pooled_witness`). With pairings read as
@@ -140,8 +142,11 @@ groups, the Ising fusion ring, the hexagon equations, and others, each traced to
 [`lemmas/DEFINITIONS.md`](lemmas/DEFINITIONS.md) quotes a source for each technical term.
 
 **Where the two sides are joined.** Five files under `ObeliskV6/Bridges/` join these layers to the
-primitives, each by a choice or hypothesis it states, and `ObeliskV6/Analysis/Substrate/` joins them
-to the emergent cone (`PairingSpace`, `PairingMirrors`). More joins are the main work ahead:
+invariants, each by a choice or hypothesis it states, and `ObeliskV6/Analysis/Substrate/` joins them
+to the emergent boundary: the law of the boundary is the operators on the pairing space of the Ising
+line (`PairingSpace`), with the fusion rules and the change of pairing inside it, and the same for
+any line with two fusion channels is under way (`PairingMirrors`). More joins are the main work
+ahead:
 
 - `Bridges/Meridian.lean` chooses `n` setpoint levels on one meridian. On that grid the exterior
   cells are the pairs `a ≤ b`, the boundary is `a = b`, the interior is `b < a`, and the swap is
@@ -153,7 +158,7 @@ to the emergent cone (`PairingSpace`, `PairingMirrors`). More joins are the main
   exchange of `Forms/Orthogonal.lean` is the swap, and the boundary is the diagonal, which is
   not a Lagrangian subgroup. At `n = 2` it is exactly the one spin Lagrangian (`q` takes the
   values `0` and `1/2` on it), the form of a boundary at which the fermion condenses (a reading;
-  the physics is cited). The primitives give order only and no group law, so this labelling
+  the physics is cited). The invariants give order only and no group law, so this labelling
   is a choice.
 - `Bridges/IsingExchange.lean` places the grade-1 component of the Ising fusion ring at the `e ↔ m`
   exchange under the cited hypothesis `Cited.ENO.GradeOneClass`.
@@ -175,22 +180,22 @@ The one layer that may import Mathlib and Physlib.
   multiplication law `x ∘ x = 2τ(x) x − q(x) e` alone (or from the pure subspace condition
   `x ∘ x ∈ ℝ e + ℝ x` with `e ≠ 0`, `SubspaceQuadraticLaw.toQuadraticLaw`), derives the
   positive-definite trace inner product and operator-trace identity `Tr(L_{x ∘ y}) = dim E · metric`
-  (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`), spectral idempotents at fixed cone angle
-  `cos² θ = 1/2` (`unit_idempotent_cos_sq`), equal-length orthogonal exterior setpoint arms
+  (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`), spectral idempotents with
+  `cos² θ = 1/2` in the derived metric (`unit_idempotent_cos_sq`), equal-length orthogonal exterior setpoint arms
   (`setpoint_arm_norm_sq`, `setpoint_arm_orthogonal`), arbitrary-dimension convex polarity
   `CylinderBall = (ConeBall)°` (`cylinder_iff_polar`), flat lateral unrolling (`coneChart_flat`,
   `cylinderChart_flat`), `Aut₁(J) ≃* SO(ker τ)` and dimension forcing `dim(ker τ) = 2, dim E = 3`
   from nontrivial abelian `Aut₁(J)` (`autOneEquivSpecialOrth`,
   `finrank_eq_three_of_autOne_nontrivial_abelian`), non-vacuity and `MeasureTheory` `1 : 2 : 3`
   volumes (`π/3, 2π/3, π`) on `Spin3` (`spin3Law_formallyReal`, `derived_volume_1_2_3`), and the
-  explicit apex-centered meridian chart bridging `Obelisk/Primitives.lean` to `Obelisk.Substrate`
+  explicit meridian chart centred at the point `A`, joining `Obelisk/Primitives.lean` to `Obelisk.Substrate`
   (`meridianField_swap_eq_mul`: `Obelisk.swap = L(μ θ)`, spectral sign classification of
   `InInterior` / `OnLateralInterface` / `IsCell` / `InStrictExterior`, and the `ℓ₁` cross-meridian
   bilinearity no-go `no_bilinear_mul_for_l1PlanewiseSquare`).
 - `V1/`: the Lean of obelisk v1 (`obelisk-theory`, `theory/proofs/lean/Obelisk`), 115 modules,
   namespace `ObeliskV1`, including the five modules of v1 branch `claude/polarity-axes-488038`.
   Proofs unchanged except local fixes for Lean 4.36; quotations of the owner in comments are
-  replaced by a marker. v1 has its own geometry; nothing there is stated on the primitives.
+  replaced by a marker. v1 has its own geometry; nothing there is stated on the invariants.
 - `V3/`: the Lean of obelisk-v3 (`lean/Canon`, `lean/Lenses`, `lean/Mathlib/ObeliskMathlib`),
   38 modules (two from v3's open PR #21: `Canon/LogChart`, `ApexLadder`), namespaces `ObeliskV3`
   and `ObeliskV3M`, proofs unchanged except local fixes for
@@ -202,7 +207,7 @@ The one layer that may import Mathlib and Physlib.
   product-channel, observability, PBH Schur, and all-`g` certificate suite (`check_certs.py` runs
   inside `scripts/check.sh`), with matched rival and null controls.
 - [`engine/unitary/`](engine/unitary/) and [`engine/seam/`](engine/seam/): `ApexReference` unitary
-  system, Wilczek–Zee holonomy probe, 1+1D Dirac/wave runners, and free-fermion scattering seam
+  system, Wilczek–Zee holonomy probe, 1+1D Dirac/wave runners, and free-fermion scattering
   scripts.
 - [`research/code-boundaries/`](research/code-boundaries/): exact classification of two- and
   four-block odd self-dual codes over `ℤ/4` (with Orbit 475's all-weight Witten index `Z₁₁ = 288`

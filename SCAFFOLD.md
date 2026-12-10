@@ -1,6 +1,8 @@
 # v6 scaffold: libraries and tools
 
-Two Lean libraries. `Obelisk` holds the locked primitives and the theorems about them, Lean core only. `ObeliskV6` holds the sandwich side in layers, Lean core only (the numbers "Lemma 0" to "Lemma 11" name the first twelve results carried in; `WALL.md` has the full count, over 9,300 theorems), plus a dependency smoke test on Physlib and its Mathlib.
+Obelisk is a metric-free model of the boundary between two fields, built as the boundary of a SymTFT sandwich and aimed at a fusion 2-category.
+
+Two Lean libraries. `Obelisk` holds the locked invariants and the theorems about them, Lean core only. `ObeliskV6` holds the sandwich side in layers, Lean core only (the numbers "Lemma 0" to "Lemma 11" name the first twelve results carried in; `WALL.md` has the full count, over 9,300 theorems), plus a dependency smoke test on Physlib and its Mathlib.
 
 ## Pins
 - Toolchain `leanprover/lean4:v4.36.0` (Physlib's).
@@ -17,7 +19,7 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 ```
 
 ## Layout
-- `Obelisk.lean`, `Obelisk/…`: the library of the primitives. `Primitives.lean` is hash-locked (`scripts/check_primitives.sh`). Every module imports only `Obelisk.*` and Lean core. `Obelisk/Readings/` holds the modules that add something the primitives do not give; nothing else in `Obelisk/` may import them.
+- `Obelisk.lean`, `Obelisk/…`: the library of the invariants. `Primitives.lean` is hash-locked (`scripts/check_primitives.sh`). Every module imports only `Obelisk.*` and Lean core. `Obelisk/Readings/` holds the modules that add something the invariants do not give; nothing else in `Obelisk/` may import them.
 - `ObeliskV6.lean`: the import root of the layers.
 - `ObeliskV6/<Layer>/…`: the layers, in import order `Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges → Analysis`. A module imports only its own layer and earlier layers.
   - `ObeliskV6/Sums.lean`: finite sums over `Nat` and `Fin n`.
@@ -33,7 +35,8 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 - `scripts/layers.py`: import-order check, no build needed. The declared order and the core-only flags are at the top of the script.
 - `WALL.md`: what is proved, for a person to read. `scripts/wall.py` generates it from `Guardrails/`; `scripts/wall.py --check` (in `scripts/check.sh` and CI) fails if it is out of date. "Not built" goes in `OPEN.md`.
 - `scripts/audit.py`: source-level guard over `Obelisk/` and `ObeliskV6/`, no build needed.
-- `lemmas/`: no Lean files. `README.md` (index by lemma number), `DEFINITIONS.md` (sourced vocabulary), `WORDS.md` (words with more than one meaning here).
+- `lemmas/`: no Lean files. `README.md` (index by lemma number), `DEFINITIONS.md` (sourced vocabulary), `WORDS.md` (the chosen words, and words with more than one meaning here).
+- `ontology/`: `vocabulary.toml`, the chosen word for each thing and the words it replaces; `vocabulary.md` is the same table to read. `python3 -m tools.obelisk vocab` counts retired words in the prose (warning only).
 
 ## Layers
 - **Core-only.** The first seven layers are marked core-only; `Analysis` is not: they import nothing but Lean core and earlier layers. `scripts/layers.py` fails on a Mathlib or Physlib import there. To let a layer use Mathlib, change its flag in `LAYERS`; that edit is the decision.

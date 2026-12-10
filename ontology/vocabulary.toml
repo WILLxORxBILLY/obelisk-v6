@@ -1,0 +1,302 @@
+# The controlled vocabulary of Obelisk: one chosen word for each thing.
+#
+# [[term]]   one row per thing.
+#   chosen      the word every document and module header uses
+#   retired     words that are no longer used for it in prose
+#   literature  the term the cited literature uses, if it has one
+#   lean        Lean names that keep a retired word, or that the chosen word maps to. This file
+#               never renames them; a rename is the owner's decision.
+#   v4          the word obelisk-v4 uses for the same thing, if it differs
+#   note        when the row needs one
+# [[word]]   the patterns `python3 -m tools.obelisk vocab` counts in the prose documents
+#            (warning only). `pattern` is a Python regular expression, matched without regard to
+#            case; `scope` is "prose" (every line outside code fences, inline code removed) or
+#            "heading" (heading lines only).
+#
+# Text inside backticks is a Lean identifier, a path or a command and is exempt.
+# `ontology/vocabulary.md` is this table for a person to read; keep the two in step.
+
+# ---- the two fields and the boundary ----
+
+[[term]]
+chosen = "the two fields: the interior field, the exterior field"
+retired = ["domains", "field domains", "regions", "exterior sites (in prose)"]
+literature = "bulk regions of the sandwich picture (see slot)"
+lean = ["InInterior", "InStrictInterior", "IsExteriorSite", "InCellDomain"]
+v4 = "IsStrictInterior, IsExteriorCell"
+
+[[term]]
+chosen = "the boundary Γ (Γ₀ below A)"
+retired = ["interface", "lateral interface", "surface", "wall", "seam", "cut", "screen (when this boundary is meant)", "the cone (when the boundary is meant)"]
+literature = "boundary of the SymTFT sandwich"
+lean = ["OnLateralInterface", "interface_iff", "InGamma", "lateralInterface_nonempty", "sampleInterfacePt"]
+v4 = "OnGamma0"
+
+[[term]]
+chosen = "the invariants"
+retired = ["primitives", "constitutional primitives", "floor (in prose)"]
+lean = ["Primitives.lean (the file keeps its name)"]
+v4 = "floor"
+
+[[term]]
+chosen = "the point A"
+retired = ["apex", "apex reference", "fixed reference", "tip"]
+lean = ["apex", "apex_in_cone", "apex_in_neither_domain", "sqDistApex*", "contraction_fixes_only_apex"]
+v4 = "apexPair (0,0)"
+
+[[term]]
+chosen = "the closed region C (the interior field, Γ₀ and A)"
+retired = ["solid cone", "unit cone", "closed cone", "finite cone"]
+lean = ["InCone", "InConeCart"]
+
+[[term]]
+chosen = "the point A lies in neither field"
+retired = ["cone outside fields"]
+lean = ["cone_outside_fields_iff", "cone_outside_fields_eq_apex"]
+
+[[term]]
+chosen = "cell (an admissible exterior site, IsCell only)"
+retired = ["cell (for anything else)"]
+lean = ["IsCell"]
+v4 = "Cell4 becomes \"the four-value reply\""
+
+[[term]]
+chosen = "radial setpoint, vertical setpoint; setpoint totals; the hidden part"
+retired = ["kernel (in prose)", "what totals lose"]
+lean = ["radialSetpoint", "verticalSetpoint", "EndpointKernel"]
+
+[[term]]
+chosen = "endpoint table"
+retired = ["grid (for the abbrev Obelisk.Grid := Nat → Nat → Rat)"]
+lean = ["Obelisk.Grid"]
+
+[[term]]
+chosen = "the swap Φ (exchanges the two fields)"
+retired = ["mirror (when Φ is meant)", "exchange (when Φ is meant)"]
+lean = ["swap"]
+v4 = "mirror"
+
+[[term]]
+chosen = "mirror (reserved for reflections of a pairing space)"
+retired = []
+lean = ["PairingMirrors.*"]
+
+[[term]]
+chosen = "function on points"
+retired = ["field (for SwapFields.Field, in prose)"]
+lean = ["SwapFields.Field"]
+
+[[term]]
+chosen = "rescaling toward A"
+retired = ["contraction (in prose)", "scale gauge"]
+lean = ["contract"]
+
+# ---- emergence ----
+
+[[term]]
+chosen = "emergence, emerges; the emergent boundary"
+retired = ["substrate", "emergent cone", "cone chain"]
+lean = ["Obelisk.Substrate (namespace)"]
+
+[[term]]
+chosen = "conical (said once, of the emergent boundary, where ScaleGauge proves it)"
+retired = ["45°", "unit 45°", "fixed cone angle", "the cone (as subject)"]
+lean = ["contraction_invariant_is_cone"]
+v4 = "conical (in 04-conical-cohomology.md)"
+
+[[term]]
+chosen = "slope 1, i.e. r = 1 − h, the boundary in its own unit"
+retired = ["45°", "FortyFive"]
+lean = ["Obelisk.FortyFive (namespace)"]
+
+[[term]]
+chosen = "the law of the boundary"
+retired = []
+literature = "quadratic (spin-factor) law"
+lean = ["QuadraticLaw", "spin3Law"]
+
+[[term]]
+chosen = "the grid"
+retired = ["cone (for Cone3D(n))", "Track T", "cone lattice", "arena (as a name)"]
+lean = ["Cone3D", "cone_pbh_*"]
+
+[[term]]
+chosen = "solid of revolution (the restated V1 geometry)"
+retired = ["V1 cone (as a live name)", "V1 cylinder (as a live name)"]
+lean = ["Revolution.solidC", "fromRevolution"]
+
+# ---- the sandwich ----
+
+[[term]]
+chosen = "the sandwich (the SymTFT sandwich)"
+retired = []
+literature = "SymTFT sandwich: bulk σ, symmetry boundary ρ, physical boundary"
+
+[[term]]
+chosen = "bulk"
+retired = []
+literature = "the SymTFT, Drinfeld centre Z(C)"
+lean = ["Center (Mathlib)"]
+
+[[term]]
+chosen = "symmetry boundary"
+retired = []
+literature = "topological boundary ρ"
+
+[[term]]
+chosen = "physical boundary"
+retired = []
+literature = "non-topological boundary"
+
+[[term]]
+chosen = "gapped boundary condition"
+retired = ["seal", "boundary condition (unqualified)"]
+literature = "Lagrangian subgroup / Lagrangian algebra / module category"
+lean = ["Forms.Hyperbolic.lagrangians"]
+v4 = "seal"
+
+[[term]]
+chosen = "cocycle, associator, braiding, hexagon, pentagon"
+retired = []
+literature = "same"
+
+[[term]]
+chosen = "metric group, quadratic form"
+retired = []
+literature = "same"
+
+[[term]]
+chosen = "fusion ring, fusion category, simple object"
+retired = ["sector (sandwich sense)"]
+literature = "same"
+lean = ["FusionRules"]
+v4 = "\"ledger sector\" stays v4-only"
+
+[[term]]
+chosen = "topological defect (duality defect, condensation defect)"
+retired = []
+literature = "same"
+lean = ["KramersWannier.D"]
+
+[[term]]
+chosen = "non-invertible symmetry"
+retired = []
+literature = "same"
+
+[[term]]
+chosen = "fusion 2-category, fusion 3-category"
+retired = []
+literature = "same (DEFINITIONS entries 35, 38)"
+
+[[term]]
+chosen = "rung (one step of the sandwich ladder)"
+retired = ["layer (for sandwich steps)"]
+
+[[term]]
+chosen = "slot (bulk, symmetry boundary, physical boundary, defect)"
+retired = []
+literature = "sandwich part"
+
+# ---- joining the two descriptions ----
+
+[[term]]
+chosen = "join; join with a stated choice"
+retired = ["bridge", "bridge-with-stated-choice"]
+lean = ["ObeliskV6.Bridges (namespace)"]
+
+[[term]]
+chosen = "choice (declared chart, level grid or labelling)"
+retired = []
+
+[[term]]
+chosen = "reading (adds one declared structure)"
+retired = ["lens"]
+v4 = "lens (\"combinatorial lenses\")"
+
+[[term]]
+chosen = "invariants side, sandwich side"
+retired = ["primitives side"]
+
+# ---- the record ----
+
+[[term]]
+chosen = "target (planned statement; idea → conjecture → stated → proved, or closed)"
+retired = ["open item", "to-do", "next to build"]
+
+[[term]]
+chosen = "milestone, goal"
+retired = ["track (for planned work)", "lane (for planned work)"]
+
+[[term]]
+chosen = "closed route (with witness)"
+retired = ["killed", "dead route", "obstruction (as a pile name)"]
+note = "\"obstruction\" stays as a mathematical term"
+
+[[term]]
+chosen = "kernel-checked; the proved list"
+retired = ["wall", "WALL", "the wall"]
+v4 = "\"wall\" stays v4-only (sandbox hardness)"
+note = "the generated file is still WALL.md until it is renamed"
+
+[[term]]
+chosen = "certificate (exact), probe (floating point), rival, null control"
+retired = []
+lean = ["ApexReference (engine class)"]
+
+[[term]]
+chosen = "the archive"
+retired = ["v1 (as a place)", "v3 (as a place)"]
+lean = ["ObeliskV1", "ObeliskV3", "ObeliskV3M"]
+
+[[term]]
+chosen = "ledger"
+retired = []
+v4 = "v4's word for resources"
+note = "not used in v6"
+
+# ---- what the scan counts ----
+
+[[word]]
+name = "cone as the subject of a heading"
+pattern = '\bcones?\b'
+scope = "heading"
+
+[[word]]
+name = "the cone / emergent cone"
+pattern = '\b(the|emergent)\s+cone\b'
+scope = "prose"
+
+[[word]]
+name = "apex"
+pattern = '\bapex\b'
+scope = "prose"
+
+[[word]]
+name = "45°"
+pattern = '(?<!\d)45\s*(°|degrees)'
+scope = "prose"
+
+[[word]]
+name = "wall"
+pattern = '\bwalls?\b(?!\.md)'
+scope = "prose"
+
+[[word]]
+name = "interface"
+pattern = '\binterfaces?\b'
+scope = "prose"
+
+[[word]]
+name = "primitives"
+pattern = '\bprimitives?\b'
+scope = "prose"
+
+[[word]]
+name = "substrate"
+pattern = '\bsubstrate\b'
+scope = "prose"
+
+[[word]]
+name = "bridge"
+pattern = '\bbridg(e|es|ing)\b'
+scope = "prose"

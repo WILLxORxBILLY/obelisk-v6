@@ -1,5 +1,7 @@
 # Lemmas
 
+Obelisk is a metric-free model of the boundary between two fields, built as the boundary of a SymTFT sandwich and aimed at a fusion 2-category.
+
 This directory indexes the first twelve results of `ObeliskV6/`, Lemmas 0 to 11, by number. They are the starting set, not the count of what is proved: `WALL.md` lists every theorem (over 9,300), and results since then carry module names, not lemma numbers. Every lemma is a module of the Lean
 root `ObeliskV6/` (list "Where each lemma is" below), built by `lake build` and locked by
 `Guardrails/`. Lean core only, no `sorry`, no `native_decide`; axioms at most `propext`,
@@ -7,7 +9,7 @@ root `ObeliskV6/` (list "Where each lemma is" below), built by `lake build` and 
 
 **What these lemmas are.** The data of the SymTFT sandwich whose boundary is where Obelisk's two
 fields meet: finite computations and counts, each traced to the literature on topological field
-theories. The primitives are in `Obelisk/` (see the top-level README). Where a module header
+theories. The invariants are in `Obelisk/` (see the top-level README). Where a module header
 relates a lemma to the two fields or their boundary before the join is a theorem, the passage is
 marked *reading*; turning those readings into theorems is the work listed in `OPEN.md`. The two modules that do join the
 libraries are `ObeliskV6/Bridges/Meridian.lean` and `ObeliskV6/Bridges/Exchange.lean`; each

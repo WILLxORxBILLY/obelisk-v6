@@ -1,22 +1,21 @@
-# Obelisk v6
-
-Antirule, not a rule (Will, 8 Dec). Whether something sounds like Will, is a quote of his, or maps back to his words has precisely zero first-order bearing on whether it bears on Obelisk or is true of Obelisk. It was never established that the bar for the state of Obelisk, or for what Obelisk says, is a clean map back to his words. This is a rule against the notion that something must be taken as true or fact only if he said it.
+# Obelisk
 
 ## What Obelisk is
 
-- Obelisk is metric-free at its core: plus, minus and order. No distance, angle, measure or Hamiltonian
-  is put in.
-- The cone emerges from that. A boundary that no rescaling toward `A` can tell from itself is a ray from
-  `A` (`Obelisk/ScaleGauge.lean`), and the circular cone in dimension 3 follows from the algebra
-  (`ObeliskV6/Analysis/Substrate/`). "45°" is the boundary written in its own unit.
-- The boundary where the two fields meet is the boundary of a SymTFT sandwich. The layers
-  `Cocycles → Forms → Fusion → Tables → Cited → Bridges` are that side of the same object.
-- We are building toward a model of a fusion 2-category, and a 3-category after it.
-- The work that moves this forward joins the primitives and `Substrate/` to the sandwich data: a cocycle,
-  a Lagrangian subgroup, a fusion ring. `OPEN.md` lists where those joins are still to be built, under
-  "Between the primitives and the cited mathematics" and "Symmetry and fusion". Pick targets there.
-- When you write "the cone", you mean the emergent cone. `Cone3D(n)` is a grid used as an instrument for
-  one reading; call it the grid.
+Obelisk is a metric-free model of the boundary between two fields, built as the boundary of a SymTFT
+sandwich and aimed at a fusion 2-category.
+
+- Two fields and the boundary where they meet. That is the whole starting point.
+- Metric-free at its core: the invariants use plus, minus and order. No distance, angle, measure or
+  Hamiltonian is put in.
+- The geometry emerges. A conical boundary emerges from the invariants; no shape and no angle is assumed.
+- The boundary is a fusion boundary: the boundary of a SymTFT sandwich, carrying cocycles, Lagrangian
+  subgroups, fusion rules and non-invertible symmetry.
+- The interior is topological. The exterior may have dynamics that emerge.
+- The direction is a model of a fusion 2-category, with 3+1D non-invertible symmetry as the natural
+  setting, and a fusion 3-category after it.
+- The work that moves this forward joins the two descriptions of the one boundary: the invariants on one
+  side, the sandwich data on the other. `OPEN.md` lists the joins still to be built.
 
 ## How to stand
 
@@ -30,6 +29,10 @@ Antirule, not a rule (Will, 8 Dec). Whether something sounds like Will, is a quo
 - Do not open an answer with what is unproved, do not append caveats nobody asked for, and do not
   propose tests whose only purpose is to see whether the picture survives.
 
+## No authority by who said it
+
+Antirule, not a rule (Will, 8 Dec). Whether something sounds like Will, is a quote of his, or maps back to his words has precisely zero first-order bearing on whether it bears on Obelisk or is true of Obelisk. It was never established that the bar for the state of Obelisk, or for what Obelisk says, is a clean map back to his words. This is a rule against the notion that something must be taken as true or fact only if he said it.
+
 ## Working with Will
 
 - Plain words. Name the thing being done; no coined labels.
@@ -42,28 +45,28 @@ Antirule, not a rule (Will, 8 Dec). Whether something sounds like Will, is a quo
 
 ## When a statement is recorded as proved
 
-### Three Ground Truths
+### What checks a statement
 1. **Lean 4.36.0 Kernel (`WALL.md` / `Guardrails/`)**: Every statement in `WALL.md` is kernel-checked with at most the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), zero `sorry`/`admit`/`native_decide`/`unsafe`/`extern`, and locked against signature or axiom drift by `Guardrails/*.lean`.
-2. **Exact Rational & Rival-Control Engine (`engine/`)**: Dynamical, observability, holonomy, and seam runners with exact rational (`Fraction` / modular Krylov) certificates and matched null/rival controls.
+2. **Exact rational engine with rivals and null controls (`engine/`)**: Dynamical, observability, holonomy, and seam runners with exact rational (`Fraction` / modular Krylov) certificates and matched null/rival controls.
 3. **Verbatim Sourced Citations (`ObeliskV6/Cited/` and `*Cited.lean`)**: Unproved external literature facts are declared only as `def … : Prop` hypotheses with exact paper citations and scope notes—never as an `axiom`.
 
-### Four Memory Piles
-Every claim in this repository lives in exactly one of four piles:
-- **`proved` (`WALL.md`)**: Kernel-checked Lean theorems locked in `Guardrails/`.
-- **`killed` (`OPEN.md` obstructions & `engine/` negative certificates)**: Refuted claims recorded with explicit witness, sensor, and regime so dead routes are never silently reopened.
-- **`reading` (`Obelisk/Readings/`, `ObeliskV6/Analysis/`)**: Statements that add explicit declared structure beyond `Obelisk/Primitives.lean` (a distance, Hamiltonian, transport law, chart, or barrier) and state that addition in the module header.
-- **`bridge-with-stated-choice` (`ObeliskV6/Bridges/`)**: Explicit choices joining `Obelisk/` and `ObeliskV6/` (such as a discrete meridian level grid or a `ℤ/n ⊕ ℤ/n` group labelling).
+### Where each claim is recorded
+Every claim in this repository is recorded in exactly one of four places:
+- **proved (`WALL.md`)**: Kernel-checked Lean theorems locked in `Guardrails/`.
+- **closed route (`OPEN.md`, "Obstructions already found", & `engine/` negative certificates)**: Refuted claims recorded with explicit witness, sensor, and regime so a closed route is never silently reopened.
+- **reading (`Obelisk/Readings/`, `ObeliskV6/Analysis/`)**: Statements that add explicit declared structure beyond `Obelisk/Primitives.lean` (a distance, Hamiltonian, transport law, chart, or barrier) and state that addition in the module header.
+- **join with a stated choice (`ObeliskV6/Bridges/`)**: Explicit choices joining the invariants side (`Obelisk/`) and the sandwich side (`ObeliskV6/`) (such as a discrete meridian level grid or a `ℤ/n ⊕ ℤ/n` group labelling).
 
-### Rival-Control Gate
-Before a transport, observability, memory or holonomy statement about the grid is recorded as proved, run it against its matched rivals and null controls in `engine/`:
+### Controls for statements about the grid and the sandwich
+Before a transport, observability, memory or holonomy statement about the grid `Cone3D(n)`, or a scattering statement about the sandwich, is recorded as proved, run it against its matched rivals and null controls in `engine/`:
 - Transport & observability (`engine/arena/`): `FlatMeridian` (`L(g)S = SL(g)`), `MatchedCylinder` (separable welded `n × n`), `OrderedTableHalfDiagonal` (`K_r = K_z` triangle), and `WeightedTable` (folded strong-exchange limit).
 - Holonomy & unitary dynamics (`engine/unitary/`): `ApexReference` (`alpha` finite vs `inf`, no legacy `reference=None`) and constant-projector Wilson-loop null controls (`0.0`).
-- Quantum seam scattering (`engine/seam/`): gauge/coboundary invariance check and thermal equilibrium (`T_L = T_R`) null control.
+- Quantum scattering across the boundary (`engine/seam/`): gauge/coboundary invariance check and thermal equilibrium (`T_L = T_R`) null control.
 
 ### The lock, the record of closed routes, and separate lanes
 - Do **not** edit `Obelisk/Primitives.lean` (`scripts/primitives.sha256` hash lock) without explicit owner sign-off.
-- Routes already tried and closed are recorded once, with their witnesses, in `OPEN.md` ("Obstructions already found"). Read that list before starting on the grid, the seam or the unitary engine.
-- `obelisk-v4` (expression architecture) and `~/Movies/obelisk-video` are separate lanes.
+- Routes already tried and closed are recorded once, with their witnesses, in `OPEN.md` ("Obstructions already found"). Read that list before starting on the grid, on scattering across the boundary (`engine/seam/`) or on the unitary engine.
+- `obelisk-v4` is the context repository for the build repo that depends on this one; nothing here depends on either. `~/Movies/obelisk-video` is a separate lane.
 
 ## Landing work
 
@@ -81,7 +84,7 @@ Before a transport, observability, memory or holonomy statement about the grid i
 
 ## Architecture & Commands
 
-- `Obelisk/`: Locked primitives and core-only theorems (`Readings/` imported only by `Obelisk.lean` and other readings).
+- `Obelisk/`: The locked invariants and core-only theorems (`Readings/` imported only by `Obelisk.lean` and other readings).
 - `ObeliskV6/`: Layered mathematics (`Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges → Analysis`); core-only through `Bridges`, Mathlib/Physlib permitted only in `Analysis`.
 - `Guardrails/`: Exact `#print`, `#print axioms`, and `#check` locks. Append new modules non-destructively with:
   ```bash
@@ -92,7 +95,8 @@ Before a transport, observability, memory or holonomy statement about the grid i
 - `engine/`:
   - `engine/arena/`: Zero-dependency `Fraction` host/sensor/observability testbench, certificates, and continuum/indivisibility probes.
   - `engine/unitary/`: Polarized 1+1D Dirac/gauge ring, `ApexReference` unitary system, converged `U(2)/SO(3)` Wilczek–Zee holonomy probe, and Goursat 1+1D null-diamond wave solver.
-  - `engine/seam/`: Quantum free-fermion scattering seam, per-mode ELB splitting, and non-thermal chiral modular commutator `J_mod`.
+  - `engine/seam/`: Quantum free-fermion scattering across a weak bond, per-mode ELB splitting, and non-thermal chiral modular commutator `J_mod`.
+- `ontology/vocabulary.toml`: the chosen word for each thing and the words it replaces (`ontology/vocabulary.md` to read; `python3 -m tools.obelisk vocab` counts retired words in the prose).
 - `research/`: Exact computational catalogues (`research/l-gct-086/`, `research/cone-lattice-deficit/`, `research/code-boundaries/`).
 - Full verification gate:
   ```bash
