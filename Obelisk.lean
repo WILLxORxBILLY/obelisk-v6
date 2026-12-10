@@ -101,3 +101,5 @@ import Obelisk.Readings.Games.TwoPort
 import Obelisk.Readings.Games.Bayes
 import Obelisk.Readings.Games.Cochains
 import Obelisk.Readings.Information.SeamCells
+import Obelisk.Readings.Games.PortGraph
+import Obelisk.Readings.Games.Congestion

@@ -10,3 +10,15 @@ has stable set exactly `{1/2}`, because the radial and vertical arms both equal 
 
 `check.py` recomputes `certs/two_port_ess.json` and runs in the full gate. The Lean side is
 `Obelisk.Readings.Games.TwoPort`.
+
+`port_graph.py` (fractions only) takes every graph of agents on at most five ports (1023 edge sets;
+an agent is an edge, its two strategies its two ports) under congestion (an agent pays the number
+of agents on the port it uses). It checks Rosenthal's identity on all 393660 single moves (the sum of
+squared loads changes by twice the mover's change of cost); that the half-and-half mix rests
+exactly on the 78 graphs whose parts are regular; that the linearisation there is
+`-(1/4)(MᵀM - 2I)`; that on the 53 rest graphs with a cycle a cycle vector `y` has `J y = y/2` (the
+mix breaks along it) and on the 25 matchings `J = 0`, so the mix is stable on none. Null control:
+coordination on ports flips the sign, and the same cycle directions become stable. It also lists
+agents used on the same port in every potential minimiser (410 graphs have one, for instance an
+agent hanging off a triangle is pushed to its free port). The Lean side is
+`Obelisk.Readings.Games.Congestion`.

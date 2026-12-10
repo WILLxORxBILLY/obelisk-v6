@@ -388,6 +388,26 @@ Proved (`Obelisk/Readings/Games/`, core only):
 - `Cochains` (join with `IntervalCochains`): a table is flat exactly when its cyclic part vanishes;
   a table minus its cyclic part is the coboundary of its rating, so the cyclic part represents the
   table modulo coboundaries.
+- `PortGraph`: an agent (an exterior element up to scale) is an unordered pair of distinct
+  directions, its ports; a population is a graph with ports as vertices and agents as edges. Two
+  different agents share at most one port (`two_shared_same`, `shareOne_unique`). An agent's two
+  strategies are its two ports, and reading it the other way round is `portSwap` (`mixAt_flip`,
+  `flip_ess`).
+- `Congestion` (the game read from incidence alone: an agent pays the number of agents on the port
+  it uses). `rosenthal`: one agent's change of port changes `Σ_v load(v)²` by twice its change of
+  cost, so it is an exact potential game whose potential is the sum of squared counts per port
+  (the count per port is the sufficient statistic; the count itself is not the potential). The
+  half-and-half mix at every agent rests exactly when every agent joins two ports of equal degree,
+  that is when every part of the graph is regular (`half_rest_iff`); there the replicator field
+  along a circulation `y` is exactly `(1/4 − ε² y_i²) · 2ε y_i` (`half_breaks_along_cycles`): the
+  swap-symmetric mix breaks along every cycle of agents, and a cycle settles on one of its two
+  orientations. Exact certificate `engine/games/port_graph.py` (all 1023 graphs on at most five
+  ports): Rosenthal on 393660 moves; rest exactly on the 78 regular graphs; linearisation
+  `−(1/4)(MᵀM − 2I)`; breaking along a cycle on 53, neutral on the 25 matchings, stable on none;
+  coordination (the null control) flips the sign. In 410 graphs some agent uses the same port in
+  every potential minimiser (an agent hanging off a triangle is pushed to its free port).
+  What congestion conserves: nothing. It is a potential game, so the zero-sum conservation of
+  `relEnt` (`Replicator`) does not apply; its replicator flow runs down the potential instead.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

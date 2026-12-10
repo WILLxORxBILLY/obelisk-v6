@@ -1,13 +1,25 @@
-"""Full-gate check: recompute the two-port certificate and compare with certs/two_port_ess.json."""
+"""Full-gate check: recompute the games certificates and compare with certs/*.json."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from two_port_ess import run
+import two_port_ess, port_graph
 
 here = os.path.dirname(os.path.abspath(__file__))
-stored = json.load(open(os.path.join(here, "certs", "two_port_ess.json")))
-fresh = json.loads(json.dumps(run(), sort_keys=True))
-ok = (fresh == stored and fresh["closed_form_mismatches"] == 0
-      and fresh["swap_covariance_failures"] == 0 and fresh["cells_with_stable_set_not_one_half"] == 0
-      and fresh["null_control_games_not_covariant_without_swap"] > 0)
-print("engine/games: two-port ESS certificate", "OK" if ok else "FAILED")
-sys.exit(0 if ok else 1)
+
+
+def same(mod, name):
+    stored = json.load(open(os.path.join(here, "certs", name)))
+    fresh = json.loads(json.dumps(mod.run(), sort_keys=True))
+    return fresh == stored, fresh
+
+
+ok1, t = same(two_port_ess, "two_port_ess.json")
+ok1 = ok1 and t["closed_form_mismatches"] == 0 and t["swap_covariance_failures"] == 0 \
+    and t["cells_with_stable_set_not_one_half"] == 0 and t["null_control_games_not_covariant_without_swap"] > 0
+ok2, g = same(port_graph, "port_graph.json")
+ok2 = ok2 and g["rosenthal_failures"] == 0 and g["rest_mismatch_equal_degree"] == 0 \
+    and g["rest_mismatch_regular_parts"] == 0 and g["linearisation_mismatches"] == 0 \
+    and g["cycle_vector_failures"] == 0 and g["rest_graphs_stable"] == 0 \
+    and g["null_coordination_cycle_directions_stable"] == g["rest_graphs_breaking_along_a_cycle"] > 0
+print("engine/games: two-port ESS certificate", "OK" if ok1 else "FAILED")
+print("engine/games: port-graph congestion certificate", "OK" if ok2 else "FAILED")
+sys.exit(0 if ok1 and ok2 else 1)

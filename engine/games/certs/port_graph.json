@@ -1,0 +1,161 @@
+{
+ "cycle_vector_failures": 0,
+ "forced_examples": [
+  {
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "forced_agents": [
+    2
+   ],
+   "minimisers": 2
+  },
+  {
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "forced_agents": [
+    1
+   ],
+   "minimisers": 2
+  },
+  {
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "forced_agents": [
+    0
+   ],
+   "minimisers": 2
+  },
+  {
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "forced_agents": [
+    2
+   ],
+   "minimisers": 2
+  },
+  {
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "forced_agents": [
+    1
+   ],
+   "minimisers": 2
+  },
+  {
+   "edges": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "forced_agents": [
+    0
+   ],
+   "minimisers": 2
+  }
+ ],
+ "graphs": 1023,
+ "graphs_with_a_forced_agent": 410,
+ "linearisation_mismatches": 0,
+ "null_coordination_cycle_directions_stable": 53,
+ "rest_graphs": 78,
+ "rest_graphs_breaking_along_a_cycle": 53,
+ "rest_graphs_neutral_matching": 25,
+ "rest_graphs_stable": 0,
+ "rest_mismatch_equal_degree": 0,
+ "rest_mismatch_regular_parts": 0,
+ "rosenthal_failures": 0,
+ "rosenthal_moves_checked": 393660
+}
