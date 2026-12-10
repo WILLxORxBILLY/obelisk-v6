@@ -87,3 +87,5 @@ import ObeliskV6.Bridges.FormBoundary
 import ObeliskV6.Bridges.SignedWords
 import ObeliskV6.Bridges.SwapShadow
 import ObeliskV6.Analysis.Information.FormEntropy
+import ObeliskV6.Forms.Traceless
+import ObeliskV6.Forms.SharedPort

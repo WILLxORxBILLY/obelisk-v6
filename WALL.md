@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3238 theorems, 1774 definitions locked, 15 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3282 theorems, 1794 definitions locked, 15 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1740 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 636 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 680 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 407 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 255 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -18625,6 +18625,327 @@ Definitions locked: `Form`, `matrix`, `val`, `det`, `PSD`, `PosDef`, `Indefinite
     have σ := { t := 1 / 2, x := x / 2 / (1 - h), z := z / 2 / (1 - h) };
     (∀ (u v : Rat), (ObeliskV6.Forms.BinaryForm.remainder x z h).val u v = (1 - h) * σ.val u v) ∧
       (σ.PSD ↔ (ObeliskV6.Forms.BinaryForm.remainder x z h).PSD)
+  ```
+
+### ObeliskV6.Forms.Traceless
+`ObeliskV6/Forms/Traceless.lean`
+Definitions locked: `Traceless`, `matrix`, `sq`, `fixPoly`, `app`, `comm`, `trMul`, `zero`, `smul`, `e1`, `e2`, `e3`, `killing`, `ofForm`, `toForm`, `kerVec`.
+- `ObeliskV6.Forms.Traceless.mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.mul_self (A : ObeliskV6.Forms.Traceless.Traceless) :
+    A.matrix.mul A.matrix = { a := A.sq, b := 0, c := 0, d := A.sq }
+  ```
+- `ObeliskV6.Forms.Traceless.sq_coords` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.sq_coords (x z t : Rat) : { a := x, b := z - t, c := z + t }.sq = x * x + z * z - t * t
+  ```
+- `ObeliskV6.Forms.Traceless.fixPoly_wedge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.fixPoly_wedge (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    A.fixPoly u w = u * (A.app u w).snd - w * (A.app u w).fst
+  ```
+- `ObeliskV6.Forms.Traceless.comm_matrix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.comm_matrix (A B : ObeliskV6.Forms.Traceless.Traceless) :
+    (A.comm B).matrix =
+      { a := (A.matrix.mul B.matrix).a - (B.matrix.mul A.matrix).a,
+        b := (A.matrix.mul B.matrix).b - (B.matrix.mul A.matrix).b,
+        c := (A.matrix.mul B.matrix).c - (B.matrix.mul A.matrix).c,
+        d := (A.matrix.mul B.matrix).d - (B.matrix.mul A.matrix).d }
+  ```
+- `ObeliskV6.Forms.Traceless.anticomm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.anticomm (A B : ObeliskV6.Forms.Traceless.Traceless) :
+    (A.matrix.mul B.matrix).a + (B.matrix.mul A.matrix).a = A.trMul B ∧
+      (A.matrix.mul B.matrix).b + (B.matrix.mul A.matrix).b = 0 ∧
+        (A.matrix.mul B.matrix).c + (B.matrix.mul A.matrix).c = 0 ∧
+          (A.matrix.mul B.matrix).d + (B.matrix.mul A.matrix).d = A.trMul B
+  ```
+- `ObeliskV6.Forms.Traceless.killing_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.killing_eq (A B : ObeliskV6.Forms.Traceless.Traceless) :
+    ObeliskV6.Forms.Traceless.killing A B = 4 * A.trMul B ∧ ObeliskV6.Forms.Traceless.killing A A = 8 * A.sq
+  ```
+- `ObeliskV6.Forms.Traceless.flow_invertible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.flow_invertible (A : ObeliskV6.Forms.Traceless.Traceless) (h : A.sq = 0) (s : Rat) :
+    { a := 1 + s * A.a, b := s * A.b, c := s * A.c, d := 1 - s * A.a }.mul
+        { a := 1 - s * A.a, b := -(s * A.b), c := -(s * A.c), d := 1 + s * A.a } =
+      ObeliskV6.Forms.HarmonicQuadruple.M2.one
+  ```
+- `ObeliskV6.Forms.Traceless.ofForm_matrix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.ofForm_matrix (Q : ObeliskV6.Forms.BinaryForm.Form) :
+    (ObeliskV6.Forms.Traceless.ofForm Q).matrix =
+      (ObeliskV6.Forms.HarmonicQuadruple.toRat
+            (ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.Z)).mul
+        Q.matrix
+  ```
+- `ObeliskV6.Forms.Traceless.toForm_ofForm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.toForm_ofForm (Q : ObeliskV6.Forms.BinaryForm.Form) :
+    ObeliskV6.Forms.Traceless.toForm (ObeliskV6.Forms.Traceless.ofForm Q) = Q
+  ```
+- `ObeliskV6.Forms.Traceless.ofForm_toForm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.ofForm_toForm (A : ObeliskV6.Forms.Traceless.Traceless) :
+    ObeliskV6.Forms.Traceless.ofForm (ObeliskV6.Forms.Traceless.toForm A) = A
+  ```
+- `ObeliskV6.Forms.Traceless.fixPoly_ofForm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.fixPoly_ofForm (Q : ObeliskV6.Forms.BinaryForm.Form) (u w : Rat) :
+    (ObeliskV6.Forms.Traceless.ofForm Q).fixPoly u w = Q.val u w
+  ```
+- `ObeliskV6.Forms.Traceless.fixPoly_toForm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.fixPoly_toForm (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    A.fixPoly u w = (ObeliskV6.Forms.Traceless.toForm A).val u w
+  ```
+- `ObeliskV6.Forms.Traceless.sq_ofForm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.sq_ofForm (Q : ObeliskV6.Forms.BinaryForm.Form) :
+    (ObeliskV6.Forms.Traceless.ofForm Q).sq = -Q.det
+  ```
+- `ObeliskV6.Forms.Traceless.sq_toForm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.sq_toForm (A : ObeliskV6.Forms.Traceless.Traceless) :
+    A.sq = -(ObeliskV6.Forms.Traceless.toForm A).det
+  ```
+- `ObeliskV6.Forms.Traceless.toForm_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.toForm_zero_iff (A : ObeliskV6.Forms.Traceless.Traceless) :
+    (ObeliskV6.Forms.Traceless.toForm A).IsZero ↔ A = ObeliskV6.Forms.Traceless.Traceless.zero
+  ```
+- `ObeliskV6.Forms.Traceless.fixed_iff_eigen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.fixed_iff_eigen (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) (hv : u ≠ 0 ∨ w ≠ 0) :
+    A.fixPoly u w = 0 ↔ ∃ (l : Rat), A.app u w = (l * u, l * w)
+  ```
+- `ObeliskV6.Forms.Traceless.exterior_two_ports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.exterior_two_ports (A : ObeliskV6.Forms.Traceless.Traceless) (s : Rat) (hs : s ≠ 0)
+    (hsq : A.sq = s * s) (hc : A.c ≠ 0) :
+    ∃ (u₁ : Rat),
+      ∃ (w₁ : Rat),
+        ∃ (u₂ : Rat),
+          ∃ (w₂ : Rat),
+            A.fixPoly u₁ w₁ = 0 ∧
+              A.fixPoly u₂ w₂ = 0 ∧ (u₁ ≠ 0 ∨ w₁ ≠ 0) ∧ (u₂ ≠ 0 ∨ w₂ ≠ 0) ∧ ¬ObeliskV6.Forms.BinaryForm.Same u₁ w₁ u₂ w₂
+  ```
+- `ObeliskV6.Forms.Traceless.interior_no_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.interior_no_port (A : ObeliskV6.Forms.Traceless.Traceless) (h : A.sq < 0) (u w : Rat)
+    (hz : A.fixPoly u w = 0) : u = 0 ∧ w = 0
+  ```
+- `ObeliskV6.Forms.Traceless.boundary_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.boundary_square (A : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : A ≠ ObeliskV6.Forms.Traceless.Traceless.zero) (h : A.sq = 0) :
+    ∃ (lam : Rat),
+      ∃ (p : Rat),
+        ∃ (q : Rat), lam ≠ 0 ∧ (p ≠ 0 ∨ q ≠ 0) ∧ ∀ (u w : Rat), A.fixPoly u w = lam * ((p * u + q * w) * (p * u + q * w))
+  ```
+- `ObeliskV6.Forms.Traceless.boundary_one_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.boundary_one_port (A : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : A ≠ ObeliskV6.Forms.Traceless.Traceless.zero) (h : A.sq = 0) (u w u' w' : Rat) (h1 : A.fixPoly u w = 0)
+    (h2 : A.fixPoly u' w' = 0) : ObeliskV6.Forms.BinaryForm.Same u w u' w'
+  ```
+- `ObeliskV6.Forms.Traceless.kerVec_spec` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.kerVec_spec (A : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : A ≠ ObeliskV6.Forms.Traceless.Traceless.zero) (h : A.sq = 0) :
+    A.app (ObeliskV6.Forms.Traceless.kerVec A).fst (ObeliskV6.Forms.Traceless.kerVec A).snd = (0, 0) ∧
+      ((ObeliskV6.Forms.Traceless.kerVec A).fst ≠ 0 ∨ (ObeliskV6.Forms.Traceless.kerVec A).snd ≠ 0)
+  ```
+- `ObeliskV6.Forms.Traceless.kill_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.kill_two (A : ObeliskV6.Forms.Traceless.Traceless) (u w u' w' : Rat) (h1 : A.app u w = (0, 0))
+    (h2 : A.app u' w' = (0, 0)) (hd : ¬ObeliskV6.Forms.BinaryForm.Same u w u' w') :
+    A = ObeliskV6.Forms.Traceless.Traceless.zero
+  ```
+- `ObeliskV6.Forms.Traceless.boundary_image_eq_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.boundary_image_eq_kernel (A : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : A ≠ ObeliskV6.Forms.Traceless.Traceless.zero) (h : A.sq = 0) (u w : Rat) :
+    A.app (ObeliskV6.Forms.Traceless.kerVec A).fst (ObeliskV6.Forms.Traceless.kerVec A).snd = (0, 0) ∧
+      ObeliskV6.Forms.BinaryForm.Same (ObeliskV6.Forms.Traceless.kerVec A).fst (ObeliskV6.Forms.Traceless.kerVec A).snd
+          (A.app u w).fst (A.app u w).snd ∧
+        A.app (A.app u w).fst (A.app u w).snd = (0, 0)
+  ```
+- `ObeliskV6.Forms.Traceless.zero_all_ports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Traceless.zero_all_ports (u w : Rat) : ObeliskV6.Forms.Traceless.Traceless.zero.fixPoly u w = 0
+  ```
+
+### ObeliskV6.Forms.SharedPort
+`ObeliskV6/Forms/SharedPort.lean`
+Definitions locked: `Port`, `Exterior`, `SharesOne`, `reflect`.
+- `ObeliskV6.Forms.SharedPort.comm_app` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.comm_app (A B : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    (A.comm B).app u w =
+      ((A.app (B.app u w).fst (B.app u w).snd).fst - (B.app (A.app u w).fst (A.app u w).snd).fst,
+        (A.app (B.app u w).fst (B.app u w).snd).snd - (B.app (A.app u w).fst (A.app u w).snd).snd)
+  ```
+- `ObeliskV6.Forms.SharedPort.app_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.app_smul (A : ObeliskV6.Forms.Traceless.Traceless) (l u w : Rat) :
+    A.app (l * u) (l * w) = (l * (A.app u w).fst, l * (A.app u w).snd)
+  ```
+- `ObeliskV6.Forms.SharedPort.eigen_of_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.eigen_of_port (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat)
+    (h : ObeliskV6.Forms.SharedPort.Port A u w) : ∃ (l : Rat), A.app u w = (l * u, l * w)
+  ```
+- `ObeliskV6.Forms.SharedPort.port_of_eigen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.port_of_eigen (A : ObeliskV6.Forms.Traceless.Traceless) (u w l : Rat) (hv : u ≠ 0 ∨ w ≠ 0)
+    (h : A.app u w = (l * u, l * w)) : ObeliskV6.Forms.SharedPort.Port A u w
+  ```
+- `ObeliskV6.Forms.SharedPort.comm_kills_common` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.comm_kills_common (A B : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat)
+    (hA : ObeliskV6.Forms.SharedPort.Port A u w) (hB : ObeliskV6.Forms.SharedPort.Port B u w) :
+    (A.comm B).app u w = (0, 0)
+  ```
+- `ObeliskV6.Forms.SharedPort.kernel_sq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.kernel_sq_zero (N : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) (hv : u ≠ 0 ∨ w ≠ 0)
+    (h : N.app u w = (0, 0)) : N.sq = 0
+  ```
+- `ObeliskV6.Forms.SharedPort.same_eigen_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.same_eigen_zero (A : ObeliskV6.Forms.Traceless.Traceless) (l u w u' w' : Rat)
+    (h1 : A.app u w = (l * u, l * w)) (h2 : A.app u' w' = (l * u', l * w'))
+    (hd : ¬ObeliskV6.Forms.BinaryForm.Same u w u' w') : A = ObeliskV6.Forms.Traceless.Traceless.zero
+  ```
+- `ObeliskV6.Forms.SharedPort.exterior_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.exterior_ne_zero (A : ObeliskV6.Forms.Traceless.Traceless)
+    (h : ObeliskV6.Forms.SharedPort.Exterior A) : A ≠ ObeliskV6.Forms.Traceless.Traceless.zero
+  ```
+- `ObeliskV6.Forms.SharedPort.tr_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.tr_comm (A B : ObeliskV6.Forms.Traceless.Traceless) : A.trMul (A.comm B) = 0
+  ```
+- `ObeliskV6.Forms.SharedPort.anticomm_app` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.anticomm_app (A N : ObeliskV6.Forms.Traceless.Traceless) (h : A.trMul N = 0) (u w : Rat) :
+    A.app (N.app u w).fst (N.app u w).snd =
+      (-(N.app (A.app u w).fst (A.app u w).snd).fst, -(N.app (A.app u w).fst (A.app u w).snd).snd)
+  ```
+- `ObeliskV6.Forms.SharedPort.same_app_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.same_app_iff (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    ObeliskV6.Forms.BinaryForm.Same u w (A.app u w).fst (A.app u w).snd ↔ A.fixPoly u w = 0
+  ```
+- `ObeliskV6.Forms.SharedPort.second_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.second_port (A : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : ObeliskV6.Forms.SharedPort.Exterior A) (u w : Rat) (hp : ObeliskV6.Forms.SharedPort.Port A u w) :
+    ∃ (u' : Rat), ∃ (w' : Rat), ObeliskV6.Forms.SharedPort.Port A u' w' ∧ ¬ObeliskV6.Forms.BinaryForm.Same u w u' w'
+  ```
+- `ObeliskV6.Forms.SharedPort.commute_app` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.commute_app (A B : ObeliskV6.Forms.Traceless.Traceless)
+    (h : A.comm B = ObeliskV6.Forms.Traceless.Traceless.zero) (u w : Rat) :
+    A.app (B.app u w).fst (B.app u w).snd = B.app (A.app u w).fst (A.app u w).snd
+  ```
+- `ObeliskV6.Forms.SharedPort.shares_one_forward` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.shares_one_forward (A B : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : ObeliskV6.Forms.SharedPort.Exterior A) (hs : ObeliskV6.Forms.SharedPort.SharesOne A B) :
+    A.comm B ≠ ObeliskV6.Forms.Traceless.Traceless.zero ∧ (A.comm B).sq = 0
+  ```
+- `ObeliskV6.Forms.SharedPort.shares_one_backward` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.shares_one_backward (A B : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : ObeliskV6.Forms.SharedPort.Exterior A) (hc : A.comm B ≠ ObeliskV6.Forms.Traceless.Traceless.zero)
+    (hsq : (A.comm B).sq = 0) : ObeliskV6.Forms.SharedPort.SharesOne A B
+  ```
+- `ObeliskV6.Forms.SharedPort.shares_one_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.shares_one_iff (A B : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : ObeliskV6.Forms.SharedPort.Exterior A) :
+    ObeliskV6.Forms.SharedPort.SharesOne A B ↔ A.comm B ≠ ObeliskV6.Forms.Traceless.Traceless.zero ∧ (A.comm B).sq = 0
+  ```
+- `ObeliskV6.Forms.SharedPort.shared_port_is_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.shared_port_is_kernel (A B : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : ObeliskV6.Forms.SharedPort.Exterior A) (hs : ObeliskV6.Forms.SharedPort.SharesOne A B) (u w : Rat)
+    (pA : ObeliskV6.Forms.SharedPort.Port A u w) (pB : ObeliskV6.Forms.SharedPort.Port B u w) :
+    (A.comm B).app u w = (0, 0) ∧
+      ObeliskV6.Forms.BinaryForm.Same u w (ObeliskV6.Forms.Traceless.kerVec (A.comm B)).fst
+        (ObeliskV6.Forms.Traceless.kerVec (A.comm B)).snd
+  ```
+- `ObeliskV6.Forms.SharedPort.nil_param` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.nil_param (N : ObeliskV6.Forms.Traceless.Traceless)
+    (hN : N ≠ ObeliskV6.Forms.Traceless.Traceless.zero) (h : N.sq = 0) :
+    ∃ (s : Rat),
+      ∃ (k1 : Rat), ∃ (k2 : Rat), (k1 ≠ 0 ∨ k2 ≠ 0) ∧ N = { a := s * -(k1 * k2), b := s * (k1 * k1), c := s * -(k2 * k2) }
+  ```
+- `ObeliskV6.Forms.SharedPort.boundary_is_commutator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.boundary_is_commutator (N : ObeliskV6.Forms.Traceless.Traceless)
+    (hN : N ≠ ObeliskV6.Forms.Traceless.Traceless.zero) (h : N.sq = 0) :
+    ∃ (A : ObeliskV6.Forms.Traceless.Traceless),
+      ∃ (B : ObeliskV6.Forms.Traceless.Traceless),
+        A.sq = 1 ∧ B.sq = 1 ∧ A.comm B = N ∧ ObeliskV6.Forms.SharedPort.SharesOne A B
+  ```
+- `ObeliskV6.Forms.SharedPort.boundary_iff_commutator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SharedPort.boundary_iff_commutator (N : ObeliskV6.Forms.Traceless.Traceless) :
+    N ≠ ObeliskV6.Forms.Traceless.Traceless.zero ∧ N.sq = 0 ↔
+      ∃ (A : ObeliskV6.Forms.Traceless.Traceless),
+        ∃ (B : ObeliskV6.Forms.Traceless.Traceless),
+          ObeliskV6.Forms.SharedPort.Exterior A ∧
+            ObeliskV6.Forms.SharedPort.Exterior B ∧ ObeliskV6.Forms.SharedPort.SharesOne A B ∧ A.comm B = N
   ```
 
 ## Fusion

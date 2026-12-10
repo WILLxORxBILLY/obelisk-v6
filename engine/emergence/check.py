@@ -178,11 +178,85 @@ def cert_rival():
           f"(3/5, 4/5, 1) on the cone, inside the pyramid (best response 4/5)")
 
 
+def tl_from_ports(P, Q):
+    """The traceless element whose fixed directions are [P] and [Q]: v ∧ Av = [P, v][Q, v]."""
+    c = P[1] * Q[1]
+    a = F(P[0] * Q[1] + P[1] * Q[0], 2)
+    b = -P[0] * Q[0]
+    return (a, b, c)
+
+
+def tl_comm(A, B):
+    a, b, c = A
+    a2, b2, c2 = B
+    return (b * c2 - c * b2, 2 * (a * b2 - b * a2), 2 * (c * a2 - a * c2))
+
+
+def tl_sq(A):
+    return A[0] * A[0] + A[1] * A[2]
+
+
+def tl_fix(A, v):
+    a, b, c = A
+    u, w = v
+    return c * u * u - 2 * a * u * w - b * w * w
+
+
+def cert_shared_port():
+    """Lean: ObeliskV6.Forms.SharedPort. Exterior pairs with rational ports: share exactly one port
+    iff [A, B] != 0 and [A, B]^2 = 0, and then [A, B] kills the shared port."""
+    pts = [(1, 0), (0, 1), (1, 1), (1, -1), (2, 1), (1, 2), (3, -1), (1, 3)]
+
+    def same(p, q):
+        return p[0] * q[1] - p[1] * q[0] == 0
+
+    n_one = n_none = n_both = 0
+    for P, Q, R, S in product(pts, repeat=4):
+        if same(P, Q) or same(R, S):
+            continue
+        A, B = tl_from_ports(P, Q), tl_from_ports(R, S)
+        assert tl_sq(A) > 0 and tl_sq(B) > 0
+        shared = [p for p in (P, Q) if any(same(p, q) for q in (R, S))]
+        C = tl_comm(A, B)
+        if len(shared) == 1:
+            assert C != (0, 0, 0) and tl_sq(C) == 0
+            p = shared[0]
+            a, b, c = C
+            assert a * p[0] + b * p[1] == 0 and c * p[0] - a * p[1] == 0
+            n_one += 1
+        elif len(shared) == 2:
+            assert C == (0, 0, 0)
+            n_both += 1
+        else:
+            assert C == (0, 0, 0) or tl_sq(C) != 0
+            n_none += 1
+    # Every boundary element is [A, A + N/2] with A the reflection fixing its kernel line.
+    n_b = 0
+    for s, k1, k2 in product([F(1), F(-2), F(1, 3)], range(-2, 3), range(-2, 3)):
+        if (k1, k2) == (0, 0):
+            continue
+        N = (s * -k1 * k2, s * k1 * k1, s * -k2 * k2)
+        K = F(k1 * k1 + k2 * k2)
+        A = ((k1 * k1 - k2 * k2) / K, 2 * k1 * k2 / K, 2 * k1 * k2 / K)
+        B = (A[0] + N[0] / 2, A[1] + N[1] / 2, A[2] + N[2] / 2)
+        assert tl_sq(N) == 0 and tl_sq(A) == 1 and tl_sq(B) == 1 and tl_comm(A, B) == N
+        n_b += 1
+    # The ports of Z and X are the harmonic quadruple; [X, Z] = 2XZ is interior.
+    Zt, Xt = (1, 0, 0), (0, 1, 1)
+    assert [v for v in pts if tl_fix(Zt, v) == 0] == [(1, 0), (0, 1)]
+    assert [v for v in pts if tl_fix(Xt, v) == 0] == [(1, 1), (1, -1)]
+    assert tl_comm(Xt, Zt) == (0, -2, 2) and tl_sq(tl_comm(Xt, Zt)) < 0
+    print(f"shared port: {n_one} exterior pairs sharing one port (commutator nonzero, square zero, "
+          f"kills the port), {n_both} sharing both, {n_none} sharing none; {n_b} boundary elements "
+          f"built as commutators; ports of X, Z are the harmonic quadruple")
+
+
 def main():
     try:
         cert_swaps()
         cert_form()
         cert_rival()
+        cert_shared_port()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1

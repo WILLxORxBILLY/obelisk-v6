@@ -108,8 +108,8 @@ import Guardrails.ObeliskV6.Analysis.Games.Kelly
 import Guardrails.ObeliskV6.Analysis.Games.Replicator
 import Guardrails.ObeliskV6.Analysis.Information.Conditional
 import Guardrails.ObeliskV6.Analysis.Information.EntropicOrder
-import Guardrails.ObeliskV6.Analysis.Information.SeamSplit
 import Guardrails.ObeliskV6.Analysis.Information.FormEntropy
+import Guardrails.ObeliskV6.Analysis.Information.SeamSplit
 import Guardrails.ObeliskV6.Analysis.Information.Shannon
 import Guardrails.ObeliskV6.Analysis.KrylovPBH
 import Guardrails.ObeliskV6.Analysis.KrylovPBHSmall
@@ -178,7 +178,9 @@ import Guardrails.ObeliskV6.Forms.Mu4
 import Guardrails.ObeliskV6.Forms.Orthogonal
 import Guardrails.ObeliskV6.Forms.PrimeSquare
 import Guardrails.ObeliskV6.Forms.RamondSign
+import Guardrails.ObeliskV6.Forms.SharedPort
 import Guardrails.ObeliskV6.Forms.SpinOrbit475
+import Guardrails.ObeliskV6.Forms.Traceless
 import Guardrails.ObeliskV6.Fusion.Convolution
 import Guardrails.ObeliskV6.Fusion.Dimensions
 import Guardrails.ObeliskV6.Fusion.Ising
