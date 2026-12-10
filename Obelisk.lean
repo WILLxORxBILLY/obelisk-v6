@@ -92,3 +92,5 @@ import Obelisk.Readings.Games.Tables
 import Obelisk.Readings.Games.Swap
 import Obelisk.Readings.Games.Split
 import Obelisk.Readings.IntervalCochains
+import Obelisk.Readings.Dynamics.Divisible
+import Obelisk.Readings.Dynamics.PooledReading
