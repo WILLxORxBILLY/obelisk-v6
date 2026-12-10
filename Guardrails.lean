@@ -128,6 +128,7 @@ import Guardrails.ObeliskV6.Analysis.FoldBit
 import Guardrails.ObeliskV6.Analysis.Games.CouplingValue
 import Guardrails.ObeliskV6.Analysis.Games.Credit
 import Guardrails.ObeliskV6.Analysis.Games.CubicEntropy
+import Guardrails.ObeliskV6.Analysis.Games.IsingBoundary
 import Guardrails.ObeliskV6.Analysis.Games.Kelly
 import Guardrails.ObeliskV6.Analysis.Games.MajorityKelly
 import Guardrails.ObeliskV6.Analysis.Games.ParityFit

@@ -318,3 +318,11 @@ This chapter puts in order the games built on the boundary between the two field
   \uses{thm:gm-shared-parity, thm:em-entropy}
   If a positive model $Q$ has $\log Q = \sum_k g_k$ with $g_k$ blind to answer $k$ (every interaction among fewer than all agents), then for every law whose one-answer flips pair to the uniform weight, $D(P\|Q) = D(P\|U) + D(U\|Q)$: the best model of lower order is the uniform law. For the parity law $H(P_\rho) = (n-1)\log 2 + h((1+\rho)/2)$ and the gap is $\log 2 - h((1+\rho)/2)$, exactly one bit at $|\rho| = 1$ (Mathlib).
 \end{theorem}
+
+\begin{theorem}[A quadratic boundary leaves a pairwise Ising law, and every pairing arises]
+  \label{thm:gm-ising-boundary}
+  \lean{ObeliskV6.Analysis.Games.IsingBoundary.complete_square, ObeliskV6.Analysis.Games.IsingBoundary.integrate_out, ObeliskV6.Analysis.Games.IsingBoundary.diag_invisible, ObeliskV6.Analysis.Games.IsingBoundary.quad_bound, ObeliskV6.Analysis.Games.IsingBoundary.shift_posDef, ObeliskV6.Analysis.Games.IsingBoundary.every_pairing}
+  \leanok
+  \uses{thm:gm-parity-fit}
+  Answers $\sigma \in \{\pm1\}^n$ coupled to a real boundary field $b$ with weight $\exp(-\tfrac12 b^{\mathsf T} C^{-1} b + b^{\mathsf T} W\sigma + h^{\mathsf T}\sigma)$: integrating $b$ out (translation by $CW\sigma$) leaves $\exp(\tfrac12 \sigma^{\mathsf T} J \sigma + h^{\mathsf T}\sigma)$ with $J = W^{\mathsf T} C W$, times a factor independent of $\sigma$. A diagonal matrix contributes only its trace on $\pm1$ answers, and $J + \lambda I$ is positive definite for $\lambda = 1 + \sum_{ij}|J_{ij}|$, so every pairwise Ising law is the marginal of a positive quadratic boundary. The parity relation is not of this kind (Mathlib).
+\end{theorem}

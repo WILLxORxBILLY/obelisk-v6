@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4812 theorems, 2767 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4818 theorems, 2768 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1938 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1644 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 524 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 530 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -40659,4 +40659,56 @@ Definitions locked: `push`, `lift`.
       ObeliskV6.Analysis.Information.Shannon.ent (ObeliskV6.Analysis.Information.LiftChain.push q p) +
           ∑ x : X, p x * Real.log (↑(ObeliskV6.Analysis.Information.Shannon.fibre q x).card : ℝ) -
         ObeliskV6.Analysis.Information.Shannon.ent p
+  ```
+
+### ObeliskV6.Analysis.Games.IsingBoundary
+`ObeliskV6/Analysis/Games/IsingBoundary.lean`
+Definitions locked: `E`.
+- `ObeliskV6.Analysis.Games.IsingBoundary.complete_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.IsingBoundary.complete_square.{u_1, u_2} {k : Type u_1} {n : Type u_2} [Fintype k] [Fintype n]
+    [DecidableEq k] [DecidableEq n] (C Ci : Matrix k k ℝ) (hCi : Ci.transpose = Ci) (hinv : Ci * C = 1) (W : Matrix k n ℝ)
+    (h : n → ℝ) (b : k → ℝ) (σ : n → ℝ) :
+    ObeliskV6.Analysis.Games.IsingBoundary.E Ci W h (b + C.mulVec (W.mulVec σ)) σ =
+      -(1 / 2) * b ⬝ᵥ Ci.mulVec b + 1 / 2 * σ ⬝ᵥ (W.transpose * C * W).mulVec σ + h ⬝ᵥ σ
+  ```
+- `ObeliskV6.Analysis.Games.IsingBoundary.integrate_out` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.IsingBoundary.integrate_out.{u_1, u_2} {k : Type u_1} {n : Type u_2} [Fintype k] [Fintype n]
+    [DecidableEq k] [DecidableEq n] (C Ci : Matrix k k ℝ) (hCi : Ci.transpose = Ci) (hinv : Ci * C = 1) (W : Matrix k n ℝ)
+    (h σ : n → ℝ) :
+    ∫ (b : k → ℝ), Real.exp (ObeliskV6.Analysis.Games.IsingBoundary.E Ci W h b σ) =
+      Real.exp (1 / 2 * σ ⬝ᵥ (W.transpose * C * W).mulVec σ + h ⬝ᵥ σ) *
+        ∫ (b : k → ℝ), Real.exp (-(1 / 2) * b ⬝ᵥ Ci.mulVec b)
+  ```
+- `ObeliskV6.Analysis.Games.IsingBoundary.diag_invisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.IsingBoundary.diag_invisible.{u_2} {n : Type u_2} [Fintype n] [DecidableEq n] (d σ : n → ℝ)
+    (hσ : ∀ (i : n), σ i = 1 ∨ σ i = -1) : σ ⬝ᵥ (Matrix.diagonal d).mulVec σ = ∑ i : n, d i
+  ```
+- `ObeliskV6.Analysis.Games.IsingBoundary.quad_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.IsingBoundary.quad_bound.{u_2} {n : Type u_2} [Fintype n] [DecidableEq n] (J : Matrix n n ℝ)
+    (x : n → ℝ) : (-∑ i : n, ∑ j : n, |J i j|) * x ⬝ᵥ x ≤ x ⬝ᵥ J.mulVec x
+  ```
+- `ObeliskV6.Analysis.Games.IsingBoundary.shift_posDef` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.IsingBoundary.shift_posDef.{u_2} {n : Type u_2} [Fintype n] [DecidableEq n] (J : Matrix n n ℝ)
+    (hJ : J.IsHermitian) : (J + (1 + ∑ i : n, ∑ j : n, |J i j|) • 1).PosDef
+  ```
+- `ObeliskV6.Analysis.Games.IsingBoundary.every_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.IsingBoundary.every_pairing.{u_2} {n : Type u_2} [Fintype n] [DecidableEq n] (J : Matrix n n ℝ)
+    (hJ : J.IsHermitian) :
+    ∃ (C : Matrix n n ℝ),
+      C.PosDef ∧
+        ∃ (c : ℝ),
+          ∀ (σ : n → ℝ),
+            (∀ (i : n), σ i = 1 ∨ σ i = -1) → σ ⬝ᵥ (Matrix.transpose 1 * C * 1).mulVec σ = σ ⬝ᵥ J.mulVec σ + c
   ```

@@ -819,6 +819,15 @@ Proved (`Obelisk/Readings/Games/`, core only):
   is the parity bit, kept apart from the fold's bit of `OneBitBarrier.same_bit`. Exact certificate
   `engine/games/shared_parity.py` (2 to 6 agents, null: a pair relation is seen by its pair
   marginal), in the full gate.
+- `ObeliskV6/Analysis/Games/IsingBoundary` (**a quadratic boundary leaves a pairwise Ising law, and
+  every pairing arises**). Answers coupled to a real boundary field with weight
+  `exp(−½ bᵀC⁻¹b + bᵀWσ + hᵀσ)` (`C⁻¹` symmetric): translating `b` by `CWσ` completes the square
+  (`complete_square`), so integrating the boundary out leaves `exp(½ σᵀJσ + hᵀσ)` with `J = WᵀCW`
+  times a factor free of `σ` (`integrate_out`): no interaction above order two. On `±1` answers a
+  diagonal contributes only its trace (`diag_invisible`), and `J + λI` is positive definite for
+  `λ = 1 + Σ|Jᵢⱼ|` (`shift_posDef`): every pairwise Ising law is the marginal of a positive quadratic
+  boundary (`every_pairing`). The shared parity relation is outside this class (`ParityFit.best_fit`).
+  No engine certificate: the statement is an integral identity, with no finite table to recompute.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

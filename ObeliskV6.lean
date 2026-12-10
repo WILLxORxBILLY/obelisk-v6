@@ -197,3 +197,4 @@ import ObeliskV6.Analysis.Information.CausalAction
 import ObeliskV6.Analysis.Information.HiddenVariation
 import ObeliskV6.Analysis.Information.FormTemperature
 import ObeliskV6.Analysis.Information.LiftChain
+import ObeliskV6.Analysis.Games.IsingBoundary
