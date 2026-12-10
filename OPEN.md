@@ -263,12 +263,34 @@ Proved (`Obelisk/Readings/Games/`, core only):
   constant (`relEntropy_const`). `relEntropy` is defined in that file; it is to be replaced by the
   Information lane's definition when that is on `main`.
 
+- `TwoPort`: two-port games (a symmetric game on the radial and vertical ports) and Maynard
+  Smith stability over `ℚ`. The swap of the two fields exchanges the ports, and the stable set of
+  the swapped game is exactly the swap of the stable set (`ess_portSwap`); in a game the swap
+  fixes, a unique stable share is `1/2`. The port-sharing game has exactly one stable share,
+  `1/2`, and at every exterior cell off the boundary the radial and vertical arms are equal (both
+  the departure), so the stable set there is `{1/2}` (`cell_ess_iff`). Exact certificate:
+  `engine/games/two_port_ess.py` (closed form against the definition, covariance on 2401 games,
+  unswapped null control differs on 1820), in the full gate.
+- `Bayes`: one replicator step with a population-free fitness is Bayes' rule; two steps are one
+  step with the product fitness (`repStep_comp`); an equal fitness leaves the population alone.
+- `Cochains` (join with `IntervalCochains`): a table is flat exactly when its cyclic part vanishes;
+  a table minus its cyclic part is the coboundary of its rating, so the cyclic part represents the
+  table modulo coboundaries.
+
 Next:
-- An evolutionarily stable set for the two-port game, with swap-covariance, as an exact
-  certificate under `engine/games/`.
-- Replicator step as Bayes' rule; Kelly growth as a channel rate.
-- Restate the cocycle criterion on `Obelisk/Readings/IntervalCochains.lean`, the cochain complex on
-  the boundary's intervals.
+- Kelly growth as a channel rate (Mathlib). Statement: a race with outcomes `X ~ p`, odds `o`, and
+  a bettor who stakes fractions `b` (`Σ b = 1`) grows at `W(b) = Σ_x p(x) log(b(x) o(x))`; `W` is
+  largest exactly at `b = p` (Gibbs), and with side information `Y` the largest growth rises by
+  exactly `I(X; Y)`. The best bettor stakes the posterior, which is the replicator step of
+  `Bayes`. It becomes a theorem here once the Information lane's entropy, conditional entropy,
+  mutual information and Gibbs' inequality are on `main`; the proof is then the two identities
+  `W(b) = W(p) − D(p ‖ b)` and `H(X) − H(X | Y) = I(X; Y)`.
+- Replace `Replicator`'s local `relEntropy` by the Information lane's relative entropy.
+- The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)
+  needs irrational pulse amplitudes and agent-chosen rules; carry it in only as a reading with an
+  exact payoff table at one rational gain.
+- A game whose payoff is a reading of the cell (not equal on the two arms), so that the stable
+  share moves off `1/2` and follows the swap: `(2R − V)/(R + V)` for arms `R`, `V`.
 
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the

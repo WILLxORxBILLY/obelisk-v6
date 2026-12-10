@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 2795 theorems, 1579 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 2815 theorems, 1588 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -23,7 +23,7 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
-| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1714 |
+| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1734 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 426 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 319 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 136 |
@@ -16171,6 +16171,139 @@ Definitions locked: `blockMass`, `Lumpable`, `pool`, `stepV`, `Closes`, `unitAt`
   Obelisk.Readings.Dynamics.lumpable_iff_closes (N B : Nat) (q : Nat → Nat) (K : Obelisk.Readings.Dynamics.ChanceTable)
     (hq : ∀ (j : Nat), j < N → q j < B) :
     Obelisk.Readings.Dynamics.Lumpable N q K ↔ Obelisk.Readings.Dynamics.Closes N B q K
+  ```
+
+### Obelisk.Readings.Games.TwoPort
+`Obelisk/Readings/Games/TwoPort.lean`
+Definitions locked: `TwoPort`, `pay`, `InUnit`, `IsESS`, `portSwap`, `portShare`.
+- `Obelisk.Games.portSwap_portSwap` (axioms: none)
+
+  ```lean
+  Obelisk.Games.portSwap_portSwap (G : Obelisk.Games.TwoPort) : Obelisk.Games.portSwap (Obelisk.Games.portSwap G) = G
+  ```
+- `Obelisk.Games.pay_portSwap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.pay_portSwap (G : Obelisk.Games.TwoPort) (q s : Rat) :
+    Obelisk.Games.pay (Obelisk.Games.portSwap G) q s = Obelisk.Games.pay G (1 - q) (1 - s)
+  ```
+- `Obelisk.Games.ess_portSwap_of` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.ess_portSwap_of (G : Obelisk.Games.TwoPort) (s : Rat) (h : Obelisk.Games.IsESS G s) :
+    Obelisk.Games.IsESS (Obelisk.Games.portSwap G) (1 - s)
+  ```
+- `Obelisk.Games.ess_portSwap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.ess_portSwap (G : Obelisk.Games.TwoPort) (s : Rat) :
+    Obelisk.Games.IsESS (Obelisk.Games.portSwap G) s ↔ Obelisk.Games.IsESS G (1 - s)
+  ```
+- `Obelisk.Games.ess_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.ess_symm (G : Obelisk.Games.TwoPort) (hG : Obelisk.Games.portSwap G = G) (s : Rat) :
+    Obelisk.Games.IsESS G s ↔ Obelisk.Games.IsESS G (1 - s)
+  ```
+- `Obelisk.Games.unique_ess_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.unique_ess_half (G : Obelisk.Games.TwoPort) (hG : Obelisk.Games.portSwap G = G) (s : Rat)
+    (hs : Obelisk.Games.IsESS G s) (huniq : ∀ (t : Rat), Obelisk.Games.IsESS G t → t = s) : s + s = 1
+  ```
+- `Obelisk.Games.portShare_fixed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.portShare_fixed (δ : Rat) : Obelisk.Games.portSwap (Obelisk.Games.portShare δ) = Obelisk.Games.portShare δ
+  ```
+- `Obelisk.Games.pay_share` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.pay_share (δ q s : Rat) : Obelisk.Games.pay (Obelisk.Games.portShare δ) q s = δ * (1 + q + s - 2 * q * s)
+  ```
+- `Obelisk.Games.mul_self_pos'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.mul_self_pos' (x : Rat) (hx : x ≠ 0) : 0 < x * x
+  ```
+- `Obelisk.Games.share_ess_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.share_ess_iff (δ : Rat) (hδ : 0 < δ) (s : Rat) :
+    Obelisk.Games.IsESS (Obelisk.Games.portShare δ) s ↔ s + s = 1
+  ```
+- `Obelisk.Games.cell_ess_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.cell_ess_iff {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.InStrictExterior p) (s : Rat) :
+    Obelisk.radialArm p = Obelisk.verticalArm p ∧
+      (Obelisk.Games.IsESS (Obelisk.Games.portShare (Obelisk.radialArm p)) s ↔ s + s = 1)
+  ```
+
+### Obelisk.Readings.Games.Bayes
+`Obelisk/Readings/Games/Bayes.lean`
+Definitions locked: `meanFit`, `repStep`, `posterior`.
+- `Obelisk.Games.repStep_eq_posterior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.repStep_eq_posterior (n : Nat) (x f : Nat → Rat) :
+    Obelisk.Games.repStep n x f = Obelisk.Games.posterior n x f
+  ```
+- `Obelisk.Games.repStep_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.repStep_sum (n : Nat) (x f : Nat → Rat) (hZ : Obelisk.Games.meanFit n x f ≠ 0) :
+    Obelisk.sumTo n (Obelisk.Games.repStep n x f) = 1
+  ```
+- `Obelisk.Games.meanFit_repStep` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.meanFit_repStep (n : Nat) (x f g : Nat → Rat) :
+    Obelisk.Games.meanFit n (Obelisk.Games.repStep n x f) g =
+      (Obelisk.Games.meanFit n x f)⁻¹ * Obelisk.Games.meanFit n x fun (i : Nat) => f i * g i
+  ```
+- `Obelisk.Games.repStep_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.repStep_comp (n : Nat) (x f g : Nat → Rat) (hZ : Obelisk.Games.meanFit n x f ≠ 0)
+    (hW : (Obelisk.Games.meanFit n x fun (i : Nat) => f i * g i) ≠ 0) (i : Nat) :
+    Obelisk.Games.repStep n (Obelisk.Games.repStep n x f) g i = Obelisk.Games.repStep n x (fun (i : Nat) => f i * g i) i
+  ```
+- `Obelisk.Games.repStep_const` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.repStep_const (n : Nat) (x : Nat → Rat) (c : Rat) (hc : c ≠ 0) (hx : Obelisk.sumTo n x = 1) (i : Nat) :
+    Obelisk.Games.repStep n x (fun (x : Nat) => c) i = x i
+  ```
+
+### Obelisk.Readings.Games.Cochains
+`Obelisk/Readings/Games/Cochains.lean`
+- `Obelisk.Games.flat_iff_cyc_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.flat_iff_cyc_zero (n : Nat) (hn : 0 < n) (G : Nat → Nat → Rat) :
+    (∀ (i j k : Nat), i < n → j < n → k < n → G i j + G j k + G k i = 0) ↔
+      ∀ (i j : Nat), i < n → j < n → Obelisk.Games.cyc n G i j = 0
+  ```
+- `Obelisk.Games.sub_cyc_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.sub_cyc_coboundary (n : Nat) (G : Nat → Nat → Rat) (i j : Nat) :
+    G i j - Obelisk.Games.cyc n G i j = Obelisk.Games.rating n G i - Obelisk.Games.rating n G j
+  ```
+- `Obelisk.Games.rating_cyc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.rating_cyc (n : Nat) (hn : 0 < n) (G : Nat → Nat → Rat) (h : ∀ (i j : Nat), G i j + G j i = 0) (i : Nat) :
+    Obelisk.Games.rating n (Obelisk.Games.cyc n G) i = 0
+  ```
+- `Obelisk.Games.cyc_flat_iff_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.cyc_flat_iff_zero (n : Nat) (hn : 0 < n) (G : Nat → Nat → Rat) (h : ∀ (i j : Nat), G i j + G j i = 0) :
+    (∀ (i j k : Nat),
+        i < n → j < n → k < n → Obelisk.Games.cyc n G i j + Obelisk.Games.cyc n G j k + Obelisk.Games.cyc n G k i = 0) ↔
+      ∀ (i j : Nat), i < n → j < n → Obelisk.Games.cyc n G i j = 0
   ```
 
 ## Sums

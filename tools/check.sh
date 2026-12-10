@@ -18,6 +18,7 @@ python3 -m tools.obelisk closed --check
 python3 -m tools.obelisk lowest || true
 python3 engine/arena/check_certs.py
 python3 engine/dynamics/check.py
+python3 engine/games/check.py
 lake build
 python3 scripts/audit.py
 python3 scripts/lean_decls.py
