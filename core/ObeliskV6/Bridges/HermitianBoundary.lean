@@ -18,6 +18,9 @@ stands for a point of a sphere of directions, not of a circle.
   through `MatrixChart`), `inCone_iff` (positive semidefinite `D`, through
   `Hermitian.psd_iff`), `pointA_iff` (the zero form), `isCell_iff` (an exterior site whose state
   `ρ` is positive semidefinite: `r ≤ 1`, the Bloch ball).
+* The three fields as conditions on the Hermitian form itself (positive definite, rank one,
+  indefinite) are `Bridges.HermitianStrata`; `interior_iff`, `boundary_iff` and `exterior_iff` here
+  are about the sign of the number `(1 − h)² − r²`.
 * `slice`: at `y = 0` the remainder is `BinaryForm.remainder x z h`, read in `ℚ(i)`: every
   statement of `FormBoundary` is the `y = 0` case.
 

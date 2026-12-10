@@ -9,11 +9,18 @@ Lean core only; the counts are closed by `decide`. Joins `Bridges.SpinFactor` (t
 `V_n` of dimension `n + 1`) and `Bridges.RelationalCoordinate` (two real cells miss one
 coordinate) to the local-tomography literature (`Cited.LocalTomography`).
 
-**Header statement.** Of the spin factors, local tomography picks the one whose strata are
-`3 + 1` Minkowski space (`Bridges.LorentzCone`): two copies composed are spanned by local
-products exactly at `n = 3`, among `n ≥ 2`.
+**Header statement.** Of the real, complex and quaternionic spin factors (`n = 2, 3, 5`), with the
+tensor composite of §2, only the complex one, `V_3`, whose strata are `3 + 1` Minkowski space
+(`Bridges.LorentzCone`), is locally tomographic: the missing coordinates are `1, 0, 100`. That is
+three exact counts, not a statement for every `n`.
 
-**1. The family count, for every `n`.** `V_n` is the `2 × 2` Hermitian matrices over an algebra
+**1. A formula in `k`, meaningful only where the algebra exists.** The number `famDim k N` is
+the dimension of the `N × N` Hermitian matrices over an algebra of dimension `k` only where such an
+algebra and matrix algebra exist: `k = 0, 1, 2, 4` (`n = 1, 2, 3, 5`). At `n = 4` or `n ≥ 6` there is
+no such composite, and the composite of two spin factors is a different object (Barnum–Graydon–
+Wilce); even at `n = 5`, `famDim 4 4 = 28` is not the composite (`136`, §2), since no composite can
+hold fewer than the `36` local products. So the statements below are facts about a quadratic in
+`k`, not about composites for every `n`. `V_n` is the `2 × 2` Hermitian matrices over an algebra
 of dimension `k = n − 1` (`ℝ`, `ℂ`, `ℍ`: `n = 2, 3, 5`); the same family at size `N` has
 dimension `famDim k N = N + k·N(N − 1)/2` (`famDim_two`: `n + 1` at `N = 2`). Two copies compose
 to size `N = 4`. `family_iff`: `famDim k 4 = (famDim k 2)²` exactly when `k = 0` or `k = 2`;
@@ -49,7 +56,11 @@ full matrices: the span dimensions `10, 16, 136` and `9, 16, 36` by exact rank.
 **What is cited, not proved** (`Cited.LocalTomography`): that local tomography with Jordan
 systems and one qubit forces complex quantum theory (Barnum–Wilce), and the Bloch ball of
 dimension three (Masanes–Müller); `tomography_picks_three` states the reduction: under the
-Barnum–Wilce hypothesis the spin factor of a qubit is `V_3`.
+Barnum–Wilce hypothesis the spin factor of a qubit is `V_3`. Two limits: the cited Prop is stated
+on free propositions, so it carries no mathematics here; and in Barnum–Wilce "a qubit" is the
+Jordan algebra of `2 × 2` complex Hermitian matrices, which is `V_3`, so the cited theorem assumes
+one system is `V_3` and cannot pick `n = 3` out of the spin factors. The selection of `n = 3` in
+this module is the three counts of §2.
 -/
 namespace ObeliskV6.Bridges.LocalTomography
 

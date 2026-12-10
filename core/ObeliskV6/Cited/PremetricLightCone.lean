@@ -32,6 +32,8 @@ are the traceless matrices acting on the doublet `(F, H)` by definition, not a q
   2-forms of a 4-dimensional space: if `J² = −1` (closure) and `J` is self-adjoint for the wedge
   pairing (symmetry), then a conformal class of metrics exists whose Hodge star is `±J`; the
   conclusion is an uninterpreted `Prop` (`lorentzianConformal J`).
+* `StarDeterminesConformalClass`: Rubilar's deduction of the metric from the response, as the
+  hypothesis that two metrics with the same Hodge star are conformal.
 * `ReciprocityExcludesEuclidean`: Itin–Hehl's statement that the signature is Lorentzian, not
   Euclidean, under reciprocity, as the same kind of hypothesis.
 -/
@@ -41,6 +43,13 @@ namespace ObeliskV6.Cited.PremetricLightCone
 def ClosureSymmetryGivesMetric {Op : Type} (closure symmetric : Op → Prop)
     (lorentzianConformal : Op → Prop) : Prop :=
   ∀ J, closure J → symmetric J → lorentzianConformal J
+
+/-- Rubilar (arXiv:0706.2193): "the metric components can be explicitly deduced from the
+constitutive tensor": a response that is a Hodge star determines the conformal class of its
+metric. Proved for diagonal metrics in `Bridges.StarConformal.diag_star_unique`. -/
+def StarDeterminesConformalClass {Op Met : Type} (star : Met → Op) (conformal : Met → Met → Prop) :
+    Prop :=
+  ∀ g g', star g = star g' → conformal g g'
 
 /-- Itin–Hehl (arXiv:gr-qc/0401016): under reciprocity the signature is Lorentzian. -/
 def ReciprocityExcludesEuclidean {Op : Type} (reciprocal lorentzian : Op → Prop) : Prop :=

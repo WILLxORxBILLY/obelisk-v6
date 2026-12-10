@@ -9,8 +9,11 @@ Lean core only. Joins `Forms.CodePair` (two gapped spin boundaries of `(ℤ/4)�
 `enriques`, whose junction labels `x = 0011` and `z = 0202` have `β(x, z) = 2`) to the two swaps
 of the harmonic quadruple (`Forms.HarmonicQuadruple`, `Forms.PortCrossRatio`).
 
-**Stated choice.** The junction's two labels are realised on the two-dimensional space of the
-annulus by `x ↦ X` and `z ↦ Z` (the clock–shift pair at order 2). Nothing else is chosen.
+**Stated choice.** The junction's two labels are realised by `x ↦ X` and `z ↦ Z` (the clock–shift
+pair at order 2), a choice consistent modulo the boundaries' intersection, which contains `2x`.
+No map from the label group to signed words is constructed here: the label `x` has order 4 while
+`X` has order 2, and the annulus space is 8-dimensional (`Forms.CodePair.annulus_eight`), not
+two-dimensional.
 
 **Proved.**
 * `junction_phase`: the phase `(−1)^{β(x, z)/2}` of the two labels is `−1`, and it is the phase
@@ -21,8 +24,11 @@ annulus by `x ↦ X` and `z ↦ Z` (the clock–shift pair at order 2). Nothing 
   four ports have cross-ratio `−1`, the two labels share no port, and their commutator `2XZ` is an
   interior element.
 
-So, under the realisation above, each of the two boundaries of the annulus carries one duality,
-and the four distinctions are the four ports of the junction. The Ramond sign of
+So: under choice S, the two words `x = 0011 ∈ enriques ∖ gtvw` and `z = 0202 ∈ gtvw ∖ enriques`
+braid with phase `−1` (`β(x, z) = 2`), the same sign as `XZ = −ZX`; realising `x ↦ X`, `z ↦ Z`
+makes the four distinctions the ports of the two realised labels. The stronger statement, a map
+from the label group modulo the intersection to signed words carrying `β/2` to the commutator
+sign, is not built. The Ramond sign of
 `Forms.RamondSign` is not joined here.
 -/
 namespace ObeliskV6.Bridges.JunctionPair

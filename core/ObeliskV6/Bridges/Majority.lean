@@ -36,6 +36,13 @@ not its positive part.
   in the second, then `F` is projective**: `F x` is on the line of `g x` for an invertible rational
   `g`. Order, density and continuity are not assumed.
 
+**What it is.** Under `BelowOneBit` every majority is the harmonic conjugate
+(`majority_is_harmonic`), so carrying majorities is the same as carrying harmonic conjugates, and
+the theorem is von Staudt's theorem (`Forms.VonStaudt`). The content added here is the join: the
+hypothesis that makes the majority the harmonic conjugate. `BelowOneBit` also excludes leaving the
+probe as a majority (weight at most `½` at `u = 1`); without that clause the law `δ₁` is symmetric
+with collision probability `1` and its majority is the identity.
+
 The witnesses that the hypotheses are needed are on main: at exactly one bit the law
 `½δ₂ + ½δ_{1/2}` has no majority (`OneBit.one_bit_sharp`), and incidence of ports alone does not
 force the projective structure (`VonStaudt.incidence_not_enough`).

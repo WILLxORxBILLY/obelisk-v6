@@ -440,3 +440,21 @@ info: ObeliskV6.Bridges.SignedWords.angle_is_dimension :
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.SignedWords.angle_is_dimension
+
+/-! ## ObeliskV6.Bridges.SignedWords — `core/ObeliskV6/Bridges/SignedWords.lean` -/
+
+/--
+info: 'ObeliskV6.Bridges.SignedWords.angle_matches_ty_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.SignedWords.angle_matches_ty_number
+
+/--
+info: ObeliskV6.Bridges.SignedWords.angle_matches_ty_number :
+  1 / 2 = 1 / (↑(ObeliskV6.Fusion.ty2.outcomes 2 2) : Rat) ∧
+    1 / 3 = 1 / (↑(ObeliskV6.Fusion.ty3.outcomes 3 3) : Rat) ∧
+      1 / 4 = 1 / (↑(ObeliskV6.Fusion.ty4.outcomes 4 4) : Rat) ∧
+        1 / 5 = 1 / (↑(ObeliskV6.Fusion.ty5.outcomes 5 5) : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.SignedWords.angle_matches_ty_number

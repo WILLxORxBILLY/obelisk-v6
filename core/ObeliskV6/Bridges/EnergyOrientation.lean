@@ -37,7 +37,8 @@ derivation: the interior is the positive definite forms (`LorentzCone.timelike_i
 responses have positive energy), a physical duality response `αI + λJ₋` has `λ > 0`. With
 `Bridges.SpinorTwoForms` §5 and `DualityOrientation`, the identification of 4-vectors with
 Hermitian forms is then fixed by the sandwich's data (the wedge pairing, the interior response and
-the sign of its energy) up to a proper orthochronous Lorentz transformation and a positive scale.
+the sign of its energy), together with the classical stabiliser of the Hodge star (not proved
+here), up to a proper orthochronous Lorentz transformation and a positive scale.
 The orientation is closed. The scale is the one gap left; it is the same gap as the Information
 lane's vacuum condition for Unruh's `2π` (`OPEN.md`, target (i)).
 

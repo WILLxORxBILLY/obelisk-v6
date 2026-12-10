@@ -14,7 +14,17 @@ meridian `θ` carried along and not used). Its form is the remainder
 `D(p) = ρ − hω`, `ρ = ½(I + xX + zZ)`, `ω = ½I` (`remainderAt`). The other choices are those of
 `Forms.HarmonicQuadruple` and `Forms.BinaryForm`.
 
-**Proved: each invariant of `Obelisk/Primitives.lean` is one case of `D(p)`.**
+**What this proves, and what it does not.** The locked predicates are definitions, and the
+statements below are equivalences between them and signature conditions on `D(p)`, under the
+chart above. The chart puts the shape in: `h` enters `D` linearly, as the weight of `ω`, and `r`
+is the Euclidean length of `(x, z)`. Under that chart the boundary `r = 1 − h` is the rank-one
+locus of the remainder; with another chart (say `t = (1 − h²)/2`) the same strata would be a
+paraboloid and would not match the locked file. The chart is also partial over `ℚ`: a state with
+`x² + z²` not a rational square is read by no point. That the chart is forced is an open target
+(T7 of the general theory).
+
+**Proved: under the chart, each invariant of `Obelisk/Primitives.lean` is equivalent to a
+signature condition on `D(p)`.**
 * `pointA_iff`: `p` is the point `A` (`r = 0`, `h = 1`) ⟺ `D(p)` is the zero form.
 * `interior_iff`: `InInterior p` ⟺ `0 ≤ h` and `D(p)` is positive definite.
 * `interface_iff`: `OnLateralInterface p` ⟺ `0 ≤ h`, `h ≤ 1` and `D(p)` has determinant zero and

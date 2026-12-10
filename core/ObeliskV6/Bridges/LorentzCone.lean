@@ -43,14 +43,18 @@ carries `A ↦ (g†)⁻¹ A g†`, the `−i` half carries `A ↦ g A g⁻¹`.
 `η = diag(η₀, η₁, η₂, η₃)`, `*(e⁰ⁱ) = η₀ηᵢ e^{jk}`, `*(e^{jk}) = ηⱼηₖ e⁰ⁱ`, is exactly `J₋` for
 `η = diag(−1, 1, 1, 1)` and for `η = diag(1, −1, −1, −1)`, the signature of `det Q = t² − x² − y² − z²`
 in the coordinates `(t, x, y, z)`; `hodge_euclid`: for `diag(1, 1, 1, 1)` it is `J₊`, the control.
-So the conformal structure `DualityResponse.light_cone_from_interior` assigns to the response `J₋`
-has, as its null cone, the cone `det Q = 0` of the Hermitian forms, under the one stated
+So the Hodge star of the metric of `det Q` (and of its negative) is `J₋`. Assuming the classical
+fact that a Hodge star on 2-forms in four dimensions determines its conformal class
+(`Cited.PremetricLightCone.StarDeterminesConformalClass`; proved here for diagonal metrics,
+`Bridges.StarConformal.diag_star_unique`), the conformal structure
+`DualityResponse.light_cone_from_interior` assigns to the response `J₋` has, as its null cone, the
+cone `det Q = 0` of the Hermitian forms, under the one stated
 identification of the boundary's four-dimensional space with the Hermitian forms by
 `v ↦ tI + xX + yY + zZ`. The cones agree as cones (conformal classes); the scale is not fixed by either
 (`DualityResponse` §4). The caution that the derivation's cone is internal is answered exactly to
 this extent: it is the light cone of the boundary spacetime once that identification is made, and
-`Bridges.SpinorTwoForms` derives the identification from the wedge pairing and `J₋`, up to a
-Lorentz transformation, the sign of `v`, a positive scale and the orientation.
+`Bridges.SpinorTwoForms` shows what the wedge pairing and `J₋` fix of the identification
+(`lambda_two_id`, `center`), and what is the classical stabiliser of the Hodge star.
 
 **Prior work.** `g Q g†` as the proper orthochronous Lorentz group with kernel `±I`, positive
 semidefinite as future causal, rank one as `w w†` with the spinor unique up to phase, and the

@@ -5,7 +5,7 @@ import ObeliskV6.Bridges.ModularCover
 # Join: neither the duality's handedness nor the toric braiding fixes the orientation
 
 Lean core only. `Bridges.SpinorTwoForms` derived the identification of 4-vectors with Hermitian
-forms from the wedge pairing and the response `J₋`, up to a Lorentz transformation, the sign of
+forms from the wedge pairing and the response `J₋` (with the classical stabiliser of the Hodge star), up to a Lorentz transformation, the sign of
 `v`, a positive scale and the orientation (which half of the response goes with `g`). Two data of
 the sandwich carry a handedness: the duality `S` against `S⁻¹` (`DualityResponse.words_in_SL2`,
 `ModularCover.S_is_dual`), and the braiding on the unit (`ToricDatum`, `SpinBoundary`). This module

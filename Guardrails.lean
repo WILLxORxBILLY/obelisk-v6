@@ -226,6 +226,7 @@ import Guardrails.ObeliskV6.Bridges.Games.ThreeStrategy
 import Guardrails.ObeliskV6.Bridges.Games.TwoCells
 import Guardrails.ObeliskV6.Bridges.GaugedMirror
 import Guardrails.ObeliskV6.Bridges.HermitianBoundary
+import Guardrails.ObeliskV6.Bridges.HermitianStrata
 import Guardrails.ObeliskV6.Bridges.Information.AreaLaw
 import Guardrails.ObeliskV6.Bridges.Information.ChiSquare
 import Guardrails.ObeliskV6.Bridges.Information.CrossRatioOdds
@@ -266,6 +267,7 @@ import Guardrails.ObeliskV6.Bridges.SignedWords
 import Guardrails.ObeliskV6.Bridges.SpinBoundary
 import Guardrails.ObeliskV6.Bridges.SpinFactor
 import Guardrails.ObeliskV6.Bridges.SpinorTwoForms
+import Guardrails.ObeliskV6.Bridges.StarConformal
 import Guardrails.ObeliskV6.Bridges.SwapShadow
 import Guardrails.ObeliskV6.Bridges.ToricAction
 import Guardrails.ObeliskV6.Bridges.ToricDatum
@@ -311,6 +313,7 @@ import Guardrails.ObeliskV6.Forms.HarmonicResponse
 import Guardrails.ObeliskV6.Forms.Hermitian
 import Guardrails.ObeliskV6.Forms.Hyperbolic
 import Guardrails.ObeliskV6.Forms.Mu4
+import Guardrails.ObeliskV6.Forms.NoRationalPort
 import Guardrails.ObeliskV6.Forms.Orthogonal
 import Guardrails.ObeliskV6.Forms.PortCrossRatio
 import Guardrails.ObeliskV6.Forms.PrimeSquare

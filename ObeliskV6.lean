@@ -207,3 +207,6 @@ import ObeliskV6.Forms.ResponseSufficiency
 import ObeliskV6.Bridges.FoldCone
 import ObeliskV6.Cited.CausalFermion
 import ObeliskV6.Bridges.CausalCommutator
+import ObeliskV6.Forms.NoRationalPort
+import ObeliskV6.Bridges.HermitianStrata
+import ObeliskV6.Bridges.StarConformal

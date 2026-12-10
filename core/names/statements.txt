@@ -2094,15 +2094,15 @@ statement:
     have trI2 := ObeliskV6.Sums.S n fun (i : Nat) => ObeliskV6.Sums.S n fun (j : Nat) => Id i j * Id j i;
     trI2 = (↑n : Rat) ∧ trP2 = tr * tr ∧ (↑n : Rat) * (tr * tr) = trP2 * trI2
 
-== ObeliskV6.Bridges.SignedWords.angle_is_dimension
+== ObeliskV6.Bridges.SignedWords.angle_matches_ty_number
 kind: theorem
 module: ObeliskV6.Bridges.SignedWords
 axioms: [propext, Classical.choice, Quot.sound]
-sha256: ef15066427454920410258173618f3d37716e4aa561cf395a2293d8e3893327b
+sha256: 3f20021092c4b248477bd19daf2c8bb33ba8e788548144c1027e63fd4048bfbe
 mentions: ObeliskV6.Fusion.FusionRing.outcomes ObeliskV6.Fusion.ty2 ObeliskV6.Fusion.ty3 ObeliskV6.Fusion.ty4 ObeliskV6.Fusion.ty5
 unguarded: -
 statement:
-  ObeliskV6.Bridges.SignedWords.angle_is_dimension :
+  ObeliskV6.Bridges.SignedWords.angle_matches_ty_number :
     1 / 2 = 1 / (↑(ObeliskV6.Fusion.ty2.outcomes 2 2) : Rat) ∧
       1 / 3 = 1 / (↑(ObeliskV6.Fusion.ty3.outcomes 3 3) : Rat) ∧
         1 / 4 = 1 / (↑(ObeliskV6.Fusion.ty4.outcomes 4 4) : Rat) ∧

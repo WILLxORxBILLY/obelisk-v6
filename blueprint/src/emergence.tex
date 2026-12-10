@@ -107,10 +107,10 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
 
 \begin{theorem}[The four parts]
   \label{thm:em-four-parts}
-  \lean{ObeliskV6.Forms.BinaryForm.psd_iff, ObeliskV6.Forms.BinaryForm.posDef_iff, ObeliskV6.Forms.BinaryForm.indefinite_iff, ObeliskV6.Forms.BinaryForm.zero_iff, ObeliskV6.Forms.Traceless.exterior_two_ports, ObeliskV6.Forms.Traceless.boundary_square, ObeliskV6.Forms.Traceless.boundary_image_eq_kernel, ObeliskV6.Forms.Traceless.interior_no_port, ObeliskV6.Forms.Traceless.zero_all_ports}
+  \lean{ObeliskV6.Forms.BinaryForm.psd_iff, ObeliskV6.Forms.BinaryForm.posDef_iff, ObeliskV6.Forms.BinaryForm.indefinite_iff, ObeliskV6.Forms.BinaryForm.zero_iff, ObeliskV6.Forms.Traceless.exterior_two_ports, ObeliskV6.Forms.Traceless.boundary_square, ObeliskV6.Forms.Traceless.boundary_image_eq_kernel, ObeliskV6.Forms.Traceless.interior_no_port, ObeliskV6.Forms.Traceless.zero_all_ports, ObeliskV6.Forms.BinaryForm.rank_one_one_root, ObeliskV6.Forms.NoRationalPort.no_sqrt3, ObeliskV6.Forms.NoRationalPort.no_rational_port, ObeliskV6.Forms.NoRationalPort.remainder_exterior}
   \leanok
   \uses{thm:em-bridge}
-  Exterior ($\mathrm{sq} > 0$, $\det Q < 0$): two fixed directions. Boundary ($A \ne 0$, $A^2 = 0$, $\det Q = 0$): one, image equal to kernel. Interior ($\mathrm{sq} < 0$, definite $Q$): none. $A = 0$: every direction.
+  Exterior ($\mathrm{sq} > 0$, $\det Q < 0$) with $\mathrm{sq}$ the square of a rational: two fixed directions (over $\mathbb{R}$ every exterior element has two); over $\mathbb{Q}$ an exterior element can have none: the cell $(r, h) = (1, \tfrac12)$ read with $(1, 0)$ has the port equation $u^2 + 4uw + w^2 = 0$, with no nonzero rational root. The boundary count is \texttt{rank\_one\_one\_root}. Boundary ($A \ne 0$, $A^2 = 0$, $\det Q = 0$): one, image equal to kernel. Interior ($\mathrm{sq} < 0$, definite $Q$): none. $A = 0$: every direction.
 \end{theorem}
 
 \begin{theorem}[Roots and factors]
@@ -206,7 +206,7 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \lean{ObeliskV6.Forms.BinaryForm.four_det_remainder, ObeliskV6.Bridges.FormBoundary.pointA_iff, ObeliskV6.Bridges.FormBoundary.interior_iff, ObeliskV6.Bridges.FormBoundary.interface_iff, ObeliskV6.Bridges.FormBoundary.exterior_iff, ObeliskV6.Bridges.FormBoundary.inCone_iff, ObeliskV6.Bridges.FormBoundary.isCell_iff, Obelisk.Distinctions.onInterface_iff_coincide}
   \leanok
   \uses{thm:em-four-parts}
-  The stated normalisation: a point is read with $(x,z)$, $r^2 = x^2 + z^2$, and its remainder $D = \rho - h\omega$ has $4\det D = (1-h)^2 - x^2 - z^2$. The point $A$ is the zero remainder, $\Gamma_0$ the rank-one one, the interior field the positive definite one, the exterior sites those with $\det D \le 0$, the closed region $C$ the positive semidefinite one, and a cell is an exterior site whose $\rho$ is a state.
+  The stated normalisation: a point is read with $(x,z)$, $r^2 = x^2 + z^2$, and its remainder $D = \rho - h\omega$ has $4\det D = (1-h)^2 - x^2 - z^2$. The point $A$ is the zero remainder, $\Gamma_0$ the rank-one one, the interior field the positive definite one, the exterior sites those with $\det D \le 0$, the closed region $C$ the positive semidefinite one, and a cell is an exterior site whose $\rho$ is a state. Under this chart ($h$ enters linearly as the weight of $\omega$, and $r$ is the length of $(x, z)$), the boundary $r = 1 - h$ is the rank-one locus of the remainder, and each invariant is equivalent, under the chart, to a signature condition on one form; the locked predicates remain definitions.
 \end{theorem}
 
 \begin{theorem}[Setpoints and contacts]
@@ -245,7 +245,7 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
 
 \begin{theorem}[The angle is the dimension]
   \label{thm:em-angle}
-  \lean{ObeliskV6.Bridges.SignedWords.boundary_angle_iff, ObeliskV6.Bridges.SignedWords.rank_one_angle, ObeliskV6.Bridges.SignedWords.distinctions_unbiased, ObeliskV6.Bridges.SignedWords.angle_is_dimension}
+  \lean{ObeliskV6.Bridges.SignedWords.boundary_angle_iff, ObeliskV6.Bridges.SignedWords.rank_one_angle, ObeliskV6.Bridges.SignedWords.distinctions_unbiased, ObeliskV6.Bridges.SignedWords.angle_matches_ty_number}
   \leanok
   \uses{thm:em-four-parts}
   In the trace pairing a form has $\cos^2 = 1/2$ against the identity exactly on the boundary; in dimension $n$ a rank-one form has $\cos^2 = 1/n$, the number $1/d_m^2$ of $\mathrm{TY}(\mathbb{Z}/n)$. The two pairs of distinctions are unbiased bases.
@@ -324,10 +324,10 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
 
 \begin{theorem}[The invariants as a cone over a sphere]
   \label{thm:em-herm-boundary}
-  \lean{ObeliskV6.Bridges.HermitianBoundary.four_det, ObeliskV6.Bridges.HermitianBoundary.four_det_eq_detAt, ObeliskV6.Bridges.HermitianBoundary.interior_iff, ObeliskV6.Bridges.HermitianBoundary.boundary_iff, ObeliskV6.Bridges.HermitianBoundary.exterior_iff, ObeliskV6.Bridges.HermitianBoundary.inCone_iff, ObeliskV6.Bridges.HermitianBoundary.pointA_iff, ObeliskV6.Bridges.HermitianBoundary.isCell_iff, ObeliskV6.Bridges.HermitianBoundary.slice, ObeliskV6.Bridges.HermitianBoundary.contact_tangent}
+  \lean{ObeliskV6.Bridges.HermitianBoundary.four_det, ObeliskV6.Bridges.HermitianBoundary.four_det_eq_detAt, ObeliskV6.Bridges.HermitianBoundary.interior_iff, ObeliskV6.Bridges.HermitianBoundary.boundary_iff, ObeliskV6.Bridges.HermitianBoundary.exterior_iff, ObeliskV6.Bridges.HermitianBoundary.inCone_iff, ObeliskV6.Bridges.HermitianBoundary.pointA_iff, ObeliskV6.Bridges.HermitianBoundary.isCell_iff, ObeliskV6.Bridges.HermitianBoundary.slice, ObeliskV6.Bridges.HermitianBoundary.contact_tangent, ObeliskV6.Bridges.HermitianStrata.interior_iff, ObeliskV6.Bridges.HermitianStrata.interface_iff, ObeliskV6.Bridges.HermitianStrata.interface_square, ObeliskV6.Bridges.HermitianStrata.exterior_iff, ObeliskV6.Bridges.HermitianStrata.strict_exterior_iff}
   \leanok
   \uses{thm:em-herm-parts, thm:em-invariants}
-  Stated choice: a point is read with $(x, y, z)$, $r^2 = x^2 + y^2 + z^2$. The remainder has $4\det = (1-h)^2 - r^2$, and the invariants are its signatures as before, now a cone over a sphere; cells are exterior sites whose state lies in the Bloch ball. The real slice is the earlier join; the two contacts become a circle.
+  Stated choice: a point is read with $(x, y, z)$, $r^2 = x^2 + y^2 + z^2$. The remainder has $4\det = (1-h)^2 - r^2$, and the invariants are its signatures as before, now a cone over a sphere; cells are exterior sites whose state lies in the Bloch ball. Under the chart, the interior is the positive definite Hermitian remainders, $\Gamma_0$ the rank-one ones ($ww^\dagger$ up to a factor), the exterior sites those with $\det D \le 0$, strictly indefinite off $\Gamma_0$. The real slice is the earlier join; the two contacts become a circle.
 \end{theorem}
 
 \section{The Lorentz action and the light cone}
@@ -350,10 +350,10 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
 
 \begin{theorem}[The derivation's cone is the duality response's light cone]
   \label{thm:em-light-cone}
-  \lean{ObeliskV6.Bridges.LorentzCone.selfdual_basis, ObeliskV6.Bridges.LorentzCone.selfdual_wedge, ObeliskV6.Bridges.LorentzCone.sigma_sq, ObeliskV6.Bridges.LorentzCone.conj_keeps_sq, ObeliskV6.Bridges.LorentzCone.hodge_of_det, ObeliskV6.Bridges.LorentzCone.hodge_euclid, ObeliskV6.Bridges.LorentzCone.det_is_eta}
+  \lean{ObeliskV6.Bridges.LorentzCone.selfdual_basis, ObeliskV6.Bridges.LorentzCone.selfdual_wedge, ObeliskV6.Bridges.LorentzCone.sigma_sq, ObeliskV6.Bridges.LorentzCone.conj_keeps_sq, ObeliskV6.Bridges.LorentzCone.hodge_of_det, ObeliskV6.Bridges.LorentzCone.hodge_euclid, ObeliskV6.Bridges.LorentzCone.det_is_eta, ObeliskV6.Bridges.StarConformal.diag_star_unique, ObeliskV6.Bridges.StarConformal.diag_star_exists}
   \leanok
   \uses{thm:em-causal, thm:em-complex-change}
-  $S_i = e_{0i} + i e_{jk}$ span the self-dual 2-forms of $J_-$, with $S_i \wedge S_j = 2i\delta_{ij}$; $\sum z_i S_i \mapsto \sum z_i \sigma_i$ carries the wedge to $2i$ times the square of the traceless matrix, which conjugation by $\det g = 1$ keeps ($SO(3, \mathbb{C})$; equivariance cited from Penrose--Rindler). The Hodge star of $\mathrm{diag}(-1,1,1,1)$, and of $\mathrm{diag}(1,-1,-1,-1)$, is exactly $J_-$; the Euclidean star is $J_+$. So under the stated identification $v \mapsto tI + xX + yY + zZ$ the null cone of the conformal structure $J_-$ determines is the cone $\det Q = 0$, as conformal classes.
+  $S_i = e_{0i} + i e_{jk}$ span the self-dual 2-forms of $J_-$, with $S_i \wedge S_j = 2i\delta_{ij}$; $\sum z_i S_i \mapsto \sum z_i \sigma_i$ carries the wedge to $2i$ times the square of the traceless matrix, which conjugation by $\det g = 1$ keeps ($SO(3, \mathbb{C})$; equivariance cited from Penrose--Rindler). The Hodge star of $\mathrm{diag}(-1,1,1,1)$, and of $\mathrm{diag}(1,-1,-1,-1)$, is exactly $J_-$; the Euclidean star is $J_+$. So the Hodge star of the metric of $\det Q$ (and of its negative) is $J_-$; a diagonal metric whose star is $J_-$ is a multiple of $\mathrm{diag}(-1,1,1,1)$, and, assuming the classical fact that a Hodge star on 2-forms in four dimensions determines its conformal class (cited, Rubilar), the light cone of the response $J_-$ is $\det Q = 0$ under the stated identification $v \mapsto tI + xX + yY + zZ$.
 \end{theorem}
 
 \begin{theorem}[The spinor form of the 2-forms]
@@ -369,7 +369,7 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \lean{ObeliskV6.Bridges.SpinorTwoForms.phiPlus_anticomm, ObeliskV6.Bridges.SpinorTwoForms.nilpotent_null, ObeliskV6.Bridges.SpinorTwoForms.lambda_two_id, ObeliskV6.Bridges.SpinorTwoForms.center, ObeliskV6.Bridges.SpinorTwoForms.lorentz_scalar, ObeliskV6.Bridges.SpinorTwoForms.parity_herm, ObeliskV6.Bridges.SpinorTwoForms.parity_swaps}
   \leanok
   \uses{thm:em-spinor-forms}
-  The square of the traceless matrices is $B(F, G) = -(F \wedge J_- G) - i (F \wedge G)$, built from the wedge and $J_-$ alone; its null elements are the nilpotent matrices $A$, and $A A^\dagger$ is a future null form. A linear map with $L v \wedge L w = v \wedge w$ for all $v, w$ is $\pm 1$; a matrix commuting with $X$ and $Z$ is scalar and acts as a positive scale; space inversion $\mathrm{adj}$ exchanges the two halves. So the identification $v \mapsto tI + xX + yY + zZ$ is fixed by the wedge and $J_-$ up to a Lorentz transformation, the sign of $v$, a positive scale and the orientation.
+  The square of the traceless matrices is $B(F, G) = -(F \wedge J_- G) - i (F \wedge G)$, built from the wedge and $J_-$ alone; its null elements are the nilpotent matrices $A$, and $A A^\dagger$ is a future null form. A linear map with $L v \wedge L w = v \wedge w$ for all $v, w$ is $\pm 1$; a matrix commuting with $X$ and $Z$ is scalar and acts as a positive scale; space inversion $\mathrm{adj}$ exchanges the two halves. The wedge pairing alone fixes a map of 4-vectors only up to sign, and the centraliser of $X$, $Z$ is the scalars, acting by a positive scale. That the remaining freedom is exactly Lorentz $\times$ positive scale $\times$ orientation is the classical stabiliser of the Hodge star, not proved here.
 \end{theorem}
 
 \begin{theorem}[Neither handedness fixes the orientation]
@@ -435,7 +435,7 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \lean{ObeliskV6.Bridges.LocalTomography.family_iff, ObeliskV6.Bridges.LocalTomography.spin_family_iff, ObeliskV6.Bridges.LocalTomography.spin_family_iff_two, ObeliskV6.Bridges.LocalTomography.excess, ObeliskV6.Bridges.LocalTomography.real_counts, ObeliskV6.Bridges.LocalTomography.complex_counts, ObeliskV6.Bridges.LocalTomography.quaternion_counts, ObeliskV6.Bridges.LocalTomography.real_is_strings_9_10, ObeliskV6.Bridges.LocalTomography.conj_letters, ObeliskV6.Bridges.LocalTomography.quaternion_letters, ObeliskV6.Bridges.LocalTomography.quaternion_J_sq, ObeliskV6.Bridges.LocalTomography.tomography_picks_three}
   \leanok
   \uses{thm:em-spin-strata, thm:em-relational}
-  In the family of $V_n$ ($2\times2$ Hermitian matrices over an algebra of dimension $k = n - 1$, dimension $N + kN(N-1)/2$ at size $N$), two copies are spanned by local products, $\dim = (n+1)^2$, exactly when $n = 1$ or $n = 3$; among $n \ge 2$ exactly $n = 3$. For the Kronecker composite the counts are exact: real $10$ against $9$ local products, complex $16 = 16$, quaternionic $136$ against $36$, missing $1, 0, 100$. Under the theorem of Barnum and Wilce (cited) a qubit of a locally tomographic Jordan theory is $V_3$, whose strata are $3+1$ Minkowski space.
+  In the family of $V_n$ ($2\times2$ Hermitian matrices over an algebra of dimension $k = n - 1$, dimension $N + kN(N-1)/2$ at size $N$), the formula $\dim = (n+1)^2$ for two copies holds exactly when $n = 1$ or $n = 3$, a fact about a quadratic in $k$ that describes a composite only at $k = 0, 1, 2, 4$. For the Kronecker composite the counts are exact: real $10$ against $9$ local products, complex $16 = 16$, quaternionic $136$ against $36$, missing $1, 0, 100$. Under the theorem of Barnum and Wilce (cited) a qubit of a locally tomographic Jordan theory is $V_3$, whose strata are $3+1$ Minkowski space.
 \section{The cone from an operational requirement}
 
 \begin{theorem}[Sufficiency forces the anticommutator]

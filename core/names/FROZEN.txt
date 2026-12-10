@@ -178,7 +178,7 @@ ObeliskV6.Bridges.SignedWords.toSym_bijective
 ObeliskV6.Bridges.SignedWords.characters_fuse
 ObeliskV6.Bridges.SignedWords.boundary_angle_iff
 ObeliskV6.Bridges.SignedWords.rank_one_angle
-ObeliskV6.Bridges.SignedWords.angle_is_dimension
+ObeliskV6.Bridges.SignedWords.angle_matches_ty_number
 # Bridges.LorentzCone
 ObeliskV6.Bridges.LorentzCone.lorentz_det
 ObeliskV6.Bridges.LorentzCone.lorentz_kernel

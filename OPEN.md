@@ -279,16 +279,18 @@ says the same.
   `2 + 1` cone. Interior, exterior, boundary and point `A` are future timelike, spacelike, future
   null and the origin; null forms are `w w†`, the spinor unique up to a phase. The Hodge star of
   `diag(−1, 1, 1, 1)` (equally `diag(1, −1, −1, −1)`, the signature of `det`) is `DualityResponse`'s
-  `J₋`, so its light cone is `det Q = 0` under the stated identification `v ↦ tI + xX + yY + zZ`, as
+  `J₋`; a diagonal metric with star `J₋` is a multiple of `diag(−1, 1, 1, 1)` (`Bridges.StarConformal`),
+  and assuming (cited, Rubilar) that the star fixes the conformal class, its light cone is
+  `det Q = 0` under the stated identification `v ↦ tI + xX + yY + zZ`, as
   conformal classes (`Bridges.LorentzCone`). The self-dual 2-forms are the traceless complex
   matrices with their square (`SO(3, ℂ)`). The equivariance is proved: `P adj Q − Q adj P` is
   `−2 Σ (p + iq) σ` for the 2-form `(p, q)` of `v ∧ w` and is conjugated by `g`, while
   `adj P Q − adj Q P` is `2 Σ (p − iq) σ` and is conjugated by `(g†)⁻¹`; so the two halves of `J₋`
   are the two spinor representations. The identification is derived from the wedge and `J₋`: the
   square of the traceless matrices is `−(F ∧ J₋G) − i (F ∧ G)`, nilpotents give the null rays,
-  `Λ²L = 1` forces `L = ±1`, and what is left free is a Lorentz transformation, the sign of `v`, a
-  positive scale and the orientation (which half goes with `g`; space inversion swaps them)
-  (`Bridges.SpinorTwoForms`). The orientation is the root of `κ² = −1`: the two roots `±J₋` are
+  `Λ²L = 1` forces `L = ±1`, the centraliser of `X`, `Z` is the scalars (a positive scale); that the
+  remaining freedom is exactly Lorentz × positive scale × orientation is the classical stabiliser
+  of the Hodge star, not proved here (`Bridges.SpinorTwoForms`). The orientation is the root of `κ² = −1`: the two roots `±J₋` are
   both Lagrangian, and space inversion carries one to the other. Neither handedness of the
   sandwich picks the root. The response equation is even in the generator, so `S` and `S⁻¹` admit
   the same responses. `S`'s handedness is `T`'s (`(ST)³ = S²` holds only for `(S, T)` and
@@ -299,7 +301,8 @@ says the same.
   `λ > 0`, with `α` carrying none, so of the roots `±J₋` only `J₋` has positive energy; space
   inversion negates the energy form (`Bridges.EnergyOrientation`, order only). Under the cited
   sign of the electromagnetic energy (Itin–Hehl, `Cited.EnergySign`), the identification is fixed
-  up to a proper orthochronous Lorentz transformation and a positive scale. The scale is the same
+  up to a proper orthochronous Lorentz transformation and a positive scale (with the classical
+  stabiliser of the Hodge star). The scale is the same
   gap as the Information lane's vacuum condition for Unruh's `2π` (target (i) below). That
   positivity is, along the boost axis, the positivity of the null generators: in a frame boosted
   by `a` the energy is `½ λ (a² P₊ + a⁻² P₋ + 2 P₀)` with `P±` sums of squares, so `λ > 0` makes
@@ -1627,7 +1630,8 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   Ising `(1, 1, √2)`, Fibonacci `(1, φ)` with `φ² = 1 + φ`, `Rep(S₃)` `(1, 1, 2)`, `Rep(D₄)`
   `(1, 1, 1, 1, 2)`, `TY(ℤ/n)` `(1, …, 1, √n)`; global dimensions `4, 2 + φ, 6, 8, 2n`. The
   unbiased pairings of `TY(ℤ/n)` have squared overlap `1/d_m² = 1/n` (`ty_unbiased`): the angle
-  `arccos(1/√n)` is the line's dimension, with no angle put in. **Next:** the recoupling matrix
+  `cos² = 1/n` of a rank-one form equals `1/d_m²` of `TY(ℤ/n)`, both being `1/n`: a match of
+  numbers, with no map between them (`angle_matches_ty_number`). **Next:** the recoupling matrix
   of `TY(ℤ/n)` as a character table over `ℤ[ζ_n]` and its unitarity, which is the cited step.
 - **Computed exactly** (`engine/sandwich/code_boundaries.py`, in the full gate): the two-block
   code boundaries of `(ℤ/4)^4`: 67 self-dual codes (45 odd, 22 even); the annulus counts
@@ -2379,8 +2383,10 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - **Local tomography picking three among all spin factors.** "Two copies of the spin factor
   `V_n` are spanned by local products exactly when `n = 3`" is false at `n = 1`: `V_1 = ℝ ⊕ ℝ` is
   the classical bit, and its composite (`famDim 0 4 = 4 = 2²`) is locally tomographic
-  (`Bridges.LocalTomography.spin_family_iff`: `n = 1` or `n = 3`). What is true: among `n ≥ 2`,
-  exactly `n = 3` (`spin_family_iff_two`), the spin factor whose strata are `3 + 1` Minkowski space.
+  (`Bridges.LocalTomography.spin_family_iff`: `n = 1` or `n = 3`). That count is a formula in
+  `k = n − 1` and describes a composite only at `k = 0, 1, 2, 4`; what is true is the three exact
+  counts below, of which only the complex one (`n = 3`) misses nothing. The cited reduction
+  (Barnum–Wilce) assumes a qubit, which is `V_3`, so it does not select `n = 3` by itself.
   Counts of the Kronecker composite (`real_counts`, `complex_counts`, `quaternion_counts`; exact
   ranks in `engine/emergence/tomography.py`): missing `1` at `n = 2`, `0` at `n = 3`, `100` at
   `n = 5` (composite `136`, the real symmetric `16 × 16` matrices; local products `36`).

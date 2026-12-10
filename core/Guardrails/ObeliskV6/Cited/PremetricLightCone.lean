@@ -22,3 +22,12 @@ fun {Op : Type} (reciprocal lorentzian : Op → Prop) => ∀ (J : Op), reciproca
 -/
 #guard_msgs in
 #print ObeliskV6.Cited.PremetricLightCone.ReciprocityExcludesEuclidean
+
+/--
+info: def ObeliskV6.Cited.PremetricLightCone.StarDeterminesConformalClass : {Op Met : Type} →
+  (Met → Op) → (Met → Met → Prop) → Prop :=
+fun {Op Met : Type} (star : Met → Op) (conformal : Met → Met → Prop) =>
+  ∀ (g g' : Met), star g = star g' → conformal g g'
+-/
+#guard_msgs in
+#print ObeliskV6.Cited.PremetricLightCone.StarDeterminesConformalClass

@@ -49,9 +49,10 @@ forms modules; the identification of `ℤ/2 × ℤ/2` with the projective Klein 
   `n · tr(P)² = tr(P²) · tr(I²)`, so `cos²(P, I) = 1/n`.
 * `distinctions_unbiased`: the four distinctions as projectors (`[1:0], [0:1], [1:1], [1:−1]`)
   pair across the two pairs to `1/2 = tr(P ω)` and within a pair to `0`; two unbiased bases.
-* `angle_is_dimension`: for `n = 2, …, 5`, `cos²(P, I) = 1/n` is the number
-  `Fusion.ty_unbiased` gives for the unbiased pairings of `TY(ℤ/n)`, `1/d_m²`; at `n = 2`,
-  Ising's `1/d_σ² = 1/2`.
+* `angle_matches_ty_number`: for `n = 2, …, 5`, the number `cos²(P, I) = 1/n` equals the number
+  `Fusion.ty_unbiased` gives for the unbiased pairings of `TY(ℤ/n)`, `1/d_m²`, both being `1/n`; at
+  `n = 2`, Ising's `1/d_σ² = 1/2`. This is an equality of numbers, with no map between the angle and
+  the fusion data (formerly `angle_is_dimension`).
 -/
 namespace ObeliskV6.Bridges.SignedWords
 
@@ -260,13 +261,21 @@ theorem distinctions_unbiased :
   simp only [trace, proj, M2.mul, omegaState]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> grind
 
-/-- **The angle is the dimension.** `cos²(P, I) = 1/n` is `1/d_m²` for `TY(ℤ/n)`, `n = 2, …, 5`. -/
-theorem angle_is_dimension :
+/-- **A match of numbers.** `cos²(P, I) = 1/n` equals `1/d_m²` for `TY(ℤ/n)`, `n = 2, …, 5`. -/
+theorem angle_matches_ty_number :
     (1 : Rat) / 2 = 1 / (ObeliskV6.Fusion.ty2.outcomes 2 2 : Rat) ∧
       (1 : Rat) / 3 = 1 / (ObeliskV6.Fusion.ty3.outcomes 3 3 : Rat) ∧
       (1 : Rat) / 4 = 1 / (ObeliskV6.Fusion.ty4.outcomes 4 4 : Rat) ∧
       (1 : Rat) / 5 = 1 / (ObeliskV6.Fusion.ty5.outcomes 5 5 : Rat) := by
   obtain ⟨a, b, c, d⟩ := ObeliskV6.Fusion.ty_unbiased
   exact ⟨a.symm, b.symm, c.symm, d.symm⟩
+
+/-- The former name of `angle_matches_ty_number`, kept for one contract version. -/
+@[deprecated angle_matches_ty_number (since := "2026-12-10")] theorem angle_is_dimension :
+    (1 : Rat) / 2 = 1 / (ObeliskV6.Fusion.ty2.outcomes 2 2 : Rat) ∧
+      (1 : Rat) / 3 = 1 / (ObeliskV6.Fusion.ty3.outcomes 3 3 : Rat) ∧
+      (1 : Rat) / 4 = 1 / (ObeliskV6.Fusion.ty4.outcomes 4 4 : Rat) ∧
+      (1 : Rat) / 5 = 1 / (ObeliskV6.Fusion.ty5.outcomes 5 5 : Rat) :=
+  angle_matches_ty_number
 
 end ObeliskV6.Bridges.SignedWords
