@@ -748,6 +748,38 @@ def cert_energy():
           f"positive; space inversion negates the energy form")
 
 
+def cert_null():
+    """Lean: ObeliskV6.Bridges.NullEnergy. Exact rational: the boost along z commutes with J_minus;
+    2 energy(alpha I + lambda J_minus)(boost F) = lambda (a^2 P+ + a^-2 P- + 2 P0); P+- scale by
+    a^(+-2); control: for -J_minus the P+ term is negative on e01."""
+    from itertools import product as prod
+    def jm(F):
+        return [F[3], F[4], F[5], -F[0], -F[1], -F[2]]
+    def boost(a, F):
+        ai = 1 / a
+        c, s = (a + ai) / 2, (a - ai) / 2
+        return [c * F[0] + s * F[4], c * F[1] - s * F[3], F[2], -s * F[1] + c * F[3], s * F[0] + c * F[4], F[5]]
+    def energy(l, F):
+        H = [l * x for x in jm(F)]
+        return sum(-F[i] * H[i + 3] + F[i + 3] * H[i] for i in range(3))
+    Pp = lambda F: (F[0] + F[4]) ** 2 + (F[1] - F[3]) ** 2
+    Pm = lambda F: (F[0] - F[4]) ** 2 + (F[1] + F[3]) ** 2
+    P0 = lambda F: F[2] ** 2 + F[5] ** 2
+    n = 0
+    for F in prod([Fr(-1), Fr(0), Fr(2)], repeat=6):
+        F = list(F)
+        for a in (Fr(2), Fr(1, 3), Fr(5, 2)):
+            B = boost(a, F)
+            assert boost(a, jm(F)) == jm(B)
+            for l in (Fr(1), Fr(-2)):
+                assert 2 * energy(l, B) == l * (a * a * Pp(F) + Pm(F) / (a * a) + 2 * P0(F))
+            assert Pp(B) == a * a * Pp(F) and Pm(B) == Pm(F) / (a * a)
+            n += 1
+    assert -1 * Pp([1, 0, 0, 0, 0, 0]) < 0
+    print(f"null: {n} (F, a): boost commutes with J_minus; boosted energy = lambda (a^2 P+ + a^-2 P- + 2 P0); "
+          f"P+- scale by a^(+-2); -J_minus makes P+ negative")
+
+
 def main():
     try:
         cert_swaps()
@@ -762,6 +794,7 @@ def main():
         cert_spinor()
         cert_orientation()
         cert_energy()
+        cert_null()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1

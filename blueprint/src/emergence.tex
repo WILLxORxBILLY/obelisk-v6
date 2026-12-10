@@ -388,6 +388,14 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   With $F = E \wedge d\sigma + B$ and $H = -\mathcal{H} \wedge d\sigma + D$, the energy density $\tfrac12(E \wedge D + B \wedge \mathcal{H})$ of the response $\alpha I + \lambda J_-$ is $\tfrac12 \lambda \sum_k F_k^2$: positive on every nonzero 2-form exactly when $\lambda > 0$, and $\alpha$ carries none. Of the two roots $\pm J_-$ only $J_-$ has positive energy, and space inversion negates the energy form. The spatial orientation is the sign in $XYZ = \pm iI$, and the time orientation is fixed by the interior being the positive definite forms. Under the cited sign of the electromagnetic energy (Itin--Hehl), the identification is fixed up to a proper orthochronous Lorentz transformation and a positive scale. The scale is the same gap as the vacuum condition for Unruh's $2\pi$.
 \end{theorem}
 
+\begin{theorem}[One positivity along the boost axis]
+  \label{thm:em-null-energy}
+  \lean{ObeliskV6.Bridges.NullEnergy.boost_commutes_J, ObeliskV6.Bridges.NullEnergy.boosted_energy, ObeliskV6.Bridges.NullEnergy.plus_boost, ObeliskV6.Bridges.NullEnergy.minus_boost, ObeliskV6.Bridges.NullEnergy.null_nonneg_iff, ObeliskV6.Bridges.NullEnergy.one_sign, ObeliskV6.Bridges.NullEnergy.wrong_root, ObeliskV6.Bridges.NullEnergy.one_datum}
+  \leanok
+  \uses{thm:em-energy-orientation}
+  The boost along $z$ commutes with $J_-$. In the frame boosted by $a$ the energy of $\alpha I + \lambda J_-$ is $\tfrac12 \lambda (a^2 P_+ + a^{-2} P_- + 2P_0)$, where $P_\pm$ are sums of squares: the generators of translations along the null directions $t \pm z$. The boost scales them, $P_\pm \mapsto a^{\pm 2} P_\pm$. Positive energy ($\lambda > 0$) makes both nonnegative, and the root $-J_-$ makes $P_+$ negative. So the positivity that fixes the orientation is, along the boost axis, the classical form of the spectrum condition. Positive-frequency quantization and the restriction of the field's vacuum to the cell separate it from the quantum spectrum condition that the Information lane needs for $2\pi$.
+\end{theorem}
+
 \section{Many cells: the gapped boundaries as maximal sets of dualities}
 
 \begin{theorem}[The words on $n$ cells and their form]

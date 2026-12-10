@@ -300,7 +300,13 @@ says the same.
   inversion negates the energy form (`Bridges.EnergyOrientation`, order only). Under the cited
   sign of the electromagnetic energy (Itin–Hehl, `Cited.EnergySign`), the identification is fixed
   up to a proper orthochronous Lorentz transformation and a positive scale. The scale is the same
-  gap as the Information lane's vacuum condition for Unruh's `2π` (target (i) below).
+  gap as the Information lane's vacuum condition for Unruh's `2π` (target (i) below). That
+  positivity is, along the boost axis, the positivity of the null generators: in a frame boosted
+  by `a` the energy is `½ λ (a² P₊ + a⁻² P₋ + 2 P₀)` with `P±` sums of squares, so `λ > 0` makes
+  both nonnegative and `−J₋` makes `P₊` negative; the boost scales `P± ↦ a^{±2} P±`
+  (`Bridges.NullEnergy`). **Next:** the two steps from this classical positivity to the spectrum
+  condition target (i) needs: positive-frequency quantization, and restricting the field's vacuum
+  to the cell.
 
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
@@ -1074,7 +1080,12 @@ Proved:
   In a field theory it is forced by the spectrum condition (positive translations), which a state
   on finitely many cells does not have. The smallest extra datum is a positive generator of
   translations along the boost axis whose ground state restricts to the cell's state; without it
-  `2π` is a convention, and asking the vacuum to keep the duality exchange rules it out;
+  `2π` is a convention, and asking the vacuum to keep the duality exchange rules it out. The
+  positivity that fixes the orientation is the classical form of this datum: along the boost axis
+  it is `λ P± ≥ 0` for the null generators, with `P± ↦ a^{±2} P±` under the boost
+  (`Bridges.NullEnergy`). What separates it from the spectrum condition is positive-frequency
+  quantization and restricting the field's vacuum to the cell; given both, Bisognano–Wichmann
+  gives `2π`, and one positivity fixes the orientation and the `2π`;
   (ii) a link from the crossing count of a cut to the area of a cut of the light cone (a volume or
   clock normalisation that sets the trace); (iii) an entropy whose stationarity under variations of
   the boundary state gives a field equation; (iv) done up to the two facts about words, which are
