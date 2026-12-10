@@ -15,6 +15,12 @@ arXiv:2612.06187v1, also replayed in `research/code-boundaries/`). Exhaustive, i
   `(−1)^(rank C + rank D + log₂|C ∩ D|)` on all 2025. The sign separates boundaries the count ties.
 - null control: for the zero form no subgroup is self-dual.
 
+`four_block.py` (also checked by `check.py`): the four-block counts with little memory. The
+totally singular subspaces of `F₂⁸` number 1, 135, 1575, 2025, 270 by rank; for one residue of
+each rank the self-dual lifts are counted directly (1, 2, 8, 64, 1024, of which 1, 1, 2, 8, 64
+even), giving 382,185 odd and 36,766 even codes (418,951 in all), and the 935 orbits of
+`research/code-boundaries/four_block_orbits.tsv` add up to the odd counts rank by rank.
+
 ```bash
 python3 engine/sandwich/check.py
 ```

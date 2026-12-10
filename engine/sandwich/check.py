@@ -14,4 +14,13 @@ ok = (fresh == stored and fresh["codes"] == 67 and fresh["odd"] == 45 and fresh[
       and fresh["ramond_trace_is_plus_minus_annulus"] == 2025
       and fresh["ramond_sign_rule_holds"] == 2025 and fresh["ramond_trace_negative"] == 432)
 print("engine/sandwich: code-boundary certificate", "OK" if ok else "FAILED")
-sys.exit(0 if ok else 1)
+
+from four_block import run as run4
+stored4 = json.load(open(os.path.join(here, "certs", "four_block.json")))
+fresh4 = json.loads(json.dumps(run4(), sort_keys=True))
+ok4 = (fresh4 == stored4 and fresh4["singular_subspaces_by_rank"] == [1, 135, 1575, 2025, 270]
+       and fresh4["odd_codes_by_rank"] == fresh4["catalogue_odd_by_rank"]
+       and fresh4["odd_total"] == 382185 and fresh4["even_total"] == 36766
+       and fresh4["all_total"] == 418951 and fresh4["catalogue_orbits"] == 935)
+print("engine/sandwich: four-block count certificate", "OK" if ok4 else "FAILED")
+sys.exit(0 if ok and ok4 else 1)

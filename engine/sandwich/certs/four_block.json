@@ -1,0 +1,61 @@
+{
+ "all_total": 418951,
+ "catalogue_odd_by_rank": [
+  0,
+  135,
+  9450,
+  113400,
+  259200
+ ],
+ "catalogue_orbits": 935,
+ "even_codes_by_rank": [
+  1,
+  135,
+  3150,
+  16200,
+  17280
+ ],
+ "even_total": 36766,
+ "lifts_of_one_residue_by_rank": {
+  "0": {
+   "all": 1,
+   "even": 1,
+   "odd": 0
+  },
+  "1": {
+   "all": 2,
+   "even": 1,
+   "odd": 1
+  },
+  "2": {
+   "all": 8,
+   "even": 2,
+   "odd": 6
+  },
+  "3": {
+   "all": 64,
+   "even": 8,
+   "odd": 56
+  },
+  "4": {
+   "all": 1024,
+   "even": 64,
+   "odd": 960
+  }
+ },
+ "odd_codes_by_rank": [
+  0,
+  135,
+  9450,
+  113400,
+  259200
+ ],
+ "odd_total": 382185,
+ "singular_subspaces_by_rank": [
+  1,
+  135,
+  1575,
+  2025,
+  270
+ ]
+}

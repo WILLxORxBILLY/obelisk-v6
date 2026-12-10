@@ -955,8 +955,12 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   The Ramond overlap (supertrace) is `±|C ∩ D|` on all 2025 pairs, negative on 432, with sign
   `(−1)^(rank C + rank D + log₂|C ∩ D|)` (engine certificate), and in Lean (`Forms.RamondSign`)
   it separates two boundaries the count ties: from the Enriques code, GTVW gives `+8` and another
-  spin boundary `−8`. **Next:** the four-block codes (the 935 orbits) in the engine, and the
-  junction size `4^d / |C ∩ D|` as a fusion-ring statement.
+  spin boundary `−8`. Four blocks (`engine/sandwich/four_block.py`, in the full gate, pure
+  Python, seconds): the residues number 1, 135, 1575, 2025, 270 by rank, the lifts of one residue
+  per rank are counted directly (1, 2, 8, 64, 1024; even 1, 1, 2, 8, 64), giving 382,185 odd and
+  36,766 even codes, and the 935 catalogue orbits add up to the odd counts rank by rank.
+  **Next:** the orbit count 935 itself (needs the group `G₄`); the junction size `4^d / |C ∩ D|`
+  as a fusion-ring statement.
 - **Proved** (`Bridges.PlanarCode`): on the distance-3 planar code, the swap `Φ` (`exch` on edge
   coordinates) carries every `X` check onto a `Z` check and conversely, and `Z̄` onto `X̄`; with
   transversal Hadamard it is a code symmetry acting as logical Hadamard, the `e ↔ m` exchange of
