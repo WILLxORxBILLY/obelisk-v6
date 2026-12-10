@@ -215,3 +215,4 @@ import ObeliskV6.Bridges.DefectShadowAll
 import ObeliskV6.Bridges.Games.TwoPortGluing
 import ObeliskV6.Analysis.Information.EquilibriumCited
 import ObeliskV6.Analysis.Information.EntanglementEquilibrium
+import ObeliskV6.Forms.Diagonal

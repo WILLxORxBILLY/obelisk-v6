@@ -261,3 +261,4 @@ import ObeliskV6.Bridges.HermitianStrata
 import ObeliskV6.Bridges.StarConformal
 import ObeliskV6.Bridges.DefectShadowAll
 import ObeliskV6.Bridges.Games.TwoPortGluing
+import ObeliskV6.Forms.Diagonal

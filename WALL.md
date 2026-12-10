@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5018 theorems, 2898 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5044 theorems, 2911 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1796 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1822 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 565 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23031,6 +23031,177 @@ Definitions locked: `gramQ`, `gramDet`, `Scalars`, `nsq`.
 
   ```lean
   ObeliskV6.Forms.NoRationalPort.remainder_exterior : (ObeliskV6.Forms.BinaryForm.remainder 1 0 (1 / 2)).det = -3 / 16
+  ```
+
+### ObeliskV6.Forms.Diagonal
+`core/ObeliskV6/Forms/Diagonal.lean`
+Definitions locked: `Represents`, `Escape`, `Dir`, `SameDir`, `act`, `EscapeT`, `J`, `Zt`, `Xt`, `DirC`, `SameDirC`, `actC`, `EscapeC`.
+- `ObeliskV6.Forms.Diagonal.diagonal_not_represented` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.diagonal_not_represented {R B : Type} (same : B → B → Prop) (f : B → B)
+    (hf : ∀ (b : B), ¬same (f b) b) (φ : R → R → B) : ¬ObeliskV6.Forms.Diagonal.Represents same φ fun (r : R) => f (φ r r)
+  ```
+- `ObeliskV6.Forms.Diagonal.escape_iff_moves_all` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.escape_iff_moves_all {B : Type} (same : B → B → Prop) (f : B → B) :
+    ObeliskV6.Forms.Diagonal.Escape same f ↔ ∀ (b : B), ¬same (f b) b
+  ```
+- `ObeliskV6.Forms.Diagonal.app_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.app_ne (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) (h : A.app u w ≠ (0, 0)) :
+    (A.app u w).fst ≠ 0 ∨ (A.app u w).snd ≠ 0
+  ```
+- `ObeliskV6.Forms.Diagonal.act_same_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.act_same_iff (A : ObeliskV6.Forms.Traceless.Traceless) (d : ObeliskV6.Forms.Diagonal.Dir) :
+    ObeliskV6.Forms.Diagonal.SameDir (ObeliskV6.Forms.Diagonal.act A d) d ↔ A.fixPoly d.u d.w = 0
+  ```
+- `ObeliskV6.Forms.Diagonal.escape_iff_no_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.escape_iff_no_port (A : ObeliskV6.Forms.Traceless.Traceless) :
+    ObeliskV6.Forms.Diagonal.EscapeT A ↔ ∀ (d : ObeliskV6.Forms.Diagonal.Dir), A.fixPoly d.u d.w ≠ 0
+  ```
+- `ObeliskV6.Forms.Diagonal.port_sq_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.port_sq_square (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) (hv : u ≠ 0 ∨ w ≠ 0)
+    (h : A.fixPoly u w = 0) : ∃ (s : Rat), A.sq = s * s
+  ```
+- `ObeliskV6.Forms.Diagonal.square_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.square_port (A : ObeliskV6.Forms.Traceless.Traceless) (s : Rat) (hs : A.sq = s * s) :
+    ∃ (d : ObeliskV6.Forms.Diagonal.Dir), A.fixPoly d.u d.w = 0
+  ```
+- `ObeliskV6.Forms.Diagonal.escape_iff_not_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.escape_iff_not_square (A : ObeliskV6.Forms.Traceless.Traceless) :
+    ObeliskV6.Forms.Diagonal.EscapeT A ↔ ¬∃ (s : Rat), A.sq = s * s
+  ```
+- `ObeliskV6.Forms.Diagonal.interior_escape` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.interior_escape (A : ObeliskV6.Forms.Traceless.Traceless) (h : A.sq < 0) :
+    ObeliskV6.Forms.Diagonal.EscapeT A
+  ```
+- `ObeliskV6.Forms.Diagonal.J_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.J_sq : ObeliskV6.Forms.Diagonal.J.sq = -1
+  ```
+- `ObeliskV6.Forms.Diagonal.J_escape` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.J_escape : ObeliskV6.Forms.Diagonal.EscapeT ObeliskV6.Forms.Diagonal.J
+  ```
+- `ObeliskV6.Forms.Diagonal.boundary_not_escape` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.boundary_not_escape (A : ObeliskV6.Forms.Traceless.Traceless) (h : A.sq = 0) :
+    ¬ObeliskV6.Forms.Diagonal.EscapeT A
+  ```
+- `ObeliskV6.Forms.Diagonal.boundary_fixed_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.boundary_fixed_unique (A : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : A ≠ ObeliskV6.Forms.Traceless.Traceless.zero) (h : A.sq = 0) (d d' : ObeliskV6.Forms.Diagonal.Dir)
+    (hd : ObeliskV6.Forms.Diagonal.SameDir (ObeliskV6.Forms.Diagonal.act A d) d)
+    (hd' : ObeliskV6.Forms.Diagonal.SameDir (ObeliskV6.Forms.Diagonal.act A d') d') :
+    ObeliskV6.Forms.Diagonal.SameDir d d'
+  ```
+- `ObeliskV6.Forms.Diagonal.zero_not_escape` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.zero_not_escape : ¬ObeliskV6.Forms.Diagonal.EscapeT ObeliskV6.Forms.Traceless.Traceless.zero
+  ```
+- `ObeliskV6.Forms.Diagonal.Z_not_escape` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.Z_not_escape : ¬ObeliskV6.Forms.Diagonal.EscapeT ObeliskV6.Forms.Diagonal.Zt
+  ```
+- `ObeliskV6.Forms.Diagonal.X_not_escape` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.X_not_escape : ¬ObeliskV6.Forms.Diagonal.EscapeT ObeliskV6.Forms.Diagonal.Xt
+  ```
+- `ObeliskV6.Forms.Diagonal.exterior_rational_escape` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.exterior_rational_escape :
+    0 < (ObeliskV6.Forms.Traceless.ofForm (ObeliskV6.Forms.BinaryForm.remainder 1 0 (1 / 2))).sq ∧
+      ObeliskV6.Forms.Diagonal.EscapeT
+        (ObeliskV6.Forms.Traceless.ofForm (ObeliskV6.Forms.BinaryForm.remainder 1 0 (1 / 2)))
+  ```
+- `ObeliskV6.Forms.Diagonal.appC_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.appC_ne (A : ObeliskV6.Forms.ComplexChange.CT) (u w : ObeliskV6.Forms.Gauss.GQ)
+    (h : A.app u w ≠ (0, 0)) : (A.app u w).fst ≠ 0 ∨ (A.app u w).snd ≠ 0
+  ```
+- `ObeliskV6.Forms.Diagonal.fixPolyC_wedge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.fixPolyC_wedge (A : ObeliskV6.Forms.ComplexChange.CT) (u w : ObeliskV6.Forms.Gauss.GQ) :
+    A.fixPoly u w = u * (A.app u w).snd - w * (A.app u w).fst
+  ```
+- `ObeliskV6.Forms.Diagonal.negC_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.negC_eq_zero (z : ObeliskV6.Forms.Gauss.GQ) : -z = 0 ↔ z = 0
+  ```
+- `ObeliskV6.Forms.Diagonal.sameC_act_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.sameC_act_eq (A : ObeliskV6.Forms.ComplexChange.CT) (u w : ObeliskV6.Forms.Gauss.GQ) :
+    (A.app u w).fst * w - (A.app u w).snd * u = -A.fixPoly u w
+  ```
+- `ObeliskV6.Forms.Diagonal.actC_same_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.actC_same_iff (A : ObeliskV6.Forms.ComplexChange.CT) (d : ObeliskV6.Forms.Diagonal.DirC) :
+    ObeliskV6.Forms.Diagonal.SameDirC (ObeliskV6.Forms.Diagonal.actC A d) d ↔ A.fixPoly d.u d.w = 0
+  ```
+- `ObeliskV6.Forms.Diagonal.escapeC_iff_no_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.escapeC_iff_no_port (A : ObeliskV6.Forms.ComplexChange.CT) :
+    ObeliskV6.Forms.Diagonal.EscapeC A ↔ ∀ (d : ObeliskV6.Forms.Diagonal.DirC), A.fixPoly d.u d.w ≠ 0
+  ```
+- `ObeliskV6.Forms.Diagonal.J_not_escape_complex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.J_not_escape_complex : ¬ObeliskV6.Forms.Diagonal.EscapeC ObeliskV6.Forms.ComplexChange.J
+  ```
+- `ObeliskV6.Forms.Diagonal.J_fixed_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.J_fixed_pair :
+    ObeliskV6.Forms.Diagonal.SameDirC
+        (ObeliskV6.Forms.Diagonal.actC ObeliskV6.Forms.ComplexChange.J
+          { u := 1, w := ObeliskV6.Forms.Gauss.GQ.I, ne := ⋯ })
+        { u := 1, w := ObeliskV6.Forms.Gauss.GQ.I, ne := ⋯ } ∧
+      ObeliskV6.Forms.Diagonal.SameDirC
+          (ObeliskV6.Forms.Diagonal.actC ObeliskV6.Forms.ComplexChange.J
+            { u := 1, w := -ObeliskV6.Forms.Gauss.GQ.I, ne := ⋯ })
+          { u := 1, w := -ObeliskV6.Forms.Gauss.GQ.I, ne := ⋯ } ∧
+        ¬ObeliskV6.Forms.ComplexChange.Same 1 ObeliskV6.Forms.Gauss.GQ.I 1 (-ObeliskV6.Forms.Gauss.GQ.I) ∧
+          ObeliskV6.Forms.Gauss.GQ.I.conj = -ObeliskV6.Forms.Gauss.GQ.I
+  ```
+- `ObeliskV6.Forms.Diagonal.interior_fixed_not_real` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.Diagonal.interior_fixed_not_real (A : ObeliskV6.Forms.Traceless.Traceless) (h : A.sq < 0)
+    (d : ObeliskV6.Forms.Diagonal.DirC)
+    (hd :
+      ObeliskV6.Forms.Diagonal.SameDirC (ObeliskV6.Forms.Diagonal.actC (ObeliskV6.Forms.ComplexChange.ofReal A) d) d) :
+    (ObeliskV6.Forms.ComplexChange.ofReal A).fixPoly d.u.conj d.w.conj = 0 ∧
+      ¬ObeliskV6.Forms.ComplexChange.Same d.u d.w d.u.conj d.w.conj
   ```
 
 ## Fusion
