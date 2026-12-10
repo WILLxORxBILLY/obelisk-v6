@@ -1,7 +1,8 @@
 import ObeliskV6.Bridges.ConeField
 
 /-!
-# Join: the vacuum null equation on the cone fixes the conformal factor up to `Λ`
+# Join: the vacuum null equation, among quadratic conformal factors, gives exactly the
+# constant-curvature metrics with the cells' cones
 
 Lean core only, over `ℚ`, using order and the cone and no metric beyond it.
 `Bridges.ConeField` left one factor per cell free, the conformal factor: a metric with the cells'
@@ -11,7 +12,9 @@ cones is `g = η / f²` with `f > 0`, where `η` is the form `det Q = t² − x�
 proportional to `η_ab` drop out on the cone, and the logarithm drops out with `f`. So Jacobson's
 `δQ = T dS` on every local null cut, `R_ab k^a k^b = 8πG T_ab k^a k^b`, reads, in terms of `f`,
 `(k·∂)² f = 4πG (T_ab k^a k^b) f` along every null direction: **linear in `f`, and stated with the
-null directions alone.** In vacuum the right side is `0`: the second difference of `f` along every
+null directions alone.** This step (Jacobson, Phys. Rev. Lett. 75 (1995) 1260, and the conformal
+change of Ricci) is prose here, carried by no `Cited` hypothesis: the Lean below is about quadratic
+functions and nine null vectors, and says nothing about gravity. In vacuum the right side is `0`: the second difference of `f` along every
 null direction vanishes. This module solves that equation for quadratic `f`, exactly over `ℚ`.
 
 **1. The null second difference of a quadratic is its Hessian on the null vector.** For
@@ -32,15 +35,20 @@ nine directions at every point exactly when its Hessian is `c · η`, i.e.
 maximally symmetric vacua with the cells' cones (classical: `η / f²` has constant curvature, a fixed
 multiple of `2ac − η(b, b)`; zero is flat, the two signs are de Sitter and anti-de Sitter).
 `minkowski_vacuum`: `f` constant; `desitter_vacuum`: `f = hτ`, the de Sitter patch `(hτ)⁻² η` of
-`DualityResponse` §4; `lambda_free`: every `c` solves it. **The vacuum null equation leaves the
-curvature constant free: it is `Λ`**, which Jacobson's derivation also leaves free (`OPEN.md`
-target (i)).
+`DualityResponse` §4 (here `c = 0` with nonzero curvature, so `c` is not the curvature);
+`quadratic_vacua`: every `(a, b, c)` solves it. The quadratic solutions keep six parameters (`a`,
+the four components of `b`, `c`). Once the conformal symmetries of the cone have acted on them, the
+one invariant left is the curvature, a multiple of `2ac − η(b, b)`, and the equation leaves it free:
+**it is `Λ`**, which Jacobson's derivation also leaves free (`OPEN.md` target (i)). Tag: classical
+(a quadratic form vanishing on the null cone is a multiple of `η`; a conformally flat Einstein metric
+`η / f²` has `f = a + b·v + (c/2) η`, Brinkmann 1925). This vacuum is the classical `T_ab = 0`,
+not the quantum vacuum state: it proves no part of T3 (no state, no quantisation, no `2π`).
 
-**4. With matter.** `focusing`: where the null energy is nonnegative
-(`Bridges.NullEnergy.one_sign`, `λ P± ≥ 0`) the equation makes the second difference of `f > 0`
+**4. With matter.** `focusing`: where the null energy `σ` is nonnegative (a hypothesis here; that
+it is `NullEnergy`'s `λ P± ≥ 0` is not proved) the equation makes the second difference of `f > 0`
 along that null line nonnegative; summed along the line (`focusing_sum`), the null slope of `f`
 never decreases: `f(N+1) − f(N) ≥ f(1) − f(0)`. This is the discrete Raychaudhuri focusing of the
-conformal factor, driven by the same positivity that fixed the orientation.
+conformal factor.
 
 The step from "Hessian `= φ(v) η` at every point" to "`φ` constant" (so that every solution, not
 only every quadratic one, is of §3's form) is the classical one: differentiate and use the symmetry
@@ -160,8 +168,8 @@ theorem minkowski_vacuum (a : Rat) : Vacuum (quad a ⟨0, 0, 0, 0⟩ (etaSym 0))
 theorem desitter_vacuum (h : Rat) : Vacuum (quad 0 ⟨h, 0, 0, 0⟩ (etaSym 0)) :=
   (vacuum_iff _ _ _).2 fun v => by rw [etaSym_form]; simp [etaSym]
 
-/-- Every `c` gives a vacuum: the one free constant. -/
-theorem lambda_free (a c : Rat) (b : V) : Vacuum (quad a b (etaSym c)) :=
+/-- Every `(a, b, c)` gives a quadratic vacuum. -/
+theorem quadratic_vacua (a c : Rat) (b : V) : Vacuum (quad a b (etaSym c)) :=
   (vacuum_iff _ _ _).2 fun v => by rw [etaSym_form]; simp [etaSym]
 
 /-! ## 4. With matter: focusing -/

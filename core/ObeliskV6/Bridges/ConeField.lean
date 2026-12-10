@@ -10,7 +10,8 @@ wedge pairing and `J₋` up to a Lorentz transformation, a positive scale and th
 cells are joined by a matrix `g`, acting `Q ↦ g Q g†` (`LorentzCone.lorentz`). This is the first
 step from one cone to a field of cones, the setting in which curvature exists.
 
-**1. A join carries a cone to a cone, with a scale.** `scale g = |det g|²` (`scale`).
+**1. A join carries a cone to a cone, with a scale.** `scale g = |det g|²` (`scale`): the scale of
+`det`, a squared length (a length scales by `|det g|`).
 * `join_det`: `det (g Q g†) = scale g · det Q`; `scale_pos`: `det g ≠ 0` gives `scale g > 0`, so an
   invertible join keeps the sign of `det`: the interior, the boundary and the exterior of one cell's
   cone go to those of the next.
@@ -36,16 +37,20 @@ step from one cone to a field of cones, the setting in which curvature exists.
 * `potential_pos`: positive link scales give a positive `Ω`; `potential_unique`: two such `Ω`
   equal at the origin are equal everywhere: once the plaquettes are flat, `Ω` is fixed up to one
   overall constant.
+* Section 3 is stated for arbitrary nonzero link scales. `joins_integrable`: when the links are
+  invertible joins `gA x y`, `gB x y`, with `a = scale ∘ gA` and `b = scale ∘ gB`, the same holds:
+  this is the field of cones assembled on the grid. No statement here concerns the Lorentz part of a
+  loop.
 
-**What this says about general relativity.** The cones of the cells fix the null directions at each
-cell and nothing about scale (`SpinorTwoForms` §5). A metric adds a scale `Ω` per cell; joins that
-respect it have link scales `Ω_j / Ω_i`. So the data split as in four-dimensional geometry: the
-cones and the Lorentz part of each loop carry the conformal class and its curvature, the part a
-rescaling of the metric leaves unchanged (the Weyl tensor); the scale per cell is the conformal
-factor, which carries the rest (the Ricci part, which Einstein's equation constrains). Flat
-plaquettes of scale are Weyl's condition that lengths compared round a loop return unchanged;
-then what remains is one overall constant, the unit of length, which target (ii) of `OPEN.md` (the
-number of crossing words per unit area) is to fix.
+**What this says about general relativity (an interpretation, not a theorem here).** The cones of
+the cells fix the null directions at each cell and nothing about scale (`SpinorTwoForms` §5). A
+metric adds a scale `Ω` per cell; joins that respect it have link scales `Ω_j / Ω_i`. The cones and
+the Lorentz part of each loop are expected to carry the conformal class and its curvature; the scale
+per cell is the conformal factor. Flat plaquettes of scale are Weyl's condition that lengths compared
+round a loop return unchanged; then what remains is one overall constant, the unit, which target
+(ii) of `OPEN.md` (the number of crossing words per unit area) is to fix. Tag: classical (`|det|²` is
+multiplicative; §3 is the triviality of the first cohomology of the grid with multiplicative
+coefficients, the discrete form of Weyl's integrability condition); the reading is the join.
 -/
 namespace ObeliskV6.Bridges.ConeField
 
@@ -227,5 +232,14 @@ theorem flat_gauge (a b Ω : Nat → Nat → Rat) (hΩ : ∀ x y, Ω x y ≠ 0) 
   · intro hf x y
     obtain ⟨e1, e2⟩ := plaq_gauge a b Ω hΩ x y
     rw [e1, e2, hf x y]
+
+/-- **The field of cones on the grid.** For invertible joins along the links, the plaquettes are flat
+in scale exactly when the joins' scales are the ratios of one scale per cell. -/
+theorem joins_integrable (gA gB : Nat → Nat → MC) (ha : ∀ x y, detM (gA x y) ≠ 0)
+    (hb : ∀ x y, detM (gB x y) ≠ 0) :
+    Flat (fun x y => scale (gA x y)) (fun x y => scale (gB x y)) ↔
+      ∃ Ω, Potential (fun x y => scale (gA x y)) (fun x y => scale (gB x y)) Ω :=
+  weyl_integrable _ _ (fun x y => Rat.ne_of_gt (scale_pos _ (ha x y)))
+    (fun x y => Rat.ne_of_gt (scale_pos _ (hb x y)))
 
 end ObeliskV6.Bridges.ConeField

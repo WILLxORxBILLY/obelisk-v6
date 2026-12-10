@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4851 theorems, 2824 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4852 theorems, 2824 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1938 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1677 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1678 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 530 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -32807,6 +32807,18 @@ Definitions locked: `scale`, `idM`, `hol`, `scaleProd`, `Flat`, `Potential`, `ro
     ObeliskV6.Bridges.ConeField.Flat (ObeliskV6.Bridges.ConeField.gaugeA a Ω) (ObeliskV6.Bridges.ConeField.gaugeB b Ω) ↔
       ObeliskV6.Bridges.ConeField.Flat a b
   ```
+- `ObeliskV6.Bridges.ConeField.joins_integrable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeField.joins_integrable (gA gB : Nat → Nat → ObeliskV6.Forms.Hermitian.MC)
+    (ha : ∀ (x y : Nat), ObeliskV6.Forms.Hermitian.detM (gA x y) ≠ 0)
+    (hb : ∀ (x y : Nat), ObeliskV6.Forms.Hermitian.detM (gB x y) ≠ 0) :
+    (ObeliskV6.Bridges.ConeField.Flat (fun (x y : Nat) => ObeliskV6.Bridges.ConeField.scale (gA x y)) fun (x y : Nat) =>
+        ObeliskV6.Bridges.ConeField.scale (gB x y)) ↔
+      ∃ (Ω : Nat → Nat → Rat),
+        ObeliskV6.Bridges.ConeField.Potential (fun (x y : Nat) => ObeliskV6.Bridges.ConeField.scale (gA x y))
+          (fun (x y : Nat) => ObeliskV6.Bridges.ConeField.scale (gB x y)) Ω
+  ```
 
 ### ObeliskV6.Bridges.NullVacuum
 `core/ObeliskV6/Bridges/NullVacuum.lean`
@@ -32877,12 +32889,6 @@ Definitions locked: `V`, `eta`, `Sym`, `form`, `add`, `sub`, `dot`, `quad`, `n1`
     ObeliskV6.Bridges.NullVacuum.Vacuum
       (ObeliskV6.Bridges.NullVacuum.quad 0 { t := h, x := 0, y := 0, z := 0 } (ObeliskV6.Bridges.NullVacuum.etaSym 0))
   ```
-- `ObeliskV6.Bridges.NullVacuum.lambda_free` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Bridges.NullVacuum.lambda_free (a c : Rat) (b : ObeliskV6.Bridges.NullVacuum.V) :
-    ObeliskV6.Bridges.NullVacuum.Vacuum (ObeliskV6.Bridges.NullVacuum.quad a b (ObeliskV6.Bridges.NullVacuum.etaSym c))
-  ```
 - `ObeliskV6.Bridges.NullVacuum.focusing` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -32895,6 +32901,12 @@ Definitions locked: `V`, `eta`, `Sym`, `form`, `add`, `sub`, `dot`, `quad`, `n1`
   ```lean
   ObeliskV6.Bridges.NullVacuum.focusing_sum (f : Nat → Rat) (h : ∀ (n : Nat), 0 ≤ f (n + 2) - 2 * f (n + 1) + f n)
     (N : Nat) : f 1 - f 0 ≤ f (N + 1) - f N
+  ```
+- `ObeliskV6.Bridges.NullVacuum.quadratic_vacua` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NullVacuum.quadratic_vacua (a c : Rat) (b : ObeliskV6.Bridges.NullVacuum.V) :
+    ObeliskV6.Bridges.NullVacuum.Vacuum (ObeliskV6.Bridges.NullVacuum.quad a b (ObeliskV6.Bridges.NullVacuum.etaSym c))
   ```
 
 ### ObeliskV6.Bridges.WindingCondensate

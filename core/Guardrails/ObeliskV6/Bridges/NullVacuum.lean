@@ -344,19 +344,6 @@ info: ObeliskV6.Bridges.NullVacuum.desitter_vacuum (h : Rat) :
 #check ObeliskV6.Bridges.NullVacuum.desitter_vacuum
 
 /--
-info: 'ObeliskV6.Bridges.NullVacuum.lambda_free' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms ObeliskV6.Bridges.NullVacuum.lambda_free
-
-/--
-info: ObeliskV6.Bridges.NullVacuum.lambda_free (a c : Rat) (b : ObeliskV6.Bridges.NullVacuum.V) :
-  ObeliskV6.Bridges.NullVacuum.Vacuum (ObeliskV6.Bridges.NullVacuum.quad a b (ObeliskV6.Bridges.NullVacuum.etaSym c))
--/
-#guard_msgs in
-#check ObeliskV6.Bridges.NullVacuum.lambda_free
-
-/--
 info: 'ObeliskV6.Bridges.NullVacuum.focusing' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
@@ -382,3 +369,16 @@ info: ObeliskV6.Bridges.NullVacuum.focusing_sum (f : Nat → Rat) (h : ∀ (n : 
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.NullVacuum.focusing_sum
+
+/--
+info: 'ObeliskV6.Bridges.NullVacuum.quadratic_vacua' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.NullVacuum.quadratic_vacua
+
+/--
+info: ObeliskV6.Bridges.NullVacuum.quadratic_vacua (a c : Rat) (b : ObeliskV6.Bridges.NullVacuum.V) :
+  ObeliskV6.Bridges.NullVacuum.Vacuum (ObeliskV6.Bridges.NullVacuum.quad a b (ObeliskV6.Bridges.NullVacuum.etaSym c))
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.NullVacuum.quadratic_vacua

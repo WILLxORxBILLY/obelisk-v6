@@ -333,3 +333,22 @@ info: ObeliskV6.Bridges.ConeField.flat_gauge (a b Ω : Nat → Nat → Rat) (hΩ
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.ConeField.flat_gauge
+
+/--
+info: 'ObeliskV6.Bridges.ConeField.joins_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.ConeField.joins_integrable
+
+/--
+info: ObeliskV6.Bridges.ConeField.joins_integrable (gA gB : Nat → Nat → ObeliskV6.Forms.Hermitian.MC)
+  (ha : ∀ (x y : Nat), ObeliskV6.Forms.Hermitian.detM (gA x y) ≠ 0)
+  (hb : ∀ (x y : Nat), ObeliskV6.Forms.Hermitian.detM (gB x y) ≠ 0) :
+  (ObeliskV6.Bridges.ConeField.Flat (fun (x y : Nat) => ObeliskV6.Bridges.ConeField.scale (gA x y)) fun (x y : Nat) =>
+      ObeliskV6.Bridges.ConeField.scale (gB x y)) ↔
+    ∃ (Ω : Nat → Nat → Rat),
+      ObeliskV6.Bridges.ConeField.Potential (fun (x y : Nat) => ObeliskV6.Bridges.ConeField.scale (gA x y))
+        (fun (x y : Nat) => ObeliskV6.Bridges.ConeField.scale (gB x y)) Ω
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.ConeField.joins_integrable
