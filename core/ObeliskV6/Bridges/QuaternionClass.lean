@@ -1,47 +1,215 @@
 /-!
-# Join: an anomaly of `Q₈` that no abelian subgroup sees
+# Join: anomalies that no abelian subgroup sees, on `Q₈` and on `ℤ/4 ⋊ ℤ/4` twisted
 
 Lean core only. The quaternion group `Q₈` is the spin lift of the Klein four-group of the cone's
-two reflections (`Bridges.ConeSign` §2: `quaternion_lift`, `w₂ = a² + ab + b²`). This module
-builds a class in `H³(Q₈; ℚ/ℤ)` that vanishes on every abelian subgroup and is not zero.
+two reflections (`Bridges.ConeSign` §2: `quaternion_lift`, `w₂ = a² + ab + b²`). The group
+`E = ℤ/4 ⋊ ℤ/4` maps onto `Q₈` (`Twisted.toQ_hom`) and onto `D₈`. This module builds, on each
+group, a class in `H³(G; ℚ/ℤ)` that is not zero and whose restriction to every abelian subgroup
+vanishes. The class on `E` uses coefficients twisted by a sign character.
 
-**The group.** `Q₈` is `Fin 8`, with `4s + u` standing for `(−1)^s · u` and `u ∈ {1, i, j, k}`
-(`mul`). `x`, `y : Q₈ → ℤ/2` are the two characters that send `i ↦ 1, j ↦ 0` and `i ↦ 0, j ↦ 1`
-(`x_hom`, `y_hom`).
+**One method for both.** The method is in `Generic`: a group on `Fin n` with a sign character
+`sg : G → ±1` acting on `ℚ/ℤ`. Write `δ2` for the twisted coboundary and `bd` for the twisted bar
+boundary of integral chains.
+* `pair_delta`: `⟨δη, c⟩ = ⟨η, ∂c⟩` for every chain `c`.
+* `not_coboundary_of`: if `∂c` cancels in pairs and `⟨c/2, cyc⟩` is not an integer, then `c/2` is
+  not a coboundary for any `η` with rational values.
+* `blind_of_sub`: a table `e` of quarter values with `2c ≡ δe (mod 4)` on the triples of a subset
+  trivializes `c/2` there, modulo `ℤ`.
+* `in_one_of_three`: if every pairwise-commuting triple lies in one of three subsets, then every
+  pairwise-commuting set, and in particular every abelian subgroup, lies in one of them.
 
-**The class.** `c3(g, h, k) = x(g) x(h) y(k) ∈ ℤ/2` is the cup product `x ∪ x ∪ y`, a cocycle
-(`c3_cocycle`). The `ℚ/ℤ`-valued cocycle is `ω = c3 / 2`.
-* `not_coboundary`: there is no `η : Q₈ × Q₈ → ℚ` with `ω − δη ∈ ℤ` everywhere. So `[ω] ≠ 0` in
-  `H³(Q₈; ℚ/ℤ)`, the anomaly group of a `1+1`-dimensional boundary with `Q₈` symmetry.
-  * The witness is the integral 3-cycle `cyc`, which has eleven bar terms. `cyc_closed`: its
-    boundary cancels in pairs. `cyc_pairing`: `⟨ω, cyc⟩ = −3/2`.
-  * `pair_delta`: `⟨δη, c⟩ = ⟨η, ∂c⟩` for every chain. So any coboundary pairs to an integer on
-    `cyc`, and `−3/2` is not an integer.
-* `abelian_in_cyclic`: every abelian subgroup of `Q₈` lies in `⟨i⟩`, `⟨j⟩` or `⟨k⟩`. The
-  enumeration runs over all `256` subsets.
-* `restrict_i`, `restrict_j`, `restrict_k`: on each of these three subgroups `ω` is an explicit
-  coboundary.
-  * On `⟨i⟩` and `⟨j⟩`, `ω` vanishes pointwise.
-  * On `⟨k⟩ ≅ ℤ/4` it is `a³/2`, with `a` the odd character. It is `δ(s ∪ a)/2`, where `s` is the
-    sign bit. This is the carry `a ∪ a = δs` of `ℤ/4`.
-* `abelian_blind`: hence the restriction of `ω` to every abelian subgroup is a coboundary in
-  `ℚ/ℤ`.
-* `torus_blind`: on every commuting triple the torus 3-cycle
-  `Σ_σ sgn σ [σg | σh | σk]` pairs with `c3` to an even number. These are the commuting probes.
+**`Q₈`, untwisted.** `Q₈` is `Fin 8`, with `4s + u` standing for `(−1)^s u`. Its two characters
+are `x`, `y`. The class is `c3 = x ∪ x ∪ y`, a cocycle mod `2` (`c3_cocycle`).
+* `not_coboundary`: `c3 / 2` pairs to `−3/2` with an eleven-term integral 3-cycle (`cyc_closed`,
+  `cyc_pairing`), so `[c3 / 2] ≠ 0` in `H³(Q₈; ℚ/ℤ)`.
+* `abelian_blind`: every commuting triple lies in `⟨i⟩`, `⟨j⟩` or `⟨k⟩`
+  (`commuting_triples`). On each of these the class is a coboundary (`restrict_i/j/k`): it
+  vanishes on `⟨i⟩` and `⟨j⟩`, and on `⟨k⟩ ≅ ℤ/4` it is `δ(s ∪ x)/2`, the carry of `ℤ/4`.
+* `torus_blind`: on every commuting triple the torus 3-cycle pairs evenly with `c3`.
 
-**What it means for the boundary.** The anomaly of a subgroup `A` is the restriction `ω|_A`.
-Every abelian subgroup of the `Q₈` symmetry is anomaly-free, and so can be gauged, while `Q₈`
-itself cannot. A commuting probe sees only holonomies in an abelian subgroup: torus partition
-functions, and twisted sectors along commuting cycles. Such a probe reads `ω` as trivial. The
-class is detected only by a non-commuting configuration, here the cycle `cyc`.
+**`E = ℤ/4 ⋊ ℤ/4`, twisted by `α`.** `E` is `Fin 16`, with `4c + a` standing for `s^a t^c` and
+`t s t⁻¹ = s⁻¹`. `α` is the parity of `a` (`α_hom`). `ν` is the carry of `a` under the twisted
+sum `a + (−1)^c a'`, a `ℤ/2` 2-cocycle (`ν_cocycle`). The elements with `α = 1` act on `ℚ/ℤ` by
+inversion (`sgα`). The class is `c3 = α ∪ ν` (`c3_cocycle`).
+* `not_coboundary`: an integral `α`-twisted 3-cycle with thirteen terms pairs with `c3 / 2` to
+  `1/2`, so `[(α ∪ ν)/2] ≠ 0` in `H³(E; ℚ/ℤ_α)`.
+* `abelian_blind`: every commuting triple lies in one of the three maximal abelian subgroups
+  `m1 = ⟨s², t⟩`, `m2 = ⟨st, s²⟩`, `m3 = ⟨s, t²⟩` (`commuting_triples`).
+  On `m1` the cocycle vanishes. On `m2` and `m3` it is the coboundary of the explicit tables
+  `e2`, `e3`, whose values are quarters (`restrict_1/2/3`).
+
+**What it means for the boundary.** The anomaly of a subgroup `A` is the restriction of the class
+to `A`. Take a `1+1`-dimensional boundary with symmetry `Q₈`, or with symmetry `E` where the
+elements with `α = 1` reverse orientation. Every abelian subgroup is anomaly-free and can be
+gauged, while the whole group cannot. A commuting probe sees only holonomies in an abelian
+subgroup: torus partition functions, and twisted sectors along commuting cycles. Such a probe
+reads the class as trivial. Only a non-commuting configuration, here the cycles `cyc`, detects it.
+
+Computed outside Lean, by exact linear algebra over the bar complex (`ℤ/2`-cohomology, and Smith
+normal form for the integral cycles):
+* With no twist, no class of order `2` on `E` is both nonzero and invisible to every abelian
+  subgroup.
+* With the twist by `α`, and also with the twist by `α + β`, exactly one such class exists, and
+  for `α` it is `[(α ∪ ν)/2]`.
+* On `m2` and `m3` no `ℤ/2`-valued trivialization exists.
 
 Derivation, not formalized: `H³(Q₈; ℚ/ℤ) ≅ H⁴(Q₈; ℤ) ≅ ℤ/8`, generated by the Euler class of the
-free action on `S³`. This generator restricts onto the generator of each `H⁴(ℤ/4; ℤ) ≅ ℤ/4`. So
-the classes invisible to abelian subgroups are exactly `{0, 4}`, and `[ω] = 4`. `H₃(Q₈; ℤ) ≅ ℤ/8`
-is generated by the fundamental class of the quaternionic space `S³/Q₈`, so the probe that sees
-`[ω]` is the Dijkgraaf–Witten partition function on `S³/Q₈`. Its value is `−1`.
+free action on `S³`. This generator restricts onto the generator of each `H⁴(ℤ/4; ℤ) ≅ ℤ/4`, so
+the `Q₈` class is the element `4`. `H₃(Q₈; ℤ)` is generated by the fundamental class of `S³/Q₈`,
+so the probe that sees it is the Dijkgraaf–Witten partition function on the quaternionic space,
+with value `−1`. On `E` the twist by `α` is an orientation character, and the probe is a closed
+3-manifold with `w₁ = α`.
 -/
 namespace ObeliskV6.Bridges.QuaternionClass
+
+/-! ## Cochains, chains and the pairing, for a finite group with a sign character -/
+
+section Generic
+
+variable {n : Nat}
+
+/-- The twisted coboundary of a 2-cochain: `g` acts on `ℚ/ℤ` by the sign `sg g = ±1`. -/
+def δ2 (mul : Fin n → Fin n → Fin n) (sg : Fin n → Int) (η : Fin n → Fin n → Rat)
+    (g h k : Fin n) : Rat :=
+  (sg g : Rat) * η h k - η (mul g h) k + η g (mul h k) - η g h
+
+/-- The pairing of a 3-cochain with an integral 3-chain `[(coefficient, g, h, k)]`. -/
+def pair3 (f : Fin n → Fin n → Fin n → Rat) (c : List (Int × Fin n × Fin n × Fin n)) : Rat :=
+  (c.map fun t => (t.1 : Rat) * f t.2.1 t.2.2.1 t.2.2.2).sum
+
+/-- The pairing of a 2-cochain with an integral 2-chain. -/
+def pair2 (η : Fin n → Fin n → Rat) (d : List (Int × Fin n × Fin n)) : Rat :=
+  (d.map fun t => (t.1 : Rat) * η t.2.1 t.2.2).sum
+
+/-- The twisted bar boundary of a 3-chain. -/
+def bd (mul : Fin n → Fin n → Fin n) (sg : Fin n → Int)
+    (c : List (Int × Fin n × Fin n × Fin n)) : List (Int × Fin n × Fin n) :=
+  c.flatMap fun t =>
+    [(t.1 * sg t.2.1, t.2.2.1, t.2.2.2), (-t.1, mul t.2.1 t.2.2.1, t.2.2.2),
+     (t.1, t.2.1, mul t.2.2.1 t.2.2.2), (-t.1, t.2.1, t.2.2.1)]
+
+theorem pair_delta (mul : Fin n → Fin n → Fin n) (sg : Fin n → Int) (η : Fin n → Fin n → Rat)
+    (c : List (Int × Fin n × Fin n × Fin n)) :
+    pair3 (δ2 mul sg η) c = pair2 η (bd mul sg c) := by
+  induction c with
+  | nil => simp [pair3, pair2, bd]
+  | cons t c ih =>
+    simp only [pair3, pair2, bd, List.flatMap_cons, List.map_cons, List.map_append,
+      List.sum_cons, List.sum_append, List.map_nil, List.sum_nil] at ih ⊢
+    rw [← ih]
+    simp only [δ2]
+    push_cast
+    grind
+
+theorem pair2_perm (η : Fin n → Fin n → Rat) {d e : List (Int × Fin n × Fin n)}
+    (h : d.Perm e) : pair2 η d = pair2 η e := by
+  induction h with
+  | nil => rfl
+  | cons a _ ih => simp only [pair2, List.map_cons, List.sum_cons] at ih ⊢; rw [ih]
+  | swap a b l => simp only [pair2, List.map_cons, List.sum_cons]; grind
+  | trans _ _ ih1 ih2 => exact ih1.trans ih2
+
+/-- Negate the coefficient of a 2-chain term. -/
+def negc (t : Int × Fin n × Fin n) : Int × Fin n × Fin n := (-t.1, t.2)
+
+theorem pair2_cancel (η : Fin n → Fin n → Rat) (L : List (Int × Fin n × Fin n)) :
+    pair2 η (L ++ L.map negc) = 0 := by
+  have h : ∀ L : List (Int × Fin n × Fin n), pair2 η (L.map negc) = - pair2 η L := by
+    intro L
+    induction L with
+    | nil => simp [pair2]
+    | cons t L ih =>
+      simp only [pair2, List.map_cons, List.sum_cons, negc] at ih ⊢
+      rw [ih]; push_cast; grind
+  have e : pair2 η (L ++ L.map negc) = pair2 η L + pair2 η (L.map negc) := by
+    simp [pair2, List.map_append, List.sum_append]
+  rw [e, h L]; grind
+
+theorem pair3_int (f g : Fin n → Fin n → Fin n → Rat) (c : List (Int × Fin n × Fin n × Fin n))
+    (h : ∀ a b d : Fin n, ∃ m : Int, f a b d - g a b d = m) :
+    ∃ M : Int, pair3 f c - pair3 g c = M := by
+  induction c with
+  | nil => exact ⟨0, by simp [pair3]; grind⟩
+  | cons t c ih =>
+    obtain ⟨M, hM⟩ := ih
+    obtain ⟨m, hm⟩ := h t.2.1 t.2.2.1 t.2.2.2
+    refine ⟨t.1 * m + M, ?_⟩
+    simp only [pair3, List.map_cons, List.sum_cons] at hM ⊢
+    push_cast
+    rw [← hm, ← hM]
+    grind
+
+/-- The `ℚ/ℤ`-valued cochain `c / 2` of a `ℤ/2`-valued one. -/
+def half (c : Fin n → Fin n → Fin n → Nat) (g h k : Fin n) : Rat := (c g h k : Rat) / 2
+
+/-- The positive half of a 2-chain. -/
+def posPart (d : List (Int × Fin n × Fin n)) : List (Int × Fin n × Fin n) :=
+  d.filter (fun t => decide (0 < t.1))
+
+/-- A closed chain on which `c / 2` pairs to a non-integer: `[c / 2] ≠ 0` in `H³(G; ℚ/ℤ_sg)`. -/
+theorem not_coboundary_of (mul : Fin n → Fin n → Fin n) (sg : Fin n → Int)
+    (c : Fin n → Fin n → Fin n → Nat) (cyc : List (Int × Fin n × Fin n × Fin n))
+    (hcl : (bd mul sg cyc).Perm (posPart (bd mul sg cyc) ++ (posPart (bd mul sg cyc)).map negc))
+    (hodd : ∀ M : Int, pair3 (half c) cyc ≠ M) :
+    ¬ ∃ η : Fin n → Fin n → Rat, ∀ g h k : Fin n,
+      ∃ m : Int, half c g h k - δ2 mul sg η g h k = m := by
+  rintro ⟨η, hη⟩
+  obtain ⟨M, hM⟩ := pair3_int (half c) (δ2 mul sg η) cyc hη
+  rw [pair_delta, pair2_perm η hcl, pair2_cancel] at hM
+  exact hodd M (by grind)
+
+/-- A table of quarter values trivializes `c / 2` on the triples of a subset `M`:
+`2c ≡ δe (mod 4)`. -/
+def quarterTriv (mul : Fin n → Fin n → Fin n) (sg : Fin n → Int)
+    (c : Fin n → Fin n → Fin n → Nat) (M : Fin n → Bool) (e : List Nat) : Bool :=
+  (List.finRange n).all fun g => (List.finRange n).all fun h => (List.finRange n).all fun k =>
+    !(M g && M h && M k) ||
+      decide ((2 * (c g h k : Int) - (sg g * (e.getD (n * h.val + k.val) 0 : Int)
+        - (e.getD (n * (mul g h).val + k.val) 0 : Int)
+        + (e.getD (n * g.val + (mul h k).val) 0 : Int)
+        - (e.getD (n * g.val + h.val) 0 : Int))) % 4 = 0)
+
+theorem lift_quarter (c e1 e2 e3 e4 : Nat) (s : Int)
+    (h : (2 * (c : Int) - (s * (e1 : Int) - e2 + e3 - e4)) % 4 = 0) :
+    ∃ m : Int, (c : Rat) / 2 - ((s : Rat) * ((e1 : Rat) / 4) - (e2 : Rat) / 4 + (e3 : Rat) / 4
+      - (e4 : Rat) / 4) = m := by
+  obtain ⟨q, hq⟩ := Int.dvd_of_emod_eq_zero h
+  refine ⟨q, ?_⟩
+  have hq' := congrArg (fun z : Int => (z : Rat)) hq
+  push_cast at hq'
+  grind
+
+/-- If `M` is trivialized by a quarter table, so is every subset `A ⊆ M`. -/
+theorem blind_of_sub (mul : Fin n → Fin n → Fin n) (sg : Fin n → Int)
+    (c : Fin n → Fin n → Fin n → Nat) (M A : Fin n → Bool) (e : List Nat)
+    (hA : ∀ a, A a = true → M a = true) (ht : quarterTriv mul sg c M e = true) :
+    ∃ η : Fin n → Fin n → Rat, ∀ g h k : Fin n, A g = true → A h = true → A k = true →
+      ∃ m : Int, half c g h k - δ2 mul sg η g h k = m := by
+  refine ⟨fun a b => (e.getD (n * a.val + b.val) 0 : Rat) / 4, fun g h k hg hh hk => ?_⟩
+  simp only [quarterTriv, List.all_eq_true, Bool.or_eq_true, Bool.not_eq_true',
+    decide_eq_true_eq] at ht
+  rcases ht g (List.mem_finRange g) h (List.mem_finRange h) k (List.mem_finRange k) with h' | h'
+  · simp [hA g hg, hA h hh, hA k hk] at h'
+  · exact lift_quarter _ _ _ _ _ _ h'
+
+/-- If every pairwise-commuting triple lies in one of three subsets, so does every
+pairwise-commuting subset. -/
+theorem in_one_of_three (mul : Fin n → Fin n → Fin n) (M1 M2 M3 A : Fin n → Bool)
+    (htri : ∀ g h k : Fin n, mul g h = mul h g → mul h k = mul k h → mul g k = mul k g →
+      (M1 g && M1 h && M1 k) = true ∨ (M2 g && M2 h && M2 k) = true ∨
+        (M3 g && M3 h && M3 k) = true)
+    (hA : ∀ a b, A a = true → A b = true → mul a b = mul b a) :
+    (∀ a, A a = true → M1 a = true) ∨ (∀ a, A a = true → M2 a = true) ∨
+      (∀ a, A a = true → M3 a = true) := by
+  refine Classical.byContradiction fun hn => ?_
+  simp only [not_or, Classical.not_forall, Bool.not_eq_true] at hn
+  obtain ⟨⟨a1, h1, n1⟩, ⟨a2, h2, n2⟩, ⟨a3, h3, n3⟩⟩ := hn
+  rcases htri a1 a2 a3 (hA _ _ h1 h2) (hA _ _ h2 h3) (hA _ _ h1 h3) with h | h | h <;>
+    simp_all
+
+end Generic
+
+/-! ## `Q₈`, untwisted -/
 
 /-- `Q₈` as `Fin 8`: `4s + u` is `(−1)^s · u`, with `u = 0, 1, 2, 3` for `1, i, j, k`. -/
 abbrev Q := Fin 8
@@ -86,189 +254,198 @@ theorem c3_cocycle : ∀ g h k l : Q,
     (c3 h k l + c3 (mul g h) k l + c3 g (mul h k) l + c3 g h (mul k l) + c3 g h k) % 2 = 0 := by
   decide +kernel
 
-/-- The `ℚ/ℤ`-valued cocycle `ω = c3 / 2`. -/
-def ω (g h k : Q) : Rat := (c3 g h k : Rat) / 2
+/-- No twist on `Q₈`. -/
+def one : Q → Int := fun _ => 1
 
-/-- The coboundary of a 2-cochain. -/
-def δ2 (η : Q → Q → Rat) (g h k : Q) : Rat :=
-  η h k - η (mul g h) k + η g (mul h k) - η g h
-
-/-! ## Chains and the pairing -/
-
-/-- A pairing of a 3-cochain with an integral 3-chain, given as a list of `(coefficient, g, h, k)`. -/
-def pair3 (f : Q → Q → Q → Rat) (c : List (Int × Q × Q × Q)) : Rat :=
-  (c.map fun t => (t.1 : Rat) * f t.2.1 t.2.2.1 t.2.2.2).sum
-
-/-- A pairing of a 2-cochain with an integral 2-chain. -/
-def pair2 (η : Q → Q → Rat) (d : List (Int × Q × Q)) : Rat :=
-  (d.map fun t => (t.1 : Rat) * η t.2.1 t.2.2).sum
-
-/-- The bar boundary of a 3-chain. -/
-def bd (c : List (Int × Q × Q × Q)) : List (Int × Q × Q) :=
-  c.flatMap fun t =>
-    [(t.1, t.2.2.1, t.2.2.2), (-t.1, mul t.2.1 t.2.2.1, t.2.2.2),
-     (t.1, t.2.1, mul t.2.2.1 t.2.2.2), (-t.1, t.2.1, t.2.2.1)]
-
-theorem pair_delta (η : Q → Q → Rat) (c : List (Int × Q × Q × Q)) :
-    pair3 (δ2 η) c = pair2 η (bd c) := by
-  induction c with
-  | nil => simp [pair3, pair2, bd]
-  | cons t c ih =>
-    simp only [pair3, pair2, bd, List.flatMap_cons, List.map_cons, List.map_append,
-      List.sum_cons, List.sum_append, List.map_nil, List.sum_nil] at ih ⊢
-    rw [← ih]
-    simp only [δ2]
-    grind
-
-theorem pair2_perm (η : Q → Q → Rat) {d e : List (Int × Q × Q)} (h : d.Perm e) :
-    pair2 η d = pair2 η e := by
-  induction h with
-  | nil => rfl
-  | cons a _ ih => simp only [pair2, List.map_cons, List.sum_cons] at ih ⊢; rw [ih]
-  | swap a b l => simp only [pair2, List.map_cons, List.sum_cons]; grind
-  | trans _ _ ih1 ih2 => exact ih1.trans ih2
-
-/-- Negate the coefficient of a 2-chain term. -/
-def negc (t : Int × Q × Q) : Int × Q × Q := (-t.1, t.2)
-
-theorem pair2_cancel (η : Q → Q → Rat) (L : List (Int × Q × Q)) :
-    pair2 η (L ++ L.map negc) = 0 := by
-  have h : ∀ L : List (Int × Q × Q), pair2 η (L.map negc) = - pair2 η L := by
-    intro L
-    induction L with
-    | nil => simp [pair2]
-    | cons t L ih =>
-      simp only [pair2, List.map_cons, List.sum_cons, negc] at ih ⊢
-      rw [ih]; push_cast; grind
-  have e : pair2 η (L ++ L.map negc) = pair2 η L + pair2 η (L.map negc) := by
-    simp [pair2, List.map_append, List.sum_append]
-  rw [e, h L]; grind
-
-/-! ## The witness cycle -/
-
-/-- An integral 3-cycle of `Q₈` on which `ω` pairs to `−3/2`. -/
+/-- An integral 3-cycle of `Q₈` on which `c3 / 2` pairs to `−3/2`. -/
 def cyc : List (Int × Q × Q × Q) :=
   [(-1, 0, 0, 2), (-1, 1, 0, 0), (-1, 1, 1, 2), (1, 1, 2, 1), (-1, 1, 2, 2), (-1, 1, 3, 2),
    (-1, 1, 4, 2), (-1, 1, 5, 2), (-1, 1, 6, 2), (1, 2, 1, 2), (1, 2, 3, 1)]
 
-/-- The positive half of `∂ cyc`. -/
-def bdPos : List (Int × Q × Q) := (bd cyc).filter (fun t => decide (0 < t.1))
-
-/-- `∂ cyc` cancels in pairs: it is a rearrangement of `P ++ (−P)`. -/
-theorem cyc_closed : (bd cyc).Perm (bdPos ++ bdPos.map negc) := by decide +kernel
-
-theorem cyc_pairing : pair3 ω cyc = -3 / 2 := by decide +kernel
-
-theorem pair3_int (f g : Q → Q → Q → Rat) (c : List (Int × Q × Q × Q))
-    (h : ∀ a b d : Q, ∃ m : Int, f a b d - g a b d = m) :
-    ∃ M : Int, pair3 f c - pair3 g c = M := by
-  induction c with
-  | nil => exact ⟨0, by simp [pair3]; grind⟩
-  | cons t c ih =>
-    obtain ⟨M, hM⟩ := ih
-    obtain ⟨m, hm⟩ := h t.2.1 t.2.2.1 t.2.2.2
-    refine ⟨t.1 * m + M, ?_⟩
-    simp only [pair3, List.map_cons, List.sum_cons] at hM ⊢
-    push_cast
-    rw [← hm, ← hM]
-    grind
-
-/-- `[ω] ≠ 0` in `H³(Q₈; ℚ/ℤ)`. -/
-theorem not_coboundary :
-    ¬ ∃ η : Q → Q → Rat, ∀ g h k : Q, ∃ m : Int, ω g h k - δ2 η g h k = m := by
-  rintro ⟨η, hη⟩
-  obtain ⟨M, hM⟩ := pair3_int ω (δ2 η) cyc hη
-  rw [pair_delta, pair2_perm η cyc_closed, pair2_cancel, cyc_pairing] at hM
-  have h2 : ((-3 : Int) : Rat) = ((2 * M : Int) : Rat) := by push_cast; grind
-  have := Rat.intCast_inj.mp h2
-  omega
-
-/-! ## Every abelian subgroup is blind -/
-
-/-- Subsets of `Q₈` as bitmasks. -/
-def mem (s : Fin 256) (g : Q) : Bool := s.val.testBit g.val
-
-/-- Closed under products and contains `1`: a subgroup, since `Q₈` is finite. -/
-def isSubgroup (s : Fin 256) : Bool :=
-  mem s 0 && (List.finRange 8).all fun a => (List.finRange 8).all fun b =>
-    !(mem s a && mem s b) || mem s (mul a b)
-
-def isAbelian (s : Fin 256) : Bool :=
-  (List.finRange 8).all fun a => (List.finRange 8).all fun b =>
-    !(mem s a && mem s b) || decide (mul a b = mul b a)
-
-/-- `⟨i⟩ = {1, i, −1, −i}`, `⟨j⟩`, `⟨k⟩`. -/
-def ci : Fin 256 := ⟨0b00110011, by decide⟩
-def cj : Fin 256 := ⟨0b01010101, by decide⟩
-def ck : Fin 256 := ⟨0b10011001, by decide⟩
-
-def sub (s t : Fin 256) : Bool := (List.finRange 8).all fun g => !(mem s g) || mem t g
-
-theorem cyclic_subgroups :
-    isSubgroup ci ∧ isSubgroup cj ∧ isSubgroup ck ∧ isAbelian ci ∧ isAbelian cj ∧ isAbelian ck := by
-  decide
-
-theorem abelian_in_cyclic : ∀ s : Fin 256, isSubgroup s = true → isAbelian s = true →
-    sub s ci = true ∨ sub s cj = true ∨ sub s ck = true := by
+theorem cyc_closed :
+    (bd mul one cyc).Perm (posPart (bd mul one cyc) ++ (posPart (bd mul one cyc)).map negc) := by
   decide +kernel
 
-/-- The sign bit `s(g)`. -/
-def sgn (g : Q) : Nat := g.val / 4
+theorem cyc_pairing : pair3 (half c3) cyc = -3 / 2 := by decide +kernel
 
-/-- The trivializing 2-cochain on `⟨k⟩`, mod `2`: `s ∪ x`. -/
-def βk (g h : Q) : Nat := sgn g * x h
+/-- `[c3 / 2] ≠ 0` in `H³(Q₈; ℚ/ℤ)`. -/
+theorem not_coboundary :
+    ¬ ∃ η : Q → Q → Rat, ∀ g h k : Q, ∃ m : Int, half c3 g h k - δ2 mul one η g h k = m :=
+  not_coboundary_of mul one c3 cyc cyc_closed fun M hM => by
+    rw [cyc_pairing] at hM
+    have h2 : ((-3 : Int) : Rat) = ((2 * M : Int) : Rat) := by push_cast; grind
+    have := Rat.intCast_inj.mp h2
+    omega
 
-/-- `c3 + δβ ≡ 0 (mod 2)` on the triples of a subgroup. -/
-def trivialOn (s : Fin 256) (β : Q → Q → Nat) : Bool :=
-  (List.finRange 8).all fun g => (List.finRange 8).all fun h => (List.finRange 8).all fun k =>
-    !(mem s g && mem s h && mem s k) ||
-      decide ((c3 g h k + β h k + β (mul g h) k + β g (mul h k) + β g h) % 2 = 0)
+/-- `⟨i⟩ = {±1, ±i}`, `⟨j⟩`, `⟨k⟩`. -/
+def ci (g : Q) : Bool := g.val % 4 = 0 || g.val % 4 = 1
+def cj (g : Q) : Bool := g.val % 4 = 0 || g.val % 4 = 2
+def ck (g : Q) : Bool := g.val % 4 = 0 || g.val % 4 = 3
 
-theorem restrict_i : trivialOn ci (fun _ _ => 0) = true := by decide +kernel
-theorem restrict_j : trivialOn cj (fun _ _ => 0) = true := by decide +kernel
-theorem restrict_k : trivialOn ck βk = true := by decide +kernel
+theorem commuting_triples : ∀ g h k : Q, mul g h = mul h g → mul h k = mul k h →
+    mul g k = mul k g → (ci g && ci h && ci k) = true ∨ (cj g && cj h && cj k) = true ∨
+      (ck g && ck h && ck k) = true := by
+  decide +kernel
 
-/-- A mod-`2` trivialization gives a `ℚ/ℤ` trivialization: `ω = δ(β/2)` modulo `ℤ`. -/
-theorem lift_half (β : Q → Q → Nat) (g h k : Q)
-    (hz : (c3 g h k + β h k + β (mul g h) k + β g (mul h k) + β g h) % 2 = 0) :
-    ∃ m : Int, ω g h k - δ2 (fun a b => (β a b : Rat) / 2) g h k = m := by
-  obtain ⟨q, hq⟩ : ∃ q : Nat,
-      c3 g h k + β h k + β (mul g h) k + β g (mul h k) + β g h = 2 * q := ⟨_, (Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero hz)).symm⟩
-  refine ⟨(q : Int) - β h k - β g (mul h k), ?_⟩
-  have hq' : ((c3 g h k + β h k + β (mul g h) k + β g (mul h k) + β g h : Nat) : Rat)
-      = ((2 * q : Nat) : Rat) := by rw [hq]
-  simp only [ω, δ2]
-  push_cast at hq' ⊢
-  grind
+/-- On `⟨k⟩`: twice the mod-`2` cochain `s ∪ x`, `s` the sign bit. -/
+def ek : List Nat := (List.range 64).map fun i => 2 * ((i / 8) / 4 * x ⟨i % 8, by omega⟩)
 
-/-- The restriction of `ω` to every abelian subgroup of `Q₈` is a coboundary in `ℚ/ℤ`. -/
-theorem abelian_blind : ∀ s : Fin 256, isSubgroup s = true → isAbelian s = true →
-    ∃ η : Q → Q → Rat, ∀ g h k : Q, mem s g = true → mem s h = true → mem s k = true →
-      ∃ m : Int, ω g h k - δ2 η g h k = m := by
-  intro s hs ha
-  have key : ∀ t β, sub s t = true → trivialOn t β = true →
-      ∃ η : Q → Q → Rat, ∀ g h k : Q, mem s g = true → mem s h = true → mem s k = true →
-        ∃ m : Int, ω g h k - δ2 η g h k = m := by
-    intro t β hst ht
-    refine ⟨fun a b => (β a b : Rat) / 2, fun g h k hg hh hk => lift_half β g h k ?_⟩
-    simp only [sub, List.all_eq_true, Bool.or_eq_true, Bool.not_eq_true'] at hst
-    have mt : ∀ a, mem s a = true → mem t a = true := fun a ha' => by
-      rcases hst a (List.mem_finRange a) with h | h
-      · simp [h] at ha'
-      · exact h
-    simp only [trivialOn, List.all_eq_true, Bool.or_eq_true, Bool.not_eq_true',
-      decide_eq_true_eq] at ht
-    rcases ht g (List.mem_finRange g) h (List.mem_finRange h) k (List.mem_finRange k) with h' | h'
-    · simp [mt g hg, mt h hh, mt k hk] at h'
-    · exact h'
-  rcases abelian_in_cyclic s hs ha with h | h | h
-  · exact key ci _ h restrict_i
-  · exact key cj _ h restrict_j
-  · exact key ck βk h restrict_k
+theorem restrict_i : quarterTriv mul one c3 ci [] = true := by decide +kernel
+theorem restrict_j : quarterTriv mul one c3 cj [] = true := by decide +kernel
+theorem restrict_k : quarterTriv mul one c3 ck ek = true := by decide +kernel
 
-/-- The torus 3-cycle of a commuting triple pairs evenly with `c3`: the commuting probes are blind. -/
+/-- On every abelian subset of `Q₈` the class `c3 / 2` is a coboundary in `ℚ/ℤ`. -/
+theorem abelian_blind (A : Q → Bool) (hA : ∀ a b, A a = true → A b = true → mul a b = mul b a) :
+    ∃ η : Q → Q → Rat, ∀ g h k : Q, A g = true → A h = true → A k = true →
+      ∃ m : Int, half c3 g h k - δ2 mul one η g h k = m := by
+  rcases in_one_of_three mul ci cj ck A commuting_triples hA with h | h | h
+  · exact blind_of_sub mul one c3 ci A [] h restrict_i
+  · exact blind_of_sub mul one c3 cj A [] h restrict_j
+  · exact blind_of_sub mul one c3 ck A ek h restrict_k
+
+/-- The torus 3-cycle of a commuting triple pairs evenly with `c3`. -/
 theorem torus_blind : ∀ g h k : Q, mul g h = mul h g → mul h k = mul k h → mul g k = mul k g →
     (c3 g h k + c3 h k g + c3 k g h + c3 h g k + c3 g k h + c3 k h g) % 2 = 0 := by
   decide +kernel
+
+/-! ## `ℤ/4 ⋊ ℤ/4`, twisted by `α` -/
+
+namespace Twisted
+
+/-- `E = ℤ/4 ⋊ ℤ/4 = ⟨s, t | s⁴ = t⁴ = 1, t s t⁻¹ = s⁻¹⟩` as `Fin 16`: `4c + a` is `s^a t^c`. -/
+abbrev E := Fin 16
+
+/-- `s^a t^c · s^a' t^c' = s^(a ± a') t^(c + c')`, the sign `(−1)^c`. -/
+def emul (g h : E) : E :=
+  ⟨((g.val % 4 + (if (g.val / 4) % 2 = 0 then h.val % 4 else 4 - h.val % 4)) % 4
+    + 4 * ((g.val / 4 + h.val / 4) % 4)) % 16, Nat.mod_lt _ (by decide)⟩
+
+theorem emul_assoc : ∀ a b c : E, emul (emul a b) c = emul a (emul b c) := by decide +kernel
+
+theorem has_inv : ∀ a : E, ∃ b : E, emul a b = 0 := by decide
+
+theorem nonabelian : emul 1 4 ≠ emul 4 1 := by decide
+
+/-- `E / ⟨s² t²⟩ ≅ Q₈`, with `s ↦ i`, `t ↦ j`: `E` is the fibre product of `Q₈` and `D₈`
+over the Klein group. -/
+def toQ (g : E) : Q :=
+  (List.replicate (g.val % 4) (1 : Q) ++ List.replicate (g.val / 4) (2 : Q)).foldl mul 0
+
+theorem toQ_hom : ∀ a b : E, toQ (emul a b) = mul (toQ a) (toQ b) := by decide +kernel
+
+/-- `α`: the parity of the `s`-exponent, a character `E → ℤ/2`. -/
+def α (g : E) : Nat := (g.val % 4) % 2
+
+theorem α_hom : ∀ a b : E, α (emul a b) = (α a + α b) % 2 := by decide
+
+/-- `ν`: the carry of the `s`-exponent, a `ℤ/2` 2-cocycle. -/
+def ν (g h : E) : Nat :=
+  if (g.val / 4) % 2 = 0 then (if 4 ≤ g.val % 4 + h.val % 4 then 1 else 0)
+  else (if g.val % 4 < h.val % 4 then 1 else 0)
+
+theorem ν_cocycle : ∀ g h k : E,
+    (ν h k + ν (emul g h) k + ν g (emul h k) + ν g h) % 2 = 0 := by
+  decide +kernel
+
+/-- `α ∪ ν`, valued in `ℤ/2`. -/
+def c3 (g h k : E) : Nat := α g * ν h k
+
+theorem c3_cocycle (g h k l : E) :
+    (c3 h k l + c3 (emul g h) k l + c3 g (emul h k) l + c3 g h (emul k l) + c3 g h k) % 2 = 0 := by
+  have h1 := α_hom g h
+  have h2 := ν_cocycle h k l
+  have ha : α g ≤ 1 := by unfold α; omega
+  have hb : α h ≤ 1 := by unfold α; omega
+  simp only [c3]
+  rcases Nat.le_one_iff_eq_zero_or_eq_one.mp ha with h0 | h0 <;>
+    rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hb with h0' | h0' <;>
+    simp_all <;> omega
+
+/-- The twist: elements with odd `s`-exponent act on `ℚ/ℤ` by inversion. -/
+def sgα (g : E) : Int := if α g = 1 then -1 else 1
+
+/-- An integral `α`-twisted 3-cycle of `E` on which `c3 / 2` pairs to `1/2`. -/
+def cyc : List (Int × E × E × E) :=
+  [(-1, 0, 0, 4), (1, 1, 0, 0), (1, 1, 1, 3), (-1, 1, 1, 4), (1, 1, 2, 4), (-1, 1, 3, 4),
+   (-1, 1, 4, 2), (1, 1, 4, 3), (1, 1, 5, 2), (-1, 1, 5, 3), (-1, 1, 6, 2), (1, 4, 1, 2),
+   (1, 4, 2, 3)]
+
+theorem cyc_closed :
+    (bd emul sgα cyc).Perm (posPart (bd emul sgα cyc) ++ (posPart (bd emul sgα cyc)).map negc) := by
+  decide +kernel
+
+theorem cyc_pairing : pair3 (half c3) cyc = 1 / 2 := by decide +kernel
+
+/-- `[(α ∪ ν) / 2] ≠ 0` in `H³(E; ℚ/ℤ_α)`. -/
+theorem not_coboundary :
+    ¬ ∃ η : E → E → Rat, ∀ g h k : E, ∃ m : Int, half c3 g h k - δ2 emul sgα η g h k = m :=
+  not_coboundary_of emul sgα c3 cyc cyc_closed fun M hM => by
+    rw [cyc_pairing] at hM
+    have h2 : ((1 : Int) : Rat) = ((2 * M : Int) : Rat) := by push_cast; grind
+    have := Rat.intCast_inj.mp h2
+    omega
+
+/-- The three maximal abelian subgroups: `m1 = ⟨s², t⟩`, `m2 = ⟨st, s²⟩`, `m3 = ⟨s, t²⟩`. -/
+def m1 (g : E) : Bool := g.val % 2 = 0
+def m2 (g : E) : Bool := [0, 2, 5, 7, 8, 10, 13, 15].contains g.val
+def m3 (g : E) : Bool := (g.val / 4) % 2 = 0
+
+theorem commuting_triples : ∀ g h k : E, emul g h = emul h g → emul h k = emul k h →
+    emul g k = emul k g → (m1 g && m1 h && m1 k) = true ∨ (m2 g && m2 h && m2 k) = true ∨
+      (m3 g && m3 h && m3 k) = true := by
+  decide +kernel
+
+/-- Quarter values (units of `1/4`) trivializing `c3 / 2` on `m2`. -/
+def e2 : List Nat :=
+  [2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 2, 0, 0, 2, 0, 2,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   2, 0, 1, 0, 0, 1, 0, 2, 0, 0, 3, 0, 0, 3, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   2, 0, 1, 0, 0, 3, 0, 0, 0, 0, 3, 0, 0, 3, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   2, 0, 2, 0, 0, 2, 0, 2, 2, 0, 2, 0, 0, 0, 0, 0,
+   2, 0, 2, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   2, 0, 1, 0, 0, 1, 0, 2, 2, 0, 1, 0, 0, 1, 0, 2,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   2, 0, 1, 0, 0, 1, 0, 2, 2, 0, 1, 0, 0, 3, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+/-- Quarter values trivializing `c3 / 2` on `m3`. -/
+def e3 : List Nat :=
+  [3, 3, 3, 3, 0, 0, 0, 0, 3, 3, 3, 3, 0, 0, 0, 0,
+   1, 1, 1, 0, 0, 0, 0, 0, 2, 3, 3, 1, 0, 0, 0, 0,
+   3, 3, 2, 2, 0, 0, 0, 0, 0, 3, 1, 2, 0, 0, 0, 0,
+   1, 0, 0, 0, 0, 0, 0, 0, 2, 1, 2, 2, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   3, 0, 0, 0, 0, 0, 0, 0, 3, 2, 2, 2, 0, 0, 0, 0,
+   1, 1, 1, 3, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0,
+   3, 3, 1, 2, 0, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 0,
+   1, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+theorem restrict_1 : quarterTriv emul sgα c3 m1 [] = true := by decide +kernel
+theorem restrict_2 : quarterTriv emul sgα c3 m2 e2 = true := by decide +kernel
+theorem restrict_3 : quarterTriv emul sgα c3 m3 e3 = true := by decide +kernel
+
+/-- On every abelian subset of `E` the class `(α ∪ ν) / 2` is a coboundary in `ℚ/ℤ_α`. -/
+theorem abelian_blind (A : E → Bool)
+    (hA : ∀ a b, A a = true → A b = true → emul a b = emul b a) :
+    ∃ η : E → E → Rat, ∀ g h k : E, A g = true → A h = true → A k = true →
+      ∃ m : Int, half c3 g h k - δ2 emul sgα η g h k = m := by
+  rcases in_one_of_three emul m1 m2 m3 A commuting_triples hA with h | h | h
+  · exact blind_of_sub emul sgα c3 m1 A [] h restrict_1
+  · exact blind_of_sub emul sgα c3 m2 A e2 h restrict_2
+  · exact blind_of_sub emul sgα c3 m3 A e3 h restrict_3
+
+end Twisted
 
 end ObeliskV6.Bridges.QuaternionClass

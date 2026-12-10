@@ -2008,18 +2008,26 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   both acts trivially (`both_trivial`), and so does the swap (`swap_trivial`). **Next:** the
   Frobenius–Schur sign of the resulting defect, which the metric data leave free
   (`ConeSign.cubic_odd`).
-- **An anomaly of `Q₈` that no abelian subgroup sees** (`Bridges.QuaternionClass`). `Q₈` is the
-  spin lift of the cone's two reflections. Let `x`, `y` be its two `ℤ/2` characters. The cocycle
-  `ω = x ∪ x ∪ y / 2` is not a coboundary in `ℚ/ℤ` (`not_coboundary`): it pairs to `−3/2` with an
-  eleven-term integral 3-cycle (`cyc_closed`, `cyc_pairing`, `pair_delta`). Every abelian subgroup
-  lies in `⟨i⟩`, `⟨j⟩` or `⟨k⟩` (`abelian_in_cyclic`), and on each of these `ω` is an explicit
-  coboundary (`restrict_i/j/k`, `abelian_blind`). Every torus probe on commuting triples reads `0`
-  (`torus_blind`). On the boundary: every abelian subgroup of a `Q₈` symmetry with this anomaly
-  can be gauged, and `Q₈` cannot. Only a non-commuting configuration detects the class.
-  **Next:** the group `ℤ/4 ⋊ ℤ/4`, which contains `Q₈`, with orientation-twisted coefficients and
-  the class `2ξ` detected by a Pin⁺ 3-manifold; cite `H⁴(Q₈; ℤ) ≅ ℤ/8`, so that `[ω]` is its
-  element of order 2 and the only nonzero class no abelian subgroup sees; the `3+1`-dimensional
-  analogue in `H⁴(G; U(1))` as a fusion 2-category datum.
+- **Anomalies that no abelian subgroup sees** (`Bridges.QuaternionClass`). One method serves
+  every finite group with a sign character twisting `ℚ/ℤ`. An integral cycle whose boundary cancels
+  in pairs, paired to a non-integer, shows that a class is nonzero (`not_coboundary_of`,
+  `pair_delta`). Quarter-valued tables trivialize the class on subsets (`blind_of_sub`). If every
+  commuting triple lies in one of three subgroups, then every abelian subgroup does
+  (`in_one_of_three`).
+  * On `Q₈`, the spin lift of the cone's two reflections: `x ∪ x ∪ y / 2` is nonzero in
+    `H³(Q₈; ℚ/ℤ)`, through an eleven-term cycle, and is a coboundary on `⟨i⟩`, `⟨j⟩` and `⟨k⟩`
+    (`abelian_blind`, `torus_blind`).
+  * On `E = ℤ/4 ⋊ ℤ/4`, which maps onto `Q₈` (`Twisted.toQ_hom`), with the elements of odd
+    `s`-exponent acting by inversion: `(α ∪ ν)/2` is nonzero in `H³(E; ℚ/ℤ_α)`, through a
+    thirteen-term twisted cycle. It is a coboundary on the three maximal abelian subgroups, two of
+    them only through quarter values (`Twisted.abelian_blind`).
+  Exact linear algebra outside Lean finds that, with no twist, no class of order 2 on `E` is
+  nonzero and invisible to every abelian subgroup; with the twist by `α` exactly one is, and it is
+  this class. On the boundary: every abelian subgroup of the symmetry can be gauged and the whole
+  group cannot, and only a non-commuting configuration detects the anomaly.
+  **Next:** the Pin⁺ 3-manifold with `w₁ = α` whose fundamental class is the twisted cycle; cite
+  `H⁴(Q₈; ℤ) ≅ ℤ/8`; the order-4 class `ξ` with `2ξ` this class; the `3+1`-dimensional analogue in
+  `H⁴(G; U(1))` as a fusion 2-category datum.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
