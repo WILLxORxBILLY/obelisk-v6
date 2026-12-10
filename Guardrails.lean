@@ -178,6 +178,7 @@ import Guardrails.ObeliskV6.Bridges.Exchange
 import Guardrails.ObeliskV6.Bridges.ExcitationJoin
 import Guardrails.ObeliskV6.Bridges.FlowShadow
 import Guardrails.ObeliskV6.Bridges.FormBoundary
+import Guardrails.ObeliskV6.Bridges.FourStates
 import Guardrails.ObeliskV6.Bridges.FusionRings
 import Guardrails.ObeliskV6.Bridges.FusionShadow
 import Guardrails.ObeliskV6.Bridges.Games.Commutator

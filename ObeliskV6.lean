@@ -150,3 +150,4 @@ import ObeliskV6.Bridges.DualityResponse
 import ObeliskV6.Bridges.Information.OneBitHarmonic
 import ObeliskV6.Analysis.Information.OneBitRefine
 import ObeliskV6.Bridges.Majority
+import ObeliskV6.Bridges.FourStates

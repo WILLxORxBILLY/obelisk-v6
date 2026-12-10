@@ -1317,6 +1317,21 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   response; scale and curvature are not determined. **Next:** the general wedge-self-adjoint
   `J` with `J² = −1` (the cited reconstruction, in Lean for a family); the response selected by
   the substrate, not only admitted.
+- **The four distinctions as four states** (`Bridges.FourStates`; the lattice order is an added
+  structure). No commutative merge respects both dualities (`no_equivariant_merge`). The
+  two-faced merge `R(x, y) = (x ⊓ y, x ⊔ y)` sends `(is, is not)` to `(neither, both)`, is
+  idempotent, conserves each rail, and satisfies the set-theoretic Yang–Baxter equation on all 64
+  triples (`R_yang_baxter`); it loses exactly one distinction (`R_loses_one`). The braiding
+  `B(x, y) = (2x − y, x)` of the dihedral quandle `R₄` is invertible, satisfies the braid
+  relation, has order 4 and 8 Hopf-link colourings; its inner group is the Klein four-group of
+  the two dualities (`inner_is_klein`), the projective group of `Bridges.SignedWords`. Toric
+  code: only `is ↔ is not` is a fusion symmetry (`d1_is_em`); `both ↔ neither` moves the unit
+  (`d2_moves_unit`), which blocks "neither = vacuum". Holonomy round a ring is gauge-invariant
+  (`holonomy_gauge_invariant`): memory kept in the present state. The boundary of a fusion
+  2-category carries its braiding on the unit `ΩC` (cited, `Cited.FusionTwo`); in
+  `Bridges.TwoCategoryDatum` `A = Vect`, so that braiding is trivial there. **Next:** the
+  linearised `R₄` braiding as a Yetter–Drinfeld braiding over `ℤ/2 × ℤ/2` and its double
+  braiding against the linking sign `χ`.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
