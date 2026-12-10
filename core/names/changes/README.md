@@ -26,6 +26,9 @@ never edited, so parallel lanes never conflict. Fields:
 1. Rename the declaration, and in the same module keep the old name as an alias for one contract
    version:
    `@[deprecated NewName (since := "YYYY-MM-DD")] alias OldName := NewName`.
+   Core Lean has no `alias` command, so in `core/` write the old name as a deprecated declaration
+   standing for the new one, which the check accepts the same way:
+   `@[deprecated NewName (since := "YYYY-MM-DD")] theorem OldName : <same statement> := NewName`.
 2. In `FROZEN.txt`, replace the old name by the new one.
 3. Add the line, e.g.
    `{"date": "2027-01-05", "contract_version": 2, "change": "rename", "name": "Obelisk.Old", "from": "Obelisk.Old", "to": "Obelisk.New", "why": "..."}`.
