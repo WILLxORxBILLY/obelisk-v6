@@ -20,7 +20,8 @@ one Lean build or full check runs at a time.
 A landing adds one guard file for each new module and edits no guard file of another module.
 
 It stops at the first step that fails and says which. It does not commit or push: when it ends
-`land: DONE`, run `bash scripts/check.sh`, then commit.
+`land: DONE`, commit, then `python3 -m tools.obelisk push` (it runs the full check itself if none
+has passed on the commit).
 """
 import subprocess
 
@@ -103,5 +104,5 @@ def run(args):
             return stop("WALL.md", "scripts/wall.py reported a violation")
         if gate.fast(mods) != 0:
             return stop("the fast gate", "see above")
-    print("land: DONE. Next: bash scripts/check.sh, then commit.")
+    print("land: DONE. Next: commit, then python3 -m tools.obelisk push (it runs the full check).")
     return 0

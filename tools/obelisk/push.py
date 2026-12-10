@@ -10,7 +10,9 @@ It refuses unless all of these hold:
      `--allow-delete` (a deletion has to be said out loud). A file that sat at a place that moved
      into the core package counts as kept when HEAD tracks it at its new place
      (`config.moved_path`: `Obelisk/X.lean` is now `core/Obelisk/X.lean`);
-  4. the last full check passed on exactly this commit (`tools/check.sh` writes the stamp).
+  4. the last full check passed on exactly this commit (`tools/check.sh` writes the stamp). If it
+     has not, push runs the full check itself first, so a landing can go straight from `land` and a
+     commit to `push`: one full check per landing.
 
 Then it pushes HEAD to `main` as a fast-forward. It never forces.
 
@@ -158,6 +160,17 @@ def attempt(argv):
                    "\n    if a deletion is intended, name it: --allow-delete <path>")
 
     stamp = STAMP.read_text().strip() if STAMP.exists() else ""
+    if stamp != head and not bad and not dry:
+        # No full check has passed on exactly this commit: run it here, under the push lock, so a
+        # landing needs one full check (this one) rather than one before the push and another after
+        # the catch-up rebase.
+        print(f"push: no full check has passed on {head[:7]}; running it now")
+        c = subprocess.run(["bash", "scripts/check.sh"], cwd=REPO, capture_output=True, text=True)
+        if c.returncode != 0 or "check: ALL PASSED" not in c.stdout:
+            print("push: REFUSED\n  - the full check fails on this commit:\n" +
+                  "\n".join(c.stdout.splitlines()[-15:]))
+            return 2
+        stamp = STAMP.read_text().strip() if STAMP.exists() else ""
     if stamp != head:
         bad.append("the full check has not passed on this commit "
                    f"(last pass: {stamp[:7] or 'none'}; HEAD: {head[:7]}): run `bash scripts/check.sh`")
