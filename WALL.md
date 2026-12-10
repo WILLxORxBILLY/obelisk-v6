@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4239 theorems, 2408 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4244 theorems, 2414 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1278 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1283 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 415 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23012,6 +23012,10 @@ Definitions locked: `ClosureSymmetryGivesMetric`, `ReciprocityExcludesEuclidean`
 `core/ObeliskV6/Cited/PointedBraided.lean`
 Definitions locked: `PreMetricEquivalence`, `Fractionalization`, `MaxwellSL2R`.
 
+### ObeliskV6.Cited.TwistDefects
+`core/ObeliskV6/Cited/TwistDefects.lean`
+Definitions locked: `TwistFusion`.
+
 ## Bridges
 
 ### Bridges: the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
@@ -28698,6 +28702,57 @@ Definitions locked: `M2`, `M4`, `sumB`, `tr2`, `mul2`, `kron`, `tr4`, `mul4`, `t
           (ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.I2
             ObeliskV6.Bridges.Games.TwoCells.Z)) =
       -(2 * c * s * σ) * 4
+  ```
+
+### ObeliskV6.Bridges.TwistDefects
+`core/ObeliskV6/Bridges/TwistDefects.lean`
+Definitions locked: `twistN`, `twistTable`, `twistRing`, `toProd`, `twistDim`.
+- `ObeliskV6.Bridges.TwistDefects.twist_is_bombin` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.TwistDefects.twist_is_bombin :
+    ObeliskV6.Cited.TwistDefects.TwistFusion ObeliskV6.Bridges.TwistDefects.twistRing.N
+  ```
+- `ObeliskV6.Bridges.TwistDefects.twist_is_ising_times_vec2` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.TwistDefects.twist_is_ising_times_vec2 (a : Nat) :
+    a < 6 →
+      ∀ (b : Nat),
+        b < 6 →
+          ∀ (c : Nat),
+            c < 6 →
+              ObeliskV6.Bridges.TwistDefects.twistRing.N a b c =
+                ObeliskV6.Fusion.ising.N (ObeliskV6.Bridges.TwistDefects.toProd a).fst
+                    (ObeliskV6.Bridges.TwistDefects.toProd b).fst (ObeliskV6.Bridges.TwistDefects.toProd c).fst *
+                  ObeliskV6.Fusion.vec2.N (ObeliskV6.Bridges.TwistDefects.toProd a).snd
+                    (ObeliskV6.Bridges.TwistDefects.toProd b).snd (ObeliskV6.Bridges.TwistDefects.toProd c).snd
+  ```
+- `ObeliskV6.Bridges.TwistDefects.four_classes_split` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.TwistDefects.four_classes_split :
+    ObeliskV6.Bridges.TwistDefects.twistRing.N 4 4 0 + ObeliskV6.Bridges.TwistDefects.twistRing.N 4 5 0 = 1 ∧
+      ObeliskV6.Bridges.TwistDefects.twistRing.N 4 4 1 + ObeliskV6.Bridges.TwistDefects.twistRing.N 4 5 1 = 1 ∧
+        ObeliskV6.Bridges.TwistDefects.twistRing.N 4 4 2 + ObeliskV6.Bridges.TwistDefects.twistRing.N 4 5 2 = 1 ∧
+          ObeliskV6.Bridges.TwistDefects.twistRing.N 4 4 3 + ObeliskV6.Bridges.TwistDefects.twistRing.N 4 5 3 = 1 ∧
+            ObeliskV6.Bridges.TwistDefects.twistRing.N 4 4 1 = 0 ∧ ObeliskV6.Bridges.TwistDefects.twistRing.N 4 5 0 = 0
+  ```
+- `ObeliskV6.Bridges.TwistDefects.twist_dim` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.TwistDefects.twist_dim :
+    ObeliskV6.Fusion.IsCharacter ObeliskV6.Bridges.TwistDefects.twistRing ObeliskV6.Bridges.TwistDefects.twistDim = true ∧
+      ObeliskV6.Fusion.globalDim ObeliskV6.Bridges.TwistDefects.twistRing ObeliskV6.Bridges.TwistDefects.twistDim =
+        { a := 8, b := 0 }
+  ```
+- `ObeliskV6.Bridges.TwistDefects.twist_rung` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.TwistDefects.twist_rung :
+    ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Bridges.TwistDefects.twistRing 4 2 = true ∧
+      ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Bridges.TwistDefects.twistRing 5 2 = true ∧
+        ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Fusion.tyKlein 4 4 = true
   ```
 
 ## Analysis

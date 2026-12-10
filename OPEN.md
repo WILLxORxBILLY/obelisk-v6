@@ -1388,6 +1388,14 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   with that `ρ` (`H = ⟨sy⟩` unchanged); and under Drinfeld–Gelaki–Nikshych–Ostrik Prop. 2.41
   (Joyal–Street) the metric group is the toric code's (`toric_category`). **Next:** the resulting
   2-category's fusion of its components with the mirror acting.
+- **The mirror's twist defects on the toric code** (`Bridges.TwistDefects`, `Cited.TwistDefects`).
+  The twisted sector of `e ↔ m` has two defects `σ±` (one for each fixed anyon, `1` and `f`);
+  Bombin's eq. (6) holds for the table (`twist_is_bombin`), which is a fusion ring equal to
+  `Ising ⊠ Vec(ℤ/2)` (`twist_is_ising_times_vec2`). `d_σ = √2`, global dimension 8 (`twist_dim`);
+  `σ±` realise rung 2 (`twist_rung`): `cos² = 1/2 = 1/d_σ²`, as for Ising's `N` in `1+1`.
+  **Not cited yet:** that gauging the mirror gives `Ising × Ising‾` (Barkeshli–Bonderson–Cheng–Wang
+  §XI.9.2 was not reached verbatim); the gauged anyons and their Lagrangian algebras against the
+  derivation's Lagrangians are the next step once it is.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
@@ -1759,6 +1767,11 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **A single twist defect squaring to everything.** The mirror `e ↔ m` of the toric code has two
+  twist defects, not one with `σ × σ = 1 + e + m + f`: `σ± × σ± = 1 + f` and `σ± × σ∓ = e + m` (Bombin arXiv:1004.1838 eq. (6);
+  `Bridges.TwistDefects.four_classes_split`). What is true: the sum of the four classes is
+  `σ₊ × σ₊ + σ₊ × σ₋`; a single object with that square has dimension 2 and is the `Rep(D₄)` line of
+  `Bridges.MirrorFusion`, one level down.
 - **Shared ports to force projective structure.** Shared-port incidence alone does not force the
   projective structure. Any bijection of directions induces a bijection of pairs that keeps which
   pairs share a port. Witness (`Forms.VonStaudt.incidence_not_enough`): exchanging `[2 : 1]` and
