@@ -17,4 +17,6 @@ lake build
 python3 scripts/audit.py
 python3 scripts/lean_decls.py
 lake exe checkdecls blueprint/lean_decls
+# Record which commit passed, for `python3 -m tools.obelisk push` (only when the tree is clean).
+if [ -z "$(git status --porcelain)" ]; then git rev-parse HEAD > .lake/obelisk-check-passed; fi
 echo "check: ALL PASSED"

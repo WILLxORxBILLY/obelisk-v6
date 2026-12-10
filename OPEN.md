@@ -108,6 +108,20 @@ says the same.
   infinite order.
 
 ## About the invariants
+- **Proved** (`Readings.IntervalCochains`): the boundary's intervals form a cochain complex. Cells
+  are arrows between cut points (1-cochains); flat is coboundary with no antisymmetry assumed
+  (`gradient_iff_triangles`, `flat_iff_coboundary`), for bits too (`bit_flat_iff_coboundary`),
+  with the kernel of `δ` the global flip (`bit_potential_unique`); the flat Shadow landing misses
+  exactly the circulations (`shadow_kernel_iff`); Shadow and two points together miss exactly
+  `EndpointKernel`'s squares (`both_landings_iff_squares`). The Games lane uses
+  `gradient_iff_triangles` as its triangle-sum criterion (a results table is transitive exactly
+  when every triangle sum vanishes). **Next:** the two-points kernel's complement `U_m` and the
+  one field both landings see, `(−1)^i + (−1)^j` (v1 S3); gain holonomies as cycle sums (`Obelisk.EndpointGains`
+  generalised: `∏ p_e^{c_e}` gain-invariant iff `c` is a cycle).
+- **Proved** (`Bridges.KramersWannierSeams`): the prefix `Z j = X 0 ⊕ … ⊕ X (j−1)` has the seams
+  as its coboundary, an interval's `xor` is the `xor` of its endpoints, and the map is a bijection;
+  `X_j D = D Z_j Z_{j+1}` for the defect `Fusion.KramersWannier.D` on 3 and 4 sites. **Next:** the
+  same for every `N` (not by `decide`).
 - `Obelisk.Readings.CellPermanent` and `CellRadical` prove that on tables of total zero on the
   cells, the null directions of `σ₂` are exactly the multiples of `hook`, for every `n ≥ 3`, and
   that over all tables on the cells they are exactly the combinations of `topRow` and `hook`. The
@@ -395,10 +409,43 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - Which braided structures on ℤ/2 are symmetric, and the one fermion: now in Lean
   (`Cocycles.SymmetricZ2`, from a 6 December report on arXiv:2411.05907 Theorem B). Theorem B
   itself stays cited.
-- *Candidate*: if the boundary continued past `A`, the mirror would become a two-branch line of
-  quantum dimension 2 (Bhardwaj–Tachikawa, §5.3, as read in the v5 notes). The group theory it
-  rests on is in Lean (`Readings.MeridianSymmetry`: the order-8 reflection group, the half-turn
-  subgroup not normal, the three double cosets of sizes 2, 2, 4); the line itself is not.
+- **Proved** (`Bridges.MirrorFusion`): on the half-turn quotient the mirror is the dimension-2
+  line of `Rep(D₄)`. With `L f = f ∘ s1 + f ∘ (s1 sy)` on half-turn-even functions,
+  `L² = 2(1 + T_{sx})` (`mirror_square`), and `1, T_{sx}, T_{sy}, T_c, L` represent the whole
+  fusion ring `Fusion.tyKlein` (Tambara–Yamagami over `ℤ/2 × ℤ/2`, `m ⊗ m = 1 + a + b + ab`;
+  `rep_D4`). At a point off the axis exactly one branch lies below `A` (`one_branch_below_A`): the
+  body stopping at `A` is what makes the mirror single-valued on it. Source: v3 seat-07 report T4
+  (5 Dec). **Next:** the same operator on the grid `Cone3D(n)` continued above `A`, and its
+  commutator with the grid's generator against the sealed-cylinder rival (the seat-07 report's
+  step 2); the twisted sector (`b = T_{sy}` acting as `−1`), where the other irreducible
+  representations of the ring live.
+- **Toward the fusion 2-category** (`Cited.FusionTwo`, `Bridges.TwoCategory`). A pointed datum is
+  the case `A = Vect`, `H = 1` of Theorem A of arXiv:2411.05907 (quoted verbatim in the module): a
+  finite group `G` and a class `π ∈ H⁴(BG, ℂ×)`, which by Example 1.6 gives `2Vect^π_G`. The datum
+  `(ℤ/2 × ℤ/2, π)` of `Cocycles.Z2xZ2` has nonzero class (`klein_nontrivial`). Under Corollary E
+  (components ↔ double cosets `H\G/H`), the inclusion `⟨sy⟩ ↪ D₄` of `MeridianSymmetry` gives three
+  connected components (`meridian_components`); the mirror's line lives in the `wall` component.
+  **What the first model needs:** (1) the 2-category itself: objects `G`-graded, 1-morphisms
+  graded vector spaces, the associator 2-cell from `π` and the pentagonator checked as the
+  4-cocycle condition, all as finite data `decide` can close; (2) a choice of `G` read off the
+  boundary (the Klein group, the normalizer of the half-turn, is the candidate) and of `π`;
+  (3) the inclusion `H ↪ G` with `H = ⟨sy⟩` and the homotopy between the anomaly of `ρ` and
+  `π|_H` (Theorem A's last datum), which fixes which `π` are allowed; (4) the fusion rules of
+  Corollary E's components, to compare with `Bridges.MirrorFusion.rep_D4`.
+- The fold as a condensation defect: `C² = |G| C` in the group ring is already
+  `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
+  `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
+  defect up to translation. **Next:** the (d, q) rule for half gauging (Shao, arXiv:2308.00747
+  eq. 6.8) as a cited statement; `Bridges.Exchange` joined to the planar code (Φ with Hadamard is
+  e–m duality), as an exact certificate at `L = 3`.
+- **Proved** (`Fusion.Rings`): one interface for fusion rings (unit, duality, based, associative,
+  Frobenius reciprocity, each a Boolean check closed by `decide`), with the shared test rings
+  `Vec(ℤ/n)` (`n ≤ 5`), Ising, Fibonacci, `Rep(S₃)`, `TY(ℤ/n)` (`n ≤ 5`) and `TY(ℤ/2 × ℤ/2) =
+  Rep(D₄)`. Ising's encodings in `Fusion.Ising` and `Readings.NonInvertibility` are one ring
+  (`Fusion.ising_agrees`, `Bridges.FusionRings.ising_two_encodings`; it is `TY(ℤ/2)`,
+  `ising_eq_ty`), and every fusion ring is a `FusionRules`, with the two notions of invertible
+  equal (`Bridges.FusionRings.pairingDim_eq_one_iff_invertible`). **Next:** `TY(A)` and `Vec(A)`
+  for every `n` (not case by case); the quantum dimensions as a character of each ring.
 - Bulk from boundary through the enriched centre (arXiv:2606.19137), and the question whether two
   histories with the same boundary shape that a later probe tells apart are the same state.
 - The entropic order parameter of JHEP06(2026)083. Its fusion data is cited in `Fusion.Ising` and
@@ -638,9 +685,15 @@ Paths are under `tree/` on that branch.
   lumpability (ESTABLISHED LITERATURE). The continuum kernel of `B` is the functions of the
   spherical radius, which agrees with v6's "fold-safe class = functions of distance from `A`"
   above. On the grid: dark modes lie on an algebraic hypersurface in the weights `q`; at `n = 3`
-  it is exactly `Δ²q = 0` (*computed*, exact gcd). *Conjecture* (supported at `n = 4, 5`, 82/82):
-  sign-definite discrete curvature of `q` forces `ker B = constants`; "not affine" is not enough
-  for `n ≥ 4`. The dimension count rules out full rank in the single-diagonal model.
+  it is exactly `Δ²q = 0` (*computed*, exact gcd). Sign-definite discrete curvature of `q` forcing
+  `ker B = constants` has a **hand proof** for every `n ≥ 3` on the equal-half split-diagonal
+  stencil (v5 `origin/main:reviews/research-frontiers/folding-dual-proof.md`, 4 Dec, re-derived
+  independently in `folding_dual.py`): pass to currents on the unit-square faces, where the face
+  form is `xᵀKx = Σ_{i<j}(tᵢ − tⱼ) x_{ij}²` with `tᵢ = q_{i+1} − qᵢ`, definite when the slopes are
+  strictly monotone; affine `q` leaves `1 + ⌊(n−1)/2⌋` dark. "Not affine" is not enough for
+  `n ≥ 4`. **Next:** show the Downloads report's single-diagonal model is the same operator as the
+  equal-half model, then put the face identity in core Lean; its faces are the 2-cells of
+  `Readings.IntervalCochains`. The dimension count rules out full rank in the single-diagonal model.
 - Cone-shadow audit (`Downloads/Product-Projection Dynamics and Cone-Shadow Audit.md`, literature
   audit): the Hilbert–Schmidt shadow of qutrit states is a circular cone of slope `1/√3` (30°),
   self-dual about the centroid `I/3`; self-duality about its vertex needs slope 1 under the
@@ -652,8 +705,13 @@ Paths are under `tree/` on that branch.
   make correlation at every finite step (Guo–Bai–Du–Li 2014).
 - Fourth complex mode (Perplexity briefs in Downloads; the bracket is from turn-master-1
   `VON_A127`): v3's full-pair objective has `10.001174053854020 < F₃(3) < 10.001174053854021`
-  (*computed*, reviewed in that session). Whether `F₄(3) > F₃(3)` is *open*; the briefs give two
-  compatibility lemmas (Schur-complement elimination of the weak-mode diagonal) and no verdict.
+  (*computed*, reviewed in that session). `F₄(3) = F₃(3)` is **proved in v3**, by hand with
+  replayed rational and outward-interval certificates and an independent audit marked PASS (v3
+  `origin/main:theory/acquisition/eta3-four-mode-equality.md`, status proved-theorem; audit
+  `reviews/20261124-eta3-four-mode-equality-audit.md`; canon ruling R-048, 24 Nov): the fourth mode
+  adds nothing, and equality forces an unused fourth eigenline. Not in Lean. **Next:** port its
+  certificate bundle (`engine/coherent_bridge/certificates/eta3_four_mode_equality/`) to `engine/`
+  with its five replay scripts in the gate.
   The full-pair ceiling itself is in `Analysis/V3/Acquisition.lean`.
 - v3 engine audits (`Downloads/l2-l3-realization-audit.md`, `noisy-memory-contract.md`,
   candidate models): in v3's engine the activation reading never used `A` (two axioms gave
@@ -739,8 +797,9 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   when `Bᵀ v ≠ 0`), reflection memory R1–R3 (one involution out and back needs exactly
   `rank(I − Q²)` hidden coordinates; R1 in v3 Lean), the reciprocal constraint field (its settled
   state is the Kalman posterior).
-- Wedge landing (v1 `ShadowKernel.lean`): if a cell lands on every band between its setpoints,
-  arrival is a running total of out-minus-in flow, blind exactly to circulations.
+- Wedge landing (v1 `ShadowKernel.lean`): now **proved** in `Readings.IntervalCochains`
+  (`shadow_running`, `shadow_kernel_iff`), with the two landings together blind exactly to the
+  squares (`both_landings_iff_squares`).
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
