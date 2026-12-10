@@ -68,6 +68,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Give the archive its own packages folder
+        # archive/lakefile.toml shares the root's downloaded Mathlib (packagesDir = "../.lake/packages").
+        # lake check replays inside a sandbox that sees only archive/ and has no network, so here the
+        # packages must sit inside archive/. The revisions are unchanged: lake-manifest.json pins them.
+        run: sed -i '/^packagesDir/d' archive/lakefile.toml
+
       - name: Build first (lake check needs lake-manifest.json and a prior build)
         uses: leanprover/lean-action@v1.7.1
         with:
