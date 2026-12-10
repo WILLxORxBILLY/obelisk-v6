@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3614 theorems, 1959 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3633 theorems, 1968 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -23,10 +23,10 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 262 |
-| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1774 |
+| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1791 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 838 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 298 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 300 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -17059,6 +17059,115 @@ Definitions locked: `Contact`, `contact`, `contactTable`.
       Obelisk.Games.rep m a b x i
   ```
 
+### Obelisk.Readings.Games.Cubic
+`Obelisk/Readings/Games/Cubic.lean`
+Definitions locked: `cubicC`, `gp`, `gq`, `disc3`, `bracketQ`, `portsAgent`, `restPoleAgent`, `hess`.
+- `Obelisk.Games.rest_cubic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.rest_cubic (G : Obelisk.Games.TwoPort) (s : Rat) :
+    s * (1 - s) * (s * G.a + (1 - s) * G.b - s * G.c - (1 - s) * G.d) =
+      Obelisk.Games.cubicC (Obelisk.Games.gp G) (Obelisk.Games.gq G) s (1 - s)
+  ```
+- `Obelisk.Games.cubic_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.cubic_zero_iff (p q x y : Rat) : Obelisk.Games.cubicC p q x y = 0 ↔ x = 0 ∨ y = 0 ∨ p * x + q * y = 0
+  ```
+- `Obelisk.Games.disc_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.disc_square (p q : Rat) : Obelisk.Games.disc3 0 p q 0 = p * q * (p * q)
+  ```
+- `Obelisk.Games.third_cases` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.third_cases (p q : Rat) :
+    (Obelisk.Games.bracketQ (q, -p) (1, 0) = 0 ↔ p = 0) ∧
+      (Obelisk.Games.bracketQ (q, -p) (0, 1) = 0 ↔ q = 0) ∧ (Obelisk.Games.bracketQ (q, -p) (1, -1) = 0 ↔ p = q)
+  ```
+- `Obelisk.Games.resultant_game` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.resultant_game (p q : Rat) :
+    Obelisk.SharedPorts.resultant Obelisk.Games.portsAgent (Obelisk.Games.restPoleAgent p q) = p * q
+  ```
+- `Obelisk.Games.interior_iff_linked` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.interior_iff_linked (p q : Rat) (hp : p ≠ 0) (_hq : q ≠ 0) (hpq : p ≠ q) :
+    0 < q / (q - p) ∧ q / (q - p) < 1 ↔
+      Obelisk.SharedPorts.Linked Obelisk.Games.portsAgent (Obelisk.Games.restPoleAgent p q)
+  ```
+- `Obelisk.Games.forms_one_class` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.forms_one_class (p q : Rat) (hp : p ≠ 0) (hq : q ≠ 0) :
+    ∃ (u : Rat),
+      ∃ (v : Rat),
+        ∃ (k : Rat), 0 < k ∧ ∀ (x y : Rat), Obelisk.Games.cubicC p q (u * x) (v * y) = k * Obelisk.Games.cubicC 1 1 x y
+  ```
+- `Obelisk.Games.cubic_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.cubic_neg (p q x y : Rat) : Obelisk.Games.cubicC p q (-x) (-y) = -Obelisk.Games.cubicC p q x y
+  ```
+- `Obelisk.Games.game_cross_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.game_cross_ratio (p q : Rat) :
+    Obelisk.Games.bracketQ (1, 0) (q, -p) * Obelisk.Games.bracketQ (0, 1) (1, -1) = p ∧
+      Obelisk.Games.bracketQ (1, 0) (1, -1) * Obelisk.Games.bracketQ (0, 1) (q, -p) = q
+  ```
+- `Obelisk.Games.cross_portSwap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.cross_portSwap (G : Obelisk.Games.TwoPort) :
+    Obelisk.Games.gp (Obelisk.Games.portSwap G) = -Obelisk.Games.gq G ∧
+      Obelisk.Games.gq (Obelisk.Games.portSwap G) = -Obelisk.Games.gp G
+  ```
+- `Obelisk.Games.kappa_bracket` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.kappa_bracket (p q : Rat) : Obelisk.Games.bracketQ (p, q) (1, 1) = p - q
+  ```
+- `Obelisk.Games.rate_at_rest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.rate_at_rest (p q s sstar : Rat) (hrest : q + (p - q) * sstar = 0) :
+    Obelisk.Games.cubicC p q s (1 - s) = s * (1 - s) * ((p - q) * (s - sstar))
+  ```
+- `Obelisk.Games.kappa_parts` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.kappa_parts (i j x z : Rat) :
+    have G := { a := i + z, b := j + x, c := x - j, d := i - z };
+    Obelisk.Games.gp G - Obelisk.Games.gq G = 2 * (i - x)
+  ```
+- `Obelisk.Games.hessian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.hessian (p q x y : Rat) :
+    Obelisk.Games.hess p q x y = -4 * (p * p * (x * x) + p * q * (x * y) + q * q * (y * y))
+  ```
+- `Obelisk.Games.hessian_disc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.hessian_disc (p q : Rat) : p * q * (p * q) - 4 * (p * p) * (q * q) = -3 * (p * q * (p * q))
+  ```
+- `Obelisk.Games.hessian_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.hessian_scale (l p q x y : Rat) :
+    Obelisk.Games.hess (l * p) (l * q) x y = l * l * Obelisk.Games.hess p q x y
+  ```
+- `Obelisk.Games.kl_rate_identity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.kl_rate_identity (p q s sstar : Rat) (hrest : q + (p - q) * sstar = 0) :
+    Obelisk.Games.cubicC p q s (1 - s) * (s - sstar) = s * (1 - s) * ((p - q) * ((s - sstar) * (s - sstar)))
+  ```
+
 ## Sums
 
 ### Sums
@@ -29892,4 +30001,27 @@ Definitions locked: `logOdds`.
   ObeliskV6.Analysis.Information.CrossRatioInfo.foldCost_tendsto :
     Filter.Tendsto (fun (m : ℝ) => ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost (1 - m))
       (nhdsWithin 1 (Set.Iio 1)) (nhds (Real.log 2))
+  ```
+
+### ObeliskV6.Analysis.Games.CubicEntropy
+`ObeliskV6/Analysis/Games/CubicEntropy.lean`
+Definitions locked: `twoLaw`.
+- `ObeliskV6.Analysis.Games.relEnt_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.relEnt_two (r s : ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Games.twoLaw r)
+        (ObeliskV6.Analysis.Games.twoLaw s) =
+      r * Real.log (r / s) + (1 - r) * Real.log ((1 - r) / (1 - s))
+  ```
+- `ObeliskV6.Analysis.Games.kl_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.kl_rate (sstar β κ : ℝ) (hs0 : 0 < sstar) (hs1 : sstar < 1) (hrest : β + κ * sstar = 0)
+    (s : ℝ → ℝ) (t : ℝ) (h0 : 0 < s t) (h1 : s t < 1) (hflow : HasDerivAt s (s t * (1 - s t) * (β + κ * s t)) t) :
+    HasDerivAt
+      (fun (u : ℝ) =>
+        ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Games.twoLaw sstar)
+          (ObeliskV6.Analysis.Games.twoLaw (s u)))
+      (κ * (s t - sstar) ^ 2) t
   ```

@@ -552,6 +552,29 @@ Proved (`Obelisk/Readings/Games/`, core only):
   every port game; the replicator moves within one. Exact certificate
   `engine/games/commutator.py` (exact Cayley steps; Euler control; all 2401 two-port games: a
   commutator flow on exactly the 231 with `κ = 0`, on none of the 882 with an interior rest point).
+- `Cubic` (**the cubic of a game**). With `p = a − c`, `q = b − d`, the two-port replicator in
+  homogeneous coordinates is `C / L`, `C = x y (p x + q y)`, `L = x + y`: three rest points (the
+  roots of `C`: the two ports and `[q : −p]`) and one pole. `disc C = (p q)²`, a square: the rest
+  points are always real. The third is a port when `p = 0` or `q = 0` (repeated), on the pole when
+  `p = q` (the commutator case `a − b − c + d = 0`), and a mix exactly when the agents `{ports}` and
+  `{rest point, pole}` are linked (`interior_iff_linked`). **As forms all games with three
+  distinct rest points are alike, sign included** (`forms_one_class`: `C(q x, p y) = (p q)² x y (x + y)`,
+  and `v ↦ −v` flips the sign), so the expected "only the sign is left" is false for the form.
+  **With the pole the four points carry the cross-ratio `p / q = (a − c)/(b − d)`**
+  (`game_cross_ratio`), inverted by exchanging ports: up to projective change two-port games are a
+  one-parameter family (negative cross-ratio for an interior rest point), not finitely many.
+  Stability: `κ = p − q = [(p, q), (1, 1)]`, the bracket of the third root with the pole; the
+  interior rest point is stable exactly when `κ < 0` (hawk–dove, `p < 0 < q`), unstable for
+  coordination (`q < 0 < p`); `κ = 2(i − x)` in the parts `iI + jJ + xX + zZ`, so the zero-sum part
+  never decides stability (`kappa_parts`). The Hessian `−4(p²x² + pqxy + q²y²)` is definite (an
+  interior element) for every game with three distinct rest points and blind to the sign
+  (`hessian_scale`): it does not decide the class; the bracket with the pole does.
+  `ObeliskV6/Analysis/Games/CubicEntropy`: the relative entropy to the interior rest point changes
+  at exactly `κ (s − s*)²` (`kl_rate`), a Lyapunov function for hawk–dove, conserved only when
+  `κ = 0`. Exact certificate `engine/games/cubic.py` (all 2401 games; 12 distinct cross-ratios
+  among the interior ones). **Four rest points**: a game whose advantage is quadratic in the mix
+  (three players, or a three-port game along an edge) has a quartic `x y Q` and up to four rest
+  points, whose own cross-ratio is a second modulus independent of the pole.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

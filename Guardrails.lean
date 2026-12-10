@@ -41,6 +41,7 @@ import Guardrails.Obelisk.Readings.FortyFive
 import Guardrails.Obelisk.Readings.Games.Bayes
 import Guardrails.Obelisk.Readings.Games.Cochains
 import Guardrails.Obelisk.Readings.Games.Congestion
+import Guardrails.Obelisk.Readings.Games.Cubic
 import Guardrails.Obelisk.Readings.Games.Linking
 import Guardrails.Obelisk.Readings.Games.MeasureGuess
 import Guardrails.Obelisk.Readings.Games.PortGraph
@@ -111,6 +112,7 @@ import Guardrails.ObeliskV6.Analysis.BetheCited
 import Guardrails.ObeliskV6.Analysis.BetheCycle
 import Guardrails.ObeliskV6.Analysis.BetheN
 import Guardrails.ObeliskV6.Analysis.FoldBit
+import Guardrails.ObeliskV6.Analysis.Games.CubicEntropy
 import Guardrails.ObeliskV6.Analysis.Games.Kelly
 import Guardrails.ObeliskV6.Analysis.Games.PortKelly
 import Guardrails.ObeliskV6.Analysis.Games.Replicator

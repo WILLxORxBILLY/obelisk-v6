@@ -42,3 +42,14 @@ payoffs in `-3..3` some traceless `B` moves the mix exactly as the replicator do
 `a - b - c + d = 0` (231 games); none of the 882 games with an interior rest point is a commutator
 flow. It also checks the two splits (exchange of ports = conjugation by `X`; zero-sum = commuting
 with `J` at trace 0). The Lean side is `ObeliskV6.Bridges.Games.Commutator`.
+
+`cubic.py` (fractions only) takes all 2401 two-port games with payoffs in `-3..3` and checks
+`Obelisk.Readings.Games.Cubic`: the replicator rate at `s` is `C(s, 1 - s)` with
+`C = x y (p x + q y)`, `p = a - c`, `q = b - d`; `disc C = (p q)²`; the third rest point is a mix
+exactly when the agents `{ports}` and `{rest point, pole x + y = 0}` are linked; the cross-ratio
+of ports, rest point and pole is `p / q` and exchanging ports inverts it; an interior rest point
+is stable exactly when `κ = p − q < 0`; the Hessian is definite and blind to the sign; as forms
+`C(q x, p y) = (p q)² x y (x + y)`; the rate of `D(s* ‖ s)` is `κ (s − s*)²`. Classes: 49 all rest,
+588 with a repeated rest point, 182 with the third on the pole, 441 interior stable, 441 interior
+unstable, 700 with the third outside the mixes; the interior games carry 12 distinct cross-ratios
+up to inversion.

@@ -108,3 +108,4 @@ import Obelisk.Distinctions
 import Obelisk.SharedPorts
 import Obelisk.Readings.Games.Triangle
 import Obelisk.Readings.Games.Linking
+import Obelisk.Readings.Games.Cubic

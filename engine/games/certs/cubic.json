@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "all_rest": 49,
+  "interior_stable": 441,
+  "interior_unstable": 441,
+  "repeated": 588,
+  "third_on_pole": 182,
+  "third_outside": 700
+ },
+ "cross_mismatch": 0,
+ "disc_mismatch": 0,
+ "form_class_mismatch": 0,
+ "games": 2401,
+ "hessian_mismatch": 0,
+ "interior_cross_ratios_up_to_inversion": 12,
+ "kl_mismatch": 0,
+ "linked_mismatch": 0,
+ "rest_mismatch": 0,
+ "stability_mismatch": 0,
+ "swap_mismatch": 0
+}
