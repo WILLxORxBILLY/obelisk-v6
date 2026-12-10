@@ -14,6 +14,9 @@ In order:
   5. regenerate WALL.md;
   6. run the fast gate (which builds the guard files that changed).
 
+Steps 3-6 wait for the machine-wide build lock that `bash scripts/check.sh` also takes, so only
+one Lean build or full check runs at a time.
+
 A landing adds one guard file for each new module and edits no guard file of another module.
 
 It stops at the first step that fails and says which. It does not commit or push: when it ends
@@ -21,7 +24,7 @@ It stops at the first step that fails and says which. It does not commit or push
 """
 import subprocess
 
-from . import config, gate, guardgen, port
+from . import config, gate, guardgen, machinelock, port
 
 
 def add_root_imports(module):
@@ -88,14 +91,17 @@ def run(args):
             return stop("the layer check", (r.stderr.strip() or
                         f"{len(other)} violation(s) that guard entries will not fix"))
         print("land: the violations above are missing guard entries; the next steps write them")
-    if gate.sh("lake", "build", *mods) != 0:
-        return stop("lake build", "the modules do not build")
-    failures = guardgen.generate_modules(mods)
-    if guardgen.report(failures):
-        return stop("the guard entries", f"{len(failures)} failure(s), listed above")
-    if gate.sh("python3", "scripts/wall.py") != 0:
-        return stop("WALL.md", "scripts/wall.py reported a violation")
-    if gate.fast(mods) != 0:
-        return stop("the fast gate", "see above")
+    # Steps 3-6 build Lean; they take the machine-wide lock that tools/check.sh takes, so that
+    # landings and full checks run one at a time and do not exhaust memory together.
+    with machinelock.held("land"):
+        if gate.sh("lake", "build", *mods) != 0:
+            return stop("lake build", "the modules do not build")
+        failures = guardgen.generate_modules(mods)
+        if guardgen.report(failures):
+            return stop("the guard entries", f"{len(failures)} failure(s), listed above")
+        if gate.sh("python3", "scripts/wall.py") != 0:
+            return stop("WALL.md", "scripts/wall.py reported a violation")
+        if gate.fast(mods) != 0:
+            return stop("the fast gate", "see above")
     print("land: DONE. Next: bash scripts/check.sh, then commit.")
     return 0
