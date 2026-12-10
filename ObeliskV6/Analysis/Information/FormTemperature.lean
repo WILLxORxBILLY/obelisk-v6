@@ -27,6 +27,11 @@ rapidity `ℓ/2` carrying `ω` to `ρ`; and `β` is measured against `H = −Z/2
 The equality is a matching of these standard conventions, not an extra fact. Along any direction
 the same holds (`BoostTemperature.state_any_direction`, `modular_any_direction`).
 
+**Where the thermal state comes from.** `ρ` here is any qubit state: in the applications it is
+one cell's reduced state of a non-stabiliser pair, the `ψ_p` family of `FiniteWedge`. It is not the
+Lagrangian vacuum on the cells: a pure stabiliser state has a flat entanglement spectrum, so its
+cell has `r = 0` and `β = 0` (`CutBits`, `Bridges.Information.AreaLaw.cell_purity`).
+
 **Finite exactly inside.**
 * `to_boundary`: as `r → 1` from below, the common quantity tends to `+∞`.
 * `boundary_unreachable`: no multiple of a boundary form (`det = 0`, nonzero) dominates an interior
@@ -39,6 +44,12 @@ Hilbert distance from `ω` is `2π`. Equivalently (`FiniteWedge.bw_iff`) the Sch
 one-cell cut is `e^{2π}/(1 + e^{2π})`. That the one-cell cut of the vacuum sits there is the
 Bisognano–Wichmann theorem of a field theory, not a statement about finitely many cells: it is not
 assumed here, and `OPEN.md` target (i) records the two field-theoretic steps it needs.
+
+**Prior work.** The ingredients are in Berthier and Provenzi's colour-perception papers (Proc. R.
+Soc. A 2022, arXiv:2504.12304; SIAM J. Imaging Sci. 2022, arXiv:2504.10491): the Klein distance
+`artanh`, and the Lüders map as a normalised Lorentz boost. Those papers contain nothing thermal or
+modular, and the identification of the inverse temperature with the distance from `ω` and of the
+modular Hamiltonian with the boost generator was not found in print.
 -/
 
 namespace ObeliskV6.Analysis.Information.FormTemperature

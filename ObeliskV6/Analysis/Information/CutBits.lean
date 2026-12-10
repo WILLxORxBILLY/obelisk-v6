@@ -7,7 +7,8 @@ import ObeliskV6.Analysis.Information.ScaleAndArea
 # area needs one declared unit
 
 Mathlib. The entropy side of a cut is `AreaLawN`: for a joint fixed direction of `n` cells
-(a Lagrangian `L` of the words) and a cut `A | Aᶜ`, the entropy in bits is
+(a Lagrangian `L` of the words) and a cut `A | Aᶜ`, the entropy in bits (multiply by `log 2` for
+nats) is
 `S = |A| − dim L_A = |Aᶜ| − dim L_{Aᶜ}`, half the crossing words (`area_law_half`).
 
 **What is forced.**
@@ -36,11 +37,19 @@ saturation `η·A = k log 2`, the entropy; `cutArea_rescale`: `A` scales by `c²
 multiplies `u` by `c²` and divides `η` by `c²`. Every positive `η` is reached
 (`eta_onto`), so no invariant fixes it.
 
-**Comparison, not a target.** Bekenstein–Hawking's `η = ¼` (Planck units) holds exactly when one
-crossing cell has area `u = 4 log 2` Planck areas (`quarter_iff`): one bit per `4 log 2` Planck
-areas. Nothing here selects that `u`. The first law at the one-cell temperature `β = 2π`
-(`FormTemperature`, `FiniteWedge`) converts `η` into `G` (Jacobson: `G = 1/(4ħη)`) once `u` is
-declared; it does not fix `u`.
+**Reading against `S = A/4ℓ_p²`.** In Jacobson's route the `¼` is automatic, not a prediction:
+`¼ = 2π/8π`, and `G` is defined by `η = 1/(4Għ)`. What matching `S = A/4ℓ_p²` gives here is the
+area of one crossing. One crossing cell (one bit) occupies `u = 4 log 2` Planck areas (`quarter_iff`),
+Bekenstein's area per bit; one crossing word (half a bit) occupies `2 log 2`. This is a consequence
+of the match, not of the cells. It becomes a prediction only if the area of a crossing is fixed by
+something other than that match; nothing on main fixes it (`eta_onto`).
+
+**Where a temperature would come from.** The first law at `β = 2π` (`FormTemperature`,
+`FiniteWedge`) needs a non-flat cell, the `ψ_p` family at `p = e^{2π}/(1 + e^{2π})`. The
+Lagrangian states counted here, `pairs k` included, have flat cells (`β = 0`), so they carry the
+entropy but not the `2π`. That the cut of a field's vacuum sits at `2π` is Bisognano–Wichmann, a
+cited field-theory statement, not assumed here. Once `u` is declared, the first law turns `η` into
+`G`; it does not fix `u`.
 -/
 
 namespace ObeliskV6.Analysis.Information.CutBits

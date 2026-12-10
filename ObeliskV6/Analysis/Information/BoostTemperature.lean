@@ -28,6 +28,11 @@ state of Bloch length `r` along `N` is `ω` boosted by rapidity `artanh r = ℓ/
 `modular_any_direction`: its modular Hamiltonian in the eigenbasis `(I ± N)/2` is
 `c·I − (ℓ/2)·N`, i.e. `β = ℓ` against `H = −N/2`.
 
+**Where the thermal state comes from.** `ρ` here is any qubit state: in the applications it is
+one cell's reduced state of a non-stabiliser pair, the `ψ_p` family of `FiniteWedge`. It is not the
+Lagrangian vacuum on the cells: a pure stabiliser state has a flat entanglement spectrum, so its
+cell has `r = 0` and `β = 0` (`CutBits`, `Bridges.Information.AreaLaw.cell_purity`).
+
 **The temperature is free.** The inverse temperature of the boost is `β = ℓ(r)`, which is the
 Hilbert distance from the centre, `log((2 − h_max)/h_max)` (`beta_is_distance`,
 `HilbertDisk.hilbert_state_omega`). It is fixed by the state (by `h_max`), not by the boost: every
@@ -36,6 +41,12 @@ restricted to a wedge (Bisognano–Wichmann), a property of that state, not of t
 reduced states of the area law have `r = 0`, so `β = 0`: infinite temperature, constant `K`. What
 is missing for `δQ = T dS`: a state that fixes `β` (the analogue of the vacuum), and a heat `Q`
 carried by the boost.
+
+**Prior work.** The ingredients are in Berthier and Provenzi's colour-perception papers (Proc. R.
+Soc. A 2022, arXiv:2504.12304; SIAM J. Imaging Sci. 2022, arXiv:2504.10491): the Klein distance
+`artanh`, and the Lüders map as a normalised Lorentz boost. Those papers contain nothing thermal or
+modular, and the identification of the inverse temperature with the distance from `ω` and of the
+modular Hamiltonian with the boost generator was not found in print.
 -/
 
 namespace ObeliskV6.Analysis.Information.BoostTemperature

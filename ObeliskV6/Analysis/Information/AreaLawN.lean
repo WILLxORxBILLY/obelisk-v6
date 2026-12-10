@@ -13,7 +13,7 @@ Proved:
 * `area_law`: **`|A| − dim L_A = |B| − dim L_B`** for every Lagrangian `L` and every cut. Hence
   `area_law_half`: `2(|A| − dim L_A) = dim L − dim L_A − dim L_B`: the number `|A| − dim L_A` is half
   the number of independent words of `L` that are supported on neither side, i.e. that cross the cut.
-  It is the entropy (in bits) of either side of the joint fixed direction of `L`: the reduced state
+  It is the entropy, in bits (one bit is `log 2` nats), of either side of the joint fixed direction of `L`: the reduced state
   on `A` is the projector onto the joint fixed space of `L_A`, normalised, a flat law on
   `2^{|A| − dim L_A}` directions (checked exactly in `Bridges.Information.AreaLaw` at two cells and in
   `engine/information/check.py` at three cells, every Lagrangian and every cut; that step is the

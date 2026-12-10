@@ -46,6 +46,10 @@ with positive energy) and analyticity in the boost parameter up to `iπ`; a fini
 carries no translations and no spectrum condition, so nothing in it forces `ℓ`. The smallest
 extra datum that fixes `2π` is a positive generator of translations along the boost axis whose
 ground state, restricted to one side, is the cell's state; without it `2π` is a convention.
+
+**Where the thermal state comes from.** The thermal cell is one member of the Schmidt family
+`ψ_p`, at `p = e^{2π}/(1 + e^{2π})`. It is not the Lagrangian vacuum: every stabiliser state has a
+flat or pure cell, and the vacuum the symmetries select is flat (`p = ½`, `β = 0`).
 -/
 
 namespace ObeliskV6.Analysis.Information.FiniteWedge
