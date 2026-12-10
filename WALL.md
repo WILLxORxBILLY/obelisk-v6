@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3464 theorems, 1887 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3497 theorems, 1896 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,9 +24,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1752 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 735 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 764 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 273 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 277 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -22894,6 +22894,256 @@ Definitions locked: `xLab`, `zLab`, `lab`, `Rung`, `M2`, `mul`, `sub`, `plus`, `
                         -8
   ```
 
+### ObeliskV6.Bridges.Games.CrossRatio
+`ObeliskV6/Bridges/Games/CrossRatio.lean`
+Definitions locked: `Pt`, `crossNum`, `crossDen`, `crossRatio`, `crossTable`, `portElement`, `portTraceless`.
+- `ObeliskV6.Bridges.Games.CrossRatio.bracket_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.bracket_apply (g : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (p q : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Forms.HarmonicQuadruple.bracket (ObeliskV6.Forms.HarmonicQuadruple.apply g p)
+        (ObeliskV6.Forms.HarmonicQuadruple.apply g q) =
+      ObeliskV6.Forms.HarmonicQuadruple.det g * ObeliskV6.Forms.HarmonicQuadruple.bracket p q
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.crossNum_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.crossNum_apply (g : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Bridges.Games.CrossRatio.crossNum (ObeliskV6.Forms.HarmonicQuadruple.apply g a)
+        (ObeliskV6.Forms.HarmonicQuadruple.apply g b) (ObeliskV6.Forms.HarmonicQuadruple.apply g c)
+        (ObeliskV6.Forms.HarmonicQuadruple.apply g d) =
+      ObeliskV6.Forms.HarmonicQuadruple.det g * ObeliskV6.Forms.HarmonicQuadruple.det g *
+        ObeliskV6.Bridges.Games.CrossRatio.crossNum a b c d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.crossDen_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.crossDen_apply (g : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Bridges.Games.CrossRatio.crossDen (ObeliskV6.Forms.HarmonicQuadruple.apply g a)
+        (ObeliskV6.Forms.HarmonicQuadruple.apply g b) (ObeliskV6.Forms.HarmonicQuadruple.apply g c)
+        (ObeliskV6.Forms.HarmonicQuadruple.apply g d) =
+      ObeliskV6.Forms.HarmonicQuadruple.det g * ObeliskV6.Forms.HarmonicQuadruple.det g *
+        ObeliskV6.Bridges.Games.CrossRatio.crossDen a b c d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.div_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.div_scale (k x y : Rat) (hk : k ≠ 0) (hy : y ≠ 0) : k * x / (k * y) = x / y
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.crossRatio_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.crossRatio_apply (g : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (hg : ObeliskV6.Forms.HarmonicQuadruple.det g ≠ 0) (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt)
+    (hden : ObeliskV6.Bridges.Games.CrossRatio.crossDen a b c d ≠ 0) :
+    ObeliskV6.Bridges.Games.CrossRatio.crossRatio (ObeliskV6.Forms.HarmonicQuadruple.apply g a)
+        (ObeliskV6.Forms.HarmonicQuadruple.apply g b) (ObeliskV6.Forms.HarmonicQuadruple.apply g c)
+        (ObeliskV6.Forms.HarmonicQuadruple.apply g d) =
+      ObeliskV6.Bridges.Games.CrossRatio.crossRatio a b c d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.payoff_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.payoff_invariant (f : Rat → Rat) (g : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (hg : ObeliskV6.Forms.HarmonicQuadruple.det g ≠ 0) (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt)
+    (hden : ObeliskV6.Bridges.Games.CrossRatio.crossDen a b c d ≠ 0) :
+    f
+        (ObeliskV6.Bridges.Games.CrossRatio.crossRatio (ObeliskV6.Forms.HarmonicQuadruple.apply g a)
+          (ObeliskV6.Forms.HarmonicQuadruple.apply g b) (ObeliskV6.Forms.HarmonicQuadruple.apply g c)
+          (ObeliskV6.Forms.HarmonicQuadruple.apply g d)) =
+      f (ObeliskV6.Bridges.Games.CrossRatio.crossRatio a b c d)
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.crossNum_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.crossNum_swap (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Bridges.Games.CrossRatio.crossNum c d a b = ObeliskV6.Bridges.Games.CrossRatio.crossNum a b c d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.crossDen_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.crossDen_swap (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Bridges.Games.CrossRatio.crossDen c d a b = ObeliskV6.Bridges.Games.CrossRatio.crossDen a b c d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.crossRatio_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.crossRatio_swap (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Bridges.Games.CrossRatio.crossRatio c d a b = ObeliskV6.Bridges.Games.CrossRatio.crossRatio a b c d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.crossNum_flip` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.crossNum_flip (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Bridges.Games.CrossRatio.crossNum b a c d = ObeliskV6.Bridges.Games.CrossRatio.crossDen a b c d ∧
+      ObeliskV6.Bridges.Games.CrossRatio.crossDen b a c d = ObeliskV6.Bridges.Games.CrossRatio.crossNum a b c d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.shared_port_degenerate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.shared_port_degenerate (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt)
+    (h :
+      ObeliskV6.Forms.HarmonicQuadruple.bracket a c = 0 ∨
+        ObeliskV6.Forms.HarmonicQuadruple.bracket b d = 0 ∨
+          ObeliskV6.Forms.HarmonicQuadruple.bracket a d = 0 ∨ ObeliskV6.Forms.HarmonicQuadruple.bracket b c = 0) :
+    ObeliskV6.Bridges.Games.CrossRatio.crossNum a b c d = 0 ∨ ObeliskV6.Bridges.Games.CrossRatio.crossDen a b c d = 0
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.crossTable_commonInterest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.crossTable_commonInterest (f : Rat → Rat)
+    (a b : Nat → ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    Obelisk.Games.CommonInterest (ObeliskV6.Bridges.Games.CrossRatio.crossTable f a b)
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.crossTable_zeroSum_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.crossTable_zeroSum_iff (f : Rat → Rat)
+    (a b : Nat → ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    Obelisk.Games.ZeroSum (ObeliskV6.Bridges.Games.CrossRatio.crossTable f a b) ↔
+      ∀ (i j : Nat), ObeliskV6.Bridges.Games.CrossRatio.crossTable f a b i j = 0
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.portElement_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.portElement_apply (c d v : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Forms.HarmonicQuadruple.apply (ObeliskV6.Bridges.Games.CrossRatio.portElement c d) v =
+      (c.fst * ObeliskV6.Forms.HarmonicQuadruple.bracket d v + d.fst * ObeliskV6.Forms.HarmonicQuadruple.bracket c v,
+        c.snd * ObeliskV6.Forms.HarmonicQuadruple.bracket d v + d.snd * ObeliskV6.Forms.HarmonicQuadruple.bracket c v)
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.portElement_fixes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.portElement_fixes (c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Forms.HarmonicQuadruple.Same
+        (ObeliskV6.Forms.HarmonicQuadruple.apply (ObeliskV6.Bridges.Games.CrossRatio.portElement c d) c) c ∧
+      ObeliskV6.Forms.HarmonicQuadruple.Same
+        (ObeliskV6.Forms.HarmonicQuadruple.apply (ObeliskV6.Bridges.Games.CrossRatio.portElement c d) d) d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.portElement_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.portElement_sq (c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    (ObeliskV6.Bridges.Games.CrossRatio.portElement c d).mul (ObeliskV6.Bridges.Games.CrossRatio.portElement c d) =
+      { a := ObeliskV6.Forms.HarmonicQuadruple.bracket c d * ObeliskV6.Forms.HarmonicQuadruple.bracket c d, b := 0,
+        c := 0, d := ObeliskV6.Forms.HarmonicQuadruple.bracket c d * ObeliskV6.Forms.HarmonicQuadruple.bracket c d }
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.portElement_zero_infty` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.portElement_zero_infty :
+    ObeliskV6.Bridges.Games.CrossRatio.portElement ObeliskV6.Forms.HarmonicQuadruple.zero
+        ObeliskV6.Forms.HarmonicQuadruple.infty =
+      { a := -1, b := 0, c := 0, d := 1 }
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.portElement_one_negOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.portElement_one_negOne :
+    ObeliskV6.Bridges.Games.CrossRatio.portElement ObeliskV6.Forms.HarmonicQuadruple.one
+        (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) =
+      { a := 0, b := -2, c := -2, d := 0 }
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.harmonic_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.harmonic_iff (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Forms.HarmonicQuadruple.bracket
+        (ObeliskV6.Forms.HarmonicQuadruple.apply (ObeliskV6.Bridges.Games.CrossRatio.portElement c d) a) b =
+      ObeliskV6.Bridges.Games.CrossRatio.crossNum a b c d + ObeliskV6.Bridges.Games.CrossRatio.crossDen a b c d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.harmonic_sends_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.harmonic_sends_iff (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Forms.HarmonicQuadruple.Same
+        (ObeliskV6.Forms.HarmonicQuadruple.apply (ObeliskV6.Bridges.Games.CrossRatio.portElement c d) a) b ↔
+      ObeliskV6.Bridges.Games.CrossRatio.crossNum a b c d = -ObeliskV6.Bridges.Games.CrossRatio.crossDen a b c d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.harmonic_mutual` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.harmonic_mutual (a b c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    ObeliskV6.Forms.HarmonicQuadruple.Same
+        (ObeliskV6.Forms.HarmonicQuadruple.apply (ObeliskV6.Bridges.Games.CrossRatio.portElement c d) a) b ↔
+      ObeliskV6.Forms.HarmonicQuadruple.Same
+        (ObeliskV6.Forms.HarmonicQuadruple.apply (ObeliskV6.Bridges.Games.CrossRatio.portElement a b) c) d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.dualities_harmonic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.dualities_harmonic :
+    ObeliskV6.Forms.HarmonicQuadruple.Same
+        (ObeliskV6.Forms.HarmonicQuadruple.apply
+          (ObeliskV6.Bridges.Games.CrossRatio.portElement ObeliskV6.Forms.HarmonicQuadruple.zero
+            ObeliskV6.Forms.HarmonicQuadruple.infty)
+          ObeliskV6.Forms.HarmonicQuadruple.one)
+        (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) ∧
+      ObeliskV6.Forms.HarmonicQuadruple.Same
+        (ObeliskV6.Forms.HarmonicQuadruple.apply
+          (ObeliskV6.Bridges.Games.CrossRatio.portElement ObeliskV6.Forms.HarmonicQuadruple.one
+            (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)))
+          ObeliskV6.Forms.HarmonicQuadruple.zero)
+        ObeliskV6.Forms.HarmonicQuadruple.infty
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.portTraceless_matrix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.portTraceless_matrix (c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c d).matrix = ObeliskV6.Bridges.Games.CrossRatio.portElement c d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.portTraceless_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.portTraceless_sq (c d : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c d).sq =
+      ObeliskV6.Forms.HarmonicQuadruple.bracket c d * ObeliskV6.Forms.HarmonicQuadruple.bracket c d
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.portTraceless_fix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.portTraceless_fix (c d v : ObeliskV6.Bridges.Games.CrossRatio.Pt) :
+    (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c d).fixPoly v.fst v.snd =
+      -(2 * (ObeliskV6.Forms.HarmonicQuadruple.bracket c v * ObeliskV6.Forms.HarmonicQuadruple.bracket d v))
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.mul_self_pos''` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.mul_self_pos'' (x : Rat) (hx : x ≠ 0) : 0 < x * x
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.portTraceless_exterior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.portTraceless_exterior (c d : ObeliskV6.Bridges.Games.CrossRatio.Pt)
+    (h : ObeliskV6.Forms.HarmonicQuadruple.bracket c d ≠ 0) :
+    ObeliskV6.Forms.SharedPort.Exterior (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c d)
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.portTraceless_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.portTraceless_port (c d : ObeliskV6.Bridges.Games.CrossRatio.Pt)
+    (hc : c.fst ≠ 0 ∨ c.snd ≠ 0) (hd : d.fst ≠ 0 ∨ d.snd ≠ 0) :
+    ObeliskV6.Forms.SharedPort.Port (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c d) c.fst c.snd ∧
+      ObeliskV6.Forms.SharedPort.Port (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c d) d.fst d.snd
+  ```
+- `ObeliskV6.Bridges.Games.CrossRatio.agents_share_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CrossRatio.agents_share_one (c d e : ObeliskV6.Bridges.Games.CrossRatio.Pt)
+    (hc : c.fst ≠ 0 ∨ c.snd ≠ 0) (hd : d.fst ≠ 0 ∨ d.snd ≠ 0) (hcd : ObeliskV6.Forms.HarmonicQuadruple.bracket c d ≠ 0)
+    (hde : ObeliskV6.Forms.HarmonicQuadruple.bracket d e ≠ 0) :
+    ObeliskV6.Forms.SharedPort.SharesOne (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c d)
+        (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c e) ∧
+      (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c d).comm (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c e) ≠
+          ObeliskV6.Forms.Traceless.Traceless.zero ∧
+        ((ObeliskV6.Bridges.Games.CrossRatio.portTraceless c d).comm
+              (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c e)).sq =
+          0
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -28562,4 +28812,46 @@ Definitions locked: `foldCost`.
     1 - p.h < p.r ↔
       ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost p.h <
         ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost (1 - p.r)
+  ```
+
+### ObeliskV6.Analysis.Games.PortKelly
+`ObeliskV6/Analysis/Games/PortKelly.lean`
+Definitions locked: `knownGrowth`, `portLaw`.
+- `ObeliskV6.Analysis.Games.known_gain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.known_gain.{u_1} {ι : Type u_1} [Fintype ι] (p o : ι → ℝ) (hp : ∀ (i : ι), 0 < p i)
+    (ho : ∀ (i : ι), 0 < o i) :
+    ObeliskV6.Analysis.Games.knownGrowth p o - ObeliskV6.Analysis.Games.growth p o p =
+      ObeliskV6.Analysis.Information.Shannon.ent p
+  ```
+- `ObeliskV6.Analysis.Games.shared_port_worth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.shared_port_worth (s : ℝ) (hs0 : 0 < s) (hs1 : s < 1) (o : Fin 2 → ℝ)
+    (ho : ∀ (i : Fin 2), 0 < o i) :
+    ObeliskV6.Analysis.Games.knownGrowth (ObeliskV6.Analysis.Games.portLaw s) o -
+        ObeliskV6.Analysis.Games.growth (ObeliskV6.Analysis.Games.portLaw s) o (ObeliskV6.Analysis.Games.portLaw s) =
+      s.negMulLog + (1 - s).negMulLog
+  ```
+- `ObeliskV6.Analysis.Games.shared_port_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.shared_port_half (o : Fin 2 → ℝ) (ho : ∀ (i : Fin 2), 0 < o i) :
+    ObeliskV6.Analysis.Games.knownGrowth (ObeliskV6.Analysis.Games.portLaw (1 / 2)) o -
+        ObeliskV6.Analysis.Games.growth (ObeliskV6.Analysis.Games.portLaw (1 / 2)) o
+          (ObeliskV6.Analysis.Games.portLaw (1 / 2)) =
+      Real.log 2
+  ```
+- `ObeliskV6.Analysis.Games.independent_worth_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.independent_worth_zero.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J]
+    (P : I × J → ℝ) (o : I → ℝ) (hP : ∀ (z : I × J), 0 < P z) (ho : ∀ (i : I), 0 < o i)
+    (hg : ObeliskV6.Analysis.Information.Shannon.grand P = 1) (a : I → ℝ) (b : J → ℝ)
+    (hprod : ∀ (z : I × J), P z = a z.1 * b z.2) :
+    ObeliskV6.Analysis.Games.informedGrowth P o -
+        ObeliskV6.Analysis.Games.growth (ObeliskV6.Analysis.Information.Shannon.rowTot P) o
+          (ObeliskV6.Analysis.Information.Shannon.rowTot P) =
+      0
   ```

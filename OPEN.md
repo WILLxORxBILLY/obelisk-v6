@@ -479,6 +479,25 @@ Proved (`Obelisk/Readings/Games/`, core only):
   every potential minimiser (an agent hanging off a triangle is pushed to its free port).
   What congestion conserves: nothing. It is a potential game, so the zero-sum conservation of
   `relEnt` (`Replicator`) does not apply; its replicator flow runs down the potential instead.
+- `ObeliskV6/Bridges/Games/CrossRatio` (join with `Forms.HarmonicQuadruple` and
+  `Forms.SharedPort`): two agents with no shared port carry the cross-ratio of their four ports.
+  A projective map multiplies every bracket by its determinant, so the cross-ratio, and every
+  payoff that is a function of it, is unchanged by every projective change (`crossRatio_apply`,
+  `payoff_invariant`). Exchanging the two agents leaves it unchanged, so cross-ratio payoffs are
+  common-interest games: potential games with no zero-sum and no cyclic part
+  (`crossTable_commonInterest`, `crossTable_zeroSum_iff`); reading one agent the other way round
+  inverts it; a shared port makes it degenerate. **The harmonic case**: the agent `{c, d}` sends
+  `A`'s port `a` to `A`'s other port `b` exactly when the cross-ratio is `−1`
+  (`[B a, b] = crossNum + crossDen`, `harmonic_iff`), and mutually (`harmonic_mutual`): there each
+  agent's exchange of its two ports is carried out by the other agent. The agents of the harmonic
+  quadruple are `−Z` and `−2X` (`portElement_zero_infty`, `portElement_one_negOne`,
+  `dualities_harmonic`). Two agents with one port in common share exactly one port in the sense
+  of `Forms.SharedPort`, so their commutator is a nonzero boundary element (`agents_share_one`).
+- `ObeliskV6/Analysis/Games/PortKelly` (Mathlib): knowing the outcome is worth exactly its entropy
+  (`known_gain`). An agent sharing a port reads the first agent's outcome itself, so **a shared
+  port is worth the whole entropy of the agent's choice of port** (`shared_port_worth`), exactly
+  one bit, `log 2`, at the half-and-half mix (`shared_port_half`); a reading independent of the
+  outcome (no port in common, nothing joining them) is worth nothing (`independent_worth_zero`).
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)
