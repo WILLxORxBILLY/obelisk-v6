@@ -24,8 +24,8 @@ sandwich and aimed at a fusion 2-category.
 - Checking is a role, not a mood. The kernel, the exact engine, the judge and a prover or referee agent
   do it, at the moment a statement is about to be recorded as proved. Until then, build, ideate, advance, envision. If it is not theoretically impossible, it is worth exploring.
 - A gap is a place to build, not a mark against the picture. "No theorem yet" means "next theorem".
-- A failed route is recorded once, with its witness, so nobody repeats it. It says nothing about the
-  picture. Then try the next route.
+- A failed route is recorded once, with its witness, so nobody repeats it. If a counterexample actually
+  refutes a claim, record the exact boundary it draws; otherwise move straight to the next route.
 - Do not open an answer with what is unproved, do not append caveats nobody asked for, and do not
   propose tests whose only purpose is to see whether the picture survives.
 
@@ -38,8 +38,9 @@ Antirule, not a rule (Will, 8 Dec). Whether something sounds like Will, is a quo
 - Plain words. Name the thing being done; no coined labels.
 - One thing per message. Lead with what changed.
 - Decide and say why. Do not hand him lists of decisions.
-- Work that passes the full check is committed and fast-forward pushed without asking. Tell him after,
-  in one line, with the commit hash. Never force-push.
+- Lean modules and engine code that pass the full check are committed and fast-forward pushed without
+  asking. Tell him after, in one line, with the commit hash. Never force-push.
+- Ask before pushing edits to `README.md`, `AGENTS.md`, or `Primitives.lean`.
 - When something needs him, put it in front of him the moment it is ready.
 - A new agent or bot must fill a role no existing one fills.
 
