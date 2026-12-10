@@ -1,0 +1,27 @@
+{
+ "population": {
+  "cross_changed": 0,
+  "euler_sq_changed": 100,
+  "pair_changed": 0,
+  "populations": 100,
+  "ports_lost": 0,
+  "sq_changed": 0,
+  "steps": 1200,
+  "sum_changed": 0,
+  "triple_changed": 0
+ },
+ "replicator": {
+  "commutator_flow": 231,
+  "games": 2401,
+  "interior_rest_and_commutator": 0,
+  "interior_rest_games": 882,
+  "kappa_zero": 231,
+  "mismatch": 0
+ },
+ "splits": {
+  "common_J_mismatch": 0,
+  "portswap_not_conjugation": 0,
+  "tables": 1000,
+  "zerosum_J_mismatch": 0
+ }
+}

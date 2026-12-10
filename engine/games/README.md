@@ -32,3 +32,13 @@ linked, unlinked) to congestion leaves the replicator field unchanged. Control: 
 common interest on every graph, so never cyclic. It tabulates triangles, stars and linked pairs
 against rest, coboundary and the least congestion potential (`certs/triangle_graph.json`). The
 Lean side is `Obelisk.Readings.Games.Triangle` and `Obelisk.Readings.Games.Linking`.
+
+`commutator.py` (fractions only) takes 100 seeded populations of four rational agents (a
+triangle and one more) and moves them by the exact conjugation with the Cayley transform of their
+sum `S`, the flow `dA/dt = [A, S]` taken in exact steps. Over 1200 steps no `sq A`, no
+`tr(A_i A_j)`, no triple number, no cross-ratio and not the sum changes, and the moved ports stay
+ports. Control: one Euler step changes `sq A` in every population. On all 2401 two-port games with
+payoffs in `-3..3` some traceless `B` moves the mix exactly as the replicator does exactly when
+`a - b - c + d = 0` (231 games); none of the 882 games with an interior rest point is a commutator
+flow. It also checks the two splits (exchange of ports = conjugation by `X`; zero-sum = commuting
+with `J` at trace 0). The Lean side is `ObeliskV6.Bridges.Games.Commutator`.

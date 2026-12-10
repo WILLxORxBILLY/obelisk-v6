@@ -528,6 +528,30 @@ Proved (`Obelisk/Readings/Games/`, core only):
   the even mix to the population is constant (`triangle_relEnt_const`). **Triangles do not break
   the conservation**: they make the flow turn round the even mix; on a star nothing moves
   (`star_still`).
+- `ObeliskV6/Bridges/Games/Commutator` (join with `Forms.Traceless`): **is the replicator a
+  commutator flow?** Along `dA/dt = [A, B]` the rates of `sq A` and `tr(AB)` are zero (`sq_rate`,
+  `trB_rate`) and the ports move by `−B` (`fix_rate`); brackets, hence cross-ratios, of agents
+  moving by the same `B` are constant (`bracket_rate`, `crossNum_rate`). Moving an agent's mix
+  point `[s : 1 − s]` by `−B` moves `s` at the quadratic rate `B.fixPoly s (1 − s)`; the
+  replicator moves it at `s(1 − s)(β + κs)`. **Some `B` does exactly this at every `s` exactly
+  when `κ = a − b − c + d = 0`** (`commutator_iff`), and then `B = −(β/2) Z` commutes with the
+  agent whose ports are the strategies. With `κ ≠ 0` and an interior rest point the replicator
+  has three rest points and a nonzero `B` moves at most two points of the line not at all, so no
+  commutator flow carries it. A zero-sum two-port game has `κ = 0`, no interior rest point and
+  nothing to conserve; relative entropy conservation needs three strategies. **Two splits**:
+  exchanging an agent's ports is conjugation by the exterior element `X`
+  (`portSwap_conj`, even/odd = commuting/anticommuting with `X`), while zero-sum against common
+  interest is the split by the interior element `J = [[0, 1], [−1, 0]]` (`zeroSum_iff_J`,
+  `commonInterest_iff_J`); they are different splits, they commute, and every zero-sum two-port
+  table is odd under the exchange of ports (`zeroSum_portSwap_odd`), not conversely
+  (`Z_odd_common`). For an agent `A`, `B = B∥ + B⊥` with `B∥` along `A` commuting and `B⊥`
+  anticommuting (`commutant_split`). **The population** moving by the commutator with its sum:
+  the sum is constant (`total_still`), and so are every `tr(A_i A_j)` and every triple number
+  (`pair_rate`, `triple_rate`): the triangle game keeps its table while the ports turn, and its
+  replicator conserves relative entropy on that fixed table. Commutator flows are symmetries of
+  every port game; the replicator moves within one. Exact certificate
+  `engine/games/commutator.py` (exact Cayley steps; Euler control; all 2401 two-port games: a
+  commutator flow on exactly the 231 with `κ = 0`, on none of the 882 with an interior rest point).
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

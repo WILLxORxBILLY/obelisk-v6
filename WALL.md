@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3536 theorems, 1910 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3559 theorems, 1924 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1774 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 777 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 800 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 281 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23410,6 +23410,203 @@ Definitions locked: `pr`, `elt`.
     (hs2 : s ≠ q) :
     ObeliskV6.Forms.PortCrossRatio.crossRatio (p, 1) (q, 1) (r, 1) (s, 1) < 0 ↔
       (p < r ∧ r < q) ∧ ¬(p < s ∧ s < q) ∨ ¬(p < r ∧ r < q) ∧ p < s ∧ s < q
+  ```
+
+### ObeliskV6.Bridges.Games.Commutator
+`ObeliskV6/Bridges/Games/Commutator.lean`
+Definitions locked: `add`, `sqRate`, `fixRate`, `bracket`, `bracketRate`, `mv`, `pointRate`, `repRate`, `mul`, `Xm`, `Jm`, `Zm`, `Im`, `tab`.
+- `ObeliskV6.Bridges.Games.Commutator.sq_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.sq_rate (A B : ObeliskV6.Forms.Traceless.Traceless) :
+    ObeliskV6.Bridges.Games.Commutator.sqRate A (A.comm B) = 0
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.trB_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.trB_rate (A B : ObeliskV6.Forms.Traceless.Traceless) : (A.comm B).trMul B = 0
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.fix_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.fix_rate (A B : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    ObeliskV6.Bridges.Games.Commutator.fixRate A (A.comm B) u w (-(B.app u w).fst) (-(B.app u w).snd) = 0
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.bracket_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.bracket_rate (B : ObeliskV6.Forms.Traceless.Traceless) (p q : Rat × Rat) :
+    ObeliskV6.Bridges.Games.Commutator.bracketRate p q (ObeliskV6.Bridges.Games.Commutator.mv B p)
+        (ObeliskV6.Bridges.Games.Commutator.mv B q) =
+      0
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.crossNum_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.crossNum_rate (B : ObeliskV6.Forms.Traceless.Traceless) (p q r s : Rat × Rat) :
+    ObeliskV6.Bridges.Games.Commutator.bracketRate p r (ObeliskV6.Bridges.Games.Commutator.mv B p)
+            (ObeliskV6.Bridges.Games.Commutator.mv B r) *
+          ObeliskV6.Bridges.Games.Commutator.bracket q s +
+        ObeliskV6.Bridges.Games.Commutator.bracket p r *
+          ObeliskV6.Bridges.Games.Commutator.bracketRate q s (ObeliskV6.Bridges.Games.Commutator.mv B q)
+            (ObeliskV6.Bridges.Games.Commutator.mv B s) =
+      0
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.crossNum_one_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.crossNum_one_rate (B : ObeliskV6.Forms.Traceless.Traceless) (p q r s : Rat × Rat) :
+    ObeliskV6.Bridges.Games.Commutator.bracketRate p r (ObeliskV6.Bridges.Games.Commutator.mv B p) (0, 0) *
+          ObeliskV6.Bridges.Games.Commutator.bracket q s +
+        ObeliskV6.Bridges.Games.Commutator.bracket p r *
+          ObeliskV6.Bridges.Games.Commutator.bracketRate q s (ObeliskV6.Bridges.Games.Commutator.mv B q) (0, 0) =
+      ObeliskV6.Bridges.Games.Commutator.bracket (ObeliskV6.Bridges.Games.Commutator.mv B p) r *
+          ObeliskV6.Bridges.Games.Commutator.bracket q s +
+        ObeliskV6.Bridges.Games.Commutator.bracket p r *
+          ObeliskV6.Bridges.Games.Commutator.bracket (ObeliskV6.Bridges.Games.Commutator.mv B q) s
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.point_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.point_rate (B : ObeliskV6.Forms.Traceless.Traceless) (s : Rat) :
+    ObeliskV6.Bridges.Games.Commutator.pointRate B s = B.fixPoly s (1 - s)
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.replicator_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.replicator_rate (G : Obelisk.Games.TwoPort) (s : Rat) :
+    ObeliskV6.Bridges.Games.Commutator.repRate G s = s * (1 - s) * (G.b - G.d + (G.a - G.b - G.c + G.d) * s)
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.commutator_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.commutator_iff (G : Obelisk.Games.TwoPort) :
+    (∃ (B : ObeliskV6.Forms.Traceless.Traceless),
+        ∀ (s : Rat), ObeliskV6.Bridges.Games.Commutator.pointRate B s = ObeliskV6.Bridges.Games.Commutator.repRate G s) ↔
+      G.a - G.b - G.c + G.d = 0
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.commutator_B_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.commutator_B_commutes (β : Rat) :
+    { a := 1, b := 0, c := 0 }.comm { a := -(β / 2), b := 0, c := 0 } = ObeliskV6.Forms.Traceless.Traceless.zero
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.zeroSum_kappa` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.zeroSum_kappa (b : Rat) :
+    { a := 0, b := b, c := -b, d := 0 }.a - { a := 0, b := b, c := -b, d := 0 }.b -
+          { a := 0, b := b, c := -b, d := 0 }.c +
+        { a := 0, b := b, c := -b, d := 0 }.d =
+      0
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.portSwap_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.portSwap_conj (G : Obelisk.Games.TwoPort) :
+    ObeliskV6.Bridges.Games.Commutator.tab (Obelisk.Games.portSwap G) =
+      ObeliskV6.Bridges.Games.Commutator.mul
+        (ObeliskV6.Bridges.Games.Commutator.mul ObeliskV6.Bridges.Games.Commutator.Xm
+          (ObeliskV6.Bridges.Games.Commutator.tab G))
+        ObeliskV6.Bridges.Games.Commutator.Xm
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.portSwap_even_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.portSwap_even_iff (G : Obelisk.Games.TwoPort) :
+    Obelisk.Games.portSwap G = G ↔
+      ObeliskV6.Bridges.Games.Commutator.mul ObeliskV6.Bridges.Games.Commutator.Xm
+          (ObeliskV6.Bridges.Games.Commutator.tab G) =
+        ObeliskV6.Bridges.Games.Commutator.mul (ObeliskV6.Bridges.Games.Commutator.tab G)
+          ObeliskV6.Bridges.Games.Commutator.Xm
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.portSwap_odd_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.portSwap_odd_iff (G : Obelisk.Games.TwoPort) :
+    ObeliskV6.Bridges.Games.Commutator.tab (Obelisk.Games.portSwap G) = (ObeliskV6.Bridges.Games.Commutator.tab G).neg ↔
+      ObeliskV6.Bridges.Games.Commutator.mul ObeliskV6.Bridges.Games.Commutator.Xm
+          (ObeliskV6.Bridges.Games.Commutator.tab G) =
+        (ObeliskV6.Bridges.Games.Commutator.mul (ObeliskV6.Bridges.Games.Commutator.tab G)
+            ObeliskV6.Bridges.Games.Commutator.Xm).neg
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.zeroSum_iff_J` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.zeroSum_iff_J (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    M.a + M.a = 0 ∧ M.b + M.c = 0 ∧ M.d + M.d = 0 ↔
+      ObeliskV6.Bridges.Games.Commutator.mul ObeliskV6.Bridges.Games.Commutator.Jm M =
+          ObeliskV6.Bridges.Games.Commutator.mul M ObeliskV6.Bridges.Games.Commutator.Jm ∧
+        M.a + M.d = 0
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.commonInterest_iff_J` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.commonInterest_iff_J (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    M.b = M.c ↔
+      (ObeliskV6.Bridges.Games.Commutator.mul ObeliskV6.Bridges.Games.Commutator.Jm M).b +
+            (ObeliskV6.Bridges.Games.Commutator.mul M ObeliskV6.Bridges.Games.Commutator.Jm).b =
+          (M.a + M.d) * ObeliskV6.Bridges.Games.Commutator.Jm.b ∧
+        (ObeliskV6.Bridges.Games.Commutator.mul ObeliskV6.Bridges.Games.Commutator.Jm M).c +
+              (ObeliskV6.Bridges.Games.Commutator.mul M ObeliskV6.Bridges.Games.Commutator.Jm).c =
+            (M.a + M.d) * ObeliskV6.Bridges.Games.Commutator.Jm.c ∧
+          (ObeliskV6.Bridges.Games.Commutator.mul ObeliskV6.Bridges.Games.Commutator.Jm M).a +
+                (ObeliskV6.Bridges.Games.Commutator.mul M ObeliskV6.Bridges.Games.Commutator.Jm).a =
+              0 ∧
+            (ObeliskV6.Bridges.Games.Commutator.mul ObeliskV6.Bridges.Games.Commutator.Jm M).d +
+                (ObeliskV6.Bridges.Games.Commutator.mul M ObeliskV6.Bridges.Games.Commutator.Jm).d =
+              0
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.four_parts` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.four_parts (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    M =
+      { a := (M.a + M.d) / 2 + (M.a - M.d) / 2, b := (M.b - M.c) / 2 + (M.b + M.c) / 2,
+        c := -((M.b - M.c) / 2) + (M.b + M.c) / 2, d := (M.a + M.d) / 2 - (M.a - M.d) / 2 }
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.zeroSum_portSwap_odd` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.zeroSum_portSwap_odd (b : Rat) :
+    Obelisk.Games.portSwap { a := 0, b := b, c := -b, d := 0 } = { a := 0, b := -b, c := b, d := 0 }
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.Z_odd_common` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.Z_odd_common :
+    Obelisk.Games.portSwap { a := 1, b := 0, c := 0, d := -1 } = { a := -1, b := 0, c := 0, d := 1 }
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.commutant_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.commutant_split (A B : ObeliskV6.Forms.Traceless.Traceless) (hA : A.trMul A ≠ 0) :
+    have k := A.trMul B / A.trMul A;
+    A.comm (ObeliskV6.Forms.Traceless.Traceless.smul k A) = ObeliskV6.Forms.Traceless.Traceless.zero ∧
+      A.trMul { a := B.a - k * A.a, b := B.b - k * A.b, c := B.c - k * A.c } = 0
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.total_still` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.total_still (A B C : ObeliskV6.Forms.Traceless.Traceless) :
+    ObeliskV6.Bridges.Games.Commutator.add
+        (ObeliskV6.Bridges.Games.Commutator.add
+          (A.comm (ObeliskV6.Bridges.Games.Commutator.add (ObeliskV6.Bridges.Games.Commutator.add A B) C))
+          (B.comm (ObeliskV6.Bridges.Games.Commutator.add (ObeliskV6.Bridges.Games.Commutator.add A B) C)))
+        (C.comm (ObeliskV6.Bridges.Games.Commutator.add (ObeliskV6.Bridges.Games.Commutator.add A B) C)) =
+      ObeliskV6.Forms.Traceless.Traceless.zero
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.pair_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.pair_rate (A B S : ObeliskV6.Forms.Traceless.Traceless) :
+    (A.comm S).trMul B + A.trMul (B.comm S) = 0
+  ```
+- `ObeliskV6.Bridges.Games.Commutator.triple_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Commutator.triple_rate (A B C S : ObeliskV6.Forms.Traceless.Traceless) :
+    (A.comm S).trMul (B.comm C) + A.trMul ((B.comm S).comm C) + A.trMul (B.comm (C.comm S)) = 0
   ```
 
 ## Analysis

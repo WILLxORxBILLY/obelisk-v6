@@ -1,7 +1,7 @@
 """Full-gate check: recompute the games certificates and compare with certs/*.json."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import two_port_ess, port_graph, triangle_graph
+import two_port_ess, port_graph, triangle_graph, commutator
 
 here = os.path.dirname(os.path.abspath(__file__))
 
@@ -24,7 +24,14 @@ ok3, tg = same(triangle_graph, "triangle_graph.json")
 ok3 = ok3 and tg["star_nonzero"] == 0 and tg["triangle_formula_failures"] == 0 \
     and tg["coboundary_mismatch_triangle_free"] == 0 and tg["linking_changes_field"] == 0 \
     and tg["control_contact_game_cyclic"] == 0
+ok4, cm = same(commutator, "commutator.json")
+pop, rp, spl = cm["population"], cm["replicator"], cm["splits"]
+ok4 = ok4 and all(pop[k] == 0 for k in ("sq_changed", "sum_changed", "pair_changed", "triple_changed",
+                                         "cross_changed", "ports_lost")) \
+    and pop["euler_sq_changed"] > 0 and rp["mismatch"] == 0 and rp["interior_rest_and_commutator"] == 0 \
+    and all(spl[k] == 0 for k in ("portswap_not_conjugation", "zerosum_J_mismatch", "common_J_mismatch"))
 print("engine/games: two-port ESS certificate", "OK" if ok1 else "FAILED")
+print("engine/games: commutator flow certificate", "OK" if ok4 else "FAILED")
 print("engine/games: triangles, stars and linking certificate", "OK" if ok3 else "FAILED")
 print("engine/games: port-graph congestion certificate", "OK" if ok2 else "FAILED")
-sys.exit(0 if ok1 and ok2 and ok3 else 1)
+sys.exit(0 if ok1 and ok2 and ok3 and ok4 else 1)
