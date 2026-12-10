@@ -1159,6 +1159,15 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   Hsin–Lam–Shao (1.4), (3.11); Kaidi–Ohmori–Zheng (5)). **Next:** the fusion rules themselves as
   finite data (the coefficients `U(1)₂`, `𝒰`) and which condensation defect `𝒞₀`, `𝒞₁` is which of
   the three; the general `ℤ/N`.
+- **The spin boundary is the interior duality** (`Bridges.SpinBoundary`). `W(a)² = (−1)^{2q(a)} I`
+  (`word_square`): as traceless elements `X`, `Z` have `A² = +1` (exterior, two real ports) and `XZ`
+  has `A² = −1` (interior, none) (`traceless_sign`). So the bosonic boundaries `⟨X⟩`, `⟨Z⟩` are the
+  exterior dualities and the spin boundary `⟨XZ⟩` the interior one. On the octahedron of
+  `Forms.ComplexChange` the duality `H = [[1,1],[1,−1]]` swaps the `X`, `Z` port pairs and fixes
+  the `Y` pair, and is real; the triality `T = [[1,1],[i,−i]]` cycles `X → Z → Y` and moves a real
+  port off the real slice (`duality_on_ports`, `triality_on_ports`, `triality_not_real`): the real
+  derivation sees the duality. **Next:** the same for `n` cells (words in `n` anticommuting
+  pairs, the sign of the square as `q` on `(ℤ/2)^{2n}`).
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
@@ -1530,6 +1539,12 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **The angle as the duality surface's dimension.** `cos² = 1/2` is the dimension of the duality
+  line one level down (`d_N² = 2`), but not of the `3+1`-dimensional duality surface: the
+  analogue of `d²` in Kaidi–Ohmori–Zheng's rule is `|H₂(M₃, ℤ/2)| / |H⁰(M₃, ℤ/2)|`, which is
+  `1/2, 1/2, 1, 1, 4` on `S³, L(3,1), ℝP³, S¹ × S², T³` and never `2`
+  (`Bridges.SpinBoundary.surface_ratio`). What is true: the surface's square is a sum over the
+  condensation defect's surfaces with `|H₂(M₃, ℤ/2)|` terms.
 - **⟨XZ⟩ as a Lagrangian of the quadratic function.** With the refinement `q(a) = ω(a, a)` that
   `ω` gives, `⟨XZ⟩` is not a Lagrangian: `q(XZ) = 1/2` (`Bridges.OneFormSandwich.quadratic_lagrangians`).
   What is true: it is Lagrangian for the linking pairing `χ` (`chi_lagrangians`) and is the spin

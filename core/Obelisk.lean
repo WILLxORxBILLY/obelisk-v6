@@ -190,3 +190,4 @@ import ObeliskV6.Bridges.UnitaryShadow
 import ObeliskV6.Bridges.ManyCells
 import ObeliskV6.Bridges.Games.ComplexPorts
 import ObeliskV6.Bridges.SharedPortShadow
+import ObeliskV6.Bridges.SpinBoundary
