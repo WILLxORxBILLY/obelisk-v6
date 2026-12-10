@@ -1160,7 +1160,17 @@ Proved:
   bundles the three readings into one number: Hilbert distance from `ω`, boost rapidity and inverse
   temperature. That number is finite exactly inside, tends to `∞` at the boundary, takes every
   `β ≥ 0`, and is `2π` exactly at `r = tanh π`. Placing the one-cell cut there is the Bisognano–Wichmann
-  statement, which needs the two steps above and is not assumed;
+  statement, which needs the two steps above and is not assumed. Entropy per unit area
+  (`CutBits`): what the counts force is entropy per crossing cell, at most one bit (`log 2` nats),
+  with equality for the selected vacuum. That bound is `S ≤ min(|A|, |Aᶜ|)` from the area law.
+  Area needs a unit. With no metric, the area of a cut is the count of the faces it crosses,
+  weighted by `Ω²`, and `Ω` is fixed only up to one overall constant
+  (`Bridges.ConeField.potential_unique`). That constant is a declared choice. Witness:
+  `eta_rescale`, rescaling it by `c` divides `η` by `c²`, and `eta_onto`, every `η > 0` occurs.
+  `η = ¼` exactly when one cell has area `4 log 2` Planck areas (`quarter_iff`); this is a comparison,
+  not a selection. The first law at `β = 2π` turns a declared `η` into `G`, but does not fix it.
+  What would force `η` is a count fixing how many crossing cells one face of the cone field
+  carries in units of the null vacuum's scale, which nothing on main supplies;
   (ii) a link from the crossing count of a cut to the area of a cut of the light cone (a volume or
   clock normalisation that sets the trace); (iii) an entropy whose stationarity under variations of
   the boundary state gives a field equation; (iv) done up to the two facts about words, which are

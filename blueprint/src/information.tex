@@ -299,3 +299,11 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \uses{thm:inf-hilbert, thm:inf-boost, thm:inf-wedge}
   For a state of Bloch length $0 \le r < 1$ the Hilbert distance from $\omega$, the rapidity of the boost it is, and its modular inverse temperature against that boost are all $\ell = \log\frac{1+r}{1-r}$. The quantity tends to $\infty$ as $r \to 1$, no boundary state is at finite distance, every $\beta \ge 0$ is attained at $r = \tanh(\beta/2)$, and it is $2\pi$ exactly at $r = \tanh\pi$.
 \end{theorem}
+
+\begin{theorem}[Entropy per crossing cell is forced; per unit area it needs a unit]
+  \label{thm:inf-cut-bits}
+  \lean{ObeliskV6.Analysis.Information.CutBits.bits_le_cells, ObeliskV6.Analysis.Information.CutBits.nats_per_cell, ObeliskV6.Analysis.Information.CutBits.eta_def, ObeliskV6.Analysis.Information.CutBits.eta_rescale, ObeliskV6.Analysis.Information.CutBits.eta_onto, ObeliskV6.Analysis.Information.CutBits.quarter_iff}
+  \leanok
+  \uses{thm:inf-area, thm:inf-vacuum}
+  The entropy of a cut is at most one bit per cell on the smaller side, with equality for the selected two-cell vacuum: $\log 2$ nats per crossing cell. With $u$ the declared area of one crossing cell, $\eta = \log 2/u$; rescaling the one free constant of the conformal factor by $c$ divides $\eta$ by $c^2$, every $\eta > 0$ occurs, and $\eta = \tfrac14$ exactly when $u = 4\log 2$.
+\end{theorem}
