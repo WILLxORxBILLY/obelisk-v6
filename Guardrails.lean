@@ -191,6 +191,7 @@ import Guardrails.ObeliskV6.Bridges.SignedWords
 import Guardrails.ObeliskV6.Bridges.SwapShadow
 import Guardrails.ObeliskV6.Bridges.TwoCategory
 import Guardrails.ObeliskV6.Bridges.TwoCategoryDatum
+import Guardrails.ObeliskV6.Bridges.UnitaryShadow
 import Guardrails.ObeliskV6.Cited.ENO
 import Guardrails.ObeliskV6.Cited.FusionTwo
 import Guardrails.ObeliskV6.Cited.HigherDefects

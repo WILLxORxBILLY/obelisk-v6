@@ -67,6 +67,11 @@ def main():
             assert F(r["first_fail_q2"]) > F(r["collapse_q2"]), r
         if r["part"] == "exterior" and r["chi"] is not None:
             assert (F(r["chi"]) > 0) == (F(r["FF"]) > 0), r
+    import unitary_shadow as US
+    us = US.certificate()
+    assert us == json.loads((HERE / "certs" / "unitary_shadow.json").read_text()), "unitary_shadow differs"
+    for r in us:
+        assert r["divisible"] == (F(r["w"]) ** 2 == 1), r
     print(f"engine/dynamics: OK ({len(cases)} divider cases, {len(rates)} escape-rate rows, exact)")
 
 

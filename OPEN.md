@@ -901,6 +901,16 @@ Next:
   `engine/dynamics/reading_shadow.py`: over 93 rational readings of the three parts, divisible on
   every tested pair exactly when `F(e₀) F(e₁) ≤ 0`, and the first failure always lies past the
   collapse. Not yet proved in Lean: divisibility before the collapse for a general reading.
+- **Proved in Lean core (`ObeliskV6.Bridges.UnitaryShadow`): the interior over `ℚ(i)`.** A
+  Hermitian `H = [[w, z], [z̄, −w]]` (`w² + |z|² = 1`) flows by the unitary `U = c I − i s H`; its
+  shadow (squared moduli) is `sym2 (c² − s² + 2 s² w²)` (`shadow_is_sym2`). The ports of `H` are
+  `(z, 1 − w)` and `(z, −1 − w)` (`ports`), and the complex cross-ratio of the reading with them is
+  the real number `χ = −(1 − w)/(1 + w)`, with `w = (1 + χ)/(1 − χ)` (`cross_ratio`, `w_of_chi`).
+  Read at its ports (`w² = 1`) the shadow is the identity at every time (`eigen_reading_divisible`);
+  read anywhere else two flow points have no stochastic divider (`off_eigen_indivisible`). A real
+  reading of a real interior element is harmonic to its conjugate ports (`χ = −1`, `w = 0`) and gives
+  the rotation shadow (`real_reading_is_harmonic`). So the interior is an ordinary process only in the
+  reading the reals do not have. Certificate `engine/dynamics/unitary_shadow.py`.
 - **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
   exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
   `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every

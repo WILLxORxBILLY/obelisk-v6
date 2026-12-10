@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3858 theorems, 2110 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3867 theorems, 2118 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1791 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1025 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1034 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 336 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -25648,6 +25648,97 @@ Definitions locked: `qf`, `chiLagr`, `quadLagr`, `toN`.
                   (ObeliskV6.Bridges.LadderSurface.cycle (ObeliskV6.Bridges.LadderSurface.swap a)) ==
                 ObeliskV6.Bridges.LadderSurface.cycle (ObeliskV6.Bridges.LadderSurface.cycle a)) =
             true
+  ```
+
+### ObeliskV6.Bridges.UnitaryShadow
+`core/ObeliskV6/Bridges/UnitaryShadow.lean`
+Definitions locked: `u00`, `u01`, `u10`, `u11`, `shadow`, `happ`, `brk`, `proc`.
+- `ObeliskV6.Bridges.UnitaryShadow.U_unitary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.UnitaryShadow.U_unitary (c s w : Rat) (z : ObeliskV6.Forms.Gauss.GQ) (hc : c * c + s * s = 1)
+    (hz : w * w + z.normSq = 1) :
+    ObeliskV6.Bridges.UnitaryShadow.u00 c s w * (ObeliskV6.Bridges.UnitaryShadow.u00 c s w).conj +
+          ObeliskV6.Bridges.UnitaryShadow.u01 s z * (ObeliskV6.Bridges.UnitaryShadow.u01 s z).conj =
+        1 ∧
+      ObeliskV6.Bridges.UnitaryShadow.u00 c s w * (ObeliskV6.Bridges.UnitaryShadow.u10 s z).conj +
+            ObeliskV6.Bridges.UnitaryShadow.u01 s z * (ObeliskV6.Bridges.UnitaryShadow.u11 c s w).conj =
+          0 ∧
+        ObeliskV6.Bridges.UnitaryShadow.u10 s z * (ObeliskV6.Bridges.UnitaryShadow.u10 s z).conj +
+            ObeliskV6.Bridges.UnitaryShadow.u11 c s w * (ObeliskV6.Bridges.UnitaryShadow.u11 c s w).conj =
+          1
+  ```
+- `ObeliskV6.Bridges.UnitaryShadow.shadow_entries` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.UnitaryShadow.shadow_entries (c s w : Rat) (z : ObeliskV6.Forms.Gauss.GQ)
+    (hz : w * w + z.normSq = 1) :
+    (ObeliskV6.Bridges.UnitaryShadow.u00 c s w).normSq = c * c + s * s * (w * w) ∧
+      (ObeliskV6.Bridges.UnitaryShadow.u11 c s w).normSq = c * c + s * s * (w * w) ∧
+        (ObeliskV6.Bridges.UnitaryShadow.u01 s z).normSq = s * s * (1 - w * w) ∧
+          (ObeliskV6.Bridges.UnitaryShadow.u10 s z).normSq = s * s * (1 - w * w)
+  ```
+- `ObeliskV6.Bridges.UnitaryShadow.shadow_is_sym2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.UnitaryShadow.shadow_is_sym2 (c s w : Rat) (z : ObeliskV6.Forms.Gauss.GQ) (hc : c * c + s * s = 1)
+    (hz : w * w + z.normSq = 1) :
+    Obelisk.Readings.Dynamics.TEq 2 (ObeliskV6.Bridges.UnitaryShadow.shadow c s w z)
+      (Obelisk.Readings.Dynamics.sym2 (c * c - s * s + 2 * (s * s) * (w * w)))
+  ```
+- `ObeliskV6.Bridges.UnitaryShadow.ports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.UnitaryShadow.ports (w : Rat) (z : ObeliskV6.Forms.Gauss.GQ) (hz : w * w + z.normSq = 1) :
+    ObeliskV6.Bridges.UnitaryShadow.happ w z (z, ObeliskV6.Forms.Gauss.GQ.ofRat (1 - w)) =
+        (z, ObeliskV6.Forms.Gauss.GQ.ofRat (1 - w)) ∧
+      ObeliskV6.Bridges.UnitaryShadow.happ w z (z, ObeliskV6.Forms.Gauss.GQ.ofRat (-1 - w)) =
+        (-z, -ObeliskV6.Forms.Gauss.GQ.ofRat (-1 - w))
+  ```
+- `ObeliskV6.Bridges.UnitaryShadow.cross_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.UnitaryShadow.cross_ratio (w : Rat) (z : ObeliskV6.Forms.Gauss.GQ) (hz0 : z ≠ 0) (hw : 1 + w ≠ 0) :
+    ObeliskV6.Bridges.UnitaryShadow.brk (1, 0) (z, ObeliskV6.Forms.Gauss.GQ.ofRat (1 - w)) *
+        ObeliskV6.Bridges.UnitaryShadow.brk (0, 1) (z, ObeliskV6.Forms.Gauss.GQ.ofRat (-1 - w)) =
+      ObeliskV6.Forms.Gauss.GQ.ofRat (-(1 - w) / (1 + w)) *
+        (ObeliskV6.Bridges.UnitaryShadow.brk (1, 0) (z, ObeliskV6.Forms.Gauss.GQ.ofRat (-1 - w)) *
+          ObeliskV6.Bridges.UnitaryShadow.brk (0, 1) (z, ObeliskV6.Forms.Gauss.GQ.ofRat (1 - w)))
+  ```
+- `ObeliskV6.Bridges.UnitaryShadow.w_of_chi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.UnitaryShadow.w_of_chi (w : Rat) (hw : 1 + w ≠ 0) :
+    1 + -(1 - w) / (1 + w) = w * (1 - -(1 - w) / (1 + w))
+  ```
+- `ObeliskV6.Bridges.UnitaryShadow.eigen_reading_divisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.UnitaryShadow.eigen_reading_divisible (c s w : Rat) (hc : c * c + s * s = 1) (hw : w * w = 1) :
+    Obelisk.Readings.Dynamics.TEq 2 (ObeliskV6.Bridges.UnitaryShadow.shadow c s w 0) Obelisk.Readings.Dynamics.idT
+  ```
+- `ObeliskV6.Bridges.UnitaryShadow.off_eigen_indivisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.UnitaryShadow.off_eigen_indivisible (w : Rat) (z : ObeliskV6.Forms.Gauss.GQ)
+    (hz : w * w + z.normSq = 1) (hw : w * w < 1) :
+    ∃ (c₁ : Rat),
+      ∃ (s₁ : Rat),
+        ∃ (c₂ : Rat),
+          ∃ (s₂ : Rat),
+            c₁ * c₁ + s₁ * s₁ = 1 ∧
+              c₂ * c₂ + s₂ * s₂ = 1 ∧
+                ¬Obelisk.Readings.Dynamics.DividesFrom 2 (ObeliskV6.Bridges.UnitaryShadow.shadow c₁ s₁ w z)
+                    (ObeliskV6.Bridges.UnitaryShadow.shadow c₂ s₂ w z)
+  ```
+- `ObeliskV6.Bridges.UnitaryShadow.real_reading_is_harmonic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.UnitaryShadow.real_reading_is_harmonic (c s : Rat) (z : ObeliskV6.Forms.Gauss.GQ)
+    (hc : c * c + s * s = 1) (hz : z.normSq = 1) :
+    -(1 - 0) / (1 + 0) = -1 ∧
+      Obelisk.Readings.Dynamics.TEq 2 (ObeliskV6.Bridges.UnitaryShadow.shadow c s 0 z)
+        (Obelisk.Readings.Dynamics.sym2 (c * c - s * s))
   ```
 
 ## Analysis
