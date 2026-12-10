@@ -396,6 +396,48 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   The boost along $z$ commutes with $J_-$. In the frame boosted by $a$ the energy of $\alpha I + \lambda J_-$ is $\tfrac12 \lambda (a^2 P_+ + a^{-2} P_- + 2P_0)$, where $P_\pm$ are sums of squares: the generators of translations along the null directions $t \pm z$. The boost scales them, $P_\pm \mapsto a^{\pm 2} P_\pm$. Positive energy ($\lambda > 0$) makes both nonnegative, and the root $-J_-$ makes $P_+$ negative. So the positivity that fixes the orientation is, along the boost axis, the classical form of the spectrum condition. Positive-frequency quantization and the restriction of the field's vacuum to the cell separate it from the quantum spectrum condition that the Information lane needs for $2\pi$.
 \end{theorem}
 
+\section{Every $n$: the spin factor}
+
+\begin{theorem}[The spin factor and its positive cone]
+  \label{thm:em-spin-factor}
+  \lean{ObeliskV6.Bridges.SpinFactor.jmul_comm, ObeliskV6.Bridges.SpinFactor.one_jmul, ObeliskV6.Bridges.SpinFactor.gamma_sq, ObeliskV6.Bridges.SpinFactor.gamma_anti, ObeliskV6.Bridges.SpinFactor.jmul_self, ObeliskV6.Bridges.SpinFactor.norm_one, ObeliskV6.Bridges.SpinFactor.norm_gamma, ObeliskV6.Bridges.SpinFactor.psd_iff_dual, ObeliskV6.Bridges.SpinFactor.action_eq_actF, ObeliskV6.Bridges.SpinFactor.actF_anticomm, ObeliskV6.Bridges.SpinFactor.realise_jordan}
+  \leanok
+  \uses{thm:em-herm-boundary}
+  On $V_n = \alpha\cdot 1 \oplus \alpha^n$ over an ordered field, the symmetrised product $(s,u)\circ(t,v) = (st + u\cdot v,\ sv + tu)$ is commutative with unit $1$; the generators $\gamma_i$ satisfy $\gamma_i \circ \gamma_i = 1$ and $\gamma_i \circ \gamma_j = 0$ for $i \neq j$. Every element satisfies $a \circ a - 2t\,a + N(a)\,1 = 0$ with the Jordan norm $N(t, v) = t^2 - v \cdot v$. The cone $t \ge 0$, $N \ge 0$ is exactly the dual of the squares: $\langle a, b \circ b\rangle \ge 0$ for every $b$. The signed matrices of the cube realise $V_n$: $(x\cdot\gamma)(y\cdot\gamma) + (y\cdot\gamma)(x\cdot\gamma) = 2(x\cdot y)$, and $a \mapsto t + x\cdot\gamma$ is a Jordan map.
+\end{theorem}
+
+\begin{theorem}[The invariants are the strata of the spin factor, for every $n$]
+  \label{thm:em-spin-strata}
+  \lean{ObeliskV6.Bridges.SpinFactor.norm_remainder, ObeliskV6.Bridges.SpinFactor.norm_remainder_one, ObeliskV6.Bridges.SpinFactor.pointA_iff, ObeliskV6.Bridges.SpinFactor.interface_iff, ObeliskV6.Bridges.SpinFactor.interior_iff, ObeliskV6.Bridges.SpinFactor.exterior_iff, ObeliskV6.Bridges.SpinFactor.strict_exterior_iff, ObeliskV6.Bridges.SpinFactor.inCone_iff, ObeliskV6.Bridges.SpinFactor.isCell_iff, ObeliskV6.Bridges.SpinFactor.form_two, ObeliskV6.Bridges.SpinFactor.herm_three}
+  \leanok
+  \uses{thm:em-spin-factor}
+  Read a point $p = (r, \theta, h)$ with $x \in \alpha^n$, $r \ge 0$, $r^2 = x \cdot x$, and let $D = \rho - h\omega$ with $\rho = c(1 + x\cdot\gamma)$, $\omega = c\cdot 1$, $c > 0$. Then $N(D) = c^2((1-h)^2 - r^2)$, and: $p$ is the point $A$ iff $D = 0$; $p$ is on $\Gamma_0$ iff $0 \le h \le 1$, $N(D) = 0$, $D \ne 0$; $p$ is interior iff $h \ge 0$ and $D$ is positive definite; $p$ is an exterior site iff $0 \le h < 1$ and $N(D) \le 0$ (strictly off $\Gamma_0$ iff $N(D) < 0$); $p \in C$ iff $0 \le h \le 1$ and $D$ is positive semidefinite; $p$ is a cell iff it is exterior and $\rho$ is positive semidefinite. At $n = 2$ and $n = 3$, $c = \tfrac12$, these are the binary and the Hermitian forms.
+\end{theorem}
+
+\begin{theorem}[Reflections and boosts keep the strata]
+  \label{thm:em-spin-group}
+  \lean{ObeliskV6.Bridges.SpinFactor.norm_refl, ObeliskV6.Bridges.SpinFactor.psd_refl, ObeliskV6.Bridges.SpinFactor.posDef_refl, ObeliskV6.Bridges.SpinFactor.refl_refl, ObeliskV6.Bridges.SpinFactor.norm_boost, ObeliskV6.Bridges.SpinFactor.psd_boost, ObeliskV6.Bridges.SpinFactor.posDef_boost, ObeliskV6.Bridges.SpinFactor.boost_inv}
+  \leanok
+  \uses{thm:em-spin-strata}
+  The reflection of $\alpha^n$ along any $u$ with $u \cdot u \neq 0$ and the boost $(t, v_i) \mapsto (Ct + Sv_i, St + Cv_i)$ with $C^2 - S^2 = 1$, $C > 0$ keep $N$ and the positive cones, so they keep every stratum; each is invertible within its family.
+\end{theorem}
+
+\begin{theorem}[What changes with $n$: a sphere of isotropic null rays]
+  \label{thm:em-spin-isotropic}
+  \lean{ObeliskV6.Bridges.SpinFactor.ray_null, ObeliskV6.Bridges.SpinFactor.center_in_plane, ObeliskV6.Bridges.SpinFactor.isotropic_sphere, ObeliskV6.Bridges.SpinFactor.isotropic_interior, ObeliskV6.Bridges.SpinFactor.isotropic_boundary, ObeliskV6.Bridges.SpinFactor.bloch_null, ObeliskV6.Bridges.SpinFactor.hval_eq_pair, ObeliskV6.Bridges.SpinFactor.Z_sphere}
+  \leanok
+  \uses{thm:em-spin-strata}
+  A null ray $(1, u)$, $u \cdot u = 1$, is isotropic for $D = (\tau, x)$, $x \cdot x \neq 0$, exactly when $x \cdot u = -\tau$ and $|u - c|^2 = -N(D)/(x\cdot x)$, $c = -(\tau/(x\cdot x))\,x$: a sphere $S^{n-2}$ in a hyperplane for an exterior element, the single ray $c$ for a boundary element, none for an interior element. The value $w^\dagger Q w$ of a Hermitian form is its pairing with the null element of $w$, so the circle of isotropic directions of $Z$ is this sphere at $n = 3$.
+\end{theorem}
+
+\begin{theorem}[Of the spin factors, local tomography picks $n = 3$]
+  \label{thm:em-local-tomography}
+  \lean{ObeliskV6.Bridges.LocalTomography.family_iff, ObeliskV6.Bridges.LocalTomography.spin_family_iff, ObeliskV6.Bridges.LocalTomography.spin_family_iff_two, ObeliskV6.Bridges.LocalTomography.excess, ObeliskV6.Bridges.LocalTomography.real_counts, ObeliskV6.Bridges.LocalTomography.complex_counts, ObeliskV6.Bridges.LocalTomography.quaternion_counts, ObeliskV6.Bridges.LocalTomography.real_is_strings_9_10, ObeliskV6.Bridges.LocalTomography.conj_letters, ObeliskV6.Bridges.LocalTomography.quaternion_letters, ObeliskV6.Bridges.LocalTomography.quaternion_J_sq, ObeliskV6.Bridges.LocalTomography.tomography_picks_three}
+  \leanok
+  \uses{thm:em-spin-strata, thm:em-relational}
+  In the family of $V_n$ ($2\times2$ Hermitian matrices over an algebra of dimension $k = n - 1$, dimension $N + kN(N-1)/2$ at size $N$), two copies are spanned by local products, $\dim = (n+1)^2$, exactly when $n = 1$ or $n = 3$; among $n \ge 2$ exactly $n = 3$. For the Kronecker composite the counts are exact: real $10$ against $9$ local products, complex $16 = 16$, quaternionic $136$ against $36$, missing $1, 0, 100$. Under the theorem of Barnum and Wilce (cited) a qubit of a locally tomographic Jordan theory is $V_3$, whose strata are $3+1$ Minkowski space.
+\end{theorem}
+
 \section{Many cells: the gapped boundaries as maximal sets of dualities}
 
 \begin{theorem}[The words on $n$ cells and their form]

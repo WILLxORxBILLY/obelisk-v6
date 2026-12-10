@@ -2139,6 +2139,15 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   invariant under exchanging the fields (`symCubic_exchange`). It is nontrivial on each single
   reversal (`symCubic_single`) and trivial on the simultaneous one (`symCubic_diagonal`).
 
+- **Local tomography picking three among all spin factors.** "Two copies of the spin factor
+  `V_n` are spanned by local products exactly when `n = 3`" is false at `n = 1`: `V_1 = ℝ ⊕ ℝ` is
+  the classical bit, and its composite (`famDim 0 4 = 4 = 2²`) is locally tomographic
+  (`Bridges.LocalTomography.spin_family_iff`: `n = 1` or `n = 3`). What is true: among `n ≥ 2`,
+  exactly `n = 3` (`spin_family_iff_two`), the spin factor whose strata are `3 + 1` Minkowski space.
+  Counts of the Kronecker composite (`real_counts`, `complex_counts`, `quaternion_counts`; exact
+  ranks in `engine/emergence/tomography.py`): missing `1` at `n = 2`, `0` at `n = 3`, `100` at
+  `n = 5` (composite `136`, the real symmetric `16 × 16` matrices; local products `36`).
+
 ### Further checkable statements (from a literature pass on causal fermion systems)
 - For `n = 1`, `H = ℂ²`: `F = {x : det x ≤ 0}`; the lightlike class is empty.
 - Divisibility of 2×2 symmetric stochastic maps (now proved, `Dynamics.Divisible.sym2_divides_iff`);

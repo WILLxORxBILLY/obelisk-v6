@@ -226,6 +226,7 @@ import Guardrails.ObeliskV6.Bridges.Ladder
 import Guardrails.ObeliskV6.Bridges.LadderBoundaries
 import Guardrails.ObeliskV6.Bridges.LadderFive
 import Guardrails.ObeliskV6.Bridges.LadderSurface
+import Guardrails.ObeliskV6.Bridges.LocalTomography
 import Guardrails.ObeliskV6.Bridges.LorentzCone
 import Guardrails.ObeliskV6.Bridges.Majority
 import Guardrails.ObeliskV6.Bridges.ManyCells
@@ -241,6 +242,7 @@ import Guardrails.ObeliskV6.Bridges.RelationalCoordinate
 import Guardrails.ObeliskV6.Bridges.SharedPortShadow
 import Guardrails.ObeliskV6.Bridges.SignedWords
 import Guardrails.ObeliskV6.Bridges.SpinBoundary
+import Guardrails.ObeliskV6.Bridges.SpinFactor
 import Guardrails.ObeliskV6.Bridges.SpinorTwoForms
 import Guardrails.ObeliskV6.Bridges.SwapShadow
 import Guardrails.ObeliskV6.Bridges.ToricAction
@@ -254,6 +256,7 @@ import Guardrails.ObeliskV6.Cited.ENO
 import Guardrails.ObeliskV6.Cited.EnergySign
 import Guardrails.ObeliskV6.Cited.FusionTwo
 import Guardrails.ObeliskV6.Cited.HigherDefects
+import Guardrails.ObeliskV6.Cited.LocalTomography
 import Guardrails.ObeliskV6.Cited.OkadaTachikawa
 import Guardrails.ObeliskV6.Cited.OneFormDefects
 import Guardrails.ObeliskV6.Cited.PointedBraided

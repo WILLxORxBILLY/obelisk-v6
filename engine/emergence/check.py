@@ -795,6 +795,8 @@ def main():
         cert_orientation()
         cert_energy()
         cert_null()
+        import tomography
+        tomography.run()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1
