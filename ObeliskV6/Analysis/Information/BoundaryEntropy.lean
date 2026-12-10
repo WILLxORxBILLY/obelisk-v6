@@ -29,6 +29,11 @@ Proved:
 * `boundary_iff_cost_eq`: a point lies on the lateral boundary `r = 1 − h` exactly when the fold
   costs its state what it costs at `h_max = h`: **the fold, the order parameter and the boundary sit
   on one scalar.** `exterior_iff_cost_gt`: outside, the state's fold costs more.
+
+These are restatements of `r = 1 − h`, not characterisations by entropy: the fold's cost is a
+strictly decreasing function of `h_max = 1 − r`, so equality of costs is equality of `h_max`. The
+same holds for every spectral entropy (`FormEntropy.boundary_iff_equal`), and the comparison state
+is itself the boundary state at that level.
 -/
 
 namespace ObeliskV6.Analysis.Information.BoundaryEntropy

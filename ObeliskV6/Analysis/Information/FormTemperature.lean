@@ -4,7 +4,8 @@ import ObeliskV6.Analysis.Information.BoostTemperature
 import ObeliskV6.Analysis.Information.FiniteWedge
 
 /-!
-# Distance from the centre, boost rapidity and inverse temperature are one quantity
+# Distance from the centre, the parameter of the boost element and inverse temperature are one
+# quantity
 
 Mathlib. A reading through the modules it imports: the Hilbert distance on the forms
 (`HilbertDisk`), the boost of the form plane (`BoostTemperature`) and the one-cell cut
@@ -13,12 +14,18 @@ Mathlib. A reading through the modules it imports: the Hilbert distance on the f
 
 **One quantity.** `one_quantity`: for `0 ≤ r < 1`, with `ℓ = log((1 + r)/(1 − r))`,
 * the Hilbert distance of `ρ` from `ω` is `ℓ`;
-* `ρ` along its own axis is the normalised boost of rapidity `ℓ`:
+* along its own axis `ρ` is proportional to the boost element `g_ℓ = diag(e^{ℓ/2}, e^{−ℓ/2})`:
   `(1 ± r)/2 = e^{±ℓ/2}/(e^{ℓ/2} + e^{−ℓ/2})`, i.e. `(1 + r)/2 = e^ℓ/(e^ℓ + 1)` and
-  `(1 − r)/2 = 1/(e^ℓ + 1)`;
+  `(1 − r)/2 = 1/(e^ℓ + 1)`. The boost that carries `ω` to `ρ` is `g_{ℓ/2}`: its rapidity is
+  `ℓ/2 = artanh r` (`BoostTemperature.rapidity_half`), half the common quantity;
 * the modular Hamiltonian `K = −log ρ` has `K₁₁ − K₂₂ = −ℓ` along that axis, so `ρ = e^{−βH}/Z`
   with `H` the boost generator and inverse temperature `β = ℓ`.
-Distance from the centre, rapidity and inverse temperature are the same number.
+Distance from the centre, the parameter of `g_ℓ ∝ ρ` and the inverse temperature are the same
+number. Three conventions make them so: the Hilbert metric is taken without the factor `½` (with it,
+the hyperbolic distance is `artanh r = ℓ/2`); the boost parameter is that of `g_ℓ ∝ ρ`, not the
+rapidity `ℓ/2` carrying `ω` to `ρ`; and `β` is measured against `H = −Z/2` (against `Z`, `β = ℓ/2`).
+The equality is a matching of these standard conventions, not an extra fact. Along any direction
+the same holds (`BoostTemperature.state_any_direction`, `modular_any_direction`).
 
 **Finite exactly inside.**
 * `to_boundary`: as `r → 1` from below, the common quantity tends to `+∞`.
@@ -40,7 +47,8 @@ open Real HilbertDisk
 
 noncomputable section
 
-/-- **Distance from the centre, boost rapidity and inverse temperature are one quantity.** -/
+/-- **Distance from the centre, the parameter of `g_ℓ ∝ ρ` and inverse temperature are one
+quantity** (the boost carrying `ω` to `ρ` has rapidity `ℓ/2`). -/
 theorem one_quantity {x z r : ℝ} (hr : r ^ 2 = x ^ 2 + z ^ 2) (h0 : 0 ≤ r) (h1 : r < 1) :
     let ℓ := CrossRatioInfo.logOdds r
     hilbert (state x z) omega = ℓ ∧

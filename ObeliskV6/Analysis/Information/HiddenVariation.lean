@@ -6,32 +6,45 @@ import Mathlib
 Mathlib. Two sharp binary ports are involutions `U, V` (`U² = V² = 1`); `C = (UV + VU)/2`;
 `P_a = (1 + aU)/2` is the outcome projection for `a = ±1`. The quadratic-form lane proves the
 geometric side: the parallelogram defect `‖U + V‖² + ‖U − V‖² − 4` is `4Δ` with
-`Δ = (max spec C − min spec C)/2`. This module proves the information side: `Δ` is the largest
-change in the next response between internal states carrying the same current outcome, and it
-forces that much information about which state it was into the next outcome.
+`Δ = (max spec C − min spec C)/2`. This module proves the information side for the within-sector spread
+`Δ_a ≤ Δ`: `Δ_a` is the largest change in the next response between internal states carrying the
+same current outcome `a`, and it forces that much information about which state it was into the
+next outcome. `Δ_a = Δ` for both sectors when every extreme block of `C` is two-dimensional, in
+particular when `spec C ⊂ (−1, 1)`.
 
 **The next response sees only `C`.**
 * `compress_plus`, `compress_minus`: `P_a V P_a = a P_a C P_a`, in any ring (written without the
   halves).
 * `C_comm_U`: `C` commutes with `U`, so `C` keeps each outcome sector.
 So in sector `a` the next response is `Pr(B = b) = (1 + ab⟨C⟩)/2`: the current outcome fixes the
-next response exactly when `C` is a scalar (`Δ = 0`), the case in which the cone is quadratic.
+next response when `C` is a scalar (`Δ = 0`), the case in which the cone is quadratic; conversely
+it fixes it exactly when `C` is constant on the blocks meeting each sector. A one-dimensional
+block lies in one sector only: `U = diag(1, −1)`, `V = I` has `C` not scalar, yet each sector holds
+one state and the response is fixed.
 
-**The variation is `Δ`.** By Jordan's lemma on two projections (C. Jordan, Bull. Soc. Math. France 3
-(1875) 103; P. R. Halmos, "Two subspaces", Trans. Amer. Math. Soc. 144 (1969) 381) the pair splits into blocks on which `C` is a scalar `cₖ`, each block giving one
-state in each sector, so a state in sector `a` is a weight vector `w` on blocks and
-`⟨C⟩ = Σ wₖ cₖ`. With `M = max cₖ`, `m = min cₖ`:
-* `variation_le`: two states in the same sector have next responses differing by at most
-  `(M − m)/2 = Δ` in total variation;
-* `variation_attained`: the point masses on the extreme blocks differ by exactly `Δ`.
+**The variation is `Δ_a`.** By Jordan's lemma on two projections (C. Jordan, Bull. Soc. Math. France 3
+(1875) 103; P. R. Halmos, "Two subspaces", Trans. Amer. Math. Soc. 144 (1969) 381) the pair splits into blocks on which `C` is a scalar `cₖ`. A two-dimensional block gives one
+state in each sector; a one-dimensional block gives a state in one sector only. So a state in
+sector `a` is a weight vector `w` on the blocks meeting sector `a`, with `⟨C⟩ = Σ wₖ cₖ`. The
+reduction is cited prose, not a Lean step: the Lean starts from the weight vectors. With `M_a`,
+`m_a` the extreme `cₖ` over the blocks meeting sector `a` and `Δ_a = (M_a − m_a)/2`:
+* `variation_le`: two states in sector `a` have next responses differing by at most `Δ_a` in total
+  variation;
+* `variation_attained`: the point masses on the extreme blocks differ by exactly `Δ_a`.
+`Δ_a ≤ Δ`. Witness that it can be smaller: the block `U = Z, V = X` (`c = 0`) plus the
+one-dimensional blocks `(U, V) = (1, 1)` (`c = 1`) and `(−1, 1)` (`c = −1`) has `Δ = 1` and
+`Δ_± = ½`.
 
 **The witness.** A fair hidden label `Z` chooses between two states of the same sector with next
 responses `p, q` (`0 < p, q < 1`); `I(Z; B) = log 2 − H(Z | B)`.
 * `condEnt_le`: `H(Z | B) ≤ h((1 + |p − q|)/2)`. The proof is concavity of `h` and the fact that the
   best guess of `Z` from `B` succeeds with probability `(1 + |p − q|)/2`.
 * `condEnt_centred`: equality at `p, q = ½ ± δ/2`.
-So at the extreme states, `I(Z; B | A = a) ≥ log 2 − h(½ + Δ/2) = log 2 − h(½ + D/8)` with `D` the
-parallelogram defect, sharp; this is one bit, `log 2`, when `Δ = 1`.
+`condEnt` is the formula for `H(Z | B)`, and `I = log 2 − H(Z | B)` is the definition of mutual
+information with a fair `Z`, in prose. So at the extreme states of sector `a`,
+`I(Z; B | A = a) ≥ log 2 − h(½ + Δ_a/2)` for `0 ≤ Δ_a < 1`, sharp; it is `log 2 − h(½ + D/8)` with
+`D` the parallelogram defect when `Δ_a = Δ`. At `Δ_a = 1` (`p = 1, q = 0`) `I = log 2` by direct
+computation; that case is outside the lemmas' hypotheses `0 < p, q < 1`.
 -/
 
 namespace ObeliskV6.Analysis.Information.HiddenVariation

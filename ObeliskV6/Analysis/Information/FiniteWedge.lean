@@ -20,8 +20,8 @@ flat cell of `Bridges.Information.VacuumWords`.
 **The modular flow of a cell is a boost.**
 * `reduced_eq`: the reduced state of one cell is `diag(p, 1 − p)`.
 * `odds_eq`: with `r = 2p − 1` its log-odds is `ℓ = log(p / (1 − p))`; by
-  `BoostTemperature.state_is_boost` and `modular_is_boost` the cell is the normalised boost of
-  rapidity `ℓ` and its modular Hamiltonian is `ℓ` times the boost generator `H = −Z/2` plus a
+  `BoostTemperature.state_is_boost` and `modular_is_boost` the cell is proportional to the boost
+  element `g_ℓ` (it is `ω` carried by the boost of rapidity `ℓ/2`) and its modular Hamiltonian is `ℓ` times the boost generator `H = −Z/2` plus a
   constant. The modular flow `ρ^{is}` is the boost flow, with parameter `ℓ s`.
 * `half_flat`: at `p = ½`, `ℓ = 0`: the selected vacuum has constant modular Hamiltonian, trivial
   modular flow, inverse temperature `0` against every generator.

@@ -2,7 +2,8 @@ import ObeliskV6.Bridges.Information.OneBit
 import ObeliskV6.Forms.HarmonicResponse
 
 /-!
-# Below one bit, the unique majority response is the harmonic conjugation of an exterior element
+# Below one bit, if leaving the probe is not a majority, the majority response is the harmonic
+# conjugation of an exterior element
 
 Lean core only. Joins `Bridges.Information.OneBit` (the selection theorem on multiplier laws) to
 `Forms.HarmonicResponse` (every exterior element acts on directions as harmonic conjugation with
@@ -15,8 +16,10 @@ probe `x = [x : 1]` by a nonzero `u`. Proved:
 * `one_bit_harmonic`: **the one-bit theorem with `−1` read as that element.** For a symmetric
   response law with collision probability `> ½` and at most `½` on leaving the probe, there is a
   multiplier `u` of weight `> ½`, unique, and on every probe it acts exactly as the exterior
-  element with ports `0`, `∞` (`Forms.HarmonicResponse.respond`): below one bit, the unique majority
-  response is the harmonic conjugation of an exterior element.
+  element with ports `0`, `∞` (`Forms.HarmonicResponse.respond`): below one bit, exactly one
+  response is a majority, it is leaving the probe or harmonic conjugation, and if leaving the probe
+  is not a majority it is the harmonic conjugation of an exterior element. Without that hypothesis
+  the claim fails: `δ₁` is symmetric with `C = 1` and its majority is the identity.
 -/
 namespace ObeliskV6.Bridges.Information.OneBitHarmonic
 

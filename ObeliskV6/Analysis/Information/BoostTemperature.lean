@@ -12,12 +12,21 @@ Mathlib. On the forms `Q = tI + xX + zZ` (`HilbertDisk`, `Forms.BinaryForm`), `d
 `boost_t`, `boost_z`: `t' = t cosh η + z sinh η`, `z' = t sinh η + z cosh η`, and
 `boost_det`: `det` is preserved. It is the Lorentz boost of rapidity `η` in the `(t, z)` plane.
 
-**The state is the boost.** For the state `ρ = ½(I + rZ)` (`0 ≤ r < 1`, diagonal along the boost
-axis), with `ℓ = log((1 + r)/(1 − r))` its log-odds:
+**The state and the boost.** For the state `ρ = ½(I + rZ)` (`0 ≤ r < 1`), with
+`ℓ = log((1 + r)/(1 − r))` its log-odds:
 `state_is_boost`: `(1 + r)/2 = e^ℓ/(e^ℓ + 1)` and `(1 − r)/2 = 1/(e^ℓ + 1)`, i.e.
-`ρ = g_ℓ / tr g_ℓ`: **the state is the boost of rapidity `ℓ`, normalised.** Equivalently
-`ρ = e^{−βH}/Z` with `H = −Z/2` the boost generator and `β = ℓ`, and the modular Hamiltonian is
-`K = −log ρ = c·I + ℓ·H` (`modular_is_boost`: the two diagonal entries of `K` differ by `−ℓ`).
+`ρ = g_ℓ / tr g_ℓ`: **`ρ` is proportional to the boost element `g_ℓ`.** That is not the boost
+of rapidity `ℓ` applied to the centre: `g_η ω g_η = g_{2η}/2`, so the boost carrying `ω` to `ρ`
+has rapidity `ℓ/2 = artanh r` (`rapidity_half`). Equivalently `ρ = e^{−βH}/Z` with `H = −Z/2`
+and `β = ℓ`, and the modular Hamiltonian is `K = −log ρ = c·I + ℓ·H` (`modular_is_boost`: the two
+diagonal entries of `K` differ by `−ℓ`).
+
+**Any direction.** For a unit direction `N = n_x X + n_z Z` (`N_sq`: `N² = I`), the boost of
+rapidity `η` along `N` is `g = cosh(η/2) I + sinh(η/2) N`, and `boost_centre`: it carries `ω` to
+`½(cosh η I + sinh η N)`, which normalises to `½(I + tanh η N)` (`state_any_direction`). So the
+state of Bloch length `r` along `N` is `ω` boosted by rapidity `artanh r = ℓ/2`.
+`modular_any_direction`: its modular Hamiltonian in the eigenbasis `(I ± N)/2` is
+`c·I − (ℓ/2)·N`, i.e. `β = ℓ` against `H = −N/2`.
 
 **The temperature is free.** The inverse temperature of the boost is `β = ℓ(r)`, which is the
 Hilbert distance from the centre, `log((2 − h_max)/h_max)` (`beta_is_distance`,
@@ -55,7 +64,8 @@ theorem boost_det (t z x η : ℝ) :
     ← exp_add, add_neg_cancel, exp_zero]
   ring
 
-/-- **The state is the normalised boost of rapidity `ℓ = log-odds`.** -/
+/-- **`ρ` is proportional to the boost element `g_ℓ`, `ℓ` the log-odds.** (The boost carrying `ω`
+to `ρ` has rapidity `ℓ/2`: `rapidity_half`.) -/
 theorem state_is_boost {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) :
     (1 + r) / 2 = exp (CrossRatioInfo.logOdds r) / (exp (CrossRatioInfo.logOdds r) + 1) ∧
       (1 - r) / 2 = 1 / (exp (CrossRatioInfo.logOdds r) + 1) := by
@@ -98,6 +108,73 @@ theorem beta_onto {β : ℝ} (hβ : 0 ≤ β) :
     rw [e1, e2, div_div_div_cancel_right₀ hc.ne', mul_div_mul_left _ _ (by norm_num : (2 : ℝ) ≠ 0),
       ← exp_sub]
     rw [log_exp]; ring
+
+/-! ## The rapidity carrying the centre, and any direction -/
+
+/-- **The boost carrying `ω` to `ρ` has rapidity `ℓ/2 = artanh r`:** `r = tanh(ℓ/2)`. -/
+theorem rapidity_half {r : ℝ} (h0 : -1 < r) (h1 : r < 1) :
+    r = tanh (CrossRatioInfo.logOdds r / 2) := by
+  have hp : 0 < 1 + r := by linarith
+  have hq : 0 < 1 - r := by linarith
+  have e : exp (CrossRatioInfo.logOdds r / 2) ^ 2 = (1 + r) / (1 - r) := by
+    rw [← exp_nat_mul]; push_cast
+    rw [show (2 : ℝ) * (CrossRatioInfo.logOdds r / 2) = CrossRatioInfo.logOdds r by ring]
+    unfold CrossRatioInfo.logOdds; exact exp_log (div_pos hp hq)
+  rw [tanh_eq_sinh_div_cosh, sinh_eq, cosh_eq, exp_neg]
+  set u := exp (CrossRatioInfo.logOdds r / 2)
+  have hu : 0 < u := exp_pos _
+  field_simp
+  have : u ^ 2 * (1 - r) = 1 + r := by rw [e]; field_simp
+  nlinarith
+
+/-- `N = n_x X + n_z Z`. -/
+def Nmat (nx nz : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![nz, nx; nx, -nz]
+
+/-- **A unit direction squares to `I`.** -/
+theorem N_sq {nx nz : ℝ} (hn : nx ^ 2 + nz ^ 2 = 1) : Nmat nx nz * Nmat nx nz = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [Nmat, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    nlinarith
+
+/-- The boost of rapidity `η` along `N`: `cosh(η/2) I + sinh(η/2) N`. -/
+def gN (nx nz η : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  cosh (η / 2) • 1 + sinh (η / 2) • Nmat nx nz
+
+/-- **The boost of rapidity `η` along `N` carries `ω` to `½(cosh η I + sinh η N)`.** -/
+theorem boost_centre {nx nz : ℝ} (hn : nx ^ 2 + nz ^ 2 = 1) (η : ℝ) :
+    gN nx nz η * ((1 / 2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) * gN nx nz η =
+      (1 / 2 : ℝ) • (cosh η • 1 + sinh η • Nmat nx nz) := by
+  have hN := N_sq hn
+  have c2 : cosh η = cosh (η / 2) ^ 2 + sinh (η / 2) ^ 2 := by
+    rw [← cosh_two_mul]; ring_nf
+  have s2 : sinh η = 2 * sinh (η / 2) * cosh (η / 2) := by
+    rw [← sinh_two_mul]; ring_nf
+  rw [c2, s2]
+  unfold gN
+  simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, Matrix.one_mul, Matrix.add_mul,
+    Matrix.mul_add, hN, smul_add, smul_smul]
+  module
+
+/-- **Normalised, it is the state of Bloch length `tanh η` along `N`.** -/
+theorem state_any_direction (nx nz η : ℝ) :
+    (1 / (2 * cosh η)) • (cosh η • (1 : Matrix (Fin 2) (Fin 2) ℝ) + sinh η • Nmat nx nz) =
+      (1 / 2 : ℝ) • (1 + tanh η • Nmat nx nz) := by
+  have hc : cosh η ≠ 0 := (cosh_pos η).ne'
+  rw [tanh_eq_sinh_div_cosh, smul_add, smul_add, smul_smul, smul_smul, smul_smul]
+  congr 1
+  · rw [show 1 / (2 * cosh η) * cosh η = 1 / 2 by field_simp]
+  · congr 1; field_simp
+
+/-- **The modular Hamiltonian along any direction:** with `p± = (1 ± r)/2` and spectral
+projections `(I ± N)/2`, `K = −log p₊ (I + N)/2 − log p₋ (I − N)/2 = c I − (ℓ/2) N`. -/
+theorem modular_any_direction {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (nx nz : ℝ) :
+    (-log ((1 + r) / 2)) • ((1 / 2 : ℝ) • (1 + Nmat nx nz)) +
+        (-log ((1 - r) / 2)) • ((1 / 2 : ℝ) • (1 - Nmat nx nz)) =
+      (-(log ((1 + r) / 2) + log ((1 - r) / 2)) / 2) • (1 : Matrix (Fin 2) (Fin 2) ℝ) -
+        (CrossRatioInfo.logOdds r / 2) • Nmat nx nz := by
+  have hm := modular_is_boost h0 h1
+  have hl : CrossRatioInfo.logOdds r = log ((1 + r) / 2) - log ((1 - r) / 2) := by linarith
+  rw [hl]
+  module
 
 end
 

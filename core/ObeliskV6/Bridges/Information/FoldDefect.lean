@@ -16,7 +16,10 @@ Proved, for `N = 3` and `N = 4`:
   duality defect up to translation: the condensation defect, not a duality defect itself.
 * `local_action_three`, `local_action_four`: **the Okada–Tachikawa local action**, checked:
   `D · X_j = Z_{j−1} Z_j · D` and `D · Z_j Z_{j+1} = X_j · D` for every site (so
-  `Cited.OkadaTachikawa.LocalAction 3` and `… 4` hold).
+  `Cited.OkadaTachikawa.LocalAction 3` and `… 4` hold). The local action is checked at these two
+  sizes; no theorem takes `Cited.OkadaTachikawa.LocalAction N` as a hypothesis for general `N`, and
+  the fold itself is the conditional expectation onto the commutant of an involution
+  (`Analysis.Information.FoldChannel.cond_sq`, general), which needs no citation.
 * `erases_Z_three`, `erases_Z_four`: `D · Z_j · Dᵀ = 0` for every site: the channel `O ↦ D O Dᵀ`
   erases every single-site `Z_j` (the `η`-odd operators), and `D · η · Dᵀ = D · Dᵀ`
   (`eta_same_three/four`): it cannot tell `η` from the identity. So the channel is not

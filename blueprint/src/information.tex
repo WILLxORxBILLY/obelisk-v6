@@ -86,11 +86,11 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
 
 \begin{theorem}[The fold as one object]
   \label{thm:inf-fold}
-  \lean{ObeliskV6.Bridges.Information.FoldDefect.cond_sq_three, ObeliskV6.Bridges.Information.FoldDefect.local_action_three, ObeliskV6.Bridges.Information.FoldDefect.erases_Z_three, ObeliskV6.Bridges.Information.FoldDefect.eta_same_three, ObeliskV6.Analysis.Information.FoldChannel.fold_idem, ObeliskV6.Analysis.Information.FoldChannel.fold_eq_self_iff, ObeliskV6.Analysis.Information.FoldChannel.defect_factors_through_fold, ObeliskV6.Analysis.Information.FoldChannel.foldBit_is_fold}
+  \lean{ObeliskV6.Analysis.Information.FoldChannel.cond_sq, ObeliskV6.Bridges.Information.FoldDefect.cond_sq_three, ObeliskV6.Bridges.Information.FoldDefect.local_action_three, ObeliskV6.Bridges.Information.FoldDefect.erases_Z_three, ObeliskV6.Bridges.Information.FoldDefect.eta_same_three, ObeliskV6.Analysis.Information.FoldChannel.fold_idem, ObeliskV6.Analysis.Information.FoldChannel.fold_eq_self_iff, ObeliskV6.Analysis.Information.FoldChannel.defect_factors_through_fold, ObeliskV6.Analysis.Information.FoldChannel.foldBit_is_fold}
   \leanok
   \uses{thm:fold-matrix, thm:fold-bit, thm:inf-chain}
   The condensation defect $C = 1 + \eta$ squares to $2C$, acts locally, erases what anticommutes with $\eta$ and keeps $\eta$. Its action on operators factors through the fold $E(x) = \tfrac12(x + \eta x \eta)$, which is idempotent and fixes exactly what commutes with $\eta$; with $\eta = Z$ it is the qubit fold of the Analysis chapter.
-  Cited, not proved: the defect's local action (Okada and Tachikawa), as \texttt{Cited.OkadaTachikawa.LocalAction}.
+  The fold is the conditional expectation onto the commutant of an involution. The local action of the Kramers--Wannier defect (Okada and Tachikawa) is checked at $N = 3, 4$ and is not used as a hypothesis.
 \end{theorem}
 
 \section{The form's entropy and the boundary as equal entropies}
@@ -100,7 +100,7 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \lean{ObeliskV6.Analysis.Information.FormEntropy.boundary_iff_equal, ObeliskV6.Analysis.Information.BoundaryEntropy.shannon_eq_ent, ObeliskV6.Analysis.Information.BoundaryEntropy.fold_cost_eq, ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_strictAnti, ObeliskV6.Analysis.Information.BoundaryEntropy.pure_cost_is_order_parameter, ObeliskV6.Analysis.Information.BoundaryEntropy.boundary_iff_cost_eq, ObeliskV6.Analysis.Information.BoundaryEntropy.exterior_iff_cost_gt}
   \leanok
   \uses{thm:em-entropy, thm:inf-fold, thm:inf-order}
-  The fold's cost on a qubit state is $\log 2 - h_2(1 - h_{\max}/2)$, strictly decreasing in $h_{\max}$; at $h_{\max} = 0$ it is the order parameter of the broken $\mathbb{Z}/2$. A state lies on the boundary of setpoint $h$ exactly when the fold costs it what it costs at $h_{\max} = h$, and outside exactly when it costs more.
+  The fold's cost on a qubit state is $\log 2 - h_2(1 - h_{\max}/2)$, strictly decreasing in $h_{\max}$; at $h_{\max} = 0$ it is the order parameter of the broken $\mathbb{Z}/2$. A state lies on the boundary of setpoint $h$ exactly when the fold costs it what it costs at $h_{\max} = h$, and outside exactly when it costs more. These restate $r = 1 - h$ through a strictly monotone function; they are not characterisations by entropy.
 \end{theorem}
 
 \section{The cross-ratio as odds and the Hilbert distance}
@@ -171,7 +171,7 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \lean{ObeliskV6.Bridges.Information.OneBit.one_bit, ObeliskV6.Bridges.Information.OneBit.one_bit_sharp, ObeliskV6.Bridges.Information.OneBit.collision_le_two_point, ObeliskV6.Bridges.Information.OneBit.contraction_stays, ObeliskV6.Bridges.Information.OneBitHarmonic.one_bit_harmonic}
   \leanok
   \uses{thm:em-harmonic-response, thm:em-majority, thm:em-modular-cover}
-  For a law on responses symmetric under $u \mapsto u^{-1}$ whose collision probability exceeds $\tfrac12$ (less than one bit of collision entropy), one response holds a majority and it is self-inverse; the response that is not the identity is the harmonic conjugation of an exterior element. At exactly one bit the conclusion fails. An atom of weight $m$ bounds the collision by $m^2 + (1-m)^2$, and contracting toward the majority stays below one bit.
+  For a law on responses symmetric under $u \mapsto u^{-1}$ whose collision probability exceeds $\tfrac12$ (less than one bit of collision entropy), exactly one response holds a majority and it is self-inverse, so it is leaving the probe or harmonic conjugation; if leaving the probe is not a majority, it is the harmonic conjugation of an exterior element ($\delta_1$ shows the hypothesis is needed). At exactly one bit the conclusion fails. An atom of weight $m$ bounds the collision by $m^2 + (1-m)^2$, and contracting toward the majority stays below one bit.
 \end{theorem}
 
 \begin{theorem}[The barrier]
@@ -242,10 +242,10 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
 
 \begin{theorem}[The temperature against a boost is set by the state]
   \label{thm:inf-boost}
-  \lean{ObeliskV6.Analysis.Information.BoostTemperature.boost_t, ObeliskV6.Analysis.Information.BoostTemperature.boost_z, ObeliskV6.Analysis.Information.BoostTemperature.boost_det, ObeliskV6.Analysis.Information.BoostTemperature.state_is_boost, ObeliskV6.Analysis.Information.BoostTemperature.modular_is_boost, ObeliskV6.Analysis.Information.BoostTemperature.beta_is_distance, ObeliskV6.Analysis.Information.BoostTemperature.beta_onto}
+  \lean{ObeliskV6.Analysis.Information.BoostTemperature.rapidity_half, ObeliskV6.Analysis.Information.BoostTemperature.N_sq, ObeliskV6.Analysis.Information.BoostTemperature.boost_centre, ObeliskV6.Analysis.Information.BoostTemperature.state_any_direction, ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction, ObeliskV6.Analysis.Information.BoostTemperature.boost_t, ObeliskV6.Analysis.Information.BoostTemperature.boost_z, ObeliskV6.Analysis.Information.BoostTemperature.boost_det, ObeliskV6.Analysis.Information.BoostTemperature.state_is_boost, ObeliskV6.Analysis.Information.BoostTemperature.modular_is_boost, ObeliskV6.Analysis.Information.BoostTemperature.beta_is_distance, ObeliskV6.Analysis.Information.BoostTemperature.beta_onto}
   \leanok
   \uses{thm:em-lorentz, thm:em-causal, thm:inf-hilbert, thm:inf-first-law}
-  A boost of rapidity $\eta$ multiplies $t \pm z$ by $e^{\pm\eta}$ and keeps the determinant. A qubit state of Bloch length $r$ is the normalised boost of the centre by rapidity $\ell = \log\frac{1+r}{1-r}$; its modular Hamiltonian is $-\ell$ times the boost generator, and $\ell$ is the Hilbert distance from the centre. Every $\beta \ge 0$ occurs, at $r = \tanh(\beta/2)$, so the temperature is set by the state and not by the boost; flat states have $\beta = 0$. Unruh's $2\pi$ would need a vacuum condition, which is not yet built.
+  A boost of rapidity $\eta$ multiplies $t \pm z$ by $e^{\pm\eta}$ and keeps the determinant. A qubit state of Bloch length $r$ is proportional to the boost element $g_\ell$, $\ell = \log\frac{1+r}{1-r}$, so it is the centre carried by the boost of rapidity $\ell/2 = \operatorname{artanh} r$, along any direction; its modular Hamiltonian is $-\ell$ times the boost generator, and $\ell$ is the Hilbert distance from the centre. Every $\beta \ge 0$ occurs, at $r = \tanh(\beta/2)$, so the temperature is set by the state and not by the boost; flat states have $\beta = 0$. Unruh's $2\pi$ would need a vacuum condition, which is not yet built.
 \end{theorem}
 
 \begin{theorem}[The vacuum the derivation's symmetries select]
@@ -289,7 +289,7 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \lean{ObeliskV6.Analysis.Information.HiddenVariation.compress_plus, ObeliskV6.Analysis.Information.HiddenVariation.compress_minus, ObeliskV6.Analysis.Information.HiddenVariation.C_comm_U, ObeliskV6.Analysis.Information.HiddenVariation.variation_le, ObeliskV6.Analysis.Information.HiddenVariation.variation_attained, ObeliskV6.Analysis.Information.HiddenVariation.condEnt_le, ObeliskV6.Analysis.Information.HiddenVariation.condEnt_centred}
   \leanok
   \uses{thm:inf-shannon}
-  For involutions $U, V$ and $C = (UV+VU)/2$: $P_a V P_a = a P_a C P_a$ and $C$ commutes with $U$, so the next response in sector $a$ is $(1 + ab\langle C\rangle)/2$. On Jordan blocks with $C = c_k$, two states of one sector differ in next response by at most $\Delta = (\max c - \min c)/2$, attained at the extreme blocks. A fair hidden choice between two states with next responses $p, q$ has $H(Z \mid B) \le h((1 + |p-q|)/2)$, with equality at $\tfrac12 \pm \delta/2$; so $I(Z; B \mid A = a) \ge \log 2 - h(\tfrac12 + \Delta/2)$.
+  For involutions $U, V$ and $C = (UV+VU)/2$: $P_a V P_a = a P_a C P_a$ and $C$ commutes with $U$, so the next response in sector $a$ is $(1 + ab\langle C\rangle)/2$. On Jordan blocks with $C = c_k$, two states of sector $a$ differ in next response by at most $\Delta_a = (M_a - m_a)/2$ over the blocks meeting that sector, attained at the extreme blocks; $\Delta_a \le \Delta$, with equality when $\operatorname{spec} C \subset (-1, 1)$, and the reduction to blocks is cited, not proved. A fair hidden choice between two states with next responses $p, q$ has $H(Z \mid B) \le h((1 + |p-q|)/2)$, with equality at $\tfrac12 \pm \delta/2$; so $I(Z; B \mid A = a) \ge \log 2 - h(\tfrac12 + \Delta_a/2)$ for $\Delta_a < 1$.
 \end{theorem}
 
 \begin{theorem}[Distance from the centre, rapidity and inverse temperature are one quantity]
@@ -297,7 +297,7 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \lean{ObeliskV6.Analysis.Information.FormTemperature.one_quantity, ObeliskV6.Analysis.Information.FormTemperature.to_boundary, ObeliskV6.Analysis.Information.FormTemperature.boundary_unreachable, ObeliskV6.Analysis.Information.FormTemperature.every_beta, ObeliskV6.Analysis.Information.FormTemperature.at_two_pi, ObeliskV6.Analysis.Information.FormTemperature.distance_two_pi}
   \leanok
   \uses{thm:inf-hilbert, thm:inf-boost, thm:inf-wedge}
-  For a state of Bloch length $0 \le r < 1$ the Hilbert distance from $\omega$, the rapidity of the boost it is, and its modular inverse temperature against that boost are all $\ell = \log\frac{1+r}{1-r}$. The quantity tends to $\infty$ as $r \to 1$, no boundary state is at finite distance, every $\beta \ge 0$ is attained at $r = \tanh(\beta/2)$, and it is $2\pi$ exactly at $r = \tanh\pi$.
+  For a state of Bloch length $0 \le r < 1$ the Hilbert distance from $\omega$ (without the factor $\tfrac12$), the parameter of the boost element $g_\ell \propto \rho$, and its modular inverse temperature against $H = -Z/2$ are all $\ell = \log\frac{1+r}{1-r}$; the boost carrying $\omega$ to $\rho$ has rapidity $\ell/2$. The quantity tends to $\infty$ as $r \to 1$, no boundary state is at finite distance, every $\beta \ge 0$ is attained at $r = \tanh(\beta/2)$, and it is $2\pi$ exactly at $r = \tanh\pi$.
 \end{theorem}
 
 \begin{theorem}[Entropy per crossing cell is forced; per unit area it needs a unit]

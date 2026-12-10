@@ -1039,8 +1039,9 @@ Proved:
   **Quantum:** the coherent path `cos(πt/2)|I⟩ + sin(πt/2)|H⟩` stays pure (spectral entropy `0`)
   while its reading in `{I, H}` is a fair bit at the midpoint (`coherent_path`); purity `> ½` is
   exactly a unique dominant eigenray (`purity_dominant`).
-- `ObeliskV6/Bridges/Information/OneBitHarmonic` (core): **below one bit, the unique majority
-  response is the harmonic conjugation of an exterior element.** The exterior element with ports
+- `ObeliskV6/Bridges/Information/OneBitHarmonic` (core): **below one bit, if leaving the probe is
+  not a majority, the majority response is the harmonic conjugation of an exterior element**
+  (without that hypothesis `δ₁` is a counterexample). The exterior element with ports
   `0`, `∞` (`Forms.HarmonicResponse.respond`) multiplies every probe by `−1`
   (`harmonic_is_minus_one`), so the one-bit theorem's majority acts on every probe exactly as that
   element (`one_bit_harmonic`).
@@ -1130,8 +1131,8 @@ Proved:
   wedge, `2π/κ` times the energy flux, which turns `δS = δ⟨K⟩` into `δQ = T dS`. Missing, as
   targets: (i) a `K` that is a physical generator (a boost or clock built from the response, not
   `−log ρ`), which gives a temperature; for the flat states `K` is constant and carries no flux;
-  against a boost (`BoostTemperature`) a qubit state of Bloch length `r` is the boost of rapidity
-  `ℓ = log((1+r)/(1−r))`, its modular Hamiltonian is `−ℓ` times the boost generator, and `ℓ` is the
+  against a boost (`BoostTemperature`) a qubit state of Bloch length `r` is proportional to the
+  boost element `g_ℓ`, `ℓ = log((1+r)/(1−r))` (the centre carried by rapidity `ℓ/2 = artanh r`), its modular Hamiltonian is `−ℓ` times the boost generator, and `ℓ` is the
   Hilbert distance from the centre; every `β ≥ 0` occurs (`r = tanh(β/2)`), so the temperature is
   free, set by the state and not by the boost, and Unruh's `2π` would have to come from a vacuum
   condition (Bisognano–Wichmann), which nothing here supplies yet; flat states have `β = 0`; this is the same gap as the
