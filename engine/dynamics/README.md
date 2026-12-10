@@ -20,3 +20,8 @@ Result (`certs/divider.json`; `check.py` recomputes it and runs in the full gate
 Fold fibre `(0, 1)` on `Cone3D(n)`: partner escape rates `4` and `3` for `n = 3..8` (`3` and `5/3` at `n = 2`);
 on `FlatMeridian` every fibre's partners escape at equal rates. The Lean side is
 `Obelisk.Readings.Dynamics.{Divisible, PooledReading}` and `ObeliskV6.Bridges.DefectShadow`.
+
+`fusion_shadow.py` (also in the gate): the shadow `χ_k(a)²/‖χ_k‖²` of the character transform of a fusion
+ring, exact over `ℚ(√d)`. Fibonacci, Ising, `Rep(S₃)` and `Rep(D₄)` all cast indivisible shadows; Ising,
+`Rep(S₃)` and `Rep(D₄)` have singular shadows, and Fibonacci's only divider back to the identity is
+`[[1 − φ, φ], [φ, 1 − φ]]`. The rational cases are proved in Lean, `ObeliskV6.Bridges.FusionShadow`.

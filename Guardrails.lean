@@ -136,6 +136,7 @@ import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.DefectShadow
 import Guardrails.ObeliskV6.Bridges.Exchange
 import Guardrails.ObeliskV6.Bridges.FusionRings
+import Guardrails.ObeliskV6.Bridges.FusionShadow
 import Guardrails.ObeliskV6.Bridges.Information.ChiSquare
 import Guardrails.ObeliskV6.Bridges.Information.EntropicOrder
 import Guardrails.ObeliskV6.Bridges.IsingExchange

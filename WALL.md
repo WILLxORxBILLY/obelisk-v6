@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 2997 theorems, 1658 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3007 theorems, 1665 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1740 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 476 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 486 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 388 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 193 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -20160,6 +20160,78 @@ Definitions locked: `Edge`, `hE`, `vE`, `xCheck`, `zCheck`, `xChecks`, `zChecks`
             2 ==
           1) =
       true
+  ```
+
+### ObeliskV6.Bridges.FusionShadow
+`ObeliskV6/Bridges/FusionShadow.lean`
+Definitions locked: `charCheck`, `orthCheck`, `normSq`, `shadow`, `shadowProcess`, `repS3Chi`, `tyKleinChi`.
+- `ObeliskV6.Bridges.FusionShadow.no_return_of_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionShadow.no_return_of_kernel (n : Nat) (A : Obelisk.Readings.Dynamics.ChanceTable) (v : Nat → Rat)
+    (k : Nat) (hk : k < n) (hv : v k ≠ 0) (hA : ∀ (i : Nat), i < n → (Obelisk.sumTo n fun (j : Nat) => A i j * v j) = 0) :
+    ¬∃ (K : Obelisk.Readings.Dynamics.ChanceTable), Obelisk.Readings.Dynamics.Joins n K A Obelisk.Readings.Dynamics.idT
+  ```
+- `ObeliskV6.Bridges.FusionShadow.repS3_chars` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionShadow.repS3_chars :
+    ObeliskV6.Bridges.FusionShadow.charCheck ObeliskV6.Fusion.repS3 ObeliskV6.Bridges.FusionShadow.repS3Chi = true
+  ```
+- `ObeliskV6.Bridges.FusionShadow.repS3_orth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionShadow.repS3_orth :
+    ObeliskV6.Bridges.FusionShadow.orthCheck 3 ObeliskV6.Bridges.FusionShadow.repS3Chi = true
+  ```
+- `ObeliskV6.Bridges.FusionShadow.repS3_shadow_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionShadow.repS3_shadow_stochastic :
+    Obelisk.Readings.Dynamics.Stochastic 3
+      (ObeliskV6.Bridges.FusionShadow.shadow 3 ObeliskV6.Bridges.FusionShadow.repS3Chi)
+  ```
+- `ObeliskV6.Bridges.FusionShadow.repS3_shadow_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionShadow.repS3_shadow_kernel (i : Nat) :
+    i < 3 →
+      (Obelisk.sumTo 3 fun (j : Nat) =>
+          ObeliskV6.Bridges.FusionShadow.shadow 3 ObeliskV6.Bridges.FusionShadow.repS3Chi i j * if j = 2 then -2 else 1) =
+        0
+  ```
+- `ObeliskV6.Bridges.FusionShadow.repS3_shadow_indivisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionShadow.repS3_shadow_indivisible :
+    Obelisk.Readings.Dynamics.Indivisible 3
+      (ObeliskV6.Bridges.FusionShadow.shadowProcess 3 ObeliskV6.Bridges.FusionShadow.repS3Chi)
+  ```
+- `ObeliskV6.Bridges.FusionShadow.tyKlein_chars` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionShadow.tyKlein_chars :
+    ObeliskV6.Bridges.FusionShadow.charCheck ObeliskV6.Fusion.tyKlein ObeliskV6.Bridges.FusionShadow.tyKleinChi = true
+  ```
+- `ObeliskV6.Bridges.FusionShadow.tyKlein_orth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionShadow.tyKlein_orth :
+    ObeliskV6.Bridges.FusionShadow.orthCheck 5 ObeliskV6.Bridges.FusionShadow.tyKleinChi = true
+  ```
+- `ObeliskV6.Bridges.FusionShadow.tyKlein_shadow_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionShadow.tyKlein_shadow_stochastic :
+    Obelisk.Readings.Dynamics.Stochastic 5
+      (ObeliskV6.Bridges.FusionShadow.shadow 5 ObeliskV6.Bridges.FusionShadow.tyKleinChi)
+  ```
+- `ObeliskV6.Bridges.FusionShadow.tyKlein_shadow_indivisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionShadow.tyKlein_shadow_indivisible :
+    Obelisk.Readings.Dynamics.Indivisible 5
+      (ObeliskV6.Bridges.FusionShadow.shadowProcess 5 ObeliskV6.Bridges.FusionShadow.tyKleinChi)
   ```
 
 ## Analysis

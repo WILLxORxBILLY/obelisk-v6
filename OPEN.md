@@ -502,6 +502,18 @@ Next:
   same uniform shadow for every site (`seam_shadow_blind_three/four`). The mirror `L` is
   non-invertible but positive, and its process is divisible (`mirror_shadow_divisible`): what makes
   the defect's shadow indivisible is its signs, not its non-invertibility alone.
+- **Proved in Lean core (`ObeliskV6.Bridges.FusionShadow`), beyond `ℤ/2`.** The character transform of
+  a fusion ring (the unitary `U_{ak} = χ_k(a)/‖χ_k‖` carrying labels to the eigenbasis of the fusion
+  rules, the map the duality defect acts by) casts an indivisible shadow: for `Rep(S₃)` and for
+  `Rep(D₄)` (`Fusion.tyKlein`) the characters are checked against the ring, are orthogonal, the shadow
+  `χ_k(a)²/‖χ_k‖²` is stochastic, and no table joins it back to the identity
+  (`repS3_shadow_indivisible`, `tyKlein_shadow_indivisible`). Fibonacci and Ising, whose characters
+  are irrational, are exact over `ℚ(√5)` and `ℚ(√2)` (`engine/dynamics/fusion_shadow.py`): Ising's
+  shadow is singular; Fibonacci's is invertible and its only divider back is
+  `[[1 − φ, φ], [φ, 1 − φ]]`, whose negative entry is `1 − φ = −1/φ`, the Galois conjugate of the
+  quantum dimension. Next on this line: the lattice realisations of the `Rep(S₃)` and Fibonacci
+  defects (the golden chain) with their shadows over time, and a statement for every fusion ring
+  with a non-invertible label.
 - **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
   exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
   `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every

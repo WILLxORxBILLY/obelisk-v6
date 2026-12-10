@@ -7,7 +7,9 @@ Asserts, exactly over the rationals:
   * the grid `Cone3D` is indivisible for both readings (a negative entry in the only candidate divider),
     at n = 4 and for the pooled reading at n = 8;
   * on `Cone3D` the partners of fibre (0, 1) escape at rates 4 and 3 for n = 3..8 (3 and 5/3 at n = 2),
-    while on `FlatMeridian` every fibre's partners escape at equal rates.
+    while on `FlatMeridian` every fibre's partners escape at equal rates;
+  * the character transforms of Fibonacci, Ising, Rep(S3) and Rep(D4) cast indivisible shadows
+    (`fusion_shadow.py`; Fibonacci's only divider back is [[1 - phi, phi], [phi, 1 - phi]]).
 """
 import json
 import sys
@@ -40,6 +42,14 @@ def main():
     for n in (4, 8):
         r = rates[("FlatMeridian", n)]
         assert r["equal_fibres"] == r["fibres"]
+    import fusion_shadow as FS
+    fs = {r["ring"]: r for r in FS.certificate()}
+    for r in fs.values():
+        assert r["characters"] and r["stochastic"] and r["orthogonal"], r["ring"]
+        assert r["verdict"].startswith("indivisible"), r["ring"]
+    assert fs["Fibonacci"]["divider"] == [["1/2 + -1/2*sqrt5", "1/2 + 1/2*sqrt5"],
+                                          ["1/2 + 1/2*sqrt5", "1/2 + -1/2*sqrt5"]]
+    assert all(fs[k]["singular"] for k in ("Ising", "Rep(S3)", "Rep(D4)"))
     print(f"engine/dynamics: OK ({len(cases)} divider cases, {len(rates)} escape-rate rows, exact)")
 
 
