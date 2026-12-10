@@ -436,6 +436,29 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \leanok
   \uses{thm:em-spin-strata, thm:em-relational}
   In the family of $V_n$ ($2\times2$ Hermitian matrices over an algebra of dimension $k = n - 1$, dimension $N + kN(N-1)/2$ at size $N$), two copies are spanned by local products, $\dim = (n+1)^2$, exactly when $n = 1$ or $n = 3$; among $n \ge 2$ exactly $n = 3$. For the Kronecker composite the counts are exact: real $10$ against $9$ local products, complex $16 = 16$, quaternionic $136$ against $36$, missing $1, 0, 100$. Under the theorem of Barnum and Wilce (cited) a qubit of a locally tomographic Jordan theory is $V_3$, whose strata are $3+1$ Minkowski space.
+\section{The cone from an operational requirement}
+
+\begin{theorem}[Sufficiency forces the anticommutator]
+  \label{thm:em-sufficiency}
+  \lean{ObeliskV6.Forms.ResponseSufficiency.off_block, ObeliskV6.Forms.ResponseSufficiency.anticomm_blocks, ObeliskV6.Forms.ResponseSufficiency.sufficiency_forces, ObeliskV6.Forms.ResponseSufficiency.scalar_forces_sufficiency, ObeliskV6.Forms.ResponseSufficiency.compressed_effects, ObeliskV6.Forms.ResponseSufficiency.quadratic_law, ObeliskV6.Forms.ResponseSufficiency.gram_identity, ObeliskV6.Forms.ResponseSufficiency.three_port_bound, ObeliskV6.Forms.ResponseSufficiency.three_kernels_witness, ObeliskV6.Forms.ResponseSufficiency.certificate, ObeliskV6.Forms.ResponseSufficiency.centred_anticomm, ObeliskV6.Forms.ResponseSufficiency.differences_needed, ObeliskV6.Forms.ResponseSufficiency.nsq_closed, ObeliskV6.Forms.ResponseSufficiency.parallelogram_defect, ObeliskV6.Forms.ResponseSufficiency.defect_zero_iff}
+  \leanok
+  In any ring, with $U = P - Q$ for complementary idempotents and $V^2 = 1$: the compressions $PVP$, $QVQ$ are scalar (every internal state of an outcome gives the same next probabilities) exactly when $UV + VU = 2\kappa$, and then $P(b \mid a) = (1 + ab\kappa)/2$. The square of $\sum x_i U_i$ is $x^\top G x$; three ports satisfy $1 + 2G_{12}G_{23}G_{31} - \sum G^2 \ge 0$, and three valid kernels at $-9/10$ violate it. Two spectral values in the $m^2$ directions $A_i$, $A_i \pm A_j$ make the span a spin factor; the differences are needed. Without sufficiency the parallelogram defect is $4\Delta$, zero exactly under sufficiency.
+\end{theorem}
+
+\begin{theorem}[The two fields fold into the cone]
+  \label{thm:em-fold}
+  \lean{ObeliskV6.Bridges.FoldCone.fold_det, ObeliskV6.Bridges.FoldCone.tensor_split, ObeliskV6.Bridges.FoldCone.real_never_interior, ObeliskV6.Bridges.FoldCone.conj_real, ObeliskV6.Bridges.FoldCone.conj_norm, ObeliskV6.Bridges.FoldCone.real_norm, ObeliskV6.Bridges.FoldCone.conj_interior, ObeliskV6.Bridges.FoldCone.conj_boundary}
+  \leanok
+  \uses{thm:em-sufficiency}
+  $\det(uv^\top + vu^\top) = -[u\,v]^2$ and $2\,u \otimes v = S + [u\,v]\,\varepsilon$. Real pairs land in the exterior or on the boundary; a conjugate pair $u, \bar u$ has norm $4m^2$, $m = \operatorname{Im}(u_1 \bar u_2)$, and lands in the interior when $m \ne 0$.
+\end{theorem}
+
+\begin{theorem}[Finster's causal Lagrangian as a commutator norm]
+  \label{thm:em-causal-commutator}
+  \lean{ObeliskV6.Bridges.CausalCommutator.in_F_iff, ObeliskV6.Bridges.CausalCommutator.lagrangian_one, ObeliskV6.Bridges.CausalCommutator.bridge, ObeliskV6.Bridges.CausalCommutator.lagrangian_same_sign, ObeliskV6.Bridges.CausalCommutator.lagrangian_conjugate, ObeliskV6.Bridges.CausalCommutator.lagrangian_commutator, ObeliskV6.Bridges.CausalCommutator.involution_q, ObeliskV6.Bridges.CausalCommutator.collision_form, ObeliskV6.Bridges.CausalCommutator.four_port_g, ObeliskV6.Bridges.CausalCommutator.four_port_action, ObeliskV6.Bridges.CausalCommutator.action_min_iff, ObeliskV6.Bridges.CausalCommutator.lightlike_empty, ObeliskV6.Bridges.CausalCommutator.border_is_shared}
+  \leanok
+  \uses{thm:em-fold}
+  At spin dimension one over $\mathbb{R}^2$, $F$ is the exterior and boundary of the cone. For exterior $X$, $Y$ and $A = JX$, $B = JY$: $L(\operatorname{adj} X, Y) = \tfrac12 \max(0, q([A, B]))$, timelike exactly when $q([A,B]) > 0$; for involutions $L = 2\max(0, g^2 - 1)$, positive exactly for separated port pairs. $L/W^2 = 2^{-H_2} - 1/2$. On four ports the summed action is least exactly at the harmonic quadruple. There are no lightlike pairs; Finster's causal border is the shared-port relation, not the cone's boundary.
 \end{theorem}
 
 \section{Many cells: the gapped boundaries as maximal sets of dualities}

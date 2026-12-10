@@ -308,6 +308,18 @@ says the same.
   condition target (i) needs: positive-frequency quantization, and restricting the field's vacuum
   to the cell.
 
+- **The anticommutator from sufficiency; the fold.** Requiring that every internal state of an
+  outcome of `U` gives the same next probabilities for `V` (scalar compressions) is equivalent, in
+  any ring, to `UV + VU = 2κ`, with `P(b | a) = (1 + abκ)/2`; the Gram matrix of transition
+  probabilities is the metric, three ports must satisfy `1 + 2G₁₂G₂₃G₃₁ − ΣG² ≥ 0` (three valid
+  kernels at `−9/10` violate it); checking `Aᵢ` and `Aᵢ ± Aⱼ` for two spectral values (`m²`
+  directions) makes the span a spin factor, and the differences are needed; without sufficiency
+  the parallelogram defect is `4Δ` and vanishes exactly under sufficiency
+  (`Forms.ResponseSufficiency`). The two fields fold into the cone: `det(uvᵀ + vuᵀ) = −[u v]²`,
+  real pairs to the exterior, conjugate pairs to the interior, coincident pairs to the boundary
+  (`Bridges.FoldCone`). **Next:** the information reading of `Δ` (Information lane); the rest of
+  the sweep's items in order.
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket
@@ -2375,6 +2387,17 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 
 ### Further checkable statements (from a literature pass on causal fermion systems)
 - For `n = 1`, `H = ℂ²`: `F = {x : det x ≤ 0}`; the lightlike class is empty.
+- **Proved** (`Bridges.CausalCommutator`, definitions quoted from Finster–Kleiner in
+  `Cited.CausalFermion`): at spin dimension one over `ℝ²`, `F` is the exterior and boundary of the
+  cone of binary forms. For exterior `X`, `Y` and `A = JX`, `B = JY`, Finster's Lagrangian is
+  `L(adj X, Y) = ½ max(0, q([A, B]))`, timelike exactly when `q([A, B]) > 0`, and for involutions
+  `L = 2 max(0, g² − 1)`: positive exactly for separated port pairs. `L/W² = 2^{−H₂} − 1/2`, zero
+  at one bit. On four ports `(∞, 0, 1, −k)` the summed action `8(k + 1/k + k² + 1/k²)` is least,
+  `32`, exactly at the harmonic quadruple. **How the two notions differ:** Finster's causal classes
+  are relations between two points and there are no lightlike pairs here; the border between his
+  timelike and spacelike separation is `q([A, B]) = 0`, the derivation's shared-port relation, not
+  the cone's boundary (`det X = 0`), whose forms are points of `F`. **Next:** the causal action
+  principle itself (minimising over measures) on finitely many ports; the `n = 1` complex case.
 - Divisibility of 2×2 symmetric stochastic maps (now proved, `Dynamics.Divisible.sym2_divides_iff`);
   for a non-invertible fold, decide divisibility by linear programming,
   and find the smallest indivisible fold of a divisible process for `N = 2, 3`.

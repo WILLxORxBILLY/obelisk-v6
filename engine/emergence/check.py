@@ -780,6 +780,114 @@ def cert_null():
           f"P+- scale by a^(+-2); -J_minus makes P+ negative")
 
 
+def cert_sufficiency():
+    """Lean: ObeliskV6.Forms.ResponseSufficiency and ObeliskV6.Bridges.FoldCone. Exact rational
+    4 x 4 models: U = diag(1, 1, -1, -1); V a reflection with scalar compressions has
+    UV + VU = 2k, and one with non-scalar compressions does not; the three-port witness
+    G = -9/10 has det < 0; the spectral certificate's counterexample diag(1,0,0), diag(0,1,0); the
+    fold det S = -[u v]^2 and a conjugate pair's norm 4 m^2 > 0."""
+    from fractions import Fraction as Q
+    def mm(A, B):
+        n = len(A)
+        return [[sum(A[i][k] * B[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
+    def add(A, B):
+        return [[A[i][j] + B[i][j] for j in range(len(A))] for i in range(len(A))]
+    U = [[Q(1) if i == j else Q(0) for j in range(4)] for i in range(4)]
+    U[2][2] = U[3][3] = Q(-1)
+    # V = k U + s W with W anticommuting with U and W^2 = 1, k^2 + s^2 = 1: scalar compressions
+    k, s = Q(3, 5), Q(4, 5)
+    W = [[Q(0)] * 4 for _ in range(4)]
+    W[0][2] = W[2][0] = W[1][3] = W[3][1] = Q(1)
+    V = [[k * U[i][j] + s * W[i][j] for j in range(4)] for i in range(4)]
+    I4 = [[Q(1) if i == j else Q(0) for j in range(4)] for i in range(4)]
+    assert mm(V, V) == I4
+    AC = add(mm(U, V), mm(V, U))
+    assert AC == [[2 * k * I4[i][j] for j in range(4)] for i in range(4)]
+    # non-sufficient: different compression on the two states of outcome +
+    V2 = [[Q(0)] * 4 for _ in range(4)]
+    V2[0][0] = Q(1)
+    V2[1][3] = V2[3][1] = Q(1)
+    V2[2][2] = Q(-1)
+    assert mm(V2, V2) == I4
+    AC2 = add(mm(U, V2), mm(V2, U))
+    assert AC2[0][0] != AC2[1][1]
+    g = Q(-9, 10)
+    assert g * g < 1 and 1 + 2 * g ** 3 - 3 * g * g < 0 and 3 + 6 * g < 0
+    A, B = (1, 0, 0), (0, 1, 0)
+    D = tuple(a - b for a, b in zip(A, B))
+    assert len(set(A)) == 2 and len(set(B)) == 2 and len(set(a + b for a, b in zip(A, B))) == 2 and len(set(D)) == 3
+    n = 0
+    for u1 in range(-2, 3):
+        for u2 in range(-2, 3):
+            for v1 in range(-2, 3):
+                for v2 in range(-2, 3):
+                    S = [[2 * u1 * v1, u1 * v2 + u2 * v1], [u2 * v1 + u1 * v2, 2 * u2 * v2]]
+                    assert S[0][0] * S[1][1] - S[0][1] * S[1][0] == -(u1 * v2 - u2 * v1) ** 2
+                    n += 1
+    # conjugate pair u = (a + bi, c + di): norm 4 m^2, m = Im(u1 conj u2)
+    for (a, b, c, d) in [(1, 2, 3, -1), (0, 1, 1, 0), (2, 0, 1, 0)]:
+        u1, u2 = complex(a, b), complex(c, d)
+        bracket = u1 * u2.conjugate() - u2 * u1.conjugate()
+        mval = (u1 * u2.conjugate()).imag
+        assert -(bracket * bracket) == 4 * mval * mval
+    print(f"sufficiency: 4 x 4 model with scalar compressions has UV + VU = 2k, a non-sufficient one "
+          f"does not; G = -9/10 breaks three ports; {n} folds have det S = -[u v]^2; conjugate pairs "
+          f"have norm 4 m^2")
+
+
+def cert_causal():
+    """Lean: ObeliskV6.Bridges.CausalCommutator. Exact rational over a grid of real symmetric
+    X, Y with det < 0: det(adj X . Y) = det X det Y > 0; q([JX, JY]) = tr^2 - 4 det of adj X . Y;
+    Finster's n = 1 Lagrangian 1/2 (|l1| - |l2|)^2 equals 1/2 max(0, q) (eigenvalues from the
+    exact discriminant when it is a rational square, else a conjugate pair); four ports: action
+    8(k + 1/k + k^2 + 1/k^2) >= 32 with equality only at k = 1."""
+    from fractions import Fraction as Q
+    from itertools import product as prod
+    def mul(A, B):
+        return [[A[i][0] * B[0][j] + A[i][1] * B[1][j] for j in range(2)] for i in range(2)]
+    det = lambda M: M[0][0] * M[1][1] - M[0][1] * M[1][0]
+    tr = lambda M: M[0][0] + M[1][1]
+    adj = lambda M: [[M[1][1], -M[0][1]], [-M[1][0], M[0][0]]]
+    J = [[0, -1], [1, 0]]
+    def isqrt_q(x):
+        from math import isqrt
+        if x < 0:
+            return None
+        n, d = x.numerator, x.denominator
+        rn, rd = isqrt(n), isqrt(d)
+        return Q(rn, rd) if rn * rn == n and rd * rd == d else None
+    n = timelike = 0
+    vals = [Q(-2), Q(-1), Q(0), Q(1), Q(3)]
+    for x1, h1, z1, x2, h2, z2 in prod(vals, repeat=6):
+        X, Y = [[x1, h1], [h1, z1]], [[x2, h2], [h2, z2]]
+        if det(X) >= 0 or det(Y) >= 0:
+            continue
+        M = mul(adj(X), Y)
+        A, B = mul(J, X), mul(J, Y)
+        C = [[mul(A, B)[i][j] - mul(B, A)[i][j] for j in range(2)] for i in range(2)]
+        qC = -det(C)
+        assert det(M) == det(X) * det(Y) > 0
+        assert qC == tr(M) ** 2 - 4 * det(M)
+        disc = tr(M) ** 2 - 4 * det(M)
+        r = isqrt_q(disc)
+        if r is not None:
+            l1, l2 = (tr(M) + r) / 2, (tr(M) - r) / 2
+            L = (abs(l1) - abs(l2)) ** 2 / 2
+            assert L == max(Q(0), qC) / 2
+        else:
+            assert disc != 0
+            if disc > 0:
+                timelike += 1
+        n += 1
+    for k in [Q(1, 3), Q(1, 2), Q(1), Q(2), Q(7, 3)]:
+        a = 8 * (k + 1 / k + k * k + 1 / (k * k))
+        assert a >= 32 and (a == 32) == (k == 1)
+        g2, g3 = 1 + 2 / k, 1 + 2 * k
+        assert (g2 - 1) * (g3 - 1) == 4 and 2 * (g2 * g2 - 1) + 2 * (g3 * g3 - 1) == a
+    print(f"causal: {n} exterior pairs: det(adj X Y) > 0, q([JX, JY]) = disc(adj X Y), Finster's "
+          f"L = 1/2 max(0, q) where the eigenvalues are rational; four-port action least at k = 1")
+
+
 def main():
     try:
         cert_swaps()
@@ -797,6 +905,8 @@ def main():
         cert_null()
         import tomography
         tomography.run()
+        cert_sufficiency()
+        cert_causal()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1
