@@ -116,3 +116,38 @@ info: ObeliskV6.Analysis.Information.CutBits.quarter_iff {u : ℝ} (hu : 0 < u) 
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.Information.CutBits.quarter_iff
+
+/--
+info: def ObeliskV6.Analysis.Information.CutBits.cutArea : ℝ → ℕ → ℝ :=
+fun (u : ℝ) (k : ℕ) => u * (↑k : ℝ)
+-/
+#guard_msgs in
+#print ObeliskV6.Analysis.Information.CutBits.cutArea
+
+/--
+info: 'ObeliskV6.Analysis.Information.CutBits.eta_mul_cutArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.CutBits.eta_mul_cutArea
+
+/--
+info: ObeliskV6.Analysis.Information.CutBits.eta_mul_cutArea {u : ℝ} (hu : u ≠ 0) (k : ℕ) :
+  ObeliskV6.Analysis.Information.CutBits.eta u * ObeliskV6.Analysis.Information.CutBits.cutArea u k =
+    (↑k : ℝ) * Real.log 2
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.CutBits.eta_mul_cutArea
+
+/--
+info: 'ObeliskV6.Analysis.Information.CutBits.cutArea_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.CutBits.cutArea_rescale
+
+/--
+info: ObeliskV6.Analysis.Information.CutBits.cutArea_rescale (u c : ℝ) (k : ℕ) :
+  ObeliskV6.Analysis.Information.CutBits.cutArea (c ^ 2 * u) k =
+    c ^ 2 * ObeliskV6.Analysis.Information.CutBits.cutArea u k
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.CutBits.cutArea_rescale

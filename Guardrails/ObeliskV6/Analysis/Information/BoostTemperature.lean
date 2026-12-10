@@ -132,3 +132,101 @@ info: ObeliskV6.Analysis.Information.BoostTemperature.beta_onto {β : ℝ} (hβ 
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.Information.BoostTemperature.beta_onto
+
+/--
+info: 'ObeliskV6.Analysis.Information.BoostTemperature.rapidity_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.BoostTemperature.rapidity_half
+
+/--
+info: ObeliskV6.Analysis.Information.BoostTemperature.rapidity_half {r : ℝ} (h0 : -1 < r) (h1 : r < 1) :
+  r = Real.tanh (ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r / 2)
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.BoostTemperature.rapidity_half
+
+/--
+info: def ObeliskV6.Analysis.Information.BoostTemperature.Nmat : ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℝ :=
+fun (nx nz : ℝ) => !![nz, nx; nx, -nz]
+-/
+#guard_msgs in
+#print ObeliskV6.Analysis.Information.BoostTemperature.Nmat
+
+/--
+info: 'ObeliskV6.Analysis.Information.BoostTemperature.N_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.BoostTemperature.N_sq
+
+/--
+info: ObeliskV6.Analysis.Information.BoostTemperature.N_sq {nx nz : ℝ} (hn : nx ^ 2 + nz ^ 2 = 1) :
+  ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz *
+      ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz =
+    1
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.BoostTemperature.N_sq
+
+/--
+info: def ObeliskV6.Analysis.Information.BoostTemperature.gN : ℝ → ℝ → ℝ → Matrix (Fin 2) (Fin 2) ℝ :=
+fun (nx nz η : ℝ) =>
+  Real.cosh (η / 2) • 1 + Real.sinh (η / 2) • ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz
+-/
+#guard_msgs in
+#print ObeliskV6.Analysis.Information.BoostTemperature.gN
+
+/--
+info: 'ObeliskV6.Analysis.Information.BoostTemperature.boost_centre' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.BoostTemperature.boost_centre
+
+/--
+info: ObeliskV6.Analysis.Information.BoostTemperature.boost_centre {nx nz : ℝ} (hn : nx ^ 2 + nz ^ 2 = 1) (η : ℝ) :
+  ObeliskV6.Analysis.Information.BoostTemperature.gN nx nz η * (1 / 2) • 1 *
+      ObeliskV6.Analysis.Information.BoostTemperature.gN nx nz η =
+    (1 / 2) • (Real.cosh η • 1 + Real.sinh η • ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz)
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.BoostTemperature.boost_centre
+
+/--
+info: 'ObeliskV6.Analysis.Information.BoostTemperature.state_any_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.BoostTemperature.state_any_direction
+
+/--
+info: ObeliskV6.Analysis.Information.BoostTemperature.state_any_direction (nx nz η : ℝ) :
+  (1 / (2 * Real.cosh η)) •
+      (Real.cosh η • 1 + Real.sinh η • ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) =
+    (1 / 2) • (1 + Real.tanh η • ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz)
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.BoostTemperature.state_any_direction
+
+/--
+info: 'ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction
+
+/--
+info: ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (nx nz : ℝ) :
+  -Real.log ((1 + r) / 2) • (1 / 2) • (1 + ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) +
+      -Real.log ((1 - r) / 2) • (1 / 2) • (1 - ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) =
+    (-(Real.log ((1 + r) / 2) + Real.log ((1 - r) / 2)) / 2) • 1 -
+      (ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r / 2) •
+        ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4943 theorems, 2879 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4956 theorems, 2884 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1746 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 540 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 553 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -41172,7 +41172,7 @@ Definitions locked: `proj`.
 
 ### ObeliskV6.Analysis.Information.BoostTemperature
 `ObeliskV6/Analysis/Information/BoostTemperature.lean`
-Definitions locked: `boostPlus`, `boostMinus`.
+Definitions locked: `boostPlus`, `boostMinus`, `Nmat`, `gN`.
 - `ObeliskV6.Analysis.Information.BoostTemperature.boost_t` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -41229,6 +41229,46 @@ Definitions locked: `boostPlus`, `boostMinus`.
   ```lean
   ObeliskV6.Analysis.Information.BoostTemperature.beta_onto {β : ℝ} (hβ : 0 ≤ β) :
     ∃ (r : ℝ), 0 ≤ r ∧ r < 1 ∧ ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r = β
+  ```
+- `ObeliskV6.Analysis.Information.BoostTemperature.rapidity_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.rapidity_half {r : ℝ} (h0 : -1 < r) (h1 : r < 1) :
+    r = Real.tanh (ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r / 2)
+  ```
+- `ObeliskV6.Analysis.Information.BoostTemperature.N_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.N_sq {nx nz : ℝ} (hn : nx ^ 2 + nz ^ 2 = 1) :
+    ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz *
+        ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz =
+      1
+  ```
+- `ObeliskV6.Analysis.Information.BoostTemperature.boost_centre` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.boost_centre {nx nz : ℝ} (hn : nx ^ 2 + nz ^ 2 = 1) (η : ℝ) :
+    ObeliskV6.Analysis.Information.BoostTemperature.gN nx nz η * (1 / 2) • 1 *
+        ObeliskV6.Analysis.Information.BoostTemperature.gN nx nz η =
+      (1 / 2) • (Real.cosh η • 1 + Real.sinh η • ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz)
+  ```
+- `ObeliskV6.Analysis.Information.BoostTemperature.state_any_direction` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.state_any_direction (nx nz η : ℝ) :
+    (1 / (2 * Real.cosh η)) •
+        (Real.cosh η • 1 + Real.sinh η • ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) =
+      (1 / 2) • (1 + Real.tanh η • ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz)
+  ```
+- `ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (nx nz : ℝ) :
+    -Real.log ((1 + r) / 2) • (1 / 2) • (1 + ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) +
+        -Real.log ((1 - r) / 2) • (1 / 2) • (1 - ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) =
+      (-(Real.log ((1 + r) / 2) + Real.log ((1 - r) / 2)) / 2) • 1 -
+        (ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r / 2) •
+          ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz
   ```
 
 ### ObeliskV6.Analysis.Information.FiniteWedge
@@ -41859,4 +41899,76 @@ Definitions locked: `pi`, `ind`, `joint`, `w`.
           (ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p r t)) o
           (ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p r t)) =
       0
+  ```
+
+### ObeliskV6.Analysis.Information.CutBits
+`ObeliskV6/Analysis/Information/CutBits.lean`
+Definitions locked: `one_bit_nats`, `eta`, `cutArea`.
+- `ObeliskV6.Analysis.Information.CutBits.bits_le_cells` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.bits_le_cells {n : ℕ}
+    {L : Submodule (ZMod 2) (ObeliskV6.Analysis.Information.AreaLawN.V n)}
+    (hiso :
+      ∀ v ∈ L,
+        ∀ w ∈ L,
+          ((ObeliskV6.Analysis.Information.AreaLawN.omega n :
+                    ObeliskV6.Analysis.Information.AreaLawN.V n →
+                      ObeliskV6.Analysis.Information.AreaLawN.V n →ₗ[ZMod 2] ZMod 2)
+                  v :
+                ObeliskV6.Analysis.Information.AreaLawN.V n → ZMod 2)
+              w =
+            0)
+    (hdim : Module.finrank (ZMod 2) ↥L = n) (A : Finset (Fin n)) :
+    (↑A.card : ℤ) - (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n A)) : ℤ) ≤
+        (↑A.card : ℤ) ∧
+      (↑A.card : ℤ) - (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n A)) : ℤ) ≤
+        (↑Aᶜ.card : ℤ)
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.nats_per_cell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.nats_per_cell {S k : ℕ} (hk : 0 < k) (hS : S ≤ k) :
+    (↑S : ℝ) * ObeliskV6.Analysis.Information.CutBits.one_bit_nats / (↑k : ℝ) ≤
+        ObeliskV6.Analysis.Information.CutBits.one_bit_nats ∧
+      ((↑S : ℝ) * ObeliskV6.Analysis.Information.CutBits.one_bit_nats / (↑k : ℝ) =
+          ObeliskV6.Analysis.Information.CutBits.one_bit_nats ↔
+        S = k)
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.eta_def` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.eta_def (u : ℝ) : ObeliskV6.Analysis.Information.CutBits.eta u = Real.log 2 / u
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.eta_rescale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.eta_rescale {u c : ℝ} (hu : u ≠ 0) (hc : c ≠ 0) :
+    ObeliskV6.Analysis.Information.CutBits.eta (c ^ 2 * u) = ObeliskV6.Analysis.Information.CutBits.eta u / c ^ 2
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.eta_onto` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.eta_onto {η : ℝ} (hη : 0 < η) :
+    ∃ (u : ℝ), 0 < u ∧ ObeliskV6.Analysis.Information.CutBits.eta u = η
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.quarter_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.quarter_iff {u : ℝ} (hu : 0 < u) :
+    ObeliskV6.Analysis.Information.CutBits.eta u = 1 / 4 ↔ u = 4 * Real.log 2
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.eta_mul_cutArea` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.eta_mul_cutArea {u : ℝ} (hu : u ≠ 0) (k : ℕ) :
+    ObeliskV6.Analysis.Information.CutBits.eta u * ObeliskV6.Analysis.Information.CutBits.cutArea u k =
+      (↑k : ℝ) * Real.log 2
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.cutArea_rescale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.cutArea_rescale (u c : ℝ) (k : ℕ) :
+    ObeliskV6.Analysis.Information.CutBits.cutArea (c ^ 2 * u) k =
+      c ^ 2 * ObeliskV6.Analysis.Information.CutBits.cutArea u k
   ```
