@@ -1,0 +1,212 @@
+% Games between the two fields: the evolutionary game theory of the boundary.
+\chapter{Games between the two fields}
+
+This chapter puts in order the games built on the boundary between the two fields. A game is a reading: it adds a payoff to the invariants, and each module says so. Lean core only, except where a section says Mathlib. The order follows the construction: game tables and their cohomology; the swap of the two fields; the boundary as the rest set of a decision game; the replicator and what it conserves; agents as pairs of ports and the games they play; the commutator-flow answer; the cubic of a two-port game and the plane of a three-strategy game.
+
+\section{Game tables and the triangle-sum criterion}
+
+\begin{definition}[Zero-sum, common-interest and gradient tables]
+  \label{def:gm-tables}
+  \lean{Obelisk.Games.ZeroSum, Obelisk.Games.CommonInterest, Obelisk.Games.Gradient, Obelisk.Games.IsPotential, Obelisk.Games.triangle, Obelisk.Games.cob}
+  \leanok
+  A game table $A$ gives the payoff $A_{ij}$ to strategy $i$ against $j$. It is zero-sum when $A_{ij} + A_{ji} = 0$, of common interest when $A_{ij} = A_{ji}$, and a gradient when $A_{ij} = r_i - r_j$ for one rating $r$. Its triangle sum is $A_{ij} + A_{jk} + A_{ki}$; read as a 1-cochain on the full simplex its coboundary is $A_{jk} - A_{ik} + A_{ij}$.
+\end{definition}
+
+\begin{theorem}[The cocycle criterion]
+  \label{thm:gm-cocycle}
+  \lean{Obelisk.Games.gradient_iff_cocycle, Obelisk.Games.cocycle_iff_coboundary, Obelisk.Games.potential_zeroSum_gradient, Obelisk.Games.rps_not_gradient, Obelisk.Games.two_strategies_gradient}
+  \leanok
+  \uses{def:gm-tables}
+  A table is a gradient exactly when every triangle sum vanishes: the full simplex has no first cohomology. A zero-sum symmetric game has an exact potential exactly when its table is a gradient. Rock--paper--scissors has triangle sum $3$, so no rating decides it; on two strategies every zero-sum table is a gradient.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  Triangles $(i,i,i)$ and $(i,i,j)$ force zero diagonal and antisymmetry; then $r_i = A_{is}$ for a fixed $s$.
+\end{proof}
+
+\begin{theorem}[The transitive and cyclic parts]
+  \label{thm:gm-split}
+  \lean{Obelisk.Games.rating, Obelisk.Games.cyc, Obelisk.Games.cyc_row_zero, Obelisk.Games.split_orthogonal, Obelisk.Games.triangle_sees_cyc, Obelisk.Games.gradient_iff_cyc_zero, Obelisk.Games.flat_iff_cyc_zero, Obelisk.Games.sub_cyc_coboundary, Obelisk.Games.cyc_flat_iff_zero}
+  \leanok
+  \uses{thm:gm-cocycle}
+  Every zero-sum table on $n$ strategies is the gradient of its mean-payoff rating plus a cyclic part with zero row sums, the two orthogonal. Triangle sums see only the cyclic part, and the table minus its cyclic part is the coboundary of its rating on the boundary's intervals.
+\end{theorem}
+
+\section{The swap of the two fields}
+
+\begin{theorem}[Zero-sum is odd, common interest is even]
+  \label{thm:gm-swap}
+  \lean{Obelisk.Games.zeroSum_iff_odd, Obelisk.Games.commonInterest_iff_even, Obelisk.Games.split_game, Obelisk.Games.split_unique, Obelisk.Games.zeroSum_draw_on_boundary, Obelisk.Games.odd_iff_zeroSum, Obelisk.Games.endpoint_sees_gradient}
+  \leanok
+  \uses{thm:gm-cocycle}
+  Each field chooses a setpoint depth; the play is a point and the boundary is where the two choices agree. A payoff is zero-sum between the fields exactly when it is odd under the swap, of common interest exactly when even, and every payoff splits uniquely into the two. A zero-sum game is a draw on the boundary. A zero-sum table is fixed by its endpoint totals exactly when it is a gradient: the totals see the transitive part and lose the cyclic part.
+\end{theorem}
+
+\section{The boundary as a rest set}
+
+\begin{theorem}[Measure or guess]
+  \label{thm:gm-measure-guess}
+  \lean{Obelisk.Games.half_trace_norm, Obelisk.Games.value_zero_iff_inK, Obelisk.Games.value_exterior_eq_departure, Obelisk.Games.value_zero_iff_boundary, Obelisk.Games.step_rest_iff, Obelisk.Games.rest_iff_boundary}
+  \leanok
+  Guessing pays $|D|$ and measuring pays the base norm $\max(|D|, k|v|)$, half the trace norm of a matrix with eigenvalues $D \pm kv$. The value of measuring is zero exactly on the convex cone and is the departure at an exterior site, so a population of measurers and guessers is at rest at a mixed share exactly on the boundary.
+\end{theorem}
+
+\section{The replicator and what it conserves}
+
+\begin{theorem}[The zero-sum replicator conserves relative entropy (Mathlib)]
+  \label{thm:gm-replicator}
+  \lean{ObeliskV6.Analysis.Games.quad_zero, ObeliskV6.Analysis.Games.rest_pairing_zero, ObeliskV6.Analysis.Games.potential_const, ObeliskV6.Analysis.Games.relEnt_const}
+  \leanok
+  \uses{def:gm-tables}
+  In a zero-sum game the mean payoff is zero, and along the replicator flow the relative entropy of an interior rest point to the population is constant.
+\end{theorem}
+
+\begin{theorem}[The replicator step is Bayes' rule]
+  \label{thm:gm-bayes}
+  \lean{Obelisk.Games.repStep_eq_posterior, Obelisk.Games.repStep_sum, Obelisk.Games.repStep_comp, Obelisk.Games.repStep_const}
+  \leanok
+  One replicator step with a fitness that does not depend on the population is Bayes' rule; two steps are one step with the product fitness; an equal fitness leaves the population where it is.
+\end{theorem}
+
+\begin{theorem}[Kelly growth is a channel rate (Mathlib)]
+  \label{thm:gm-kelly}
+  \lean{ObeliskV6.Analysis.Games.growth_gap, ObeliskV6.Analysis.Games.kelly_optimal, ObeliskV6.Analysis.Games.kelly_unique, ObeliskV6.Analysis.Games.sideInfo_gain}
+  \leanok
+  \uses{thm:gm-bayes}
+  Staking fractions $b$ grows slower than staking the law $p$ by exactly the relative entropy of $p$ to $b$. Seeing a side reading before betting raises the best growth by exactly the shared information of the outcome and the reading; the informed bettor stakes the posterior, a replicator step.
+\end{theorem}
+
+\section{Two-port games}
+
+\begin{theorem}[The stable set follows the swap]
+  \label{thm:gm-two-port}
+  \lean{Obelisk.Games.IsESS, Obelisk.Games.portSwap, Obelisk.Games.ess_portSwap, Obelisk.Games.unique_ess_half, Obelisk.Games.share_ess_iff, Obelisk.Games.cell_ess_iff}
+  \leanok
+  \uses{thm:gm-swap}
+  A two-port game is a symmetric game on the two ports. Exchanging the ports sends the stable set to its image under $s \mapsto 1 - s$. In a game the exchange fixes, a unique stable share is $\tfrac12$; at every exterior cell the radial and vertical arms are equal, so the port-sharing game's stable set is exactly $\{\tfrac12\}$.
+\end{theorem}
+
+\section{Agents as pairs of ports}
+
+\begin{theorem}[A population is a graph]
+  \label{thm:gm-port-graph}
+  \lean{Obelisk.Games.Agent.same_iff, Obelisk.Games.Agent.two_shared_same, Obelisk.Games.Agent.shareOne_unique, Obelisk.Games.Agent.mixAt_flip, Obelisk.Games.flip_ess}
+  \leanok
+  \uses{thm:em-pairs, thm:gm-two-port}
+  An agent is an unordered pair of distinct directions; a population is a graph with ports as vertices and agents as edges. Two different agents share at most one port. An agent's two strategies are its two ports, and reading it the other way round is the exchange of ports.
+\end{theorem}
+
+\begin{theorem}[Congestion on ports]
+  \label{thm:gm-congestion}
+  \lean{Obelisk.Games.rosenthal, Obelisk.Games.half_rest_iff, Obelisk.Games.half_breaks_along_cycles}
+  \leanok
+  \uses{thm:gm-port-graph}
+  An agent pays the number of agents on the port it uses. One agent's change of port changes $\sum_v \mathrm{load}(v)^2$ by twice its change of cost: an exact potential game. The half-and-half mix rests exactly when every agent joins two ports of equal degree, and along a cycle of agents the replicator field points away from it: a cycle settles on one of its two orientations.
+\end{theorem}
+
+\begin{theorem}[What a shared port is worth (Mathlib)]
+  \label{thm:gm-port-kelly}
+  \lean{ObeliskV6.Analysis.Games.known_gain, ObeliskV6.Analysis.Games.shared_port_worth, ObeliskV6.Analysis.Games.shared_port_half, ObeliskV6.Analysis.Games.independent_worth_zero}
+  \leanok
+  \uses{thm:gm-kelly, thm:gm-port-graph}
+  A neighbour sharing a port reads the agent's outcome itself, so a shared port is worth the whole entropy of the agent's choice of port, one bit at the half-and-half mix; an independent reading is worth nothing.
+\end{theorem}
+
+\section{Cross-ratio payoffs}
+
+\begin{theorem}[Cross-ratio payoffs are projective invariants of common interest]
+  \label{thm:gm-cross-ratio}
+  \lean{ObeliskV6.Bridges.Games.CrossRatio.bracket_apply, ObeliskV6.Bridges.Games.CrossRatio.crossRatio_apply, ObeliskV6.Bridges.Games.CrossRatio.crossRatio_swap, ObeliskV6.Bridges.Games.CrossRatio.crossNum_flip, ObeliskV6.Bridges.Games.CrossRatio.crossTable_commonInterest, ObeliskV6.Bridges.Games.CrossRatio.crossTable_zeroSum_iff}
+  \leanok
+  \uses{thm:em-cross-ratio, thm:gm-cocycle}
+  A payoff that is a function of the cross-ratio of two agents' ports is unchanged by every projective change. Exchanging the agents leaves the cross-ratio unchanged, so such games are of common interest with no zero-sum and no cyclic part; reading one agent the other way round inverts the cross-ratio.
+\end{theorem}
+
+\begin{theorem}[The harmonic case: each agent exchanges the other's ports]
+  \label{thm:gm-harmonic}
+  \lean{ObeliskV6.Bridges.Games.CrossRatio.portElement_fixes, ObeliskV6.Bridges.Games.CrossRatio.portElement_sq, ObeliskV6.Bridges.Games.CrossRatio.harmonic_iff, ObeliskV6.Bridges.Games.CrossRatio.harmonic_mutual, ObeliskV6.Bridges.Games.CrossRatio.dualities_harmonic, ObeliskV6.Bridges.Games.CrossRatio.agents_share_one}
+  \leanok
+  \uses{thm:gm-cross-ratio, thm:em-harmonic, thm:em-shared-port}
+  The agent with ports $c, d$ sends the port $a$ of another agent to its other port $b$ exactly when the cross-ratio is $-1$, and mutually. The agents of the harmonic quadruple are $-Z$ and $-2X$. Two agents with one port in common share exactly one port, so their commutator is a nonzero boundary element.
+\end{theorem}
+
+\section{Three agents, linking and the triangle}
+
+\begin{theorem}[The cyclic part of a three-agent game is the triangle term]
+  \label{thm:gm-triangle}
+  \lean{Obelisk.Games.triple_star, Obelisk.Games.triple_triangle, Obelisk.Games.cyc_three, Obelisk.Games.medium_gradient_iff, Obelisk.Games.star_gradient, Obelisk.Games.triangle_not_gradient}
+  \leanok
+  \uses{thm:em-ladder, thm:gm-split}
+  The triple number $\operatorname{tr}(A[B,C])$ of three agents is zero on a star and $-8[a,b][b,c][c,a]$ on a triangle. On three strategies the cyclic part of every zero-sum table is its triangle sum over $3$ times rock--paper--scissors. The game in which each pair plays through the third is a coboundary exactly on a star; a population's game is a coboundary exactly when its graph of agents has no triangle (exact certificate).
+\end{theorem}
+
+\begin{theorem}[Shared, linked, unlinked]
+  \label{thm:gm-linking}
+  \lean{Obelisk.Games.contact_symm, Obelisk.Games.contactTable_commonInterest, Obelisk.Games.swapFixed_ess_iff, Obelisk.Games.pair_contact_ess_iff, Obelisk.Games.orientation_free_field}
+  \leanok
+  \uses{thm:em-linking, thm:gm-two-port, thm:gm-congestion}
+  A game read from the contact of two agents is of common interest. Two agents coexist at half and half exactly when their contact pays more than sharing. A payoff that does not depend on which port an agent uses leaves the congestion field unchanged, so linking changes no rest.
+\end{theorem}
+
+\begin{theorem}[The triangle flow keeps relative entropy (Mathlib)]
+  \label{thm:gm-triangle-flow}
+  \lean{ObeliskV6.Analysis.Games.triangleTable_zeroSum, ObeliskV6.Analysis.Games.uniform_rest, ObeliskV6.Analysis.Games.triangle_relEnt_const, ObeliskV6.Analysis.Games.star_still}
+  \leanok
+  \uses{thm:gm-triangle, thm:gm-replicator}
+  The triangle game is the triple number times the cyclic table; its replicator conserves the relative entropy of the even mix; on a star nothing moves.
+\end{theorem}
+
+\section{Is the replicator a commutator flow?}
+
+\begin{theorem}[Only when a port's advantage ignores the population]
+  \label{thm:gm-commutator}
+  \lean{ObeliskV6.Bridges.Games.Commutator.sq_rate, ObeliskV6.Bridges.Games.Commutator.fix_rate, ObeliskV6.Bridges.Games.Commutator.bracket_rate, ObeliskV6.Bridges.Games.Commutator.point_rate, ObeliskV6.Bridges.Games.Commutator.commutator_iff, ObeliskV6.Bridges.Games.Commutator.commutator_B_commutes}
+  \leanok
+  \uses{thm:em-four-parts, thm:gm-two-port}
+  Along $\dot A = [A, B]$ the square of $A$ and $\operatorname{tr}(AB)$ are constant and the ports move by $-B$. Some $B$ moves an agent's mix exactly as the two-port replicator does exactly when $a - b - c + d = 0$, and then $B$ commutes with the agent; with an interior rest point no $B$ does.
+\end{theorem}
+
+\begin{theorem}[Two splits, and the population]
+  \label{thm:gm-two-splits}
+  \lean{ObeliskV6.Bridges.Games.Commutator.portSwap_conj, ObeliskV6.Bridges.Games.Commutator.zeroSum_iff_J, ObeliskV6.Bridges.Games.Commutator.commonInterest_iff_J, ObeliskV6.Bridges.Games.Commutator.zeroSum_portSwap_odd, ObeliskV6.Bridges.Games.Commutator.commutant_split, ObeliskV6.Bridges.Games.Commutator.total_still, ObeliskV6.Bridges.Games.Commutator.pair_rate, ObeliskV6.Bridges.Games.Commutator.triple_rate}
+  \leanok
+  \uses{thm:gm-commutator, thm:gm-swap, thm:gm-triangle}
+  Exchanging an agent's ports is conjugation by the exterior element $X$; zero-sum against common interest is the split by the interior element $J$. A population moving by the commutator with its sum keeps the sum, every $\operatorname{tr}(A_iA_j)$ and every triple number: commutator flows are symmetries of every port game.
+\end{theorem}
+
+\section{The cubic of a game}
+
+\begin{theorem}[Three rest points and a pole]
+  \label{thm:gm-cubic}
+  \lean{Obelisk.Games.rest_cubic, Obelisk.Games.cubic_zero_iff, Obelisk.Games.disc_square, Obelisk.Games.third_cases, Obelisk.Games.interior_iff_linked, Obelisk.Games.forms_one_class, Obelisk.Games.game_cross_ratio, Obelisk.Games.cross_portSwap}
+  \leanok
+  \uses{thm:gm-two-port, thm:em-linking, thm:gm-commutator}
+  The two-port replicator is $xy(px + qy)/(x + y)$ with $p = a - c$, $q = b - d$. Its discriminant is $(pq)^2$. The third rest point is a mix exactly when the agents $\{\text{ports}\}$ and $\{\text{rest point}, \text{pole}\}$ are linked. As forms all games with three distinct rest points are alike; with the pole the four points carry the cross-ratio $p/q$, so two-port games form a one-parameter family.
+\end{theorem}
+
+\begin{theorem}[Stability from the pole]
+  \label{thm:gm-cubic-stability}
+  \lean{Obelisk.Games.kappa_bracket, Obelisk.Games.rate_at_rest, Obelisk.Games.kappa_parts, Obelisk.Games.hessian_disc, Obelisk.Games.hessian_scale, ObeliskV6.Analysis.Games.kl_rate}
+  \leanok
+  \uses{thm:gm-cubic, thm:gm-two-splits}
+  The interior rest point is stable exactly when $\kappa = p - q$, the bracket of the third root with the pole, is negative. The zero-sum part never decides it; the Hessian is definite for every game and blind to the sign. The relative entropy to the rest point changes at $\kappa (s - s^*)^2$ (Mathlib).
+\end{theorem}
+
+\section{Three strategies on the plane}
+
+\begin{theorem}[Seven rest points, five invariants]
+  \label{thm:gm-three-strategy}
+  \lean{ObeliskV6.Bridges.Games.ThreeStrategy.rest_iff, ObeliskV6.Bridges.Games.ThreeStrategy.corner_rest, ObeliskV6.Bridges.Games.ThreeStrategy.edge_cubic, ObeliskV6.Bridges.Games.ThreeStrategy.interior_rest, ObeliskV6.Bridges.Games.ThreeStrategy.shift_rest, ObeliskV6.Bridges.Games.ThreeStrategy.reconstruct}
+  \leanok
+  \uses{thm:gm-cubic, thm:em-three}
+  The rest points of a three-strategy game are the fixed points of the quadratic map $x \mapsto x \circ Ax$: three corners, one on each edge (that edge's cubic) and one inside. The pole is the line $x_1 + x_2 + x_3 = 0$. The three edge cross-ratios and the two coordinates of the interior rest point fix the game up to scale.
+\end{theorem}
+
+\begin{theorem}[Rock--paper--scissors in the $n = 3$ invariants]
+  \label{thm:gm-rps}
+  \lean{ObeliskV6.Bridges.Games.ThreeStrategy.rps_product_rate, ObeliskV6.Bridges.Games.ThreeStrategy.product_invariants, ObeliskV6.Bridges.Games.ThreeStrategy.not_commutator, ObeliskV6.Bridges.Games.ThreeStrategy.rps_moves, ObeliskV6.Bridges.Games.ThreeStrategy.inside_iff_linked}
+  \leanok
+  \uses{thm:gm-three-strategy, thm:gm-commutator, thm:em-three}
+  Rock--paper--scissors conserves $x_1x_2x_3 = m^3 - ms + d$, written in the invariants $s$ and $d$ of the population's traceless part, and is not a commutator flow of the rung $n = 3$. The interior rest point is inside the triangle exactly when it is linked on two edges.
+\end{theorem}
