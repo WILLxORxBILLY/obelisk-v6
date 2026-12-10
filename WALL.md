@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3021 theorems, 1681 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3101 theorems, 1732 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1740 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 497 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 577 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 388 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 196 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -17965,6 +17965,666 @@ Definitions locked: `other`, `IsShadow`, `sgnR`, `ramond`.
       ObeliskV6.Forms.RamondSign.ramond ObeliskV6.Forms.CodePair.enriques [0, 0, 2, 0] ObeliskV6.Forms.RamondSign.other
           [2, 0, 0, 0] =
         -8
+  ```
+
+### ObeliskV6.Forms.HarmonicQuadruple
+`ObeliskV6/Forms/HarmonicQuadruple.lean`
+Definitions locked: `M2`, `mul`, `neg`, `tr`, `one`, `X`, `Z`, `Sends`, `Same`, `zero`, `infty`, `one`, `pt`, `det`, `toRat`, `bracket`, `apply`, `Word`, `bv`, `mul`, `one`, `inv`, `allWords`, `Mpow`, `matrix`, `wX`, `wZ`, `wXZ`, `CliffordC`, `mulC`, `qc`, `mulComm`, `CommState`, `Valid`, `x`, `z`, `rho`.
+- `ObeliskV6.Forms.HarmonicQuadruple.X_sq` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.X_sq :
+    ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.X = ObeliskV6.Forms.HarmonicQuadruple.M2.one
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.Z_sq` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.Z_sq :
+    ObeliskV6.Forms.HarmonicQuadruple.Z.mul ObeliskV6.Forms.HarmonicQuadruple.Z = ObeliskV6.Forms.HarmonicQuadruple.M2.one
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.lifts_anticommute` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.lifts_anticommute :
+    ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.Z =
+      (ObeliskV6.Forms.HarmonicQuadruple.Z.mul ObeliskV6.Forms.HarmonicQuadruple.X).neg
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.lifts_do_not_commute` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.lifts_do_not_commute :
+    ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.Z ≠
+      ObeliskV6.Forms.HarmonicQuadruple.Z.mul ObeliskV6.Forms.HarmonicQuadruple.X
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.XZ_sq` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.XZ_sq :
+    (ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.Z).mul
+        (ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.Z) =
+      ObeliskV6.Forms.HarmonicQuadruple.M2.one.neg
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.neither_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.neither_forced (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (c : Rat)
+    (hM : ObeliskV6.Forms.HarmonicQuadruple.det M ≠ 0)
+    (h0 :
+      ObeliskV6.Forms.HarmonicQuadruple.Sends M ObeliskV6.Forms.HarmonicQuadruple.zero
+        ObeliskV6.Forms.HarmonicQuadruple.zero)
+    (hi :
+      ObeliskV6.Forms.HarmonicQuadruple.Sends M ObeliskV6.Forms.HarmonicQuadruple.infty
+        ObeliskV6.Forms.HarmonicQuadruple.infty)
+    (h1 :
+      ObeliskV6.Forms.HarmonicQuadruple.Sends M ObeliskV6.Forms.HarmonicQuadruple.one
+        (ObeliskV6.Forms.HarmonicQuadruple.pt c))
+    (hc :
+      ObeliskV6.Forms.HarmonicQuadruple.Sends M (ObeliskV6.Forms.HarmonicQuadruple.pt c)
+        ObeliskV6.Forms.HarmonicQuadruple.one)
+    (hne : c ≠ 1) : c = -1
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.cross_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.cross_ratio :
+    ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.zero
+            ObeliskV6.Forms.HarmonicQuadruple.one *
+          ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.infty
+            (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) =
+        -(ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.zero
+              (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) *
+            ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.infty
+              ObeliskV6.Forms.HarmonicQuadruple.one) ∧
+      ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.zero
+            (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) *
+          ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.infty
+            ObeliskV6.Forms.HarmonicQuadruple.one ≠
+        0
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.first_swap_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.first_swap_forced (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (h0 :
+      ObeliskV6.Forms.HarmonicQuadruple.Sends M ObeliskV6.Forms.HarmonicQuadruple.zero
+        ObeliskV6.Forms.HarmonicQuadruple.zero)
+    (hi :
+      ObeliskV6.Forms.HarmonicQuadruple.Sends M ObeliskV6.Forms.HarmonicQuadruple.infty
+        ObeliskV6.Forms.HarmonicQuadruple.infty)
+    (h1 :
+      ObeliskV6.Forms.HarmonicQuadruple.Sends M ObeliskV6.Forms.HarmonicQuadruple.one
+        (ObeliskV6.Forms.HarmonicQuadruple.pt (-1))) :
+    M.b = 0 ∧ M.c = 0 ∧ M.d = -M.a
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.second_swap_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.second_swap_forced (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (h0 :
+      ObeliskV6.Forms.HarmonicQuadruple.Sends M ObeliskV6.Forms.HarmonicQuadruple.zero
+        ObeliskV6.Forms.HarmonicQuadruple.infty)
+    (hi :
+      ObeliskV6.Forms.HarmonicQuadruple.Sends M ObeliskV6.Forms.HarmonicQuadruple.infty
+        ObeliskV6.Forms.HarmonicQuadruple.zero)
+    (h1 :
+      ObeliskV6.Forms.HarmonicQuadruple.Sends M ObeliskV6.Forms.HarmonicQuadruple.one
+        ObeliskV6.Forms.HarmonicQuadruple.one) :
+    M.a = 0 ∧
+      M.d = 0 ∧
+        M.c = M.b ∧
+          ObeliskV6.Forms.HarmonicQuadruple.Sends M (ObeliskV6.Forms.HarmonicQuadruple.pt (-1))
+            (ObeliskV6.Forms.HarmonicQuadruple.pt (-1))
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.swaps_realised` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.swaps_realised :
+    ObeliskV6.Forms.HarmonicQuadruple.Sends (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.Z)
+        ObeliskV6.Forms.HarmonicQuadruple.zero ObeliskV6.Forms.HarmonicQuadruple.zero ∧
+      ObeliskV6.Forms.HarmonicQuadruple.Sends
+          (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.Z)
+          ObeliskV6.Forms.HarmonicQuadruple.infty ObeliskV6.Forms.HarmonicQuadruple.infty ∧
+        ObeliskV6.Forms.HarmonicQuadruple.Sends
+            (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.Z)
+            ObeliskV6.Forms.HarmonicQuadruple.one (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) ∧
+          ObeliskV6.Forms.HarmonicQuadruple.Sends
+              (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.Z)
+              (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) ObeliskV6.Forms.HarmonicQuadruple.one ∧
+            ObeliskV6.Forms.HarmonicQuadruple.Sends
+                (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.X)
+                ObeliskV6.Forms.HarmonicQuadruple.zero ObeliskV6.Forms.HarmonicQuadruple.infty ∧
+              ObeliskV6.Forms.HarmonicQuadruple.Sends
+                  (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.X)
+                  ObeliskV6.Forms.HarmonicQuadruple.infty ObeliskV6.Forms.HarmonicQuadruple.zero ∧
+                ObeliskV6.Forms.HarmonicQuadruple.Sends
+                    (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.X)
+                    ObeliskV6.Forms.HarmonicQuadruple.one ObeliskV6.Forms.HarmonicQuadruple.one ∧
+                  ObeliskV6.Forms.HarmonicQuadruple.Sends
+                    (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.X)
+                    (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) (ObeliskV6.Forms.HarmonicQuadruple.pt (-1))
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.swaps_commute_projectively` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.swaps_commute_projectively (p : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.Same
+      (ObeliskV6.Forms.HarmonicQuadruple.apply
+        (ObeliskV6.Forms.HarmonicQuadruple.toRat
+          (ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.Z))
+        p)
+      (ObeliskV6.Forms.HarmonicQuadruple.apply
+        (ObeliskV6.Forms.HarmonicQuadruple.toRat
+          (ObeliskV6.Forms.HarmonicQuadruple.Z.mul ObeliskV6.Forms.HarmonicQuadruple.X))
+        p)
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.word_mul_matrix` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.word_mul_matrix :
+    (ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (w : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+        ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (w' : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+          (w.mul w').matrix == w.matrix.mul w'.matrix) =
+      true
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.word_matrix_injective` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.word_matrix_injective :
+    (ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (w : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+        ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (w' : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+          (w.matrix == w'.matrix) == (w == w')) =
+      true
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.word_all` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.word_all (w : ObeliskV6.Forms.HarmonicQuadruple.Word) :
+    w ∈ ObeliskV6.Forms.HarmonicQuadruple.allWords
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.word_group` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.word_group :
+    (∀ (a b c : ObeliskV6.Forms.HarmonicQuadruple.Word), (a.mul b).mul c = a.mul (b.mul c)) ∧
+      (∀ (a : ObeliskV6.Forms.HarmonicQuadruple.Word),
+          ObeliskV6.Forms.HarmonicQuadruple.Word.one.mul a = a ∧ a.mul ObeliskV6.Forms.HarmonicQuadruple.Word.one = a) ∧
+        ∀ (a : ObeliskV6.Forms.HarmonicQuadruple.Word),
+          a.mul a.inv = ObeliskV6.Forms.HarmonicQuadruple.Word.one ∧
+            a.inv.mul a = ObeliskV6.Forms.HarmonicQuadruple.Word.one
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.word_dihedral` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.word_dihedral :
+    ObeliskV6.Forms.HarmonicQuadruple.allWords.length = 8 ∧
+      ObeliskV6.Forms.HarmonicQuadruple.allWords.Nodup ∧
+        ObeliskV6.Forms.HarmonicQuadruple.wXZ ≠ ObeliskV6.Forms.HarmonicQuadruple.Word.one ∧
+          ObeliskV6.Forms.HarmonicQuadruple.wXZ.mul ObeliskV6.Forms.HarmonicQuadruple.wXZ ≠
+              ObeliskV6.Forms.HarmonicQuadruple.Word.one ∧
+            (ObeliskV6.Forms.HarmonicQuadruple.wXZ.mul ObeliskV6.Forms.HarmonicQuadruple.wXZ).mul
+                  ObeliskV6.Forms.HarmonicQuadruple.wXZ ≠
+                ObeliskV6.Forms.HarmonicQuadruple.Word.one ∧
+              ((ObeliskV6.Forms.HarmonicQuadruple.wXZ.mul ObeliskV6.Forms.HarmonicQuadruple.wXZ).mul
+                        ObeliskV6.Forms.HarmonicQuadruple.wXZ).mul
+                    ObeliskV6.Forms.HarmonicQuadruple.wXZ =
+                  ObeliskV6.Forms.HarmonicQuadruple.Word.one ∧
+                ObeliskV6.Forms.HarmonicQuadruple.wX ≠ ObeliskV6.Forms.HarmonicQuadruple.Word.one ∧
+                  ObeliskV6.Forms.HarmonicQuadruple.wX.mul ObeliskV6.Forms.HarmonicQuadruple.wX =
+                      ObeliskV6.Forms.HarmonicQuadruple.Word.one ∧
+                    (ObeliskV6.Forms.HarmonicQuadruple.wX.mul ObeliskV6.Forms.HarmonicQuadruple.wXZ).mul
+                          ObeliskV6.Forms.HarmonicQuadruple.wX =
+                        ObeliskV6.Forms.HarmonicQuadruple.wXZ.inv ∧
+                      ¬ObeliskV6.Forms.HarmonicQuadruple.wX ∈
+                          [ObeliskV6.Forms.HarmonicQuadruple.Word.one, ObeliskV6.Forms.HarmonicQuadruple.wXZ,
+                            ObeliskV6.Forms.HarmonicQuadruple.wXZ.mul ObeliskV6.Forms.HarmonicQuadruple.wXZ,
+                            (ObeliskV6.Forms.HarmonicQuadruple.wXZ.mul ObeliskV6.Forms.HarmonicQuadruple.wXZ).mul
+                              ObeliskV6.Forms.HarmonicQuadruple.wXZ]
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.invariant_form_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.invariant_form_iff (a b d : Int) :
+    (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.X).tr.mul
+            ({ a := (↑a : Rat), b := (↑b : Rat), c := (↑b : Rat), d := (↑d : Rat) }.mul
+              (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.X)) =
+          { a := (↑a : Rat), b := (↑b : Rat), c := (↑b : Rat), d := (↑d : Rat) } ∧
+        (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.Z).tr.mul
+            ({ a := (↑a : Rat), b := (↑b : Rat), c := (↑b : Rat), d := (↑d : Rat) }.mul
+              (ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.Z)) =
+          { a := (↑a : Rat), b := (↑b : Rat), c := (↑b : Rat), d := (↑d : Rat) } ↔
+      a = d ∧ b = 0
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.square_round` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.square_round (a b : Int) :
+    { a := b, b := a, c := a, d := -b }.mul { a := b, b := a, c := a, d := -b } =
+        { a := a * a + b * b, b := 0, c := 0, d := a * a + b * b } ∧
+      { a := b, b := a, c := a, d := -b } =
+        { a := a * ObeliskV6.Forms.HarmonicQuadruple.X.a + b * ObeliskV6.Forms.HarmonicQuadruple.Z.a,
+          b := a * ObeliskV6.Forms.HarmonicQuadruple.X.b + b * ObeliskV6.Forms.HarmonicQuadruple.Z.b,
+          c := a * ObeliskV6.Forms.HarmonicQuadruple.X.c + b * ObeliskV6.Forms.HarmonicQuadruple.Z.c,
+          d := a * ObeliskV6.Forms.HarmonicQuadruple.X.d + b * ObeliskV6.Forms.HarmonicQuadruple.Z.d }
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.mulC_relations` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.mulC_relations (c : Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.mulC c { e0 := 0, e1 := 1, e2 := 0, e3 := 0 }
+          { e0 := 0, e1 := 1, e2 := 0, e3 := 0 } =
+        { e0 := 1, e1 := 0, e2 := 0, e3 := 0 } ∧
+      ObeliskV6.Forms.HarmonicQuadruple.mulC c { e0 := 0, e1 := 0, e2 := 1, e3 := 0 }
+            { e0 := 0, e1 := 0, e2 := 1, e3 := 0 } =
+          { e0 := 1, e1 := 0, e2 := 0, e3 := 0 } ∧
+        ObeliskV6.Forms.HarmonicQuadruple.mulC c { e0 := 0, e1 := 1, e2 := 0, e3 := 0 }
+              { e0 := 0, e1 := 0, e2 := 1, e3 := 0 } =
+            { e0 := 0, e1 := 0, e2 := 0, e3 := 1 } ∧
+          ObeliskV6.Forms.HarmonicQuadruple.mulC c { e0 := 0, e1 := 0, e2 := 1, e3 := 0 }
+              { e0 := 0, e1 := 1, e2 := 0, e3 := 0 } =
+            { e0 := 2 * c, e1 := 0, e2 := 0, e3 := -1 }
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.mulC_assoc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.mulC_assoc (c : Rat) (p q r : ObeliskV6.Forms.HarmonicQuadruple.CliffordC) :
+    ObeliskV6.Forms.HarmonicQuadruple.mulC c (ObeliskV6.Forms.HarmonicQuadruple.mulC c p q) r =
+      ObeliskV6.Forms.HarmonicQuadruple.mulC c p (ObeliskV6.Forms.HarmonicQuadruple.mulC c q r)
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.square_c` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.square_c (c a b : Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.mulC c { e0 := 0, e1 := a, e2 := b, e3 := 0 }
+        { e0 := 0, e1 := a, e2 := b, e3 := 0 } =
+      { e0 := a * a + 2 * c * a * b + b * b, e1 := 0, e2 := 0, e3 := 0 }
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.round_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.round_iff (c : Rat) :
+    (∀ (a b : Rat), ObeliskV6.Forms.HarmonicQuadruple.qc c (-b) a = ObeliskV6.Forms.HarmonicQuadruple.qc c a b) ↔ c = 0
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.round_rotation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.round_rotation (p q a b : Rat) (h : p * p + q * q = 1) :
+    ObeliskV6.Forms.HarmonicQuadruple.qc 0 (p * a - q * b) (q * a + p * b) = ObeliskV6.Forms.HarmonicQuadruple.qc 0 a b
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.square_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.square_comm (a b : Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.mulComm { e0 := 0, e1 := a, e2 := b, e3 := 0 }
+        { e0 := 0, e1 := a, e2 := b, e3 := 0 } =
+      { e0 := a * a + b * b, e1 := 0, e2 := 0, e3 := 2 * a * b }
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.comm_probes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.comm_probes (a b : Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.mulComm { e0 := 0, e1 := a, e2 := b, e3 := 0 }
+          { e0 := 0, e1 := a, e2 := b, e3 := 0 } =
+        { e0 := 1, e1 := 0, e2 := 0, e3 := 0 } ↔
+      (a = 1 ∨ a = -1) ∧ b = 0 ∨ a = 0 ∧ (b = 1 ∨ b = -1)
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.comm_response_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.comm_response_square (w : ObeliskV6.Forms.HarmonicQuadruple.CommState)
+    (hw : w.Valid) : -1 ≤ w.x ∧ w.x ≤ 1 ∧ -1 ≤ w.z ∧ w.z ≤ 1
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.comm_square_realised` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.comm_square_realised (x z : Rat) (hx : -1 ≤ x ∧ x ≤ 1) (hz : -1 ≤ z ∧ z ≤ 1) :
+    ∃ (w : ObeliskV6.Forms.HarmonicQuadruple.CommState), w.Valid ∧ w.x = x ∧ w.z = z
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.det_rho` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.det_rho (x z : Rat) :
+    4 * ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Forms.HarmonicQuadruple.rho x z) = 1 - x * x - z * z
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.corner_not_state` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.corner_not_state :
+    ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Forms.HarmonicQuadruple.rho 1 1) < 0 ∧
+      ∃ (w : ObeliskV6.Forms.HarmonicQuadruple.CommState), w.Valid ∧ w.x = 1 ∧ w.z = 1
+  ```
+- `ObeliskV6.Forms.HarmonicQuadruple.cone_not_pyramid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicQuadruple.cone_not_pyramid : 3 / 5 * (3 / 5) + 4 / 5 * (4 / 5) = 1 * 1 ∧ 3 / 5 < 1 ∧ 4 / 5 < 1
+  ```
+
+### ObeliskV6.Forms.BinaryForm
+`ObeliskV6/Forms/BinaryForm.lean`
+Definitions locked: `Form`, `matrix`, `val`, `det`, `PSD`, `PosDef`, `Indefinite`, `IsZero`, `pair`, `remainder`, `neg`, `square`, `Same`, `contact`.
+- `ObeliskV6.Forms.BinaryForm.mdc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.mdc (a b : Rat) (h : a ≠ 0) : a * (b / a) = b
+  ```
+- `ObeliskV6.Forms.BinaryForm.mlc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.mlc (a b c : Rat) (h : a ≠ 0) (e : a * b = a * c) : b = c
+  ```
+- `ObeliskV6.Forms.BinaryForm.ddi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.ddi (a b c d : Rat) (hb : b ≠ 0) (hd : d ≠ 0) : a / b = c / d ↔ a * d = c * b
+  ```
+- `ObeliskV6.Forms.BinaryForm.sq_nn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.sq_nn (a : Rat) : 0 ≤ a * a
+  ```
+- `ObeliskV6.Forms.BinaryForm.sq_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.sq_pos (a : Rat) (h : a ≠ 0) : 0 < a * a
+  ```
+- `ObeliskV6.Forms.BinaryForm.mul_pos'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.mul_pos' (a b : Rat) (ha : 0 < a) (hb : 0 < b) : 0 < a * b
+  ```
+- `ObeliskV6.Forms.BinaryForm.mul_nn_of_nonpos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.mul_nn_of_nonpos (a b : Rat) (ha : a ≤ 0) (hb : b ≤ 0) : 0 ≤ a * b
+  ```
+- `ObeliskV6.Forms.BinaryForm.complete_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.complete_left (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : Rat) :
+    (Q.t + Q.z) * Q.val u v = ((Q.t + Q.z) * u + Q.x * v) * ((Q.t + Q.z) * u + Q.x * v) + Q.det * (v * v)
+  ```
+- `ObeliskV6.Forms.BinaryForm.complete_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.complete_right (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : Rat) :
+    (Q.t - Q.z) * Q.val u v = ((Q.t - Q.z) * v + Q.x * u) * ((Q.t - Q.z) * v + Q.x * u) + Q.det * (u * u)
+  ```
+- `ObeliskV6.Forms.BinaryForm.det_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.det_eq (Q : ObeliskV6.Forms.BinaryForm.Form) :
+    ObeliskV6.Forms.HarmonicQuadruple.det Q.matrix = Q.det
+  ```
+- `ObeliskV6.Forms.BinaryForm.remainder_matrix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.remainder_matrix (x z h : Rat) :
+    (ObeliskV6.Forms.BinaryForm.remainder x z h).matrix =
+      { a := (ObeliskV6.Forms.HarmonicQuadruple.rho x z).a - h / 2, b := (ObeliskV6.Forms.HarmonicQuadruple.rho x z).b,
+        c := (ObeliskV6.Forms.HarmonicQuadruple.rho x z).c, d := (ObeliskV6.Forms.HarmonicQuadruple.rho x z).d - h / 2 }
+  ```
+- `ObeliskV6.Forms.BinaryForm.four_det_remainder` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.four_det_remainder (x z h : Rat) :
+    4 * (ObeliskV6.Forms.BinaryForm.remainder x z h).det = (1 - h) * (1 - h) - x * x - z * z
+  ```
+- `ObeliskV6.Forms.BinaryForm.val_one_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.val_one_zero (Q : ObeliskV6.Forms.BinaryForm.Form) : Q.val 1 0 = Q.t + Q.z
+  ```
+- `ObeliskV6.Forms.BinaryForm.val_zero_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.val_zero_one (Q : ObeliskV6.Forms.BinaryForm.Form) : Q.val 0 1 = Q.t - Q.z
+  ```
+- `ObeliskV6.Forms.BinaryForm.val_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.val_left (Q : ObeliskV6.Forms.BinaryForm.Form) :
+    Q.val Q.x (-(Q.t + Q.z)) = (Q.t + Q.z) * Q.det
+  ```
+- `ObeliskV6.Forms.BinaryForm.val_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.val_right (Q : ObeliskV6.Forms.BinaryForm.Form) :
+    Q.val (-(Q.t - Q.z)) Q.x = (Q.t - Q.z) * Q.det
+  ```
+- `ObeliskV6.Forms.BinaryForm.psd_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.psd_iff (Q : ObeliskV6.Forms.BinaryForm.Form) : Q.PSD ↔ 0 ≤ Q.t ∧ 0 ≤ Q.det
+  ```
+- `ObeliskV6.Forms.BinaryForm.posDef_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.posDef_iff (Q : ObeliskV6.Forms.BinaryForm.Form) : Q.PosDef ↔ 0 < Q.t ∧ 0 < Q.det
+  ```
+- `ObeliskV6.Forms.BinaryForm.val_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.val_neg (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : Rat) : Q.neg.val u v = -Q.val u v
+  ```
+- `ObeliskV6.Forms.BinaryForm.det_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.det_neg (Q : ObeliskV6.Forms.BinaryForm.Form) : Q.neg.det = Q.det
+  ```
+- `ObeliskV6.Forms.BinaryForm.indefinite_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.indefinite_iff (Q : ObeliskV6.Forms.BinaryForm.Form) : Q.Indefinite ↔ Q.det < 0
+  ```
+- `ObeliskV6.Forms.BinaryForm.zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.zero_iff (Q : ObeliskV6.Forms.BinaryForm.Form) : (∀ (u v : Rat), Q.val u v = 0) ↔ Q.IsZero
+  ```
+- `ObeliskV6.Forms.BinaryForm.posDef_no_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.posDef_no_root (Q : ObeliskV6.Forms.BinaryForm.Form) (ht : 0 < Q.t) (hd : 0 < Q.det)
+    (u v : Rat) (h : Q.val u v = 0) : u = 0 ∧ v = 0
+  ```
+- `ObeliskV6.Forms.BinaryForm.square_val` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.square_val (lam p q u v : Rat) :
+    (ObeliskV6.Forms.BinaryForm.square lam p q).val u v = lam * ((p * u + q * v) * (p * u + q * v))
+  ```
+- `ObeliskV6.Forms.BinaryForm.square_is_rank_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.square_is_rank_one (lam p q : Rat) : (ObeliskV6.Forms.BinaryForm.square lam p q).det = 0
+  ```
+- `ObeliskV6.Forms.BinaryForm.rank_one_is_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.rank_one_is_square (Q : ObeliskV6.Forms.BinaryForm.Form) (hd : Q.det = 0) (hz : ¬Q.IsZero) :
+    ∃ (lam : Rat),
+      ∃ (p : Rat),
+        ∃ (q : Rat), lam ≠ 0 ∧ (p ≠ 0 ∨ q ≠ 0) ∧ ∀ (u v : Rat), Q.val u v = lam * ((p * u + q * v) * (p * u + q * v))
+  ```
+- `ObeliskV6.Forms.BinaryForm.rank_one_one_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.rank_one_one_root (Q : ObeliskV6.Forms.BinaryForm.Form) (hd : Q.det = 0) (hz : ¬Q.IsZero)
+    (u v u' v' : Rat) (h : Q.val u v = 0) (h' : Q.val u' v' = 0) : ObeliskV6.Forms.BinaryForm.Same u v u' v'
+  ```
+- `ObeliskV6.Forms.BinaryForm.indefinite_two_roots` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.indefinite_two_roots (Q : ObeliskV6.Forms.BinaryForm.Form) (s : Rat) (hs : s ≠ 0)
+    (hd : Q.det = -(s * s)) (hp : Q.t + Q.z ≠ 0) :
+    (∀ (u v : Rat), (Q.t + Q.z) * Q.val u v = ((Q.t + Q.z) * u + (Q.x + s) * v) * ((Q.t + Q.z) * u + (Q.x - s) * v)) ∧
+      ¬ObeliskV6.Forms.BinaryForm.Same (Q.t + Q.z) (Q.x + s) (Q.t + Q.z) (Q.x - s) ∧
+        Q.val (-(Q.x + s)) (Q.t + Q.z) = 0 ∧
+          Q.val (-(Q.x - s)) (Q.t + Q.z) = 0 ∧
+            ¬ObeliskV6.Forms.BinaryForm.Same (-(Q.x + s)) (Q.t + Q.z) (-(Q.x - s)) (Q.t + Q.z)
+  ```
+- `ObeliskV6.Forms.BinaryForm.factor_of_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.factor_of_root (Q : ObeliskV6.Forms.BinaryForm.Form) (e1 e2 : Rat) (he : e1 ≠ 0 ∨ e2 ≠ 0)
+    (h : Q.val e1 e2 = 0) : ∃ (α : Rat), ∃ (β : Rat), ∀ (u v : Rat), Q.val u v = (e1 * v - e2 * u) * (α * u + β * v)
+  ```
+- `ObeliskV6.Forms.BinaryForm.three_roots_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.three_roots_zero (Q : ObeliskV6.Forms.BinaryForm.Form) (u1 v1 u2 v2 u3 v3 : Rat)
+    (h1 : Q.val u1 v1 = 0) (h2 : Q.val u2 v2 = 0) (h3 : Q.val u3 v3 = 0)
+    (d12 : ¬ObeliskV6.Forms.BinaryForm.Same u1 v1 u2 v2) (d13 : ¬ObeliskV6.Forms.BinaryForm.Same u1 v1 u3 v3)
+    (d23 : ¬ObeliskV6.Forms.BinaryForm.Same u2 v2 u3 v3) : Q.IsZero
+  ```
+- `ObeliskV6.Forms.BinaryForm.share_root_iff_share_factor` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.share_root_iff_share_factor (Q₁ Q₂ : ObeliskV6.Forms.BinaryForm.Form) :
+    (∃ (e1 : Rat), ∃ (e2 : Rat), (e1 ≠ 0 ∨ e2 ≠ 0) ∧ Q₁.val e1 e2 = 0 ∧ Q₂.val e1 e2 = 0) ↔
+      ∃ (p : Rat),
+        ∃ (q : Rat),
+          (p ≠ 0 ∨ q ≠ 0) ∧
+            ∃ (α₁ : Rat),
+              ∃ (β₁ : Rat),
+                ∃ (α₂ : Rat),
+                  ∃ (β₂ : Rat),
+                    ∀ (u v : Rat),
+                      Q₁.val u v = (p * u + q * v) * (α₁ * u + β₁ * v) ∧ Q₂.val u v = (p * u + q * v) * (α₂ * u + β₂ * v)
+  ```
+- `ObeliskV6.Forms.BinaryForm.norm_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.norm_ne (u v : Rat) (h : u ≠ 0 ∨ v ≠ 0) : u * u + v * v ≠ 0
+  ```
+- `ObeliskV6.Forms.BinaryForm.doubling` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.doubling (u v : Rat) :
+    2 * u * v * (2 * u * v) + (u * u - v * v) * (u * u - v * v) = (u * u + v * v) * (u * u + v * v)
+  ```
+- `ObeliskV6.Forms.BinaryForm.contact_rank_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.contact_rank_one (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : Rat) (h : u ≠ 0 ∨ v ≠ 0) :
+    (ObeliskV6.Forms.BinaryForm.contact Q u v).det = 0
+  ```
+- `ObeliskV6.Forms.BinaryForm.val_bloch` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.val_bloch (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : Rat) :
+    Q.val u v = Q.t * (u * u + v * v) + Q.x * (2 * u * v) + Q.z * (u * u - v * v)
+  ```
+- `ObeliskV6.Forms.BinaryForm.contact_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.contact_root (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : Rat) (h : u ≠ 0 ∨ v ≠ 0) :
+    (ObeliskV6.Forms.BinaryForm.contact Q u v).val u v = 0
+  ```
+- `ObeliskV6.Forms.BinaryForm.contact_scaled` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.contact_scaled (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : Rat) (h : u ≠ 0 ∨ v ≠ 0) :
+    (u * u + v * v) * (ObeliskV6.Forms.BinaryForm.contact Q u v).x = -Q.t * (2 * u * v) ∧
+      (u * u + v * v) * (ObeliskV6.Forms.BinaryForm.contact Q u v).z = -Q.t * (u * u - v * v)
+  ```
+- `ObeliskV6.Forms.BinaryForm.root_contact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.root_contact (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : Rat) (h : u ≠ 0 ∨ v ≠ 0)
+    (hr : Q.val u v = 0) :
+    Q.x * (ObeliskV6.Forms.BinaryForm.contact Q u v).x + Q.z * (ObeliskV6.Forms.BinaryForm.contact Q u v).z = Q.t * Q.t
+  ```
+- `ObeliskV6.Forms.BinaryForm.root_iff_contact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.root_iff_contact (Q : ObeliskV6.Forms.BinaryForm.Form) (ht : Q.t ≠ 0) (u v : Rat)
+    (h : u ≠ 0 ∨ v ≠ 0) :
+    Q.val u v = 0 ↔
+      Q.x * (ObeliskV6.Forms.BinaryForm.contact Q u v).x + Q.z * (ObeliskV6.Forms.BinaryForm.contact Q u v).z = Q.t * Q.t
+  ```
+- `ObeliskV6.Forms.BinaryForm.contact_circle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.contact_circle (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : Rat) (h : u ≠ 0 ∨ v ≠ 0) :
+    (ObeliskV6.Forms.BinaryForm.contact Q u v).t = Q.t ∧
+      (ObeliskV6.Forms.BinaryForm.contact Q u v).x * (ObeliskV6.Forms.BinaryForm.contact Q u v).x +
+          (ObeliskV6.Forms.BinaryForm.contact Q u v).z * (ObeliskV6.Forms.BinaryForm.contact Q u v).z =
+        Q.t * Q.t
+  ```
+- `ObeliskV6.Forms.BinaryForm.tangency` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.tangency (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : Rat) (h : u ≠ 0 ∨ v ≠ 0)
+    (hr : Q.val u v = 0) :
+    (Q.x - (ObeliskV6.Forms.BinaryForm.contact Q u v).x) * (ObeliskV6.Forms.BinaryForm.contact Q u v).x +
+        (Q.z - (ObeliskV6.Forms.BinaryForm.contact Q u v).z) * (ObeliskV6.Forms.BinaryForm.contact Q u v).z =
+      0
+  ```
+- `ObeliskV6.Forms.BinaryForm.tangency_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.tangency_trace (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : Rat) (h : u ≠ 0 ∨ v ≠ 0)
+    (hr : Q.val u v = 0) :
+    { t := Q.t - (ObeliskV6.Forms.BinaryForm.contact Q u v).t, x := Q.x - (ObeliskV6.Forms.BinaryForm.contact Q u v).x,
+            z := Q.z - (ObeliskV6.Forms.BinaryForm.contact Q u v).z }.pair
+        (ObeliskV6.Forms.BinaryForm.contact Q u v) =
+      0
+  ```
+- `ObeliskV6.Forms.BinaryForm.shared_root_shared_contact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.shared_root_shared_contact (Q₁ Q₂ : ObeliskV6.Forms.BinaryForm.Form) (ht : Q₁.t = Q₂.t)
+    (u v : Rat) : ObeliskV6.Forms.BinaryForm.contact Q₁ u v = ObeliskV6.Forms.BinaryForm.contact Q₂ u v
+  ```
+- `ObeliskV6.Forms.BinaryForm.contact_eq_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.contact_eq_iff (Q : ObeliskV6.Forms.BinaryForm.Form) (ht : Q.t ≠ 0) (u v u' v' : Rat)
+    (h : u ≠ 0 ∨ v ≠ 0) (h' : u' ≠ 0 ∨ v' ≠ 0) :
+    ObeliskV6.Forms.BinaryForm.contact Q u v = ObeliskV6.Forms.BinaryForm.contact Q u' v' ↔
+      ObeliskV6.Forms.BinaryForm.Same u v u' v'
+  ```
+- `ObeliskV6.Forms.BinaryForm.parallel_of_perp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.parallel_of_perp (d1 d2 a1 a2 b1 b2 : Rat) (hd : d1 ≠ 0 ∨ d2 ≠ 0)
+    (ha : d1 * a1 + d2 * a2 = 0) (hb : d1 * b1 + d2 * b2 = 0) : a1 * b2 - a2 * b1 = 0
+  ```
+- `ObeliskV6.Forms.BinaryForm.contacts_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.contacts_sum (x z t p1 p2 q1 q2 : Rat) (c1 : p1 * p1 + p2 * p2 = t * t)
+    (c2 : q1 * q1 + q2 * q2 = t * t) (d1 : x * p1 + z * p2 = t * t) (d2 : x * q1 + z * q2 = t * t)
+    (hne : p1 ≠ q1 ∨ p2 ≠ q2) :
+    (x * x + z * z) * (p1 + q1) = 2 * (t * t) * x ∧ (x * x + z * z) * (p2 + q2) = 2 * (t * t) * z
+  ```
+- `ObeliskV6.Forms.BinaryForm.contacts_gap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.contacts_gap (x z t p1 p2 q1 q2 : Rat) (c1 : p1 * p1 + p2 * p2 = t * t)
+    (c2 : q1 * q1 + q2 * q2 = t * t) (d1 : x * p1 + z * p2 = t * t) (d2 : x * q1 + z * q2 = t * t)
+    (hne : p1 ≠ q1 ∨ p2 ≠ q2) :
+    (x * x + z * z) * ((p1 - q1) * (p1 - q1) + (p2 - q2) * (p2 - q2)) = 4 * (t * t) * (x * x + z * z - t * t)
+  ```
+- `ObeliskV6.Forms.BinaryForm.remainder_psd_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.remainder_psd_iff (x z h r : Rat) (hr : 0 ≤ r) (hrr : r * r = x * x + z * z) :
+    (ObeliskV6.Forms.BinaryForm.remainder x z h).PSD ↔ h ≤ 1 - r
+  ```
+- `ObeliskV6.Forms.BinaryForm.remainder_at_max` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.remainder_at_max (x z r : Rat) (hrr : r * r = x * x + z * z) :
+    (ObeliskV6.Forms.BinaryForm.remainder x z (1 - r)).det = 0
+  ```
+- `ObeliskV6.Forms.BinaryForm.decomposition` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.BinaryForm.decomposition (x z h : Rat) (hh : h < 1) :
+    have σ := { t := 1 / 2, x := x / 2 / (1 - h), z := z / 2 / (1 - h) };
+    (∀ (u v : Rat), (ObeliskV6.Forms.BinaryForm.remainder x z h).val u v = (1 - h) * σ.val u v) ∧
+      (σ.PSD ↔ (ObeliskV6.Forms.BinaryForm.remainder x z h).PSD)
   ```
 
 ## Fusion

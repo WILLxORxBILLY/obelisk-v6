@@ -77,3 +77,5 @@ import ObeliskV6.Bridges.FusionShadow
 import ObeliskV6.Forms.CodePair
 import ObeliskV6.Forms.RamondSign
 import ObeliskV6.Analysis.Games.Kelly
+import ObeliskV6.Forms.HarmonicQuadruple
+import ObeliskV6.Forms.BinaryForm
