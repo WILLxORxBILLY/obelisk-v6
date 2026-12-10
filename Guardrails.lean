@@ -174,6 +174,7 @@ import Guardrails.ObeliskV6.Bridges.IsingExchange
 import Guardrails.ObeliskV6.Bridges.JunctionPair
 import Guardrails.ObeliskV6.Bridges.KramersWannierSeams
 import Guardrails.ObeliskV6.Bridges.Ladder
+import Guardrails.ObeliskV6.Bridges.LadderBoundaries
 import Guardrails.ObeliskV6.Bridges.LadderFive
 import Guardrails.ObeliskV6.Bridges.Meridian
 import Guardrails.ObeliskV6.Bridges.MirrorFusion

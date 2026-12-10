@@ -986,6 +986,16 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   words is `4 ×` the triple product of `ω`'s commutator sign (`cartan_support`) and defines no
   class in `H³` (`cartan_not_cocycle`). **Next:** whether `c₁/2` (or `π₅` with a chosen
   character) is the class the boundary carries; the four-block codes.
+- **The boundary's own degree-5 class** (`Bridges.LadderBoundaries`). `c₁/2` is carried only by
+  the pair of dualities: nonzero on `ℤ/2 × ℤ/2`, zero on each of `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩`
+  (`carried_by_pair`), each trivialised by the zero cochain, with no relative degree-4 datum
+  between two of them; `π = ω ⌣ σ` is likewise trivial on all three (`pi_on_subgroups`: zero on
+  `⟨X⟩`, `⟨Z⟩`, `δ(abc/4)` on `⟨XZ⟩`), so it is not a difference of two such boundaries. Pulled back
+  to the signed words (`D₄`, signs kept) `c₁/2` is a coboundary, `δ((η ⌣ Sq¹ω)/2)`
+  (`dihedral_pullback_trivial`; `ω` is the extension class, `omega_is_delta_eta`): it lives only
+  in the projective pair. In the commuting law the words carry no sign and the class is zero
+  (`comm_class_zero`). **Next:** the non-pointed part: a 3-category with a non-invertible object
+  (the mirror line of `Rep(D₄)`) over this datum; boundaries that are not subgroups.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality

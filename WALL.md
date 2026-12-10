@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3653 theorems, 1993 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3663 theorems, 2005 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1791 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 856 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 866 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 300 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -24270,6 +24270,132 @@ Definitions locked: `flow`, `det`, `app`, `ent`, `colNorm`, `shadowM`, `proc`, `
         ObeliskV6.Bridges.FlowShadow.trace { a := 1, b := 0, c := 0, d := -1 },
         ObeliskV6.Bridges.FlowShadow.trace { a := 0, b := -1, c := 1, d := 0 }] =
       List.map (fun (k : Nat) => (↑(ObeliskV6.Bridges.FusionShadow.tyKleinChi k 4) : Rat)) (List.range 5)
+  ```
+
+### ObeliskV6.Bridges.LadderBoundaries
+`ObeliskV6/Bridges/LadderBoundaries.lean`
+Definitions locked: `gX`, `gZ`, `gXZ`, `vanishes4On`, `gnum`, `cob4I`, `proj`, `eta`, `bD`, `cob5D`, `basisC`, `c1Of`.
+- `ObeliskV6.Bridges.LadderBoundaries.subgroup_words` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderBoundaries.subgroup_words :
+    ObeliskV6.Bridges.SignedWords.W ObeliskV6.Bridges.LadderBoundaries.gX = ObeliskV6.Forms.HarmonicQuadruple.wX ∧
+      ObeliskV6.Bridges.SignedWords.W ObeliskV6.Bridges.LadderBoundaries.gZ = ObeliskV6.Forms.HarmonicQuadruple.wZ ∧
+        ObeliskV6.Bridges.SignedWords.W ObeliskV6.Bridges.LadderBoundaries.gXZ = ObeliskV6.Forms.HarmonicQuadruple.wXZ
+  ```
+- `ObeliskV6.Bridges.LadderBoundaries.trivialised_by_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderBoundaries.trivialised_by_zero :
+    ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c1 ObeliskV6.Bridges.LadderBoundaries.gX = true ∧
+      ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c1 ObeliskV6.Bridges.LadderBoundaries.gZ =
+          true ∧
+        ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c1 ObeliskV6.Bridges.LadderBoundaries.gXZ =
+          true
+  ```
+- `ObeliskV6.Bridges.LadderBoundaries.pi_on_subgroups` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderBoundaries.pi_on_subgroups :
+    ObeliskV6.Bridges.LadderBoundaries.vanishes4On ObeliskV6.Cocycles.Z2xZ2.pi ObeliskV6.Bridges.LadderBoundaries.gX =
+        true ∧
+      ObeliskV6.Bridges.LadderBoundaries.vanishes4On ObeliskV6.Cocycles.Z2xZ2.pi ObeliskV6.Bridges.LadderBoundaries.gZ =
+          true ∧
+        ((ObeliskV6.Bridges.LadderFive.sub ObeliskV6.Bridges.LadderBoundaries.gXZ).all
+            fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            (ObeliskV6.Bridges.LadderFive.sub ObeliskV6.Bridges.LadderBoundaries.gXZ).all
+              fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              (ObeliskV6.Bridges.LadderFive.sub ObeliskV6.Bridges.LadderBoundaries.gXZ).all
+                fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                (ObeliskV6.Bridges.LadderFive.sub ObeliskV6.Bridges.LadderBoundaries.gXZ).all
+                  fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                  (2 * ObeliskV6.Cocycles.Z2xZ2.pi a b c d -
+                        ObeliskV6.Bridges.LadderBoundaries.cob4I
+                          (ObeliskV6.Bridges.LadderBoundaries.gnum ObeliskV6.Bridges.LadderBoundaries.gXZ) a b c d) %
+                      4 ==
+                    0) =
+          true
+  ```
+- `ObeliskV6.Bridges.LadderBoundaries.carried_by_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderBoundaries.carried_by_pair :
+    (¬∃ (β :
+          ObeliskV6.Cocycles.Z2xZ2.G →
+            ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Rat),
+          ∀ (a b c d e : ObeliskV6.Cocycles.Z2xZ2.G),
+            ∃ (m : Int),
+              (↑(ObeliskV6.Bridges.LadderFive.c1 a b c d e) : Rat) / 2 - ObeliskV6.Bridges.LadderFive.cob5Q β a b c d e =
+                (↑m : Rat)) ∧
+      ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c1 ObeliskV6.Bridges.LadderBoundaries.gX =
+          true ∧
+        ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c1 ObeliskV6.Bridges.LadderBoundaries.gZ =
+            true ∧
+          ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c1 ObeliskV6.Bridges.LadderBoundaries.gXZ =
+            true
+  ```
+- `ObeliskV6.Bridges.LadderBoundaries.proj_hom` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderBoundaries.proj_hom :
+    (ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (w : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+        ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (x : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+          ObeliskV6.Bridges.LadderBoundaries.proj (w.mul x) ==
+            ObeliskV6.Cocycles.Z2xZ2.add (ObeliskV6.Bridges.LadderBoundaries.proj w)
+              (ObeliskV6.Bridges.LadderBoundaries.proj x)) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderBoundaries.omega_is_delta_eta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderBoundaries.omega_is_delta_eta :
+    (ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (w : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+        ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (x : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+          (ObeliskV6.Bridges.LadderBoundaries.eta x - ObeliskV6.Bridges.LadderBoundaries.eta (w.mul x) +
+                  ObeliskV6.Bridges.LadderBoundaries.eta w -
+                ObeliskV6.Bridges.LadderFive.om (ObeliskV6.Bridges.LadderBoundaries.proj w)
+                  (ObeliskV6.Bridges.LadderBoundaries.proj x)) %
+              2 ==
+            0) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderBoundaries.dihedral_pullback_trivial` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderBoundaries.dihedral_pullback_trivial :
+    (ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (x1 : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+        ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (x2 : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+          ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (x3 : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+            ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (x4 : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+              ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (x5 : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+                (ObeliskV6.Bridges.LadderFive.c1 (ObeliskV6.Bridges.LadderBoundaries.proj x1)
+                        (ObeliskV6.Bridges.LadderBoundaries.proj x2) (ObeliskV6.Bridges.LadderBoundaries.proj x3)
+                        (ObeliskV6.Bridges.LadderBoundaries.proj x4) (ObeliskV6.Bridges.LadderBoundaries.proj x5) -
+                      ObeliskV6.Bridges.LadderBoundaries.cob5D ObeliskV6.Bridges.LadderBoundaries.bD x1 x2 x3 x4 x5) %
+                    2 ==
+                  0) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderBoundaries.comm_words_no_sign` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderBoundaries.comm_words_no_sign (a b : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Forms.HarmonicQuadruple.mulComm (ObeliskV6.Bridges.LadderBoundaries.basisC a)
+        (ObeliskV6.Bridges.LadderBoundaries.basisC b) =
+      ObeliskV6.Bridges.LadderBoundaries.basisC (ObeliskV6.Cocycles.Z2xZ2.add a b)
+  ```
+- `ObeliskV6.Bridges.LadderBoundaries.c1Of_omega` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderBoundaries.c1Of_omega (a b c d e : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderBoundaries.c1Of ObeliskV6.Bridges.LadderFive.om a b c d e =
+      ObeliskV6.Bridges.LadderFive.c1 a b c d e
+  ```
+- `ObeliskV6.Bridges.LadderBoundaries.comm_class_zero` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderBoundaries.comm_class_zero (a b c d e : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderBoundaries.c1Of (fun (x x_1 : ObeliskV6.Cocycles.Z2xZ2.G) => 0) a b c d e = 0
   ```
 
 ## Analysis
