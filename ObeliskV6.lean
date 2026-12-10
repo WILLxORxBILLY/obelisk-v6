@@ -153,3 +153,4 @@ import ObeliskV6.Bridges.Majority
 import ObeliskV6.Bridges.FourStates
 import ObeliskV6.Bridges.Games.ResponseGame
 import ObeliskV6.Analysis.Games.MajorityKelly
+import ObeliskV6.Bridges.ToricDatum

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4210 theorems, 2370 definitions locked, 20 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4214 theorems, 2374 definitions locked, 20 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1253 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1257 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 411 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -28406,6 +28406,54 @@ Definitions locked: `freeGame`, `popC`, `coordGame`.
     (hC : ObeliskV6.Bridges.Games.ResponseGame.popC m = 1 / 2) :
     Obelisk.Games.gp (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l) =
       -Obelisk.Games.gq (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l)
+  ```
+
+### ObeliskV6.Bridges.ToricDatum
+`core/ObeliskV6/Bridges/ToricDatum.lean`
+Definitions locked: `over`, `hyperbolic`, `MetricDatum`, `toricDatum`.
+- `ObeliskV6.Bridges.ToricDatum.monodromy_is_linking` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ToricDatum.monodromy_is_linking :
+    (ObeliskV6.Bridges.FourStates.pairs4.all fun (p : Nat × Nat) =>
+        (ObeliskV6.Bridges.FourStates.Bq (ObeliskV6.Bridges.FourStates.Bq p) == p) ==
+          (ObeliskV6.Bridges.LadderSurface.chi (ObeliskV6.Bridges.ToricDatum.over p.fst)
+              (ObeliskV6.Bridges.ToricDatum.over p.snd) ==
+            0)) =
+      true
+  ```
+- `ObeliskV6.Bridges.ToricDatum.over_values` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ToricDatum.over_values :
+    ObeliskV6.Bridges.ToricDatum.over 0 = ObeliskV6.Bridges.LadderBoundaries.gX ∧
+      ObeliskV6.Bridges.ToricDatum.over 2 = ObeliskV6.Bridges.LadderBoundaries.gX ∧
+        ObeliskV6.Bridges.ToricDatum.over 1 = ObeliskV6.Bridges.LadderBoundaries.gZ ∧
+          ObeliskV6.Bridges.ToricDatum.over 3 = ObeliskV6.Bridges.LadderBoundaries.gZ
+  ```
+- `ObeliskV6.Bridges.ToricDatum.toric_metric` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ToricDatum.toric_metric :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Bridges.OneFormSandwich.qf a == ObeliskV6.Bridges.ToricDatum.hyperbolic a) =
+        true ∧
+      (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            a == ObeliskV6.Cocycles.Z2xZ2.zero ||
+              ObeliskV6.Cocycles.Z2xZ2.allG.any fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                ObeliskV6.Bridges.LadderSurface.chi a b == 1) =
+          true ∧
+        ObeliskV6.Bridges.OneFormSandwich.qf ObeliskV6.Bridges.LadderBoundaries.gX = 0 ∧
+          ObeliskV6.Bridges.OneFormSandwich.qf ObeliskV6.Bridges.LadderBoundaries.gZ = 0 ∧
+            ObeliskV6.Bridges.OneFormSandwich.qf ObeliskV6.Bridges.LadderBoundaries.gXZ = 1
+  ```
+- `ObeliskV6.Bridges.ToricDatum.toricDatum_spec` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ToricDatum.toricDatum_spec :
+    ObeliskV6.Bridges.ToricDatum.toricDatum.qA ObeliskV6.Bridges.LadderBoundaries.gXZ = 1 ∧
+      ObeliskV6.Bridges.ToricDatum.toricDatum.qA ObeliskV6.Bridges.LadderBoundaries.gX = 0 ∧
+        ObeliskV6.Cited.FusionTwo.klein.Nontrivial
   ```
 
 ## Analysis

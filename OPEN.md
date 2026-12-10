@@ -1353,6 +1353,15 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   `Bridges.TwoCategoryDatum` `A = Vect`, so that braiding is trivial there. **Next:** the
   linearised `R₄` braiding as a Yetter–Drinfeld braiding over `ℤ/2 × ℤ/2` and its double
   braiding against the linking sign `χ`.
+- **The four states carry the e–m linking; the toric code on the unit** (`Bridges.ToricDatum`).
+  With *is*, *is not* over the electric surface `X` and *neither*, *both* over the magnetic `Z`,
+  the double braiding of `R₄` is trivial exactly when `χ = 0` (`monodromy_is_linking`): two states
+  over each boson, mutual sign across. `q(a) = ω(a, a)` is ENO's hyperbolic form on
+  `ℤ/2 ⊕ (ℤ/2)*`, nondegenerate, with the toric code's spins (`toric_metric`); `toricDatum` is the
+  Theorem A datum with that metric group as `A` in place of `Vect`, `H = ⟨sy⟩ ↪ Klein`, `ρ`
+  trivial, `π` nonzero and `π|_H = 0`. **The gap:** the passage from a metric group to its
+  nondegenerate braided fusion category (Joyal–Street) is not quoted here; **next:** quote it,
+  and a nontrivial `ρ` (the mirror acting as `e ↔ m` on `A`) with its lifting obstruction.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
