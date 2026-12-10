@@ -252,19 +252,23 @@ Proved (`Obelisk/Readings/Games/`, core only):
   transitive part and lose the cyclic part.
 - `Split`: every zero-sum table on `n` strategies is its rating's gradient plus a cyclic part with
   zero row sums, the two orthogonal; triangle sums read only the cyclic part.
+- `MeasureGuess`: at a point `(D, v)` guessing pays `|D|` and measuring pays `Obelisk.BaseNorm`'s
+  base norm `max(|D|, k|v|)` (half the trace norm of a matrix with eigenvalues `D ± k v`,
+  `half_trace_norm`). The value of measuring is zero exactly on the convex cone; at an exterior
+  site it is the departure `r + h − 1`, so among exterior sites it is zero exactly on the boundary.
+  The replicator step on {measure, guess} rests at a mixed population exactly on the boundary
+  (`rest_iff_boundary`).
+- `ObeliskV6/Analysis/Games/Replicator` (Mathlib): along the replicator flow of a zero-sum game the
+  mean payoff is zero and the relative entropy of an interior rest point to the population is
+  constant (`relEntropy_const`). `relEntropy` is defined in that file; it is to be replaced by the
+  Information lane's definition when that is on `main`.
 
 Next:
-- The replicator flow of a zero-sum game conserves the relative entropy to an interior rest point
-  (Mathlib side, `ObeliskV6/Analysis/Games/`). It needs a relative entropy; it uses the
-  Information lane's definition once that is on `main`.
-- The measure-or-guess game: the guess payoff `|D|` and the measure payoff `Obelisk.BaseNorm`'s
-  `max(|D|, k|v|)`; the value of measuring is zero exactly on the convex cone, so on exterior sites
-  exactly on the boundary, and the boundary is the rest set of the replicator on {measure, guess}.
 - An evolutionarily stable set for the two-port game, with swap-covariance, as an exact
   certificate under `engine/games/`.
 - Replicator step as Bayes' rule; Kelly growth as a channel rate.
-- When the Sandwich lane's cochain complex on the boundary's intervals is on `main`, restate the
-  cocycle criterion on it.
+- Restate the cocycle criterion on `Obelisk/Readings/IntervalCochains.lean`, the cochain complex on
+  the boundary's intervals.
 
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the

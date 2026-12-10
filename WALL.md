@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 2764 theorems, 1560 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 2780 theorems, 1570 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -23,10 +23,10 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
-| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1691 |
+| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1702 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 423 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 319 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 131 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 136 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -16007,6 +16007,76 @@ Definitions locked: `readBins`.
               M (Obelisk.Readings.Dynamics.PooledReading.readBins n v) k
   ```
 
+### Obelisk.Readings.Games.MeasureGuess
+`Obelisk/Readings/Games/MeasureGuess.lean`
+Definitions locked: `guessPay`, `measurePay`, `value`, `valueAt`, `step`.
+- `Obelisk.Games.half_trace_norm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.half_trace_norm (D w : Rat) :
+    Obelisk.BaseNorm.absA (D + w) + Obelisk.BaseNorm.absA (D - w) =
+      2 * Obelisk.BaseNorm.maxA (Obelisk.BaseNorm.absA D) (Obelisk.BaseNorm.absA w)
+  ```
+- `Obelisk.Games.value_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.value_nonneg (k D v : Rat) : 0 ≤ Obelisk.Games.value k D v
+  ```
+- `Obelisk.Games.value_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.value_zero_iff (k D v : Rat) :
+    Obelisk.Games.value k D v = 0 ↔ k * Obelisk.BaseNorm.absA v ≤ Obelisk.BaseNorm.absA D
+  ```
+- `Obelisk.Games.value_outside` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.value_outside (k D v : Rat) (h : Obelisk.BaseNorm.absA D ≤ k * Obelisk.BaseNorm.absA v) :
+    Obelisk.Games.value k D v = k * Obelisk.BaseNorm.absA v - Obelisk.BaseNorm.absA D
+  ```
+- `Obelisk.Games.value_zero_iff_inK` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.value_zero_iff_inK (m k : Rat) (hm : 0 < m) (hk : 0 < k) (inv : m * k = 1) (D v : Rat) (hD : 0 ≤ D) :
+    Obelisk.Games.value k D v = 0 ↔ Obelisk.BaseNorm.InK m D v
+  ```
+- `Obelisk.Games.exterior_r_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.exterior_r_nonneg {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.IsExteriorSite p) : 0 ≤ p.r
+  ```
+- `Obelisk.Games.value_exterior_eq_departure` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.value_exterior_eq_departure {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.IsExteriorSite p) :
+    Obelisk.Games.valueAt p = Obelisk.departure p
+  ```
+- `Obelisk.Games.value_zero_iff_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.value_zero_iff_boundary {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.IsExteriorSite p) :
+    Obelisk.Games.valueAt p = 0 ↔ Obelisk.OnLateralInterface p
+  ```
+- `Obelisk.Games.value_zero_in_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.value_zero_in_cone {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.InCone p) : Obelisk.Games.valueAt p = 0
+  ```
+- `Obelisk.Games.step_rest_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.step_rest_iff (s a b : Rat) (hs0 : 0 < s) (hs1 : s < 1) (ha : 0 < a) (hb : 0 < b) :
+    Obelisk.Games.step s a b = s ↔ a = b
+  ```
+- `Obelisk.Games.rest_iff_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.rest_iff_boundary {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.IsExteriorSite p) (s : Rat)
+    (hs0 : 0 < s) (hs1 : s < 1) :
+    Obelisk.Games.step s (Obelisk.Games.measurePay 1 (1 - p.h) p.r) (Obelisk.Games.guessPay (1 - p.h)) = s ↔
+      Obelisk.OnLateralInterface p
+  ```
+
 ## Sums
 
 ### Sums
@@ -22924,4 +22994,59 @@ Definitions locked: `spinRot`, `mirrorOneEquiv`, `mirrorAxisEquiv`, `pairRotatio
       (↑(Subgroup.closure
               {Obelisk.Substrate.mirrorOneEquiv, Obelisk.Substrate.mirrorAxisEquiv (2 / d ^ 2 - 1) (2 * s / d ^ 2) ⋯}) :
           Set (Obelisk.Substrate.Spin3 ≃ₗ[ℝ] Obelisk.Substrate.Spin3)).Infinite
+  ```
+
+### ObeliskV6.Analysis.Games.Replicator
+`ObeliskV6/Analysis/Games/Replicator.lean`
+Definitions locked: `ZeroSum`, `payoff`, `meanPayoff`, `relEntropy`, `potential`.
+- `ObeliskV6.Analysis.Games.quad_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.quad_zero {n : ℕ} (A : Fin n → Fin n → ℝ) (hA : ObeliskV6.Analysis.Games.ZeroSum A)
+    (x : Fin n → ℝ) : ObeliskV6.Analysis.Games.meanPayoff A x = 0
+  ```
+- `ObeliskV6.Analysis.Games.rest_pairing_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.rest_pairing_zero {n : ℕ} (A : Fin n → Fin n → ℝ) (hA : ObeliskV6.Analysis.Games.ZeroSum A)
+    (p : Fin n → ℝ) (hp : ∀ (i : Fin n), ObeliskV6.Analysis.Games.payoff A p i = 0) (x : Fin n → ℝ) :
+    ∑ i : Fin n, p i * ObeliskV6.Analysis.Games.payoff A x i = 0
+  ```
+- `ObeliskV6.Analysis.Games.potential_hasDerivAt_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.potential_hasDerivAt_zero {n : ℕ} (A : Fin n → Fin n → ℝ)
+    (hA : ObeliskV6.Analysis.Games.ZeroSum A) (p : Fin n → ℝ)
+    (hp : ∀ (i : Fin n), ObeliskV6.Analysis.Games.payoff A p i = 0) (x : ℝ → Fin n → ℝ)
+    (hx : ∀ (t : ℝ) (i : Fin n), 0 < x t i)
+    (hflow :
+      ∀ (t : ℝ) (i : Fin n),
+        HasDerivAt (fun (s : ℝ) => x s i)
+          (x t i * (ObeliskV6.Analysis.Games.payoff A (x t) i - ObeliskV6.Analysis.Games.meanPayoff A (x t))) t)
+    (t : ℝ) : HasDerivAt (fun (s : ℝ) => ObeliskV6.Analysis.Games.potential p (x s)) 0 t
+  ```
+- `ObeliskV6.Analysis.Games.potential_const` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.potential_const {n : ℕ} (A : Fin n → Fin n → ℝ) (hA : ObeliskV6.Analysis.Games.ZeroSum A)
+    (p : Fin n → ℝ) (hp : ∀ (i : Fin n), ObeliskV6.Analysis.Games.payoff A p i = 0) (x : ℝ → Fin n → ℝ)
+    (hx : ∀ (t : ℝ) (i : Fin n), 0 < x t i)
+    (hflow :
+      ∀ (t : ℝ) (i : Fin n),
+        HasDerivAt (fun (s : ℝ) => x s i)
+          (x t i * (ObeliskV6.Analysis.Games.payoff A (x t) i - ObeliskV6.Analysis.Games.meanPayoff A (x t))) t)
+    (s t : ℝ) : ObeliskV6.Analysis.Games.potential p (x s) = ObeliskV6.Analysis.Games.potential p (x t)
+  ```
+- `ObeliskV6.Analysis.Games.relEntropy_const` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.relEntropy_const {n : ℕ} (A : Fin n → Fin n → ℝ) (hA : ObeliskV6.Analysis.Games.ZeroSum A)
+    (p : Fin n → ℝ) (hp : ∀ (i : Fin n), ObeliskV6.Analysis.Games.payoff A p i = 0) (x : ℝ → Fin n → ℝ)
+    (hx : ∀ (t : ℝ) (i : Fin n), 0 < x t i)
+    (hflow :
+      ∀ (t : ℝ) (i : Fin n),
+        HasDerivAt (fun (s : ℝ) => x s i)
+          (x t i * (ObeliskV6.Analysis.Games.payoff A (x t) i - ObeliskV6.Analysis.Games.meanPayoff A (x t))) t)
+    (hp0 : ∀ (i : Fin n), 0 < p i) (s t : ℝ) :
+    ObeliskV6.Analysis.Games.relEntropy p (x s) = ObeliskV6.Analysis.Games.relEntropy p (x t)
   ```
