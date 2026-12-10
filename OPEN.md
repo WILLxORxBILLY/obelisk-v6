@@ -205,7 +205,12 @@ says the same.
   `tr(AB)²/(tr(A²)tr(B²))` is `((1 + χ)/(1 − χ))²` for the cross-ratio `χ` of the four ports, `1`
   exactly when a port is shared (`Forms.PortCrossRatio`). Realising the junction labels of the two
   gapped boundaries of `Forms.CodePair` by `X` and `Z`, each boundary carries one duality and the
-  four distinctions are the junction's four ports (`Bridges.JunctionPair`). **Next:** the games on a shared port
+  four distinctions are the junction's four ports (`Bridges.JunctionPair`). The invariants-side
+  `Obelisk.ExteriorField`, `Distinctions` and `SharedPorts` state the same objects: an excitation is
+  `portElt` of its ports, its cross is `−2` times the commutator, and `[A, B]²` is their resultant,
+  so shared / linked / neither is `[A, B]` on the boundary / interior / exterior, and for no shared
+  port the sign of `[A, B]²` is the sign of the cross-ratio; on the affine line negative means the
+  two pairs interleave (`Bridges.ExcitationJoin`). **Next:** the games on a shared port
   (Games lane); `log |χ|` as an information quantity (Analysis); the Möbius-band shape of the
   pairs of ports, stated in the `PortCrossRatio` header and not proved.
 

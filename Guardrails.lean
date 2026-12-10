@@ -151,6 +151,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
 import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.DefectShadow
 import Guardrails.ObeliskV6.Bridges.Exchange
+import Guardrails.ObeliskV6.Bridges.ExcitationJoin
 import Guardrails.ObeliskV6.Bridges.FormBoundary
 import Guardrails.ObeliskV6.Bridges.FusionRings
 import Guardrails.ObeliskV6.Bridges.FusionShadow

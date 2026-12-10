@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3497 theorems, 1896 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3510 theorems, 1898 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1752 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 764 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 777 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 277 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23142,6 +23142,112 @@ Definitions locked: `Pt`, `crossNum`, `crossDen`, `crossRatio`, `crossTable`, `p
         ((ObeliskV6.Bridges.Games.CrossRatio.portTraceless c d).comm
               (ObeliskV6.Bridges.Games.CrossRatio.portTraceless c e)).sq =
           0
+  ```
+
+### ObeliskV6.Bridges.ExcitationJoin
+`ObeliskV6/Bridges/ExcitationJoin.lean`
+Definitions locked: `pr`, `elt`.
+- `ObeliskV6.Bridges.ExcitationJoin.bracket_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.bracket_agree (p q : Obelisk.ExteriorField.Port Rat) :
+    Obelisk.ExteriorField.bracket p q =
+      ObeliskV6.Forms.HarmonicQuadruple.bracket (ObeliskV6.Bridges.ExcitationJoin.pr p)
+        (ObeliskV6.Bridges.ExcitationJoin.pr q)
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.form_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.form_agree (E : Obelisk.ExteriorField.Excitation Rat)
+    (w : Obelisk.ExteriorField.Port Rat) :
+    Obelisk.ExteriorField.form E w = (ObeliskV6.Bridges.ExcitationJoin.elt E).fixPoly w.u w.v
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.norm_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.norm_agree (E : Obelisk.ExteriorField.Excitation Rat) :
+    Obelisk.ExteriorField.norm E = -4 * (ObeliskV6.Bridges.ExcitationJoin.elt E).sq
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.cross_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.cross_agree (E F : Obelisk.ExteriorField.Excitation Rat)
+    (w : Obelisk.ExteriorField.Port Rat) :
+    Obelisk.SharedPorts.cross E F w =
+      -2 * ((ObeliskV6.Bridges.ExcitationJoin.elt E).comm (ObeliskV6.Bridges.ExcitationJoin.elt F)).fixPoly w.u w.v
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.sq_comm_eq_resultant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.sq_comm_eq_resultant (E F : Obelisk.ExteriorField.Excitation Rat) :
+    ((ObeliskV6.Bridges.ExcitationJoin.elt E).comm (ObeliskV6.Bridges.ExcitationJoin.elt F)).sq =
+      Obelisk.SharedPorts.resultant E F
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.trichotomy_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.trichotomy_agree (E F : Obelisk.ExteriorField.Excitation Rat) :
+    (Obelisk.SharedPorts.Shares E F ↔
+        ((ObeliskV6.Bridges.ExcitationJoin.elt E).comm (ObeliskV6.Bridges.ExcitationJoin.elt F)).sq = 0) ∧
+      (Obelisk.SharedPorts.Linked E F ↔
+          ((ObeliskV6.Bridges.ExcitationJoin.elt E).comm (ObeliskV6.Bridges.ExcitationJoin.elt F)).sq < 0) ∧
+        (0 < Obelisk.SharedPorts.resultant E F ↔
+          0 < ((ObeliskV6.Bridges.ExcitationJoin.elt E).comm (ObeliskV6.Bridges.ExcitationJoin.elt F)).sq)
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.distinctions_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.distinctions_agree :
+    Obelisk.SharedPorts.Linked Obelisk.Distinctions.isPair Obelisk.Distinctions.bothPair ∧
+      ((ObeliskV6.Bridges.ExcitationJoin.elt Obelisk.Distinctions.isPair).comm
+              (ObeliskV6.Bridges.ExcitationJoin.elt Obelisk.Distinctions.bothPair)).sq <
+          0 ∧
+        (ObeliskV6.Forms.PortCrossRatio.Xt.comm ObeliskV6.Forms.PortCrossRatio.Zt).sq < 0
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.resultant_crossRatio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.resultant_crossRatio (P Q R S : Rat × Rat)
+    (hd : ObeliskV6.Forms.HarmonicQuadruple.bracket P S * ObeliskV6.Forms.HarmonicQuadruple.bracket Q R ≠ 0) :
+    Obelisk.SharedPorts.resultant { p := { u := P.fst, v := P.snd }, q := { u := Q.fst, v := Q.snd } }
+        { p := { u := R.fst, v := R.snd }, q := { u := S.fst, v := S.snd } } =
+      ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S *
+        (ObeliskV6.Forms.HarmonicQuadruple.bracket P S * ObeliskV6.Forms.HarmonicQuadruple.bracket Q R *
+          (ObeliskV6.Forms.HarmonicQuadruple.bracket P S * ObeliskV6.Forms.HarmonicQuadruple.bracket Q R))
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.sign_mul_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.sign_mul_sq (x D : Rat) (hD : D ≠ 0) :
+    (x * (D * D) < 0 ↔ x < 0) ∧ (0 < x * (D * D) ↔ 0 < x)
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.commutator_trichotomy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.commutator_trichotomy (P Q R S : Rat × Rat)
+    (hd : ObeliskV6.Forms.HarmonicQuadruple.bracket P S * ObeliskV6.Forms.HarmonicQuadruple.bracket Q R ≠ 0) :
+    (((ObeliskV6.Forms.PortCrossRatio.portElt P Q).comm (ObeliskV6.Forms.PortCrossRatio.portElt R S)).sq < 0 ↔
+        ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S < 0) ∧
+      (0 < ((ObeliskV6.Forms.PortCrossRatio.portElt P Q).comm (ObeliskV6.Forms.PortCrossRatio.portElt R S)).sq ↔
+        0 < ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S)
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.mul_neg_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.mul_neg_iff (a b : Rat) : a * b < 0 ↔ a < 0 ∧ 0 < b ∨ 0 < a ∧ b < 0
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.between_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.between_iff (p q x : Rat) (hpq : p < q) : (p - x) * (q - x) < 0 ↔ p < x ∧ x < q
+  ```
+- `ObeliskV6.Bridges.ExcitationJoin.interleave_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ExcitationJoin.interleave_iff (p q r s : Rat) (hpq : p < q) (hr1 : r ≠ p) (hr2 : r ≠ q) (hs1 : s ≠ p)
+    (hs2 : s ≠ q) :
+    ObeliskV6.Forms.PortCrossRatio.crossRatio (p, 1) (q, 1) (r, 1) (s, 1) < 0 ↔
+      (p < r ∧ r < q) ∧ ¬(p < s ∧ s < q) ∨ ¬(p < r ∧ r < q) ∧ p < s ∧ s < q
   ```
 
 ## Analysis

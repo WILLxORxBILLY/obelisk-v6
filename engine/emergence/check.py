@@ -230,6 +230,22 @@ def cert_shared_port():
         else:
             assert C == (0, 0, 0) or tl_sq(C) != 0
             n_none += 1
+    # Linking: sq [A, B] is the resultant [r p][s p][r q][s q]; its sign is the cross-ratio's.
+    def br(p, q):
+        return p[0] * q[1] - p[1] * q[0]
+    n_link = n_out = 0
+    for P, Q, R, S in product(pts, repeat=4):
+        if same(P, Q) or same(R, S):
+            continue
+        C = tl_comm(tl_from_ports(P, Q), tl_from_ports(R, S))
+        res = br(R, P) * br(S, P) * br(R, Q) * br(S, Q)
+        assert tl_sq(C) == res
+        d = br(P, S) * br(Q, R)
+        if d != 0 and br(P, R) * br(Q, S) != 0:
+            chi = F(br(P, R) * br(Q, S), d)
+            assert (tl_sq(C) < 0) == (chi < 0) and (tl_sq(C) > 0) == (chi > 0)
+            n_link += chi < 0
+            n_out += chi > 0
     # Every boundary element is [A, A + N/2] with A the reflection fixing its kernel line.
     n_b = 0
     for s, k1, k2 in product([F(1), F(-2), F(1, 3)], range(-2, 3), range(-2, 3)):
@@ -248,7 +264,8 @@ def cert_shared_port():
     assert tl_comm(Xt, Zt) == (0, -2, 2) and tl_sq(tl_comm(Xt, Zt)) < 0
     print(f"shared port: {n_one} exterior pairs sharing one port (commutator nonzero, square zero, "
           f"kills the port), {n_both} sharing both, {n_none} sharing none; {n_b} boundary elements "
-          f"built as commutators; ports of X, Z are the harmonic quadruple")
+          f"built as commutators; ports of X, Z are the harmonic quadruple; {n_link} linked pairs with "
+          f"interior commutator and negative cross-ratio, {n_out} unlinked with exterior commutator")
 
 
 def main():
