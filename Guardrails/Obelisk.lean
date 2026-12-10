@@ -85,6 +85,9 @@ import Obelisk.Readings.ConeReductions
 import Obelisk.Readings.ConeSpectralPBH
 import Obelisk.Readings.ConePBHClosure
 import Obelisk.Readings.ConeJointPBH
+import Obelisk.Readings.Games.Tables
+import Obelisk.Readings.Games.Swap
+import Obelisk.Readings.Games.Split
 import Obelisk.Readings.IntervalCochains
 
 /-! # Guardrails for the library `Obelisk`. See `Guardrails.lean` for the rules. -/
@@ -38437,6 +38440,631 @@ constructor:
 -/
 #guard_msgs in
 #print Obelisk.SealedJordan.Data
+
+/-! ## Obelisk.Readings.Games.Tables — `Obelisk/Readings/Games/Tables.lean` -/
+
+/--
+info: @[reducible] def Obelisk.Games.Table : Type → Type → Type :=
+fun (S β : Type) => S → S → β
+-/
+#guard_msgs in
+#print Obelisk.Games.Table
+
+/--
+info: def Obelisk.Games.ZeroSum : {S β : Type} → [Lean.Grind.CommRing β] → Obelisk.Games.Table S β → Prop :=
+fun {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β) => ∀ (i j : S), A i j + A j i = 0
+-/
+#guard_msgs in
+#print Obelisk.Games.ZeroSum
+
+/--
+info: def Obelisk.Games.CommonInterest : {S β : Type} → Obelisk.Games.Table S β → Prop :=
+fun {S β : Type} (A : Obelisk.Games.Table S β) => ∀ (i j : S), A i j = A j i
+-/
+#guard_msgs in
+#print Obelisk.Games.CommonInterest
+
+/--
+info: def Obelisk.Games.Gradient : {S β : Type} → [Lean.Grind.CommRing β] → Obelisk.Games.Table S β → Prop :=
+fun {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β) => ∃ (r : S → β), ∀ (i j : S), A i j = r i - r j
+-/
+#guard_msgs in
+#print Obelisk.Games.Gradient
+
+/--
+info: def Obelisk.Games.IsPotential : {S β : Type} →
+  [Lean.Grind.CommRing β] → Obelisk.Games.Table S β → Obelisk.Games.Table S β → Obelisk.Games.Table S β → Prop :=
+fun {S β : Type} [Lean.Grind.CommRing β] (A B P : Obelisk.Games.Table S β) =>
+  (∀ (i i' j : S), A i j - A i' j = P i j - P i' j) ∧ ∀ (i j j' : S), B i j - B i j' = P i j - P i j'
+-/
+#guard_msgs in
+#print Obelisk.Games.IsPotential
+
+/--
+info: def Obelisk.Games.opp : {S β : Type} → Obelisk.Games.Table S β → Obelisk.Games.Table S β :=
+fun {S β : Type} (A : Obelisk.Games.Table S β) (i j : S) => A j i
+-/
+#guard_msgs in
+#print Obelisk.Games.opp
+
+/--
+info: def Obelisk.Games.triangle : {S β : Type} → [Lean.Grind.CommRing β] → Obelisk.Games.Table S β → S → S → S → β :=
+fun {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β) (i j k : S) => A i j + A j k + A k i
+-/
+#guard_msgs in
+#print Obelisk.Games.triangle
+
+/--
+info: def Obelisk.Games.cob : {S β : Type} → [Lean.Grind.CommRing β] → Obelisk.Games.Table S β → S → S → S → β :=
+fun {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β) (i j k : S) => A j k - A i k + A i j
+-/
+#guard_msgs in
+#print Obelisk.Games.cob
+
+/--
+info: 'Obelisk.Games.cob_eq_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.cob_eq_triangle
+
+/--
+info: Obelisk.Games.cob_eq_triangle {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β)
+  (h : Obelisk.Games.ZeroSum A) (i j k : S) : Obelisk.Games.cob A i j k = Obelisk.Games.triangle A i j k
+-/
+#guard_msgs in
+#check Obelisk.Games.cob_eq_triangle
+
+/--
+info: 'Obelisk.Games.zeroSum_iff_opp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.zeroSum_iff_opp
+
+/--
+info: Obelisk.Games.zeroSum_iff_opp {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β) :
+  Obelisk.Games.ZeroSum A ↔ ∀ (i j : S), A i j + Obelisk.Games.opp A i j = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.zeroSum_iff_opp
+
+/--
+info: 'Obelisk.Games.commonInterest_iff_opp' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.commonInterest_iff_opp
+
+/--
+info: Obelisk.Games.commonInterest_iff_opp {S β : Type} (A : Obelisk.Games.Table S β) :
+  Obelisk.Games.CommonInterest A ↔ ∀ (i j : S), A i j = Obelisk.Games.opp A i j
+-/
+#guard_msgs in
+#check Obelisk.Games.commonInterest_iff_opp
+
+/--
+info: 'Obelisk.Games.gradient_zeroSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.gradient_zeroSum
+
+/--
+info: Obelisk.Games.gradient_zeroSum {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β)
+  (h : Obelisk.Games.Gradient A) : Obelisk.Games.ZeroSum A
+-/
+#guard_msgs in
+#check Obelisk.Games.gradient_zeroSum
+
+/--
+info: 'Obelisk.Games.commonInterest_potential' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.commonInterest_potential
+
+/--
+info: Obelisk.Games.commonInterest_potential {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β)
+  (h : Obelisk.Games.CommonInterest A) : Obelisk.Games.IsPotential A (Obelisk.Games.opp A) A
+-/
+#guard_msgs in
+#check Obelisk.Games.commonInterest_potential
+
+/--
+info: 'Obelisk.Games.gradient_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.gradient_potential
+
+/--
+info: Obelisk.Games.gradient_potential {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β) (r : S → β)
+  (hr : ∀ (i j : S), A i j = r i - r j) : Obelisk.Games.IsPotential A (Obelisk.Games.opp A) fun (i j : S) => r i + r j
+-/
+#guard_msgs in
+#check Obelisk.Games.gradient_potential
+
+/--
+info: 'Obelisk.Games.zeroSum_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.zeroSum_diag
+
+/--
+info: Obelisk.Games.zeroSum_diag {S β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+  (A : Obelisk.Games.Table S β) (h : Obelisk.Games.ZeroSum A) (i : S) : A i i = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.zeroSum_diag
+
+/--
+info: 'Obelisk.Games.separable_zeroSum_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.separable_zeroSum_gradient
+
+/--
+info: Obelisk.Games.separable_zeroSum_gradient {S β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+  (A : Obelisk.Games.Table S β) (h : Obelisk.Games.ZeroSum A) (g k : S → β) (hs : ∀ (i j : S), A i j = g i + k j) :
+  Obelisk.Games.Gradient A
+-/
+#guard_msgs in
+#check Obelisk.Games.separable_zeroSum_gradient
+
+/--
+info: 'Obelisk.Games.gradient_iff_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.gradient_iff_cocycle
+
+/--
+info: Obelisk.Games.gradient_iff_cocycle {S β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+  (A : Obelisk.Games.Table S β) : Obelisk.Games.Gradient A ↔ ∀ (i j k : S), Obelisk.Games.triangle A i j k = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.gradient_iff_cocycle
+
+/--
+info: 'Obelisk.Games.cocycle_iff_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.cocycle_iff_coboundary
+
+/--
+info: Obelisk.Games.cocycle_iff_coboundary {S β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+  (A : Obelisk.Games.Table S β) :
+  (∀ (i j k : S), Obelisk.Games.cob A i j k = 0) ↔ ∃ (r : S → β), ∀ (i j : S), A i j = -(r j - r i)
+-/
+#guard_msgs in
+#check Obelisk.Games.cocycle_iff_coboundary
+
+/--
+info: 'Obelisk.Games.potential_zeroSum_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.potential_zeroSum_gradient
+
+/--
+info: Obelisk.Games.potential_zeroSum_gradient {S β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+  (A : Obelisk.Games.Table S β) (h : Obelisk.Games.ZeroSum A) :
+  (∃ (P : Obelisk.Games.Table S β), Obelisk.Games.IsPotential A (Obelisk.Games.opp A) P) ↔ Obelisk.Games.Gradient A
+-/
+#guard_msgs in
+#check Obelisk.Games.potential_zeroSum_gradient
+
+/--
+info: def Obelisk.Games.rps : Fin 3 → Fin 3 → Int :=
+fun (i j : Fin 3) => if j = i + 1 then -1 else if i = j + 1 then 1 else 0
+-/
+#guard_msgs in
+#print Obelisk.Games.rps
+
+/--
+info: 'Obelisk.Games.rps_zeroSum' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.rps_zeroSum
+
+/--
+info: Obelisk.Games.rps_zeroSum : Obelisk.Games.ZeroSum Obelisk.Games.rps
+-/
+#guard_msgs in
+#check Obelisk.Games.rps_zeroSum
+
+/--
+info: 'Obelisk.Games.rps_triangle' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.rps_triangle
+
+/--
+info: Obelisk.Games.rps_triangle : Obelisk.Games.triangle Obelisk.Games.rps 0 1 2 = -3
+-/
+#guard_msgs in
+#check Obelisk.Games.rps_triangle
+
+/--
+info: 'Obelisk.Games.rps_not_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.rps_not_gradient
+
+/--
+info: Obelisk.Games.rps_not_gradient : ¬Obelisk.Games.Gradient Obelisk.Games.rps
+-/
+#guard_msgs in
+#check Obelisk.Games.rps_not_gradient
+
+/--
+info: 'Obelisk.Games.two_strategies_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.two_strategies_gradient
+
+/--
+info: Obelisk.Games.two_strategies_gradient {β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+  (A : Obelisk.Games.Table Bool β) (h : Obelisk.Games.ZeroSum A) : Obelisk.Games.Gradient A
+-/
+#guard_msgs in
+#check Obelisk.Games.two_strategies_gradient
+
+/-! ## Obelisk.Readings.Games.Swap — `Obelisk/Readings/Games/Swap.lean` -/
+
+/--
+info: def Obelisk.Games.verticalPayoff : {α Θ β : Type} →
+  [Lean.Grind.CommRing α] → Obelisk.SwapFields.Field α Θ β → Obelisk.SwapFields.Field α Θ β :=
+fun {α Θ β : Type} [Lean.Grind.CommRing α] (F : Obelisk.SwapFields.Field α Θ β) (p : Obelisk.Pt α Θ) =>
+  F (Obelisk.swap p)
+-/
+#guard_msgs in
+#print Obelisk.Games.verticalPayoff
+
+/--
+info: def Obelisk.Games.FieldZeroSum : {α Θ β : Type} →
+  [Lean.Grind.CommRing α] → [Lean.Grind.CommRing β] → Obelisk.SwapFields.Field α Θ β → Prop :=
+fun {α Θ β : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β] (F : Obelisk.SwapFields.Field α Θ β) =>
+  ∀ (p : Obelisk.Pt α Θ), F p + Obelisk.Games.verticalPayoff F p = 0
+-/
+#guard_msgs in
+#print Obelisk.Games.FieldZeroSum
+
+/--
+info: def Obelisk.Games.FieldCommonInterest : {α Θ β : Type} →
+  [Lean.Grind.CommRing α] → Obelisk.SwapFields.Field α Θ β → Prop :=
+fun {α Θ β : Type} [Lean.Grind.CommRing α] (F : Obelisk.SwapFields.Field α Θ β) =>
+  ∀ (p : Obelisk.Pt α Θ), F p = Obelisk.Games.verticalPayoff F p
+-/
+#guard_msgs in
+#print Obelisk.Games.FieldCommonInterest
+
+/--
+info: 'Obelisk.Games.zeroSum_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.zeroSum_iff_odd
+
+/--
+info: Obelisk.Games.zeroSum_iff_odd {α Θ β : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β]
+  (F : Obelisk.SwapFields.Field α Θ β) : Obelisk.Games.FieldZeroSum F ↔ Obelisk.SwapFields.Odd F
+-/
+#guard_msgs in
+#check Obelisk.Games.zeroSum_iff_odd
+
+/--
+info: 'Obelisk.Games.commonInterest_iff_even' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.commonInterest_iff_even
+
+/--
+info: Obelisk.Games.commonInterest_iff_even {α Θ β : Type} [Lean.Grind.CommRing α] (F : Obelisk.SwapFields.Field α Θ β) :
+  Obelisk.Games.FieldCommonInterest F ↔ Obelisk.SwapFields.Even F
+-/
+#guard_msgs in
+#check Obelisk.Games.commonInterest_iff_even
+
+/--
+info: 'Obelisk.Games.split_game' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.split_game
+
+/--
+info: Obelisk.Games.split_game {α Θ β : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β]
+  (F : Obelisk.SwapFields.Field α Θ β) :
+  Obelisk.Games.FieldCommonInterest (Obelisk.SwapFields.evenPart F) ∧
+    Obelisk.Games.FieldZeroSum (Obelisk.SwapFields.oddPart F) ∧
+      ∀ (p : Obelisk.Pt α Θ), 2 * F p = Obelisk.SwapFields.evenPart F p + Obelisk.SwapFields.oddPart F p
+-/
+#guard_msgs in
+#check Obelisk.Games.split_game
+
+/--
+info: 'Obelisk.Games.split_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.split_unique
+
+/--
+info: Obelisk.Games.split_unique {α Θ β : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β]
+  [Lean.Grind.NoNatZeroDivisors β] (F E O : Obelisk.SwapFields.Field α Θ β) (hE : Obelisk.Games.FieldCommonInterest E)
+  (hO : Obelisk.Games.FieldZeroSum O) (h : ∀ (p : Obelisk.Pt α Θ), 2 * F p = E p + O p) (p : Obelisk.Pt α Θ) :
+  E p = Obelisk.SwapFields.evenPart F p ∧ O p = Obelisk.SwapFields.oddPart F p
+-/
+#guard_msgs in
+#check Obelisk.Games.split_unique
+
+/--
+info: 'Obelisk.Games.zeroSum_draw_on_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.zeroSum_draw_on_boundary
+
+/--
+info: Obelisk.Games.zeroSum_draw_on_boundary {α Θ β : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β]
+  [Lean.Grind.NoNatZeroDivisors β] (F : Obelisk.SwapFields.Field α Θ β) (h : Obelisk.Games.FieldZeroSum F)
+  (p : Obelisk.Pt α Θ) (hp : Obelisk.ThreeOrders.x p = Obelisk.ThreeOrders.y p) : F p = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.zeroSum_draw_on_boundary
+
+/--
+info: def Obelisk.Games.ofTable : {α Θ β : Type} →
+  [Lean.Grind.CommRing α] → Obelisk.Games.Table α β → Obelisk.SwapFields.Field α Θ β :=
+fun {α Θ β : Type} [Lean.Grind.CommRing α] (G : Obelisk.Games.Table α β) (p : Obelisk.Pt α Θ) =>
+  G (Obelisk.ThreeOrders.x p) (Obelisk.ThreeOrders.y p)
+-/
+#guard_msgs in
+#print Obelisk.Games.ofTable
+
+/--
+info: 'Obelisk.Games.x_ofPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.x_ofPair
+
+/--
+info: Obelisk.Games.x_ofPair {α Θ : Type} [Lean.Grind.CommRing α] (a b : α) (θ : Θ) :
+  Obelisk.ThreeOrders.x (Obelisk.ofPair a b θ) = a
+-/
+#guard_msgs in
+#check Obelisk.Games.x_ofPair
+
+/--
+info: 'Obelisk.Games.y_ofPair' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.y_ofPair
+
+/--
+info: Obelisk.Games.y_ofPair {α Θ : Type} [Lean.Grind.CommRing α] (a b : α) (θ : Θ) :
+  Obelisk.ThreeOrders.y (Obelisk.ofPair a b θ) = b
+-/
+#guard_msgs in
+#check Obelisk.Games.y_ofPair
+
+/--
+info: 'Obelisk.Games.odd_iff_zeroSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.odd_iff_zeroSum
+
+/--
+info: Obelisk.Games.odd_iff_zeroSum {α Θ β : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β]
+  (G : Obelisk.Games.Table α β) (θ : Θ) : Obelisk.SwapFields.Odd (Obelisk.Games.ofTable G) ↔ Obelisk.Games.ZeroSum G
+-/
+#guard_msgs in
+#check Obelisk.Games.odd_iff_zeroSum
+
+/--
+info: 'Obelisk.Games.even_iff_commonInterest' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.even_iff_commonInterest
+
+/--
+info: Obelisk.Games.even_iff_commonInterest {α Θ β : Type} [Lean.Grind.CommRing α] (G : Obelisk.Games.Table α β) (θ : Θ) :
+  Obelisk.SwapFields.Even (Obelisk.Games.ofTable G) ↔ Obelisk.Games.CommonInterest G
+-/
+#guard_msgs in
+#check Obelisk.Games.even_iff_commonInterest
+
+/--
+info: 'Obelisk.Games.endpoint_sees_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.endpoint_sees_gradient
+
+/--
+info: Obelisk.Games.endpoint_sees_gradient (n : Nat) (G : Obelisk.EndpointKernel.Grid)
+  (h : ∀ (i j : Nat), G i j + G j i = 0) :
+  Obelisk.EndpointKernel.determined n G ↔ ∃ (r : Nat → Rat), ∀ (i j : Nat), i < n → j < n → G i j = r i - r j
+-/
+#guard_msgs in
+#check Obelisk.Games.endpoint_sees_gradient
+
+/-! ## Obelisk.Readings.Games.Split — `Obelisk/Readings/Games/Split.lean` -/
+
+/--
+info: 'Obelisk.Games.sumTo_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.sumTo_congr
+
+/--
+info: Obelisk.Games.sumTo_congr (n : Nat) (f g : Nat → Rat) (h : ∀ (i : Nat), i < n → f i = g i) :
+  Obelisk.sumTo n f = Obelisk.sumTo n g
+-/
+#guard_msgs in
+#check Obelisk.Games.sumTo_congr
+
+/--
+info: 'Obelisk.Games.sumTo_add'' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.sumTo_add'
+
+/--
+info: Obelisk.Games.sumTo_add' (n : Nat) (f g : Nat → Rat) :
+  (Obelisk.sumTo n fun (i : Nat) => f i + g i) = Obelisk.sumTo n f + Obelisk.sumTo n g
+-/
+#guard_msgs in
+#check Obelisk.Games.sumTo_add'
+
+/--
+info: 'Obelisk.Games.sumTo_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.sumTo_neg
+
+/--
+info: Obelisk.Games.sumTo_neg (n : Nat) (f : Nat → Rat) : (Obelisk.sumTo n fun (i : Nat) => -f i) = -Obelisk.sumTo n f
+-/
+#guard_msgs in
+#check Obelisk.Games.sumTo_neg
+
+/--
+info: 'Obelisk.Games.sumTo_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.sumTo_mul
+
+/--
+info: Obelisk.Games.sumTo_mul (n : Nat) (c : Rat) (f : Nat → Rat) :
+  (Obelisk.sumTo n fun (i : Nat) => c * f i) = c * Obelisk.sumTo n f
+-/
+#guard_msgs in
+#check Obelisk.Games.sumTo_mul
+
+/--
+info: 'Obelisk.Games.sumTo_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.sumTo_const
+
+/--
+info: Obelisk.Games.sumTo_const (n : Nat) (c : Rat) : (Obelisk.sumTo n fun (x : Nat) => c) = (↑n : Rat) * c
+-/
+#guard_msgs in
+#check Obelisk.Games.sumTo_const
+
+/--
+info: 'Obelisk.Games.sumTo_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.sumTo_comm
+
+/--
+info: Obelisk.Games.sumTo_comm (n : Nat) (v : Nat → Nat → Rat) :
+  (Obelisk.sumTo n fun (i : Nat) => Obelisk.sumTo n (v i)) =
+    Obelisk.sumTo n fun (j : Nat) => Obelisk.sumTo n fun (i : Nat) => v i j
+-/
+#guard_msgs in
+#check Obelisk.Games.sumTo_comm
+
+/--
+info: def Obelisk.Games.rating : Nat → (Nat → Nat → Rat) → Nat → Rat :=
+fun (n : Nat) (G : Nat → Nat → Rat) (i : Nat) => Obelisk.sumTo n (G i) / (↑n : Rat)
+-/
+#guard_msgs in
+#print Obelisk.Games.rating
+
+/--
+info: def Obelisk.Games.cyc : Nat → (Nat → Nat → Rat) → Nat → Nat → Rat :=
+fun (n : Nat) (G : Nat → Nat → Rat) (i j : Nat) => G i j - (Obelisk.Games.rating n G i - Obelisk.Games.rating n G j)
+-/
+#guard_msgs in
+#print Obelisk.Games.cyc
+
+/--
+info: 'Obelisk.Games.total_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.total_zero
+
+/--
+info: Obelisk.Games.total_zero (n : Nat) (G : Nat → Nat → Rat) (h : ∀ (i j : Nat), G i j + G j i = 0) :
+  (Obelisk.sumTo n fun (i : Nat) => Obelisk.sumTo n (G i)) = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.total_zero
+
+/--
+info: 'Obelisk.Games.rating_sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.rating_sum_zero
+
+/--
+info: Obelisk.Games.rating_sum_zero (n : Nat) (G : Nat → Nat → Rat) (h : ∀ (i j : Nat), G i j + G j i = 0) :
+  Obelisk.sumTo n (Obelisk.Games.rating n G) = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.rating_sum_zero
+
+/--
+info: 'Obelisk.Games.cyc_zeroSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.cyc_zeroSum
+
+/--
+info: Obelisk.Games.cyc_zeroSum (n : Nat) (G : Nat → Nat → Rat) (h : ∀ (i j : Nat), G i j + G j i = 0) (i j : Nat) :
+  Obelisk.Games.cyc n G i j + Obelisk.Games.cyc n G j i = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.cyc_zeroSum
+
+/--
+info: 'Obelisk.Games.cyc_row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.cyc_row_zero
+
+/--
+info: Obelisk.Games.cyc_row_zero (n : Nat) (G : Nat → Nat → Rat) (hn : 0 < n) (h : ∀ (i j : Nat), G i j + G j i = 0)
+  (i : Nat) : Obelisk.sumTo n (Obelisk.Games.cyc n G i) = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.cyc_row_zero
+
+/--
+info: 'Obelisk.Games.split_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.split_orthogonal
+
+/--
+info: Obelisk.Games.split_orthogonal (n : Nat) (G : Nat → Nat → Rat) (hn : 0 < n) (h : ∀ (i j : Nat), G i j + G j i = 0) :
+  (Obelisk.sumTo n fun (i : Nat) =>
+      Obelisk.sumTo n fun (j : Nat) =>
+        (Obelisk.Games.rating n G i - Obelisk.Games.rating n G j) * Obelisk.Games.cyc n G i j) =
+    0
+-/
+#guard_msgs in
+#check Obelisk.Games.split_orthogonal
+
+/--
+info: 'Obelisk.Games.triangle_sees_cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.triangle_sees_cyc
+
+/--
+info: Obelisk.Games.triangle_sees_cyc (n : Nat) (G : Nat → Nat → Rat) (i j k : Nat) :
+  Obelisk.Games.triangle G i j k = Obelisk.Games.triangle (Obelisk.Games.cyc n G) i j k
+-/
+#guard_msgs in
+#check Obelisk.Games.triangle_sees_cyc
+
+/--
+info: 'Obelisk.Games.gradient_iff_cyc_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.gradient_iff_cyc_zero
+
+/--
+info: Obelisk.Games.gradient_iff_cyc_zero (n : Nat) (G : Nat → Nat → Rat) (hn : 0 < n) :
+  (∃ (r : Nat → Rat), ∀ (i j : Nat), i < n → j < n → G i j = r i - r j) ↔
+    ∀ (i j : Nat), i < n → j < n → Obelisk.Games.cyc n G i j = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.gradient_iff_cyc_zero
 
 /-! ## Obelisk.Readings.IntervalCochains — `Obelisk/Readings/IntervalCochains.lean` -/
 
