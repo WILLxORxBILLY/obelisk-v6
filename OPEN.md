@@ -2008,6 +2008,18 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   both acts trivially (`both_trivial`), and so does the swap (`swap_trivial`). **Next:** the
   Frobenius–Schur sign of the resulting defect, which the metric data leave free
   (`ConeSign.cubic_odd`).
+- **An anomaly of `Q₈` that no abelian subgroup sees** (`Bridges.QuaternionClass`). `Q₈` is the
+  spin lift of the cone's two reflections. Let `x`, `y` be its two `ℤ/2` characters. The cocycle
+  `ω = x ∪ x ∪ y / 2` is not a coboundary in `ℚ/ℤ` (`not_coboundary`): it pairs to `−3/2` with an
+  eleven-term integral 3-cycle (`cyc_closed`, `cyc_pairing`, `pair_delta`). Every abelian subgroup
+  lies in `⟨i⟩`, `⟨j⟩` or `⟨k⟩` (`abelian_in_cyclic`), and on each of these `ω` is an explicit
+  coboundary (`restrict_i/j/k`, `abelian_blind`). Every torus probe on commuting triples reads `0`
+  (`torus_blind`). On the boundary: every abelian subgroup of a `Q₈` symmetry with this anomaly
+  can be gauged, and `Q₈` cannot. Only a non-commuting configuration detects the class.
+  **Next:** the group `ℤ/4 ⋊ ℤ/4`, which contains `Q₈`, with orientation-twisted coefficients and
+  the class `2ξ` detected by a Pin⁺ 3-manifold; cite `H⁴(Q₈; ℤ) ≅ ℤ/8`, so that `[ω]` is its
+  element of order 2 and the only nonzero class no abelian subgroup sees; the `3+1`-dimensional
+  analogue in `H⁴(G; U(1))` as a fusion 2-category datum.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
