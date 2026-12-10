@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9315 theorems, 3087 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9326 theorems, 3087 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Theorems by part. A theorem here is any proved statement, including short helper steps, so
 one result is often many entries.
@@ -21,7 +21,7 @@ one result is often many entries.
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1608 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 346 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 277 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 288 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 131 |
 | Archive, kept checked: the Lean of obelisk v1 (`Analysis/V1/`) | 5814 |
 | Archive, kept checked: the Lean of obelisk-v3 (`Analysis/V3/`) | 939 |
@@ -74587,4 +74587,88 @@ Definitions locked: `recouplingOf`, `axisOp`, `mirrorOne`, `mirrorAxis`, `pairRo
     Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ)) * (1 + Real.cos (2 * Real.pi / (↑n : ℝ))) +
         Real.cos (2 * Real.pi / (↑n : ℝ)) ≠
       0
+  ```
+
+### ObeliskV6.Analysis.Substrate.PairingHalfTurn
+`ObeliskV6/Analysis/Substrate/PairingHalfTurn.lean`
+- `Obelisk.Substrate.pairRotation_ising_eq_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising_eq_conj (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairRotation 0 1 x =
+      (2 * (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) x) • Obelisk.Substrate.spin3Law.e - x
+  ```
+- `Obelisk.Substrate.mul_pairRotation_ising` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mul_pairRotation_ising (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.spin3Law.mul x (Obelisk.Substrate.pairRotation 0 1 x) =
+      Obelisk.Substrate.spin3Law.norm x • Obelisk.Substrate.spin3Law.e
+  ```
+- `Obelisk.Substrate.pairRotation_ising_chanOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising_chanOne :
+    Obelisk.Substrate.pairRotation 0 1 Obelisk.Substrate.chanOne = Obelisk.Substrate.chanPsi
+  ```
+- `Obelisk.Substrate.pairRotation_ising_chanPsi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising_chanPsi :
+    Obelisk.Substrate.pairRotation 0 1 Obelisk.Substrate.chanPsi = Obelisk.Substrate.chanOne
+  ```
+- `Obelisk.Substrate.pairRotation_ising_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising_one :
+    Obelisk.Substrate.pairRotation 0 1 (Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.one) =
+      Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.one
+  ```
+- `Obelisk.Substrate.pairRotation_ising_eta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising_eta :
+    Obelisk.Substrate.pairRotation 0 1 (Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.eta) =
+      -Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.eta
+  ```
+- `Obelisk.Substrate.pairRotation_ising_fixed_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising_fixed_iff (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairRotation 0 1 x = x ↔ x.2.1 = 0 ∧ x.2.2 = 0
+  ```
+- `Obelisk.Substrate.pairRotation_ising_meridian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising_meridian {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (θ : Θ) (x y : ℝ) :
+    Obelisk.Substrate.pairRotation 0 1 (x • Obelisk.Substrate.spin3Law.e + y • μ.dir θ) =
+      x • Obelisk.Substrate.spin3Law.e + -y • μ.dir θ
+  ```
+- `Obelisk.Substrate.pairRotation_ising_relabel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising_relabel {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (g : Θ → Θ)
+    (hg : ∀ (θ : Θ), μ.dir (g θ) = -μ.dir θ) (p : Obelisk.Pt ℝ Θ) :
+    Obelisk.Substrate.pairRotation 0 1 (Obelisk.Substrate.meridianField Obelisk.Substrate.spin3Law μ p) =
+      Obelisk.Substrate.meridianField Obelisk.Substrate.spin3Law μ (Obelisk.relabel g p)
+  ```
+- `Obelisk.Substrate.pairRotation_ising_circle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising_circle (p : Obelisk.Pt ℝ ℝ) :
+    Obelisk.Substrate.pairRotation 0 1
+        (Obelisk.Substrate.meridianField Obelisk.Substrate.spin3Law Obelisk.Substrate.spin3CircleDir p) =
+      Obelisk.Substrate.meridianField Obelisk.Substrate.spin3Law Obelisk.Substrate.spin3CircleDir
+        (Obelisk.relabel (fun (θ : ℝ) => θ + Real.pi) p)
+  ```
+- `Obelisk.Substrate.pairRotation_ising_fixed_meridianField` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_ising_fixed_meridianField {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ) :
+    Obelisk.Substrate.pairRotation 0 1 (Obelisk.Substrate.meridianField Obelisk.Substrate.spin3Law μ p) =
+        Obelisk.Substrate.meridianField Obelisk.Substrate.spin3Law μ p ↔
+      p.r = 0
   ```

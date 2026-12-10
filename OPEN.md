@@ -58,6 +58,20 @@ says the same.
   use). **Next:** the levels `k = 4, 8`, where the cosine of the double angle is `−7/9` and `−3/5`
   (rational and not in `{0, ±1/2, ±1}`); and the same statement as "no power of `pairRotation` is
   the identity". With those, in this family only the Ising line gives the emergent boundary a finite symmetry.
+- The Ising half-turn (`Analysis.Substrate.PairingHalfTurn`): the product of the two Ising pairing
+  mirrors is `x ↦ 2 τ(x) e − x` on the law, and an element times its image is `q(x) e`
+  (`pairRotation_ising_eq_conj`, `mul_pairRotation_ising`). It exchanges the projectors onto the
+  two fusion channels `1` and `ψ` (`pairRotation_ising_chanOne`, `pairRotation_ising_chanPsi`).
+  On the points of the primitives it is the relabelling of `θ` that sends each meridian to the
+  opposite one (`pairRotation_ising_relabel`; `θ ↦ θ + π` on the circle,
+  `pairRotation_ising_circle`), and it fixes exactly the points with `r = 0`
+  (`pairRotation_ising_fixed_meridianField`). So the recoupling of the Ising line supplies a
+  relabelling of meridians, which the primitives alone do not single out (`Obelisk.Symmetry`).
+  Compared in the module header, not in a theorem: on one meridian it is `(x, y) ↦ (x, −y)`, the
+  formula of `sy` in `Readings.MeridianSymmetry`, whose subgroup is not normal there.
+  **Next:** a class on the sandwich side for this two-element group going once round the axis;
+  and the same for a line with more than two channels, where the product of the mirrors has
+  infinite order.
 
 ## About the invariants
 - `Obelisk.Readings.CellPermanent` and `CellRadical` prove that on tables of total zero on the
