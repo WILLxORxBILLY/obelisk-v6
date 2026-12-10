@@ -1193,6 +1193,15 @@ Proved:
   `I(Z; B | A = a) ≥ log 2 − h(½ + Δ/2) = log 2 − h(½ + D/8)` into the next outcome, sharp at the
   centred pair. The proof is concavity of `h` plus the best guess of `Z` succeeding with
   probability `(1 + |p − q|)/2`. The reduction to blocks is cited (Jordan, Halmos), not proved.
+- **One bit forces the Clifford relation** (`Analysis.Information.OneBitClifford`, branch-gaps
+  item 70, first piece). For a sector `P` of a port `U` and the Lüders map of a port `V = 2Q − 1`,
+  `tr N(P)² ≥ ½ tr P`, with equality exactly when `PQP = ½P`, i.e. `PVP = 0`. That is, the sector's
+  maximally mixed state gains exactly one bit of collision entropy exactly when `V` is fair and
+  private on it. One bit on both sectors of `U` forces `UV + VU = 0`, and conversely. With
+  `Forms.ResponseSufficiency.quadratic_law` this gives `(Σ xᵢUᵢ)² = |x|²`, the round cone, from
+  one-bit equalities alone. Still to build: the von Neumann form with a general faithful state
+  (`ΔS = H(B) − I(R; B)`), and item 70's version with only the `+` sectors plus one seed pair, with
+  its dimension count.
 - **What this gives of a Jacobson-type step, and what is missing.** In hand: entropy proportional to
   area, exactly and on every number of cells (half the crossing words); the first law `δS = δ⟨K⟩`
   with `K` the modular Hamiltonian; a light cone from the interior generator

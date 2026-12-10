@@ -307,3 +307,11 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \uses{thm:inf-area, thm:inf-vacuum}
   The entropy of a cut is at most one bit per cell on the smaller side, and for every $k$ the $k$ copies of the selected two-cell vacuum across a cut of $k$ cells attain exactly $k$ bits: at most $\log 2$ nats per crossing cell, attained. With $u$ the declared area of one crossing cell, $\eta = \log 2/u$; rescaling the one free constant of the conformal factor by $c$ divides $\eta$ by $c^2$, every $\eta > 0$ occurs, and $\eta = \tfrac14$ exactly when $u = 4\log 2$.
 \end{theorem}
+
+\begin{theorem}[One bit forces the Clifford relation]
+  \label{thm:inf-one-bit-clifford}
+  \lean{ObeliskV6.Analysis.Information.OneBitClifford.collision_after, ObeliskV6.Analysis.Information.OneBitClifford.collision_split, ObeliskV6.Analysis.Information.OneBitClifford.one_bit_iff, ObeliskV6.Analysis.Information.OneBitClifford.compress_zero_iff, ObeliskV6.Analysis.Information.OneBitClifford.anticomm_of_sectors, ObeliskV6.Analysis.Information.OneBitClifford.one_bit_forces_anticomm, ObeliskV6.Analysis.Information.OneBitClifford.compress_zero_of_anticomm}
+  \leanok
+  \uses{thm:inf-hidden, thm:em-round}
+  For symmetric projections $P$ (a sector of $U$) and $Q$ (an outcome of $V = 2Q - 1$), with $N(\rho) = Q\rho Q + (1-Q)\rho(1-Q)$: $\operatorname{tr} N(P)^2 \ge \tfrac12 \operatorname{tr} P$, with equality exactly when $PQP = \tfrac12 P$, i.e.\ $PVP = 0$. So one bit of collision entropy gained on both sectors of $U$ forces $UV + VU = 0$, and conversely.
+\end{theorem}
