@@ -2157,6 +2157,17 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   **Next:** the Pin⁺ 3-manifold with `w₁ = α` whose fundamental class is the twisted cycle; cite
   `H⁴(Q₈; ℤ) ≅ ℤ/8`; the order-4 class `ξ` with `2ξ` this class; the `3+1`-dimensional analogue in
   `H⁴(G; U(1))` as a fusion 2-category datum.
+- **The `Q₈` class in the sandwich** (`Bridges.QuaternionSandwich`, citing `Cited.DijkgraafWitten`:
+  Ostrik, Example 2.1, and Coste–Gannon–Ruelle, Eqs. (5.15), (5.21)). For subgroups of `Q₈`, the
+  class is trivial exactly on the proper ones (`trivialOn_iff`). So, under Ostrik, `Vec^{Q₈}_ω`
+  and `Vec^{Q₈}` both have a module category over every abelian subgroup, and only `Vec^{Q₈}` has
+  one labelled by all of `Q₈`, the boundary that gauges the whole group (`boundaries`). The two
+  boundaries agree on every abelian probe and differ only there. No anyon twist changes:
+  * every `β_a` is trivialized on `C(a)` with `ε_a(a) = 0` (`beta_trivial`);
+  * at `a = ±1` this is forced (`central_rigid`).
+  **Next:** cite the vanishing of the Schur multipliers, which gives the 6 against 5 gapped
+  boundaries and the inequivalence of the two centres; the S-matrix; the same for the twisted
+  class on `ℤ/4 ⋊ ℤ/4`.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
