@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4422 theorems, 2531 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4426 theorems, 2532 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1888 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1375 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 453 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 457 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -37219,4 +37219,46 @@ Definitions locked: `V`, `omega`, `U`, `restrictOut`.
       (↑(Module.finrank (ZMod 2) ↥L) : ℤ) -
           (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n A)) : ℤ) -
         (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n Aᶜ)) : ℤ)
+  ```
+
+### ObeliskV6.Analysis.Information.StabiliserReduction
+`ObeliskV6/Analysis/Information/StabiliserReduction.lean`
+Definitions locked: `proj`.
+- `ObeliskV6.Analysis.Information.StabiliserReduction.sum_mul_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.StabiliserReduction.sum_mul_sum.{u_1, u_2, u_3} {K : Type u_1} [Field K] [CharZero K]
+    {ι : Type u_2} [Fintype ι] [DecidableEq ι] {G : Type u_3} [CommGroup G] [Fintype G] (ρ : G →* Matrix ι ι K) :
+    (∑ g : G, (ρ : G → Matrix ι ι K) g) * ∑ h : G, (ρ : G → Matrix ι ι K) h =
+      (↑(Fintype.card G) : K) • ∑ k : G, (ρ : G → Matrix ι ι K) k
+  ```
+- `ObeliskV6.Analysis.Information.StabiliserReduction.proj_idem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.StabiliserReduction.proj_idem.{u_1, u_2, u_3} {K : Type u_1} [Field K] [CharZero K]
+    {ι : Type u_2} [Fintype ι] [DecidableEq ι] {G : Type u_3} [CommGroup G] [Fintype G] (ρ : G →* Matrix ι ι K) :
+    ObeliskV6.Analysis.Information.StabiliserReduction.proj ρ *
+        ObeliskV6.Analysis.Information.StabiliserReduction.proj ρ =
+      ObeliskV6.Analysis.Information.StabiliserReduction.proj ρ
+  ```
+- `ObeliskV6.Analysis.Information.StabiliserReduction.trace_proj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.StabiliserReduction.trace_proj.{u_1, u_2, u_3} {K : Type u_1} [Field K] [CharZero K]
+    {ι : Type u_2} [Fintype ι] [DecidableEq ι] {G : Type u_3} [CommGroup G] [Fintype G] (ρ : G →* Matrix ι ι K)
+    (htr : ∀ (g : G), g ≠ 1 → ((ρ : G → Matrix ι ι K) g).trace = 0) :
+    (ObeliskV6.Analysis.Information.StabiliserReduction.proj ρ).trace = (↑(Fintype.card ι) : K) / (↑(Fintype.card G) : K)
+  ```
+- `ObeliskV6.Analysis.Information.StabiliserReduction.reduce_proj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.StabiliserReduction.reduce_proj.{u_1, u_2, u_3, u_4} {K : Type u_1} [Field K]
+    [CharZero K] {ι : Type u_2} [Fintype ι] [DecidableEq ι] {G : Type u_3} [CommGroup G] [Fintype G] {κ : Type u_4}
+    [Fintype κ] [DecidableEq κ] (ρ : G →* Matrix ι ι K) (H : Subgroup G) [Fintype ↥H] (σ : ↥H →* Matrix κ κ K)
+    (τ : Matrix ι ι K →ₗ[K] Matrix κ κ K) (c : K)
+    (hin :
+      ∀ (h : ↥H), (τ : Matrix ι ι K → Matrix κ κ K) ((ρ : G → Matrix ι ι K) (↑h : G)) = c • (σ : ↥H → Matrix κ κ K) h)
+    (hout : ∀ g ∉ H, (τ : Matrix ι ι K → Matrix κ κ K) ((ρ : G → Matrix ι ι K) g) = 0) :
+    (τ : Matrix ι ι K → Matrix κ κ K) (ObeliskV6.Analysis.Information.StabiliserReduction.proj ρ) =
+      (c * (↑(Fintype.card ↥H) : K) / (↑(Fintype.card G) : K)) • ObeliskV6.Analysis.Information.StabiliserReduction.proj σ
   ```

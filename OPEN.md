@@ -1015,6 +1015,15 @@ Proved:
   `L^⊥ = L`, so `(L + U_B)^⊥ = L_A`, and count dimensions.) The step from this count to the reduced
   state (flat on `2^{|A| − dim L_A}` directions) is the standard stabiliser reduction, checked exactly
   at two cells (`Bridges.Information.AreaLaw`) and three (`engine/information/check.py`).
+- `ObeliskV6/Analysis/Information/StabiliserReduction` (Mathlib): **the stabiliser reduction.** For
+  a finite abelian group acting by matrices, `P_G = |G|⁻¹ Σ ρ(g)` is idempotent (`proj_idem`) with
+  trace `dim/|G|` when the nontrivial elements are traceless (`trace_proj`); a partial trace that keeps
+  exactly the subgroup `H` sends `P_G` to `(c|H|/|G|) P_H` (`reduce_proj`). With `G = L`, `H = L_A`,
+  the reduced state of a joint fixed direction is the normalised projector onto the joint fixed
+  space of `L_A`, flat of rank `2^{|A| − dim L_A}`; with `AreaLawN.area_law_half` the area law is a
+  theorem end to end, given the two facts about words used as hypotheses (nontrivial words are
+  traceless; the partial trace of a word is `2^{|B|}` times its restriction if it lives on `A`, else
+  `0`), which are checked exactly at two and three cells.
 - `ObeliskV6/Analysis/Information/FirstLaw` (Mathlib): **the first law across a cut.** With
   `K = −log ρ_A`: exactly `ΔS − Δ⟨K⟩ = −D(σ ‖ ρ_A)` (`first_law_exact`), so `ΔS ≤ Δ⟨K⟩`
   (`first_law_le`) and to first order `δS = δ⟨K⟩` (`first_law`). For the flat reduced states of the
@@ -1030,8 +1039,8 @@ Proved:
   `−log ρ`), which gives a temperature; for the flat states `K` is constant and carries no flux;
   (ii) a link from the crossing count of a cut to the area of a cut of the light cone (a volume or
   clock normalisation that sets the trace); (iii) an entropy whose stationarity under variations of
-  the boundary state gives a field equation; (iv) the stabiliser reduction (count ⇒ flat reduced
-  state) in Lean for every `n`. None of the present quantities fixes the conformal factor; only a
+  the boundary state gives a field equation; (iv) done up to the two facts about words, which are
+  checked at two and three cells (`StabiliserReduction`). None of the present quantities fixes the conformal factor; only a
   normalisation does.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut

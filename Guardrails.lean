@@ -150,6 +150,7 @@ import Guardrails.ObeliskV6.Analysis.Information.SeamShannon
 import Guardrails.ObeliskV6.Analysis.Information.SeamSplit
 import Guardrails.ObeliskV6.Analysis.Information.ShadowInfo
 import Guardrails.ObeliskV6.Analysis.Information.Shannon
+import Guardrails.ObeliskV6.Analysis.Information.StabiliserReduction
 import Guardrails.ObeliskV6.Analysis.KrylovPBH
 import Guardrails.ObeliskV6.Analysis.KrylovPBHSmall
 import Guardrails.ObeliskV6.Analysis.LogBarrier
