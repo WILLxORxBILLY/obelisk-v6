@@ -85,3 +85,51 @@ grid, `ε = 0` makes the two sheets equal, and the interior sheet at `ε` is the
 - **Rule A2, survives at `n = 3, 4`**: at 8 points of the family over `F_10009` and `F_10037` where
   the two sheets share a nonzero eigenvalue, the stacked joint matrix has full column rank. The
   joint statement holds where `(S2)` fails; it is strictly weaker in this family and is the target.
+
+## Route A: what the joint statement needs from the weights (2026-12-10)
+
+Give the two sheets general radial weights: ring weight `r_k` (the grid has `2k + 1`) and face
+weight `f_k` between rings `k` and `k + 1` (the grid has `2k + 2`); the interior sheet uses the same
+sequences in `q`. A blind pair needs two conditions to meet: a shared eigenvalue (1 condition) and
+parallel sensor readings of the two eigenvectors in the `(n − 1)`-dimensional mean-zero space
+(`n − 2` conditions). So with `n − 1` free weights, failures are expected unless something in the
+weights prevents them, and the one-parameter taper's survival (Rule A2) is what genericity gives.
+
+- **Closed, exact (`joint_weights.py`, log `joint_weights.log`).** Grid rings, faces `(3, 3)`,
+  `λ = −2`, `n = 3`: a blind pair with both parts nonzero. The grid's faces `(2, 4)` at the same
+  `λ` give full rank. A proof must use the face values.
+- **Boundary, exact (same script).** Two equal rings, `(2, 4, 4)` with faces `(3, 4)`, `λ = −6`:
+  each sheet alone is blind. Strictly increasing rings are needed already for one sheet.
+- **Closed, numeric reading only.** Faces strictly between their neighbouring rings, rings
+  strictly increasing (an order-only hypothesis): a least-squares search finds joint failures
+  inside the family at `n = 3`, for example rings `≈ (1, 9.34, 11.58)` with faces at fractions
+  `≈ 0.21`, `0.19` of their intervals (residual `≈ 10⁻¹⁵`). Order alone is not enough.
+- **Survives, numeric reading only, `n = 3, 4`.** Faces the averages of their neighbouring rings,
+  `f_k = (r_k + r_{k+1})/2`, and rings strictly increasing. This is the grid (`2k + 2` is the
+  average of `2k + 1` and `2k + 3`) and every taper `ε ∈ (0, 1]`. A least-squares search over the
+  ring weights (300 starts at `n = 3`, 200 at `n = 4`) finds no failure inside the family; every
+  near-solution runs to the excluded boundary `r_k = r_{k+1}` with the residual stalling at
+  `10⁻⁹` to `10⁻¹¹`. In the taper family the sheets do share an eigenvalue at `n = 4`
+  (`ε ≈ 0.6445`) and still have no blind pair there (Rule A2).
+
+The lemma this asks for, which would prove the joint statement on the grid at every `n`, and
+`cone_blind_over_time_eq_zero` with it, without `(S2)`:
+
+> **Averaged radial weights.** Let `0 < r_0 < r_1 < … < r_{n−1}` and `f_k = (r_k + r_{k+1})/2`.
+> For the two sheets built from these weights, `λ ≠ 0`, `L_E u = λu`, `L_I^T v = λv` and
+> `triP(u + v) = 0` imply `u = v = 0`.
+
+Its next exact test is at `n = 3` with rings `(1, a, b)`: eliminate `λ` from the shared-eigenvalue
+and parallel-reading equations, remove the factor `a = b`, and count the real solutions with
+`1 < a < b`. The search script that found the numeric points is not in the repository; it decides
+nothing.
+
+## The conjecturer's claim and the two routes
+
+The conjecturer bot's claim (the first sheet's polynomial `f_E` is irreducible over `ℚ`, and `f_I`
+is not a multiple of it; tested at `n = 9..16`; never judged) implies `(S2)` at once: `gcd(f_E, f_I)`
+divides an irreducible `f_E` of the same degree as `f_I`, so it is `1`. Neither route proves it.
+Route B cannot (it is closed, and irreducibility is not a property of the taper family: at
+`n = 4`, `ε ≈ 0.6445`, `f_E` and `f_I` share a factor). Route A does not need it: the joint
+statement is strictly weaker than `(S2)` in the averaged family, and the lemma above concerns
+eigenvectors seen through the sensor, not the arithmetic of the two polynomials.
