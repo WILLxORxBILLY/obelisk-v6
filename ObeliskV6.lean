@@ -72,3 +72,4 @@ import ObeliskV6.Analysis.Information.Shannon
 import ObeliskV6.Bridges.PlanarCode
 import ObeliskV6.Analysis.Substrate.PairingInvariants
 import ObeliskV6.Analysis.Substrate.BoundarySymmetryAverage
+import ObeliskV6.Analysis.KrylovPBHSmall

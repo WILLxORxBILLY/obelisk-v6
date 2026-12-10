@@ -415,9 +415,9 @@ def ratHomComplex : RatHom ℂ where
   map_mul := Rat.cast_mul
 
 /-- **The two-sheet condition (S2) at size `n`.** No nonzero complex number is an eigenvalue
-of both sheet operators `sheetLE n` and `sheetLIT n`. Proved here at `n = 2` only
-(`sheetsDisjoint_two`); for `n ≥ 3` it is open, and checked exactly at sizes
-(`engine/arena/certs/s2/`). -/
+of both sheet operators `sheetLE n` and `sheetLIT n`. Proved here at `n = 2`
+(`sheetsDisjoint_two`), and at `n = 3, 4` in `KrylovPBHSmall`; checked exactly at
+`n = 3..25` (`engine/arena/certs/s2/`). -/
 def SheetsDisjoint (n : ℕ) : Prop :=
   ∀ lam : ℂ, lam ≠ 0 →
     ¬ (HasSheetEig ratHomComplex n lam (sheetLEKernel n) ∧

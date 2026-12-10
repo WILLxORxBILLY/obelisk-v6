@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 2987 theorems, 1658 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 2997 theorems, 1658 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -26,7 +26,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1740 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 476 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 388 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 183 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 193 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -24716,4 +24716,100 @@ Definitions locked: `coordForm`, `avgForm`, `haarIntegrand`, `haarForm`, `formLa
     (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ (g : G), ((ρ : G → V →ₗ[ℝ] V) g : V → V) u = v) :
     ∃ (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
       J.e = (1, 0) ∧ ∀ (x : ℝ × V), J.mul x x = (x.1 ^ 2 + N x.2 ^ 2, (2 * x.1) • x.2)
+  ```
+
+### ObeliskV6.Analysis.KrylovPBHSmall
+`ObeliskV6/Analysis/KrylovPBHSmall.lean`
+- `ObeliskV6.Analysis.KrylovPBH.volE_cast_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.volE_cast_ne_zero (n : ℕ) (hn : 1 ≤ n) (a b : ℕ) :
+    (↑(Obelisk.Readings.ConeReductions.volE n a b) : ℂ) ≠ 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.volIT_cast_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.volIT_cast_ne_zero (n : ℕ) (hn : 1 ≤ n) (a b : ℕ) :
+    (↑(Obelisk.Readings.ConeReductions.volIT n a b) : ℂ) ≠ 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_three_eigenvalue` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_three_eigenvalue (lam : ℂ) (hlam : lam ≠ 0)
+    (h :
+      Obelisk.Readings.ConeJointPBH.HasSheetEig ObeliskV6.Analysis.KrylovPBH.ratHomComplex 3 lam
+        (Obelisk.Readings.ConeReductions.sheetLEKernel 3)) :
+    225 * lam ^ 5 + 4110 * lam ^ 4 + 28134 * lam ^ 3 + 89497 * lam ^ 2 + 130968 * lam + 69440 = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_three_eigenvalue` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_three_eigenvalue (lam : ℂ) (hlam : lam ≠ 0)
+    (h :
+      Obelisk.Readings.ConeJointPBH.HasSheetEig ObeliskV6.Analysis.KrylovPBH.ratHomComplex 3 lam
+        (Obelisk.Readings.ConeReductions.sheetLITKernel 3)) :
+    45 * lam ^ 5 + 762 * lam ^ 4 + 4788 * lam ^ 3 + 13859 * lam ^ 2 + 18240 * lam + 8512 = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetsDisjoint_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetsDisjoint_three : ObeliskV6.Analysis.KrylovPBH.SheetsDisjoint 3
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_three (v : Obelisk.Readings.ProductChannel.Vec)
+    (hblind :
+      ∀ (k m : ℕ),
+        m < 3 →
+          Obelisk.Readings.ProductChannel.finePooled 3
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true 3) k v) m =
+            0)
+    (s : Obelisk.Readings.ProductChannel.Side) (i j : ℕ) : Obelisk.Readings.ProductChannel.validSite 3 s i j → v s i j = 0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_four_eigenvalue` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_four_eigenvalue (lam : ℂ) (hlam : lam ≠ 0)
+    (h :
+      Obelisk.Readings.ConeJointPBH.HasSheetEig ObeliskV6.Analysis.KrylovPBH.ratHomComplex 4 lam
+        (Obelisk.Readings.ConeReductions.sheetLEKernel 4)) :
+    385875 * lam ^ 9 + 12594225 * lam ^ 8 + 176030400 * lam ^ 7 + 1378699310 * lam ^ 6 + 6641670335 * lam ^ 5 +
+                20299998830 * lam ^ 4 +
+              39086496051 * lam ^ 3 +
+            45277427696 * lam ^ 2 +
+          28259272768 * lam +
+        7113415680 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_four_eigenvalue` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_four_eigenvalue (lam : ℂ) (hlam : lam ≠ 0)
+    (h :
+      Obelisk.Readings.ConeJointPBH.HasSheetEig ObeliskV6.Analysis.KrylovPBH.ratHomComplex 4 lam
+        (Obelisk.Readings.ConeReductions.sheetLITKernel 4)) :
+    1575 * lam ^ 9 + 49845 * lam ^ 8 + 674400 * lam ^ 7 + 5104678 * lam ^ 6 + 23728827 * lam ^ 5 + 69888326 * lam ^ 4 +
+              129527383 * lam ^ 3 +
+            144273264 * lam ^ 2 +
+          86398016 * lam +
+        20714496 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetsDisjoint_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetsDisjoint_four : ObeliskV6.Analysis.KrylovPBH.SheetsDisjoint 4
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_four (v : Obelisk.Readings.ProductChannel.Vec)
+    (hblind :
+      ∀ (k m : ℕ),
+        m < 4 →
+          Obelisk.Readings.ProductChannel.finePooled 4
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true 4) k v) m =
+            0)
+    (s : Obelisk.Readings.ProductChannel.Side) (i j : ℕ) : Obelisk.Readings.ProductChannel.validSite 4 s i j → v s i j = 0
   ```
