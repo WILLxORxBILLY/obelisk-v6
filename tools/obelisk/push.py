@@ -12,11 +12,17 @@ It refuses unless all of these hold:
 
 Then it pushes HEAD to `main` as a fast-forward. It never forces.
 
+One landing at a time. The command holds a lock shared by every worktree of this repository while it
+works, so two sessions cannot race each other to `main`. If `main` has moved, it does the catching up
+itself under the lock: rebase onto `origin/main`, write `WALL.md` again, run the full check on the
+result, push. Guard files and the root import files merge by union (`.gitattributes`), since both
+sides only add lines. A conflict anywhere else stops it, with the rebase undone.
+
 Why: on 9 December 2026 a commit built with `git reset --soft origin/main` was pushed after `main`
 had moved. Its tree came from the older state, so it silently removed three files another session had
 just landed. Check 2 alone would not have caught that (the commit was a descendant); check 3 does.
 """
-import pathlib, subprocess, sys
+import os, pathlib, subprocess, sys, time
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 STAMP = REPO / ".lake" / "obelisk-check-passed"
@@ -33,7 +39,81 @@ def tracked(rev):
     return set(git("ls-tree", "-r", "--name-only", rev).splitlines())
 
 
+GENERATED = {"WALL.md", "archive/PROVED-archive.md"}
+STALE = 45 * 60
+
+
+def lock_dir():
+    return pathlib.Path(git("rev-parse", "--path-format=absolute", "--git-common-dir")) / "obelisk-push.lock"
+
+
+def take_lock():
+    d, said = lock_dir(), False
+    while True:
+        try:
+            d.mkdir()
+            (d / "owner").write_text(f"{os.getpid()} {REPO}\n")
+            return d
+        except FileExistsError:
+            try:
+                age = time.time() - d.stat().st_mtime
+                owner = (d / "owner").read_text().strip()
+            except OSError:
+                continue
+            if age > STALE:
+                print(f"push: removing a lock older than {STALE // 60} minutes ({owner})")
+                release(d)
+                continue
+            if not said:
+                print(f"push: another landing holds the lock ({owner}); waiting")
+                said = True
+            time.sleep(10)
+
+
+def release(d):
+    for f in d.glob("*"):
+        f.unlink()
+    try:
+        d.rmdir()
+    except OSError:
+        pass
+
+
+def catch_up():
+    """Rebase onto origin/main, regenerate the generated lists, rerun the full check. '' on success."""
+    r = subprocess.run(["git", "rebase", "origin/main"], cwd=REPO, capture_output=True, text=True)
+    while r.returncode != 0:
+        unmerged = set(git("diff", "--name-only", "--diff-filter=U").splitlines())
+        if not unmerged or unmerged - GENERATED:
+            subprocess.run(["git", "rebase", "--abort"], cwd=REPO, capture_output=True)
+            return ("the rebase onto origin/main conflicts in " + ", ".join(sorted(unmerged - GENERATED) or ["?"]) +
+                    ": rebase by hand, resolve, rerun the check, then push")
+        for f in unmerged:
+            git("checkout", "--ours", "--", f)
+            git("add", "--", f)
+        r = subprocess.run(["git", "-c", "core.editor=true", "rebase", "--continue"], cwd=REPO,
+                           capture_output=True, text=True)
+    subprocess.run([sys.executable, "scripts/wall.py"], cwd=REPO, capture_output=True)
+    if git("status", "--porcelain"):
+        git("commit", "-q", "-a", "--amend", "--no-edit")
+    print("push: main had moved; rebased, running the full check on the result")
+    c = subprocess.run(["bash", "scripts/check.sh"], cwd=REPO, capture_output=True, text=True)
+    if c.returncode != 0 or "check: ALL PASSED" not in c.stdout:
+        return "the full check fails after the rebase onto origin/main:\n" + "\n".join(c.stdout.splitlines()[-15:])
+    return ""
+
+
 def run(argv):
+    if "--dry-run" in argv:
+        return attempt(argv)
+    d = take_lock()
+    try:
+        return attempt(argv)
+    finally:
+        release(d)
+
+
+def attempt(argv):
     dry = "--dry-run" in argv
     allow, it = set(), iter(argv)
     for a in it:
@@ -46,6 +126,13 @@ def run(argv):
 
     git("fetch", "--quiet", "origin", "main")
     head, main = git("rev-parse", "HEAD"), git("rev-parse", "origin/main")
+    behind = subprocess.run(["git", "merge-base", "--is-ancestor", main, head], cwd=REPO).returncode != 0
+    if behind and not bad and not dry:
+        why = catch_up()
+        if why:
+            print("push: REFUSED\n  - " + why)
+            return 2
+        head = git("rev-parse", "HEAD")
     if subprocess.run(["git", "merge-base", "--is-ancestor", main, head], cwd=REPO).returncode != 0:
         bad.append(f"HEAD is not a descendant of origin/main ({main[:7]}): run `git rebase origin/main`, "
                    "rerun the check, then push")
