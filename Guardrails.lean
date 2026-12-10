@@ -230,6 +230,7 @@ import Guardrails.ObeliskV6.Cocycles.Z2xZ2
 import Guardrails.ObeliskV6.Cocycles.Z3
 import Guardrails.ObeliskV6.Forms.Bilinear
 import Guardrails.ObeliskV6.Forms.BinaryForm
+import Guardrails.ObeliskV6.Forms.BoundaryResponse
 import Guardrails.ObeliskV6.Forms.CodePair
 import Guardrails.ObeliskV6.Forms.ComplexChange
 import Guardrails.ObeliskV6.Forms.Enum
@@ -247,6 +248,7 @@ import Guardrails.ObeliskV6.Forms.SharedPort
 import Guardrails.ObeliskV6.Forms.SpinOrbit475
 import Guardrails.ObeliskV6.Forms.Traceless
 import Guardrails.ObeliskV6.Forms.TracelessThree
+import Guardrails.ObeliskV6.Forms.VonStaudt
 import Guardrails.ObeliskV6.Fusion.Convolution
 import Guardrails.ObeliskV6.Fusion.Dimensions
 import Guardrails.ObeliskV6.Fusion.Ising

@@ -258,6 +258,20 @@ says the same.
   (without it, the relational coordinate is imported, as in the source document); the even-`Y`
   count for all `n` in Lean (the engine checks every graph on at most 4 vertices).
 
+- **Responses: harmonic conjugation, von Staudt, the boundary.** Every exterior element acts on
+  directions as harmonic conjugation with respect to its ports, and that is the only nontrivial
+  response symmetric in the ports and equivariant under `PGL(2, ℚ)` with both signs of
+  determinant; orientation reversal is used (`Forms.HarmonicResponse`). A bijection of rational
+  directions keeping harmonic quadruples is projective (`Forms.VonStaudt`, no order or density step
+  over `ℚ`). At the boundary the dilations stabilise the input, so a covariant response is the
+  probe or the merged port; the boundary is the envelope of the planes of forms wired to one port;
+  `T = I + N₁`, `U = I + N₂` satisfy the relations of `SL(2, ℤ)` and harmonic reflections from
+  `{0, 1, ∞}` give `−1, 2, 1/2` (`Forms.BoundaryResponse`). **Next:** the one-bit theorem (a
+  symmetric response law with collision probability above `1/2` and no majority at the identity
+  has its majority at harmonic conjugation) over finitely supported rational laws, which composes
+  with `von_staudt` into the majority theorem; that `T`, `U` generate `SL(2, ℤ)`, and the join to the
+  Sandwich lane's duality group.
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket
@@ -295,8 +309,8 @@ says the same.
   `is not` the other way round), and `4ac − h²` as four times the determinant of
   `PairingInvariants.pairingField`; the two exchanges as the two pairing mirrors of
   `PairingMirrors`; the two ports of `isPair` as the two Lagrangian lines of `Forms.Hyperbolic`;
-  three or more excitations at once (a closed chain, a knot); the boundary as the envelope of the planes of forms wired
-  to one port; the cylinder `r ≤ 1` in ports.
+  three or more excitations at once (a closed chain, a knot); the cylinder `r ≤ 1` in ports. (Built since:
+  the boundary as the envelope of the planes of forms wired to one port, `Forms.BoundaryResponse`.)
 - **Proved** (`Readings.IntervalCochains`): the boundary's intervals form a cochain complex. Cells
   are arrows between cut points (1-cochains); flat is coboundary with no antisymmetry assumed
   (`gradient_iff_triangles`, `flat_iff_coboundary`), for bits too (`bit_flat_iff_coboundary`),
@@ -1646,6 +1660,11 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **Shared ports to force projective structure.** Shared-port incidence alone does not force the
+  projective structure. Any bijection of directions induces a bijection of pairs that keeps which
+  pairs share a port. Witness (`Forms.VonStaudt.incidence_not_enough`): exchanging `[2 : 1]` and
+  `[3 : 1]` breaks the harmonic quadruple `(∞, 1; 0, 2)`; over the reals, `x ↦ x³` is a continuous
+  witness. What holds instead: keeping harmonic quadruples forces it (`von_staudt`).
 - **The angle as the duality surface's dimension.** `cos² = 1/2` is the dimension of the duality
   line one level down (`d_N² = 2`), but not of the `3+1`-dimensional duality surface: the
   analogue of `d²` in Kaidi–Ohmori–Zheng's rule is `|H₂(M₃, ℤ/2)| / |H⁰(M₃, ℤ/2)|`, which is

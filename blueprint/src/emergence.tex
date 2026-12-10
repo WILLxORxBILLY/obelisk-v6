@@ -373,3 +373,19 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \uses{thm:em-pairs, thm:em-square-law}
   An element acts on directions by $[v] \mapsto [Av]$, an involution whose fixed directions are its ports; for an exterior element it sends each direction to its harmonic conjugate with respect to the two ports. A response rule that depends only on lines, is symmetric in the ports, equivariant under every invertible rational matrix and not the identity at one frame is harmonic conjugation. The group is $\mathrm{PGL}(2, \mathbb{Q})$ with both signs of determinant: the map exchanging the two ports and fixing the probe has negative determinant, and the positive part fixes the frame only trivially.
 \end{theorem}
+
+\begin{theorem}[Von Staudt over the rationals]
+  \label{thm:em-von-staudt}
+  \lean{ObeliskV6.Forms.VonStaudt.H_map, ObeliskV6.Forms.VonStaudt.H_replace, ObeliskV6.Forms.VonStaudt.midpoint, ObeliskV6.Forms.VonStaudt.additive, ObeliskV6.Forms.VonStaudt.fixes_rationals, ObeliskV6.Forms.VonStaudt.von_staudt, ObeliskV6.Forms.VonStaudt.incidence_not_enough}
+  \leanok
+  \uses{thm:em-harmonic-response}
+  A map of rational directions that respects lines, is injective and onto, and keeps harmonic quadruples is given by an invertible rational matrix. Normalising $0, \infty, 1$, the harmonic quadruple $(\infty, a; x, 2a - x)$ makes the affine coordinate additive, and additivity with $1 \mapsto 1$ fixes every rational. Incidence of shared ports alone is not enough: exchanging two directions keeps every incidence and breaks a harmonic quadruple.
+\end{theorem}
+
+\begin{theorem}[The boundary: responses, envelope, modular generators]
+  \label{thm:em-boundary-response}
+  \lean{ObeliskV6.Forms.BoundaryResponse.dilation_stabilises, ObeliskV6.Forms.BoundaryResponse.dilation_fixed, ObeliskV6.Forms.BoundaryResponse.boundary_response, ObeliskV6.Forms.BoundaryResponse.wired_outside, ObeliskV6.Forms.BoundaryResponse.wired_contains_square, ObeliskV6.Forms.BoundaryResponse.wired_touches_once, ObeliskV6.Forms.BoundaryResponse.boundary_in_its_plane, ObeliskV6.Forms.BoundaryResponse.modular_relations, ObeliskV6.Forms.BoundaryResponse.farey_reflections, ObeliskV6.Forms.BoundaryResponse.lifts_exchange}
+  \leanok
+  \uses{thm:em-harmonic-response, thm:em-roots}
+  At a boundary element the dilations stabilise the input, so a covariant response is the probe or the merged port. The forms wired to one port make a plane that meets no interior form and touches the boundary along one ray, and every boundary form lies in the plane of its port: the boundary is their envelope. The boundary flows $T = I + N_1$, $U = I + N_2$ satisfy the relations of $\mathrm{SL}(2, \mathbb{Z})$, and harmonic reflections from $\{0, 1, \infty\}$ give $-1, 2, 1/2$.
+\end{theorem}
