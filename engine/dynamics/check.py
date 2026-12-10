@@ -11,7 +11,13 @@ Asserts, exactly over the rationals:
   * the character transforms of Fibonacci, Ising, Rep(S3) and Rep(D4) cast indivisible shadows
     (`fusion_shadow.py`; Fibonacci's only divider back is [[1 - phi, phi], [phi, 1 - phi]]);
   * the flow of A_c = [[0, 1], [c, 0]] has a divisible shadow for c >= 0 and an indivisible one for
-    c < 0 (`flow_shadow.py`), with the zero element as null control.
+    c < 0 (`flow_shadow.py`), with the zero element as null control;
+  * the parity process of n = 2..6 agents keeps one bit of predictive state (none at lam = 0, the
+    null control), and every proper coalition's next value is uniform and independent of the next
+    parity, while the whole's is not (`parity.py`);
+  * a closed loop of anticommuting port readings applies a quarter-turn to an internal qubit with
+    chance 1/8, two such loops satisfy the braid relation, and discarding the record dephases instead,
+    with the constant-projector loop as null control (`port_loops.py`).
 """
 import json
 import sys
@@ -96,6 +102,21 @@ def main():
     assert (co["pair_rails"], co["pair_twist"], co["pair_braid"]) == (9, 9, 13) and co["holonomy"]
     assert [co["twists_any_pair"][str(n)] for n in range(2, 8)] == [9, 56, 233, 972, 3981, 16144]
     assert all(co["identity_null"][str(n)] == (n + 1) ** 2 for n in range(2, 8))
+    import parity as PA
+    pa = PA.certificate()
+    assert pa == json.loads(PA.CERT.read_text()), "parity certificate differs"
+    for r in pa["cases"]:
+        assert r["stochastic"] and r["parity_chain"] and r["proper_coalitions_independent"]
+        assert r["predictive_classes"] == (1 if F(r["lam"]) == 0 else 2)
+        assert not r["whole_independent"]
+    import port_loops as PL
+    pl = PL.certificate()
+    assert pl == json.loads(PL.CERT.read_text()), "port_loops certificate differs"
+    for k in ("anticommute_pairwise", "Kz_is_half_sqrt8_Rz", "Kx_is_half_sqrt8_Rx", "chance_one_eighth",
+              "commutator_iY", "braid_relation", "branches_complete", "null_constant_projector_identity"):
+        assert pl[k], k
+    deph = pl["dephasing"]
+    assert deph["X"] == deph["Y"] == {"I": "0", "X": "0", "Y": "0", "Z": "0"} and deph["Z"]["Z"] == "1"
     print(f"engine/dynamics: OK ({len(cases)} divider cases, {len(rates)} escape-rate rows, exact)")
 
 

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4765 theorems, 2741 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4812 theorems, 2767 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,10 +24,10 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
-| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1897 |
+| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1938 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1644 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 518 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 524 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -18096,6 +18096,392 @@ Definitions locked: `policyT`, `IsPolicy`, `feedbackT`, `blocks`, `act`, `hidden
     ¬Obelisk.Readings.Dynamics.Lumpable 4 Obelisk.Readings.Dynamics.Policy.blocks
         (Obelisk.Readings.Dynamics.Policy.policyT 2 Obelisk.Readings.Dynamics.Policy.act
           Obelisk.Readings.Dynamics.Policy.hiddenPolicy)
+  ```
+
+### Obelisk.Readings.Dynamics.CommonPort
+`core/Obelisk/Readings/Dynamics/CommonPort.lean`
+Definitions locked: `affT`, `comm`.
+- `Obelisk.Readings.Dynamics.CommonPort.kernel_line` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.CommonPort.kernel_line (K : Obelisk.Readings.Dynamics.ChanceTable)
+    (hK : Obelisk.Readings.Dynamics.Stochastic 2 K) : K 0 0 - K 0 1 = K 0 0 - K 0 1 ∧ K 1 0 - K 1 1 = -(K 0 0 - K 0 1)
+  ```
+- `Obelisk.Readings.Dynamics.CommonPort.affine_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.CommonPort.affine_form (K : Obelisk.Readings.Dynamics.ChanceTable) (x : Rat) :
+    K 0 0 * x + K 0 1 * (1 - x) = (K 0 0 - K 0 1) * x + K 0 1
+  ```
+- `Obelisk.Readings.Dynamics.CommonPort.affT_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.CommonPort.affT_stochastic (r c : Rat) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (hc0 : 0 ≤ c)
+    (hc1 : c ≤ 1) : Obelisk.Readings.Dynamics.Stochastic 2 (Obelisk.Readings.Dynamics.CommonPort.affT r c)
+  ```
+- `Obelisk.Readings.Dynamics.CommonPort.affT_acts` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.CommonPort.affT_acts (r c x : Rat) :
+    Obelisk.Readings.Dynamics.CommonPort.affT r c 0 0 * x + Obelisk.Readings.Dynamics.CommonPort.affT r c 0 1 * (1 - x) =
+      r * x + (1 - r) * c
+  ```
+- `Obelisk.Readings.Dynamics.CommonPort.is_affT` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.CommonPort.is_affT (K : Obelisk.Readings.Dynamics.ChanceTable)
+    (hK : Obelisk.Readings.Dynamics.Stochastic 2 K) (hr : K 0 0 - K 0 1 ≠ 1) :
+    Obelisk.Readings.Dynamics.TEq 2 K
+      (Obelisk.Readings.Dynamics.CommonPort.affT (K 0 0 - K 0 1) (K 0 1 / (1 - (K 0 0 - K 0 1))))
+  ```
+- `Obelisk.Readings.Dynamics.CommonPort.order_effect` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.CommonPort.order_effect (rA cA rB cB : Rat) (k : Nat) (hk : k < 2) :
+    Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rB cB)
+          (Obelisk.Readings.Dynamics.CommonPort.affT rA cA) 0 k -
+        Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rA cA)
+          (Obelisk.Readings.Dynamics.CommonPort.affT rB cB) 0 k =
+      (1 - rA) * (1 - rB) * (cB - cA)
+  ```
+- `Obelisk.Readings.Dynamics.CommonPort.order_effect_mix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.CommonPort.order_effect_mix (rA cA rB cB x : Rat) :
+    Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rB cB)
+              (Obelisk.Readings.Dynamics.CommonPort.affT rA cA) 0 0 *
+            x +
+          Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rB cB)
+              (Obelisk.Readings.Dynamics.CommonPort.affT rA cA) 0 1 *
+            (1 - x) -
+        (Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rA cA)
+              (Obelisk.Readings.Dynamics.CommonPort.affT rB cB) 0 0 *
+            x +
+          Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rA cA)
+              (Obelisk.Readings.Dynamics.CommonPort.affT rB cB) 0 1 *
+            (1 - x)) =
+      (1 - rA) * (1 - rB) * (cB - cA)
+  ```
+- `Obelisk.Readings.Dynamics.CommonPort.order_effect_corners` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.CommonPort.order_effect_corners (rA rB : Rat) (k : Nat) (hk : k < 2) :
+    Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rB 1)
+          (Obelisk.Readings.Dynamics.CommonPort.affT rA 0) 0 k -
+        Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rA 0)
+          (Obelisk.Readings.Dynamics.CommonPort.affT rB 1) 0 k =
+      (1 - rA) * (1 - rB)
+  ```
+- `Obelisk.Readings.Dynamics.CommonPort.same_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.CommonPort.same_trace (rA cA rB cB : Rat) :
+    Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rB cB)
+            (Obelisk.Readings.Dynamics.CommonPort.affT rA cA) 0 0 +
+          Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rB cB)
+            (Obelisk.Readings.Dynamics.CommonPort.affT rA cA) 1 1 =
+        1 + rA * rB ∧
+      Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rA cA)
+            (Obelisk.Readings.Dynamics.CommonPort.affT rB cB) 0 0 +
+          Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.affT rA cA)
+            (Obelisk.Readings.Dynamics.CommonPort.affT rB cB) 1 1 =
+        1 + rA * rB
+  ```
+- `Obelisk.Readings.Dynamics.CommonPort.commutator_sq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.CommonPort.commutator_sq_zero (rA cA rB cB : Rat) (i k : Nat) (hi : i < 2) (hk : k < 2) :
+    Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.CommonPort.comm rA cA rB cB)
+        (Obelisk.Readings.Dynamics.CommonPort.comm rA cA rB cB) i k =
+      0
+  ```
+- `Obelisk.Readings.Dynamics.CommonPort.stochastic_inverse` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.CommonPort.stochastic_inverse (K L : Obelisk.Readings.Dynamics.ChanceTable)
+    (hK : Obelisk.Readings.Dynamics.Stochastic 2 K) (hL : Obelisk.Readings.Dynamics.Stochastic 2 L)
+    (hinv : Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.tmul 2 L K) Obelisk.Readings.Dynamics.idT) :
+    K 0 0 = 1 ∧ K 0 1 = 0 ∨ K 0 0 = 0 ∧ K 0 1 = 1
+  ```
+
+### Obelisk.Readings.Dynamics.Sufficiency
+`core/Obelisk/Readings/Dynamics/Sufficiency.lean`
+Definitions locked: `Signs`, `diagT`, `Scalar`, `Sufficient`.
+- `Obelisk.Readings.Dynamics.Sufficiency.anticomm_entry` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Sufficiency.anticomm_entry (n : Nat) (s : Nat → Rat)
+    (V : Obelisk.Readings.Dynamics.ChanceTable) (i j : Nat) (hi : i < n) (hj : j < n) :
+    Obelisk.Readings.Dynamics.tmul n (Obelisk.Readings.Dynamics.Sufficiency.diagT s) V i j +
+        Obelisk.Readings.Dynamics.tmul n V (Obelisk.Readings.Dynamics.Sufficiency.diagT s) i j =
+      (s i + s j) * V i j
+  ```
+- `Obelisk.Readings.Dynamics.Sufficiency.cross_entry` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Sufficiency.cross_entry (n : Nat) (s : Nat → Rat)
+    (hs : Obelisk.Readings.Dynamics.Sufficiency.Signs s) (V : Obelisk.Readings.Dynamics.ChanceTable) (κ : Rat → Rat)
+    (hV : Obelisk.Readings.Dynamics.TEq n (Obelisk.Readings.Dynamics.tmul n V V) Obelisk.Readings.Dynamics.idT)
+    (hsuf : Obelisk.Readings.Dynamics.Sufficiency.Sufficient n s V κ) (i j : Nat) (hi : i < n) (hj : j < n)
+    (hij : s i ≠ s j) (hne : V i j ≠ 0) : κ (s i) + κ (s j) = 0
+  ```
+- `Obelisk.Readings.Dynamics.Sufficiency.sufficient_forces_anticomm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Sufficiency.sufficient_forces_anticomm (n : Nat) (s : Nat → Rat)
+    (hs : Obelisk.Readings.Dynamics.Sufficiency.Signs s) (V : Obelisk.Readings.Dynamics.ChanceTable) (κ : Rat → Rat)
+    (hV : Obelisk.Readings.Dynamics.TEq n (Obelisk.Readings.Dynamics.tmul n V V) Obelisk.Readings.Dynamics.idT)
+    (hsuf : Obelisk.Readings.Dynamics.Sufficiency.Sufficient n s V κ)
+    (hns : ¬Obelisk.Readings.Dynamics.Sufficiency.Scalar n V) :
+    ∃ (κ₀ : Rat),
+      (∀ (i : Nat), i < n → κ (s i) = s i * κ₀) ∧
+        ∀ (i j : Nat),
+          i < n →
+            j < n →
+              Obelisk.Readings.Dynamics.tmul n (Obelisk.Readings.Dynamics.Sufficiency.diagT s) V i j +
+                  Obelisk.Readings.Dynamics.tmul n V (Obelisk.Readings.Dynamics.Sufficiency.diagT s) i j =
+                if i = j then 2 * κ₀ else 0
+  ```
+- `Obelisk.Readings.Dynamics.Sufficiency.anticomm_gives_sufficient` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Sufficiency.anticomm_gives_sufficient (n : Nat) (s : Nat → Rat)
+    (hs : Obelisk.Readings.Dynamics.Sufficiency.Signs s) (V : Obelisk.Readings.Dynamics.ChanceTable) (κ₀ : Rat)
+    (h :
+      ∀ (i j : Nat),
+        i < n →
+          j < n →
+            Obelisk.Readings.Dynamics.tmul n (Obelisk.Readings.Dynamics.Sufficiency.diagT s) V i j +
+                Obelisk.Readings.Dynamics.tmul n V (Obelisk.Readings.Dynamics.Sufficiency.diagT s) i j =
+              if i = j then 2 * κ₀ else 0) :
+    Obelisk.Readings.Dynamics.Sufficiency.Sufficient n s V fun (a : Rat) => a * κ₀
+  ```
+- `Obelisk.Readings.Dynamics.Sufficiency.sector_mean` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Sufficiency.sector_mean (n : Nat) (s : Nat → Rat)
+    (V ρ : Obelisk.Readings.Dynamics.ChanceTable) (κ : Rat → Rat) (a : Rat)
+    (hsuf : Obelisk.Readings.Dynamics.Sufficiency.Sufficient n s V κ)
+    (hρ : ∀ (i j : Nat), i < n → j < n → ¬(s i = a ∧ s j = a) → ρ i j = 0)
+    (htr : (Obelisk.sumTo n fun (i : Nat) => ρ i i) = 1) :
+    (Obelisk.sumTo n fun (i : Nat) => Obelisk.sumTo n fun (j : Nat) => ρ j i * V i j) = κ a
+  ```
+- `Obelisk.Readings.Dynamics.Sufficiency.response_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Sufficiency.response_law (n : Nat) (s : Nat → Rat)
+    (hs : Obelisk.Readings.Dynamics.Sufficiency.Signs s) (V ρ : Obelisk.Readings.Dynamics.ChanceTable) (κ₀ a b : Rat)
+    (h :
+      ∀ (i j : Nat),
+        i < n →
+          j < n →
+            Obelisk.Readings.Dynamics.tmul n (Obelisk.Readings.Dynamics.Sufficiency.diagT s) V i j +
+                Obelisk.Readings.Dynamics.tmul n V (Obelisk.Readings.Dynamics.Sufficiency.diagT s) i j =
+              if i = j then 2 * κ₀ else 0)
+    (hρ : ∀ (i j : Nat), i < n → j < n → ¬(s i = a ∧ s j = a) → ρ i j = 0)
+    (htr : (Obelisk.sumTo n fun (i : Nat) => ρ i i) = 1) :
+    (1 + b * Obelisk.sumTo n fun (i : Nat) => Obelisk.sumTo n fun (j : Nat) => ρ j i * V i j) / 2 = (1 + a * b * κ₀) / 2
+  ```
+
+### Obelisk.Readings.Dynamics.Switching
+`core/Obelisk/Readings/Dynamics/Switching.lean`
+Definitions locked: `linksAt`, `flipAt`, `flipSet`, `loops`, `loopRep`, `count`, `swapAgents`, `toggleBoth`, `toggleOne`.
+- `Obelisk.Readings.Dynamics.Switching.flip_keeps` (axioms: propext)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Switching.flip_keeps (v : Nat) :
+    v < 4 →
+      ∀ (j : Nat),
+        j < 64 →
+          Obelisk.Readings.Dynamics.Switching.loops (Obelisk.Readings.Dynamics.Switching.flipAt v j) =
+            Obelisk.Readings.Dynamics.Switching.loops j
+  ```
+- `Obelisk.Readings.Dynamics.Switching.loopRep_loops` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Switching.loopRep_loops (k : Nat) :
+    k < 8 → Obelisk.Readings.Dynamics.Switching.loops (Obelisk.Readings.Dynamics.Switching.loopRep k) = k
+  ```
+- `Obelisk.Readings.Dynamics.Switching.to_rep` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Switching.to_rep (j : Nat) :
+    j < 64 →
+      ∃ (g : Nat),
+        g < 16 ∧
+          j ^^^ Obelisk.Readings.Dynamics.Switching.flipSet g =
+            Obelisk.Readings.Dynamics.Switching.loopRep (Obelisk.Readings.Dynamics.Switching.loops j)
+  ```
+- `Obelisk.Readings.Dynamics.Switching.loops_complete` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Switching.loops_complete (j j' : Nat) (hj : j < 64) (hj' : j' < 64) :
+    Obelisk.Readings.Dynamics.Switching.loops j = Obelisk.Readings.Dynamics.Switching.loops j' ↔
+      ∃ (g : Nat), g < 16 ∧ j' = j ^^^ Obelisk.Readings.Dynamics.Switching.flipSet g
+  ```
+- `Obelisk.Readings.Dynamics.Switching.loops_count` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Switching.loops_count :
+    Obelisk.Readings.Dynamics.Consolidation.countValues 64 Obelisk.Readings.Dynamics.Switching.loops = 8
+  ```
+- `Obelisk.Readings.Dynamics.Switching.memory_bound` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Switching.memory_bound (q : Nat → Nat)
+    (hq :
+      ∀ (j j' : Nat),
+        j < 64 →
+          j' < 64 →
+            q j = q j' → Obelisk.Readings.Dynamics.Switching.loops j = Obelisk.Readings.Dynamics.Switching.loops j')
+    (k k' : Nat) :
+    k < 8 →
+      k' < 8 →
+        k ≠ k' → q (Obelisk.Readings.Dynamics.Switching.loopRep k) ≠ q (Obelisk.Readings.Dynamics.Switching.loopRep k')
+  ```
+- `Obelisk.Readings.Dynamics.Switching.swap_descends` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Switching.swap_descends :
+    Obelisk.Readings.Dynamics.Observed.Descends 4 Obelisk.Readings.Dynamics.Switching.count
+      Obelisk.Readings.Dynamics.Switching.swapAgents
+  ```
+- `Obelisk.Readings.Dynamics.Switching.toggleBoth_descends` (axioms: propext)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Switching.toggleBoth_descends :
+    Obelisk.Readings.Dynamics.Observed.Descends 4 Obelisk.Readings.Dynamics.Switching.count
+      Obelisk.Readings.Dynamics.Switching.toggleBoth
+  ```
+- `Obelisk.Readings.Dynamics.Switching.toggleOne_not_descends` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Switching.toggleOne_not_descends :
+    ¬Obelisk.Readings.Dynamics.Observed.Descends 4 Obelisk.Readings.Dynamics.Switching.count
+        Obelisk.Readings.Dynamics.Switching.toggleOne
+  ```
+
+### Obelisk.Readings.Dynamics.ParityProcess
+`core/Obelisk/Readings/Dynamics/ParityProcess.lean`
+Definitions locked: `pbit`, `par`, `portLaw`, `step`.
+- `Obelisk.Readings.Dynamics.ParityProcess.pbit_xor` (axioms: propext)
+
+  ```lean
+  Obelisk.Readings.Dynamics.ParityProcess.pbit_xor (i : Nat) :
+    i < 8 →
+      ∀ (j : Nat),
+        j < 8 →
+          Obelisk.Readings.Dynamics.ParityProcess.pbit (i ^^^ j) =
+            (Obelisk.Readings.Dynamics.ParityProcess.pbit i + Obelisk.Readings.Dynamics.ParityProcess.pbit j) % 2
+  ```
+- `Obelisk.Readings.Dynamics.ParityProcess.step_local` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.ParityProcess.step_local (l : Rat) (i j : Nat) (hi : i < 8) (hj : j < 8) :
+    Obelisk.Readings.Dynamics.ParityProcess.step l i j = Obelisk.Readings.Dynamics.ParityProcess.portLaw l (i ^^^ j)
+  ```
+- `Obelisk.Readings.Dynamics.ParityProcess.step_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.ParityProcess.step_stochastic (l : Rat) (h0 : -1 ≤ l) (h1 : l ≤ 1) :
+    Obelisk.Readings.Dynamics.Stochastic 8 (Obelisk.Readings.Dynamics.ParityProcess.step l)
+  ```
+- `Obelisk.Readings.Dynamics.ParityProcess.parity_chain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.ParityProcess.parity_chain (l : Rat) (b j : Nat) (hb : b < 2) (hj : j < 8) :
+    Obelisk.Readings.Dynamics.blockMass 8 Obelisk.Readings.Dynamics.ParityProcess.pbit
+        (Obelisk.Readings.Dynamics.ParityProcess.step l) b j =
+      (1 + l * Obelisk.Readings.Dynamics.ParityProcess.par j * if b = 0 then 1 else -1) / 2
+  ```
+- `Obelisk.Readings.Dynamics.ParityProcess.parity_lumpable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.ParityProcess.parity_lumpable (l : Rat) :
+    Obelisk.Readings.Dynamics.Lumpable 8 Obelisk.Readings.Dynamics.ParityProcess.pbit
+      (Obelisk.Readings.Dynamics.ParityProcess.step l)
+  ```
+- `Obelisk.Readings.Dynamics.ParityProcess.predictive_classes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.ParityProcess.predictive_classes (l : Rat) (hl : l ≠ 0) (j j' : Nat) :
+    (∀ (i : Nat),
+        i < 8 →
+          Obelisk.Readings.Dynamics.ParityProcess.step l i j = Obelisk.Readings.Dynamics.ParityProcess.step l i j') ↔
+      Obelisk.Readings.Dynamics.ParityProcess.pbit j = Obelisk.Readings.Dynamics.ParityProcess.pbit j'
+  ```
+- `Obelisk.Readings.Dynamics.ParityProcess.pair_uniform` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.ParityProcess.pair_uniform (l : Rat) (c j : Nat) (hc : c < 4) (hj : j < 8) :
+    (Obelisk.sumTo 8 fun (i : Nat) => if i % 4 = c then Obelisk.Readings.Dynamics.ParityProcess.step l i j else 0) = 1 / 4
+  ```
+- `Obelisk.Readings.Dynamics.ParityProcess.pair_uniform'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.ParityProcess.pair_uniform' (l : Rat) (c j : Nat) (hc : c < 4) (hj : j < 8) :
+    (Obelisk.sumTo 8 fun (i : Nat) =>
+          if i % 2 + 2 * (i / 4) = c then Obelisk.Readings.Dynamics.ParityProcess.step l i j else 0) =
+        1 / 4 ∧
+      (Obelisk.sumTo 8 fun (i : Nat) => if i / 2 = c then Obelisk.Readings.Dynamics.ParityProcess.step l i j else 0) =
+        1 / 4
+  ```
+- `Obelisk.Readings.Dynamics.ParityProcess.single_uniform` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.ParityProcess.single_uniform (l : Rat) (a c j : Nat) (ha : a < 3) (hc : c < 2) (hj : j < 8) :
+    (Obelisk.sumTo 8 fun (i : Nat) =>
+        if i / 2 ^ a % 2 = c then Obelisk.Readings.Dynamics.ParityProcess.step l i j else 0) =
+      1 / 2
+  ```
+- `Obelisk.Readings.Dynamics.ParityProcess.pair_and_parity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.ParityProcess.pair_and_parity (l : Rat) (c b j : Nat) (hc : c < 4) (hb : b < 2) (hj : j < 8) :
+    (Obelisk.sumTo 8 fun (i : Nat) =>
+        if i % 4 = c ∧ Obelisk.Readings.Dynamics.ParityProcess.pbit i = b then
+          Obelisk.Readings.Dynamics.ParityProcess.step l i j
+        else 0) =
+      1 / 4 * ((1 + l * Obelisk.Readings.Dynamics.ParityProcess.par j * if b = 0 then 1 else -1) / 2)
+  ```
+
+### Obelisk.Readings.Dynamics.FrameHolonomy
+`core/Obelisk/Readings/Dynamics/FrameHolonomy.lean`
+Definitions locked: `Frame`, `sign`, `act`, `comp`, `recal`.
+- `Obelisk.Readings.Dynamics.FrameHolonomy.comp_act` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FrameHolonomy.comp_act (g h : Obelisk.Readings.Dynamics.FrameHolonomy.Frame) (t : Rat) :
+    (g.comp h).act t = g.act (h.act t)
+  ```
+- `Obelisk.Readings.Dynamics.FrameHolonomy.recalibrate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FrameHolonomy.recalibrate (a : Rat) (g : Obelisk.Readings.Dynamics.FrameHolonomy.Frame)
+    (t : Rat) : (Obelisk.Readings.Dynamics.FrameHolonomy.recal a g).act (t + a) = g.act t + a
+  ```
+- `Obelisk.Readings.Dynamics.FrameHolonomy.two_reflections` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FrameHolonomy.two_reflections (s u : Rat) :
+    { s := s, flip := true }.comp { s := u, flip := true } = { s := s - u, flip := false }
+  ```
+- `Obelisk.Readings.Dynamics.FrameHolonomy.fixes_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FrameHolonomy.fixes_iff (g : Obelisk.Readings.Dynamics.FrameHolonomy.Frame) (t : Rat) :
+    g.act t = t ↔ g.flip = false ∧ g.s = 0 ∨ g.flip = true ∧ t = g.s / 2
+  ```
+- `Obelisk.Readings.Dynamics.FrameHolonomy.binary_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.FrameHolonomy.binary_iff (hs : List Obelisk.Readings.Dynamics.FrameHolonomy.Frame) :
+    (∃ (t : Rat), ∀ (g : Obelisk.Readings.Dynamics.FrameHolonomy.Frame), g ∈ hs → g.act t = t) ↔
+      (∀ (g : Obelisk.Readings.Dynamics.FrameHolonomy.Frame), g ∈ hs → g.flip = false → g.s = 0) ∧
+        ∀ (g : Obelisk.Readings.Dynamics.FrameHolonomy.Frame),
+          g ∈ hs →
+            ∀ (h : Obelisk.Readings.Dynamics.FrameHolonomy.Frame),
+              h ∈ hs → g.flip = true → h.flip = true → (g.comp h).s = 0
   ```
 
 ## Sums
@@ -40221,4 +40607,56 @@ Definitions locked: `resp`, `condEnt`.
     ObeliskV6.Analysis.Information.HilbertDisk.hilbert (ObeliskV6.Analysis.Information.HilbertDisk.state x z)
         ObeliskV6.Analysis.Information.HilbertDisk.omega =
       2 * Real.pi
+  ```
+
+### ObeliskV6.Analysis.Information.LiftChain
+`ObeliskV6/Analysis/Information/LiftChain.lean`
+Definitions locked: `push`, `lift`.
+- `ObeliskV6.Analysis.Information.LiftChain.fibre_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LiftChain.fibre_sum.{u_1, u_2} {X : Type u_1} {B : Type u_2} [Fintype X] [DecidableEq B]
+    (q : X → B) (p : X → ℝ) (x : X) :
+    ∑ y ∈ ObeliskV6.Analysis.Information.Shannon.fibre q x, p y = ObeliskV6.Analysis.Information.LiftChain.push q p (q x)
+  ```
+- `ObeliskV6.Analysis.Information.LiftChain.lift_push` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LiftChain.lift_push.{u_1, u_2} {X : Type u_1} {B : Type u_2} [Fintype X] [DecidableEq B]
+    (q : X → B) (p : X → ℝ) :
+    ObeliskV6.Analysis.Information.LiftChain.lift q (ObeliskV6.Analysis.Information.LiftChain.push q p) =
+      ObeliskV6.Analysis.Information.Shannon.avg q p
+  ```
+- `ObeliskV6.Analysis.Information.LiftChain.push_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LiftChain.push_nonneg.{u_1, u_2} {X : Type u_1} {B : Type u_2} [Fintype X]
+    [DecidableEq B] (q : X → B) {p : X → ℝ} (hp : ∀ (x : X), 0 ≤ p x) (b : B) :
+    0 ≤ ObeliskV6.Analysis.Information.LiftChain.push q p b
+  ```
+- `ObeliskV6.Analysis.Information.LiftChain.sum_class` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LiftChain.sum_class.{u_1, u_2} {X : Type u_1} {B : Type u_2} [Fintype X] [Fintype B]
+    [DecidableEq B] (q : X → B) (p : X → ℝ) (h : B → ℝ) :
+    ∑ x : X, p x * h (q x) = ∑ b : B, ObeliskV6.Analysis.Information.LiftChain.push q p b * h b
+  ```
+- `ObeliskV6.Analysis.Information.LiftChain.lift_chain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LiftChain.lift_chain.{u_1, u_2} {X : Type u_1} {B : Type u_2} [Fintype X] [Fintype B]
+    [DecidableEq B] (q : X → B) {p : X → ℝ} (hp : ∀ (x : X), 0 ≤ p x) {r : B → ℝ} (hr : ∀ (b : B), 0 < r b) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt p (ObeliskV6.Analysis.Information.LiftChain.lift q r) =
+      ObeliskV6.Analysis.Information.Shannon.loss q p +
+        ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Information.LiftChain.push q p) r
+  ```
+- `ObeliskV6.Analysis.Information.LiftChain.lift_loss` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LiftChain.lift_loss.{u_1, u_2} {X : Type u_1} {B : Type u_2} [Fintype X] [Fintype B]
+    [DecidableEq B] (q : X → B) {p : X → ℝ} (hp : ∀ (x : X), 0 ≤ p x) :
+    ObeliskV6.Analysis.Information.Shannon.loss q p =
+      ObeliskV6.Analysis.Information.Shannon.ent (ObeliskV6.Analysis.Information.LiftChain.push q p) +
+          ∑ x : X, p x * Real.log (↑(ObeliskV6.Analysis.Information.Shannon.fibre q x).card : ℝ) -
+        ObeliskV6.Analysis.Information.Shannon.ent p
   ```

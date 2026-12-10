@@ -258,3 +258,45 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
   \uses{thm:dy-agents, thm:dy-closure}
   One table per action and a policy give one stochastic step, the same at every step; feedback read from the agent's own state is again a policy. A merge lumpable for every action is exact under every policy that reads only the merge, and then for every later input sequence. A policy that reads the merged-away distinction breaks it: two blocks, the actions stay and swap, and the policy that stays in state $0$ and swaps in $1$.
 \end{theorem}
+
+\section{Ports, loops and coalitions}
+
+\begin{theorem}[Two-state tables share one port]
+  \label{thm:dy-common-port}
+  \lean{Obelisk.Readings.Dynamics.CommonPort.kernel_line, Obelisk.Readings.Dynamics.CommonPort.affine_form, Obelisk.Readings.Dynamics.CommonPort.affT, Obelisk.Readings.Dynamics.CommonPort.affT_stochastic, Obelisk.Readings.Dynamics.CommonPort.affT_acts, Obelisk.Readings.Dynamics.CommonPort.is_affT, Obelisk.Readings.Dynamics.CommonPort.order_effect, Obelisk.Readings.Dynamics.CommonPort.order_effect_mix, Obelisk.Readings.Dynamics.CommonPort.order_effect_corners, Obelisk.Readings.Dynamics.CommonPort.same_trace, Obelisk.Readings.Dynamics.CommonPort.comm, Obelisk.Readings.Dynamics.CommonPort.commutator_sq_zero, Obelisk.Readings.Dynamics.CommonPort.stochastic_inverse}
+  \leanok
+  \uses{def:dy-tables, thm:em-shared-port}
+  Every two-state stochastic table keeps the direction $(1, -1)$ and acts on the mass of reading $0$ as an affine map $x \mapsto r x + (1 - r) c$; every such contraction is a stochastic table. So hyperbolic maps of the line are two-state tables in one frame exactly when they share their repelling point. The two orders of two of them differ by $(1 - r_A)(1 - r_B)(c_B - c_A)$ on every input while having the same spectrum, and their commutator squares to zero. A two-state table with a stochastic inverse is a permutation.
+\end{theorem}
+
+\begin{theorem}[Response sufficiency forces a scalar anticommutator]
+  \label{thm:dy-sufficiency}
+  \lean{Obelisk.Readings.Dynamics.Sufficiency.Signs, Obelisk.Readings.Dynamics.Sufficiency.diagT, Obelisk.Readings.Dynamics.Sufficiency.Scalar, Obelisk.Readings.Dynamics.Sufficiency.Sufficient, Obelisk.Readings.Dynamics.Sufficiency.anticomm_entry, Obelisk.Readings.Dynamics.Sufficiency.cross_entry, Obelisk.Readings.Dynamics.Sufficiency.sufficient_forces_anticomm, Obelisk.Readings.Dynamics.Sufficiency.anticomm_gives_sufficient, Obelisk.Readings.Dynamics.Sufficiency.sector_mean, Obelisk.Readings.Dynamics.Sufficiency.response_law}
+  \leanok
+  \uses{def:dy-tables}
+  In a basis where the sharp reading $U$ is diagonal, in any dimension: if $V^2 = I$, $V$ is not scalar, and every state on either $U$ sector gives $V$ the same mean, then $UV + VU = 2\kappa_0 I$; conversely; and then the chance of $V = b$ after $U = a$ is $(1 + ab\kappa_0)/2$, symmetric in $a$ and $b$.
+\end{theorem}
+
+\begin{theorem}[Polarity signs cost one bit per independent loop]
+  \label{thm:dy-switching}
+  \lean{Obelisk.Readings.Dynamics.Switching.linksAt, Obelisk.Readings.Dynamics.Switching.flipAt, Obelisk.Readings.Dynamics.Switching.flipSet, Obelisk.Readings.Dynamics.Switching.loops, Obelisk.Readings.Dynamics.Switching.flip_keeps, Obelisk.Readings.Dynamics.Switching.loopRep, Obelisk.Readings.Dynamics.Switching.loopRep_loops, Obelisk.Readings.Dynamics.Switching.to_rep, Obelisk.Readings.Dynamics.Switching.loops_complete, Obelisk.Readings.Dynamics.Switching.loops_count, Obelisk.Readings.Dynamics.Switching.memory_bound, Obelisk.Readings.Dynamics.Switching.count, Obelisk.Readings.Dynamics.Switching.swapAgents, Obelisk.Readings.Dynamics.Switching.toggleBoth, Obelisk.Readings.Dynamics.Switching.toggleOne, Obelisk.Readings.Dynamics.Switching.swap_descends, Obelisk.Readings.Dynamics.Switching.toggleBoth_descends, Obelisk.Readings.Dynamics.Switching.toggleOne_not_descends}
+  \leanok
+  \uses{thm:dy-holonomy, thm:dy-descends}
+  Signs on the six links of four ports: reversing a port's polarity keeps the three independent loop products, the loop products are a complete invariant of the switching class, there are $2^{b_1} = 8$ classes, and a compaction that keeps every loop's product needs eight values. A count of ones over two agents is kept by exchanging them or toggling both, not by toggling one.
+\end{theorem}
+
+\begin{theorem}[A Markov whole whose memory is one bit no coalition sees]
+  \label{thm:dy-parity}
+  \lean{Obelisk.Readings.Dynamics.ParityProcess.pbit, Obelisk.Readings.Dynamics.ParityProcess.par, Obelisk.Readings.Dynamics.ParityProcess.portLaw, Obelisk.Readings.Dynamics.ParityProcess.step, Obelisk.Readings.Dynamics.ParityProcess.pbit_xor, Obelisk.Readings.Dynamics.ParityProcess.step_local, Obelisk.Readings.Dynamics.ParityProcess.step_stochastic, Obelisk.Readings.Dynamics.ParityProcess.parity_chain, Obelisk.Readings.Dynamics.ParityProcess.parity_lumpable, Obelisk.Readings.Dynamics.ParityProcess.predictive_classes, Obelisk.Readings.Dynamics.ParityProcess.pair_uniform, Obelisk.Readings.Dynamics.ParityProcess.pair_uniform', Obelisk.Readings.Dynamics.ParityProcess.single_uniform, Obelisk.Readings.Dynamics.ParityProcess.pair_and_parity}
+  \leanok
+  \uses{thm:dy-lumpable, thm:dy-observed}
+  Three agents each multiply their own sign by their own input from a shared port with law $(1 + \lambda \prod s)/8$. The step is stochastic and local, the parity is lumpable, for $\lambda \ne 0$ the least deterministic predictive state is the parity, one bit, and the next value of any one or two agents is uniform and independent of the next parity. (For $n = 2, \dots, 6$ agents and every proper coalition this is an exact engine certificate.)
+\end{theorem}
+
+\begin{theorem}[When two-port transport is binary]
+  \label{thm:dy-frames}
+  \lean{Obelisk.Readings.Dynamics.FrameHolonomy.Frame, Obelisk.Readings.Dynamics.FrameHolonomy.Frame.sign, Obelisk.Readings.Dynamics.FrameHolonomy.Frame.act, Obelisk.Readings.Dynamics.FrameHolonomy.Frame.comp, Obelisk.Readings.Dynamics.FrameHolonomy.comp_act, Obelisk.Readings.Dynamics.FrameHolonomy.recal, Obelisk.Readings.Dynamics.FrameHolonomy.recalibrate, Obelisk.Readings.Dynamics.FrameHolonomy.two_reflections, Obelisk.Readings.Dynamics.FrameHolonomy.fixes_iff, Obelisk.Readings.Dynamics.FrameHolonomy.binary_iff}
+  \leanok
+  \uses{thm:dy-switching}
+  Frame changes keeping two ports are $t \mapsto \pm t + s$ in the logarithmic chart. A recalibration cannot remove a translation round a loop, two reflections compose to a translation, and a family of loop frames recalibrates to signs alone exactly when its translations and its products of two reflections vanish.
+\end{theorem}

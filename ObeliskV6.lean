@@ -196,3 +196,4 @@ import ObeliskV6.Bridges.NullVacuum
 import ObeliskV6.Analysis.Information.CausalAction
 import ObeliskV6.Analysis.Information.HiddenVariation
 import ObeliskV6.Analysis.Information.FormTemperature
+import ObeliskV6.Analysis.Information.LiftChain

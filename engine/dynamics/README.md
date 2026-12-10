@@ -48,3 +48,15 @@ counts that the steps descend to, by partition refinement. Two distinctions: `9`
 16144` against `(n + 1)²` rail counts (the identity step, the null control, needs only the rail counts). The
 triangle's gauge walk keeps the holonomy and its orbits are the two holonomy classes. Lean:
 `Obelisk.Readings.Dynamics.Consolidation`.
+
+`parity.py` (certificate `certs/parity.json`): the parity process of `n = 2..6` agents, each multiplying
+its own sign by its own input from a shared port with law `(1 + λ ∏ s)/2ⁿ`. The step is stochastic, the
+parity is lumpable with chain `(1 ± λ)/2`, the next laws fall into two classes for `λ ≠ 0` (one at `λ = 0`,
+the null control), and for every proper coalition the next value is uniform and independent of the next
+parity, while for the whole it is not. Lean (`n = 3`): `Obelisk.Readings.Dynamics.ParityProcess`.
+
+`port_loops.py` (certificate `certs/port_loops.json`): on `ℂ² ⊗ ℂ²` with the pairwise anticommuting
+readings `Z⊗I, X⊗I, Y⊗Z, Y⊗X`, the selected loop through three of them returns to its start with chance
+`1/8` and applies `e^{−iπZ/4}` (or `e^{−iπX/4}`) to the internal qubit; the two return maps satisfy the
+braid relation and have commutator `iY`; discarding the record is the full dephasing; the
+constant-projector loop is the identity (null control). Exact over `ℚ(i)`, the `√2` factors tracked apart.

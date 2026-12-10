@@ -1420,6 +1420,66 @@ Next:
   carry the turn exactly when `3 r² ≤ 1`, by the triangle `(0, 1), (∓1/(2r), −1/2)` on
   `1/2 ≤ r ≤ 1/√3` (`wide_suffices`); so the cost equals indivisibility's on all of `0 < r ≤ 1/√3`
   (`cost_is_indivisibility`).
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.CommonPort`): two-state tables share one port,
+  and the order effect it fixes.** A two-state stochastic table keeps `ker 1ᵀ` with eigenvalue
+  `r = K₀₀ − K₀₁` (`kernel_line`) and acts on the mass of reading `0` as `x ↦ r x + K₀₁`
+  (`affine_form`, `is_affT`); every affine contraction `x ↦ r x + (1 − r) c` with `r, c ∈ [0, 1]` is
+  the stochastic table `affT r c` (`affT_stochastic`, `affT_acts`). So hyperbolic maps of the line
+  are realised by two-state tables in one frame exactly when they share their repelling point, put at
+  `(1, −1)`. The two orders of two such tables differ on every input by
+  `(1 − r_A)(1 − r_B)(c_B − c_A)` (`order_effect`, `order_effect_mix`), `(1 − r_A)(1 − r_B)` with the
+  attracting points at the two readings (`order_effect_corners`), while both orders have trace
+  `1 + r_A r_B` (`same_trace`): the spectrum does not tell the orders apart. The commutator squares to
+  zero (`commutator_sq_zero`). A two-state table with a stochastic inverse is the identity or the swap
+  (`stochastic_inverse`).
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Sufficiency`): response sufficiency forces a
+  scalar anticommutator.** In a basis where the sharp reading `U = diag(±1)`, in any dimension: if
+  `V² = I`, `V` is not a multiple of `I`, and every state on either `U` sector gives `V` the same mean,
+  then `UV + VU = 2 κ₀ I` (`sufficient_forces_anticomm`, through `cross_entry`); conversely
+  (`anticomm_gives_sufficient`); and then a state on the sector `a` gives `V = b` with chance
+  `(1 + a b κ₀)/2`, symmetric in `a, b` (`sector_mean`, `response_law`). Over `ℚ`; the Hermitian
+  case over `ℚ(i)` is the same entrywise argument (Niestegge 2020 has the general form).
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Switching`): polarity signs cost one bit per
+  independent loop.** Signs on the six links of four ports (sixty-four labellings); reversing a
+  port's polarity flips its three links. Every flip keeps the three triangle products through port
+  `0` (`flip_keeps`); two labellings have the same three products exactly when a set of flips joins
+  them (`loops_complete`); there are `8 = 2^{b₁}` classes, `b₁ = 6 − 4 + 1` (`loops_count`); and any
+  compaction keeping every loop's product takes eight distinct values (`memory_bound`), which the
+  loop products attain. Switching classes of signed graphs are Harary's. A count of ones over two
+  agents descends under exchanging them and under toggling both (`swap_descends`,
+  `toggleBoth_descends`), not under toggling agent `1` (`toggleOne_not_descends`).
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.ParityProcess`): a Markov whole whose memory is
+  one bit no coalition sees.** Three agents, each multiplying its own sign by its own input from a
+  shared port with law `(1 + λ par s)/8`: the step `(1 + λ par i par j)/8` is stochastic and local
+  (`step_stochastic`, `step_local`); the parity is lumpable with chain `(1 ± λ)/2`
+  (`parity_chain`, `parity_lumpable`); for `λ ≠ 0` two states have the same next law exactly when
+  their parities agree, so the least deterministic predictive state is one bit
+  (`predictive_classes`); the next value of any one or two agents is uniform whatever the present
+  (`single_uniform`, `pair_uniform`, `pair_uniform'`) and independent of the next parity
+  (`pair_and_parity`). The process is Rosas et al.'s; the local implementation through a shared port
+  is the reading's. For `n = 2..6` agents and every proper coalition the same holds, while the whole
+  coalition fails it, with `λ = 0` as null control (exact, `engine/dynamics/parity.py`).
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.FrameHolonomy`): when two-port transport is
+  binary.** Frame changes keeping two ports and the interval between them are `t ↦ ± t + s` in the
+  logarithmic chart (`Frame`, `comp_act`); recalibrating the reference by `a` shifts a loop's
+  calibration by `(1 − η) a` (`recalibrate`), so translations cannot be removed; two reflections
+  compose to the translation by their difference (`two_reflections`); and a finite family of loop
+  frames has a common fixed point, so recalibrates to signs alone, exactly when its translations and
+  its products of two reflections are zero (`binary_iff`). The likelihood-ratio filter's success
+  `e^{−n|s|}` is not built.
+- **Proved in Mathlib (`ObeliskV6.Analysis.Information.LiftChain`): reconstructing a whole from a
+  reduction.** For a reduction `q` and a positive law `r` on its classes lifted evenly over each
+  class, `D(p ‖ lift r) = D(p ‖ lift (push p)) + D(push p ‖ r)` (`lift_chain`), and the first term is
+  `H(push p) + Σ p log |q⁻¹(q x)| − H(p)` (`lift_loss`). On path laws this is
+  `D(P_X ‖ R_B↑) = D(P_X ‖ P_B↑) + D(P_B ‖ R_B)`. The irreversibility bound
+  `I(X_t; B_{t+1} | B_t) ≤ Σ_X − Σ_B` under its conditional-independence hypothesis is not built.
+- **Exact certificate (`engine/dynamics/port_loops.py`): closed port loops apply an internal
+  holonomy.** On `ℂ² ⊗ ℂ²` with `U = Z⊗I`, `V = X⊗I`, `W_z = Y⊗Z`, `W_x = Y⊗X` (pairwise
+  anticommuting), the selected loop `U+ → V+ → W_z+ → U+` is `8^{−1/2} |0⟩⟨0| ⊗ e^{−iπZ/4}`: chance
+  `1/8` whatever the internal state, and a quarter-turn about `Z` on it; with `W_x` it is
+  `e^{−iπX/4}`; the two return maps have commutator `iY` and satisfy `R_X R_Z R_X = R_Z R_X R_Z`;
+  discarding the record (all eight outcome paths) is the full dephasing instead; the constant-projector
+  loop is the identity (null control). Entries in `ℚ(i)` with the `√2` factors tracked separately.
 - **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
   exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
   `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every

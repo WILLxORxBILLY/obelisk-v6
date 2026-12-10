@@ -1,0 +1,62 @@
+{
+ "anticommute_pairwise": true,
+ "Kz_is_half_sqrt8_Rz": true,
+ "Kx_is_half_sqrt8_Rx": true,
+ "chance_one_eighth": true,
+ "commutator_iY": true,
+ "braid_relation": true,
+ "branches_complete": true,
+ "selected_channel": {
+  "I": {
+   "I": "1/8",
+   "X": "0",
+   "Y": "0",
+   "Z": "0"
+  },
+  "X": {
+   "I": "0",
+   "X": "0",
+   "Y": "1/8",
+   "Z": "0"
+  },
+  "Y": {
+   "I": "0",
+   "X": "-1/8",
+   "Y": "0",
+   "Z": "0"
+  },
+  "Z": {
+   "I": "0",
+   "X": "0",
+   "Y": "0",
+   "Z": "1/8"
+  }
+ },
+ "dephasing": {
+  "I": {
+   "I": "1",
+   "X": "0",
+   "Y": "0",
+   "Z": "0"
+  },
+  "X": {
+   "I": "0",
+   "X": "0",
+   "Y": "0",
+   "Z": "0"
+  },
+  "Y": {
+   "I": "0",
+   "X": "0",
+   "Y": "0",
+   "Z": "0"
+  },
+  "Z": {
+   "I": "0",
+   "X": "0",
+   "Y": "0",
+   "Z": "1"
+  }
+ },
+ "null_constant_projector_identity": true
+}
