@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 2833 theorems, 1606 definitions locked, 5 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 2913 theorems, 1633 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -23,10 +23,10 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
-| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1734 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 444 |
+| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1740 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 471 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 319 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 136 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 183 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -16306,6 +16306,49 @@ Definitions locked: `meanFit`, `repStep`, `posterior`.
       ∀ (i j : Nat), i < n → j < n → Obelisk.Games.cyc n G i j = 0
   ```
 
+### Obelisk.Readings.Information.SeamCells
+`Obelisk/Readings/Information/SeamCells.lean`
+- `Obelisk.Readings.Information.SeamCells.cell_eq_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Information.SeamCells.cell_eq_square (s : Obelisk.EndpointKernel.Grid) (i j : Nat) :
+    Obelisk.intervalCell s i j = Obelisk.EndpointKernel.squareSum s i j
+  ```
+- `Obelisk.Readings.Information.SeamCells.no_cells_iff_endpoint_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Information.SeamCells.no_cells_iff_endpoint_sum (n : Nat) (s : Obelisk.EndpointKernel.Grid) :
+    (∀ (a b : Nat), a + 1 ≤ b → b + 1 < n → Obelisk.intervalCell s a b = 0) ↔
+      ∃ (F : Nat → Rat), ∃ (G : Nat → Rat), ∀ (a b : Nat), a ≤ b → b < n → s a b = F a + G b
+  ```
+- `Obelisk.Readings.Information.SeamCells.column_far` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Information.SeamCells.column_far (s : Obelisk.EndpointKernel.Grid) (L k : Nat) :
+    (Obelisk.sumTo L fun (i : Nat) => Obelisk.intervalCell s i k) = s L (k + 1) - s L k - s 0 (k + 1) + s 0 k
+  ```
+- `Obelisk.Readings.Information.SeamCells.cut_identity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Information.SeamCells.cut_identity (s : Obelisk.EndpointKernel.Grid) (m N : Nat) :
+    (Obelisk.sumTo N fun (j : Nat) => Obelisk.sumTo j fun (i : Nat) => Obelisk.intervalCell s i (m + j)) =
+      (Obelisk.sumTo N fun (j : Nat) => s j (m + j + 1) - s j (m + j)) + s 0 m - s 0 (m + N)
+  ```
+- `Obelisk.Readings.Information.SeamCells.cell_from_far` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Information.SeamCells.cell_from_far (s : Obelisk.EndpointKernel.Grid) (i k : Nat) :
+    Obelisk.intervalCell s i k =
+      s (i + 1) (k + 1) - s (i + 1) k - s 0 (k + 1) + s 0 k - (s i (k + 1) - s i k - s 0 (k + 1) + s 0 k)
+  ```
+- `Obelisk.Readings.Information.SeamCells.far_cells_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Information.SeamCells.far_cells_zero_iff (s : Obelisk.EndpointKernel.Grid) (m : Nat) :
+    (∀ (i k : Nat), i + m < k → Obelisk.intervalCell s i k = 0) ↔
+      ∀ (L k : Nat), L + m ≤ k → s L (k + 1) - s L k - s 0 (k + 1) + s 0 k = 0
+  ```
+
 ## Sums
 
 ### Sums
@@ -18946,6 +18989,10 @@ Definitions locked: `PointedDatum`, `Nontrivial`, `klein`, `CorollaryE`.
   ObeliskV6.Cited.FusionTwo.klein_nontrivial : ObeliskV6.Cited.FusionTwo.klein.Nontrivial
   ```
 
+### ObeliskV6.Cited.ZSMV
+`ObeliskV6/Cited/ZSMV.lean`
+Definitions locked: `Eq_4_4`.
+
 ## Bridges
 
 ### Bridges: the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
@@ -19847,6 +19894,219 @@ Definitions locked: `sgn`, `toSym`, `inHG`, `kleinLabels`.
   ObeliskV6.Bridges.TwoCategoryDatum.klein_components (components : Nat)
     (hE : ObeliskV6.Cited.FusionTwo.CorollaryE components ObeliskV6.Bridges.TwoCategoryDatum.kleinLabels.length) :
     components = 2
+  ```
+
+### ObeliskV6.Bridges.Information.ChiSquare
+`ObeliskV6/Bridges/Information/ChiSquare.lean`
+Definitions locked: `RS`, `rowM`, `colM`, `chiSq`, `chiInfo`, `law`, `weighted`, `weightedChi`.
+- `ObeliskV6.Bridges.Information.ChiSquare.RS_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.RS_zero (k : Nat) :
+    (ObeliskV6.Bridges.Information.ChiSquare.RS k fun (x : Nat) => 0) = 0
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.RS_ext` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.RS_ext {k : Nat} {f g : Nat → Rat} (h : ∀ (i : Nat), i < k → f i = g i) :
+    ObeliskV6.Bridges.Information.ChiSquare.RS k f = ObeliskV6.Bridges.Information.ChiSquare.RS k g
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.RS_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.RS_add (k : Nat) (f g : Nat → Rat) :
+    (ObeliskV6.Bridges.Information.ChiSquare.RS k fun (i : Nat) => f i + g i) =
+      ObeliskV6.Bridges.Information.ChiSquare.RS k f + ObeliskV6.Bridges.Information.ChiSquare.RS k g
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.RS_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.RS_mul (k : Nat) (c : Rat) (f : Nat → Rat) :
+    (ObeliskV6.Bridges.Information.ChiSquare.RS k fun (i : Nat) => c * f i) =
+      c * ObeliskV6.Bridges.Information.ChiSquare.RS k f
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.RS_const` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.RS_const (k : Nat) (c : Rat) :
+    (ObeliskV6.Bridges.Information.ChiSquare.RS k fun (x : Nat) => c) = (↑k : Rat) * c
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.cast_S` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.cast_S (k : Nat) (f : Nat → Int) :
+    (↑(ObeliskV6.Tables.S k f) : Rat) = ObeliskV6.Bridges.Information.ChiSquare.RS k fun (i : Nat) => (↑(f i) : Rat)
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.sq_nonneg'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.sq_nonneg' (e : Rat) : 0 ≤ e * e
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.law_rowM` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.law_rowM (n : Nat) (hn : 0 < n) (ε : Rat) (t : Nat → Nat → Int) (a : Nat) :
+    ObeliskV6.Bridges.Information.ChiSquare.rowM n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) a =
+      1 / (↑n : Rat) + ε * (↑(ObeliskV6.Tables.rowSum n t a) : Rat)
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.law_colM` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.law_colM (n : Nat) (hn : 0 < n) (ε : Rat) (t : Nat → Nat → Int) (b : Nat) :
+    ObeliskV6.Bridges.Information.ChiSquare.colM n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) b =
+      1 / (↑n : Rat) + ε * (↑(ObeliskV6.Tables.colSum n t b) : Rat)
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.uniform_margins_iff_hidden` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.uniform_margins_iff_hidden (n : Nat) (hn : 0 < n) {ε : Rat} (hε : ε ≠ 0)
+    (t : Nat → Nat → Int) :
+    ((∀ (a : Nat),
+          a < n →
+            ObeliskV6.Bridges.Information.ChiSquare.rowM n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) a =
+              1 / (↑n : Rat)) ∧
+        ∀ (b : Nat),
+          b < n →
+            ObeliskV6.Bridges.Information.ChiSquare.colM n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) b =
+              1 / (↑n : Rat)) ↔
+      ObeliskV6.Tables.Hidden n t
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden (n : Nat) (hn : 0 < n) (ε : Rat) (t : Nat → Nat → Int)
+    (ht : ObeliskV6.Tables.Hidden n t) :
+    ObeliskV6.Bridges.Information.ChiSquare.chiInfo n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) =
+      2 * ((↑n : Rat) * (↑n : Rat)) * (ε * ε) * (↑(ObeliskV6.Tables.Q n t) : Rat)
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_nonneg (n : Nat) (hn : 0 < n) (ε : Rat) (t : Nat → Nat → Int)
+    (ht : ObeliskV6.Tables.Hidden n t) :
+    0 ≤ ObeliskV6.Bridges.Information.ChiSquare.chiInfo n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t)
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_eq_zero_iff (n : Nat) (hn : 0 < n) {ε : Rat} (hε : ε ≠ 0)
+    (t : Nat → Nat → Int) (ht : ObeliskV6.Tables.Hidden n t) :
+    ObeliskV6.Bridges.Information.ChiSquare.chiInfo n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) = 0 ↔
+      ObeliskV6.Tables.Q n t = 0
+  ```
+- `ObeliskV6.Bridges.Information.ChiSquare.weighted_margins_break` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.ChiSquare.weighted_margins_break :
+    ObeliskV6.Tables.Q 3 (ObeliskV6.Tables.sq 2 0 0) = 2 ∧
+      ObeliskV6.Tables.Q 3 (ObeliskV6.Tables.sq 2 1 1) = 2 ∧
+        ObeliskV6.Bridges.Information.ChiSquare.weightedChi (ObeliskV6.Tables.sq 2 0 0) = 36 ∧
+          ObeliskV6.Bridges.Information.ChiSquare.weightedChi (ObeliskV6.Tables.sq 2 1 1) = 48
+  ```
+
+### ObeliskV6.Bridges.Information.EntropicOrder
+`ObeliskV6/Bridges/Information/EntropicOrder.lean`
+Definitions locked: `dim`, `isingDsq`, `repS3Dsq`.
+- `ObeliskV6.Bridges.Information.EntropicOrder.le_dim` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.le_dim (dsq : Nat → Nat) {size a : Nat} (ha : a < size) :
+    dsq a ≤ ObeliskV6.Bridges.Information.EntropicOrder.dim size dsq
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.dim_all_one` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.dim_all_one (dsq : Nat → Nat) (size : Nat)
+    (h : ∀ (a : Nat), a < size → dsq a = 1) : ObeliskV6.Bridges.Information.EntropicOrder.dim size dsq = size
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.const_iff_all_one` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.const_iff_all_one (size : Nat) (hs : 0 < size) (dsq : Nat → Nat)
+    (h1 : dsq 0 = 1) (hpos : ∀ (a : Nat), a < size → 0 < dsq a) (e : Nat → Rat)
+    (he : ObeliskV6.Cited.ZSMV.Eq_4_4 size dsq e) :
+    (∀ (a : Nat), a < size → e a = e 0) ↔ ∀ (a : Nat), a < size → dsq a = 1
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.pointed_values` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.pointed_values (size : Nat) (dsq : Nat → Nat)
+    (h : ∀ (a : Nat), a < size → dsq a = 1) (e : Nat → Rat) (he : ObeliskV6.Cited.ZSMV.Eq_4_4 size dsq e) (a : Nat) :
+    a < size → e a = (↑size : Rat)
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.isingDsq_agrees` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.isingDsq_agrees :
+    ObeliskV6.Bridges.Information.EntropicOrder.isingDsq 0 = ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.one ∧
+      ObeliskV6.Bridges.Information.EntropicOrder.isingDsq 1 = ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta ∧
+        ObeliskV6.Bridges.Information.EntropicOrder.isingDsq 2 = ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.N
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.ising_values` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.ising_values (e : Nat → Rat)
+    (he :
+      ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.ising.size ObeliskV6.Bridges.Information.EntropicOrder.isingDsq e) :
+    e 0 = 4 ∧ e 1 = 4 ∧ e 2 = 2
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.ising_dsq_one_iff` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.ising_dsq_one_iff (a : Nat) :
+    a < ObeliskV6.Fusion.ising.size →
+      (ObeliskV6.Bridges.Information.EntropicOrder.isingDsq a = 1 ↔ ObeliskV6.Fusion.ising.Invertible a)
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.ising_const_iff_invertible` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.ising_const_iff_invertible (e : Nat → Rat)
+    (he :
+      ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.ising.size ObeliskV6.Bridges.Information.EntropicOrder.isingDsq e) :
+    (∀ (a : Nat), a < ObeliskV6.Fusion.ising.size → e a = e 0) ↔
+      ∀ (a : Nat), a < ObeliskV6.Fusion.ising.size → ObeliskV6.Fusion.ising.Invertible a
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.ising_not_const` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.ising_not_const (e : Nat → Rat)
+    (he :
+      ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.ising.size ObeliskV6.Bridges.Information.EntropicOrder.isingDsq e) :
+    e 2 ≠ e 0
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.repS3_dims_respect` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.repS3_dims_respect (a : Nat) :
+    a < 3 →
+      ∀ (b : Nat),
+        b < 3 →
+          ((if a = 2 then 2 else 1) * if b = 2 then 2 else 1) =
+            ObeliskV6.Fusion.sumTo (fun (c : Nat) => ObeliskV6.Fusion.repS3.N a b c * if c = 2 then 2 else 1) 3
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.repS3_values` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.repS3_values (e : Nat → Rat)
+    (he :
+      ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.repS3.size ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq e) :
+    e 0 = 6 ∧ e 1 = 6 ∧ e 2 = 3 / 2
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.repS3_dsq_one_iff` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.repS3_dsq_one_iff (a : Nat) :
+    a < ObeliskV6.Fusion.repS3.size →
+      (ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq a = 1 ↔ ObeliskV6.Fusion.repS3.Invertible a)
+  ```
+- `ObeliskV6.Bridges.Information.EntropicOrder.repS3_const_iff_invertible` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`)
+
+  ```lean
+  ObeliskV6.Bridges.Information.EntropicOrder.repS3_const_iff_invertible (e : Nat → Rat)
+    (he :
+      ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.repS3.size ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq e) :
+    (∀ (a : Nat), a < ObeliskV6.Fusion.repS3.size → e a = e 0) ↔
+      ∀ (a : Nat), a < ObeliskV6.Fusion.repS3.size → ObeliskV6.Fusion.repS3.Invertible a
   ```
 
 ## Analysis
@@ -23483,4 +23743,375 @@ Definitions locked: `ZeroSum`, `payoff`, `meanPayoff`, `relEntropy`, `potential`
           (x t i * (ObeliskV6.Analysis.Games.payoff A (x t) i - ObeliskV6.Analysis.Games.meanPayoff A (x t))) t)
     (hp0 : ∀ (i : Fin n), 0 < p i) (s t : ℝ) :
     ObeliskV6.Analysis.Games.relEntropy p (x s) = ObeliskV6.Analysis.Games.relEntropy p (x t)
+  ```
+
+### ObeliskV6.Analysis.Information.Shannon
+`ObeliskV6/Analysis/Information/Shannon.lean`
+Definitions locked: `relEnt`, `Stochastic`, `push`, `ent`, `rowTot`, `colTot`, `grand`, `productPart`, `sharedInfo`, `kron`, `fibre`, `avg`, `loss`, `Refines`, `forget`.
+- `ObeliskV6.Analysis.Information.Shannon.gibbs_pt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.gibbs_pt {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : 0 < s → 0 < t) :
+    s - t ≤ s * Real.log (s / t)
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.gibbs_pt_strict` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.gibbs_pt_strict {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hne : s ≠ t) :
+    s - t < s * Real.log (s / t)
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.relEnt_ge_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.relEnt_ge_sub.{u_1} {ι : Type u_1} [Fintype ι] {p q : ι → ℝ}
+    (hp : ∀ (i : ι), 0 ≤ p i) (hq : ∀ (i : ι), 0 ≤ q i) (hpq : ∀ (i : ι), 0 < p i → 0 < q i) :
+    ∑ i : ι, p i - ∑ i : ι, q i ≤ ObeliskV6.Analysis.Information.Shannon.relEnt p q
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.relEnt_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.relEnt_nonneg.{u_1} {ι : Type u_1} [Fintype ι] {p q : ι → ℝ}
+    (hp : ∀ (i : ι), 0 ≤ p i) (hq : ∀ (i : ι), 0 ≤ q i) (hpq : ∀ (i : ι), 0 < p i → 0 < q i)
+    (htot : ∑ i : ι, p i = ∑ i : ι, q i) : 0 ≤ ObeliskV6.Analysis.Information.Shannon.relEnt p q
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.relEnt_eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.relEnt_eq_zero_iff.{u_1} {ι : Type u_1} [Fintype ι] {p q : ι → ℝ}
+    (hp : ∀ (i : ι), 0 < p i) (hq : ∀ (i : ι), 0 < q i) (htot : ∑ i : ι, p i = ∑ i : ι, q i) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt p q = 0 ↔ p = q
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.relEnt_eq_games` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.relEnt_eq_games {n : ℕ} (p x : Fin n → ℝ) :
+    ObeliskV6.Analysis.Games.relEntropy p x = ObeliskV6.Analysis.Information.Shannon.relEnt p x
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.push_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.push_nonneg.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] {M : ι → κ → ℝ}
+    (hM : ∀ (i : ι) (k : κ), 0 ≤ M i k) {p : ι → ℝ} (hp : ∀ (i : ι), 0 ≤ p i) (k : κ) :
+    0 ≤ ObeliskV6.Analysis.Information.Shannon.push M p k
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.sum_push` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.sum_push.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    {M : ι → κ → ℝ} (hM : ∀ (i : ι), ∑ k : κ, M i k = 1) (p : ι → ℝ) :
+    ∑ k : κ, ObeliskV6.Analysis.Information.Shannon.push M p k = ∑ i : ι, p i
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.push_pos_of` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.push_pos_of.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] {M : ι → κ → ℝ}
+    (hM : ∀ (i : ι) (k : κ), 0 ≤ M i k) {p : ι → ℝ} (hp : ∀ (i : ι), 0 ≤ p i) {i : ι} {k : κ} (hpi : 0 < p i)
+    (hik : 0 < M i k) : 0 < ObeliskV6.Analysis.Information.Shannon.push M p k
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.push_ac` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.push_ac.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] {M : ι → κ → ℝ}
+    (hM : ∀ (i : ι) (k : κ), 0 ≤ M i k) {p q : ι → ℝ} (hp : ∀ (i : ι), 0 ≤ p i) (hq : ∀ (i : ι), 0 ≤ q i)
+    (hpq : ∀ (i : ι), 0 < p i → 0 < q i) (k : κ) :
+    0 < ObeliskV6.Analysis.Information.Shannon.push M p k → 0 < ObeliskV6.Analysis.Information.Shannon.push M q k
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.dpi_term` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.dpi_term {a b m c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : 0 < a → 0 < b)
+    (hm : 0 ≤ m) (hc : 0 ≤ c) (hd : 0 ≤ d) (hcd : 0 < a → 0 < m → 0 < c ∧ 0 < d) :
+    a * m - b * m * (c / d) ≤ a * m * (Real.log (a / b) - Real.log (c / d))
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.relEnt_push_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.relEnt_push_le.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    {M : ι → κ → ℝ} (hM : ObeliskV6.Analysis.Information.Shannon.Stochastic M) {p q : ι → ℝ} (hp : ∀ (i : ι), 0 ≤ p i)
+    (hq : ∀ (i : ι), 0 ≤ q i) (hpq : ∀ (i : ι), 0 < p i → 0 < q i) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Information.Shannon.push M p)
+        (ObeliskV6.Analysis.Information.Shannon.push M q) ≤
+      ObeliskV6.Analysis.Information.Shannon.relEnt p q
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.relEnt_eq_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.relEnt_eq_sub.{u_1} {ι : Type u_1} [Fintype ι] {p q : ι → ℝ}
+    (hp : ∀ (i : ι), 0 ≤ p i) (hpq : ∀ (i : ι), 0 < p i → 0 < q i) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt p q =
+      -ObeliskV6.Analysis.Information.Shannon.ent p - ∑ i : ι, p i * Real.log (q i)
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.stochastic_kron` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.stochastic_kron.{u_1, u_2, u_3, u_4} {I : Type u_1} {J : Type u_2} {K : Type u_3}
+    {L : Type u_4} [Fintype K] [Fintype L] {M₁ : I → K → ℝ} {M₂ : J → L → ℝ}
+    (h1 : ObeliskV6.Analysis.Information.Shannon.Stochastic M₁)
+    (h2 : ObeliskV6.Analysis.Information.Shannon.Stochastic M₂) :
+    ObeliskV6.Analysis.Information.Shannon.Stochastic (ObeliskV6.Analysis.Information.Shannon.kron M₁ M₂)
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.rowTot_push_kron` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.rowTot_push_kron.{u_1, u_2, u_3, u_4} {I : Type u_1} {J : Type u_2}
+    {K : Type u_3} {L : Type u_4} [Fintype I] [Fintype J] [Fintype L] {M₁ : I → K → ℝ} {M₂ : J → L → ℝ}
+    (h2 : ∀ (b : J), ∑ j : L, M₂ b j = 1) (P : I × J → ℝ) (i : K) :
+    ObeliskV6.Analysis.Information.Shannon.rowTot
+        (ObeliskV6.Analysis.Information.Shannon.push (ObeliskV6.Analysis.Information.Shannon.kron M₁ M₂) P) i =
+      ObeliskV6.Analysis.Information.Shannon.push M₁ (ObeliskV6.Analysis.Information.Shannon.rowTot P) i
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.colTot_push_kron` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.colTot_push_kron.{u_1, u_2, u_3, u_4} {I : Type u_1} {J : Type u_2}
+    {K : Type u_3} {L : Type u_4} [Fintype I] [Fintype J] [Fintype K] {M₁ : I → K → ℝ} {M₂ : J → L → ℝ}
+    (h1 : ∀ (a : I), ∑ i : K, M₁ a i = 1) (P : I × J → ℝ) (j : L) :
+    ObeliskV6.Analysis.Information.Shannon.colTot
+        (ObeliskV6.Analysis.Information.Shannon.push (ObeliskV6.Analysis.Information.Shannon.kron M₁ M₂) P) j =
+      ObeliskV6.Analysis.Information.Shannon.push M₂ (ObeliskV6.Analysis.Information.Shannon.colTot P) j
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.grand_push_kron` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.grand_push_kron.{u_1, u_2, u_3, u_4} {I : Type u_1} {J : Type u_2} {K : Type u_3}
+    {L : Type u_4} [Fintype I] [Fintype J] [Fintype K] [Fintype L] {M₁ : I → K → ℝ} {M₂ : J → L → ℝ}
+    (h1 : ObeliskV6.Analysis.Information.Shannon.Stochastic M₁)
+    (h2 : ObeliskV6.Analysis.Information.Shannon.Stochastic M₂) (P : I × J → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.grand
+        (ObeliskV6.Analysis.Information.Shannon.push (ObeliskV6.Analysis.Information.Shannon.kron M₁ M₂) P) =
+      ObeliskV6.Analysis.Information.Shannon.grand P
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.productPart_push_kron` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.productPart_push_kron.{u_1, u_2, u_3, u_4} {I : Type u_1} {J : Type u_2}
+    {K : Type u_3} {L : Type u_4} [Fintype I] [Fintype J] [Fintype K] [Fintype L] {M₁ : I → K → ℝ} {M₂ : J → L → ℝ}
+    (h1 : ObeliskV6.Analysis.Information.Shannon.Stochastic M₁)
+    (h2 : ObeliskV6.Analysis.Information.Shannon.Stochastic M₂) (P : I × J → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.productPart
+        (ObeliskV6.Analysis.Information.Shannon.push (ObeliskV6.Analysis.Information.Shannon.kron M₁ M₂) P) =
+      ObeliskV6.Analysis.Information.Shannon.push (ObeliskV6.Analysis.Information.Shannon.kron M₁ M₂)
+        (ObeliskV6.Analysis.Information.Shannon.productPart P)
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.le_rowTot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.le_rowTot.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype J] {P : I × J → ℝ}
+    (hP : ∀ (z : I × J), 0 ≤ P z) (z : I × J) : P z ≤ ObeliskV6.Analysis.Information.Shannon.rowTot P z.1
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.le_colTot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.le_colTot.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] {P : I × J → ℝ}
+    (hP : ∀ (z : I × J), 0 ≤ P z) (z : I × J) : P z ≤ ObeliskV6.Analysis.Information.Shannon.colTot P z.2
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.le_grand` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.le_grand.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J]
+    {P : I × J → ℝ} (hP : ∀ (z : I × J), 0 ≤ P z) (z : I × J) : P z ≤ ObeliskV6.Analysis.Information.Shannon.grand P
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.productPart_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.productPart_nonneg.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I]
+    [Fintype J] {P : I × J → ℝ} (hP : ∀ (z : I × J), 0 ≤ P z) (z : I × J) :
+    0 ≤ ObeliskV6.Analysis.Information.Shannon.productPart P z
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.productPart_pos_of` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.productPart_pos_of.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I]
+    [Fintype J] {P : I × J → ℝ} (hP : ∀ (z : I × J), 0 ≤ P z) {z : I × J} (hz : 0 < P z) :
+    0 < ObeliskV6.Analysis.Information.Shannon.productPart P z
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.grand_productPart` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.grand_productPart.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I]
+    [Fintype J] (P : I × J → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.grand (ObeliskV6.Analysis.Information.Shannon.productPart P) =
+      ObeliskV6.Analysis.Information.Shannon.grand P
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.sharedInfo_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.sharedInfo_nonneg.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I]
+    [Fintype J] {P : I × J → ℝ} (hP : ∀ (z : I × J), 0 ≤ P z) : 0 ≤ ObeliskV6.Analysis.Information.Shannon.sharedInfo P
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.sharedInfo_push_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.sharedInfo_push_le.{u_1, u_2, u_3, u_4} {I : Type u_1} {J : Type u_2}
+    {K : Type u_3} {L : Type u_4} [Fintype I] [Fintype J] [Fintype K] [Fintype L] {M₁ : I → K → ℝ} {M₂ : J → L → ℝ}
+    (h1 : ObeliskV6.Analysis.Information.Shannon.Stochastic M₁)
+    (h2 : ObeliskV6.Analysis.Information.Shannon.Stochastic M₂) {P : I × J → ℝ} (hP : ∀ (z : I × J), 0 ≤ P z) :
+    ObeliskV6.Analysis.Information.Shannon.sharedInfo
+        (ObeliskV6.Analysis.Information.Shannon.push (ObeliskV6.Analysis.Information.Shannon.kron M₁ M₂) P) ≤
+      ObeliskV6.Analysis.Information.Shannon.sharedInfo P
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.sharedInfo_antitone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.sharedInfo_antitone.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I]
+    [Fintype J] {M₁ : I → I → ℝ} {M₂ : J → J → ℝ} (h1 : ObeliskV6.Analysis.Information.Shannon.Stochastic M₁)
+    (h2 : ObeliskV6.Analysis.Information.Shannon.Stochastic M₂) (Ps : ℕ → I × J → ℝ) (h0 : ∀ (z : I × J), 0 ≤ Ps 0 z)
+    (hstep :
+      ∀ (t : ℕ),
+        Ps (t + 1) =
+          ObeliskV6.Analysis.Information.Shannon.push (ObeliskV6.Analysis.Information.Shannon.kron M₁ M₂) (Ps t)) :
+    Antitone fun (t : ℕ) => ObeliskV6.Analysis.Information.Shannon.sharedInfo (Ps t)
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.sharedInfo_eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.sharedInfo_eq_zero_iff.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I]
+    [Fintype J] {P : I × J → ℝ} (hP : ∀ (z : I × J), 0 < P z) :
+    ObeliskV6.Analysis.Information.Shannon.sharedInfo P = 0 ↔
+      ∃ (a : I → ℝ) (b : J → ℝ), ∀ (z : I × J), P z = a z.1 * b z.2
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.mem_fibre_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.mem_fibre_self.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    [DecidableEq κ] (f : ι → κ) (x : ι) : x ∈ ObeliskV6.Analysis.Information.Shannon.fibre f x
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.fibre_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.fibre_eq.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    [DecidableEq κ] {f : ι → κ} {x y : ι} (h : f y = f x) :
+    ObeliskV6.Analysis.Information.Shannon.fibre f y = ObeliskV6.Analysis.Information.Shannon.fibre f x
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.card_fibre_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.card_fibre_pos.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    [DecidableEq κ] (f : ι → κ) (x : ι) : 0 < (↑(ObeliskV6.Analysis.Information.Shannon.fibre f x).card : ℝ)
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.avg_const` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.avg_const.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    [DecidableEq κ] {f : ι → κ} (p : ι → ℝ) {x y : ι} (h : f y = f x) :
+    ObeliskV6.Analysis.Information.Shannon.avg f p y = ObeliskV6.Analysis.Information.Shannon.avg f p x
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.sum_avg_fibre` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.sum_avg_fibre.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    [DecidableEq κ] (f : ι → κ) (p : ι → ℝ) (x : ι) :
+    ∑ y ∈ ObeliskV6.Analysis.Information.Shannon.fibre f x, ObeliskV6.Analysis.Information.Shannon.avg f p y =
+      ∑ y ∈ ObeliskV6.Analysis.Information.Shannon.fibre f x, p y
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.sum_mul_avg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.sum_mul_avg.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    [DecidableEq κ] (f : ι → κ) (p : ι → ℝ) (h : κ → ℝ) :
+    ∑ x : ι, p x * h (f x) = ∑ x : ι, ObeliskV6.Analysis.Information.Shannon.avg f p x * h (f x)
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.avg_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.avg_nonneg.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    [DecidableEq κ] (f : ι → κ) {p : ι → ℝ} (hp : ∀ (x : ι), 0 ≤ p x) (x : ι) :
+    0 ≤ ObeliskV6.Analysis.Information.Shannon.avg f p x
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.avg_pos_of` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.avg_pos_of.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    [DecidableEq κ] (f : ι → κ) {p : ι → ℝ} (hp : ∀ (x : ι), 0 ≤ p x) {x : ι} (hx : 0 < p x) :
+    0 < ObeliskV6.Analysis.Information.Shannon.avg f p x
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.sum_avg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.sum_avg.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    [DecidableEq κ] (f : ι → κ) (p : ι → ℝ) : ∑ x : ι, ObeliskV6.Analysis.Information.Shannon.avg f p x = ∑ x : ι, p x
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.loss_eq_ent_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.loss_eq_ent_sub.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    [DecidableEq κ] (f : ι → κ) {p : ι → ℝ} (hp : ∀ (x : ι), 0 ≤ p x) :
+    ObeliskV6.Analysis.Information.Shannon.loss f p =
+      ObeliskV6.Analysis.Information.Shannon.ent (ObeliskV6.Analysis.Information.Shannon.avg f p) -
+        ObeliskV6.Analysis.Information.Shannon.ent p
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.loss_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.loss_nonneg.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+    [DecidableEq κ] (f : ι → κ) {p : ι → ℝ} (hp : ∀ (x : ι), 0 ≤ p x) :
+    0 ≤ ObeliskV6.Analysis.Information.Shannon.loss f p
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.avg_avg_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.avg_avg_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {μ : Type u_3}
+    [Fintype ι] [Fintype κ] [Fintype μ] [DecidableEq κ] [DecidableEq μ] (f : ι → κ) (g : κ → μ) (p : ι → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.avg (g ∘ f) (ObeliskV6.Analysis.Information.Shannon.avg f p) =
+      ObeliskV6.Analysis.Information.Shannon.avg (g ∘ f) p
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.loss_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.loss_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {μ : Type u_3}
+    [Fintype ι] [Fintype κ] [Fintype μ] [DecidableEq κ] [DecidableEq μ] (f : ι → κ) (g : κ → μ) {p : ι → ℝ}
+    (hp : ∀ (x : ι), 0 ≤ p x) :
+    ObeliskV6.Analysis.Information.Shannon.loss (g ∘ f) p =
+      ObeliskV6.Analysis.Information.Shannon.loss f p +
+        ObeliskV6.Analysis.Information.Shannon.loss (g ∘ f) (ObeliskV6.Analysis.Information.Shannon.avg f p)
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.loss_le_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.loss_le_comp.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {μ : Type u_3}
+    [Fintype ι] [Fintype κ] [Fintype μ] [DecidableEq κ] [DecidableEq μ] (f : ι → κ) (g : κ → μ) {p : ι → ℝ}
+    (hp : ∀ (x : ι), 0 ≤ p x) :
+    ObeliskV6.Analysis.Information.Shannon.loss f p ≤ ObeliskV6.Analysis.Information.Shannon.loss (g ∘ f) p
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.avg_avg_of_refines` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.avg_avg_of_refines.{u_1, u_2} {ι : Type u_1} [Fintype ι] {κ : Type u_2}
+    [Fintype κ] [DecidableEq κ] {c : ℕ → ι → κ} (hc : ObeliskV6.Analysis.Information.Shannon.Refines c) (k : ℕ)
+    (p : ι → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.avg (c (k + 1)) (ObeliskV6.Analysis.Information.Shannon.avg (c k) p) =
+      ObeliskV6.Analysis.Information.Shannon.avg (c (k + 1)) p
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.loss_chain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.loss_chain.{u_1, u_2} {ι : Type u_1} [Fintype ι] {κ : Type u_2} [Fintype κ]
+    [DecidableEq κ] {c : ℕ → ι → κ} (hc : ObeliskV6.Analysis.Information.Shannon.Refines c) {p : ι → ℝ}
+    (hp : ∀ (x : ι), 0 ≤ p x) (n : ℕ) :
+    ObeliskV6.Analysis.Information.Shannon.loss (c n) p =
+      ObeliskV6.Analysis.Information.Shannon.loss (c 0) p +
+        ∑ k ∈ Finset.range n,
+          ObeliskV6.Analysis.Information.Shannon.loss (c (k + 1)) (ObeliskV6.Analysis.Information.Shannon.avg (c k) p)
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.avg_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.avg_pair (p : Fin 2 → ℝ) (x : Fin 2) :
+    ObeliskV6.Analysis.Information.Shannon.avg ObeliskV6.Analysis.Information.Shannon.forget p x = (p 0 + p 1) / 2
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.fold_loss_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.fold_loss_two {p : Fin 2 → ℝ} (hp : ∀ (x : Fin 2), 0 ≤ p x)
+    (h1 : p 0 + p 1 = 1) :
+    ObeliskV6.Analysis.Information.Shannon.loss ObeliskV6.Analysis.Information.Shannon.forget p =
+      Real.log 2 - ObeliskV6.Analysis.Information.Shannon.ent p
+  ```
+- `ObeliskV6.Analysis.Information.Shannon.fold_loss_point` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.Shannon.fold_loss_point :
+    (ObeliskV6.Analysis.Information.Shannon.loss ObeliskV6.Analysis.Information.Shannon.forget fun (x : Fin 2) =>
+        if x = 0 then 1 else 0) =
+      Real.log 2
   ```

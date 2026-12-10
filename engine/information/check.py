@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Gate for engine/information: exact certificates for the Information lane (Fraction and int only).
+
+1. The hidden part of the endpoint table is information (Lean: ObeliskV6.Bridges.Information.ChiSquare).
+   For hidden integer tables t at n = 3, 4, 6 and several eps, the chi-square information of the law
+   1/n^2 + eps*t (its chi-square divergence from the product of its own margins) equals 2 n^2 eps^2 Q(t),
+   with Q the sum of 2x2 permanents; and against row weights (1/2, 1/4, 1/4) x (1/3, 1/3, 1/3) two squares
+   with equal Q give 36 and 48.
+2. The parity law (Lean: Obelisk.Readings.Information.SeamCells). Five fair bits and their parity. Every
+   block marginal is uniform on a support of size 2^k, so each block entropy is an integer number of bits.
+   The interval cells kappa(i, j) are 0 except kappa(0, 5) = 1; their sum is the total correlation 1; the
+   cut identity gives D(p || q_m) = 1 bit for every m < 5 and 0 for m = 5.
+3. The entropic order parameter (Lean: ObeliskV6.Bridges.Information.EntropicOrder), exp S = dim / d^2:
+   Ising (4, 4, 2), Rep(S3) (6, 6, 3/2), Z/2 (2, 2).
+Prints one line per certificate and exits non-zero on any failure.
+"""
+from fractions import Fraction as F
+from itertools import product
+
+
+def Q(t, n):
+    s = 0
+    for i in range(n):
+        for k in range(i + 1, n):
+            for j in range(n):
+                for l in range(j + 1, n):
+                    s += t[i][j] * t[k][l] + t[i][l] * t[k][j]
+    return s
+
+
+def chi_info(p, n):
+    r = [sum(p[a][b] for b in range(n)) for a in range(n)]
+    c = [sum(p[a][b] for a in range(n)) for b in range(n)]
+    return sum((p[a][b] - r[a] * c[b]) ** 2 / (r[a] * c[b]) for a in range(n) for b in range(n))
+
+
+def hidden_table(n, seed):
+    """A hidden table: a combination of the (n-1)^2 squares with small integer coefficients."""
+    t = [[0] * n for _ in range(n)]
+    x = seed
+    for i in range(n - 1):
+        for j in range(n - 1):
+            x = (x * 1103515245 + 12345) % 2**31
+            cf = x % 5 - 2
+            m = n - 1
+            t[i][j] += cf
+            t[i][m] -= cf
+            t[m][j] -= cf
+            t[m][m] += cf
+    return t
+
+
+def cert_chi():
+    count = 0
+    for n in (3, 4, 6):
+        for seed in range(1, 6):
+            t = hidden_table(n, seed)
+            assert all(sum(row) == 0 for row in t) and all(sum(t[a][b] for a in range(n)) == 0 for b in range(n))
+            for eps in (F(1, 1000), F(1, 97), F(-1, 50)):
+                p = [[F(1, n * n) + eps * t[a][b] for b in range(n)] for a in range(n)]
+                assert chi_info(p, n) == 2 * n * n * eps * eps * Q(t, n), (n, seed, eps)
+                count += 1
+    w = [[(F(1, 2) if a == 0 else F(1, 4)) * F(1, 3) for b in range(3)] for a in range(3)]
+
+    def sq(i, j):
+        t = [[0] * 3 for _ in range(3)]
+        t[i][j] += 1; t[i][2] -= 1; t[2][j] -= 1; t[2][2] += 1
+        return t
+
+    vals = []
+    for s in (sq(0, 0), sq(1, 1)):
+        assert Q(s, 3) == 2
+        vals.append(sum(F(s[a][b] ** 2) / w[a][b] for a in range(3) for b in range(3)))
+    assert vals == [36, 48], vals
+    print(f"chi-square = 2 n^2 eps^2 Q on {count} hidden laws (n = 3, 4, 6); weighted margins: Q = 2, 2 -> chi^2 = 36, 48")
+
+
+def block_entropy_bits(law, a, b):
+    """Entropy in bits of the block [a, b) of a law that is uniform on its support of size 2^k."""
+    if a >= b:
+        return 0
+    marg = {}
+    for x, px in law.items():
+        key = x[a:b]
+        marg[key] = marg.get(key, F(0)) + px
+    size = len(marg)
+    assert all(v == F(1, size) for v in marg.values()), "marginal not uniform"
+    k = size.bit_length() - 1
+    assert 1 << k == size
+    return k
+
+
+def cert_parity():
+    N = 6
+    law = {}
+    for bits in product((0, 1), repeat=5):
+        law[bits + (sum(bits) % 2,)] = F(1, 32)
+    s = lambda a, b: block_entropy_bits(law, a, b)
+    cell = lambda i, j: s(i, j) + s(i + 1, j + 1) - s(i + 1, j) - s(i, j + 1)
+    cells = {(i, j): cell(i, j) for i in range(N) for j in range(i + 1, N)}
+    assert cells[(0, 5)] == 1 and all(v == 0 for k, v in cells.items() if k != (0, 5)), cells
+    tc = sum(s(j, j + 1) for j in range(N)) - s(0, N)
+    assert sum(cells.values()) == tc == 1
+    for m in range(N):
+        # cut identity right side: sum_j (s(j, m+j+1) - s(j, m+j)) + s(0, m) - s(0, N), j < N - m
+        rhs = sum(s(j, m + j + 1) - s(j, m + j) for j in range(N - m)) + s(0, m) - s(0, N)
+        far = sum(v for (i, j), v in cells.items() if j - i > m)
+        assert rhs == far == (1 if m < 5 else 0), (m, rhs, far)
+    print("parity of five fair bits: kappa(0,5) = 1 bit, all other cells 0; total correlation 1; cut price 1 bit for m < 5, 0 at m = 5")
+
+
+def cert_order():
+    def e(d2):
+        dim = sum(d2)
+        return [F(dim, d) for d in d2]
+    assert e([1, 1, 2]) == [4, 4, 2]
+    assert e([1, 1, 4]) == [6, 6, F(3, 2)]
+    assert e([1, 1]) == [2, 2]
+    print("entropic order parameter exp S = dim/d^2: Ising (4, 4, 2), Rep(S3) (6, 6, 3/2), Z/2 (2, 2)")
+
+
+if __name__ == "__main__":
+    cert_chi()
+    cert_parity()
+    cert_order()
+    print("engine/information: ALL PASSED")

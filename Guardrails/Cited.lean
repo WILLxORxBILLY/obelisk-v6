@@ -1,5 +1,6 @@
 import ObeliskV6.Cited.ENO
 import ObeliskV6.Cited.FusionTwo
+import ObeliskV6.Cited.ZSMV
 
 /-! # Guardrails for the layer `Cited`. See `Guardrails.lean` for the rules. -/
 
@@ -122,3 +123,13 @@ fun (components doubleCosets : Nat) => components = doubleCosets
 -/
 #guard_msgs in
 #print ObeliskV6.Cited.FusionTwo.CorollaryE
+
+/-! ## ObeliskV6.Cited.ZSMV — `ObeliskV6/Cited/ZSMV.lean` -/
+
+/--
+info: def ObeliskV6.Cited.ZSMV.Eq_4_4 : Nat → (Nat → Nat) → (Nat → Rat) → Prop :=
+fun (size : Nat) (dsq : Nat → Nat) (e : Nat → Rat) =>
+  ∀ (a : Nat), a < size → e a = (↑(List.map dsq (List.range size)).sum : Rat) / (↑(dsq a) : Rat)
+-/
+#guard_msgs in
+#print ObeliskV6.Cited.ZSMV.Eq_4_4

@@ -292,6 +292,66 @@ Next:
 - A game whose payoff is a reading of the cell (not equal on the two arms), so that the stable
   share moves off `1/2` and follows the swap: `(2R − V)/(R + V)` for arms `R`, `V`.
 
+## Information: what one field can read of the other
+
+Proved:
+- `ObeliskV6/Bridges/Information/ChiSquare` (core, ℚ): **the hidden part of the endpoint table is
+  information.** The law `1/n² + ε t` keeps the uniform margins exactly when `t` is hidden
+  (`uniform_margins_iff_hidden`), and its χ² information (χ² divergence from the product of its own
+  margins, the second-order term of the mutual information between row and column) is
+  `2 n² ε² Q(t)` (`chiInfo_law_hidden`). So `Tables.Q` on hidden tables is derived, not chosen.
+  Weighted margins change the metric: two squares with `Q = 2` give `36` and `48`
+  (`weighted_margins_break`).
+- `Obelisk/Readings/Information/SeamCells` (core, ℚ; reading: `s a b` = entropy of the block
+  `U_a..U_{b−1}`): the interval cell of `BandInversion` is the plaquette value of `Plaquette`
+  (`cell_eq_square`), one conditional mutual information per pair; all cells vanish exactly when the
+  table is a sum of endpoint functions (`no_cells_iff_endpoint_sum`); the far-past column
+  (`column_far`); **the cut identity** (`cut_identity`: the cells of span `> m` add up to
+  `H(q_m) − H(p) = D(p ‖ q_m)`); Markov of order `m` exactly when every far cell vanishes
+  (`far_cells_zero_iff`).
+- `ObeliskV6/Analysis/Information/Shannon` (Mathlib): relative entropy, Gibbs, **data processing**
+  (`relEnt_push_le`), Shannon entropy; **shared information never grows under processing done on
+  each field separately** (`sharedInfo_push_le`, `sharedInfo_antitone`), zero exactly on products.
+  Restated live from the archive `HiddenInformation`. `relEnt_eq_games`: it is the relative entropy
+  the zero-sum replicator conserves (`Analysis.Games.relEntropy`). **The chain rule for the loss of
+  a coarse-graining** (asked 17 Nov): `loss (g ∘ f) p = loss f p + loss (g ∘ f) (avg f p)`
+  (`loss_comp`), every step `≥ 0`, and along a chain of any length the total loss is the sum of the
+  step losses (`loss_chain`); each loss is `H(E p) − H(p)` (`loss_eq_ent_sub`, the classical
+  `S(φ|φ∘E) = S(φ∘E) − S(φ)`). The fold on two points loses `log 2 − H(p)` (`fold_loss_two`), one
+  bit on a sure bit (`fold_loss_point`).
+- `ObeliskV6/Cited/ZSMV` and `ObeliskV6/Bridges/Information/EntropicOrder` (core): **the entropic
+  order parameter** of JHEP06(2026)083 (eq. 4.4 cited verbatim, taken as a hypothesis), on the shared
+  rings of `Fusion.Rings`: Ising `exp S = (4, 4, 2)`, Rep(S₃) `(6, 6, 3/2)`, a pointed ring
+  `|G|` on every vacuum; constant exactly when every label is invertible
+  (`ising_const_iff_invertible`, `repS3_const_iff_invertible`).
+- `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
+  `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
+  price 1 bit for `m < 5`); the order-parameter tables.
+- The decision dictionary (boundary = where information has zero value) is proved by the Games lane
+  (`Readings.Games.MeasureGuess`, joined to `BaseNorm`).
+
+Next (drafted, landing next):
+- `Analysis/Information/Conditional`: `H(Y | f X) − H(Y | X) = I(Y ; X | f X) ≥ 0`, zero exactly
+  when `Y` depends on `X` only through `f X` — the entropy for the Dynamics lane's lumpability test.
+- `Analysis/Information/EntropicOrder`: the values in nats; the fold as the `ℤ/2` case
+  (`log 2` = order parameter of `Vec(ℤ/2)` = classical fold of a sure bit = `FoldBit.loss 0 1`);
+  Plancherel entropy as the average order parameter, `(3/2) log 2` for Ising, `log n` pointed; the
+  diagonal law on two copies of the labels shares exactly that entropy.
+- `Analysis/Information/SeamSplit`: per mode, heat = information created + two one-sided relative
+  entropies; the static form for a Gibbs reference.
+
+Next:
+- Block entropies of a law on `Fin n → α` and the theorem that each `SeamCells` cell computed from
+  them *is* `I(U_i ; U_j | between) ≥ 0`, and the cut identity's left side *is* `D(p ‖ q_m)` for the
+  Markov reduction `q_m` (the Shannon half of `cut_identity`; `Conditional` has the three-variable
+  case).
+- The second-order statement `I(1/n² + εt) = n² Q(t) ε² + O(ε³)` with logarithms.
+- The fold as one object: `(1 + η)/2` as an idempotent conditional expectation in `KramersWannier`
+  (`D² = (1+η)T`), `|M|` in the matrix chart, and `FoldBit`'s pinching; the Okada–Tachikawa channel
+  form (arXiv:2403.20062) as a cited statement.
+- Prefix-sign transform = Kramers–Wannier on the seams (`Bridges.KramersWannierSeams` exists): read
+  the seam cells through it.
+
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule
@@ -523,8 +583,6 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   for every `n` (not case by case); the quantum dimensions as a character of each ring.
 - Bulk from boundary through the enriched centre (arXiv:2606.19137), and the question whether two
   histories with the same boundary shape that a later probe tells apart are the same state.
-- The entropic order parameter of JHEP06(2026)083. Its fusion data is cited in `Fusion.Ising` and
-  `Cocycles.Hexagon`; the entropic part is not used.
 - What `Readings.CliffordCube` is for. Its source branch is named `codex/clifford-cone`, but the
   file states no link to the boundary. It proves that weighted Huang matrices on the n-cube are
   linear, symmetric, and square to `|v|²·I` (Huang 2019, with all weights 1). A reading on cells
@@ -966,8 +1024,8 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   treated alone. A source for the exterior, not for the core.
 - A boundary's shape alone does not give the bulk; the boundary must carry its record.
 - Chirality as a fold: for `σ² = 1`, the fold `E(x) = (x + σxσ)/2` erases `1 − H(p)` bits of
-  handedness (one bit for a pure handedness). Not in Lean as such; `Analysis.FoldBit` has the
-  qubit form of the loss.
+  handedness (one bit for a pure handedness). The classical form is
+  `Analysis.Information.Shannon.fold_loss_two`; `Analysis.FoldBit` has the qubit form.
 
 ### Sources read and not yet used in a module
 - Okada–Tachikawa, arXiv:2403.20062: a non-invertible symmetry acts on local operators as a

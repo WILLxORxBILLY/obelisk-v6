@@ -34,8 +34,10 @@ directions vs "endpoint" directions). Off that slice it is not so: the constant 
 directions and the one constant direction, and non-positive on the `2(n−1)` total-zero totals
 directions: argued, not proved (it also needs the constant table to be `B`-orthogonal to the
 total-zero totals tables, checked numerically in review only).
-`Q` is a chosen probe, not derived: the plain sum of squares would
-make both parts positive. At `n = 1`, `Q = 0` for every table.
+`Q` is derived, not chosen: on hidden tables it is the χ² information of the uniform law moved in
+the direction `t`, `χ² = 2n²ε²·Q` (`ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden`),
+the second-order term of the mutual information between row and column; the plain sum of squares
+would agree there but would also be positive on the totals part. At `n = 1`, `Q = 0` for every table.
 
 `perm` is the row-expansion formula of the permanent. Proved for every `n ≥ 2` (d): the square of size `s` on rows 0, 1 and columns 0, 1 raises the
 permanent of the all-ones table by `2·(n−2)!·s²` (`perm_square`; sanity checks at `n = 2, 3, 4`:

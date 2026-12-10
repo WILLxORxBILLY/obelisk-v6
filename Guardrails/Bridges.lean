@@ -9,6 +9,8 @@ import ObeliskV6.Bridges.KramersWannierSeams
 import ObeliskV6.Bridges.TwoCategory
 import ObeliskV6.Bridges.DefectShadow
 import ObeliskV6.Bridges.TwoCategoryDatum
+import ObeliskV6.Bridges.Information.ChiSquare
+import ObeliskV6.Bridges.Information.EntropicOrder
 
 /-! # Guardrails for the layer `Bridges`. See `Guardrails.lean` for the rules. -/
 
@@ -1921,3 +1923,504 @@ info: ObeliskV6.Bridges.TwoCategoryDatum.klein_components (components : Nat)
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.TwoCategoryDatum.klein_components
+/-! ## ObeliskV6.Bridges.Information.ChiSquare — `ObeliskV6/Bridges/Information/ChiSquare.lean` -/
+
+/--
+info: @[reducible] def ObeliskV6.Bridges.Information.ChiSquare.RS : Nat → (Nat → Rat) → Rat :=
+fun (k : Nat) (f : Nat → Rat) => ObeliskV6.Sums.S k f
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.ChiSquare.RS
+
+/--
+info: def ObeliskV6.Bridges.Information.ChiSquare.rowM : Nat → (Nat → Nat → Rat) → Nat → Rat :=
+fun (n : Nat) (p : Nat → Nat → Rat) (a : Nat) => ObeliskV6.Bridges.Information.ChiSquare.RS n fun (b : Nat) => p a b
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.ChiSquare.rowM
+
+/--
+info: def ObeliskV6.Bridges.Information.ChiSquare.colM : Nat → (Nat → Nat → Rat) → Nat → Rat :=
+fun (n : Nat) (p : Nat → Nat → Rat) (b : Nat) => ObeliskV6.Bridges.Information.ChiSquare.RS n fun (a : Nat) => p a b
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.ChiSquare.colM
+
+/--
+info: def ObeliskV6.Bridges.Information.ChiSquare.chiSq : Nat → (Nat → Nat → Rat) → (Nat → Nat → Rat) → Rat :=
+fun (n : Nat) (p q : Nat → Nat → Rat) =>
+  ObeliskV6.Bridges.Information.ChiSquare.RS n fun (a : Nat) =>
+    ObeliskV6.Bridges.Information.ChiSquare.RS n fun (b : Nat) => (p a b - q a b) * (p a b - q a b) / q a b
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.ChiSquare.chiSq
+
+/--
+info: def ObeliskV6.Bridges.Information.ChiSquare.chiInfo : Nat → (Nat → Nat → Rat) → Rat :=
+fun (n : Nat) (p : Nat → Nat → Rat) =>
+  ObeliskV6.Bridges.Information.ChiSquare.chiSq n p fun (a b : Nat) =>
+    ObeliskV6.Bridges.Information.ChiSquare.rowM n p a * ObeliskV6.Bridges.Information.ChiSquare.colM n p b
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.ChiSquare.chiInfo
+
+/--
+info: def ObeliskV6.Bridges.Information.ChiSquare.law : Nat → Rat → (Nat → Nat → Int) → Nat → Nat → Rat :=
+fun (n : Nat) (ε : Rat) (t : Nat → Nat → Int) (a b : Nat) => 1 / ((↑n : Rat) * (↑n : Rat)) + ε * (↑(t a b) : Rat)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.ChiSquare.law
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.RS_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.RS_zero
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.RS_zero (k : Nat) :
+  (ObeliskV6.Bridges.Information.ChiSquare.RS k fun (x : Nat) => 0) = 0
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.RS_zero
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.RS_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.RS_ext
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.RS_ext {k : Nat} {f g : Nat → Rat} (h : ∀ (i : Nat), i < k → f i = g i) :
+  ObeliskV6.Bridges.Information.ChiSquare.RS k f = ObeliskV6.Bridges.Information.ChiSquare.RS k g
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.RS_ext
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.RS_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.RS_add
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.RS_add (k : Nat) (f g : Nat → Rat) :
+  (ObeliskV6.Bridges.Information.ChiSquare.RS k fun (i : Nat) => f i + g i) =
+    ObeliskV6.Bridges.Information.ChiSquare.RS k f + ObeliskV6.Bridges.Information.ChiSquare.RS k g
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.RS_add
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.RS_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.RS_mul
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.RS_mul (k : Nat) (c : Rat) (f : Nat → Rat) :
+  (ObeliskV6.Bridges.Information.ChiSquare.RS k fun (i : Nat) => c * f i) =
+    c * ObeliskV6.Bridges.Information.ChiSquare.RS k f
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.RS_mul
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.RS_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.RS_const
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.RS_const (k : Nat) (c : Rat) :
+  (ObeliskV6.Bridges.Information.ChiSquare.RS k fun (x : Nat) => c) = (↑k : Rat) * c
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.RS_const
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.cast_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.cast_S
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.cast_S (k : Nat) (f : Nat → Int) :
+  (↑(ObeliskV6.Tables.S k f) : Rat) = ObeliskV6.Bridges.Information.ChiSquare.RS k fun (i : Nat) => (↑(f i) : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.cast_S
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.sq_nonneg'' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.sq_nonneg'
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.sq_nonneg' (e : Rat) : 0 ≤ e * e
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.sq_nonneg'
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.law_rowM' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.law_rowM
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.law_rowM (n : Nat) (hn : 0 < n) (ε : Rat) (t : Nat → Nat → Int) (a : Nat) :
+  ObeliskV6.Bridges.Information.ChiSquare.rowM n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) a =
+    1 / (↑n : Rat) + ε * (↑(ObeliskV6.Tables.rowSum n t a) : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.law_rowM
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.law_colM' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.law_colM
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.law_colM (n : Nat) (hn : 0 < n) (ε : Rat) (t : Nat → Nat → Int) (b : Nat) :
+  ObeliskV6.Bridges.Information.ChiSquare.colM n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) b =
+    1 / (↑n : Rat) + ε * (↑(ObeliskV6.Tables.colSum n t b) : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.law_colM
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.uniform_margins_iff_hidden' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.uniform_margins_iff_hidden
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.uniform_margins_iff_hidden (n : Nat) (hn : 0 < n) {ε : Rat} (hε : ε ≠ 0)
+  (t : Nat → Nat → Int) :
+  ((∀ (a : Nat),
+        a < n →
+          ObeliskV6.Bridges.Information.ChiSquare.rowM n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) a =
+            1 / (↑n : Rat)) ∧
+      ∀ (b : Nat),
+        b < n →
+          ObeliskV6.Bridges.Information.ChiSquare.colM n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) b =
+            1 / (↑n : Rat)) ↔
+    ObeliskV6.Tables.Hidden n t
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.uniform_margins_iff_hidden
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden (n : Nat) (hn : 0 < n) (ε : Rat) (t : Nat → Nat → Int)
+  (ht : ObeliskV6.Tables.Hidden n t) :
+  ObeliskV6.Bridges.Information.ChiSquare.chiInfo n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) =
+    2 * ((↑n : Rat) * (↑n : Rat)) * (ε * ε) * (↑(ObeliskV6.Tables.Q n t) : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_nonneg
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_nonneg (n : Nat) (hn : 0 < n) (ε : Rat) (t : Nat → Nat → Int)
+  (ht : ObeliskV6.Tables.Hidden n t) :
+  0 ≤ ObeliskV6.Bridges.Information.ChiSquare.chiInfo n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_nonneg
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_eq_zero_iff
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_eq_zero_iff (n : Nat) (hn : 0 < n) {ε : Rat} (hε : ε ≠ 0)
+  (t : Nat → Nat → Int) (ht : ObeliskV6.Tables.Hidden n t) :
+  ObeliskV6.Bridges.Information.ChiSquare.chiInfo n (ObeliskV6.Bridges.Information.ChiSquare.law n ε t) = 0 ↔
+    ObeliskV6.Tables.Q n t = 0
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_eq_zero_iff
+
+/--
+info: def ObeliskV6.Bridges.Information.ChiSquare.weighted : Nat → Nat → Rat :=
+fun (a _b : Nat) => (if a = 0 then 1 / 2 else 1 / 4) * (1 / 3)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.ChiSquare.weighted
+
+/--
+info: def ObeliskV6.Bridges.Information.ChiSquare.weightedChi : (Nat → Nat → Int) → Rat :=
+fun (t : Nat → Nat → Int) =>
+  ObeliskV6.Bridges.Information.ChiSquare.chiSq 3
+    (fun (a b : Nat) => ObeliskV6.Bridges.Information.ChiSquare.weighted a b + (↑(t a b) : Rat))
+    ObeliskV6.Bridges.Information.ChiSquare.weighted
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.ChiSquare.weightedChi
+
+/--
+info: 'ObeliskV6.Bridges.Information.ChiSquare.weighted_margins_break' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.ChiSquare.weighted_margins_break
+
+/--
+info: ObeliskV6.Bridges.Information.ChiSquare.weighted_margins_break :
+  ObeliskV6.Tables.Q 3 (ObeliskV6.Tables.sq 2 0 0) = 2 ∧
+    ObeliskV6.Tables.Q 3 (ObeliskV6.Tables.sq 2 1 1) = 2 ∧
+      ObeliskV6.Bridges.Information.ChiSquare.weightedChi (ObeliskV6.Tables.sq 2 0 0) = 36 ∧
+        ObeliskV6.Bridges.Information.ChiSquare.weightedChi (ObeliskV6.Tables.sq 2 1 1) = 48
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.ChiSquare.weighted_margins_break
+
+/-! ## ObeliskV6.Bridges.Information.EntropicOrder — `ObeliskV6/Bridges/Information/EntropicOrder.lean` -/
+
+/--
+info: def ObeliskV6.Bridges.Information.EntropicOrder.dim : Nat → (Nat → Nat) → Nat :=
+fun (size : Nat) (dsq : Nat → Nat) => (List.map dsq (List.range size)).sum
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.EntropicOrder.dim
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.le_dim' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.le_dim
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.le_dim (dsq : Nat → Nat) {size a : Nat} (ha : a < size) :
+  dsq a ≤ ObeliskV6.Bridges.Information.EntropicOrder.dim size dsq
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.le_dim
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.dim_all_one' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.dim_all_one
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.dim_all_one (dsq : Nat → Nat) (size : Nat)
+  (h : ∀ (a : Nat), a < size → dsq a = 1) : ObeliskV6.Bridges.Information.EntropicOrder.dim size dsq = size
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.dim_all_one
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.const_iff_all_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.const_iff_all_one
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.const_iff_all_one (size : Nat) (hs : 0 < size) (dsq : Nat → Nat)
+  (h1 : dsq 0 = 1) (hpos : ∀ (a : Nat), a < size → 0 < dsq a) (e : Nat → Rat)
+  (he : ObeliskV6.Cited.ZSMV.Eq_4_4 size dsq e) :
+  (∀ (a : Nat), a < size → e a = e 0) ↔ ∀ (a : Nat), a < size → dsq a = 1
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.const_iff_all_one
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.pointed_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.pointed_values
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.pointed_values (size : Nat) (dsq : Nat → Nat)
+  (h : ∀ (a : Nat), a < size → dsq a = 1) (e : Nat → Rat) (he : ObeliskV6.Cited.ZSMV.Eq_4_4 size dsq e) (a : Nat) :
+  a < size → e a = (↑size : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.pointed_values
+
+/--
+info: def ObeliskV6.Bridges.Information.EntropicOrder.isingDsq : Nat → Nat :=
+fun (x : Nat) =>
+  match x with
+  | 2 => 2
+  | x => 1
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.EntropicOrder.isingDsq
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.isingDsq_agrees' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.isingDsq_agrees
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.isingDsq_agrees :
+  ObeliskV6.Bridges.Information.EntropicOrder.isingDsq 0 = ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.one ∧
+    ObeliskV6.Bridges.Information.EntropicOrder.isingDsq 1 = ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.eta ∧
+      ObeliskV6.Bridges.Information.EntropicOrder.isingDsq 2 = ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.N
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.isingDsq_agrees
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.ising_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.ising_values
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.ising_values (e : Nat → Rat)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.ising.size ObeliskV6.Bridges.Information.EntropicOrder.isingDsq e) :
+  e 0 = 4 ∧ e 1 = 4 ∧ e 2 = 2
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.ising_values
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.ising_dsq_one_iff' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.ising_dsq_one_iff
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.ising_dsq_one_iff (a : Nat) :
+  a < ObeliskV6.Fusion.ising.size →
+    (ObeliskV6.Bridges.Information.EntropicOrder.isingDsq a = 1 ↔ ObeliskV6.Fusion.ising.Invertible a)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.ising_dsq_one_iff
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.ising_const_iff_invertible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.ising_const_iff_invertible
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.ising_const_iff_invertible (e : Nat → Rat)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.ising.size ObeliskV6.Bridges.Information.EntropicOrder.isingDsq e) :
+  (∀ (a : Nat), a < ObeliskV6.Fusion.ising.size → e a = e 0) ↔
+    ∀ (a : Nat), a < ObeliskV6.Fusion.ising.size → ObeliskV6.Fusion.ising.Invertible a
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.ising_const_iff_invertible
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.ising_not_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.ising_not_const
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.ising_not_const (e : Nat → Rat)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.ising.size ObeliskV6.Bridges.Information.EntropicOrder.isingDsq e) :
+  e 2 ≠ e 0
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.ising_not_const
+
+/--
+info: def ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq : Nat → Nat :=
+fun (x : Nat) =>
+  match x with
+  | 2 => 4
+  | x => 1
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.repS3_dims_respect' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.repS3_dims_respect
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.repS3_dims_respect (a : Nat) :
+  a < 3 →
+    ∀ (b : Nat),
+      b < 3 →
+        ((if a = 2 then 2 else 1) * if b = 2 then 2 else 1) =
+          ObeliskV6.Fusion.sumTo (fun (c : Nat) => ObeliskV6.Fusion.repS3.N a b c * if c = 2 then 2 else 1) 3
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.repS3_dims_respect
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.repS3_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.repS3_values
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.repS3_values (e : Nat → Rat)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.repS3.size ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq e) :
+  e 0 = 6 ∧ e 1 = 6 ∧ e 2 = 3 / 2
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.repS3_values
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.repS3_dsq_one_iff' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.repS3_dsq_one_iff
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.repS3_dsq_one_iff (a : Nat) :
+  a < ObeliskV6.Fusion.repS3.size →
+    (ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq a = 1 ↔ ObeliskV6.Fusion.repS3.Invertible a)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.repS3_dsq_one_iff
+
+/--
+info: 'ObeliskV6.Bridges.Information.EntropicOrder.repS3_const_iff_invertible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.EntropicOrder.repS3_const_iff_invertible
+
+/--
+info: ObeliskV6.Bridges.Information.EntropicOrder.repS3_const_iff_invertible (e : Nat → Rat)
+  (he :
+    ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.repS3.size ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq e) :
+  (∀ (a : Nat), a < ObeliskV6.Fusion.repS3.size → e a = e 0) ↔
+    ∀ (a : Nat), a < ObeliskV6.Fusion.repS3.size → ObeliskV6.Fusion.repS3.Invertible a
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.EntropicOrder.repS3_const_iff_invertible

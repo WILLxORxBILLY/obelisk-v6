@@ -100,3 +100,4 @@ import Obelisk.Readings.Dynamics.Lumpable
 import Obelisk.Readings.Games.TwoPort
 import Obelisk.Readings.Games.Bayes
 import Obelisk.Readings.Games.Cochains
+import Obelisk.Readings.Information.SeamCells

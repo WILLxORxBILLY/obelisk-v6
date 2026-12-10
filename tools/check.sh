@@ -20,6 +20,7 @@ python3 engine/arena/check_certs.py
 python3 engine/dynamics/check.py
 python3 engine/games/check.py
 python3 engine/sandwich/check.py
+python3 engine/information/check.py
 lake build
 python3 scripts/audit.py
 python3 scripts/lean_decls.py

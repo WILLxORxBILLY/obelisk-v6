@@ -65,3 +65,7 @@ import ObeliskV6.Bridges.DefectShadow
 import ObeliskV6.Analysis.Games.Replicator
 import ObeliskV6.Fusion.Dimensions
 import ObeliskV6.Bridges.TwoCategoryDatum
+import ObeliskV6.Bridges.Information.ChiSquare
+import ObeliskV6.Cited.ZSMV
+import ObeliskV6.Bridges.Information.EntropicOrder
+import ObeliskV6.Analysis.Information.Shannon
