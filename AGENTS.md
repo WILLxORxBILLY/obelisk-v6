@@ -80,6 +80,7 @@ Before a transport, observability, memory or holonomy statement about the grid `
   adds the root import, builds, writes the guard entries and `WALL.md`, and runs the fast gate.
 - Two gates: `python3 -m tools.obelisk gate fast` (minutes; the checks and a build of what changed)
   and `python3 -m tools.obelisk gate full` (the same as `bash scripts/check.sh`).
+- To push: `python3 -m tools.obelisk push`.
 - Each push to `main` gets its own CI run; the kernel replay takes over an hour. Rebase, do not merge.
 - Bot runs (prover, conjecturer) live in `~/Developer/lean-push/`, a local git repository with no remote.
 
