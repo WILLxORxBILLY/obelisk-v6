@@ -370,3 +370,64 @@ info: Obelisk.Substrate.repair_formElt_det (Q : ObeliskV6.Forms.BinaryForm.Form)
 -/
 #guard_msgs in
 #check Obelisk.Substrate.repair_formElt_det
+
+/--
+info: 'Obelisk.Substrate.pairingOp_pairRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingOp_pairRotation
+
+/--
+info: Obelisk.Substrate.pairingOp_pairRotation (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x : Obelisk.Substrate.Spin3) :
+  Obelisk.Substrate.pairingOp (Obelisk.Substrate.pairRotation u v x) =
+    Obelisk.Substrate.axisOp u v * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.pairingOp x *
+      (Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.axisOp u v)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingOp_pairRotation
+
+/--
+info: 'Obelisk.Substrate.pairingOp_pairRotation_iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingOp_pairRotation_iterate
+
+/--
+info: Obelisk.Substrate.pairingOp_pairRotation_iterate (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (k : ℕ)
+  (x : Obelisk.Substrate.Spin3) :
+  Obelisk.Substrate.pairingOp ((Obelisk.Substrate.pairRotation u v)^[k] x) =
+    (Obelisk.Substrate.axisOp u v * Obelisk.Substrate.axisOp 1 0) ^ k * Obelisk.Substrate.pairingOp x *
+      (Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.axisOp u v) ^ k
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingOp_pairRotation_iterate
+
+/--
+info: 'Obelisk.Substrate.chanSign_prod_ising' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.chanSign_prod_ising
+
+/--
+info: Obelisk.Substrate.chanSign_prod_ising : (Obelisk.Substrate.axisOp 0 1 * Obelisk.Substrate.axisOp 1 0) ^ 2 = -1
+-/
+#guard_msgs in
+#check Obelisk.Substrate.chanSign_prod_ising
+
+/--
+info: 'Obelisk.Substrate.twoChan_chanSign_prod_pow_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChan_chanSign_prod_pow_ne_one
+
+/--
+info: Obelisk.Substrate.twoChan_chanSign_prod_pow_ne_one (n : ℕ) (hn : 5 ≤ n) (s : ℝ)
+  (hs : s ^ 2 = Obelisk.Substrate.twoChanDim n ^ 2 - 1) (k : ℕ) (hk : 0 < k) :
+  (Obelisk.Substrate.axisOp (Obelisk.Substrate.twoChanC (Obelisk.Substrate.twoChanDim n))
+          (2 * s / Obelisk.Substrate.twoChanDim n ^ 2) *
+        Obelisk.Substrate.axisOp 1 0) ^
+      k ≠
+    1
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChan_chanSign_prod_pow_ne_one

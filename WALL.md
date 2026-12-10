@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3319 theorems, 1814 definitions locked, 15 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3323 theorems, 1814 definitions locked, 15 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1752 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 680 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 432 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 436 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 255 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
@@ -27353,4 +27353,37 @@ Definitions locked: `cliffRep`, `twoChanC`, `formElt`.
   ```lean
   Obelisk.Substrate.repair_formElt_det (Q : ObeliskV6.Forms.BinaryForm.Form) :
     { t := Q.t, x := Q.z, z := Q.x }.det = Q.det
+  ```
+- `Obelisk.Substrate.pairingOp_pairRotation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_pairRotation (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairingOp (Obelisk.Substrate.pairRotation u v x) =
+      Obelisk.Substrate.axisOp u v * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.pairingOp x *
+        (Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.axisOp u v)
+  ```
+- `Obelisk.Substrate.pairingOp_pairRotation_iterate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_pairRotation_iterate (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (k : ℕ)
+    (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairingOp ((Obelisk.Substrate.pairRotation u v)^[k] x) =
+      (Obelisk.Substrate.axisOp u v * Obelisk.Substrate.axisOp 1 0) ^ k * Obelisk.Substrate.pairingOp x *
+        (Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.axisOp u v) ^ k
+  ```
+- `Obelisk.Substrate.chanSign_prod_ising` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.chanSign_prod_ising : (Obelisk.Substrate.axisOp 0 1 * Obelisk.Substrate.axisOp 1 0) ^ 2 = -1
+  ```
+- `Obelisk.Substrate.twoChan_chanSign_prod_pow_ne_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChan_chanSign_prod_pow_ne_one (n : ℕ) (hn : 5 ≤ n) (s : ℝ)
+    (hs : s ^ 2 = Obelisk.Substrate.twoChanDim n ^ 2 - 1) (k : ℕ) (hk : 0 < k) :
+    (Obelisk.Substrate.axisOp (Obelisk.Substrate.twoChanC (Obelisk.Substrate.twoChanDim n))
+            (2 * s / Obelisk.Substrate.twoChanDim n ^ 2) *
+          Obelisk.Substrate.axisOp 1 0) ^
+        k ≠
+      1
   ```

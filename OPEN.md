@@ -118,9 +118,13 @@ says the same.
   (`twoChan_three_degenerate`). The form `Q = tI + xX + zZ` of `Forms.BinaryForm` is an element
   of the law with norm `Q.det`, trace `Q.t` and port form `Q.val` (`norm_formElt`,
   `trace_formElt`, `portForm_formElt`), and the Ising change of pairing exchanges its `x` and
-  `z` (`repair_formElt`). **Next:** the group the two channel signs generate as matrices (order
-  8 at `n = 4`, the `Word` group of the core module; order 12 at `n = 6`; infinite at the other
-  levels `n ≥ 5`); the invariant symmetric form of the law `mulC c` for `c ≠ 0` and its ports.
+  `z` (`repair_formElt`). The product of the two channel signs acts on the law as
+  `pairRotation`, by conjugation (`pairingOp_pairRotation`); at `n = 4` its square is `−1`
+  (`chanSign_prod_ising`), and for every `n ≥ 5` no positive power of it is the identity matrix
+  (`twoChan_chanSign_prod_pow_ne_one`). So the two channel signs generate a finite group of
+  matrices only at `n = 3` and `n = 4`. **Next:** the invariant symmetric form of the law
+  `mulC c` for `c ≠ 0` and its ports; the group of order 8 at `n = 4` as the `Word` group of
+  the core module in one statement.
 
 - The two pairing mirrors (`Analysis.Substrate.PairingMirrors`): for a line with two fusion
   channels and quantum dimension `d`, each way of pairing four endpoints gives a mirror of the emergent boundary,
