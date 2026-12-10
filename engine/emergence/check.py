@@ -268,12 +268,94 @@ def cert_shared_port():
           f"interior commutator and negative cross-ratio, {n_out} unlinked with exterior commutator")
 
 
+def m3mul(A, B):
+    return [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+
+
+def m3det(A):
+    return (A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0])
+            + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]))
+
+
+def sturm_count(c):
+    """Number of distinct real roots of the polynomial with Fraction coefficients c (highest first)."""
+    def trim(p):
+        while len(p) > 1 and p[0] == 0:
+            p = p[1:]
+        return p
+
+    def deriv(p):
+        n = len(p) - 1
+        return trim([p[i] * (n - i) for i in range(n)]) if n > 0 else [F(0)]
+
+    def rem(a, b):
+        a = list(a)
+        while len(a) >= len(b) and any(a):
+            f = a[0] / b[0]
+            for i in range(len(b)):
+                a[i] -= f * b[i]
+            a = a[1:]
+        return trim(a) if a else [F(0)]
+
+    seq = [trim([F(x) for x in c])]
+    seq.append(deriv(seq[0]))
+    while any(seq[-1]) and len(seq[-1]) > 1:
+        r = rem(seq[-2], seq[-1])
+        if not any(r):
+            break
+        seq.append([-x for x in r])
+
+    def changes(signs):
+        signs = [x for x in signs if x != 0]
+        return sum(1 for a, b in zip(signs, signs[1:]) if (a > 0) != (b > 0))
+
+    big = sum(abs(x) for x in seq[0]) / abs(seq[0][0]) + 1
+    at = lambda x: [sum(q * x ** (len(p) - 1 - i) for i, q in enumerate(p)) for p in seq]
+    return changes(at(-big)) - changes(at(big))
+
+
+def cert_three():
+    """Lean: ObeliskV6.Forms.TracelessThree. Traceless 3x3: Cayley-Hamilton A^3 = sA + dI; the
+    number of distinct real eigenvalues is 3 when 4s^3 - 27d^2 > 0 and 1 when < 0 (never 0: every
+    change fixes a direction); the n = 2 embedding; shared ports."""
+    import random
+    rng = random.Random(7)
+    n3 = n1 = 0
+    for _ in range(400):
+        A = [[F(rng.randint(-4, 4)) for _ in range(3)] for _ in range(3)]
+        A[2][2] = -A[0][0] - A[1][1]
+        A2 = m3mul(A, A)
+        s = (A2[0][0] + A2[1][1] + A2[2][2]) / 2
+        d = m3det(A)
+        A3 = m3mul(A, A2)
+        assert all(A3[i][j] == s * A[i][j] + (d if i == j else 0) for i in range(3) for j in range(3))
+        disc = 4 * s ** 3 - 27 * d ** 2
+        k = sturm_count([1, 0, -s, -d])
+        assert k >= 1
+        if disc > 0:
+            assert k == 3; n3 += 1
+        elif disc < 0:
+            assert k == 1; n1 += 1
+    # The singular commutator without a shared port, and the one-port commutator that is not nilpotent.
+    dA = [[1, 0, 0], [0, 2, 0], [0, 0, -3]]
+    bN = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+    C = [[m3mul(dA, bN)[i][j] - m3mul(bN, dA)[i][j] for j in range(3)] for i in range(3)]
+    assert m3det(C) == 0 and any(any(r) for r in C)
+    b1 = [[0, 1, 1], [0, 0, 1], [0, 1, 0]]
+    C1 = [[m3mul(dA, b1)[i][j] - m3mul(b1, dA)[i][j] for j in range(3)] for i in range(3)]
+    C1sq = m3mul(C1, C1)
+    assert F(C1sq[0][0] + C1sq[1][1] + C1sq[2][2], 2) == -25
+    print(f"three: Cayley-Hamilton on 400 traceless 3x3; {n3} with three real ports (disc > 0), "
+          f"{n1} with one (disc < 0), none with zero; singular commutator without a shared port")
+
+
 def main():
     try:
         cert_swaps()
         cert_form()
         cert_rival()
         cert_shared_port()
+        cert_three()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1

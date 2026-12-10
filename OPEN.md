@@ -214,6 +214,18 @@ says the same.
   (Games lane); `log |χ|` as an information quantity (Analysis); the Möbius-band shape of the
   pairs of ports, stated in the `PortCrossRatio` header and not proved.
 
+- **The rung n = 3.** Traceless `3 × 3` changes of directions (`Forms.TracelessThree`): `A³ = sA + dI`
+  with `s = tr(A²)/2`, `d = det A`, and the discriminant `4s³ − 27d²` of the cubic is the square of
+  the differences of its roots; the `n = 2` elements embed with `Δ = 4 sq³`, the interior ones
+  getting exactly one port. Every real change in odd dimension fixes a direction
+  (`Analysis.Substrate.ThreeFixed`), so there is no port-free interior at `n = 3`. The boundary
+  `Δ = 0` is strictly larger than the nilpotent elements, which split into `N² = 0` and `N³ = 0`,
+  `N² ≠ 0`. Sharing one port gives a singular commutator, sharing two a square-zero one; a
+  singular commutator can come from two elements with no shared port. **Next:** the detector of
+  a shared port at `n = 3` (a common eigenvector: the Shemesh criterion, that the subspaces killed
+  by all words in commutators meet), and whether shared-port pairs give the codimension-2 defects
+  the closed route "rank strata skip codimension two" asks for.
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket

@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3633 theorems, 1968 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3653 theorems, 1993 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,8 +24,8 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1791 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 838 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 856 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 300 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
@@ -20088,6 +20088,181 @@ Definitions locked: `portElt`, `smul2`, `SamePair`, `Zt`, `Xt`, `crossRatio`, `c
           ObeliskV6.Forms.HarmonicQuadruple.bracket P S = 0 ∨ ObeliskV6.Forms.HarmonicQuadruple.bracket Q R = 0
   ```
 
+### ObeliskV6.Forms.TracelessThree
+`ObeliskV6/Forms/TracelessThree.lean`
+Definitions locked: `M3`, `mul`, `sub`, `comm`, `tr`, `det`, `zero`, `app`, `Traceless3`, `s3`, `det3`, `disc3`, `cross`, `Fixes`, `NonZero`, `embed`, `jordanTwo`, `splitPlane`, `rankOneNil`, `regularNil`, `PortE1`, `PortE2`, `dA`, `bOne`, `bNone`.
+- `ObeliskV6.Forms.TracelessThree.cayley_hamilton` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.cayley_hamilton (A : ObeliskV6.Forms.TracelessThree.M3)
+    (h : ObeliskV6.Forms.TracelessThree.Traceless3 A) :
+    A.mul (A.mul A) =
+      { a11 := ObeliskV6.Forms.TracelessThree.s3 A * A.a11 + ObeliskV6.Forms.TracelessThree.det3 A,
+        a12 := ObeliskV6.Forms.TracelessThree.s3 A * A.a12, a13 := ObeliskV6.Forms.TracelessThree.s3 A * A.a13,
+        a21 := ObeliskV6.Forms.TracelessThree.s3 A * A.a21,
+        a22 := ObeliskV6.Forms.TracelessThree.s3 A * A.a22 + ObeliskV6.Forms.TracelessThree.det3 A,
+        a23 := ObeliskV6.Forms.TracelessThree.s3 A * A.a23, a31 := ObeliskV6.Forms.TracelessThree.s3 A * A.a31,
+        a32 := ObeliskV6.Forms.TracelessThree.s3 A * A.a32,
+        a33 := ObeliskV6.Forms.TracelessThree.s3 A * A.a33 + ObeliskV6.Forms.TracelessThree.det3 A }
+  ```
+- `ObeliskV6.Forms.TracelessThree.disc_roots` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.disc_roots (r1 r2 r3 : Rat) (h : r1 + r2 + r3 = 0) :
+    4 * (-(r1 * r2 + r2 * r3 + r3 * r1) * -(r1 * r2 + r2 * r3 + r3 * r1) * -(r1 * r2 + r2 * r3 + r3 * r1)) -
+        27 * (r1 * r2 * r3 * (r1 * r2 * r3)) =
+      (r1 - r2) * (r2 - r3) * (r3 - r1) * ((r1 - r2) * (r2 - r3) * (r3 - r1))
+  ```
+- `ObeliskV6.Forms.TracelessThree.diag_invariants` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.diag_invariants (a b : Rat) :
+    ObeliskV6.Forms.TracelessThree.s3
+          { a11 := a, a12 := 0, a13 := 0, a21 := 0, a22 := b, a23 := 0, a31 := 0, a32 := 0, a33 := -a - b } =
+        -(a * b + b * (-a - b) + (-a - b) * a) ∧
+      ObeliskV6.Forms.TracelessThree.det3
+          { a11 := a, a12 := 0, a13 := 0, a21 := 0, a22 := b, a23 := 0, a31 := 0, a32 := 0, a33 := -a - b } =
+        a * b * (-a - b)
+  ```
+- `ObeliskV6.Forms.TracelessThree.embed_invariants` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.embed_invariants (A : ObeliskV6.Forms.Traceless.Traceless) :
+    ObeliskV6.Forms.TracelessThree.Traceless3 (ObeliskV6.Forms.TracelessThree.embed A) ∧
+      ObeliskV6.Forms.TracelessThree.s3 (ObeliskV6.Forms.TracelessThree.embed A) = A.sq ∧
+        ObeliskV6.Forms.TracelessThree.det3 (ObeliskV6.Forms.TracelessThree.embed A) = 0 ∧
+          ObeliskV6.Forms.TracelessThree.disc3 (ObeliskV6.Forms.TracelessThree.embed A) = 4 * (A.sq * A.sq * A.sq)
+  ```
+- `ObeliskV6.Forms.TracelessThree.embed_fixes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.embed_fixes (A : ObeliskV6.Forms.Traceless.Traceless) :
+    ObeliskV6.Forms.TracelessThree.Fixes (ObeliskV6.Forms.TracelessThree.embed A) (0, 0, 1)
+  ```
+- `ObeliskV6.Forms.TracelessThree.embed_interior_one_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.embed_interior_one_port (A : ObeliskV6.Forms.Traceless.Traceless) (h : A.sq < 0)
+    (v : Rat × Rat × Rat) (hv : ObeliskV6.Forms.TracelessThree.Fixes (ObeliskV6.Forms.TracelessThree.embed A) v) :
+    v.fst = 0 ∧ v.snd.fst = 0
+  ```
+- `ObeliskV6.Forms.TracelessThree.jordan_two_ports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.jordan_two_ports :
+    ObeliskV6.Forms.TracelessThree.Traceless3 ObeliskV6.Forms.TracelessThree.jordanTwo ∧
+      ObeliskV6.Forms.TracelessThree.disc3 ObeliskV6.Forms.TracelessThree.jordanTwo = 0 ∧
+        ObeliskV6.Forms.TracelessThree.s3 ObeliskV6.Forms.TracelessThree.jordanTwo ≠ 0 ∧
+          ∀ (v : Rat × Rat × Rat),
+            ObeliskV6.Forms.TracelessThree.Fixes ObeliskV6.Forms.TracelessThree.jordanTwo v ↔
+              v.snd.fst = 0 ∧ v.snd.snd = 0 ∨ v.fst = 0 ∧ v.snd.fst = 0
+  ```
+- `ObeliskV6.Forms.TracelessThree.split_plane_ports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.split_plane_ports :
+    ObeliskV6.Forms.TracelessThree.disc3 ObeliskV6.Forms.TracelessThree.splitPlane = 0 ∧
+      ∀ (v : Rat × Rat × Rat),
+        ObeliskV6.Forms.TracelessThree.Fixes ObeliskV6.Forms.TracelessThree.splitPlane v ↔
+          v.snd.snd = 0 ∨ v.fst = 0 ∧ v.snd.fst = 0
+  ```
+- `ObeliskV6.Forms.TracelessThree.rank_one_nilpotent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.rank_one_nilpotent :
+    ObeliskV6.Forms.TracelessThree.rankOneNil.mul ObeliskV6.Forms.TracelessThree.rankOneNil =
+        ObeliskV6.Forms.TracelessThree.M3.zero ∧
+      ObeliskV6.Forms.TracelessThree.s3 ObeliskV6.Forms.TracelessThree.rankOneNil = 0 ∧
+        ObeliskV6.Forms.TracelessThree.det3 ObeliskV6.Forms.TracelessThree.rankOneNil = 0 ∧
+          ∀ (v : Rat × Rat × Rat),
+            ObeliskV6.Forms.TracelessThree.Fixes ObeliskV6.Forms.TracelessThree.rankOneNil v ↔
+              v.snd.snd = 0 ∨ v.snd.fst = 0 ∧ v.snd.snd = 0
+  ```
+- `ObeliskV6.Forms.TracelessThree.regular_nilpotent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.regular_nilpotent :
+    ObeliskV6.Forms.TracelessThree.regularNil.mul ObeliskV6.Forms.TracelessThree.regularNil ≠
+        ObeliskV6.Forms.TracelessThree.M3.zero ∧
+      ObeliskV6.Forms.TracelessThree.regularNil.mul
+            (ObeliskV6.Forms.TracelessThree.regularNil.mul ObeliskV6.Forms.TracelessThree.regularNil) =
+          ObeliskV6.Forms.TracelessThree.M3.zero ∧
+        ObeliskV6.Forms.TracelessThree.s3 ObeliskV6.Forms.TracelessThree.regularNil = 0 ∧
+          ObeliskV6.Forms.TracelessThree.det3 ObeliskV6.Forms.TracelessThree.regularNil = 0 ∧
+            ∀ (v : Rat × Rat × Rat),
+              ObeliskV6.Forms.TracelessThree.Fixes ObeliskV6.Forms.TracelessThree.regularNil v ↔
+                v.snd.fst = 0 ∧ v.snd.snd = 0
+  ```
+- `ObeliskV6.Forms.TracelessThree.boundary_not_nilpotent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.boundary_not_nilpotent :
+    ObeliskV6.Forms.TracelessThree.disc3 ObeliskV6.Forms.TracelessThree.splitPlane = 0 ∧
+      ObeliskV6.Forms.TracelessThree.s3 ObeliskV6.Forms.TracelessThree.splitPlane ≠ 0 ∧
+        ObeliskV6.Forms.TracelessThree.splitPlane.mul
+            (ObeliskV6.Forms.TracelessThree.splitPlane.mul ObeliskV6.Forms.TracelessThree.splitPlane) ≠
+          ObeliskV6.Forms.TracelessThree.M3.zero
+  ```
+- `ObeliskV6.Forms.TracelessThree.portE1_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.portE1_iff (A : ObeliskV6.Forms.TracelessThree.M3) :
+    ObeliskV6.Forms.TracelessThree.PortE1 A ↔ ObeliskV6.Forms.TracelessThree.Fixes A (1, 0, 0)
+  ```
+- `ObeliskV6.Forms.TracelessThree.portE2_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.portE2_iff (A : ObeliskV6.Forms.TracelessThree.M3) :
+    ObeliskV6.Forms.TracelessThree.PortE2 A ↔ ObeliskV6.Forms.TracelessThree.Fixes A (0, 1, 0)
+  ```
+- `ObeliskV6.Forms.TracelessThree.share_one_kills` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.share_one_kills (A B : ObeliskV6.Forms.TracelessThree.M3)
+    (hA : ObeliskV6.Forms.TracelessThree.PortE1 A) (hB : ObeliskV6.Forms.TracelessThree.PortE1 B) :
+    (A.comm B).app (1, 0, 0) = (0, 0, 0) ∧ (A.comm B).det = 0
+  ```
+- `ObeliskV6.Forms.TracelessThree.share_two_square_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.share_two_square_zero (A B : ObeliskV6.Forms.TracelessThree.M3)
+    (hA1 : ObeliskV6.Forms.TracelessThree.PortE1 A) (hB1 : ObeliskV6.Forms.TracelessThree.PortE1 B)
+    (hA2 : ObeliskV6.Forms.TracelessThree.PortE2 A) (hB2 : ObeliskV6.Forms.TracelessThree.PortE2 B) :
+    (A.comm B).app (1, 0, 0) = (0, 0, 0) ∧
+      (A.comm B).app (0, 1, 0) = (0, 0, 0) ∧ (A.comm B).mul (A.comm B) = ObeliskV6.Forms.TracelessThree.M3.zero
+  ```
+- `ObeliskV6.Forms.TracelessThree.diag_ports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.diag_ports (v : Rat × Rat × Rat) :
+    ObeliskV6.Forms.TracelessThree.Fixes ObeliskV6.Forms.TracelessThree.dA v ↔
+      v.snd.fst = 0 ∧ v.snd.snd = 0 ∨ v.fst = 0 ∧ v.snd.snd = 0 ∨ v.fst = 0 ∧ v.snd.fst = 0
+  ```
+- `ObeliskV6.Forms.TracelessThree.share_one_not_nilpotent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.share_one_not_nilpotent :
+    ObeliskV6.Forms.TracelessThree.PortE1 ObeliskV6.Forms.TracelessThree.dA ∧
+      ObeliskV6.Forms.TracelessThree.PortE1 ObeliskV6.Forms.TracelessThree.bOne ∧
+        ¬ObeliskV6.Forms.TracelessThree.PortE2 ObeliskV6.Forms.TracelessThree.bOne ∧
+          ¬ObeliskV6.Forms.TracelessThree.Fixes ObeliskV6.Forms.TracelessThree.bOne (0, 0, 1) ∧
+            ObeliskV6.Forms.TracelessThree.s3
+                (ObeliskV6.Forms.TracelessThree.dA.comm ObeliskV6.Forms.TracelessThree.bOne) =
+              -25
+  ```
+- `ObeliskV6.Forms.TracelessThree.singular_without_share` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.TracelessThree.singular_without_share :
+    ObeliskV6.Forms.TracelessThree.Traceless3 ObeliskV6.Forms.TracelessThree.bNone ∧
+      ¬ObeliskV6.Forms.TracelessThree.Fixes ObeliskV6.Forms.TracelessThree.bNone (1, 0, 0) ∧
+        ¬ObeliskV6.Forms.TracelessThree.Fixes ObeliskV6.Forms.TracelessThree.bNone (0, 1, 0) ∧
+          ¬ObeliskV6.Forms.TracelessThree.Fixes ObeliskV6.Forms.TracelessThree.bNone (0, 0, 1) ∧
+            (ObeliskV6.Forms.TracelessThree.dA.comm ObeliskV6.Forms.TracelessThree.bNone).det = 0 ∧
+              ObeliskV6.Forms.TracelessThree.dA.comm ObeliskV6.Forms.TracelessThree.bNone ≠
+                ObeliskV6.Forms.TracelessThree.M3.zero
+  ```
+
 ## Fusion
 
 ### Fusion: the Ising fusion ring (Lemma 3, parts 1–3)
@@ -30024,4 +30199,19 @@ Definitions locked: `twoLaw`.
         ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Games.twoLaw sstar)
           (ObeliskV6.Analysis.Games.twoLaw (s u)))
       (κ * (s t - sstar) ^ 2) t
+  ```
+
+### ObeliskV6.Analysis.Substrate.ThreeFixed
+`ObeliskV6/Analysis/Substrate/ThreeFixed.lean`
+- `ObeliskV6.Analysis.Substrate.ThreeFixed.odd_fixes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Substrate.ThreeFixed.odd_fixes (n : ℕ) (hn : Odd n) (A : Matrix (Fin n) (Fin n) ℝ) :
+    ∃ (v : Fin n → ℝ), v ≠ 0 ∧ ∃ (l : ℝ), A.mulVec v = l • v
+  ```
+- `ObeliskV6.Analysis.Substrate.ThreeFixed.three_fixes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Substrate.ThreeFixed.three_fixes (A : Matrix (Fin 3) (Fin 3) ℝ) :
+    ∃ (v : Fin 3 → ℝ), v ≠ 0 ∧ ∃ (l : ℝ), A.mulVec v = l • v
   ```

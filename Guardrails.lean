@@ -154,6 +154,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.RevolutionVolumes
 import Guardrails.ObeliskV6.Analysis.Substrate.Setpoints
 import Guardrails.ObeliskV6.Analysis.Substrate.Spectral
 import Guardrails.ObeliskV6.Analysis.Substrate.SpinFactor
+import Guardrails.ObeliskV6.Analysis.Substrate.ThreeFixed
 import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
 import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.DefectShadow
@@ -210,6 +211,7 @@ import Guardrails.ObeliskV6.Forms.RamondSign
 import Guardrails.ObeliskV6.Forms.SharedPort
 import Guardrails.ObeliskV6.Forms.SpinOrbit475
 import Guardrails.ObeliskV6.Forms.Traceless
+import Guardrails.ObeliskV6.Forms.TracelessThree
 import Guardrails.ObeliskV6.Fusion.Convolution
 import Guardrails.ObeliskV6.Fusion.Dimensions
 import Guardrails.ObeliskV6.Fusion.Ising

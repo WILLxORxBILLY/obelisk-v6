@@ -269,3 +269,21 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \uses{thm:em-invariants}
   Stated choice: the angle label is kept where the radius is zero. The swap of the two magnitudes is an involution there; on the cylinder it is a relation $R$ with $R^3 = R$ and $R^2 \ne 1$ ($R^2$ identifies the angles on the face $t = 0$), and on a finite model the swap is not lumpable, so no table on the cylinder carries it.
 \end{theorem}
+
+\section{The rung $n = 3$}
+
+\begin{theorem}[Changes of a three-dimensional space]
+  \label{thm:em-three}
+  \lean{ObeliskV6.Forms.TracelessThree.cayley_hamilton, ObeliskV6.Forms.TracelessThree.disc_roots, ObeliskV6.Forms.TracelessThree.embed_invariants, ObeliskV6.Forms.TracelessThree.embed_interior_one_port, ObeliskV6.Forms.TracelessThree.jordan_two_ports, ObeliskV6.Forms.TracelessThree.split_plane_ports, ObeliskV6.Forms.TracelessThree.rank_one_nilpotent, ObeliskV6.Forms.TracelessThree.regular_nilpotent, ObeliskV6.Forms.TracelessThree.boundary_not_nilpotent, ObeliskV6.Analysis.Substrate.ThreeFixed.odd_fixes}
+  \leanok
+  \uses{thm:em-four-parts}
+  For traceless $A$, $A^3 = sA + dI$ with $s = \operatorname{tr}(A^2)/2$, $d = \det A$; the discriminant $4s^3 - 27d^2$ is the squared product of root differences. The $n = 2$ elements embed with discriminant $4\,\mathrm{sq}^3$, an interior one gaining exactly one port. Every real change in odd dimension fixes a direction (Mathlib): no port-free interior. The repeated-eigenvalue boundary is strictly larger than the nilpotent elements, which split into $N^2 = 0$ and $N^3 = 0 \ne N^2$.
+\end{theorem}
+
+\begin{theorem}[Shared ports at $n = 3$]
+  \label{thm:em-three-shared}
+  \lean{ObeliskV6.Forms.TracelessThree.share_one_kills, ObeliskV6.Forms.TracelessThree.share_two_square_zero, ObeliskV6.Forms.TracelessThree.share_one_not_nilpotent, ObeliskV6.Forms.TracelessThree.diag_ports, ObeliskV6.Forms.TracelessThree.singular_without_share}
+  \leanok
+  \uses{thm:em-three, thm:em-shared-port}
+  Sharing one port makes the commutator singular, sharing two makes it square to zero; sharing one does not make it nilpotent, and a singular commutator can come from two elements with no shared port.
+\end{theorem}

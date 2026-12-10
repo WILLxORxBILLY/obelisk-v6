@@ -110,3 +110,5 @@ import ObeliskV6.Bridges.Information.CrossRatioOdds
 import ObeliskV6.Analysis.Information.CrossRatioInfo
 import ObeliskV6.Bridges.FlowShadow
 import ObeliskV6.Analysis.Games.CubicEntropy
+import ObeliskV6.Forms.TracelessThree
+import ObeliskV6.Analysis.Substrate.ThreeFixed
