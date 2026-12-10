@@ -227,7 +227,7 @@ This chapter puts in order the games built on the boundary between the two field
   \label{thm:gm-hypergraph}
   \lean{Obelisk.Games.config_one, Obelisk.Games.config_two, Obelisk.Games.config_both_meet, Obelisk.Games.hyper_rosenthal, Obelisk.Games.uniform_rest_iff}
   \leanok
-  \uses{thm:gm-congestion, thm:gm-triangle}
+  \uses{thm:gm-congestion, thm:gm-triangle, thm:em-ladder, thm:em-pairs}
   Three agents through one port and three agents sharing ports pairwise meet pairwise alike, and their triple numbers are $0$ and $-8[a,b][b,c][c,a]$: the triple number keeps what the pairwise graph of agents loses. The potential $\sum_v \mathrm{load}(v)^2$ survives on hypergraphs; the uniform mix rests exactly when the ports of every agent have the same weighted degree $\sum_{j \ni v} 1/k_j$.
 \end{theorem}
 
@@ -243,7 +243,7 @@ This chapter puts in order the games built on the boundary between the two field
   \label{thm:gm-credit}
   \lean{ObeliskV6.Analysis.Games.credit_eq, ObeliskV6.Analysis.Games.credit_uniform_zero, ObeliskV6.Analysis.Games.credit_le, ObeliskV6.Analysis.Games.credit_eq_max_iff, ObeliskV6.Analysis.Games.credit_pos_iff}
   \leanok
-  \uses{thm:gm-kelly}
+  \uses{thm:gm-kelly, thm:em-entropy}
   Credit, growth over the agent that predicts nothing, is $D(p\,\|\,u) - D(p\,\|\,b)$. A prediction that says nothing earns nothing; no prediction earns more than the true law and only it earns that much; credit is positive exactly when the prediction is closer to the outcome than the even law.
 \end{theorem}
 
@@ -261,7 +261,7 @@ This chapter puts in order the games built on the boundary between the two field
   \label{thm:gm-valley}
   \lean{ObeliskV6.Bridges.Games.ResponseGame.pop_collision, ObeliskV6.Bridges.Games.ResponseGame.path_crosses, ObeliskV6.Bridges.Games.ResponseGame.odds_step, ObeliskV6.Bridges.Games.ResponseGame.step_down, ObeliskV6.Bridges.Games.ResponseGame.crossing_time, ObeliskV6.Bridges.Games.ResponseGame.pure_rest, ObeliskV6.Bridges.Games.ResponseGame.coord_tau, ObeliskV6.Bridges.Games.ResponseGame.one_bit_harmonic, ObeliskV6.Analysis.Games.majority_credit_zero_iff}
   \leanok
-  \uses{thm:gm-response, thm:gm-cubic, thm:gm-credit}
+  \uses{thm:gm-response, thm:gm-cubic, thm:gm-credit, thm:em-harmonic-response, thm:em-entropy}
   A population of two responses has collision $\tfrac12 + 2(s - \tfrac12)^2$: every path from identity to harmonic crosses one bit. Each replicator step multiplies the odds by $a/b$, so selection crosses from every mixed start within a bounded number of steps but cannot leave the pure identity state. With a reward $\lambda$ for matching another responder, $\lambda^2(p+q)^2 = (2C-1)(p-q)^2$, and one bit is the harmonic point $\chi = -1$. A bettor on the majority earns $D((m,1-m)\,\|\,(\tfrac12,\tfrac12))$, nothing at one bit (Mathlib).
 \end{theorem}
 
