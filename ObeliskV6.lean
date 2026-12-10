@@ -80,3 +80,6 @@ import ObeliskV6.Analysis.Games.Kelly
 import ObeliskV6.Forms.HarmonicQuadruple
 import ObeliskV6.Forms.BinaryForm
 import ObeliskV6.Analysis.Substrate.Harmonic
+import ObeliskV6.Analysis.Information.Conditional
+import ObeliskV6.Analysis.Information.EntropicOrder
+import ObeliskV6.Analysis.Information.SeamSplit

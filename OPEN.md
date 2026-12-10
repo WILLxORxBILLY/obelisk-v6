@@ -399,21 +399,30 @@ Proved:
   rings of `Fusion.Rings`: Ising `exp S = (4, 4, 2)`, Rep(S₃) `(6, 6, 3/2)`, a pointed ring
   `|G|` on every vacuum; constant exactly when every label is invertible
   (`ising_const_iff_invertible`, `repS3_const_iff_invertible`).
+- `ObeliskV6/Analysis/Information/Conditional` (Mathlib), **for the Dynamics lane's entropy test of
+  strong lumpability**: `condEnt` (`H(Y|X)`); coarsening the condition through `f` costs exactly
+  `D(P ‖ glue f P) = I(Y ; X | f X)` (`condEnt_coarse_sub`), so `H(Y | f X) ≥ H(Y | X)`
+  (`condEnt_coarse_ge`), with equality for a positive law exactly when `Y` depends on `X` only
+  through `f X` (`condEnt_coarse_eq_iff`).
+- `ObeliskV6/Analysis/Information/EntropicOrder` (Mathlib): the order parameter in nats (Ising
+  `log 4, log 4, log 2`, one bit between the invertible vacua and `N`; Rep(S₃) `log 6, log 6,
+  log 3/2`); **the fold is the `ℤ/2` case** (`z2_is_fold`: `log 2` = the order parameter of
+  `Vec(ℤ/2)` = the classical fold of a sure bit = `FoldBit.loss 0 1`); the Plancherel law's entropy
+  is the average order parameter (`plancherel_ent_eq_mean`), `(3/2) log 2` for Ising
+  (`ising_plancherel`), `log n` for a pointed ring (`pointed_plancherel`); the diagonal law on two
+  copies of the labels shares exactly that entropy (`diagonal_shared`): what one rim of an annulus
+  reads of the other.
+- `ObeliskV6/Analysis/Information/SeamSplit` (Mathlib; reading: a scattering mode across a weak
+  bond): **heat = information created + two one-sided relative entropies**, per mode, exactly
+  (`seam_split`), the left side `≥ 0` (`seam_split_nonneg`) and `0` at equal baths; the static form
+  `I(P) = D(P‖Λ) − D(P_I⊗P_J‖Λ) + Σ (P − P_I⊗P_J) log Λ` for any positive reference
+  (`static_seam`), and for a Gibbs reference the seam-energy shift plus the difference of two
+  distances to equilibrium (`static_seam_gibbs`).
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.
 - The decision dictionary (boundary = where information has zero value) is proved by the Games lane
   (`Readings.Games.MeasureGuess`, joined to `BaseNorm`).
-
-Next (drafted, landing next):
-- `Analysis/Information/Conditional`: `H(Y | f X) − H(Y | X) = I(Y ; X | f X) ≥ 0`, zero exactly
-  when `Y` depends on `X` only through `f X` — the entropy for the Dynamics lane's lumpability test.
-- `Analysis/Information/EntropicOrder`: the values in nats; the fold as the `ℤ/2` case
-  (`log 2` = order parameter of `Vec(ℤ/2)` = classical fold of a sure bit = `FoldBit.loss 0 1`);
-  Plancherel entropy as the average order parameter, `(3/2) log 2` for Ising, `log n` pointed; the
-  diagonal law on two copies of the labels shares exactly that entropy.
-- `Analysis/Information/SeamSplit`: per mode, heat = information created + two one-sided relative
-  entropies; the static form for a Gibbs reference.
 
 Next:
 - Block entropies of a law on `Fin n → α` and the theorem that each `SeamCells` cell computed from

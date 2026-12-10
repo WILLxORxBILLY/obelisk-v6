@@ -106,6 +106,9 @@ import Guardrails.ObeliskV6.Analysis.BetheN
 import Guardrails.ObeliskV6.Analysis.FoldBit
 import Guardrails.ObeliskV6.Analysis.Games.Kelly
 import Guardrails.ObeliskV6.Analysis.Games.Replicator
+import Guardrails.ObeliskV6.Analysis.Information.Conditional
+import Guardrails.ObeliskV6.Analysis.Information.EntropicOrder
+import Guardrails.ObeliskV6.Analysis.Information.SeamSplit
 import Guardrails.ObeliskV6.Analysis.Information.Shannon
 import Guardrails.ObeliskV6.Analysis.KrylovPBH
 import Guardrails.ObeliskV6.Analysis.KrylovPBHSmall
