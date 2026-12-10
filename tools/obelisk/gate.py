@@ -1,4 +1,4 @@
-"""The two gates.
+"""The gates.
 
   python3 -m tools.obelisk gate fast [<Module> ...]
       Layer check, WALL.md freshness, the hash lock, the source audit, the package check, the
@@ -7,7 +7,13 @@
       the modules changed since origin/main, and the guard files of both. Minutes when warm.
 
   python3 -m tools.obelisk gate full
-      Runs tools/check.sh: everything, ending `check: ALL PASSED`.
+      Runs tools/check.sh: everything for the live package, ending `check: ALL PASSED`. The
+      archive is not built here.
+
+  python3 -m tools.obelisk gate archive
+      The archive (`archive/`, its own Lake package): the package check, the layer check, the
+      freshness of its list of results, the source audit, then `lake build` there, which builds
+      its library and its guard files. Ends `gate archive: PASSED`. Long from a cold start.
 """
 import os, subprocess, sys
 
@@ -20,9 +26,10 @@ def env():
     return e
 
 
-def sh(*cmd):
-    print("$ " + " ".join(cmd), flush=True)
-    return subprocess.run(list(cmd), cwd=str(config.REPO), env=env()).returncode
+def sh(*cmd, cwd=None):
+    where = config.REPO / cwd if cwd else config.REPO
+    print((f"({cwd}) " if cwd else "") + "$ " + " ".join(cmd), flush=True)
+    return subprocess.run(list(cmd), cwd=str(where), env=env()).returncode
 
 
 def git(*args):
@@ -32,16 +39,20 @@ def git(*args):
 
 def changed_modules():
     """Lean modules that differ from the point where this branch left origin/main, with files
-    not yet committed or tracked. Deleted files are left out."""
+    not yet committed or tracked. Deleted files are left out, and so is the archive, which is
+    its own package (`gate archive` builds it)."""
     base = git("merge-base", "HEAD", "origin/main") or "HEAD"
     names = (git("diff", "--name-only", base) or "").splitlines()
     names += (git("ls-files", "--others", "--exclude-standard") or "").splitlines()
     libs = (config.BASE_LIB, config.LAYERED_LIB, config.GUARD_LIB)
     out = []
     for p in names:
-        if p.endswith(".lean") and p.split("/")[0].replace(".lean", "") in libs \
-                and (config.REPO / p).is_file():
+        if not p.endswith(".lean") or not (config.REPO / p).is_file():
+            continue
+        if p.split("/")[0].replace(".lean", "") in libs:
             out.append(config.module_of(p))
+        elif p.startswith(f"{config.TEST_DIR}/{config.TEST_LIB}/"):
+            out.append(config.module_of(p[len(config.TEST_DIR) + 1:]))  # the smoke test
     return sorted(set(out))
 
 
@@ -96,8 +107,30 @@ def full():
     return sh("bash", "tools/check.sh")
 
 
+def archive():
+    steps = [
+        ("packages", packages.check),
+        ("layers",   lambda: sh("python3", "scripts/layers.py")),
+        ("wall",     lambda: sh("python3", "scripts/wall.py", "--check")),
+        ("audit",    lambda: sh("python3", "scripts/audit.py")),
+        ("build",    lambda: sh("lake", "build", cwd=config.ARCHIVE_DIR)),
+    ]
+    failed = []
+    for name, step in steps:
+        sys.stdout.flush()
+        if step() != 0:
+            failed.append(name)
+    if failed:
+        print(f"gate archive: FAILED ({', '.join(failed)})")
+        return 2
+    print("gate archive: PASSED")
+    return 0
+
+
 def run(args):
-    if not args or args[0] not in ("fast", "full"):
+    if not args or args[0] not in ("fast", "full", "archive"):
         print(__doc__)
         return 2
+    if args[0] == "archive":
+        return archive()
     return fast(args[1:]) if args[0] == "fast" else full()

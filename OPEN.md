@@ -113,11 +113,12 @@ says the same.
 - Every Lean file of obelisk-v5 `main` (`cfbdb4f`) is now here, with the Lean files of v5 PRs #70
   and #71, of the branch `claude/project-thread-m20e8n`, and of the v5 locality workspace
   (`Readings/Pairing/`; see `README.md`). The Lean of obelisk-v3 is here as
-  `ObeliskV6/Analysis/V3/` (38 modules, own geometry, namespaces `ObeliskV3`, `ObeliskV3M`).
-  The Lean of obelisk v1 (`obelisk-theory`) is here as `ObeliskV6/Analysis/V1/` (115 modules,
+  `archive/ObeliskArchive/V3/` (38 modules, own geometry, namespaces `ObeliskV3`, `ObeliskV3M`).
+  The Lean of obelisk v1 (`obelisk-theory`) is here as `archive/ObeliskArchive/V1/` (115 modules,
   namespace `ObeliskV1`), with the five modules of v1 branch `claude/polarity-axes-488038`
   (`Polarity`, `GapSelection`, `Collapse`, `MirrorMeasure`, `FourChannels`) that v3 kept unbuilt.
   The Lean of obelisk-v2 (17 modules) is the same as v3's except import paths, so V3 carries it.
+  The archive (`archive/`) is its own Lake package, checked weekly and on change.
   Kept on branch `archive/obelisk-v1-v3-lean`, not built: v1's `check/` axiom files (the guards
   replace them), v1's older originals and `formalization/` copies, and the October research Lean
   tests (`Deep`, `Deep2`).
@@ -544,7 +545,7 @@ v3's geometry, not the locked invariants. Agent work of 5 December; none reviewe
   `f(T) ≤ I ≤ f(√(1−F))` (*argued*). Sealed real-data test (USGS, 19 sites): *mixed*, as forecast.
 - #18 and #21: in `(log r, log D)` the rescaling toward `A` is a translation, the swap a mirror, and they
   commute: the symmetry is `(scalings) × ℤ/2`, not dihedral. Now in Lean:
-  `ObeliskV6/Analysis/V3/Canon/LogChart.lean`, `ObeliskV6/Analysis/V3/ApexLadder.lean` (ladder
+  `archive/ObeliskArchive/V3/Canon/LogChart.lean`, `archive/ObeliskArchive/V3/ApexLadder.lean` (ladder
   periodicity, Mellin dilation). Not in Lean: the Mellin–Poisson law and the hiding bound (a
   summed readout sees the phase at `A` only at about `e^{−π²/ℓ}`), *computed* to `5e−14`.
 - #17: one *computed* result besides the figures. After evolution under v3's `H_A`, the intensity
@@ -590,7 +591,7 @@ Paths are under `tree/` on that branch.
   `VON_A127`): v3's full-pair objective has `10.001174053854020 < F₃(3) < 10.001174053854021`
   (*computed*, reviewed in that session). Whether `F₄(3) > F₃(3)` is *open*; the briefs give two
   compatibility lemmas (Schur-complement elimination of the weak-mode diagonal) and no verdict.
-  The full-pair ceiling itself is in `Analysis/V3/Acquisition.lean`.
+  The full-pair ceiling itself is in `archive/ObeliskArchive/V3/Acquisition.lean`.
 - v3 engine audits (`Downloads/l2-l3-realization-audit.md`, `noisy-memory-contract.md`,
   candidate models): in v3's engine the activation reading never used `A` (two axioms gave
   identical activations), and the memory write and the activation reading used different notions

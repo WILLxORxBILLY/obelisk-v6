@@ -3,8 +3,8 @@
   python3 -m tools.obelisk lowest
 
 A layer with `core_only = False` in `config.LAYERS` may import the libraries in
-`config.HEAVY_LIBS`. For each live module of such a layer (the folders in `config.ARCHIVE` are
-left out), follow its imports through the modules of this repository. If none of them reaches a
+`config.HEAVY_LIBS`. For each module of such a layer (the archive is its own package and is
+not read), follow its imports through the modules of this repository. If none of them reaches a
 library in `config.HEAVY_LIBS`, the module could live in a core-only layer; the line names the
 one: the latest core-only layer among the modules it reaches, or the base library if it reaches
 no layer. Reports only: the exit code is always 0.
@@ -40,15 +40,9 @@ def reach(module, cache):
     return out
 
 
-def is_archive(module):
-    parts = module.split(".")
-    return len(parts) > 2 and parts[2] in config.ARCHIVE.get(parts[1], ())
-
-
 def live_modules(layer):
     root = config.REPO / config.LAYERED_LIB / layer
-    mods = [config.module_of(f.relative_to(config.REPO)) for f in sorted(root.rglob("*.lean"))]
-    return [m for m in mods if not is_archive(m)]
+    return [config.module_of(f.relative_to(config.REPO)) for f in sorted(root.rglob("*.lean"))]
 
 
 def could_move_to(reached):

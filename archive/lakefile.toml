@@ -1,0 +1,26 @@
+name = "obelisk_archive"
+defaultTargets = ["ObeliskArchive", "ArchiveGuardrails"]
+# The archive shares the root package's downloaded dependencies, so Mathlib is fetched and
+# stored once. Delete this line to give the archive its own copy under archive/.lake/packages.
+packagesDir = "../.lake/packages"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Mathlib at exactly the revision the root's lake-manifest.json pins (the one Physlib pins).
+# `python3 -m tools.obelisk packages` fails if the two differ. No archive module needs Physlib.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# The Lean of obelisk v1 (ObeliskArchive/V1/, namespace ObeliskV1) and of obelisk-v3
+# (ObeliskArchive/V3/, namespaces ObeliskV3, ObeliskV3M). Root: ObeliskArchive.lean.
+[[lean_lib]]
+name = "ObeliskArchive"
+
+# Kernel-level guard of the archive: ArchiveGuardrails.lean and ArchiveGuardrails/<V1|V3>.lean
+# import the archive's modules; nothing in the archive imports them.
+[[lean_lib]]
+name = "ArchiveGuardrails"

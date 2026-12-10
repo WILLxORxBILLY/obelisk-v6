@@ -8,14 +8,15 @@ the path of a tracked file or folder. The baseline holds one line per reference:
 `<file that names it><tab><path named>`. The check fails when a file still names a path from the
 baseline and that path is no longer tracked: that is what a move without its follow-up edits
 looks like. References added since the baseline was written are counted and do not fail.
-Generated files (WALL.md) and the baseline itself are not read.
+Generated files (WALL.md, archive/PROVED-archive.md) and the baseline itself are not read.
 """
 import re, subprocess
 
 from . import config
 
 SUFFIXES = (".md", ".py", ".sh", ".yml", ".yaml", ".toml", ".lean", ".tex")
-SKIP = {"WALL.md", config.PATHS_BASELINE, "lake-manifest.json"}
+SKIP = {"WALL.md", config.ARCHIVE_WALL, config.PATHS_BASELINE, "lake-manifest.json",
+        f"{config.ARCHIVE_DIR}/lake-manifest.json"}
 WORD = re.compile(r"[A-Za-z0-9_.][A-Za-z0-9_./-]*")
 
 

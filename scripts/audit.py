@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Source-level audit of the v6 root (no build needed).
 
-Scans every .lean file under Obelisk/ and ObeliskV6/ (comments and strings stripped) for
+Scans every .lean file under Obelisk/, ObeliskV6/, test/ and the archive
+(archive/ObeliskArchive/), comments and strings stripped, for
 declarations or escape hatches that would let something be called "proved"
 without the kernel standing behind it. Exit 0 = clean, 2 = violation.
-The kernel-level check is Guardrails/, which fails `lake build` if a guarded
-result's axiom footprint or statement changes.
+The kernel-level check is Guardrails/ (and archive/ArchiveGuardrails/ for the archive), which
+fails `lake build` if a guarded result's axiom footprint or statement changes.
 """
 import re, sys, pathlib
 
@@ -31,7 +32,7 @@ def main() -> int:
     for r in ROOTS:
         # A folder that is missing or empty would be "clean" with nothing read.
         if not any(r.rglob("*.lean")):
-            bad.append(f"{r.name}/: the folder is missing or holds no .lean file")
+            bad.append(f"{r.relative_to(REPO)}/: the folder is missing or holds no .lean file")
     files = sorted(f for r in ROOTS for f in r.rglob("*.lean"))
     for f in files:
         text = strip(f.read_text())
@@ -39,7 +40,7 @@ def main() -> int:
             for name, pat in FORBIDDEN.items():
                 if re.search(pat, line):
                     bad.append(f"{f.relative_to(REPO)}:{ln}: {name}: {line.strip()}")
-    print(f"audit: scanned {len(files)} files under " + ", ".join(r.name + "/" for r in ROOTS))
+    print(f"audit: scanned {len(files)} files under " + ", ".join(str(r.relative_to(REPO)) + "/" for r in ROOTS))
     for b in bad:
         print("  VIOLATION", b)
     print("audit: CLEAN" if not bad else f"audit: {len(bad)} violation(s)")

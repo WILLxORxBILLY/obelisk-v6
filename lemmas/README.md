@@ -2,7 +2,7 @@
 
 Obelisk is a metric-free model of the boundary between two fields, built as the boundary of a SymTFT sandwich and aimed at a fusion 2-category.
 
-This directory indexes the first twelve results of `ObeliskV6/`, Lemmas 0 to 11, by number. They are the starting set, not the count of what is proved: `WALL.md` lists every theorem (over 9,300), and results since then carry module names, not lemma numbers. Every lemma is a module of the Lean
+This directory indexes the first twelve results of `ObeliskV6/`, Lemmas 0 to 11, by number. They are the starting set, not the count of what is proved: `WALL.md` lists every live theorem (over 2,500; the archive's are in `archive/PROVED-archive.md`), and results since then carry module names, not lemma numbers. Every lemma is a module of the Lean
 root `ObeliskV6/` (list "Where each lemma is" below), built by `lake build` and locked by
 `Guardrails/`. Lean core only, no `sorry`, no `native_decide`; axioms at most `propext`,
 `Classical.choice`, `Quot.sound`.

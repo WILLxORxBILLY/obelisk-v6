@@ -1,4 +1,4 @@
-import ObeliskV6.Analysis.V1.Geometry
+import ObeliskV6.Analysis.Substrate.RevolutionVolumes
 import ObeliskV6.Analysis.Substrate.Circular
 import ObeliskV6.Analysis.Substrate.Polarity
 
@@ -16,7 +16,7 @@ noncomputable section
 open MeasureTheory Real
 
 /-- The circular coordinate equivalence used by the spin factor and the volume backend. -/
-def fromV1 : ObeliskV1.Point ≃ₗ[ℝ] Spin3 where
+def fromRevolution : Revolution.Point ≃ₗ[ℝ] Spin3 where
   toFun p := (p.2, p.1 0, p.1 1)
   invFun p := (WithLp.equiv 2 (Fin 2 → ℝ) |>.symm ![p.2.1, p.2.2], p.1)
   left_inv p := by
@@ -27,16 +27,16 @@ def fromV1 : ObeliskV1.Point ≃ₗ[ℝ] Spin3 where
   map_add' p q := by ext <;> rfl
   map_smul' c p := by ext <;> rfl
 
-lemma horizontal_norm_eq (p : ObeliskV1.Point) :
-    ‖p.1‖ = Real.sqrt ((fromV1 p).2.1 ^ 2 + (fromV1 p).2.2 ^ 2) := by
+lemma horizontal_norm_eq (p : Revolution.Point) :
+    ‖p.1‖ = Real.sqrt ((fromRevolution p).2.1 ^ 2 + (fromRevolution p).2.2 ^ 2) := by
   rw [EuclideanSpace.norm_eq]
-  simp [fromV1, Fin.sum_univ_two, norm_eq_abs, sq_abs]
+  simp [fromRevolution, Fin.sum_univ_two, norm_eq_abs, sq_abs]
 
-lemma fromV1_continuous : Continuous fromV1 := by
-  exact LinearMap.continuous_of_finiteDimensional fromV1.toLinearMap
+lemma fromRevolution_continuous : Continuous fromRevolution := by
+  exact LinearMap.continuous_of_finiteDimensional fromRevolution.toLinearMap
 
-lemma fromV1_symm_continuous : Continuous fromV1.symm := by
-  exact LinearMap.continuous_of_finiteDimensional fromV1.symm.toLinearMap
+lemma fromRevolution_symm_continuous : Continuous fromRevolution.symm := by
+  exact LinearMap.continuous_of_finiteDimensional fromRevolution.symm.toLinearMap
 
 /-- The closed region `C` in the concrete spin factor, in trace-first coordinates. -/
 def spinCone : Set Spin3 := {p | 0 ≤ p.1 ∧ p.1 ≤ 1 ∧
@@ -51,17 +51,17 @@ def spinHalfBall : Set Spin3 := {p | 0 ≤ p.1 ∧ p.1 ≤ 1 ∧
   p.2.1 ^ 2 + p.2.2 ^ 2 ≤ 1 - p.1 ^ 2}
 
 /-- The unit half-ball in the standard circular coordinate model. -/
-def halfBall : Set ObeliskV1.Point := {p | 0 ≤ p.2 ∧ p.2 ≤ 1 ∧
+def halfBall : Set Revolution.Point := {p | 0 ≤ p.2 ∧ p.2 ≤ 1 ∧
   ‖p.1‖ ^ 2 ≤ 1 - p.2 ^ 2}
 
-lemma spinCone_preimage : spinCone = fromV1.symm ⁻¹' ObeliskV1.cone := by
+lemma spinCone_preimage : spinCone = fromRevolution.symm ⁻¹' Revolution.cone := by
   ext p
   change (0 ≤ p.1 ∧ p.1 ≤ 1 ∧ p.2.1 ^ 2 + p.2.2 ^ 2 ≤ (1 - p.1) ^ 2) ↔
-    (0 ≤ p.1 ∧ p.1 ≤ 1 ∧ ‖(fromV1.symm p).1‖ ≤ 1 - p.1)
-  have hn := horizontal_norm_eq (fromV1.symm p)
+    (0 ≤ p.1 ∧ p.1 ≤ 1 ∧ ‖(fromRevolution.symm p).1‖ ≤ 1 - p.1)
+  have hn := horizontal_norm_eq (fromRevolution.symm p)
   rw [hn]
-  have hq : (fromV1 (fromV1.symm p)).2.1 ^ 2 + (fromV1 (fromV1.symm p)).2.2 ^ 2 =
-      p.2.1 ^ 2 + p.2.2 ^ 2 := by rw [fromV1.apply_symm_apply]
+  have hq : (fromRevolution (fromRevolution.symm p)).2.1 ^ 2 + (fromRevolution (fromRevolution.symm p)).2.2 ^ 2 =
+      p.2.1 ^ 2 + p.2.2 ^ 2 := by rw [fromRevolution.apply_symm_apply]
   rw [hq]
   constructor
   · rintro ⟨h0, h1, hr⟩
@@ -73,14 +73,14 @@ lemma spinCone_preimage : spinCone = fromV1.symm ⁻¹' ObeliskV1.cone := by
     have hr' := (Real.sqrt_le_left (by positivity)).mp hr
     exact hr'
 
-lemma spinCylinder_preimage : spinCylinder = fromV1.symm ⁻¹' ObeliskV1.cylinder := by
+lemma spinCylinder_preimage : spinCylinder = fromRevolution.symm ⁻¹' Revolution.cylinder := by
   ext p
   change (0 ≤ p.1 ∧ p.1 ≤ 1 ∧ p.2.1 ^ 2 + p.2.2 ^ 2 ≤ 1) ↔
-    (0 ≤ p.1 ∧ p.1 ≤ 1 ∧ ‖(fromV1.symm p).1‖ ≤ 1)
-  have hn := horizontal_norm_eq (fromV1.symm p)
+    (0 ≤ p.1 ∧ p.1 ≤ 1 ∧ ‖(fromRevolution.symm p).1‖ ≤ 1)
+  have hn := horizontal_norm_eq (fromRevolution.symm p)
   rw [hn]
-  have hq : (fromV1 (fromV1.symm p)).2.1 ^ 2 + (fromV1 (fromV1.symm p)).2.2 ^ 2 =
-      p.2.1 ^ 2 + p.2.2 ^ 2 := by rw [fromV1.apply_symm_apply]
+  have hq : (fromRevolution (fromRevolution.symm p)).2.1 ^ 2 + (fromRevolution (fromRevolution.symm p)).2.2 ^ 2 =
+      p.2.1 ^ 2 + p.2.2 ^ 2 := by rw [fromRevolution.apply_symm_apply]
   rw [hq]
   constructor
   · rintro ⟨h0, h1, hr⟩
@@ -92,14 +92,14 @@ lemma spinCylinder_preimage : spinCylinder = fromV1.symm ⁻¹' ObeliskV1.cylind
     have hr' := (Real.sqrt_le_left (by positivity)).mp hr
     simpa using hr'
 
-lemma spinHalfBall_preimage : spinHalfBall = fromV1.symm ⁻¹' halfBall := by
+lemma spinHalfBall_preimage : spinHalfBall = fromRevolution.symm ⁻¹' halfBall := by
   ext p
   change (0 ≤ p.1 ∧ p.1 ≤ 1 ∧ p.2.1 ^ 2 + p.2.2 ^ 2 ≤ 1 - p.1 ^ 2) ↔
-    (0 ≤ p.1 ∧ p.1 ≤ 1 ∧ ‖(fromV1.symm p).1‖ ^ 2 ≤ 1 - p.1 ^ 2)
-  have hn := horizontal_norm_eq (fromV1.symm p)
+    (0 ≤ p.1 ∧ p.1 ≤ 1 ∧ ‖(fromRevolution.symm p).1‖ ^ 2 ≤ 1 - p.1 ^ 2)
+  have hn := horizontal_norm_eq (fromRevolution.symm p)
   rw [hn]
-  have hq : (fromV1 (fromV1.symm p)).2.1 ^ 2 + (fromV1 (fromV1.symm p)).2.2 ^ 2 =
-      p.2.1 ^ 2 + p.2.2 ^ 2 := by rw [fromV1.apply_symm_apply]
+  have hq : (fromRevolution (fromRevolution.symm p)).2.1 ^ 2 + (fromRevolution (fromRevolution.symm p)).2.2 ^ 2 =
+      p.2.1 ^ 2 + p.2.2 ^ 2 := by rw [fromRevolution.apply_symm_apply]
   rw [hq]
   have hs : (Real.sqrt (p.2.1 ^ 2 + p.2.2 ^ 2)) ^ 2 = p.2.1 ^ 2 + p.2.2 ^ 2 := by
     rw [Real.sq_sqrt]
@@ -107,36 +107,36 @@ lemma spinHalfBall_preimage : spinHalfBall = fromV1.symm ⁻¹' halfBall := by
   rw [hs]
 
 /-- The circular volume measure is transported from the standard coordinate model. -/
-noncomputable def spinVolume : Measure Spin3 := Measure.map (fromV1 : ObeliskV1.Point → Spin3) volume
+noncomputable def spinVolume : Measure Spin3 := Measure.map (fromRevolution : Revolution.Point → Spin3) volume
 
 lemma spinCone_volume : spinVolume spinCone = ENNReal.ofReal (Real.pi / 3) := by
   rw [spinVolume, spinCone_preimage, Measure.map_apply]
-  have hpre : fromV1 ⁻¹' (fromV1.symm ⁻¹' ObeliskV1.cone) = ObeliskV1.cone := by
+  have hpre : fromRevolution ⁻¹' (fromRevolution.symm ⁻¹' Revolution.cone) = Revolution.cone := by
     ext q
-    change (fromV1.symm (fromV1 q) ∈ ObeliskV1.cone) ↔ (q ∈ ObeliskV1.cone)
-    rw [fromV1.symm_apply_apply]
+    change (fromRevolution.symm (fromRevolution q) ∈ Revolution.cone) ↔ (q ∈ Revolution.cone)
+    rw [fromRevolution.symm_apply_apply]
   rw [hpre]
-  exact ObeliskV1.volume_cone
-  · exact fromV1_continuous.measurable
-  · exact fromV1_symm_continuous.measurable ObeliskV1.cone_isClosed.measurableSet
+  exact Revolution.volume_cone
+  · exact fromRevolution_continuous.measurable
+  · exact fromRevolution_symm_continuous.measurable Revolution.cone_isClosed.measurableSet
 
 lemma spinCylinder_volume : spinVolume spinCylinder = ENNReal.ofReal Real.pi := by
   rw [spinVolume, spinCylinder_preimage, Measure.map_apply]
-  have hpre : fromV1 ⁻¹' (fromV1.symm ⁻¹' ObeliskV1.cylinder) = ObeliskV1.cylinder := by
+  have hpre : fromRevolution ⁻¹' (fromRevolution.symm ⁻¹' Revolution.cylinder) = Revolution.cylinder := by
     ext q
-    change (fromV1.symm (fromV1 q) ∈ ObeliskV1.cylinder) ↔ (q ∈ ObeliskV1.cylinder)
-    rw [fromV1.symm_apply_apply]
+    change (fromRevolution.symm (fromRevolution q) ∈ Revolution.cylinder) ↔ (q ∈ Revolution.cylinder)
+    rw [fromRevolution.symm_apply_apply]
   rw [hpre]
-  exact ObeliskV1.volume_cylinder
-  · exact fromV1_continuous.measurable
-  · exact fromV1_symm_continuous.measurable ObeliskV1.cylinder_isClosed.measurableSet
+  exact Revolution.volume_cylinder
+  · exact fromRevolution_continuous.measurable
+  · exact fromRevolution_symm_continuous.measurable Revolution.cylinder_isClosed.measurableSet
 
 /-- The half-ball volume is the integral of the circular slice areas. -/
 lemma halfBall_volume : volume halfBall = ENNReal.ofReal (2 * Real.pi / 3) := by
-  have hs := ObeliskV1.volume_slices (fun z => Real.sqrt (1 - z ^ 2))
+  have hs := Revolution.volume_slices (fun z => Real.sqrt (1 - z ^ 2))
     (by continuity) (by intro z hz; positivity)
   have heq : halfBall =
-      {p : ObeliskV1.Point | 0 ≤ p.2 ∧ p.2 ≤ 1 ∧ ‖p.1‖ ≤ Real.sqrt (1 - p.2 ^ 2)} := by
+      {p : Revolution.Point | 0 ≤ p.2 ∧ p.2 ≤ 1 ∧ ‖p.1‖ ≤ Real.sqrt (1 - p.2 ^ 2)} := by
     ext p
     simp only [Set.mem_ofPred_eq]
     constructor
@@ -178,20 +178,20 @@ lemma halfBall_volume : volume halfBall = ENNReal.ofReal (2 * Real.pi / 3) := by
 
 lemma spinHalfBall_volume : spinVolume spinHalfBall = ENNReal.ofReal (2 * Real.pi / 3) := by
   rw [spinVolume, spinHalfBall_preimage, Measure.map_apply]
-  have hpre : fromV1 ⁻¹' (fromV1.symm ⁻¹' halfBall) = halfBall := by
+  have hpre : fromRevolution ⁻¹' (fromRevolution.symm ⁻¹' halfBall) = halfBall := by
     ext q
-    change (fromV1.symm (fromV1 q) ∈ halfBall) ↔ (q ∈ halfBall)
-    rw [fromV1.symm_apply_apply]
+    change (fromRevolution.symm (fromRevolution q) ∈ halfBall) ↔ (q ∈ halfBall)
+    rw [fromRevolution.symm_apply_apply]
   rw [hpre]
   exact halfBall_volume
-  · exact fromV1_continuous.measurable
+  · exact fromRevolution_continuous.measurable
   · have hclosed : IsClosed halfBall := by
       simp only [halfBall, Set.ofPred_and]
       apply IsClosed.inter (isClosed_le continuous_const continuous_snd)
       apply IsClosed.inter (isClosed_le continuous_snd continuous_const)
       exact isClosed_le ((continuous_norm.comp continuous_fst).pow 2)
         (continuous_const.sub (continuous_snd.pow 2))
-    exact fromV1_symm_continuous.measurable hclosed.measurableSet
+    exact fromRevolution_symm_continuous.measurable hclosed.measurableSet
 
 lemma spin_volume_ratio_1_2_3 :
     spinVolume spinCone = ENNReal.ofReal (Real.pi / 3) ∧

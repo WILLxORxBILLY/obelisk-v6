@@ -2,7 +2,8 @@ import Obelisk.ThreeOrders
 import Obelisk.Geometry
 import Obelisk.SwapFields
 import ObeliskV6.Analysis.Substrate.AutDimension
-import ObeliskV6.Analysis.Substrate.Volumes
+import ObeliskV6.Analysis.Substrate.Circular
+import ObeliskV6.Analysis.Substrate.Polarity
 
 /-!
 # Join: `Obelisk/Primitives.lean` and `Obelisk.Substrate`

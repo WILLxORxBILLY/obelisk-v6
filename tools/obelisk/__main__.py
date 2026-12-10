@@ -2,10 +2,11 @@
 
   land <Module> [...] [--rebase]   add the import, build, write guard entries and WALL.md, fast gate
   gate fast [<Module> ...]         the quick checks and a build of what changed
-  gate full                        everything; ends `check: ALL PASSED`
+  gate full                        everything for the live package; ends `check: ALL PASSED`
+  gate archive                     build and check the archive package (archive/)
   where [<Module> | <layer> | <words>]   the folder and guard file a new module belongs in
   guardgen <Module> [...]          append guard entries to each module's guard file
-  packages                         toolchain file and lakefile option block, against config
+  packages                         toolchain files, option blocks and shared revisions of the packages
   paths --check | --write          tracked paths that documents and scripts name
   vocab [--verbose]                count retired words in the prose (warning only)
   lowest                           modules in the Mathlib layer that reach no Mathlib (report only)

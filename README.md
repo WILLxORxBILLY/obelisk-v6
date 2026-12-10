@@ -192,11 +192,18 @@ The one layer that may import Mathlib and Physlib.
   (`meridianField_swap_eq_mul`: `Obelisk.swap = L(μ θ)`, spectral sign classification of
   `InInterior` / `OnLateralInterface` / `IsCell` / `InStrictExterior`, and the `ℓ₁` cross-meridian
   bilinearity no-go `no_bilinear_mul_for_l1PlanewiseSquare`).
-- `V1/`: the Lean of obelisk v1 (`obelisk-theory`, `theory/proofs/lean/Obelisk`), 115 modules,
+
+### `archive/`: the Lean of obelisk v1 and obelisk-v3
+
+The archive is its own Lake package (`obelisk_archive`, library `ObeliskArchive`), outside the
+live build and checked weekly and on change (`python3 -m tools.obelisk gate archive`). Its
+results are listed in `archive/PROVED-archive.md`.
+
+- `archive/ObeliskArchive/V1/`: the Lean of obelisk v1 (`obelisk-theory`, `theory/proofs/lean/Obelisk`), 115 modules,
   namespace `ObeliskV1`, including the five modules of v1 branch `claude/polarity-axes-488038`.
   Proofs unchanged except local fixes for Lean 4.36; quotations of the owner in comments are
   replaced by a marker. v1 has its own geometry; nothing there is stated on the invariants.
-- `V3/`: the Lean of obelisk-v3 (`lean/Canon`, `lean/Lenses`, `lean/Mathlib/ObeliskMathlib`),
+- `archive/ObeliskArchive/V3/`: the Lean of obelisk-v3 (`lean/Canon`, `lean/Lenses`, `lean/Mathlib/ObeliskMathlib`),
   38 modules (two from v3's open PR #21: `Canon/LogChart`, `ApexLadder`), namespaces `ObeliskV3`
   and `ObeliskV3M`, proofs unchanged except local fixes for
   the newer Mathlib. v3 has its own geometry; nothing there is stated on `Obelisk/Primitives.lean`.
