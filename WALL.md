@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4262 theorems, 2425 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4272 theorems, 2444 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1301 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1311 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 415 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -28945,6 +28945,106 @@ Definitions locked: `p`, `overK`.
   ```lean
   ObeliskV6.Bridges.TwistIsing.dim_preserved (a : Nat) :
     a < 6 → ObeliskV6.Bridges.TwistDefects.twistDim a = ObeliskV6.Fusion.isingDim (ObeliskV6.Bridges.TwistIsing.p a)
+  ```
+
+### ObeliskV6.Bridges.Games.GHZ
+`core/ObeliskV6/Bridges/Games/GHZ.lean`
+Definitions locked: `Xm`, `Zm`, `w3`, `XXX`, `XZZ`, `ZXZ`, `ZZX`, `mv`, `psi`, `neg`, `sg`, `wins`, `sympN3`, `xxx`, `xzz`, `zxz`, `ghzL`, `yCount3`, `support3`.
+- `ObeliskV6.Bridges.Games.GHZ.words_commute` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.GHZ.words_commute :
+    ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.XXX ObeliskV6.Bridges.Games.GHZ.XZZ =
+        ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.XZZ ObeliskV6.Bridges.Games.GHZ.XXX ∧
+      ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.XXX ObeliskV6.Bridges.Games.GHZ.ZXZ =
+          ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.ZXZ ObeliskV6.Bridges.Games.GHZ.XXX ∧
+        ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.XXX ObeliskV6.Bridges.Games.GHZ.ZZX =
+            ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.ZZX ObeliskV6.Bridges.Games.GHZ.XXX ∧
+          ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.XZZ ObeliskV6.Bridges.Games.GHZ.ZXZ =
+              ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.ZXZ ObeliskV6.Bridges.Games.GHZ.XZZ ∧
+            ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.XZZ ObeliskV6.Bridges.Games.GHZ.ZZX =
+                ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.ZZX ObeliskV6.Bridges.Games.GHZ.XZZ ∧
+              ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.ZXZ ObeliskV6.Bridges.Games.GHZ.ZZX =
+                ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.ZZX ObeliskV6.Bridges.Games.GHZ.ZXZ
+  ```
+- `ObeliskV6.Bridges.Games.GHZ.product_rule` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.GHZ.product_rule :
+    ObeliskV6.Bridges.ManyCells.mmul
+        (ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.Games.GHZ.XZZ ObeliskV6.Bridges.Games.GHZ.ZXZ)
+        ObeliskV6.Bridges.Games.GHZ.ZZX =
+      ObeliskV6.Bridges.ManyCells.smulM (-1) ObeliskV6.Bridges.Games.GHZ.XXX
+  ```
+- `ObeliskV6.Bridges.Games.GHZ.fixed_direction` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.GHZ.fixed_direction :
+    ObeliskV6.Bridges.Games.GHZ.mv ObeliskV6.Bridges.Games.GHZ.XXX ObeliskV6.Bridges.Games.GHZ.psi =
+        ObeliskV6.Bridges.Games.GHZ.psi ∧
+      ObeliskV6.Bridges.Games.GHZ.mv ObeliskV6.Bridges.Games.GHZ.XZZ ObeliskV6.Bridges.Games.GHZ.psi =
+          ObeliskV6.Bridges.Games.GHZ.neg ObeliskV6.Bridges.Games.GHZ.psi ∧
+        ObeliskV6.Bridges.Games.GHZ.mv ObeliskV6.Bridges.Games.GHZ.ZXZ ObeliskV6.Bridges.Games.GHZ.psi =
+            ObeliskV6.Bridges.Games.GHZ.neg ObeliskV6.Bridges.Games.GHZ.psi ∧
+          ObeliskV6.Bridges.Games.GHZ.mv ObeliskV6.Bridges.Games.GHZ.ZZX ObeliskV6.Bridges.Games.GHZ.psi =
+            ObeliskV6.Bridges.Games.GHZ.neg ObeliskV6.Bridges.Games.GHZ.psi
+  ```
+- `ObeliskV6.Bridges.Games.GHZ.no_classical` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.GHZ.no_classical (x1 z1 x2 z2 x3 z3 : Bool) :
+    ¬(ObeliskV6.Bridges.Games.GHZ.sg x1 * ObeliskV6.Bridges.Games.GHZ.sg x2 * ObeliskV6.Bridges.Games.GHZ.sg x3 = 1 ∧
+        ObeliskV6.Bridges.Games.GHZ.sg x1 * ObeliskV6.Bridges.Games.GHZ.sg z2 * ObeliskV6.Bridges.Games.GHZ.sg z3 = -1 ∧
+          ObeliskV6.Bridges.Games.GHZ.sg z1 * ObeliskV6.Bridges.Games.GHZ.sg x2 * ObeliskV6.Bridges.Games.GHZ.sg z3 = -1 ∧
+            ObeliskV6.Bridges.Games.GHZ.sg z1 * ObeliskV6.Bridges.Games.GHZ.sg z2 * ObeliskV6.Bridges.Games.GHZ.sg x3 =
+              -1)
+  ```
+- `ObeliskV6.Bridges.Games.GHZ.classical_three_of_four` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.GHZ.classical_three_of_four :
+    (∀ (x1 z1 x2 z2 x3 z3 : Bool), ObeliskV6.Bridges.Games.GHZ.wins x1 z1 x2 z2 x3 z3 ≤ 3) ∧
+      ObeliskV6.Bridges.Games.GHZ.wins false false false false false true = 3
+  ```
+- `ObeliskV6.Bridges.Games.GHZ.quantum_certain` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.GHZ.quantum_certain :
+    ObeliskV6.Bridges.Games.GHZ.mv ObeliskV6.Bridges.Games.GHZ.XXX ObeliskV6.Bridges.Games.GHZ.psi =
+        ObeliskV6.Bridges.Games.GHZ.psi ∧
+      ObeliskV6.Bridges.Games.GHZ.mv ObeliskV6.Bridges.Games.GHZ.XZZ ObeliskV6.Bridges.Games.GHZ.psi =
+          ObeliskV6.Bridges.Games.GHZ.neg ObeliskV6.Bridges.Games.GHZ.psi ∧
+        ObeliskV6.Bridges.Games.GHZ.mv ObeliskV6.Bridges.Games.GHZ.ZXZ ObeliskV6.Bridges.Games.GHZ.psi =
+            ObeliskV6.Bridges.Games.GHZ.neg ObeliskV6.Bridges.Games.GHZ.psi ∧
+          ObeliskV6.Bridges.Games.GHZ.mv ObeliskV6.Bridges.Games.GHZ.ZZX ObeliskV6.Bridges.Games.GHZ.psi =
+            ObeliskV6.Bridges.Games.GHZ.neg ObeliskV6.Bridges.Games.GHZ.psi
+  ```
+- `ObeliskV6.Bridges.Games.GHZ.ghz_card` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.GHZ.ghz_card : ObeliskV6.Bridges.Games.GHZ.ghzL.eraseDups.length = 8
+  ```
+- `ObeliskV6.Bridges.Games.GHZ.ghz_isotropic` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.GHZ.ghz_isotropic :
+    (ObeliskV6.Bridges.Games.GHZ.ghzL.all fun (v : Nat) =>
+        ObeliskV6.Bridges.Games.GHZ.ghzL.all fun (w : Nat) => !ObeliskV6.Bridges.Games.GHZ.sympN3 v w) =
+      true
+  ```
+- `ObeliskV6.Bridges.Games.GHZ.ghz_real` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.GHZ.ghz_real :
+    (ObeliskV6.Bridges.Games.GHZ.ghzL.all fun (v : Nat) => ObeliskV6.Bridges.Games.GHZ.yCount3 v % 2 == 0) = true
+  ```
+- `ObeliskV6.Bridges.Games.GHZ.ghz_entangled` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.GHZ.ghz_entangled :
+    (ObeliskV6.Bridges.Games.GHZ.ghzL.all fun (v : Nat) =>
+        v == 0 || decide (2 ≤ ObeliskV6.Bridges.Games.GHZ.support3 v)) =
+      true
   ```
 
 ## Analysis

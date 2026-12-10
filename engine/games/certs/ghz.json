@@ -1,0 +1,27 @@
+{
+ "classical_max_wins": 3,
+ "entangled_all_three": 54,
+ "ghz_is_lagrangian": 1,
+ "ghz_is_real": 1,
+ "lagrangians": 135,
+ "quantum_certain": 1,
+ "quantum_win_probabilities": {
+  "XXX": [
+   "1",
+   "1"
+  ],
+  "XZZ": [
+   "1",
+   "1"
+  ],
+  "ZXZ": [
+   "1",
+   "1"
+  ],
+  "ZZX": [
+   "1",
+   "1"
+  ]
+ },
+ "real_lagrangians": 30
+}

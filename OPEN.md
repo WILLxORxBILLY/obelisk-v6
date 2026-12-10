@@ -746,6 +746,18 @@ Proved (`Obelisk/Readings/Games/`, core only):
   `(2 + √2)/4 = cos²(π/8)` (`chsh_game_quantum`, `cos_sq_pi_8`); the optimal state is the joint
   fixed direction of `⟨XX, ZZ⟩` with both signs `+` (`bell_lagrangian`), the entangled Lagrangian
   of `ManyCells`. Exact certificate `engine/games/chsh.py`, in the full gate.
+- `ObeliskV6/Bridges/Games/GHZ` (**a game with no classical strategy, in the real slice**).
+  Mermin's game on the derivation's own words: `XXX`, `XZZ`, `ZXZ`, `ZZX` (only the two dualities,
+  no `Y`) commute pairwise (`words_commute`) and `XZZ · ZXZ · ZZX = −XXX` (`product_rule`); their
+  real joint fixed direction `(−1, 1, 1, 1, 1, 1, 1, −1)` (`fixed_direction`) wins every question with
+  certainty (`quantum_certain`), while no classical assignment meets the four conditions
+  (`no_classical`) and every deterministic strategy wins at most 3 of 4
+  (`classical_three_of_four`). **The real slice is enough**: a contradiction-type advantage needs
+  three cells, not the third generator; the 3+1 setting is not what a paradox of this kind needs.
+  The subgroup `⟨XXX, XZZ, ZXZ⟩` is a Lagrangian of the three-cell words (`ghz_card`,
+  `ghz_isotropic`), real (`ghz_real`: `XZ` on an even number of cells in every element) and
+  entangled across all three cells (`ghz_entangled`). Exact certificate `engine/games/ghz.py`: of
+  the 135 three-cell Lagrangians, 30 are real and 54 entangled across all three.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

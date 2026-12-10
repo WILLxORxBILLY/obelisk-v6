@@ -102,3 +102,10 @@ normalised CHSH value on the real Bell state has `S² ≤ 8` (the largest found 
 optimum needs `√2`); at the derivation's settings (Alice `X`, `Z`; Bob `(X ± Z)/√2`) computed in
 `ℚ(√2)`, `S = 2√2` and the CHSH game is won with probability `(2 + √2)/4`; classically the best of
 the 16 deterministic strategies wins 3 of 4 input pairs.
+
+`ghz.py` (fractions only) counts the Lagrangian subgroups of the three-cell words (135), the real
+ones among them (30, every element carrying `XZ` on an even number of cells) and those entangled
+across all three cells (54); the GHZ subgroup `⟨XXX, XZZ, ZXZ⟩` is a real Lagrangian. On its real
+joint fixed direction the four questions of Mermin's game on `X` and `Z` are won with probability
+exactly 1, while every one of the 64 deterministic strategies wins at most 3 of 4. The Lean side is
+`ObeliskV6.Bridges.Games.GHZ`.
