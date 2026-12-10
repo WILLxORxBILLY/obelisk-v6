@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4632 theorems, 2656 definitions locked, 25 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4661 theorems, 2674 definitions locked, 25 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1897 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1556 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1569 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 473 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 489 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -31662,6 +31662,124 @@ Definitions locked: `famDim`, `letters`, `realOdd`, `quatOdd`, `quatCell`, `coun
     dimOf s = 3 + 1 ∧ ObeliskV6.Bridges.LocalTomography.famDim (3 - 1) 4 = (3 + 1) * (3 + 1)
   ```
 
+### ObeliskV6.Bridges.Games.SharedParity
+`core/ObeliskV6/Bridges/Games/SharedParity.lean`
+Definitions locked: `par`, `sq`, `law`, `flipAt`, `deliver`, `portBit`, `vk`, `sgi`, `h3`, `dot`, `psi'`.
+- `ObeliskV6.Bridges.Games.SharedParity.flipAt_length` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.flipAt_length (k : Nat) (s : List Bool) :
+    (ObeliskV6.Bridges.Games.SharedParity.flipAt k s).length = s.length
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.par_flip` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.par_flip (k : Nat) (s : List Bool) :
+    k < s.length →
+      ObeliskV6.Bridges.Games.SharedParity.par (ObeliskV6.Bridges.Games.SharedParity.flipAt k s) =
+        !ObeliskV6.Bridges.Games.SharedParity.par s
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.two_pow_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.two_pow_pos (n : Nat) : 0 < 2 ^ n
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.law_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.law_pair (ρ : Rat) (k : Nat) (s : List Bool) (h : k < s.length) :
+    ObeliskV6.Bridges.Games.SharedParity.law ρ s +
+        ObeliskV6.Bridges.Games.SharedParity.law ρ (ObeliskV6.Bridges.Games.SharedParity.flipAt k s) =
+      2 / 2 ^ s.length
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.law_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.law_nonneg (ρ : Rat) (h1 : -1 ≤ ρ) (h2 : ρ ≤ 1) (s : List Bool) :
+    0 ≤ ObeliskV6.Bridges.Games.SharedParity.law ρ s
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.par_append` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.par_append (u : List Bool) (b : Bool) :
+    ObeliskV6.Bridges.Games.SharedParity.par (u ++ [b]) = (ObeliskV6.Bridges.Games.SharedParity.par u ^^ b)
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.deliver_iff` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.deliver_iff (u : List Bool) (e : Bool) (v : List Bool) (b : Bool) :
+    ObeliskV6.Bridges.Games.SharedParity.deliver u e = v ++ [b] ↔
+      u = v ∧ e = (b ^^ ObeliskV6.Bridges.Games.SharedParity.par v)
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.port_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.port_law (ρ : Rat) (u : List Bool) (b : Bool) :
+    1 / 2 ^ u.length * ObeliskV6.Bridges.Games.SharedParity.portBit ρ (b ^^ ObeliskV6.Bridges.Games.SharedParity.par u) =
+      ObeliskV6.Bridges.Games.SharedParity.law ρ (u ++ [b])
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.norms` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.norms :
+    ObeliskV6.Bridges.Games.SharedParity.dot ObeliskV6.Bridges.Games.GHZ.psi ObeliskV6.Bridges.Games.GHZ.psi = 8 ∧
+      ObeliskV6.Bridges.Games.SharedParity.dot ObeliskV6.Bridges.Games.SharedParity.psi'
+            ObeliskV6.Bridges.Games.SharedParity.psi' =
+          8 ∧
+        ∀ (s1 s2 s3 : Bool),
+          ObeliskV6.Bridges.Games.SharedParity.dot (ObeliskV6.Bridges.Games.SharedParity.h3 s1 s2 s3)
+              (ObeliskV6.Bridges.Games.SharedParity.h3 s1 s2 s3) =
+            8
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.overlaps` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.overlaps (s1 s2 s3 : Bool) :
+    (ObeliskV6.Bridges.Games.SharedParity.dot (ObeliskV6.Bridges.Games.SharedParity.h3 s1 s2 s3)
+            ObeliskV6.Bridges.Games.GHZ.psi ^
+          2 =
+        if ObeliskV6.Bridges.Games.SharedParity.par [s1, s2, s3] = true then 0 else 16) ∧
+      ObeliskV6.Bridges.Games.SharedParity.dot (ObeliskV6.Bridges.Games.SharedParity.h3 s1 s2 s3)
+            ObeliskV6.Bridges.Games.SharedParity.psi' ^
+          2 =
+        if ObeliskV6.Bridges.Games.SharedParity.par [s1, s2, s3] = true then 16 else 0
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.cells_parity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.cells_parity (s1 s2 s3 : Bool) :
+    (↑(ObeliskV6.Bridges.Games.SharedParity.dot (ObeliskV6.Bridges.Games.SharedParity.h3 s1 s2 s3)
+                ObeliskV6.Bridges.Games.GHZ.psi ^
+              2) :
+          Rat) /
+        (8 * 8) =
+      ObeliskV6.Bridges.Games.SharedParity.law 1 [s1, s2, s3]
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.cells_noisy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.cells_noisy (ρ : Rat) (s1 s2 s3 : Bool) :
+    (1 + ρ) / 2 *
+          ((↑(ObeliskV6.Bridges.Games.SharedParity.dot (ObeliskV6.Bridges.Games.SharedParity.h3 s1 s2 s3)
+                    ObeliskV6.Bridges.Games.GHZ.psi ^
+                  2) :
+              Rat) /
+            64) +
+        (1 - ρ) / 2 *
+          ((↑(ObeliskV6.Bridges.Games.SharedParity.dot (ObeliskV6.Bridges.Games.SharedParity.h3 s1 s2 s3)
+                    ObeliskV6.Bridges.Games.SharedParity.psi' ^
+                  2) :
+              Rat) /
+            64) =
+      ObeliskV6.Bridges.Games.SharedParity.law ρ [s1, s2, s3]
+  ```
+- `ObeliskV6.Bridges.Games.SharedParity.three_is_xor` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.SharedParity.three_is_xor (a b c : Bool) :
+    ObeliskV6.Bridges.Games.SharedParity.law 1 [a, b, c] = (↑(ObeliskV6.Cocycles.OrderThree.xorW a b c) : Rat) / 8
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -39015,4 +39133,145 @@ Definitions locked: `psi`, `oppBoost`, `swapIdx`, `exch`, `reduced`, `pBW`.
   ```lean
   ObeliskV6.Analysis.Information.FiniteWedge.bw_strict :
     1 / 2 < ObeliskV6.Analysis.Information.FiniteWedge.pBW ∧ ObeliskV6.Analysis.Information.FiniteWedge.pBW < 1
+  ```
+
+### ObeliskV6.Analysis.Games.ParityFit
+`ObeliskV6/Analysis/Games/ParityFit.lean`
+Definitions locked: `flip`, `flipPerm`, `sgn`, `chi`, `parity`, `unif`, `binEnt`.
+- `ObeliskV6.Analysis.Games.ParityFit.mean_of_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.mean_of_pair.{u_1} {Ω : Type u_1} [Fintype Ω] (σ : Equiv.Perm Ω) {P g : Ω → ℝ}
+    {c : ℝ} (hP : ∀ (s : Ω), P s + P ((σ : Ω → Ω) s) = 2 * c) (hg : ∀ (s : Ω), g ((σ : Ω → Ω) s) = g s) :
+    ∑ s : Ω, P s * g s = c * ∑ s : Ω, g s
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.flip_flip` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.flip_flip {n : ℕ} (k : Fin n) (s : Fin n → Bool) :
+    ObeliskV6.Analysis.Games.ParityFit.flip k (ObeliskV6.Analysis.Games.ParityFit.flip k s) = s
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.chi_flip` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.chi_flip {n : ℕ} (k : Fin n) (s : Fin n → Bool) :
+    ObeliskV6.Analysis.Games.ParityFit.chi (ObeliskV6.Analysis.Games.ParityFit.flip k s) =
+      -ObeliskV6.Analysis.Games.ParityFit.chi s
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.chi_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.chi_sq {n : ℕ} (s : Fin n → Bool) :
+    ObeliskV6.Analysis.Games.ParityFit.chi s = 1 ∨ ObeliskV6.Analysis.Games.ParityFit.chi s = -1
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.parity_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.parity_pair {n : ℕ} (ρ : ℝ) (k : Fin n) (s : Fin n → Bool) :
+    ObeliskV6.Analysis.Games.ParityFit.parity ρ s +
+        ObeliskV6.Analysis.Games.ParityFit.parity ρ
+          ((ObeliskV6.Analysis.Games.ParityFit.flipPerm k : (Fin n → Bool) → Fin n → Bool) s) =
+      2 * (1 / 2 ^ n)
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.card_conf` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.card_conf {n : ℕ} : (↑(Fintype.card (Fin n → Bool)) : ℝ) = 2 ^ n
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.sum_unif` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.sum_unif {n : ℕ} : ∑ s : Fin n → Bool, ObeliskV6.Analysis.Games.ParityFit.unif s = 1
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.sum_of_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.sum_of_pair {n : ℕ} (hn : 0 < n) {P : (Fin n → Bool) → ℝ}
+    (hP :
+      ∀ (k : Fin n) (s : Fin n → Bool),
+        P s + P ((ObeliskV6.Analysis.Games.ParityFit.flipPerm k : (Fin n → Bool) → Fin n → Bool) s) = 2 * (1 / 2 ^ n)) :
+    ∑ s : Fin n → Bool, P s = 1
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.cross_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.cross_eq {n : ℕ} {P Q : (Fin n → Bool) → ℝ}
+    (hP :
+      ∀ (k : Fin n) (s : Fin n → Bool),
+        P s + P ((ObeliskV6.Analysis.Games.ParityFit.flipPerm k : (Fin n → Bool) → Fin n → Bool) s) = 2 * (1 / 2 ^ n))
+    (g : Fin n → (Fin n → Bool) → ℝ)
+    (hg :
+      ∀ (k : Fin n) (s : Fin n → Bool),
+        g k ((ObeliskV6.Analysis.Games.ParityFit.flipPerm k : (Fin n → Bool) → Fin n → Bool) s) = g k s)
+    (hQ : ∀ (s : Fin n → Bool), Real.log (Q s) = ∑ k : Fin n, g k s) :
+    ∑ s : Fin n → Bool, P s * Real.log (Q s) =
+      ∑ s : Fin n → Bool, ObeliskV6.Analysis.Games.ParityFit.unif s * Real.log (Q s)
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.ent_unif` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.ent_unif {n : ℕ} :
+    ObeliskV6.Analysis.Information.Shannon.ent ObeliskV6.Analysis.Games.ParityFit.unif = -Real.log (1 / 2 ^ n)
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.pythagoras` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.pythagoras {n : ℕ} (hn : 0 < n) {P Q : (Fin n → Bool) → ℝ}
+    (hP0 : ∀ (s : Fin n → Bool), 0 ≤ P s)
+    (hP :
+      ∀ (k : Fin n) (s : Fin n → Bool),
+        P s + P ((ObeliskV6.Analysis.Games.ParityFit.flipPerm k : (Fin n → Bool) → Fin n → Bool) s) = 2 * (1 / 2 ^ n))
+    (hQ0 : ∀ (s : Fin n → Bool), 0 < Q s) (g : Fin n → (Fin n → Bool) → ℝ)
+    (hg :
+      ∀ (k : Fin n) (s : Fin n → Bool),
+        g k ((ObeliskV6.Analysis.Games.ParityFit.flipPerm k : (Fin n → Bool) → Fin n → Bool) s) = g k s)
+    (hQ : ∀ (s : Fin n → Bool), Real.log (Q s) = ∑ k : Fin n, g k s) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt P Q =
+      ObeliskV6.Analysis.Information.Shannon.relEnt P ObeliskV6.Analysis.Games.ParityFit.unif +
+        ObeliskV6.Analysis.Information.Shannon.relEnt ObeliskV6.Analysis.Games.ParityFit.unif Q
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.best_fit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.best_fit {n : ℕ} (hn : 0 < n) {P Q : (Fin n → Bool) → ℝ}
+    (hP0 : ∀ (s : Fin n → Bool), 0 ≤ P s)
+    (hP :
+      ∀ (k : Fin n) (s : Fin n → Bool),
+        P s + P ((ObeliskV6.Analysis.Games.ParityFit.flipPerm k : (Fin n → Bool) → Fin n → Bool) s) = 2 * (1 / 2 ^ n))
+    (hQ0 : ∀ (s : Fin n → Bool), 0 < Q s) (hQ1 : ∑ s : Fin n → Bool, Q s = 1) (g : Fin n → (Fin n → Bool) → ℝ)
+    (hg :
+      ∀ (k : Fin n) (s : Fin n → Bool),
+        g k ((ObeliskV6.Analysis.Games.ParityFit.flipPerm k : (Fin n → Bool) → Fin n → Bool) s) = g k s)
+    (hQ : ∀ (s : Fin n → Bool), Real.log (Q s) = ∑ k : Fin n, g k s) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt P ObeliskV6.Analysis.Games.ParityFit.unif ≤
+      ObeliskV6.Analysis.Information.Shannon.relEnt P Q
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.negMulLog_div` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.negMulLog_div (a m : ℝ) (hm : 0 < m) :
+    (a / m).negMulLog = a.negMulLog / m + a / m * Real.log m
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.ent_parity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.ent_parity {n : ℕ} (hn : 0 < n) (ρ : ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.ent (ObeliskV6.Analysis.Games.ParityFit.parity ρ) =
+      ((↑n : ℝ) - 1) * Real.log 2 + ObeliskV6.Analysis.Games.ParityFit.binEnt ((1 + ρ) / 2)
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.gap_parity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.gap_parity {n : ℕ} (hn : 0 < n) (ρ : ℝ) (h1 : -1 ≤ ρ) (h2 : ρ ≤ 1) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Games.ParityFit.parity ρ)
+        ObeliskV6.Analysis.Games.ParityFit.unif =
+      Real.log 2 - ObeliskV6.Analysis.Games.ParityFit.binEnt ((1 + ρ) / 2)
+  ```
+- `ObeliskV6.Analysis.Games.ParityFit.gap_sharp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityFit.gap_sharp {n : ℕ} (hn : 0 < n) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Games.ParityFit.parity 1)
+        ObeliskV6.Analysis.Games.ParityFit.unif =
+      Real.log 2
   ```

@@ -125,6 +125,7 @@ import Guardrails.ObeliskV6.Analysis.Games.Credit
 import Guardrails.ObeliskV6.Analysis.Games.CubicEntropy
 import Guardrails.ObeliskV6.Analysis.Games.Kelly
 import Guardrails.ObeliskV6.Analysis.Games.MajorityKelly
+import Guardrails.ObeliskV6.Analysis.Games.ParityFit
 import Guardrails.ObeliskV6.Analysis.Games.PortKelly
 import Guardrails.ObeliskV6.Analysis.Games.Replicator
 import Guardrails.ObeliskV6.Analysis.Games.TriangleFlow
@@ -205,6 +206,7 @@ import Guardrails.ObeliskV6.Bridges.Games.CrossRatio
 import Guardrails.ObeliskV6.Bridges.Games.GHZ
 import Guardrails.ObeliskV6.Bridges.Games.MagicSquare
 import Guardrails.ObeliskV6.Bridges.Games.ResponseGame
+import Guardrails.ObeliskV6.Bridges.Games.SharedParity
 import Guardrails.ObeliskV6.Bridges.Games.ThreeStrategy
 import Guardrails.ObeliskV6.Bridges.Games.TwoCells
 import Guardrails.ObeliskV6.Bridges.HermitianBoundary

@@ -186,3 +186,5 @@ import ObeliskV6.Bridges.ConeSign
 import ObeliskV6.Bridges.SpinFactor
 import ObeliskV6.Cited.LocalTomography
 import ObeliskV6.Bridges.LocalTomography
+import ObeliskV6.Bridges.Games.SharedParity
+import ObeliskV6.Analysis.Games.ParityFit

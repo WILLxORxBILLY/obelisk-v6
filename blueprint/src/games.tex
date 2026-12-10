@@ -300,3 +300,21 @@ This chapter puts in order the games built on the boundary between the two field
   \uses{thm:gm-two-cells, thm:gm-ghz, thm:em-relational}
   The square $XI\ IX\ XX / IZ\ ZI\ ZZ / XZ\ ZX\ J{\otimes}J$ commutes along rows and columns, with rows multiplying to $+I, +I, -I$ and columns to $+I$: it lives in the real slice. Classically at most $8$ of $9$ questions are won; on two real Bell states every question is. Only $J \otimes J$ closes the third row, and it is no multiple of a product of real local readings: the certain win needs the one observable every locally played game is blind to.
 \end{theorem}
+
+\section{Many agents and a shared port}
+
+\begin{theorem}[A shared port makes the parity relation, and three cells realise it]
+  \label{thm:gm-shared-parity}
+  \lean{ObeliskV6.Bridges.Games.SharedParity.par_flip, ObeliskV6.Bridges.Games.SharedParity.law_pair, ObeliskV6.Bridges.Games.SharedParity.law_nonneg, ObeliskV6.Bridges.Games.SharedParity.par_append, ObeliskV6.Bridges.Games.SharedParity.deliver_iff, ObeliskV6.Bridges.Games.SharedParity.port_law, ObeliskV6.Bridges.Games.SharedParity.overlaps, ObeliskV6.Bridges.Games.SharedParity.cells_parity, ObeliskV6.Bridges.Games.SharedParity.cells_noisy, ObeliskV6.Bridges.Games.SharedParity.three_is_xor}
+  \leanok
+  \uses{thm:gm-ghz, thm:em-lagrangians}
+  For $n$ agents the law $P_\rho(s) = 2^{-n}(1 + \rho \prod s_i)$ has every proper marginal uniform: changing one answer flips the parity, so summing out any one agent removes $\rho$. A shared port generates it: $n-1$ agents get fair bits, the last gets the port's answer $e \oplus \mathrm{par}(u)$ with $e$ of mean $\rho$; each agent answers with what it is given and none reads another's state. Reading $X$ on each cell of the real direction of Mermin's game gives $P_1$, and mixing it with $Z_1\psi$ gives $P_\rho$: the port is the joint reading $XXX$ of the real Lagrangian $\langle XXX, XZZ, ZXZ\rangle$.
+\end{theorem}
+
+\begin{theorem}[Lower order sees only the uniform law; the gap is one bit]
+  \label{thm:gm-parity-fit}
+  \lean{ObeliskV6.Analysis.Games.ParityFit.mean_of_pair, ObeliskV6.Analysis.Games.ParityFit.chi_flip, ObeliskV6.Analysis.Games.ParityFit.parity_pair, ObeliskV6.Analysis.Games.ParityFit.cross_eq, ObeliskV6.Analysis.Games.ParityFit.pythagoras, ObeliskV6.Analysis.Games.ParityFit.best_fit, ObeliskV6.Analysis.Games.ParityFit.ent_parity, ObeliskV6.Analysis.Games.ParityFit.gap_parity, ObeliskV6.Analysis.Games.ParityFit.gap_sharp}
+  \leanok
+  \uses{thm:gm-shared-parity, thm:em-entropy}
+  If a positive model $Q$ has $\log Q = \sum_k g_k$ with $g_k$ blind to answer $k$ (every interaction among fewer than all agents), then for every law whose one-answer flips pair to the uniform weight, $D(P\|Q) = D(P\|U) + D(U\|Q)$: the best model of lower order is the uniform law. For the parity law $H(P_\rho) = (n-1)\log 2 + h((1+\rho)/2)$ and the gap is $\log 2 - h((1+\rho)/2)$, exactly one bit at $|\rho| = 1$ (Mathlib).
+\end{theorem}

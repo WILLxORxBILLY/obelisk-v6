@@ -116,3 +116,12 @@ to `+I, +I, −I` and the columns to `+I`; the best of the 64 × 64 deterministi
 of 9; on two copies of the real Bell state Alice and Bob agree on every word with certainty; of the
 16 two-cell words only `Q` closes the third row, and `Q` is orthogonal to all 9 products of real
 local readings.
+
+`shared_parity.py` (fractions, with floating-point entropies) checks
+`ObeliskV6.Bridges.Games.SharedParity` and `ObeliskV6.Analysis.Games.ParityFit` for 2 to 6 agents
+and five contrasts: every marginal on fewer than all agents of `P_ρ(s) = 2⁻ⁿ(1 + ρ ∏ sᵢ)` is
+uniform; the shared port (fair bits, then the port's answer `e ⊕ parity`) delivers exactly `P_ρ`;
+the entropy is `(n − 1) log 2 + h((1 + ρ)/2)` and the divergence from uniform is
+`log 2 − h((1 + ρ)/2)`; and `X` read on each cell of the three-cell direction `ψ` (mixed with
+`Z₁ψ`) gives `P_ρ`. Null control: a relation carried by one pair, `2⁻ⁿ(1 + ρ s₁s₂)`, is seen by
+that pair's marginal in all 20 cases with `ρ ≠ 0`.

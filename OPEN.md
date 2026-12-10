@@ -805,6 +805,20 @@ Proved (`Obelisk/Readings/Games/`, core only):
   (`corner_not_local`, from `TwoCells.tr_Q_kron`): the certain win needs exactly the coordinate that
   `TwoCells.local_blind` shows every locally played game is blind to. Exact certificate
   `engine/games/magic_square.py`, in the full gate.
+- `ObeliskV6/Bridges/Games/SharedParity` and `ObeliskV6/Analysis/Games/ParityFit` (**a shared
+  port makes the parity relation; lower order sees only the uniform law**). For `n` agents
+  `P_ρ(s) = 2⁻ⁿ(1 + ρ ∏ sᵢ)` has every proper marginal uniform (`law_pair`: one flipped answer
+  removes `ρ`). A shared port generates it (`port_law`, `deliver_iff`): fair bits to `n − 1`
+  agents, the port's answer `e ⊕ par u` to the last, with no agent reading another's state. **Three
+  cells realise the port**: `X` read on each cell of Mermin's real direction `ψ` gives `P_1`, and
+  mixing with `Z₁ψ` gives every `P_ρ` (`cells_parity`, `cells_noisy`): the port is the joint reading
+  `XXX` of the real Lagrangian `⟨XXX, XZZ, ZXZ⟩`. Any positive model whose logarithm is a sum of
+  terms each blind to some agent satisfies `D(P‖Q) = D(P‖U) + D(U‖Q)` (`pythagoras`), so the best
+  lower-order model is uniform (`best_fit`); `H(P_ρ) = (n − 1) log 2 + h((1 + ρ)/2)` and the gap is
+  `log 2 − h((1 + ρ)/2)`, one bit at `|ρ| = 1` (`ent_parity`, `gap_parity`, `gap_sharp`). This bit
+  is the parity bit, kept apart from the fold's bit of `OneBitBarrier.same_bit`. Exact certificate
+  `engine/games/shared_parity.py` (2 to 6 agents, null: a pair relation is seen by its pair
+  marginal), in the full gate.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)
