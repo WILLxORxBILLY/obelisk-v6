@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 2815 theorems, 1588 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 2833 theorems, 1606 definitions locked, 5 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1734 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 426 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 444 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 319 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 136 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -18443,6 +18443,80 @@ Definitions locked: `sumTo`, `allTo`, `Table`, `unitCheck`, `dualCheck`, `basedC
   ObeliskV6.Fusion.fib_tau_in_square : ObeliskV6.Fusion.fib.N 1 1 1 = 1
   ```
 
+### ObeliskV6.Fusion.Dimensions
+`ObeliskV6/Fusion/Dimensions.lean`
+Definitions locked: `Quad`, `add`, `mul`, `ofNat`, `nsmul`, `zero`, `sumTo`, `IsCharacter`, `globalDim`, `isingDim`, `fibDim`, `repS3Dim`, `tyKleinDim`, `tyDim`.
+- `ObeliskV6.Fusion.ising_dim` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.ising_dim :
+    ObeliskV6.Fusion.IsCharacter ObeliskV6.Fusion.ising ObeliskV6.Fusion.isingDim = true ∧
+      ObeliskV6.Fusion.globalDim ObeliskV6.Fusion.ising ObeliskV6.Fusion.isingDim = { a := 4, b := 0 }
+  ```
+- `ObeliskV6.Fusion.fib_dim` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.fib_dim :
+    ObeliskV6.Fusion.IsCharacter ObeliskV6.Fusion.fib ObeliskV6.Fusion.fibDim = true ∧
+      ObeliskV6.Fusion.globalDim ObeliskV6.Fusion.fib ObeliskV6.Fusion.fibDim = { a := 2, b := 1 }
+  ```
+- `ObeliskV6.Fusion.fib_tau_sq` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.fib_tau_sq :
+    (ObeliskV6.Fusion.fibDim 1).mul (ObeliskV6.Fusion.fibDim 1) =
+      (ObeliskV6.Fusion.fibDim 0).add (ObeliskV6.Fusion.fibDim 1)
+  ```
+- `ObeliskV6.Fusion.repS3_dim` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.repS3_dim :
+    ObeliskV6.Fusion.IsCharacter ObeliskV6.Fusion.repS3 ObeliskV6.Fusion.repS3Dim = true ∧
+      ObeliskV6.Fusion.globalDim ObeliskV6.Fusion.repS3 ObeliskV6.Fusion.repS3Dim = { a := 6, b := 0 }
+  ```
+- `ObeliskV6.Fusion.tyKlein_dim` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Fusion.tyKlein_dim :
+    ObeliskV6.Fusion.IsCharacter ObeliskV6.Fusion.tyKlein ObeliskV6.Fusion.tyKleinDim = true ∧
+      ObeliskV6.Fusion.globalDim ObeliskV6.Fusion.tyKlein ObeliskV6.Fusion.tyKleinDim = { a := 8, b := 0 }
+  ```
+- `ObeliskV6.Fusion.ty_dim` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.ty_dim :
+    ObeliskV6.Fusion.IsCharacter ObeliskV6.Fusion.ty2 (ObeliskV6.Fusion.tyDim 2) = true ∧
+      ObeliskV6.Fusion.globalDim ObeliskV6.Fusion.ty2 (ObeliskV6.Fusion.tyDim 2) = { a := 4, b := 0 } ∧
+        ObeliskV6.Fusion.IsCharacter ObeliskV6.Fusion.ty3 (ObeliskV6.Fusion.tyDim 3) = true ∧
+          ObeliskV6.Fusion.globalDim ObeliskV6.Fusion.ty3 (ObeliskV6.Fusion.tyDim 3) = { a := 6, b := 0 } ∧
+            ObeliskV6.Fusion.IsCharacter ObeliskV6.Fusion.ty4 (ObeliskV6.Fusion.tyDim 4) = true ∧
+              ObeliskV6.Fusion.globalDim ObeliskV6.Fusion.ty4 (ObeliskV6.Fusion.tyDim 4) = { a := 8, b := 0 } ∧
+                ObeliskV6.Fusion.IsCharacter ObeliskV6.Fusion.ty5 (ObeliskV6.Fusion.tyDim 5) = true ∧
+                  ObeliskV6.Fusion.globalDim ObeliskV6.Fusion.ty5 (ObeliskV6.Fusion.tyDim 5) = { a := 10, b := 0 }
+  ```
+- `ObeliskV6.Fusion.ty_line_sq` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.ty_line_sq :
+    (ObeliskV6.Fusion.tyDim 2 2).mul (ObeliskV6.Fusion.tyDim 2 2) =
+        { a := (↑(ObeliskV6.Fusion.ty2.outcomes 2 2) : Int), b := 0 } ∧
+      (ObeliskV6.Fusion.tyDim 3 3).mul (ObeliskV6.Fusion.tyDim 3 3) =
+          { a := (↑(ObeliskV6.Fusion.ty3.outcomes 3 3) : Int), b := 0 } ∧
+        (ObeliskV6.Fusion.tyDim 4 4).mul (ObeliskV6.Fusion.tyDim 4 4) =
+            { a := (↑(ObeliskV6.Fusion.ty4.outcomes 4 4) : Int), b := 0 } ∧
+          (ObeliskV6.Fusion.tyDim 5 5).mul (ObeliskV6.Fusion.tyDim 5 5) =
+            { a := (↑(ObeliskV6.Fusion.ty5.outcomes 5 5) : Int), b := 0 }
+  ```
+- `ObeliskV6.Fusion.ty_unbiased` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.ty_unbiased :
+    1 / (↑(ObeliskV6.Fusion.ty2.outcomes 2 2) : Rat) = 1 / 2 ∧
+      1 / (↑(ObeliskV6.Fusion.ty3.outcomes 3 3) : Rat) = 1 / 3 ∧
+        1 / (↑(ObeliskV6.Fusion.ty4.outcomes 4 4) : Rat) = 1 / 4 ∧
+          1 / (↑(ObeliskV6.Fusion.ty5.outcomes 5 5) : Rat) = 1 / 5
+  ```
+
 ## Tables
 
 ### Tables: the totals part and the hidden part (Lemma 1)
@@ -19698,6 +19772,81 @@ Definitions locked: `checkTEq`, `shadow`, `DD`, `shadowTwice`, `shadowProcess`, 
             ∀ (p : Obelisk.MeridianSymmetry.Plane),
               ObeliskV6.Bridges.MirrorFusion.L (ObeliskV6.Bridges.MirrorFusion.L f) p =
                 2 * (f p + ObeliskV6.Bridges.MirrorFusion.T Obelisk.MeridianSymmetry.sx f p)
+  ```
+
+### ObeliskV6.Bridges.TwoCategoryDatum
+`ObeliskV6/Bridges/TwoCategoryDatum.lean`
+Definitions locked: `sgn`, `toSym`, `inHG`, `kleinLabels`.
+- `ObeliskV6.Bridges.TwoCategoryDatum.toSym_mul` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategoryDatum.toSym_mul (g h : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.TwoCategoryDatum.toSym (ObeliskV6.Cocycles.Z2xZ2.add g h) =
+      (ObeliskV6.Bridges.TwoCategoryDatum.toSym g).mul (ObeliskV6.Bridges.TwoCategoryDatum.toSym h)
+  ```
+- `ObeliskV6.Bridges.TwoCategoryDatum.toSym_in_klein` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategoryDatum.toSym_in_klein (g : ObeliskV6.Cocycles.Z2xZ2.G) :
+    Obelisk.MeridianSymmetry.inKlein (ObeliskV6.Bridges.TwoCategoryDatum.toSym g) = true
+  ```
+- `ObeliskV6.Bridges.TwoCategoryDatum.toSym_injective` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategoryDatum.toSym_injective (g h : ObeliskV6.Cocycles.Z2xZ2.G)
+    (e : ObeliskV6.Bridges.TwoCategoryDatum.toSym g = ObeliskV6.Bridges.TwoCategoryDatum.toSym h) : g = h
+  ```
+- `ObeliskV6.Bridges.TwoCategoryDatum.toSym_onto_klein` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategoryDatum.toSym_onto_klein (s : Obelisk.MeridianSymmetry.Sym)
+    (hs : Obelisk.MeridianSymmetry.inKlein s = true) :
+    ∃ (g : ObeliskV6.Cocycles.Z2xZ2.G), ObeliskV6.Bridges.TwoCategoryDatum.toSym g = s
+  ```
+- `ObeliskV6.Bridges.TwoCategoryDatum.toSym_values` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategoryDatum.toSym_values :
+    ObeliskV6.Bridges.TwoCategoryDatum.toSym (true, false) = Obelisk.MeridianSymmetry.sx ∧
+      ObeliskV6.Bridges.TwoCategoryDatum.toSym (false, true) = Obelisk.MeridianSymmetry.sy ∧
+        ObeliskV6.Bridges.TwoCategoryDatum.toSym (true, true) = Obelisk.MeridianSymmetry.c ∧
+          ObeliskV6.Bridges.TwoCategoryDatum.toSym ObeliskV6.Cocycles.Z2xZ2.zero = Obelisk.MeridianSymmetry.e
+  ```
+- `ObeliskV6.Bridges.TwoCategoryDatum.inHG_iff` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategoryDatum.inHG_iff (g : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.TwoCategoryDatum.inHG g = true ↔
+      Obelisk.MeridianSymmetry.inH (ObeliskV6.Bridges.TwoCategoryDatum.toSym g) = true
+  ```
+- `ObeliskV6.Bridges.TwoCategoryDatum.pi_vanishes_on_H` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategoryDatum.pi_vanishes_on_H (a b c d : ObeliskV6.Cocycles.Z2xZ2.G)
+    (ha : ObeliskV6.Bridges.TwoCategoryDatum.inHG a = true) : ObeliskV6.Cocycles.Z2xZ2.pi a b c d = 0
+  ```
+- `ObeliskV6.Bridges.TwoCategoryDatum.double_coset_klein_iff` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategoryDatum.double_coset_klein_iff (g g' : ObeliskV6.Cocycles.Z2xZ2.G) :
+    (∃ (h1 : ObeliskV6.Cocycles.Z2xZ2.G),
+        ∃ (h2 : ObeliskV6.Cocycles.Z2xZ2.G),
+          ObeliskV6.Bridges.TwoCategoryDatum.inHG h1 = true ∧
+            ObeliskV6.Bridges.TwoCategoryDatum.inHG h2 = true ∧
+              ObeliskV6.Cocycles.Z2xZ2.add h1 (ObeliskV6.Cocycles.Z2xZ2.add g h2) = g') ↔
+      g.fst = g'.fst
+  ```
+- `ObeliskV6.Bridges.TwoCategoryDatum.klein_label_count` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategoryDatum.klein_label_count : ObeliskV6.Bridges.TwoCategoryDatum.kleinLabels.length = 2
+  ```
+- `ObeliskV6.Bridges.TwoCategoryDatum.klein_components` (axioms: none; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionTwo.CorollaryE`)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategoryDatum.klein_components (components : Nat)
+    (hE : ObeliskV6.Cited.FusionTwo.CorollaryE components ObeliskV6.Bridges.TwoCategoryDatum.kleinLabels.length) :
+    components = 2
   ```
 
 ## Analysis

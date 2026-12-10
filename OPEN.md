@@ -488,6 +488,17 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   (3) the inclusion `H ↪ G` with `H = ⟨sy⟩` and the homotopy between the anomaly of `ρ` and
   `π|_H` (Theorem A's last datum), which fixes which `π` are allowed; (4) the fusion rules of
   Corollary E's components, to compare with `Bridges.MirrorFusion.rep_D4`.
+- **Proved** (`Bridges.TwoCategoryDatum`): a full Theorem A datum read off the meridian:
+  `A = Vect`, `H = ⟨sy⟩ ↪ G = Klein` (the normalizer, identified with the `ℤ/2 × ℤ/2` of
+  `Cocycles.Z2xZ2` by `toSym`), `ρ` trivial, `π` the nonzero class, and `π|_H = 0` on the nose
+  (`pi_vanishes_on_H`) as the homotopy. Under Corollary E it has two components
+  (`klein_components`); `⟨sy⟩ ↪ D₄` has three, and the extra one is the mirror's `wall`.
+- **Proved** (`Fusion.Dimensions`): exact quantum-dimension characters in `ℤ[√2]`, `ℤ[φ]`, `ℤ[√n]`:
+  Ising `(1, 1, √2)`, Fibonacci `(1, φ)` with `φ² = 1 + φ`, `Rep(S₃)` `(1, 1, 2)`, `Rep(D₄)`
+  `(1, 1, 1, 1, 2)`, `TY(ℤ/n)` `(1, …, 1, √n)`; global dimensions `4, 2 + φ, 6, 8, 2n`. The
+  unbiased pairings of `TY(ℤ/n)` have squared overlap `1/d_m² = 1/n` (`ty_unbiased`): the angle
+  `arccos(1/√n)` is the line's dimension, with no angle put in. **Next:** the recoupling matrix
+  of `TY(ℤ/n)` as a character table over `ℤ[ζ_n]` and its unitarity, which is the cited step.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
