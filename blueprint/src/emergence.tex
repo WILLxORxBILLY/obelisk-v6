@@ -461,6 +461,14 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   With certified $c_{12} = a$, $c_{23} = b$: $\det G = (1 - a^2)(1 - b^2) - (c - ab)^2$, and the untested $c_{13}$ is fixed exactly when $(1 - a^2)(1 - b^2) = 0$; then $U_1 = aU_2$ and the untested anticommutator is $2ab$. Fair relations alone leave it free: $Z \otimes I$, $X \otimes I$, $Z \otimes Z$.
 \end{theorem}
 
+\begin{theorem}[Four ports on one qubit]
+  \label{thm:em-qubit-port-bound}
+  \lean{ObeliskV6.Forms.QubitPortBound.pair_bound, ObeliskV6.Forms.QubitPortBound.dominance, ObeliskV6.Forms.QubitPortBound.posdef, ObeliskV6.Forms.QubitPortBound.tetrahedron, ObeliskV6.Forms.QubitPortBound.tetrahedron_psd, ObeliskV6.Forms.QubitPortBound.gram_is_norm, ObeliskV6.Forms.QubitPortBound.cofactor_relation, ObeliskV6.Forms.QubitPortBound.four_dependent, ObeliskV6.Forms.QubitPortBound.one_qubit_bound}
+  \leanok
+  \uses{thm:em-gram-completion}
+  Four Bloch vectors in $\mathbb{Q}^3$ are dependent, while a unit-diagonal $4 \times 4$ Gram matrix with every $|g| < 1/3$ is positive definite; so on one qubit some pair of four ports has $|\{U_i, U_j\}| \ge 2/3$. The regular tetrahedron attains it.
+\end{theorem}
+
 \begin{theorem}[The two fields fold into the cone]
   \label{thm:em-fold}
   \lean{ObeliskV6.Bridges.FoldCone.fold_det, ObeliskV6.Bridges.FoldCone.tensor_split, ObeliskV6.Bridges.FoldCone.real_never_interior, ObeliskV6.Bridges.FoldCone.conj_real, ObeliskV6.Bridges.FoldCone.conj_norm, ObeliskV6.Bridges.FoldCone.real_norm, ObeliskV6.Bridges.FoldCone.conj_interior, ObeliskV6.Bridges.FoldCone.conj_boundary}

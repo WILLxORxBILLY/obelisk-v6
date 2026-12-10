@@ -340,6 +340,7 @@ import Guardrails.ObeliskV6.Forms.NoRationalPort
 import Guardrails.ObeliskV6.Forms.Orthogonal
 import Guardrails.ObeliskV6.Forms.PortCrossRatio
 import Guardrails.ObeliskV6.Forms.PrimeSquare
+import Guardrails.ObeliskV6.Forms.QubitPortBound
 import Guardrails.ObeliskV6.Forms.RamondSign
 import Guardrails.ObeliskV6.Forms.ResponseSufficiency
 import Guardrails.ObeliskV6.Forms.SharedPort

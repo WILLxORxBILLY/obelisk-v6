@@ -343,6 +343,13 @@ says the same.
   (`Forms.GramCompletion`). **Next:** any pattern of certified pairs (unique PSD completion);
   the Clifford-core mechanism (`k − 1` anchors).
 
+- **On one qubit four ports cannot all be nearly orthogonal.** Four Bloch vectors in `ℚ³` are
+  dependent, while a unit-diagonal `4 × 4` Gram matrix with every `|g| < 1/3` is positive definite
+  (strict diagonal dominance); so some pair has `|{Uᵢ, Uⱼ}| ≥ 2/3`, and the tetrahedron attains it
+  (`Forms.QubitPortBound`). No tolerance on the anticommutators free of the port count holds.
+  **Next:** the rounding theorem of item 73 (exact ports within `O(√k k²η)` of leaky ones) and
+  `2^{⌊n/2⌋} | d` below `2/(n − 1)`.
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket
