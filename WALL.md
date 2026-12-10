@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3393 theorems, 1830 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3455 theorems, 1865 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -22,7 +22,7 @@ one result is often many entries.
 
 | Part | Theorems |
 |---|---:|
-| The primitives and theorems about them (`Obelisk/`) | 200 |
+| The primitives and theorems about them (`Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1752 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 726 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
@@ -16438,6 +16438,463 @@ Definitions locked: `ind`, `load`, `cost`, `pot`, `update`, `on`, `ecost`, `deg`
     (hdeg : ∀ (i : Nat), i < m → Obelisk.Games.deg m a b (a i) = Obelisk.Games.deg m a b (b i)) (y : Nat → Rat)
     (hy : ∀ (v : P), Obelisk.Games.flow m a b y v = 0) (ε : Rat) (i : Nat) (hi : i < m) :
     Obelisk.Games.rep m a b (fun (j : Nat) => 1 / 2 + ε * y j) i = (1 / 4 - ε * ε * (y i * y i)) * (2 * ε * y i)
+  ```
+
+### Obelisk.ExteriorField
+`Obelisk/ExteriorField.lean`
+Definitions locked: `Port`, `Excitation`, `bracket`, `Coincide`, `IsDirection`, `form`, `Wired`, `a`, `h`, `c`, `norm`, `sampleExcitation`.
+- `Obelisk.ExteriorField.bracket_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.bracket_swap {α : Type} [Lean.Grind.CommRing α] (p q : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.bracket q p = -Obelisk.ExteriorField.bracket p q
+  ```
+- `Obelisk.ExteriorField.bracket_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.bracket_self {α : Type} [Lean.Grind.CommRing α] (p : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.bracket p p = 0
+  ```
+- `Obelisk.ExteriorField.three_term` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.three_term {α : Type} [Lean.Grind.CommRing α] (p q r s : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.bracket p q * Obelisk.ExteriorField.bracket r s +
+          Obelisk.ExteriorField.bracket q r * Obelisk.ExteriorField.bracket p s +
+        Obelisk.ExteriorField.bracket r p * Obelisk.ExteriorField.bracket q s =
+      0
+  ```
+- `Obelisk.ExteriorField.form_flip` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.form_flip {α : Type} [Lean.Grind.CommRing α] (E : Obelisk.ExteriorField.Excitation α)
+    (w : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.form { p := E.q, q := E.p } w = Obelisk.ExteriorField.form E w
+  ```
+- `Obelisk.ExteriorField.wired_p` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.wired_p {α : Type} [Lean.Grind.CommRing α] (E : Obelisk.ExteriorField.Excitation α) :
+    Obelisk.ExteriorField.Wired E E.p
+  ```
+- `Obelisk.ExteriorField.wired_q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.wired_q {α : Type} [Lean.Grind.CommRing α] (E : Obelisk.ExteriorField.Excitation α) :
+    Obelisk.ExteriorField.Wired E E.q
+  ```
+- `Obelisk.ExteriorField.form_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.form_eq {α : Type} [Lean.Grind.CommRing α] (E : Obelisk.ExteriorField.Excitation α)
+    (w : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.form E w =
+      Obelisk.ExteriorField.a E * (w.u * w.u) + Obelisk.ExteriorField.h E * (w.u * w.v) +
+        Obelisk.ExteriorField.c E * (w.v * w.v)
+  ```
+- `Obelisk.ExteriorField.norm_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.norm_eq {α : Type} [Lean.Grind.CommRing α] (E : Obelisk.ExteriorField.Excitation α) :
+    Obelisk.ExteriorField.norm E = -(Obelisk.ExteriorField.bracket E.p E.q * Obelisk.ExteriorField.bracket E.p E.q)
+  ```
+- `Obelisk.ExteriorField.mul_self_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.mul_self_pos {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] {x : α} (hx : x ≠ 0) : 0 < x * x
+  ```
+- `Obelisk.ExteriorField.mul_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.mul_eq_zero {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] {x y : α} (hxy : x * y = 0) : x = 0 ∨ y = 0
+  ```
+- `Obelisk.ExteriorField.coincide_trans` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.coincide_trans {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] {p q r : Obelisk.ExteriorField.Port α}
+    (hq : Obelisk.ExteriorField.IsDirection q) (hpq : Obelisk.ExteriorField.Coincide p q)
+    (hqr : Obelisk.ExteriorField.Coincide q r) : Obelisk.ExteriorField.Coincide p r
+  ```
+- `Obelisk.ExteriorField.wired_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.wired_iff {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (E : Obelisk.ExteriorField.Excitation α)
+    (w : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.Wired E w ↔ Obelisk.ExteriorField.Coincide E.p w ∨ Obelisk.ExteriorField.Coincide E.q w
+  ```
+- `Obelisk.ExteriorField.norm_nonpos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.norm_nonpos {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (E : Obelisk.ExteriorField.Excitation α) :
+    Obelisk.ExteriorField.norm E ≤ 0
+  ```
+- `Obelisk.ExteriorField.norm_eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.norm_eq_zero_iff {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (E : Obelisk.ExteriorField.Excitation α) :
+    Obelisk.ExteriorField.norm E = 0 ↔ Obelisk.ExteriorField.Coincide E.p E.q
+  ```
+- `Obelisk.ExteriorField.interior_has_no_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ExteriorField.interior_has_no_port {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (a h c : α) (w : Obelisk.ExteriorField.Port α)
+    (hw : Obelisk.ExteriorField.IsDirection w) (pos : 0 < 4 * a * c - h * h) :
+    a * (w.u * w.u) + h * (w.u * w.v) + c * (w.v * w.v) ≠ 0
+  ```
+- `Obelisk.ExteriorField.excitation_nonempty` (axioms: propext)
+
+  ```lean
+  Obelisk.ExteriorField.excitation_nonempty :
+    ∃ (E : Obelisk.ExteriorField.Excitation Int),
+      ¬Obelisk.ExteriorField.Coincide E.p E.q ∧ Obelisk.ExteriorField.norm E = -1
+  ```
+- `Obelisk.ExteriorField.boundary_nonempty` (axioms: propext)
+
+  ```lean
+  Obelisk.ExteriorField.boundary_nonempty :
+    ∃ (E : Obelisk.ExteriorField.Excitation Int),
+      Obelisk.ExteriorField.Coincide E.p E.q ∧ Obelisk.ExteriorField.norm E = 0
+  ```
+
+### Obelisk.Distinctions
+`Obelisk/Distinctions.lean`
+Definitions locked: `is`, `isNot`, `both`, `neither`, `exchIs`, `exchBoth`, `opp`, `quarter`, `Harmonic`, `isPair`, `bothPair`, `unit`, `depth`, `radiusSq`, `sampleExcitation`, `samplePoint`.
+- `Obelisk.Distinctions.exchIs_is` (axioms: none)
+
+  ```lean
+  Obelisk.Distinctions.exchIs_is {α : Type} [Lean.Grind.CommRing α] :
+    Obelisk.Distinctions.exchIs Obelisk.Distinctions.is = Obelisk.Distinctions.isNot
+  ```
+- `Obelisk.Distinctions.exchIs_isNot` (axioms: none)
+
+  ```lean
+  Obelisk.Distinctions.exchIs_isNot {α : Type} [Lean.Grind.CommRing α] :
+    Obelisk.Distinctions.exchIs Obelisk.Distinctions.isNot = Obelisk.Distinctions.is
+  ```
+- `Obelisk.Distinctions.exchIs_both` (axioms: none)
+
+  ```lean
+  Obelisk.Distinctions.exchIs_both {α : Type} [Lean.Grind.CommRing α] :
+    Obelisk.Distinctions.exchIs Obelisk.Distinctions.both = Obelisk.Distinctions.both
+  ```
+- `Obelisk.Distinctions.exchIs_neither` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.exchIs_neither {α : Type} [Lean.Grind.CommRing α] :
+    Obelisk.ExteriorField.Coincide (Obelisk.Distinctions.exchIs Obelisk.Distinctions.neither) Obelisk.Distinctions.neither
+  ```
+- `Obelisk.Distinctions.exchBoth_both` (axioms: none)
+
+  ```lean
+  Obelisk.Distinctions.exchBoth_both {α : Type} [Lean.Grind.CommRing α] :
+    Obelisk.Distinctions.exchBoth Obelisk.Distinctions.both = Obelisk.Distinctions.neither
+  ```
+- `Obelisk.Distinctions.exchBoth_neither` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.exchBoth_neither {α : Type} [Lean.Grind.CommRing α] :
+    Obelisk.Distinctions.exchBoth Obelisk.Distinctions.neither = Obelisk.Distinctions.both
+  ```
+- `Obelisk.Distinctions.exchBoth_is` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.exchBoth_is {α : Type} [Lean.Grind.CommRing α] :
+    Obelisk.ExteriorField.Coincide (Obelisk.Distinctions.exchBoth Obelisk.Distinctions.is) Obelisk.Distinctions.is
+  ```
+- `Obelisk.Distinctions.exchBoth_isNot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.exchBoth_isNot {α : Type} [Lean.Grind.CommRing α] :
+    Obelisk.ExteriorField.Coincide (Obelisk.Distinctions.exchBoth Obelisk.Distinctions.isNot) Obelisk.Distinctions.isNot
+  ```
+- `Obelisk.Distinctions.exchIs_twice` (axioms: none)
+
+  ```lean
+  Obelisk.Distinctions.exchIs_twice {α : Type} (p : Obelisk.ExteriorField.Port α) :
+    Obelisk.Distinctions.exchIs (Obelisk.Distinctions.exchIs p) = p
+  ```
+- `Obelisk.Distinctions.exchBoth_twice` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.exchBoth_twice {α : Type} [Lean.Grind.CommRing α] (p : Obelisk.ExteriorField.Port α) :
+    Obelisk.Distinctions.exchBoth (Obelisk.Distinctions.exchBoth p) = p
+  ```
+- `Obelisk.Distinctions.bracket_exchIs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.bracket_exchIs {α : Type} [Lean.Grind.CommRing α] (p q : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.bracket (Obelisk.Distinctions.exchIs p) (Obelisk.Distinctions.exchIs q) =
+      -Obelisk.ExteriorField.bracket p q
+  ```
+- `Obelisk.Distinctions.bracket_exchBoth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.bracket_exchBoth {α : Type} [Lean.Grind.CommRing α] (p q : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.bracket (Obelisk.Distinctions.exchBoth p) (Obelisk.Distinctions.exchBoth q) =
+      -Obelisk.ExteriorField.bracket p q
+  ```
+- `Obelisk.Distinctions.opp_coincide` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.opp_coincide {α : Type} [Lean.Grind.CommRing α] (p : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.Coincide (Obelisk.Distinctions.opp p) p
+  ```
+- `Obelisk.Distinctions.exch_anticommute` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.exch_anticommute {α : Type} [Lean.Grind.CommRing α] (p : Obelisk.ExteriorField.Port α) :
+    Obelisk.Distinctions.exchIs (Obelisk.Distinctions.exchBoth p) =
+      Obelisk.Distinctions.opp (Obelisk.Distinctions.exchBoth (Obelisk.Distinctions.exchIs p))
+  ```
+- `Obelisk.Distinctions.quarter_twice` (axioms: propext)
+
+  ```lean
+  Obelisk.Distinctions.quarter_twice {α : Type} [Lean.Grind.CommRing α] (p : Obelisk.ExteriorField.Port α) :
+    Obelisk.Distinctions.quarter (Obelisk.Distinctions.quarter p) = Obelisk.Distinctions.opp p
+  ```
+- `Obelisk.Distinctions.four_harmonic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.four_harmonic {α : Type} [Lean.Grind.CommRing α] :
+    Obelisk.Distinctions.Harmonic Obelisk.Distinctions.is Obelisk.Distinctions.isNot Obelisk.Distinctions.both
+      Obelisk.Distinctions.neither
+  ```
+- `Obelisk.Distinctions.harmonic_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.harmonic_iff {α : Type} [Lean.Grind.CommRing α] (c : Obelisk.ExteriorField.Port α) :
+    Obelisk.Distinctions.Harmonic Obelisk.Distinctions.is Obelisk.Distinctions.isNot Obelisk.Distinctions.both c ↔
+      Obelisk.ExteriorField.Coincide c Obelisk.Distinctions.neither
+  ```
+- `Obelisk.Distinctions.form_isPair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.form_isPair {α : Type} [Lean.Grind.CommRing α] (w : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.form Obelisk.Distinctions.isPair w = -(w.u * w.v)
+  ```
+- `Obelisk.Distinctions.form_bothPair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.form_bothPair {α : Type} [Lean.Grind.CommRing α] (w : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.form Obelisk.Distinctions.bothPair w = w.v * w.v - w.u * w.u
+  ```
+- `Obelisk.Distinctions.unit_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.unit_eq {α : Type} [Lean.Grind.CommRing α] (w : Obelisk.ExteriorField.Port α) :
+    Obelisk.Distinctions.unit w = w.u * w.u + w.v * w.v
+  ```
+- `Obelisk.Distinctions.unit_from_both` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.unit_from_both {α : Type} [Lean.Grind.CommRing α] (w : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.bracket Obelisk.Distinctions.both w *
+          Obelisk.ExteriorField.bracket Obelisk.Distinctions.both w +
+        Obelisk.ExteriorField.bracket Obelisk.Distinctions.neither w *
+          Obelisk.ExteriorField.bracket Obelisk.Distinctions.neither w =
+      2 * Obelisk.Distinctions.unit w
+  ```
+- `Obelisk.Distinctions.depth_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.depth_eq {α : Type} [Lean.Grind.CommRing α] (E : Obelisk.ExteriorField.Excitation α) :
+    Obelisk.Distinctions.depth E =
+      Obelisk.ExteriorField.bracket Obelisk.Distinctions.is E.p *
+          Obelisk.ExteriorField.bracket Obelisk.Distinctions.is E.q +
+        Obelisk.ExteriorField.bracket Obelisk.Distinctions.isNot E.p *
+          Obelisk.ExteriorField.bracket Obelisk.Distinctions.isNot E.q
+  ```
+- `Obelisk.Distinctions.norm_eq_depth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.norm_eq_depth {α : Type} [Lean.Grind.CommRing α] (E : Obelisk.ExteriorField.Excitation α) :
+    Obelisk.ExteriorField.norm E =
+      Obelisk.Distinctions.depth E * Obelisk.Distinctions.depth E - Obelisk.Distinctions.radiusSq E
+  ```
+- `Obelisk.Distinctions.fourth_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.fourth_forced {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (k : α) (c : Obelisk.ExteriorField.Port α)
+    (hc : Obelisk.ExteriorField.IsDirection c) (sendsBoth : Obelisk.ExteriorField.Coincide { u := 1, v := k } c)
+    (sendsBack : Obelisk.ExteriorField.Coincide { u := c.u, v := k * c.v } Obelisk.Distinctions.both) :
+    Obelisk.ExteriorField.Coincide c Obelisk.Distinctions.both ∨
+      Obelisk.ExteriorField.Coincide c Obelisk.Distinctions.neither
+  ```
+- `Obelisk.Distinctions.unit_has_no_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.unit_has_no_port {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (w : Obelisk.ExteriorField.Port α)
+    (hw : Obelisk.ExteriorField.IsDirection w) : Obelisk.Distinctions.unit w ≠ 0
+  ```
+- `Obelisk.Distinctions.beyond_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.beyond_boundary {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (E : Obelisk.ExteriorField.Excitation α) :
+    Obelisk.Distinctions.depth E * Obelisk.Distinctions.depth E ≤ Obelisk.Distinctions.radiusSq E
+  ```
+- `Obelisk.Distinctions.exteriorSite_of_excitation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.exteriorSite_of_excitation {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] {Θ : Type} (E : Obelisk.ExteriorField.Excitation α)
+    (P : Obelisk.Pt α Θ) (hD : 2 * (1 - P.h) = Obelisk.Distinctions.depth E)
+    (hr : 4 * (P.r * P.r) = Obelisk.Distinctions.radiusSq E) (h0 : 0 ≤ P.h) (h1 : P.h < 1) (r0 : 0 ≤ P.r) :
+    Obelisk.IsExteriorSite P
+  ```
+- `Obelisk.Distinctions.onInterface_iff_coincide` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.onInterface_iff_coincide {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] {Θ : Type} (E : Obelisk.ExteriorField.Excitation α)
+    (P : Obelisk.Pt α Θ) (hD : 2 * (1 - P.h) = Obelisk.Distinctions.depth E)
+    (hr : 4 * (P.r * P.r) = Obelisk.Distinctions.radiusSq E) (h0 : 0 ≤ P.h) (h1 : P.h < 1) (r0 : 0 ≤ P.r) :
+    Obelisk.OnLateralInterface P ↔ Obelisk.ExteriorField.Coincide E.p E.q
+  ```
+- `Obelisk.Distinctions.sample_cell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Distinctions.sample_cell :
+    2 * (1 - Obelisk.Distinctions.samplePoint.h) = Obelisk.Distinctions.depth Obelisk.Distinctions.sampleExcitation ∧
+      4 * (Obelisk.Distinctions.samplePoint.r * Obelisk.Distinctions.samplePoint.r) =
+          Obelisk.Distinctions.radiusSq Obelisk.Distinctions.sampleExcitation ∧
+        Obelisk.IsCell Obelisk.Distinctions.samplePoint
+  ```
+
+### Obelisk.SharedPorts
+`Obelisk/SharedPorts.lean`
+Definitions locked: `resultant`, `Shares`, `cross`, `crossA`, `crossH`, `crossC`, `Linked`.
+- `Obelisk.SharedPorts.resultant_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.resultant_symm {α : Type} [Lean.Grind.CommRing α] (E F : Obelisk.ExteriorField.Excitation α) :
+    Obelisk.SharedPorts.resultant F E = Obelisk.SharedPorts.resultant E F
+  ```
+- `Obelisk.SharedPorts.cross_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.cross_swap {α : Type} [Lean.Grind.CommRing α] (E F : Obelisk.ExteriorField.Excitation α)
+    (w : Obelisk.ExteriorField.Port α) : Obelisk.SharedPorts.cross F E w = -Obelisk.SharedPorts.cross E F w
+  ```
+- `Obelisk.SharedPorts.cross_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.cross_self {α : Type} [Lean.Grind.CommRing α] (E : Obelisk.ExteriorField.Excitation α)
+    (w : Obelisk.ExteriorField.Port α) : Obelisk.SharedPorts.cross E E w = 0
+  ```
+- `Obelisk.SharedPorts.cross_flip` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.cross_flip {α : Type} [Lean.Grind.CommRing α] (E F : Obelisk.ExteriorField.Excitation α)
+    (w : Obelisk.ExteriorField.Port α) :
+    Obelisk.SharedPorts.cross { p := E.q, q := E.p } F w = Obelisk.SharedPorts.cross E F w
+  ```
+- `Obelisk.SharedPorts.cross_shared` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.cross_shared {α : Type} [Lean.Grind.CommRing α] (p q s w : Obelisk.ExteriorField.Port α) :
+    Obelisk.SharedPorts.cross { p := p, q := q } { p := q, q := s } w =
+      2 * Obelisk.ExteriorField.bracket p s * (Obelisk.ExteriorField.bracket q w * Obelisk.ExteriorField.bracket q w)
+  ```
+- `Obelisk.SharedPorts.cross_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.cross_eq {α : Type} [Lean.Grind.CommRing α] (E F : Obelisk.ExteriorField.Excitation α)
+    (w : Obelisk.ExteriorField.Port α) :
+    Obelisk.SharedPorts.cross E F w =
+      Obelisk.SharedPorts.crossA E F * (w.u * w.u) + Obelisk.SharedPorts.crossH E F * (w.u * w.v) +
+        Obelisk.SharedPorts.crossC E F * (w.v * w.v)
+  ```
+- `Obelisk.SharedPorts.cross_norm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.cross_norm {α : Type} [Lean.Grind.CommRing α] (E F : Obelisk.ExteriorField.Excitation α) :
+    4 * Obelisk.SharedPorts.crossA E F * Obelisk.SharedPorts.crossC E F -
+        Obelisk.SharedPorts.crossH E F * Obelisk.SharedPorts.crossH E F =
+      -(16 * Obelisk.SharedPorts.resultant E F)
+  ```
+- `Obelisk.SharedPorts.cross_distinctions` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.cross_distinctions {α : Type} [Lean.Grind.CommRing α] (w : Obelisk.ExteriorField.Port α) :
+    Obelisk.SharedPorts.cross Obelisk.Distinctions.isPair Obelisk.Distinctions.bothPair w =
+      -(2 * Obelisk.Distinctions.unit w)
+  ```
+- `Obelisk.SharedPorts.shares_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.shares_iff {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (E F : Obelisk.ExteriorField.Excitation α) :
+    Obelisk.SharedPorts.Shares E F ↔ Obelisk.SharedPorts.resultant E F = 0
+  ```
+- `Obelisk.SharedPorts.shares_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.shares_symm {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (E F : Obelisk.ExteriorField.Excitation α) :
+    Obelisk.SharedPorts.Shares E F ↔ Obelisk.SharedPorts.Shares F E
+  ```
+- `Obelisk.SharedPorts.shares_of_common` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.shares_of_common {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (E F : Obelisk.ExteriorField.Excitation α)
+    (w : Obelisk.ExteriorField.Port α) (hw : Obelisk.ExteriorField.IsDirection w) (hE : Obelisk.ExteriorField.Wired E w)
+    (hF : Obelisk.ExteriorField.Wired F w) : Obelisk.SharedPorts.Shares E F
+  ```
+- `Obelisk.SharedPorts.cross_boundary_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.cross_boundary_iff {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (E F : Obelisk.ExteriorField.Excitation α) :
+    4 * Obelisk.SharedPorts.crossA E F * Obelisk.SharedPorts.crossC E F -
+          Obelisk.SharedPorts.crossH E F * Obelisk.SharedPorts.crossH E F =
+        0 ↔
+      Obelisk.SharedPorts.Shares E F
+  ```
+- `Obelisk.SharedPorts.cross_interior_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.cross_interior_iff {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (E F : Obelisk.ExteriorField.Excitation α) :
+    0 <
+        4 * Obelisk.SharedPorts.crossA E F * Obelisk.SharedPorts.crossC E F -
+          Obelisk.SharedPorts.crossH E F * Obelisk.SharedPorts.crossH E F ↔
+      Obelisk.SharedPorts.Linked E F
+  ```
+- `Obelisk.SharedPorts.cross_exterior_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.cross_exterior_iff {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (E F : Obelisk.ExteriorField.Excitation α) :
+    4 * Obelisk.SharedPorts.crossA E F * Obelisk.SharedPorts.crossC E F -
+          Obelisk.SharedPorts.crossH E F * Obelisk.SharedPorts.crossH E F <
+        0 ↔
+      0 < Obelisk.SharedPorts.resultant E F
+  ```
+- `Obelisk.SharedPorts.linked_cross_no_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.linked_cross_no_port {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (E F : Obelisk.ExteriorField.Excitation α)
+    (hL : Obelisk.SharedPorts.Linked E F) (w : Obelisk.ExteriorField.Port α) (hw : Obelisk.ExteriorField.IsDirection w) :
+    Obelisk.SharedPorts.cross E F w ≠ 0
+  ```
+- `Obelisk.SharedPorts.distinctions_linked` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SharedPorts.distinctions_linked {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] :
+    Obelisk.SharedPorts.Linked Obelisk.Distinctions.isPair Obelisk.Distinctions.bothPair
   ```
 
 ## Sums

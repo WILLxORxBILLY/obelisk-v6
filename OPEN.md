@@ -230,14 +230,23 @@ says the same.
   (`Forms.HarmonicQuadruple`, `Forms.BinaryForm`) and over the reals on the pairing space
   (`Analysis.Substrate.Harmonic`, where the ports number 2, 1, 0 by the sign of the determinant:
   `exterior_two_ports`, `boundary_one_port`, `interior_no_port`). Here an excitation is given by
-  its ports, so no square root is taken and the ring is any ordered ring. **Next:** the three
+  its ports, so no square root is taken and the ring is any ordered ring. Two excitations
+  (`Obelisk.SharedPorts`, core only): they share a port exactly when the form of one at the two
+  ports of the other, multiplied, is zero (`shares_iff`); their cross is a form made of brackets,
+  and for `(p, q)` and `(q, s)` it is `2 [p s] [q w]²`, the boundary form at the shared port
+  (`cross_shared`, from `three_term`); its norm is `−16` times that product (`cross_norm`), so
+  the cross is on the boundary exactly when they share a port, in the interior field exactly
+  when they are linked, and in the exterior field otherwise (`cross_boundary_iff`,
+  `cross_interior_iff`, `cross_exterior_iff`); the two pairs of distinctions are linked and
+  their cross is `−2` times the unit (`distinctions_linked`, `cross_distinctions`). The sandwich
+  side has the commutator form of the same statement (`Forms.SharedPort`). **Next:** the three
   files joined by theorems, not by their headers: the form of an excitation as
   `Forms.BinaryForm`'s `Q = tI + xX + zZ` with `2t = a + c`, `2x = h`, `2z = a − c` (the port
   names here are those of `Forms.HarmonicQuadruple`; `Analysis.Substrate.Harmonic` has `is` and
   `is not` the other way round), and `4ac − h²` as four times the determinant of
   `PairingInvariants.pairingField`; the two exchanges as the two pairing mirrors of
   `PairingMirrors`; the two ports of `isPair` as the two Lagrangian lines of `Forms.Hyperbolic`;
-  two excitations that share a port; the boundary as the envelope of the planes of forms wired
+  three or more excitations at once (a closed chain, a knot); the boundary as the envelope of the planes of forms wired
   to one port; the cylinder `r ≤ 1` in ports.
 - **Proved** (`Readings.IntervalCochains`): the boundary's intervals form a cochain complex. Cells
   are arrows between cut points (1-cochains); flat is coboundary with no antisymmetry assumed
