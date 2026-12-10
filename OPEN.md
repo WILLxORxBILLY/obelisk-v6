@@ -565,8 +565,12 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   216, 45; the residual fusion `A(C) = K^⊥/K` (`K` the bosonic part of `C`) is the same for all
   45: `ℤ/2 × ℤ/2` with `q = 0, 0, 0, 1/2`, the anyons `1, e, m, f` of the ℤ/2 toric code. **Next:**
   the same in Lean for a chosen pair (GTVW and one Enriques code, `|C ∩ D| = 8`) by `decide`; the
-  Ramond supertrace sign that separates boundaries the count ties; the swap `Φ` with Hadamard as
-  e–m duality on the planar code at `L = 3`, joined to `Bridges.Exchange`.
+  Ramond supertrace sign that separates boundaries the count ties.
+- **Proved** (`Bridges.PlanarCode`): on the distance-3 planar code, the swap `Φ` (`exch` on edge
+  coordinates) carries every `X` check onto a `Z` check and conversely, and `Z̄` onto `X̄`; with
+  transversal Hadamard it is a code symmetry acting as logical Hadamard, the `e ↔ m` exchange of
+  the ℤ/2 toric code; alone it is not (`phi_alone_not_symmetry`). **Next:** every `L`, not by
+  `decide`.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality

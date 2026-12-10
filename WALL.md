@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 2913 theorems, 1633 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 2918 theorems, 1645 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1740 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 471 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 476 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 319 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 183 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -20107,6 +20107,59 @@ Definitions locked: `dim`, `isingDsq`, `repS3Dsq`.
       ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.repS3.size ObeliskV6.Bridges.Information.EntropicOrder.repS3Dsq e) :
     (∀ (a : Nat), a < ObeliskV6.Fusion.repS3.size → e a = e 0) ↔
       ∀ (a : Nat), a < ObeliskV6.Fusion.repS3.size → ObeliskV6.Fusion.repS3.Invertible a
+  ```
+
+### ObeliskV6.Bridges.PlanarCode
+`ObeliskV6/Bridges/PlanarCode.lean`
+Definitions locked: `Edge`, `hE`, `vE`, `xCheck`, `zCheck`, `xChecks`, `zChecks`, `zBar`, `xBar`, `phi`, `overlap`, `sameSet`.
+- `ObeliskV6.Bridges.PlanarCode.css` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.PlanarCode.css :
+    (ObeliskV6.Bridges.PlanarCode.xChecks.all fun (s : List ObeliskV6.Bridges.PlanarCode.Edge) =>
+        ObeliskV6.Bridges.PlanarCode.zChecks.all fun (t : List ObeliskV6.Bridges.PlanarCode.Edge) =>
+          ObeliskV6.Bridges.PlanarCode.overlap s t % 2 == 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.PlanarCode.phi_X_to_Z` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.PlanarCode.phi_X_to_Z :
+    (ObeliskV6.Bridges.PlanarCode.xChecks.all fun (s : List ObeliskV6.Bridges.PlanarCode.Edge) =>
+        ObeliskV6.Bridges.PlanarCode.zChecks.any fun (t : List ObeliskV6.Bridges.PlanarCode.Edge) =>
+          ObeliskV6.Bridges.PlanarCode.sameSet (List.map ObeliskV6.Bridges.PlanarCode.phi s) t) =
+      true
+  ```
+- `ObeliskV6.Bridges.PlanarCode.phi_Z_to_X` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.PlanarCode.phi_Z_to_X :
+    (ObeliskV6.Bridges.PlanarCode.zChecks.all fun (s : List ObeliskV6.Bridges.PlanarCode.Edge) =>
+        ObeliskV6.Bridges.PlanarCode.xChecks.any fun (t : List ObeliskV6.Bridges.PlanarCode.Edge) =>
+          ObeliskV6.Bridges.PlanarCode.sameSet (List.map ObeliskV6.Bridges.PlanarCode.phi s) t) =
+      true
+  ```
+- `ObeliskV6.Bridges.PlanarCode.phi_logicals` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.PlanarCode.phi_logicals :
+    ObeliskV6.Bridges.PlanarCode.sameSet (List.map ObeliskV6.Bridges.PlanarCode.phi ObeliskV6.Bridges.PlanarCode.zBar)
+          ObeliskV6.Bridges.PlanarCode.xBar =
+        true ∧
+      ObeliskV6.Bridges.PlanarCode.sameSet (List.map ObeliskV6.Bridges.PlanarCode.phi ObeliskV6.Bridges.PlanarCode.xBar)
+          ObeliskV6.Bridges.PlanarCode.zBar =
+        true
+  ```
+- `ObeliskV6.Bridges.PlanarCode.phi_alone_not_symmetry` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.PlanarCode.phi_alone_not_symmetry :
+    (ObeliskV6.Bridges.PlanarCode.zChecks.any fun (t : List ObeliskV6.Bridges.PlanarCode.Edge) =>
+        ObeliskV6.Bridges.PlanarCode.overlap
+              (List.map ObeliskV6.Bridges.PlanarCode.phi (ObeliskV6.Bridges.PlanarCode.xCheck 0 0)) t %
+            2 ==
+          1) =
+      true
   ```
 
 ## Analysis

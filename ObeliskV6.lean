@@ -69,3 +69,4 @@ import ObeliskV6.Bridges.Information.ChiSquare
 import ObeliskV6.Cited.ZSMV
 import ObeliskV6.Bridges.Information.EntropicOrder
 import ObeliskV6.Analysis.Information.Shannon
+import ObeliskV6.Bridges.PlanarCode
