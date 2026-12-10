@@ -206,3 +206,4 @@ import ObeliskV6.Analysis.V1.WholeSystemExistence
 import ObeliskV6.Analysis.V1.WholeSystemFlow
 import ObeliskV6.Analysis.V1.WholeSystemRuns
 import ObeliskV6.Analysis.Substrate.PairingHalfTurn
+import ObeliskV6.Analysis.Substrate.PairingInvariants

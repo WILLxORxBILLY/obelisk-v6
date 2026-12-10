@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9364 theorems, 3102 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9412 theorems, 3110 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Theorems by part. A theorem here is any proved statement, including short helper steps, so
 one result is often many entries.
@@ -21,7 +21,7 @@ one result is often many entries.
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1646 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 346 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 288 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 336 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 131 |
 | Archive, kept checked: the Lean of obelisk v1 (`Analysis/V1/`) | 5814 |
 | Archive, kept checked: the Lean of obelisk-v3 (`Analysis/V3/`) | 939 |
@@ -74921,4 +74921,327 @@ Definitions locked: `recouplingOf`, `axisOp`, `mirrorOne`, `mirrorAxis`, `pairRo
     Obelisk.Substrate.pairRotation 0 1 (Obelisk.Substrate.meridianField Obelisk.Substrate.spin3Law μ p) =
         Obelisk.Substrate.meridianField Obelisk.Substrate.spin3Law μ p ↔
       p.r = 0
+  ```
+
+### ObeliskV6.Analysis.Substrate.PairingInvariants
+`ObeliskV6/Analysis/Substrate/PairingInvariants.lean`
+Definitions locked: `pairingField`, `pairingDir`, `boundaryProjector`, `twoChanLine`, `twoChanSecond`, `mirrorAxisLin`, `twoChanRepair`, `twoChanDim`.
+- `Obelisk.Substrate.pairingField_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingField_eq {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+    (p : Obelisk.Pt ℝ Θ) : Obelisk.Substrate.pairingField μ p = (1 - p.h) • 1 + p.r • Obelisk.Substrate.pairingDir μ p.θ
+  ```
+- `Obelisk.Substrate.pairingField_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingField_det {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+    (p : Obelisk.Pt ℝ Θ) : (Obelisk.Substrate.pairingField μ p).det = (1 - p.h) ^ 2 - p.r ^ 2
+  ```
+- `Obelisk.Substrate.pairingField_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingField_trace {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+    (p : Obelisk.Pt ℝ Θ) : (Obelisk.Substrate.pairingField μ p).trace = 2 * (1 - p.h)
+  ```
+- `Obelisk.Substrate.pairingField_apex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingField_apex {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+    (θ : Θ) : Obelisk.Substrate.pairingField μ (Obelisk.apex θ) = 0
+  ```
+- `Obelisk.Substrate.inInterior_iff_det_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.inInterior_iff_det_pos {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ) (hh0 : 0 ≤ p.h)
+    (hh1 : p.h < 1) (hr0 : 0 ≤ p.r) : Obelisk.InInterior p ↔ 0 < (Obelisk.Substrate.pairingField μ p).det
+  ```
+- `Obelisk.Substrate.onLateralInterface_iff_det_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.onLateralInterface_iff_det_zero {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ) (hh0 : 0 ≤ p.h)
+    (hh1 : p.h < 1) (hr0 : 0 ≤ p.r) : Obelisk.OnLateralInterface p ↔ (Obelisk.Substrate.pairingField μ p).det = 0
+  ```
+- `Obelisk.Substrate.isCell_iff_det_nonpos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.isCell_iff_det_nonpos {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ) (hh1 : p.h < 1)
+    (hr0 : 0 ≤ p.r) (hr1 : p.r ≤ 1) : Obelisk.IsCell p ↔ (Obelisk.Substrate.pairingField μ p).det ≤ 0
+  ```
+- `Obelisk.Substrate.boundaryProjector_idem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.boundaryProjector_idem {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (θ : Θ) :
+    Obelisk.Substrate.boundaryProjector μ θ * Obelisk.Substrate.boundaryProjector μ θ =
+      Obelisk.Substrate.boundaryProjector μ θ
+  ```
+- `Obelisk.Substrate.boundaryProjector_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.boundaryProjector_trace {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (θ : Θ) :
+    (Obelisk.Substrate.boundaryProjector μ θ).trace = 1
+  ```
+- `Obelisk.Substrate.boundaryProjector_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.boundaryProjector_det {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (θ : Θ) :
+    (Obelisk.Substrate.boundaryProjector μ θ).det = 0
+  ```
+- `Obelisk.Substrate.pairingField_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingField_boundary {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ)
+    (hp : Obelisk.OnLateralInterface p) :
+    Obelisk.Substrate.pairingField μ p = (2 * (1 - p.h)) • Obelisk.Substrate.boundaryProjector μ p.θ
+  ```
+- `Obelisk.Substrate.pairingDir_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingDir_mul_self {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+    (θ : Θ) : Obelisk.Substrate.pairingDir μ θ * Obelisk.Substrate.pairingDir μ θ = 1
+  ```
+- `Obelisk.Substrate.pairingDir_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingDir_trace {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+    (θ : Θ) : (Obelisk.Substrate.pairingDir μ θ).trace = 0
+  ```
+- `Obelisk.Substrate.pairingDir_commute` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingDir_commute {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+    (p : Obelisk.Pt ℝ Θ) :
+    Obelisk.Substrate.pairingDir μ p.θ * Obelisk.Substrate.pairingField μ p =
+      Obelisk.Substrate.pairingField μ p * Obelisk.Substrate.pairingDir μ p.θ
+  ```
+- `Obelisk.Substrate.pairingField_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingField_swap {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+    (p : Obelisk.Pt ℝ Θ) :
+    Obelisk.Substrate.pairingField μ (Obelisk.swap p) =
+      Obelisk.Substrate.pairingDir μ p.θ * Obelisk.Substrate.pairingField μ p
+  ```
+- `Obelisk.Substrate.pairingField_swap_jordan` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingField_swap_jordan {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ) :
+    Obelisk.Substrate.pairingField μ (Obelisk.swap p) =
+      (1 / 2) •
+        (Obelisk.Substrate.pairingDir μ p.θ * Obelisk.Substrate.pairingField μ p +
+          Obelisk.Substrate.pairingField μ p * Obelisk.Substrate.pairingDir μ p.θ)
+  ```
+- `Obelisk.Substrate.twoChanLine_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanLine_eq (d : ℝ) : Obelisk.Substrate.twoChanLine d = d • Obelisk.Substrate.chanOne
+  ```
+- `Obelisk.Substrate.twoChanSecond_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanSecond_eq (d : ℝ) :
+    Obelisk.Substrate.twoChanSecond d = (d ^ 2 - 1) • Obelisk.Substrate.chanOne - Obelisk.Substrate.chanPsi
+  ```
+- `Obelisk.Substrate.pairingOp_twoChanLine` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_twoChanLine (d : ℝ) :
+    Obelisk.Substrate.pairingOp (Obelisk.Substrate.twoChanLine d) = !![d, 0; 0, 0]
+  ```
+- `Obelisk.Substrate.pairingOp_twoChanSecond` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_twoChanSecond (d : ℝ) :
+    Obelisk.Substrate.pairingOp (Obelisk.Substrate.twoChanSecond d) = !![d ^ 2 - 1, 0; 0, -1]
+  ```
+- `Obelisk.Substrate.twoChanLine_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanLine_sq (d : ℝ) :
+    Obelisk.Substrate.spin3Law.mul (Obelisk.Substrate.twoChanLine d) (Obelisk.Substrate.twoChanLine d) =
+      Obelisk.Substrate.spin3Law.e + Obelisk.Substrate.twoChanSecond d
+  ```
+- `Obelisk.Substrate.twoChanLine_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanLine_mul_self (d : ℝ) :
+    Obelisk.Substrate.spin3Law.mul (Obelisk.Substrate.twoChanLine d) (Obelisk.Substrate.twoChanLine d) =
+      d • Obelisk.Substrate.twoChanLine d
+  ```
+- `Obelisk.Substrate.twoChanSecond_mul_line` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanSecond_mul_line (d : ℝ) :
+    Obelisk.Substrate.spin3Law.mul (Obelisk.Substrate.twoChanSecond d) (Obelisk.Substrate.twoChanLine d) =
+      (d ^ 2 - 1) • Obelisk.Substrate.twoChanLine d
+  ```
+- `Obelisk.Substrate.twoChanLine_norm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanLine_norm (d : ℝ) : Obelisk.Substrate.spin3Law.norm (Obelisk.Substrate.twoChanLine d) = 0
+  ```
+- `Obelisk.Substrate.twoChanSecond_norm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanSecond_norm (d : ℝ) :
+    Obelisk.Substrate.spin3Law.norm (Obelisk.Substrate.twoChanSecond d) = -(d ^ 2 - 1)
+  ```
+- `Obelisk.Substrate.recouplingOf_eq_axisOp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.recouplingOf_eq_axisOp (d s : ℝ) :
+    Obelisk.Substrate.recouplingOf d s = Obelisk.Substrate.axisOp (1 / d) (s / d)
+  ```
+- `Obelisk.Substrate.mirrorAxis_involutive` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorAxis_involutive (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.mirrorAxis u v (Obelisk.Substrate.mirrorAxis u v x) = x
+  ```
+- `Obelisk.Substrate.mirrorAxis_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorAxis_mul (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x y : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.mirrorAxis u v (Obelisk.Substrate.spin3Law.mul x y) =
+      Obelisk.Substrate.spin3Law.mul (Obelisk.Substrate.mirrorAxis u v x) (Obelisk.Substrate.mirrorAxis u v y)
+  ```
+- `Obelisk.Substrate.recoupling_axis_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.recoupling_axis_unit (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) : (1 / d) ^ 2 + (s / d) ^ 2 = 1
+  ```
+- `Obelisk.Substrate.twoChanRepair_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanRepair_apply (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x =
+      Obelisk.Substrate.mirrorAxis (1 / d) (s / d) x
+  ```
+- `Obelisk.Substrate.pairingOp_twoChanRepair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_twoChanRepair (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1)
+    (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairingOp
+        ((Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x) =
+      Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.pairingOp x * Obelisk.Substrate.recouplingOf d s
+  ```
+- `Obelisk.Substrate.twoChanRepair_isAut` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanRepair_isAut (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    Obelisk.Substrate.IsAut Obelisk.Substrate.spin3Law (Obelisk.Substrate.twoChanRepair d s hd hs)
+  ```
+- `Obelisk.Substrate.twoChanRepair_chanOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanRepair_chanOne (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    (Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3)
+        Obelisk.Substrate.chanOne =
+      (1 / 2, (2 / d ^ 2 - 1) / 2, 2 * s / d ^ 2 / 2)
+  ```
+- `Obelisk.Substrate.twoChanRepair_chanPsi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanRepair_chanPsi (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    (Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3)
+        Obelisk.Substrate.chanPsi =
+      (1 / 2, -(2 / d ^ 2 - 1) / 2, -(2 * s / d ^ 2) / 2)
+  ```
+- `Obelisk.Substrate.twoChan_axis_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChan_axis_unit (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    (2 / d ^ 2 - 1) ^ 2 + (2 * s / d ^ 2) ^ 2 = 1
+  ```
+- `Obelisk.Substrate.mirrorAxis_eq_repair_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorAxis_eq_repair_conj (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1)
+    (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.mirrorAxis (2 / d ^ 2 - 1) (2 * s / d ^ 2) x =
+      (Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3)
+        (Obelisk.Substrate.mirrorOne
+          ((Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x))
+  ```
+- `Obelisk.Substrate.two_rootHalf_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.two_rootHalf_sq : (2 * Obelisk.Substrate.rootHalf) ^ 2 = 2
+  ```
+- `Obelisk.Substrate.twoChanLine_ising` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanLine_ising :
+    Obelisk.Substrate.twoChanLine (2 * Obelisk.Substrate.rootHalf) = Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.N
+  ```
+- `Obelisk.Substrate.twoChanSecond_ising` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanSecond_ising :
+    Obelisk.Substrate.twoChanSecond (2 * Obelisk.Substrate.rootHalf) =
+      Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.eta
+  ```
+- `Obelisk.Substrate.inv_two_rootHalf` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.inv_two_rootHalf : 1 / (2 * Obelisk.Substrate.rootHalf) = Obelisk.Substrate.rootHalf
+  ```
+- `Obelisk.Substrate.recouplingOf_ising` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.recouplingOf_ising :
+    Obelisk.Substrate.recouplingOf (2 * Obelisk.Substrate.rootHalf) 1 = Obelisk.Substrate.recoupling
+  ```
+- `Obelisk.Substrate.twoChanRepair_ising` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanRepair_ising (hd : 2 * Obelisk.Substrate.rootHalf ≠ 0)
+    (hs : 1 ^ 2 = (2 * Obelisk.Substrate.rootHalf) ^ 2 - 1) (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.twoChanRepair (2 * Obelisk.Substrate.rootHalf) 1 hd hs :
+          Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3)
+        x =
+      (Obelisk.Substrate.repair : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x
+  ```
+- `Obelisk.Substrate.twoChanDim_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanDim_sq (n : ℕ) : Obelisk.Substrate.twoChanDim n ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑n : ℝ))
+  ```
+- `Obelisk.Substrate.twoChanDim_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanDim_pos (n : ℕ) (hn : 3 ≤ n) : 0 < Obelisk.Substrate.twoChanDim n
+  ```
+- `Obelisk.Substrate.twoChanDim_exists_s` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanDim_exists_s (n : ℕ) (hn : 3 ≤ n) :
+    ∃ (s : ℝ), 0 ≤ s ∧ s ^ 2 = Obelisk.Substrate.twoChanDim n ^ 2 - 1
+  ```
+- `Obelisk.Substrate.twoChanDim_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanDim_four : Obelisk.Substrate.twoChanDim 4 ^ 2 = 2
+  ```
+- `Obelisk.Substrate.twoChanAxis_cos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanAxis_cos (n : ℕ) (hn : 3 ≤ n) :
+    (2 / Obelisk.Substrate.twoChanDim n ^ 2 - 1) * (1 + Real.cos (2 * Real.pi / (↑n : ℝ))) =
+      -Real.cos (2 * Real.pi / (↑n : ℝ))
+  ```
+- `Obelisk.Substrate.twoChanAxis_not_rational` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanAxis_not_rational (n : ℕ) (hn : 5 ≤ n) (h6 : n ≠ 6) (h10 : n ≠ 10) (a b : ℕ) (hb : 0 < b) :
+    2 / Obelisk.Substrate.twoChanDim n ^ 2 - 1 ≠ Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ))
   ```

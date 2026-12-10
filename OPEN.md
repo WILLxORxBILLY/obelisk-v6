@@ -38,9 +38,43 @@ says the same.
   `repair_channels`). The Ising fusion rules hold in the law with `1 ↦ e`, `ψ ↦ σ_z`,
   `N ↦ √2 · chanOne`, and `N` lies on the boundary (`ising_fusion_in_law`, `isingElt_norm`).
   Taken from the literature, not proved: the dimension count of the pairing space and the
-  recoupling matrix. Next to build: any line with two fusion channels in place of Ising's `N`; the
-  swap of the two fields as an operator on the pairing space; the cells as operators; the same
-  with complex recoupling data, where the law is the four-dimensional one of `abelian_needed`.
+  recoupling matrix. Next to build: the same with complex recoupling data, where the law is the
+  four-dimensional one of `abelian_needed`.
+- The invariants as operators on the pairing space (`Analysis.Substrate.PairingInvariants`,
+  part 1). `pairingField μ p` is a point of `Obelisk/Primitives.lean` sent through
+  `meridianField` and `pairingOp`; the chart `μ` is the only choice. **Proved:** its determinant
+  is `(1 − h)² − r²` and its trace is `2(1 − h)`; the point `A` is the zero operator. For a point
+  below `A` with `r ≥ 0`: it is in the interior field exactly when the determinant is positive
+  (`inInterior_iff_det_pos`), on the boundary exactly when the determinant is zero
+  (`onLateralInterface_iff_det_zero`), and, when also `r ≤ 1`, a cell exactly when the
+  determinant is at most zero (`isCell_iff_det_nonpos`). On the boundary the operator is
+  `2(1 − h)` times a projector of trace 1 and determinant 0 (`pairingField_boundary`,
+  `boundaryProjector_idem`, `boundaryProjector_trace`, `boundaryProjector_det`). The swap of the
+  two fields is left multiplication by the operator of the meridian's direction, which squares to
+  the identity and has trace 0 (`pairingField_swap`, `pairingDir_mul_self`, `pairingDir_trace`);
+  the two operators commute, so this is also the symmetrised product
+  (`pairingField_swap_jordan`). **Next:** a cell together with its two setpoints as three
+  operators (the cell and the two boundary projectors).
+- Any line with two fusion channels (`Analysis.Substrate.PairingInvariants`, part 2). For a line
+  `X` with `X ⊗ X = 1 + Y` and quantum dimension `d`: with `X ↦ d · chanOne` and `Y ↦` the
+  operator that is `d² − 1` on the channel `1` and `−1` on the other, `X ∘ X = e + Y`,
+  `Y ∘ X = (d² − 1) X`, `X` lies on the emergent boundary and the norm of `Y` is `−(d² − 1)`
+  (`twoChanLine_sq`, `twoChanSecond_mul_line`, `twoChanLine_norm`, `twoChanSecond_norm`).
+  Changing which endpoints go together is conjugation by `recouplingOf d s`, an automorphism of
+  the law that carries the two channels to the idempotents of the meridian with direction
+  `(2/d² − 1, 2s/d²)` (`pairingOp_twoChanRepair`, `twoChanRepair_isAut`,
+  `twoChanRepair_chanOne`); the mirror of the second pairing is the mirror of the first carried
+  over by it (`mirrorAxis_eq_repair_conj`), so `pairRotation (2/d² − 1) (2s/d²)` is the product
+  of the two pairing mirrors of the line. The Ising line is the case `d = 2√(1/2)`, `s = 1`
+  (`twoChanLine_ising`, `recouplingOf_ising`, `twoChanRepair_ising`). In the family
+  `d = 2cos(π/n)`: `d² = 2 + 2cos(2π/n)` (`twoChanDim_sq`), `n = 4` is the Ising line
+  (`twoChanDim_four`), and for `n ≥ 5` other than 6 and 10 the cosine `2/d² − 1` is not the
+  cosine of a rational multiple of `π` (`twoChanAxis_not_rational`). Taken from the literature,
+  not proved: the dimension of the pairing space, the recoupling matrix `recouplingOf d s`, and
+  that the lines with `d = 2cos(π/n)` exist. The assignment `X ↦ d · chanOne` gives the rule
+  `X ⊗ X = 1 + Y` and the dimensions; it is not a map of the whole fusion ring of the line.
+  **Next:** the levels `n = 6, 10` and the infinite order of the rotation in terms of
+  `twoChanDim` (with `PairingInfinite` when it lands).
 
 - The two pairing mirrors (`Analysis.Substrate.PairingMirrors`): for a line with two fusion
   channels and quantum dimension `d`, each way of pairing four endpoints gives a mirror of the emergent boundary,
