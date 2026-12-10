@@ -55,9 +55,18 @@ says the same.
   cosine of any rational multiple of `π`. So at every level `k = n − 2 ≥ 3` other than 4 and 8 the
   two mirrors generate no finite group. First found by exact computation at `k = 3..40, 46, 58`
   (`~/Developer/lean-push/pairing-mirrors`, the conjecturer bot's claim, run at levels it did not
-  use). **Next:** the levels `k = 4, 8`, where the cosine of the double angle is `−7/9` and `−3/5`
-  (rational and not in `{0, ±1/2, ±1}`); and the same statement as "no power of `pairRotation` is
-  the identity". With those, in this family only the Ising line gives the emergent boundary a finite symmetry.
+  use). **Proved for every `n ≥ 5`** (`Analysis.Substrate.PairingInfinite`): the two levels left out,
+  `n = 6` and `n = 10`, by Niven's theorem of Mathlib (the cosine is `−1/3` at `n = 6`; at
+  `n = 10` the cosine of the double angle is `−3/5`) (`cos_rational_angle_ne_six`,
+  `cos_rational_angle_ne_ten`, `cos_rational_angle_ne_all`); and the statement on the operator: no
+  positive power of the product of the two mirrors is the identity of `Spin3`
+  (`pairRotation_iterate_ne_id`; in the group of linear equivalences,
+  `pairRotationEquiv_pow_ne_one`, `orderOf_pairRotationEquiv`). Both mirrors are involutions and
+  automorphisms of `spin3Law`, the first conjugates their product to its inverse
+  (`mirrorOne_conj_pairRotation`), and the subgroup they generate is infinite
+  (`pairingMirrors_closure_infinite`). So in this family the levels with a finite group of
+  pairing mirrors are `n = 3` (one channel) and `n = 4` (the Ising line). Not written: the
+  isomorphism of that subgroup with `DihedralGroup 0`.
 - The Ising half-turn (`Analysis.Substrate.PairingHalfTurn`): the product of the two Ising pairing
   mirrors is `x ↦ 2 τ(x) e − x` on the law, and an element times its image is `q(x) e`
   (`pairRotation_ising_eq_conj`, `mul_pairRotation_ising`). It exchanges the projectors onto the
@@ -74,6 +83,20 @@ says the same.
   infinite order.
 
 ## About the invariants
+- **Proved** (`Readings.IntervalCochains`): the boundary's intervals form a cochain complex. Cells
+  are arrows between cut points (1-cochains); flat is coboundary with no antisymmetry assumed
+  (`gradient_iff_triangles`, `flat_iff_coboundary`), for bits too (`bit_flat_iff_coboundary`),
+  with the kernel of `δ` the global flip (`bit_potential_unique`); the flat Shadow landing misses
+  exactly the circulations (`shadow_kernel_iff`); Shadow and two points together miss exactly
+  `EndpointKernel`'s squares (`both_landings_iff_squares`). The Games lane uses
+  `gradient_iff_triangles` as its triangle-sum criterion (a results table is transitive exactly
+  when every triangle sum vanishes). **Next:** the two-points kernel's complement `U_m` and the
+  one field both landings see, `(−1)^i + (−1)^j` (v1 S3); gain holonomies as cycle sums (`Obelisk.EndpointGains`
+  generalised: `∏ p_e^{c_e}` gain-invariant iff `c` is a cycle).
+- **Proved** (`Bridges.KramersWannierSeams`): the prefix `Z j = X 0 ⊕ … ⊕ X (j−1)` has the seams
+  as its coboundary, an interval's `xor` is the `xor` of its endpoints, and the map is a bijection;
+  `X_j D = D Z_j Z_{j+1}` for the defect `Fusion.KramersWannier.D` on 3 and 4 sites. **Next:** the
+  same for every `N` (not by `decide`).
 - `Obelisk.Readings.CellPermanent` and `CellRadical` prove that on tables of total zero on the
   cells, the null directions of `σ₂` are exactly the multiples of `hook`, for every `n ≥ 3`, and
   that over all tables on the cells they are exactly the combinations of `topRow` and `hook`. The
@@ -150,9 +173,9 @@ says the same.
   entropy. That the loss is the entropy the fold adds is the standard qubit identity, not a
   theorem here. The two numeric values (`0.143156` and `0.176398` bits) are a check in the module
   header, not theorems.
-- `Analysis.Substrate` (18 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+- `Analysis.Substrate` (20 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
   `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
-  `PrimitivesBridge`, `Necessity`, `BoundarySymmetry`, `PairingSpace`, `PairingMirrors`, `PairingOrder`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
+  `PrimitivesBridge`, `Necessity`, `BoundarySymmetry`, `PairingSpace`, `PairingMirrors`, `PairingOrder`, `PairingHalfTurn`, `PairingInfinite`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
   `QuadraticLaw E` (`x² = 2τ(x)x − q(x)e`), it proves `u ∘ v ∈ ℝ e` on `ker τ`,
   positive-definiteness of the trace bilinear form, operator-trace identity
   `Tr(L_{x ∘ y}) = dim E · metric` (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`,
@@ -213,6 +236,36 @@ says the same.
   averaging). The equivalence with the parallelogram law for `N²`, and the converse, are not in
   Lean either.
 
+## Games between the two fields
+
+Proved (`Obelisk/Readings/Games/`, core only):
+- `Tables`: game tables; zero-sum, common-interest and gradient tables; exact potentials. The
+  cocycle criterion `gradient_iff_cocycle`: a table is a gradient exactly when every triangle sum
+  vanishes (the full simplex has no first cohomology). A zero-sum symmetric game has an exact
+  potential exactly when its table is a gradient. Rock–paper–scissors is the smallest table with
+  a cyclic part (`rps_not_gradient`, `two_strategies_gradient`).
+- `Swap`: each field chooses a setpoint depth; the play is a point and the boundary is the set of
+  plays where the two choices agree. A payoff is zero-sum between the fields exactly when it is odd
+  under the swap `Φ`, of common interest exactly when it is even, and every payoff splits uniquely
+  into the two. A zero-sum game is a draw on the boundary. Join with `EndpointKernel`: a zero-sum
+  table is fixed by its endpoint totals exactly when it is a gradient, so the totals see the
+  transitive part and lose the cyclic part.
+- `Split`: every zero-sum table on `n` strategies is its rating's gradient plus a cyclic part with
+  zero row sums, the two orthogonal; triangle sums read only the cyclic part.
+
+Next:
+- The replicator flow of a zero-sum game conserves the relative entropy to an interior rest point
+  (Mathlib side, `ObeliskV6/Analysis/Games/`). It needs a relative entropy; it uses the
+  Information lane's definition once that is on `main`.
+- The measure-or-guess game: the guess payoff `|D|` and the measure payoff `Obelisk.BaseNorm`'s
+  `max(|D|, k|v|)`; the value of measuring is zero exactly on the convex cone, so on exterior sites
+  exactly on the boundary, and the boundary is the rest set of the replicator on {measure, guess}.
+- An evolutionarily stable set for the two-port game, with swap-covariance, as an exact
+  certificate under `engine/games/`.
+- Replicator step as Bayes' rule; Kelly growth as a channel rate.
+- When the Sandwich lane's cochain complex on the boundary's intervals is on `main`, restate the
+  cocycle criterion on it.
+
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule
@@ -266,6 +319,46 @@ says the same.
     4. **Outer-layer deletion as an induction step.** **Outer-layer deletion is not an induction step** (`exact over Q at sizes` `n = 4, 5, 6`, `g = 0`; `engine/arena/check_certs.py` `check_outer_layer_deletion_fails`): deleting every site with an index `n − 1` does not leave `Cone3D(n − 1)`. Off the diagonal the inner block of `L_0` equals the smaller generator, so no scalar can repair it, and on the inner face the diagonals differ by the deleted link (at `n = 4`, site `("E", 2, 0)`: `−3` against `−9/5`). The Schur complement of the outer block adds return paths between non-neighbours (into `("I", 0, n − 2)` from `("I", 2, n − 2)`: `16/159` at `n = 4`, `104/3033` at `n = 5`, against `0`). The inner bins of the sensor still read outer sites. Not proved for every `n`.
     5. **Radial chain modes as eigenvectors of the grid.** **The free radial chain's modes (the Legendre recurrence) are not eigenvectors of `Cone3D`** (exact at `n = 4`, `g = 0, 1, 4`, symbolic in the eigenvalue; `check_legendre_not_eigenbasis`): lift a non-constant mode of the free radial chain to the grid as a density of radius alone, with eigenvalue `λ ≠ 0`. At the interior half of the cell at `A`, `("I", 0, 0)`, which has no radial link, the lift is nonzero and `L u = 0`; at `("E", 0, 0)` the rate is `λ`, and at `("I", 0, 1)` it is `(1 + g) λ`. So the lift is not an eigenvector at any of the three partner strengths. Off the diagonal the radial departure rates do equal the free chain's; on a diagonal half they are twice it.
     6. **Moving primes to separate the sheet spectra.** **A prime in `(n, 2n − 1]` does not separate the two sheet spectra, by Newton-polygon slopes or by residues** (`exact over Q at sizes` `n = 3..25`, `g = 0`; `engine/arena/certs/s2/newton_probe.py`, `REPORT.md` and log beside it; `n = 3, 4, 5` rerun by `check_certs.py` `check_s2_bertrand_prime_route_fails`). The kill rules were written into the script before its first run. Write `f_E = χ(L_E)/x`, `f_I = χ(L_I^T)/x`. *Slopes:* at every `n` in `3..25` and every prime `p` in `(n, 2n − 1]` (83 pairs), both `f_E` and `f_I` have roots of `p`-adic valuation `−1` and roots of valuation `0`, so no such prime separates the two root sets by valuation. First witness `n = 3`, `p = 5`: root valuations `{−1: 2, 0: 2, 1: 1}` on `f_E` and `{−1: 1, 0: 4}` on `f_I`. The different powers of `p` in the denominators recorded in obstruction 3 (`5²` against `5¹`) are these counts; they are not a separation. *Residues:* at 73 of the 83 pairs the residual polynomials at valuation `0` have a common factor over `F_p` (at `n = 3`, `p = 5`: both numerators have the root `−1` modulo 5). The 10 pairs where every shared valuation has coprime residual polynomials all have `p = 2n − 1` (`n = 6, 7, 9, 10, 12, 15, 16, 19, 22, 24`); `p = 2n − 1` is prime and still fails at `n = 3, 4, 21`; and at every `n` with `2n − 1` composite (`5, 8, 11, 13, 14, 17, 18, 20, 23, 25`) no prime in the interval works. This is not obstruction 1: there one prime was fixed for all `n`; here the prime moves with `n`. What would reopen it: an invariant finer than the first-order residue at one prime, or a different family of primes. Not proved for every `n`.
+
+## Dynamics: indivisible processes (Barandes)
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Divisible`).** A stochastic table on a finite set,
+  a process given by its tables, *divisible* (every earlier time joined to every later one by a
+  stochastic table), *indivisible*, and *semigroup*; a semigroup of stochastic tables is divisible
+  (`Semigroup.divisible`), one table iterated is a semigroup (`iterate_semigroup`). What an earlier
+  table has forgotten (two equal columns) no table brings back (`no_join_of_columns`). The 2×2 law:
+  `sym2 a · sym2 b = sym2 (ab)` and `sym2 μ₁ → sym2 μ₂` is divisible exactly when `μ₂ = c μ₁` with
+  `|c| ≤ 1` (`sym2_divides_iff`). The two-cell witness (v3 canon 4.7): `I → [[½,½],[½,½]] → swap`,
+  every table stochastic, no table at all joins the last two (`twoCell_indivisible`); its divisible
+  counterpart `k ↦ sym2 (r^k)` (`geomProcess_divisible`); the classical four-state cycle with labels
+  `0,0,1,1` reproduces all three tables (`cycle_reproduces`) while its hidden process is divisible.
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.PooledReading`).** On `FlatMeridian(n)` the pooled
+  reading is a semigroup of its own (`flat_reading_semigroup`, from `flat_iter_autonomous`) and
+  closes (`R L = M R`, `flat_reading_closes`). On `Cone3D(n)`, every `n ≥ 2`, `g = 0`, two states
+  share a reading and not the next one, so no map `M`, linear or not, has `R L₀ = M R`
+  (`cone_no_reading_step`).
+- **Proved in Lean core (`ObeliskV6.Bridges.DefectShadow`).** The Kramers–Wannier defect at 3 and 4
+  sites: the shadow `|V|²` of `V = 2^{−N/2} D` is uniform, the shadow `½|V²|²` of `V² = (1 + η)T`
+  is not, so no table joins them and the shadow process `1, |V|², ½|V²|²` is indivisible
+  (`defect_shadow_indivisible_three/four`); the invertible `η` divides (`eta_shadow_divides_*`).
+  The defect's shadow carries no information at one time; its memory is in the lag.
+- **Exact certificate (`engine/dynamics/divider.py`, gate `engine/dynamics/check.py`).** With the
+  rational step `P = I + hL` in place of `e^{tL}`, the read process `G(k) = R P^k J` and its only
+  candidate divider `G(t) G(s)^{-1}`, all in `Fraction`: pooled reading and fold both divisible on
+  `FlatMeridian` (n = 4; pooled also n = 8), both indivisible on `Cone3D` (n = 4: pooled entry
+  ≈ −0.0078, fold ≈ −1.52; n = 8 pooled ≈ −0.0019 at `h = 1/32`, s = 32, t = 36; exact fractions in
+  `certs/divider.json`). Rivals: `Cone3DExactArea` and `MatchedCylinder` are indivisible for both
+  readings, `OrderedTableHalfDiagonal` divisible for both, `WeightedTable` indivisible pooled and
+  divisible folded. So the indivisibility separates the flat host from the curved and two-rate
+  hosts, not the cone from the cylinder. The fold's fibre `(0,1)` partners escape at rates `4` and
+  `3` on `Cone3D(n)` for `n = 3..8` (`3` and `5/3` at `n = 2`); every fibre's rates agree on
+  `FlatMeridian`.
+- **Next.** The escape rates `4` and `3` in Lean for every `n ≥ 3`, with "a fibre-supported
+  intertwining kernel with `0 < w < 1` needs equal rates", so the fold is not Markov under any
+  nondegenerate preparation at any size. The two exits where the fold is memoryless (weight `r²`,
+  angular order `½`) as a residual identity. The entropy test for strong lumpability and closure ⇔
+  lumpability with the coarsest closed partition; the entropy it needs (`H(Z_{t+1}|Z_t)`,
+  `H(Z_{t+1}|X_t)`, strict concavity of `−x log x`) is the Information lane's, used from there.
+  The continuous-time divider of `e^{tL}` (not rational): an interval-certified bound.
 
 ## Cited, with no Lean statement
 - `Cocycles.Z3`: that `h` is the boundary associator of Kapustin–Saulina §5.3.
@@ -332,10 +425,43 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - Which braided structures on ℤ/2 are symmetric, and the one fermion: now in Lean
   (`Cocycles.SymmetricZ2`, from a 6 December report on arXiv:2411.05907 Theorem B). Theorem B
   itself stays cited.
-- *Candidate*: if the boundary continued past `A`, the mirror would become a two-branch line of
-  quantum dimension 2 (Bhardwaj–Tachikawa, §5.3, as read in the v5 notes). The group theory it
-  rests on is in Lean (`Readings.MeridianSymmetry`: the order-8 reflection group, the half-turn
-  subgroup not normal, the three double cosets of sizes 2, 2, 4); the line itself is not.
+- **Proved** (`Bridges.MirrorFusion`): on the half-turn quotient the mirror is the dimension-2
+  line of `Rep(D₄)`. With `L f = f ∘ s1 + f ∘ (s1 sy)` on half-turn-even functions,
+  `L² = 2(1 + T_{sx})` (`mirror_square`), and `1, T_{sx}, T_{sy}, T_c, L` represent the whole
+  fusion ring `Fusion.tyKlein` (Tambara–Yamagami over `ℤ/2 × ℤ/2`, `m ⊗ m = 1 + a + b + ab`;
+  `rep_D4`). At a point off the axis exactly one branch lies below `A` (`one_branch_below_A`): the
+  body stopping at `A` is what makes the mirror single-valued on it. Source: v3 seat-07 report T4
+  (5 Dec). **Next:** the same operator on the grid `Cone3D(n)` continued above `A`, and its
+  commutator with the grid's generator against the sealed-cylinder rival (the seat-07 report's
+  step 2); the twisted sector (`b = T_{sy}` acting as `−1`), where the other irreducible
+  representations of the ring live.
+- **Toward the fusion 2-category** (`Cited.FusionTwo`, `Bridges.TwoCategory`). A pointed datum is
+  the case `A = Vect`, `H = 1` of Theorem A of arXiv:2411.05907 (quoted verbatim in the module): a
+  finite group `G` and a class `π ∈ H⁴(BG, ℂ×)`, which by Example 1.6 gives `2Vect^π_G`. The datum
+  `(ℤ/2 × ℤ/2, π)` of `Cocycles.Z2xZ2` has nonzero class (`klein_nontrivial`). Under Corollary E
+  (components ↔ double cosets `H\G/H`), the inclusion `⟨sy⟩ ↪ D₄` of `MeridianSymmetry` gives three
+  connected components (`meridian_components`); the mirror's line lives in the `wall` component.
+  **What the first model needs:** (1) the 2-category itself: objects `G`-graded, 1-morphisms
+  graded vector spaces, the associator 2-cell from `π` and the pentagonator checked as the
+  4-cocycle condition, all as finite data `decide` can close; (2) a choice of `G` read off the
+  boundary (the Klein group, the normalizer of the half-turn, is the candidate) and of `π`;
+  (3) the inclusion `H ↪ G` with `H = ⟨sy⟩` and the homotopy between the anomaly of `ρ` and
+  `π|_H` (Theorem A's last datum), which fixes which `π` are allowed; (4) the fusion rules of
+  Corollary E's components, to compare with `Bridges.MirrorFusion.rep_D4`.
+- The fold as a condensation defect: `C² = |G| C` in the group ring is already
+  `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
+  `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
+  defect up to translation. **Next:** the (d, q) rule for half gauging (Shao, arXiv:2308.00747
+  eq. 6.8) as a cited statement; `Bridges.Exchange` joined to the planar code (Φ with Hadamard is
+  e–m duality), as an exact certificate at `L = 3`.
+- **Proved** (`Fusion.Rings`): one interface for fusion rings (unit, duality, based, associative,
+  Frobenius reciprocity, each a Boolean check closed by `decide`), with the shared test rings
+  `Vec(ℤ/n)` (`n ≤ 5`), Ising, Fibonacci, `Rep(S₃)`, `TY(ℤ/n)` (`n ≤ 5`) and `TY(ℤ/2 × ℤ/2) =
+  Rep(D₄)`. Ising's encodings in `Fusion.Ising` and `Readings.NonInvertibility` are one ring
+  (`Fusion.ising_agrees`, `Bridges.FusionRings.ising_two_encodings`; it is `TY(ℤ/2)`,
+  `ising_eq_ty`), and every fusion ring is a `FusionRules`, with the two notions of invertible
+  equal (`Bridges.FusionRings.pairingDim_eq_one_iff_invertible`). **Next:** `TY(A)` and `Vec(A)`
+  for every `n` (not case by case); the quantum dimensions as a character of each ring.
 - Bulk from boundary through the enriched centre (arXiv:2606.19137), and the question whether two
   histories with the same boundary shape that a later probe tells apart are the same state.
 - The entropic order parameter of JHEP06(2026)083. Its fusion data is cited in `Fusion.Ising` and
@@ -382,7 +508,8 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - Arena tests named but not run: a polarity ring at two depths; one interior–exterior link at the
   cell at `A` against mid-boundary (`1/n` against `1/log n`); refinement toward `A` for the exponent
   `4.405`; the fold in the angular sectors `m = 1/2, 0, 3/2`.
-- The fold as `|M|` in the matrix chart; the folded heat table is indivisible (Barandes's sense);
+- The fold as `|M|` in the matrix chart; the folded heat table is indivisible (Barandes's sense;
+  exact at `n = 4` for the rational step, see "Dynamics");
   no partner split makes the fold Markov, and the residual is a difference of inverse-square
   potentials; the two exceptions are weight `r²` and angular order `1/2` (a sign flip once round
   the axis).
@@ -575,9 +702,15 @@ Paths are under `tree/` on that branch.
   lumpability (ESTABLISHED LITERATURE). The continuum kernel of `B` is the functions of the
   spherical radius, which agrees with v6's "fold-safe class = functions of distance from `A`"
   above. On the grid: dark modes lie on an algebraic hypersurface in the weights `q`; at `n = 3`
-  it is exactly `Δ²q = 0` (*computed*, exact gcd). *Conjecture* (supported at `n = 4, 5`, 82/82):
-  sign-definite discrete curvature of `q` forces `ker B = constants`; "not affine" is not enough
-  for `n ≥ 4`. The dimension count rules out full rank in the single-diagonal model.
+  it is exactly `Δ²q = 0` (*computed*, exact gcd). Sign-definite discrete curvature of `q` forcing
+  `ker B = constants` has a **hand proof** for every `n ≥ 3` on the equal-half split-diagonal
+  stencil (v5 `origin/main:reviews/research-frontiers/folding-dual-proof.md`, 4 Dec, re-derived
+  independently in `folding_dual.py`): pass to currents on the unit-square faces, where the face
+  form is `xᵀKx = Σ_{i<j}(tᵢ − tⱼ) x_{ij}²` with `tᵢ = q_{i+1} − qᵢ`, definite when the slopes are
+  strictly monotone; affine `q` leaves `1 + ⌊(n−1)/2⌋` dark. "Not affine" is not enough for
+  `n ≥ 4`. **Next:** show the Downloads report's single-diagonal model is the same operator as the
+  equal-half model, then put the face identity in core Lean; its faces are the 2-cells of
+  `Readings.IntervalCochains`. The dimension count rules out full rank in the single-diagonal model.
 - Cone-shadow audit (`Downloads/Product-Projection Dynamics and Cone-Shadow Audit.md`, literature
   audit): the Hilbert–Schmidt shadow of qutrit states is a circular cone of slope `1/√3` (30°),
   self-dual about the centroid `I/3`; self-duality about its vertex needs slope 1 under the
@@ -589,8 +722,13 @@ Paths are under `tree/` on that branch.
   make correlation at every finite step (Guo–Bai–Du–Li 2014).
 - Fourth complex mode (Perplexity briefs in Downloads; the bracket is from turn-master-1
   `VON_A127`): v3's full-pair objective has `10.001174053854020 < F₃(3) < 10.001174053854021`
-  (*computed*, reviewed in that session). Whether `F₄(3) > F₃(3)` is *open*; the briefs give two
-  compatibility lemmas (Schur-complement elimination of the weak-mode diagonal) and no verdict.
+  (*computed*, reviewed in that session). `F₄(3) = F₃(3)` is **proved in v3**, by hand with
+  replayed rational and outward-interval certificates and an independent audit marked PASS (v3
+  `origin/main:theory/acquisition/eta3-four-mode-equality.md`, status proved-theorem; audit
+  `reviews/20261124-eta3-four-mode-equality-audit.md`; canon ruling R-048, 24 Nov): the fourth mode
+  adds nothing, and equality forces an unused fourth eigenline. Not in Lean. **Next:** port its
+  certificate bundle (`engine/coherent_bridge/certificates/eta3_four_mode_equality/`) to `engine/`
+  with its five replay scripts in the gate.
   The full-pair ceiling itself is in `archive/ObeliskArchive/V3/Acquisition.lean`.
 - v3 engine audits (`Downloads/l2-l3-realization-audit.md`, `noisy-memory-contract.md`,
   candidate models): in v3's engine the activation reading never used `A` (two axioms gave
@@ -606,7 +744,8 @@ Paths are under `tree/` on that branch.
   Kramers–Wannier defect on a periodic Ising chain. Now exact in Lean for 3 and 4 sites,
   `ObeliskV6/Fusion/KramersWannier.lean`: `D†D = 1 + η`, `D` kills `η`-odd states,
   `D² = (1 + η)T`, `[H, D] = 0` at criticality (ESTABLISHED LITERATURE). `|D|²` is uniform, so the
-  stochastic shadow of the defect carries no information. The same file's Barandes check (a
+  stochastic shadow of the defect carries no single-time information; exactly there its shadow
+  process is indivisible (`Bridges.DefectShadow`), so the information is in the lag. The same file's Barandes check (a
   unitary's `|U_ij|²` gives a stochastic map that is indivisible only for some time pairs) is
   *computed* for one qubit only.
 - quantum-obelisk (`physics/lightcone_phi4.py`): a light-cone box scheme for 1+1D `φ⁴`, second-order
@@ -676,8 +815,9 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   when `Bᵀ v ≠ 0`), reflection memory R1–R3 (one involution out and back needs exactly
   `rank(I − Q²)` hidden coordinates; R1 in v3 Lean), the reciprocal constraint field (its settled
   state is the Kalman posterior).
-- Wedge landing (v1 `ShadowKernel.lean`): if a cell lands on every band between its setpoints,
-  arrival is a running total of out-minus-in flow, blind exactly to circulations.
+- Wedge landing (v1 `ShadowKernel.lean`): now **proved** in `Readings.IntervalCochains`
+  (`shadow_running`, `shadow_kernel_iff`), with the two landings together blind exactly to the
+  squares (`both_landings_iff_squares`).
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
@@ -746,8 +886,8 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 
 ### Further checkable statements (from a literature pass on causal fermion systems)
 - For `n = 1`, `H = ℂ²`: `F = {x : det x ≤ 0}`; the lightlike class is empty.
-- Divisibility of 2×2 symmetric stochastic maps: from `t′` to `t` exactly when
-  `μ(t)/μ(t′) ∈ [−1, 1]`; for a non-invertible fold, decide divisibility by linear programming,
+- Divisibility of 2×2 symmetric stochastic maps (now proved, `Dynamics.Divisible.sym2_divides_iff`);
+  for a non-invertible fold, decide divisibility by linear programming,
   and find the smallest indivisible fold of a divisible process for `N = 2, 3`.
 - For finite causal fermion systems with `n = 1` on `N` points, whether the causal relation is a
   2D order.

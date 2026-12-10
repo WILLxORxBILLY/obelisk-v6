@@ -12,12 +12,13 @@
   lowest                           modules in the Mathlib layer that reach no Mathlib (report only)
   closed [<words>] [--json]        the closed routes in OPEN.md; with words, those that hold them all
   closed --check                   fail if a closed route lacks its bold title
+  push [--allow-delete <path>] [--dry-run]   push to main only if no file on main is dropped
   certs                            list cert.toml files (stub)
   port                             carry a branch across a file move (stub)
 """
 import os, sys
 
-from . import certs, closed, config, gate, guardgen, land, lowest, packages, paths, port, vocab, where
+from . import certs, closed, config, gate, guardgen, land, lowest, packages, paths, port, push, vocab, where
 
 
 def main(argv):
@@ -38,6 +39,7 @@ def main(argv):
         "closed": lambda: closed.run(rest),
         "certs": lambda: certs.run(rest),
         "port": lambda: port.run(rest),
+        "push": lambda: push.run(rest),
     }
     if cmd not in table:
         print(f"unknown command '{cmd}'\n{__doc__}")

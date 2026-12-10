@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 2580 theorems, 1455 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 2764 theorems, 1560 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -23,9 +23,9 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
-| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1608 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 346 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 295 |
+| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1691 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 423 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 319 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 131 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
@@ -15425,6 +15425,588 @@ Definitions locked: `Side`.
 `Obelisk/Readings/SealedJordan.lean`
 Definitions locked: `Data`.
 
+### Obelisk.Readings.Games.Tables
+`Obelisk/Readings/Games/Tables.lean`
+Definitions locked: `Table`, `ZeroSum`, `CommonInterest`, `Gradient`, `IsPotential`, `opp`, `triangle`, `cob`, `rps`.
+- `Obelisk.Games.cob_eq_triangle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.cob_eq_triangle {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β)
+    (h : Obelisk.Games.ZeroSum A) (i j k : S) : Obelisk.Games.cob A i j k = Obelisk.Games.triangle A i j k
+  ```
+- `Obelisk.Games.zeroSum_iff_opp` (axioms: propext)
+
+  ```lean
+  Obelisk.Games.zeroSum_iff_opp {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β) :
+    Obelisk.Games.ZeroSum A ↔ ∀ (i j : S), A i j + Obelisk.Games.opp A i j = 0
+  ```
+- `Obelisk.Games.commonInterest_iff_opp` (axioms: propext)
+
+  ```lean
+  Obelisk.Games.commonInterest_iff_opp {S β : Type} (A : Obelisk.Games.Table S β) :
+    Obelisk.Games.CommonInterest A ↔ ∀ (i j : S), A i j = Obelisk.Games.opp A i j
+  ```
+- `Obelisk.Games.gradient_zeroSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.gradient_zeroSum {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β)
+    (h : Obelisk.Games.Gradient A) : Obelisk.Games.ZeroSum A
+  ```
+- `Obelisk.Games.commonInterest_potential` (axioms: none)
+
+  ```lean
+  Obelisk.Games.commonInterest_potential {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β)
+    (h : Obelisk.Games.CommonInterest A) : Obelisk.Games.IsPotential A (Obelisk.Games.opp A) A
+  ```
+- `Obelisk.Games.gradient_potential` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.gradient_potential {S β : Type} [Lean.Grind.CommRing β] (A : Obelisk.Games.Table S β) (r : S → β)
+    (hr : ∀ (i j : S), A i j = r i - r j) : Obelisk.Games.IsPotential A (Obelisk.Games.opp A) fun (i j : S) => r i + r j
+  ```
+- `Obelisk.Games.zeroSum_diag` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.zeroSum_diag {S β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+    (A : Obelisk.Games.Table S β) (h : Obelisk.Games.ZeroSum A) (i : S) : A i i = 0
+  ```
+- `Obelisk.Games.separable_zeroSum_gradient` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.separable_zeroSum_gradient {S β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+    (A : Obelisk.Games.Table S β) (h : Obelisk.Games.ZeroSum A) (g k : S → β) (hs : ∀ (i j : S), A i j = g i + k j) :
+    Obelisk.Games.Gradient A
+  ```
+- `Obelisk.Games.gradient_iff_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.gradient_iff_cocycle {S β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+    (A : Obelisk.Games.Table S β) : Obelisk.Games.Gradient A ↔ ∀ (i j k : S), Obelisk.Games.triangle A i j k = 0
+  ```
+- `Obelisk.Games.cocycle_iff_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.cocycle_iff_coboundary {S β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+    (A : Obelisk.Games.Table S β) :
+    (∀ (i j k : S), Obelisk.Games.cob A i j k = 0) ↔ ∃ (r : S → β), ∀ (i j : S), A i j = -(r j - r i)
+  ```
+- `Obelisk.Games.potential_zeroSum_gradient` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.potential_zeroSum_gradient {S β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+    (A : Obelisk.Games.Table S β) (h : Obelisk.Games.ZeroSum A) :
+    (∃ (P : Obelisk.Games.Table S β), Obelisk.Games.IsPotential A (Obelisk.Games.opp A) P) ↔ Obelisk.Games.Gradient A
+  ```
+- `Obelisk.Games.rps_zeroSum` (axioms: propext)
+
+  ```lean
+  Obelisk.Games.rps_zeroSum : Obelisk.Games.ZeroSum Obelisk.Games.rps
+  ```
+- `Obelisk.Games.rps_triangle` (axioms: propext)
+
+  ```lean
+  Obelisk.Games.rps_triangle : Obelisk.Games.triangle Obelisk.Games.rps 0 1 2 = -3
+  ```
+- `Obelisk.Games.rps_not_gradient` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.rps_not_gradient : ¬Obelisk.Games.Gradient Obelisk.Games.rps
+  ```
+- `Obelisk.Games.two_strategies_gradient` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.two_strategies_gradient {β : Type} [Lean.Grind.CommRing β] [Lean.Grind.NoNatZeroDivisors β]
+    (A : Obelisk.Games.Table Bool β) (h : Obelisk.Games.ZeroSum A) : Obelisk.Games.Gradient A
+  ```
+
+### Obelisk.Readings.Games.Swap
+`Obelisk/Readings/Games/Swap.lean`
+Definitions locked: `verticalPayoff`, `FieldZeroSum`, `FieldCommonInterest`, `ofTable`.
+- `Obelisk.Games.zeroSum_iff_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.zeroSum_iff_odd {α Θ β : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β]
+    (F : Obelisk.SwapFields.Field α Θ β) : Obelisk.Games.FieldZeroSum F ↔ Obelisk.SwapFields.Odd F
+  ```
+- `Obelisk.Games.commonInterest_iff_even` (axioms: none)
+
+  ```lean
+  Obelisk.Games.commonInterest_iff_even {α Θ β : Type} [Lean.Grind.CommRing α] (F : Obelisk.SwapFields.Field α Θ β) :
+    Obelisk.Games.FieldCommonInterest F ↔ Obelisk.SwapFields.Even F
+  ```
+- `Obelisk.Games.split_game` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.split_game {α Θ β : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β]
+    (F : Obelisk.SwapFields.Field α Θ β) :
+    Obelisk.Games.FieldCommonInterest (Obelisk.SwapFields.evenPart F) ∧
+      Obelisk.Games.FieldZeroSum (Obelisk.SwapFields.oddPart F) ∧
+        ∀ (p : Obelisk.Pt α Θ), 2 * F p = Obelisk.SwapFields.evenPart F p + Obelisk.SwapFields.oddPart F p
+  ```
+- `Obelisk.Games.split_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.split_unique {α Θ β : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β]
+    [Lean.Grind.NoNatZeroDivisors β] (F E O : Obelisk.SwapFields.Field α Θ β) (hE : Obelisk.Games.FieldCommonInterest E)
+    (hO : Obelisk.Games.FieldZeroSum O) (h : ∀ (p : Obelisk.Pt α Θ), 2 * F p = E p + O p) (p : Obelisk.Pt α Θ) :
+    E p = Obelisk.SwapFields.evenPart F p ∧ O p = Obelisk.SwapFields.oddPart F p
+  ```
+- `Obelisk.Games.zeroSum_draw_on_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.zeroSum_draw_on_boundary {α Θ β : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β]
+    [Lean.Grind.NoNatZeroDivisors β] (F : Obelisk.SwapFields.Field α Θ β) (h : Obelisk.Games.FieldZeroSum F)
+    (p : Obelisk.Pt α Θ) (hp : Obelisk.ThreeOrders.x p = Obelisk.ThreeOrders.y p) : F p = 0
+  ```
+- `Obelisk.Games.x_ofPair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.x_ofPair {α Θ : Type} [Lean.Grind.CommRing α] (a b : α) (θ : Θ) :
+    Obelisk.ThreeOrders.x (Obelisk.ofPair a b θ) = a
+  ```
+- `Obelisk.Games.y_ofPair` (axioms: propext)
+
+  ```lean
+  Obelisk.Games.y_ofPair {α Θ : Type} [Lean.Grind.CommRing α] (a b : α) (θ : Θ) :
+    Obelisk.ThreeOrders.y (Obelisk.ofPair a b θ) = b
+  ```
+- `Obelisk.Games.odd_iff_zeroSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.odd_iff_zeroSum {α Θ β : Type} [Lean.Grind.CommRing α] [Lean.Grind.CommRing β]
+    (G : Obelisk.Games.Table α β) (θ : Θ) : Obelisk.SwapFields.Odd (Obelisk.Games.ofTable G) ↔ Obelisk.Games.ZeroSum G
+  ```
+- `Obelisk.Games.even_iff_commonInterest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.even_iff_commonInterest {α Θ β : Type} [Lean.Grind.CommRing α] (G : Obelisk.Games.Table α β) (θ : Θ) :
+    Obelisk.SwapFields.Even (Obelisk.Games.ofTable G) ↔ Obelisk.Games.CommonInterest G
+  ```
+- `Obelisk.Games.endpoint_sees_gradient` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.endpoint_sees_gradient (n : Nat) (G : Obelisk.EndpointKernel.Grid)
+    (h : ∀ (i j : Nat), G i j + G j i = 0) :
+    Obelisk.EndpointKernel.determined n G ↔ ∃ (r : Nat → Rat), ∀ (i j : Nat), i < n → j < n → G i j = r i - r j
+  ```
+
+### Obelisk.Readings.Games.Split
+`Obelisk/Readings/Games/Split.lean`
+Definitions locked: `rating`, `cyc`.
+- `Obelisk.Games.sumTo_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.sumTo_congr (n : Nat) (f g : Nat → Rat) (h : ∀ (i : Nat), i < n → f i = g i) :
+    Obelisk.sumTo n f = Obelisk.sumTo n g
+  ```
+- `Obelisk.Games.sumTo_add'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.sumTo_add' (n : Nat) (f g : Nat → Rat) :
+    (Obelisk.sumTo n fun (i : Nat) => f i + g i) = Obelisk.sumTo n f + Obelisk.sumTo n g
+  ```
+- `Obelisk.Games.sumTo_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.sumTo_neg (n : Nat) (f : Nat → Rat) : (Obelisk.sumTo n fun (i : Nat) => -f i) = -Obelisk.sumTo n f
+  ```
+- `Obelisk.Games.sumTo_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.sumTo_mul (n : Nat) (c : Rat) (f : Nat → Rat) :
+    (Obelisk.sumTo n fun (i : Nat) => c * f i) = c * Obelisk.sumTo n f
+  ```
+- `Obelisk.Games.sumTo_const` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.sumTo_const (n : Nat) (c : Rat) : (Obelisk.sumTo n fun (x : Nat) => c) = (↑n : Rat) * c
+  ```
+- `Obelisk.Games.sumTo_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.sumTo_comm (n : Nat) (v : Nat → Nat → Rat) :
+    (Obelisk.sumTo n fun (i : Nat) => Obelisk.sumTo n (v i)) =
+      Obelisk.sumTo n fun (j : Nat) => Obelisk.sumTo n fun (i : Nat) => v i j
+  ```
+- `Obelisk.Games.total_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.total_zero (n : Nat) (G : Nat → Nat → Rat) (h : ∀ (i j : Nat), G i j + G j i = 0) :
+    (Obelisk.sumTo n fun (i : Nat) => Obelisk.sumTo n (G i)) = 0
+  ```
+- `Obelisk.Games.rating_sum_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.rating_sum_zero (n : Nat) (G : Nat → Nat → Rat) (h : ∀ (i j : Nat), G i j + G j i = 0) :
+    Obelisk.sumTo n (Obelisk.Games.rating n G) = 0
+  ```
+- `Obelisk.Games.cyc_zeroSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.cyc_zeroSum (n : Nat) (G : Nat → Nat → Rat) (h : ∀ (i j : Nat), G i j + G j i = 0) (i j : Nat) :
+    Obelisk.Games.cyc n G i j + Obelisk.Games.cyc n G j i = 0
+  ```
+- `Obelisk.Games.cyc_row_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.cyc_row_zero (n : Nat) (G : Nat → Nat → Rat) (hn : 0 < n) (h : ∀ (i j : Nat), G i j + G j i = 0)
+    (i : Nat) : Obelisk.sumTo n (Obelisk.Games.cyc n G i) = 0
+  ```
+- `Obelisk.Games.split_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.split_orthogonal (n : Nat) (G : Nat → Nat → Rat) (hn : 0 < n) (h : ∀ (i j : Nat), G i j + G j i = 0) :
+    (Obelisk.sumTo n fun (i : Nat) =>
+        Obelisk.sumTo n fun (j : Nat) =>
+          (Obelisk.Games.rating n G i - Obelisk.Games.rating n G j) * Obelisk.Games.cyc n G i j) =
+      0
+  ```
+- `Obelisk.Games.triangle_sees_cyc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.triangle_sees_cyc (n : Nat) (G : Nat → Nat → Rat) (i j k : Nat) :
+    Obelisk.Games.triangle G i j k = Obelisk.Games.triangle (Obelisk.Games.cyc n G) i j k
+  ```
+- `Obelisk.Games.gradient_iff_cyc_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.gradient_iff_cyc_zero (n : Nat) (G : Nat → Nat → Rat) (hn : 0 < n) :
+    (∃ (r : Nat → Rat), ∀ (i j : Nat), i < n → j < n → G i j = r i - r j) ↔
+      ∀ (i j : Nat), i < n → j < n → Obelisk.Games.cyc n G i j = 0
+  ```
+
+### Obelisk.Readings.IntervalCochains
+`Obelisk/Readings/IntervalCochains.lean`
+Definitions locked: `out`, `into`, `shadow`, `twoPoints`, `inflow`.
+- `Obelisk.IntervalCochains.gradient_iff_triangles` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.gradient_iff_triangles (n : Nat) (A : Nat → Nat → Rat) :
+    (∀ (i j k : Nat), i < n → j < n → k < n → A i j + A j k + A k i = 0) ↔
+      ∃ (r : Nat → Rat), ∀ (i j : Nat), i < n → j < n → A i j = r i - r j
+  ```
+- `Obelisk.IntervalCochains.potential_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.potential_unique (n : Nat) (r s : Nat → Rat)
+    (h : ∀ (i j : Nat), i < n → j < n → r i - r j = s i - s j) (i : Nat) : i < n → r i = s i + (r 0 - s 0)
+  ```
+- `Obelisk.IntervalCochains.flat_iff_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.flat_iff_coboundary (n : Nat) (e : Nat → Nat → Rat) :
+    (∀ (a b c : Nat), a < b → b < c → c ≤ n → e a b + e b c = e a c) ↔
+      ∃ (v : Nat → Rat), ∀ (a b : Nat), a < b → b ≤ n → e a b = v b - v a
+  ```
+- `Obelisk.IntervalCochains.bit_flat_iff_coboundary` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.bit_flat_iff_coboundary (n : Nat) (U : Nat → Nat → Bool) :
+    (∀ (i j k : Nat), i < n → j < n → k < n → (U i j ^^ U j k ^^ U k i) = false) ↔
+      ∃ (v : Nat → Bool), ∀ (i j : Nat), i < n → j < n → U i j = (v i ^^ v j)
+  ```
+- `Obelisk.IntervalCochains.bit_potential_unique` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.bit_potential_unique (n : Nat) (v w : Nat → Bool)
+    (h : ∀ (i j : Nat), i < n → j < n → (v i ^^ v j) = (w i ^^ w j)) :
+    (∀ (i : Nat), i < n → v i = w i) ∨ ∀ (i : Nat), i < n → v i = !w i
+  ```
+- `Obelisk.IntervalCochains.bit_triangle_obstruction` (axioms: none)
+
+  ```lean
+  Obelisk.IntervalCochains.bit_triangle_obstruction (U : Nat → Nat → Bool) (i j k : Nat)
+    (h : (U i j ^^ U j k ^^ U k i) = true) :
+    ¬∃ (v : Nat → Bool), U i j = (v i ^^ v j) ∧ U j k = (v j ^^ v k) ∧ U k i = (v k ^^ v i)
+  ```
+- `Obelisk.IntervalCochains.sumTo_add'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.sumTo_add' (n : Nat) (f g : Nat → Rat) :
+    (Obelisk.sumTo n fun (i : Nat) => f i + g i) = Obelisk.sumTo n f + Obelisk.sumTo n g
+  ```
+- `Obelisk.IntervalCochains.sumTo_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.sumTo_congr (n : Nat) (f g : Nat → Rat) (h : ∀ (i : Nat), i < n → f i = g i) :
+    Obelisk.sumTo n f = Obelisk.sumTo n g
+  ```
+- `Obelisk.IntervalCochains.sumTo_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.sumTo_le (n k : Nat) (hk : k < n) (g : Nat → Rat) :
+    (Obelisk.sumTo n fun (i : Nat) => if i ≤ k then g i else 0) = Obelisk.sumTo (k + 1) g
+  ```
+- `Obelisk.IntervalCochains.sumTo_ge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.sumTo_ge (n k : Nat) (hk : k ≤ n) (f : Nat → Rat) :
+    (Obelisk.sumTo n fun (j : Nat) => if k ≤ j then f j else 0) = Obelisk.sumTo n f - Obelisk.sumTo k f
+  ```
+- `Obelisk.IntervalCochains.shadow_running` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.shadow_running (v : Obelisk.EndpointKernel.Grid) (n k : Nat) (hk : k < n)
+    (tri : ∀ (i j : Nat), j < i → v i j = 0) :
+    Obelisk.IntervalCochains.shadow v n k =
+      Obelisk.sumTo (k + 1) (Obelisk.IntervalCochains.out v n) - Obelisk.sumTo k (Obelisk.IntervalCochains.into v n)
+  ```
+- `Obelisk.IntervalCochains.sumTo_inflow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.sumTo_inflow (v : Obelisk.EndpointKernel.Grid) (n k : Nat) :
+    Obelisk.sumTo (k + 1) (Obelisk.IntervalCochains.inflow v n) = Obelisk.sumTo k (Obelisk.IntervalCochains.into v n)
+  ```
+- `Obelisk.IntervalCochains.shadow_kernel_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.shadow_kernel_iff (v : Obelisk.EndpointKernel.Grid) (n : Nat)
+    (tri : ∀ (i j : Nat), j < i → v i j = 0) :
+    (∀ (k : Nat), k < n → Obelisk.IntervalCochains.shadow v n k = 0) ↔
+      ∀ (c : Nat), c < n → Obelisk.IntervalCochains.out v n c = Obelisk.IntervalCochains.inflow v n c
+  ```
+- `Obelisk.IntervalCochains.total_balance` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.total_balance (v : Obelisk.EndpointKernel.Grid) (n : Nat) :
+    Obelisk.sumTo n (Obelisk.IntervalCochains.out v n) = Obelisk.sumTo n (Obelisk.IntervalCochains.into v n)
+  ```
+- `Obelisk.IntervalCochains.both_landings_iff_zero_margins` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.both_landings_iff_zero_margins (v : Obelisk.EndpointKernel.Grid) (n : Nat)
+    (tri : ∀ (i j : Nat), j < i → v i j = 0) :
+    ((∀ (k : Nat), k < n → Obelisk.IntervalCochains.shadow v n k = 0) ∧
+        ∀ (k : Nat), k < n → Obelisk.IntervalCochains.twoPoints v n k = 0) ↔
+      Obelisk.EndpointKernel.zeroMargins n v
+  ```
+- `Obelisk.IntervalCochains.both_landings_iff_squares` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.IntervalCochains.both_landings_iff_squares (v : Obelisk.EndpointKernel.Grid) (n : Nat)
+    (tri : ∀ (i j : Nat), j < i → v i j = 0) :
+    ((∀ (k : Nat), k < n → Obelisk.IntervalCochains.shadow v n k = 0) ∧
+        ∀ (k : Nat), k < n → Obelisk.IntervalCochains.twoPoints v n k = 0) ↔
+      ∃ (c : Obelisk.EndpointKernel.Grid),
+        (∀ (a b : Nat), ¬(0 < a ∧ a < b ∧ b < n) → c a b = 0) ∧
+          ∀ (i j : Nat), i < n → j < n → v i j = Obelisk.EndpointKernel.squareSum c i j
+  ```
+
+### Obelisk.Readings.Dynamics.Divisible
+`Obelisk/Readings/Dynamics/Divisible.lean`
+Definitions locked: `ChanceTable`, `tmul`, `TEq`, `Stochastic`, `Joins`, `DividesFrom`, `Divisible`, `Indivisible`, `Semigroup`, `sym2`, `twoCell`, `geom`, `geomProcess`, `idT`, `iter`, `cycleStep`, `cycleLabel`, `cyclePrep`, `cycleRead`.
+- `Obelisk.Readings.Dynamics.Semigroup.divisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Semigroup.divisible (n : Nat) (Γ : Nat → Obelisk.Readings.Dynamics.ChanceTable)
+    (hst : ∀ (t : Nat), Obelisk.Readings.Dynamics.Stochastic n (Γ t)) (h : Obelisk.Readings.Dynamics.Semigroup n Γ) :
+    Obelisk.Readings.Dynamics.Divisible n Γ
+  ```
+- `Obelisk.Readings.Dynamics.joins_equal_columns` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.joins_equal_columns (n : Nat) (K A : Obelisk.Readings.Dynamics.ChanceTable) (k k' : Nat)
+    (hA : ∀ (j : Nat), j < n → A j k = A j k') (i : Nat) :
+    Obelisk.Readings.Dynamics.tmul n K A i k = Obelisk.Readings.Dynamics.tmul n K A i k'
+  ```
+- `Obelisk.Readings.Dynamics.no_join_of_columns` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.no_join_of_columns (n : Nat) (A B : Obelisk.Readings.Dynamics.ChanceTable) (k k' i : Nat)
+    (hk : k < n) (hk' : k' < n) (hi : i < n) (hA : ∀ (j : Nat), j < n → A j k = A j k') (hB : B i k ≠ B i k') :
+    ¬∃ (K : Obelisk.Readings.Dynamics.ChanceTable), Obelisk.Readings.Dynamics.Joins n K A B
+  ```
+- `Obelisk.Readings.Dynamics.sym2_stochastic_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.sym2_stochastic_iff (μ : Rat) :
+    Obelisk.Readings.Dynamics.Stochastic 2 (Obelisk.Readings.Dynamics.sym2 μ) ↔ -1 ≤ μ ∧ μ ≤ 1
+  ```
+- `Obelisk.Readings.Dynamics.sym2_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.sym2_mul (a b : Rat) :
+    Obelisk.Readings.Dynamics.TEq 2
+      (Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.sym2 a) (Obelisk.Readings.Dynamics.sym2 b))
+      (Obelisk.Readings.Dynamics.sym2 (a * b))
+  ```
+- `Obelisk.Readings.Dynamics.sym2_divides_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.sym2_divides_iff (μ₁ μ₂ : Rat) :
+    Obelisk.Readings.Dynamics.DividesFrom 2 (Obelisk.Readings.Dynamics.sym2 μ₁) (Obelisk.Readings.Dynamics.sym2 μ₂) ↔
+      ∃ (c : Rat), -1 ≤ c ∧ c ≤ 1 ∧ μ₂ = c * μ₁
+  ```
+- `Obelisk.Readings.Dynamics.twoCell_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.twoCell_stochastic (t : Nat) :
+    Obelisk.Readings.Dynamics.Stochastic 2 (Obelisk.Readings.Dynamics.twoCell t)
+  ```
+- `Obelisk.Readings.Dynamics.twoCell_tables` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.twoCell_tables :
+    (∀ (i k : Nat), Obelisk.Readings.Dynamics.twoCell 1 i k = 1 / 2) ∧
+      ∀ (i k : Nat), Obelisk.Readings.Dynamics.twoCell 2 i k = if i = k then 0 else 1
+  ```
+- `Obelisk.Readings.Dynamics.twoCell_no_join` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.twoCell_no_join :
+    ¬∃ (K : Obelisk.Readings.Dynamics.ChanceTable),
+        Obelisk.Readings.Dynamics.Joins 2 K (Obelisk.Readings.Dynamics.twoCell 1) (Obelisk.Readings.Dynamics.twoCell 2)
+  ```
+- `Obelisk.Readings.Dynamics.twoCell_indivisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.twoCell_indivisible :
+    Obelisk.Readings.Dynamics.Indivisible 2 Obelisk.Readings.Dynamics.twoCell
+  ```
+- `Obelisk.Readings.Dynamics.twoCell_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.twoCell_ratio : ¬∃ (c : Rat), -1 ≤ c ∧ c ≤ 1 ∧ -1 = c * 0
+  ```
+- `Obelisk.Readings.Dynamics.geom_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.geom_add (r : Rat) (s t : Nat) :
+    Obelisk.Readings.Dynamics.geom r (s + t) = Obelisk.Readings.Dynamics.geom r t * Obelisk.Readings.Dynamics.geom r s
+  ```
+- `Obelisk.Readings.Dynamics.geom_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.geom_unit (r : Rat) (hr : -1 ≤ r ∧ r ≤ 1) (k : Nat) :
+    -1 ≤ Obelisk.Readings.Dynamics.geom r k ∧ Obelisk.Readings.Dynamics.geom r k ≤ 1
+  ```
+- `Obelisk.Readings.Dynamics.geomProcess_semigroup` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.geomProcess_semigroup (r : Rat) :
+    Obelisk.Readings.Dynamics.Semigroup 2 (Obelisk.Readings.Dynamics.geomProcess r)
+  ```
+- `Obelisk.Readings.Dynamics.geomProcess_divisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.geomProcess_divisible (r : Rat) (hr : -1 ≤ r ∧ r ≤ 1) :
+    Obelisk.Readings.Dynamics.Divisible 2 (Obelisk.Readings.Dynamics.geomProcess r)
+  ```
+- `Obelisk.Readings.Dynamics.tmul_assoc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.tmul_assoc (m : Nat) (A B C : Obelisk.Readings.Dynamics.ChanceTable) (i l : Nat) :
+    Obelisk.Readings.Dynamics.tmul m (Obelisk.Readings.Dynamics.tmul m A B) C i l =
+      Obelisk.Readings.Dynamics.tmul m A (Obelisk.Readings.Dynamics.tmul m B C) i l
+  ```
+- `Obelisk.Readings.Dynamics.tmul_id` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.tmul_id (m : Nat) (A : Obelisk.Readings.Dynamics.ChanceTable) (i k : Nat) (hk : k < m) :
+    Obelisk.Readings.Dynamics.tmul m A Obelisk.Readings.Dynamics.idT i k = A i k
+  ```
+- `Obelisk.Readings.Dynamics.sumTo_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.sumTo_nonneg (m : Nat) (f : Nat → Rat) (h : ∀ (i : Nat), i < m → 0 ≤ f i) :
+    0 ≤ Obelisk.sumTo m f
+  ```
+- `Obelisk.Readings.Dynamics.tmul_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.tmul_stochastic (m : Nat) (K A : Obelisk.Readings.Dynamics.ChanceTable)
+    (hK : Obelisk.Readings.Dynamics.Stochastic m K) (hA : Obelisk.Readings.Dynamics.Stochastic m A) :
+    Obelisk.Readings.Dynamics.Stochastic m (Obelisk.Readings.Dynamics.tmul m K A)
+  ```
+- `Obelisk.Readings.Dynamics.idT_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.idT_stochastic (m : Nat) :
+    Obelisk.Readings.Dynamics.Stochastic m Obelisk.Readings.Dynamics.idT
+  ```
+- `Obelisk.Readings.Dynamics.iterate_semigroup` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.iterate_semigroup (m : Nat) (A : Obelisk.Readings.Dynamics.ChanceTable) :
+    Obelisk.Readings.Dynamics.Semigroup m (Obelisk.Readings.Dynamics.iter m A)
+  ```
+- `Obelisk.Readings.Dynamics.cycleStep_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.cycleStep_stochastic :
+    Obelisk.Readings.Dynamics.Stochastic 4 Obelisk.Readings.Dynamics.cycleStep
+  ```
+- `Obelisk.Readings.Dynamics.cycle_reproduces` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.cycle_reproduces (k : Nat) :
+    k < 3 → Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.cycleRead k) (Obelisk.Readings.Dynamics.twoCell k)
+  ```
+- `Obelisk.Readings.Dynamics.cycle_hidden_divisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.cycle_hidden_divisible :
+    Obelisk.Readings.Dynamics.Divisible 4 (Obelisk.Readings.Dynamics.iter 4 Obelisk.Readings.Dynamics.cycleStep)
+  ```
+
+### Obelisk.Readings.Dynamics.PooledReading
+`Obelisk/Readings/Dynamics/PooledReading.lean`
+Definitions locked: `readBins`.
+- `Obelisk.Readings.Dynamics.PooledReading.iterOp_add` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Dynamics.PooledReading.iterOp_add
+    (T : Obelisk.Readings.ProductChannel.Vec → Obelisk.Readings.ProductChannel.Vec) (s t : Nat)
+    (v : Obelisk.Readings.ProductChannel.Vec) :
+    Obelisk.Readings.ProductChannel.iterOp T (s + t) v =
+      Obelisk.Readings.ProductChannel.iterOp T t (Obelisk.Readings.ProductChannel.iterOp T s v)
+  ```
+- `Obelisk.Readings.Dynamics.PooledReading.flat_reading_semigroup` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.PooledReading.flat_reading_semigroup (n : Nat) (g : Rat) (s t : Nat)
+    (v : Obelisk.Readings.ProductChannel.Vec) (b : Nat) :
+    Obelisk.Readings.ProductChannel.finePooled n
+        (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.Lg false n g) (s + t) v) b =
+      Obelisk.Readings.Observability.iterK1D false n t
+        (Obelisk.Readings.ProductChannel.finePooled n
+          (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.Lg false n g) s v))
+        b
+  ```
+- `Obelisk.Readings.Dynamics.PooledReading.flat_reading_closes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.PooledReading.flat_reading_closes (n : Nat) (g : Rat) :
+    ∃ (M : (Nat → Rat) → Nat → Rat),
+      ∀ (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat),
+        k < n →
+          Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.Lg false n g v) k =
+            M (Obelisk.Readings.Dynamics.PooledReading.readBins n v) k
+  ```
+- `Obelisk.Readings.Dynamics.PooledReading.cone_reading_not_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.PooledReading.cone_reading_not_closed (n : Nat) (hn : 2 ≤ n) :
+    ∃ (v : Obelisk.Readings.ProductChannel.Vec),
+      ∃ (w : Obelisk.Readings.ProductChannel.Vec),
+        (∀ (b : Nat),
+            b < n → Obelisk.Readings.ProductChannel.finePooled n v b = Obelisk.Readings.ProductChannel.finePooled n w b) ∧
+          ∃ (k : Nat),
+            k < n ∧
+              Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 true n v) k ≠
+                Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 true n w) k
+  ```
+- `Obelisk.Readings.Dynamics.PooledReading.cone_no_reading_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.PooledReading.cone_no_reading_step (n : Nat) (hn : 2 ≤ n) :
+    ¬∃ (M : (Nat → Rat) → Nat → Rat),
+        ∀ (v : Obelisk.Readings.ProductChannel.Vec) (k : Nat),
+          k < n →
+            Obelisk.Readings.ProductChannel.finePooled n (Obelisk.Readings.ProductChannel.L0 true n v) k =
+              M (Obelisk.Readings.Dynamics.PooledReading.readBins n v) k
+  ```
+
 ## Sums
 
 ### Sums
@@ -16365,6 +16947,61 @@ Definitions locked: `finMod`, `rowSum`.
           ∀ (a b c : Fin n),
             ∃ (m : Int), ω a b c - ObeliskV6.Cocycles.Hexagon.wK k a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)) ∧
         (ObeliskV6.Cocycles.Hexagon.BraidsG ω ↔ (↑n : Int) ∣ 2 * k)
+  ```
+
+### ObeliskV6.Cocycles.SpinRing
+`ObeliskV6/Cocycles/SpinRing.lean`
+Definitions locked: `xorTo`, `prefixPot`, `holonomy`, `RingCoboundary`, `marked`.
+- `ObeliskV6.Cocycles.SpinRing.path_one` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.SpinRing.path_one (e : Nat → Bool) (m : Nat) :
+    ∃ (v : Nat → Bool), ∀ (i : Nat), i + 1 < m → e i = (v i ^^ v (i + 1))
+  ```
+- `ObeliskV6.Cocycles.SpinRing.xorTo_telescope` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.SpinRing.xorTo_telescope (v : Nat → Bool) (k : Nat) :
+    ObeliskV6.Cocycles.SpinRing.xorTo (fun (i : Nat) => v i ^^ v (i + 1)) k = (v 0 ^^ v k)
+  ```
+- `ObeliskV6.Cocycles.SpinRing.xorTo_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.SpinRing.xorTo_congr (e f : Nat → Bool) (k : Nat) :
+    (∀ (i : Nat), i < k → e i = f i) → ObeliskV6.Cocycles.SpinRing.xorTo e k = ObeliskV6.Cocycles.SpinRing.xorTo f k
+  ```
+- `ObeliskV6.Cocycles.SpinRing.xorTo_xor` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cocycles.SpinRing.xorTo_xor (e f : Nat → Bool) (k : Nat) :
+    ObeliskV6.Cocycles.SpinRing.xorTo (fun (i : Nat) => e i ^^ f i) k =
+      (ObeliskV6.Cocycles.SpinRing.xorTo e k ^^ ObeliskV6.Cocycles.SpinRing.xorTo f k)
+  ```
+- `ObeliskV6.Cocycles.SpinRing.ring_coboundary_iff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.SpinRing.ring_coboundary_iff (e : Nat → Bool) (m : Nat) (hm : 0 < m) :
+    ObeliskV6.Cocycles.SpinRing.RingCoboundary e m ↔ ObeliskV6.Cocycles.SpinRing.holonomy e m = false
+  ```
+- `ObeliskV6.Cocycles.SpinRing.ring_same_iff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.SpinRing.ring_same_iff (e f : Nat → Bool) (m : Nat) (hm : 0 < m) :
+    ObeliskV6.Cocycles.SpinRing.RingCoboundary (fun (i : Nat) => e i ^^ f i) m ↔
+      ObeliskV6.Cocycles.SpinRing.holonomy e m = ObeliskV6.Cocycles.SpinRing.holonomy f m
+  ```
+- `ObeliskV6.Cocycles.SpinRing.ring_two` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.SpinRing.ring_two (m : Nat) (hm : 0 < m) :
+    ObeliskV6.Cocycles.SpinRing.holonomy (fun (x : Nat) => false) m = false ∧
+      ObeliskV6.Cocycles.SpinRing.holonomy ObeliskV6.Cocycles.SpinRing.marked m = true
+  ```
+- `ObeliskV6.Cocycles.SpinRing.sum_over_structures` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Cocycles.SpinRing.sum_over_structures (g : Bool → Int) (s : Bool) :
+    g (false ^^ s) + g (true ^^ s) = g false + g true
   ```
 
 ## Forms
@@ -17338,6 +17975,175 @@ Definitions locked: `bit`, `D`, `eta`, `one`, `shiftState`, `T`, `H`, `mul`, `tr
     ObeliskV6.Fusion.TermCount.terms N H = 1 ↔ H.fst = 0 ∧ ∀ (t : Nat), t ∈ H.snd → t.gcd N = 1
   ```
 
+### ObeliskV6.Fusion.Rings
+`ObeliskV6/Fusion/Rings.lean`
+Definitions locked: `sumTo`, `allTo`, `Table`, `unitCheck`, `dualCheck`, `basedCheck`, `assocCheck`, `frobCheck`, `FusionRing`, `outcomes`, `Invertible`, `vecTable`, `tyTable`, `tyKleinTable`, `isingTable`, `fibTable`, `repS3Table`, `ofChecks`, `vec1`, `vec2`, `vec3`, `vec4`, `vec5`, `ty1`, `ty2`, `ty3`, `ty4`, `ty5`, `tyKlein`, `ising`, `fib`, `repS3`, `isingLabel`.
+- `ObeliskV6.Fusion.allTo_spec` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.allTo_spec {m : Nat} {p : Nat → Bool} (h : ObeliskV6.Fusion.allTo m p = true) {i : Nat} (hi : i < m) :
+    p i = true
+  ```
+- `ObeliskV6.Fusion.allTo_intro` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.allTo_intro {m : Nat} {p : Nat → Bool} (h : ∀ (i : Nat), i < m → p i = true) :
+    ObeliskV6.Fusion.allTo m p = true
+  ```
+- `ObeliskV6.Fusion.sumTo_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.sumTo_congr (f g : Nat → Nat) (m : Nat) :
+    (∀ (i : Nat), i < m → f i = g i) → ObeliskV6.Fusion.sumTo f m = ObeliskV6.Fusion.sumTo g m
+  ```
+- `ObeliskV6.Fusion.sumTo_eq_one_of_single` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.sumTo_eq_one_of_single (f : Nat → Nat) (j : Nat) (hf : f j = 1) (h0 : ∀ (i : Nat), i ≠ j → f i = 0)
+    (m : Nat) : j < m → ObeliskV6.Fusion.sumTo f m = 1
+  ```
+- `ObeliskV6.Fusion.FusionRing.unit_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.FusionRing.unit_left (F : ObeliskV6.Fusion.FusionRing) {a b : Nat} (ha : a < F.size)
+    (hb : b < F.size) : F.N 0 a b = if a = b then 1 else 0
+  ```
+- `ObeliskV6.Fusion.FusionRing.unit_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.FusionRing.unit_right (F : ObeliskV6.Fusion.FusionRing) {a b : Nat} (ha : a < F.size)
+    (hb : b < F.size) : F.N a 0 b = if a = b then 1 else 0
+  ```
+- `ObeliskV6.Fusion.FusionRing.dual_lt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.FusionRing.dual_lt (F : ObeliskV6.Fusion.FusionRing) {a : Nat} (ha : a < F.size) : F.dual a < F.size
+  ```
+- `ObeliskV6.Fusion.FusionRing.dual_dual` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.FusionRing.dual_dual (F : ObeliskV6.Fusion.FusionRing) {a : Nat} (ha : a < F.size) :
+    F.dual (F.dual a) = a
+  ```
+- `ObeliskV6.Fusion.FusionRing.based` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.FusionRing.based (F : ObeliskV6.Fusion.FusionRing) {a b : Nat} (ha : a < F.size) (hb : b < F.size) :
+    F.N a b 0 = if b = F.dual a then 1 else 0
+  ```
+- `ObeliskV6.Fusion.FusionRing.assoc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.FusionRing.assoc (F : ObeliskV6.Fusion.FusionRing) {a b c d : Nat} (ha : a < F.size) (hb : b < F.size)
+    (hc : c < F.size) (hd : d < F.size) :
+    ObeliskV6.Fusion.sumTo (fun (e : Nat) => F.N a b e * F.N e c d) F.size =
+      ObeliskV6.Fusion.sumTo (fun (e : Nat) => F.N b c e * F.N a e d) F.size
+  ```
+- `ObeliskV6.Fusion.FusionRing.frob` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.FusionRing.frob (F : ObeliskV6.Fusion.FusionRing) {a b c : Nat} (ha : a < F.size) (hb : b < F.size)
+    (hc : c < F.size) : F.N a b c = F.N (F.dual a) c b
+  ```
+- `ObeliskV6.Fusion.FusionRing.unit_once` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.FusionRing.unit_once (F : ObeliskV6.Fusion.FusionRing) {a : Nat} (ha : a < F.size) :
+    F.N a (F.dual a) 0 = 1
+  ```
+- `ObeliskV6.Fusion.FusionRing.invertible_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.FusionRing.invertible_iff (F : ObeliskV6.Fusion.FusionRing) {a : Nat} (ha : a < F.size) :
+    F.Invertible a ↔ ∀ (c : Nat), 0 < c → c < F.size → F.N a (F.dual a) c = 0
+  ```
+- `ObeliskV6.Fusion.FusionRing.unit_invertible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.FusionRing.unit_invertible (F : ObeliskV6.Fusion.FusionRing) : F.Invertible 0
+  ```
+- `ObeliskV6.Fusion.vec_all_invertible` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.vec_all_invertible :
+    (∀ (a : Nat), a < 1 → ObeliskV6.Fusion.vec1.Invertible a) ∧
+      (∀ (a : Nat), a < 2 → ObeliskV6.Fusion.vec2.Invertible a) ∧
+        (∀ (a : Nat), a < 3 → ObeliskV6.Fusion.vec3.Invertible a) ∧
+          (∀ (a : Nat), a < 4 → ObeliskV6.Fusion.vec4.Invertible a) ∧
+            ∀ (a : Nat), a < 5 → ObeliskV6.Fusion.vec5.Invertible a
+  ```
+- `ObeliskV6.Fusion.ty_line_not_invertible` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.ty_line_not_invertible :
+    ObeliskV6.Fusion.ty1.Invertible 0 ∧
+      ObeliskV6.Fusion.ty1.Invertible 1 ∧
+        (∀ (a : Nat), a < 2 → ObeliskV6.Fusion.ty2.Invertible a) ∧
+          ¬ObeliskV6.Fusion.ty2.Invertible 2 ∧
+            (∀ (a : Nat), a < 3 → ObeliskV6.Fusion.ty3.Invertible a) ∧
+              ¬ObeliskV6.Fusion.ty3.Invertible 3 ∧
+                (∀ (a : Nat), a < 4 → ObeliskV6.Fusion.ty4.Invertible a) ∧
+                  ¬ObeliskV6.Fusion.ty4.Invertible 4 ∧
+                    (∀ (a : Nat), a < 5 → ObeliskV6.Fusion.ty5.Invertible a) ∧ ¬ObeliskV6.Fusion.ty5.Invertible 5
+  ```
+- `ObeliskV6.Fusion.ty_line_square_count` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.ty_line_square_count :
+    ObeliskV6.Fusion.ty1.outcomes 1 1 = 1 ∧
+      ObeliskV6.Fusion.ty2.outcomes 2 2 = 2 ∧
+        ObeliskV6.Fusion.ty3.outcomes 3 3 = 3 ∧
+          ObeliskV6.Fusion.ty4.outcomes 4 4 = 4 ∧ ObeliskV6.Fusion.ty5.outcomes 5 5 = 5
+  ```
+- `ObeliskV6.Fusion.tyKlein_line` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Fusion.tyKlein_line :
+    (∀ (a : Nat), a < 4 → ObeliskV6.Fusion.tyKlein.Invertible a) ∧
+      ¬ObeliskV6.Fusion.tyKlein.Invertible 4 ∧
+        ObeliskV6.Fusion.tyKlein.N 4 4 0 = 1 ∧
+          ObeliskV6.Fusion.tyKlein.N 4 4 1 = 1 ∧
+            ObeliskV6.Fusion.tyKlein.N 4 4 2 = 1 ∧
+              ObeliskV6.Fusion.tyKlein.N 4 4 3 = 1 ∧
+                ObeliskV6.Fusion.tyKlein.N 4 4 4 = 0 ∧ ObeliskV6.Fusion.tyKlein.outcomes 4 4 = 4
+  ```
+- `ObeliskV6.Fusion.fib_tau_not_invertible` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.fib_tau_not_invertible : ObeliskV6.Fusion.fib.Invertible 0 ∧ ¬ObeliskV6.Fusion.fib.Invertible 1
+  ```
+- `ObeliskV6.Fusion.repS3_std_not_invertible` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.repS3_std_not_invertible :
+    ObeliskV6.Fusion.repS3.Invertible 0 ∧ ObeliskV6.Fusion.repS3.Invertible 1 ∧ ¬ObeliskV6.Fusion.repS3.Invertible 2
+  ```
+- `ObeliskV6.Fusion.ising_N_not_invertible` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.ising_N_not_invertible :
+    ObeliskV6.Fusion.ising.Invertible 0 ∧ ObeliskV6.Fusion.ising.Invertible 1 ∧ ¬ObeliskV6.Fusion.ising.Invertible 2
+  ```
+- `ObeliskV6.Fusion.ising_eq_ty` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.ising_eq_ty (a : Nat) :
+    a < 3 → ∀ (b : Nat), b < 3 → ∀ (c : Nat), c < 3 → ObeliskV6.Fusion.ising.N a b c = ObeliskV6.Fusion.ty2.N a b c
+  ```
+- `ObeliskV6.Fusion.ising_agrees` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.ising_agrees (x y z : ObeliskV6.Fusion.Ising.L) :
+    ObeliskV6.Fusion.Ising.fus x y z =
+      ObeliskV6.Fusion.ising.N (ObeliskV6.Fusion.isingLabel x) (ObeliskV6.Fusion.isingLabel y)
+        (ObeliskV6.Fusion.isingLabel z)
+  ```
+- `ObeliskV6.Fusion.fib_tau_in_square` (axioms: none)
+
+  ```lean
+  ObeliskV6.Fusion.fib_tau_in_square : ObeliskV6.Fusion.fib.N 1 1 1 = 1
+  ```
+
 ## Tables
 
 ### Tables: the totals part and the hidden part (Lemma 1)
@@ -17756,6 +18562,15 @@ Definitions locked: `Prop_10_3_cyclic`, `GradeOneClass`.
 
   ```lean
   ObeliskV6.Cited.ENO.Prop_10_3_cyclic_all (n : Nat) : ObeliskV6.Cited.ENO.Prop_10_3_cyclic n
+  ```
+
+### ObeliskV6.Cited.FusionTwo
+`ObeliskV6/Cited/FusionTwo.lean`
+Definitions locked: `PointedDatum`, `Nontrivial`, `klein`, `CorollaryE`.
+- `ObeliskV6.Cited.FusionTwo.klein_nontrivial` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cited.FusionTwo.klein_nontrivial : ObeliskV6.Cited.FusionTwo.klein.Nontrivial
   ```
 
 ## Bridges
@@ -18192,6 +19007,342 @@ Definitions locked: `cellSample`.
         (↑(ObeliskV6.Tables.S (m + 1) fun (j : Nat) => T 0 j) : Rat) *
             (↑(ObeliskV6.Tables.S (m + 1) fun (r : Nat) => T (r + 1) (m + 1)) : Rat) *
           (↑(ObeliskV6.Tables.fact m) : Rat)
+  ```
+
+### ObeliskV6.Bridges.MirrorFusion
+`ObeliskV6/Bridges/MirrorFusion.lean`
+Definitions locked: `T`, `HalfTurnEven`, `L`, `rho`, `fuse`.
+- `ObeliskV6.Bridges.MirrorFusion.L_apply` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFusion.L_apply (f : Obelisk.MeridianSymmetry.Plane → Int) (x y : Int) :
+    ObeliskV6.Bridges.MirrorFusion.L f { x := x, y := y } = f { x := y, y := x } + f { x := -y, y := x }
+  ```
+- `ObeliskV6.Bridges.MirrorFusion.even_apply` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFusion.even_apply {f : Obelisk.MeridianSymmetry.Plane → Int}
+    (hf : ObeliskV6.Bridges.MirrorFusion.HalfTurnEven f) (a b : Int) : f { x := a, y := -b } = f { x := a, y := b }
+  ```
+- `ObeliskV6.Bridges.MirrorFusion.mirror_square` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFusion.mirror_square (f : Obelisk.MeridianSymmetry.Plane → Int)
+    (hf : ObeliskV6.Bridges.MirrorFusion.HalfTurnEven f) (p : Obelisk.MeridianSymmetry.Plane) :
+    ObeliskV6.Bridges.MirrorFusion.L (ObeliskV6.Bridges.MirrorFusion.L f) p =
+      2 * (f p + ObeliskV6.Bridges.MirrorFusion.T Obelisk.MeridianSymmetry.sx f p)
+  ```
+- `ObeliskV6.Bridges.MirrorFusion.mirror_absorbs` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFusion.mirror_absorbs (f : Obelisk.MeridianSymmetry.Plane → Int)
+    (hf : ObeliskV6.Bridges.MirrorFusion.HalfTurnEven f) (p : Obelisk.MeridianSymmetry.Plane) :
+    ObeliskV6.Bridges.MirrorFusion.T Obelisk.MeridianSymmetry.sx (ObeliskV6.Bridges.MirrorFusion.L f) p =
+        ObeliskV6.Bridges.MirrorFusion.L f p ∧
+      ObeliskV6.Bridges.MirrorFusion.L (ObeliskV6.Bridges.MirrorFusion.T Obelisk.MeridianSymmetry.sx f) p =
+        ObeliskV6.Bridges.MirrorFusion.L f p
+  ```
+- `ObeliskV6.Bridges.MirrorFusion.rho_even` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFusion.rho_even (i : Nat) (f : Obelisk.MeridianSymmetry.Plane → Int)
+    (hf : ObeliskV6.Bridges.MirrorFusion.HalfTurnEven f) :
+    ObeliskV6.Bridges.MirrorFusion.HalfTurnEven (ObeliskV6.Bridges.MirrorFusion.rho i f)
+  ```
+- `ObeliskV6.Bridges.MirrorFusion.rep_D4` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFusion.rep_D4 (f : Obelisk.MeridianSymmetry.Plane → Int)
+    (hf : ObeliskV6.Bridges.MirrorFusion.HalfTurnEven f) (p : Obelisk.MeridianSymmetry.Plane) (i : Nat) :
+    i < 5 →
+      ∀ (j : Nat),
+        j < 5 →
+          ObeliskV6.Bridges.MirrorFusion.rho i (ObeliskV6.Bridges.MirrorFusion.rho j f) p =
+            ObeliskV6.Bridges.MirrorFusion.fuse i j f p
+  ```
+- `ObeliskV6.Bridges.MirrorFusion.mirror_not_invertible` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFusion.mirror_not_invertible :
+    ¬ObeliskV6.Fusion.tyKlein.Invertible 4 ∧ ObeliskV6.Fusion.tyKlein.outcomes 4 4 = 4
+  ```
+- `ObeliskV6.Bridges.MirrorFusion.one_branch_below_A` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFusion.one_branch_below_A (x y : Int) (hy : y ≠ 0) :
+    (Obelisk.MeridianSymmetry.act Obelisk.MeridianSymmetry.s1 { x := x, y := y }).x > 0 ∧
+        ¬(Obelisk.MeridianSymmetry.act (Obelisk.MeridianSymmetry.s1.mul Obelisk.MeridianSymmetry.sy)
+                { x := x, y := y }).x >
+            0 ∨
+      ¬(Obelisk.MeridianSymmetry.act Obelisk.MeridianSymmetry.s1 { x := x, y := y }).x > 0 ∧
+        (Obelisk.MeridianSymmetry.act (Obelisk.MeridianSymmetry.s1.mul Obelisk.MeridianSymmetry.sy)
+              { x := x, y := y }).x >
+          0
+  ```
+
+### ObeliskV6.Bridges.FusionRings
+`ObeliskV6/Bridges/FusionRings.lean`
+Definitions locked: `toRules`, `swapLabel`.
+- `ObeliskV6.Bridges.FusionRings.sumBelow_eq_sumTo` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.FusionRings.sumBelow_eq_sumTo (g : Nat → Nat) (m : Nat) :
+    Obelisk.Sandwich.sumBelow g m = ObeliskV6.Fusion.sumTo g m
+  ```
+- `ObeliskV6.Bridges.FusionRings.pairingDim_eq_one_iff_invertible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionRings.pairingDim_eq_one_iff_invertible (F : ObeliskV6.Fusion.FusionRing) {a : Nat}
+    (ha : a < F.size) : (ObeliskV6.Bridges.FusionRings.toRules F).pairingDim a = 1 ↔ F.Invertible a
+  ```
+- `ObeliskV6.Bridges.FusionRings.ising_two_encodings` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.FusionRings.ising_two_encodings (a : Nat) :
+    a < 3 →
+      ∀ (b : Nat),
+        b < 3 →
+          ∀ (c : Nat),
+            c < 3 →
+              Obelisk.Sandwich.ising.N a b c =
+                ObeliskV6.Fusion.ising.N (ObeliskV6.Bridges.FusionRings.swapLabel a)
+                  (ObeliskV6.Bridges.FusionRings.swapLabel b) (ObeliskV6.Bridges.FusionRings.swapLabel c)
+  ```
+
+### ObeliskV6.Bridges.KramersWannierSeams
+`ObeliskV6/Bridges/KramersWannierSeams.lean`
+Definitions locked: `Z`, `U`, `seamXor`, `Xop`, `ZZop`.
+- `ObeliskV6.Bridges.KramersWannierSeams.seam_is_coboundary` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeams.seam_is_coboundary (X : Nat → Bool) (i : Nat) :
+    X i = (ObeliskV6.Bridges.KramersWannierSeams.Z X i ^^ ObeliskV6.Bridges.KramersWannierSeams.Z X (i + 1))
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeams.interval_endpoints` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeams.interval_endpoints (X : Nat → Bool) (a m : Nat) :
+    ObeliskV6.Bridges.KramersWannierSeams.seamXor X a m =
+      (ObeliskV6.Bridges.KramersWannierSeams.Z X a ^^ ObeliskV6.Bridges.KramersWannierSeams.Z X (a + m))
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeams.interval_field_flat` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeams.interval_field_flat (X : Nat → Bool) (n i j k : Nat) :
+    i < n →
+      j < n →
+        k < n →
+          (ObeliskV6.Bridges.KramersWannierSeams.U X i j ^^ ObeliskV6.Bridges.KramersWannierSeams.U X j k ^^
+              ObeliskV6.Bridges.KramersWannierSeams.U X k i) =
+            false
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeams.interval_field_coboundary` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeams.interval_field_coboundary (X : Nat → Bool) (n : Nat) :
+    ∃ (v : Nat → Bool), ∀ (i j : Nat), i < n → j < n → ObeliskV6.Bridges.KramersWannierSeams.U X i j = (v i ^^ v j)
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeams.seam_of_prefix` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeams.seam_of_prefix (X Y : Nat → Bool)
+    (h : ∀ (j : Nat), ObeliskV6.Bridges.KramersWannierSeams.Z X j = ObeliskV6.Bridges.KramersWannierSeams.Z Y j)
+    (i : Nat) : X i = Y i
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeams.prefix_injective` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeams.prefix_injective (X Y : Nat → Bool)
+    (h : ObeliskV6.Bridges.KramersWannierSeams.Z X = ObeliskV6.Bridges.KramersWannierSeams.Z Y) : X = Y
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeams.prefix_surjective` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeams.prefix_surjective (W : Nat → Bool) (h0 : W 0 = false) (j : Nat) :
+    ObeliskV6.Bridges.KramersWannierSeams.Z (fun (i : Nat) => W i ^^ W (i + 1)) j = W j
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeams.intertwine_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeams.intertwine_three :
+    ((List.range 3).all fun (j : Nat) =>
+        ObeliskV6.Fusion.KramersWannier.allEq 8
+          (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+            (ObeliskV6.Fusion.KramersWannier.D 3))
+          (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+            (ObeliskV6.Bridges.KramersWannierSeams.ZZop 3 j))) =
+      true
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeams.intertwine_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeams.intertwine_four :
+    ((List.range 4).all fun (j : Nat) =>
+        ObeliskV6.Fusion.KramersWannier.allEq 16
+          (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+            (ObeliskV6.Fusion.KramersWannier.D 4))
+          (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+            (ObeliskV6.Bridges.KramersWannierSeams.ZZop 4 j))) =
+      true
+  ```
+
+### ObeliskV6.Bridges.TwoCategory
+`ObeliskV6/Bridges/TwoCategory.lean`
+Definitions locked: `cosetLabels`.
+- `ObeliskV6.Bridges.TwoCategory.double_coset_count` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategory.double_coset_count : ObeliskV6.Bridges.TwoCategory.cosetLabels.length = 3
+  ```
+- `ObeliskV6.Bridges.TwoCategory.meridian_components` (axioms: none; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionTwo.CorollaryE`)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategory.meridian_components (components : Nat)
+    (hE : ObeliskV6.Cited.FusionTwo.CorollaryE components ObeliskV6.Bridges.TwoCategory.cosetLabels.length) :
+    components = 3
+  ```
+- `ObeliskV6.Bridges.TwoCategory.klein_datum_nontrivial` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategory.klein_datum_nontrivial : ObeliskV6.Cited.FusionTwo.klein.Nontrivial
+  ```
+
+### ObeliskV6.Bridges.DefectShadow
+`ObeliskV6/Bridges/DefectShadow.lean`
+Definitions locked: `checkTEq`, `shadow`, `DD`, `shadowTwice`, `shadowProcess`, `etaT`.
+- `ObeliskV6.Bridges.DefectShadow.checkTEq_sound` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.checkTEq_sound (n : Nat) (A B : Obelisk.Readings.Dynamics.ChanceTable)
+    (h : ObeliskV6.Bridges.DefectShadow.checkTEq n A B = true) : Obelisk.Readings.Dynamics.TEq n A B
+  ```
+- `ObeliskV6.Bridges.DefectShadow.D_sq_three` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.D_sq_three (i : Nat) :
+    i < 8 → ∀ (j : Nat), j < 8 → ObeliskV6.Fusion.KramersWannier.D 3 i j * ObeliskV6.Fusion.KramersWannier.D 3 i j = 1
+  ```
+- `ObeliskV6.Bridges.DefectShadow.D_sq_four` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.D_sq_four (i : Nat) :
+    i < 16 → ∀ (j : Nat), j < 16 → ObeliskV6.Fusion.KramersWannier.D 4 i j * ObeliskV6.Fusion.KramersWannier.D 4 i j = 1
+  ```
+- `ObeliskV6.Bridges.DefectShadow.shadow_uniform_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.shadow_uniform_three (i j : Nat) (hi : i < 8) (hj : j < 8) :
+    ObeliskV6.Bridges.DefectShadow.shadow 3 i j = 1 / 8
+  ```
+- `ObeliskV6.Bridges.DefectShadow.shadow_uniform_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.shadow_uniform_four (i j : Nat) (hi : i < 16) (hj : j < 16) :
+    ObeliskV6.Bridges.DefectShadow.shadow 4 i j = 1 / 16
+  ```
+- `ObeliskV6.Bridges.DefectShadow.shadow_stochastic_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.shadow_stochastic_three :
+    Obelisk.Readings.Dynamics.Stochastic 8 (ObeliskV6.Bridges.DefectShadow.shadow 3)
+  ```
+- `ObeliskV6.Bridges.DefectShadow.shadow_stochastic_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.shadow_stochastic_four :
+    Obelisk.Readings.Dynamics.Stochastic 16 (ObeliskV6.Bridges.DefectShadow.shadow 4)
+  ```
+- `ObeliskV6.Bridges.DefectShadow.shadowTwice_stochastic_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.shadowTwice_stochastic_three :
+    Obelisk.Readings.Dynamics.Stochastic 8 (ObeliskV6.Bridges.DefectShadow.shadowTwice 3)
+  ```
+- `ObeliskV6.Bridges.DefectShadow.shadowTwice_stochastic_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.shadowTwice_stochastic_four :
+    Obelisk.Readings.Dynamics.Stochastic 16 (ObeliskV6.Bridges.DefectShadow.shadowTwice 4)
+  ```
+- `ObeliskV6.Bridges.DefectShadow.shadowTwice_columns_differ_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.shadowTwice_columns_differ_three :
+    ObeliskV6.Bridges.DefectShadow.shadowTwice 3 0 0 ≠ ObeliskV6.Bridges.DefectShadow.shadowTwice 3 0 1
+  ```
+- `ObeliskV6.Bridges.DefectShadow.shadowTwice_columns_differ_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.shadowTwice_columns_differ_four :
+    ObeliskV6.Bridges.DefectShadow.shadowTwice 4 0 0 ≠ ObeliskV6.Bridges.DefectShadow.shadowTwice 4 0 1
+  ```
+- `ObeliskV6.Bridges.DefectShadow.no_join_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.no_join_three :
+    ¬∃ (K : Obelisk.Readings.Dynamics.ChanceTable),
+        Obelisk.Readings.Dynamics.Joins 8 K (ObeliskV6.Bridges.DefectShadow.shadow 3)
+          (ObeliskV6.Bridges.DefectShadow.shadowTwice 3)
+  ```
+- `ObeliskV6.Bridges.DefectShadow.no_join_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.no_join_four :
+    ¬∃ (K : Obelisk.Readings.Dynamics.ChanceTable),
+        Obelisk.Readings.Dynamics.Joins 16 K (ObeliskV6.Bridges.DefectShadow.shadow 4)
+          (ObeliskV6.Bridges.DefectShadow.shadowTwice 4)
+  ```
+- `ObeliskV6.Bridges.DefectShadow.defect_shadow_indivisible_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.defect_shadow_indivisible_three :
+    Obelisk.Readings.Dynamics.Indivisible 8 (ObeliskV6.Bridges.DefectShadow.shadowProcess 3)
+  ```
+- `ObeliskV6.Bridges.DefectShadow.defect_shadow_indivisible_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.defect_shadow_indivisible_four :
+    Obelisk.Readings.Dynamics.Indivisible 16 (ObeliskV6.Bridges.DefectShadow.shadowProcess 4)
+  ```
+- `ObeliskV6.Bridges.DefectShadow.eta_squares_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.eta_squares_three :
+    Obelisk.Readings.Dynamics.TEq 8
+      (Obelisk.Readings.Dynamics.tmul 8 (ObeliskV6.Bridges.DefectShadow.etaT 3) (ObeliskV6.Bridges.DefectShadow.etaT 3))
+      Obelisk.Readings.Dynamics.idT
+  ```
+- `ObeliskV6.Bridges.DefectShadow.eta_squares_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.eta_squares_four :
+    Obelisk.Readings.Dynamics.TEq 16
+      (Obelisk.Readings.Dynamics.tmul 16 (ObeliskV6.Bridges.DefectShadow.etaT 4) (ObeliskV6.Bridges.DefectShadow.etaT 4))
+      Obelisk.Readings.Dynamics.idT
+  ```
+- `ObeliskV6.Bridges.DefectShadow.etaT_stochastic_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.etaT_stochastic_three :
+    Obelisk.Readings.Dynamics.Stochastic 8 (ObeliskV6.Bridges.DefectShadow.etaT 3)
+  ```
+- `ObeliskV6.Bridges.DefectShadow.etaT_stochastic_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.etaT_stochastic_four :
+    Obelisk.Readings.Dynamics.Stochastic 16 (ObeliskV6.Bridges.DefectShadow.etaT 4)
+  ```
+- `ObeliskV6.Bridges.DefectShadow.eta_shadow_divides_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.eta_shadow_divides_three :
+    Obelisk.Readings.Dynamics.DividesFrom 8 (ObeliskV6.Bridges.DefectShadow.etaT 3) Obelisk.Readings.Dynamics.idT
+  ```
+- `ObeliskV6.Bridges.DefectShadow.eta_shadow_divides_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadow.eta_shadow_divides_four :
+    Obelisk.Readings.Dynamics.DividesFrom 16 (ObeliskV6.Bridges.DefectShadow.etaT 4) Obelisk.Readings.Dynamics.idT
   ```
 
 ## Analysis
@@ -21606,4 +22757,171 @@ Definitions locked: `Point`, `cone`, `cylinder`.
   Obelisk.Substrate.Revolution.volume_cylinder :
     (MeasureTheory.volume : Set Obelisk.Substrate.Revolution.Point → ENNReal) Obelisk.Substrate.Revolution.cylinder =
       ENNReal.ofReal Real.pi
+  ```
+
+### ObeliskV6.Analysis.Substrate.PairingInfinite
+`ObeliskV6/Analysis/Substrate/PairingInfinite.lean`
+Definitions locked: `spinRot`, `mirrorOneEquiv`, `mirrorAxisEquiv`, `pairRotationEquiv`.
+- `Obelisk.Substrate.cos_rational_angle_ne_six` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cos_rational_angle_ne_six (a b : ℕ) :
+    Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ)) * (1 + Real.cos (2 * Real.pi / (↑6 : ℝ))) +
+        Real.cos (2 * Real.pi / (↑6 : ℝ)) ≠
+      0
+  ```
+- `Obelisk.Substrate.cos_rational_angle_ne_ten` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cos_rational_angle_ne_ten (a b : ℕ) :
+    Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ)) * (1 + Real.cos (2 * Real.pi / (↑10 : ℝ))) +
+        Real.cos (2 * Real.pi / (↑10 : ℝ)) ≠
+      0
+  ```
+- `Obelisk.Substrate.cos_rational_angle_ne_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cos_rational_angle_ne_all (n : ℕ) (hn : 5 ≤ n) (a b : ℕ) (hb : 0 < b) :
+    Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ)) * (1 + Real.cos (2 * Real.pi / (↑n : ℝ))) +
+        Real.cos (2 * Real.pi / (↑n : ℝ)) ≠
+      0
+  ```
+- `Obelisk.Substrate.spinRot_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinRot_add (φ ψ : ℝ) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.spinRot φ (Obelisk.Substrate.spinRot ψ x) = Obelisk.Substrate.spinRot (φ + ψ) x
+  ```
+- `Obelisk.Substrate.spinRot_iterate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinRot_iterate (φ : ℝ) (k : ℕ) (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.spinRot φ)^[k] x = Obelisk.Substrate.spinRot ((↑k : ℝ) * φ) x
+  ```
+- `Obelisk.Substrate.pairRotation_eq_spinRot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_eq_spinRot (θ : ℝ) :
+    Obelisk.Substrate.pairRotation (Real.cos θ) (Real.sin θ) = Obelisk.Substrate.spinRot (2 * θ)
+  ```
+- `Obelisk.Substrate.cos_rational_of_pairRotation_iterate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cos_rational_of_pairRotation_iterate (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (k : ℕ) (hk : 0 < k)
+    (hid : (Obelisk.Substrate.pairRotation u v)^[k] = id) : ∃ (a : ℕ), Real.cos (Real.pi * (↑a : ℝ) / (↑k : ℝ)) = u
+  ```
+- `Obelisk.Substrate.mirror_axis_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirror_axis_unit (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    (2 / d ^ 2 - 1) ^ 2 + (2 * s / d ^ 2) ^ 2 = 1
+  ```
+- `Obelisk.Substrate.pairRotation_iterate_ne_id` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_iterate_ne_id (n : ℕ) (hn : 5 ≤ n) (d s : ℝ)
+    (hd : d ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑n : ℝ))) (hs : s ^ 2 = d ^ 2 - 1) (k : ℕ) (hk : 0 < k) :
+    (Obelisk.Substrate.pairRotation (2 / d ^ 2 - 1) (2 * s / d ^ 2))^[k] ≠ id
+  ```
+- `Obelisk.Substrate.mirrorOne_mirrorOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorOne_mirrorOne (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.mirrorOne (Obelisk.Substrate.mirrorOne x) = x
+  ```
+- `Obelisk.Substrate.mirrorAxis_mirrorAxis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorAxis_mirrorAxis (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.mirrorAxis u v (Obelisk.Substrate.mirrorAxis u v x) = x
+  ```
+- `Obelisk.Substrate.mirrorOneEquiv_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorOneEquiv_apply (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.mirrorOneEquiv : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x =
+      Obelisk.Substrate.mirrorOne x
+  ```
+- `Obelisk.Substrate.mirrorAxisEquiv_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorAxisEquiv_apply (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.mirrorAxisEquiv u v h : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x =
+      Obelisk.Substrate.mirrorAxis u v x
+  ```
+- `Obelisk.Substrate.pairRotationEquiv_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotationEquiv_apply (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.pairRotationEquiv u v h : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x =
+      Obelisk.Substrate.pairRotation u v x
+  ```
+- `Obelisk.Substrate.mirrorOneEquiv_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorOneEquiv_mul_self : Obelisk.Substrate.mirrorOneEquiv * Obelisk.Substrate.mirrorOneEquiv = 1
+  ```
+- `Obelisk.Substrate.mirrorAxisEquiv_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorAxisEquiv_mul_self (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    Obelisk.Substrate.mirrorAxisEquiv u v h * Obelisk.Substrate.mirrorAxisEquiv u v h = 1
+  ```
+- `Obelisk.Substrate.mirrorOneEquiv_isAut` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorOneEquiv_isAut :
+    Obelisk.Substrate.IsAut Obelisk.Substrate.spin3Law Obelisk.Substrate.mirrorOneEquiv
+  ```
+- `Obelisk.Substrate.mirrorAxisEquiv_isAut` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorAxisEquiv_isAut (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    Obelisk.Substrate.IsAut Obelisk.Substrate.spin3Law (Obelisk.Substrate.mirrorAxisEquiv u v h)
+  ```
+- `Obelisk.Substrate.pairRotationEquiv_mem_aut` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotationEquiv_mem_aut (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    Obelisk.Substrate.pairRotationEquiv u v h ∈ Obelisk.Substrate.autSubgroup Obelisk.Substrate.spin3Law
+  ```
+- `Obelisk.Substrate.mirrorOne_conj_pairRotation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorOne_conj_pairRotation (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    Obelisk.Substrate.mirrorOneEquiv * Obelisk.Substrate.pairRotationEquiv u v h * Obelisk.Substrate.mirrorOneEquiv =
+      (Obelisk.Substrate.pairRotationEquiv u v h)⁻¹
+  ```
+- `Obelisk.Substrate.pairRotationEquiv_pow_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotationEquiv_pow_apply (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (k : ℕ) (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.pairRotationEquiv u v h ^ k : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x =
+      (Obelisk.Substrate.pairRotation u v)^[k] x
+  ```
+- `Obelisk.Substrate.pairRotationEquiv_pow_ne_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotationEquiv_pow_ne_one (n : ℕ) (hn : 5 ≤ n) (d s : ℝ) (hd0 : d ≠ 0)
+    (hd : d ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑n : ℝ))) (hs : s ^ 2 = d ^ 2 - 1) (k : ℕ) (hk : 0 < k) :
+    Obelisk.Substrate.pairRotationEquiv (2 / d ^ 2 - 1) (2 * s / d ^ 2) ⋯ ^ k ≠ 1
+  ```
+- `Obelisk.Substrate.orderOf_pairRotationEquiv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.orderOf_pairRotationEquiv (n : ℕ) (hn : 5 ≤ n) (d s : ℝ) (hd0 : d ≠ 0)
+    (hd : d ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑n : ℝ))) (hs : s ^ 2 = d ^ 2 - 1) :
+    orderOf (Obelisk.Substrate.pairRotationEquiv (2 / d ^ 2 - 1) (2 * s / d ^ 2) ⋯) = 0
+  ```
+- `Obelisk.Substrate.pairingMirrors_closure_infinite` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingMirrors_closure_infinite (n : ℕ) (hn : 5 ≤ n) (d s : ℝ) (hd0 : d ≠ 0)
+    (hd : d ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑n : ℝ))) (hs : s ^ 2 = d ^ 2 - 1) :
+    Subgroup.closure
+          {Obelisk.Substrate.mirrorOneEquiv, Obelisk.Substrate.mirrorAxisEquiv (2 / d ^ 2 - 1) (2 * s / d ^ 2) ⋯} ≤
+        Obelisk.Substrate.autSubgroup Obelisk.Substrate.spin3Law ∧
+      (↑(Subgroup.closure
+              {Obelisk.Substrate.mirrorOneEquiv, Obelisk.Substrate.mirrorAxisEquiv (2 / d ^ 2 - 1) (2 * s / d ^ 2) ⋯}) :
+          Set (Obelisk.Substrate.Spin3 ≃ₗ[ℝ] Obelisk.Substrate.Spin3)).Infinite
   ```
