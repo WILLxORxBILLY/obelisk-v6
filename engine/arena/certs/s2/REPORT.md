@@ -145,3 +145,22 @@ two sheets' readings (adjugate column 0, bins 0 and 1), `gcd(G, Res_λ(f_E, J)) 
 blind pair. The two-sheet condition fails at this taper; the joint statement, and the averaged-faces
 lemma, hold. It is not in Lean: the taper family is not defined there, and the check is modular
 gcd arithmetic on degree-350 polynomials, which belongs in the engine.
+
+## Where a structural proof of the averaged-faces lemma should start (judgment, 2026-12-10)
+
+An intertwining through the sensor cannot carry it: if `S M L = K S M` held for some `n × n`
+matrix `K`, every row `S M L^k` would lie in the `n`-dimensional row space of `S M`, but the proved
+single-sheet statement makes the sheet fully observable from the sensor, a space of dimension
+`n(n + 1)/2 > n`. So a relation of the type of `Ceiling.intertwined_readings` has to go between the
+two sheets, not onto the sensor; the natural one is the reflection `(p, q) → (n − 1 − q, n − 1 − p)`,
+under which the interior sheet with rings `r` is the exterior sheet with the rings reversed. The
+start I would take is the prefix propagation that proves the single-sheet statement
+(`ConeSpectralPBH`): an exterior eigenvector is fixed row by row from its values on the diagonal,
+an interior one column by column, so a joint propagation of `u` along rows and `v` along columns,
+with one sensor equation per bin, reduces the joint statement to an `n × n` matrix polynomial in
+`λ` on the diagonal values. Averaging should enter there as the half-step identity
+`f_k − r_k = r_{k+1} − f_k`, which makes the radial flux of a row and its ring weight differ by the
+same amount on both sides of each face; the faces-`(3, 3)` witness is the test that shows where the
+argument uses it. An interlacing argument is the alternative, but it must be indexed by the order of
+eigenvalues: as sets, the sign patterns of the two sheets' readings are the same (3000 random
+averaged weights at `n = 3, 4`), so no fixed sign rule separates them.

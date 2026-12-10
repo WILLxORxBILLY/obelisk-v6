@@ -1,0 +1,13 @@
+E f has degree 5 in lam
+I f has degree 5 in lam
+cols 0,0: P has total degree 18  factors: [1, 17]
+cols 0,1: P has total degree 17  factors: [1, 1, 15]
+cols 1,0: P has total degree 17  factors: [1, 16]
+cols 1,1: P has total degree 15  factors: [1, 1, 1, 12]
+Res_lam(f_E, f_I): total degree 48
+  factor of degree 0 in a, 1 in b, multiplicity 5 : b - 1
+  factor of degree 0 in a, 1 in b, multiplicity 2 : b
+  factor of degree 1 in a, 0 in b, multiplicity 5 : a
+  factor of degree 1 in a, 0 in b, multiplicity 1 : a + 1
+  factor of degree 1 in a, 1 in b, multiplicity 1 : a + b
+  factor of degree 32 in a, 19 in b, multiplicity 1 : ...
