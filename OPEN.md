@@ -1773,8 +1773,20 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   `dim_preserved`): the derivation's `cos² = 1/2` is on Kramers–Wannier's line by a theorem.
   **Cited** (`Cited.TwistDefects.GaugedMirror`, Barkeshli–Bonderson–Cheng–Wang arXiv:1410.4540
   §XI.I.2, quoted from the PDF): gauging the mirror gives `Ising ⊠ Ising‾` for `κ_σ = 1` and
-  `SU(2)₂ ⊠ SU(2)₂‾` for `κ_σ = −1`. **Next:** the nine gauged anyons and their Lagrangian
-  algebras against the derivation's Lagrangians.
+  `SU(2)₂ ⊠ SU(2)₂‾` for `κ_σ = −1`.
+  In the derivation's words, under this citation (`Bridges.GaugedMirror`):
+  * `(ψ, ψ)` is the gauge charge, and `(1, ψ) ~ (ψ, 1)` is the interior word `XZ`;
+  * `(σ, σ)` (dimension 2) is `X + Z`, merged by the mirror;
+  * the four anyons with one `σ` are the defects `σ±`.
+
+  Lagrangians that survive:
+  * one bosonic modular invariant, `{(1,1), (ψ,ψ), (σ,σ)}` (`bosonic_lagrangian_unique`), which lies
+    over the exchanged pair `⟨X⟩, ⟨Z⟩`;
+  * one fermionic condensable set of abelian anyons, `{(1,1), (ψ,ψ), (1,ψ), (ψ,1)}`
+    (`fermionic_lagrangian_unique`), which lies over the spin Lagrangian `⟨XZ⟩`.
+
+  **Next:** cite the existence of the diagonal Lagrangian algebra, and the `κ_σ = −1` side
+  (`SU(2)₂`).
 - **The coherence sign on the cone** (`Bridges.ConeSign`). On a pair of root lines, conjugation
   fixes the ordered pair outside the cone (positive discriminant) and exchanges it inside (negative
   discriminant). On the ordering line, the sign line of the ordered cover, the inside eigenvalue
@@ -1795,9 +1807,13 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   (`diagonal_boson`). `H^⊥` is the eight same-parity pairs (`perp_iff`), and `H^⊥/H` with the
   induced form is the toric code's metric group for every `k` (`condensed_is_toric`,
   `toQuot_hom`, `toQuot_kernel`). The sectors whose twist depends on the refinement are exactly the
-  confined ones (`sensitive_iff_confined`). **Next:** the equivariant lift of the condensate under
-  winding reversal. That reversal induces `e ↔ m` on `H^⊥/H`, and the Frobenius–Schur sign lives
-  in the lift.
+  confined ones (`sensitive_iff_confined`). The form-preserving automorphisms of the double are
+  exactly the four sign changes, and the form-reversing ones are those sign changes composed with the
+  swap (`Bridges.WindingReversal`: `isoms`, `antiIsoms`; together a dihedral group of order 8).
+  Reversing one field's winding acts on `H^⊥/H` as the mirror `e ↔ m` (`rev_is_em`). Reversing
+  both acts trivially (`both_trivial`), and so does the swap (`swap_trivial`). **Next:** the
+  Frobenius–Schur sign of the resulting defect, which the metric data leave free
+  (`ConeSign.cubic_odd`).
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality

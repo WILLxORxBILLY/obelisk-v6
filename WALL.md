@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4818 theorems, 2768 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4848 theorems, 2809 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1938 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1644 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1674 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 530 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -32883,6 +32883,312 @@ Definitions locked: `V`, `eta`, `Sym`, `form`, `add`, `sub`, `dot`, `quad`, `n1`
   ```lean
   ObeliskV6.Bridges.NullVacuum.focusing_sum (f : Nat → Rat) (h : ∀ (n : Nat), 0 ≤ f (n + 2) - 2 * f (n + 1) + f n)
     (N : Nat) : f 1 - f 0 ≤ f (N + 1) - f N
+  ```
+
+### ObeliskV6.Bridges.WindingCondensate
+`core/ObeliskV6/Bridges/WindingCondensate.lean`
+Definitions locked: `qk`, `ks`, `Qd`, `Bd`, `vadd`, `all16`, `h`, `perp`, `toQuot`.
+- `ObeliskV6.Bridges.WindingCondensate.refines_linking` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.refines_linking (k : Nat) :
+    k ∈ ObeliskV6.Bridges.WindingCondensate.ks →
+      ∀ (x y : Fin 4),
+        (ObeliskV6.Bridges.WindingCondensate.qk k (x + y) + 16 - ObeliskV6.Bridges.WindingCondensate.qk k x -
+              ObeliskV6.Bridges.WindingCondensate.qk k y) %
+            8 =
+          2 * k * (↑x : Nat) * (↑y : Nat) % 8
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.central_fermion_all` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.central_fermion_all (k : Nat) :
+    k ∈ ObeliskV6.Bridges.WindingCondensate.ks → ObeliskV6.Bridges.WindingCondensate.qk k 2 = 4
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.polarization` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.polarization (k : Nat) :
+    k ∈ ObeliskV6.Bridges.WindingCondensate.ks →
+      ∀ (v : Fin 4 × Fin 4),
+        v ∈ ObeliskV6.Bridges.WindingCondensate.all16 →
+          ∀ (w : Fin 4 × Fin 4),
+            w ∈ ObeliskV6.Bridges.WindingCondensate.all16 →
+              (ObeliskV6.Bridges.WindingCondensate.Qd k (ObeliskV6.Bridges.WindingCondensate.vadd v w) + 16 -
+                      ObeliskV6.Bridges.WindingCondensate.Qd k v -
+                    ObeliskV6.Bridges.WindingCondensate.Qd k w) %
+                  8 =
+                2 * ObeliskV6.Bridges.WindingCondensate.Bd k v w % 8
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.diagonal_boson` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.diagonal_boson (k : Nat) :
+    k ∈ ObeliskV6.Bridges.WindingCondensate.ks →
+      ObeliskV6.Bridges.WindingCondensate.Qd k ObeliskV6.Bridges.WindingCondensate.h = 0
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.H_isotropic` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.H_isotropic (k : Nat) :
+    k ∈ ObeliskV6.Bridges.WindingCondensate.ks →
+      ObeliskV6.Bridges.WindingCondensate.Qd k (0, 0) = 0 ∧
+        ObeliskV6.Bridges.WindingCondensate.Qd k ObeliskV6.Bridges.WindingCondensate.h = 0 ∧
+          ObeliskV6.Bridges.WindingCondensate.Bd k ObeliskV6.Bridges.WindingCondensate.h
+              ObeliskV6.Bridges.WindingCondensate.h =
+            0
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.perp_iff` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.perp_iff (k : Nat) :
+    k ∈ ObeliskV6.Bridges.WindingCondensate.ks →
+      ∀ (v : Fin 4 × Fin 4),
+        v ∈ ObeliskV6.Bridges.WindingCondensate.all16 →
+          (ObeliskV6.Bridges.WindingCondensate.Bd k v ObeliskV6.Bridges.WindingCondensate.h == 0) =
+            ObeliskV6.Bridges.WindingCondensate.perp v
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.perp_card` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.perp_card :
+    (List.filter ObeliskV6.Bridges.WindingCondensate.perp ObeliskV6.Bridges.WindingCondensate.all16).length = 8
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.toQuot_hom` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.toQuot_hom (v : Fin 4 × Fin 4) :
+    v ∈ List.filter ObeliskV6.Bridges.WindingCondensate.perp ObeliskV6.Bridges.WindingCondensate.all16 →
+      ∀ (w : Fin 4 × Fin 4),
+        w ∈ List.filter ObeliskV6.Bridges.WindingCondensate.perp ObeliskV6.Bridges.WindingCondensate.all16 →
+          ObeliskV6.Bridges.WindingCondensate.toQuot (ObeliskV6.Bridges.WindingCondensate.vadd v w) =
+            ObeliskV6.Cocycles.Z2xZ2.add (ObeliskV6.Bridges.WindingCondensate.toQuot v)
+              (ObeliskV6.Bridges.WindingCondensate.toQuot w)
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.toQuot_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.toQuot_kernel (v : Fin 4 × Fin 4) :
+    v ∈ List.filter ObeliskV6.Bridges.WindingCondensate.perp ObeliskV6.Bridges.WindingCondensate.all16 →
+      (ObeliskV6.Bridges.WindingCondensate.toQuot v == ObeliskV6.Cocycles.Z2xZ2.zero) =
+        (v == (0, 0) || v == ObeliskV6.Bridges.WindingCondensate.h)
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.toQuot_onto` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.toQuot_onto (a : ObeliskV6.Cocycles.Z2xZ2.G) :
+    a ∈ ObeliskV6.Cocycles.Z2xZ2.allG →
+      ∃ (v : Fin 4 × Fin 4),
+        v ∈ List.filter ObeliskV6.Bridges.WindingCondensate.perp ObeliskV6.Bridges.WindingCondensate.all16 ∧
+          ObeliskV6.Bridges.WindingCondensate.toQuot v = a
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.condensed_is_toric` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.condensed_is_toric (k : Nat) :
+    k ∈ ObeliskV6.Bridges.WindingCondensate.ks →
+      ∀ (v : Fin 4 × Fin 4),
+        v ∈ List.filter ObeliskV6.Bridges.WindingCondensate.perp ObeliskV6.Bridges.WindingCondensate.all16 →
+          (↑(ObeliskV6.Bridges.WindingCondensate.Qd k v) : Int) =
+            4 * ObeliskV6.Bridges.OneFormSandwich.qf (ObeliskV6.Bridges.WindingCondensate.toQuot v)
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.sensitive_iff_confined` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.sensitive_iff_confined (v : Fin 4 × Fin 4) :
+    v ∈ ObeliskV6.Bridges.WindingCondensate.all16 →
+      (ObeliskV6.Bridges.WindingCondensate.ks.all fun (k : Nat) =>
+          ObeliskV6.Bridges.WindingCondensate.Qd k v == ObeliskV6.Bridges.WindingCondensate.Qd 1 v) =
+        ObeliskV6.Bridges.WindingCondensate.perp v
+  ```
+- `ObeliskV6.Bridges.WindingCondensate.one_bit` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.WindingCondensate.one_bit :
+    ObeliskV6.Bridges.WindingCondensate.all16.length = 2 * 2 * 4 ∧
+      (List.filter ObeliskV6.Bridges.WindingCondensate.perp ObeliskV6.Bridges.WindingCondensate.all16).length = 2 * 4
+  ```
+
+### ObeliskV6.Bridges.WindingReversal
+`core/ObeliskV6/Bridges/WindingReversal.lean`
+Definitions locked: `V`, `Mat`, `app`, `mats`, `bij`, `signs`, `swapSigns`, `rev1`, `rev2`, `swap`, `rot`.
+- `ObeliskV6.Bridges.WindingReversal.isoms` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.WindingReversal.isoms :
+    List.filter
+        (fun (m : ObeliskV6.Bridges.WindingReversal.Mat) =>
+          ObeliskV6.Bridges.WindingReversal.bij m &&
+            ObeliskV6.Bridges.WindingCondensate.all16.all fun (v : Fin 4 × Fin 4) =>
+              ObeliskV6.Bridges.WindingCondensate.Qd 1 (ObeliskV6.Bridges.WindingReversal.app m v) ==
+                ObeliskV6.Bridges.WindingCondensate.Qd 1 v)
+        ObeliskV6.Bridges.WindingReversal.mats =
+      ObeliskV6.Bridges.WindingReversal.signs
+  ```
+- `ObeliskV6.Bridges.WindingReversal.antiIsoms` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.WindingReversal.antiIsoms :
+    List.filter
+        (fun (m : ObeliskV6.Bridges.WindingReversal.Mat) =>
+          ObeliskV6.Bridges.WindingReversal.bij m &&
+            ObeliskV6.Bridges.WindingCondensate.all16.all fun (v : Fin 4 × Fin 4) =>
+              ObeliskV6.Bridges.WindingCondensate.Qd 1 (ObeliskV6.Bridges.WindingReversal.app m v) ==
+                (8 - ObeliskV6.Bridges.WindingCondensate.Qd 1 v) % 8)
+        ObeliskV6.Bridges.WindingReversal.mats =
+      ObeliskV6.Bridges.WindingReversal.swapSigns
+  ```
+- `ObeliskV6.Bridges.WindingReversal.rot_order` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.WindingReversal.rot_order :
+    (ObeliskV6.Bridges.WindingCondensate.all16.all fun (v : Fin 4 × Fin 4) =>
+          ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.rot
+              (ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.rot
+                (ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.rot
+                  (ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.rot v))) ==
+            v) =
+        true ∧
+      (ObeliskV6.Bridges.WindingCondensate.all16.all fun (v : Fin 4 × Fin 4) =>
+          ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.rot
+              (ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.rot v) ==
+            v) =
+        false
+  ```
+- `ObeliskV6.Bridges.WindingReversal.swap_rot` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.WindingReversal.swap_rot (v : Fin 4 × Fin 4) :
+    v ∈ ObeliskV6.Bridges.WindingCondensate.all16 →
+      ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.swap
+          (ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.rot
+            (ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.swap v)) =
+        ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.rot
+          (ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.rot
+            (ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.rot v))
+  ```
+- `ObeliskV6.Bridges.WindingReversal.preserve_H` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.WindingReversal.preserve_H (m : ObeliskV6.Bridges.WindingReversal.Mat) :
+    m ∈ ObeliskV6.Bridges.WindingReversal.signs ++ ObeliskV6.Bridges.WindingReversal.swapSigns →
+      ObeliskV6.Bridges.WindingReversal.app m ObeliskV6.Bridges.WindingCondensate.h =
+          ObeliskV6.Bridges.WindingCondensate.h ∧
+        ObeliskV6.Bridges.WindingReversal.app m (0, 0) = (0, 0)
+  ```
+- `ObeliskV6.Bridges.WindingReversal.preserve_perp` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.WindingReversal.preserve_perp (m : ObeliskV6.Bridges.WindingReversal.Mat) :
+    m ∈ ObeliskV6.Bridges.WindingReversal.signs ++ ObeliskV6.Bridges.WindingReversal.swapSigns →
+      ∀ (v : Fin 4 × Fin 4),
+        v ∈ List.filter ObeliskV6.Bridges.WindingCondensate.perp ObeliskV6.Bridges.WindingCondensate.all16 →
+          ObeliskV6.Bridges.WindingCondensate.perp (ObeliskV6.Bridges.WindingReversal.app m v) = true
+  ```
+- `ObeliskV6.Bridges.WindingReversal.rev_is_em` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.WindingReversal.rev_is_em (m : ObeliskV6.Bridges.WindingReversal.Mat) :
+    m ∈ [ObeliskV6.Bridges.WindingReversal.rev1, ObeliskV6.Bridges.WindingReversal.rev2] →
+      ∀ (v : Fin 4 × Fin 4),
+        v ∈ List.filter ObeliskV6.Bridges.WindingCondensate.perp ObeliskV6.Bridges.WindingCondensate.all16 →
+          ObeliskV6.Bridges.WindingCondensate.toQuot (ObeliskV6.Bridges.WindingReversal.app m v) =
+            if (ObeliskV6.Bridges.WindingCondensate.toQuot v == ObeliskV6.Bridges.LadderBoundaries.gX) = true then
+              ObeliskV6.Bridges.LadderBoundaries.gZ
+            else
+              if (ObeliskV6.Bridges.WindingCondensate.toQuot v == ObeliskV6.Bridges.LadderBoundaries.gZ) = true then
+                ObeliskV6.Bridges.LadderBoundaries.gX
+              else ObeliskV6.Bridges.WindingCondensate.toQuot v
+  ```
+- `ObeliskV6.Bridges.WindingReversal.both_trivial` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.WindingReversal.both_trivial (v : Fin 4 × Fin 4) :
+    v ∈ List.filter ObeliskV6.Bridges.WindingCondensate.perp ObeliskV6.Bridges.WindingCondensate.all16 →
+      ObeliskV6.Bridges.WindingCondensate.toQuot (ObeliskV6.Bridges.WindingReversal.app ((3, 0), 0, 3) v) =
+        ObeliskV6.Bridges.WindingCondensate.toQuot v
+  ```
+- `ObeliskV6.Bridges.WindingReversal.swap_trivial` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.WindingReversal.swap_trivial (v : Fin 4 × Fin 4) :
+    v ∈ List.filter ObeliskV6.Bridges.WindingCondensate.perp ObeliskV6.Bridges.WindingCondensate.all16 →
+      ObeliskV6.Bridges.WindingCondensate.toQuot
+          (ObeliskV6.Bridges.WindingReversal.app ObeliskV6.Bridges.WindingReversal.swap v) =
+        ObeliskV6.Bridges.WindingCondensate.toQuot v
+  ```
+
+### ObeliskV6.Bridges.GaugedMirror
+`core/ObeliskV6/Bridges/GaugedMirror.lean`
+Definitions locked: `I3`, `ifuse`, `h`, `P`, `tw`, `nsig`, `dimP`, `all9`, `pfuse`, `gaugeCharge`, `unconfined`, `toWord`, `subsetOf`, `closed`, `totalDim`, `s2`, `zmul`, `S4`, `sInv`, `bosonicCand`, `fermionicCand`.
+- `ObeliskV6.Bridges.GaugedMirror.gaugeCharge_boson` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.GaugedMirror.gaugeCharge_boson :
+    ObeliskV6.Bridges.GaugedMirror.tw ObeliskV6.Bridges.GaugedMirror.gaugeCharge = 0
+  ```
+- `ObeliskV6.Bridges.GaugedMirror.unconfined_iff` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.GaugedMirror.unconfined_iff (p : ObeliskV6.Bridges.GaugedMirror.P) :
+    p ∈ ObeliskV6.Bridges.GaugedMirror.all9 →
+      ObeliskV6.Bridges.GaugedMirror.unconfined p =
+        ((↑p.fst : Nat) == 2 && (↑p.snd : Nat) == 2 || (↑p.fst : Nat) != 2 && (↑p.snd : Nat) != 2)
+  ```
+- `ObeliskV6.Bridges.GaugedMirror.toWord_twist` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.GaugedMirror.toWord_twist (p : ObeliskV6.Bridges.GaugedMirror.P) :
+    p ∈ ObeliskV6.Bridges.GaugedMirror.all9 →
+      ObeliskV6.Bridges.GaugedMirror.unconfined p = true →
+        ObeliskV6.Bridges.GaugedMirror.nsig p = 0 →
+          ObeliskV6.Bridges.GaugedMirror.tw p =
+            8 * (ObeliskV6.Bridges.OneFormSandwich.qf (ObeliskV6.Bridges.GaugedMirror.toWord p)).toNat
+  ```
+- `ObeliskV6.Bridges.GaugedMirror.gauge_identifies` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.GaugedMirror.gauge_identifies :
+    ObeliskV6.Bridges.GaugedMirror.pfuse (0, 0) ObeliskV6.Bridges.GaugedMirror.gaugeCharge = [(1, 1)] ∧
+      ObeliskV6.Bridges.GaugedMirror.pfuse (0, 1) ObeliskV6.Bridges.GaugedMirror.gaugeCharge = [(1, 0)]
+  ```
+- `ObeliskV6.Bridges.GaugedMirror.σσ_fixed` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.GaugedMirror.σσ_fixed :
+    ObeliskV6.Bridges.GaugedMirror.pfuse (2, 2) ObeliskV6.Bridges.GaugedMirror.gaugeCharge = [(2, 2)] ∧
+      ObeliskV6.Bridges.GaugedMirror.tw (2, 2) = 0 ∧ ObeliskV6.Bridges.GaugedMirror.dimP (2, 2) = (2, 0)
+  ```
+- `ObeliskV6.Bridges.GaugedMirror.defects` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.GaugedMirror.defects :
+    List.filter (fun (p : ObeliskV6.Bridges.GaugedMirror.P) => !ObeliskV6.Bridges.GaugedMirror.unconfined p)
+          ObeliskV6.Bridges.GaugedMirror.all9 =
+        [(0, 2), (1, 2), (2, 0), (2, 1)] ∧
+      ObeliskV6.Bridges.GaugedMirror.pfuse (2, 0) ObeliskV6.Bridges.GaugedMirror.gaugeCharge = [(2, 1)] ∧
+        ObeliskV6.Bridges.GaugedMirror.pfuse (0, 2) ObeliskV6.Bridges.GaugedMirror.gaugeCharge = [(1, 2)] ∧
+          ObeliskV6.Bridges.GaugedMirror.dimP (2, 0) = (0, 1) ∧
+            ObeliskV6.Bridges.GaugedMirror.dimP (0, 2) = (0, 1) ∧
+              ObeliskV6.Bridges.GaugedMirror.tw (2, 0) = 1 ∧
+                ObeliskV6.Bridges.GaugedMirror.tw (2, 1) = 9 ∧
+                  ObeliskV6.Bridges.GaugedMirror.tw (0, 2) = 15 ∧ ObeliskV6.Bridges.GaugedMirror.tw (1, 2) = 7
+  ```
+- `ObeliskV6.Bridges.GaugedMirror.bosonic_lagrangian_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.GaugedMirror.bosonic_lagrangian_unique :
+    List.filter ObeliskV6.Bridges.GaugedMirror.bosonicCand
+        (List.map ObeliskV6.Bridges.GaugedMirror.subsetOf (List.range 512)) =
+      [[(0, 0), (1, 1), (2, 2)]]
+  ```
+- `ObeliskV6.Bridges.GaugedMirror.fermionic_lagrangian_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.GaugedMirror.fermionic_lagrangian_unique :
+    List.filter ObeliskV6.Bridges.GaugedMirror.fermionicCand
+        (List.map ObeliskV6.Bridges.GaugedMirror.subsetOf (List.range 512)) =
+      [[(0, 0), (0, 1), (1, 0), (1, 1)]]
   ```
 
 ## Analysis

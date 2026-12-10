@@ -220,6 +220,7 @@ import Guardrails.ObeliskV6.Bridges.Games.ResponseGame
 import Guardrails.ObeliskV6.Bridges.Games.SharedParity
 import Guardrails.ObeliskV6.Bridges.Games.ThreeStrategy
 import Guardrails.ObeliskV6.Bridges.Games.TwoCells
+import Guardrails.ObeliskV6.Bridges.GaugedMirror
 import Guardrails.ObeliskV6.Bridges.HermitianBoundary
 import Guardrails.ObeliskV6.Bridges.Information.AreaLaw
 import Guardrails.ObeliskV6.Bridges.Information.ChiSquare
@@ -269,6 +270,7 @@ import Guardrails.ObeliskV6.Bridges.TwoCategory
 import Guardrails.ObeliskV6.Bridges.TwoCategoryDatum
 import Guardrails.ObeliskV6.Bridges.UnitaryShadow
 import Guardrails.ObeliskV6.Bridges.WindingCondensate
+import Guardrails.ObeliskV6.Bridges.WindingReversal
 import Guardrails.ObeliskV6.Cited.ENO
 import Guardrails.ObeliskV6.Cited.EnergySign
 import Guardrails.ObeliskV6.Cited.FusionExtensions

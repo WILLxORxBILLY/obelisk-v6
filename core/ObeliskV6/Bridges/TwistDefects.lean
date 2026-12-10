@@ -29,10 +29,12 @@ So the sum of all four signed-word classes is not `σ × σ` for one `σ`: it is
 of dimension `√2`; not for the mirror's `Rep(D₄)` line (dimension 2, rung 4, `cos² = 1/4`), and not
 for the `3+1` duality surface (`Bridges.SpinBoundary.surface_ratio`).
 
-**3. Gauging.** That gauging the mirror (equivariantising this extension) gives `Ising × Ising‾`
-was not found verbatim in the sources read (see `Cited.TwistDefects`); the identification of its
-anyons and Lagrangian algebras with the derivation's elements is not stated here. What is exact:
-the extension's global dimension `8` is `|ℤ/2| · dim(toric code)`.
+**3. Gauging.** Gauging the mirror (equivariantising this extension) gives `Ising ⊠ Ising‾` when
+the defects' Frobenius–Schur indicator is `κ_σ = 1`, and `SU(2)₂ ⊠ SU(2)₂‾` when it is `−1`. This
+is cited from Barkeshli–Bonderson–Cheng–Wang §XI.I.2, quoted in `Cited.TwistDefects.GaugedMirror`.
+`Bridges.GaugedMirror` names the nine gauged anyons in the derivation's words and finds the
+Lagrangians that survive. What is exact here: the extension's global dimension `8` is
+`|ℤ/2| · dim(toric code)`.
 
 **4. On the ladder.** The mirror is non-invertible at three levels, with three different objects:
 in `1+1` the duality line of `TY(ℤ/2 × ℤ/2)` (dimension 2) and Ising's `N` (dimension `√2`); in
