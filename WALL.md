@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5222 theorems, 3015 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5233 theorems, 3024 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1881 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 684 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 695 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -44184,4 +44184,101 @@ Definitions locked: `gateU`, `gateV`.
         (3 * (x ^ 2 + (1 - x) ^ 2) - 1) / 2 = (1 + 3 * t ^ 2) / 4 ∧
           (3 * (y ^ 2 + (1 - y) ^ 2) - 1) / 2 = (1 + 1 / (3 * t ^ 2)) / 4 ∧
             1 / ((1 + 3 * t ^ 2) / 4) + 1 / ((1 + 1 / (3 * t ^ 2)) / 4) = 4
+  ```
+
+### ObeliskV6.Analysis.Games.PortRecords
+`ObeliskV6/Analysis/Games/PortRecords.lean`
+Definitions locked: `proj`, `pal`, `kr`, `kd`, `Consec`, `weight`, `Zm`, `sec`, `respond`.
+- `ObeliskV6.Analysis.Games.PortRecords.proj_idem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.PortRecords.proj_idem.{u_1} {R : Type u_1} [Ring R] [Algebra ℝ R] (N : R) (hN : N * N = 1) :
+    ObeliskV6.Analysis.Games.PortRecords.proj N * ObeliskV6.Analysis.Games.PortRecords.proj N =
+      ObeliskV6.Analysis.Games.PortRecords.proj N
+  ```
+- `ObeliskV6.Analysis.Games.PortRecords.compress` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.PortRecords.compress.{u_1} {R : Type u_1} [Ring R] [Algebra ℝ R] (N M : R) (c : ℝ)
+    (hN : N * N = 1) (hNM : N * M + M * N = (2 * c) • 1) :
+    ObeliskV6.Analysis.Games.PortRecords.proj N * ObeliskV6.Analysis.Games.PortRecords.proj M *
+        ObeliskV6.Analysis.Games.PortRecords.proj N =
+      ((1 + c) / 2) • ObeliskV6.Analysis.Games.PortRecords.proj N
+  ```
+- `ObeliskV6.Analysis.Games.PortRecords.kdk_eq_pal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.PortRecords.kdk_eq_pal.{u_1} {R : Type u_1} [Ring R] [Algebra ℝ R] (L : List R)
+    (hL : ∀ N ∈ L, N * N = 1) :
+    ObeliskV6.Analysis.Games.PortRecords.kd L * ObeliskV6.Analysis.Games.PortRecords.kr L =
+      ObeliskV6.Analysis.Games.PortRecords.pal L
+  ```
+- `ObeliskV6.Analysis.Games.PortRecords.pal_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.PortRecords.pal_eq.{u_1} {R : Type u_1} [Ring R] [Algebra ℝ R] (corr : R → R → ℝ) (N : R)
+    (L : List R) :
+    (∀ x ∈ N :: L, x * x = 1) →
+      ObeliskV6.Analysis.Games.PortRecords.Consec (fun (A B : R) => A * B + B * A = (2 * corr A B) • 1) (N :: L) →
+        ObeliskV6.Analysis.Games.PortRecords.pal (N :: L) =
+          ObeliskV6.Analysis.Games.PortRecords.weight corr (N :: L) • ObeliskV6.Analysis.Games.PortRecords.proj N
+  ```
+- `ObeliskV6.Analysis.Games.PortRecords.blind` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.PortRecords.blind.{u_1} {R : Type u_1} [Ring R] [Algebra ℝ R] (corr : R → R → ℝ)
+    (φ : R →ₗ[ℝ] ℝ) (N : R) (L : List R) (hinv : ∀ x ∈ N :: L, x * x = 1)
+    (hch : ObeliskV6.Analysis.Games.PortRecords.Consec (fun (A B : R) => A * B + B * A = (2 * corr A B) • 1) (N :: L)) :
+    (φ : R → ℝ) (ObeliskV6.Analysis.Games.PortRecords.kd (N :: L) * ObeliskV6.Analysis.Games.PortRecords.kr (N :: L)) =
+      ObeliskV6.Analysis.Games.PortRecords.weight corr (N :: L) *
+        (φ : R → ℝ) (ObeliskV6.Analysis.Games.PortRecords.proj N)
+  ```
+- `ObeliskV6.Analysis.Games.PortRecords.blind_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.PortRecords.blind_pair.{u_1} {R : Type u_1} [Ring R] [Algebra ℝ R] (corr : R → R → ℝ)
+    (φ ψ : R →ₗ[ℝ] ℝ) (N : R) (L : List R) (hinv : ∀ x ∈ N :: L, x * x = 1)
+    (hch : ObeliskV6.Analysis.Games.PortRecords.Consec (fun (A B : R) => A * B + B * A = (2 * corr A B) • 1) (N :: L))
+    (hfirst :
+      (φ : R → ℝ) (ObeliskV6.Analysis.Games.PortRecords.proj N) =
+        (ψ : R → ℝ) (ObeliskV6.Analysis.Games.PortRecords.proj N)) :
+    (φ : R → ℝ) (ObeliskV6.Analysis.Games.PortRecords.kd (N :: L) * ObeliskV6.Analysis.Games.PortRecords.kr (N :: L)) =
+      (ψ : R → ℝ) (ObeliskV6.Analysis.Games.PortRecords.kd (N :: L) * ObeliskV6.Analysis.Games.PortRecords.kr (N :: L))
+  ```
+- `ObeliskV6.Analysis.Games.PortRecords.sec_diagonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.PortRecords.sec_diagonal (t x y : ℝ) :
+    ObeliskV6.Analysis.Games.PortRecords.sec t x y =
+      Matrix.diagonal fun (p : Fin 2 × Fin 2) => t + x * ![1, -1] p.1 + y * ![1, -1] p.2
+  ```
+- `ObeliskV6.Analysis.Games.PortRecords.decoder_commutes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.PortRecords.decoder_commutes :
+    Matrix.kroneckerMap (fun (x1 x2 : ℝ) => x1 * x2) ObeliskV6.Analysis.Games.PortRecords.Zm 1 *
+        Matrix.kroneckerMap (fun (x1 x2 : ℝ) => x1 * x2) 1 ObeliskV6.Analysis.Games.PortRecords.Zm =
+      Matrix.kroneckerMap (fun (x1 x2 : ℝ) => x1 * x2) 1 ObeliskV6.Analysis.Games.PortRecords.Zm *
+        Matrix.kroneckerMap (fun (x1 x2 : ℝ) => x1 * x2) ObeliskV6.Analysis.Games.PortRecords.Zm 1
+  ```
+- `ObeliskV6.Analysis.Games.PortRecords.decoder_section` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.PortRecords.decoder_section (t x y : ℝ) :
+    (ObeliskV6.Analysis.Games.PortRecords.sec t x y).PosSemidef ↔ |x| + |y| ≤ t
+  ```
+- `ObeliskV6.Analysis.Games.PortRecords.port_choice` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.PortRecords.port_choice.{u_1, u_2, u_3} {M : Type u_1} {J : Type u_2} {B : Type u_3}
+    [Fintype M] [Fintype J] [Fintype B] (Q : M × J → ℝ) (K : J → B → ℝ) (hK : ∀ (j : J) (b : B), 0 ≤ K j b)
+    (hK1 : ∀ (j : J), ∑ b : B, K j b = 1) :
+    ObeliskV6.Analysis.Information.Shannon.sharedInfo (ObeliskV6.Analysis.Games.PortRecords.respond Q K) =
+      ObeliskV6.Analysis.Information.Shannon.sharedInfo Q
+  ```
+- `ObeliskV6.Analysis.Games.PortRecords.fisher_binary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.PortRecords.fisher_binary (κ κ' : ℝ) (h1 : κ < 1) (h2 : -1 < κ) :
+    (κ' / 2) ^ 2 / ((1 + κ) / 2) + (-κ' / 2) ^ 2 / ((1 - κ) / 2) = κ' ^ 2 / (1 - κ ^ 2)
   ```

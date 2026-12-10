@@ -896,6 +896,17 @@ Proved (`Obelisk/Readings/Games/`, core only):
   approaches `log 2`, so `C_n(λ)/n` approaches `|λ|` bits. Open: the exact explicit form for every `n` in
   Lean needs the attainment of `min g_n(z)/z` and the convexity of `g_n` above `z_n`, both certified
   here only for `n ≤ 6`.
+- `ObeliskV6/Analysis/Games/PortRecords` (Mathlib; **the records of permitted readings are blind to
+  the protected state; the choice of port is not**). For ports `N` (involutions), `P_N = (1 + N)/2`:
+  `NM + MN = 2c` gives `P_N P_M P_N = ((1 + c)/2) P_N` (`compress`, a ring identity). A run of
+  readings has `K†K = ∏_t (1 + c_t)/2 · P_{N₁}` when each consecutive pair has a scalar
+  anticommutator (`kdk_eq_pal`, `pal_eq`); so every record's probability depends on the preparation
+  only through the first reading (`blind`, `blind_pair`): inside a known port sector the records
+  are blind to the protected state, for adaptive settings too. A decoder `D = I ⊗ Z` beside
+  `U = Z ⊗ I` makes the positivity section a square, `t ≥ |x| + |y|` (`decoder_section`), not round.
+  A private state choosing the port is expressed by the choice only: `I(M; J, B) = I(M; J)` when the
+  response depends on `M` through `J` alone (`port_choice`). A `±1` reading of mean `κ(e)` has Fisher
+  information `κ'²/(1 − κ²)` (`fisher_binary`).
 - **Theorem types for populations of agents, and where each stands.** Six kinds of statement a
   theory of interacting agents on the boundary should have, with the module that gives each:
   - *representation* (every law of a class arises from a boundary): `IsingBoundary.every_pairing`,
