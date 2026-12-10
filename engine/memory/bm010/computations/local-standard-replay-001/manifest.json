@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "claim_id": "BM10-LOCAL-STANDARD-REPLAY",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-S",
+    "-B",
+    "checks/verify_local_all.py",
+    "--output",
+    "computations/local-standard-replay-001/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Recheck both strict local secant certificates and both global image confinement boxes using stored rational proposals and standard-library exact arithmetic.",
+    "coefficient_domain": "standard-library integers and Fraction; scale 10^85",
+    "conventions": "Analytic proof dependencies stated separately; self-review.",
+    "inputs": [
+      "checks/verify_local_all.py",
+      "checks/replay_local_original.py",
+      "checks/replay_local_dual.py",
+      "checks/replay_image_confinement.py",
+      "inputs/exact_intervals.py",
+      "inputs/bm7-local-certificate.json",
+      "computations/local-replay-data-001/results.json",
+      "computations/asymmetric-contact-001/results.json",
+      "computations/gate-confinement-001/results.json",
+      "computations/image-confinement-001/results.json",
+      "computations/image-peak-cert-001/results.json",
+      "computations/dual-image-peak-cert-001/results.json"
+    ],
+    "bounds": {
+      "local_cases": 2,
+      "image_cases": 2
+    },
+    "non_claims": [
+      "Not an independent mathematical review."
+    ]
+  },
+  "randomness": {
+    "used": false
+  },
+  "run": {
+    "started_at": "2026-12-10T19:55:48.259859+00:00",
+    "runtime_seconds": 1.223833,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 55.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 2147483648,
+      "cpu_seconds": 50,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/verify_local_all.py",
+    "checks/replay_local_original.py",
+    "checks/replay_local_dual.py",
+    "checks/replay_image_confinement.py",
+    "inputs/exact_intervals.py",
+    "inputs/bm7-local-certificate.json",
+    "computations/local-replay-data-001/results.json",
+    "computations/asymmetric-contact-001/results.json",
+    "computations/gate-confinement-001/results.json",
+    "computations/image-confinement-001/results.json",
+    "computations/image-peak-cert-001/results.json",
+    "computations/dual-image-peak-cert-001/results.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/verify_local_all.py",
+      "sha256": "1081c020737ef4628536ca83ce961a5707910ebf3405e81a1c950ed13f524219",
+      "sha256_after": "1081c020737ef4628536ca83ce961a5707910ebf3405e81a1c950ed13f524219"
+    },
+    {
+      "path": "checks/replay_local_original.py",
+      "sha256": "0b5e71ad01a5bff5021d4fddbc1759d00958bd66ed6b659584a5c4011b3eff19",
+      "sha256_after": "0b5e71ad01a5bff5021d4fddbc1759d00958bd66ed6b659584a5c4011b3eff19"
+    },
+    {
+      "path": "checks/replay_local_dual.py",
+      "sha256": "31df3314de81e7ac015cfea791cb606e7b080a29304673c06e0e03181dd77033",
+      "sha256_after": "31df3314de81e7ac015cfea791cb606e7b080a29304673c06e0e03181dd77033"
+    },
+    {
+      "path": "checks/replay_image_confinement.py",
+      "sha256": "5ad4849bca9ce2410325b5a4fd3813768702b8e0444888be0e8681e70a28c722",
+      "sha256_after": "5ad4849bca9ce2410325b5a4fd3813768702b8e0444888be0e8681e70a28c722"
+    },
+    {
+      "path": "inputs/exact_intervals.py",
+      "sha256": "3e2bd8f6956db7a86ea1b6ea998b9ca76f787a514ef92f18886a7a2233978b3e",
+      "sha256_after": "3e2bd8f6956db7a86ea1b6ea998b9ca76f787a514ef92f18886a7a2233978b3e"
+    },
+    {
+      "path": "inputs/bm7-local-certificate.json",
+      "sha256": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7",
+      "sha256_after": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7"
+    },
+    {
+      "path": "computations/local-replay-data-001/results.json",
+      "sha256": "ec8cbdb28768e62df21fb4eaac85b3d4942f0bbd54901ce8c9d5ba963fc176a9",
+      "sha256_after": "ec8cbdb28768e62df21fb4eaac85b3d4942f0bbd54901ce8c9d5ba963fc176a9"
+    },
+    {
+      "path": "computations/asymmetric-contact-001/results.json",
+      "sha256": "9cf8265c7ffb8d883f44b0b894b3648a6b3e5df60322db5da5808e6c81b20837",
+      "sha256_after": "9cf8265c7ffb8d883f44b0b894b3648a6b3e5df60322db5da5808e6c81b20837"
+    },
+    {
+      "path": "computations/gate-confinement-001/results.json",
+      "sha256": "45f41e1daafb67a9fd573b8355f244fffe03eef46d44fa570c140522b6eb6b9f",
+      "sha256_after": "45f41e1daafb67a9fd573b8355f244fffe03eef46d44fa570c140522b6eb6b9f"
+    },
+    {
+      "path": "computations/image-confinement-001/results.json",
+      "sha256": "798bbfec130528a64b10dd9537a10dab664e218b728351da2165a9caf23890e9",
+      "sha256_after": "798bbfec130528a64b10dd9537a10dab664e218b728351da2165a9caf23890e9"
+    },
+    {
+      "path": "computations/image-peak-cert-001/results.json",
+      "sha256": "03c21c22c5981358d5d14a1d674b01b744eb88be70ce3477aee95d4f29b9e141",
+      "sha256_after": "03c21c22c5981358d5d14a1d674b01b744eb88be70ce3477aee95d4f29b9e141"
+    },
+    {
+      "path": "computations/dual-image-peak-cert-001/results.json",
+      "sha256": "d362b38fcc2eca98c422f0a7394df9e4a6d4ce73781293edff8dd2e3c225137d",
+      "sha256_after": "d362b38fcc2eca98c422f0a7394df9e4a6d4ce73781293edff8dd2e3c225137d"
+    }
+  ],
+  "output_directory": "computations/local-standard-replay-001",
+  "declared_results": [
+    "computations/local-standard-replay-001/results.json",
+    "computations/local-standard-replay-001/original-results.json",
+    "computations/local-standard-replay-001/dual-results.json",
+    "computations/local-standard-replay-001/image-results.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/local-standard-replay-001/stdout.txt",
+      "sha256": "a5cb1bfacf5b29e95e5b56377068cecdf2878d4907d89793051999bbc70c656c",
+      "kind": "log"
+    },
+    {
+      "path": "computations/local-standard-replay-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/local-standard-replay-001/results.json",
+      "sha256": "eb2919976e0c2768e1c866d3177732082b5cc59596e0edd8afcd4c9bbe01ad08",
+      "kind": "result"
+    },
+    {
+      "path": "computations/local-standard-replay-001/original-results.json",
+      "sha256": "5cfd7aed4d810fc69c00b5a4ebbb1494c2203659005e875d9806f03084bf7d18",
+      "kind": "result"
+    },
+    {
+      "path": "computations/local-standard-replay-001/dual-results.json",
+      "sha256": "5918107be854fa8601fb4734daed62f1dce166a735a42363275e87d93f545b9e",
+      "kind": "result"
+    },
+    {
+      "path": "computations/local-standard-replay-001/image-results.json",
+      "sha256": "798bbfec130528a64b10dd9537a10dab664e218b728351da2165a9caf23890e9",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

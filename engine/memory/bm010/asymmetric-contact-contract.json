@@ -1,0 +1,34 @@
+{
+  "claim_id": "BM10-ASYMMETRIC-GLOBAL-CONTACT",
+  "mathematics": {
+    "assertion_tested": "Evaluate the anisotropic determinant quadratic and all contact/mean/drift constants at the pinned exact asymmetric stationary design; verify strict regime hypotheses and one finite deficit bootstrap.",
+    "coefficient_domain": "integer outward intervals at scale 10^85",
+    "conventions": "Unrestricted competitors, fixed exact stationary design used only as target/cutoff, both skew orientations retained.",
+    "inputs": [
+      "BM7 stationary root certificate",
+      "ASYMMETRIC-CONTACT-LEMMA.md"
+    ],
+    "bounds": {
+      "cases": 1,
+      "bootstrap_steps": 1
+    },
+    "non_claims": [
+      "The constants alone do not prove global minimax."
+    ]
+  },
+  "execution_artifacts": [
+    "checks/asymmetric_contact.py",
+    "inputs/exact_intervals.py",
+    "inputs/bm7-local-certificate.json",
+    "ASYMMETRIC-CONTACT-LEMMA.md"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    }
+  ],
+  "randomness": {
+    "used": false
+  }
+}

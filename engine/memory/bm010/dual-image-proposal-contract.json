@@ -1,0 +1,46 @@
+{
+  "claim_id": "BM10-DUAL-IMAGE-PROPOSAL",
+  "mathematics": {
+    "assertion_tested": "Propose positive secant-multiplier coefficients for the exact asymmetric center and a model-coordinate radius of 1/1000.",
+    "coefficient_domain": "floating point proposals only",
+    "conventions": "Both the target and the reconstructed center use the pinned asymmetric root; no global inference from numerical margin.",
+    "inputs": [
+      "checks/propose_dual_image.py",
+      "inputs/bm7_interval.py",
+      "inputs/bm7-local-certificate.json"
+    ],
+    "bounds": {
+      "cases": 1,
+      "radius": 0.001
+    },
+    "non_claims": [
+      "A numerical positive margin is not an exact local certificate."
+    ]
+  },
+  "execution_artifacts": [
+    "checks/propose_dual_image.py",
+    "inputs/bm7_interval.py",
+    "inputs/bm7-local-certificate.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    },
+    {
+      "name": "NumPy",
+      "version": "2.3.5"
+    },
+    {
+      "name": "SciPy",
+      "version": "1.17.0"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0"
+    }
+  ],
+  "randomness": {
+    "used": false
+  }
+}

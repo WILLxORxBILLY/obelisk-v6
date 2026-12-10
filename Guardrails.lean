@@ -159,6 +159,7 @@ import Guardrails.ObeliskV6.Analysis.Information.HiddenVariation
 import Guardrails.ObeliskV6.Analysis.Information.HilbertDisk
 import Guardrails.ObeliskV6.Analysis.Information.HilbertTriangle
 import Guardrails.ObeliskV6.Analysis.Information.LiftChain
+import Guardrails.ObeliskV6.Analysis.Information.LumpEntropy
 import Guardrails.ObeliskV6.Analysis.Information.MarkovCut
 import Guardrails.ObeliskV6.Analysis.Information.MemoryRank
 import Guardrails.ObeliskV6.Analysis.Information.OneBitApprox
@@ -175,6 +176,9 @@ import Guardrails.ObeliskV6.Analysis.Information.StabiliserReduction
 import Guardrails.ObeliskV6.Analysis.KrylovPBH
 import Guardrails.ObeliskV6.Analysis.KrylovPBHSmall
 import Guardrails.ObeliskV6.Analysis.LogBarrier
+import Guardrails.ObeliskV6.Analysis.Memory.BoundaryMemory
+import Guardrails.ObeliskV6.Analysis.Memory.CommonMemory
+import Guardrails.ObeliskV6.Analysis.Memory.TriangleDiamond
 import Guardrails.ObeliskV6.Analysis.Substrate.AutDimension
 import Guardrails.ObeliskV6.Analysis.Substrate.BoundarySymmetry
 import Guardrails.ObeliskV6.Analysis.Substrate.BoundarySymmetryAverage

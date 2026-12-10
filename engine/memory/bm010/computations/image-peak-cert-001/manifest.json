@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "claim_id": "BM10-IMAGE-PEAK-CERT",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "checks/certify_image_peak.py",
+    "--output",
+    "computations/image-peak-cert-001/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.3.5"
+      },
+      {
+        "name": "SciPy",
+        "version": "1.17.0"
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Certify strict local optimality of the exact asymmetric center in the unrestricted image-coordinate box of radius 1/1000, using rational secant multipliers and interval inverse bounds.",
+    "coefficient_domain": "integer outward intervals at scale 10^85; floating point proposes weights only",
+    "conventions": "Exact asymmetric target; unrestricted competitors; both orientations retained; no retention exchange. Analytic implications and accepted local-certificate lemmas are separate proof leaves.",
+    "inputs": [
+      "checks/certify_image_peak.py",
+      "inputs/bm7_interval.py",
+      "inputs/bm7-local-certificate.json",
+      "computations/image-proposal-001/results.json"
+    ],
+    "bounds": {
+      "model_coordinates": 30,
+      "epigraph_coordinates": 31,
+      "radius": "1/1000"
+    },
+    "non_claims": [
+      "A finite computation has universal scope only with its stated analytic reduction."
+    ]
+  },
+  "randomness": {
+    "used": false
+  },
+  "run": {
+    "started_at": "2026-12-10T19:46:03.703798+00:00",
+    "runtime_seconds": 3.22809,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 55.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 2147483648,
+      "cpu_seconds": 50,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/certify_image_peak.py",
+    "inputs/bm7_interval.py",
+    "inputs/bm7-local-certificate.json",
+    "computations/image-proposal-001/results.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/certify_image_peak.py",
+      "sha256": "6fc4968e83998e0c698dd7d94f4aba34305502f4db840c5f108f6f4957724f9b",
+      "sha256_after": "6fc4968e83998e0c698dd7d94f4aba34305502f4db840c5f108f6f4957724f9b"
+    },
+    {
+      "path": "inputs/bm7_interval.py",
+      "sha256": "4086419b04527fb9bffe3e1504a52841b82f4f516aca3bcc32d2248d371aec10",
+      "sha256_after": "4086419b04527fb9bffe3e1504a52841b82f4f516aca3bcc32d2248d371aec10"
+    },
+    {
+      "path": "inputs/bm7-local-certificate.json",
+      "sha256": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7",
+      "sha256_after": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7"
+    },
+    {
+      "path": "computations/image-proposal-001/results.json",
+      "sha256": "15271b48df081b22b7d40ed69dad4ccce975c8625e5433ee8afa52a218bf15d4",
+      "sha256_after": "15271b48df081b22b7d40ed69dad4ccce975c8625e5433ee8afa52a218bf15d4"
+    }
+  ],
+  "output_directory": "computations/image-peak-cert-001",
+  "declared_results": [
+    "computations/image-peak-cert-001/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/image-peak-cert-001/stdout.txt",
+      "sha256": "09247bfb4a7bcf1e0bd7dbcacc03e30979110a04397a6538020c83e88295c6b2",
+      "kind": "log"
+    },
+    {
+      "path": "computations/image-peak-cert-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/image-peak-cert-001/results.json",
+      "sha256": "03c21c22c5981358d5d14a1d674b01b744eb88be70ce3477aee95d4f29b9e141",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

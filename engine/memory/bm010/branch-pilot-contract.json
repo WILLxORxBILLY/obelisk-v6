@@ -1,0 +1,51 @@
+{
+  "claim_id": "BM10-PARAMETRIC-BRANCH-PILOT",
+  "mathematics": {
+    "assertion_tested": "At three specified centers and two parameter halfwidths, test uniform root contraction, exact model admissibility, and negative r second derivative over entire interval slabs.",
+    "coefficient_domain": "integer intervals at scale 10^85; mpmath supplies rational proposal centers/preconditioners",
+    "conventions": "The derivative includes b=1/(sqrt(3)a); root existence is uniform over each certified slab, not inferred from point samples.",
+    "inputs": [
+      "checks/branch_interval.py",
+      "checks/branch_proposal.py",
+      "checks/branch_pilot.py",
+      "inputs/exact_intervals.py",
+      "PARAMETRIC-BRANCH-LEMMA.md"
+    ],
+    "bounds": {
+      "centers": [
+        ".7545",
+        ".7603",
+        ".7655"
+      ],
+      "halfwidths": [
+        ".0001",
+        ".00001"
+      ],
+      "attempts": 6,
+      "finite_refinements": 3
+    },
+    "non_claims": [
+      "Six slabs do not cover the whole remaining design interval."
+    ]
+  },
+  "execution_artifacts": [
+    "checks/branch_interval.py",
+    "checks/branch_proposal.py",
+    "checks/branch_pilot.py",
+    "inputs/exact_intervals.py",
+    "PARAMETRIC-BRANCH-LEMMA.md"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0"
+    }
+  ],
+  "randomness": {
+    "used": false
+  }
+}

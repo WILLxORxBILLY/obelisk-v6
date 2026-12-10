@@ -1,0 +1,47 @@
+{
+  "status": "all recorded bounded runs completed and all artifact hashes validate",
+  "runs": [
+    {
+      "manifest": "computations/core-algebra-001/manifest.json",
+      "run_status": "completed",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "manifest": "computations/core-capacity-001/manifest.json",
+      "run_status": "completed",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "manifest": "computations/cover-replay-001/manifest.json",
+      "run_status": "completed",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "manifest": "computations/gate-confinement-001/manifest.json",
+      "run_status": "completed",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "manifest": "computations/image-confinement-001/manifest.json",
+      "run_status": "completed",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "manifest": "computations/localization-replay-001/manifest.json",
+      "run_status": "completed",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "manifest": "computations/quadratic-cover-001/manifest.json",
+      "run_status": "completed",
+      "valid": true,
+      "errors": []
+    }
+  ]
+}

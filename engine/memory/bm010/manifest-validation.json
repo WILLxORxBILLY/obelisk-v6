@@ -1,0 +1,101 @@
+{
+  "status": "all 19 manifests validate; 17 completed runs and 2 retained failed multiplier-transport attempts",
+  "validator": "/home/agent/.codex/plugins/cache/openai-curated-remote/mathbox/4.0.0/skills/computation-audit/scripts/validate_manifest.py",
+  "runs": [
+    {
+      "run": "asymmetric-contact-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "branch-cover-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "branch-pilot-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "branch-replay-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "complete-replay-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "complete-replay-002",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "cover-replay-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "design-comparisons-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "dual-image-cert-001",
+      "status": "failed",
+      "validation": "PASS"
+    },
+    {
+      "run": "dual-image-peak-cert-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "dual-image-proposal-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "gate-confinement-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "image-cert-001",
+      "status": "failed",
+      "validation": "PASS"
+    },
+    {
+      "run": "image-confinement-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "image-peak-cert-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "image-proposal-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "local-replay-data-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "local-standard-replay-001",
+      "status": "completed",
+      "validation": "PASS"
+    },
+    {
+      "run": "quadratic-cover-001",
+      "status": "completed",
+      "validation": "PASS"
+    }
+  ]
+}

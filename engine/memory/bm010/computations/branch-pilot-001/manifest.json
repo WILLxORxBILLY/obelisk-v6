@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "claim_id": "BM10-PARAMETRIC-BRANCH-PILOT",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "checks/branch_pilot.py",
+    "--output",
+    "computations/branch-pilot-001/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "At three specified centers and two parameter halfwidths, test uniform root contraction, exact model admissibility, and negative r second derivative over entire interval slabs.",
+    "coefficient_domain": "integer intervals at scale 10^85; mpmath supplies rational proposal centers/preconditioners",
+    "conventions": "The derivative includes b=1/(sqrt(3)a); root existence is uniform over each certified slab, not inferred from point samples.",
+    "inputs": [
+      "checks/branch_interval.py",
+      "checks/branch_proposal.py",
+      "checks/branch_pilot.py",
+      "inputs/exact_intervals.py",
+      "PARAMETRIC-BRANCH-LEMMA.md"
+    ],
+    "bounds": {
+      "centers": [
+        ".7545",
+        ".7603",
+        ".7655"
+      ],
+      "halfwidths": [
+        ".0001",
+        ".00001"
+      ],
+      "attempts": 6,
+      "finite_refinements": 3
+    },
+    "non_claims": [
+      "Six slabs do not cover the whole remaining design interval."
+    ]
+  },
+  "randomness": {
+    "used": false
+  },
+  "run": {
+    "started_at": "2026-12-10T19:45:04.218283+00:00",
+    "runtime_seconds": 0.91858,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 55.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 1073741824,
+      "cpu_seconds": 50,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/branch_interval.py",
+    "checks/branch_proposal.py",
+    "checks/branch_pilot.py",
+    "inputs/exact_intervals.py",
+    "PARAMETRIC-BRANCH-LEMMA.md"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/branch_interval.py",
+      "sha256": "2aaeeaf8f47b9aac6297e88df3efcd9cab350847dd08371897992c266b4da1cc",
+      "sha256_after": "2aaeeaf8f47b9aac6297e88df3efcd9cab350847dd08371897992c266b4da1cc"
+    },
+    {
+      "path": "checks/branch_proposal.py",
+      "sha256": "0b78f91ed0f6b2ac0b425e5c9db9e181b1fa7697d1ffaac03adacd93e664a615",
+      "sha256_after": "0b78f91ed0f6b2ac0b425e5c9db9e181b1fa7697d1ffaac03adacd93e664a615"
+    },
+    {
+      "path": "checks/branch_pilot.py",
+      "sha256": "819e300b632178fe95c6f29767dfd0d73e641f27aa9024de908fe70fba0fee7a",
+      "sha256_after": "819e300b632178fe95c6f29767dfd0d73e641f27aa9024de908fe70fba0fee7a"
+    },
+    {
+      "path": "inputs/exact_intervals.py",
+      "sha256": "3e2bd8f6956db7a86ea1b6ea998b9ca76f787a514ef92f18886a7a2233978b3e",
+      "sha256_after": "3e2bd8f6956db7a86ea1b6ea998b9ca76f787a514ef92f18886a7a2233978b3e"
+    },
+    {
+      "path": "PARAMETRIC-BRANCH-LEMMA.md",
+      "sha256": "821c040760730d0ebcb10ddea7b84582d68c8713220234ba77ab29c2c4c7027f",
+      "sha256_after": "821c040760730d0ebcb10ddea7b84582d68c8713220234ba77ab29c2c4c7027f"
+    }
+  ],
+  "output_directory": "computations/branch-pilot-001",
+  "declared_results": [
+    "computations/branch-pilot-001/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/branch-pilot-001/stdout.txt",
+      "sha256": "6c9f66b3260f74f8ed2c1190bd73973b6c5176bad86ed9c9e58a91952c4eacd8",
+      "kind": "log"
+    },
+    {
+      "path": "computations/branch-pilot-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/branch-pilot-001/results.json",
+      "sha256": "fb42c101f737c7262abd235e2f95a2996d65f17f9ec6a89555e2fd60b9a4194d",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

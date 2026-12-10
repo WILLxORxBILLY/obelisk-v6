@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "claim_id": "BM9-CENTERED-CORE-ALGEBRA",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "checks/core_algebra.py",
+    "--output",
+    "computations/core-algebra-001/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "SymPy",
+        "version": "1.14.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Factor the exact endpoint-pencil trace relation for saturated gated contrasts and C0=[[1+r,h],[-k,1+r]] with both off-diagonals free, using the sum and product of the determinant-pencil roots.",
+    "coefficient_domain": "symbolic rational functions over Q(s,r,h,k)",
+    "conventions": "Physical maps are C0^-1 Cg; F=tr(R(t0)R(t1))-1. No unrestricted F<=0 inequality is assumed.",
+    "inputs": [
+      "BM7 endpoint-pencil construction"
+    ],
+    "bounds": {
+      "symbolic_parameters": 4
+    },
+    "non_claims": [
+      "This class has exact centering and support; it is not the entire model class."
+    ]
+  },
+  "randomness": {
+    "used": false
+  },
+  "run": {
+    "started_at": "2026-12-10T18:50:33.563495+00:00",
+    "runtime_seconds": 0.668822,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 55.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 1073741824,
+      "cpu_seconds": 50,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/core_algebra.py",
+    "TARGET.md"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/core_algebra.py",
+      "sha256": "aca086e29b9b5e9f4f2513c23d47239bd7f910e936d25efc4ade9d1197542829",
+      "sha256_after": "aca086e29b9b5e9f4f2513c23d47239bd7f910e936d25efc4ade9d1197542829"
+    },
+    {
+      "path": "TARGET.md",
+      "sha256": "e6d46a507b74fdb359a1990d52c42b786642629050196e60c95ad25b68e005c4",
+      "sha256_after": "e6d46a507b74fdb359a1990d52c42b786642629050196e60c95ad25b68e005c4"
+    }
+  ],
+  "output_directory": "computations/core-algebra-001",
+  "declared_results": [
+    "computations/core-algebra-001/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/core-algebra-001/stdout.txt",
+      "sha256": "e55cabe3e606d5b25fcb794426d6d6a78e4f9be8f4b0c2721d0607a460d6c766",
+      "kind": "log"
+    },
+    {
+      "path": "computations/core-algebra-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/core-algebra-001/results.json",
+      "sha256": "e55cabe3e606d5b25fcb794426d6d6a78e4f9be8f4b0c2721d0607a460d6c766",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

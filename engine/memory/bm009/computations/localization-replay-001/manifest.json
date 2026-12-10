@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "claim_id": "BM9-GLOBAL-LOCALIZATION-EXACT-REPLAY",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "checks/replay_localization.py",
+    "--output",
+    "computations/localization-replay-001/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Replay the eight gate-confinement passes and both twelve-step response-image confinements exactly, using stored rational intertwining weights and a byte-identical standard-library subset of the pinned interval/reconstruction implementation. Check the per-gate drift hypothesis Kinv>1, provenance of the two exact centers, and identity with all prior exact output fields.",
+    "coefficient_domain": "Python standard-library integer intervals at scale 10^85 and Fraction; no numerical solver",
+    "conventions": "The analytic universal reductions are audited separately. Stored numerical proposals are treated as fixed rational inputs with all linear residuals retained.",
+    "inputs": [
+      "pinned BM7 interval/reconstruction functions",
+      "BM8 contact constants",
+      "gate-confinement-001",
+      "image-confinement-001"
+    ],
+    "bounds": {
+      "gate_steps": 8,
+      "orientations": 2,
+      "image_steps_per_orientation": 12,
+      "rational_weight_rows": 10
+    },
+    "non_claims": [
+      "This is a replay by the same author; it is not an independent mathematical review."
+    ]
+  },
+  "randomness": {
+    "used": false
+  },
+  "run": {
+    "started_at": "2026-12-10T19:23:02.583223+00:00",
+    "runtime_seconds": 0.216804,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 55.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 2147483648,
+      "cpu_seconds": 50,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/exact_intervals.py",
+    "checks/replay_gate_confinement.py",
+    "checks/replay_image_confinement.py",
+    "checks/replay_localization.py",
+    "inputs/bm7_interval.py",
+    "inputs/bm7-local-certificate.json",
+    "inputs/bm8-contact-bounds.json",
+    "computations/gate-confinement-001/results.json",
+    "computations/image-confinement-001/results.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/exact_intervals.py",
+      "sha256": "3e2bd8f6956db7a86ea1b6ea998b9ca76f787a514ef92f18886a7a2233978b3e",
+      "sha256_after": "3e2bd8f6956db7a86ea1b6ea998b9ca76f787a514ef92f18886a7a2233978b3e"
+    },
+    {
+      "path": "checks/replay_gate_confinement.py",
+      "sha256": "4bed2ea4aad8c7c6ec20ec4eb6c65bbc3dfa8941522cb65e4d90ec11875e27d2",
+      "sha256_after": "4bed2ea4aad8c7c6ec20ec4eb6c65bbc3dfa8941522cb65e4d90ec11875e27d2"
+    },
+    {
+      "path": "checks/replay_image_confinement.py",
+      "sha256": "f11632b962d408124064b2b37e4172266986afe787dde413bfaa117c9a203d20",
+      "sha256_after": "f11632b962d408124064b2b37e4172266986afe787dde413bfaa117c9a203d20"
+    },
+    {
+      "path": "checks/replay_localization.py",
+      "sha256": "0f11d468c7faa72d9a58e6fd2817a3e8b600cfba5d936ecce1b16e0a3bcb21f8",
+      "sha256_after": "0f11d468c7faa72d9a58e6fd2817a3e8b600cfba5d936ecce1b16e0a3bcb21f8"
+    },
+    {
+      "path": "inputs/bm7_interval.py",
+      "sha256": "4086419b04527fb9bffe3e1504a52841b82f4f516aca3bcc32d2248d371aec10",
+      "sha256_after": "4086419b04527fb9bffe3e1504a52841b82f4f516aca3bcc32d2248d371aec10"
+    },
+    {
+      "path": "inputs/bm7-local-certificate.json",
+      "sha256": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7",
+      "sha256_after": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7"
+    },
+    {
+      "path": "inputs/bm8-contact-bounds.json",
+      "sha256": "8129ea9680f4ec4cb96c3d658d603c304609c96a1d2fd273ef38676e48c401a1",
+      "sha256_after": "8129ea9680f4ec4cb96c3d658d603c304609c96a1d2fd273ef38676e48c401a1"
+    },
+    {
+      "path": "computations/gate-confinement-001/results.json",
+      "sha256": "e0e0444399f77b2f722d66fdda82dd5f7244dd7efaa8f18f6c4d90fff487b98e",
+      "sha256_after": "e0e0444399f77b2f722d66fdda82dd5f7244dd7efaa8f18f6c4d90fff487b98e"
+    },
+    {
+      "path": "computations/image-confinement-001/results.json",
+      "sha256": "d4d2bc323fe1809ed4a0e6a7361c56293afc870c85d366c1e8c980c213c1e153",
+      "sha256_after": "d4d2bc323fe1809ed4a0e6a7361c56293afc870c85d366c1e8c980c213c1e153"
+    }
+  ],
+  "output_directory": "computations/localization-replay-001",
+  "declared_results": [
+    "computations/localization-replay-001/results.json",
+    "computations/localization-replay-001/gate-results.json",
+    "computations/localization-replay-001/image-results.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/localization-replay-001/stdout.txt",
+      "sha256": "dbc729d538e6b39424c880cce7adc3ca036199a93049924940543ef168dd9b60",
+      "kind": "log"
+    },
+    {
+      "path": "computations/localization-replay-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/localization-replay-001/results.json",
+      "sha256": "355ba5692ff091d214e9841914c1fcfb27250664640d56eb03308fab99b084cb",
+      "kind": "result"
+    },
+    {
+      "path": "computations/localization-replay-001/gate-results.json",
+      "sha256": "e0e0444399f77b2f722d66fdda82dd5f7244dd7efaa8f18f6c4d90fff487b98e",
+      "kind": "result"
+    },
+    {
+      "path": "computations/localization-replay-001/image-results.json",
+      "sha256": "d4d2bc323fe1809ed4a0e6a7361c56293afc870c85d366c1e8c980c213c1e153",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

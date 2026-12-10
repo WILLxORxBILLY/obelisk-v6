@@ -1,0 +1,23 @@
+{
+  "status": "complete branch continuum certificate replayed without a numerical root solver",
+  "source_sha256": "23a5617750f2f85b2cfab352e81b2b8a2b62b37b183d537398b731916ed48c23",
+  "slabs": 60,
+  "joins": 59,
+  "parameter_domain": [
+    ".754",
+    ".766"
+  ],
+  "display_rpp": [
+    -1.035501331556959,
+    -0.8621681158121407
+  ],
+  "stationary_peak_slab": 31,
+  "exact_comparison": "r_second_derivative < -431/500 throughout the closed central interval",
+  "dependencies": [
+    "Accepted exact F=G=0 reconstruction and the pinned F=G=H=0 stationary root.",
+    "Parametric contraction and endpoint-gluing lemma."
+  ],
+  "non_claims": [
+    "The branch is an upper envelope; global distance equality away from the peak is not inferred."
+  ]
+}

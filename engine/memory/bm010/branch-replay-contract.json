@@ -1,0 +1,40 @@
+{
+  "claim_id": "BM10-CONTINUUM-BRANCH-REPLAY",
+  "mathematics": {
+    "assertion_tested": "Recompute all 60 exact parametric contraction, feasibility and curvature checks; verify 59 joins, coverage endpoints, and the exact stationary peak match.",
+    "coefficient_domain": "integer interval verification at scale 10^85; stored proposals are exact rationals",
+    "conventions": "Self-review; analytic proof dependencies are stated separately.",
+    "inputs": [
+      "checks/verify_branch.py",
+      "checks/branch_interval.py",
+      "inputs/exact_intervals.py",
+      "inputs/bm7-local-certificate.json",
+      "computations/branch-cover-001/results.json",
+      "PARAMETRIC-BRANCH-LEMMA.md"
+    ],
+    "bounds": {
+      "slabs": 60,
+      "joins": 59
+    },
+    "non_claims": [
+      "The replay is not an independent mathematical review."
+    ]
+  },
+  "execution_artifacts": [
+    "checks/verify_branch.py",
+    "checks/branch_interval.py",
+    "inputs/exact_intervals.py",
+    "inputs/bm7-local-certificate.json",
+    "computations/branch-cover-001/results.json",
+    "PARAMETRIC-BRANCH-LEMMA.md"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    }
+  ],
+  "randomness": {
+    "used": false
+  }
+}

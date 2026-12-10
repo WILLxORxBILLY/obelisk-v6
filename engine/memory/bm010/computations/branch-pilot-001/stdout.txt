@@ -1,0 +1,6 @@
+{"center": ".7545", "halfwidth": ".0001", "certified": true, "failure": null, "rpp": [-1.0337164068637097, -0.9002996329191564], "inclusion": null}
+{"center": ".7545", "halfwidth": ".00001", "certified": true, "failure": null, "rpp": [-0.9715742081965371, -0.9585545818317476], "inclusion": null}
+{"center": ".7603", "halfwidth": ".0001", "certified": true, "failure": null, "rpp": [-1.0084151101360923, -0.8831584325302028], "inclusion": null}
+{"center": ".7603", "halfwidth": ".00001", "certified": true, "failure": null, "rpp": [-0.9501762499945255, -0.9380089978266165], "inclusion": null}
+{"center": ".7655", "halfwidth": ".0001", "certified": true, "failure": null, "rpp": [-0.9909378426182532, -0.8636853828053721], "inclusion": null}
+{"center": ".7655", "halfwidth": ".00001", "certified": true, "failure": null, "rpp": [-0.9315298632886415, -0.9191094871706872], "inclusion": null}

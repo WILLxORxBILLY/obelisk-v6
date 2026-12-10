@@ -1,0 +1,32 @@
+{
+  "status": "all exact local and image certificates replayed with site packages disabled",
+  "local_cases": 2,
+  "image_cases": 2,
+  "local_radii": [
+    {
+      "lo_numerator": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hi_numerator": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "denominator_power": 85
+    },
+    {
+      "lo_numerator": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "hi_numerator": "10000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "denominator_power": 85
+    }
+  ],
+  "local_multiplier_lower_bounds": [
+    {
+      "lo_numerator": "497247344991910000000000000000000000000000000000000000000000000000000000000000000",
+      "hi_numerator": "497247344991910000000000000000000000000000000000000000000000000000000000000000000",
+      "denominator_power": 85
+    },
+    {
+      "lo_numerator": "810463911344850000000000000000000000000000000000000000000000000000000000000000000",
+      "hi_numerator": "810463911344850000000000000000000000000000000000000000000000000000000000000000000",
+      "denominator_power": 85
+    }
+  ],
+  "comparison_with_historical_results": "exact object equality before explicit metadata correction",
+  "metadata_correction": "The historical dual certificate claim string said balanced; the executed root index and equations certify the asymmetric stationary center.",
+  "review_provenance": "self-review"
+}

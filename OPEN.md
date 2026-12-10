@@ -1634,12 +1634,59 @@ Next:
   `e^{−iπX/4}`; the two return maps have commutator `iY` and satisfy `R_X R_Z R_X = R_Z R_X R_Z`;
   discarding the record (all eight outcome paths) is the full dephasing instead; the constant-projector
   loop is the identity (null control). Entries in `ℚ(i)` with the `√2` factors tracked separately.
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.TriangleDiamond`): the classical memory threshold
+  `2/3` (BM-001).** Three states in the square whose mixtures give the four diamond points
+  `(±λ, 0), (0, ±λ)` force `λ ≤ 2/3` (`triangle_bound`), and for `0 ≤ λ` three states suffice
+  exactly when `λ ≤ 2/3` (`three_states_iff`). The states are not collinear
+  (`MemoryCost.diamond_nondegenerate`); every diamond point is then on the inner side of each edge
+  (signed area = weight × triangle area); one vertex is extreme in two adjacent directions; a
+  quarter turn and a cyclic relabelling make it the lowest-leftmost; four exact rational certificates
+  write `λ (2/3 − λ)` as a nonnegative combination of products of the hypotheses (`ring` checks
+  each; `engine/memory/check.py` re-expands them exactly, null control `λ (3/4 − λ)`).
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.BoundaryMemory`): the simulator model and response
+  scaling.** The four preparations, three gate words `I, A, B` and two probes, the target
+  `(1 + λ u_i L_g e_c)/2`, the admissible common three-state models (any row-stochastic `P, U, V`,
+  readout in `[−1, 1]`, nothing centred or stationary), the 24-probability error and the distance
+  `dist a b λ` as their infimum. `dist a b λ ≤ 2λ · dist a b (1/2)` (`dist_scale`), so the
+  `(1 − 2λ) ε` term of BM-010's design gap is response scaling (`gap_from_half`), and the gap forces
+  `λ = 1/2` at equality (`optimum_needs_half`).
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.CommonMemory`): the sharp three-state boundary
+  `a⁻² + b⁻² ≥ 4` for the two gates `a S₀`, `b S₁`.** A common three-state model carrying both gates
+  exists only when `a⁻² + b⁻² ≥ 4` (`common_memory_bound`), from the matrix inequality: nonnegative
+  row-stochastic `3 × 3` `U, V` with `tr U = tr V = tr UV = 1` have
+  `1/𝒜 + 1/ℬ ≥ 4`, `𝒜 = (tr U² − 1)/2`, `ℬ = (tr V² − 1)/2`, with no common stationary law
+  (`stochastic_bound`). Route: transposition coordinates place each quotient in one regular triangle,
+  `RᵀR = I + ττᵀ` contracts it to a centred triangle in the unit disk holding `(a, 0)` and `(0, b)`,
+  and its edge normals cannot lie in the narrow cone `a⁻² + b⁻² < 4` allows (`quotient_bound`,
+  `edge`, `no_three`). Sharp along the whole arc: the transposition mixtures of
+  `boundary_attained` give `1/𝒜 + 1/ℬ = 4` for `1/3 ≤ t ≤ 1`. Not yet in Lean: sufficiency at the
+  model level (a regular response triangle realising every `a⁻² + b⁻² ≥ 4` for `0 < λ ≤ 1/2`), and
+  FR 28's relaxed witness with the cross term (`Δ² > 16 𝒜 ℬ 𝒞²`, robust to `ε = λ/375`).
+- **Computer-assisted, not in Lean: BM-009 and BM-010.** `BoundaryMemory.DesignOptimum` states
+  BM-010's theorem: the unique maximising design is `(a*, b*, 1/2)` on `a b = 1/√3`
+  (`a* ≈ 0.7603086`, `b* ≈ 0.7593631`) with distance `ε* ≈ 0.004858763`, and
+  `ε* − dist a b λ ≥ (1 − 2λ) ε* + (λ/25000) max{(L − a*)², (U − a*)²}`; at that design exactly two
+  best simulators up to symmetry. BM-009 is the balanced design `a = b = 3^{−1/4}` with
+  `ε ≈ 0.0048587366` (now known not optimal). Their proofs rest on the pinned BM-006 to BM-008
+  results, interval Krawczyk root certificates (60 slabs, 59 joins), and 230 / 228 rational
+  linear-programming certificates; they replay exactly in `engine/memory/check.py` but are not
+  kernel-checked. What would bring them into Lean: the root isolation of `F = G = H = 0` as interval
+  arithmetic over `ℚ`; the 228 dual certificates as rational data checked against an explicit
+  linear relaxation of the model (the relaxation itself must first be proved to contain every
+  model in the coarse boxes); the gate-confinement and image-confinement implications; BM-006's
+  monotonicity (gate contraction toward the averaged preparation). Open from BM-010: an explicit
+  global stability constant.
+- **Proved in Mathlib (`ObeliskV6.Analysis.Information.LumpEntropy`): the entropy test for strong
+  lumpability.** For a chain with step `K` (rows nonnegative, summing to one), a reduction `q`, and
+  any one law of the present state with full support: `H(Z_{t+1} | Z_t) = H(Z_{t+1} | X_t)` exactly
+  when the chain is strongly lumpable for `q` (`entropy_test`); no aperiodicity or stationarity.
+  The gap is the conditional mutual information `I(Z_{t+1} ; X_t | Z_t)`
+  (`Conditional.condEnt_coarse_sub`), and it vanishes exactly when the next block reads the present
+  state only through its block, by Gibbs's equality case for nonnegative laws
+  (`relEnt_eq_zero_nonneg`).
 - **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
   exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
-  `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every
-  `t` iff lumpable, aperiodicity not needed): it needs conditional entropy and strict concavity of
-  `−x log x`, which the Information lane owns; this lane supplies `Lumpable` and will state the
-  theorem against the Information lane's entropy once it lands. The continuous-time divider of
+  `Analysis`. The continuous-time divider of
   `e^{tL}` (not rational): an interval-certified bound.
 
 ## Cited, with no Lean statement

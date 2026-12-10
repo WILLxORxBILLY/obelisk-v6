@@ -1,0 +1,424 @@
+{
+  "checkpoint": "BM-009",
+  "date": "2026-12-10",
+  "status": "balanced global minimax and equality classification proved; global linear stability with unevaluated constant proved; asymmetric global design remains open",
+  "review": "self-review",
+  "base_checkpoint_sha256": "20c803b4532fe6bbe840efa4b9a8100b5dc2679f5b3abb85359d7124df8af610",
+  "global_coverage_proved": true,
+  "claims": {
+    "checkpoint": "BM-009",
+    "date": "2026-12-10",
+    "review": "self-review",
+    "balanced_global_minimax": "proved",
+    "equality_classification": "proved: two exact centers modulo the stated finite symmetries",
+    "global_linear_stability": "proved with an unevaluated positive constant",
+    "asymmetric_global_design_optimum": "open",
+    "explicit_global_stability_constant": "open",
+    "publication_novelty": "not assessed",
+    "theorem_parameters": {
+      "a": "3^(-1/4)",
+      "b": "3^(-1/4)",
+      "lambda": "1/2"
+    },
+    "exact_value": {
+      "definition": "one quarter of the unique BM7 balanced root r specified in inputs/bm7-local-certificate.json",
+      "display": "0.004858736615672332400997..."
+    },
+    "coverage": {
+      "root_regions": 2,
+      "contraction_passes_per_region": 2,
+      "accepted_rational_dual_certificates": 230,
+      "subdivisions": 0,
+      "open_regions": 0
+    },
+    "arithmetic": "new load-bearing computations replay with Python standard library; exact integer intervals and rational LP bounds",
+    "accepted_dependencies": [
+      "BM-007 exact construction and reconstruction identities",
+      "BM-008 global support/contact/mean bounds",
+      "BM-008 strict local image boxes for original and dual centers"
+    ]
+  },
+  "replay_command": "python -S -B checks/replay_all.py",
+  "files": [
+    {
+      "path": "CLAIMS.json",
+      "sha256": "60d30896ee6e455ce5125e053a9ade17b950f8c3798d56a22d5794eeb33921c5",
+      "bytes": 1227
+    },
+    {
+      "path": "CORE-REDUCTION-DRAFT.md",
+      "sha256": "595d646f08df5a88a09d56d47173cbdfa84e675ea6e2fd54b35ab53cd9264cf3",
+      "bytes": 1378
+    },
+    {
+      "path": "GATE-CONFINEMENT-DRAFT.md",
+      "sha256": "c425f9543e4da568f85b76205d67042433b0542bf6db0743ef5a2ebdf6053d15",
+      "bytes": 2810
+    },
+    {
+      "path": "GLOBAL-STABILITY-COROLLARY.md",
+      "sha256": "8ec2f854b0eda4351d8513e755ef53f410b1353784a56fda4265ed77c104dad7",
+      "bytes": 4193
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "5eeae4eb0642b8d4bf4c8dd7ca9560b9a6b8da5a655606737b6154c8b1845dc1",
+      "bytes": 3224
+    },
+    {
+      "path": "IMAGE-CONFINEMENT-DRAFT.md",
+      "sha256": "264cd485d15afb0690f516672e81f1158add6d472a348352516b2a7ca72ef75b",
+      "bytes": 2916
+    },
+    {
+      "path": "PROOF-AUDIT.md",
+      "sha256": "ed9f540df6cb68283b3cbee43ab4d08a384b3c9c31ff742c50d2af0d55d88b32",
+      "bytes": 15846
+    },
+    {
+      "path": "QUADRATIC-COVER-DRAFT.md",
+      "sha256": "90ebc73403ed5de2546bc4e71a08b27cb04f7026f504fc2ca862480e672c2b3f",
+      "bytes": 2189
+    },
+    {
+      "path": "README.md",
+      "sha256": "f858420e9324e6491928d63de5c25a6bea7fee7f1d1aa7a9b2ed8e4743c31555",
+      "bytes": 1240
+    },
+    {
+      "path": "TARGET.md",
+      "sha256": "e6d46a507b74fdb359a1990d52c42b786642629050196e60c95ad25b68e005c4",
+      "bytes": 2086
+    },
+    {
+      "path": "checks/core_algebra.py",
+      "sha256": "aca086e29b9b5e9f4f2513c23d47239bd7f910e936d25efc4ade9d1197542829",
+      "bytes": 1392
+    },
+    {
+      "path": "checks/core_capacity.py",
+      "sha256": "625406af0fd7f03cd6282c8f6bd29664f94faae4dfac7f58ea2a4065a50f94f6",
+      "bytes": 2855
+    },
+    {
+      "path": "checks/cover_model_exact.py",
+      "sha256": "f143ced804005a6304d7410b9e090f4cfa24a5cc81e7194a70f25948f9683fb6",
+      "bytes": 6792
+    },
+    {
+      "path": "checks/exact_intervals.py",
+      "sha256": "3e2bd8f6956db7a86ea1b6ea998b9ca76f787a514ef92f18886a7a2233978b3e",
+      "bytes": 6391
+    },
+    {
+      "path": "checks/gate_confinement.py",
+      "sha256": "888fd6c9b31ad991a1565bf048245c1894117890cad30c37f29252bda8b2411c",
+      "bytes": 4315
+    },
+    {
+      "path": "checks/image_confinement.py",
+      "sha256": "872285b2b081e1c09e300943f7d2ea3ec6c110cc7a798ac21f7487a1e21f4319",
+      "bytes": 7455
+    },
+    {
+      "path": "checks/quadratic_cover.py",
+      "sha256": "30b317bd50f166a68f3398075416382933dfaec67cf76226ed7bb1fe0616b564",
+      "bytes": 13530
+    },
+    {
+      "path": "checks/replay_all.py",
+      "sha256": "b9101105198702c769ee8ef0952b49bc2469526294e5db1e01a6e74c84cd9373",
+      "bytes": 2669
+    },
+    {
+      "path": "checks/replay_gate_confinement.py",
+      "sha256": "4bed2ea4aad8c7c6ec20ec4eb6c65bbc3dfa8941522cb65e4d90ec11875e27d2",
+      "bytes": 4410
+    },
+    {
+      "path": "checks/replay_image_confinement.py",
+      "sha256": "f11632b962d408124064b2b37e4172266986afe787dde413bfaa117c9a203d20",
+      "bytes": 7317
+    },
+    {
+      "path": "checks/replay_localization.py",
+      "sha256": "0f11d468c7faa72d9a58e6fd2817a3e8b600cfba5d936ecce1b16e0a3bcb21f8",
+      "bytes": 3689
+    },
+    {
+      "path": "checks/verify_cover.py",
+      "sha256": "e144d3a6575ececb9cf561e2306afb3969078cf8aa063243e974dea3bfa3cd01",
+      "bytes": 7081
+    },
+    {
+      "path": "computations/core-algebra-001/manifest.json",
+      "sha256": "1c9a8af8e627687553370bde48ebaf6338fe934bd04db039eb4a55afd6f1cb5f",
+      "bytes": 3689
+    },
+    {
+      "path": "computations/core-algebra-001/results.json",
+      "sha256": "e55cabe3e606d5b25fcb794426d6d6a78e4f9be8f4b0c2721d0607a460d6c766",
+      "bytes": 1501
+    },
+    {
+      "path": "computations/core-algebra-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "computations/core-algebra-001/stdout.txt",
+      "sha256": "e55cabe3e606d5b25fcb794426d6d6a78e4f9be8f4b0c2721d0607a460d6c766",
+      "bytes": 1501
+    },
+    {
+      "path": "computations/core-capacity-001/manifest.json",
+      "sha256": "bd4ab5365d23ac3df73b0aa3cb306822273b79dc41094ea0fcd73db7ce9acb69",
+      "bytes": 4254
+    },
+    {
+      "path": "computations/core-capacity-001/results.json",
+      "sha256": "e2a601ff36fccbab746aaf8e4a4500b47ce95865642b5664785c11c07942615c",
+      "bytes": 71505
+    },
+    {
+      "path": "computations/core-capacity-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "computations/core-capacity-001/stdout.txt",
+      "sha256": "b8b0091d978e6b40d3a49aadf778ea7bfc8f3ce891547631bc5fca17c76d3d32",
+      "bytes": 547
+    },
+    {
+      "path": "computations/cover-replay-001/manifest.json",
+      "sha256": "910308b89fa42ad0f150378dab396213d122d2b3f02e0783551e15e63595935e",
+      "bytes": 5537
+    },
+    {
+      "path": "computations/cover-replay-001/results.json",
+      "sha256": "114b6d5c92ea6b357b367e2945670590d1c4102fbff08ea76966b7520dcde05c",
+      "bytes": 6062
+    },
+    {
+      "path": "computations/cover-replay-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "computations/cover-replay-001/stdout.txt",
+      "sha256": "df33f99c91c315660c8931d0b0cb53751beb553865210d4fdb2a16c1a7955f6f",
+      "bytes": 514
+    },
+    {
+      "path": "computations/gate-confinement-001/manifest.json",
+      "sha256": "7845b3ee6626d7589a3ff3eeb02f5bd0a7a32b63033af6d13c9c103f6362b73f",
+      "bytes": 4954
+    },
+    {
+      "path": "computations/gate-confinement-001/results.json",
+      "sha256": "e0e0444399f77b2f722d66fdda82dd5f7244dd7efaa8f18f6c4d90fff487b98e",
+      "bytes": 34306
+    },
+    {
+      "path": "computations/gate-confinement-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "computations/gate-confinement-001/stdout.txt",
+      "sha256": "6b33662054eb4af51e252c34d8bc5eec3c871ebb62965ce6812fa03798111b8e",
+      "bytes": 3516
+    },
+    {
+      "path": "computations/image-confinement-001/manifest.json",
+      "sha256": "95bd267bf1948748ddefd3b274dcb5b49f65aee91014caafdc15d1169011d138",
+      "bytes": 5377
+    },
+    {
+      "path": "computations/image-confinement-001/results.json",
+      "sha256": "d4d2bc323fe1809ed4a0e6a7361c56293afc870c85d366c1e8c980c213c1e153",
+      "bytes": 93255
+    },
+    {
+      "path": "computations/image-confinement-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "computations/image-confinement-001/stdout.txt",
+      "sha256": "00bd2d7c07a8e655ef75096aa2f4b0b6642640246199f9a5095d9c82195ced5f",
+      "bytes": 606
+    },
+    {
+      "path": "computations/localization-replay-001/gate-results.json",
+      "sha256": "e0e0444399f77b2f722d66fdda82dd5f7244dd7efaa8f18f6c4d90fff487b98e",
+      "bytes": 34306
+    },
+    {
+      "path": "computations/localization-replay-001/image-results.json",
+      "sha256": "d4d2bc323fe1809ed4a0e6a7361c56293afc870c85d366c1e8c980c213c1e153",
+      "bytes": 93255
+    },
+    {
+      "path": "computations/localization-replay-001/manifest.json",
+      "sha256": "c1d240168bc92be389b02cb204ebfc306b039848e89247608475b061b99915e0",
+      "bytes": 6700
+    },
+    {
+      "path": "computations/localization-replay-001/results.json",
+      "sha256": "355ba5692ff091d214e9841914c1fcfb27250664640d56eb03308fab99b084cb",
+      "bytes": 1677
+    },
+    {
+      "path": "computations/localization-replay-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "computations/localization-replay-001/stdout.txt",
+      "sha256": "dbc729d538e6b39424c880cce7adc3ca036199a93049924940543ef168dd9b60",
+      "bytes": 713
+    },
+    {
+      "path": "computations/quadratic-cover-001/manifest.json",
+      "sha256": "90263a2bc9fa54a826804dc111dccbd3e372af39f3cdc35bf882f53ea4699235",
+      "bytes": 5210
+    },
+    {
+      "path": "computations/quadratic-cover-001/results.json",
+      "sha256": "36485f037f25c697ac20cbc2dbc059e96dbcc488eb0c2aa809013d3b4af3f26d",
+      "bytes": 744337
+    },
+    {
+      "path": "computations/quadratic-cover-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "computations/quadratic-cover-001/stdout.txt",
+      "sha256": "f5724b56f745d4de3439d1c2dc1e4b7553c8f10afed31f23a7865fd77f8ea499",
+      "bytes": 968
+    },
+    {
+      "path": "core-algebra-contract.json",
+      "sha256": "4d8b5a99e42da93f35b8ce405cfdf1a4c70a04d79e2c87b5993e0c97c36d4562",
+      "bytes": 798
+    },
+    {
+      "path": "core-capacity-contract.json",
+      "sha256": "2e2e65eff47f1a4127b1f1e9a7ef2a1d184ea45b9a28ad19e703003ec1864675",
+      "bytes": 1076
+    },
+    {
+      "path": "cover-replay-contract.json",
+      "sha256": "cd5150b07d3f38f9ead419af0a8f67a7752b60d15c8386bc971ac306da10084f",
+      "bytes": 1335
+    },
+    {
+      "path": "gate-confinement-contract.json",
+      "sha256": "d9aa81f792b5a455d64f422a37fce0c299dfbaab11876170ebaf2dd36043246e",
+      "bytes": 1214
+    },
+    {
+      "path": "image-confinement-contract.json",
+      "sha256": "f5dcdc9e1d9ef3c70db394488eaca62a297ec489005180499f796676aa7b08de",
+      "bytes": 1364
+    },
+    {
+      "path": "inputs/bm7-local-certificate.json",
+      "sha256": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7",
+      "bytes": 36963
+    },
+    {
+      "path": "inputs/bm7-proof.md",
+      "sha256": "94af2a1d81cc450e8deb09d2e2a2e900488f30c7aa85d6367a89b18a04714ef8",
+      "bytes": 21881
+    },
+    {
+      "path": "inputs/bm7-report.md",
+      "sha256": "94af2a1d81cc450e8deb09d2e2a2e900488f30c7aa85d6367a89b18a04714ef8",
+      "bytes": 21881
+    },
+    {
+      "path": "inputs/bm7_interval.py",
+      "sha256": "4086419b04527fb9bffe3e1504a52841b82f4f516aca3bcc32d2248d371aec10",
+      "bytes": 13447
+    },
+    {
+      "path": "inputs/bm8-checkpoint.json",
+      "sha256": "20c803b4532fe6bbe840efa4b9a8100b5dc2679f5b3abb85359d7124df8af610",
+      "bytes": 12300
+    },
+    {
+      "path": "inputs/bm8-contact-bounds.json",
+      "sha256": "8129ea9680f4ec4cb96c3d658d603c304609c96a1d2fd273ef38676e48c401a1",
+      "bytes": 10690
+    },
+    {
+      "path": "inputs/bm8-contact-proof.md",
+      "sha256": "b34a274c98f184eca6c719ac718a62f6c8eb885240d7596599ea65d4428056a0",
+      "bytes": 4765
+    },
+    {
+      "path": "inputs/bm8-dual-center.json",
+      "sha256": "29668ada4f1f92b517d70d9a5dbe816848f8550a9a11587222c5fac44dce1cf8",
+      "bytes": 3138
+    },
+    {
+      "path": "inputs/bm8-dual-certificate.json",
+      "sha256": "ed6bae4ba22914bb312837f5a90dcc25db2bd4cba646e6101b07bc8132aa8738",
+      "bytes": 23657
+    },
+    {
+      "path": "inputs/bm8-image-center.json",
+      "sha256": "9aaeae6396936c60f5277dae43722494691a2dc45a52fdc08ad1951d2f4453a2",
+      "bytes": 6790
+    },
+    {
+      "path": "inputs/bm8-image-certificate.json",
+      "sha256": "fcec402da33547a72e6a72b5e5f36b81c7a6ad74d7adf969756636f81815ee54",
+      "bytes": 23550
+    },
+    {
+      "path": "inputs/bm8-image-proof.md",
+      "sha256": "40580ca610da3ef5c1cae654dc60890fae660d567fe93c2ab7b8394bdb01c638",
+      "bytes": 2484
+    },
+    {
+      "path": "inputs/bm8-proof-audit.md",
+      "sha256": "89c6ad5af5fd4ef7a8b6a888d3efdebcede01db508a71c7cd0df185e5f12ac16",
+      "bytes": 11082
+    },
+    {
+      "path": "inputs/bm8-report.md",
+      "sha256": "096b1458f983483bc02ad1c1149ee7d23270162a69995533b6503c99a3c3a67d",
+      "bytes": 19669
+    },
+    {
+      "path": "localization-replay-contract.json",
+      "sha256": "d35c065698cce9dcb60a5a5ecf476ee939c1a6c1b995f2a464521a328d7f729d",
+      "bytes": 1736
+    },
+    {
+      "path": "manifest-validation.json",
+      "sha256": "880f7c55b7b055162819168d936a8cdb4f2aa51a452b145c0c696bc339456986",
+      "bytes": 1180
+    },
+    {
+      "path": "obelisk-balanced-global-optimum-BM009.md",
+      "sha256": "6ddd399dccc3285cd27d69c1257de434a7b2b0c73b0989631e8ee893dc65f10b",
+      "bytes": 24112
+    },
+    {
+      "path": "predecessor-integrity.json",
+      "sha256": "a9c888a33dcf1f9bf081dddba86d8ae415da3a527fe67128ea4fa5fc3f4ce695",
+      "bytes": 490
+    },
+    {
+      "path": "quadratic-cover-contract.json",
+      "sha256": "d257569d2ed585f46325411cb32347220f37775140b4b6b8f852d83143a86b85",
+      "bytes": 1381
+    }
+  ]
+}

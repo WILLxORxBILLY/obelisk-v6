@@ -1,0 +1,5 @@
+{
+  "status": "rational local proof data retained; both regenerated exact certificates match their recorded results",
+  "cases": 2,
+  "preconditioner_entries_per_case": 961
+}

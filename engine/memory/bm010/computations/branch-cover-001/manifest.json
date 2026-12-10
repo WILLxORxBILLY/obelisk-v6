@@ -1,0 +1,159 @@
+{
+  "schema_version": 2,
+  "claim_id": "BM10-CONTINUUM-BRANCH-ENVELOPE",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "checks/branch_cover.py",
+    "--output",
+    "computations/branch-cover-001/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Certify uniform roots, admissibility and strict negative curvature on 60 contiguous rational slabs covering [.754,.766], glue all 59 shared endpoints, and identify the pinned exact stationary design on the unique analytic branch.",
+    "coefficient_domain": "integer intervals at scale 10^85; mpmath supplies rational proposals only",
+    "conventions": "Complete coverage requires all 60 slabs and all joins; the resulting admissible branch is an upper envelope for the unrestricted minimax distance.",
+    "inputs": [
+      "checks/branch_interval.py",
+      "checks/branch_proposal.py",
+      "checks/branch_cover.py",
+      "inputs/exact_intervals.py",
+      "inputs/bm7-local-certificate.json",
+      "PARAMETRIC-BRANCH-LEMMA.md"
+    ],
+    "bounds": {
+      "slabs": 60,
+      "domain": [
+        ".754",
+        ".766"
+      ],
+      "joins": 59,
+      "internal_seconds": 35,
+      "finite_refinements": 3
+    },
+    "non_claims": [
+      "Global model optimality at every parameter is not inferred."
+    ]
+  },
+  "randomness": {
+    "used": false
+  },
+  "run": {
+    "started_at": "2026-12-10T19:46:03.723470+00:00",
+    "runtime_seconds": 10.610047,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 55.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 2147483648,
+      "cpu_seconds": 50,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/branch_interval.py",
+    "checks/branch_proposal.py",
+    "checks/branch_cover.py",
+    "inputs/exact_intervals.py",
+    "inputs/bm7-local-certificate.json",
+    "PARAMETRIC-BRANCH-LEMMA.md"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/branch_interval.py",
+      "sha256": "2aaeeaf8f47b9aac6297e88df3efcd9cab350847dd08371897992c266b4da1cc",
+      "sha256_after": "2aaeeaf8f47b9aac6297e88df3efcd9cab350847dd08371897992c266b4da1cc"
+    },
+    {
+      "path": "checks/branch_proposal.py",
+      "sha256": "0b78f91ed0f6b2ac0b425e5c9db9e181b1fa7697d1ffaac03adacd93e664a615",
+      "sha256_after": "0b78f91ed0f6b2ac0b425e5c9db9e181b1fa7697d1ffaac03adacd93e664a615"
+    },
+    {
+      "path": "checks/branch_cover.py",
+      "sha256": "5ed7084814c02da4dc9eecfbaa26a6871b46188b73198adf7673710b97a03f87",
+      "sha256_after": "5ed7084814c02da4dc9eecfbaa26a6871b46188b73198adf7673710b97a03f87"
+    },
+    {
+      "path": "inputs/exact_intervals.py",
+      "sha256": "3e2bd8f6956db7a86ea1b6ea998b9ca76f787a514ef92f18886a7a2233978b3e",
+      "sha256_after": "3e2bd8f6956db7a86ea1b6ea998b9ca76f787a514ef92f18886a7a2233978b3e"
+    },
+    {
+      "path": "inputs/bm7-local-certificate.json",
+      "sha256": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7",
+      "sha256_after": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7"
+    },
+    {
+      "path": "PARAMETRIC-BRANCH-LEMMA.md",
+      "sha256": "821c040760730d0ebcb10ddea7b84582d68c8713220234ba77ab29c2c4c7027f",
+      "sha256_after": "821c040760730d0ebcb10ddea7b84582d68c8713220234ba77ab29c2c4c7027f"
+    }
+  ],
+  "output_directory": "computations/branch-cover-001",
+  "declared_results": [
+    "computations/branch-cover-001/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/branch-cover-001/stdout.txt",
+      "sha256": "7291e05c6fd68634f7478525b8d81bfa76bc8557e5ab265b278d34a590143544",
+      "kind": "log"
+    },
+    {
+      "path": "computations/branch-cover-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/branch-cover-001/results.json",
+      "sha256": "23a5617750f2f85b2cfab352e81b2b8a2b62b37b183d537398b731916ed48c23",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

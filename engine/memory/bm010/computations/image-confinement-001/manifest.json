@@ -1,0 +1,154 @@
+{
+  "schema_version": 2,
+  "claim_id": "BM10-GLOBAL-IMAGE-CONFINEMENT",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "checks/image_confinement.py",
+    "--output",
+    "computations/image-confinement-001/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.3.5"
+      },
+      {
+        "name": "SciPy",
+        "version": "1.17.0"
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Compute two exhaustive coarse image boxes using exact affine equations and rational residual-controlled coordinate weights.",
+    "coefficient_domain": "integer outward intervals at scale 10^85; floating point proposes weights only",
+    "conventions": "Exact asymmetric target; unrestricted competitors; both orientations retained; no retention exchange. Analytic implications and accepted local-certificate lemmas are separate proof leaves.",
+    "inputs": [
+      "checks/image_confinement.py",
+      "inputs/bm7_interval.py",
+      "inputs/bm7-local-certificate.json",
+      "computations/asymmetric-contact-001/results.json",
+      "computations/gate-confinement-001/results.json"
+    ],
+    "bounds": {
+      "orientations": 2,
+      "steps_each": 12
+    },
+    "non_claims": [
+      "A finite computation has universal scope only with its stated analytic reduction."
+    ]
+  },
+  "randomness": {
+    "used": false
+  },
+  "run": {
+    "started_at": "2026-12-10T19:41:19.705820+00:00",
+    "runtime_seconds": 1.723141,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 55.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 2147483648,
+      "cpu_seconds": 50,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/image_confinement.py",
+    "inputs/bm7_interval.py",
+    "inputs/bm7-local-certificate.json",
+    "computations/asymmetric-contact-001/results.json",
+    "computations/gate-confinement-001/results.json"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/image_confinement.py",
+      "sha256": "b91db902be6fe68a24ceb9b9b6b83adc97697b00a2f403f53462f665898cd81c",
+      "sha256_after": "b91db902be6fe68a24ceb9b9b6b83adc97697b00a2f403f53462f665898cd81c"
+    },
+    {
+      "path": "inputs/bm7_interval.py",
+      "sha256": "4086419b04527fb9bffe3e1504a52841b82f4f516aca3bcc32d2248d371aec10",
+      "sha256_after": "4086419b04527fb9bffe3e1504a52841b82f4f516aca3bcc32d2248d371aec10"
+    },
+    {
+      "path": "inputs/bm7-local-certificate.json",
+      "sha256": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7",
+      "sha256_after": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7"
+    },
+    {
+      "path": "computations/asymmetric-contact-001/results.json",
+      "sha256": "9cf8265c7ffb8d883f44b0b894b3648a6b3e5df60322db5da5808e6c81b20837",
+      "sha256_after": "9cf8265c7ffb8d883f44b0b894b3648a6b3e5df60322db5da5808e6c81b20837"
+    },
+    {
+      "path": "computations/gate-confinement-001/results.json",
+      "sha256": "45f41e1daafb67a9fd573b8355f244fffe03eef46d44fa570c140522b6eb6b9f",
+      "sha256_after": "45f41e1daafb67a9fd573b8355f244fffe03eef46d44fa570c140522b6eb6b9f"
+    }
+  ],
+  "output_directory": "computations/image-confinement-001",
+  "declared_results": [
+    "computations/image-confinement-001/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/image-confinement-001/stdout.txt",
+      "sha256": "8989e832e789481d88f48a334ea60e6c4e43d5c78002961862b31548857b6288",
+      "kind": "log"
+    },
+    {
+      "path": "computations/image-confinement-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/image-confinement-001/results.json",
+      "sha256": "798bbfec130528a64b10dd9537a10dab664e218b728351da2165a9caf23890e9",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": 2,
+  "claim_id": "BM9-COMPLETE-COVER-EXACT-REPLAY",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "checks/verify_cover.py",
+    "--state",
+    "computations/quadratic-cover-001/results.json",
+    "--output",
+    "computations/cover-replay-001/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Reconstruct both root relaxations and all four contraction passes, verify every rational dual certificate and outward coefficient rounding step, check exact semantic identities on a rational nonstationary model, and verify containment in the previously certified local boxes.",
+    "coefficient_domain": "Python standard-library integers and Fraction; no numerical solver",
+    "conventions": "The replay is solver-independent but the analytic relaxation specification and global confinement hypotheses require separate self-review. Interval centers are used with the conservative containment direction.",
+    "inputs": [
+      "quadratic-cover-001 complete state",
+      "global confinement inputs and exact center enclosures"
+    ],
+    "bounds": {
+      "root_regions": 2,
+      "expected_contraction_passes": 4,
+      "expected_accepted_certificates": 230
+    },
+    "non_claims": [
+      "Global confinement is an analytic dependency, not established by LP status."
+    ]
+  },
+  "randomness": {
+    "used": false
+  },
+  "run": {
+    "started_at": "2026-12-10T19:17:42.822603+00:00",
+    "runtime_seconds": 0.42277,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 55.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 2147483648,
+      "cpu_seconds": 50,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/cover_model_exact.py",
+    "checks/verify_cover.py",
+    "inputs/bm8-contact-bounds.json",
+    "computations/gate-confinement-001/results.json",
+    "computations/image-confinement-001/results.json",
+    "computations/quadratic-cover-001/results.json",
+    "QUADRATIC-COVER-DRAFT.md"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/cover_model_exact.py",
+      "sha256": "f143ced804005a6304d7410b9e090f4cfa24a5cc81e7194a70f25948f9683fb6",
+      "sha256_after": "f143ced804005a6304d7410b9e090f4cfa24a5cc81e7194a70f25948f9683fb6"
+    },
+    {
+      "path": "checks/verify_cover.py",
+      "sha256": "e144d3a6575ececb9cf561e2306afb3969078cf8aa063243e974dea3bfa3cd01",
+      "sha256_after": "e144d3a6575ececb9cf561e2306afb3969078cf8aa063243e974dea3bfa3cd01"
+    },
+    {
+      "path": "inputs/bm8-contact-bounds.json",
+      "sha256": "8129ea9680f4ec4cb96c3d658d603c304609c96a1d2fd273ef38676e48c401a1",
+      "sha256_after": "8129ea9680f4ec4cb96c3d658d603c304609c96a1d2fd273ef38676e48c401a1"
+    },
+    {
+      "path": "computations/gate-confinement-001/results.json",
+      "sha256": "e0e0444399f77b2f722d66fdda82dd5f7244dd7efaa8f18f6c4d90fff487b98e",
+      "sha256_after": "e0e0444399f77b2f722d66fdda82dd5f7244dd7efaa8f18f6c4d90fff487b98e"
+    },
+    {
+      "path": "computations/image-confinement-001/results.json",
+      "sha256": "d4d2bc323fe1809ed4a0e6a7361c56293afc870c85d366c1e8c980c213c1e153",
+      "sha256_after": "d4d2bc323fe1809ed4a0e6a7361c56293afc870c85d366c1e8c980c213c1e153"
+    },
+    {
+      "path": "computations/quadratic-cover-001/results.json",
+      "sha256": "36485f037f25c697ac20cbc2dbc059e96dbcc488eb0c2aa809013d3b4af3f26d",
+      "sha256_after": "36485f037f25c697ac20cbc2dbc059e96dbcc488eb0c2aa809013d3b4af3f26d"
+    },
+    {
+      "path": "QUADRATIC-COVER-DRAFT.md",
+      "sha256": "90ebc73403ed5de2546bc4e71a08b27cb04f7026f504fc2ca862480e672c2b3f",
+      "sha256_after": "90ebc73403ed5de2546bc4e71a08b27cb04f7026f504fc2ca862480e672c2b3f"
+    }
+  ],
+  "output_directory": "computations/cover-replay-001",
+  "declared_results": [
+    "computations/cover-replay-001/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/cover-replay-001/stdout.txt",
+      "sha256": "df33f99c91c315660c8931d0b0cb53751beb553865210d4fdb2a16c1a7955f6f",
+      "kind": "log"
+    },
+    {
+      "path": "computations/cover-replay-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/cover-replay-001/results.json",
+      "sha256": "114b6d5c92ea6b357b367e2945670590d1c4102fbff08ea76966b7520dcde05c",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

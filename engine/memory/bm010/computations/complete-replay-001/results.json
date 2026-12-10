@@ -1,0 +1,30 @@
+{
+  "status": "PASS: all new BM-010 proof arithmetic replayed with site packages disabled",
+  "checkpoint_files_verified": 0,
+  "byte_identical_interval_source_nodes": 13,
+  "site_packages_disabled": true,
+  "exact_replay_tasks": 8,
+  "gate_steps": 8,
+  "image_orientations": 2,
+  "local_secant_certificates": 2,
+  "rational_dual_certificates": 228,
+  "global_root_regions": 2,
+  "global_contraction_passes": 4,
+  "uncovered_model_regions": 0,
+  "parameter_slabs": 60,
+  "verified_branch_joins": 59,
+  "uncovered_parameter_slabs": 0,
+  "certified_curvature": "r_second_derivative < -431/500",
+  "full_boundary_design_gap_coefficient": "1/50000",
+  "review_provenance": "self-review",
+  "accepted_dependencies": [
+    "Pinned BM-007 root and exact reconstruction identities.",
+    "Accepted stochastic Gram and common-face theorems.",
+    "Pinned BM-006 exterior continuum cover and monotonicity.",
+    "Analytic global localization, secant, parametric-contraction and design-gap proofs."
+  ],
+  "non_claims": [
+    "Arithmetic replay is not an independent proof audit or formal verification.",
+    "The branch is not asserted to be the global minimax curve away from the optimum."
+  ]
+}

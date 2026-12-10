@@ -1,0 +1,46 @@
+{
+  "checkpoint": "BM-010",
+  "date": "2026-12-10",
+  "review_provenance": "self-review",
+  "global_design_optimum": "proved relative to pinned accepted predecessors",
+  "unique_maximizing_design": "proved",
+  "unrestricted_peak_model_distance": "proved",
+  "peak_simulator_equality_classification": "proved: exactly two centers modulo the declared finite symmetries",
+  "global_quadratic_design_gap": "proved with coefficient 1/50000 on the product boundary and the stated full-domain extension",
+  "central_design_gap": "proved with coefficient 431/4000",
+  "full_minimax_curve_away_from_peak": "open",
+  "publication_novelty": "not assessed",
+  "independent_review": "not performed",
+  "domain": {
+    "a": "0<a<=1",
+    "b": "0<b<=1",
+    "product": "a*b<=1/sqrt(3)",
+    "lambda": "0<lambda<=1/2"
+  },
+  "exact_optimum": {
+    "definition": "the pinned BM-007 stationary_design root F=G=H=0, with epsilon=r/4",
+    "a_display": "0.7603085813364849986094160176674760893...",
+    "b_display": "0.7593630840977072679027015900306061956...",
+    "lambda": "1/2",
+    "epsilon_display": "0.0048587630212420558143456038608474777494..."
+  },
+  "coverage": {
+    "global_model_regions": 2,
+    "contraction_passes": 4,
+    "rational_dual_certificates": 228,
+    "subdivisions": 0,
+    "uncovered_model_regions": 0,
+    "parameter_slabs": 60,
+    "joins": 59,
+    "parameter_midpoint_checks": 60,
+    "uncovered_central_parameters": 0
+  },
+  "arithmetic": "standard-library-only exact replay; integer intervals at scale 10^85 and rational LP bounds",
+  "accepted_dependencies": [
+    "BM-004/BM-005 stochastic Gram facts",
+    "BM-006 exterior continuum exclusion and monotonicity",
+    "BM-007 exact stationary root and reconstruction",
+    "BM-008 common-face and quadratic secant theorems",
+    "BM-009 gate/image reduction identities and balanced optimum"
+  ]
+}

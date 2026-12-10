@@ -1,0 +1,19 @@
+{
+  "status": "both global localization computations replayed exactly with no numerical solver",
+  "byte_identical_source_nodes": 13,
+  "Kinv_lower_display": 1.4410525113693777,
+  "gate_steps": 8,
+  "orientations": 2,
+  "image_steps_per_orientation": 12,
+  "rational_weight_rows": 10,
+  "same_exact_centers_verified": true,
+  "outputs_match_predecessor_runs": true,
+  "dependencies": [
+    "Analytic gate and image confinement lemmas.",
+    "Pinned BM7 exact reconstruction and contact identities."
+  ],
+  "non_claims": [
+    "Interval containment of a contact is not its equality proof; the pinned analytic identity supplies that equality.",
+    "This is self-review, not independent mathematical review."
+  ]
+}

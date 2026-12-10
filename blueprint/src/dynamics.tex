@@ -76,6 +76,14 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
   The Kramers--Wannier defect on $\mathbb{Z}/3$ and $\mathbb{Z}/4$ has a uniform shadow, and its square's shadow has differing columns, so nothing joins them: the defect's shadow is indivisible. The invertible $\eta$ line's shadow divides; the boundary's sign is invisible to the shadow; the mirror's shadow is divisible.
 \end{theorem}
 
+\begin{theorem}[The entropy test for strong lumpability]
+  \label{thm:dy-lump-entropy}
+  \lean{ObeliskV6.Analysis.Information.LumpEntropy.relEnt_eq_zero_nonneg, ObeliskV6.Analysis.Information.LumpEntropy.blockM, ObeliskV6.Analysis.Information.LumpEntropy.StrongLump, ObeliskV6.Analysis.Information.LumpEntropy.joint, ObeliskV6.Analysis.Information.LumpEntropy.blockP, ObeliskV6.Analysis.Information.LumpEntropy.entropy_test}
+  \leanok
+  \uses{thm:dy-lumpable}
+  For a chain, a reduction $q$ and any present law with full support, $H(Z_{t+1} \mid Z_t) = H(Z_{t+1} \mid X_t)$ exactly when the chain is strongly lumpable for $q$. The gap is the conditional mutual information $I(Z_{t+1}; X_t \mid Z_t)$, zero exactly when the next block reads the present state only through its block.
+\end{theorem}
+
 \begin{theorem}[The defect's shadow is indivisible on every chain]
   \label{thm:dy-defect-all}
   \lean{ObeliskV6.Bridges.DefectShadowAll.isum, ObeliskV6.Bridges.DefectShadowAll.nsum, ObeliskV6.Bridges.DefectShadowAll.char_sum, ObeliskV6.Bridges.DefectShadowAll.rotate_sum, ObeliskV6.Bridges.DefectShadowAll.sgn, ObeliskV6.Bridges.DefectShadowAll.D_sgn, ObeliskV6.Bridges.DefectShadowAll.D_sq, ObeliskV6.Bridges.DefectShadowAll.wt, ObeliskV6.Bridges.DefectShadowAll.DD_term, ObeliskV6.Bridges.DefectShadowAll.DD_char, ObeliskV6.Bridges.DefectShadowAll.shift_bits, ObeliskV6.Bridges.DefectShadowAll.comp_bits, ObeliskV6.Bridges.DefectShadowAll.wt_even_iff, ObeliskV6.Bridges.DefectShadowAll.DD_eq, ObeliskV6.Bridges.DefectShadowAll.shadow_uniform, ObeliskV6.Bridges.DefectShadowAll.shadow_stochastic_all, ObeliskV6.Bridges.DefectShadowAll.shadowTwice_eq, ObeliskV6.Bridges.DefectShadowAll.shadowTwice_stochastic_all, ObeliskV6.Bridges.DefectShadowAll.shadowTwice_columns_differ_all, ObeliskV6.Bridges.DefectShadowAll.no_join_all, ObeliskV6.Bridges.DefectShadowAll.defect_shadow_indivisible}

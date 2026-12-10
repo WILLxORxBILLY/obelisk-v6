@@ -1,0 +1,43 @@
+{
+  "claim_id": "BM9-GLOBAL-LOCALIZATION-EXACT-REPLAY",
+  "mathematics": {
+    "assertion_tested": "Replay the eight gate-confinement passes and both twelve-step response-image confinements exactly, using stored rational intertwining weights and a byte-identical standard-library subset of the pinned interval/reconstruction implementation. Check the per-gate drift hypothesis Kinv>1, provenance of the two exact centers, and identity with all prior exact output fields.",
+    "coefficient_domain": "Python standard-library integer intervals at scale 10^85 and Fraction; no numerical solver",
+    "conventions": "The analytic universal reductions are audited separately. Stored numerical proposals are treated as fixed rational inputs with all linear residuals retained.",
+    "inputs": [
+      "pinned BM7 interval/reconstruction functions",
+      "BM8 contact constants",
+      "gate-confinement-001",
+      "image-confinement-001"
+    ],
+    "bounds": {
+      "gate_steps": 8,
+      "orientations": 2,
+      "image_steps_per_orientation": 12,
+      "rational_weight_rows": 10
+    },
+    "non_claims": [
+      "This is a replay by the same author; it is not an independent mathematical review."
+    ]
+  },
+  "execution_artifacts": [
+    "checks/exact_intervals.py",
+    "checks/replay_gate_confinement.py",
+    "checks/replay_image_confinement.py",
+    "checks/replay_localization.py",
+    "inputs/bm7_interval.py",
+    "inputs/bm7-local-certificate.json",
+    "inputs/bm8-contact-bounds.json",
+    "computations/gate-confinement-001/results.json",
+    "computations/image-confinement-001/results.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    }
+  ],
+  "randomness": {
+    "used": false
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "claim_id": "BM10-CONTINUUM-BRANCH-ENVELOPE",
+  "mathematics": {
+    "assertion_tested": "Certify uniform roots, admissibility and strict negative curvature on 60 contiguous rational slabs covering [.754,.766], glue all 59 shared endpoints, and identify the pinned exact stationary design on the unique analytic branch.",
+    "coefficient_domain": "integer intervals at scale 10^85; mpmath supplies rational proposals only",
+    "conventions": "Complete coverage requires all 60 slabs and all joins; the resulting admissible branch is an upper envelope for the unrestricted minimax distance.",
+    "inputs": [
+      "checks/branch_interval.py",
+      "checks/branch_proposal.py",
+      "checks/branch_cover.py",
+      "inputs/exact_intervals.py",
+      "inputs/bm7-local-certificate.json",
+      "PARAMETRIC-BRANCH-LEMMA.md"
+    ],
+    "bounds": {
+      "slabs": 60,
+      "domain": [
+        ".754",
+        ".766"
+      ],
+      "joins": 59,
+      "internal_seconds": 35,
+      "finite_refinements": 3
+    },
+    "non_claims": [
+      "Global model optimality at every parameter is not inferred."
+    ]
+  },
+  "execution_artifacts": [
+    "checks/branch_interval.py",
+    "checks/branch_proposal.py",
+    "checks/branch_cover.py",
+    "inputs/exact_intervals.py",
+    "inputs/bm7-local-certificate.json",
+    "PARAMETRIC-BRANCH-LEMMA.md"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0"
+    }
+  ],
+  "randomness": {
+    "used": false
+  }
+}

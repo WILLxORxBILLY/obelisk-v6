@@ -1,0 +1,17 @@
+{
+  "status": "pinned predecessor file hashes unchanged",
+  "checks": [
+    {
+      "directory": "obelisk-global-localization",
+      "checkpoint_sha256": "20c803b4532fe6bbe840efa4b9a8100b5dc2679f5b3abb85359d7124df8af610",
+      "files_checked": 70,
+      "all_match": true
+    },
+    {
+      "directory": "obelisk-minimax-branch",
+      "checkpoint_sha256": "104087d39ce621712b42360d6b00f4914071b01bdb42bb283ea90388da63ba36",
+      "files_checked": 60,
+      "all_match": true
+    }
+  ]
+}

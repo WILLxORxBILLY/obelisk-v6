@@ -1,0 +1,33 @@
+{
+  "status": "all four accepted predecessor checkpoints and their listed artifacts are unchanged",
+  "records": [
+    {
+      "checkpoint": "BM-006",
+      "checkpoint_sha256": "ba56a99cd58f27a07b0850a8c5892570eede4a110750d8898f9036d5685cd2bb",
+      "artifact_hashes_verified": 71,
+      "status": "unchanged"
+    },
+    {
+      "checkpoint": "BM-007",
+      "checkpoint_sha256": "104087d39ce621712b42360d6b00f4914071b01bdb42bb283ea90388da63ba36",
+      "artifact_hashes_verified": 60,
+      "status": "unchanged"
+    },
+    {
+      "checkpoint": "BM-008",
+      "checkpoint_sha256": "20c803b4532fe6bbe840efa4b9a8100b5dc2679f5b3abb85359d7124df8af610",
+      "artifact_hashes_verified": 70,
+      "status": "unchanged"
+    },
+    {
+      "checkpoint": "BM-009",
+      "checkpoint_sha256": "544d9ea99946127a3f5e603b4fc0db6c787106d524721e6777785d4bbc6f6570",
+      "artifact_hashes_verified": 76,
+      "status": "unchanged"
+    }
+  ],
+  "explicit_copied_input_checks": [
+    "inputs/bm9-checkpoint.json",
+    "inputs/bm7-local-certificate.json"
+  ]
+}

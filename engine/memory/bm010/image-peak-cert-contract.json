@@ -1,0 +1,49 @@
+{
+  "claim_id": "BM10-IMAGE-PEAK-CERT",
+  "mathematics": {
+    "assertion_tested": "Certify strict local optimality of the exact asymmetric center in the unrestricted image-coordinate box of radius 1/1000, using rational secant multipliers and interval inverse bounds.",
+    "coefficient_domain": "integer outward intervals at scale 10^85; floating point proposes weights only",
+    "conventions": "Exact asymmetric target; unrestricted competitors; both orientations retained; no retention exchange. Analytic implications and accepted local-certificate lemmas are separate proof leaves.",
+    "inputs": [
+      "checks/certify_image_peak.py",
+      "inputs/bm7_interval.py",
+      "inputs/bm7-local-certificate.json",
+      "computations/image-proposal-001/results.json"
+    ],
+    "bounds": {
+      "model_coordinates": 30,
+      "epigraph_coordinates": 31,
+      "radius": "1/1000"
+    },
+    "non_claims": [
+      "A finite computation has universal scope only with its stated analytic reduction."
+    ]
+  },
+  "execution_artifacts": [
+    "checks/certify_image_peak.py",
+    "inputs/bm7_interval.py",
+    "inputs/bm7-local-certificate.json",
+    "computations/image-proposal-001/results.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    },
+    {
+      "name": "NumPy",
+      "version": "2.3.5"
+    },
+    {
+      "name": "SciPy",
+      "version": "1.17.0"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0"
+    }
+  ],
+  "randomness": {
+    "used": false
+  }
+}

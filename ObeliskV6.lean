@@ -220,3 +220,7 @@ import ObeliskV6.Bridges.PortTransport
 import ObeliskV6.Analysis.Games.Communication
 import ObeliskV6.Analysis.Games.ParityWyner
 import ObeliskV6.Forms.SignedCycle
+import ObeliskV6.Analysis.Information.LumpEntropy
+import ObeliskV6.Analysis.Memory.TriangleDiamond
+import ObeliskV6.Analysis.Memory.BoundaryMemory
+import ObeliskV6.Analysis.Memory.CommonMemory

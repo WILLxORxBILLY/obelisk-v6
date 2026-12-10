@@ -1,0 +1,33 @@
+{
+  "checkpoint": "BM-009",
+  "date": "2026-12-10",
+  "review": "self-review",
+  "balanced_global_minimax": "proved",
+  "equality_classification": "proved: two exact centers modulo the stated finite symmetries",
+  "global_linear_stability": "proved with an unevaluated positive constant",
+  "asymmetric_global_design_optimum": "open",
+  "explicit_global_stability_constant": "open",
+  "publication_novelty": "not assessed",
+  "theorem_parameters": {
+    "a": "3^(-1/4)",
+    "b": "3^(-1/4)",
+    "lambda": "1/2"
+  },
+  "exact_value": {
+    "definition": "one quarter of the unique BM7 balanced root r specified in inputs/bm7-local-certificate.json",
+    "display": "0.004858736615672332400997..."
+  },
+  "coverage": {
+    "root_regions": 2,
+    "contraction_passes_per_region": 2,
+    "accepted_rational_dual_certificates": 230,
+    "subdivisions": 0,
+    "open_regions": 0
+  },
+  "arithmetic": "new load-bearing computations replay with Python standard library; exact integer intervals and rational LP bounds",
+  "accepted_dependencies": [
+    "BM-007 exact construction and reconstruction identities",
+    "BM-008 global support/contact/mean bounds",
+    "BM-008 strict local image boxes for original and dual centers"
+  ]
+}

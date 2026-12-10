@@ -134,3 +134,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location("memory_check", HERE.parent / "memory" / "check.py")
+    _mem = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_mem)
+    _mem.main()

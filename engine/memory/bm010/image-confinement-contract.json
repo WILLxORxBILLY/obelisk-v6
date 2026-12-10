@@ -1,0 +1,50 @@
+{
+  "claim_id": "BM10-GLOBAL-IMAGE-CONFINEMENT",
+  "mathematics": {
+    "assertion_tested": "Compute two exhaustive coarse image boxes using exact affine equations and rational residual-controlled coordinate weights.",
+    "coefficient_domain": "integer outward intervals at scale 10^85; floating point proposes weights only",
+    "conventions": "Exact asymmetric target; unrestricted competitors; both orientations retained; no retention exchange. Analytic implications and accepted local-certificate lemmas are separate proof leaves.",
+    "inputs": [
+      "checks/image_confinement.py",
+      "inputs/bm7_interval.py",
+      "inputs/bm7-local-certificate.json",
+      "computations/asymmetric-contact-001/results.json",
+      "computations/gate-confinement-001/results.json"
+    ],
+    "bounds": {
+      "orientations": 2,
+      "steps_each": 12
+    },
+    "non_claims": [
+      "A finite computation has universal scope only with its stated analytic reduction."
+    ]
+  },
+  "execution_artifacts": [
+    "checks/image_confinement.py",
+    "inputs/bm7_interval.py",
+    "inputs/bm7-local-certificate.json",
+    "computations/asymmetric-contact-001/results.json",
+    "computations/gate-confinement-001/results.json"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.12.16"
+    },
+    {
+      "name": "NumPy",
+      "version": "2.3.5"
+    },
+    {
+      "name": "SciPy",
+      "version": "1.17.0"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0"
+    }
+  ],
+  "randomness": {
+    "used": false
+  }
+}

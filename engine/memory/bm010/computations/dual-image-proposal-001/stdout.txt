@@ -1,0 +1,1 @@
+{"rho": 0.001, "spectral_radius": 0.02546268420575454, "success": true, "status": 0, "margin": 8.104639220230581e-05}

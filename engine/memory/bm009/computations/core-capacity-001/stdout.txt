@@ -1,0 +1,5 @@
+{"r_fraction": 0, "samples": 17, "minimum_capacity_excess": 0.002150901106921621, "minimizer_k_index": 16}
+{"r_fraction": 0.25, "samples": 16, "minimum_capacity_excess": 0.001601920294852066, "minimizer_k_index": 16}
+{"r_fraction": 0.5, "samples": 16, "minimum_capacity_excess": 0.0010606425117714036, "minimizer_k_index": 16}
+{"r_fraction": 0.75, "samples": 16, "minimum_capacity_excess": 0.0005267638846691014, "minimizer_k_index": 16}
+{"r_fraction": 1, "samples": 16, "minimum_capacity_excess": 1.5543122344752192e-15, "minimizer_k_index": 16}

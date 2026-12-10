@@ -1,0 +1,310 @@
+{
+  "checkpoint": "BM-007",
+  "date": "2026-12-10",
+  "base_checkpoint": "BM-006",
+  "base_checkpoint_sha256": "ba56a99cd58f27a07b0850a8c5892570eede4a110750d8898f9036d5685cd2bb",
+  "main_result": "Exact strict local branch and asymmetric local peak; global minimax remains open",
+  "review_provenance": "self-review",
+  "files": [
+    {
+      "path": "CLAIMS.json",
+      "bytes": 2675,
+      "sha256": "129424b49b2c088261f8834071c0a03d9ea9b11b5ff7986c0cb29c35b24bcc60"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 3242,
+      "sha256": "d7ba527c13c95f5dda2c3cf7c9b17c73bd25d6a471c02926abbee9f48174dee2"
+    },
+    {
+      "path": "MANIFEST-VALIDATION.json",
+      "bytes": 1713,
+      "sha256": "cd56b1b98db3253a6b11e29225e17f243908b5768b82911b50d8e54fe79343e8"
+    },
+    {
+      "path": "PROOF-AUDIT.md",
+      "bytes": 7296,
+      "sha256": "9d543909ec549acd060a7f6e1162bed7e1e9f3599a7926b3957a69eff1fff8d7"
+    },
+    {
+      "path": "PROOF.md",
+      "bytes": 21881,
+      "sha256": "94af2a1d81cc450e8deb09d2e2a2e900488f30c7aa85d6367a89b18a04714ef8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2587,
+      "sha256": "495d9554dfb8966bd35a4ed3a6bcbda5ed779613178ac78ce0998e945960b0ed"
+    },
+    {
+      "path": "TARGET.md",
+      "bytes": 2178,
+      "sha256": "d5893107d3f55a0e9134778a331410a909a2c5e72a5b12fc65d09351bc8d3c74"
+    },
+    {
+      "path": "branch-contract.json",
+      "bytes": 1120,
+      "sha256": "9ab5f0c86aa068c2550d45d74d51c7b4fbbed01adb041d0326eaa2a61ccd159b"
+    },
+    {
+      "path": "certify-contract.json",
+      "bytes": 1657,
+      "sha256": "5ce29449feaa03b308f8c7e300edacdcefc0ee068ac43a04f3d73c969e8f6155"
+    },
+    {
+      "path": "checks/branch_reconstruction.py",
+      "bytes": 4895,
+      "sha256": "3bc112a60c09de8cf399830c158896bf37d25c23fd0673e5383b909a3ba22669"
+    },
+    {
+      "path": "checks/certify_local_branch.py",
+      "bytes": 13447,
+      "sha256": "4086419b04527fb9bffe3e1504a52841b82f4f516aca3bcc32d2248d371aec10"
+    },
+    {
+      "path": "checks/certify_neighborhoods.py",
+      "bytes": 2478,
+      "sha256": "4dd6f5070d68af94ec8d022bc3ee938b7ecf9909ec50fa7bc2525678e1381424"
+    },
+    {
+      "path": "checks/exact_pencil_family.py",
+      "bytes": 2526,
+      "sha256": "7d25f673588d8c2d732b3bf257287690b9adeb40356b7f8db8747fd8a800c957"
+    },
+    {
+      "path": "checks/filtered_pencil.py",
+      "bytes": 1636,
+      "sha256": "3ad4eae2c15460d45ad43c22e858ffad1e7f7bfe43aea4ed0943aa5307e11fde"
+    },
+    {
+      "path": "checks/local_geometry.py",
+      "bytes": 2617,
+      "sha256": "20ba9a648f5ad29b5a110c0b3231b08752efbaac912086959c17735fe63f154b"
+    },
+    {
+      "path": "checks/make_branch_figure.py",
+      "bytes": 2982,
+      "sha256": "c870f919cd51ec6561114cd4af049b1a00e4a21c3a4acae48f9daf0714a646e7"
+    },
+    {
+      "path": "checks/near_balance.py",
+      "bytes": 5214,
+      "sha256": "0f41c43dc78d56407181cc6d6083cc93ef4e635fbe9fec09a6457de7dc0d55b7"
+    },
+    {
+      "path": "checks/pencil_discriminator.py",
+      "bytes": 3193,
+      "sha256": "6928b95dbc93541915e4853243e6a279677016cb00b77d7956052428af06e11e"
+    },
+    {
+      "path": "computations/branch-001/manifest.json",
+      "bytes": 4108,
+      "sha256": "3b5a84bd0cd251b83606539aa0adf750e8d1f0722352833712d4f76331826908"
+    },
+    {
+      "path": "computations/branch-001/results.json",
+      "bytes": 45029,
+      "sha256": "f235b7e7ce96e691e4b914cf5b7cf4a30296051a2a28c017d3618cd3703cae92"
+    },
+    {
+      "path": "computations/branch-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/branch-001/stdout.txt",
+      "bytes": 2780,
+      "sha256": "1ff92c1f890b9dda5e41f9550135aef48efd8c07d0a6b486a88c07747952eede"
+    },
+    {
+      "path": "computations/certify-001/manifest.json",
+      "bytes": 4906,
+      "sha256": "032840eca96cc51dccc0c1e61f247c2b3317873f58b46213ee7d4128eca08fd3"
+    },
+    {
+      "path": "computations/certify-001/results.json",
+      "bytes": 36963,
+      "sha256": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7"
+    },
+    {
+      "path": "computations/certify-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/certify-001/stdout.txt",
+      "bytes": 381,
+      "sha256": "51f873eb4dcc3d0cbdd680b5fe44fc2ca26b8b322ef8452ff2f7949406711905"
+    },
+    {
+      "path": "computations/family-001/manifest.json",
+      "bytes": 3764,
+      "sha256": "0483c64d6b2e8ffeb181a7d4c053c3b807ff404da89c337c16aa182f476e7255"
+    },
+    {
+      "path": "computations/family-001/results.json",
+      "bytes": 1690,
+      "sha256": "16a6bdaf18c3097d726fdee2070f111d6762f2ce54f3dfb6dcdc690d8339a436"
+    },
+    {
+      "path": "computations/family-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/family-001/stdout.txt",
+      "bytes": 1690,
+      "sha256": "16a6bdaf18c3097d726fdee2070f111d6762f2ce54f3dfb6dcdc690d8339a436"
+    },
+    {
+      "path": "computations/filtered-001/manifest.json",
+      "bytes": 3907,
+      "sha256": "99296876d34759f8b645887e8a27d05452e312ff993f5796e055496282cd56d5"
+    },
+    {
+      "path": "computations/filtered-001/results.json",
+      "bytes": 1280,
+      "sha256": "209eeb459b5d34e7ea22950452b11b3499e1a7f285407f8b397788adcb327922"
+    },
+    {
+      "path": "computations/filtered-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/filtered-001/stdout.txt",
+      "bytes": 1280,
+      "sha256": "209eeb459b5d34e7ea22950452b11b3499e1a7f285407f8b397788adcb327922"
+    },
+    {
+      "path": "computations/local-001/manifest.json",
+      "bytes": 4176,
+      "sha256": "79b8b466991d78c57558cb1065e3a54279ab39f19b7a23794f864d99fbaefaac"
+    },
+    {
+      "path": "computations/local-001/results.json",
+      "bytes": 13211,
+      "sha256": "b500a3dac7dc2e656161116ac52bf30358b62d64ab56e208c7afeda2042bcf1e"
+    },
+    {
+      "path": "computations/local-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/local-001/stdout.txt",
+      "bytes": 478,
+      "sha256": "df1b5b609827fdaa0eb3aa8eb84e411c7d83280cd54af83edb33169f92da89ea"
+    },
+    {
+      "path": "computations/near-001/manifest.json",
+      "bytes": 4541,
+      "sha256": "f8a9060a1fbfa2c7187f577e5c7801446533ce5a3eb01df17c8b38502e92f03f"
+    },
+    {
+      "path": "computations/near-001/results.json",
+      "bytes": 800604,
+      "sha256": "eb01c20bb3afc433cb397533538a662654391df547e44cc63a724a2ebf0022a9"
+    },
+    {
+      "path": "computations/near-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/near-001/stdout.txt",
+      "bytes": 889,
+      "sha256": "a5e35b708c4dd7621cda07f3b5e923eefea457dd524ca8609bf5970599b63fbe"
+    },
+    {
+      "path": "computations/neighborhood-001/manifest.json",
+      "bytes": 4492,
+      "sha256": "3c6bff9646b69bc348e30ecd3d64e719858fba31af8cd2fe3d7d454a403dfbe2"
+    },
+    {
+      "path": "computations/neighborhood-001/results.json",
+      "bytes": 2306,
+      "sha256": "88c4e47e6944c1678026119fd8a04763ff0b1308d972a2009c2de3b6750b6054"
+    },
+    {
+      "path": "computations/neighborhood-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/neighborhood-001/stdout.txt",
+      "bytes": 263,
+      "sha256": "84d7fb3147548387d142ee4e12d02df9160cec72b974130a5b48f88f08abd522"
+    },
+    {
+      "path": "computations/pencil-001/manifest.json",
+      "bytes": 4022,
+      "sha256": "e918bdb7b3f651f61ab426b9e4f5f7be039ea81d271b7e36fdbecc83d5089ed4"
+    },
+    {
+      "path": "computations/pencil-001/results.json",
+      "bytes": 2675,
+      "sha256": "9d88fd4b195cf8bbcfb06db53db3044078c8966f0d2298e0c400c5abbd8221c3"
+    },
+    {
+      "path": "computations/pencil-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/pencil-001/stdout.txt",
+      "bytes": 2675,
+      "sha256": "9d88fd4b195cf8bbcfb06db53db3044078c8966f0d2298e0c400c5abbd8221c3"
+    },
+    {
+      "path": "family-contract.json",
+      "bytes": 898,
+      "sha256": "7139d718a520ae4e39b6b50b624dd98f8ebf95f0642fa44556665b678dddcb8c"
+    },
+    {
+      "path": "filtered-contract.json",
+      "bytes": 982,
+      "sha256": "9604a61f5de31670c0df4b41767ea56aae23df79fcec4e68059540d86b2a266e"
+    },
+    {
+      "path": "inputs/balanced-candidate.json",
+      "bytes": 2847,
+      "sha256": "9f0be34909683606db44a4d9b33abb8b826ea66ab828abe022061892cfb20776"
+    },
+    {
+      "path": "local-contract.json",
+      "bytes": 989,
+      "sha256": "5921ffcfc78ead59908fa74f81e4d09f8b87b153b67c52c89fd942f0a0312288"
+    },
+    {
+      "path": "near-contract.json",
+      "bytes": 1289,
+      "sha256": "7f759829b2a7635bf551bbabff336d615c57060aa1a3b60446b4a8ffe0a074b1"
+    },
+    {
+      "path": "neighborhood-contract.json",
+      "bytes": 1025,
+      "sha256": "b1ee23375530d03e76fe09c64d9f64550db3bc94953eb83be99b52c0994a550d"
+    },
+    {
+      "path": "obelisk-certified-local-branch-BM007.md",
+      "bytes": 21881,
+      "sha256": "94af2a1d81cc450e8deb09d2e2a2e900488f30c7aa85d6367a89b18a04714ef8"
+    },
+    {
+      "path": "obelisk-local-branch-BM007.png",
+      "bytes": 216569,
+      "sha256": "8c80dea1e162e118a7506d65672bd28a5ba8909421cadfc53556172d71d15ca1"
+    },
+    {
+      "path": "obelisk-local-branch-BM007.svg",
+      "bytes": 91769,
+      "sha256": "f351fd05fc72ae4b0a51845e7b3781d1b32e6078b611a04ef96b0d459e9579ae"
+    },
+    {
+      "path": "pencil-contract.json",
+      "bytes": 1088,
+      "sha256": "536d65da96a11b42231e600f43c7561f4f319e0b218ad764a14a51419ae29912"
+    }
+  ]
+}

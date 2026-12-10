@@ -1,0 +1,501 @@
+{
+  "checkpoint_id": "BM-006",
+  "date": "2026-12-10",
+  "created_at_utc": "2026-12-10T16:59:15.444779+00:00",
+  "base_checkpoint_id": "BM-005",
+  "base_checkpoint_sha256": "deb4601addbdbe1c93ad670f45fb1b32d0ded166236c13bc75d5730729ad4782",
+  "base_unchanged": true,
+  "base_artifacts_hash_verified": 56,
+  "status": "primary equality-attainability boundary solved; balanced design selected; broader global optimization narrowed by exact continuum certificates",
+  "review": "separate mathematical self-audit plus distinct exact-arithmetic verification implementation; no independent peer review or formal proof",
+  "novelty_status": "not established",
+  "claims": [
+    {
+      "id": "BM6-GRAM-EQUALITY",
+      "status": "proved analytically",
+      "statement": "For a common stochastic 3x3 pair, G>=I/2 forces G(1,1)^T=(1,1)^T/2 and a common coefficient-triangle edge."
+    },
+    {
+      "id": "BM6-EQUALITY-RIGIDITY",
+      "status": "proved analytically",
+      "statement": "Attaining the balanced BM-005 table-error lower bound at s>1/sqrt(2) forces the canonical saturated contrast pattern, zero pair means, common uniform stationary distribution, two permutation mixtures, and a centered regular response triangle."
+    },
+    {
+      "id": "BM6-CAPACITY-IFF",
+      "status": "proved analytically",
+      "statement": "For 1/sqrt(2)<s<=1 and 0<lambda<=1/2, delta(s,lambda)=lambda*r_s/2 iff lambda<=1/[1+r_s+sqrt((1+r_s)^2+r_s^2)*cos(pi/12)]."
+    },
+    {
+      "id": "BM6-FULL-STRENGTH-THRESHOLD",
+      "status": "proved analytically with exact radical and rational brackets",
+      "statement": "At lambda=1/2 the exact attainability threshold is s_c=sqrt(3)-1+(3-sqrt(3))*r_c, r_c=(2-sqrt(3))/(6+sqrt(3)+sqrt(33+16sqrt(3))); s_c=0.75393616523546060309... ."
+    },
+    {
+      "id": "BM6-BALANCED-OPTIMUM",
+      "status": "proved analytically",
+      "statement": "Response scaling and reset mixtures prove monotonicity; s=3^(-1/4), lambda=1/2 is a maximizing balanced design within the individual-word separation range."
+    },
+    {
+      "id": "BM6-ENDPOINT-BRACKET",
+      "status": "analytic strict lower bound plus exact rational upper model",
+      "statement": "0.0048573989488512367 < delta(3^(-1/4),1/2) <= 0.004858736617."
+    },
+    {
+      "id": "BM6-GLOBAL-REDUCTION",
+      "status": "proved analytically",
+      "statement": "A global maximum under 0<a,b<=1, ab<=1/sqrt(3), 0<lambda<=1/2 may be sought on lambda=1/2, ab=1/sqrt(3). No a/b-exchange symmetry is assumed."
+    },
+    {
+      "id": "BM6-CONTINUUM-EXCLUSION",
+      "status": "proved with exact finite rational certificates",
+      "statement": "On the product boundary, all a in [1/sqrt(3),0.754] union [0.766,1] are strictly worse than the balanced benchmark. The remaining global search is 0.754<a<0.766."
+    }
+  ],
+  "open_claims": [
+    "Exact minimax distance on the new branch above s_c.",
+    "Globally maximizing asymmetric point within 0.754<a<0.766.",
+    "Universal justification or falsification of the numerical branch contact pattern."
+  ],
+  "exact_checks": {
+    "capacity_identities_and_brackets": 16,
+    "balanced_upper_model": 76,
+    "fourteen_point_certificates": 996,
+    "continuum_verifier": 86402,
+    "continuum_verified_model_count": 576,
+    "failed_run": "capacity-001: incorrect manually chosen root bracket; preserved; v2 uses exact interval bisection",
+    "raw_partial_cover": "cover-001 retains a conservative rational endpoint sliver; the actual physical endpoint is covered by the explicit verified patch in cover-verify-001"
+  },
+  "validation": {
+    "status": "passed",
+    "base_checkpoint": "BM-005",
+    "base_checkpoint_sha256": "deb4601addbdbe1c93ad670f45fb1b32d0ded166236c13bc75d5730729ad4782",
+    "base_indexed_artifacts_unchanged": 56,
+    "run_count": 9,
+    "runs": [
+      {
+        "run": "asymmetric-001",
+        "status": "completed",
+        "validation_exit": 0,
+        "validation_output": "valid evidence record (run status: completed); mathematical interpretation requires review\n",
+        "manifest_sha256": "bc35f32415c3d8bdaf56bbdbcff65f1fad3b0f6018799c373090d451a418561a"
+      },
+      {
+        "run": "asymmetric-cert-001",
+        "status": "completed",
+        "validation_exit": 0,
+        "validation_output": "valid evidence record (run status: completed); mathematical interpretation requires review\n",
+        "manifest_sha256": "28db6f2745313ac46d38e1219337548ceb4f2823bf6dd1ac3fe0c21ebf729c55"
+      },
+      {
+        "run": "asymmetric-reverse-001",
+        "status": "completed",
+        "validation_exit": 0,
+        "validation_output": "valid evidence record (run status: completed); mathematical interpretation requires review\n",
+        "manifest_sha256": "aada01a7a8b2c6d6b2fc93c33c598e1d163678778c8cd85a27aebd2d67d8f414"
+      },
+      {
+        "run": "capacity-001",
+        "status": "failed",
+        "validation_exit": 0,
+        "validation_output": "valid evidence record (run status: failed); mathematical interpretation requires review\n",
+        "manifest_sha256": "8574a52e50e85e07b7e2d78e0fc3067d451e4aadcef8a557adbe4208795efe9b"
+      },
+      {
+        "run": "capacity-002",
+        "status": "completed",
+        "validation_exit": 0,
+        "validation_output": "valid evidence record (run status: completed); mathematical interpretation requires review\n",
+        "manifest_sha256": "becbf8ce46685fba58bd65d38030caae11d35f03fc677b9aa450de8acc923297"
+      },
+      {
+        "run": "cover-001",
+        "status": "completed",
+        "validation_exit": 0,
+        "validation_output": "valid evidence record (run status: completed); mathematical interpretation requires review\n",
+        "manifest_sha256": "ea24bf47ee95a989546a63c468981288fc681a947003bb2f4ff9db285c2d10e9"
+      },
+      {
+        "run": "cover-verify-001",
+        "status": "completed",
+        "validation_exit": 0,
+        "validation_output": "valid evidence record (run status: completed); mathematical interpretation requires review\n",
+        "manifest_sha256": "d6650d93a9764fa3794800ee05b6d06615a0f3e38c32d9d3c4882333ee8721b3"
+      },
+      {
+        "run": "scan-001",
+        "status": "completed",
+        "validation_exit": 0,
+        "validation_output": "valid evidence record (run status: completed); mathematical interpretation requires review\n",
+        "manifest_sha256": "adde35dc2fb782ffb17d700ac5020fffc40aca17ed42c3177ff00e404b3d0286"
+      },
+      {
+        "run": "upper-001",
+        "status": "completed",
+        "validation_exit": 0,
+        "validation_output": "valid evidence record (run status: completed); mathematical interpretation requires review\n",
+        "manifest_sha256": "c5f7920e01e91f0bc6e55b0843669df4e44abd98e815ac1d17351a7293a7c614"
+      }
+    ],
+    "report_sha256": "abef85d1f865fb4d078029acb5c1ee3b3e765ff808917ceb503de2608ac33ee7",
+    "report_word_count": 3026,
+    "proof_dependency": "analytic equality and monotonicity proofs; exact finite rational certificates for upper bounds and continuous exclusion; no numerical nonexistence inference"
+  },
+  "report_sha256": "abef85d1f865fb4d078029acb5c1ee3b3e765ff808917ceb503de2608ac33ee7",
+  "artifacts": [
+    {
+      "path": "CAPACITY-PROOF-DRAFT.md",
+      "bytes": 2098,
+      "sha256": "002897aa12700204003b666c81fa8d4f6000251c7f06b28d4b46affe07f80fe6"
+    },
+    {
+      "path": "CLOSEOUT.md",
+      "bytes": 1029,
+      "sha256": "66a52386a7f58040c1beccb613175e3c764e9ec4994882d937c5e9718a43f41f"
+    },
+    {
+      "path": "COVER-CERTIFICATE-PROOF.md",
+      "bytes": 2489,
+      "sha256": "11c8cb29d17e046269487680adff69c9a8bad2b4861f3464f6a312778e208335"
+    },
+    {
+      "path": "EQUALITY-RIGIDITY-DRAFT.md",
+      "bytes": 4757,
+      "sha256": "775acfd1fa7f2048c03a73726fb36aa3146dd3c5631d001e6a51b15baeb4f9f2"
+    },
+    {
+      "path": "GLOBAL-DESIGN-REDUCTION.md",
+      "bytes": 1260,
+      "sha256": "103d893d08b905b230a9df9d5f56fca8b56581102134581eea14cbcc6ab8fb64"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 2799,
+      "sha256": "1f99d49030453e37ca5cab61f86e4e3fd627610a539ba2dba96ea415102c3674"
+    },
+    {
+      "path": "MONOTONICITY-DRAFT.md",
+      "bytes": 1688,
+      "sha256": "828f38612fd29bb38e06e0df45acd546cd0b5223eb6b019bbe9506f350bf18c2"
+    },
+    {
+      "path": "PROOF-AUDIT.md",
+      "bytes": 7544,
+      "sha256": "046013cf516a75ff083f7526a6ef60543731247472cce5f093dac666695f001b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1871,
+      "sha256": "b63c6ff17f47065298e4fc949ff1767b3d0e66ec75d20ad83c37a275307582d9"
+    },
+    {
+      "path": "ROUTE-INDEX.md",
+      "bytes": 2260,
+      "sha256": "558153988a7430d584b6c411929de9878a33ba06a5906c8b11f75e5fb5cfa8ac"
+    },
+    {
+      "path": "TARGET.md",
+      "bytes": 2363,
+      "sha256": "b6002131e1faf728552df6c886eadcd0da34d3eb30f5f83e0fdf20fc6dfbe036"
+    },
+    {
+      "path": "asymmetric-cert-contract.json",
+      "bytes": 1234,
+      "sha256": "e500b1b264b6e8296b78e4545f1b0658a619346e3563043af5baef86ef1bfc96"
+    },
+    {
+      "path": "asymmetric-contract.json",
+      "bytes": 1510,
+      "sha256": "da73adfc5395b546bc513b0d83514719495f5797861fde10fea3846cc6f716a6"
+    },
+    {
+      "path": "asymmetric-reverse-contract.json",
+      "bytes": 1507,
+      "sha256": "1cde385369902f9e267a3fa2ce1f6b44d7a1eae0a5005f636c2b586d2ac32e36"
+    },
+    {
+      "path": "capacity-contract.json",
+      "bytes": 1097,
+      "sha256": "9df8e491151dac6f34f811f5da33700d7e1c65f09d8239652aa4e1d93f1327ae"
+    },
+    {
+      "path": "capacity-v2-contract.json",
+      "bytes": 1597,
+      "sha256": "56fe1c6dd6debf29257c6bedc99d514a4096e29ae8036fcafb4ad2843ba3eea1"
+    },
+    {
+      "path": "checks/certify_asymmetric_points.py",
+      "bytes": 3337,
+      "sha256": "0c2c04312a8ec36987a07f61c1d11cc8d46ce8a7fb4b06eeebbc1df6ef6dd323"
+    },
+    {
+      "path": "checks/certify_endpoint_upper.py",
+      "bytes": 3578,
+      "sha256": "25b5eee7bc7f2aeabf023f96c5d7caf8db3cf1c50c0556796b2bf28bbdccdc9e"
+    },
+    {
+      "path": "checks/check_capacity_algebra.py",
+      "bytes": 2458,
+      "sha256": "5db4b35ca53f9384fd1ca47cc24a93059fc88755ea671a7a484b7e2a852ae12d"
+    },
+    {
+      "path": "checks/check_capacity_algebra_v2.py",
+      "bytes": 2652,
+      "sha256": "eed3221fefdc45e87fe9f0987e330d91497115af244693a287fe4ef021fc3c0b"
+    },
+    {
+      "path": "checks/cover_asymmetric_designs.py",
+      "bytes": 7951,
+      "sha256": "57d14e9a70c44467cd439cc9b808bde0b4d30aea794657f4995fd2e13848275c"
+    },
+    {
+      "path": "checks/make_boundary_figure.py",
+      "bytes": 4956,
+      "sha256": "4c28c82662522362c145828629473538e485f739fddc2ac1ac87cd89b47252b8"
+    },
+    {
+      "path": "checks/scan_asymmetric.py",
+      "bytes": 4763,
+      "sha256": "576bca6a97414f2e4331b1817f7f3dbabb412c190653b958d248f5d1b17a6891"
+    },
+    {
+      "path": "checks/scan_asymmetric_reverse.py",
+      "bytes": 4763,
+      "sha256": "f067ff34cc982cf55674a40245bcaf78d89325649055f2a925c354cfd84ec158"
+    },
+    {
+      "path": "checks/scan_full_strength.py",
+      "bytes": 5096,
+      "sha256": "22b4326145744345334e96e13411021992d423f0f9cb20a4218d4aa0587e35e7"
+    },
+    {
+      "path": "checks/verify_continuum_cover.py",
+      "bytes": 3724,
+      "sha256": "560bc11e806cffd9cb6d98b4cb25a6184dcdea62a9ab78b0fb49030b25473f2c"
+    },
+    {
+      "path": "computations/asymmetric-001/manifest.json",
+      "bytes": 4457,
+      "sha256": "bc35f32415c3d8bdaf56bbdbcff65f1fad3b0f6018799c373090d451a418561a"
+    },
+    {
+      "path": "computations/asymmetric-001/results.json",
+      "bytes": 337559,
+      "sha256": "7b69fa5f5110b3b2d7a109ab59b1c5416867bfca2d71feda0054cae4e26f49ab"
+    },
+    {
+      "path": "computations/asymmetric-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/asymmetric-001/stdout.txt",
+      "bytes": 468,
+      "sha256": "c781cfa9e8648fde2e75766fcd32b1f17089f8d04c7f69aa6fd56ca4eacdddd1"
+    },
+    {
+      "path": "computations/asymmetric-cert-001/manifest.json",
+      "bytes": 4701,
+      "sha256": "28db6f2745313ac46d38e1219337548ceb4f2823bf6dd1ac3fe0c21ebf729c55"
+    },
+    {
+      "path": "computations/asymmetric-cert-001/results.json",
+      "bytes": 30077,
+      "sha256": "09fc6d60fe97469f44e72293d488cfd7b3d405bc625d9fb5165dc0113c968fa8"
+    },
+    {
+      "path": "computations/asymmetric-cert-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/asymmetric-cert-001/stdout.txt",
+      "bytes": 1393,
+      "sha256": "aa41cd0e2c39802d3827133a16dac5db1778bf8059bacc4ef6d7e89596367f03"
+    },
+    {
+      "path": "computations/asymmetric-reverse-001/manifest.json",
+      "bytes": 4518,
+      "sha256": "aada01a7a8b2c6d6b2fc93c33c598e1d163678778c8cd85a27aebd2d67d8f414"
+    },
+    {
+      "path": "computations/asymmetric-reverse-001/results.json",
+      "bytes": 339000,
+      "sha256": "613e219708e1d1f2bb9341fa490cf4ca3e9d239677dadf56fae52a5159bcfde8"
+    },
+    {
+      "path": "computations/asymmetric-reverse-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/asymmetric-reverse-001/stdout.txt",
+      "bytes": 468,
+      "sha256": "64982e4dc71aab50985e4febe08e117b179f4dc65b2eb9b922844669b47bf568"
+    },
+    {
+      "path": "computations/capacity-001/manifest.json",
+      "bytes": 4588,
+      "sha256": "8574a52e50e85e07b7e2d78e0fc3067d451e4aadcef8a557adbe4208795efe9b"
+    },
+    {
+      "path": "computations/capacity-001/stderr.txt",
+      "bytes": 352,
+      "sha256": "5a8b3342cbd1a3629f6f5192c58de6011733c8a506c8b8e4366ee76e52189313"
+    },
+    {
+      "path": "computations/capacity-001/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/capacity-002/manifest.json",
+      "bytes": 4775,
+      "sha256": "becbf8ce46685fba58bd65d38030caae11d35f03fc677b9aa450de8acc923297"
+    },
+    {
+      "path": "computations/capacity-002/results.json",
+      "bytes": 940,
+      "sha256": "721fe09fc65a7be164668da30fd75cebf1dcdb76a044dd5210afbbc27c4e8b6d"
+    },
+    {
+      "path": "computations/capacity-002/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/capacity-002/stdout.txt",
+      "bytes": 858,
+      "sha256": "3d6b60a3df3a691b95e60850228e23ec64a75d4ad784c1ad7935600e18645171"
+    },
+    {
+      "path": "computations/cover-001/manifest.json",
+      "bytes": 5013,
+      "sha256": "ea24bf47ee95a989546a63c468981288fc681a947003bb2f4ff9db285c2d10e9"
+    },
+    {
+      "path": "computations/cover-001/results.json",
+      "bytes": 1886053,
+      "sha256": "ba63cf2fcce55ebd1d8b092fb58cc0b1dccc42cfd520684611aa7375817eeef0"
+    },
+    {
+      "path": "computations/cover-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/cover-001/stdout.txt",
+      "bytes": 2615,
+      "sha256": "2bcf4a47c2f786bdcedd16a938abd2d0f903c362620d39881c66f4e64fabdcf8"
+    },
+    {
+      "path": "computations/cover-verify-001/manifest.json",
+      "bytes": 4731,
+      "sha256": "d6650d93a9764fa3794800ee05b6d06615a0f3e38c32d9d3c4882333ee8721b3"
+    },
+    {
+      "path": "computations/cover-verify-001/results.json",
+      "bytes": 12307,
+      "sha256": "4867a46f441b5e3b457fb0b97b8fa15a9ac2da918bbd5ad14c1790f14687e911"
+    },
+    {
+      "path": "computations/cover-verify-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/cover-verify-001/stdout.txt",
+      "bytes": 881,
+      "sha256": "2bbffb1e3f9bb85c85dcb40d318a538dd03934dad056365c6f8d020f6d86b21e"
+    },
+    {
+      "path": "computations/scan-001/manifest.json",
+      "bytes": 4327,
+      "sha256": "adde35dc2fb782ffb17d700ac5020fffc40aca17ed42c3177ff00e404b3d0286"
+    },
+    {
+      "path": "computations/scan-001/results.json",
+      "bytes": 329112,
+      "sha256": "05bf38f6614753b42c804f2de279fe90ce00f7824cb5fe6197133b5e27917ba0"
+    },
+    {
+      "path": "computations/scan-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/scan-001/stdout.txt",
+      "bytes": 1049,
+      "sha256": "f3460747e6794e7ef64f6c22b4743e94460a9e199332372f201220d038e23690"
+    },
+    {
+      "path": "computations/upper-001/manifest.json",
+      "bytes": 4477,
+      "sha256": "c5f7920e01e91f0bc6e55b0843669df4e44abd98e815ac1d17351a7293a7c614"
+    },
+    {
+      "path": "computations/upper-001/results.json",
+      "bytes": 4571,
+      "sha256": "024a62ba962f1df47b02c0975797fb6cad8efefe1a9776a79baf4c6f1604d8de"
+    },
+    {
+      "path": "computations/upper-001/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "computations/upper-001/stdout.txt",
+      "bytes": 1212,
+      "sha256": "aa4a91714c2572542b8cd8b63537833aa4612f0cff8e5e2118f923a8159fc9d1"
+    },
+    {
+      "path": "cover-contract.json",
+      "bytes": 1810,
+      "sha256": "e9e705cd71d184c66bf2b12f3824b6a7a24289b60156f7eb22be6cc182c2cdb4"
+    },
+    {
+      "path": "cover-verify-contract.json",
+      "bytes": 1289,
+      "sha256": "0dec55030cad025b12139d33bf2df13174cd2ae3e54dd646a716040aae92c958"
+    },
+    {
+      "path": "full_strength_boundary.png",
+      "bytes": 248706,
+      "sha256": "ae916b481e4df287353912b20516e03576dfc93d223a3e63efb5f1f944bb29b3"
+    },
+    {
+      "path": "full_strength_boundary.svg",
+      "bytes": 28325,
+      "sha256": "12b2f6c1d595b580e2184454b46a7c4d40309106d2bd94b87ced3ec0044377e6"
+    },
+    {
+      "path": "numerical-summary.json",
+      "bytes": 677,
+      "sha256": "c1bcc1a2ba8751735e7468637d1612be8c5ac52749ae96e1d70daf246a623631"
+    },
+    {
+      "path": "obelisk-full-strength-boundary.md",
+      "bytes": 23814,
+      "sha256": "abef85d1f865fb4d078029acb5c1ee3b3e765ff808917ceb503de2608ac33ee7"
+    },
+    {
+      "path": "reproduction-commands.txt",
+      "bytes": 1463,
+      "sha256": "7b3fedf3c98a01af5917eb9fadd9ed610e3d22719d4006221561c379c57f78b4"
+    },
+    {
+      "path": "scan-contract.json",
+      "bytes": 1305,
+      "sha256": "41c8ac3c1d1b8e8a3bf66840c250e6182fba7469d65a023ac9671bde5f7558a6"
+    },
+    {
+      "path": "upper-contract.json",
+      "bytes": 1128,
+      "sha256": "f3781117d6c7ff4723551a0d7300303536e3a824fa0f74ff381b026abe5ce5c2"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 3359,
+      "sha256": "66ce7369eb74bbc8fb452dd55e999f2f62b401f2c40891f9655bd2169269d501"
+    }
+  ]
+}

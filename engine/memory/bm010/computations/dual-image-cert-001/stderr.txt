@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/d3f8b56854c8/obelisk-global-design/checks/certify_dual_image_box.py", line 82, in <module>
+    assert min(lower)>0
+           ^^^^^^^^^^^^
+AssertionError

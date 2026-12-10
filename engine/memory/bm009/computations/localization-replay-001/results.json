@@ -1,0 +1,28 @@
+{
+  "status": "both global localization computations replayed exactly with no numerical solver",
+  "byte_identical_source_nodes": 13,
+  "Kinv_lower_bound": "26314365200194575876757249820606491860697172896541269558591375644488263325130901119404388087795685484895760527982150797201278549607322253774/18260517914915556151991219937852372792082382785485561148015256784046205904400929899553463169789824584992514646661830620499229205719719055249",
+  "Kinv_lower_display": 1.4410525113693777,
+  "gate_steps": 8,
+  "orientations": 2,
+  "image_steps_per_orientation": 12,
+  "rational_weight_rows": 10,
+  "same_exact_centers_verified": true,
+  "outputs_match_predecessor_runs": true,
+  "input_sha256": {
+    "checks/exact_intervals.py": "3e2bd8f6956db7a86ea1b6ea998b9ca76f787a514ef92f18886a7a2233978b3e",
+    "checks/replay_gate_confinement.py": "4bed2ea4aad8c7c6ec20ec4eb6c65bbc3dfa8941522cb65e4d90ec11875e27d2",
+    "checks/replay_image_confinement.py": "f11632b962d408124064b2b37e4172266986afe787dde413bfaa117c9a203d20",
+    "inputs/bm7_interval.py": "4086419b04527fb9bffe3e1504a52841b82f4f516aca3bcc32d2248d371aec10",
+    "inputs/bm7-local-certificate.json": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7",
+    "inputs/bm8-contact-bounds.json": "8129ea9680f4ec4cb96c3d658d603c304609c96a1d2fd273ef38676e48c401a1"
+  },
+  "dependencies": [
+    "Analytic gate and image confinement lemmas.",
+    "Pinned BM7 exact reconstruction and contact identities."
+  ],
+  "non_claims": [
+    "Interval containment of a contact is not its equality proof; the pinned analytic identity supplies that equality.",
+    "This is self-review, not independent mathematical review."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "complete two-region contraction replayed with exact integer and rational arithmetic; no numerical solver used",
+  "semantic_checks": 127,
+  "certificates": 228,
+  "cases": [
+    {
+      "case": "original",
+      "contraction_passes": 2,
+      "accepted_dual_certificates": 114,
+      "display_maximum_distance": 0.000915949326664
+    },
+    {
+      "case": "dual",
+      "contraction_passes": 2,
+      "accepted_dual_certificates": 114,
+      "display_maximum_distance": 0.000925531786278
+    }
+  ]
+}

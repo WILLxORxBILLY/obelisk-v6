@@ -1,0 +1,7 @@
+{"node": "0", "pass": 1, "max_width": 0.003621141071687, "q0x": [0.997814704817301, 1.0], "pminusx1": [0.0, 0.000697080427315], "updates": 56}
+{"node": "0", "pass": 2, "max_width": 0.000915949326664, "q0x": [0.999084050673336, 1.0], "pminusx1": [0.0, 0.000300764311949], "updates": 58}
+{"node": "0", "status": "covered", "queue": 1, "elapsed": 3.344422337000651}
+{"node": "1", "pass": 1, "max_width": 0.003977803182923, "q0x": [0.997758858311297, 1.0], "pminusx1": [0.0, 0.000713077358159], "updates": 56}
+{"node": "1", "pass": 2, "max_width": 0.000925531786278, "q0x": [0.999074468213722, 1.0], "pminusx1": [0.0, 0.000304364230329], "updates": 58}
+{"node": "1", "status": "covered", "queue": 0, "elapsed": 6.369596717000604}
+{"processed_this_run": 2, "elapsed_seconds": 6.369604468000034, "pending_nodes": 0, "total_processed": 2, "empty_queue": true, "interpretation": "An empty queue requires separate exact certificate and tree audit before claiming global coverage."}

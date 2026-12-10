@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5134 theorems, 2951 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5183 theorems, 2982 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1842 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 635 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 684 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -43336,4 +43336,448 @@ Definitions locked: `fN`, `psi`, `psi2`, `g`, `prodLaw`, `Decomp`, `info`, `wyne
     (htouch : c + s * |lam| = ObeliskV6.Analysis.Games.ParityWyner.g n lam) :
     ObeliskV6.Analysis.Games.ParityWyner.wyner n lam =
       ObeliskV6.Analysis.Games.ParityWyner.g n lam - ObeliskV6.Analysis.Games.ParityWyner.fN lam
+  ```
+
+### ObeliskV6.Analysis.Information.LumpEntropy
+`ObeliskV6/Analysis/Information/LumpEntropy.lean`
+Definitions locked: `blockM`, `StrongLump`, `joint`, `blockP`.
+- `ObeliskV6.Analysis.Information.LumpEntropy.relEnt_eq_zero_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LumpEntropy.relEnt_eq_zero_nonneg.{u_1} {ι : Type u_1} [Fintype ι] {p q : ι → ℝ}
+    (hp : ∀ (i : ι), 0 ≤ p i) (hq : ∀ (i : ι), 0 ≤ q i) (hpq : ∀ (i : ι), 0 < p i → 0 < q i)
+    (htot : ∑ i : ι, p i = ∑ i : ι, q i) (h : ObeliskV6.Analysis.Information.Shannon.relEnt p q = 0) : p = q
+  ```
+- `ObeliskV6.Analysis.Information.LumpEntropy.blockM_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LumpEntropy.blockM_nonneg.{u_1, u_2} {I : Type u_1} {B : Type u_2} [Fintype I]
+    [DecidableEq B] {K : I → I → ℝ} (hK : ∀ (x y : I), 0 ≤ K x y) (q : I → B) (x : I) (b : B) :
+    0 ≤ ObeliskV6.Analysis.Information.LumpEntropy.blockM K q x b
+  ```
+- `ObeliskV6.Analysis.Information.LumpEntropy.blockM_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LumpEntropy.blockM_sum.{u_1, u_2} {I : Type u_1} {B : Type u_2} [Fintype I] [Fintype B]
+    [DecidableEq B] {K : I → I → ℝ} (hrow : ∀ (x : I), ∑ y : I, K x y = 1) (q : I → B) (x : I) :
+    ∑ b : B, ObeliskV6.Analysis.Information.LumpEntropy.blockM K q x b = 1
+  ```
+- `ObeliskV6.Analysis.Information.LumpEntropy.joint_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LumpEntropy.joint_nonneg.{u_1, u_2} {I : Type u_1} {B : Type u_2} [Fintype I]
+    [DecidableEq B] {p : I → ℝ} (hp : ∀ (x : I), 0 < p x) {K : I → I → ℝ} (hK : ∀ (x y : I), 0 ≤ K x y) (q : I → B)
+    (z : I × B) : 0 ≤ ObeliskV6.Analysis.Information.LumpEntropy.joint p K q z
+  ```
+- `ObeliskV6.Analysis.Information.LumpEntropy.rowTot_joint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LumpEntropy.rowTot_joint.{u_1, u_2} {I : Type u_1} {B : Type u_2} [Fintype I] [Fintype B]
+    [DecidableEq B] {p : I → ℝ} {K : I → I → ℝ} (hrow : ∀ (x : I), ∑ y : I, K x y = 1) (q : I → B) (x : I) :
+    ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Information.LumpEntropy.joint p K q) x = p x
+  ```
+- `ObeliskV6.Analysis.Information.LumpEntropy.blockP_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LumpEntropy.blockP_pos.{u_1, u_2} {I : Type u_1} {B : Type u_2} [Fintype I]
+    [DecidableEq B] {p : I → ℝ} (hp : ∀ (x : I), 0 < p x) (q : I → B) (x : I) :
+    0 < ObeliskV6.Analysis.Information.LumpEntropy.blockP p q (q x)
+  ```
+- `ObeliskV6.Analysis.Information.LumpEntropy.rowTot_coarse_joint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LumpEntropy.rowTot_coarse_joint.{u_1, u_2} {I : Type u_1} {B : Type u_2} [Fintype I]
+    [Fintype B] [DecidableEq B] {p : I → ℝ} {K : I → I → ℝ} (hrow : ∀ (x : I), ∑ y : I, K x y = 1) (q : I → B) (k : B) :
+    ObeliskV6.Analysis.Information.Shannon.rowTot
+        (ObeliskV6.Analysis.Information.Conditional.coarse q (ObeliskV6.Analysis.Information.LumpEntropy.joint p K q)) k =
+      ObeliskV6.Analysis.Information.LumpEntropy.blockP p q k
+  ```
+- `ObeliskV6.Analysis.Information.LumpEntropy.entropy_test` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.LumpEntropy.entropy_test.{u_1, u_2} {I : Type u_1} {B : Type u_2} [Fintype I] [Fintype B]
+    [DecidableEq B] {p : I → ℝ} (hp : ∀ (x : I), 0 < p x) {K : I → I → ℝ} (hK : ∀ (x y : I), 0 ≤ K x y)
+    (hrow : ∀ (x : I), ∑ y : I, K x y = 1) (q : I → B) :
+    ObeliskV6.Analysis.Information.Conditional.condEnt
+          (ObeliskV6.Analysis.Information.Conditional.coarse q (ObeliskV6.Analysis.Information.LumpEntropy.joint p K q)) =
+        ObeliskV6.Analysis.Information.Conditional.condEnt (ObeliskV6.Analysis.Information.LumpEntropy.joint p K q) ↔
+      ObeliskV6.Analysis.Information.LumpEntropy.StrongLump K q
+  ```
+
+### ObeliskV6.Analysis.Memory.TriangleDiamond
+`ObeliskV6/Analysis/Memory/TriangleDiamond.lean`
+Definitions locked: `det2`, `sub2`, `Edges`, `Inside`, `Box`, `rot`, `InSq`, `Roles`, `triX`, `triZ`, `wt`.
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.bound_minmin` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.bound_minmin (a1 b1 a2 b2 a3 b3 l : ℚ) (hl : 1 / 2 ≤ l)
+    (box : ObeliskV6.Analysis.Memory.TriangleDiamond.Box a1 b1 a2 b2 a3 b3)
+    (hin : ObeliskV6.Analysis.Memory.TriangleDiamond.Inside l (a1, b1) (a2, b2) (a3, b3)) (ha1 : a1 ≤ -l) (hb1 : b1 ≤ -l)
+    (hx : l ≤ a2 ∨ l ≤ a3) (hy : l ≤ b2 ∨ l ≤ b3) : 0 ≤ l * (2 / 3 - l)
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.inside_rot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.inside_rot (l : ℚ) (u v w : ℚ × ℚ)
+    (h : ObeliskV6.Analysis.Memory.TriangleDiamond.Inside l u v w) :
+    ObeliskV6.Analysis.Memory.TriangleDiamond.Inside l (ObeliskV6.Analysis.Memory.TriangleDiamond.rot u)
+      (ObeliskV6.Analysis.Memory.TriangleDiamond.rot v) (ObeliskV6.Analysis.Memory.TriangleDiamond.rot w)
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.inside_cycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.inside_cycle (l : ℚ) (u v w : ℚ × ℚ)
+    (h : ObeliskV6.Analysis.Memory.TriangleDiamond.Inside l u v w) :
+    ObeliskV6.Analysis.Memory.TriangleDiamond.Inside l v w u
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.insq_rot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.insq_rot (u : ℚ × ℚ) (h : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq u) :
+    ObeliskV6.Analysis.Memory.TriangleDiamond.InSq (ObeliskV6.Analysis.Memory.TriangleDiamond.rot u)
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.roles_rot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.roles_rot (l : ℚ) (u v w : ℚ × ℚ)
+    (h : ObeliskV6.Analysis.Memory.TriangleDiamond.Roles l u v w) :
+    ObeliskV6.Analysis.Memory.TriangleDiamond.Roles l (ObeliskV6.Analysis.Memory.TriangleDiamond.rot u)
+      (ObeliskV6.Analysis.Memory.TriangleDiamond.rot v) (ObeliskV6.Analysis.Memory.TriangleDiamond.rot w)
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.roles_cycle` (axioms: none)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.roles_cycle (l : ℚ) (u v w : ℚ × ℚ)
+    (h : ObeliskV6.Analysis.Memory.TriangleDiamond.Roles l u v w) :
+    ObeliskV6.Analysis.Memory.TriangleDiamond.Roles l v w u
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.bound_first` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.bound_first (l : ℚ) (hl : 1 / 2 ≤ l) (u v w : ℚ × ℚ)
+    (hu : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq u) (hv : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq v)
+    (hw : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq w)
+    (hin : ObeliskV6.Analysis.Memory.TriangleDiamond.Inside l u v w)
+    (hr : ObeliskV6.Analysis.Memory.TriangleDiamond.Roles l u v w) (h1 : u.1 ≤ -l) (h2 : u.2 ≤ -l) : 0 ≤ l * (2 / 3 - l)
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.bound_corner` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.bound_corner (l : ℚ) (hl : 1 / 2 ≤ l) (u v w : ℚ × ℚ)
+    (hu : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq u) (hv : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq v)
+    (hw : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq w)
+    (hin : ObeliskV6.Analysis.Memory.TriangleDiamond.Inside l u v w)
+    (hr : ObeliskV6.Analysis.Memory.TriangleDiamond.Roles l u v w)
+    (hc : u.1 ≤ -l ∧ u.2 ≤ -l ∨ u.1 ≤ -l ∧ l ≤ u.2 ∨ l ≤ u.1 ∧ l ≤ u.2 ∨ l ≤ u.1 ∧ u.2 ≤ -l) : 0 ≤ l * (2 / 3 - l)
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.bound_minx` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.bound_minx (l : ℚ) (hl : 1 / 2 ≤ l) (u v w : ℚ × ℚ)
+    (hu : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq u) (hv : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq v)
+    (hw : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq w)
+    (hin : ObeliskV6.Analysis.Memory.TriangleDiamond.Inside l u v w)
+    (hr : ObeliskV6.Analysis.Memory.TriangleDiamond.Roles l u v w) (hux : u.1 ≤ -l) : 0 ≤ l * (2 / 3 - l)
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.bound_inside` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.bound_inside (l : ℚ) (hl : 1 / 2 ≤ l) (u v w : ℚ × ℚ)
+    (hu : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq u) (hv : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq v)
+    (hw : ObeliskV6.Analysis.Memory.TriangleDiamond.InSq w)
+    (hin : ObeliskV6.Analysis.Memory.TriangleDiamond.Inside l u v w)
+    (hr : ObeliskV6.Analysis.Memory.TriangleDiamond.Roles l u v w) : 0 ≤ l * (2 / 3 - l)
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.area0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.area0 (x0 x1 x2 z0 z1 z2 w0 w1 w2 : ℚ) (hw : w0 + w1 + w2 = 1) :
+    ObeliskV6.Analysis.Memory.TriangleDiamond.det2
+        (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x1, z1)
+          (w0 * x0 + w1 * x1 + w2 * x2, w0 * z0 + w1 * z1 + w2 * z2))
+        (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x2, z2)
+          (w0 * x0 + w1 * x1 + w2 * x2, w0 * z0 + w1 * z1 + w2 * z2)) =
+      w0 *
+        ObeliskV6.Analysis.Memory.TriangleDiamond.det2 (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x1, z1) (x0, z0))
+          (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x2, z2) (x0, z0))
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.area1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.area1 (x0 x1 x2 z0 z1 z2 w0 w1 w2 : ℚ) (hw : w0 + w1 + w2 = 1) :
+    ObeliskV6.Analysis.Memory.TriangleDiamond.det2
+        (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x2, z2)
+          (w0 * x0 + w1 * x1 + w2 * x2, w0 * z0 + w1 * z1 + w2 * z2))
+        (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x0, z0)
+          (w0 * x0 + w1 * x1 + w2 * x2, w0 * z0 + w1 * z1 + w2 * z2)) =
+      w1 *
+        ObeliskV6.Analysis.Memory.TriangleDiamond.det2 (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x1, z1) (x0, z0))
+          (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x2, z2) (x0, z0))
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.area2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.area2 (x0 x1 x2 z0 z1 z2 w0 w1 w2 : ℚ) (hw : w0 + w1 + w2 = 1) :
+    ObeliskV6.Analysis.Memory.TriangleDiamond.det2
+        (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x0, z0)
+          (w0 * x0 + w1 * x1 + w2 * x2, w0 * z0 + w1 * z1 + w2 * z2))
+        (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x1, z1)
+          (w0 * x0 + w1 * x1 + w2 * x2, w0 * z0 + w1 * z1 + w2 * z2)) =
+      w2 *
+        ObeliskV6.Analysis.Memory.TriangleDiamond.det2 (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x1, z1) (x0, z0))
+          (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x2, z2) (x0, z0))
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.holds3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.holds3 (x z : ℕ → ℚ) (v : ℚ × ℚ)
+    (h : Obelisk.Readings.Dynamics.MemoryCost.Holds 3 x z v) :
+    ∃ (w0 : ℚ) (w1 : ℚ) (w2 : ℚ),
+      0 ≤ w0 ∧ 0 ≤ w1 ∧ 0 ≤ w2 ∧ w0 + w1 + w2 = 1 ∧ v = (w0 * x 0 + w1 * x 1 + w2 * x 2, w0 * z 0 + w1 * z 1 + w2 * z 2)
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.edges_of_mix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.edges_of_mix (x z : ℕ → ℚ) (d : ℚ × ℚ)
+    (h : Obelisk.Readings.Dynamics.MemoryCost.Holds 3 x z d) :
+    have Δ :=
+      ObeliskV6.Analysis.Memory.TriangleDiamond.det2
+        (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x 1, z 1) (x 0, z 0))
+        (ObeliskV6.Analysis.Memory.TriangleDiamond.sub2 (x 2, z 2) (x 0, z 0));
+    (0 < Δ → ObeliskV6.Analysis.Memory.TriangleDiamond.Edges (x 0, z 0) (x 1, z 1) (x 2, z 2) d) ∧
+      (Δ < 0 → ObeliskV6.Analysis.Memory.TriangleDiamond.Edges (x 0, z 0) (x 2, z 2) (x 1, z 1) d)
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.le_some` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.le_some (w0 w1 w2 x0 x1 x2 c : ℚ) (h0 : 0 ≤ w0) (h1 : 0 ≤ w1) (h2 : 0 ≤ w2)
+    (hw : w0 + w1 + w2 = 1) (h : w0 * x0 + w1 * x1 + w2 * x2 = c) : c ≤ x0 ∨ c ≤ x1 ∨ c ≤ x2
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.ge_some` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.ge_some (w0 w1 w2 x0 x1 x2 c : ℚ) (h0 : 0 ≤ w0) (h1 : 0 ≤ w1) (h2 : 0 ≤ w2)
+    (hw : w0 + w1 + w2 = 1) (h : w0 * x0 + w1 * x1 + w2 * x2 = c) : x0 ≤ c ∨ x1 ≤ c ∨ x2 ≤ c
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.triangle_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.triangle_bound (l : ℚ) (hl : 0 < l) (x z : ℕ → ℚ)
+    (sq : ∀ i < 3, -1 ≤ x i ∧ x i ≤ 1 ∧ -1 ≤ z i ∧ z i ≤ 1) (h1 : Obelisk.Readings.Dynamics.MemoryCost.Holds 3 x z (l, 0))
+    (h2 : Obelisk.Readings.Dynamics.MemoryCost.Holds 3 x z (-l, 0))
+    (h3 : Obelisk.Readings.Dynamics.MemoryCost.Holds 3 x z (0, l))
+    (h4 : Obelisk.Readings.Dynamics.MemoryCost.Holds 3 x z (0, -l)) : l ≤ 2 / 3
+  ```
+- `ObeliskV6.Analysis.Memory.TriangleDiamond.three_states_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.TriangleDiamond.three_states_iff (l : ℚ) (hl : 0 ≤ l) :
+    (∃ (x : ℕ → ℚ) (z : ℕ → ℚ),
+        (∀ i < 3, -1 ≤ x i ∧ x i ≤ 1 ∧ -1 ≤ z i ∧ z i ≤ 1) ∧
+          Obelisk.Readings.Dynamics.MemoryCost.Holds 3 x z (l, 0) ∧
+            Obelisk.Readings.Dynamics.MemoryCost.Holds 3 x z (-l, 0) ∧
+              Obelisk.Readings.Dynamics.MemoryCost.Holds 3 x z (0, l) ∧
+                Obelisk.Readings.Dynamics.MemoryCost.Holds 3 x z (0, -l)) ↔
+      l ≤ 2 / 3
+  ```
+
+### ObeliskV6.Analysis.Memory.BoundaryMemory
+`ObeliskV6/Analysis/Memory/BoundaryMemory.lean`
+Definitions locked: `u`, `Ltarget`, `target`, `Model`, `RowStoch`, `Admissible`, `gate`, `pred`, `err`, `dist`, `uniformModel`, `scale`, `Domain`, `DesignOptimum`.
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.err_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.err_nonneg (a b l : ℝ) (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model) :
+    0 ≤ ObeliskV6.Analysis.Memory.BoundaryMemory.err a b l M
+  ```
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.exists_admissible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.exists_admissible :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible ObeliskV6.Analysis.Memory.BoundaryMemory.uniformModel
+  ```
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.bdd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.bdd (a b l : ℝ) :
+    BddBelow
+      (ObeliskV6.Analysis.Memory.BoundaryMemory.err a b l ''
+        {M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model | ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible M})
+  ```
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.nonempty` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.nonempty (a b l : ℝ) :
+    (ObeliskV6.Analysis.Memory.BoundaryMemory.err a b l ''
+        {M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model |
+          ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible M}).Nonempty
+  ```
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.dist_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.dist_le (a b l : ℝ) (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model)
+    (hM : ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible M) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l ≤ ObeliskV6.Analysis.Memory.BoundaryMemory.err a b l M
+  ```
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.dist_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.dist_nonneg (a b l : ℝ) :
+    0 ≤ ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l
+  ```
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.scale_admissible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.scale_admissible (t : ℝ) (h0 : 0 ≤ t) (h1 : t ≤ 1)
+    (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model) (hM : ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible M) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible (ObeliskV6.Analysis.Memory.BoundaryMemory.scale t M)
+  ```
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.pred_scale_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.pred_scale_sub (l a b : ℝ) (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model)
+    (i : Fin 4) (g : Fin 3) (c : Fin 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.pred (ObeliskV6.Analysis.Memory.BoundaryMemory.scale (2 * l) M) i g c -
+        ObeliskV6.Analysis.Memory.BoundaryMemory.target a b l i g c =
+      2 * l *
+        (ObeliskV6.Analysis.Memory.BoundaryMemory.pred M i g c -
+          ObeliskV6.Analysis.Memory.BoundaryMemory.target a b (1 / 2) i g c)
+  ```
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.err_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.err_scale (a b l : ℝ) (hl : 0 ≤ l)
+    (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.err a b l (ObeliskV6.Analysis.Memory.BoundaryMemory.scale (2 * l) M) =
+      2 * l * ObeliskV6.Analysis.Memory.BoundaryMemory.err a b (1 / 2) M
+  ```
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.dist_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.dist_scale (a b l : ℝ) (h0 : 0 ≤ l) (h1 : l ≤ 1 / 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l ≤
+      2 * l * ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b (1 / 2)
+  ```
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.gap_from_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.gap_from_half (a b l ε : ℝ) (h0 : 0 ≤ l) (h1 : l ≤ 1 / 2) :
+    (1 - 2 * l) * ε + 2 * l * (ε - ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b (1 / 2)) ≤
+      ε - ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l
+  ```
+- `ObeliskV6.Analysis.Memory.BoundaryMemory.optimum_needs_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.BoundaryMemory.optimum_needs_half
+    (h : ObeliskV6.Analysis.Memory.BoundaryMemory.DesignOptimum) :
+    ∃ (ε : ℝ),
+      0 < ε ∧
+        ∀ (a b l : ℝ),
+          ObeliskV6.Analysis.Memory.BoundaryMemory.Domain a b l →
+            ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l = ε → l = 1 / 2
+  ```
+
+### ObeliskV6.Analysis.Memory.CommonMemory
+`ObeliskV6/Analysis/Memory/CommonMemory.lean`
+Definitions locked: `gateU`, `gateV`.
+- `ObeliskV6.Analysis.Memory.CommonMemory.uv_lt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.uv_lt (u v : ℝ) (huv : u ^ 2 + v ^ 2 < 1) : u * v < √(1 - u ^ 2) * √(1 - v ^ 2)
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemory.normal_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.normal_neg (u v x y h : ℝ) (hu : 0 < u) (hv : 0 < v) (huv : u ^ 2 + v ^ 2 < 1)
+    (hh : 0 < h) (hr : 4 * h ^ 2 ≤ x ^ 2 + y ^ 2) (hx : x ≤ 2 * u * h) (hy : y ≤ 2 * v * h) : √(1 - u ^ 2) * x + u * y ≤ 0
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemory.no_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.no_three (u v : ℝ) (hu : 0 < u) (hv : 0 < v) (huv : u ^ 2 + v ^ 2 < 1)
+    (x y h : Fin 3 → ℝ) (hh : ∀ (j : Fin 3), 0 < h j) (hr : ∀ (j : Fin 3), 4 * h j ^ 2 ≤ x j ^ 2 + y j ^ 2)
+    (hx : ∀ (j : Fin 3), x j ≤ 2 * u * h j) (hy : ∀ (j : Fin 3), y j ≤ 2 * v * h j) (sx : x 0 + x 1 + x 2 = 0)
+    (sy : y 0 + y 1 + y 2 = 0) : False
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemory.edge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.edge (P0 Q0 P1 Q1 P2 Q2 a b : ℝ) (s1 : P0 + P1 + P2 = 0) (s2 : Q0 + Q1 + Q2 = 0)
+    (n0 : P0 ^ 2 + Q0 ^ 2 ≤ 1) (hΔ : 0 < (P1 - P0) * (Q2 - Q0) - (Q1 - Q0) * (P2 - P0)) (α0 α1 α2 : ℝ) (ha0 : 0 ≤ α0)
+    (hα : α0 + α1 + α2 = 1) (hax : a = α0 * P0 + α1 * P1 + α2 * P2) (hay : 0 = α0 * Q0 + α1 * Q1 + α2 * Q2) (β0 β1 β2 : ℝ)
+    (hb0 : 0 ≤ β0) (hβ : β0 + β1 + β2 = 1) (hbx : 0 = β0 * P0 + β1 * P1 + β2 * P2)
+    (hby : b = β0 * Q0 + β1 * Q1 + β2 * Q2) :
+    0 < (Q2 - Q1) * P1 + -(P2 - P1) * Q1 ∧
+      4 * ((Q2 - Q1) * P1 + -(P2 - P1) * Q1) ^ 2 ≤ (Q2 - Q1) ^ 2 + (-(P2 - P1)) ^ 2 ∧
+        a * (Q2 - Q1) ≤ (Q2 - Q1) * P1 + -(P2 - P1) * Q1 ∧ b * -(P2 - P1) ≤ (Q2 - Q1) * P1 + -(P2 - P1) * Q1
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemory.centred_ccw` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.centred_ccw (P0 Q0 P1 Q1 P2 Q2 a b : ℝ) (ha : 0 < a) (hb : 0 < b)
+    (s1 : P0 + P1 + P2 = 0) (s2 : Q0 + Q1 + Q2 = 0) (n0 : P0 ^ 2 + Q0 ^ 2 ≤ 1) (n1 : P1 ^ 2 + Q1 ^ 2 ≤ 1)
+    (n2 : P2 ^ 2 + Q2 ^ 2 ≤ 1) (hΔ : 0 < (P1 - P0) * (Q2 - Q0) - (Q1 - Q0) * (P2 - P0)) (α0 α1 α2 : ℝ) (ha0 : 0 ≤ α0)
+    (ha1 : 0 ≤ α1) (ha2 : 0 ≤ α2) (hα : α0 + α1 + α2 = 1) (hax : a = α0 * P0 + α1 * P1 + α2 * P2)
+    (hay : 0 = α0 * Q0 + α1 * Q1 + α2 * Q2) (β0 β1 β2 : ℝ) (hb0 : 0 ≤ β0) (hb1 : 0 ≤ β1) (hb2 : 0 ≤ β2)
+    (hβ : β0 + β1 + β2 = 1) (hbx : 0 = β0 * P0 + β1 * P1 + β2 * P2) (hby : b = β0 * Q0 + β1 * Q1 + β2 * Q2) :
+    4 ≤ 1 / a ^ 2 + 1 / b ^ 2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemory.centred` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.centred (P0 Q0 P1 Q1 P2 Q2 a b : ℝ) (ha : 0 < a) (hb : 0 < b)
+    (s1 : P0 + P1 + P2 = 0) (s2 : Q0 + Q1 + Q2 = 0) (n0 : P0 ^ 2 + Q0 ^ 2 ≤ 1) (n1 : P1 ^ 2 + Q1 ^ 2 ≤ 1)
+    (n2 : P2 ^ 2 + Q2 ^ 2 ≤ 1) (hΔ : (P1 - P0) * (Q2 - Q0) - (Q1 - Q0) * (P2 - P0) ≠ 0) (α0 α1 α2 : ℝ) (ha0 : 0 ≤ α0)
+    (ha1 : 0 ≤ α1) (ha2 : 0 ≤ α2) (hα : α0 + α1 + α2 = 1) (hax : a = α0 * P0 + α1 * P1 + α2 * P2)
+    (hay : 0 = α0 * Q0 + α1 * Q1 + α2 * Q2) (β0 β1 β2 : ℝ) (hb0 : 0 ≤ β0) (hb1 : 0 ≤ β1) (hb2 : 0 ≤ β2)
+    (hβ : β0 + β1 + β2 = 1) (hbx : 0 = β0 * P0 + β1 * P1 + β2 * P2) (hby : b = β0 * Q0 + β1 * Q1 + β2 * Q2) :
+    4 ≤ 1 / a ^ 2 + 1 / b ^ 2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemory.quotient_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.quotient_bound (x1 y1 z1 x2 y2 z2 : ℝ) (hA : 0 < x1 ^ 2 + y1 ^ 2 - z1 ^ 2)
+    (hB : 0 < x2 ^ 2 + y2 ^ 2 - z2 ^ 2) (horth : x1 * x2 + y1 * y2 = z1 * z2) (w0 w1 w2 : ℝ) (hw0 : 0 ≤ w0) (hw1 : 0 ≤ w1)
+    (hw2 : 0 ≤ w2) (hw : w0 + w1 + w2 = 1) (hx1 : x1 = w0 * (1 / 2) + w1 * (1 / 2) + w2 * -1)
+    (hy1 : y1 = w0 * (√3 / 2) + w1 * -(√3 / 2) + w2 * 0) (v0 v1 v2 : ℝ) (hv0 : 0 ≤ v0) (hv1 : 0 ≤ v1) (hv2 : 0 ≤ v2)
+    (hv : v0 + v1 + v2 = 1) (hx2 : x2 = v0 * (1 / 2) + v1 * (1 / 2) + v2 * -1)
+    (hy2 : y2 = v0 * (√3 / 2) + v1 * -(√3 / 2) + v2 * 0) :
+    4 ≤ 1 / (x1 ^ 2 + y1 ^ 2 - z1 ^ 2) + 1 / (x2 ^ 2 + y2 ^ 2 - z2 ^ 2)
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemory.stochastic_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.stochastic_bound
+    (u00 u01 u02 u10 u11 u12 u20 u21 u22 v00 v01 v02 v10 v11 v12 v20 v21 v22 : ℝ)
+    (hu : 0 ≤ u00 ∧ 0 ≤ u01 ∧ 0 ≤ u02 ∧ 0 ≤ u10 ∧ 0 ≤ u11 ∧ 0 ≤ u12 ∧ 0 ≤ u20 ∧ 0 ≤ u21 ∧ 0 ≤ u22)
+    (hv : 0 ≤ v00 ∧ 0 ≤ v01 ∧ 0 ≤ v02 ∧ 0 ≤ v10 ∧ 0 ≤ v11 ∧ 0 ≤ v12 ∧ 0 ≤ v20 ∧ 0 ≤ v21 ∧ 0 ≤ v22)
+    (ru0 : u00 + u01 + u02 = 1) (ru1 : u10 + u11 + u12 = 1) (ru2 : u20 + u21 + u22 = 1) (rv0 : v00 + v01 + v02 = 1)
+    (rv1 : v10 + v11 + v12 = 1) (rv2 : v20 + v21 + v22 = 1) (tU : u00 + u11 + u22 = 1) (tV : v00 + v11 + v22 = 1)
+    (tUV : u00 * v00 + u01 * v10 + u02 * v20 + u10 * v01 + u11 * v11 + u12 * v21 + u20 * v02 + u21 * v12 + u22 * v22 = 1)
+    (hA : 0 < (u00 * u00 + u11 * u11 + u22 * u22 + 2 * (u01 * u10 + u02 * u20 + u12 * u21) - 1) / 2)
+    (hB : 0 < (v00 * v00 + v11 * v11 + v22 * v22 + 2 * (v01 * v10 + v02 * v20 + v12 * v21) - 1) / 2) :
+    4 ≤
+      1 / ((u00 * u00 + u11 * u11 + u22 * u22 + 2 * (u01 * u10 + u02 * u20 + u12 * u21) - 1) / 2) +
+        1 / ((v00 * v00 + v11 * v11 + v22 * v22 + 2 * (v01 * v10 + v02 * v20 + v12 * v21) - 1) / 2)
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemory.common_memory_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.common_memory_bound (a b : ℝ) (ha : 0 < a) (hb : 0 < b)
+    (W U V : Matrix (Fin 3) (Fin 3) ℝ) (hW : W.det ≠ 0) (hU : W * U = ObeliskV6.Analysis.Memory.CommonMemory.gateU a * W)
+    (hV : W * V = ObeliskV6.Analysis.Memory.CommonMemory.gateV b * W) (hU0 : ∀ (i j : Fin 3), 0 ≤ U i j)
+    (hV0 : ∀ (i j : Fin 3), 0 ≤ V i j) (hU1 : ∀ (j : Fin 3), U 0 j + U 1 j + U 2 j = 1)
+    (hV1 : ∀ (j : Fin 3), V 0 j + V 1 j + V 2 j = 1) : 4 ≤ 1 / a ^ 2 + 1 / b ^ 2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemory.boundary_attained` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.boundary_attained (t : ℝ) (h1 : 1 / 3 ≤ t) (h2 : t ≤ 1) :
+    have x := (1 + t) / 2;
+    have y := (1 - 1 / (3 * t)) / 2;
+    (0 ≤ x ∧ 0 ≤ 1 - x ∧ 0 ≤ y ∧ 0 ≤ 1 - y) ∧
+      x * y + (1 - x) * (1 - y) = 1 / 3 ∧
+        (3 * (x ^ 2 + (1 - x) ^ 2) - 1) / 2 = (1 + 3 * t ^ 2) / 4 ∧
+          (3 * (y ^ 2 + (1 - y) ^ 2) - 1) / 2 = (1 + 1 / (3 * t ^ 2)) / 4 ∧
+            1 / ((1 + 3 * t ^ 2) / 4) + 1 / ((1 + 1 / (3 * t ^ 2)) / 4) = 4
   ```

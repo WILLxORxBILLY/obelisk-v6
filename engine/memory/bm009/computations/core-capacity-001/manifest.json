@@ -1,0 +1,132 @@
+{
+  "schema_version": 2,
+  "claim_id": "BM9-CENTERED-CORE-CAPACITY",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "checks/core_capacity.py",
+    "--output",
+    "computations/core-capacity-001/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.3.5"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "On five r levels between the old lower bound and the constructed rstar, sample at most seventeen k values in the proven identity-contrast range, solve the exact quadratic F=0 relation for h, and evaluate full preparation/readout scale capacity and intertwining residuals.",
+    "coefficient_domain": "floating-point discovery in a restricted exact-algebraic family",
+    "conventions": "Both identity off-diagonals are free. Saturated gated contrasts and exact common stationarity/support define the core. No h/k or a/b symmetry is imposed on capacity.",
+    "inputs": [
+      "BM7 balanced root",
+      "CORE-REDUCTION-DRAFT.md"
+    ],
+    "bounds": {
+      "r_levels": 5,
+      "k_values_per_level": 17,
+      "quadratic_roots_per_sample_max": 2
+    },
+    "non_claims": [
+      "No continuum or unrestricted global lower bound is obtained by sampling."
+    ]
+  },
+  "randomness": {
+    "used": false
+  },
+  "run": {
+    "started_at": "2026-12-10T18:54:09.415943+00:00",
+    "runtime_seconds": 0.168752,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 45.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 1073741824,
+      "cpu_seconds": 40,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/core_capacity.py",
+    "inputs/bm7-local-certificate.json",
+    "CORE-REDUCTION-DRAFT.md"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/core_capacity.py",
+      "sha256": "625406af0fd7f03cd6282c8f6bd29664f94faae4dfac7f58ea2a4065a50f94f6",
+      "sha256_after": "625406af0fd7f03cd6282c8f6bd29664f94faae4dfac7f58ea2a4065a50f94f6"
+    },
+    {
+      "path": "inputs/bm7-local-certificate.json",
+      "sha256": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7",
+      "sha256_after": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7"
+    },
+    {
+      "path": "CORE-REDUCTION-DRAFT.md",
+      "sha256": "595d646f08df5a88a09d56d47173cbdfa84e675ea6e2fd54b35ab53cd9264cf3",
+      "sha256_after": "595d646f08df5a88a09d56d47173cbdfa84e675ea6e2fd54b35ab53cd9264cf3"
+    }
+  ],
+  "output_directory": "computations/core-capacity-001",
+  "declared_results": [
+    "computations/core-capacity-001/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/core-capacity-001/stdout.txt",
+      "sha256": "b8b0091d978e6b40d3a49aadf778ea7bfc8f3ce891547631bc5fca17c76d3d32",
+      "kind": "log"
+    },
+    {
+      "path": "computations/core-capacity-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/core-capacity-001/results.json",
+      "sha256": "e2a601ff36fccbab746aaf8e4a4500b47ce95865642b5664785c11c07942615c",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}

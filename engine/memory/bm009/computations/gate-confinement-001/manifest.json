@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "claim_id": "BM9-GLOBAL-GATE-CONFINEMENT",
+  "repository": {
+    "commit": "unavailable",
+    "dirty": true
+  },
+  "command": [
+    "python",
+    "-B",
+    "checks/gate_confinement.py",
+    "--output",
+    "computations/gate-confinement-001/results.json"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "runner-python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.3.5"
+      },
+      {
+        "name": "SciPy",
+        "version": "1.17.0"
+      },
+      {
+        "name": "mpmath",
+        "version": "1.3.0"
+      }
+    ],
+    "hardware": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "mathematics": {
+    "assertion_tested": "Evaluate eight finite steps of the analytic interval implications that bound all competitive gates and their averaged preparation, starting from the globally proved BM8 constants.",
+    "coefficient_domain": "outward integer intervals at scale 10^85",
+    "conventions": "A latent swap makes U's b-a positive and V's negative; it does not exchange gate labels. The averaged preparation is not assumed stationary. Joint residual budgets are optimized over an explicit two-variable polytope.",
+    "inputs": [
+      "BM8 exact contact bounds",
+      "BM7 exact center for a sanity check only",
+      "GATE-CONFINEMENT-DRAFT.md"
+    ],
+    "bounds": {
+      "interval_implication_steps": 8
+    },
+    "non_claims": [
+      "No full response-triangle cover is yet proved.",
+      "Containment of the known center is a sanity check, not proof of global scope."
+    ]
+  },
+  "randomness": {
+    "used": false
+  },
+  "run": {
+    "started_at": "2026-12-10T18:59:17.140655+00:00",
+    "runtime_seconds": 0.516791,
+    "exit_status": 0,
+    "status": "completed",
+    "timeout_seconds": 45.0,
+    "max_output_bytes": 4194304,
+    "resource_limits": {
+      "memory_bytes": 1073741824,
+      "cpu_seconds": 40,
+      "max_cores": 1,
+      "max_threads": 1
+    },
+    "missing_results": [],
+    "invalid_results": []
+  },
+  "execution_artifacts": [
+    "checks/gate_confinement.py",
+    "inputs/bm7_interval.py",
+    "inputs/bm7-local-certificate.json",
+    "inputs/bm8-contact-bounds.json",
+    "GATE-CONFINEMENT-DRAFT.md"
+  ],
+  "input_artifacts": [
+    {
+      "path": "checks/gate_confinement.py",
+      "sha256": "888fd6c9b31ad991a1565bf048245c1894117890cad30c37f29252bda8b2411c",
+      "sha256_after": "888fd6c9b31ad991a1565bf048245c1894117890cad30c37f29252bda8b2411c"
+    },
+    {
+      "path": "inputs/bm7_interval.py",
+      "sha256": "4086419b04527fb9bffe3e1504a52841b82f4f516aca3bcc32d2248d371aec10",
+      "sha256_after": "4086419b04527fb9bffe3e1504a52841b82f4f516aca3bcc32d2248d371aec10"
+    },
+    {
+      "path": "inputs/bm7-local-certificate.json",
+      "sha256": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7",
+      "sha256_after": "257010b9f2fce117a794c55ff424adae6477c7c560785f301fffd0831ab9e3e7"
+    },
+    {
+      "path": "inputs/bm8-contact-bounds.json",
+      "sha256": "8129ea9680f4ec4cb96c3d658d603c304609c96a1d2fd273ef38676e48c401a1",
+      "sha256_after": "8129ea9680f4ec4cb96c3d658d603c304609c96a1d2fd273ef38676e48c401a1"
+    },
+    {
+      "path": "GATE-CONFINEMENT-DRAFT.md",
+      "sha256": "c425f9543e4da568f85b76205d67042433b0542bf6db0743ef5a2ebdf6053d15",
+      "sha256_after": "c425f9543e4da568f85b76205d67042433b0542bf6db0743ef5a2ebdf6053d15"
+    }
+  ],
+  "output_directory": "computations/gate-confinement-001",
+  "declared_results": [
+    "computations/gate-confinement-001/results.json"
+  ],
+  "outputs": [
+    {
+      "path": "computations/gate-confinement-001/stdout.txt",
+      "sha256": "6b33662054eb4af51e252c34d8bc5eec3c871ebb62965ce6812fa03798111b8e",
+      "kind": "log"
+    },
+    {
+      "path": "computations/gate-confinement-001/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    },
+    {
+      "path": "computations/gate-confinement-001/results.json",
+      "sha256": "e0e0444399f77b2f722d66fdda82dd5f7244dd7efaa8f18f6c4d90fff487b98e",
+      "kind": "result"
+    }
+  ],
+  "checks": [
+    {
+      "check": "input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully within enforced limits",
+      "passed": true
+    },
+    {
+      "check": "declared result files are present and regular",
+      "passed": true
+    }
+  ],
+  "result": "Run completed; mathematical assertion requires interpretation and review.",
+  "residual_risks": [
+    "Command success does not establish the mathematical interpretation.",
+    "Only listed input artifacts are pinned; external dependencies need recorded versions.",
+    "The thread cap uses conventional environment variables; a child program may ignore them.",
+    "The POSIX CPU-time limit is per process, not an aggregate descendant budget."
+  ]
+}
