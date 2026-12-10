@@ -1673,6 +1673,15 @@ Next:
   `boundary_attained` give `1/𝒜 + 1/ℬ = 4` for `1/3 ≤ t ≤ 1`. Not yet in Lean: sufficiency at the
   model level (a regular response triangle realising every `a⁻² + b⁻² ≥ 4` for `0 < λ ≤ 1/2`), and
   FR 28's relaxed witness with the cross term (`Δ² > 16 𝒜 ℬ 𝒞²`, robust to `ε = λ/375`).
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.DesignGap`): BM-010's design gap from two named
+  certificates.** Monotonicity of `dist` in each gate strength (BM-006's gate contraction: mix the
+  gate with a reset to the averaged preparation; `dist_mono_a`, `dist_mono_b`) is proved for
+  uncentred, nonstationary competitors. With response scaling it gives inequality (1),
+  `ε* − dist a b λ ≥ (1 − 2λ) ε* + (λ/25000) max{(L − a*)², (U − a*)²}`, for every design in the
+  domain (`design_gap`), from two named hypotheses: `CentralEnvelope` (the 60 Krawczyk slabs and
+  `r'' < −431/500`) and `ExteriorBank` (BM-006's construction bound `Bext`); the exterior
+  comparison is `norm_num`. With the peak value `dist(a*, b*, 1/2) = ε*` as a third hypothesis,
+  `DesignOptimum` follows (`designOptimum_of_certificates`).
 - **Computer-assisted, not in Lean: BM-009 and BM-010.** `BoundaryMemory.DesignOptimum` states
   BM-010's theorem: the unique maximising design is `(a*, b*, 1/2)` on `a b = 1/√3`
   (`a* ≈ 0.7603086`, `b* ≈ 0.7593631`) with distance `ε* ≈ 0.004858763`, and

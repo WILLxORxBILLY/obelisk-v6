@@ -179,6 +179,7 @@ import Guardrails.ObeliskV6.Analysis.KrylovPBHSmall
 import Guardrails.ObeliskV6.Analysis.LogBarrier
 import Guardrails.ObeliskV6.Analysis.Memory.BoundaryMemory
 import Guardrails.ObeliskV6.Analysis.Memory.CommonMemory
+import Guardrails.ObeliskV6.Analysis.Memory.DesignGap
 import Guardrails.ObeliskV6.Analysis.Memory.TriangleDiamond
 import Guardrails.ObeliskV6.Analysis.Substrate.AutDimension
 import Guardrails.ObeliskV6.Analysis.Substrate.BoundarySymmetry

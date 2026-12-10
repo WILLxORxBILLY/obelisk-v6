@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5233 theorems, 3024 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5257 theorems, 3030 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1881 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 695 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 719 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -44281,4 +44281,198 @@ Definitions locked: `proj`, `pal`, `kr`, `kd`, `Consec`, `weight`, `Zm`, `sec`, 
   ```lean
   ObeliskV6.Analysis.Games.PortRecords.fisher_binary (κ κ' : ℝ) (h1 : κ < 1) (h2 : -1 < κ) :
     (κ' / 2) ^ 2 / ((1 + κ) / 2) + (-κ' / 2) ^ 2 / ((1 - κ) / 2) = κ' ^ 2 / (1 - κ ^ 2)
+  ```
+
+### ObeliskV6.Analysis.Memory.DesignGap
+`ObeliskV6/Analysis/Memory/DesignGap.lean`
+Definitions locked: `avgP`, `contractU`, `contractV`, `Bext`, `CentralEnvelope`, `ExteriorBank`.
+- `ObeliskV6.Analysis.Memory.DesignGap.err_le_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.err_le_iff (a b l e : ℝ) (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.err a b l M ≤ e ↔
+      ∀ (i : Fin 4) (g : Fin 3) (c : Fin 2),
+        |ObeliskV6.Analysis.Memory.BoundaryMemory.pred M i g c -
+              ObeliskV6.Analysis.Memory.BoundaryMemory.target a b l i g c| ≤
+          e
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.le_err` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.le_err (a b l : ℝ) (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model) (i : Fin 4)
+    (g : Fin 3) (c : Fin 2) :
+    |ObeliskV6.Analysis.Memory.BoundaryMemory.pred M i g c -
+          ObeliskV6.Analysis.Memory.BoundaryMemory.target a b l i g c| ≤
+      ObeliskV6.Analysis.Memory.BoundaryMemory.err a b l M
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.pred_I` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.pred_I (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model) (i : Fin 4)
+    (c : Fin 2) : ObeliskV6.Analysis.Memory.BoundaryMemory.pred M i 0 c = (1 + ∑ k : Fin 3, M.P i k * M.Q k c) / 2
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.pred_A` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.pred_A (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model) (i : Fin 4)
+    (c : Fin 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.pred M i 1 c =
+      (1 + ∑ j : Fin 3, ∑ k : Fin 3, M.P i j * M.U j k * M.Q k c) / 2
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.pred_B` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.pred_B (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model) (i : Fin 4)
+    (c : Fin 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.pred M i 2 c =
+      (1 + ∑ j : Fin 3, ∑ k : Fin 3, M.P i j * M.V j k * M.Q k c) / 2
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.avgP_row` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.avgP_row (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model)
+    (hM : ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible M) :
+    ∑ k : Fin 3, ObeliskV6.Analysis.Memory.DesignGap.avgP M k = 1
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.contract_row` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.contract_row {θ : ℝ} (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model)
+    (hM : ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible M) (T : Fin 3 → Fin 3 → ℝ)
+    (hT : ObeliskV6.Analysis.Memory.BoundaryMemory.RowStoch T) (h0 : 0 ≤ θ) (h1 : θ ≤ 1) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.RowStoch fun (j k : Fin 3) =>
+      θ * T j k + (1 - θ) * ObeliskV6.Analysis.Memory.DesignGap.avgP M k
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.avg_response` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.avg_response (a b l : ℝ) (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model)
+    (c : Fin 2) :
+    |∑ k : Fin 3, ObeliskV6.Analysis.Memory.DesignGap.avgP M k * M.Q k c| ≤
+      2 * ObeliskV6.Analysis.Memory.BoundaryMemory.err a b l M
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.pred_contractU` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.pred_contractU (θ : ℝ) (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model)
+    (hM : ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible M) (i : Fin 4) (c : Fin 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.pred (ObeliskV6.Analysis.Memory.DesignGap.contractU θ M) i 1 c =
+      θ * ObeliskV6.Analysis.Memory.BoundaryMemory.pred M i 1 c +
+        (1 - θ) * ((1 + ∑ k : Fin 3, ObeliskV6.Analysis.Memory.DesignGap.avgP M k * M.Q k c) / 2)
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.pred_contractV` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.pred_contractV (θ : ℝ) (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model)
+    (hM : ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible M) (i : Fin 4) (c : Fin 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.pred (ObeliskV6.Analysis.Memory.DesignGap.contractV θ M) i 2 c =
+      θ * ObeliskV6.Analysis.Memory.BoundaryMemory.pred M i 2 c +
+        (1 - θ) * ((1 + ∑ k : Fin 3, ObeliskV6.Analysis.Memory.DesignGap.avgP M k * M.Q k c) / 2)
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.target_scaleA` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.target_scaleA (θ a b l : ℝ) (i : Fin 4) (c : Fin 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.target (θ * a) b l i 1 c =
+      θ * ObeliskV6.Analysis.Memory.BoundaryMemory.target a b l i 1 c + (1 - θ) / 2
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.target_scaleB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.target_scaleB (θ a b l : ℝ) (i : Fin 4) (c : Fin 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.target a (θ * b) l i 2 c =
+      θ * ObeliskV6.Analysis.Memory.BoundaryMemory.target a b l i 2 c + (1 - θ) / 2
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.pred_contractU_other` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.pred_contractU_other (θ : ℝ) (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model)
+    (i : Fin 4) (g : Fin 3) (hg : g ≠ 1) (c : Fin 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.pred (ObeliskV6.Analysis.Memory.DesignGap.contractU θ M) i g c =
+      ObeliskV6.Analysis.Memory.BoundaryMemory.pred M i g c
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.pred_contractV_other` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.pred_contractV_other (θ : ℝ) (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model)
+    (i : Fin 4) (g : Fin 3) (hg : g ≠ 2) (c : Fin 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.pred (ObeliskV6.Analysis.Memory.DesignGap.contractV θ M) i g c =
+      ObeliskV6.Analysis.Memory.BoundaryMemory.pred M i g c
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.target_otherA` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.target_otherA (θ a b l : ℝ) (i : Fin 4) (g : Fin 3) (hg : g ≠ 1) (c : Fin 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.target (θ * a) b l i g c =
+      ObeliskV6.Analysis.Memory.BoundaryMemory.target a b l i g c
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.target_otherB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.target_otherB (θ a b l : ℝ) (i : Fin 4) (g : Fin 3) (hg : g ≠ 2) (c : Fin 2) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.target a (θ * b) l i g c =
+      ObeliskV6.Analysis.Memory.BoundaryMemory.target a b l i g c
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.err_contractU` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.err_contractU (θ a b l : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1)
+    (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model) (hM : ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible M) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.err (θ * a) b l (ObeliskV6.Analysis.Memory.DesignGap.contractU θ M) ≤
+      ObeliskV6.Analysis.Memory.BoundaryMemory.err a b l M
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.err_contractV` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.err_contractV (θ a b l : ℝ) (h0 : 0 ≤ θ) (h1 : θ ≤ 1)
+    (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model) (hM : ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible M) :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.err a (θ * b) l (ObeliskV6.Analysis.Memory.DesignGap.contractV θ M) ≤
+      ObeliskV6.Analysis.Memory.BoundaryMemory.err a b l M
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.dist_mono_a` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.dist_mono_a (a a' b l : ℝ) (h0 : 0 ≤ a) (h : a ≤ a') :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l ≤ ObeliskV6.Analysis.Memory.BoundaryMemory.dist a' b l
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.dist_mono_b` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.dist_mono_b (a b b' l : ℝ) (h0 : 0 ≤ b) (h : b ≤ b') :
+    ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l ≤ ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b' l
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.c_bounds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.c_bounds : 0.57735 ≤ 1 / √3 ∧ 1 / √3 ≤ 0.57736
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.slice_gap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.slice_gap (ε a' : ℝ) (hε : 4858763021242055e-18 ≤ ε)
+    (ha1 : 0.760308581336484998 ≤ a') (ha2 : a' ≤ 0.760308581336484999)
+    (hcen : ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope ε a')
+    (hext : ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank) (a : ℝ) (hlo : 1 / √3 ≤ a) (hhi : a ≤ 1) :
+    (a - a') ^ 2 / 50000 ≤ ε - ObeliskV6.Analysis.Memory.BoundaryMemory.dist a (1 / √3 / a) (1 / 2)
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.design_gap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.design_gap (ε a' : ℝ) (hε : 4858763021242055e-18 ≤ ε)
+    (ha1 : 0.760308581336484998 ≤ a') (ha2 : a' ≤ 0.760308581336484999)
+    (hcen : ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope ε a')
+    (hext : ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank) (a b l : ℝ)
+    (hD : ObeliskV6.Analysis.Memory.BoundaryMemory.Domain a b l) :
+    (1 - 2 * l) * ε + l / 25000 * max ((max a (1 / √3) - a') ^ 2) ((min 1 (1 / √3 / b) - a') ^ 2) ≤
+      ε - ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l
+  ```
+- `ObeliskV6.Analysis.Memory.DesignGap.designOptimum_of_certificates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.DesignGap.designOptimum_of_certificates (a' b' ε : ℝ) (ha1 : 0.760308581336484998 ≤ a')
+    (ha2 : a' ≤ 0.760308581336484999) (hb1 : 0.759363084097707267 ≤ b') (hb2 : b' ≤ 0.759363084097707268)
+    (hab : a' * b' = 1 / √3) (hε1 : 4858763021242055e-18 ≤ ε) (hε2 : ε ≤ 4858763021242056e-18)
+    (hpeak : ObeliskV6.Analysis.Memory.BoundaryMemory.dist a' b' (1 / 2) = ε)
+    (hcen : ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope ε a')
+    (hext : ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank) : ObeliskV6.Analysis.Memory.BoundaryMemory.DesignOptimum
   ```
