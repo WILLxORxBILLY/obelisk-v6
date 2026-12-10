@@ -743,6 +743,34 @@ Proved:
   log-odds as on an axis, and `D_max(ω ‖ ρ) = −log h_max` (`dmax_omega_state`). No `λ` has
   `A ≤ λB` for a boundary form `B` (`no_dmax_to_boundary`): the boundary is at infinite distance
   from inside, while `h_max → 0` and the fold's cost tends to one bit.
+- `ObeliskV6/Analysis/Information/HilbertTriangle` (Mathlib): the Hilbert distance is a distance:
+  `λ₊(A,C) ≤ λ₊(A,B) λ₊(B,C)`, so `D_max` and `hilbert` satisfy the triangle inequality
+  (`dmax_triangle`, `hilbert_triangle`), `hilbert_symm`, `hilbert_self`; and
+  `R + R⁻¹ + 2 = 4⟨A,B⟩²/(det A det B)` with `R = e^{hilbert}` (`ratio_identity`):
+  `cosh²(hilbert/2) = ⟨A,B⟩²/(det A det B)`.
+- `ObeliskV6/Analysis/Information/MarkovCut` (Mathlib): **the price of a cut is a relative
+  entropy.** With the order-`m` Markov reduction `q_m` written out (`markov`),
+  `D(P ‖ q_m)` is the sum of the seam cells of span `> m` (`relEnt_markov_eq_cells`), each a
+  conditional mutual information, so `≥ 0` (`relEnt_markov_nonneg`).
+- `ObeliskV6/Analysis/Information/BlochBall` (Mathlib, on `Forms.Hermitian`): **three directions.**
+  A state's determinant and its pairing with `ω` factor through `r` and equal the slice's
+  (`factor_through_r`), so every spectral or centre-relative statement of `FormEntropy`,
+  `BoundaryEntropy` and `HilbertDisk` holds on the ball verbatim; `hilbert4_omega`:
+  `log((2 − h_max)/h_max)` on the ball. New with the third direction, the angle: two states at
+  radii `r`, `r'` with angle `θ` between their Bloch vectors have
+  `e^d + e^{−d} + 2 = 4(1 − r r' cos θ)²/((1 − r²)(1 − r'²))` (`ratio_states`). Readings are
+  points of the sphere: read in a basis at angle `θ` from the state, the entropy is
+  `shannon(r cos θ)` (`readEnt`), never below the state's own `shannon r` (`readEnt_ge`), with
+  equality exactly at the state's own ports (`readEnt_eq_iff`).
+- `ObeliskV6/Analysis/Information/ShadowInfo` (Mathlib, on `Bridges.ReadingShadow`): **the
+  reading's permanent in information terms.** At the collapse (`perm M = 0`) the joint law of input
+  direction and output through the shadow has zero shared information for every input law
+  (`collapse_zero_info`): the collapse is where the reading's mutual information reaches its
+  minimum, zero. On a rotation, `perm = c² − s²` and each column's collision probability (purity)
+  is `(1 + perm²)/2` (`rotation_perm`, `rotation_collision`), so at the collapse the purity is `½`
+  and the column entropy is `log 2`, its maximum (`rotation_collapse_entropy`). Off rotations the
+  columns become equal but need not be uniform; the vanishing mutual information is what holds in
+  general.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.
@@ -750,9 +778,6 @@ Proved:
   (`Readings.Games.MeasureGuess`, joined to `BaseNorm`).
 
 Next:
-- The chain-rule step `Σ_k I(ω_{<k−m} ; ω_k | window) = D(p ‖ q_m)` with `q_m` written out; the
-  triangle inequality for `HilbertDisk.hilbert`, and its value for two states in terms of spectra and
-  overlap (`cosh(d/2) = ⟨ρ,ρ'⟩/√(det ρ det ρ')`).
 - The second-order statement `I(1/n² + εt) = n² Q(t) ε² + O(ε³)` with logarithms.
 - `|M|` in the matrix chart as the fourth name of the fold.
 - Prefix-sign transform = Kramers–Wannier on the seams (`Bridges.KramersWannierSeams` exists): read

@@ -127,3 +127,7 @@ import ObeliskV6.Cited.OneFormDefects
 import ObeliskV6.Bridges.OneFormSandwich
 import ObeliskV6.Bridges.UnitaryShadow
 import ObeliskV6.Bridges.ManyCells
+import ObeliskV6.Analysis.Information.HilbertTriangle
+import ObeliskV6.Analysis.Information.MarkovCut
+import ObeliskV6.Analysis.Information.BlochBall
+import ObeliskV6.Analysis.Information.ShadowInfo

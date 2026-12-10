@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3887 theorems, 2165 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3919 theorems, 2176 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1791 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1054 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 336 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 368 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -32149,4 +32149,281 @@ Definitions locked: `F`, `val`, `det`, `Interior`, `sub`, `lor`, `disc`, `lamLo`
             ObeliskV6.Analysis.Information.SeamShannon.blockEnt P L k -
           ObeliskV6.Analysis.Information.SeamShannon.blockEnt P 0 (k + 1) +
         ObeliskV6.Analysis.Information.SeamShannon.blockEnt P 0 k
+  ```
+
+### ObeliskV6.Analysis.Information.HilbertTriangle
+`ObeliskV6/Analysis/Information/HilbertTriangle.lean`
+- `ObeliskV6.Analysis.Information.HilbertDisk.lamHi_mul_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.lamHi_mul_le {A B C : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) (hC : C.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.lamHi A C ≤
+      ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B * ObeliskV6.Analysis.Information.HilbertDisk.lamHi B C
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.dmax_triangle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.dmax_triangle {A B C : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) (hC : C.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.dmax A C ≤
+      ObeliskV6.Analysis.Information.HilbertDisk.dmax A B + ObeliskV6.Analysis.Information.HilbertDisk.dmax B C
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.hilbert_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.hilbert_symm {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.hilbert A B = ObeliskV6.Analysis.Information.HilbertDisk.hilbert B A
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.hilbert_triangle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.hilbert_triangle {A B C : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) (hC : C.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.hilbert A C ≤
+      ObeliskV6.Analysis.Information.HilbertDisk.hilbert A B + ObeliskV6.Analysis.Information.HilbertDisk.hilbert B C
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.hilbert_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.hilbert_self {A : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) : ObeliskV6.Analysis.Information.HilbertDisk.hilbert A A = 0
+  ```
+- `ObeliskV6.Analysis.Information.HilbertDisk.ratio_identity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.HilbertDisk.ratio_identity {A B : ObeliskV6.Analysis.Information.HilbertDisk.F}
+    (hA : A.Interior) (hB : B.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B / ObeliskV6.Analysis.Information.HilbertDisk.lamLo A B +
+          ObeliskV6.Analysis.Information.HilbertDisk.lamLo A B / ObeliskV6.Analysis.Information.HilbertDisk.lamHi A B +
+        2 =
+      4 * ObeliskV6.Analysis.Information.HilbertDisk.lor A B ^ 2 / (A.det * B.det)
+  ```
+
+### ObeliskV6.Analysis.Information.MarkovCut
+`ObeliskV6/Analysis/Information/MarkovCut.lean`
+Definitions locked: `blockMass`, `markov`.
+- `ObeliskV6.Analysis.Information.MarkovCut.blockMass_ge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MarkovCut.blockMass_ge.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
+    {P : (Fin n → α) → ℝ} (hP : ∀ (ω : Fin n → α), 0 ≤ P ω) (a b : ℕ) (ω : Fin n → α) :
+    P ω ≤ ObeliskV6.Analysis.Information.MarkovCut.blockMass P a b ω
+  ```
+- `ObeliskV6.Analysis.Information.MarkovCut.sum_log_blockMass` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MarkovCut.sum_log_blockMass.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
+    (P : (Fin n → α) → ℝ) (a b : ℕ) :
+    ∑ ω : Fin n → α, P ω * Real.log (ObeliskV6.Analysis.Information.MarkovCut.blockMass P a b ω) =
+      -ObeliskV6.Analysis.Information.SeamShannon.blockEnt P a b
+  ```
+- `ObeliskV6.Analysis.Information.MarkovCut.log_markov` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MarkovCut.log_markov.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
+    {P : (Fin n → α) → ℝ} (hP : ∀ (ω : Fin n → α), 0 ≤ P ω) (m N : ℕ) {ω : Fin n → α} (hω : 0 < P ω) :
+    Real.log (ObeliskV6.Analysis.Information.MarkovCut.markov P m N ω) =
+      Real.log (ObeliskV6.Analysis.Information.MarkovCut.blockMass P 0 m ω) +
+        ∑ j ∈ Finset.range N,
+          (Real.log (ObeliskV6.Analysis.Information.MarkovCut.blockMass P j (m + j + 1) ω) -
+            Real.log (ObeliskV6.Analysis.Information.MarkovCut.blockMass P j (m + j) ω))
+  ```
+- `ObeliskV6.Analysis.Information.MarkovCut.markov_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MarkovCut.markov_pos.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
+    {P : (Fin n → α) → ℝ} (hP : ∀ (ω : Fin n → α), 0 ≤ P ω) (m N : ℕ) {ω : Fin n → α} (hω : 0 < P ω) :
+    0 < ObeliskV6.Analysis.Information.MarkovCut.markov P m N ω
+  ```
+- `ObeliskV6.Analysis.Information.MarkovCut.relEnt_markov` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MarkovCut.relEnt_markov.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
+    {P : (Fin n → α) → ℝ} (hP : ∀ (ω : Fin n → α), 0 ≤ P ω) (m N : ℕ) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt P (ObeliskV6.Analysis.Information.MarkovCut.markov P m N) =
+      ∑ j ∈ Finset.range N,
+            (ObeliskV6.Analysis.Information.SeamShannon.blockEnt P j (m + j + 1) -
+              ObeliskV6.Analysis.Information.SeamShannon.blockEnt P j (m + j)) +
+          ObeliskV6.Analysis.Information.SeamShannon.blockEnt P 0 m -
+        ObeliskV6.Analysis.Information.Shannon.ent P
+  ```
+- `ObeliskV6.Analysis.Information.MarkovCut.blockEnt_full` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MarkovCut.blockEnt_full.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
+    (P : (Fin n → α) → ℝ) :
+    ObeliskV6.Analysis.Information.SeamShannon.blockEnt P 0 n = ObeliskV6.Analysis.Information.Shannon.ent P
+  ```
+- `ObeliskV6.Analysis.Information.MarkovCut.column_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MarkovCut.column_sum (t : ℕ → ℕ → ℝ) (L k : ℕ) :
+    ∑ i ∈ Finset.range L, ObeliskV6.Analysis.Information.SeamShannon.cell t i k =
+      t L (k + 1) - t L k - t 0 (k + 1) + t 0 k
+  ```
+- `ObeliskV6.Analysis.Information.MarkovCut.cut_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MarkovCut.cut_sum (t : ℕ → ℕ → ℝ) (m N : ℕ) :
+    ∑ j ∈ Finset.range N, ∑ i ∈ Finset.range j, ObeliskV6.Analysis.Information.SeamShannon.cell t i (m + j) =
+      ∑ j ∈ Finset.range N, (t j (m + j + 1) - t j (m + j)) + t 0 m - t 0 (m + N)
+  ```
+- `ObeliskV6.Analysis.Information.MarkovCut.relEnt_markov_eq_cells` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MarkovCut.relEnt_markov_eq_cells.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
+    {P : (Fin n → α) → ℝ} (hP : ∀ (ω : Fin n → α), 0 ≤ P ω) (m N : ℕ) (hn : n = m + N) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt P (ObeliskV6.Analysis.Information.MarkovCut.markov P m N) =
+      ∑ j ∈ Finset.range N,
+        ∑ i ∈ Finset.range j,
+          ObeliskV6.Analysis.Information.SeamShannon.cell (ObeliskV6.Analysis.Information.SeamShannon.blockEnt P) i
+            (m + j)
+  ```
+- `ObeliskV6.Analysis.Information.MarkovCut.relEnt_markov_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MarkovCut.relEnt_markov_nonneg.{u_1} {n : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
+    {P : (Fin n → α) → ℝ} (hP : ∀ (ω : Fin n → α), 0 ≤ P ω) (m N : ℕ) (hn : n = m + N) :
+    0 ≤ ObeliskV6.Analysis.Information.Shannon.relEnt P (ObeliskV6.Analysis.Information.MarkovCut.markov P m N)
+  ```
+
+### ObeliskV6.Analysis.Information.BlochBall
+`ObeliskV6/Analysis/Information/BlochBall.lean`
+Definitions locked: `H4`, `det4`, `lor4`, `hilb`, `hilbert4`, `state4`, `omega4`, `readEnt`.
+- `ObeliskV6.Analysis.Information.BlochBall.hilbert_eq_hilb` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BlochBall.hilbert_eq_hilb (A B : ObeliskV6.Analysis.Information.HilbertDisk.F)
+    (hB : B.Interior) :
+    ObeliskV6.Analysis.Information.HilbertDisk.hilbert A B =
+      ObeliskV6.Analysis.Information.BlochBall.hilb (ObeliskV6.Analysis.Information.HilbertDisk.lor A B) A.det B.det
+  ```
+- `ObeliskV6.Analysis.Information.BlochBall.det4_state` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BlochBall.det4_state (x y z r : ℝ) (hr : r ^ 2 = x ^ 2 + y ^ 2 + z ^ 2) :
+    ObeliskV6.Analysis.Information.BlochBall.det4 (ObeliskV6.Analysis.Information.BlochBall.state4 x y z) =
+      (1 - r ^ 2) / 4
+  ```
+- `ObeliskV6.Analysis.Information.BlochBall.lor4_omega` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BlochBall.lor4_omega (x y z : ℝ) :
+    ObeliskV6.Analysis.Information.BlochBall.lor4 (ObeliskV6.Analysis.Information.BlochBall.state4 x y z)
+        ObeliskV6.Analysis.Information.BlochBall.omega4 =
+      1 / 4
+  ```
+- `ObeliskV6.Analysis.Information.BlochBall.factor_through_r` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BlochBall.factor_through_r (x y z r : ℝ) (hr : r ^ 2 = x ^ 2 + y ^ 2 + z ^ 2) :
+    ObeliskV6.Analysis.Information.BlochBall.det4 (ObeliskV6.Analysis.Information.BlochBall.state4 x y z) =
+        (ObeliskV6.Analysis.Information.HilbertDisk.state r 0).det ∧
+      ObeliskV6.Analysis.Information.BlochBall.lor4 (ObeliskV6.Analysis.Information.BlochBall.state4 x y z)
+            ObeliskV6.Analysis.Information.BlochBall.omega4 =
+          ObeliskV6.Analysis.Information.HilbertDisk.lor (ObeliskV6.Analysis.Information.HilbertDisk.state r 0)
+            ObeliskV6.Analysis.Information.HilbertDisk.omega ∧
+        ObeliskV6.Analysis.Information.BlochBall.det4 ObeliskV6.Analysis.Information.BlochBall.omega4 =
+          ObeliskV6.Analysis.Information.HilbertDisk.omega.det
+  ```
+- `ObeliskV6.Analysis.Information.BlochBall.hilbert4_omega` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BlochBall.hilbert4_omega {x y z r : ℝ} (hr : r ^ 2 = x ^ 2 + y ^ 2 + z ^ 2) (h0 : 0 ≤ r)
+    (h1 : r < 1) :
+    ObeliskV6.Analysis.Information.BlochBall.hilbert4 (ObeliskV6.Analysis.Information.BlochBall.state4 x y z)
+        ObeliskV6.Analysis.Information.BlochBall.omega4 =
+      Real.log ((2 - (1 - r)) / (1 - r))
+  ```
+- `ObeliskV6.Analysis.Information.BlochBall.hilb_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BlochBall.hilb_ratio {L dA dB : ℝ} (hA : 0 < dA) (hB : 0 < dB) (hL : 0 < L)
+    (hd : dA * dB ≤ L ^ 2) :
+    Real.exp (ObeliskV6.Analysis.Information.BlochBall.hilb L dA dB) +
+          Real.exp (-ObeliskV6.Analysis.Information.BlochBall.hilb L dA dB) +
+        2 =
+      4 * L ^ 2 / (dA * dB)
+  ```
+- `ObeliskV6.Analysis.Information.BlochBall.ratio_states` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BlochBall.ratio_states (v v' : ObeliskV6.Analysis.Information.BlochBall.H4)
+    (hv : v.t = 1 / 2) (hv' : v'.t = 1 / 2) (r r' : ℝ) (hr : r ^ 2 = (2 * v.x) ^ 2 + (2 * v.y) ^ 2 + (2 * v.z) ^ 2)
+    (hr' : r' ^ 2 = (2 * v'.x) ^ 2 + (2 * v'.y) ^ 2 + (2 * v'.z) ^ 2) (h1 : r ^ 2 < 1) (h1' : r' ^ 2 < 1)
+    (hL : 0 < ObeliskV6.Analysis.Information.BlochBall.lor4 v v')
+    (hd :
+      ObeliskV6.Analysis.Information.BlochBall.det4 v * ObeliskV6.Analysis.Information.BlochBall.det4 v' ≤
+        ObeliskV6.Analysis.Information.BlochBall.lor4 v v' ^ 2) :
+    Real.exp (ObeliskV6.Analysis.Information.BlochBall.hilbert4 v v') +
+          Real.exp (-ObeliskV6.Analysis.Information.BlochBall.hilbert4 v v') +
+        2 =
+      4 * (1 - 4 * (v.x * v'.x + v.y * v'.y + v.z * v'.z)) ^ 2 / ((1 - r ^ 2) * (1 - r' ^ 2))
+  ```
+- `ObeliskV6.Analysis.Information.BlochBall.shannon_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BlochBall.shannon_neg (m : ℝ) :
+    ObeliskV6.Analysis.Information.FormEntropy.shannon (-m) = ObeliskV6.Analysis.Information.FormEntropy.shannon m
+  ```
+- `ObeliskV6.Analysis.Information.BlochBall.dot_sq_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BlochBall.dot_sq_le (v n : ℝ × ℝ × ℝ) (r : ℝ)
+    (hr : r ^ 2 = v.1 ^ 2 + v.2.1 ^ 2 + v.2.2 ^ 2) (hn : n.1 ^ 2 + n.2.1 ^ 2 + n.2.2 ^ 2 = 1) :
+    (v.1 * n.1 + v.2.1 * n.2.1 + v.2.2 * n.2.2) ^ 2 ≤ r ^ 2
+  ```
+- `ObeliskV6.Analysis.Information.BlochBall.readEnt_ge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BlochBall.readEnt_ge (v n : ℝ × ℝ × ℝ) {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1)
+    (hr : r ^ 2 = v.1 ^ 2 + v.2.1 ^ 2 + v.2.2 ^ 2) (hn : n.1 ^ 2 + n.2.1 ^ 2 + n.2.2 ^ 2 = 1) :
+    ObeliskV6.Analysis.Information.FormEntropy.shannon r ≤ ObeliskV6.Analysis.Information.BlochBall.readEnt v n
+  ```
+- `ObeliskV6.Analysis.Information.BlochBall.readEnt_eq_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BlochBall.readEnt_eq_iff (v n : ℝ × ℝ × ℝ) {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1)
+    (hr : r ^ 2 = v.1 ^ 2 + v.2.1 ^ 2 + v.2.2 ^ 2) (hn : n.1 ^ 2 + n.2.1 ^ 2 + n.2.2 ^ 2 = 1) :
+    ObeliskV6.Analysis.Information.BlochBall.readEnt v n = ObeliskV6.Analysis.Information.FormEntropy.shannon r ↔
+      (v.1 * n.1 + v.2.1 * n.2.1 + v.2.2 * n.2.2) ^ 2 = r ^ 2
+  ```
+
+### ObeliskV6.Analysis.Information.ShadowInfo
+`ObeliskV6/Analysis/Information/ShadowInfo.lean`
+Definitions locked: `joint`.
+- `ObeliskV6.Analysis.Information.ShadowInfo.sharedInfo_of_product` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ShadowInfo.sharedInfo_of_product.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I]
+    [Fintype J] (P : I × J → ℝ) (a : I → ℝ) (b : J → ℝ) (h : ∀ (z : I × J), P z = a z.1 * b z.2)
+    (hg : ObeliskV6.Analysis.Information.Shannon.grand P ≠ 0) : ObeliskV6.Analysis.Information.Shannon.sharedInfo P = 0
+  ```
+- `ObeliskV6.Analysis.Information.ShadowInfo.collapse_zero_info` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ShadowInfo.collapse_zero_info (M : ObeliskV6.Forms.HarmonicQuadruple.M2 ℚ)
+    (hM : ObeliskV6.Forms.HarmonicQuadruple.det M ≠ 0) (hp : ObeliskV6.Bridges.ReadingShadow.perm M = 0) (pr : Fin 2 → ℝ)
+    (hπ : ∑ j : Fin 2, pr j = 1) :
+    ObeliskV6.Analysis.Information.Shannon.sharedInfo (ObeliskV6.Analysis.Information.ShadowInfo.joint M pr) = 0
+  ```
+- `ObeliskV6.Analysis.Information.ShadowInfo.rotation_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ShadowInfo.rotation_perm (c s : ℚ) :
+    ObeliskV6.Bridges.ReadingShadow.perm { a := c, b := -s, c := s, d := c } = c * c - s * s
+  ```
+- `ObeliskV6.Analysis.Information.ShadowInfo.rotation_collision` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ShadowInfo.rotation_collision (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1) :
+    (c ^ 2) ^ 2 + (s ^ 2) ^ 2 = (1 + (c ^ 2 - s ^ 2) ^ 2) / 2
+  ```
+- `ObeliskV6.Analysis.Information.ShadowInfo.rotation_collapse_entropy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.ShadowInfo.rotation_collapse_entropy (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1)
+    (hp : c ^ 2 - s ^ 2 = 0) : (c ^ 2) ^ 2 + (s ^ 2) ^ 2 = 1 / 2 ∧ Real.binEntropy (c ^ 2) = Real.log 2
   ```
