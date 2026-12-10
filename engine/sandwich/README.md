@@ -21,6 +21,12 @@ each rank the self-dual lifts are counted directly (1, 2, 8, 64, 1024, of which 
 even), giving 382,185 odd and 36,766 even codes (418,951 in all), and the 935 orbits of
 `research/code-boundaries/four_block_orbits.tsv` add up to the odd counts rank by rank.
 
+`four_block_orbits.py` (about 30 minutes, not run in the gate; its stored output
+`certs/four_block_orbits.json` is compared with the catalogue by `check.py`): Burnside's count over
+the block-monomial group `G₄` (order 6144, 105 conjugacy classes), one representative per class
+against every residue it fixes and every lift over it: 935 orbits of odd codes, 8, 91, 378, 458 by
+residue rank, the same as the union-find run of `research/code-boundaries/`, by a different method.
+
 ```bash
 python3 engine/sandwich/check.py
 ```

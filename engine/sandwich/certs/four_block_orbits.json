@@ -1,0 +1,11 @@
+{
+ "conjugacy_classes": 105,
+ "group_order": 6144,
+ "orbits": 935,
+ "orbits_by_rank": {
+  "1": 8,
+  "2": 91,
+  "3": 378,
+  "4": 458
+ }
+}

@@ -1426,8 +1426,11 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   Python, seconds): the residues number 1, 135, 1575, 2025, 270 by rank, the lifts of one residue
   per rank are counted directly (1, 2, 8, 64, 1024; even 1, 1, 2, 8, 64), giving 382,185 odd and
   36,766 even codes, and the 935 catalogue orbits add up to the odd counts rank by rank.
-  **Next:** the orbit count 935 itself (needs the group `G₄`); the junction size `4^d / |C ∩ D|`
-  as a fusion-ring statement.
+  The orbit count 935 itself, by a second method (`engine/sandwich/four_block_orbits.py`,
+  Burnside over `G₄`, order 6144, 105 conjugacy classes): 935 orbits, 8, 91, 378, 458 by rank, as
+  the catalogue's union-find; it takes about 30 minutes, so the gate compares the stored output
+  with the catalogue. **Next:** a faster replay (the classes split by residue rank); the junction
+  size `4^d / |C ∩ D|` as a fusion-ring statement.
 - **Proved** (`Bridges.PlanarCode`): on the distance-3 planar code, the swap `Φ` (`exch` on edge
   coordinates) carries every `X` check onto a `Z` check and conversely, and `Z̄` onto `X̄`; with
   transversal Hadamard it is a code symmetry acting as logical Hadamard, the `e ↔ m` exchange of
