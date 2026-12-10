@@ -13,6 +13,11 @@
    eigenvalues of 3-state stochastic matrices lie in the triangle on the cube roots of unity
    together with [-1, 1] (Karpelevich, n = 3; cited, not proved here), which contains i r exactly
    when r^2 <= 1/3. Control: the qubit realises every r with dimension 2.
+3. The three-state model (Lean: `Obelisk.Readings.Dynamics.MemoryCost`): the triangle of item 1 carries
+   the turn (x, z) -> (-r z, r x) for every 0 <= r <= 1/2, with the table 2r W + (1 - 2r) c (W the
+   half-contrast weights, c the centre's). Its trace is 1 and the trace of its square is 1 - 2 r^2,
+   as for any three-state table carrying the turn; a nonnegative table has trace of its square at
+   least 1/3, whence 3 r^2 <= 1 without the cited region.
 """
 from fractions import Fraction as F
 import itertools
@@ -58,6 +63,21 @@ def quarter_turn_chain(r):
     return stoch, Pv == target
 
 
+TRI = [(F(-1), F(-1)), (F(1), F(-1, 3)), (F(-1, 3), F(1))]
+HALF = [[F(1, 4), F(0), F(1, 2)], [F(3, 4), F(3, 8), F(1, 8)], [F(0), F(5, 8), F(3, 8)]]   # HALF[i][j]
+CENTRE = [F(1, 4), F(3, 8), F(3, 8)]
+
+
+def three_state_turn(r):
+    P = [[2 * r * HALF[i][j] + (1 - 2 * r) * CENTRE[i] for j in range(3)] for i in range(3)]
+    stoch = all(x >= 0 for row in P for x in row) and all(sum(P[i][j] for i in range(3)) == 1 for j in range(3))
+    turn = all(sum(TRI[i][0] * P[i][j] for i in range(3)) == -r * TRI[j][1] and
+               sum(TRI[i][1] * P[i][j] for i in range(3)) == r * TRI[j][0] for j in range(3))
+    tr = sum(P[i][i] for i in range(3))
+    tr2 = sum(P[i][j] * P[j][i] for i in range(3) for j in range(3))
+    return {"r": str(r), "stochastic": stoch, "carries_turn": turn, "trace": str(tr), "trace_sq": str(tr2)}
+
+
 def certificate():
     tri = [(F(-1), F(-1)), (F(1), F(-1, 3)), (F(-1, 3), F(1))]
     corners = [(F(-1), F(-1)), (F(1), F(-1)), (F(1), F(1)), (F(-1), F(1))]
@@ -67,6 +87,7 @@ def certificate():
         "grid_triangles_at_2_3": triangles_holding(F(2, 3), 6),
         "grid_triangles_above": triangles_holding(F(2, 3) + F(1, 60), 6),
         "quarter_turn": [],
+        "three_state_turn": [three_state_turn(r) for r in (F(0), F(1, 4), F(1, 3), F(1, 2))],
     }
     for r in (F(1, 4), F(1, 2), F(4, 7), F(3, 5), F(3, 4), F(1)):
         stoch, eig = quarter_turn_chain(r)

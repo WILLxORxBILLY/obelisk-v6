@@ -40,5 +40,35 @@
    "eigenvalue_ir": true,
    "three_states_possible": false
   }
+ ],
+ "three_state_turn": [
+  {
+   "r": "0",
+   "stochastic": true,
+   "carries_turn": true,
+   "trace": "1",
+   "trace_sq": "1"
+  },
+  {
+   "r": "1/4",
+   "stochastic": true,
+   "carries_turn": true,
+   "trace": "1",
+   "trace_sq": "7/8"
+  },
+  {
+   "r": "1/3",
+   "stochastic": true,
+   "carries_turn": true,
+   "trace": "1",
+   "trace_sq": "7/9"
+  },
+  {
+   "r": "1/2",
+   "stochastic": true,
+   "carries_turn": true,
+   "trace": "1",
+   "trace_sq": "1/2"
+  }
  ]
 }

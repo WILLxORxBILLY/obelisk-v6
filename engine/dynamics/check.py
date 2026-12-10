@@ -84,6 +84,15 @@ def main():
     for r in mem["quarter_turn"]:
         assert r["four_state_stochastic"] and r["eigenvalue_ir"]
         assert r["three_states_possible"] == (F(r["r"]) ** 2 <= F(1, 3))
+    for r in mem["three_state_turn"]:
+        assert r["stochastic"] and r["carries_turn"] and F(r["trace"]) == 1
+        assert F(r["trace_sq"]) == 1 - 2 * F(r["r"]) ** 2 >= F(1, 3)
+    import consolidation as CO
+    co = CO.certificate()
+    assert co == json.loads(CO.CERT.read_text()), "consolidation certificate differs"
+    assert (co["pair_rails"], co["pair_twist"], co["pair_braid"]) == (9, 9, 13) and co["holonomy"]
+    assert [co["twists_any_pair"][str(n)] for n in range(2, 8)] == [9, 56, 233, 972, 3981, 16144]
+    assert all(co["identity_null"][str(n)] == (n + 1) ** 2 for n in range(2, 8))
     print(f"engine/dynamics: OK ({len(cases)} divider cases, {len(rates)} escape-rate rows, exact)")
 
 

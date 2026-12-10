@@ -1207,9 +1207,9 @@ Next:
   quarter-turn's shadow at full contrast is no two-state chain and is the reading of the four-state
   cycle (`twoCell_memory`). The first memory threshold is attained: the triangle
   `(−1, −1), (1, −1/3), (−1/3, 1)` holds the diamond of the four preparations `±X, ±Z` at contrast
-  `2/3` (`triangle_holds_diamond`). Not yet proved: no triangle holds it above `2/3`; the
-  quarter-turn's four-state threshold `1/√3` (the three-state spectral region); two reflections
-  needing arbitrarily many states together.
+  `2/3` (`triangle_holds_diamond`). Not yet proved: no triangle holds it above `2/3`; two reflections
+  needing arbitrarily many states together. The quarter-turn's three-state bound `3 r² ≤ 1` is now
+  proved (`Dynamics.MemoryCost`).
 - **Proved in Lean core (`Obelisk.Readings.Dynamics.Observed`): a Markov whole with an observed part
   that is not.** The full state `(x, u)`, `x ∈ ℤ/3`, `u ∈ {1, −1}`, step `(x, u) ↦ (x + u, −u)`, is a
   permutation of six states, so divisible (`hidden_divisible`); the observed `x`, prepared with `u`
@@ -1219,8 +1219,46 @@ Next:
   agent's own sequence is not Markov. A consolidation keeps what a deterministic step needs exactly
   when it is lumpable for it (`descends_iff_lumpable`), and then for every later sequence
   (`Closure.closes_word`); an invariant of every step is carried by the present state with no register
-  (`invariant_persists`, `invariant_closes`). Not done: the `κ` bound on the return threshold, the
-  four-state braiding instance and its counts, agents with actions and feedback kernels.
+  (`invariant_persists`, `invariant_closes`). Not done: the `κ` bound on the return threshold.
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Consolidation`): the coarsest consolidation a step
+  keeps, and a holonomy kept by the present state.** A consolidation finer than `q` that a step `T`
+  descends to keeps `q` of every later state (`closed_refines_orbit`), so the coarsest such is the
+  reading of `q` along the future. Two of the four distinctions (sixteen states) with the braiding
+  `B (x, y) = (2x − y mod 4, x)` (`B⁴ = 1`, `B² ≠ 1`, `braid_order`) and the rail counts (nine
+  values, `rails_count`): the full twist `B²` descends to the rail counts (`twist_descends`), `B` does
+  not (`braid_not_descends`, the pairs `(is, neither)`, `(neither, is)`); the reading of the next four
+  rail counts is closed under `B` with thirteen values and is the coarsest closed one
+  (`orbit_descends`, `orbit_count`, `coarsest_closed`). For `n = 2..7` distinctions under the full twist
+  of any pair the minimal exact counts are `9, 56, 233, 972, 3981, 16144` against `(n + 1)²` rail
+  counts (exact, `engine/dynamics/consolidation.py`). On a triangle of edge signs every gauge move keeps
+  the holonomy and the gauge orbits are the holonomy classes (`gauge_keeps`, `gauge_orbits`); the
+  walk moving at a uniform vertex is lumpable for the holonomy and the identity on it
+  (`walk_lumpable`, `walk_keeps_holonomy`): one bit kept at every step with no register.
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Agents`): agents coupled to an environment.** For
+  a product step `A ⊗ B` the first part's reading is lumpable with mass `A b x` into reading `b`
+  (`isolated_blockMass`, `isolated_lumpable`): isolation as factorisation makes the agent's own
+  sequence a chain, while a stateful environment can make it no chain (`agent_not_chain`, from
+  `Observed`). Two agents and one environment bit: agent 2's next bit depends on the environment alone
+  (`relay_reads_environment`), yet after two steps it holds agent 1's bit from every start
+  (`relay_channel`): a one-bit channel through the environment between agents that never read each
+  other. A chain read every `k` steps is a semigroup (`sampled_semigroup`); the reset to one state is
+  stochastic, idempotent, divisible, and keeps nothing (`reset_idem`, `reset_divisible`,
+  `reset_forgets`). Not done: action and feedback kernels `K(s' | s, a, f)` with policies, and the
+  behavioural-equivalence criterion for a merge.
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.MemoryCost`): the quarter-turn's memory cost
+  against what indivisibility costs.** The `X` reading of a `±X` preparation under the noisy
+  quarter-turn `(x, z) ↦ (−r z, r x)` is indivisible for every `λ, r ≠ 0`, so no chain on its two
+  readings (`turnX_indivisible`, `turnX_not_chain`): indivisibility forces three states. A three-state
+  model that prepares the diamond at `λ ≠ 0` has `3 r² ≤ 1` (`three_states_bound`), proved without the
+  cited spectral region: the diamond makes the three means affinely independent
+  (`diamond_nondegenerate`), so the table has trace `1` and trace of its square `1 − 2 r²`
+  (`trace_one`, `trace_sq`), and a nonnegative table has trace of its square at least `1/3`
+  (`trace_sq_ge`). Three states suffice for `0 ≤ r ≤ 1/2` on the triangle of
+  `Closure.triangle_holds_diamond` (`three_states_suffice`), four for every `r ≤ 1`, `λ ≤ 1`
+  (`four_states_suffice`). So the memory cost is exactly indivisibility's on `0 < r ≤ 1/2`
+  (`cost_is_indivisibility_at_half`) and one more above `1/√3` (`cost_exceeds_indivisibility_at_three_quarters`):
+  the fourth state is the trace bound's. Not proved: three states for `1/2 < r ≤ 1/√3` (the equilateral
+  triangle, irrational coordinates).
 - **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
   exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
   `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every
