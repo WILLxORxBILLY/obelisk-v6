@@ -8,7 +8,7 @@ either changes. The first part, `Obelisk`, is about the primitives of
 the files under `Bridges` that say so mention the primitives.
 A theorem marked **takes a cited hypothesis** is proved from a fact taken
 from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not proved here.
-What is not built is in `OPEN.md`, not here. The dependency smoke test
+What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
 Totals: 9315 theorems, 3087 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.

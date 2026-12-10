@@ -56,8 +56,8 @@ Cited, not proved:
 
 Invertible or not: the 16 and the 4 counted here are **invertible bimodules** by the cited
 criterion. *Reading* (BDSY Ex. 4.2.6, KOZ 5.14): they enter the TY 3-category of BDSY Ex. 4.2.6,
-whose duality defect is non-invertible (cited, not proved). This module does not prove that `N`
-has no inverse. The resemblance to the Ising grading (Lemma 3) is an analogy only.
+whose duality defect is non-invertible (cited, not proved). That `N` has no inverse is next to build here.
+The grading has the same shape as the Ising grading (Lemma 3); the theorem joining the two is still to be built.
 -/
 namespace ObeliskV6.Forms.Mu4
 

@@ -1,7 +1,8 @@
-# OPEN: what is not built
+# OPEN: what is next to build
 
-`WALL.md` lists what is proved. This file lists what is not. Each item names the module whose
-header says the same.
+`WALL.md` lists what is proved. This file lists what comes next, starting with the joins between
+the primitives, the emergent cone and the sandwich data. Each item names the module whose header
+says the same.
 
 ## Between the primitives and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion

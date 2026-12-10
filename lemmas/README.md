@@ -1,14 +1,15 @@
 # Lemmas
 
-This directory indexes the lemmas of `ObeliskV6/` by number. Every lemma is a module of the Lean
+This directory indexes the first twelve results of `ObeliskV6/`, Lemmas 0 to 11, by number. They are the starting set, not the count of what is proved: `WALL.md` lists every theorem (over 9,300), and results since then carry module names, not lemma numbers. Every lemma is a module of the Lean
 root `ObeliskV6/` (list "Where each lemma is" below), built by `lake build` and locked by
 `Guardrails/`. Lean core only, no `sorry`, no `native_decide`; axioms at most `propext`,
 `Classical.choice`, `Quot.sound`.
 
-**What these lemmas are.** Finite computations and counts from the literature on topological
-field theories. They are not statements about Obelisk's primitives, which are in `Obelisk/` (see
-the top-level README). Where a module header relates a lemma to the two fields or their
-boundary, the passage is marked *reading* and is not proved. The two modules that do join the
+**What these lemmas are.** The data of the SymTFT sandwich whose boundary is where Obelisk's two
+fields meet: finite computations and counts, each traced to the literature on topological field
+theories. The primitives are in `Obelisk/` (see the top-level README). Where a module header
+relates a lemma to the two fields or their boundary before the join is a theorem, the passage is
+marked *reading*; turning those readings into theorems is the work listed in `OPEN.md`. The two modules that do join the
 libraries are `ObeliskV6/Bridges/Meridian.lean` and `ObeliskV6/Bridges/Exchange.lean`; each
 states the choice it makes.
 

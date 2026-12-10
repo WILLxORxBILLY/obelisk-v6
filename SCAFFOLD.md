@@ -1,6 +1,6 @@
 # v6 scaffold: libraries and tools
 
-Two Lean libraries. `Obelisk` holds the locked primitives and the theorems about them, Lean core only. `ObeliskV6` holds Lemmas 0–11 in layers, Lean core only, plus a dependency smoke test on Physlib and its Mathlib.
+Two Lean libraries. `Obelisk` holds the locked primitives and the theorems about them, Lean core only. `ObeliskV6` holds the sandwich side in layers, Lean core only (the numbers "Lemma 0" to "Lemma 11" name the first twelve results carried in; `WALL.md` has the full count, over 9,300 theorems), plus a dependency smoke test on Physlib and its Mathlib.
 
 ## Pins
 - Toolchain `leanprover/lean4:v4.36.0` (Physlib's).

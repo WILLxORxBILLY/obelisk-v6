@@ -5,7 +5,7 @@
   MI across seam is volume-law, slope = int dk/2pi m(k) (fit matches to 6 digits). t'=1: slope 0 (log only).
   m symmetric under T<->R; heat only ~T. MI rate / entropy production: 0 (t'=1), .12 (.8), .47 (.5), .88 (.2), .99 (.05).
 - Next: modular commutator in two-temperature state; topological bit between two edges U(1)_2.
-- modcomm.py RESULT: my CFT prediction J_mod=(pi/3)[eta(beta_l)-eta(beta_r)] FAILED on lattice. J_num ~1.5-1.8 (O(1), nearly T-independent), zero at TL=TR, odd under TL<->TR. Predicted ~ -0.02. Do NOT claim modular-commutator = geometric x heat current. Cause unknown (guess: band-edge modes; untested).
+- (Superseded by the CORRECTION two lines below: the first run had a convention bug, and the corrected run verifies the prediction.) modcomm.py RESULT: my CFT prediction J_mod=(pi/3)[eta(beta_l)-eta(beta_r)] FAILED on lattice. J_num ~1.5-1.8 (O(1), nearly T-independent), zero at TL=TR, odd under TL<->TR. Predicted ~ -0.02. Do NOT claim modular-commutator = geometric x heat current. Cause unknown (guess: band-edge modes; untested).
 - Topological bit (U(1)_2 annulus, p_a ∝ Z_a(T1)Z_a(T2)): I -> exactly 1 bit when L*T/v >~ 5 on both rims; 0.60 bit at x=1; ->0 at low T. m=3 -> log2(3).
 - CORRECTION: first modcomm run had a convention bug (paired C with conj of [h1,h2]; rho~exp(-c^dag H c) needs H=(ln((1-C)/C))^T). Fixed in modcomm2.py.
   VERIFIED: J_mod = i<[K_AB,K_BC]> = (pi c/3)[eta(beta_r) - eta(beta_l)], c=1, A left/B middle/C right, right-movers at T_l.

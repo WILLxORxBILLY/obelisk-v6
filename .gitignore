@@ -10,3 +10,4 @@ blueprint/src/*.paux
 blueprint/lean_decls
 __pycache__/
 transcripts/
+.enola/

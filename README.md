@@ -2,7 +2,22 @@
 
 Lean 4 formalization for Obelisk. Every statement listed in [`WALL.md`](WALL.md) is checked by
 the Lean kernel with at most the three standard axioms (`propext`, `Classical.choice`,
-`Quot.sound`). What is not built is in [`OPEN.md`](OPEN.md).
+`Quot.sound`). What is next to build is in [`OPEN.md`](OPEN.md).
+
+## What Obelisk is
+
+- Obelisk is metric-free at its core: plus, minus and order. No distance, angle, measure or
+  Hamiltonian is put in.
+- The cone emerges from that. A boundary that no rescaling toward `A` can tell from itself is a ray
+  from `A` (`Obelisk/ScaleGauge.lean`), and the circular cone in dimension 3 follows from the algebra
+  (`ObeliskV6/Analysis/Substrate/`).
+- The boundary where the two fields meet is the boundary of a SymTFT sandwich. The layers
+  `Cocycles → Forms → Fusion → Tables → Cited → Bridges` are that side of the same object.
+- The two sides are being joined in Lean. The emergent cone's law is the operators on the pairing
+  space of the Ising line (`Substrate/PairingSpace.lean`), with the fusion rules and the change of
+  pairing inside it; the same for any line with two fusion channels is under way
+  (`Substrate/PairingMirrors.lean`).
+- The direction is a model of a fusion 2-category, and a 3-category after it.
 
 ## What is here
 
@@ -117,16 +132,16 @@ Lean core only, no Mathlib.
     hook lives on that row and the column on the cylinder, with `+1` and `−1` at the two ends of the
     boundary; it is the only null direction among tables of total zero.
 
-### `ObeliskV6/`: mathematics from the cited papers
+### `ObeliskV6/`: the sandwich side
 
-Layers `Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges`, Lean core only. These are
-finite computations and counts taken from the literature on topological field theories:
-cocycles that are not coboundaries, Lagrangian subgroups of small metric groups, the Ising
-fusion ring, and others. [`lemmas/README.md`](lemmas/README.md) indexes them by lemma number and
+Layers `Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges`, Lean core only. These build
+the data of the sandwich: cocycles that are not coboundaries, Lagrangian subgroups of small metric
+groups, the Ising fusion ring, the hexagon equations, and others, each traced to its source. [`lemmas/README.md`](lemmas/README.md) indexes them by lemma number and
 [`lemmas/DEFINITIONS.md`](lemmas/DEFINITIONS.md) quotes a source for each technical term.
 
-**These layers are not statements about the primitives.** Five files under `ObeliskV6/Bridges/`
-join the libraries, and each states the choice or hypothesis it makes to do so:
+**Where the two sides are joined.** Five files under `ObeliskV6/Bridges/` join these layers to the
+primitives, each by a choice or hypothesis it states, and `ObeliskV6/Analysis/Substrate/` joins them
+to the emergent cone (`PairingSpace`, `PairingMirrors`). More joins are the main work ahead:
 
 - `Bridges/Meridian.lean` chooses `n` setpoint levels on one meridian. On that grid the exterior
   cells are the pairs `a ≤ b`, the boundary is `a = b`, the interior is `b < a`, and the swap is
