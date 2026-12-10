@@ -127,11 +127,13 @@ import Guardrails.ObeliskV6.Analysis.Games.MajorityKelly
 import Guardrails.ObeliskV6.Analysis.Games.PortKelly
 import Guardrails.ObeliskV6.Analysis.Games.Replicator
 import Guardrails.ObeliskV6.Analysis.Games.TriangleFlow
+import Guardrails.ObeliskV6.Analysis.Information.AreaLawN
 import Guardrails.ObeliskV6.Analysis.Information.BlochBall
 import Guardrails.ObeliskV6.Analysis.Information.BoundaryEntropy
 import Guardrails.ObeliskV6.Analysis.Information.Conditional
 import Guardrails.ObeliskV6.Analysis.Information.CrossRatioInfo
 import Guardrails.ObeliskV6.Analysis.Information.EntropicOrder
+import Guardrails.ObeliskV6.Analysis.Information.FirstLaw
 import Guardrails.ObeliskV6.Analysis.Information.FoldChannel
 import Guardrails.ObeliskV6.Analysis.Information.FormEntropy
 import Guardrails.ObeliskV6.Analysis.Information.HilbertDisk

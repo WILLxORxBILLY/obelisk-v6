@@ -996,17 +996,32 @@ Proved:
   words crossing the cut (`crossing_count`); on three cells, for all 135 Lagrangians and every cut,
   the reduced state is flat with entropy `|A| − dim L_A = (dim L − dim L_A − dim L_B)/2`
   (`engine/information/check.py`, exact). The entropy is half the crossing count, not the count.
-- **What this gives of a Jacobson-type step, and what is missing.** Given: an exact entropy
-  proportional to area (half the crossing words, per cut, on stabiliser boundaries); a light cone from
-  the interior generator (`Bridges.DualityResponse`); and the precise location of the scale freedom
-  (projective quantities are blind to it; the trace fixes it). Missing, as targets: (i) a clock and a
-  heat: an exact `δQ = T dS` across a cut, with `Q` defined from the response (the seam split of
-  `SeamSplit` is the per-mode identity to start from) and `T` defined operationally; (ii) the area
-  law for every `n` in Lean (the three-cell check is exact; the proof needs the symplectic rank count
-  over `𝔽₂`); (iii) a link from the crossing count to an area of the light cone's cuts (a volume or
-  clock normalisation that sets the trace); (iv) an entropy whose stationarity under variations of
-  the boundary state gives a field equation. None of the present quantities fixes the conformal
-  factor; only a normalisation does.
+- `ObeliskV6/Analysis/Information/AreaLawN` (Mathlib, linear algebra over `ℤ/2`): **the area law on
+  every number of cells.** With the symplectic form of `Bridges.ManyCells`, for every Lagrangian
+  subgroup `L` (isotropic, dimension `n`) and every cut `A | B`: `|A| − dim L_A = |B| − dim L_B`
+  (`area_law`), so `2(|A| − dim L_A) = dim L − dim L_A − dim L_B` (`area_law_half`): the entropy of
+  either side is half the number of independent words crossing the cut. (Proof: `U_B^⊥ = U_A`,
+  `L^⊥ = L`, so `(L + U_B)^⊥ = L_A`, and count dimensions.) The step from this count to the reduced
+  state (flat on `2^{|A| − dim L_A}` directions) is the standard stabiliser reduction, checked exactly
+  at two cells (`Bridges.Information.AreaLaw`) and three (`engine/information/check.py`).
+- `ObeliskV6/Analysis/Information/FirstLaw` (Mathlib): **the first law across a cut.** With
+  `K = −log ρ_A`: exactly `ΔS − Δ⟨K⟩ = −D(σ ‖ ρ_A)` (`first_law_exact`), so `ΔS ≤ Δ⟨K⟩`
+  (`first_law_le`) and to first order `δS = δ⟨K⟩` (`first_law`). For the flat reduced states of the
+  area law `K` is constant on the support, so `δ⟨K⟩ = δS = 0` under every support-preserving
+  perturbation (`flat_stationary`): the entropy is stationary there.
+- **What this gives of a Jacobson-type step, and what is missing.** In hand: entropy proportional to
+  area, exactly and on every number of cells (half the crossing words); the first law `δS = δ⟨K⟩`
+  with `K` the modular Hamiltonian; a light cone from the interior generator
+  (`Bridges.DualityResponse`); and the scale freedom located (projective quantities are blind to
+  it, the trace fixes it). In Jacobson's derivation `K` is the boost generator of a local Rindler
+  wedge, `2π/κ` times the energy flux, which turns `δS = δ⟨K⟩` into `δQ = T dS`. Missing, as
+  targets: (i) a `K` that is a physical generator (a boost or clock built from the response, not
+  `−log ρ`), which gives a temperature; for the flat states `K` is constant and carries no flux;
+  (ii) a link from the crossing count of a cut to the area of a cut of the light cone (a volume or
+  clock normalisation that sets the trace); (iii) an entropy whose stationarity under variations of
+  the boundary state gives a field equation; (iv) the stabiliser reduction (count ⇒ flat reduced
+  state) in Lean for every `n`. None of the present quantities fixes the conformal factor; only a
+  normalisation does.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.

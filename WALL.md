@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4372 theorems, 2507 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4391 theorems, 2513 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1884 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1348 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 434 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 453 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -36773,4 +36773,204 @@ Definitions locked: `scale`.
   ```lean
   ObeliskV6.Analysis.Information.ScaleAndArea.purity_one_entropy {r : ℝ} (h0 : 0 ≤ r) (hr : (1 + r ^ 2) / 2 = 1) :
     ObeliskV6.Analysis.Information.FormEntropy.shannon r = 0
+  ```
+
+### ObeliskV6.Analysis.Information.FirstLaw
+`ObeliskV6/Analysis/Information/FirstLaw.lean`
+Definitions locked: `modH`, `energy`.
+- `ObeliskV6.Analysis.Information.FirstLaw.ent_eq_energy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FirstLaw.ent_eq_energy.{u_1} {ι : Type u_1} [Fintype ι] (p : ι → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.ent p = ObeliskV6.Analysis.Information.FirstLaw.energy p p
+  ```
+- `ObeliskV6.Analysis.Information.FirstLaw.first_law_exact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FirstLaw.first_law_exact.{u_1} {ι : Type u_1} [Fintype ι] {p σ : ι → ℝ}
+    (hp : ∀ (i : ι), 0 < p i) (hσ : ∀ (i : ι), 0 ≤ σ i) :
+    ObeliskV6.Analysis.Information.Shannon.ent σ - ObeliskV6.Analysis.Information.Shannon.ent p -
+        (ObeliskV6.Analysis.Information.FirstLaw.energy p σ - ObeliskV6.Analysis.Information.FirstLaw.energy p p) =
+      -ObeliskV6.Analysis.Information.Shannon.relEnt σ p
+  ```
+- `ObeliskV6.Analysis.Information.FirstLaw.first_law_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FirstLaw.first_law_le.{u_1} {ι : Type u_1} [Fintype ι] {p σ : ι → ℝ}
+    (hp : ∀ (i : ι), 0 < p i) (hσ : ∀ (i : ι), 0 ≤ σ i) (htot : ∑ i : ι, σ i = ∑ i : ι, p i) :
+    ObeliskV6.Analysis.Information.Shannon.ent σ - ObeliskV6.Analysis.Information.Shannon.ent p ≤
+      ObeliskV6.Analysis.Information.FirstLaw.energy p σ - ObeliskV6.Analysis.Information.FirstLaw.energy p p
+  ```
+- `ObeliskV6.Analysis.Information.FirstLaw.first_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FirstLaw.first_law.{u_1} {ι : Type u_1} [Fintype ι] {p q : ι → ℝ}
+    (hp : ∀ (i : ι), 0 < p i) (hq : ∑ i : ι, q i = 0) :
+    HasDerivAt (fun (ε : ℝ) => ObeliskV6.Analysis.Information.Shannon.ent fun (i : ι) => p i + ε * q i)
+        (∑ i : ι, q i * ObeliskV6.Analysis.Information.FirstLaw.modH p i) 0 ∧
+      HasDerivAt (fun (ε : ℝ) => ObeliskV6.Analysis.Information.FirstLaw.energy p fun (i : ι) => p i + ε * q i)
+        (∑ i : ι, q i * ObeliskV6.Analysis.Information.FirstLaw.modH p i) 0
+  ```
+- `ObeliskV6.Analysis.Information.FirstLaw.flat_stationary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FirstLaw.flat_stationary.{u_1} {ι : Type u_1} [Fintype ι] {N : ℝ} (_hN : 0 < N)
+    {q : ι → ℝ} (hq : ∑ i : ι, q i = 0) :
+    ∑ i : ι, q i * ObeliskV6.Analysis.Information.FirstLaw.modH (fun (x : ι) => 1 / N) i = 0
+  ```
+
+### ObeliskV6.Analysis.Information.AreaLawN
+`ObeliskV6/Analysis/Information/AreaLawN.lean`
+Definitions locked: `V`, `omega`, `U`, `restrictOut`.
+- `ObeliskV6.Analysis.Information.AreaLawN.omega_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.omega_apply (n : ℕ) (v w : ObeliskV6.Analysis.Information.AreaLawN.V n) :
+    ((ObeliskV6.Analysis.Information.AreaLawN.omega n :
+              ObeliskV6.Analysis.Information.AreaLawN.V n → ObeliskV6.Analysis.Information.AreaLawN.V n →ₗ[ZMod 2] ZMod 2)
+            v :
+          ObeliskV6.Analysis.Information.AreaLawN.V n → ZMod 2)
+        w =
+      ∑ i : Fin n, ((v i).1 * (w i).2 + (v i).2 * (w i).1)
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.omega_single_fst` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.omega_single_fst (n : ℕ) (v : ObeliskV6.Analysis.Information.AreaLawN.V n)
+    (i : Fin n) :
+    ((ObeliskV6.Analysis.Information.AreaLawN.omega n :
+              ObeliskV6.Analysis.Information.AreaLawN.V n → ObeliskV6.Analysis.Information.AreaLawN.V n →ₗ[ZMod 2] ZMod 2)
+            v :
+          ObeliskV6.Analysis.Information.AreaLawN.V n → ZMod 2)
+        (Pi.single i (1, 0)) =
+      (v i).2
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.omega_single_snd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.omega_single_snd (n : ℕ) (v : ObeliskV6.Analysis.Information.AreaLawN.V n)
+    (i : Fin n) :
+    ((ObeliskV6.Analysis.Information.AreaLawN.omega n :
+              ObeliskV6.Analysis.Information.AreaLawN.V n → ObeliskV6.Analysis.Information.AreaLawN.V n →ₗ[ZMod 2] ZMod 2)
+            v :
+          ObeliskV6.Analysis.Information.AreaLawN.V n → ZMod 2)
+        (Pi.single i (0, 1)) =
+      (v i).1
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.omega_sepLeft` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.omega_sepLeft (n : ℕ) (v : ObeliskV6.Analysis.Information.AreaLawN.V n)
+    (hv :
+      ∀ (w : ObeliskV6.Analysis.Information.AreaLawN.V n),
+        ((ObeliskV6.Analysis.Information.AreaLawN.omega n :
+                  ObeliskV6.Analysis.Information.AreaLawN.V n →
+                    ObeliskV6.Analysis.Information.AreaLawN.V n →ₗ[ZMod 2] ZMod 2)
+                v :
+              ObeliskV6.Analysis.Information.AreaLawN.V n → ZMod 2)
+            w =
+          0) :
+    v = 0
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.omega_refl` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.omega_refl (n : ℕ) : (ObeliskV6.Analysis.Information.AreaLawN.omega n).IsRefl
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.omega_nondegenerate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.omega_nondegenerate (n : ℕ) :
+    (ObeliskV6.Analysis.Information.AreaLawN.omega n).Nondegenerate
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.U_eq_ker` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.U_eq_ker (n : ℕ) (S : Finset (Fin n)) :
+    ObeliskV6.Analysis.Information.AreaLawN.U n S = (ObeliskV6.Analysis.Information.AreaLawN.restrictOut n S).ker
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.finrank_V` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.finrank_V (n : ℕ) :
+    Module.finrank (ZMod 2) (ObeliskV6.Analysis.Information.AreaLawN.V n) = 2 * n
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.finrank_U` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.finrank_U (n : ℕ) (S : Finset (Fin n)) :
+    Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Information.AreaLawN.U n S) = 2 * S.card
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.orth_U` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.orth_U (n : ℕ) (S : Finset (Fin n)) :
+    (ObeliskV6.Analysis.Information.AreaLawN.omega n).orthogonal (ObeliskV6.Analysis.Information.AreaLawN.U n Sᶜ) =
+      ObeliskV6.Analysis.Information.AreaLawN.U n S
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.lagrangian_orth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.lagrangian_orth {n : ℕ}
+    {L : Submodule (ZMod 2) (ObeliskV6.Analysis.Information.AreaLawN.V n)}
+    (hiso :
+      ∀ v ∈ L,
+        ∀ w ∈ L,
+          ((ObeliskV6.Analysis.Information.AreaLawN.omega n :
+                    ObeliskV6.Analysis.Information.AreaLawN.V n →
+                      ObeliskV6.Analysis.Information.AreaLawN.V n →ₗ[ZMod 2] ZMod 2)
+                  v :
+                ObeliskV6.Analysis.Information.AreaLawN.V n → ZMod 2)
+              w =
+            0)
+    (hdim : Module.finrank (ZMod 2) ↥L = n) : (ObeliskV6.Analysis.Information.AreaLawN.omega n).orthogonal L = L
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.orth_sup` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.orth_sup {n : ℕ}
+    (P Q : Submodule (ZMod 2) (ObeliskV6.Analysis.Information.AreaLawN.V n)) :
+    (ObeliskV6.Analysis.Information.AreaLawN.omega n).orthogonal (P ⊔ Q) =
+      (ObeliskV6.Analysis.Information.AreaLawN.omega n).orthogonal P ⊓
+        (ObeliskV6.Analysis.Information.AreaLawN.omega n).orthogonal Q
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.area_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.area_law {n : ℕ}
+    {L : Submodule (ZMod 2) (ObeliskV6.Analysis.Information.AreaLawN.V n)}
+    (hiso :
+      ∀ v ∈ L,
+        ∀ w ∈ L,
+          ((ObeliskV6.Analysis.Information.AreaLawN.omega n :
+                    ObeliskV6.Analysis.Information.AreaLawN.V n →
+                      ObeliskV6.Analysis.Information.AreaLawN.V n →ₗ[ZMod 2] ZMod 2)
+                  v :
+                ObeliskV6.Analysis.Information.AreaLawN.V n → ZMod 2)
+              w =
+            0)
+    (hdim : Module.finrank (ZMod 2) ↥L = n) (A : Finset (Fin n)) :
+    (↑A.card : ℤ) - (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n A)) : ℤ) =
+      (↑Aᶜ.card : ℤ) - (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n Aᶜ)) : ℤ)
+  ```
+- `ObeliskV6.Analysis.Information.AreaLawN.area_law_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.AreaLawN.area_law_half {n : ℕ}
+    {L : Submodule (ZMod 2) (ObeliskV6.Analysis.Information.AreaLawN.V n)}
+    (hiso :
+      ∀ v ∈ L,
+        ∀ w ∈ L,
+          ((ObeliskV6.Analysis.Information.AreaLawN.omega n :
+                    ObeliskV6.Analysis.Information.AreaLawN.V n →
+                      ObeliskV6.Analysis.Information.AreaLawN.V n →ₗ[ZMod 2] ZMod 2)
+                  v :
+                ObeliskV6.Analysis.Information.AreaLawN.V n → ZMod 2)
+              w =
+            0)
+    (hdim : Module.finrank (ZMod 2) ↥L = n) (A : Finset (Fin n)) :
+    2 * ((↑A.card : ℤ) - (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n A)) : ℤ)) =
+      (↑(Module.finrank (ZMod 2) ↥L) : ℤ) -
+          (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n A)) : ℤ) -
+        (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n Aᶜ)) : ℤ)
   ```
