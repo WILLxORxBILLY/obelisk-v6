@@ -900,9 +900,14 @@ Proved (`Obelisk/Readings/Games/`, core only):
   `g_n(λ) − f(λ)` above. Exact rational certificate `engine/games/parity_wyner.py` for `n = 2, …, 6`:
   `κ_n` pinned to `10^-10` (two-sided, `κ_lo|λ| ≤ Ĝ_n(λ) ≤ κ_hi|λ|`), supporting lines above `z_n`
   within `10^-9`, and `C_n(1/2) = 0.6095260, 1.2656982, 1.7987388, 2.3076193, 2.8102074` bits; `κ_n/n`
-  approaches `log 2`, so `C_n(λ)/n` approaches `|λ|` bits. Open: the exact explicit form for every `n` in
-  Lean needs the attainment of `min g_n(z)/z` and the convexity of `g_n` above `z_n`, both certified
-  here only for `n ≤ 6`.
+  approaches `log 2`, so `C_n(λ)/n` approaches `|λ|` bits. The explicit form for every `n`
+  is proved in `ParityWynerTangent`: with `H(a) = a f'(a) − n f(a)` and `Q = H'`,
+  `Q' = (n a² − (n − 2))/(1 − a²)²` changes sign once, so every `b` with `H(b) ≥ 0` gives a supporting
+  line at `bⁿ` (`supporting`, `wyner_curved`); the tangent point `a_n > √((n − 2)/n)` exists for
+  `n ≥ 3` (`exists_tangent`); `C_n(λ) = κ_n|λ| − f(λ)` for `|λ| ≤ z_n` and `g_n(λ) − f(λ)` for
+  `z_n ≤ |λ| < 1` (`wyner_explicit`), the curved form throughout for `n ≤ 2` (`wyner_two`); and
+  `f(√((n − 2)/n)) ≤ κ_n/n ≤ log 2`, so `κ_n/n → log 2` (`kappa_bounds`, `kappa_div_tendsto`). The
+  certificate gives the numerical values.
 - `ObeliskV6/Analysis/Games/PortRecords` (Mathlib; **the records of permitted readings are blind to
   the protected state; the choice of port is not**). For ports `N` (involutions), `P_N = (1 + N)/2`:
   `NM + MN = 2c` gives `P_N P_M P_N = ((1 + c)/2) P_N` (`compress`, a ring identity). A run of
