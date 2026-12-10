@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4244 theorems, 2414 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4259 theorems, 2423 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1283 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1298 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 415 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -28753,6 +28753,161 @@ Definitions locked: `twistN`, `twistTable`, `twistRing`, `toProd`, `twistDim`.
     ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Bridges.TwistDefects.twistRing 4 2 = true ∧
       ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Bridges.TwistDefects.twistRing 5 2 = true ∧
         ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Fusion.tyKlein 4 4 = true
+  ```
+
+### ObeliskV6.Bridges.Games.CHSH
+`core/ObeliskV6/Bridges/Games/CHSH.lean`
+Definitions locked: `dot`, `crs`, `R`, `phi`, `expect`, `add4`, `add2`, `sub2`, `C`.
+- `ObeliskV6.Bridges.Games.CHSH.anticomm_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.anticomm_iff (u u' : Rat × Rat) (i k : Bool) :
+    ObeliskV6.Bridges.Games.TwoCells.mul2 (ObeliskV6.Bridges.Games.CHSH.R u) (ObeliskV6.Bridges.Games.CHSH.R u') i k +
+        ObeliskV6.Bridges.Games.TwoCells.mul2 (ObeliskV6.Bridges.Games.CHSH.R u') (ObeliskV6.Bridges.Games.CHSH.R u) i k =
+      2 * ObeliskV6.Bridges.Games.CHSH.dot u u' * ObeliskV6.Bridges.Games.TwoCells.I2 i k
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.comm_is_J` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.comm_is_J (u u' : Rat × Rat) (i k : Bool) :
+    ObeliskV6.Bridges.Games.TwoCells.mul2 (ObeliskV6.Bridges.Games.CHSH.R u) (ObeliskV6.Bridges.Games.CHSH.R u') i k -
+        ObeliskV6.Bridges.Games.TwoCells.mul2 (ObeliskV6.Bridges.Games.CHSH.R u') (ObeliskV6.Bridges.Games.CHSH.R u) i k =
+      -(2 * ObeliskV6.Bridges.Games.CHSH.crs u u') * ObeliskV6.Bridges.Games.TwoCells.J i k
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.msn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.msn (x : Rat) : 0 ≤ x * x
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.bell_correlation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.bell_correlation (u v : Rat × Rat) :
+    ObeliskV6.Bridges.Games.CHSH.expect ObeliskV6.Bridges.Games.CHSH.phi
+        (ObeliskV6.Bridges.Games.TwoCells.kron (ObeliskV6.Bridges.Games.CHSH.R u) (ObeliskV6.Bridges.Games.CHSH.R v)) =
+      2 * ObeliskV6.Bridges.Games.CHSH.dot u v
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.chsh_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.chsh_square (A0 A1 B0 B1 : ObeliskV6.Bridges.Games.TwoCells.M2 Rat)
+    (h0 : ObeliskV6.Bridges.Games.TwoCells.mul2 A0 A0 = ObeliskV6.Bridges.Games.TwoCells.I2)
+    (h1 : ObeliskV6.Bridges.Games.TwoCells.mul2 A1 A1 = ObeliskV6.Bridges.Games.TwoCells.I2)
+    (k0 : ObeliskV6.Bridges.Games.TwoCells.mul2 B0 B0 = ObeliskV6.Bridges.Games.TwoCells.I2)
+    (k1 : ObeliskV6.Bridges.Games.TwoCells.mul2 B1 B1 = ObeliskV6.Bridges.Games.TwoCells.I2) (p q : Bool × Bool) :
+    ObeliskV6.Bridges.Games.TwoCells.mul4 (ObeliskV6.Bridges.Games.CHSH.C A0 A1 B0 B1)
+        (ObeliskV6.Bridges.Games.CHSH.C A0 A1 B0 B1) p q =
+      4 *
+          ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.I2 ObeliskV6.Bridges.Games.TwoCells.I2 p
+            q -
+        ObeliskV6.Bridges.Games.TwoCells.kron
+          (ObeliskV6.Bridges.Games.CHSH.sub2 (ObeliskV6.Bridges.Games.TwoCells.mul2 A0 A1)
+            (ObeliskV6.Bridges.Games.TwoCells.mul2 A1 A0))
+          (ObeliskV6.Bridges.Games.CHSH.sub2 (ObeliskV6.Bridges.Games.TwoCells.mul2 B0 B1)
+            (ObeliskV6.Bridges.Games.TwoCells.mul2 B1 B0))
+          p q
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.tsirelson_bell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.tsirelson_bell (u0 u1 v0 v1 : Rat × Rat) (hu0 : ObeliskV6.Bridges.Games.CHSH.dot u0 u0 = 1)
+    (hu1 : ObeliskV6.Bridges.Games.CHSH.dot u1 u1 = 1) (hv0 : ObeliskV6.Bridges.Games.CHSH.dot v0 v0 = 1)
+    (hv1 : ObeliskV6.Bridges.Games.CHSH.dot v1 v1 = 1) :
+    have s := (v0.fst + v1.fst, v0.snd + v1.snd);
+    have d := (v0.fst - v1.fst, v0.snd - v1.snd);
+    (ObeliskV6.Bridges.Games.CHSH.dot u0 s + ObeliskV6.Bridges.Games.CHSH.dot u1 d) *
+        (ObeliskV6.Bridges.Games.CHSH.dot u0 s + ObeliskV6.Bridges.Games.CHSH.dot u1 d) ≤
+      8
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.optimum_anticommute` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.optimum_anticommute (u0 u1 v0 v1 : Rat × Rat)
+    (hu0 : ObeliskV6.Bridges.Games.CHSH.dot u0 u0 = 1) (hu1 : ObeliskV6.Bridges.Games.CHSH.dot u1 u1 = 1)
+    (hv0 : ObeliskV6.Bridges.Games.CHSH.dot v0 v0 = 1) (hv1 : ObeliskV6.Bridges.Games.CHSH.dot v1 v1 = 1)
+    (heq :
+      (ObeliskV6.Bridges.Games.CHSH.dot u0 (v0.fst + v1.fst, v0.snd + v1.snd) +
+            ObeliskV6.Bridges.Games.CHSH.dot u1 (v0.fst - v1.fst, v0.snd - v1.snd)) *
+          (ObeliskV6.Bridges.Games.CHSH.dot u0 (v0.fst + v1.fst, v0.snd + v1.snd) +
+            ObeliskV6.Bridges.Games.CHSH.dot u1 (v0.fst - v1.fst, v0.snd - v1.snd)) =
+        8) :
+    ObeliskV6.Bridges.Games.CHSH.dot v0 v1 = 0 ∧ ObeliskV6.Bridges.Games.CHSH.dot u0 u1 = 0
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.sq_XpZ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.sq_XpZ (i k : Bool) :
+    ObeliskV6.Bridges.Games.TwoCells.mul2
+          (ObeliskV6.Bridges.Games.CHSH.add2 ObeliskV6.Bridges.Games.TwoCells.X ObeliskV6.Bridges.Games.TwoCells.Z)
+          (ObeliskV6.Bridges.Games.CHSH.add2 ObeliskV6.Bridges.Games.TwoCells.X ObeliskV6.Bridges.Games.TwoCells.Z) i k =
+        2 * ObeliskV6.Bridges.Games.TwoCells.I2 i k ∧
+      ObeliskV6.Bridges.Games.TwoCells.mul2
+          (ObeliskV6.Bridges.Games.CHSH.sub2 ObeliskV6.Bridges.Games.TwoCells.X ObeliskV6.Bridges.Games.TwoCells.Z)
+          (ObeliskV6.Bridges.Games.CHSH.sub2 ObeliskV6.Bridges.Games.TwoCells.X ObeliskV6.Bridges.Games.TwoCells.Z) i k =
+        2 * ObeliskV6.Bridges.Games.TwoCells.I2 i k
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.value_at_derivation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.value_at_derivation :
+    ObeliskV6.Bridges.Games.CHSH.expect ObeliskV6.Bridges.Games.CHSH.phi
+        (ObeliskV6.Bridges.Games.CHSH.C ObeliskV6.Bridges.Games.TwoCells.X ObeliskV6.Bridges.Games.TwoCells.Z
+          (ObeliskV6.Bridges.Games.CHSH.add2 ObeliskV6.Bridges.Games.TwoCells.X ObeliskV6.Bridges.Games.TwoCells.Z)
+          (ObeliskV6.Bridges.Games.CHSH.sub2 ObeliskV6.Bridges.Games.TwoCells.X ObeliskV6.Bridges.Games.TwoCells.Z)) =
+      8
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.value_exact` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.value_exact : { a := 0, b := 1 }.mul { a := 0, b := 2 } = { a := 4, b := 0 }
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.bob_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.bob_half :
+    ObeliskV6.Bridges.Games.CHSH.dot (0, 1) (1, 1) * ObeliskV6.Bridges.Games.CHSH.dot (0, 1) (1, 1) /
+        (ObeliskV6.Bridges.Games.CHSH.dot (0, 1) (0, 1) * ObeliskV6.Bridges.Games.CHSH.dot (1, 1) (1, 1)) =
+      1 / 2
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.chsh_game_classical` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.chsh_game_classical (a0 a1 b0 b1 : Bool) :
+    ((((if (a0 ^^ b0) = (false && false) then 1 else 0) + if (a0 ^^ b1) = (false && true) then 1 else 0) +
+          if (a1 ^^ b0) = (true && false) then 1 else 0) +
+        if (a1 ^^ b1) = (true && true) then 1 else 0) ≤
+      3
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.chsh_game_quantum` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.chsh_game_quantum :
+    { a := 2, b := 0 }.add { a := 0, b := 1 } = { a := 2, b := 1 } ∧
+      { a := 8, b := 0 }.mul { a := 0, b := 1 } = { a := 4, b := 0 }.mul { a := 0, b := 2 }
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.cos_sq_pi_8` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.cos_sq_pi_8 :
+    { a := 0, b := 1 }.mul { a := 0, b := 1 } = { a := 2, b := 0 } ∧
+      { a := 2, b := 0 }.add ({ a := 2, b := 0 }.mul { a := 0, b := 1 }) = { a := 2, b := 2 }
+  ```
+- `ObeliskV6.Bridges.Games.CHSH.bell_lagrangian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSH.bell_lagrangian (p : Bool × Bool) :
+    (ObeliskV6.Bridges.Games.TwoCells.sumB fun (k : Bool) =>
+          ObeliskV6.Bridges.Games.TwoCells.sumB fun (l : Bool) =>
+            ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.X ObeliskV6.Bridges.Games.TwoCells.X p
+                (k, l) *
+              ObeliskV6.Bridges.Games.CHSH.phi (k, l)) =
+        ObeliskV6.Bridges.Games.CHSH.phi p ∧
+      (ObeliskV6.Bridges.Games.TwoCells.sumB fun (k : Bool) =>
+          ObeliskV6.Bridges.Games.TwoCells.sumB fun (l : Bool) =>
+            ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.Z ObeliskV6.Bridges.Games.TwoCells.Z p
+                (k, l) *
+              ObeliskV6.Bridges.Games.CHSH.phi (k, l)) =
+        ObeliskV6.Bridges.Games.CHSH.phi p
   ```
 
 ## Analysis

@@ -213,3 +213,4 @@ import ObeliskV6.Bridges.ToricAction
 import ObeliskV6.Bridges.Games.TwoCells
 import ObeliskV6.Cited.TwistDefects
 import ObeliskV6.Bridges.TwistDefects
+import ObeliskV6.Bridges.Games.CHSH

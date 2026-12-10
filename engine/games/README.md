@@ -95,3 +95,10 @@ value on every real symmetric local effect; the Hermitian effect `(I + Y)/2` on 
 states give `P₀₀P₁₁ − P₀₁P₁₀ = ±1/4`; the coupling `cI + s(J ⊗ X)` is orthogonal on the rational unit
 circle, sends `Q` to `(c² − s²)Q − 2cs(I ⊗ Z)`, and makes the two preparations `(I ± Q)/4`, equal on
 every local reading before, differ by `4cs` in the mean of `I ⊗ Z` after.
+
+`chsh.py` (fractions, and `ℚ(√2)` as pairs) checks `ObeliskV6.Bridges.Games.CHSH`: for 2000 seeded
+quadruples of rational unit vectors the reflections satisfy `C² = 4 − [A₀, A₁] ⊗ [B₀, B₁]` and the
+normalised CHSH value on the real Bell state has `S² ≤ 8` (the largest found is below 8: the
+optimum needs `√2`); at the derivation's settings (Alice `X`, `Z`; Bob `(X ± Z)/√2`) computed in
+`ℚ(√2)`, `S = 2√2` and the CHSH game is won with probability `(2 + √2)/4`; classically the best of
+the 16 deterministic strategies wins 3 of 4 input pairs.

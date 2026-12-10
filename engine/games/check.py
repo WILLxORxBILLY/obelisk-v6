@@ -1,7 +1,7 @@
 """Full-gate check: recompute the games certificates and compare with certs/*.json."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import two_port_ess, port_graph, triangle_graph, commutator, cubic, three_strategy, complex_ports, hypergraph, response_game, two_cells
+import two_port_ess, port_graph, triangle_graph, commutator, cubic, three_strategy, complex_ports, hypergraph, response_game, two_cells, chsh
 
 here = os.path.dirname(os.path.abspath(__file__))
 
@@ -55,7 +55,12 @@ ok10, tc = same(two_cells, "two_cells.json")
 ok10 = ok10 and all(tc[k] == 0 for k in ("blind_failures", "product_failures", "bell_failures",
                                          "coupling_failures", "orthogonality_failures", "uncoupled_differ",
                                          "coupled_mean_failures")) and tc["Y_sees_Q"] == 1
+ok11, ch = same(chsh, "chsh.json")
+from fractions import Fraction as _F
+ok11 = ok11 and ch["square_identity_failures"] == 0 and ch["bound_violations"] == 0 \
+    and ch["value_correct"] == 1 and ch["classical_max_wins"] == 3 and _F(ch["max_S2"]) < 8
 print("engine/games: two-port ESS certificate", "OK" if ok1 else "FAILED")
+print("engine/games: CHSH certificate", "OK" if ok11 else "FAILED")
 print("engine/games: two cells certificate", "OK" if ok10 else "FAILED")
 print("engine/games: response game certificate", "OK" if ok9 else "FAILED")
 print("engine/games: hypergraph certificate", "OK" if ok8 else "FAILED")
@@ -65,4 +70,4 @@ print("engine/games: cubic of a game certificate", "OK" if ok5 else "FAILED")
 print("engine/games: commutator flow certificate", "OK" if ok4 else "FAILED")
 print("engine/games: triangles, stars and linking certificate", "OK" if ok3 else "FAILED")
 print("engine/games: port-graph congestion certificate", "OK" if ok2 else "FAILED")
-sys.exit(0 if ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 else 1)
+sys.exit(0 if ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 else 1)

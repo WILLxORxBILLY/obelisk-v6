@@ -732,6 +732,20 @@ Proved (`Obelisk/Readings/Games/`, core only):
   information of the coupled reading with the preparation (`coupling_value`), positive exactly
   when the coupling turns (`coupling_value_pos_iff`); it pays exactly when that exceeds its cost.
   Exact certificate `engine/games/two_cells.py`, in the full gate.
+- `ObeliskV6/Bridges/Games/CHSH` (**CHSH on the real slice**). A real `±1` setting is a
+  reflection `R(u)`; two anticommute exactly when their vectors are orthogonal (`anticomm_iff`) and
+  their commutator is a multiple of `J` (`comm_is_J`). On the real Bell state the normalised
+  correlation is `u·v` (`bell_correlation`). `C² = 4 − [A₀, A₁] ⊗ [B₀, B₁]` (`chsh_square`): the
+  derivation's commutator is the whole excess over the classical `4`. **Tsirelson for the real
+  slice**: `S² ≤ 8` for every four real settings on the real Bell state (`tsirelson_bell`), and
+  `S² = 8` forces each party's two settings to anticommute (`optimum_anticommute`): up to rotation
+  they are the two dualities `X`, `Z` of a cell, Bob's at `cos² = ½` to Alice's (`bob_half`). At the
+  derivation's settings (Alice `X`, `Z`; Bob `X ± Z`, each squaring to `2I`, `sq_XpZ`) the
+  expression is `4|Φ⁺|²` (`value_at_derivation`), so the value is `2√2 ∈ ℤ[√2]` (`value_exact`).
+  **As a game**: classical value `3/4` (`chsh_game_classical`), quantum value
+  `(2 + √2)/4 = cos²(π/8)` (`chsh_game_quantum`, `cos_sq_pi_8`); the optimal state is the joint
+  fixed direction of `⟨XX, ZZ⟩` with both signs `+` (`bell_lagrangian`), the entangled Lagrangian
+  of `ManyCells`. Exact certificate `engine/games/chsh.py`, in the full gate.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)
