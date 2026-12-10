@@ -445,6 +445,14 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   In any ring, with $U = P - Q$ for complementary idempotents and $V^2 = 1$: the compressions $PVP$, $QVQ$ are scalar (every internal state of an outcome gives the same next probabilities) exactly when $UV + VU = 2\kappa$, and then $P(b \mid a) = (1 + ab\kappa)/2$. The square of $\sum x_i U_i$ is $x^\top G x$; three ports satisfy $1 + 2G_{12}G_{23}G_{31} - \sum G^2 \ge 0$, and three valid kernels at $-9/10$ violate it. Two spectral values in the $m^2$ directions $A_i$, $A_i \pm A_j$ make the span a spin factor; the differences are needed. Without sufficiency the parallelogram defect is $4\Delta$, zero exactly under sufficiency.
 \end{theorem}
 
+\begin{theorem}[A signed cycle derives the angle]
+  \label{thm:em-signed-cycle}
+  \lean{ObeliskV6.Forms.SignedCycle.triangle_sos, ObeliskV6.Forms.SignedCycle.triangle_saturated, ObeliskV6.Forms.SignedCycle.square_sos, ObeliskV6.Forms.SignedCycle.square_saturated, ObeliskV6.Forms.SignedCycle.sign_class_invariant, ObeliskV6.Forms.SignedCycle.frustration}
+  \leanok
+  \uses{thm:em-sufficiency}
+  In any ring, for involutions $U_i$: $(U_1 - U_2 + U_3)^2 = 3 - 2S_3$, and with a central $s$, $s^2 = 2$, $L_1^2 + L_2^2 = 2\sqrt2\,(2\sqrt2 - S_4)$. Saturation forces the untested pairs ($C_{13} = -\tfrac12$ at $n = 3$; $C_{13} = C_{24} = 0$ at $n = 4$, step $\pi/4$) and the round cone. The sign class $\prod \varepsilon_i$ is invariant under relabelling, and commuting ports reach only $n - 2$ in the negative class.
+\end{theorem}
+
 \begin{theorem}[The two fields fold into the cone]
   \label{thm:em-fold}
   \lean{ObeliskV6.Bridges.FoldCone.fold_det, ObeliskV6.Bridges.FoldCone.tensor_split, ObeliskV6.Bridges.FoldCone.real_never_interior, ObeliskV6.Bridges.FoldCone.conj_real, ObeliskV6.Bridges.FoldCone.conj_norm, ObeliskV6.Bridges.FoldCone.real_norm, ObeliskV6.Bridges.FoldCone.conj_interior, ObeliskV6.Bridges.FoldCone.conj_boundary}

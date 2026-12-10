@@ -888,6 +888,84 @@ def cert_causal():
           f"L = 1/2 max(0, q) where the eigenvalues are rational; four-port action least at k = 1")
 
 
+def cert_shared_ports():
+    """The closed route of shared
+    ports: U = Z (x) I, V = X (x) I, W_A = Y (x) Z (x) I, W_B = Y (x) I (x) Z on 8 dimensions; each
+    triple anticommutes pairwise, W_A W_B commutes and squares to I, so (xU + yV + zW_A + wW_B)^2 =
+    x^2 + y^2 + z^2 + w^2 + 2zw W_A W_B, largest value x^2 + y^2 + (|z| + |w|)^2."""
+    I2 = [[1, 0], [0, 1]]; Z = [[1, 0], [0, -1]]; X = [[0, 1], [1, 0]]; Y = [[0, -1j], [1j, 0]]
+    def kron(A, B):
+        return [[A[i // len(B)][j // len(B)] * B[i % len(B)][j % len(B)] for j in range(len(A) * len(B))]
+                for i in range(len(A) * len(B))]
+    def mul(A, B):
+        n = len(A)
+        return [[sum(A[i][k] * B[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
+    def add(A, B):
+        return [[A[i][j] + B[i][j] for j in range(len(A))] for i in range(len(A))]
+    def eye(n):
+        return [[1 if i == j else 0 for j in range(n)] for i in range(n)]
+    def zero(n):
+        return [[0] * n for _ in range(n)]
+    U = kron(kron(Z, I2), I2); V = kron(kron(X, I2), I2)
+    WA = kron(kron(Y, Z), I2); WB = kron(kron(Y, I2), Z)
+    for A, B in [(U, V), (U, WA), (V, WA), (U, WB), (V, WB)]:
+        assert add(mul(A, B), mul(B, A)) == zero(8)
+    for A in (U, V, WA, WB):
+        assert mul(A, A) == eye(8)
+    C = mul(WA, WB)
+    assert mul(WA, WB) == mul(WB, WA) and mul(C, C) == eye(8)
+    assert C == kron(kron(I2, Z), Z)
+    print("shared ports: each triple round, W_A W_B = I (x) Z (x) Z commuting: the combined cone is not round")
+
+
+def cert_signed_cycle():
+    """Lean: ObeliskV6.Forms.SignedCycle. Exact: the triangle identity (U1 - U2 + U3)^2 = 3 - (A12 +
+    A23 - A13) on random 4 x 4 integer involutions; frustration: with classical +-1 ports the positive
+    sign class reaches n and the negative class n - 2, for n = 3..8."""
+    import random
+    rng = random.Random(7)
+    def mul(A, B):
+        n = len(A)
+        return [[sum(A[i][k] * B[k][j] for k in range(n)) for j in range(n)] for i in range(n)]
+    def add(*Ms):
+        n = len(Ms[0])
+        return [[sum(M[i][j] for M in Ms) for j in range(n)] for i in range(n)]
+    def sc(c, M):
+        return [[c * x for x in row] for row in M]
+    def perm_inv():
+        # a signed permutation matrix that is an involution
+        p = list(range(4)); rng.shuffle(p)
+        q = [0] * 4
+        for i in range(4):
+            q[i] = p[i]
+        # make an involution: pair up i with q... use P D P^T with D = diag(+-1)
+        P = [[1 if q[i] == j else 0 for j in range(4)] for i in range(4)]
+        PT = [list(r) for r in zip(*P)]
+        D = [[(rng.choice([1, -1]) if i == j else 0) for j in range(4)] for i in range(4)]
+        return mul(mul(P, D), PT)
+    I4 = [[1 if i == j else 0 for j in range(4)] for i in range(4)]
+    n_ok = 0
+    for _ in range(50):
+        U1, U2, U3 = perm_inv(), perm_inv(), perm_inv()
+        for U in (U1, U2, U3):
+            assert mul(U, U) == I4
+        L = add(U1, sc(-1, U2), U3)
+        A = lambda X, Y: add(mul(X, Y), mul(Y, X))
+        assert mul(L, L) == add(sc(3, I4), sc(-1, add(A(U1, U2), A(U2, U3), sc(-1, A(U1, U3)))))
+        n_ok += 1
+    for n in range(3, 9):
+        for e in range(2 ** n):
+            eps = [-1 if (e >> i) & 1 else 1 for i in range(n)]
+            cls = 1
+            for x in eps:
+                cls *= x
+            best = max(sum(eps[i] * (1 - 2 * ((a >> i) & 1)) * (1 - 2 * ((a >> ((i + 1) % n)) & 1))
+                           for i in range(n)) for a in range(2 ** n))
+            assert best == (n if cls == 1 else n - 2)
+    print(f"signed cycle: triangle identity on {n_ok} random involution triples; classical frustration "
+          f"n versus n - 2 by sign class for n = 3..8")
+
+
 def main():
     try:
         cert_swaps()
@@ -907,6 +985,8 @@ def main():
         tomography.run()
         cert_sufficiency()
         cert_causal()
+        cert_shared_ports()
+        cert_signed_cycle()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1

@@ -323,6 +323,14 @@ says the same.
   (`Bridges.FoldCone`). **Next:** the information reading of `Δ` (Information lane); the rest of
   the sweep's items in order.
 
+
+- **A signed cycle derives the angle.** In any ring, for involutions `Uᵢ`:
+  `(U₁ − U₂ + U₃)² = 3 − 2S₃` and, with a central `√2`, `L₁² + L₂² = 2√2 (2√2 − S₄)`; saturating the
+  cycle forces the untested pairs (`C₁₃ = −½` at `n = 3`; `A₁₃ = A₂₄ = 0` at `n = 4`, step `π/4`) and the
+  round cone. The sign class `∏ εᵢ` is a relabelling invariant, and with commuting ports the negative
+  class reaches only `n − 2` (`Forms.SignedCycle`). **Next:** general `n` with step `π/n`; the
+  saturation step from a faithful state (positivity of `⟨L²⟩`).
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket
@@ -2491,6 +2499,25 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   Counts of the Kronecker composite (`real_counts`, `complex_counts`, `quaternion_counts`; exact
   ranks in `engine/emergence/tomography.py`): missing `1` at `n = 2`, `0` at `n = 3`, `100` at
   `n = 5` (composite `136`, the real symmetric `16 × 16` matrices; local products `36`).
+
+- **Shared ports gluing local round cones.** Contexts that are each round and share ports need
+  not make one round cone. Witness: `U = Z ⊗ I`, `V = X ⊗ I`, `W_A = Y ⊗ Z ⊗ I`, `W_B = Y ⊗ I ⊗ Z`
+  on `ℂ² ⊗ ℂ⁴`: each triple `(U, V, W_A)`, `(U, V, W_B)` anticommutes pairwise and is round, every
+  edge of the context graph has an exact fair response, and there is no `W_A`–`W_B` edge; but
+  `W_A W_B = I ⊗ Z ⊗ Z` commutes and squares to `I`, so the combined cone is
+  `t ≥ √(x² + y² + (|z| + |w|)²)` (`engine/emergence/check.py`, `cert_shared_ports`). What holds
+  instead is item 70 of the sweep: one bit on every pair, with the seed's two sectors, forces all
+  pairs to anticommute (Information lane).
+- **Winding as a property of the substrate.** The integer winding and the infinite
+  deformation module found on the real projective space of traceless matrices come from
+  projectivisation, which identifies `A` with `−A` at `t = 0`; the cylinder of positive amplitudes
+  keeps them apart, and on positive rays the winding and the module disappear. Witness: the
+  identification `A ~ −A` itself. What holds on the corrected domain (a Klein-bottle mapping torus
+  detecting the collective class, a third relative sign at the ray stabiliser) is not yet in Lean.
+- **A near-one-bit average bounding the worst direction.** An average entropy gain close to one
+  bit does not bound the worst-case recovery. Witness: `A = P(Q₊ − Q₋)P = diag(1, 0, …, 0)` on a
+  code of rank `r` gains `1 − 1/r` bits (`0.9999` at `r = 10⁴`), yet its optimal recovery error stays
+  `(1 − 1/√2)/2 ≈ 0.146`. What holds: exact one bit on a faithful state is exact (`P Q± P = ½ P`).
 
 ### Further checkable statements (from a literature pass on causal fermion systems)
 - For `n = 1`, `H = ℂ²`: `F = {x : det x ≤ 0}`; the lightlike class is empty.

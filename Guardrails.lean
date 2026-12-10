@@ -329,6 +329,7 @@ import Guardrails.ObeliskV6.Forms.PrimeSquare
 import Guardrails.ObeliskV6.Forms.RamondSign
 import Guardrails.ObeliskV6.Forms.ResponseSufficiency
 import Guardrails.ObeliskV6.Forms.SharedPort
+import Guardrails.ObeliskV6.Forms.SignedCycle
 import Guardrails.ObeliskV6.Forms.SpinOrbit475
 import Guardrails.ObeliskV6.Forms.Traceless
 import Guardrails.ObeliskV6.Forms.TracelessThree

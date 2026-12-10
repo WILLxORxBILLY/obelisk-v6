@@ -219,3 +219,4 @@ import ObeliskV6.Forms.Diagonal
 import ObeliskV6.Bridges.PortTransport
 import ObeliskV6.Analysis.Games.Communication
 import ObeliskV6.Analysis.Games.ParityWyner
+import ObeliskV6.Forms.SignedCycle

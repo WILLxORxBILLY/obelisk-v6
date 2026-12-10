@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5127 theorems, 2946 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5134 theorems, 2951 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1835 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1842 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 635 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23202,6 +23202,77 @@ Definitions locked: `Represents`, `Escape`, `Dir`, `SameDir`, `act`, `EscapeT`, 
       ObeliskV6.Forms.Diagonal.SameDirC (ObeliskV6.Forms.Diagonal.actC (ObeliskV6.Forms.ComplexChange.ofReal A) d) d) :
     (ObeliskV6.Forms.ComplexChange.ofReal A).fixPoly d.u.conj d.w.conj = 0 ∧
       ¬ObeliskV6.Forms.ComplexChange.Same d.u d.w d.u.conj d.w.conj
+  ```
+
+### ObeliskV6.Forms.SignedCycle
+`core/ObeliskV6/Forms/SignedCycle.lean`
+Definitions locked: `A`, `sgnAt`, `cycleSum`, `signClass`, `flipAt`.
+- `ObeliskV6.Forms.SignedCycle.ma` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.SignedCycle.ma {R : Type} [Lean.Grind.Ring R] (a b c : R) : a * b * c = a * (b * c)
+  ```
+- `ObeliskV6.Forms.SignedCycle.triangle_sos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SignedCycle.triangle_sos {R : Type} [Lean.Grind.Ring R] (U : Nat → R) (h1 : U 1 * U 1 = 1)
+    (h2 : U 2 * U 2 = 1) (h3 : U 3 * U 3 = 1) :
+    (U 1 - U 2 + U 3) * (U 1 - U 2 + U 3) =
+      3 -
+        (ObeliskV6.Forms.SignedCycle.A U 1 2 + ObeliskV6.Forms.SignedCycle.A U 2 3 - ObeliskV6.Forms.SignedCycle.A U 1 3)
+  ```
+- `ObeliskV6.Forms.SignedCycle.triangle_saturated` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SignedCycle.triangle_saturated {R : Type} [Lean.Grind.Ring R] (U : Nat → R) (h1 : U 1 * U 1 = 1)
+    (h2 : U 2 * U 2 = 1) (h3 : U 3 * U 3 = 1) (hsat : U 2 = U 1 + U 3) : ObeliskV6.Forms.SignedCycle.A U 1 3 = -1
+  ```
+- `ObeliskV6.Forms.SignedCycle.square_sos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SignedCycle.square_sos {R : Type} [Lean.Grind.Ring R] (U : Nat → R) (s : R)
+    (hs : ∀ (x : R), s * x = x * s) (hss : s * s = 2) (h1 : U 1 * U 1 = 1) (h2 : U 2 * U 2 = 1) (h3 : U 3 * U 3 = 1)
+    (h4 : U 4 * U 4 = 1) :
+    (U 1 + U 3 - s * U 2) * (U 1 + U 3 - s * U 2) + (U 1 - U 3 + s * U 4) * (U 1 - U 3 + s * U 4) =
+      8 -
+        s *
+          (ObeliskV6.Forms.SignedCycle.A U 1 2 + ObeliskV6.Forms.SignedCycle.A U 2 3 +
+              ObeliskV6.Forms.SignedCycle.A U 3 4 -
+            ObeliskV6.Forms.SignedCycle.A U 1 4)
+  ```
+- `ObeliskV6.Forms.SignedCycle.square_saturated` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SignedCycle.square_saturated {R : Type} [Lean.Grind.Ring R] (U : Nat → R) (s : R)
+    (hs : ∀ (x : R), s * x = x * s) (hss : s * s = 2) (h1 : U 1 * U 1 = 1) (h2 : U 2 * U 2 = 1) (h3 : U 3 * U 3 = 1)
+    (h4 : U 4 * U 4 = 1) (two : ∀ (x y : R), x + x = y + y → x = y) (l1 : s * U 2 = U 1 + U 3)
+    (l2 : s * U 4 = U 3 - U 1) : ObeliskV6.Forms.SignedCycle.A U 1 3 = 0 ∧ ObeliskV6.Forms.SignedCycle.A U 2 4 = 0
+  ```
+- `ObeliskV6.Forms.SignedCycle.sign_class_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SignedCycle.sign_class_invariant :
+    ([3, 4, 5, 6].all fun (n : Nat) =>
+        (List.range (2 ^ n)).all fun (e : Nat) =>
+          (List.range n).all fun (j : Nat) =>
+            ObeliskV6.Forms.SignedCycle.signClass n (ObeliskV6.Forms.SignedCycle.flipAt n e j) ==
+              ObeliskV6.Forms.SignedCycle.signClass n e) =
+      true
+  ```
+- `ObeliskV6.Forms.SignedCycle.frustration` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.SignedCycle.frustration :
+    ([3, 4, 5, 6].all fun (n : Nat) =>
+        (List.range (2 ^ n)).all fun (e : Nat) =>
+          ((List.range (2 ^ n)).all fun (a : Nat) =>
+              decide
+                (ObeliskV6.Forms.SignedCycle.cycleSum n e a ≤
+                  if (ObeliskV6.Forms.SignedCycle.signClass n e == 1) = true then (↑n : Int) else (↑n : Int) - 2)) &&
+            (List.range (2 ^ n)).any fun (a : Nat) =>
+              ObeliskV6.Forms.SignedCycle.cycleSum n e a ==
+                if (ObeliskV6.Forms.SignedCycle.signClass n e == 1) = true then (↑n : Int) else (↑n : Int) - 2) =
+      true
   ```
 
 ## Fusion
