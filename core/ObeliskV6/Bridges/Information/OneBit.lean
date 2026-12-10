@@ -29,6 +29,15 @@ Proved:
   the collision `(1 − t)²C + 2t(1 − t)m + t²` never drops below `C`: the law stays below one bit
   all the way to `δ_s`, so the laws below one bit with majority at `+1` and at `−1` each contract to
   their endpoint (the two classes of the derivation).
+
+**Prior work.** Each ingredient is classical: `C ≤ max w` is collision entropy bounding min-entropy
+from above, `H₂ ≥ H_∞`, an instance of the monotonicity of Rényi entropies in their order (A. Rényi,
+"On measures of entropy and information", Proc. Fourth Berkeley Symp. Math. Statist. Prob., vol. 1,
+1961; reviewed with the divergences in T. van Erven and P. Harremoës, IEEE Trans. Inf. Theory 60
+(2014) 3797, arXiv:1206.2459); `±1` are the only self-inverse rationals; and the barrier of
+`Analysis.Information.OneBitBarrier` is the intermediate value theorem. This module adds the
+combined statement, which a search did not find stated elsewhere: inversion symmetry and less than
+one bit of collision entropy select harmonic conjugation as the majority response, sharp at one bit.
 -/
 namespace ObeliskV6.Bridges.Information.OneBit
 
