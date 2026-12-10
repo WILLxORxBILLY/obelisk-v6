@@ -1,5 +1,7 @@
 name = "obelisk_v6"
 defaultTargets = ["Obelisk", "ObeliskV6", "Guardrails"]
+# `lake test` builds the dependency smoke test.
+testDriver = "Smoke"
 
 [leanOptions]
 autoImplicit = false
@@ -30,3 +32,11 @@ name = "ObeliskV6"
 # import the root's layers; nothing in the root imports them.
 [[lean_lib]]
 name = "Guardrails"
+
+# Dependency smoke test (test/Smoke/): shows that Physlib and its Mathlib resolve and build.
+# Not a result and not a layer. `Guardrails/Smoke.lean` imports it, so the default build
+# reaches it; `lake test` builds it alone.
+[[lean_lib]]
+name = "Smoke"
+srcDir = "test"
+roots = ["Smoke.Wick"]

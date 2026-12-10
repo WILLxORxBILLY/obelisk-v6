@@ -91,6 +91,12 @@ import Obelisk.Readings.Games.Split
 import Obelisk.Readings.IntervalCochains
 import Obelisk.Readings.Dynamics.Divisible
 import Obelisk.Readings.Dynamics.PooledReading
+import Obelisk.Readings.Games.MeasureGuess
+import Obelisk.Readings.Dynamics.FoldMemory
+import Obelisk.Readings.Dynamics.Lumpable
+import Obelisk.Readings.Games.TwoPort
+import Obelisk.Readings.Games.Bayes
+import Obelisk.Readings.Games.Cochains
 
 /-! # Guardrails for the library `Obelisk`. See `Guardrails.lean` for the rules. -/
 
@@ -39917,3 +39923,791 @@ info: Obelisk.Readings.Dynamics.PooledReading.cone_no_reading_step (n : Nat) (hn
 -/
 #guard_msgs in
 #check Obelisk.Readings.Dynamics.PooledReading.cone_no_reading_step
+
+/-! ## Obelisk.Readings.Games.MeasureGuess — `Obelisk/Readings/Games/MeasureGuess.lean` -/
+
+/--
+info: def Obelisk.Games.guessPay : Rat → Rat :=
+fun (D : Rat) => Obelisk.BaseNorm.absA D
+-/
+#guard_msgs in
+#print Obelisk.Games.guessPay
+
+/--
+info: def Obelisk.Games.measurePay : Rat → Rat → Rat → Rat :=
+fun (k D v : Rat) => Obelisk.BaseNorm.baseNorm k D v
+-/
+#guard_msgs in
+#print Obelisk.Games.measurePay
+
+/--
+info: def Obelisk.Games.value : Rat → Rat → Rat → Rat :=
+fun (k D v : Rat) => Obelisk.Games.measurePay k D v - Obelisk.Games.guessPay D
+-/
+#guard_msgs in
+#print Obelisk.Games.value
+
+/--
+info: 'Obelisk.Games.half_trace_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.half_trace_norm
+
+/--
+info: Obelisk.Games.half_trace_norm (D w : Rat) :
+  Obelisk.BaseNorm.absA (D + w) + Obelisk.BaseNorm.absA (D - w) =
+    2 * Obelisk.BaseNorm.maxA (Obelisk.BaseNorm.absA D) (Obelisk.BaseNorm.absA w)
+-/
+#guard_msgs in
+#check Obelisk.Games.half_trace_norm
+
+/--
+info: 'Obelisk.Games.value_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.value_nonneg
+
+/--
+info: Obelisk.Games.value_nonneg (k D v : Rat) : 0 ≤ Obelisk.Games.value k D v
+-/
+#guard_msgs in
+#check Obelisk.Games.value_nonneg
+
+/--
+info: 'Obelisk.Games.value_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.value_zero_iff
+
+/--
+info: Obelisk.Games.value_zero_iff (k D v : Rat) :
+  Obelisk.Games.value k D v = 0 ↔ k * Obelisk.BaseNorm.absA v ≤ Obelisk.BaseNorm.absA D
+-/
+#guard_msgs in
+#check Obelisk.Games.value_zero_iff
+
+/--
+info: 'Obelisk.Games.value_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.value_outside
+
+/--
+info: Obelisk.Games.value_outside (k D v : Rat) (h : Obelisk.BaseNorm.absA D ≤ k * Obelisk.BaseNorm.absA v) :
+  Obelisk.Games.value k D v = k * Obelisk.BaseNorm.absA v - Obelisk.BaseNorm.absA D
+-/
+#guard_msgs in
+#check Obelisk.Games.value_outside
+
+/--
+info: 'Obelisk.Games.value_zero_iff_inK' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.value_zero_iff_inK
+
+/--
+info: Obelisk.Games.value_zero_iff_inK (m k : Rat) (hm : 0 < m) (hk : 0 < k) (inv : m * k = 1) (D v : Rat) (hD : 0 ≤ D) :
+  Obelisk.Games.value k D v = 0 ↔ Obelisk.BaseNorm.InK m D v
+-/
+#guard_msgs in
+#check Obelisk.Games.value_zero_iff_inK
+
+/--
+info: def Obelisk.Games.valueAt : {Θ : Type} → Obelisk.Pt Rat Θ → Rat :=
+fun {Θ : Type} (p : Obelisk.Pt Rat Θ) => Obelisk.Games.value 1 (1 - p.h) p.r
+-/
+#guard_msgs in
+#print Obelisk.Games.valueAt
+
+/--
+info: 'Obelisk.Games.exterior_r_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.exterior_r_nonneg
+
+/--
+info: Obelisk.Games.exterior_r_nonneg {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.IsExteriorSite p) : 0 ≤ p.r
+-/
+#guard_msgs in
+#check Obelisk.Games.exterior_r_nonneg
+
+/--
+info: 'Obelisk.Games.value_exterior_eq_departure' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.value_exterior_eq_departure
+
+/--
+info: Obelisk.Games.value_exterior_eq_departure {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.IsExteriorSite p) :
+  Obelisk.Games.valueAt p = Obelisk.departure p
+-/
+#guard_msgs in
+#check Obelisk.Games.value_exterior_eq_departure
+
+/--
+info: 'Obelisk.Games.value_zero_iff_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.value_zero_iff_boundary
+
+/--
+info: Obelisk.Games.value_zero_iff_boundary {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.IsExteriorSite p) :
+  Obelisk.Games.valueAt p = 0 ↔ Obelisk.OnLateralInterface p
+-/
+#guard_msgs in
+#check Obelisk.Games.value_zero_iff_boundary
+
+/--
+info: 'Obelisk.Games.value_zero_in_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.value_zero_in_cone
+
+/--
+info: Obelisk.Games.value_zero_in_cone {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.InCone p) : Obelisk.Games.valueAt p = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.value_zero_in_cone
+
+/--
+info: def Obelisk.Games.step : Rat → Rat → Rat → Rat :=
+fun (s a b : Rat) => s * a / (s * a + (1 - s) * b)
+-/
+#guard_msgs in
+#print Obelisk.Games.step
+
+/--
+info: 'Obelisk.Games.step_rest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.step_rest_iff
+
+/--
+info: Obelisk.Games.step_rest_iff (s a b : Rat) (hs0 : 0 < s) (hs1 : s < 1) (ha : 0 < a) (hb : 0 < b) :
+  Obelisk.Games.step s a b = s ↔ a = b
+-/
+#guard_msgs in
+#check Obelisk.Games.step_rest_iff
+
+/--
+info: 'Obelisk.Games.rest_iff_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.rest_iff_boundary
+
+/--
+info: Obelisk.Games.rest_iff_boundary {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.IsExteriorSite p) (s : Rat)
+  (hs0 : 0 < s) (hs1 : s < 1) :
+  Obelisk.Games.step s (Obelisk.Games.measurePay 1 (1 - p.h) p.r) (Obelisk.Games.guessPay (1 - p.h)) = s ↔
+    Obelisk.OnLateralInterface p
+-/
+#guard_msgs in
+#check Obelisk.Games.rest_iff_boundary
+
+/-! ## Obelisk.Readings.Dynamics.FoldMemory — `Obelisk/Readings/Dynamics/FoldMemory.lean` -/
+
+/--
+info: 'Obelisk.Readings.Dynamics.FoldMemory.applyCols_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.FoldMemory.applyCols_unit
+
+/--
+info: Obelisk.Readings.Dynamics.FoldMemory.applyCols_unit (n : Nat)
+  (col : Obelisk.Readings.ProductChannel.Side → Nat → Nat → Obelisk.Readings.ProductChannel.Vec)
+  (s₀ : Obelisk.Readings.ProductChannel.Side) (i₀ j₀ : Nat) (h : Obelisk.Readings.ProductChannel.validSite n s₀ i₀ j₀) :
+  Obelisk.Readings.ProductChannel.applyCols n col (Obelisk.Readings.ProductChannel.unitVec s₀ i₀ j₀) = col s₀ i₀ j₀
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.FoldMemory.applyCols_unit
+
+/--
+info: def Obelisk.Readings.Dynamics.FoldMemory.escape : Bool → Nat → Obelisk.Readings.ProductChannel.Side → Nat → Nat → Rat :=
+fun (ring : Bool) (n : Nat) (s : Obelisk.Readings.ProductChannel.Side) (i j : Nat) =>
+  -Obelisk.Readings.ProductChannel.colL0 ring n s i j s i j
+-/
+#guard_msgs in
+#print Obelisk.Readings.Dynamics.FoldMemory.escape
+
+/--
+info: 'Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates
+
+/--
+info: Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates (n : Nat) (hn : 3 ≤ n) :
+  Obelisk.Readings.Dynamics.FoldMemory.escape true n Obelisk.Readings.ProductChannel.Side.I 0 1 = 4 ∧
+    Obelisk.Readings.Dynamics.FoldMemory.escape true n Obelisk.Readings.ProductChannel.Side.E 1 0 = 3
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates
+
+/--
+info: 'Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates_two
+
+/--
+info: Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates_two :
+  Obelisk.Readings.Dynamics.FoldMemory.escape true 2 Obelisk.Readings.ProductChannel.Side.I 0 1 = 3 ∧
+    Obelisk.Readings.Dynamics.FoldMemory.escape true 2 Obelisk.Readings.ProductChannel.Side.E 1 0 = 5 / 3
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates_two
+
+/--
+info: 'Obelisk.Readings.Dynamics.FoldMemory.flat_fibre01_rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.FoldMemory.flat_fibre01_rates
+
+/--
+info: Obelisk.Readings.Dynamics.FoldMemory.flat_fibre01_rates (n : Nat) (hn : 3 ≤ n) :
+  Obelisk.Readings.Dynamics.FoldMemory.escape false n Obelisk.Readings.ProductChannel.Side.I 0 1 = 3 ∧
+    Obelisk.Readings.Dynamics.FoldMemory.escape false n Obelisk.Readings.ProductChannel.Side.E 1 0 = 3
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.FoldMemory.flat_fibre01_rates
+
+/--
+info: 'Obelisk.Readings.Dynamics.FoldMemory.fibre01_unlinked' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.FoldMemory.fibre01_unlinked
+
+/--
+info: Obelisk.Readings.Dynamics.FoldMemory.fibre01_unlinked (ring : Bool) (n : Nat) :
+  Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.E 1 0
+        Obelisk.Readings.ProductChannel.Side.I 0 1 =
+      0 ∧
+    Obelisk.Readings.ProductChannel.colL0 ring n Obelisk.Readings.ProductChannel.Side.I 0 1
+        Obelisk.Readings.ProductChannel.Side.E 1 0 =
+      0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.FoldMemory.fibre01_unlinked
+
+/--
+info: def Obelisk.Readings.Dynamics.FoldMemory.prep01 : Rat → Obelisk.Readings.ProductChannel.Vec :=
+fun (w : Rat) =>
+  Obelisk.Readings.ProductChannel.addVec
+    (Obelisk.Readings.ProductChannel.scaleVec w
+      (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.I 0 1))
+    (Obelisk.Readings.ProductChannel.scaleVec (1 - w)
+      (Obelisk.Readings.ProductChannel.unitVec Obelisk.Readings.ProductChannel.Side.E 1 0))
+-/
+#guard_msgs in
+#print Obelisk.Readings.Dynamics.FoldMemory.prep01
+
+/--
+info: 'Obelisk.Readings.Dynamics.FoldMemory.L0_prep01' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.FoldMemory.L0_prep01
+
+/--
+info: Obelisk.Readings.Dynamics.FoldMemory.L0_prep01 (ring : Bool) (n : Nat) (hn : 2 ≤ n) (w : Rat) :
+  Obelisk.Readings.ProductChannel.L0 ring n (Obelisk.Readings.Dynamics.FoldMemory.prep01 w)
+        Obelisk.Readings.ProductChannel.Side.I 0 1 =
+      -w * Obelisk.Readings.Dynamics.FoldMemory.escape ring n Obelisk.Readings.ProductChannel.Side.I 0 1 ∧
+    Obelisk.Readings.ProductChannel.L0 ring n (Obelisk.Readings.Dynamics.FoldMemory.prep01 w)
+        Obelisk.Readings.ProductChannel.Side.E 1 0 =
+      -(1 - w) * Obelisk.Readings.Dynamics.FoldMemory.escape ring n Obelisk.Readings.ProductChannel.Side.E 1 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.FoldMemory.L0_prep01
+
+/--
+info: def Obelisk.Readings.Dynamics.FoldMemory.FibreCondition : Bool → Nat → Rat → Rat → Prop :=
+fun (ring : Bool) (n : Nat) (w q : Rat) =>
+  Obelisk.Readings.ProductChannel.L0 ring n (Obelisk.Readings.Dynamics.FoldMemory.prep01 w)
+        Obelisk.Readings.ProductChannel.Side.I 0 1 =
+      q * w ∧
+    Obelisk.Readings.ProductChannel.L0 ring n (Obelisk.Readings.Dynamics.FoldMemory.prep01 w)
+        Obelisk.Readings.ProductChannel.Side.E 1 0 =
+      q * (1 - w)
+-/
+#guard_msgs in
+#print Obelisk.Readings.Dynamics.FoldMemory.FibreCondition
+
+/--
+info: 'Obelisk.Readings.Dynamics.FoldMemory.cone_fold_no_preparation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.FoldMemory.cone_fold_no_preparation
+
+/--
+info: Obelisk.Readings.Dynamics.FoldMemory.cone_fold_no_preparation (n : Nat) (hn : 3 ≤ n) (w : Rat) (hw0 : 0 < w)
+  (hw1 : w < 1) : ¬∃ (q : Rat), Obelisk.Readings.Dynamics.FoldMemory.FibreCondition true n w q
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.FoldMemory.cone_fold_no_preparation
+
+/--
+info: 'Obelisk.Readings.Dynamics.FoldMemory.flat_fold_preparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.FoldMemory.flat_fold_preparation
+
+/--
+info: Obelisk.Readings.Dynamics.FoldMemory.flat_fold_preparation (n : Nat) (hn : 3 ≤ n) (w : Rat) :
+  Obelisk.Readings.Dynamics.FoldMemory.FibreCondition false n w (-3)
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.FoldMemory.flat_fold_preparation
+
+/-! ## Obelisk.Readings.Dynamics.Lumpable — `Obelisk/Readings/Dynamics/Lumpable.lean` -/
+
+/--
+info: def Obelisk.Readings.Dynamics.blockMass : Nat → (Nat → Nat) → Obelisk.Readings.Dynamics.ChanceTable → Nat → Nat → Rat :=
+fun (N : Nat) (q : Nat → Nat) (K : Obelisk.Readings.Dynamics.ChanceTable) (b j : Nat) =>
+  Obelisk.sumTo N fun (i : Nat) => if q i = b then K i j else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Dynamics.blockMass
+
+/--
+info: def Obelisk.Readings.Dynamics.Lumpable : Nat → (Nat → Nat) → Obelisk.Readings.Dynamics.ChanceTable → Prop :=
+fun (N : Nat) (q : Nat → Nat) (K : Obelisk.Readings.Dynamics.ChanceTable) =>
+  ∀ (b j j' : Nat),
+    j < N →
+      j' < N →
+        q j = q j' → Obelisk.Readings.Dynamics.blockMass N q K b j = Obelisk.Readings.Dynamics.blockMass N q K b j'
+-/
+#guard_msgs in
+#print Obelisk.Readings.Dynamics.Lumpable
+
+/--
+info: def Obelisk.Readings.Dynamics.pool : Nat → (Nat → Nat) → (Nat → Rat) → Nat → Rat :=
+fun (N : Nat) (q : Nat → Nat) (p : Nat → Rat) (c : Nat) => Obelisk.sumTo N fun (j : Nat) => if q j = c then p j else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Dynamics.pool
+
+/--
+info: def Obelisk.Readings.Dynamics.stepV : Nat → Obelisk.Readings.Dynamics.ChanceTable → (Nat → Rat) → Nat → Rat :=
+fun (N : Nat) (K : Obelisk.Readings.Dynamics.ChanceTable) (p : Nat → Rat) (i : Nat) =>
+  Obelisk.sumTo N fun (j : Nat) => K i j * p j
+-/
+#guard_msgs in
+#print Obelisk.Readings.Dynamics.stepV
+
+/--
+info: def Obelisk.Readings.Dynamics.Closes : Nat → Nat → (Nat → Nat) → Obelisk.Readings.Dynamics.ChanceTable → Prop :=
+fun (N B : Nat) (q : Nat → Nat) (K : Obelisk.Readings.Dynamics.ChanceTable) =>
+  ∃ (M : Obelisk.Readings.Dynamics.ChanceTable),
+    ∀ (p : Nat → Rat) (b : Nat),
+      b < B →
+        Obelisk.Readings.Dynamics.pool N q (Obelisk.Readings.Dynamics.stepV N K p) b =
+          Obelisk.sumTo B fun (c : Nat) => M b c * Obelisk.Readings.Dynamics.pool N q p c
+-/
+#guard_msgs in
+#print Obelisk.Readings.Dynamics.Closes
+
+/--
+info: def Obelisk.Readings.Dynamics.unitAt : Nat → Nat → Rat :=
+fun (j i : Nat) => if i = j then 1 else 0
+-/
+#guard_msgs in
+#print Obelisk.Readings.Dynamics.unitAt
+
+/--
+info: 'Obelisk.Readings.Dynamics.stepV_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.stepV_unit
+
+/--
+info: Obelisk.Readings.Dynamics.stepV_unit (N : Nat) (K : Obelisk.Readings.Dynamics.ChanceTable) (j : Nat) (hj : j < N)
+  (i : Nat) : Obelisk.Readings.Dynamics.stepV N K (Obelisk.Readings.Dynamics.unitAt j) i = K i j
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.stepV_unit
+
+/--
+info: 'Obelisk.Readings.Dynamics.pool_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.pool_unit
+
+/--
+info: Obelisk.Readings.Dynamics.pool_unit (N : Nat) (q : Nat → Nat) (j : Nat) (hj : j < N) (c : Nat) :
+  Obelisk.Readings.Dynamics.pool N q (Obelisk.Readings.Dynamics.unitAt j) c = if q j = c then 1 else 0
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.pool_unit
+
+/--
+info: 'Obelisk.Readings.Dynamics.sum_blocks_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.sum_blocks_single
+
+/--
+info: Obelisk.Readings.Dynamics.sum_blocks_single (B : Nat) (f : Nat → Rat) (c₀ : Nat) (hc : c₀ < B) (x : Rat) :
+  (Obelisk.sumTo B fun (c : Nat) => if c₀ = c then f c * x else 0) = f c₀ * x
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.sum_blocks_single
+
+/--
+info: 'Obelisk.Readings.Dynamics.lumpable_iff_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.lumpable_iff_closes
+
+/--
+info: Obelisk.Readings.Dynamics.lumpable_iff_closes (N B : Nat) (q : Nat → Nat) (K : Obelisk.Readings.Dynamics.ChanceTable)
+  (hq : ∀ (j : Nat), j < N → q j < B) :
+  Obelisk.Readings.Dynamics.Lumpable N q K ↔ Obelisk.Readings.Dynamics.Closes N B q K
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.lumpable_iff_closes
+/-! ## Obelisk.Readings.Games.TwoPort — `Obelisk/Readings/Games/TwoPort.lean` -/
+
+/--
+info: structure Obelisk.Games.TwoPort : Type
+number of parameters: 0
+fields:
+  Obelisk.Games.TwoPort.a : Rat
+  Obelisk.Games.TwoPort.b : Rat
+  Obelisk.Games.TwoPort.c : Rat
+  Obelisk.Games.TwoPort.d : Rat
+constructor:
+  Obelisk.Games.TwoPort.mk (a b c d : Rat) : Obelisk.Games.TwoPort
+-/
+#guard_msgs in
+#print Obelisk.Games.TwoPort
+
+/--
+info: def Obelisk.Games.pay : Obelisk.Games.TwoPort → Rat → Rat → Rat :=
+fun (G : Obelisk.Games.TwoPort) (q s : Rat) =>
+  q * s * G.a + q * (1 - s) * G.b + (1 - q) * s * G.c + (1 - q) * (1 - s) * G.d
+-/
+#guard_msgs in
+#print Obelisk.Games.pay
+
+/--
+info: def Obelisk.Games.InUnit : Rat → Prop :=
+fun (s : Rat) => 0 ≤ s ∧ s ≤ 1
+-/
+#guard_msgs in
+#print Obelisk.Games.InUnit
+
+/--
+info: def Obelisk.Games.IsESS : Obelisk.Games.TwoPort → Rat → Prop :=
+fun (G : Obelisk.Games.TwoPort) (s : Rat) =>
+  Obelisk.Games.InUnit s ∧
+    ∀ (q : Rat),
+      Obelisk.Games.InUnit q →
+        q ≠ s →
+          Obelisk.Games.pay G q s ≤ Obelisk.Games.pay G s s ∧
+            (Obelisk.Games.pay G q s = Obelisk.Games.pay G s s → Obelisk.Games.pay G q q < Obelisk.Games.pay G s q)
+-/
+#guard_msgs in
+#print Obelisk.Games.IsESS
+
+/--
+info: def Obelisk.Games.portSwap : Obelisk.Games.TwoPort → Obelisk.Games.TwoPort :=
+fun (G : Obelisk.Games.TwoPort) => { a := G.d, b := G.c, c := G.b, d := G.a }
+-/
+#guard_msgs in
+#print Obelisk.Games.portSwap
+
+/--
+info: 'Obelisk.Games.portSwap_portSwap' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.portSwap_portSwap
+
+/--
+info: Obelisk.Games.portSwap_portSwap (G : Obelisk.Games.TwoPort) : Obelisk.Games.portSwap (Obelisk.Games.portSwap G) = G
+-/
+#guard_msgs in
+#check Obelisk.Games.portSwap_portSwap
+
+/--
+info: 'Obelisk.Games.pay_portSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.pay_portSwap
+
+/--
+info: Obelisk.Games.pay_portSwap (G : Obelisk.Games.TwoPort) (q s : Rat) :
+  Obelisk.Games.pay (Obelisk.Games.portSwap G) q s = Obelisk.Games.pay G (1 - q) (1 - s)
+-/
+#guard_msgs in
+#check Obelisk.Games.pay_portSwap
+
+/--
+info: 'Obelisk.Games.ess_portSwap_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.ess_portSwap_of
+
+/--
+info: Obelisk.Games.ess_portSwap_of (G : Obelisk.Games.TwoPort) (s : Rat) (h : Obelisk.Games.IsESS G s) :
+  Obelisk.Games.IsESS (Obelisk.Games.portSwap G) (1 - s)
+-/
+#guard_msgs in
+#check Obelisk.Games.ess_portSwap_of
+
+/--
+info: 'Obelisk.Games.ess_portSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.ess_portSwap
+
+/--
+info: Obelisk.Games.ess_portSwap (G : Obelisk.Games.TwoPort) (s : Rat) :
+  Obelisk.Games.IsESS (Obelisk.Games.portSwap G) s ↔ Obelisk.Games.IsESS G (1 - s)
+-/
+#guard_msgs in
+#check Obelisk.Games.ess_portSwap
+
+/--
+info: 'Obelisk.Games.ess_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.ess_symm
+
+/--
+info: Obelisk.Games.ess_symm (G : Obelisk.Games.TwoPort) (hG : Obelisk.Games.portSwap G = G) (s : Rat) :
+  Obelisk.Games.IsESS G s ↔ Obelisk.Games.IsESS G (1 - s)
+-/
+#guard_msgs in
+#check Obelisk.Games.ess_symm
+
+/--
+info: 'Obelisk.Games.unique_ess_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.unique_ess_half
+
+/--
+info: Obelisk.Games.unique_ess_half (G : Obelisk.Games.TwoPort) (hG : Obelisk.Games.portSwap G = G) (s : Rat)
+  (hs : Obelisk.Games.IsESS G s) (huniq : ∀ (t : Rat), Obelisk.Games.IsESS G t → t = s) : s + s = 1
+-/
+#guard_msgs in
+#check Obelisk.Games.unique_ess_half
+
+/--
+info: def Obelisk.Games.portShare : Rat → Obelisk.Games.TwoPort :=
+fun (δ : Rat) => { a := δ, b := 2 * δ, c := 2 * δ, d := δ }
+-/
+#guard_msgs in
+#print Obelisk.Games.portShare
+
+/--
+info: 'Obelisk.Games.portShare_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.portShare_fixed
+
+/--
+info: Obelisk.Games.portShare_fixed (δ : Rat) : Obelisk.Games.portSwap (Obelisk.Games.portShare δ) = Obelisk.Games.portShare δ
+-/
+#guard_msgs in
+#check Obelisk.Games.portShare_fixed
+
+/--
+info: 'Obelisk.Games.pay_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.pay_share
+
+/--
+info: Obelisk.Games.pay_share (δ q s : Rat) : Obelisk.Games.pay (Obelisk.Games.portShare δ) q s = δ * (1 + q + s - 2 * q * s)
+-/
+#guard_msgs in
+#check Obelisk.Games.pay_share
+
+/--
+info: 'Obelisk.Games.mul_self_pos'' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.mul_self_pos'
+
+/--
+info: Obelisk.Games.mul_self_pos' (x : Rat) (hx : x ≠ 0) : 0 < x * x
+-/
+#guard_msgs in
+#check Obelisk.Games.mul_self_pos'
+
+/--
+info: 'Obelisk.Games.share_ess_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.share_ess_iff
+
+/--
+info: Obelisk.Games.share_ess_iff (δ : Rat) (hδ : 0 < δ) (s : Rat) :
+  Obelisk.Games.IsESS (Obelisk.Games.portShare δ) s ↔ s + s = 1
+-/
+#guard_msgs in
+#check Obelisk.Games.share_ess_iff
+
+/--
+info: 'Obelisk.Games.cell_ess_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.cell_ess_iff
+
+/--
+info: Obelisk.Games.cell_ess_iff {Θ : Type} (p : Obelisk.Pt Rat Θ) (hp : Obelisk.InStrictExterior p) (s : Rat) :
+  Obelisk.radialArm p = Obelisk.verticalArm p ∧
+    (Obelisk.Games.IsESS (Obelisk.Games.portShare (Obelisk.radialArm p)) s ↔ s + s = 1)
+-/
+#guard_msgs in
+#check Obelisk.Games.cell_ess_iff
+
+/-! ## Obelisk.Readings.Games.Bayes — `Obelisk/Readings/Games/Bayes.lean` -/
+
+/--
+info: def Obelisk.Games.meanFit : Nat → (Nat → Rat) → (Nat → Rat) → Rat :=
+fun (n : Nat) (x f : Nat → Rat) => Obelisk.sumTo n fun (j : Nat) => x j * f j
+-/
+#guard_msgs in
+#print Obelisk.Games.meanFit
+
+/--
+info: def Obelisk.Games.repStep : Nat → (Nat → Rat) → (Nat → Rat) → Nat → Rat :=
+fun (n : Nat) (x f : Nat → Rat) (i : Nat) => x i * f i / Obelisk.Games.meanFit n x f
+-/
+#guard_msgs in
+#print Obelisk.Games.repStep
+
+/--
+info: def Obelisk.Games.posterior : Nat → (Nat → Rat) → (Nat → Rat) → Nat → Rat :=
+fun (n : Nat) (prior lik : Nat → Rat) (i : Nat) => prior i * lik i / Obelisk.sumTo n fun (j : Nat) => prior j * lik j
+-/
+#guard_msgs in
+#print Obelisk.Games.posterior
+
+/--
+info: 'Obelisk.Games.repStep_eq_posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.repStep_eq_posterior
+
+/--
+info: Obelisk.Games.repStep_eq_posterior (n : Nat) (x f : Nat → Rat) :
+  Obelisk.Games.repStep n x f = Obelisk.Games.posterior n x f
+-/
+#guard_msgs in
+#check Obelisk.Games.repStep_eq_posterior
+
+/--
+info: 'Obelisk.Games.repStep_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.repStep_sum
+
+/--
+info: Obelisk.Games.repStep_sum (n : Nat) (x f : Nat → Rat) (hZ : Obelisk.Games.meanFit n x f ≠ 0) :
+  Obelisk.sumTo n (Obelisk.Games.repStep n x f) = 1
+-/
+#guard_msgs in
+#check Obelisk.Games.repStep_sum
+
+/--
+info: 'Obelisk.Games.meanFit_repStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.meanFit_repStep
+
+/--
+info: Obelisk.Games.meanFit_repStep (n : Nat) (x f g : Nat → Rat) :
+  Obelisk.Games.meanFit n (Obelisk.Games.repStep n x f) g =
+    (Obelisk.Games.meanFit n x f)⁻¹ * Obelisk.Games.meanFit n x fun (i : Nat) => f i * g i
+-/
+#guard_msgs in
+#check Obelisk.Games.meanFit_repStep
+
+/--
+info: 'Obelisk.Games.repStep_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.repStep_comp
+
+/--
+info: Obelisk.Games.repStep_comp (n : Nat) (x f g : Nat → Rat) (hZ : Obelisk.Games.meanFit n x f ≠ 0)
+  (hW : (Obelisk.Games.meanFit n x fun (i : Nat) => f i * g i) ≠ 0) (i : Nat) :
+  Obelisk.Games.repStep n (Obelisk.Games.repStep n x f) g i = Obelisk.Games.repStep n x (fun (i : Nat) => f i * g i) i
+-/
+#guard_msgs in
+#check Obelisk.Games.repStep_comp
+
+/--
+info: 'Obelisk.Games.repStep_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.repStep_const
+
+/--
+info: Obelisk.Games.repStep_const (n : Nat) (x : Nat → Rat) (c : Rat) (hc : c ≠ 0) (hx : Obelisk.sumTo n x = 1) (i : Nat) :
+  Obelisk.Games.repStep n x (fun (x : Nat) => c) i = x i
+-/
+#guard_msgs in
+#check Obelisk.Games.repStep_const
+
+/-! ## Obelisk.Readings.Games.Cochains — `Obelisk/Readings/Games/Cochains.lean` -/
+
+/--
+info: 'Obelisk.Games.flat_iff_cyc_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.flat_iff_cyc_zero
+
+/--
+info: Obelisk.Games.flat_iff_cyc_zero (n : Nat) (hn : 0 < n) (G : Nat → Nat → Rat) :
+  (∀ (i j k : Nat), i < n → j < n → k < n → G i j + G j k + G k i = 0) ↔
+    ∀ (i j : Nat), i < n → j < n → Obelisk.Games.cyc n G i j = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.flat_iff_cyc_zero
+
+/--
+info: 'Obelisk.Games.sub_cyc_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.sub_cyc_coboundary
+
+/--
+info: Obelisk.Games.sub_cyc_coboundary (n : Nat) (G : Nat → Nat → Rat) (i j : Nat) :
+  G i j - Obelisk.Games.cyc n G i j = Obelisk.Games.rating n G i - Obelisk.Games.rating n G j
+-/
+#guard_msgs in
+#check Obelisk.Games.sub_cyc_coboundary
+
+/--
+info: 'Obelisk.Games.rating_cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.rating_cyc
+
+/--
+info: Obelisk.Games.rating_cyc (n : Nat) (hn : 0 < n) (G : Nat → Nat → Rat) (h : ∀ (i j : Nat), G i j + G j i = 0) (i : Nat) :
+  Obelisk.Games.rating n (Obelisk.Games.cyc n G) i = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.rating_cyc
+
+/--
+info: 'Obelisk.Games.cyc_flat_iff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Games.cyc_flat_iff_zero
+
+/--
+info: Obelisk.Games.cyc_flat_iff_zero (n : Nat) (hn : 0 < n) (G : Nat → Nat → Rat) (h : ∀ (i j : Nat), G i j + G j i = 0) :
+  (∀ (i j k : Nat),
+      i < n → j < n → k < n → Obelisk.Games.cyc n G i j + Obelisk.Games.cyc n G j k + Obelisk.Games.cyc n G k i = 0) ↔
+    ∀ (i j : Nat), i < n → j < n → Obelisk.Games.cyc n G i j = 0
+-/
+#guard_msgs in
+#check Obelisk.Games.cyc_flat_iff_zero

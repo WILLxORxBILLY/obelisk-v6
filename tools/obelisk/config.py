@@ -36,16 +36,30 @@ LAYERS = [
 ]
 # Layers of the layered library that may import BASE_LIB.
 MAY_IMPORT_BASE = {"Bridges", "Analysis"}
-# Folders of the layered library that are not layers: no layer may import them.
-OUTSIDE = {"Smoke"}  # dependency smoke test; may import Physlib and Mathlib
+# Folders of the layered library that are not layers: no layer may import them. None today.
+OUTSIDE = set()
+# The dependency smoke test: a library of the root package, in its own folder. Not a result and
+# not a layer; it may import Physlib and Mathlib. `Guardrails/Smoke.lean` imports it.
+TEST_LIB = "Smoke"
+TEST_DIR = "test"
 LEAN_CORE = ("Init", "Std", "Lean")
 
 # Libraries outside this repository that only a layer with `core_only = False` may import. A
 # module of such a layer whose imports, followed through the repository's own modules, reach
 # none of these does not need that layer (`python3 -m tools.obelisk lowest`).
 HEAVY_LIBS = ("Mathlib", "Physlib")
-# Folders that hold the archive, by layer: kept and built, not live, and left out of `lowest`.
-ARCHIVE = {"Analysis": ("V1", "V3")}
+
+# The archive: the Lean of obelisk v1 and obelisk-v3. Its own Lake package in ARCHIVE_DIR, kept
+# checked (`python3 -m tools.obelisk gate archive`), outside the live build. Its library imports
+# only Mathlib and its own modules; nothing in the live libraries imports it. One guard file
+# for each part: ARCHIVE_DIR/ARCHIVE_GUARD_LIB/<part>.lean. Its results are listed in
+# ARCHIVE_WALL, not in WALL.md.
+ARCHIVE_DIR = "archive"
+ARCHIVE_LIB = "ObeliskArchive"
+ARCHIVE_GUARD_LIB = "ArchiveGuardrails"
+ARCHIVE_PARTS = [("V1", "the Lean of obelisk v1"), ("V3", "the Lean of obelisk-v3")]
+ARCHIVE_MAY_IMPORT = ("Mathlib",)
+ARCHIVE_WALL = "archive/PROVED-archive.md"
 
 # Where the closed routes are recorded (`python3 -m tools.obelisk closed`). Each entry: the
 # name of the part of the record, the text that begins the line opening it, and the kind of
@@ -59,17 +73,23 @@ CLOSED_SECTIONS = [
 # A title is this many words, in bold, ending with a full stop: `**<title>.** <text>`.
 CLOSED_TITLE_WORDS = (3, 8)
 
-# Folders whose .lean files the source audit scans.
-SOURCE_ROOTS = [BASE_LIB, LAYERED_LIB]
+# Folders whose .lean files the source audit scans: the live libraries, the smoke test and the
+# archive.
+SOURCE_ROOTS = [BASE_LIB, LAYERED_LIB, TEST_DIR, f"{ARCHIVE_DIR}/{ARCHIVE_LIB}"]
 
 # The file whose bytes are locked, and the file that holds its hash.
 LOCKED_FILE = "Obelisk/Primitives.lean"
 LOCK_HASH_FILE = "scripts/primitives.sha256"
 
-# One Lake package today. Each entry: the folder of the package, and the [leanOptions] block its
-# lakefile.toml must hold, exactly. `lean-toolchain` must exist in each folder.
+# Two Lake packages: the live one at the root and the archive. Each entry: the folder of the
+# package, and the [leanOptions] block its lakefile.toml must hold, exactly. `lean-toolchain`
+# must exist in each folder, with the same bytes in all of them. A package with `same_revs_as`
+# must pin every dependency it shares with that package at the same revision, in its
+# lake-manifest.json and in each `rev` of its lakefile.toml.
 PACKAGES = [
     {"dir": ".", "leanOptions": {"autoImplicit": False, "relaxedAutoImplicit": False}},
+    {"dir": ARCHIVE_DIR, "leanOptions": {"autoImplicit": False, "relaxedAutoImplicit": False},
+     "same_revs_as": "."},
 ]
 
 # Documents the vocabulary scan reads (globs from the repo root).
@@ -101,6 +121,8 @@ def area_of(module):
 
 def guard_file_of(module):
     """Path (from the repo root) of the guard file that locks a module's results, or None."""
+    if module.split(".")[0] == TEST_LIB:
+        return f"{GUARD_LIB}/{TEST_LIB}.lean"
     area = area_of(module)
     if area is None or (area != BASE_LIB and area not in layer_names() and area not in OUTSIDE):
         return None

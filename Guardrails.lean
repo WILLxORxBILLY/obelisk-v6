@@ -29,6 +29,9 @@ Rules (`scripts/layers.py` checks them):
 * `Guardrails/<Layer>.lean` imports only modules of `ObeliskV6.<Layer>`;
 * every module under `ObeliskV6/` is imported by its layer's guard file.
 
+`Guardrails/Smoke.lean` guards the dependency smoke test (`test/Smoke/`), which is not a result.
+The guard entries of the archive are in its own package: `archive/ArchiveGuardrails/`.
+
 To add a result: add its entries to the layer's file, with the output Lean prints, in the same
 change that adds the result. Do not put `#print axioms` lists in the modules themselves.
 -/

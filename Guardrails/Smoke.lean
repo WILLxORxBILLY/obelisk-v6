@@ -1,4 +1,4 @@
-import ObeliskV6.Smoke.Wick
+import Smoke.Wick
 
 /-! # Guardrails for the dependency smoke test (not a result). -/
 

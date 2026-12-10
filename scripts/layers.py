@@ -8,7 +8,13 @@ only its own layer and the layers before it. A layer marked core-only may
 import nothing outside the root except Lean core (`Init`, `Std`, `Lean`), so
 "Lean core only" is a checked property of the layer, not a sentence in a file
 header. Every module is imported by its layer's file in `Guardrails/`, and every public
-theorem and definition in it has its own entry there. Exit 0 = clean, 2 = violation.
+theorem and definition in it has its own entry there.
+
+The archive (`archive/`, its own Lake package) is outside the layers. It is checked here to
+import only Mathlib and its own modules, to be reached whole from its root file, and to have a
+guard entry for every public declaration in `archive/ArchiveGuardrails/`. (Lean core counts as
+part of the toolchain, as it does for the layers.) No live module may
+import it. Exit 0 = clean, 2 = violation.
 
 To change the order, or to let a layer use Mathlib or Physlib, edit LAYERS
 in `tools/obelisk/config.py`. That edit is the decision; the diff shows it.
@@ -36,6 +42,8 @@ MAY_IMPORT_PRIM = config.MAY_IMPORT_BASE
 OUTSIDE = config.OUTSIDE
 CORE = config.LEAN_CORE
 GUARD = config.GUARD_LIB   # Guardrails.lean and Guardrails/<Layer>.lean; imported by nothing
+TEST = config.TEST_LIB     # the dependency smoke test, under config.TEST_DIR; not a layer
+ARCHIVE, AGUARD = config.ARCHIVE_LIB, config.ARCHIVE_GUARD_LIB  # the archive package's libraries
 
 IMPORT = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.«»]+)", re.M)
 ORDER = {name: i for i, (name, _) in enumerate(LAYERS)}
@@ -50,6 +58,76 @@ def area(mod: str):
     """The layer (or OUTSIDE name) a root module belongs to; None for the root itself."""
     parts = mod.split(".")
     return parts[1] if len(parts) > 1 else None
+
+
+def archive(repo: pathlib.Path, bad: list):
+    """Check the archive package; append violations to `bad`. Returns (modules, declarations)."""
+    adir = repo / config.ARCHIVE_DIR
+    parts = [name for name, _ in config.ARCHIVE_PARTS]
+    if not (adir / f"{ARCHIVE}.lean").is_file():
+        bad.append(f"{config.ARCHIVE_DIR}/{ARCHIVE}.lean: the root file of the archive is missing")
+    amods = {}
+    for f in [adir / f"{ARCHIVE}.lean"] + sorted((adir / ARCHIVE).rglob("*.lean")):
+        if f.exists():
+            amods[".".join(f.relative_to(adir).with_suffix("").parts)] = \
+                IMPORT.findall(strip(f.read_text()))
+    if len(amods) < 2:
+        bad.append(f"{config.ARCHIVE_DIR}/{ARCHIVE}/: the folder is missing or holds no .lean file")
+    for mod, imports in amods.items():
+        if mod != ARCHIVE and area(mod) not in parts:
+            bad.append(f"{mod}: '{area(mod)}' is not a declared part of the archive "
+                       f"(see ARCHIVE_PARTS in tools/obelisk/config.py)")
+        for imp in imports:
+            if top(imp) in CORE:
+                continue  # Lean core is part of the toolchain
+            if top(imp) != ARCHIVE and top(imp) not in config.ARCHIVE_MAY_IMPORT:
+                bad.append(f"{mod}: the archive imports only "
+                           f"{', '.join(config.ARCHIVE_MAY_IMPORT)} and its own modules, not {imp}")
+            elif mod == ARCHIVE and top(imp) != ARCHIVE:
+                bad.append(f"{mod}: the root file imports only {ARCHIVE}.* modules, not {imp}")
+    seen, todo = set(), [ARCHIVE]
+    while todo:
+        m = todo.pop()
+        if m in seen or m not in amods:
+            continue
+        seen.add(m)
+        todo.extend(amods[m])
+    for mod in sorted(set(amods) - seen):
+        bad.append(f"{mod}: not imported from {ARCHIVE}.lean, so it is never built or kernel-checked")
+    # One guard file for each part, importing only that part; nothing unguarded.
+    guarded, gtext = {}, {}
+    for f in sorted((adir / AGUARD).glob("*.lean")) if (adir / AGUARD).is_dir() else []:
+        a = f.stem
+        if a not in parts:
+            bad.append(f"{AGUARD}.{a}: '{a}' is not a declared part of the archive")
+            continue
+        gtext[a] = f.read_text()
+        for imp in IMPORT.findall(strip(gtext[a])):
+            if top(imp) != ARCHIVE or area(imp) != a:
+                bad.append(f"{AGUARD}.{a}: imports {imp}; it may import only {ARCHIVE}.{a} modules")
+            guarded[imp] = a
+    for mod in sorted(m for m in amods if m != ARCHIVE and m not in guarded):
+        bad.append(f"{mod}: not imported by {config.ARCHIVE_DIR}/{AGUARD}/{area(mod)}.lean, "
+                   f"so nothing locks its results")
+    n_decl = 0
+    for mod in sorted(m for m in amods if m in guarded):
+        src = f"{config.ARCHIVE_DIR}/" + mod.replace(".", "/") + ".lean"
+        found, unread = decls(repo / src)
+        for ln, line in unread:
+            bad.append(f"{src}:{ln}: a declaration in a form the guard check does not read: {line}")
+        for kind, full in found:
+            n_decl += 1
+            for cmd in missing(kind, full, gtext[guarded[mod]]):
+                bad.append(f"{full} ({kind}, {src}): no `{cmd}` entry in "
+                           f"{config.ARCHIVE_DIR}/{AGUARD}/{guarded[mod]}.lean; from "
+                           f"{config.ARCHIVE_DIR}/ run python3 ../scripts/guardgen.py "
+                           f"{AGUARD}/{guarded[mod]}.lean {mod}")
+    agg = adir / f"{AGUARD}.lean"
+    want = sorted(f"{AGUARD}.{f.stem}" for f in (adir / AGUARD).glob("*.lean"))
+    got = sorted(IMPORT.findall(strip(agg.read_text()))) if agg.is_file() else None
+    if got != want:
+        bad.append(f"{config.ARCHIVE_DIR}/{AGUARD}.lean: must import exactly {want}, found {got}")
+    return len(amods), n_decl
 
 
 def main(repo: pathlib.Path) -> int:
@@ -77,7 +155,11 @@ def main(repo: pathlib.Path) -> int:
             bad.append(f"{mod}: '{a}' is not a declared layer (see LAYERS in tools/obelisk/config.py)")
             continue
         for imp in imports:
-            if top(imp) == GUARD:
+            if top(imp) in (ARCHIVE, AGUARD):
+                bad.append(f"{mod}: imports {imp}; no live module imports the archive")
+            elif top(imp) == TEST:
+                bad.append(f"{mod}: imports {imp}; no layer imports the smoke test")
+            elif top(imp) == GUARD:
                 bad.append(f"{mod}: nothing in the root imports {GUARD}")
             elif top(imp) == ROOT:
                 b = area(imp)
@@ -140,6 +222,20 @@ def main(repo: pathlib.Path) -> int:
                     bad.append(f"{GUARD}.{a}: imports {imp}; it may import only {PRIM}.* modules")
                 guarded.add(imp)
             continue
+        if a == TEST:
+            # The smoke test's guard file imports only the smoke test, and all of it.
+            tdir = repo / config.TEST_DIR
+            tmods = {".".join(g.relative_to(tdir).with_suffix("").parts)
+                     for g in sorted((tdir / TEST).rglob("*.lean"))}
+            if not tmods:
+                bad.append(f"{config.TEST_DIR}/{TEST}/: the folder is missing or holds no .lean file")
+            for imp in imports:
+                if imp not in tmods:
+                    bad.append(f"{GUARD}.{a}: imports {imp}; it may import only the modules "
+                               f"under {config.TEST_DIR}/{TEST}/")
+            for m in sorted(tmods - set(imports)):
+                bad.append(f"{m}: not imported by {GUARD}/{TEST}.lean, so it is never built")
+            continue
         if a not in ORDER and a not in OUTSIDE:
             bad.append(f"{GUARD}.{a}: '{a}' is not a declared layer")
         for imp in imports:
@@ -177,9 +273,13 @@ def main(repo: pathlib.Path) -> int:
         if got != want:
             bad.append(f"{GUARD}: must import exactly {want}, found {got}")
 
+    n_arch, n_adecl = archive(repo, bad)
+
     print(f"layers: {PRIM}: {len(pmods)} modules (core-only)")
     print(f"layers: {ROOT}: {len(mods)} modules; order " + " -> ".join(n for n, _ in LAYERS))
     print(f"layers: {GUARD}: {n_decl} public declarations read from the source")
+    print(f"layers: {config.ARCHIVE_DIR}/ ({ARCHIVE}): {n_arch} modules, {n_adecl} public "
+          f"declarations; imports only {', '.join(config.ARCHIVE_MAY_IMPORT)} and its own modules")
     for b in bad:
         print("  VIOLATION", b)
     print("layers: CLEAN" if not bad else f"layers: {len(bad)} violation(s)")

@@ -5,8 +5,12 @@
 WALL.md is the statement Lean printed, and its axiom list is the list Lean printed. WALL.md adds
 nothing; it is the guard files in a form a person can read.
 
-  python3 scripts/wall.py           write WALL.md
-  python3 scripts/wall.py --check   exit 2 if WALL.md is out of date
+The archive (`archive/`, its own Lake package) is listed apart: the same script writes
+`archive/PROVED-archive.md` from `archive/ArchiveGuardrails/`, and counts its theorems apart.
+WALL.md shows the archive's two rows in its table, with their counts, and lists none of them.
+
+  python3 scripts/wall.py           write WALL.md and archive/PROVED-archive.md
+  python3 scripts/wall.py --check   exit 2 if either is out of date
 
 "Not built" does not go here. It goes in OPEN.md.
 """
@@ -14,6 +18,7 @@ import pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from layers import LAYERS, PRIM  # the declared order; `Smoke` is not a result and is left out
+from tools.obelisk import config  # where the archive is (layers.py put the repo root on the path)
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 BLOCK = re.compile(r"/--\ninfo: (.*?)\n-/\n#guard_msgs in\n(#\w+(?: \w+)?) (\S+)\n", re.S)
@@ -23,9 +28,9 @@ STANDARD = ["propext", "Classical.choice", "Quot.sound"]
 CITED = re.compile(r"ObeliskV6\.(?:Cited\.[\w.]+|Analysis\.Bethe\.NarangPerkins45)")
 
 
-def read(layer: str):
+def read(layer: str, folder: str = "Guardrails"):
     """[(title, path, defs, theorems)] for one guard file; theorems = (name, statement, axioms)."""
-    f = REPO / "Guardrails" / f"{layer}.lean"
+    f = REPO / folder / f"{layer}.lean"
     if not f.exists():
         return []
     text, out = f.read_text(), []
@@ -66,9 +71,9 @@ PARTS = [
     "The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`)",
     "The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`)",
     "Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier`",
-    "Archive, kept checked: the Lean of obelisk v1 (`Analysis/V1/`)",
-    "Archive, kept checked: the Lean of obelisk-v3 (`Analysis/V3/`)",
 ]
+ARCHIVE_GUARDS = f"{config.ARCHIVE_DIR}/{config.ARCHIVE_GUARD_LIB}"
+ARCHIVE_NAME = pathlib.PurePosixPath(config.ARCHIVE_WALL).name
 
 
 def part(layer: str, path: str, name: str) -> int:
@@ -78,21 +83,19 @@ def part(layer: str, path: str, name: str) -> int:
         return 1 if "Readings" in where else 0
     if layer != "Analysis":
         return 2
-    if "V1" in where.replace("ObeliskV1", "V1"):
-        return 5
-    if "V3" in where.replace("ObeliskV3", "V3"):
-        return 6
     return 3 if "Substrate" in where else 4
 
 
-def render():
+def listing(groups, part_of, cited_layer=None):
+    """The body and the counts for a run of guard files. `groups` is [(heading, sections)];
+    `part_of(heading, path, name)` gives the index a theorem is counted under.
+    Returns (body, n_def, n_thm, n_cond, {index: count}, bad, repeats)."""
     body, n_def, n_thm, n_cond, bad = [], 0, 0, 0, []
-    by_part = [0] * len(PARTS)
+    by_part = {}
     # Some modules are guarded twice (an older block and a later whole-module block). Every block
     # is checked by the build, but a name is listed and counted here once, at its first entry.
     seen_def, seen_thm, repeats = set(), set(), 0
-    for layer in [PRIM] + [name for name, _ in LAYERS]:
-        sections = read(layer)
+    for layer, sections in groups:
         if not sections:
             continue
         body.append(f"\n## {layer}\n")
@@ -113,7 +116,8 @@ def render():
                 body.append("Definitions locked: " + ", ".join(f"`{d.split('.')[-1]}`" for d in defs) + ".\n")
             for name, statement, axioms in thms:
                 n_thm += 1
-                by_part[part(layer, path, name)] += 1
+                k = part_of(layer, path, name)
+                by_part[k] = by_part.get(k, 0) + 1
                 if axioms is None:
                     bad.append(f"{name}: no `#print axioms` entry")
                     axioms = []
@@ -124,46 +128,89 @@ def render():
                     bad.append(f"{name}: axiom outside the standard three: {extra}")
                 cited = cited_hypotheses(statement)
                 note = "axioms: " + (", ".join(axioms) if axioms else "none")
-                if cited and layer != "Cited":
+                if cited and layer != cited_layer:
                     n_cond += 1
                     note += "; **takes a cited hypothesis**: " + ", ".join(f"`{c}`" for c in cited)
                 body.append(f"- `{name}` ({note})\n\n  ```lean\n  " + statement.replace("\n", "\n  ") + "\n  ```\n")
+    return body, n_def, n_thm, n_cond, by_part, bad, repeats
+
+
+def render_archive():
+    """(text of the archive's list, {part name: theorems}, violations, repeats)."""
+    names = [name for name, _ in config.ARCHIVE_PARTS]
+    groups = [(name, read(name, ARCHIVE_GUARDS)) for name in names]
+    body, n_def, n_thm, n_cond, by_part, bad, repeats = listing(groups, lambda l, p, n: l)
+    head = [
+        "# The archive: what is proved in the Lean of obelisk v1 and obelisk-v3\n",
+        f"Generated by `scripts/wall.py` from `{ARCHIVE_GUARDS}/`. Do not edit; run the script.\n",
+        "The archive is its own Lake package (`archive/`, library `ObeliskArchive`), outside the",
+        "live build. It is checked by `python3 -m tools.obelisk gate archive`, and in CI weekly and",
+        "when it changes. Each statement and each axiom list below is Lean's own output, and",
+        "`lake build` in `archive/` fails if either changes. v1 and v3 each have their own",
+        "geometry: nothing here is stated on the invariants of `Obelisk/Primitives.lean`. The live",
+        "results are in `WALL.md`.\n",
+        f"Totals: {n_thm} theorems, {n_def} definitions locked. Allowed axioms: `propext`, "
+        "`Classical.choice`, `Quot.sound`.\n",
+        "| Part | Theorems |",
+        "|---|---:|",
+        *[f"| {about[0].upper() + about[1:]} (`{config.ARCHIVE_LIB}/{name}/`) | {by_part.get(name, 0)} |"
+          for name, about in config.ARCHIVE_PARTS],
+        "",
+    ]
+    return "\n".join(head) + "".join(body), by_part, bad, repeats
+
+
+def render():
+    groups = [(layer, read(layer)) for layer in [PRIM] + [name for name, _ in LAYERS]]
+    body, n_def, n_thm, n_cond, by_part, bad, repeats = listing(groups, part, cited_layer="Cited")
+    archive_text, archive_by_part, archive_bad, archive_repeats = render_archive()
+    bad, repeats = bad + archive_bad, repeats + archive_repeats
+    n_archive = sum(archive_by_part.values())
     head = [
         "# WALL: what is proved\n",
         "Generated by `scripts/wall.py` from `Guardrails/`. Do not edit; run the script.\n",
         "Each statement and each axiom list below is Lean's own output, and `lake build` fails if",
         "either changes. The first part, `Obelisk`, is about the primitives of",
         "`Obelisk/Primitives.lean`. The parts after it build the sandwich side, the emergent cone",
-        "and the joins between them, and keep the Lean of earlier versions checked as an archive.",
+        "and the joins between them.",
         "A theorem marked **takes a cited hypothesis** is proved from a fact taken",
         "from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not proved here.",
         "What is next to build is in `OPEN.md`, not here. The dependency smoke test",
-        "(`ObeliskV6/Smoke/`) is not a result and is not listed.\n",
+        "(`test/Smoke/`) is not a result and is not listed.\n",
         f"Totals: {n_thm} theorems, {n_def} definitions locked, {n_cond} theorem(s) that take a cited "
         "hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.\n",
+        f"The Lean of earlier versions is kept checked as an archive in `{config.ARCHIVE_DIR}/`, its "
+        "own Lake package,",
+        "checked separately from the live build (weekly, and when it changes). Its "
+        f"{n_archive} theorems are",
+        f"listed in `{config.ARCHIVE_WALL}` and are not in the totals above.\n",
         "Theorems by part. A theorem here is any proved statement, including short helper steps, so",
         "one result is often many entries.\n",
         "| Part | Theorems |",
         "|---|---:|",
-        *[f"| {PARTS[i]} | {by_part[i]} |" for i in range(len(PARTS))],
+        *[f"| {PARTS[i]} | {by_part.get(i, 0)} |" for i in range(len(PARTS))],
+        *[f"| Archive, in `{config.ARCHIVE_DIR}/`, checked separately: {about} "
+          f"(`{config.ARCHIVE_DIR}/{config.ARCHIVE_LIB}/{name}/`) | {archive_by_part.get(name, 0)} |"
+          for name, about in config.ARCHIVE_PARTS],
         "",
     ]
     for b in bad:
         print("  VIOLATION", b)
     if repeats and "--check" not in sys.argv:
         print(f"wall: {repeats} guard entries repeat an earlier one; each name is listed and counted once")
-    return "\n".join(head) + "".join(body), bool(bad)
+    return "\n".join(head) + "".join(body), archive_text, bool(bad)
 
 
 if __name__ == "__main__":
-    text, bad = render()
-    wall = REPO / "WALL.md"
+    text, archive_text, bad = render()
+    files = [(REPO / "WALL.md", text), (REPO / config.ARCHIVE_WALL, archive_text)]
     if "--check" in sys.argv:
-        stale = not wall.exists() or wall.read_text() != text
-        if stale:
-            print("wall: WALL.md is out of date; run python3 scripts/wall.py")
+        stale = [f for f, want in files if not f.exists() or f.read_text() != want]
+        for f in stale:
+            print(f"wall: {f.relative_to(REPO)} is out of date; run python3 scripts/wall.py")
         print("wall: CLEAN" if not (stale or bad) else "wall: FAILED")
         sys.exit(2 if (stale or bad) else 0)
-    wall.write_text(text)
-    print(f"wall: wrote WALL.md ({len(text.splitlines())} lines)")
+    for f, want in files:
+        f.write_text(want)
+        print(f"wall: wrote {f.relative_to(REPO)} ({len(want.splitlines())} lines)")
     sys.exit(2 if bad else 0)

@@ -1,0 +1,95 @@
+# The archive: the Lean of obelisk v1 and obelisk-v3, its own Lake package in archive/.
+# Not part of the per-push CI (ci.yml). Runs weekly, when the archive or a pin changes, and by hand.
+# Two jobs:
+#   build   the checks that need no build, then lake build in archive/ (library + ArchiveGuardrails)
+#   kernel  lake check in archive/: export + replay through the kernel (needs Linux bwrap)
+name: Archive
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # Mondays 04:17 UTC
+  push:
+    branches: [main]
+    paths:
+      - "archive/**"
+      - "lean-toolchain"
+      - "lake-manifest.json"
+  pull_request:
+    paths:
+      - "archive/**"
+      - "lean-toolchain"
+      - "lake-manifest.json"
+  workflow_dispatch:
+    inputs:
+      paranoid:
+        description: "Also run the external kernels bundled with Lean (lake check --paranoid)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Archive build and guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Packages (same toolchain, same Mathlib revision as the root)
+        run: python3 -m tools.obelisk packages
+
+      - name: Layer check (the archive imports only Mathlib and its own modules; guard coverage)
+        run: python3 scripts/layers.py
+
+      - name: WALL.md and archive/PROVED-archive.md are up to date
+        run: python3 scripts/wall.py --check
+
+      - name: Source audit (axiom / sorry / escape hatches)
+        run: python3 scripts/audit.py
+
+      - name: Build (Mathlib cache, lake build in archive/ incl. ArchiveGuardrails)
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          lake-package-directory: archive
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+  kernel:
+    name: Archive kernel replay (lake check)
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build first (lake check needs lake-manifest.json and a prior build)
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          lake-package-directory: archive
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Install bubblewrap and allow unprivileged user namespaces
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor; bwrap needs them.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --version
+
+      - name: lake check
+        working-directory: archive
+        run: |
+          if [ "${{ inputs.paranoid }}" = "true" ]; then
+            lake check --paranoid
+          else
+            lake check
+          fi

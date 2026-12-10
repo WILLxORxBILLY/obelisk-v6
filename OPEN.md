@@ -171,11 +171,12 @@ says the same.
 - Every Lean file of obelisk-v5 `main` (`cfbdb4f`) is now here, with the Lean files of v5 PRs #70
   and #71, of the branch `claude/project-thread-m20e8n`, and of the v5 locality workspace
   (`Readings/Pairing/`; see `README.md`). The Lean of obelisk-v3 is here as
-  `ObeliskV6/Analysis/V3/` (38 modules, own geometry, namespaces `ObeliskV3`, `ObeliskV3M`).
-  The Lean of obelisk v1 (`obelisk-theory`) is here as `ObeliskV6/Analysis/V1/` (115 modules,
+  `archive/ObeliskArchive/V3/` (38 modules, own geometry, namespaces `ObeliskV3`, `ObeliskV3M`).
+  The Lean of obelisk v1 (`obelisk-theory`) is here as `archive/ObeliskArchive/V1/` (115 modules,
   namespace `ObeliskV1`), with the five modules of v1 branch `claude/polarity-axes-488038`
   (`Polarity`, `GapSelection`, `Collapse`, `MirrorMeasure`, `FourChannels`) that v3 kept unbuilt.
   The Lean of obelisk-v2 (17 modules) is the same as v3's except import paths, so V3 carries it.
+  The archive (`archive/`) is its own Lake package, checked weekly and on change.
   Kept on branch `archive/obelisk-v1-v3-lean`, not built: v1's `check/` axiom files (the guards
   replace them), v1's older originals and `formalization/` copies, and the October research Lean
   tests (`Deep`, `Deep2`).
@@ -298,19 +299,45 @@ Proved (`Obelisk/Readings/Games/`, core only):
   transitive part and lose the cyclic part.
 - `Split`: every zero-sum table on `n` strategies is its rating's gradient plus a cyclic part with
   zero row sums, the two orthogonal; triangle sums read only the cyclic part.
+- `MeasureGuess`: at a point `(D, v)` guessing pays `|D|` and measuring pays `Obelisk.BaseNorm`'s
+  base norm `max(|D|, k|v|)` (half the trace norm of a matrix with eigenvalues `D ± k v`,
+  `half_trace_norm`). The value of measuring is zero exactly on the convex cone; at an exterior
+  site it is the departure `r + h − 1`, so among exterior sites it is zero exactly on the boundary.
+  The replicator step on {measure, guess} rests at a mixed population exactly on the boundary
+  (`rest_iff_boundary`).
+- `ObeliskV6/Analysis/Games/Replicator` (Mathlib): along the replicator flow of a zero-sum game the
+  mean payoff is zero and the relative entropy of an interior rest point to the population is
+  constant (`relEntropy_const`). `relEntropy` is defined in that file; it is to be replaced by the
+  Information lane's definition when that is on `main`.
+
+- `TwoPort`: two-port games (a symmetric game on the radial and vertical ports) and Maynard
+  Smith stability over `ℚ`. The swap of the two fields exchanges the ports, and the stable set of
+  the swapped game is exactly the swap of the stable set (`ess_portSwap`); in a game the swap
+  fixes, a unique stable share is `1/2`. The port-sharing game has exactly one stable share,
+  `1/2`, and at every exterior cell off the boundary the radial and vertical arms are equal (both
+  the departure), so the stable set there is `{1/2}` (`cell_ess_iff`). Exact certificate:
+  `engine/games/two_port_ess.py` (closed form against the definition, covariance on 2401 games,
+  unswapped null control differs on 1820), in the full gate.
+- `Bayes`: one replicator step with a population-free fitness is Bayes' rule; two steps are one
+  step with the product fitness (`repStep_comp`); an equal fitness leaves the population alone.
+- `Cochains` (join with `IntervalCochains`): a table is flat exactly when its cyclic part vanishes;
+  a table minus its cyclic part is the coboundary of its rating, so the cyclic part represents the
+  table modulo coboundaries.
 
 Next:
-- The replicator flow of a zero-sum game conserves the relative entropy to an interior rest point
-  (Mathlib side, `ObeliskV6/Analysis/Games/`). It needs a relative entropy; it uses the
-  Information lane's definition once that is on `main`.
-- The measure-or-guess game: the guess payoff `|D|` and the measure payoff `Obelisk.BaseNorm`'s
-  `max(|D|, k|v|)`; the value of measuring is zero exactly on the convex cone, so on exterior sites
-  exactly on the boundary, and the boundary is the rest set of the replicator on {measure, guess}.
-- An evolutionarily stable set for the two-port game, with swap-covariance, as an exact
-  certificate under `engine/games/`.
-- Replicator step as Bayes' rule; Kelly growth as a channel rate.
-- When the Sandwich lane's cochain complex on the boundary's intervals is on `main`, restate the
-  cocycle criterion on it.
+- Kelly growth as a channel rate (Mathlib). Statement: a race with outcomes `X ~ p`, odds `o`, and
+  a bettor who stakes fractions `b` (`Σ b = 1`) grows at `W(b) = Σ_x p(x) log(b(x) o(x))`; `W` is
+  largest exactly at `b = p` (Gibbs), and with side information `Y` the largest growth rises by
+  exactly `I(X; Y)`. The best bettor stakes the posterior, which is the replicator step of
+  `Bayes`. It becomes a theorem here once the Information lane's entropy, conditional entropy,
+  mutual information and Gibbs' inequality are on `main`; the proof is then the two identities
+  `W(b) = W(p) − D(p ‖ b)` and `H(X) − H(X | Y) = I(X; Y)`.
+- Replace `Replicator`'s local `relEntropy` by the Information lane's relative entropy.
+- The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)
+  needs irrational pulse amplitudes and agent-chosen rules; carry it in only as a reading with an
+  exact payoff table at one rational gain.
+- A game whose payoff is a reading of the cell (not equal on the two arms), so that the stable
+  share moves off `1/2` and follows the swap: `(2R − V)/(R + V)` for arms `R`, `V`.
 
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
@@ -398,13 +425,27 @@ Next:
   hosts, not the cone from the cylinder. The fold's fibre `(0,1)` partners escape at rates `4` and
   `3` on `Cone3D(n)` for `n = 3..8` (`3` and `5/3` at `n = 2`); every fibre's rates agree on
   `FlatMeridian`.
-- **Next.** The escape rates `4` and `3` in Lean for every `n ≥ 3`, with "a fibre-supported
-  intertwining kernel with `0 < w < 1` needs equal rates", so the fold is not Markov under any
-  nondegenerate preparation at any size. The two exits where the fold is memoryless (weight `r²`,
-  angular order `½`) as a residual identity. The entropy test for strong lumpability and closure ⇔
-  lumpability with the coarsest closed partition; the entropy it needs (`H(Z_{t+1}|Z_t)`,
-  `H(Z_{t+1}|X_t)`, strict concavity of `−x log x`) is the Information lane's, used from there.
-  The continuous-time divider of `e^{tL}` (not rational): an interval-certified bound.
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.FoldMemory`).** On `Cone3D(n)`, every `n ≥ 3`,
+  the partners of fibre `(0,1)` escape at rates exactly `4` and `3` (`cone_fibre01_rates`; `3` and
+  `5/3` at `n = 2`), partners are never linked, and so no share `0 < w < 1` meets the fibre condition
+  a Rogers–Pitman preparation needs (`cone_fold_no_preparation`): no nondegenerate preparation makes
+  the grid's fold evolve on its own, at any size. On `FlatMeridian` every share meets it
+  (`flat_fold_preparation`).
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Lumpable`).** A pooled reading closes (one table
+  on the blocks carries it from every start) exactly when the table is strongly lumpable
+  (Kemeny–Snell), `lumpable_iff_closes`.
+- **Proved in Lean core (`ObeliskV6.Bridges.DefectShadow`, on `KramersWannierSeams` and
+  `MirrorFusion`).** The defect's shadow is blind to the seams: `X_j D` and `D Z_j Z_{j+1}` have the
+  same uniform shadow for every site (`seam_shadow_blind_three/four`). The mirror `L` is
+  non-invertible but positive, and its process is divisible (`mirror_shadow_divisible`): what makes
+  the defect's shadow indivisible is its signs, not its non-invertibility alone.
+- **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
+  exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
+  `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every
+  `t` iff lumpable, aperiodicity not needed): it needs conditional entropy and strict concavity of
+  `−x log x`, which the Information lane owns; this lane supplies `Lumpable` and will state the
+  theorem against the Information lane's entropy once it lands. The continuous-time divider of
+  `e^{tL}` (not rational): an interval-certified bound.
 
 ## Cited, with no Lean statement
 - `Cocycles.Z3`: that `h` is the boundary associator of Kapustin–Saulina §5.3.
@@ -494,6 +535,25 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   (3) the inclusion `H ↪ G` with `H = ⟨sy⟩` and the homotopy between the anomaly of `ρ` and
   `π|_H` (Theorem A's last datum), which fixes which `π` are allowed; (4) the fusion rules of
   Corollary E's components, to compare with `Bridges.MirrorFusion.rep_D4`.
+- **Proved** (`Bridges.TwoCategoryDatum`): a full Theorem A datum read off the meridian:
+  `A = Vect`, `H = ⟨sy⟩ ↪ G = Klein` (the normalizer, identified with the `ℤ/2 × ℤ/2` of
+  `Cocycles.Z2xZ2` by `toSym`), `ρ` trivial, `π` the nonzero class, and `π|_H = 0` on the nose
+  (`pi_vanishes_on_H`) as the homotopy. Under Corollary E it has two components
+  (`klein_components`); `⟨sy⟩ ↪ D₄` has three, and the extra one is the mirror's `wall`.
+- **Proved** (`Fusion.Dimensions`): exact quantum-dimension characters in `ℤ[√2]`, `ℤ[φ]`, `ℤ[√n]`:
+  Ising `(1, 1, √2)`, Fibonacci `(1, φ)` with `φ² = 1 + φ`, `Rep(S₃)` `(1, 1, 2)`, `Rep(D₄)`
+  `(1, 1, 1, 1, 2)`, `TY(ℤ/n)` `(1, …, 1, √n)`; global dimensions `4, 2 + φ, 6, 8, 2n`. The
+  unbiased pairings of `TY(ℤ/n)` have squared overlap `1/d_m² = 1/n` (`ty_unbiased`): the angle
+  `arccos(1/√n)` is the line's dimension, with no angle put in. **Next:** the recoupling matrix
+  of `TY(ℤ/n)` as a character table over `ℤ[ζ_n]` and its unitarity, which is the cited step.
+- **Computed exactly** (`engine/sandwich/code_boundaries.py`, in the full gate): the two-block
+  code boundaries of `(ℤ/4)^4`: 67 self-dual codes (45 odd, 22 even); the annulus counts
+  `|C ∩ D|` over the 2025 ordered odd pairs are 1, 2, 4, 8, 16 with multiplicities 432, 720, 612,
+  216, 45; the residual fusion `A(C) = K^⊥/K` (`K` the bosonic part of `C`) is the same for all
+  45: `ℤ/2 × ℤ/2` with `q = 0, 0, 0, 1/2`, the anyons `1, e, m, f` of the ℤ/2 toric code. **Next:**
+  the same in Lean for a chosen pair (GTVW and one Enriques code, `|C ∩ D| = 8`) by `decide`; the
+  Ramond supertrace sign that separates boundaries the count ties; the swap `Φ` with Hadamard as
+  e–m duality on the planar code at `L = 3`, joined to `Bridges.Exchange`.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
@@ -718,7 +778,7 @@ v3's geometry, not the locked invariants. Agent work of 5 December; none reviewe
   `f(T) ≤ I ≤ f(√(1−F))` (*argued*). Sealed real-data test (USGS, 19 sites): *mixed*, as forecast.
 - #18 and #21: in `(log r, log D)` the rescaling toward `A` is a translation, the swap a mirror, and they
   commute: the symmetry is `(scalings) × ℤ/2`, not dihedral. Now in Lean:
-  `ObeliskV6/Analysis/V3/Canon/LogChart.lean`, `ObeliskV6/Analysis/V3/ApexLadder.lean` (ladder
+  `archive/ObeliskArchive/V3/Canon/LogChart.lean`, `archive/ObeliskArchive/V3/ApexLadder.lean` (ladder
   periodicity, Mellin dilation). Not in Lean: the Mellin–Poisson law and the hiding bound (a
   summed readout sees the phase at `A` only at about `e^{−π²/ℓ}`), *computed* to `5e−14`.
 - #17: one *computed* result besides the figures. After evolution under v3's `H_A`, the intensity
@@ -775,7 +835,7 @@ Paths are under `tree/` on that branch.
   adds nothing, and equality forces an unused fourth eigenline. Not in Lean. **Next:** port its
   certificate bundle (`engine/coherent_bridge/certificates/eta3_four_mode_equality/`) to `engine/`
   with its five replay scripts in the gate.
-  The full-pair ceiling itself is in `Analysis/V3/Acquisition.lean`.
+  The full-pair ceiling itself is in `archive/ObeliskArchive/V3/Acquisition.lean`.
 - v3 engine audits (`Downloads/l2-l3-realization-audit.md`, `noisy-memory-contract.md`,
   candidate models): in v3's engine the activation reading never used `A` (two axioms gave
   identical activations), and the memory write and the activation reading used different notions

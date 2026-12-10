@@ -94,3 +94,9 @@ import Obelisk.Readings.Games.Split
 import Obelisk.Readings.IntervalCochains
 import Obelisk.Readings.Dynamics.Divisible
 import Obelisk.Readings.Dynamics.PooledReading
+import Obelisk.Readings.Games.MeasureGuess
+import Obelisk.Readings.Dynamics.FoldMemory
+import Obelisk.Readings.Dynamics.Lumpable
+import Obelisk.Readings.Games.TwoPort
+import Obelisk.Readings.Games.Bayes
+import Obelisk.Readings.Games.Cochains
