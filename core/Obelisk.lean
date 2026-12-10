@@ -240,3 +240,5 @@ import ObeliskV6.Bridges.Games.SharedParity
 import ObeliskV6.Cited.FusionExtensions
 import ObeliskV6.Bridges.MirrorExtension
 import ObeliskV6.Bridges.MirrorTwoCategory
+import ObeliskV6.Bridges.ConeField
+import ObeliskV6.Bridges.NullVacuum

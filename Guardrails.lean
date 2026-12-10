@@ -186,6 +186,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.SpinFactor
 import Guardrails.ObeliskV6.Analysis.Substrate.ThreeFixed
 import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
 import Guardrails.ObeliskV6.Bridges.CellKernel
+import Guardrails.ObeliskV6.Bridges.ConeField
 import Guardrails.ObeliskV6.Bridges.ConeSign
 import Guardrails.ObeliskV6.Bridges.DefectShadow
 import Guardrails.ObeliskV6.Bridges.DualityOrientation
@@ -238,6 +239,7 @@ import Guardrails.ObeliskV6.Bridges.MirrorFusion
 import Guardrails.ObeliskV6.Bridges.MirrorTwoCategory
 import Guardrails.ObeliskV6.Bridges.ModularCover
 import Guardrails.ObeliskV6.Bridges.NullEnergy
+import Guardrails.ObeliskV6.Bridges.NullVacuum
 import Guardrails.ObeliskV6.Bridges.OneFormSandwich
 import Guardrails.ObeliskV6.Bridges.PermanentBridge
 import Guardrails.ObeliskV6.Bridges.PlanarCode

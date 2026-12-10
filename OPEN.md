@@ -1106,6 +1106,33 @@ Proved:
   the boundary state gives a field equation; (iv) done up to the two facts about words, which are
   checked at two and three cells (`StabiliserReduction`). None of the present quantities fixes the conformal factor; only a
   normalisation does.
+- `ObeliskV6/Bridges/ConeField` (Lean core): **a field of cones, and where Einstein's equation
+  acts on it.** Each cell carries its own cone; neighbouring cells are joined by `Q ↦ g Q g†`. A
+  join multiplies `det` by its scale `|det g|²` (`join_det`, `scale_pos`); going round a loop
+  multiplies `det` by the product of the link scales (`hol_det`), and when that product is `1` the
+  loop keeps `det` (`hol_keeps_det`): the Lorentz part, which carries the conformal class and the
+  Weyl part of curvature. Rescaling cells leaves every plaquette's flatness unchanged
+  (`flat_gauge`). On the grid, the plaquettes are flat in scale exactly when the link scales are
+  ratios `Ω_j / Ω_i` of one scale per cell (`weyl_integrable`, Weyl's integrability), and `Ω` is
+  then unique up to one constant (`potential_unique`). So the cones leave exactly one factor per
+  cell free, the conformal factor `e^{ω}`. Jacobson's `δQ = T dS`, imposed along null `k`, sees
+  only `R_ab k^a k^b`, which under `g ↦ e^{2ω} g` changes by
+  `−2 k^a k^b (∇_a∇_b ω − ∇_a ω ∇_b ω)`, the `g_ab` terms dropping on the cone: Einstein's equation is
+  the equation for that factor. **Next on this route:** (1) the discrete null equation for `ω` on
+  the grid (the second difference of `ω` along null links, with source the energy flux); (2) T3
+  for the `2π`; (3) target (ii) for the one constant left by `potential_unique`.
+- `ObeliskV6/Bridges/NullVacuum` (Lean core): **the vacuum null equation fixes the conformal
+  factor up to `Λ`.** With `g = η / f²`, `R_ab k^a k^b = 2 (k·∂)² f / f` on null `k`, so Jacobson's
+  null equation is `(k·∂)² f = 4πG T_kk f`, linear in `f` and stated with the cone alone. For a
+  quadratic `f` the null second difference is the Hessian on `k` (`second_diff`); a symmetric form
+  vanishing on nine rational null vectors is `c · det` (`null_forces_eta`); so the quadratic vacuum
+  factors are exactly `a + b·v + (c/2) det v` (`vacuum_iff`): Minkowski, de Sitter
+  (`desitter_vacuum`, the patch of `DualityResponse` §4) and anti-de Sitter, with the curvature
+  constant free (`lambda_free`): `Λ`. With nonnegative null energy the factor is convex along every
+  null line and its null slope never decreases (`focusing`, `focusing_sum`). **Next:** the source
+  `T_kk` as the null flux `P±` of `NullEnergy`; the step from Hessian `∝ η` pointwise to a constant
+  multiple, so that every vacuum solution, not only the quadratic ones, is of this form; loops with
+  nontrivial Lorentz part (`ConeField`) for the Weyl curvature.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.
