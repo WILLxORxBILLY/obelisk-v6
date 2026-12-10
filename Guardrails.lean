@@ -169,6 +169,7 @@ import Guardrails.ObeliskV6.Analysis.Information.OneBitBarrier
 import Guardrails.ObeliskV6.Analysis.Information.OneBitClifford
 import Guardrails.ObeliskV6.Analysis.Information.OneBitRefine
 import Guardrails.ObeliskV6.Analysis.Information.PathChain
+import Guardrails.ObeliskV6.Analysis.Information.RenyiFactor
 import Guardrails.ObeliskV6.Analysis.Information.ScaleAndArea
 import Guardrails.ObeliskV6.Analysis.Information.SeamCut
 import Guardrails.ObeliskV6.Analysis.Information.SeamShannon
