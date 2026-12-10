@@ -1,0 +1,4 @@
+sigma_4: degree 76 in t, 4 irreducible factor(s); the factor at t* has degree 55
+p = 2^61 - 1: deg R = 350, R != 0: True, lc(G) != 0 mod p: True; (i) gcd(G, R) = 1: True; (ii) gcd(G, Disc f_E) = gcd(G, Disc f_I) = 1: True
+p = 2^89 - 1: deg R = 350, R != 0: True, lc(G) != 0 mod p: True; (i) gcd(G, R) = 1: True; (ii) gcd(G, Disc f_E) = gcd(G, Disc f_I) = 1: True
+VERDICT: at the shared taper of size 4 the joint statement holds (no blind pair)

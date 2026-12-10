@@ -133,3 +133,15 @@ Route B cannot (it is closed, and irreducibility is not a property of the taper 
 `n = 4`, `ε ≈ 0.6445`, `f_E` and `f_I` share a factor). Route A does not need it: the joint
 statement is strictly weaker than `(S2)` in the averaged family, and the lemma above concerns
 eigenvectors seen through the sensor, not the arithmetic of the two polynomials.
+
+## At the shared taper of size 4 the joint statement holds, exactly (2026-12-10)
+
+`taper_joint4.py` (log `taper_joint4.log`, about 25 seconds; kill rule in its docstring) works
+modulo the primes `2^61 − 1` and `2^89 − 1` in plain integers. `σ_4` has 4 irreducible factors;
+the one with the root `t*` has degree 55. With `G(ε) = g(ε²)` and `J` the 2×2 determinant of the
+two sheets' readings (adjugate column 0, bins 0 and 1), `gcd(G, Res_λ(f_E, J)) = 1` and
+`gcd(G, Disc f_E) = gcd(G, Disc f_I) = 1` at both primes, with `deg Res_λ(f_E, J) = 350`. So at
+`ε*` the two readings at the shared eigenvalue are independent and each eigenspace is a line: no
+blind pair. The two-sheet condition fails at this taper; the joint statement, and the averaged-faces
+lemma, hold. It is not in Lean: the taper family is not defined there, and the check is modular
+gcd arithmetic on degree-350 polynomials, which belongs in the engine.
