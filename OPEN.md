@@ -1199,9 +1199,13 @@ Proved:
   maximally mixed state gains exactly one bit of collision entropy exactly when `V` is fair and
   private on it. One bit on both sectors of `U` forces `UV + VU = 0`, and conversely. With
   `Forms.ResponseSufficiency.quadratic_law` this gives `(Σ xᵢUᵢ)² = |x|²`, the round cone, from
-  one-bit equalities alone. Still to build: the von Neumann form with a general faithful state
-  (`ΔS = H(B) − I(R; B)`), and item 70's version with only the `+` sectors plus one seed pair, with
-  its dimension count.
+  one-bit equalities alone. `Bridges.Information.SeedClifford` (written in the quadratic-form lane)
+  takes item 70's weaker premises, which are the compressions on the `+` sectors only plus one seed
+  pair, in any ring whose `−` corners are finite. From these it proves that every pair anticommutes
+  (`one_bit_clifford`), that every port is balanced (`all_balanced`), and that
+  `(Σ cᵢUᵢ)² = Σ cᵢ²` (`square_law`). Its witness `untested_sector_witness` shows the seed's second
+  sector is needed. Still to build: the von Neumann form with a general faithful state
+  (`ΔS = H(B) − I(R; B)`), finiteness of the matrix corners as a theorem, and `2^{⌊n/2⌋} | dim H`.
 - **What this gives of a Jacobson-type step, and what is missing.** In hand: entropy proportional to
   area, exactly and on every number of cells (half the crossing words); the first law `δS = δ⟨K⟩`
   with `K` the modular Hamiltonian; a light cone from the interior generator

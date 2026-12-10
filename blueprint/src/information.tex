@@ -315,3 +315,11 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \uses{thm:inf-hidden, thm:em-round}
   For symmetric projections $P$ (a sector of $U$) and $Q$ (an outcome of $V = 2Q - 1$), with $N(\rho) = Q\rho Q + (1-Q)\rho(1-Q)$: $\operatorname{tr} N(P)^2 \ge \tfrac12 \operatorname{tr} P$, with equality exactly when $PQP = \tfrac12 P$, i.e.\ $PVP = 0$. So one bit of collision entropy gained on both sectors of $U$ forces $UV + VU = 0$, and conversely.
 \end{theorem}
+
+\begin{theorem}[From the compressions to the Clifford relations]
+  \label{thm:inf-seed-clifford}
+  \lean{ObeliskV6.Bridges.Information.SeedClifford.seed, ObeliskV6.Bridges.Information.SeedClifford.balance, ObeliskV6.Bridges.Information.SeedClifford.spread, ObeliskV6.Bridges.Information.SeedClifford.one_bit_clifford, ObeliskV6.Bridges.Information.SeedClifford.all_balanced, ObeliskV6.Bridges.Information.SeedClifford.square_law, ObeliskV6.Bridges.Information.SeedClifford.untested_sector_witness}
+  \leanok
+  \uses{thm:inf-one-bit-clifford}
+  In any ring whose $-$ corners are finite, the equalities $P_i U_j P_i = 0$ ($i < j$) together with $Q_0 U_1 Q_0 = 0$ force $U_iU_j + U_jU_i = 0$ for every pair, every port is balanced, and $(\sum c_i U_i)^2 = \sum c_i^2$. Without the seed's second sector this fails: $U = \operatorname{diag}(1,-1,-1)$, $V = X \oplus (-1)$.
+\end{theorem}
