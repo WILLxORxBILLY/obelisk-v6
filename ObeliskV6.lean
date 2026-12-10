@@ -93,3 +93,7 @@ import ObeliskV6.Analysis.Substrate.PairingClifford
 import ObeliskV6.Forms.PortCrossRatio
 import ObeliskV6.Bridges.JunctionPair
 import ObeliskV6.Analysis.Substrate.HarmonicAgree
+import ObeliskV6.Cited.OkadaTachikawa
+import ObeliskV6.Bridges.Information.FoldDefect
+import ObeliskV6.Analysis.Information.FoldChannel
+import ObeliskV6.Analysis.Information.BoundaryEntropy

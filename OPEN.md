@@ -500,6 +500,27 @@ Proved:
   `I(P) = D(P‖Λ) − D(P_I⊗P_J‖Λ) + Σ (P − P_I⊗P_J) log Λ` for any positive reference
   (`static_seam`), and for a Gibbs reference the seam-energy shift plus the difference of two
   distances to equilibrium (`static_seam_gibbs`).
+- `ObeliskV6/Cited/OkadaTachikawa`, `ObeliskV6/Bridges/Information/FoldDefect` (core) and
+  `ObeliskV6/Analysis/Information/FoldChannel` (Mathlib): **the fold as one object.** `C = 1 + η`
+  is twice a projector on the 3- and 4-site chains (`cond_sq_three/four`); with
+  `KramersWannier.square_*` the fold is the square of the duality defect up to translation. The
+  Okada–Tachikawa local action is checked there: `D X_j = Z_{j−1} Z_j D`, `D Z_j Z_{j+1} = X_j D`
+  (`local_action_three/four`, instances of the cited `LocalAction`). The channel `O ↦ D O Dᵀ`
+  erases every `Z_j` and cannot tell `η` from `1` (`erases_Z_*`, `eta_same_*`). In any algebra, the
+  fold `E x = ½(x + η x η)` is the conditional expectation onto the commutant of `η`
+  (`fold_idem`, `fold_comm`, `fold_eq_self_iff`, `fold_mul_left/right`), the defect's channel
+  factors through it (`defect_factors_through_fold`), and `FoldBit.fold` is the case `η = Z`
+  (`foldBit_is_fold`). Its cost is `Shannon.fold_loss_two`.
+- `ObeliskV6/Analysis/Information/BoundaryEntropy` (Mathlib, on `FormEntropy`): **the fold, the
+  order parameter and the boundary on one scalar, `h_max = 1 − r`.** `FormEntropy.shannon` is
+  `Shannon.ent` of the eigenvalue law (`shannon_eq_ent`). The fold's cost on the spectrum,
+  `log 2 − H(p)`, is `foldCost (h_max)` with `foldCost h = log 2 − h₂(1 − h/2)` (`fold_cost_eq`),
+  strictly decreasing from one bit at a pure state to `0` at `ω`; at `h_max = 0` it is the
+  order parameter of the broken `ℤ/2` and `FoldBit.loss 0 1` (`pure_cost_is_order_parameter`); the
+  qubit fold `(x, y) ↦ (x, x)` costs `foldCost (1 − y) − foldCost (1 − x)` (`qubit_fold_cost`); a
+  point is on the boundary `r = 1 − h` exactly when the fold costs its state what it costs at
+  `h_max = h` (`boundary_iff_cost_eq`), and outside exactly when it costs more
+  (`exterior_iff_cost_gt`).
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.
@@ -512,9 +533,7 @@ Next:
   Markov reduction `q_m` (the Shannon half of `cut_identity`; `Conditional` has the three-variable
   case).
 - The second-order statement `I(1/n² + εt) = n² Q(t) ε² + O(ε³)` with logarithms.
-- The fold as one object: `(1 + η)/2` as an idempotent conditional expectation in `KramersWannier`
-  (`D² = (1+η)T`), `|M|` in the matrix chart, and `FoldBit`'s pinching; the Okada–Tachikawa channel
-  form (arXiv:2403.20062) as a cited statement.
+- `|M|` in the matrix chart as the fourth name of the fold.
 - Prefix-sign transform = Kramers–Wannier on the seams (`Bridges.KramersWannierSeams` exists): read
   the seam cells through it.
 

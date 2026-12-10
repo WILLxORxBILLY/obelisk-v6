@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3367 theorems, 1823 definitions locked, 15 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3393 theorems, 1830 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,9 +24,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1752 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 718 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 726 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 255 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 273 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -20446,6 +20446,10 @@ Definitions locked: `PointedDatum`, `Nontrivial`, `klein`, `CorollaryE`.
 `ObeliskV6/Cited/ZSMV.lean`
 Definitions locked: `Eq_4_4`.
 
+### ObeliskV6.Cited.OkadaTachikawa
+`ObeliskV6/Cited/OkadaTachikawa.lean`
+Definitions locked: `Xop`, `Zop`, `ZZ`, `LocalAction`.
+
 ## Bridges
 
 ### Bridges: the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
@@ -22224,6 +22228,92 @@ Definitions locked: `norm`, `sigma`, `R`, `R2`, `R3`, `Cyl`, `Face`, `idx`, `swa
                       (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) =
                     -1 ∧
                   (ObeliskV6.Forms.PortCrossRatio.Xt.comm ObeliskV6.Forms.PortCrossRatio.Zt).sq < 0
+  ```
+
+### ObeliskV6.Bridges.Information.FoldDefect
+`ObeliskV6/Bridges/Information/FoldDefect.lean`
+Definitions locked: `C`.
+- `ObeliskV6.Bridges.Information.FoldDefect.cond_sq_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.FoldDefect.cond_sq_three :
+    (ObeliskV6.Fusion.KramersWannier.allEq 8
+        (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Bridges.Information.FoldDefect.C 3)
+          (ObeliskV6.Bridges.Information.FoldDefect.C 3))
+        fun (i k : Nat) => 2 * ObeliskV6.Bridges.Information.FoldDefect.C 3 i k) =
+      true
+  ```
+- `ObeliskV6.Bridges.Information.FoldDefect.cond_sq_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.FoldDefect.cond_sq_four :
+    (ObeliskV6.Fusion.KramersWannier.allEq 16
+        (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Bridges.Information.FoldDefect.C 4)
+          (ObeliskV6.Bridges.Information.FoldDefect.C 4))
+        fun (i k : Nat) => 2 * ObeliskV6.Bridges.Information.FoldDefect.C 4 i k) =
+      true
+  ```
+- `ObeliskV6.Bridges.Information.FoldDefect.local_action_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.FoldDefect.local_action_three : ObeliskV6.Cited.OkadaTachikawa.LocalAction 3
+  ```
+- `ObeliskV6.Bridges.Information.FoldDefect.local_action_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.FoldDefect.local_action_four : ObeliskV6.Cited.OkadaTachikawa.LocalAction 4
+  ```
+- `ObeliskV6.Bridges.Information.FoldDefect.erases_Z_three` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.OkadaTachikawa.Zop`)
+
+  ```lean
+  ObeliskV6.Bridges.Information.FoldDefect.erases_Z_three (j : Nat) :
+    j < 3 →
+      (ObeliskV6.Fusion.KramersWannier.allEq 8
+          (ObeliskV6.Fusion.KramersWannier.mul 8
+            (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+              (ObeliskV6.Cited.OkadaTachikawa.Zop j))
+            (ObeliskV6.Fusion.KramersWannier.tr (ObeliskV6.Fusion.KramersWannier.D 3)))
+          fun (x x_1 : Nat) => 0) =
+        true
+  ```
+- `ObeliskV6.Bridges.Information.FoldDefect.erases_Z_four` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.OkadaTachikawa.Zop`)
+
+  ```lean
+  ObeliskV6.Bridges.Information.FoldDefect.erases_Z_four (j : Nat) :
+    j < 4 →
+      (ObeliskV6.Fusion.KramersWannier.allEq 16
+          (ObeliskV6.Fusion.KramersWannier.mul 16
+            (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+              (ObeliskV6.Cited.OkadaTachikawa.Zop j))
+            (ObeliskV6.Fusion.KramersWannier.tr (ObeliskV6.Fusion.KramersWannier.D 4)))
+          fun (x x_1 : Nat) => 0) =
+        true
+  ```
+- `ObeliskV6.Bridges.Information.FoldDefect.eta_same_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.FoldDefect.eta_same_three :
+    ObeliskV6.Fusion.KramersWannier.allEq 8
+        (ObeliskV6.Fusion.KramersWannier.mul 8
+          (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+            (ObeliskV6.Fusion.KramersWannier.eta 3))
+          (ObeliskV6.Fusion.KramersWannier.tr (ObeliskV6.Fusion.KramersWannier.D 3)))
+        (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+          (ObeliskV6.Fusion.KramersWannier.tr (ObeliskV6.Fusion.KramersWannier.D 3))) =
+      true
+  ```
+- `ObeliskV6.Bridges.Information.FoldDefect.eta_same_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.FoldDefect.eta_same_four :
+    ObeliskV6.Fusion.KramersWannier.allEq 16
+        (ObeliskV6.Fusion.KramersWannier.mul 16
+          (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+            (ObeliskV6.Fusion.KramersWannier.eta 4))
+          (ObeliskV6.Fusion.KramersWannier.tr (ObeliskV6.Fusion.KramersWannier.D 4)))
+        (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+          (ObeliskV6.Fusion.KramersWannier.tr (ObeliskV6.Fusion.KramersWannier.D 4))) =
+      true
   ```
 
 ## Analysis
@@ -27758,4 +27848,140 @@ Definitions locked: `realOf`.
           Obelisk.Substrate.axisOp 1 0 =
         -(Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.recouplingOf d s) ↔
       1 / d ^ 2 = (↑(1 / (↑(ObeliskV6.Fusion.ty2.outcomes 2 2) : ℚ)) : ℝ)
+  ```
+
+### ObeliskV6.Analysis.Information.FoldChannel
+`ObeliskV6/Analysis/Information/FoldChannel.lean`
+Definitions locked: `fold`.
+- `ObeliskV6.Analysis.Information.FoldChannel.cond_sq` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FoldChannel.cond_sq.{u_1} {A : Type u_1} [Ring A] (η : A) (h : η * η = 1) :
+    (1 + η) * (1 + η) = 2 * (1 + η)
+  ```
+- `ObeliskV6.Analysis.Information.FoldChannel.fold_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FoldChannel.fold_comm.{u_1} {A : Type u_1} [Ring A] [Algebra ℝ A] (η : A) (h : η * η = 1)
+    (x : A) :
+    η * ObeliskV6.Analysis.Information.FoldChannel.fold η x = ObeliskV6.Analysis.Information.FoldChannel.fold η x * η
+  ```
+- `ObeliskV6.Analysis.Information.FoldChannel.fold_idem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FoldChannel.fold_idem.{u_1} {A : Type u_1} [Ring A] [Algebra ℝ A] (η : A) (h : η * η = 1)
+    (x : A) :
+    ObeliskV6.Analysis.Information.FoldChannel.fold η (ObeliskV6.Analysis.Information.FoldChannel.fold η x) =
+      ObeliskV6.Analysis.Information.FoldChannel.fold η x
+  ```
+- `ObeliskV6.Analysis.Information.FoldChannel.fold_eq_self_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FoldChannel.fold_eq_self_iff.{u_1} {A : Type u_1} [Ring A] [Algebra ℝ A] (η : A)
+    (h : η * η = 1) (x : A) : ObeliskV6.Analysis.Information.FoldChannel.fold η x = x ↔ η * x = x * η
+  ```
+- `ObeliskV6.Analysis.Information.FoldChannel.fold_mul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FoldChannel.fold_mul_left.{u_1} {A : Type u_1} [Ring A] [Algebra ℝ A] (η : A)
+    (_h : η * η = 1) (a x : A) (ha : η * a = a * η) :
+    ObeliskV6.Analysis.Information.FoldChannel.fold η (a * x) = a * ObeliskV6.Analysis.Information.FoldChannel.fold η x
+  ```
+- `ObeliskV6.Analysis.Information.FoldChannel.fold_mul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FoldChannel.fold_mul_right.{u_1} {A : Type u_1} [Ring A] [Algebra ℝ A] (η : A)
+    (_h : η * η = 1) (a x : A) (ha : η * a = a * η) :
+    ObeliskV6.Analysis.Information.FoldChannel.fold η (x * a) = ObeliskV6.Analysis.Information.FoldChannel.fold η x * a
+  ```
+- `ObeliskV6.Analysis.Information.FoldChannel.defect_factors_through_fold` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FoldChannel.defect_factors_through_fold.{u_1} {A : Type u_1} [Ring A] [Algebra ℝ A]
+    (η d d' x : A) (hd : d * η = d) (hd' : η * d' = d') :
+    d * ObeliskV6.Analysis.Information.FoldChannel.fold η x * d' = d * x * d'
+  ```
+- `ObeliskV6.Analysis.Information.FoldChannel.foldBit_is_fold` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FoldChannel.foldBit_is_fold (ρ : Matrix (Fin 2) (Fin 2) ℝ) :
+    ObeliskV6.Analysis.FoldBit.fold ρ = ObeliskV6.Analysis.Information.FoldChannel.fold ObeliskV6.Analysis.FoldBit.Z ρ
+  ```
+
+### ObeliskV6.Analysis.Information.BoundaryEntropy
+`ObeliskV6/Analysis/Information/BoundaryEntropy.lean`
+Definitions locked: `foldCost`.
+- `ObeliskV6.Analysis.Information.BoundaryEntropy.shannon_eq_ent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoundaryEntropy.shannon_eq_ent (r : ℝ) :
+    ObeliskV6.Analysis.Information.FormEntropy.shannon r =
+      ObeliskV6.Analysis.Information.Shannon.ent ![(1 + r) / 2, (1 - r) / 2]
+  ```
+- `ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_eq_shannon` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_eq_shannon (r : ℝ) :
+    ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost (1 - r) =
+      Real.log 2 - ObeliskV6.Analysis.Information.FormEntropy.shannon r
+  ```
+- `ObeliskV6.Analysis.Information.BoundaryEntropy.fold_cost_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoundaryEntropy.fold_cost_eq {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1) :
+    ObeliskV6.Analysis.Information.Shannon.loss ObeliskV6.Analysis.Information.Shannon.forget
+        ![(1 + r) / 2, (1 - r) / 2] =
+      ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost (1 - r)
+  ```
+- `ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_strictAnti` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_strictAnti :
+    StrictAntiOn ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost (Set.Icc 0 1)
+  ```
+- `ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_zero :
+    ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost 0 = Real.log 2
+  ```
+- `ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_one :
+    ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost 1 = 0
+  ```
+- `ObeliskV6.Analysis.Information.BoundaryEntropy.pure_cost_is_order_parameter` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.ZSMV.Eq_4_4`)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoundaryEntropy.pure_cost_is_order_parameter (e : ℕ → ℚ)
+    (he : ObeliskV6.Cited.ZSMV.Eq_4_4 ObeliskV6.Fusion.vec2.size (fun (x : ℕ) => 1) e) :
+    ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost 0 = Real.log (↑(e 0) : ℝ) ∧
+      ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost 0 = ObeliskV6.Analysis.FoldBit.loss 0 1
+  ```
+- `ObeliskV6.Analysis.Information.BoundaryEntropy.qubit_fold_cost` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoundaryEntropy.qubit_fold_cost (x y : ℝ) :
+    ObeliskV6.Analysis.FoldBit.loss x y =
+      ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost (1 - y) -
+        ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost (1 - x)
+  ```
+- `ObeliskV6.Analysis.Information.BoundaryEntropy.boundary_iff_cost_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoundaryEntropy.boundary_iff_cost_eq {Θ : Type} (p : Obelisk.Pt ℝ Θ) (h0 : 0 ≤ p.h)
+    (h1 : p.h < 1) (hr : 0 ≤ p.r) (hr1 : p.r ≤ 1) :
+    Obelisk.OnLateralInterface p ↔
+      ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost (1 - p.r) =
+        ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost p.h
+  ```
+- `ObeliskV6.Analysis.Information.BoundaryEntropy.exterior_iff_cost_gt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoundaryEntropy.exterior_iff_cost_gt {Θ : Type} (p : Obelisk.Pt ℝ Θ) (h0 : 0 ≤ p.h)
+    (h1 : p.h < 1) (hr : 0 ≤ p.r) (hr1 : p.r ≤ 1) :
+    1 - p.h < p.r ↔
+      ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost p.h <
+        ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost (1 - p.r)
   ```
