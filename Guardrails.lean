@@ -189,6 +189,7 @@ import Guardrails.ObeliskV6.Bridges.Games.ComplexPorts
 import Guardrails.ObeliskV6.Bridges.Games.Composition
 import Guardrails.ObeliskV6.Bridges.Games.CrossRatio
 import Guardrails.ObeliskV6.Bridges.Games.GHZ
+import Guardrails.ObeliskV6.Bridges.Games.MagicSquare
 import Guardrails.ObeliskV6.Bridges.Games.ResponseGame
 import Guardrails.ObeliskV6.Bridges.Games.ThreeStrategy
 import Guardrails.ObeliskV6.Bridges.Games.TwoCells

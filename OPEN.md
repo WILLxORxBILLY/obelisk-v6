@@ -758,6 +758,17 @@ Proved (`Obelisk/Readings/Games/`, core only):
   `ghz_isotropic`), real (`ghz_real`: `XZ` on an even number of cells in every element) and
   entangled across all three cells (`ghz_entangled`). Exact certificate `engine/games/ghz.py`: of
   the 135 three-cell Lagrangians, 30 are real and 54 entangled across all three.
+- `ObeliskV6/Bridges/Games/MagicSquare` (**the magic square on the derivation's words**). The
+  square `XI IX XX / IZ ZI ZZ / XZ ZX Q` with the real corner `Q = J ⊗ J = −YY` commutes along every
+  row and column (`rows_commute`, `cols_commute`); rows multiply to `+I, +I, −I` and columns to `+I`
+  (`row_products`, `col_products`): with the real corner the one `−I` moves from a column to a row,
+  and the whole square lives in the real slice. Classical value `8/9` (`classical_eight_of_nine`,
+  all 64 × 64 strategy pairs); on two copies of the real Bell state the square is won with
+  certainty (`quantum_certain`). **The corner is the relation no local game sees**: only `Q` closes
+  the third row (`corner_forced`), and `Q` is no multiple of any product of real local readings
+  (`corner_not_local`, from `TwoCells.tr_Q_kron`): the certain win needs exactly the coordinate that
+  `TwoCells.local_blind` shows every locally played game is blind to. Exact certificate
+  `engine/games/magic_square.py`, in the full gate.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

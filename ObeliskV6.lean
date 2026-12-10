@@ -163,3 +163,4 @@ import ObeliskV6.Bridges.TwistDefects
 import ObeliskV6.Bridges.Games.CHSH
 import ObeliskV6.Bridges.TwistIsing
 import ObeliskV6.Bridges.Games.GHZ
+import ObeliskV6.Bridges.Games.MagicSquare

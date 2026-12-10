@@ -1,0 +1,11 @@
+{
+ "Q_orthogonal_to_local": 1,
+ "classical_max_wins": 8,
+ "commute_failures": 0,
+ "product_failures": 0,
+ "quantum_agree_all": 1,
+ "row3_closers": [
+  "JJ"
+ ],
+ "trQQ": 4
+}

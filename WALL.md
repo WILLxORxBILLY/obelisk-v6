@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4272 theorems, 2444 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4281 theorems, 2454 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1311 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1320 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 415 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -29045,6 +29045,120 @@ Definitions locked: `Xm`, `Zm`, `w3`, `XXX`, `XZZ`, `ZXZ`, `ZZX`, `mv`, `psi`, `
     (ObeliskV6.Bridges.Games.GHZ.ghzL.all fun (v : Nat) =>
         v == 0 || decide (2 ≤ ObeliskV6.Bridges.Games.GHZ.support3 v)) =
       true
+  ```
+
+### ObeliskV6.Bridges.Games.MagicSquare
+`core/ObeliskV6/Bridges/Games/MagicSquare.lean`
+Definitions locked: `I4`, `sq`, `rowW`, `rowSign`, `colSign`, `aliceAns`, `bobAns`, `winsCount`, `mv`, `psi`.
+- `ObeliskV6.Bridges.Games.MagicSquare.rows_commute` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.MagicSquare.rows_commute :
+    ([0, 1, 2].all fun (r : Nat) =>
+        [0, 1, 2].all fun (c : Nat) =>
+          [0, 1, 2].all fun (c' : Nat) =>
+            ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.Games.MagicSquare.rowW r c)
+                (ObeliskV6.Bridges.Games.MagicSquare.rowW r c') ==
+              ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.Games.MagicSquare.rowW r c')
+                (ObeliskV6.Bridges.Games.MagicSquare.rowW r c)) =
+      true
+  ```
+- `ObeliskV6.Bridges.Games.MagicSquare.cols_commute` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.MagicSquare.cols_commute :
+    ([0, 1, 2].all fun (c : Nat) =>
+        [0, 1, 2].all fun (r : Nat) =>
+          [0, 1, 2].all fun (r' : Nat) =>
+            ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.Games.MagicSquare.rowW r c)
+                (ObeliskV6.Bridges.Games.MagicSquare.rowW r' c) ==
+              ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.Games.MagicSquare.rowW r' c)
+                (ObeliskV6.Bridges.Games.MagicSquare.rowW r c)) =
+      true
+  ```
+- `ObeliskV6.Bridges.Games.MagicSquare.row_products` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.MagicSquare.row_products :
+    ObeliskV6.Bridges.ManyCells.mmul
+          (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W 1) (ObeliskV6.Bridges.ManyCells.W 2))
+          (ObeliskV6.Bridges.ManyCells.W 3) =
+        ObeliskV6.Bridges.Games.MagicSquare.I4 ∧
+      ObeliskV6.Bridges.ManyCells.mmul
+            (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W 8) (ObeliskV6.Bridges.ManyCells.W 4))
+            (ObeliskV6.Bridges.ManyCells.W 12) =
+          ObeliskV6.Bridges.Games.MagicSquare.I4 ∧
+        ObeliskV6.Bridges.ManyCells.mmul
+            (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W 9) (ObeliskV6.Bridges.ManyCells.W 6))
+            (ObeliskV6.Bridges.ManyCells.W 15) =
+          ObeliskV6.Bridges.ManyCells.smulM (-1) ObeliskV6.Bridges.Games.MagicSquare.I4
+  ```
+- `ObeliskV6.Bridges.Games.MagicSquare.col_products` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.MagicSquare.col_products :
+    ObeliskV6.Bridges.ManyCells.mmul
+          (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W 1) (ObeliskV6.Bridges.ManyCells.W 8))
+          (ObeliskV6.Bridges.ManyCells.W 9) =
+        ObeliskV6.Bridges.Games.MagicSquare.I4 ∧
+      ObeliskV6.Bridges.ManyCells.mmul
+            (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W 2) (ObeliskV6.Bridges.ManyCells.W 4))
+            (ObeliskV6.Bridges.ManyCells.W 6) =
+          ObeliskV6.Bridges.Games.MagicSquare.I4 ∧
+        ObeliskV6.Bridges.ManyCells.mmul
+            (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W 3) (ObeliskV6.Bridges.ManyCells.W 12))
+            (ObeliskV6.Bridges.ManyCells.W 15) =
+          ObeliskV6.Bridges.Games.MagicSquare.I4
+  ```
+- `ObeliskV6.Bridges.Games.MagicSquare.corner_is_Q` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.MagicSquare.corner_is_Q :
+    ObeliskV6.Bridges.ManyCells.W 15 = ObeliskV6.Bridges.RelationalCoordinate.Q
+  ```
+- `ObeliskV6.Bridges.Games.MagicSquare.classical_eight_of_nine` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.MagicSquare.classical_eight_of_nine :
+    ((List.range 64).all fun (s : Nat) =>
+          (List.range 64).all fun (t : Nat) => decide (ObeliskV6.Bridges.Games.MagicSquare.winsCount s t ≤ 8)) =
+        true ∧
+      ObeliskV6.Bridges.Games.MagicSquare.winsCount 0 0 = 8
+  ```
+- `ObeliskV6.Bridges.Games.MagicSquare.quantum_certain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.MagicSquare.quantum_certain :
+    ([1, 2, 3, 8, 4, 12, 9, 6, 15].all fun (v : Nat) =>
+        ObeliskV6.Bridges.Games.MagicSquare.mv
+            (ObeliskV6.Bridges.ManyCells.kron (ObeliskV6.Bridges.ManyCells.W v) (ObeliskV6.Bridges.ManyCells.W v))
+            ObeliskV6.Bridges.Games.MagicSquare.psi ==
+          ObeliskV6.Bridges.Games.MagicSquare.psi) =
+      true
+  ```
+- `ObeliskV6.Bridges.Games.MagicSquare.corner_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.MagicSquare.corner_forced :
+    List.filter
+        (fun (v : Nat) =>
+          ObeliskV6.Bridges.ManyCells.mmul
+                (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W 9) (ObeliskV6.Bridges.ManyCells.W 6))
+                (ObeliskV6.Bridges.ManyCells.W v) ==
+              ObeliskV6.Bridges.Games.MagicSquare.I4 ||
+            ObeliskV6.Bridges.ManyCells.mmul
+                (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W 9) (ObeliskV6.Bridges.ManyCells.W 6))
+                (ObeliskV6.Bridges.ManyCells.W v) ==
+              ObeliskV6.Bridges.ManyCells.smulM (-1) ObeliskV6.Bridges.Games.MagicSquare.I4)
+        (List.range 16) =
+      [15]
+  ```
+- `ObeliskV6.Bridges.Games.MagicSquare.corner_not_local` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.MagicSquare.corner_not_local (A B : ObeliskV6.Bridges.Games.TwoCells.M2 Rat)
+    (hA : A false true = A true false) (_hB : B false true = B true false) (c : Rat) :
+    ¬∀ (p q : Bool × Bool), ObeliskV6.Bridges.Games.TwoCells.Q p q = c * ObeliskV6.Bridges.Games.TwoCells.kron A B p q
   ```
 
 ## Analysis

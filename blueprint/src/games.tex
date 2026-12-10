@@ -292,3 +292,11 @@ This chapter puts in order the games built on the boundary between the two field
   \uses{thm:gm-chsh, thm:em-lagrangians}
   The real words $XXX$, $XZZ$, $ZXZ$, $ZZX$ commute and $XZZ \cdot ZXZ \cdot ZZX = -XXX$; on their real joint fixed direction three players win Mermin's game with certainty, while no classical strategy wins more than three of four questions. A certain-win advantage needs three cells, not the third generator. The subgroup $\langle XXX, XZZ, ZXZ\rangle$ is a real Lagrangian of three cells, entangled across all three.
 \end{theorem}
+
+\begin{theorem}[The magic square, and its corner]
+  \label{thm:gm-magic-square}
+  \lean{ObeliskV6.Bridges.Games.MagicSquare.rows_commute, ObeliskV6.Bridges.Games.MagicSquare.cols_commute, ObeliskV6.Bridges.Games.MagicSquare.row_products, ObeliskV6.Bridges.Games.MagicSquare.col_products, ObeliskV6.Bridges.Games.MagicSquare.classical_eight_of_nine, ObeliskV6.Bridges.Games.MagicSquare.quantum_certain, ObeliskV6.Bridges.Games.MagicSquare.corner_forced, ObeliskV6.Bridges.Games.MagicSquare.corner_not_local}
+  \leanok
+  \uses{thm:gm-two-cells, thm:gm-ghz, thm:em-relational}
+  The square $XI\ IX\ XX / IZ\ ZI\ ZZ / XZ\ ZX\ J{\otimes}J$ commutes along rows and columns, with rows multiplying to $+I, +I, -I$ and columns to $+I$: it lives in the real slice. Classically at most $8$ of $9$ questions are won; on two real Bell states every question is. Only $J \otimes J$ closes the third row, and it is no multiple of a product of real local readings: the certain win needs the one observable every locally played game is blind to.
+\end{theorem}

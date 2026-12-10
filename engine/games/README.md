@@ -109,3 +109,10 @@ across all three cells (54); the GHZ subgroup `⟨XXX, XZZ, ZXZ⟩` is a real La
 joint fixed direction the four questions of Mermin's game on `X` and `Z` are won with probability
 exactly 1, while every one of the 64 deterministic strategies wins at most 3 of 4. The Lean side is
 `ObeliskV6.Bridges.Games.GHZ`.
+
+`magic_square.py` (integers only) checks `ObeliskV6.Bridges.Games.MagicSquare`: the square
+`XI IX XX / IZ ZI ZZ / XZ ZX Q` (`Q = J ⊗ J`) commutes along every row and column, the rows multiply
+to `+I, +I, −I` and the columns to `+I`; the best of the 64 × 64 deterministic strategy pairs wins 8
+of 9; on two copies of the real Bell state Alice and Bob agree on every word with certainty; of the
+16 two-cell words only `Q` closes the third row, and `Q` is orthogonal to all 9 products of real
+local readings.
