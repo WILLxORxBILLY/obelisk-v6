@@ -230,3 +230,4 @@ import ObeliskV6.Analysis.Memory.DesignGap
 import ObeliskV6.Analysis.Information.OneBitClifford
 import ObeliskV6.Bridges.Information.SeedClifford
 import ObeliskV6.Forms.GramCompletion
+import ObeliskV6.Bridges.SelfDualHolonomy

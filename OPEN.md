@@ -1321,6 +1321,18 @@ Proved:
   Wilczek–Zee constant-projector null control and `ApexReference` run. **Next:** the
   self-dual `SL(2, ℂ)` curvature on the forms with its matrix written out; the Plebański constraints
   as a cited hypothesis; vary the cross-ratio of loops crossing a cut in `EntanglementEquilibrium`.
+- `ObeliskV6/Bridges/SelfDualHolonomy` (Lean core, `ℚ(i)`): **the self-dual curvature on the forms.**
+  Each transport of complex ports is linear (`transport_lin`) with determinant `1`
+  (`det_transport`): in `SL(2, ℂ)`. On the forms `Q ↦ g Q g†` it keeps `det Q`
+  (`transport_keeps_det`), so the light cone and each causal class: the conformal metric is the
+  form every transport keeps, read off rather than put in. It carries null rays `w w†` to
+  `(g w)(g w)†` (`lorentz_outer`). The triangle holonomy's matrix squares to `−1`
+  (`triangle_mat_sq`), so on the forms it is an involution (`triangle_on_forms`) that moves the null
+  ray of `a` onto that of `b` (`triangle_moves_null_ray`); the harmonic square is the identity on
+  the forms (`square_flat_on_forms`). Cited, not stated: Plebański / Capovilla–Dell–Jacobson /
+  Krasnov (a self-dual connection with Plebański-constrained curvature is Einstein), Urbantke (the
+  metric from self-dual 2-forms, here C16). **Next:** the Plebański constraints as a `Cited`
+  hypothesis on a grid of cells; the signed-cycle join once `Forms.SignedCycle` lands.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.

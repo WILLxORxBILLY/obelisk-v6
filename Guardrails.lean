@@ -279,6 +279,7 @@ import Guardrails.ObeliskV6.Bridges.QuaternionClass
 import Guardrails.ObeliskV6.Bridges.ReadingDivides
 import Guardrails.ObeliskV6.Bridges.ReadingShadow
 import Guardrails.ObeliskV6.Bridges.RelationalCoordinate
+import Guardrails.ObeliskV6.Bridges.SelfDualHolonomy
 import Guardrails.ObeliskV6.Bridges.SharedPortShadow
 import Guardrails.ObeliskV6.Bridges.SignedWords
 import Guardrails.ObeliskV6.Bridges.SpinBoundary
