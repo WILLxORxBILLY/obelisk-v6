@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4221 theorems, 2385 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4239 theorems, 2408 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1264 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1278 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 411 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 415 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -28526,6 +28526,180 @@ Definitions locked: `rho`, `hList`, `normMap`, `kerNorm`, `imNorm`, `RhoDatum`, 
     fromGroup ObeliskV6.Bridges.OneFormSandwich.qf
   ```
 
+### ObeliskV6.Bridges.Games.TwoCells
+`core/ObeliskV6/Bridges/Games/TwoCells.lean`
+Definitions locked: `M2`, `M4`, `sumB`, `tr2`, `mul2`, `kron`, `tr4`, `mul4`, `tp4`, `J`, `X`, `Z`, `I2`, `Q`, `piY`, `law`, `phiPlus`, `psiPlus`, `CE`, `coord`, `hawkDove`, `U`.
+- `ObeliskV6.Bridges.Games.TwoCells.tr_Q_kron` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.tr_Q_kron {α : Type} [Lean.Grind.CommRing α]
+    (A B : ObeliskV6.Bridges.Games.TwoCells.M2 α) :
+    ObeliskV6.Bridges.Games.TwoCells.tr4
+        (ObeliskV6.Bridges.Games.TwoCells.mul4 ObeliskV6.Bridges.Games.TwoCells.Q
+          (ObeliskV6.Bridges.Games.TwoCells.kron A B)) =
+      ObeliskV6.Bridges.Games.TwoCells.tr2 (ObeliskV6.Bridges.Games.TwoCells.mul2 ObeliskV6.Bridges.Games.TwoCells.J A) *
+        ObeliskV6.Bridges.Games.TwoCells.tr2 (ObeliskV6.Bridges.Games.TwoCells.mul2 ObeliskV6.Bridges.Games.TwoCells.J B)
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.tr_J_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.tr_J_symm {α : Type} [Lean.Grind.CommRing α]
+    (S : ObeliskV6.Bridges.Games.TwoCells.M2 α) (h : S false true = S true false) :
+    ObeliskV6.Bridges.Games.TwoCells.tr2 (ObeliskV6.Bridges.Games.TwoCells.mul2 ObeliskV6.Bridges.Games.TwoCells.J S) = 0
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.local_blind` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.local_blind {α : Type} [Lean.Grind.CommRing α]
+    (ρ : ObeliskV6.Bridges.Games.TwoCells.M4 α) (ε : α) (A B : ObeliskV6.Bridges.Games.TwoCells.M2 α)
+    (hA : A false true = A true false) (_hB : B false true = B true false) :
+    ObeliskV6.Bridges.Games.TwoCells.tr4
+        (ObeliskV6.Bridges.Games.TwoCells.mul4
+          (fun (p q : Bool × Bool) => ρ p q + ε * ObeliskV6.Bridges.Games.TwoCells.Q p q)
+          (ObeliskV6.Bridges.Games.TwoCells.kron A B)) =
+      ObeliskV6.Bridges.Games.TwoCells.tr4
+        (ObeliskV6.Bridges.Games.TwoCells.mul4 ρ (ObeliskV6.Bridges.Games.TwoCells.kron A B))
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.complex_sees_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.complex_sees_Q :
+    ObeliskV6.Bridges.Games.TwoCells.tr2
+          (ObeliskV6.Bridges.Games.TwoCells.mul2 ObeliskV6.Bridges.Games.TwoCells.J
+            ObeliskV6.Bridges.Games.TwoCells.piY) =
+        { re := 0, im := -1 } ∧
+      ObeliskV6.Bridges.Games.TwoCells.tr4
+          (ObeliskV6.Bridges.Games.TwoCells.mul4 ObeliskV6.Bridges.Games.TwoCells.Q
+            (ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.piY
+              ObeliskV6.Bridges.Games.TwoCells.piY)) =
+        -1
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.product_device` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.product_device (a0 a1 b0 b1 : Rat) :
+    a0 * a0 * (b0 * b0) * (a1 * a1 * (b1 * b1)) - a0 * a0 * (b1 * b1) * (a1 * a1 * (b0 * b0)) = 0
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.bell_coordination` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.bell_coordination :
+    ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.phiPlus false false = 1 / 2 ∧
+      ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.phiPlus true true = 1 / 2 ∧
+        ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.phiPlus false true = 0 ∧
+          ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.phiPlus true false = 0 ∧
+            ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.phiPlus false false *
+                  ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.phiPlus true true -
+                ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.phiPlus false true *
+                  ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.phiPlus true false =
+              1 / 4
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.bell_hawk_dove` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.bell_hawk_dove :
+    ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.psiPlus false true = 1 / 2 ∧
+      ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.psiPlus true false = 1 / 2 ∧
+        ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.psiPlus false false = 0 ∧
+          ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.psiPlus true true = 0 ∧
+            ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.psiPlus false false *
+                  ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.psiPlus true true -
+                ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.psiPlus false true *
+                  ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.psiPlus true false =
+              -(1 / 4)
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.coordination_ce` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.coordination_ce :
+    ObeliskV6.Bridges.Games.TwoCells.CE ObeliskV6.Bridges.Games.TwoCells.coord
+      (ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.phiPlus)
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.hawk_dove_ce` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.hawk_dove_ce :
+    ObeliskV6.Bridges.Games.TwoCells.CE ObeliskV6.Bridges.Games.TwoCells.hawkDove
+      (ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.psiPlus)
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.classical_reaches` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.classical_reaches (a b : Bool) :
+    (ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.phiPlus a b =
+        (1 / 2 * if (a, b) = (false, false) then 1 else 0) + 1 / 2 * if (a, b) = (true, true) then 1 else 0) ∧
+      ObeliskV6.Bridges.Games.TwoCells.law ObeliskV6.Bridges.Games.TwoCells.psiPlus a b =
+        (1 / 2 * if (a, b) = (false, true) then 1 else 0) + 1 / 2 * if (a, b) = (true, false) then 1 else 0
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.chsh_classical` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.chsh_classical (a0 a1 b0 b1 : Bool) :
+    have v := fun (b : Bool) => if b = true then 1 else -1;
+    (v a0 * (v b0 + v b1) + v a1 * (v b0 - v b1)) * (v a0 * (v b0 + v b1) + v a1 * (v b0 - v b1)) = 4
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.chsh_real_bell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.chsh_real_bell :
+    have ρ := fun (p q : Bool × Bool) =>
+      ObeliskV6.Bridges.Games.TwoCells.phiPlus p * ObeliskV6.Bridges.Games.TwoCells.phiPlus q / 2;
+    have ZZ :=
+      ObeliskV6.Bridges.Games.TwoCells.tr4
+        (ObeliskV6.Bridges.Games.TwoCells.mul4 ρ
+          (ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.Z ObeliskV6.Bridges.Games.TwoCells.Z));
+    have XX :=
+      ObeliskV6.Bridges.Games.TwoCells.tr4
+        (ObeliskV6.Bridges.Games.TwoCells.mul4 ρ
+          (ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.X ObeliskV6.Bridges.Games.TwoCells.X));
+    have ZX :=
+      ObeliskV6.Bridges.Games.TwoCells.tr4
+        (ObeliskV6.Bridges.Games.TwoCells.mul4 ρ
+          (ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.Z ObeliskV6.Bridges.Games.TwoCells.X));
+    have XZ :=
+      ObeliskV6.Bridges.Games.TwoCells.tr4
+        (ObeliskV6.Bridges.Games.TwoCells.mul4 ρ
+          (ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.X ObeliskV6.Bridges.Games.TwoCells.Z));
+    ZZ = 1 ∧
+      XX = 1 ∧
+        ZX = 0 ∧
+          XZ = 0 ∧
+            ZZ + ZX + (ZZ - ZX) + (XZ + XX) - (XZ - XX) = 4 ∧
+              (ObeliskV6.Bridges.Games.TwoCells.mul2
+                  (fun (i k : Bool) => ObeliskV6.Bridges.Games.TwoCells.Z i k + ObeliskV6.Bridges.Games.TwoCells.X i k)
+                  fun (i k : Bool) => ObeliskV6.Bridges.Games.TwoCells.Z i k + ObeliskV6.Bridges.Games.TwoCells.X i k) =
+                fun (i k : Bool) => 2 * ObeliskV6.Bridges.Games.TwoCells.I2 i k
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.coupling_reads_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.coupling_reads_Q {α : Type} [Lean.Grind.CommRing α] (c s : α) :
+    ObeliskV6.Bridges.Games.TwoCells.mul4
+        (ObeliskV6.Bridges.Games.TwoCells.mul4 (ObeliskV6.Bridges.Games.TwoCells.U c s)
+          ObeliskV6.Bridges.Games.TwoCells.Q)
+        (ObeliskV6.Bridges.Games.TwoCells.tp4 (ObeliskV6.Bridges.Games.TwoCells.U c s)) =
+      fun (p q : Bool × Bool) =>
+      (c * c - s * s) * ObeliskV6.Bridges.Games.TwoCells.Q p q -
+        2 * c * s *
+          ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.I2 ObeliskV6.Bridges.Games.TwoCells.Z p q
+  ```
+- `ObeliskV6.Bridges.Games.TwoCells.coupled_bias` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoCells.coupled_bias {α : Type} [Lean.Grind.CommRing α] (c s σ : α) :
+    ObeliskV6.Bridges.Games.TwoCells.tr4
+        (ObeliskV6.Bridges.Games.TwoCells.mul4
+          (fun (p q : Bool × Bool) =>
+            (c * c - s * s) * (σ * ObeliskV6.Bridges.Games.TwoCells.Q p q) -
+              2 * c * s *
+                (σ *
+                  ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.I2
+                    ObeliskV6.Bridges.Games.TwoCells.Z p q))
+          (ObeliskV6.Bridges.Games.TwoCells.kron ObeliskV6.Bridges.Games.TwoCells.I2
+            ObeliskV6.Bridges.Games.TwoCells.Z)) =
+      -(2 * c * s * σ) * 4
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -35332,4 +35506,37 @@ Definitions locked: `evenLaw`, `credit`.
 
   ```lean
   ObeliskV6.Analysis.Games.collision_half_iff (m : ℝ) : m * m + (1 - m) * (1 - m) = 1 / 2 ↔ m = 1 / 2
+  ```
+
+### ObeliskV6.Analysis.Games.CouplingValue
+`ObeliskV6/Analysis/Games/CouplingValue.lean`
+Definitions locked: `couplingLaw`.
+- `ObeliskV6.Analysis.Games.couplingLaw_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.couplingLaw_pos (β : ℝ) (h1 : β < 1) (h2 : -1 < β) (z : Fin 2 × Fin 2) :
+    0 < ObeliskV6.Analysis.Games.couplingLaw β z
+  ```
+- `ObeliskV6.Analysis.Games.couplingLaw_grand` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.couplingLaw_grand (β : ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.grand (ObeliskV6.Analysis.Games.couplingLaw β) = 1
+  ```
+- `ObeliskV6.Analysis.Games.coupling_value` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.coupling_value (β : ℝ) (h1 : β < 1) (h2 : -1 < β) (o : Fin 2 → ℝ)
+    (ho : ∀ (i : Fin 2), 0 < o i) :
+    ObeliskV6.Analysis.Games.informedGrowth (ObeliskV6.Analysis.Games.couplingLaw β) o -
+        ObeliskV6.Analysis.Games.growth
+          (ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.couplingLaw β)) o
+          (ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.couplingLaw β)) =
+      ObeliskV6.Analysis.Information.Shannon.sharedInfo (ObeliskV6.Analysis.Games.couplingLaw β)
+  ```
+- `ObeliskV6.Analysis.Games.coupling_value_pos_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.coupling_value_pos_iff (β : ℝ) (h1 : β < 1) (h2 : -1 < β) :
+    0 < ObeliskV6.Analysis.Information.Shannon.sharedInfo (ObeliskV6.Analysis.Games.couplingLaw β) ↔ β ≠ 0
   ```

@@ -264,3 +264,13 @@ This chapter puts in order the games built on the boundary between the two field
   \uses{thm:gm-response, thm:gm-cubic, thm:gm-credit}
   A population of two responses has collision $\tfrac12 + 2(s - \tfrac12)^2$: every path from identity to harmonic crosses one bit. Each replicator step multiplies the odds by $a/b$, so selection crosses from every mixed start within a bounded number of steps but cannot leave the pure identity state. With a reward $\lambda$ for matching another responder, $\lambda^2(p+q)^2 = (2C-1)(p-q)^2$, and one bit is the harmonic point $\chi = -1$. A bettor on the majority earns $D((m,1-m)\,\|\,(\tfrac12,\tfrac12))$, nothing at one bit (Mathlib).
 \end{theorem}
+
+\section{Games on two cells}
+
+\begin{theorem}[The relation no local game sees, correlation devices, and the coupling]
+  \label{thm:gm-two-cells}
+  \lean{ObeliskV6.Bridges.Games.TwoCells.tr_Q_kron, ObeliskV6.Bridges.Games.TwoCells.local_blind, ObeliskV6.Bridges.Games.TwoCells.complex_sees_Q, ObeliskV6.Bridges.Games.TwoCells.product_device, ObeliskV6.Bridges.Games.TwoCells.bell_coordination, ObeliskV6.Bridges.Games.TwoCells.coordination_ce, ObeliskV6.Bridges.Games.TwoCells.classical_reaches, ObeliskV6.Bridges.Games.TwoCells.chsh_classical, ObeliskV6.Bridges.Games.TwoCells.chsh_real_bell, ObeliskV6.Bridges.Games.TwoCells.coupling_reads_Q, ObeliskV6.Analysis.Games.coupling_value, ObeliskV6.Analysis.Games.coupling_value_pos_iff}
+  \leanok
+  \uses{thm:em-relational, thm:em-lagrangians, thm:gm-kelly, thm:gm-port-kelly}
+  $J \otimes J$ is invisible to every game played with real local readings, and a local $Y$ reading sees it in the $3{+}1$ case. Entangled devices reach correlated equilibria that product devices do not, but shared classical randomness reaches them too; entanglement beats it only with inputs (CHSH, $2\sqrt2$ already in the real slice). The coupling $cI + s(J \otimes X)$ turns $J \otimes J$ into a local bias $2cs$, worth exactly the shared information it creates, positive exactly when the coupling turns (Mathlib).
+\end{theorem}

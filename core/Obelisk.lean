@@ -210,3 +210,4 @@ import ObeliskV6.Bridges.Games.ResponseGame
 import ObeliskV6.Bridges.ToricDatum
 import ObeliskV6.Cited.PointedBraided
 import ObeliskV6.Bridges.ToricAction
+import ObeliskV6.Bridges.Games.TwoCells

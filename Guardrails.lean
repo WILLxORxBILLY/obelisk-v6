@@ -116,6 +116,7 @@ import Guardrails.ObeliskV6.Analysis.BetheCited
 import Guardrails.ObeliskV6.Analysis.BetheCycle
 import Guardrails.ObeliskV6.Analysis.BetheN
 import Guardrails.ObeliskV6.Analysis.FoldBit
+import Guardrails.ObeliskV6.Analysis.Games.CouplingValue
 import Guardrails.ObeliskV6.Analysis.Games.Credit
 import Guardrails.ObeliskV6.Analysis.Games.CubicEntropy
 import Guardrails.ObeliskV6.Analysis.Games.Kelly
@@ -188,6 +189,7 @@ import Guardrails.ObeliskV6.Bridges.Games.Composition
 import Guardrails.ObeliskV6.Bridges.Games.CrossRatio
 import Guardrails.ObeliskV6.Bridges.Games.ResponseGame
 import Guardrails.ObeliskV6.Bridges.Games.ThreeStrategy
+import Guardrails.ObeliskV6.Bridges.Games.TwoCells
 import Guardrails.ObeliskV6.Bridges.HermitianBoundary
 import Guardrails.ObeliskV6.Bridges.Information.ChiSquare
 import Guardrails.ObeliskV6.Bridges.Information.CrossRatioOdds

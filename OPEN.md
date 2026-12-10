@@ -713,6 +713,25 @@ Proved (`Obelisk/Readings/Games/`, core only):
   `D((m, 1 − m) ‖ (½, ½))` (`majority_credit`), zero exactly at `m = ½` (`majority_credit_zero_iff`),
   which for the two-point law is collision `½` (`collision_half_iff`): at one bit the majority is
   worth nothing. Exact certificate `engine/games/response_game.py`, in the full gate.
+- `ObeliskV6/Bridges/Games/TwoCells` (**games on two cells**; join with `Bridges.ManyCells` and
+  `Bridges.RelationalCoordinate`). **`J ⊗ J` is invisible to every game played locally** (real
+  slice): `tr(Q(A ⊗ B)) = tr(JA) tr(JB)` and `tr(JS) = 0` for symmetric `S` (`tr_Q_kron`,
+  `tr_J_symm`), so every joint reading of real local effects is the same for preparations that
+  differ by a multiple of `Q` (`local_blind`). In the 3+1 case a local `Y` reading on each cell
+  sees it (`complex_sees_Q`: `tr(Q(Π ⊗ Π)) = −1` for `Π = (I + Y)/2`). **Correlation devices**: a
+  product state read locally gives a product law (`product_device`); the Bell states give the fair
+  coordination and fair hawk–dove laws (`P₀₀P₁₁ − P₀₁P₁₀ = ±¼`, `bell_coordination`,
+  `bell_hawk_dove`), correlated equilibria (`coordination_ce`, `hawk_dove_ce`) that no product
+  device reaches; **shared classical randomness reaches them too** (`classical_reaches`), so for
+  games with no inputs entanglement adds nothing beyond a shared coin, in the real slice and in the
+  3+1 case. **With inputs it does**: CHSH is `±2` on every classical assignment (`chsh_classical`)
+  and `4/√2 = 2√2` on the real Bell state with real observables (`chsh_real_bell`). **The coupling
+  as a move**: `U = cI + s(J ⊗ X)` sends `Q` to `(c² − s²)Q − 2cs(I ⊗ Z)` (`coupling_reads_Q`), so
+  the two preparations `(I ± Q)/4` become a local `Z` bias `∓2cs` (`coupled_bias`).
+  `ObeliskV6/Analysis/Games/CouplingValue` (Mathlib): the move is worth exactly the shared
+  information of the coupled reading with the preparation (`coupling_value`), positive exactly
+  when the coupling turns (`coupling_value_pos_iff`); it pays exactly when that exceeds its cost.
+  Exact certificate `engine/games/two_cells.py`, in the full gate.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

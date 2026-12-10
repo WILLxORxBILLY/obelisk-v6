@@ -1,0 +1,11 @@
+{
+ "Y_sees_Q": 1,
+ "bell_failures": 0,
+ "blind_failures": 0,
+ "blind_samples": 300,
+ "coupled_mean_failures": 0,
+ "coupling_failures": 0,
+ "orthogonality_failures": 0,
+ "product_failures": 0,
+ "uncoupled_differ": 0
+}

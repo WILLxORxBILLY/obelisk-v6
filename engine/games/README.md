@@ -87,3 +87,11 @@ conjugation as the strict maximum (the unique stable response); at the sharp wit
 is a strict maximum; two-response replicator runs multiply the odds by `a/b`, cross the even mix
 within the proved number of steps and never go below collision `1/2`; and the coordination game
 has `λ²(p + q)² = (2C − 1)(p − q)²`, cross-ratio `−1` at one bit.
+
+`two_cells.py` (fractions, and Gaussian rationals for the `Y` reading) checks
+`ObeliskV6.Bridges.Games.TwoCells`: random symmetric two-cell matrices shifted by `ε Q` give the same
+value on every real symmetric local effect; the Hermitian effect `(I + Y)/2` on each cell sees `Q`
+(`tr = −1`); product states read in rational orthonormal bases give product laws and the Bell
+states give `P₀₀P₁₁ − P₀₁P₁₀ = ±1/4`; the coupling `cI + s(J ⊗ X)` is orthogonal on the rational unit
+circle, sends `Q` to `(c² − s²)Q − 2cs(I ⊗ Z)`, and makes the two preparations `(I ± Q)/4`, equal on
+every local reading before, differ by `4cs` in the mean of `I ⊗ Z` after.
