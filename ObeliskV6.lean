@@ -242,3 +242,5 @@ import ObeliskV6.Analysis.Tunnelling
 import ObeliskV6.Bridges.Games.CycleGame
 import ObeliskV6.Analysis.Games.TwoPortGluingReal
 import ObeliskV6.Analysis.Games.Rigidity
+import ObeliskV6.Cited.PointedMorita
+import ObeliskV6.Bridges.QuaternionFourClass

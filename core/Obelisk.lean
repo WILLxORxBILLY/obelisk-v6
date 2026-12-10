@@ -273,3 +273,5 @@ import ObeliskV6.Bridges.ClassicalCrossing
 import ObeliskV6.Forms.QubitPortBound
 import ObeliskV6.Bridges.Information.MemoryInvariant
 import ObeliskV6.Bridges.Games.CycleGame
+import ObeliskV6.Cited.PointedMorita
+import ObeliskV6.Bridges.QuaternionFourClass

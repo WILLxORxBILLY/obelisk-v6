@@ -285,6 +285,7 @@ import Guardrails.ObeliskV6.Bridges.PermanentBridge
 import Guardrails.ObeliskV6.Bridges.PlanarCode
 import Guardrails.ObeliskV6.Bridges.PortTransport
 import Guardrails.ObeliskV6.Bridges.QuaternionClass
+import Guardrails.ObeliskV6.Bridges.QuaternionFourClass
 import Guardrails.ObeliskV6.Bridges.ReadingDivides
 import Guardrails.ObeliskV6.Bridges.ReadingShadow
 import Guardrails.ObeliskV6.Bridges.RelationalCoordinate
@@ -315,6 +316,7 @@ import Guardrails.ObeliskV6.Cited.LocalTomography
 import Guardrails.ObeliskV6.Cited.OkadaTachikawa
 import Guardrails.ObeliskV6.Cited.OneFormDefects
 import Guardrails.ObeliskV6.Cited.PointedBraided
+import Guardrails.ObeliskV6.Cited.PointedMorita
 import Guardrails.ObeliskV6.Cited.PremetricLightCone
 import Guardrails.ObeliskV6.Cited.TwistDefects
 import Guardrails.ObeliskV6.Cited.ZSMV
