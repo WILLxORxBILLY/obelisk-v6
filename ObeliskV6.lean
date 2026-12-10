@@ -182,3 +182,4 @@ import ObeliskV6.Bridges.EnergyOrientation
 import ObeliskV6.Bridges.Information.VacuumWords
 import ObeliskV6.Analysis.Information.FiniteWedge
 import ObeliskV6.Bridges.NullEnergy
+import ObeliskV6.Bridges.ConeSign

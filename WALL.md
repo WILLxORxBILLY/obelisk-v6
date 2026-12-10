@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4522 theorems, 2588 definitions locked, 24 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4549 theorems, 2617 definitions locked, 24 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1897 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1446 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1473 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 473 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -30763,6 +30763,205 @@ Definitions locked: `boostF`, `Pplus`, `Pminus`, `P0`.
                     a * a * ObeliskV6.Bridges.NullEnergy.Pplus F ∧
                   ObeliskV6.Bridges.NullEnergy.Pminus (ObeliskV6.Bridges.NullEnergy.boostF a a' F) =
                     a' * a' * ObeliskV6.Bridges.NullEnergy.Pminus F
+  ```
+
+### ObeliskV6.Bridges.ConeSign
+`core/ObeliskV6/Bridges/ConeSign.lean`
+Definitions locked: `Pt`, `conj`, `cPair`, `fPair`, `K`, `chi`, `outside`, `inside`, `bsign`, `bmul`, `Fhat`, `chat`, `planes`, `shared`, `Quad2`, `Lin2`, `lmul`, `qadd`, `e2`, `tangent`, `restrict`, `lk`, `qf`, `dmul`, `ext`, `cubic`, `par`, `vadd`, `symCubic`.
+- `ObeliskV6.Bridges.ConeSign.sq_pos'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.sq_pos' (x : Rat) (hx : x ≠ 0) : 0 < x * x
+  ```
+- `ObeliskV6.Bridges.ConeSign.real_pair_fixed` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.real_pair_fixed (x y : Rat) :
+    ObeliskV6.Bridges.ConeSign.cPair ((x, 0), y, 0) = ((x, 0), y, 0)
+  ```
+- `ObeliskV6.Bridges.ConeSign.conj_pair_swapped` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.conj_pair_swapped (u : ObeliskV6.Bridges.ConeSign.Pt) :
+    ObeliskV6.Bridges.ConeSign.cPair (u, ObeliskV6.Bridges.ConeSign.conj u) =
+      ObeliskV6.Bridges.ConeSign.fPair (u, ObeliskV6.Bridges.ConeSign.conj u)
+  ```
+- `ObeliskV6.Bridges.ConeSign.fixed_iff_real` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.fixed_iff_real (u v : ObeliskV6.Bridges.ConeSign.Pt) :
+    ObeliskV6.Bridges.ConeSign.cPair (u, v) = (u, v) ↔ u.snd = 0 ∧ v.snd = 0
+  ```
+- `ObeliskV6.Bridges.ConeSign.swapped_iff_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.swapped_iff_conj (u v : ObeliskV6.Bridges.ConeSign.Pt) :
+    ObeliskV6.Bridges.ConeSign.cPair (u, v) = ObeliskV6.Bridges.ConeSign.fPair (u, v) ↔
+      v = ObeliskV6.Bridges.ConeSign.conj u
+  ```
+- `ObeliskV6.Bridges.ConeSign.real_pair_disc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.real_pair_disc (x₁ x₂ : Rat) (h : x₁ ≠ x₂) : 0 < (x₁ + x₂) * (x₁ + x₂) - 4 * (x₁ * x₂)
+  ```
+- `ObeliskV6.Bridges.ConeSign.conj_pair_disc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.conj_pair_disc (x y : Rat) (h : y ≠ 0) : 2 * x * (2 * x) - 4 * (x * x + y * y) < 0
+  ```
+- `ObeliskV6.Bridges.ConeSign.ordering_ratio` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.ordering_ratio (t : Int) (ht : t = 1 ∨ t = -1) :
+    ObeliskV6.Bridges.ConeSign.chi (-1) t ObeliskV6.Bridges.ConeSign.inside =
+      -ObeliskV6.Bridges.ConeSign.chi (-1) t ObeliskV6.Bridges.ConeSign.outside
+  ```
+- `ObeliskV6.Bridges.ConeSign.ordering_line` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.ordering_line :
+    ObeliskV6.Bridges.ConeSign.chi (-1) 1 ObeliskV6.Bridges.ConeSign.outside = 1 ∧
+      ObeliskV6.Bridges.ConeSign.chi (-1) 1 ObeliskV6.Bridges.ConeSign.inside = -1
+  ```
+- `ObeliskV6.Bridges.ConeSign.quaternion_lift` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.quaternion_lift :
+    ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.Fhat ObeliskV6.Bridges.ConeSign.Fhat = (-1, 0) ∧
+      ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.chat ObeliskV6.Bridges.ConeSign.chat = (-1, 0) ∧
+        ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.Fhat ObeliskV6.Bridges.ConeSign.chat =
+            (-1 * (ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.chat ObeliskV6.Bridges.ConeSign.Fhat).fst,
+              (ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.chat ObeliskV6.Bridges.ConeSign.Fhat).snd) ∧
+          ObeliskV6.Bridges.ConeSign.bmul
+                (ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.Fhat ObeliskV6.Bridges.ConeSign.chat)
+                (ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.Fhat ObeliskV6.Bridges.ConeSign.chat) =
+              (-1, 0) ∧
+            (ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.Fhat ObeliskV6.Bridges.ConeSign.chat).snd = 6
+  ```
+- `ObeliskV6.Bridges.ConeSign.planes_anticommute_iff` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.planes_anticommute_iff (P : Nat) :
+    P ∈ ObeliskV6.Bridges.ConeSign.planes →
+      ∀ (Q : Nat),
+        Q ∈ ObeliskV6.Bridges.ConeSign.planes →
+          (ObeliskV6.Bridges.ConeSign.bmul (1, P) (1, Q) =
+              (-1 * (ObeliskV6.Bridges.ConeSign.bmul (1, Q) (1, P)).fst,
+                (ObeliskV6.Bridges.ConeSign.bmul (1, Q) (1, P)).snd) ↔
+            ObeliskV6.Bridges.ConeSign.shared P Q = 1)
+  ```
+- `ObeliskV6.Bridges.ConeSign.w2_tangent` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.w2_tangent :
+    ObeliskV6.Bridges.ConeSign.e2 ObeliskV6.Bridges.ConeSign.tangent = (true, true, true)
+  ```
+- `ObeliskV6.Bridges.ConeSign.w2_irreducible` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.w2_irreducible (p₁ p₂ q₁ q₂ : Bool) :
+    ObeliskV6.Bridges.ConeSign.lmul (p₁, p₂) (q₁, q₂) ≠ (true, true, true)
+  ```
+- `ObeliskV6.Bridges.ConeSign.w2_restrictions` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.w2_restrictions :
+    ObeliskV6.Bridges.ConeSign.restrict (true, true, true) (true, false) = true ∧
+      ObeliskV6.Bridges.ConeSign.restrict (true, true, true) (false, true) = true ∧
+        ObeliskV6.Bridges.ConeSign.restrict (true, true, true) (true, true) = true
+  ```
+- `ObeliskV6.Bridges.ConeSign.dihedral_restrictions` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.dihedral_restrictions :
+    ObeliskV6.Bridges.ConeSign.restrict (false, true, false) (true, false) = false ∧
+      ObeliskV6.Bridges.ConeSign.restrict (false, true, false) (false, true) = false ∧
+        ObeliskV6.Bridges.ConeSign.restrict (false, true, false) (true, true) = true
+  ```
+- `ObeliskV6.Bridges.ConeSign.qf_refines` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.qf_refines (x y : Fin 4) :
+    (ObeliskV6.Bridges.ConeSign.qf (x + y) + 16 - ObeliskV6.Bridges.ConeSign.qf x - ObeliskV6.Bridges.ConeSign.qf y) % 8 =
+      2 * ObeliskV6.Bridges.ConeSign.lk x y % 8
+  ```
+- `ObeliskV6.Bridges.ConeSign.lk_nondegenerate` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.lk_nondegenerate (x : Fin 4) : (∀ (y : Fin 4), ObeliskV6.Bridges.ConeSign.lk x y = 0) → x = 0
+  ```
+- `ObeliskV6.Bridges.ConeSign.central_fermion` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.central_fermion : ObeliskV6.Bridges.ConeSign.qf 2 = 4
+  ```
+- `ObeliskV6.Bridges.ConeSign.doubled_boson` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.doubled_boson :
+    (ObeliskV6.Bridges.ConeSign.qf 2 + (8 - ObeliskV6.Bridges.ConeSign.qf 2)) % 8 = 0
+  ```
+- `ObeliskV6.Bridges.ConeSign.central_character` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.central_character (x : Fin 4) : ObeliskV6.Bridges.ConeSign.lk 2 x = 2 * ((↑x : Nat) % 2)
+  ```
+- `ObeliskV6.Bridges.ConeSign.two_extensions` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.two_extensions :
+    (∀ (k : Fin 4) (s : Bool) (k' : Fin 4) (s' : Bool),
+        ObeliskV6.Bridges.ConeSign.ext 1 (ObeliskV6.Bridges.ConeSign.dmul (k, s) (k', s')) =
+          ObeliskV6.Bridges.ConeSign.ext 1 (k, s) * ObeliskV6.Bridges.ConeSign.ext 1 (k', s')) ∧
+      ∀ (k : Fin 4) (s : Bool) (k' : Fin 4) (s' : Bool),
+        ObeliskV6.Bridges.ConeSign.ext (-1) (ObeliskV6.Bridges.ConeSign.dmul (k, s) (k', s')) =
+          ObeliskV6.Bridges.ConeSign.ext (-1) (k, s) * ObeliskV6.Bridges.ConeSign.ext (-1) (k', s')
+  ```
+- `ObeliskV6.Bridges.ConeSign.cubic_neutral` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.cubic_neutral (a b c : Bool) :
+    a = false ∨ b = false ∨ c = false → ObeliskV6.Bridges.ConeSign.cubic a b c = false
+  ```
+- `ObeliskV6.Bridges.ConeSign.cubic_odd` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.cubic_odd : ObeliskV6.Bridges.ConeSign.cubic true true true = true
+  ```
+- `ObeliskV6.Bridges.ConeSign.symCubic_cocycle` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.symCubic_cocycle (w₁ w₂ x₁ x₂ y₁ y₂ z₁ z₂ : Bool) :
+    have w := (w₁, w₂);
+    have x := (x₁, x₂);
+    have y := (y₁, y₂);
+    have z := (z₁, z₂);
+    (ObeliskV6.Bridges.ConeSign.symCubic x y z ^^
+          ObeliskV6.Bridges.ConeSign.symCubic w (ObeliskV6.Bridges.ConeSign.vadd x y) z ^^
+        (ObeliskV6.Bridges.ConeSign.symCubic w x y ^^
+          (ObeliskV6.Bridges.ConeSign.symCubic (ObeliskV6.Bridges.ConeSign.vadd w x) y z ^^
+            ObeliskV6.Bridges.ConeSign.symCubic w x (ObeliskV6.Bridges.ConeSign.vadd y z)))) =
+      false
+  ```
+- `ObeliskV6.Bridges.ConeSign.symCubic_exchange` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.symCubic_exchange (x₁ x₂ y₁ y₂ z₁ z₂ : Bool) :
+    ObeliskV6.Bridges.ConeSign.symCubic (x₂, x₁) (y₂, y₁) (z₂, z₁) =
+      ObeliskV6.Bridges.ConeSign.symCubic (x₁, x₂) (y₁, y₂) (z₁, z₂)
+  ```
+- `ObeliskV6.Bridges.ConeSign.symCubic_single` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.symCubic_single (a b c : Bool) :
+    ObeliskV6.Bridges.ConeSign.symCubic (a, false) (b, false) (c, false) = ObeliskV6.Bridges.ConeSign.cubic a b c ∧
+      ObeliskV6.Bridges.ConeSign.symCubic (false, a) (false, b) (false, c) = ObeliskV6.Bridges.ConeSign.cubic a b c
+  ```
+- `ObeliskV6.Bridges.ConeSign.symCubic_diagonal` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeSign.symCubic_diagonal (a b c : Bool) :
+    ObeliskV6.Bridges.ConeSign.symCubic (a, a) (b, b) (c, c) = false
   ```
 
 ## Analysis
