@@ -1775,6 +1775,29 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   §XI.I.2, quoted from the PDF): gauging the mirror gives `Ising ⊠ Ising‾` for `κ_σ = 1` and
   `SU(2)₂ ⊠ SU(2)₂‾` for `κ_σ = −1`. **Next:** the nine gauged anyons and their Lagrangian
   algebras against the derivation's Lagrangians.
+- **The coherence sign on the cone** (`Bridges.ConeSign`). On a pair of root lines, conjugation
+  fixes the ordered pair outside the cone (positive discriminant) and exchanges it inside (negative
+  discriminant). On the ordering line, the sign line of the ordered cover, the inside eigenvalue
+  over the outside one is `−1` for both extensions (`ordering_ratio`). At a real diagonal point the
+  spin lifts of exchange and conjugation are `e₃e₄`, `e₂e₄`: quaternionic (`quaternion_lift`), with
+  `w₂ = a² + ab + b²` irreducible over `𝔽₂` (`w2_tangent`, `w2_irreducible`). The normal link is
+  `L(4,1)`. On its `ℤ/4` the linking form is `xy/4`, refined by the lattice `[4]` to `q = x²/8`
+  (`qf_refines`). The central winding is a fermion (`central_fermion`) and a boson after mirror
+  doubling (`doubled_boson`). Its character is `(−1)^x` (`central_character`), with two
+  extensions over reflection (`two_extensions`).
+  **Next:** cite the Thom isomorphism and the self-intersection formula. With them, the module's
+  §5 derivation becomes a theorem: `H³(𝒴, 𝒰; U(1)) ≅ ℤ/2`, the Gysin image of the sign character is
+  `(−1)^{a³}`, and the cubic response equals the sign holonomy `(−1)^{∫_Z a}` along the curve where
+  a configuration meets the cone. Then build a finite check of `ℝP³` with a cubic of `−1`.
+- **The central winding condenses in the mirror double** (`Bridges.WindingCondensate`). On `ℤ/4`,
+  each odd `k` gives a form `q = k x²/8` refining the linking form, and the central winding `2` is a
+  fermion in each (`central_fermion_all`). In the field and its mirror, `(2, 2)` is a boson
+  (`diagonal_boson`). `H^⊥` is the eight same-parity pairs (`perp_iff`), and `H^⊥/H` with the
+  induced form is the toric code's metric group for every `k` (`condensed_is_toric`,
+  `toQuot_hom`, `toQuot_kernel`). The sectors whose twist depends on the refinement are exactly the
+  confined ones (`sensitive_iff_confined`). **Next:** the equivariant lift of the condensate under
+  winding reversal. That reversal induces `e ↔ m` on `H^⊥/H`, and the Frobenius–Schur sign lives
+  in the lift.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality

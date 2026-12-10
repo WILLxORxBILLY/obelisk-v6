@@ -268,6 +268,7 @@ import Guardrails.ObeliskV6.Bridges.TwistIsing
 import Guardrails.ObeliskV6.Bridges.TwoCategory
 import Guardrails.ObeliskV6.Bridges.TwoCategoryDatum
 import Guardrails.ObeliskV6.Bridges.UnitaryShadow
+import Guardrails.ObeliskV6.Bridges.WindingCondensate
 import Guardrails.ObeliskV6.Cited.ENO
 import Guardrails.ObeliskV6.Cited.EnergySign
 import Guardrails.ObeliskV6.Cited.FusionExtensions

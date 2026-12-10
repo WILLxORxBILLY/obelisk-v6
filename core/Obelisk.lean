@@ -247,3 +247,4 @@ import ObeliskV6.Bridges.MirrorExtension
 import ObeliskV6.Bridges.MirrorTwoCategory
 import ObeliskV6.Bridges.ConeField
 import ObeliskV6.Bridges.NullVacuum
+import ObeliskV6.Bridges.WindingCondensate
