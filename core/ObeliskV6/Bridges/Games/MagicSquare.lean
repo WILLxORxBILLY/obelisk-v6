@@ -41,6 +41,16 @@ on the shared cell.
   can see. **The certain win of the square needs the one observable local games cannot see.**
 
 Exact certificate: `engine/games/magic_square.py`.
+
+**Prior work.** The magic square is Mermin, Phys. Rev. Lett. 65 (1990) 3373 and Peres, Phys. Lett.
+A 151 (1990) 107; its classical value `8/9` and certain quantum win are in Brassard, Broadbent,
+Tapp, Found. Phys. 35 (2005) 1877 (arXiv:quant-ph/0407221); that the square lives on two rebits is
+Delfosse, Allard Guerin, Bian, Raussendorf, Phys. Rev. X 5 (2015) 021003 (arXiv:1409.5170); and
+that `Y ⊗ Y` is the one two-rebit direction local real measurements miss is Hardy and Wootters,
+Found. Phys. 42 (2012) 454 (arXiv:1005.4870). All of this is classical. What this module adds is
+the joining of the two facts as theorems: the corner is forced to be exactly `Q = J ⊗ J`
+(`corner_forced`), the one coordinate no local reading sees (`corner_not_local`), so the certain
+win needs it.
 -/
 namespace ObeliskV6.Bridges.Games.MagicSquare
 open ObeliskV6.Bridges.ManyCells

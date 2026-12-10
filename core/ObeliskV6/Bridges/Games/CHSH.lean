@@ -43,6 +43,12 @@ of a cell, and Bob's are at `cos² = ½` to Alice's (`bob_half`), the rank-one a
   (`ObeliskV6.Bridges.RelationalCoordinate.Q_in_bell_lagrangian`).
 
 Exact certificate: `engine/games/chsh.py`.
+
+**Prior work.** The CHSH inequality is Clauser, Horne, Shimony, Holt, Phys. Rev. Lett. 23 (1969)
+880, and the bound `2√2` with `cos²(π/8)` as the game's quantum value is Cirel'son (Tsirelson),
+Lett. Math. Phys. 4 (1980) 93; both are classical. What this module adds is a kernel-checked proof
+over `ℤ[√2]` that the derivation's own settings (`X`, `Z` against `X ± Z`) reach the bound on the
+real slice, and that at the bound each party's settings must be the two anticommuting dualities.
 -/
 namespace ObeliskV6.Bridges.Games.CHSH
 open ObeliskV6.Bridges.Games.TwoCells

@@ -38,6 +38,13 @@ alone, so the subgroup is not a product of one-cell lines and its joint fixed di
 entangled across all three cells. Exact certificate `engine/games/ghz.py`: of the 135 Lagrangian
 subgroups of three cells, 30 are real and 54 are entangled across all three; `ghzL` is one of the
 real ones.
+
+**Prior work.** The three-party paradox and its game are Mermin, Phys. Rev. Lett. 65 (1990) 1838
+and Am. J. Phys. 58 (1990) 731, recast as a pseudo-telepathy game in Brassard, Broadbent, Tapp,
+Found. Phys. 35 (2005) 1877 (arXiv:quant-ph/0407221); the certain win against `3/4` is classical.
+What this module adds is a kernel-checked form written only in `X` and `Z`, so that the win lives in
+the real slice, together with the reading of its stabiliser as one of the 30 real Lagrangian
+subgroups of three cells.
 -/
 namespace ObeliskV6.Bridges.Games.GHZ
 open ObeliskV6.Bridges.ManyCells
