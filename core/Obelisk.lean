@@ -201,3 +201,5 @@ import ObeliskV6.Forms.HarmonicResponse
 import ObeliskV6.Bridges.Information.OneBit
 import ObeliskV6.Forms.VonStaudt
 import ObeliskV6.Forms.BoundaryResponse
+import ObeliskV6.Cited.PremetricLightCone
+import ObeliskV6.Bridges.DualityResponse

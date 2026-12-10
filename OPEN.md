@@ -1289,6 +1289,22 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   port off the real slice (`duality_on_ports`, `triality_on_ports`, `triality_not_real`): the real
   derivation sees the duality. **Next:** the same for `n` cells (words in `n` anticommuting
   pairs, the sign of the square as `q` on `(ℤ/2)^{2n}`).
+- **A light cone from an interior duality generator** (`Bridges.DualityResponse`,
+  `Cited.PremetricLightCone`). A traceless `A = [[a, b], [c, −a]]` acting on the doublet `(F, H)`
+  of 2-forms preserves a response `H = κF` exactly when `bκ² + 2aκ − c = 0` (`invariance_iff`),
+  and then `(bκ + a)² = (a² + bc)·1` (`completion`): an interior generator gives a complex
+  structure `J² = −1`, an exterior one an involution, a boundary one with `b = 0` no response.
+  The wedge pairing on 2-forms is symmetric of signature `(3, 3)` (`wedge_signature`), and a
+  Lagrangian response graph is a wedge-self-adjoint `κ` (`lagrangian_is_selfadjoint`). The
+  Minkowski star is such a `J` (`minkowski_star`), the Euclidean star the exterior control
+  (`euclid_control`); under Rubilar's closure-and-symmetry theorem (cited) the interior case gives
+  a Lorentzian conformal structure (`light_cone_from_interior`). The finite version: `XZ` is `S`
+  in `SL(2, ℤ)` (`X`, `Z` have determinant `−1`), acting mod 2 as the mirror; `(ST)²` mod 2 is the
+  triality cycle. **What it does not fix:** the conformal factor: the Hodge star on 2-forms in
+  four dimensions is conformally invariant, so flat space and a de Sitter patch give the same
+  response; scale and curvature are not determined. **Next:** the general wedge-self-adjoint
+  `J` with `J² = −1` (the cited reconstruction, in Lean for a family); the response selected by
+  the substrate, not only admitted.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality

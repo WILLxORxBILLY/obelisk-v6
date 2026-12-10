@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4131 theorems, 2311 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4146 theorems, 2338 definitions locked, 20 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1188 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1203 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 397 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23004,6 +23004,10 @@ Definitions locked: `TYClassification`, `dualityDegreeOK`, `higherGaugingAllowed
 `core/ObeliskV6/Cited/OneFormDefects.lean`
 Definitions locked: `ThreeGlobalForms`, `SpinDependence`, `DualitySquare`, `TrialityCube`.
 
+### ObeliskV6.Cited.PremetricLightCone
+`core/ObeliskV6/Cited/PremetricLightCone.lean`
+Definitions locked: `ClosureSymmetryGivesMetric`, `ReciprocityExcludesEuclidean`.
+
 ## Bridges
 
 ### Bridges: the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
@@ -27726,6 +27730,161 @@ Definitions locked: `lsum`, `Law`, `C`, `Symmetric`, `sharpW`, `sharp`.
   ```lean
   ObeliskV6.Bridges.Information.OneBit.contraction_stays (C m t : Rat) (hC : C ≤ m) (hm : m ≤ 1) (hC0 : 0 ≤ C)
     (ht0 : 0 ≤ t) (ht1 : t ≤ 1) : C ≤ (1 - t) * (1 - t) * C + 2 * t * (1 - t) * m + t * t
+  ```
+
+### ObeliskV6.Bridges.DualityResponse
+`core/ObeliskV6/Bridges/DualityResponse.lean`
+Definitions locked: `one2`, `scal`, `add2`, `genEq`, `mX`, `mZ`, `mXZ`, `zero2`, `Form2`, `six`, `wedgeCoef`, `wedge`, `basis`, `plusV`, `minusV`, `omegaPair`, `op`, `jMinus`, `jPlus`, `selfAdjoint`, `squaresToB`, `det2`, `mS`, `mT`, `act2`.
+- `ObeliskV6.Bridges.DualityResponse.invariance_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.invariance_iff {R : Type} [Lean.Grind.CommRing R] (a b c κ : R) :
+    c - a * κ = κ * (a + b * κ) ↔ b * κ * κ + 2 * a * κ - c = 0
+  ```
+- `ObeliskV6.Bridges.DualityResponse.completion` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.completion {R : Type} [Lean.Grind.CommRing R] (a b c κ : R)
+    (h : b * κ * κ + 2 * a * κ - c = 0) : (b * κ + a) * (b * κ + a) = a * a + b * c
+  ```
+- `ObeliskV6.Bridges.DualityResponse.boundary_b_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.boundary_b_zero (a c κ : Rat) (hs : a * a + 0 * c = 0) (hc : c ≠ 0) :
+    ¬0 * κ * κ + 2 * a * κ - c = 0
+  ```
+- `ObeliskV6.Bridges.DualityResponse.generators_2x2` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.generators_2x2 :
+    ObeliskV6.Bridges.DualityResponse.genEq 0 (-1) 1 ObeliskV6.Bridges.DualityResponse.mXZ =
+        ObeliskV6.Bridges.DualityResponse.zero2 ∧
+      ObeliskV6.Bridges.DualityResponse.mXZ.mul ObeliskV6.Bridges.DualityResponse.mXZ =
+          ObeliskV6.Bridges.DualityResponse.scal (-1) ObeliskV6.Bridges.DualityResponse.one2 ∧
+        ObeliskV6.Bridges.DualityResponse.genEq 0 1 1 ObeliskV6.Bridges.DualityResponse.mX =
+            ObeliskV6.Bridges.DualityResponse.zero2 ∧
+          ObeliskV6.Bridges.DualityResponse.mX.mul ObeliskV6.Bridges.DualityResponse.mX =
+              ObeliskV6.Bridges.DualityResponse.one2 ∧
+            ObeliskV6.Bridges.DualityResponse.genEq 1 0 0 ObeliskV6.Bridges.DualityResponse.zero2 =
+              ObeliskV6.Bridges.DualityResponse.zero2
+  ```
+- `ObeliskV6.Bridges.DualityResponse.exterior_no_J` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.exterior_no_J (κ : ObeliskV6.Forms.HarmonicQuadruple.M2 Int)
+    (h : ObeliskV6.Bridges.DualityResponse.genEq 0 1 1 κ = ObeliskV6.Bridges.DualityResponse.zero2) :
+    κ.mul κ = ObeliskV6.Bridges.DualityResponse.one2
+  ```
+- `ObeliskV6.Bridges.DualityResponse.exterior_Z_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.exterior_Z_zero (κ : ObeliskV6.Forms.HarmonicQuadruple.M2 Int)
+    (h : ObeliskV6.Bridges.DualityResponse.genEq 1 0 0 κ = ObeliskV6.Bridges.DualityResponse.zero2) :
+    κ = ObeliskV6.Bridges.DualityResponse.zero2
+  ```
+- `ObeliskV6.Bridges.DualityResponse.wedge_symmetric` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.wedge_symmetric :
+    (ObeliskV6.Bridges.DualityResponse.six.all fun (i : Nat) =>
+        ObeliskV6.Bridges.DualityResponse.six.all fun (j : Nat) =>
+          ObeliskV6.Bridges.DualityResponse.wedgeCoef i j == ObeliskV6.Bridges.DualityResponse.wedgeCoef j i) =
+      true
+  ```
+- `ObeliskV6.Bridges.DualityResponse.wedge_signature` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.wedge_signature :
+    ([0, 1, 2].all fun (i : Nat) =>
+          ObeliskV6.Bridges.DualityResponse.wedge (ObeliskV6.Bridges.DualityResponse.plusV i)
+                  (ObeliskV6.Bridges.DualityResponse.plusV i) ==
+                2 &&
+              ObeliskV6.Bridges.DualityResponse.wedge (ObeliskV6.Bridges.DualityResponse.minusV i)
+                  (ObeliskV6.Bridges.DualityResponse.minusV i) ==
+                -2 &&
+            ObeliskV6.Bridges.DualityResponse.wedge (ObeliskV6.Bridges.DualityResponse.plusV i)
+                (ObeliskV6.Bridges.DualityResponse.minusV i) ==
+              0) =
+        true ∧
+      ([0, 1, 2].all fun (i : Nat) =>
+          [0, 1, 2].all fun (j : Nat) =>
+            i == j ||
+              ObeliskV6.Bridges.DualityResponse.wedge (ObeliskV6.Bridges.DualityResponse.plusV i)
+                      (ObeliskV6.Bridges.DualityResponse.plusV j) ==
+                    0 &&
+                  ObeliskV6.Bridges.DualityResponse.wedge (ObeliskV6.Bridges.DualityResponse.minusV i)
+                      (ObeliskV6.Bridges.DualityResponse.minusV j) ==
+                    0 &&
+                ObeliskV6.Bridges.DualityResponse.wedge (ObeliskV6.Bridges.DualityResponse.plusV i)
+                    (ObeliskV6.Bridges.DualityResponse.minusV j) ==
+                  0) =
+        true
+  ```
+- `ObeliskV6.Bridges.DualityResponse.lagrangian_is_selfadjoint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.lagrangian_is_selfadjoint
+    (κ : ObeliskV6.Bridges.DualityResponse.Form2 → ObeliskV6.Bridges.DualityResponse.Form2)
+    (F F' : ObeliskV6.Bridges.DualityResponse.Form2) :
+    ObeliskV6.Bridges.DualityResponse.omegaPair F (κ F) F' (κ F') = 0 ↔
+      ObeliskV6.Bridges.DualityResponse.wedge F (κ F') = ObeliskV6.Bridges.DualityResponse.wedge (κ F) F'
+  ```
+- `ObeliskV6.Bridges.DualityResponse.minkowski_star` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.minkowski_star :
+    ObeliskV6.Bridges.DualityResponse.squaresToB ObeliskV6.Bridges.DualityResponse.jMinus (-1) = true ∧
+      ObeliskV6.Bridges.DualityResponse.selfAdjoint ObeliskV6.Bridges.DualityResponse.jMinus = true
+  ```
+- `ObeliskV6.Bridges.DualityResponse.euclid_control` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.euclid_control :
+    ObeliskV6.Bridges.DualityResponse.squaresToB ObeliskV6.Bridges.DualityResponse.jPlus 1 = true ∧
+      ObeliskV6.Bridges.DualityResponse.selfAdjoint ObeliskV6.Bridges.DualityResponse.jPlus = true
+  ```
+- `ObeliskV6.Bridges.DualityResponse.light_cone_from_interior` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PremetricLightCone.ClosureSymmetryGivesMetric`)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.light_cone_from_interior (lorentzianConformal : (Nat → Nat → Int) → Prop)
+    (h :
+      ObeliskV6.Cited.PremetricLightCone.ClosureSymmetryGivesMetric
+        (fun (M : Nat → Nat → Int) => ObeliskV6.Bridges.DualityResponse.squaresToB M (-1) = true)
+        (fun (M : Nat → Nat → Int) => ObeliskV6.Bridges.DualityResponse.selfAdjoint M = true) lorentzianConformal) :
+    lorentzianConformal ObeliskV6.Bridges.DualityResponse.jMinus
+  ```
+- `ObeliskV6.Bridges.DualityResponse.words_in_SL2` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.words_in_SL2 :
+    ObeliskV6.Bridges.DualityResponse.det2 ObeliskV6.Bridges.DualityResponse.mX = -1 ∧
+      ObeliskV6.Bridges.DualityResponse.det2 ObeliskV6.Bridges.DualityResponse.mZ = -1 ∧
+        ObeliskV6.Bridges.DualityResponse.det2 ObeliskV6.Bridges.DualityResponse.mXZ = 1 ∧
+          ObeliskV6.Bridges.DualityResponse.mS.mul ObeliskV6.Bridges.DualityResponse.mS =
+              ObeliskV6.Bridges.DualityResponse.scal (-1) ObeliskV6.Bridges.DualityResponse.one2 ∧
+            ObeliskV6.Bridges.DualityResponse.mX.mul ObeliskV6.Bridges.DualityResponse.mZ =
+              ObeliskV6.Bridges.DualityResponse.mXZ
+  ```
+- `ObeliskV6.Bridges.DualityResponse.S_mod2_is_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.S_mod2_is_swap :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (g : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Bridges.DualityResponse.act2 ObeliskV6.Bridges.DualityResponse.mS g ==
+          ObeliskV6.Bridges.LadderSurface.swap g) =
+      true
+  ```
+- `ObeliskV6.Bridges.DualityResponse.ST_mod2_is_cycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityResponse.ST_mod2_is_cycle :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (g : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Bridges.DualityResponse.act2
+            (ObeliskV6.Bridges.DualityResponse.mS.mul ObeliskV6.Bridges.DualityResponse.mT)
+            (ObeliskV6.Bridges.DualityResponse.act2
+              (ObeliskV6.Bridges.DualityResponse.mS.mul ObeliskV6.Bridges.DualityResponse.mT) g) ==
+          ObeliskV6.Bridges.LadderSurface.cycle g) =
+      true
   ```
 
 ## Analysis
