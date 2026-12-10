@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3975 theorems, 2234 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3991 theorems, 2248 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1798 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1103 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1105 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 368 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 382 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -26585,6 +26585,24 @@ Definitions locked: `strings2`, `yCount`, `Jm`, `Xm`, `Zm`, `Im`, `Q`, `locals`,
       ObeliskV6.Bridges.ManyCells.lagrangians.contains [0, 3, 12, 15] = true
   ```
 
+### ObeliskV6.Bridges.Information.SharedSeed
+`core/ObeliskV6/Bridges/Information/SharedSeed.lean`
+Definitions locked: `tableHalves`, `msg`, `answer`, `simCount`, `crossing`.
+- `ObeliskV6.Bridges.Information.SharedSeed.protocol_exact` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Information.SharedSeed.protocol_exact (b s p o : Bool) :
+    ObeliskV6.Bridges.Information.SharedSeed.simCount b s p o =
+      ObeliskV6.Bridges.Information.SharedSeed.tableHalves b s p o
+  ```
+- `ObeliskV6.Bridges.Information.SharedSeed.joint_states` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Information.SharedSeed.joint_states :
+    (∀ (x : Bool × Bool), x ∈ ObeliskV6.Bridges.Information.SharedSeed.crossing) ∧
+      ObeliskV6.Bridges.Information.SharedSeed.crossing.length = 4
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -33064,4 +33082,124 @@ Definitions locked: `joint`.
   ```lean
   ObeliskV6.Analysis.Information.ShadowInfo.rotation_collapse_entropy (c s : ℝ) (h : c ^ 2 + s ^ 2 = 1)
     (hp : c ^ 2 - s ^ 2 = 0) : (c ^ 2) ^ 2 + (s ^ 2) ^ 2 = 1 / 2 ∧ Real.binEntropy (c ^ 2) = Real.log 2
+  ```
+
+### ObeliskV6.Analysis.Information.MemoryRank
+`ObeliskV6/Analysis/Information/MemoryRank.lean`
+Definitions locked: `qTable`, `qA`, `qB`, `tv`.
+- `ObeliskV6.Analysis.Information.MemoryRank.classical_rank_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryRank.classical_rank_le {a b k : ℕ} (P : Matrix (Fin a) (Fin k) ℝ)
+    (Q : Matrix (Fin k) (Fin b) ℝ) : (P * Q).rank ≤ k
+  ```
+- `ObeliskV6.Analysis.Information.MemoryRank.qTable_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryRank.qTable_eq {a b d : ℕ} (ρ : Fin a → Matrix (Fin d) (Fin d) ℂ)
+    (E : Fin b → Matrix (Fin d) (Fin d) ℂ) :
+    ObeliskV6.Analysis.Information.MemoryRank.qTable ρ E =
+      ObeliskV6.Analysis.Information.MemoryRank.qA ρ * ObeliskV6.Analysis.Information.MemoryRank.qB E
+  ```
+- `ObeliskV6.Analysis.Information.MemoryRank.quantum_rank_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryRank.quantum_rank_le {a b d : ℕ} (ρ : Fin a → Matrix (Fin d) (Fin d) ℂ)
+    (E : Fin b → Matrix (Fin d) (Fin d) ℂ) : (ObeliskV6.Analysis.Information.MemoryRank.qTable ρ E).rank ≤ d * d
+  ```
+- `ObeliskV6.Analysis.Information.MemoryRank.quantum_dim_ge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryRank.quantum_dim_ge {a b d : ℕ} (ρ : Fin a → Matrix (Fin d) (Fin d) ℂ)
+    (E : Fin b → Matrix (Fin d) (Fin d) ℂ) :
+    √(↑(ObeliskV6.Analysis.Information.MemoryRank.qTable ρ E).rank : ℝ) ≤ (↑d : ℝ)
+  ```
+- `ObeliskV6.Analysis.Information.MemoryRank.tv_triangle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryRank.tv_triangle.{u_1} {ι : Type u_1} [Fintype ι] (p q r : ι → ℝ) :
+    ObeliskV6.Analysis.Information.MemoryRank.tv p q ≤
+      ObeliskV6.Analysis.Information.MemoryRank.tv p r + ObeliskV6.Analysis.Information.MemoryRank.tv r q
+  ```
+- `ObeliskV6.Analysis.Information.MemoryRank.tv_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryRank.tv_comm.{u_1} {ι : Type u_1} [Fintype ι] (p q : ι → ℝ) :
+    ObeliskV6.Analysis.Information.MemoryRank.tv p q = ObeliskV6.Analysis.Information.MemoryRank.tv q p
+  ```
+- `ObeliskV6.Analysis.Information.MemoryRank.tv_identify` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryRank.tv_identify.{u_1} {ι : Type u_1} [Fintype ι] (p q r : ι → ℝ) :
+    ObeliskV6.Analysis.Information.MemoryRank.tv p q / 2 ≤
+      max (ObeliskV6.Analysis.Information.MemoryRank.tv p r) (ObeliskV6.Analysis.Information.MemoryRank.tv q r)
+  ```
+
+### ObeliskV6.Analysis.Information.PathChain
+`ObeliskV6/Analysis/Information/PathChain.lean`
+Definitions locked: `cond`, `cyc`, `fwd`, `bwd`, `copy`.
+- `ObeliskV6.Analysis.Information.PathChain.rowTot_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.PathChain.rowTot_pos.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J]
+    {P : I × J → ℝ} (hP : ∀ (z : I × J), 0 < P z) [Nonempty J] (y : I) :
+    0 < ObeliskV6.Analysis.Information.Shannon.rowTot P y
+  ```
+- `ObeliskV6.Analysis.Information.PathChain.relEnt_chain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.PathChain.relEnt_chain.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J]
+    [Nonempty J] {P Q : I × J → ℝ} (hP : ∀ (z : I × J), 0 < P z) (hQ : ∀ (z : I × J), 0 < Q z) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt P Q =
+      ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Information.Shannon.rowTot P)
+          (ObeliskV6.Analysis.Information.Shannon.rowTot Q) +
+        ∑ y : I,
+          ObeliskV6.Analysis.Information.Shannon.rowTot P y *
+            ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Information.PathChain.cond P y)
+              (ObeliskV6.Analysis.Information.PathChain.cond Q y)
+  ```
+- `ObeliskV6.Analysis.Information.PathChain.lost_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.PathChain.lost_nonneg.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J]
+    [Nonempty J] {P Q : I × J → ℝ} (hP : ∀ (z : I × J), 0 < P z) (hQ : ∀ (z : I × J), 0 < Q z) :
+    0 ≤
+      ∑ y : I,
+        ObeliskV6.Analysis.Information.Shannon.rowTot P y *
+          ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Information.PathChain.cond P y)
+            (ObeliskV6.Analysis.Information.PathChain.cond Q y)
+  ```
+- `ObeliskV6.Analysis.Information.PathChain.record_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.PathChain.record_le.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J]
+    [Nonempty J] {P Q : I × J → ℝ} (hP : ∀ (z : I × J), 0 < P z) (hQ : ∀ (z : I × J), 0 < Q z) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Information.Shannon.rowTot P)
+        (ObeliskV6.Analysis.Information.Shannon.rowTot Q) ≤
+      ObeliskV6.Analysis.Information.Shannon.relEnt P Q
+  ```
+- `ObeliskV6.Analysis.Information.PathChain.arrow_lost_future_kept` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.PathChain.arrow_lost_future_kept :
+    ObeliskV6.Analysis.Information.Shannon.relEnt
+          (ObeliskV6.Analysis.Information.Shannon.rowTot ObeliskV6.Analysis.Information.PathChain.fwd)
+          (ObeliskV6.Analysis.Information.Shannon.rowTot ObeliskV6.Analysis.Information.PathChain.bwd) =
+        0 ∧
+      ObeliskV6.Analysis.Information.Shannon.relEnt ObeliskV6.Analysis.Information.PathChain.fwd
+          ObeliskV6.Analysis.Information.PathChain.bwd =
+        1 / 3 * Real.log 3
+  ```
+- `ObeliskV6.Analysis.Information.PathChain.copy_reversible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.PathChain.copy_reversible :
+    (fun (z : Fin 2 × Fin 2) => ObeliskV6.Analysis.Information.PathChain.copy (z.2, z.1)) =
+      ObeliskV6.Analysis.Information.PathChain.copy
+  ```
+- `ObeliskV6.Analysis.Information.PathChain.arrow_kept_future_lost` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.PathChain.arrow_kept_future_lost :
+    ObeliskV6.Analysis.Information.Shannon.sharedInfo ObeliskV6.Analysis.Information.PathChain.copy = Real.log 2
   ```

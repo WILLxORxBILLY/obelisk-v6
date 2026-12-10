@@ -794,6 +794,27 @@ Proved:
   and the column entropy is `log 2`, its maximum (`rotation_collapse_entropy`). Off rotations the
   columns become equal but need not be uniform; the vanishing mutual information is what holds in
   general.
+- `ObeliskV6/Analysis/Information/MemoryRank` (Mathlib): **what a memory must hold.** If every
+  dependence of future tests on past preparations passes through a memory, a classical memory of
+  `k` states factors the response table, so `rank H ≤ k` (`classical_rank_le`); a quantum memory of
+  dimension `d` gives `rank H ≤ d²` (`quantum_rank_le`, `quantum_dim_ge`: `d ≥ √(rank H)`). The
+  four-preparation table `±X, ±Z` at contrast `λ > 0` has rank 3 (`engine/information/check.py`), so
+  the rank bound allows three classical states; the Dynamics lane's `2/3` threshold is the matched
+  control where four are needed. A reduced description that identifies two histories whose
+  futures are at total-variation distance `Δ` errs by at least `Δ/2` on one of them
+  (`tv_identify`).
+- `ObeliskV6/Analysis/Information/PathChain` (Mathlib): **the arrow kept by a record.**
+  `D(P‖Q) = D(P_Y‖Q_Y) + Σ_y P_Y(y) D(P(·|y)‖Q(·|y))` (`relEnt_chain`); the second term, the
+  arrow the record loses, is `≥ 0` (`lost_nonneg`, `record_le`). Keeping the future and keeping
+  the arrow are different conditions: a biased three-state cycle keeps the future in its present
+  state but none of the arrow (`D(P_Y‖Q_Y) = 0`, `D(P‖Q) = (1/3) log 3`,
+  `arrow_lost_future_kept`); two equal bits are reversible, so every record keeps the arrow, yet
+  the past shares `log 2` with the future (`copy_reversible`, `arrow_kept_future_lost`).
+- `ObeliskV6/Bridges/Information/SharedSeed` (core): **the shared seed.** A shared uniform bit and
+  one message bit reproduce the four-preparation table at full contrast exactly
+  (`protocol_exact`); what crosses the cut is the pair, four joint states (`joint_states`). With the
+  seed free the message costs one bit; counting every register that crosses the cut it costs four
+  states.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.

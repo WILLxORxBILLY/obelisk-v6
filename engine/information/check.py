@@ -119,8 +119,43 @@ def cert_order():
     print("entropic order parameter exp S = dim/d^2: Ising (4, 4, 2), Rep(S3) (6, 6, 3/2), Z/2 (2, 2)")
 
 
+def rank(rows):
+    m = [list(r) for r in rows]
+    rk, col = 0, 0
+    ncols = len(m[0])
+    while rk < len(m) and col < ncols:
+        piv = next((i for i in range(rk, len(m)) if m[i][col] != 0), None)
+        if piv is None:
+            col += 1
+            continue
+        m[rk], m[piv] = m[piv], m[rk]
+        for i in range(len(m)):
+            if i != rk and m[i][col] != 0:
+                f = m[i][col] / m[rk][col]
+                m[i] = [a - f * b for a, b in zip(m[i], m[rk])]
+        rk += 1
+        col += 1
+    return rk
+
+
+def cert_memory_rank():
+    """The four-preparation table H_lambda (+X, -X, +Z, -Z against probes X and Z) has rank 3 for
+    every lambda > 0 and rank 1 at lambda = 0 (Lean: Analysis.Information.MemoryRank)."""
+    def H(l):
+        h = F(1, 2)
+        return [[h * (1 - l), h * (1 + l), h, h],
+                [h * (1 + l), h * (1 - l), h, h],
+                [h, h, h * (1 - l), h * (1 + l)],
+                [h, h, h * (1 + l), h * (1 - l)]]
+    assert rank(H(F(0))) == 1
+    for l in (F(1, 100), F(1, 3), F(2, 3), F(3, 4), F(9, 10), F(1)):
+        assert rank(H(l)) == 3, l
+    print("four-preparation table: rank 1 at lambda = 0, rank 3 at lambda in {1/100, 1/3, 2/3, 3/4, 9/10, 1}")
+
+
 if __name__ == "__main__":
     cert_chi()
     cert_parity()
     cert_order()
+    cert_memory_rank()
     print("engine/information: ALL PASSED")
