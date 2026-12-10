@@ -1738,9 +1738,13 @@ Next:
   `RᵀR = I + ττᵀ` contracts it to a centred triangle in the unit disk holding `(a, 0)` and `(0, b)`,
   and its edge normals cannot lie in the narrow cone `a⁻² + b⁻² < 4` allows (`quotient_bound`,
   `edge`, `no_three`). Sharp along the whole arc: the transposition mixtures of
-  `boundary_attained` give `1/𝒜 + 1/ℬ = 4` for `1/3 ≤ t ≤ 1`. Not yet in Lean: sufficiency at the
-  model level (a regular response triangle realising every `a⁻² + b⁻² ≥ 4` for `0 < λ ≤ 1/2`), and
-  FR 28's relaxed witness with the cross term (`Δ² > 16 𝒜 ℬ 𝒞²`, robust to `ε = λ/375`).
+  `boundary_attained` give `1/𝒜 + 1/ℬ = 4` for `1/3 ≤ t ≤ 1`. **Sufficiency at the model level
+  (`ObeliskV6.Analysis.Memory.CommonMemorySuff`):** a balanced triangle carries every linear gate by
+  its barycentric table `(1 + 2 vᵢᵀ M vⱼ)/3`; at a boundary point the triangle with `2θ₀` pointing at
+  `(−u, −v)` makes both tables nonnegative, and it dominates every `(a, b)` with `a⁻² + b⁻² ≥ 4`.
+  So for `0 < a, b ≤ 1` and `0 ≤ λ ≤ 1/2` a common three-state model holding the diamond exists
+  exactly when `a⁻² + b⁻² ≥ 4` (`common_memory_iff`). Not yet in Lean: FR 28's relaxed witness with
+  the cross term (`Δ² > 16 𝒜 ℬ 𝒞²`, robust to `ε = λ/375`), and that four states always suffice.
 - **Proved in Mathlib (`ObeliskV6.Analysis.Memory.DesignGap`): BM-010's design gap from two named
   certificates.** Monotonicity of `dist` in each gate strength (BM-006's gate contraction: mix the
   gate with a reset to the averaged preparation; `dist_mono_a`, `dist_mono_b`) is proved for
