@@ -151,3 +151,125 @@ info: ObeliskV6.Analysis.Information.CutBits.cutArea_rescale (u c : ℝ) (k : �
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.Information.CutBits.cutArea_rescale
+
+/--
+info: def ObeliskV6.Analysis.Information.CutBits.pairIdx : (k : ℕ) → Fin (k + k) → Fin k :=
+fun (k : ℕ) => Fin.addCases id id
+-/
+#guard_msgs in
+#print ObeliskV6.Analysis.Information.CutBits.pairIdx
+
+/--
+info: 'ObeliskV6.Analysis.Information.CutBits.pairIdx_surj' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.CutBits.pairIdx_surj
+
+/--
+info: ObeliskV6.Analysis.Information.CutBits.pairIdx_surj (k : ℕ) :
+  Function.Surjective (ObeliskV6.Analysis.Information.CutBits.pairIdx k)
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.CutBits.pairIdx_surj
+
+/--
+info: def ObeliskV6.Analysis.Information.CutBits.pairMap : (k : ℕ) →
+  ObeliskV6.Analysis.Information.AreaLawN.V k →ₗ[ZMod 2] ObeliskV6.Analysis.Information.AreaLawN.V (k + k) :=
+fun (k : ℕ) => LinearMap.funLeft (ZMod 2) (ZMod 2 × ZMod 2) (ObeliskV6.Analysis.Information.CutBits.pairIdx k)
+-/
+#guard_msgs in
+#print ObeliskV6.Analysis.Information.CutBits.pairMap
+
+/--
+info: def ObeliskV6.Analysis.Information.CutBits.pairs : (k : ℕ) →
+  Submodule (ZMod 2) (ObeliskV6.Analysis.Information.AreaLawN.V (k + k)) :=
+fun (k : ℕ) => (ObeliskV6.Analysis.Information.CutBits.pairMap k).range
+-/
+#guard_msgs in
+#print ObeliskV6.Analysis.Information.CutBits.pairs
+
+/--
+info: 'ObeliskV6.Analysis.Information.CutBits.pairs_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.CutBits.pairs_iso
+
+/--
+info: ObeliskV6.Analysis.Information.CutBits.pairs_iso (k : ℕ) (v : ObeliskV6.Analysis.Information.AreaLawN.V (k + k)) :
+  v ∈ ObeliskV6.Analysis.Information.CutBits.pairs k →
+    ∀ w ∈ ObeliskV6.Analysis.Information.CutBits.pairs k,
+      ((ObeliskV6.Analysis.Information.AreaLawN.omega (k + k) :
+                ObeliskV6.Analysis.Information.AreaLawN.V (k + k) →
+                  ObeliskV6.Analysis.Information.AreaLawN.V (k + k) →ₗ[ZMod 2] ZMod 2)
+              v :
+            ObeliskV6.Analysis.Information.AreaLawN.V (k + k) → ZMod 2)
+          w =
+        0
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.CutBits.pairs_iso
+
+/--
+info: 'ObeliskV6.Analysis.Information.CutBits.pairs_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.CutBits.pairs_dim
+
+/--
+info: ObeliskV6.Analysis.Information.CutBits.pairs_dim (k : ℕ) :
+  Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Information.CutBits.pairs k) = k + k
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.CutBits.pairs_dim
+
+/--
+info: def ObeliskV6.Analysis.Information.CutBits.sideA : (k : ℕ) → Finset (Fin (k + k)) :=
+fun (k : ℕ) => Finset.map (Fin.castAddEmb k) Finset.univ
+-/
+#guard_msgs in
+#print ObeliskV6.Analysis.Information.CutBits.sideA
+
+/--
+info: 'ObeliskV6.Analysis.Information.CutBits.sideA_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.CutBits.sideA_card
+
+/--
+info: ObeliskV6.Analysis.Information.CutBits.sideA_card (k : ℕ) : (ObeliskV6.Analysis.Information.CutBits.sideA k).card = k
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.CutBits.sideA_card
+
+/--
+info: 'ObeliskV6.Analysis.Information.CutBits.pairs_inf_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.CutBits.pairs_inf_U
+
+/--
+info: ObeliskV6.Analysis.Information.CutBits.pairs_inf_U (k : ℕ) :
+  ObeliskV6.Analysis.Information.CutBits.pairs k ⊓
+      ObeliskV6.Analysis.Information.AreaLawN.U (k + k) (ObeliskV6.Analysis.Information.CutBits.sideA k) =
+    ⊥
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.CutBits.pairs_inf_U
+
+/--
+info: 'ObeliskV6.Analysis.Information.CutBits.bits_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Information.CutBits.bits_eq
+
+/--
+info: ObeliskV6.Analysis.Information.CutBits.bits_eq (k : ℕ) :
+  (↑(ObeliskV6.Analysis.Information.CutBits.sideA k).card : ℤ) -
+      (↑(Module.finrank (ZMod 2)
+            ↥(ObeliskV6.Analysis.Information.CutBits.pairs k ⊓
+                ObeliskV6.Analysis.Information.AreaLawN.U (k + k) (ObeliskV6.Analysis.Information.CutBits.sideA k))) :
+        ℤ) =
+    (↑k : ℤ)
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Information.CutBits.bits_eq

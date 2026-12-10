@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5044 theorems, 2911 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5050 theorems, 2915 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1822 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 565 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 571 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -42433,7 +42433,7 @@ Definitions locked: `pi`, `ind`, `joint`, `w`.
 
 ### ObeliskV6.Analysis.Information.CutBits
 `ObeliskV6/Analysis/Information/CutBits.lean`
-Definitions locked: `one_bit_nats`, `eta`, `cutArea`.
+Definitions locked: `one_bit_nats`, `eta`, `cutArea`, `pairIdx`, `pairMap`, `pairs`, `sideA`.
 - `ObeliskV6.Analysis.Information.CutBits.bits_le_cells` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -42501,6 +42501,56 @@ Definitions locked: `one_bit_nats`, `eta`, `cutArea`.
   ObeliskV6.Analysis.Information.CutBits.cutArea_rescale (u c : ℝ) (k : ℕ) :
     ObeliskV6.Analysis.Information.CutBits.cutArea (c ^ 2 * u) k =
       c ^ 2 * ObeliskV6.Analysis.Information.CutBits.cutArea u k
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.pairIdx_surj` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.pairIdx_surj (k : ℕ) :
+    Function.Surjective (ObeliskV6.Analysis.Information.CutBits.pairIdx k)
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.pairs_iso` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.pairs_iso (k : ℕ) (v : ObeliskV6.Analysis.Information.AreaLawN.V (k + k)) :
+    v ∈ ObeliskV6.Analysis.Information.CutBits.pairs k →
+      ∀ w ∈ ObeliskV6.Analysis.Information.CutBits.pairs k,
+        ((ObeliskV6.Analysis.Information.AreaLawN.omega (k + k) :
+                  ObeliskV6.Analysis.Information.AreaLawN.V (k + k) →
+                    ObeliskV6.Analysis.Information.AreaLawN.V (k + k) →ₗ[ZMod 2] ZMod 2)
+                v :
+              ObeliskV6.Analysis.Information.AreaLawN.V (k + k) → ZMod 2)
+            w =
+          0
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.pairs_dim` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.pairs_dim (k : ℕ) :
+    Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Information.CutBits.pairs k) = k + k
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.sideA_card` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.sideA_card (k : ℕ) : (ObeliskV6.Analysis.Information.CutBits.sideA k).card = k
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.pairs_inf_U` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.pairs_inf_U (k : ℕ) :
+    ObeliskV6.Analysis.Information.CutBits.pairs k ⊓
+        ObeliskV6.Analysis.Information.AreaLawN.U (k + k) (ObeliskV6.Analysis.Information.CutBits.sideA k) =
+      ⊥
+  ```
+- `ObeliskV6.Analysis.Information.CutBits.bits_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CutBits.bits_eq (k : ℕ) :
+    (↑(ObeliskV6.Analysis.Information.CutBits.sideA k).card : ℤ) -
+        (↑(Module.finrank (ZMod 2)
+              ↥(ObeliskV6.Analysis.Information.CutBits.pairs k ⊓
+                  ObeliskV6.Analysis.Information.AreaLawN.U (k + k) (ObeliskV6.Analysis.Information.CutBits.sideA k))) :
+          ℤ) =
+      (↑k : ℤ)
   ```
 
 ### ObeliskV6.Analysis.Information.EquilibriumCited
