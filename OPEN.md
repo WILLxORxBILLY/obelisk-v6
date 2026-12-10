@@ -905,6 +905,15 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   and its inclusion); the `n = 3` rung's anticommuting generators (three pairwise-anticommuting
   involutions need `4 × 4`; their signed words form an extraspecial group whose multiplier
   extends `sign2`); the Cartan form on `sl₃` for three exterior elements of the `n = 3` model.
+- **Degree 5 from the derivation's own classes** (`Bridges.LadderFive`). From `ω` and `σ` by cup
+  products and `Sq¹` the degree-5 candidates are `c₁ = ω ⌣ Sq¹ω` and `c₂ = σ ⌣ Sq¹ω`, both
+  5-cocycles mod 2. `c₂/2 = δ((σ ⌣ ω)/4)` mod integers (`c2_trivial`); `c₁/2` is not a
+  coboundary over `ℚ/ℤ` (`c1_not_coboundary_Q`, by a 44-term mod-2 6-cycle). Both vanish on all
+  three `ℤ/2` subgroups (`c1_restrictions_vanish`): every cyclic subgroup is a boundary for `c₁/2`,
+  and neither restricts to `π₅`, which needs a degree-1 class. The Cartan triple on the signed
+  words is `4 ×` the triple product of `ω`'s commutator sign (`cartan_support`) and defines no
+  class in `H³` (`cartan_not_cocycle`). **Next:** whether `c₁/2` (or `π₅` with a chosen
+  character) is the class the boundary carries; the four-block codes.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
@@ -1276,6 +1285,14 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **The swap classes restricted to π₅.** No degree-5 class built from `ω` and `σ` by cup products
+  and `Sq¹` restricts to `π₅` on a `ℤ/2` subgroup: the two candidates vanish on all three
+  (`Bridges.LadderFive.c1_restrictions_vanish`, `c2_restrictions_vanish`). What is true: `c₁/2` is
+  the one nonzero class they give, and `π₅` needs a character `x₁`, `x₂` or `x₁ + x₂`.
+- **The Cartan triple as a group cocycle.** `tr(W(a)[W(b), W(c)])` on the signed words is not a
+  3-cocycle of `ℤ/2 × ℤ/2` at the scale where it is not integer (`cartan_not_cocycle`). What is
+  true: it is `4 ×` the product of the commutator signs of `ω` on the three pairs
+  (`cartan_support`).
 - **A cell's two setpoints as its two contacts.** The two contacts of an exterior form (the
   tangent rank-one forms at its roots) are not the cell's two setpoints. Witness
   (`Bridges.FormBoundary.cell_contacts_witness`): the cell `(x, z) = (1, 0)`, `h = 1/5` has radial

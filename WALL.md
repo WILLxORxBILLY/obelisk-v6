@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3559 theorems, 1924 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3568 theorems, 1940 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1774 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 800 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 809 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 281 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23607,6 +23607,119 @@ Definitions locked: `add`, `sqRate`, `fixRate`, `bracket`, `bracketRate`, `mv`, 
   ```lean
   ObeliskV6.Bridges.Games.Commutator.triple_rate (A B C S : ObeliskV6.Forms.Traceless.Traceless) :
     (A.comm S).trMul (B.comm C) + A.trMul ((B.comm S).comm C) + A.trMul (B.comm (C.comm S)) = 0
+  ```
+
+### ObeliskV6.Bridges.LadderFive
+`ObeliskV6/Bridges/LadderFive.lean`
+Definitions locked: `om`, `sg`, `d3I`, `sq1omega`, `d4I`, `c1`, `c2`, `d6`, `sub`, `vanishesOn`, `cob5Q`, `b2num`, `cob5I`, `word`, `cart`, `comm`.
+- `ObeliskV6.Bridges.LadderFive.sq1omega_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderFive.sq1omega_cocycle :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Cocycles.Z2xZ2.allG.all fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              ObeliskV6.Bridges.LadderFive.d4I ObeliskV6.Bridges.LadderFive.sq1omega a b c d % 2 == 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderFive.c1_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderFive.c1_cocycle :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Cocycles.Z2xZ2.allG.all fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              ObeliskV6.Cocycles.Z2xZ2.allG.all fun (e : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                ObeliskV6.Cocycles.Z2xZ2.allG.all fun (g : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                  ObeliskV6.Bridges.LadderFive.d6 ObeliskV6.Bridges.LadderFive.c1 a b c d e g % 2 == 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderFive.c2_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderFive.c2_cocycle :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Cocycles.Z2xZ2.allG.all fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              ObeliskV6.Cocycles.Z2xZ2.allG.all fun (e : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                ObeliskV6.Cocycles.Z2xZ2.allG.all fun (g : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                  ObeliskV6.Bridges.LadderFive.d6 ObeliskV6.Bridges.LadderFive.c2 a b c d e g % 2 == 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderFive.c1_restrictions_vanish` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderFive.c1_restrictions_vanish :
+    ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c1 (true, false) = true ∧
+      ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c1 (false, true) = true ∧
+        ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c1 (true, true) = true
+  ```
+- `ObeliskV6.Bridges.LadderFive.c2_restrictions_vanish` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderFive.c2_restrictions_vanish :
+    ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c2 (true, false) = true ∧
+      ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c2 (false, true) = true ∧
+        ObeliskV6.Bridges.LadderFive.vanishesOn ObeliskV6.Bridges.LadderFive.c2 (true, true) = true
+  ```
+- `ObeliskV6.Bridges.LadderFive.c2_trivial` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderFive.c2_trivial :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Cocycles.Z2xZ2.allG.all fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              ObeliskV6.Cocycles.Z2xZ2.allG.all fun (e : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                (2 * ObeliskV6.Bridges.LadderFive.c2 a b c d e -
+                      ObeliskV6.Bridges.LadderFive.cob5I ObeliskV6.Bridges.LadderFive.b2num a b c d e) %
+                    4 ==
+                  0) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderFive.c1_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderFive.c1_not_coboundary_Q :
+    ¬∃ (β :
+        ObeliskV6.Cocycles.Z2xZ2.G →
+          ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Rat),
+        ∀ (a b c d e : ObeliskV6.Cocycles.Z2xZ2.G),
+          ∃ (m : Int),
+            (↑(ObeliskV6.Bridges.LadderFive.c1 a b c d e) : Rat) / 2 - ObeliskV6.Bridges.LadderFive.cob5Q β a b c d e =
+              (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.LadderFive.cartan_support` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderFive.cartan_support :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            (ObeliskV6.Bridges.LadderFive.cart a b c).natAbs ==
+              4 *
+                (ObeliskV6.Bridges.LadderFive.comm a b * ObeliskV6.Bridges.LadderFive.comm b c *
+                    ObeliskV6.Bridges.LadderFive.comm c a).natAbs) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderFive.cartan_not_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderFive.cartan_not_cocycle :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Cocycles.Z2xZ2.allG.all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              ObeliskV6.Bridges.LadderFive.cart a b c % 4 == 0) =
+        true ∧
+      (ObeliskV6.Cocycles.Z2xZ2.allG.any fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.any fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Cocycles.Z2xZ2.allG.any fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              ObeliskV6.Cocycles.Z2xZ2.allG.any fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                ObeliskV6.Bridges.LadderFive.d4I ObeliskV6.Bridges.LadderFive.cart a b c d % 8 != 0) =
+        true
   ```
 
 ## Analysis
