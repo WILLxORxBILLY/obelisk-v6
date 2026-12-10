@@ -302,7 +302,7 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
 
 \begin{theorem}[Entropy per crossing cell is forced; per unit area it needs a unit]
   \label{thm:inf-cut-bits}
-  \lean{ObeliskV6.Analysis.Information.CutBits.bits_le_cells, ObeliskV6.Analysis.Information.CutBits.nats_per_cell, ObeliskV6.Analysis.Information.CutBits.eta_def, ObeliskV6.Analysis.Information.CutBits.eta_rescale, ObeliskV6.Analysis.Information.CutBits.eta_onto, ObeliskV6.Analysis.Information.CutBits.quarter_iff}
+  \lean{ObeliskV6.Analysis.Information.CutBits.bits_le_cells, ObeliskV6.Analysis.Information.CutBits.nats_per_cell, ObeliskV6.Analysis.Information.CutBits.eta_def, ObeliskV6.Analysis.Information.CutBits.eta_rescale, ObeliskV6.Analysis.Information.CutBits.eta_onto, ObeliskV6.Analysis.Information.CutBits.quarter_iff, ObeliskV6.Analysis.Information.CutBits.cutArea, ObeliskV6.Analysis.Information.CutBits.eta_mul_cutArea, ObeliskV6.Analysis.Information.CutBits.cutArea_rescale}
   \leanok
   \uses{thm:inf-area, thm:inf-vacuum}
   The entropy of a cut is at most one bit per cell on the smaller side, with equality for the selected two-cell vacuum: $\log 2$ nats per crossing cell. With $u$ the declared area of one crossing cell, $\eta = \log 2/u$; rescaling the one free constant of the conformal factor by $c$ divides $\eta$ by $c^2$, every $\eta > 0$ occurs, and $\eta = \tfrac14$ exactly when $u = 4\log 2$.

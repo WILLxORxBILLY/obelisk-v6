@@ -23,7 +23,8 @@ So the ratio of two counts that the theory forces is **entropy per crossing cell
 **What is not forced: the area of one cell.** With no metric put in, the area of a cut is a count
 of the faces it crosses, weighted by `Ω²`. Here `Ω` is the conformal factor, fixed by the cone
 field up to one overall constant (`Bridges.ConeField.potential_unique`). That
-constant is the unit of area. `eta_def`: with `u > 0` the area of one crossing cell,
+constant is the unit of area. `cutArea u k = u·k` is that reading; `eta_mul_cutArea`: at
+saturation `η·A = k log 2`, the entropy; `cutArea_rescale`: `A` scales by `c²`. `eta_def`: with `u > 0` the area of one crossing cell,
 `η = log 2 / u` per unit area at saturation. `eta_rescale`: rescaling the free constant by `c`
 multiplies `u` by `c²` and divides `η` by `c²`. Every positive `η` is reached
 (`eta_onto`), so no invariant fixes it.
@@ -90,6 +91,18 @@ theorem eta_onto {η : ℝ} (hη : 0 < η) : ∃ u, 0 < u ∧ eta u = η := by
   have hl : 0 < one_bit_nats := log_pos (by norm_num)
   refine ⟨one_bit_nats / η, div_pos hl hη, ?_⟩
   unfold eta; field_simp
+
+/-- The area of a cut crossing `k` cells, `A = u · k`, with `u` the declared area of one crossing
+cell: a declared reading, not forced (`eta_rescale`). -/
+noncomputable def cutArea (u : ℝ) (k : ℕ) : ℝ := u * k
+
+/-- **At saturation the entropy is `η A`:** `eta u · cutArea u k = k log 2`, for every `u ≠ 0`. -/
+theorem eta_mul_cutArea {u : ℝ} (hu : u ≠ 0) (k : ℕ) : eta u * cutArea u k = k * log 2 := by
+  unfold eta cutArea one_bit_nats; field_simp
+
+/-- **The area rescales with the free constant:** `cutArea (c² u) k = c² · cutArea u k`. -/
+theorem cutArea_rescale (u c : ℝ) (k : ℕ) : cutArea (c ^ 2 * u) k = c ^ 2 * cutArea u k := by
+  unfold cutArea; ring
 
 /-- **`η = ¼` exactly when one crossing cell has area `4 log 2`.** -/
 theorem quarter_iff {u : ℝ} (hu : 0 < u) : eta u = 1 / 4 ↔ u = 4 * log 2 := by
