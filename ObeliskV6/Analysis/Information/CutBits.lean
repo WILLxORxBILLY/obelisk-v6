@@ -3,7 +3,8 @@ import ObeliskV6.Analysis.Information.AreaLawN
 import ObeliskV6.Analysis.Information.ScaleAndArea
 
 /-!
-# Entropy per crossing cell is forced at one bit; entropy per unit area needs one declared unit
+# At most one bit per crossing cell, attained for every number of crossing cells; entropy per unit
+# area needs one declared unit
 
 Mathlib. The entropy side of a cut is `AreaLawN`: for a joint fixed direction of `n` cells
 (a Lagrangian `L` of the words) and a cut `A | Aᶜ`, the entropy in bits is
@@ -12,13 +13,19 @@ Mathlib. The entropy side of a cut is `AreaLawN`: for a joint fixed direction of
 **What is forced.**
 * `bits_le_cells`: `S ≤ |A|` and `S ≤ |Aᶜ|`. So the entropy of a cut is at most one bit per cell
   on the smaller side.
-* The bound is attained. On two cells the entangled Lagrangians have one bit across the one-cell
-  cut (`Bridges.Information.AreaLaw.cell_purity`: purity `½`, and `ScaleAndArea.purity_half_entropy`:
-  entropy `log 2`). The vacuum the derivation's symmetries select is one of them
-  (`Bridges.Information.VacuumWords.invariant_states`).
-* `nats_per_cell`: one bit is `log 2` nats, the number `one_bit_nats`.
-So the ratio of two counts that the theory forces is **entropy per crossing cell, at most
-`log 2`, with equality for the selected vacuum**. No unit enters it.
+* The bound is attained for every number `k` of crossing cells. `pairs k` is `k` copies of the
+  selected two-cell vacuum (`⟨XX, ZZ⟩`, `Bridges.Information.VacuumWords.invariant_states`), each
+  joining cell `i` of side `A` to cell `k + i` of the other side. `pairs_iso` and `pairs_dim` show
+  it is a Lagrangian; `pairs_inf_U` shows no word lives on side `A` alone; so `bits_eq`: the
+  entropy of the cut is exactly `k` bits.
+* `nats_per_cell`: one bit is `log 2` nats (`one_bit_nats`), and `S` bits across `k` cells give at
+  most `log 2` per cell, with equality exactly at `S = k`.
+So the ratio of two counts that the theory gives is **at most one bit, `log 2` nats, per crossing
+cell, attained for every `k` by `k` copies of the selected two-cell vacuum**. No unit enters it.
+The joint state of `pairs k` is invariant under the swap within each pair, but not under every
+permutation of the `2k` cells; it is the selected vacuum cell pair by cell pair, not a symmetric
+vacuum of all `2k` cells (`VacuumWords`: at three cells the only symmetric Lagrangian is a
+product).
 
 **What is not forced: the area of one cell.** With no metric put in, the area of a cut is a count
 of the faces it crosses, weighted by `Ω²`. Here `Ω` is the conformal factor, fixed by the cone
@@ -53,6 +60,66 @@ theorem bits_le_cells {L : Submodule (ZMod 2) (V n)} (hiso : ∀ v ∈ L, ∀ w 
     linarith
   · have : (0 : ℤ) ≤ finrank (ZMod 2) (L ⊓ U n Aᶜ : Submodule (ZMod 2) (V n)) := by positivity
     linarith
+
+/-! ## Attained for every number of crossing cells -/
+
+section Pairs
+
+variable (k : ℕ)
+
+/-- Cell `j` of `k + k` and its partner: `i` and `k + i` both go to `i`. -/
+def pairIdx : Fin (k + k) → Fin k := Fin.addCases (motive := fun _ => Fin k) id id
+
+theorem pairIdx_surj : Function.Surjective (pairIdx k) := fun i =>
+  ⟨Fin.castAdd k i, by simp [pairIdx]⟩
+
+/-- Copy a word on `k` cells to both halves. -/
+def pairMap : V k →ₗ[ZMod 2] V (k + k) := LinearMap.funLeft (ZMod 2) (ZMod 2 × ZMod 2) (pairIdx k)
+
+/-- The joint fixed direction of `k` Bell pairs across the cut. -/
+def pairs : Submodule (ZMod 2) (V (k + k)) := LinearMap.range (pairMap k)
+
+theorem pairs_iso : ∀ v ∈ pairs k, ∀ w ∈ pairs k, omega (k + k) v w = 0 := by
+  rintro _ ⟨u, rfl⟩ _ ⟨u', rfl⟩
+  rw [omega_apply, Fin.sum_univ_add]
+  simp only [pairMap, LinearMap.funLeft_apply, Function.comp, pairIdx, Fin.addCases_left,
+    Fin.addCases_right, id]
+  rw [← two_mul]
+  exact mul_eq_zero_of_left (by decide) _
+
+theorem pairs_dim : finrank (ZMod 2) (pairs k) = k + k := by
+  rw [pairs, pairMap, LinearMap.finrank_range_of_inj
+    (LinearMap.funLeft_injective_of_surjective _ _ _ (pairIdx_surj k)), finrank_V]
+  ring
+
+/-- Side `A`: the first `k` cells. -/
+def sideA : Finset (Fin (k + k)) := Finset.univ.map (Fin.castAddEmb k)
+
+theorem sideA_card : (sideA k).card = k := by simp [sideA]
+
+theorem pairs_inf_U : pairs k ⊓ U (k + k) (sideA k) = ⊥ := by
+  rw [eq_bot_iff]
+  rintro v ⟨⟨u, rfl⟩, hU⟩
+  rw [Submodule.mem_bot]
+  have hu : u = 0 := by
+    funext i
+    have hn : Fin.natAdd k i ∉ sideA k := by
+      simp only [sideA, Finset.mem_map, Finset.mem_univ, true_and, not_exists]
+      intro x h
+      have := congrArg Fin.val h
+      simp [Fin.castAddEmb] at this
+      omega
+    have e : pairIdx k (Fin.natAdd k i) = i := by simp only [pairIdx, Fin.addCases_right, id]
+    have := hU (Fin.natAdd k i) hn
+    simp only [pairMap, LinearMap.funLeft_apply, Function.comp_apply, e] at this
+    simpa using this
+  rw [hu, map_zero]
+
+theorem bits_eq : ((sideA k).card : ℤ) -
+    finrank (ZMod 2) (pairs k ⊓ U (k + k) (sideA k) : Submodule (ZMod 2) (V (k + k))) = k := by
+  rw [pairs_inf_U, finrank_bot, sideA_card]; simp
+
+end Pairs
 
 /-- One bit in nats. -/
 noncomputable def one_bit_nats : ℝ := log 2

@@ -1172,8 +1172,9 @@ Proved:
   temperature. That number is finite exactly inside, tends to `∞` at the boundary, takes every
   `β ≥ 0`, and is `2π` exactly at `r = tanh π`. Placing the one-cell cut there is the Bisognano–Wichmann
   statement, which needs the two steps above and is not assumed. Entropy per unit area
-  (`CutBits`): what the counts force is entropy per crossing cell, at most one bit (`log 2` nats),
-  with equality for the selected vacuum. That bound is `S ≤ min(|A|, |Aᶜ|)` from the area law.
+  (`CutBits`): what the counts give is entropy per crossing cell, at most one bit (`log 2` nats),
+  attained for every number `k` of crossing cells by `k` copies of the selected two-cell vacuum
+  (`bits_eq`). That bound is `S ≤ min(|A|, |Aᶜ|)` from the area law.
   Area needs a unit. With no metric, the area of a cut is the count of the faces it crosses,
   weighted by `Ω²`, and `Ω` is fixed only up to one overall constant
   (`Bridges.ConeField.potential_unique`). That constant is a declared choice. Witness:
