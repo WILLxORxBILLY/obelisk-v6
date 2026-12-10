@@ -1,0 +1,260 @@
+% Dynamics: divisible and indivisible processes on the boundary, and what memory they need.
+\chapter{Dynamics}
+
+This chapter puts in order the dynamics built on the boundary. A process is a family of stochastic tables indexed by time; it is a reading, adding a time and a chance table to the invariants, and each module says so. Lean core only, over $\mathbb{Q}$ (and $\mathbb{Q}(i)$ for the unitary shadow). Every map below says whether it is stochastic, divisible or a semigroup; no semigroup law and no inverse is assumed. The order follows the construction: divisible and indivisible processes; pooled readings and lumpability; the fold's memory; the shadows of a defect and of a fusion ring; the flows of the three parts and their shadows; which readings see a flow as divisible; the unitary interior; two agents on a shared port; selection as a step; exact reduction and its obstruction; a Markov whole with a part that is not; the memory cost of a quarter-turn against what indivisibility forces; consolidation, agents and policies.
+
+\section{Divisible and indivisible processes}
+
+\begin{definition}[Stochastic tables and processes]
+  \label{def:dy-tables}
+  \lean{Obelisk.Readings.Dynamics.ChanceTable, Obelisk.Readings.Dynamics.tmul, Obelisk.Readings.Dynamics.TEq, Obelisk.Readings.Dynamics.Stochastic, Obelisk.Readings.Dynamics.Joins, Obelisk.Readings.Dynamics.DividesFrom, Obelisk.Readings.Dynamics.Divisible, Obelisk.Readings.Dynamics.Indivisible, Obelisk.Readings.Dynamics.Semigroup, Obelisk.Readings.Dynamics.idT, Obelisk.Readings.Dynamics.iter}
+  \leanok
+  A chance table on $n$ states has nonnegative entries and columns summing to $1$. A process $\Gamma$ is divisible when every earlier time is joined to every later one by a stochastic table, $\Gamma_t = K\,\Gamma_s$; otherwise it is indivisible. A semigroup is a process with $\Gamma_{s+t} = \Gamma_t \Gamma_s$; the powers of one table are a semigroup.
+\end{definition}
+
+\begin{theorem}[Semigroups divide; equal columns block a join]
+  \label{thm:dy-semigroup}
+  \lean{Obelisk.Readings.Dynamics.Semigroup.divisible, Obelisk.Readings.Dynamics.iterate_semigroup, Obelisk.Readings.Dynamics.tmul_assoc, Obelisk.Readings.Dynamics.tmul_id, Obelisk.Readings.Dynamics.tmul_stochastic, Obelisk.Readings.Dynamics.idT_stochastic, Obelisk.Readings.Dynamics.joins_equal_columns, Obelisk.Readings.Dynamics.no_join_of_columns}
+  \leanok
+  \uses{def:dy-tables}
+  A semigroup of stochastic tables is divisible, joined by its own tables. If the earlier table has two equal columns and the later one does not, no table at all joins them.
+\end{theorem}
+
+\begin{theorem}[The $2 \times 2$ criterion and the two-cell witness]
+  \label{thm:dy-sym2}
+  \lean{Obelisk.Readings.Dynamics.sym2, Obelisk.Readings.Dynamics.sym2_stochastic_iff, Obelisk.Readings.Dynamics.sym2_mul, Obelisk.Readings.Dynamics.sym2_divides_iff, Obelisk.Readings.Dynamics.twoCell, Obelisk.Readings.Dynamics.twoCell_stochastic, Obelisk.Readings.Dynamics.twoCell_tables, Obelisk.Readings.Dynamics.twoCell_no_join, Obelisk.Readings.Dynamics.twoCell_indivisible, Obelisk.Readings.Dynamics.twoCell_ratio, Obelisk.Readings.Dynamics.geom, Obelisk.Readings.Dynamics.geom_add, Obelisk.Readings.Dynamics.geom_unit, Obelisk.Readings.Dynamics.geomProcess, Obelisk.Readings.Dynamics.geomProcess_semigroup, Obelisk.Readings.Dynamics.geomProcess_divisible}
+  \leanok
+  \uses{thm:dy-semigroup}
+  The symmetric table $\mathrm{sym}_2(\mu)$ has $(1+\mu)/2$ on the diagonal. It divides to $\mathrm{sym}_2(\mu')$ exactly when $\mu' = c\mu$ with $|c| \le 1$. The two-cell process (identity, uniform, swap) is indivisible: nothing joins the uniform table to the swap. Geometric contraction $\mu_k = r^k$ is a divisible semigroup.
+\end{theorem}
+
+\begin{theorem}[The four-state cycle reproduces the two-cell process]
+  \label{thm:dy-cycle}
+  \lean{Obelisk.Readings.Dynamics.cycleStep, Obelisk.Readings.Dynamics.cycleStep_stochastic, Obelisk.Readings.Dynamics.cycleLabel, Obelisk.Readings.Dynamics.cyclePrep, Obelisk.Readings.Dynamics.cycleRead, Obelisk.Readings.Dynamics.cycle_reproduces, Obelisk.Readings.Dynamics.cycle_hidden_divisible}
+  \leanok
+  \uses{thm:dy-sym2}
+  The four-cycle, a divisible semigroup on four states, read through two labels with a uniform preparation, gives the two-cell process at times $0, 1, 2$: an indivisible process is the reading of a divisible one on more states.
+\end{theorem}
+
+\section{Pooled readings and lumpability}
+
+\begin{theorem}[Lumpable exactly when the pooled reading closes]
+  \label{thm:dy-lumpable}
+  \lean{Obelisk.Readings.Dynamics.blockMass, Obelisk.Readings.Dynamics.Lumpable, Obelisk.Readings.Dynamics.pool, Obelisk.Readings.Dynamics.stepV, Obelisk.Readings.Dynamics.Closes, Obelisk.Readings.Dynamics.unitAt, Obelisk.Readings.Dynamics.stepV_unit, Obelisk.Readings.Dynamics.pool_unit, Obelisk.Readings.Dynamics.sum_blocks_single, Obelisk.Readings.Dynamics.lumpable_iff_closes}
+  \leanok
+  \uses{def:dy-tables}
+  A table is lumpable for a partition when states in one block send equal mass into every block (Kemeny--Snell). It is lumpable exactly when the pooled reading evolves on its own: one table on the blocks carries it from every start.
+\end{theorem}
+
+\begin{theorem}[The flat reading closes; the grid's does not]
+  \label{thm:dy-pooled}
+  \lean{Obelisk.Readings.Dynamics.PooledReading.readBins, Obelisk.Readings.Dynamics.PooledReading.iterOp_add, Obelisk.Readings.Dynamics.PooledReading.flat_reading_semigroup, Obelisk.Readings.Dynamics.PooledReading.flat_reading_closes, Obelisk.Readings.Dynamics.PooledReading.cone_reading_not_closed, Obelisk.Readings.Dynamics.PooledReading.cone_no_reading_step}
+  \leanok
+  \uses{thm:dy-lumpable}
+  On the flat rival the pooled reading of the levels is a semigroup and closes. On the grid $\mathrm{Cone3D}(n)$ no table on the readings carries it: on the grid the pooled reading is not a chain.
+\end{theorem}
+
+\section{The fold's memory}
+
+\begin{theorem}[The fold remembers which partner it came from]
+  \label{thm:dy-fold}
+  \lean{Obelisk.Readings.Dynamics.FoldMemory.applyCols_unit, Obelisk.Readings.Dynamics.FoldMemory.escape, Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates, Obelisk.Readings.Dynamics.FoldMemory.cone_fibre01_rates_two, Obelisk.Readings.Dynamics.FoldMemory.flat_fibre01_rates, Obelisk.Readings.Dynamics.FoldMemory.fibre01_unlinked, Obelisk.Readings.Dynamics.FoldMemory.prep01, Obelisk.Readings.Dynamics.FoldMemory.L0_prep01, Obelisk.Readings.Dynamics.FoldMemory.FibreCondition, Obelisk.Readings.Dynamics.FoldMemory.cone_fold_no_preparation, Obelisk.Readings.Dynamics.FoldMemory.flat_fold_preparation}
+  \leanok
+  \uses{thm:dy-lumpable}
+  On the grid the two partners of the fold's fibre $(0,1)$ escape at rates $4$ and $3$ for $n \ge 3$, so no preparation of the fibre makes the folded reading forget which partner it started in; on the flat rival they escape at equal rates and a preparation exists.
+\end{theorem}
+
+\section{The shadow of a defect and of a fusion ring}
+
+The shadow of a matrix squares its entries and normalises its columns: a chance table read off an operator.
+
+\begin{theorem}[The defect's shadow is indivisible; its mirror's is not]
+  \label{thm:dy-defect}
+  \lean{ObeliskV6.Bridges.DefectShadow.checkTEq, ObeliskV6.Bridges.DefectShadow.checkTEq_sound, ObeliskV6.Bridges.DefectShadow.shadow, ObeliskV6.Bridges.DefectShadow.DD, ObeliskV6.Bridges.DefectShadow.shadowTwice, ObeliskV6.Bridges.DefectShadow.shadowProcess, ObeliskV6.Bridges.DefectShadow.D_sq_three, ObeliskV6.Bridges.DefectShadow.D_sq_four, ObeliskV6.Bridges.DefectShadow.shadow_uniform_three, ObeliskV6.Bridges.DefectShadow.shadow_uniform_four, ObeliskV6.Bridges.DefectShadow.shadow_stochastic_three, ObeliskV6.Bridges.DefectShadow.shadow_stochastic_four, ObeliskV6.Bridges.DefectShadow.shadowTwice_stochastic_three, ObeliskV6.Bridges.DefectShadow.shadowTwice_stochastic_four, ObeliskV6.Bridges.DefectShadow.shadowTwice_columns_differ_three, ObeliskV6.Bridges.DefectShadow.shadowTwice_columns_differ_four, ObeliskV6.Bridges.DefectShadow.no_join_three, ObeliskV6.Bridges.DefectShadow.no_join_four, ObeliskV6.Bridges.DefectShadow.defect_shadow_indivisible_three, ObeliskV6.Bridges.DefectShadow.defect_shadow_indivisible_four, ObeliskV6.Bridges.DefectShadow.etaT, ObeliskV6.Bridges.DefectShadow.eta_squares_three, ObeliskV6.Bridges.DefectShadow.eta_squares_four, ObeliskV6.Bridges.DefectShadow.etaT_stochastic_three, ObeliskV6.Bridges.DefectShadow.etaT_stochastic_four, ObeliskV6.Bridges.DefectShadow.eta_shadow_divides_three, ObeliskV6.Bridges.DefectShadow.eta_shadow_divides_four, ObeliskV6.Bridges.DefectShadow.seam_shadow_blind_three, ObeliskV6.Bridges.DefectShadow.seam_shadow_blind_four, ObeliskV6.Bridges.DefectShadow.mirror_shadow_divisible}
+  \leanok
+  \uses{thm:dy-semigroup}
+  The Kramers--Wannier defect on $\mathbb{Z}/3$ and $\mathbb{Z}/4$ has a uniform shadow, and its square's shadow has differing columns, so nothing joins them: the defect's shadow is indivisible. The invertible $\eta$ line's shadow divides; the boundary's sign is invisible to the shadow; the mirror's shadow is divisible.
+\end{theorem}
+
+\begin{theorem}[Character transforms cast indivisible shadows]
+  \label{thm:dy-fusion}
+  \lean{ObeliskV6.Bridges.FusionShadow.no_return_of_kernel, ObeliskV6.Bridges.FusionShadow.charCheck, ObeliskV6.Bridges.FusionShadow.orthCheck, ObeliskV6.Bridges.FusionShadow.normSq, ObeliskV6.Bridges.FusionShadow.shadow, ObeliskV6.Bridges.FusionShadow.shadowProcess, ObeliskV6.Bridges.FusionShadow.repS3Chi, ObeliskV6.Bridges.FusionShadow.repS3_chars, ObeliskV6.Bridges.FusionShadow.repS3_orth, ObeliskV6.Bridges.FusionShadow.repS3_shadow_stochastic, ObeliskV6.Bridges.FusionShadow.repS3_shadow_kernel, ObeliskV6.Bridges.FusionShadow.repS3_shadow_indivisible, ObeliskV6.Bridges.FusionShadow.tyKleinChi, ObeliskV6.Bridges.FusionShadow.tyKlein_chars, ObeliskV6.Bridges.FusionShadow.tyKlein_orth, ObeliskV6.Bridges.FusionShadow.tyKlein_shadow_stochastic, ObeliskV6.Bridges.FusionShadow.tyKlein_shadow_indivisible}
+  \leanok
+  \uses{thm:dy-semigroup}
+  The shadow $\chi_k(a)^2/\lVert\chi_k\rVert^2$ of the character transform of $\mathrm{Rep}(S_3)$ and of $\mathrm{Rep}(D_4)$ is stochastic with a kernel, so no table returns it to the identity: indivisible. (Fibonacci's only divider back, $\begin{pmatrix}1-\varphi & \varphi\\ \varphi & 1-\varphi\end{pmatrix}$, is an exact engine certificate.)
+\end{theorem}
+
+\section{The flows of the three parts and their shadows}
+
+\begin{theorem}[The flow of a change of directions]
+  \label{thm:dy-flow}
+  \lean{ObeliskV6.Bridges.FlowShadow.flow, ObeliskV6.Bridges.FlowShadow.det, ObeliskV6.Bridges.FlowShadow.flow_mul, ObeliskV6.Bridges.FlowShadow.det_flow, ObeliskV6.Bridges.FlowShadow.conic_mul, ObeliskV6.Bridges.FlowShadow.flow_one, ObeliskV6.Bridges.FlowShadow.flow_inv, ObeliskV6.Bridges.FlowShadow.app, ObeliskV6.Bridges.FlowShadow.flow_app, ObeliskV6.Bridges.FlowShadow.exterior_attract_repel, ObeliskV6.Bridges.FlowShadow.boundary_moves_to_port}
+  \leanok
+  \uses{def:em-traceless, thm:em-four-parts}
+  For a traceless $A$ with $A^2 = sI$, the elements $pI + qA$ with $p^2 - sq^2 = 1$ form a group. On the exterior one port attracts and the other repels; on the boundary every direction moves toward the one port.
+\end{theorem}
+
+\begin{theorem}[The interior's shadow is indivisible in every basis]
+  \label{thm:dy-flow-shadow}
+  \lean{ObeliskV6.Bridges.FlowShadow.ent, ObeliskV6.Bridges.FlowShadow.colNorm, ObeliskV6.Bridges.FlowShadow.shadowM, ObeliskV6.Bridges.FlowShadow.shadowM_stochastic, ObeliskV6.Bridges.FlowShadow.divides_congr, ObeliskV6.Bridges.FlowShadow.return_only_permutation, ObeliskV6.Bridges.FlowShadow.shadow_minus_one, ObeliskV6.Bridges.FlowShadow.proc, ObeliskV6.Bridges.FlowShadow.interior_indivisible, ObeliskV6.Bridges.FlowShadow.Ac, ObeliskV6.Bridges.FlowShadow.Ac_sq, ObeliskV6.Bridges.FlowShadow.rot_shadow, ObeliskV6.Bridges.FlowShadow.rot_divides_iff, ObeliskV6.Bridges.FlowShadow.rot_witness, ObeliskV6.Bridges.FlowShadow.ext_shadow, ObeliskV6.Bridges.FlowShadow.ext_divides, ObeliskV6.Bridges.FlowShadow.bndT, ObeliskV6.Bridges.FlowShadow.bnd_shadow, ObeliskV6.Bridges.FlowShadow.bnd_divides, ObeliskV6.Bridges.FlowShadow.rot_samples_twoCell, ObeliskV6.Bridges.FlowShadow.eighth_turn_is_z2_transform, ObeliskV6.Bridges.FlowShadow.words, ObeliskV6.Bridges.FlowShadow.words_shadow_perm, ObeliskV6.Bridges.FlowShadow.trace, ObeliskV6.Bridges.FlowShadow.words_trace_is_line}
+  \leanok
+  \uses{thm:dy-flow, thm:dy-sym2}
+  A shadow returns to the identity only from a permutation, and the interior's flow passes through $-I$ while its shadow does not stay a permutation: the interior is indivisible in every basis. On the line $A_c = \begin{pmatrix}0&1\\c&0\end{pmatrix}$ the shadow is divisible for $c \ge 0$ (exterior, boundary) and indivisible for $c < 0$; the rotation sampled at $0$, an eighth and a quarter turn is the two-cell process, the eighth turn being the $\mathbb{Z}/2$ character transform.
+\end{theorem}
+
+\section{Which readings see a flow as divisible}
+
+\begin{theorem}[The cross-ratio rule]
+  \label{thm:dy-reading}
+  \lean{ObeliskV6.Bridges.ReadingShadow.perm, ObeliskV6.Bridges.ReadingShadow.fix_e0, ObeliskV6.Bridges.ReadingShadow.fix_e1, ObeliskV6.Bridges.ReadingShadow.perm_flow, ObeliskV6.Bridges.ReadingShadow.perm_flow_conic, ObeliskV6.Bridges.ReadingShadow.never_singular, ObeliskV6.Bridges.ReadingShadow.singular_exactly_at, ObeliskV6.Bridges.ReadingShadow.colNorm_ne, ObeliskV6.Bridges.ReadingShadow.shadow_singular_of_perm, ObeliskV6.Bridges.ReadingShadow.shadow_regular_of_perm, ObeliskV6.Bridges.ReadingShadow.fails_across, ObeliskV6.Bridges.ReadingShadow.det_flow_conic, ObeliskV6.Bridges.ReadingShadow.sign_is_cross_ratio, ObeliskV6.Bridges.ReadingShadow.interior_reached, ObeliskV6.Bridges.ReadingShadow.exterior_reached, ObeliskV6.Bridges.ReadingShadow.boundary_reading}
+  \leanok
+  \uses{thm:dy-flow-shadow, thm:em-cross-ratio}
+  Read in a basis $e_0, e_1$, the shadow collapses exactly where the permanent of the flow vanishes, and on the flow the permanent is $1 - 2q^2 F(e_0)F(e_1)$ with $F$ the fixed-direction form. So the shadow never collapses when $F(e_0)F(e_1) \le 0$, and otherwise fails to divide across the collapse. The sign of $F(e_0)F(e_1)$ is the cross-ratio of the reading's two directions with the two ports: a reading sees the flow as divisible exactly when its directions are separated by the ports, or one of them is a port.
+\end{theorem}
+
+\section{The unitary interior over $\mathbb{Q}(i)$}
+
+\begin{theorem}[Divisible only at the complex ports]
+  \label{thm:dy-unitary}
+  \lean{ObeliskV6.Bridges.UnitaryShadow.u00, ObeliskV6.Bridges.UnitaryShadow.u01, ObeliskV6.Bridges.UnitaryShadow.u10, ObeliskV6.Bridges.UnitaryShadow.u11, ObeliskV6.Bridges.UnitaryShadow.U_unitary, ObeliskV6.Bridges.UnitaryShadow.shadow_entries, ObeliskV6.Bridges.UnitaryShadow.shadow, ObeliskV6.Bridges.UnitaryShadow.shadow_is_sym2, ObeliskV6.Bridges.UnitaryShadow.happ, ObeliskV6.Bridges.UnitaryShadow.ports, ObeliskV6.Bridges.UnitaryShadow.brk, ObeliskV6.Bridges.UnitaryShadow.cross_ratio, ObeliskV6.Bridges.UnitaryShadow.w_of_chi, ObeliskV6.Bridges.UnitaryShadow.proc, ObeliskV6.Bridges.UnitaryShadow.eigen_reading_divisible, ObeliskV6.Bridges.UnitaryShadow.off_eigen_indivisible, ObeliskV6.Bridges.UnitaryShadow.real_reading_is_harmonic}
+  \leanok
+  \uses{thm:dy-sym2, thm:em-complex-change, thm:em-harmonic}
+  The interior flow $U = cI - isH$ is unitary, and its shadow in a reading is $\mathrm{sym}_2(c^2 - s^2 + 2s^2w^2)$. It is divisible exactly at $w^2 = 1$, where the reading passes through the complex ports; the reading's cross-ratio with the ports is $\chi = -(1-w)/(1+w)$, and a real reading is harmonic with them.
+\end{theorem}
+
+\section{Two agents on a shared port}
+
+\begin{theorem}[A shared port never collapses]
+  \label{thm:dy-shared-port}
+  \lean{ObeliskV6.Bridges.SharedPortShadow.Upper, ObeliskV6.Bridges.SharedPortShadow.upper_mul, ObeliskV6.Bridges.SharedPortShadow.perm_upper, ObeliskV6.Bridges.SharedPortShadow.never_collapses, ObeliskV6.Bridges.SharedPortShadow.upper_shadow, ObeliskV6.Bridges.SharedPortShadow.bndT_divides_iff}
+  \leanok
+  \uses{thm:dy-reading, thm:em-shared-port}
+  Two agents sharing one port act by upper-triangular tables in a basis through the shared port; their products stay upper triangular, the permanent never vanishes, and the shadow never collapses. The boundary's shadow divides from time $x_1$ to $x_2$ exactly when $x_1 \le x_2$.
+\end{theorem}
+
+\section{Selection as a step}
+
+\begin{theorem}[Overshoot leaves no order-preserving root]
+  \label{thm:dy-selection}
+  \lean{Obelisk.Readings.Dynamics.Selection.selF, Obelisk.Readings.Dynamics.Selection.selection_wedge, Obelisk.Readings.Dynamics.Selection.f1, Obelisk.Readings.Dynamics.Selection.f2, Obelisk.Readings.Dynamics.Selection.fbar, Obelisk.Readings.Dynamics.Selection.sel, Obelisk.Readings.Dynamics.Selection.step_identity, Obelisk.Readings.Dynamics.Selection.sel_sub, Obelisk.Readings.Dynamics.Selection.sel_rest, Obelisk.Readings.Dynamics.Selection.overshoot, Obelisk.Readings.Dynamics.Selection.no_order_preserving_root, Obelisk.Readings.Dynamics.Selection.hawk_dove_witness}
+  \leanok
+  \uses{thm:em-four-parts}
+  The discrete replicator step of a two-strategy game is a deterministic map, not a table. Its fixed directions are the game's cubic. When it overshoots the interior rest point it has no order-preserving square root: the hawk--dove game $(-1/4, 1, 1, -1/4)$ at $s = 2/5$ is a witness.
+\end{theorem}
+
+\section{Exact reduction and its obstruction}
+
+\begin{theorem}[A reading closes exactly when its obstruction vanishes]
+  \label{thm:dy-closure}
+  \lean{Obelisk.Readings.Dynamics.Closure.tmul_assoc2, Obelisk.Readings.Dynamics.Closure.Eq2, Obelisk.Readings.Dynamics.Closure.ClosesUnder, Obelisk.Readings.Dynamics.Closure.tmul_congr_left, Obelisk.Readings.Dynamics.Closure.tmul_congr_right, Obelisk.Readings.Dynamics.Closure.tmul_idT_right, Obelisk.Readings.Dynamics.Closure.tmul_idT_left, Obelisk.Readings.Dynamics.Closure.closes_iff_obstruction, Obelisk.Readings.Dynamics.Closure.R_P, Obelisk.Readings.Dynamics.Closure.obstruction_through_R, Obelisk.Readings.Dynamics.Closure.closes_of_exact, Obelisk.Readings.Dynamics.Closure.closes_mul, Obelisk.Readings.Dynamics.Closure.word, Obelisk.Readings.Dynamics.Closure.closes_word, Obelisk.Readings.Dynamics.Closure.poolT, Obelisk.Readings.Dynamics.Closure.pool_mul, Obelisk.Readings.Dynamics.Closure.mul_pool, Obelisk.Readings.Dynamics.Closure.closes_pool_iff_lumpable}
+  \leanok
+  \uses{thm:dy-lumpable}
+  A reading $R$ with a lift $J$ ($RJ = 1$, $P = JR$) closes under an operation $\Phi$ ($R\Phi = MR$) exactly when $R\Phi = R\Phi JR$, which is the obstruction $P\Phi(1-P)$ read through $R$. For a pooling this is lumpability, and closing under each allowed operation gives closing under every composite: exact for every later response.
+\end{theorem}
+
+\begin{theorem}[A fusion rule does not force memory]
+  \label{thm:dy-ising}
+  \lean{Obelisk.Readings.Dynamics.Closure.isingG, Obelisk.Readings.Dynamics.Closure.isingD, Obelisk.Readings.Dynamics.Closure.isingHalf, Obelisk.Readings.Dynamics.Closure.check4, Obelisk.Readings.Dynamics.Closure.check4_sound, Obelisk.Readings.Dynamics.Closure.ising_stochastic, Obelisk.Readings.Dynamics.Closure.isingD_stochastic, Obelisk.Readings.Dynamics.Closure.isingD_kernel, Obelisk.Readings.Dynamics.Closure.ising_independent, Obelisk.Readings.Dynamics.Closure.ising_divides}
+  \leanok
+  \uses{thm:dy-semigroup}
+  The normalised Ising fusion algebra as stochastic tables on four states ($G^2 = 1$, $GD = DG = D$, $D^2 = (1+G)/2$, $D$ not invertible) gives the divisible process $1, D, D^2$: the indivisible shadow of the defect came from its signs, not from its fusion rule. A closed route.
+\end{theorem}
+
+\begin{theorem}[An indivisible process needs more states than readings]
+  \label{thm:dy-memory}
+  \lean{Obelisk.Readings.Dynamics.Closure.divides_congr_n, Obelisk.Readings.Dynamics.Closure.iter_stochastic, Obelisk.Readings.Dynamics.Closure.indivisible_not_chain, Obelisk.Readings.Dynamics.Closure.twoCell_memory, Obelisk.Readings.Dynamics.Closure.combo, Obelisk.Readings.Dynamics.Closure.tri, Obelisk.Readings.Dynamics.Closure.triangle_holds_diamond}
+  \leanok
+  \uses{thm:dy-cycle}
+  An indivisible process on $n$ readings is not the powers of any table on those readings. The triangle $(-1,-1), (1,-1/3), (-1/3,1)$ holds the diamond of the four preparations $\pm X, \pm Z$ at contrast $2/3$.
+\end{theorem}
+
+\section{A Markov whole with a part that is not}
+
+\begin{theorem}[The observed part is indivisible]
+  \label{thm:dy-observed}
+  \lean{Obelisk.Readings.Dynamics.Observed.hstep, Obelisk.Readings.Dynamics.Observed.hiddenT, Obelisk.Readings.Dynamics.Observed.readX, Obelisk.Readings.Dynamics.Observed.prepX, Obelisk.Readings.Dynamics.Observed.observed, Obelisk.Readings.Dynamics.Observed.away, Obelisk.Readings.Dynamics.Observed.observed_tables, Obelisk.Readings.Dynamics.Observed.hiddenT_stochastic, Obelisk.Readings.Dynamics.Observed.hidden_divisible, Obelisk.Readings.Dynamics.Observed.away_no_divider, Obelisk.Readings.Dynamics.Observed.observed_no_divider, Obelisk.Readings.Dynamics.Observed.observed_not_chain}
+  \leanok
+  \uses{thm:dy-memory}
+  The step $(x, u) \mapsto (x + u, -u)$ on $\mathbb{Z}/3 \times \{\pm 1\}$ is a permutation, so the whole is divisible. Its observed $x$ leaves its start uniformly and then returns surely, and nothing joins those two tables: the part is indivisible and no three-state chain.
+\end{theorem}
+
+\begin{theorem}[What a consolidation keeps; a memory in the present state]
+  \label{thm:dy-descends}
+  \lean{Obelisk.Readings.Dynamics.Observed.detT, Obelisk.Readings.Dynamics.Observed.Descends, Obelisk.Readings.Dynamics.Observed.blockMass_det, Obelisk.Readings.Dynamics.Observed.descends_iff_lumpable, Obelisk.Readings.Dynamics.Observed.steps, Obelisk.Readings.Dynamics.Observed.invariant_persists, Obelisk.Readings.Dynamics.Observed.invariant_closes}
+  \leanok
+  \uses{thm:dy-closure}
+  A consolidation keeps what a deterministic step needs exactly when the step's table is lumpable for it. An invariant of every step persists for any number of steps and its reading closes with the identity: a memory carried by the present state, with no register.
+\end{theorem}
+
+\section{Memory cost against indivisibility}
+
+\begin{definition}[A classical model of the noisy quarter-turn]
+  \label{def:dy-turn-model}
+  \lean{Obelisk.Readings.Dynamics.MemoryCost.turn, Obelisk.Readings.Dynamics.MemoryCost.turns, Obelisk.Readings.Dynamics.MemoryCost.turnX, Obelisk.Readings.Dynamics.MemoryCost.Holds, Obelisk.Readings.Dynamics.MemoryCost.TurnModel, Obelisk.Readings.Dynamics.MemoryCost.model_tracks_three}
+  \leanok
+  \uses{thm:dy-memory}
+  The quarter-turn with retained contrast $r$ sends the response means $(x, z)$ to $(-rz, rx)$. An $n$-state model gives each state its means in the square, carries the turn by one stochastic table (a semigroup), and prepares the diamond $(\pm\lambda, 0), (0, \pm\lambda)$. By linearity its means follow the turn at every use, so it reproduces every later sequence.
+\end{definition}
+
+\begin{theorem}[Indivisibility forces three states]
+  \label{thm:dy-turn-indivisible}
+  \lean{Obelisk.Readings.Dynamics.MemoryCost.turnX_indivisible, Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain}
+  \leanok
+  \uses{def:dy-turn-model, thm:dy-sym2}
+  The $X$ reading has mean $\lambda, 0, -r^2\lambda, \dots$: nothing joins the first turn to the second, so for $\lambda, r \ne 0$ it is indivisible and no chain on its two readings.
+\end{theorem}
+
+\begin{theorem}[Three states exactly when $3r^2 \le 1$]
+  \label{thm:dy-threshold}
+  \lean{Obelisk.Readings.Dynamics.MemoryCost.det3, Obelisk.Readings.Dynamics.MemoryCost.diamond_nondegenerate, Obelisk.Readings.Dynamics.MemoryCost.trace_one, Obelisk.Readings.Dynamics.MemoryCost.trace_sq, Obelisk.Readings.Dynamics.MemoryCost.trace_sq_ge, Obelisk.Readings.Dynamics.MemoryCost.three_states_bound, Obelisk.Readings.Dynamics.MemoryCost.triX, Obelisk.Readings.Dynamics.MemoryCost.triZ, Obelisk.Readings.Dynamics.MemoryCost.halfW, Obelisk.Readings.Dynamics.MemoryCost.centreW, Obelisk.Readings.Dynamics.MemoryCost.triGate, Obelisk.Readings.Dynamics.MemoryCost.three_states_suffice, Obelisk.Readings.Dynamics.MemoryCost.w3, Obelisk.Readings.Dynamics.MemoryCost.cols3, Obelisk.Readings.Dynamics.MemoryCost.isoX, Obelisk.Readings.Dynamics.MemoryCost.isoZ, Obelisk.Readings.Dynamics.MemoryCost.narrowGate, Obelisk.Readings.Dynamics.MemoryCost.wideGate, Obelisk.Readings.Dynamics.MemoryCost.narrow_suffices, Obelisk.Readings.Dynamics.MemoryCost.wide_suffices, Obelisk.Readings.Dynamics.MemoryCost.three_states_iff, Obelisk.Readings.Dynamics.MemoryCost.sqX, Obelisk.Readings.Dynamics.MemoryCost.sqZ, Obelisk.Readings.Dynamics.MemoryCost.sqGate, Obelisk.Readings.Dynamics.MemoryCost.sqW, Obelisk.Readings.Dynamics.MemoryCost.four_states_suffice}
+  \leanok
+  \uses{def:dy-turn-model}
+  Preparing the diamond makes the three states' means affinely independent, so a three-state table carrying the turn has trace $1$ and trace of its square $1 - 2r^2$; a nonnegative table has trace of its square at least $1/3$, so $3r^2 \le 1$. Conversely the triangle $(0, 1), (\mp 1, -1/2)$ carries the turn up to $r = 1/2$ and $(0, 1), (\mp 1/(2r), -1/2)$ from $1/2$ to $1/\sqrt 3$. Four states carry it for every $r \le 1$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  The similarity of the table to $1 \oplus \mathrm{turn}_r$ is used only through two traces, each an identity times the determinant of the rows $1, x, z$; no spectral region is cited.
+\end{proof}
+
+\begin{theorem}[The memory cost is what indivisibility forces, up to $1/\sqrt 3$]
+  \label{thm:dy-cost}
+  \lean{Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility, Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half, Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters}
+  \leanok
+  \uses{thm:dy-turn-indivisible, thm:dy-threshold}
+  For $0 < r$ with $3r^2 \le 1$ the classical memory cost is three, exactly what indivisibility forces; above $1/\sqrt 3$ it is four, and the extra state is the trace bound's.
+\end{theorem}
+
+\section{Consolidation, agents and policies}
+
+\begin{theorem}[The coarsest consolidation a braiding keeps]
+  \label{thm:dy-consolidation}
+  \lean{Obelisk.Readings.Dynamics.Consolidation.steps_lt, Obelisk.Readings.Dynamics.Consolidation.closed_refines_orbit, Obelisk.Readings.Dynamics.Consolidation.refl, Obelisk.Readings.Dynamics.Consolidation.braid, Obelisk.Readings.Dynamics.Consolidation.mark0, Obelisk.Readings.Dynamics.Consolidation.mark1, Obelisk.Readings.Dynamics.Consolidation.rails, Obelisk.Readings.Dynamics.Consolidation.countValues, Obelisk.Readings.Dynamics.Consolidation.rails_count, Obelisk.Readings.Dynamics.Consolidation.braid_lt, Obelisk.Readings.Dynamics.Consolidation.braid_order, Obelisk.Readings.Dynamics.Consolidation.twist_descends, Obelisk.Readings.Dynamics.Consolidation.braid_not_descends, Obelisk.Readings.Dynamics.Consolidation.orbitRead, Obelisk.Readings.Dynamics.Consolidation.orbit_count, Obelisk.Readings.Dynamics.Consolidation.orbit_descends, Obelisk.Readings.Dynamics.Consolidation.orbit_refines, Obelisk.Readings.Dynamics.Consolidation.coarsest_closed}
+  \leanok
+  \uses{thm:dy-descends, thm:em-distinctions}
+  A consolidation finer than $q$ that a step descends to keeps $q$ of every later state, so the coarsest is the reading of $q$ along the future. Two of the four distinctions under the braiding $B(x, y) = (2x - y \bmod 4, x)$: the full twist $B^2$ descends to the nine rail counts, $B$ does not, and the coarsest consolidation closed under $B$ has thirteen classes. (For $n = 2, \dots, 7$ distinctions under the full twist of any pair the counts $9, 56, 233, 972, 3981, 16144$ are exact engine certificates.)
+\end{theorem}
+
+\begin{theorem}[A holonomy kept by a gauge walk]
+  \label{thm:dy-holonomy}
+  \lean{Obelisk.Readings.Dynamics.Consolidation.edgesAt, Obelisk.Readings.Dynamics.Consolidation.gauge, Obelisk.Readings.Dynamics.Consolidation.holonomy, Obelisk.Readings.Dynamics.Consolidation.gauge_lt, Obelisk.Readings.Dynamics.Consolidation.gauge_keeps, Obelisk.Readings.Dynamics.Consolidation.gauge_orbits, Obelisk.Readings.Dynamics.Consolidation.walk, Obelisk.Readings.Dynamics.Consolidation.walk_blockMass, Obelisk.Readings.Dynamics.Consolidation.walk_lumpable, Obelisk.Readings.Dynamics.Consolidation.walk_keeps_holonomy, Obelisk.Readings.Dynamics.Consolidation.walk_stochastic}
+  \leanok
+  \uses{thm:dy-descends}
+  On a triangle of edge signs every gauge move keeps the holonomy, and the gauge orbits are the two holonomy classes. The walk moving at a uniform vertex is stochastic, lumpable for the holonomy, and the identity on it: one bit kept at every step with no register.
+\end{theorem}
+
+\begin{theorem}[Agents coupled to an environment]
+  \label{thm:dy-agents}
+  \lean{Obelisk.Readings.Dynamics.Agents.sumTo_append, Obelisk.Readings.Dynamics.Agents.sumTo_pairs, Obelisk.Readings.Dynamics.Agents.pairT, Obelisk.Readings.Dynamics.Agents.first, Obelisk.Readings.Dynamics.Agents.isolated_blockMass, Obelisk.Readings.Dynamics.Agents.isolated_lumpable, Obelisk.Readings.Dynamics.Agents.agent_not_chain, Obelisk.Readings.Dynamics.Agents.agent1, Obelisk.Readings.Dynamics.Agents.env, Obelisk.Readings.Dynamics.Agents.agent2, Obelisk.Readings.Dynamics.Agents.relay, Obelisk.Readings.Dynamics.Agents.relay_lt, Obelisk.Readings.Dynamics.Agents.relay_reads_environment, Obelisk.Readings.Dynamics.Agents.relay_channel, Obelisk.Readings.Dynamics.Agents.sampled_semigroup, Obelisk.Readings.Dynamics.Agents.reset, Obelisk.Readings.Dynamics.Agents.reset_stochastic, Obelisk.Readings.Dynamics.Agents.reset_idem, Obelisk.Readings.Dynamics.Agents.reset_semigroup, Obelisk.Readings.Dynamics.Agents.reset_divisible, Obelisk.Readings.Dynamics.Agents.reset_forgets}
+  \leanok
+  \uses{thm:dy-lumpable, thm:dy-observed}
+  Under a product step $A \otimes B$ the first part evolves by $A$ on its own: isolation is factorisation. A stateful environment can make an agent's own sequence no chain. Two agents that never read each other pass a bit through a shared environment in two steps. A chain read every $k$ steps is a semigroup; the reset to one state is idempotent and divisible and keeps nothing.
+\end{theorem}
+
+\begin{theorem}[A merge is exact under every policy that reads only the merge]
+  \label{thm:dy-policy}
+  \lean{Obelisk.Readings.Dynamics.Policy.sumTo_swap, Obelisk.Readings.Dynamics.Policy.sumTo_mul_left, Obelisk.Readings.Dynamics.Policy.policyT, Obelisk.Readings.Dynamics.Policy.IsPolicy, Obelisk.Readings.Dynamics.Policy.policyT_stochastic, Obelisk.Readings.Dynamics.Policy.feedbackT, Obelisk.Readings.Dynamics.Policy.feedback_is_policy, Obelisk.Readings.Dynamics.Policy.policy_blockMass, Obelisk.Readings.Dynamics.Policy.merge_exact, Obelisk.Readings.Dynamics.Policy.blocks, Obelisk.Readings.Dynamics.Policy.act, Obelisk.Readings.Dynamics.Policy.hiddenPolicy, Obelisk.Readings.Dynamics.Policy.act_lumpable, Obelisk.Readings.Dynamics.Policy.hiddenPolicy_policy, Obelisk.Readings.Dynamics.Policy.policy_reads_hidden}
+  \leanok
+  \uses{thm:dy-agents, thm:dy-closure}
+  One table per action and a policy give one stochastic step, the same at every step; feedback read from the agent's own state is again a policy. A merge lumpable for every action is exact under every policy that reads only the merge, and then for every later input sequence. A policy that reads the merged-away distinction breaks it: two blocks, the actions stay and swap, and the policy that stays in state $0$ and swaps in $1$.
+\end{theorem}
