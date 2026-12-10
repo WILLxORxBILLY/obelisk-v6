@@ -135,6 +135,7 @@ import Guardrails.ObeliskV6.Analysis.Information.BoundaryEntropy
 import Guardrails.ObeliskV6.Analysis.Information.Conditional
 import Guardrails.ObeliskV6.Analysis.Information.CrossRatioInfo
 import Guardrails.ObeliskV6.Analysis.Information.EntropicOrder
+import Guardrails.ObeliskV6.Analysis.Information.FiniteWedge
 import Guardrails.ObeliskV6.Analysis.Information.FirstLaw
 import Guardrails.ObeliskV6.Analysis.Information.FoldChannel
 import Guardrails.ObeliskV6.Analysis.Information.FormEntropy
@@ -216,6 +217,7 @@ import Guardrails.ObeliskV6.Bridges.Information.OneBitHarmonic
 import Guardrails.ObeliskV6.Bridges.Information.ResponseScale
 import Guardrails.ObeliskV6.Bridges.Information.SharedSeed
 import Guardrails.ObeliskV6.Bridges.Information.TestLadder
+import Guardrails.ObeliskV6.Bridges.Information.VacuumWords
 import Guardrails.ObeliskV6.Bridges.IsingExchange
 import Guardrails.ObeliskV6.Bridges.JunctionPair
 import Guardrails.ObeliskV6.Bridges.KramersWannierSeams

@@ -179,3 +179,5 @@ import ObeliskV6.Bridges.SpinorTwoForms
 import ObeliskV6.Bridges.DualityOrientation
 import ObeliskV6.Cited.EnergySign
 import ObeliskV6.Bridges.EnergyOrientation
+import ObeliskV6.Bridges.Information.VacuumWords
+import ObeliskV6.Analysis.Information.FiniteWedge

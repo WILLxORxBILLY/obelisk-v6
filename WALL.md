@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4499 theorems, 2569 definitions locked, 23 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4511 theorems, 2584 definitions locked, 23 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1897 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1432 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1435 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 464 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 473 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -30630,6 +30630,41 @@ Definitions locked: `F6`, `jm`, `resp`, `energy`, `sumSq`, `e01`, `PositiveOn`, 
     (α l : Rat) (hphys : physical (ObeliskV6.Bridges.EnergyOrientation.resp α l)) : 0 < l
   ```
 
+### ObeliskV6.Bridges.Information.VacuumWords
+`core/ObeliskV6/Bridges/Information/VacuumWords.lean`
+Definitions locked: `bitN`, `swapV`, `exchV`, `keeps`, `invariant`, `swapM`, `exchM`, `stateInv`, `invStates`.
+- `ObeliskV6.Bridges.Information.VacuumWords.invariant_lagrangians` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Information.VacuumWords.invariant_lagrangians :
+    List.filter ObeliskV6.Bridges.Information.VacuumWords.invariant ObeliskV6.Bridges.ManyCells.lagrangians =
+        [[0, 6, 9, 15], [0, 5, 10, 15], [0, 3, 12, 15]] ∧
+      List.filter ObeliskV6.Bridges.ManyCells.isProduct
+          (List.filter ObeliskV6.Bridges.Information.VacuumWords.invariant ObeliskV6.Bridges.ManyCells.lagrangians) =
+        [[0, 5, 10, 15]]
+  ```
+- `ObeliskV6.Bridges.Information.VacuumWords.exchM_sq` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Information.VacuumWords.exchM_sq :
+    ObeliskV6.Bridges.ManyCells.gmm ObeliskV6.Bridges.Information.VacuumWords.exchM
+        ObeliskV6.Bridges.Information.VacuumWords.exchM =
+      ObeliskV6.Bridges.ManyCells.gscale (4, 0) ObeliskV6.Bridges.ManyCells.gI4
+  ```
+- `ObeliskV6.Bridges.Information.VacuumWords.invariant_states` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.VacuumWords.invariant_states :
+    ObeliskV6.Bridges.Information.VacuumWords.invStates.length = 4 ∧
+      (ObeliskV6.Bridges.Information.VacuumWords.invStates.all fun (s : List Nat × Bool × Bool) =>
+            !ObeliskV6.Bridges.ManyCells.isProduct s.fst &&
+              ObeliskV6.Bridges.Information.AreaLaw.purity16 s.fst s.snd.fst s.snd.snd == 8) =
+          true ∧
+        (ObeliskV6.Bridges.Information.VacuumWords.invStates.all fun (s : List Nat × Bool × Bool) =>
+            s.snd.fst == s.snd.snd) =
+          true
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -37917,4 +37952,70 @@ Definitions locked: `boostPlus`, `boostMinus`.
   ```lean
   ObeliskV6.Analysis.Information.BoostTemperature.beta_onto {β : ℝ} (hβ : 0 ≤ β) :
     ∃ (r : ℝ), 0 ≤ r ∧ r < 1 ∧ ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r = β
+  ```
+
+### ObeliskV6.Analysis.Information.FiniteWedge
+`ObeliskV6/Analysis/Information/FiniteWedge.lean`
+Definitions locked: `psi`, `oppBoost`, `swapIdx`, `exch`, `reduced`, `pBW`.
+- `ObeliskV6.Analysis.Information.FiniteWedge.boost_fixes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FiniteWedge.boost_fixes {a : ℝ} (ha : a ≠ 0) (p : ℝ) (i : Fin 4) :
+    ObeliskV6.Analysis.Information.FiniteWedge.oppBoost a i * ObeliskV6.Analysis.Information.FiniteWedge.psi p i =
+      ObeliskV6.Analysis.Information.FiniteWedge.psi p i
+  ```
+- `ObeliskV6.Analysis.Information.FiniteWedge.swap_fixes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FiniteWedge.swap_fixes (p : ℝ) (i : Fin 4) :
+    ObeliskV6.Analysis.Information.FiniteWedge.psi p (ObeliskV6.Analysis.Information.FiniteWedge.swapIdx i) =
+      ObeliskV6.Analysis.Information.FiniteWedge.psi p i
+  ```
+- `ObeliskV6.Analysis.Information.FiniteWedge.exchange_iff_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FiniteWedge.exchange_iff_half {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) :
+    (∃ (c : ℝ),
+        ObeliskV6.Analysis.Information.FiniteWedge.exch (ObeliskV6.Analysis.Information.FiniteWedge.psi p) =
+          c • ObeliskV6.Analysis.Information.FiniteWedge.psi p) ↔
+      p = 1 / 2
+  ```
+- `ObeliskV6.Analysis.Information.FiniteWedge.reduced_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FiniteWedge.reduced_eq {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) :
+    ObeliskV6.Analysis.Information.FiniteWedge.reduced (ObeliskV6.Analysis.Information.FiniteWedge.psi p) =
+      ![![p, 0], ![0, 1 - p]]
+  ```
+- `ObeliskV6.Analysis.Information.FiniteWedge.odds_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FiniteWedge.odds_eq (p : ℝ) :
+    ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds (2 * p - 1) = Real.log (p / (1 - p))
+  ```
+- `ObeliskV6.Analysis.Information.FiniteWedge.half_flat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FiniteWedge.half_flat :
+    ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds (2 * (1 / 2) - 1) = 0
+  ```
+- `ObeliskV6.Analysis.Information.FiniteWedge.reflection_is_imaginary_boost` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FiniteWedge.reflection_is_imaginary_boost (t z : ℂ) :
+    (t + z) * Complex.exp ((↑Real.pi : ℂ) * Complex.I) = -(t + z) ∧
+      (t - z) * Complex.exp (-((↑Real.pi : ℂ) * Complex.I)) = -(t - z)
+  ```
+- `ObeliskV6.Analysis.Information.FiniteWedge.bw_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FiniteWedge.bw_iff {p : ℝ} (h0 : 0 < p) (h1 : p < 1) :
+    ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds (2 * p - 1) = 2 * Real.pi ↔
+      p = ObeliskV6.Analysis.Information.FiniteWedge.pBW
+  ```
+- `ObeliskV6.Analysis.Information.FiniteWedge.bw_strict` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FiniteWedge.bw_strict :
+    1 / 2 < ObeliskV6.Analysis.Information.FiniteWedge.pBW ∧ ObeliskV6.Analysis.Information.FiniteWedge.pBW < 1
   ```

@@ -293,10 +293,30 @@ def cert_area_law():
           f"= half the crossing words (counts by S: {dict(sorted(seen.items()))})")
 
 
+def cert_vacuum():
+    """Lagrangian subgroups kept by every permutation of the cells and by the exchange of the two
+    dualities on every cell (a <-> b): 3 at n = 2, 1 at n = 3; the all-Y product is always one."""
+    from itertools import permutations
+    expect = {2: 3, 3: 1}
+    for n, want in expect.items():
+        kept = []
+        for L in lagrangians(n):
+            ok = frozenset((b, a) for a, b in L) == L
+            for p in permutations(range(n)):
+                ok = ok and frozenset((tuple(a[i] for i in p), tuple(b[i] for i in p)) for a, b in L) == L
+            if ok:
+                kept.append(L)
+        assert len(kept) == want, (n, len(kept))
+        allY = span([(tuple(int(j == i) for j in range(n)), tuple(int(j == i) for j in range(n))) for i in range(n)], n)
+        assert allY in kept
+    print("vacuum candidates: Lagrangians kept by the cell permutations and the duality exchange: 3 at n = 2, 1 at n = 3")
+
+
 if __name__ == "__main__":
     cert_chi()
     cert_parity()
     cert_order()
     cert_memory_rank()
     cert_area_law()
+    cert_vacuum()
     print("engine/information: ALL PASSED")

@@ -1058,9 +1058,23 @@ Proved:
   `ℓ = log((1+r)/(1−r))`, its modular Hamiltonian is `−ℓ` times the boost generator, and `ℓ` is the
   Hilbert distance from the centre; every `β ≥ 0` occurs (`r = tanh(β/2)`), so the temperature is
   free, set by the state and not by the boost, and Unruh's `2π` would have to come from a vacuum
-  condition (Bisognano–Wichmann), which nothing here supplies yet; flat states have `β = 0`; this
-  is the same gap as the conformal scale the response leaves free in the light-cone join
-  (`Bridges.SpinorTwoForms`, `Bridges.DualityOrientation`);
+  condition (Bisognano–Wichmann), which nothing here supplies yet; flat states have `β = 0`; this is the same gap as the
+  conformal scale the response leaves free in the light-cone join (`Bridges.SpinorTwoForms`,
+  `Bridges.DualityOrientation`).
+  The vacuum the derivation supplies (`VacuumWords`, `FiniteWedge`): of the 15 two-cell
+  Lagrangians, 3 are kept by the cell swap and the duality exchange (1 of 135 at three cells, in the
+  engine gate; 3 of 2295 at four, by a one-off count), and as states only 4 joint fixed directions are kept by both, all maximally
+  entangled with a flat cell. Within the Schmidt family `√p|00⟩ + √(1−p)|11⟩`, opposite boosts and
+  the swap keep every `p`, and the duality exchange forces `p = ½`. So the selected vacuum is
+  flat, with `β = 0`: the wrong end, as `ω` is on one cell. The normalisation of the boost
+  generator is not free: the boost by `iπ` is the wedge reflection. `β = 2π` holds exactly at
+  `p = e^{2π}/(1+e^{2π})` (`r = tanh π`), strictly between flat and pure, and no stabiliser state
+  attains it. The boundary of the finite construction is that `2π` is one real number per one-cell
+  cut: the vacuum's Schmidt odds `e^{2π}`, equivalently its Hilbert distance `2π` from the centre.
+  In a field theory it is forced by the spectrum condition (positive translations), which a state
+  on finitely many cells does not have. The smallest extra datum is a positive generator of
+  translations along the boost axis whose ground state restricts to the cell's state; without it
+  `2π` is a convention, and asking the vacuum to keep the duality exchange rules it out;
   (ii) a link from the crossing count of a cut to the area of a cut of the light cone (a volume or
   clock normalisation that sets the trace); (iii) an entropy whose stationarity under variations of
   the boundary state gives a field equation; (iv) done up to the two facts about words, which are
