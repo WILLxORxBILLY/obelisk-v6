@@ -87,6 +87,9 @@ def main():
     for r in mem["three_state_turn"]:
         assert r["stochastic"] and r["carries_turn"] and F(r["trace"]) == 1
         assert F(r["trace_sq"]) == 1 - 2 * F(r["r"]) ** 2 >= F(1, 3)
+    for r in mem["wide_turn"]:
+        ok = r["stochastic"] and r["carries_turn"] and r["in_square"]
+        assert ok == (F(r["r"]) ** 2 * 3 <= 1), r
     import consolidation as CO
     co = CO.certificate()
     assert co == json.loads(CO.CERT.read_text()), "consolidation certificate differs"

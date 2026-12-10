@@ -70,5 +70,37 @@
    "trace": "1",
    "trace_sq": "1/2"
   }
+ ],
+ "wide_turn": [
+  {
+   "r": "1/2",
+   "stochastic": true,
+   "carries_turn": true,
+   "in_square": true
+  },
+  {
+   "r": "11/20",
+   "stochastic": true,
+   "carries_turn": true,
+   "in_square": true
+  },
+  {
+   "r": "4/7",
+   "stochastic": true,
+   "carries_turn": true,
+   "in_square": true
+  },
+  {
+   "r": "15/26",
+   "stochastic": true,
+   "carries_turn": true,
+   "in_square": true
+  },
+  {
+   "r": "3/5",
+   "stochastic": false,
+   "carries_turn": true,
+   "in_square": true
+  }
  ]
 }

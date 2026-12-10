@@ -78,6 +78,19 @@ def three_state_turn(r):
     return {"r": str(r), "stochastic": stoch, "carries_turn": turn, "trace": str(tr), "trace_sq": str(tr2)}
 
 
+def wide_turn(r):
+    """The triangle (0, 1), (-a, -1/2), (a, -1/2), a = 1/(2r): carries the turn when 1/2 <= r, 3 r^2 <= 1."""
+    a = 1 / (2 * r)
+    T = [(F(0), F(1)), (-a, F(-1, 2)), (a, F(-1, 2))]
+    cols = [[F(1, 3), (3 * r * r + 1) / 3, (1 - 3 * r * r) / 3], [F(0), (1 - r * r) / 2, (r * r + 1) / 2],
+            [F(2, 3), (1 - 3 * r * r) / 6, (3 * r * r + 1) / 6]]
+    stoch = all(w >= 0 for c in cols for w in c) and all(sum(c) == 1 for c in cols)
+    turn = all(sum(cols[j][i] * T[i][0] for i in range(3)) == -r * T[j][1] and
+               sum(cols[j][i] * T[i][1] for i in range(3)) == r * T[j][0] for j in range(3))
+    in_square = all(abs(c) <= 1 for p in T for c in p)
+    return {"r": str(r), "stochastic": stoch, "carries_turn": turn, "in_square": in_square}
+
+
 def certificate():
     tri = [(F(-1), F(-1)), (F(1), F(-1, 3)), (F(-1, 3), F(1))]
     corners = [(F(-1), F(-1)), (F(1), F(-1)), (F(1), F(1)), (F(-1), F(1))]
@@ -88,6 +101,7 @@ def certificate():
         "grid_triangles_above": triangles_holding(F(2, 3) + F(1, 60), 6),
         "quarter_turn": [],
         "three_state_turn": [three_state_turn(r) for r in (F(0), F(1, 4), F(1, 3), F(1, 2))],
+        "wide_turn": [wide_turn(r) for r in (F(1, 2), F(11, 20), F(4, 7), F(15, 26), F(3, 5))],
     }
     for r in (F(1, 4), F(1, 2), F(4, 7), F(3, 5), F(3, 4), F(1)):
         stoch, eig = quarter_turn_chain(r)

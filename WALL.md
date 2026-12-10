@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4391 theorems, 2513 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4395 theorems, 2519 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
-| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1884 |
+| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1888 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1348 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 453 |
@@ -17606,7 +17606,7 @@ Definitions locked: `hstep`, `hiddenT`, `readX`, `prepX`, `observed`, `away`, `d
 
 ### Obelisk.Readings.Dynamics.MemoryCost
 `core/Obelisk/Readings/Dynamics/MemoryCost.lean`
-Definitions locked: `turn`, `turns`, `turnX`, `Holds`, `TurnModel`, `det3`, `triX`, `triZ`, `halfW`, `centreW`, `triGate`, `sqX`, `sqZ`, `sqGate`, `sqW`.
+Definitions locked: `turn`, `turns`, `turnX`, `Holds`, `TurnModel`, `det3`, `triX`, `triZ`, `halfW`, `centreW`, `triGate`, `sqX`, `sqZ`, `sqGate`, `sqW`, `w3`, `cols3`, `isoX`, `isoZ`, `narrowGate`, `wideGate`.
 - `Obelisk.Readings.Dynamics.MemoryCost.turnX_indivisible` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -17722,6 +17722,46 @@ Definitions locked: `turn`, `turns`, `turnX`, `Holds`, `TurnModel`, `det3`, `tri
           ¬Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (3 / 4) (2 / 3) x z P) ∧
         Obelisk.Readings.Dynamics.MemoryCost.TurnModel 4 (3 / 4) (2 / 3) Obelisk.Readings.Dynamics.MemoryCost.sqX
           Obelisk.Readings.Dynamics.MemoryCost.sqZ (Obelisk.Readings.Dynamics.MemoryCost.sqGate (3 / 4))
+  ```
+- `Obelisk.Readings.Dynamics.MemoryCost.narrow_suffices` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.MemoryCost.narrow_suffices (r : Rat) (h0 : 0 ≤ r) (h1 : r ≤ 1 / 2) :
+    Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 r (1 / 2) (Obelisk.Readings.Dynamics.MemoryCost.isoX 1)
+      Obelisk.Readings.Dynamics.MemoryCost.isoZ (Obelisk.Readings.Dynamics.MemoryCost.narrowGate r)
+  ```
+- `Obelisk.Readings.Dynamics.MemoryCost.wide_suffices` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.MemoryCost.wide_suffices (r a : Rat) (ha : 2 * a * r = 1) (h1 : 1 / 2 ≤ r)
+    (h2 : 3 * (r * r) ≤ 1) :
+    Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 r (1 / 2) (Obelisk.Readings.Dynamics.MemoryCost.isoX a)
+      Obelisk.Readings.Dynamics.MemoryCost.isoZ (Obelisk.Readings.Dynamics.MemoryCost.wideGate r)
+  ```
+- `Obelisk.Readings.Dynamics.MemoryCost.three_states_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.MemoryCost.three_states_iff (r : Rat) (h0 : 0 ≤ r) :
+    (∃ (x : Nat → Rat),
+        ∃ (z : Nat → Rat),
+          ∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+            Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 r (1 / 2) x z P) ↔
+      3 * (r * r) ≤ 1
+  ```
+- `Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility (r : Rat) (h0 : 0 < r) :
+    (¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+          Obelisk.Readings.Dynamics.Stochastic 2 P ∧
+            ∀ (k : Nat),
+              Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (1 / 2) r k)
+                (Obelisk.Readings.Dynamics.iter 2 P k)) ∧
+      ((∃ (x : Nat → Rat),
+          ∃ (z : Nat → Rat),
+            ∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+              Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 r (1 / 2) x z P) ↔
+        3 * (r * r) ≤ 1)
   ```
 
 ### Obelisk.Readings.Dynamics.Consolidation

@@ -1272,8 +1272,10 @@ Next:
   `Closure.triangle_holds_diamond` (`three_states_suffice`), four for every `r ≤ 1`, `λ ≤ 1`
   (`four_states_suffice`). So the memory cost is exactly indivisibility's on `0 < r ≤ 1/2`
   (`cost_is_indivisibility_at_half`) and one more above `1/√3` (`cost_exceeds_indivisibility_at_three_quarters`):
-  the fourth state is the trace bound's. Not proved: three states for `1/2 < r ≤ 1/√3` (the equilateral
-  triangle, irrational coordinates).
+  the fourth state is the trace bound's. The threshold is exact (`three_states_iff`): three states
+  carry the turn exactly when `3 r² ≤ 1`, by the triangle `(0, 1), (∓1/(2r), −1/2)` on
+  `1/2 ≤ r ≤ 1/√3` (`wide_suffices`); so the cost equals indivisibility's on all of `0 < r ≤ 1/√3`
+  (`cost_is_indivisibility`).
 - **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
   exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
   `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every

@@ -40,7 +40,7 @@ the shadow collapses. Lean: `ObeliskV6.Bridges.ReadingShadow`.
 `memory.py` also checks the three-state model of the turn (`certs/memory.json`, `three_state_turn`): the
 triangle `(−1, −1), (1, −1/3), (−1/3, 1)` carries `(x, z) ↦ (−r z, r x)` for `r = 0, 1/4, 1/3, 1/2` with trace
 `1` and trace of the square `1 − 2 r²`. Lean: `Obelisk.Readings.Dynamics.MemoryCost` (three states need
-`3 r² ≤ 1`, proved from the trace alone; three suffice up to `r = 1/2`; four always).
+`3 r² ≤ 1`, proved from the trace alone, and three suffice exactly then: `wide_turn` checks the triangle `(0, 1), (∓1/(2r), −1/2)` at `r = 1/2, 11/20, 4/7, 15/26` and its failure at `3/5`; four always).
 
 `consolidation.py` (in the gate, `certs/consolidation.json`): the coarsest consolidation finer than the rail
 counts that the steps descend to, by partition refinement. Two distinctions: `9` states under the full twist,

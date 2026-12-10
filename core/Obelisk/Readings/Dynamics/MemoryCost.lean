@@ -33,10 +33,15 @@ symmetric table `sym2 m_k` with `m_k` the first mean of `turn r` applied `k` tim
 * `four_states_suffice`: for every `0 ≤ r ≤ 1` and `0 ≤ λ ≤ 1` four states carry it: the means
   `(1, 0), (0, 1), (−1, 0), (0, −1)` and the table `r C₄ + (1 − r) U₄`.
 
-**The answer.** On `0 < r ≤ 1/2` the memory cost is three, exactly what indivisibility forces. Above
-`1/√3` it is four, one more than indivisibility forces: the extra state is the trace bound's, not
-indivisibility's. Between `1/2` and `1/√3` three states suffice with an equilateral triangle, whose
-coordinates are irrational; that range is not proved here.
+**The exact threshold.** `three_states_iff`: for `0 ≤ r`, three states carry the turn (with the
+diamond at `λ = 1/2`) exactly when `3 r² ≤ 1`. Up to `r = 1/2` the isosceles triangle
+`(0, 1), (∓1, −1/2)` does it (`narrow_suffices`); from `1/2` to `1/√3` the triangle
+`(0, 1), (∓1/(2r), −1/2)` does (`wide_suffices`), its base corners reaching the square's sides at
+`r = 1/2` and its shape becoming equilateral at `r = 1/√3`.
+
+**The answer.** `cost_is_indivisibility`: for every `r > 0` with `3 r² ≤ 1` the memory cost is three,
+exactly what indivisibility forces; above `1/√3` it is four, one more, and the extra state is the
+trace bound's, not indivisibility's.
 -/
 
 namespace Obelisk.Readings.Dynamics.MemoryCost
@@ -331,5 +336,141 @@ theorem cost_exceeds_indivisibility_at_three_quarters :
       (by decide +kernel)⟩
   have := three_states_bound _ _ x z P (by decide +kernel) h
   revert this; decide +kernel
+
+/-! ## 6. The exact threshold: three states exactly when `3 r² ≤ 1` -/
+
+/-- Three weights as a function on `0, 1, 2`. -/
+def w3 (u v w : Rat) (i : Nat) : Rat := if i = 0 then u else if i = 1 then v else w
+
+/-- A table on three states from its three columns. -/
+def cols3 (c0 c1 c2 : Nat → Rat) : ChanceTable := fun i j =>
+  if i < 3 ∧ j < 3 then (if j = 0 then c0 i else if j = 1 then c1 i else c2 i) else 0
+
+/-- The isosceles triangle `(0, 1), (−a, −1/2), (a, −1/2)`. -/
+def isoX (a : Rat) : Nat → Rat := w3 0 (-a) a
+def isoZ : Nat → Rat := w3 1 (-1/2) (-1/2)
+
+/-- The turn on the triangle with `a = 1`, for `r ≤ 1/2`. -/
+def narrowGate (r : Rat) : ChanceTable :=
+  cols3 (w3 (1/3) ((2 + 3 * r) / 6) ((2 - 3 * r) / 6))
+    (w3 ((1 - 2 * r) / 3) ((r + 4) / 12) ((7 * r + 4) / 12))
+    (w3 ((2 * r + 1) / 3) ((4 - 7 * r) / 12) ((4 - r) / 12))
+
+/-- The turn on the triangle with `a = 1/(2r)`, for `1/2 ≤ r` and `3 r² ≤ 1`. -/
+def wideGate (r : Rat) : ChanceTable :=
+  cols3 (w3 (1/3) ((3 * r * r + 1) / 3) ((1 - 3 * r * r) / 3))
+    (w3 0 ((1 - r * r) / 2) ((r * r + 1) / 2))
+    (w3 (2/3) ((1 - 3 * r * r) / 6) ((3 * r * r + 1) / 6))
+
+private theorem holds_w3 (x z : Nat → Rat) (u v w : Rat) (p : Rat × Rat)
+    (h0 : 0 ≤ u) (h1 : 0 ≤ v) (h2 : 0 ≤ w) (hs : u + v + w = 1)
+    (hx : u * x 0 + v * x 1 + w * x 2 = p.1) (hz : u * z 0 + v * z 1 + w * z 2 = p.2) :
+    Holds 3 x z p := by
+  refine ⟨w3 u v w, fun i hi => ?_, ?_, ?_, ?_⟩
+  · rcases lt3 i hi with rfl | rfl | rfl <;> simp [w3] <;> assumption
+  · simp [sumTo, w3]; grind
+  · simp [sumTo, w3]; grind
+  · simp [sumTo, w3]; grind
+
+/-- **Three states carry the turn for every `0 ≤ r ≤ 1/2`** on the triangle `a = 1`, with the
+diamond at `λ = 1/2`. -/
+theorem narrow_suffices (r : Rat) (h0 : 0 ≤ r) (h1 : r ≤ 1/2) :
+    TurnModel 3 r (1/2) (isoX 1) isoZ (narrowGate r) := by
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i j hi hj
+    rcases lt3 i hi with rfl | rfl | rfl <;> rcases lt3 j hj with rfl | rfl | rfl <;>
+      simp [narrowGate, cols3, w3] <;> grind
+  · intro j hj
+    rcases lt3 j hj with rfl | rfl | rfl <;> simp [sumTo, narrowGate, cols3, w3] <;> grind
+  · intro i hi
+    rcases lt3 i hi with rfl | rfl | rfl <;> simp [isoX, isoZ, w3] <;> decide +kernel
+  · intro j hj
+    rcases lt3 j hj with rfl | rfl | rfl <;>
+      simp [sumTo, narrowGate, cols3, w3, isoX, isoZ] <;> constructor <;> grind
+  · exact holds_w3 _ _ (1/3) (1/12) (7/12) _ (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by simp [isoX, w3]; decide +kernel)
+      (by simp [isoZ, w3]; decide +kernel)
+  · exact holds_w3 _ _ (1/3) (7/12) (1/12) _ (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by simp [isoX, w3]; decide +kernel)
+      (by simp [isoZ, w3]; decide +kernel)
+  · exact holds_w3 _ _ (2/3) (1/6) (1/6) _ (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by simp [isoX, w3]; decide +kernel)
+      (by simp [isoZ, w3]; decide +kernel)
+  · exact holds_w3 _ _ 0 (1/2) (1/2) _ (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by simp [isoX, w3]; decide +kernel)
+      (by simp [isoZ, w3]; decide +kernel)
+
+/-- **Three states carry the turn for every `1/2 ≤ r` with `3 r² ≤ 1`** on the triangle
+`a = 1/(2r)` (`2 a r = 1`), with the diamond at `λ = 1/2`. -/
+theorem wide_suffices (r a : Rat) (ha : 2 * a * r = 1) (h1 : 1/2 ≤ r) (h2 : 3 * (r * r) ≤ 1) :
+    TurnModel 3 r (1/2) (isoX a) isoZ (wideGate r) := by
+  have hr : 0 ≤ r := by grind
+  have hrr : 0 ≤ r * r := Rat.mul_nonneg hr hr
+  have hr1 : r ≤ 1 := by
+    have : r * r ≤ 1 := by grind
+    apply Classical.byContradiction; intro hc
+    have hc' : 1 < r := by grind
+    have : 1 * r < r * r := Rat.mul_lt_mul_of_pos_right hc' (by grind)
+    grind
+  have hr23 : 3 * r ≤ 2 := by
+    apply Classical.byContradiction; intro hc
+    have hc' : 2 < 3 * r := by grind
+    have : 2 * r < 3 * r * r := Rat.mul_lt_mul_of_pos_right hc' (by grind)
+    grind
+  have ha0 : 0 ≤ a := by
+    apply Classical.byContradiction; intro hc
+    have : 2 * a * r ≤ 0 := by
+      have h' : 0 ≤ (-(2 * a)) * r := Rat.mul_nonneg (by grind) hr
+      grind
+    grind
+  have ha1 : a ≤ 1 := by
+    have : a * 1 ≤ a * (2 * r) := Rat.mul_le_mul_of_nonneg_left (by grind) ha0
+    grind
+  refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i j hi hj
+    rcases lt3 i hi with rfl | rfl | rfl <;> rcases lt3 j hj with rfl | rfl | rfl <;>
+      simp [wideGate, cols3, w3] <;> grind
+  · intro j hj
+    rcases lt3 j hj with rfl | rfl | rfl <;> simp [sumTo, wideGate, cols3, w3] <;> grind
+  · intro i hi
+    rcases lt3 i hi with rfl | rfl | rfl <;> simp [isoX, isoZ, w3] <;> grind
+  · intro j hj
+    rcases lt3 j hj with rfl | rfl | rfl <;>
+      simp [sumTo, wideGate, cols3, w3, isoX, isoZ] <;> constructor <;> grind
+  · exact holds_w3 _ _ (1/3) ((2 - 3 * r) / 6) ((3 * r + 2) / 6) _ (by decide +kernel)
+      (by grind) (by grind) (by grind) (by simp [isoX, w3]; grind) (by simp [isoZ, w3]; grind)
+  · exact holds_w3 _ _ (1/3) ((3 * r + 2) / 6) ((2 - 3 * r) / 6) _ (by decide +kernel)
+      (by grind) (by grind) (by grind) (by simp [isoX, w3]; grind) (by simp [isoZ, w3]; grind)
+  · exact holds_w3 _ _ (2/3) (1/6) (1/6) _ (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by simp [isoX, w3]; grind)
+      (by simp [isoZ, w3]; decide +kernel)
+  · exact holds_w3 _ _ 0 (1/2) (1/2) _ (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by simp [isoX, w3]; grind)
+      (by simp [isoZ, w3]; decide +kernel)
+
+/-- **The exact threshold.** For `0 ≤ r`, three states carry the turn with the diamond at
+`λ = 1/2` exactly when `3 r² ≤ 1`. -/
+theorem three_states_iff (r : Rat) (h0 : 0 ≤ r) :
+    (∃ x z P, TurnModel 3 r (1/2) x z P) ↔ 3 * (r * r) ≤ 1 := by
+  constructor
+  · rintro ⟨x, z, P, h⟩
+    exact three_states_bound r (1/2) x z P (by decide +kernel) h
+  · intro h
+    by_cases hr : r ≤ 1/2
+    · exact ⟨_, _, _, narrow_suffices r h0 hr⟩
+    · have hr' : 1/2 ≤ r := by grind
+      have hne : r ≠ 0 := by grind
+      refine ⟨_, _, _, wide_suffices r (1 / (2 * r)) ?_ hr' h⟩
+      have h2 : (2 * r) ≠ 0 := by grind
+      calc 2 * (1 / (2 * r)) * r = (2 * r) * (2 * r)⁻¹ := by grind
+        _ = 1 := Rat.mul_inv_cancel _ h2
+
+/-- **The memory cost is exactly what indivisibility costs, up to `1/√3`**: for every `r > 0` with
+`3 r² ≤ 1` the `X` reading is no two-state chain and three states carry the whole process; for
+`3 r² > 1` three do not and four do. -/
+theorem cost_is_indivisibility (r : Rat) (h0 : 0 < r) :
+    (¬ ∃ P, Stochastic 2 P ∧ ∀ k, TEq 2 (turnX (1/2) r k) (iter 2 P k)) ∧
+    ((∃ x z P, TurnModel 3 r (1/2) x z P) ↔ 3 * (r * r) ≤ 1) :=
+  ⟨turnX_not_chain _ _ (by decide +kernel) (by grind), three_states_iff r (by grind)⟩
 
 end Obelisk.Readings.Dynamics.MemoryCost
