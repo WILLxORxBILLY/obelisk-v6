@@ -1,0 +1,249 @@
+% Information across the boundary: what one field can read of the other.
+\chapter{Information across the boundary}
+
+This chapter collects what one field can read of the other, stated as information.
+The quantities are the relative entropy, the shared information of the two fields, the loss of a coarse-graining and the $\chi^2$ information, and each is joined to the derivation of the boundary from the four distinctions where it rests on it.
+Lean core where a statement is a count; Mathlib where it needs logarithms (the \texttt{Analysis.Information} modules, each a reading that names its chart).
+
+\section{The $\chi^2$ information and hidden tables}
+
+\begin{theorem}[$Q$ is the $\chi^2$ information on hidden tables]
+  \label{thm:inf-chi}
+  \lean{ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden, ObeliskV6.Bridges.Information.ChiSquare.uniform_margins_iff_hidden, ObeliskV6.Bridges.Information.ChiSquare.chiInfo_law_hidden_eq_zero_iff, ObeliskV6.Bridges.Information.ChiSquare.weighted_margins_break}
+  \leanok
+  \uses{thm:Q-sign, thm:hidden-basis}
+  Perturb the uniform law on $n \times n$ cells by $\varepsilon t$. The margins stay uniform exactly when $t$ is hidden, and then the $\chi^2$ information of the law is $2n^2\varepsilon^2 Q(t)$; it is zero exactly when $t = 0$. With weighted margins the identity fails: a $2 \times 2$ witness gives $36$ against $48$.
+\end{theorem}
+
+\section{Seam cells and the cut identity}
+
+\begin{theorem}[Seam cells and the price of a cut]
+  \label{thm:inf-seam-cells}
+  \lean{Obelisk.Readings.Information.SeamCells.cell_eq_square, Obelisk.Readings.Information.SeamCells.column_far, Obelisk.Readings.Information.SeamCells.cut_identity, Obelisk.Readings.Information.SeamCells.far_cells_zero_iff}
+  \leanok
+  On a chain of places, the cell of an interval is the plaquette second difference of the block entropies. The cells of span greater than $m$ add up to the price of cutting the chain to memory $m$, and they all vanish exactly when every far-past combination at that span vanishes.
+\end{theorem}
+
+\begin{theorem}[A seam cell is a conditional mutual information]
+  \label{thm:inf-seam-cmi}
+  \lean{ObeliskV6.Analysis.Information.SeamShannon.cell_eq_cmi, ObeliskV6.Analysis.Information.SeamShannon.cell_nonneg, ObeliskV6.Analysis.Information.SeamCut.far_eq_cmi, ObeliskV6.Analysis.Information.MarkovCut.relEnt_markov_eq_cells}
+  \leanok
+  \uses{thm:inf-seam-cells, thm:inf-shannon}
+  With Shannon block entropies, the cell of $[a, b]$ is the information $\omega_a$ shares with $\omega_b$ given the places between, so every cell is nonnegative. The price of the cut is the relative entropy of the law to its order-$m$ Markov approximation, and it equals the sum of the cells of span greater than $m$.
+\end{theorem}
+
+\begin{theorem}[The seam split]
+  \label{thm:inf-seam-split}
+  \lean{ObeliskV6.Analysis.Information.SeamSplit.seam_split, ObeliskV6.Analysis.Information.SeamSplit.static_seam, ObeliskV6.Analysis.Information.SeamSplit.static_seam_gibbs}
+  \leanok
+  \uses{thm:inf-shannon}
+  For any positive reference $\Lambda$ the information shared across a cut is $D(P\,\|\,\Lambda) - D(P_I \otimes P_J\,\|\,\Lambda)$ plus the correlation of $P - P_I \otimes P_J$ with $\log \Lambda$. Against a Gibbs reference the separable energies and the normalisation drop out, leaving the shift of the seam energy and the difference of two distances to equilibrium.
+\end{theorem}
+
+\section{Shannon, one relative entropy, and processing}
+
+\begin{theorem}[Gibbs, data processing and shared information]
+  \label{thm:inf-shannon}
+  \lean{ObeliskV6.Analysis.Information.Shannon.relEnt_nonneg, ObeliskV6.Analysis.Information.Shannon.relEnt_eq_zero_iff, ObeliskV6.Analysis.Information.Shannon.relEnt_push_le, ObeliskV6.Analysis.Information.Shannon.sharedInfo_push_le, ObeliskV6.Analysis.Information.Shannon.sharedInfo_eq_zero_iff}
+  \leanok
+  The relative entropy is nonnegative and zero exactly on equal laws. A stochastic map never raises it. Processing the two fields independently never raises the information one shares with the other, which is zero exactly on product laws.
+\end{theorem}
+
+\begin{theorem}[The chain rule for the loss of a coarse-graining]
+  \label{thm:inf-chain}
+  \lean{ObeliskV6.Analysis.Information.Shannon.loss_eq_ent_sub, ObeliskV6.Analysis.Information.Shannon.loss_nonneg, ObeliskV6.Analysis.Information.Shannon.loss_comp, ObeliskV6.Analysis.Information.Shannon.loss_chain, ObeliskV6.Analysis.Information.Shannon.fold_loss_two, ObeliskV6.Analysis.Information.Shannon.fold_loss_point}
+  \leanok
+  \uses{thm:inf-shannon}
+  The loss of a coarse-graining (the relative entropy of a law to its average over the classes) is a difference of entropies and is nonnegative. The loss of two successive coarse-grainings is the sum of their losses, and the same along any chain. The fold of two labels loses $\log 2 - H(p)$, which is one bit on a point mass.
+\end{theorem}
+
+\begin{theorem}[The gap of a coarser condition]
+  \label{thm:inf-conditional}
+  \lean{ObeliskV6.Analysis.Information.Conditional.condEnt_coarse_sub, ObeliskV6.Analysis.Information.Conditional.condEnt_coarse_ge, ObeliskV6.Analysis.Information.Conditional.condEnt_coarse_eq_iff}
+  \leanok
+  \uses{thm:inf-shannon}
+  Conditioning on $f(X)$ instead of $X$ raises the conditional entropy by $D(P\,\|\,\mathrm{glue}_f P)$, and for a positive law the two agree exactly when the law depends on the condition only through $f$.
+\end{theorem}
+
+\section{The entropic order parameter and the fold}
+
+\begin{theorem}[The entropic order parameter on two fusion rings]
+  \label{thm:inf-order}
+  \lean{ObeliskV6.Bridges.Information.EntropicOrder.const_iff_all_one, ObeliskV6.Bridges.Information.EntropicOrder.ising_values, ObeliskV6.Bridges.Information.EntropicOrder.ising_const_iff_invertible, ObeliskV6.Bridges.Information.EntropicOrder.repS3_values, ObeliskV6.Bridges.Information.EntropicOrder.repS3_const_iff_invertible, ObeliskV6.Analysis.Information.EntropicOrder.ising_nats, ObeliskV6.Analysis.Information.EntropicOrder.repS3_nats, ObeliskV6.Analysis.Information.EntropicOrder.z2_is_fold}
+  \leanok
+  \uses{lem:ising-ring, thm:N-no-inverse}
+  The order parameter of label $a$ is $\log(\dim / d_a^2)$. On Ising it is $(\log 4, \log 4, \log 2)$, on $\mathrm{Rep}(S_3)$ it is $(\log 6, \log 6, \log \tfrac32)$, and on each ring it is constant exactly when every label is invertible. On $\mathbb{Z}/2$ it is $\log 2$: the fold's bit.
+  Cited, not proved: the order parameter (JHEP 06 (2026) 083, eq.~4.4), as the hypothesis \texttt{Cited.ZSMV.Eq\_4\_4}.
+\end{theorem}
+
+\begin{theorem}[Plancherel entropy and the diagonal law]
+  \label{thm:inf-plancherel}
+  \lean{ObeliskV6.Analysis.Information.EntropicOrder.plancherel_ent_eq_mean, ObeliskV6.Analysis.Information.EntropicOrder.ising_plancherel, ObeliskV6.Analysis.Information.EntropicOrder.diagonal_shared, ObeliskV6.Analysis.Information.EntropicOrder.fold_loss_is_bit_minus_entropy}
+  \leanok
+  \uses{thm:inf-order, thm:inf-chain}
+  The Shannon entropy of the Plancherel law $d_a^2/\dim$ is the Plancherel average of the order parameter. When both rims read the same label, what one reads of the other is the entropy of the label law.
+\end{theorem}
+
+\begin{theorem}[The fold as one object]
+  \label{thm:inf-fold}
+  \lean{ObeliskV6.Bridges.Information.FoldDefect.cond_sq_three, ObeliskV6.Bridges.Information.FoldDefect.local_action_three, ObeliskV6.Bridges.Information.FoldDefect.erases_Z_three, ObeliskV6.Bridges.Information.FoldDefect.eta_same_three, ObeliskV6.Analysis.Information.FoldChannel.fold_idem, ObeliskV6.Analysis.Information.FoldChannel.fold_eq_self_iff, ObeliskV6.Analysis.Information.FoldChannel.defect_factors_through_fold, ObeliskV6.Analysis.Information.FoldChannel.foldBit_is_fold}
+  \leanok
+  \uses{thm:fold-matrix, thm:fold-bit, thm:inf-chain}
+  The condensation defect $C = 1 + \eta$ squares to $2C$, acts locally, erases what anticommutes with $\eta$ and keeps $\eta$. Its action on operators factors through the fold $E(x) = \tfrac12(x + \eta x \eta)$, which is idempotent and fixes exactly what commutes with $\eta$; with $\eta = Z$ it is the qubit fold of the Analysis chapter.
+  Cited, not proved: the defect's local action (Okada and Tachikawa), as \texttt{Cited.OkadaTachikawa.LocalAction}.
+\end{theorem}
+
+\section{The form's entropy and the boundary as equal entropies}
+
+\begin{theorem}[The fold's cost marks the boundary]
+  \label{thm:inf-boundary-entropy}
+  \lean{ObeliskV6.Analysis.Information.FormEntropy.boundary_iff_equal, ObeliskV6.Analysis.Information.BoundaryEntropy.shannon_eq_ent, ObeliskV6.Analysis.Information.BoundaryEntropy.fold_cost_eq, ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost_strictAnti, ObeliskV6.Analysis.Information.BoundaryEntropy.pure_cost_is_order_parameter, ObeliskV6.Analysis.Information.BoundaryEntropy.boundary_iff_cost_eq, ObeliskV6.Analysis.Information.BoundaryEntropy.exterior_iff_cost_gt}
+  \leanok
+  \uses{thm:em-entropy, thm:inf-fold, thm:inf-order}
+  The fold's cost on a qubit state is $\log 2 - h_2(1 - h_{\max}/2)$, strictly decreasing in $h_{\max}$; at $h_{\max} = 0$ it is the order parameter of the broken $\mathbb{Z}/2$. A state lies on the boundary of setpoint $h$ exactly when the fold costs it what it costs at $h_{\max} = h$, and outside exactly when it costs more.
+\end{theorem}
+
+\section{The cross-ratio as odds and the Hilbert distance}
+
+\begin{theorem}[The cross-ratio is a ratio of odds]
+  \label{thm:inf-odds}
+  \lean{ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_mul, ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_axis, ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_axis_one_iff, ObeliskV6.Analysis.Information.CrossRatioInfo.log_crossRatio_add, ObeliskV6.Analysis.Information.CrossRatioInfo.log_crossRatio_axis, ObeliskV6.Analysis.Information.CrossRatioInfo.jeffreys_eq, ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds_deriv_twice_fisher}
+  \leanok
+  \uses{thm:em-cross-ratio, thm:em-harmonic}
+  On an axis through the two ports, the cross-ratio of two states with the ports is the ratio of their odds, so its logarithm is the change of log-odds and is additive. The Jeffreys divergence of the two read-outs is half the change in magnitude times the log cross-ratio. The log-odds has derivative twice the Fisher information along the axis.
+\end{theorem}
+
+\begin{theorem}[The Hilbert distance is a sum of two max-divergences]
+  \label{thm:inf-hilbert}
+  \lean{ObeliskV6.Analysis.Information.HilbertDisk.hilbert_eq_dmax, ObeliskV6.Analysis.Information.HilbertDisk.hilbert_state_omega, ObeliskV6.Analysis.Information.HilbertDisk.no_dmax_to_boundary, ObeliskV6.Analysis.Information.HilbertDisk.hilbert_tendsto_boundary, ObeliskV6.Analysis.Information.HilbertDisk.hilbert_triangle, ObeliskV6.Analysis.Information.HilbertDisk.hilbert_symm}
+  \leanok
+  \uses{thm:em-round, thm:inf-odds}
+  On the positive forms, the Hilbert distance is $D_{\max}(A\,\|\,B) + D_{\max}(B\,\|\,A)$. From the centre $\omega$ it is $\log\frac{1+r}{1-r}$, the log-odds of the state's larger eigenvalue. No multiple of a boundary form dominates an interior one, so the boundary is at infinite distance. The distance is symmetric and satisfies the triangle inequality.
+\end{theorem}
+
+\section{The ball lift}
+
+\begin{theorem}[The distance on the Bloch ball]
+  \label{thm:inf-ball}
+  \lean{ObeliskV6.Analysis.Information.BlochBall.hilbert_eq_hilb, ObeliskV6.Analysis.Information.BlochBall.factor_through_r, ObeliskV6.Analysis.Information.BlochBall.hilbert4_omega, ObeliskV6.Analysis.Information.BlochBall.ratio_states, ObeliskV6.Analysis.Information.BlochBall.readEnt_ge, ObeliskV6.Analysis.Information.BlochBall.readEnt_eq_iff}
+  \leanok
+  \uses{thm:inf-hilbert, thm:em-herm-parts, thm:em-lorentz}
+  On Hermitian forms the Hilbert distance from the centre depends on the Bloch length alone, and between two states on their two lengths and the angle between them. A state read in any basis has entropy at least its own, with equality exactly at its own ports.
+\end{theorem}
+
+\begin{theorem}[A collapse carries no information]
+  \label{thm:inf-shadow}
+  \lean{ObeliskV6.Analysis.Information.ShadowInfo.collapse_zero_info, ObeliskV6.Analysis.Information.ShadowInfo.rotation_collision, ObeliskV6.Analysis.Information.ShadowInfo.rotation_collapse_entropy}
+  \leanok
+  \uses{thm:inf-shannon}
+  At the collapse of a shadow the reading shares nothing with the input. A rotation's column has collision probability $(1 + \mathrm{perm}^2)/2$, and at the collapse it is $(\tfrac12, \tfrac12)$, with entropy $\log 2$.
+\end{theorem}
+
+\section{Memory bounds and the chain rule along a path}
+
+\begin{theorem}[Memory rank]
+  \label{thm:inf-memory}
+  \lean{ObeliskV6.Analysis.Information.MemoryRank.classical_rank_le, ObeliskV6.Analysis.Information.MemoryRank.quantum_rank_le, ObeliskV6.Analysis.Information.MemoryRank.quantum_dim_ge, ObeliskV6.Analysis.Information.MemoryRank.tv_identify}
+  \leanok
+  A response table that factors through $k$ classical states has rank at most $k$; one that a $d$-dimensional quantum memory produces has rank at most $d^2$, so $d \ge \sqrt{\mathrm{rank}}$. A reduced description that identifies two histories errs, on one of them, by at least half their total-variation distance.
+\end{theorem}
+
+\begin{theorem}[The chain rule along a path]
+  \label{thm:inf-path}
+  \lean{ObeliskV6.Analysis.Information.PathChain.relEnt_chain, ObeliskV6.Analysis.Information.PathChain.lost_nonneg, ObeliskV6.Analysis.Information.PathChain.record_le, ObeliskV6.Analysis.Information.PathChain.arrow_lost_future_kept, ObeliskV6.Analysis.Information.PathChain.arrow_kept_future_lost}
+  \leanok
+  \uses{thm:inf-shannon}
+  The relative entropy of two path laws is that of their present marginals plus the average relative entropy of the conditionals. A record of the present never shows more arrow than the whole path. Two witnesses: a biased cycle loses its arrow from the present yet keeps what the past says of the future, and a copy keeps the arrow yet loses the $\log 2$ the past shares with the future.
+\end{theorem}
+
+\begin{theorem}[A shared seed]
+  \label{thm:inf-seed}
+  \lean{ObeliskV6.Bridges.Information.SharedSeed.protocol_exact, ObeliskV6.Bridges.Information.SharedSeed.joint_states}
+  \leanok
+  \uses{thm:inf-memory}
+  With a shared random bit, a one-bit message reproduces the four-preparation table at full contrast exactly; four joint states cross the cut.
+\end{theorem}
+
+\section{The one-bit theorem}
+
+\begin{theorem}[The one-bit theorem]
+  \label{thm:inf-one-bit}
+  \lean{ObeliskV6.Bridges.Information.OneBit.one_bit, ObeliskV6.Bridges.Information.OneBit.one_bit_sharp, ObeliskV6.Bridges.Information.OneBit.collision_le_two_point, ObeliskV6.Bridges.Information.OneBit.contraction_stays, ObeliskV6.Bridges.Information.OneBitHarmonic.one_bit_harmonic}
+  \leanok
+  \uses{thm:em-harmonic-response, thm:em-majority, thm:em-modular-cover}
+  For a law on responses symmetric under $u \mapsto u^{-1}$ whose collision probability exceeds $\tfrac12$ (less than one bit of collision entropy), one response holds a majority and it is self-inverse; the response that is not the identity is the harmonic conjugation of an exterior element. At exactly one bit the conclusion fails. An atom of weight $m$ bounds the collision by $m^2 + (1-m)^2$, and contracting toward the majority stays below one bit.
+\end{theorem}
+
+\begin{theorem}[The barrier]
+  \label{thm:inf-barrier}
+  \lean{ObeliskV6.Analysis.Information.OneBitBarrier.barrier, ObeliskV6.Analysis.Information.OneBitBarrier.barrier_iff_center, ObeliskV6.Analysis.Information.OneBitBarrier.same_bit, ObeliskV6.Analysis.Information.OneBitBarrier.coherent_path}
+  \leanok
+  \uses{thm:inf-one-bit, thm:inf-chain, thm:gm-valley}
+  Every continuous path of laws from the identity to the harmonic response meets collision $\le \tfrac12$. The barrier law has exactly one bit, and the fold of a sure response costs that same bit. A coherent path avoids the barrier in its spectrum, yet its label reading is a fair bit at the midpoint.
+\end{theorem}
+
+\begin{theorem}[Refinements of the one-bit theorem]
+  \label{thm:inf-one-bit-refine}
+  \lean{ObeliskV6.Analysis.Information.OneBitRefine.invariant_mass, ObeliskV6.Analysis.Information.OneBitRefine.invariant_two_thirds, ObeliskV6.Analysis.Information.OneBitRefine.two_thirds_sharp, ObeliskV6.Analysis.Information.OneBitRefine.eleven_32, ObeliskV6.Analysis.Information.OneBitRefine.no_symmetry, ObeliskV6.Analysis.Information.OneBitApprox.collision_sub_return, ObeliskV6.Analysis.Information.OneBitApprox.one_bit_approx}
+  \leanok
+  \uses{thm:inf-one-bit}
+  Below one bit the two self-inverse responses carry more than two thirds of the law, and a law with collision exactly $\tfrac12$ has harmonic weight exactly $\tfrac23$. With identity weight $\tfrac14$, collision above $\tfrac{11}{32}$ forces a harmonic majority. Without the symmetry, collision plus return probability above $1$ with identity weight at most $\tfrac12$ forces the harmonic response above $\tfrac12$. Under approximate symmetry, with defect $\delta = \tfrac12\sum_u |w(u) - w(u^{-1})|$, collision above $(1 + \delta^2)/2$ and identity weight at most $\tfrac12$ force the harmonic response above $\tfrac12$.
+\end{theorem}
+
+\begin{theorem}[The test ladder]
+  \label{thm:inf-ladder}
+  \lean{ObeliskV6.Bridges.Information.TestLadder.three_points_no_evidence, ObeliskV6.Bridges.Information.TestLadder.fourth_point_cross_ratio, ObeliskV6.Bridges.Information.TestLadder.fourth_point_determines, ObeliskV6.Bridges.Information.TestLadder.composition_S, ObeliskV6.Bridges.Information.TestLadder.composition_ST}
+  \leanok
+  \uses{thm:em-cross-ratio, thm:em-modular-cover}
+  Any three points of the line can be sent to $0, \infty, 1$, so three readings carry no evidence about the map; a fourth is fixed by its cross-ratio with them and then determines it. $S^2 = (ST)^3 = -I$.
+\end{theorem}
+
+\section{Scale, the area law and the first law}
+
+\begin{theorem}[The response does not see the scale; the trace fixes it]
+  \label{thm:inf-scale}
+  \lean{ObeliskV6.Bridges.Information.ResponseScale.response_determined, ObeliskV6.Bridges.Information.ResponseScale.scale_invariant, ObeliskV6.Analysis.Information.ScaleAndArea.hilbert_scale, ObeliskV6.Analysis.Information.ScaleAndArea.dmax_scale, ObeliskV6.Analysis.Information.ScaleAndArea.trace_fixes_scale, ObeliskV6.Analysis.Information.ScaleAndArea.purity_half_entropy, ObeliskV6.Analysis.Information.ScaleAndArea.purity_one_entropy}
+  \leanok
+  \uses{thm:em-harmonic-response, thm:inf-hilbert}
+  The interior generator fixes the response up to a sign, and scaling the generator leaves the response unchanged. The Hilbert distance is blind to scaling a form, while $D_{\max}(cA\,\|\,B) = \log c + D_{\max}(A\,\|\,B)$; fixing the trace fixes the scale. Purity $\tfrac12$ has entropy $\log 2$ and purity $1$ has entropy $0$.
+\end{theorem}
+
+\begin{theorem}[The area law on two cells]
+  \label{thm:inf-area-two}
+  \lean{ObeliskV6.Bridges.Information.AreaLaw.cell_purity, ObeliskV6.Bridges.Information.AreaLaw.crossing_count}
+  \leanok
+  \uses{thm:em-stabiliser, thm:em-lagrangians}
+  For every stabiliser state of two cells, one cell has purity $1$ when the Lagrangian is a product and $\tfrac12$ otherwise; a product Lagrangian has two words on each cell alone, any other has one on each.
+\end{theorem}
+
+\begin{theorem}[The area law on every number of cells]
+  \label{thm:inf-area}
+  \lean{ObeliskV6.Analysis.Information.AreaLawN.omega_nondegenerate, ObeliskV6.Analysis.Information.AreaLawN.orth_U, ObeliskV6.Analysis.Information.AreaLawN.lagrangian_orth, ObeliskV6.Analysis.Information.AreaLawN.area_law, ObeliskV6.Analysis.Information.AreaLawN.area_law_half}
+  \leanok
+  \uses{thm:inf-area-two, thm:em-many-words}
+  On $n$ cells over $\mathbb{Z}/2$ with the symplectic form of the words, a Lagrangian subspace $L$ is its own orthogonal. For a cut into $A$ and $B$, $|A| - \dim L_A = |B| - \dim L_B$, and twice this number is $\dim L - \dim L_A - \dim L_B$: the entropy of the cut is half the crossing words.
+\end{theorem}
+
+\begin{theorem}[The stabiliser reduction]
+  \label{thm:inf-stabiliser}
+  \lean{ObeliskV6.Analysis.Information.StabiliserReduction.proj_idem, ObeliskV6.Analysis.Information.StabiliserReduction.trace_proj, ObeliskV6.Analysis.Information.StabiliserReduction.reduce_proj}
+  \leanok
+  \uses{thm:inf-area}
+  The group projector $P_G = |G|^{-1} \sum_g \rho(g)$ is idempotent, with trace $\dim / |G|$ when the nontrivial elements are traceless. A partial trace that keeps exactly the subgroup $H$ sends $P_G$ to $(c|H|/|G|)\,P_H$. With the area law this gives the entropy of a cut of a stabiliser state, up to two facts about words that are checked at two and three cells.
+\end{theorem}
+
+\begin{theorem}[The first law]
+  \label{thm:inf-first-law}
+  \lean{ObeliskV6.Analysis.Information.FirstLaw.first_law_exact, ObeliskV6.Analysis.Information.FirstLaw.first_law_le, ObeliskV6.Analysis.Information.FirstLaw.first_law, ObeliskV6.Analysis.Information.FirstLaw.flat_stationary}
+  \leanok
+  \uses{thm:inf-shannon, thm:inf-stabiliser}
+  With the modular Hamiltonian $K = -\log p$: $\Delta S - \Delta\langle K\rangle = -D(\sigma\,\|\,p)$ exactly, so $\Delta S \le \Delta\langle K\rangle$, and to first order $\delta S = \delta\langle K\rangle$. On a flat state $K$ is constant, so both sides are zero: the entropy is stationary.
+\end{theorem}
+
+\begin{theorem}[The temperature against a boost is set by the state]
+  \label{thm:inf-boost}
+  \lean{ObeliskV6.Analysis.Information.BoostTemperature.boost_t, ObeliskV6.Analysis.Information.BoostTemperature.boost_z, ObeliskV6.Analysis.Information.BoostTemperature.boost_det, ObeliskV6.Analysis.Information.BoostTemperature.state_is_boost, ObeliskV6.Analysis.Information.BoostTemperature.modular_is_boost, ObeliskV6.Analysis.Information.BoostTemperature.beta_is_distance, ObeliskV6.Analysis.Information.BoostTemperature.beta_onto}
+  \leanok
+  \uses{thm:em-lorentz, thm:em-causal, thm:inf-hilbert, thm:inf-first-law}
+  A boost of rapidity $\eta$ multiplies $t \pm z$ by $e^{\pm\eta}$ and keeps the determinant. A qubit state of Bloch length $r$ is the normalised boost of the centre by rapidity $\ell = \log\frac{1+r}{1-r}$; its modular Hamiltonian is $-\ell$ times the boost generator, and $\ell$ is the Hilbert distance from the centre. Every $\beta \ge 0$ occurs, at $r = \tanh(\beta/2)$, so the temperature is set by the state and not by the boost; flat states have $\beta = 0$. Unruh's $2\pi$ would need a vacuum condition, which is not yet built.
+\end{theorem}
