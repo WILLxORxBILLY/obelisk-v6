@@ -372,6 +372,14 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   The square of the traceless matrices is $B(F, G) = -(F \wedge J_- G) - i (F \wedge G)$, built from the wedge and $J_-$ alone; its null elements are the nilpotent matrices $A$, and $A A^\dagger$ is a future null form. A linear map with $L v \wedge L w = v \wedge w$ for all $v, w$ is $\pm 1$; a matrix commuting with $X$ and $Z$ is scalar and acts as a positive scale; space inversion $\mathrm{adj}$ exchanges the two halves. So the identification $v \mapsto tI + xX + yY + zZ$ is fixed by the wedge and $J_-$ up to a Lorentz transformation, the sign of $v$, a positive scale and the orientation.
 \end{theorem}
 
+\begin{theorem}[Neither handedness fixes the orientation]
+  \label{thm:em-orientation}
+  \lean{ObeliskV6.Bridges.DualityOrientation.other_root, ObeliskV6.Bridges.DualityOrientation.generator_even, ObeliskV6.Bridges.DualityOrientation.both_roots, ObeliskV6.Bridges.DualityOrientation.parity_flips_star, ObeliskV6.Bridges.DualityOrientation.S_sq, ObeliskV6.Bridges.DualityOrientation.S_on_halves, ObeliskV6.Bridges.DualityOrientation.handedness, ObeliskV6.Bridges.DualityOrientation.S_not_conj_Sinv, ObeliskV6.Bridges.DualityOrientation.reversal, ObeliskV6.Bridges.DualityOrientation.modular_pairs, ObeliskV6.Bridges.DualityOrientation.q_mirror, ObeliskV6.Bridges.DualityOrientation.chi_mirror, ObeliskV6.Bridges.DualityOrientation.gauss_sum, ObeliskV6.Bridges.DualityOrientation.mod2_collapses}
+  \leanok
+  \uses{thm:em-spinor-fixes}
+  The response equation $b\kappa^2 + 2a\kappa - c = 0$ has two roots, with opposite complex structures $\pm J$. For $XZ$ these are $\pm J_-$, both Lagrangian, and space inversion conjugates one to the other: the orientation is the choice of root. The equation is the same for $A$ and $-A$, and $S^{-1} = -S$, so the duality's handedness does not choose the root; on the graph $S$ acts as $+i$ on one half and $-i$ on the other, and changing $S$ or the root exchanges them. $S$ and $S^{-1}$ are not conjugate in $SL(2, \mathbb{Z})$, and $(ST)^3 = S^2$ ties $S$'s handedness to $T$'s. The toric braiding is its own mirror: its spins and linking equal their negatives, its Gauss sum is $2$, and modulo $2$ we have $S \equiv S^{-1}$, $T \equiv T^{-1}$. So neither the duality nor the braiding on the unit fixes the orientation. The scale is the same gap as the vacuum condition for Unruh's $2\pi$.
+\end{theorem}
+
 \section{Many cells: the gapped boundaries as maximal sets of dualities}
 
 \begin{theorem}[The words on $n$ cells and their form]

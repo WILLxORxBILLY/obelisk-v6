@@ -227,3 +227,4 @@ import ObeliskV6.Bridges.Information.ResponseScale
 import ObeliskV6.Bridges.Information.AreaLaw
 import ObeliskV6.Bridges.LorentzCone
 import ObeliskV6.Bridges.SpinorTwoForms
+import ObeliskV6.Bridges.DualityOrientation

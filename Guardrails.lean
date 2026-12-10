@@ -185,6 +185,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.ThreeFixed
 import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
 import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.DefectShadow
+import Guardrails.ObeliskV6.Bridges.DualityOrientation
 import Guardrails.ObeliskV6.Bridges.DualityResponse
 import Guardrails.ObeliskV6.Bridges.Exchange
 import Guardrails.ObeliskV6.Bridges.ExcitationJoin

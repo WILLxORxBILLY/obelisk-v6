@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4470 theorems, 2551 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4486 theorems, 2559 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1897 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1403 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1419 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 464 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -30366,6 +30366,165 @@ Definitions locked: `adjM`, `subM`, `addM`, `pairM`, `dualPair`, `sigmaM`, `twoF
     ObeliskV6.Bridges.SpinorTwoForms.pairM (ObeliskV6.Bridges.SpinorTwoForms.adjM P)
         (ObeliskV6.Bridges.SpinorTwoForms.adjM Q) =
       ObeliskV6.Bridges.SpinorTwoForms.dualPair P Q
+  ```
+
+### ObeliskV6.Bridges.DualityOrientation
+`core/ObeliskV6/Bridges/DualityOrientation.lean`
+Definitions locked: `negJ`, `par`, `mul6`, `Sinv`, `adjI`, `mZ'`, `cube`, `mod2`.
+- `ObeliskV6.Bridges.DualityOrientation.other_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.other_root {R : Type} [Lean.Grind.CommRing R] (a b c κ κ' binv : R)
+    (hb : b * binv = 1) (h : b * κ * κ + 2 * a * κ - c = 0) (h' : b * κ' = -2 * a - b * κ) :
+    b * κ' * κ' + 2 * a * κ' - c = 0 ∧ b * κ' + a = -(b * κ + a)
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.generator_even` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.generator_even {R : Type} [Lean.Grind.CommRing R] (a b c κ : R) :
+    b * κ * κ + 2 * a * κ - c = 0 ↔ -b * κ * κ + 2 * -a * κ - -c = 0
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.both_roots` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.both_roots :
+    ObeliskV6.Bridges.DualityResponse.squaresToB ObeliskV6.Bridges.DualityResponse.jMinus (-1) = true ∧
+      ObeliskV6.Bridges.DualityResponse.selfAdjoint ObeliskV6.Bridges.DualityResponse.jMinus = true ∧
+        ObeliskV6.Bridges.DualityResponse.squaresToB ObeliskV6.Bridges.DualityOrientation.negJ (-1) = true ∧
+          ObeliskV6.Bridges.DualityResponse.selfAdjoint ObeliskV6.Bridges.DualityOrientation.negJ = true
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.parity_flips_star` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.parity_flips_star :
+    (ObeliskV6.Bridges.DualityResponse.six.all fun (r : Nat) =>
+        ObeliskV6.Bridges.DualityResponse.six.all fun (c : Nat) =>
+          ObeliskV6.Bridges.DualityOrientation.mul6
+              (ObeliskV6.Bridges.DualityOrientation.mul6 ObeliskV6.Bridges.DualityOrientation.par
+                ObeliskV6.Bridges.DualityResponse.jMinus)
+              ObeliskV6.Bridges.DualityOrientation.par r c ==
+            ObeliskV6.Bridges.DualityOrientation.negJ r c) =
+      true
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.S_sq` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.S_sq :
+    ObeliskV6.Bridges.DualityResponse.mS.mul ObeliskV6.Bridges.DualityResponse.mS =
+        ObeliskV6.Forms.HarmonicQuadruple.M2.one.neg ∧
+      ObeliskV6.Bridges.DualityResponse.mS.mul ObeliskV6.Bridges.DualityOrientation.Sinv =
+          ObeliskV6.Forms.HarmonicQuadruple.M2.one ∧
+        ObeliskV6.Bridges.DualityOrientation.Sinv = ObeliskV6.Bridges.DualityResponse.mS.neg
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.S_on_halves` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.S_on_halves (F : ObeliskV6.Bridges.LorentzCone.F2) :
+    (ObeliskV6.Bridges.SpinorTwoForms.phiMinus fun (k : Nat) => -ObeliskV6.Bridges.LorentzCone.applyJ F k) =
+        ObeliskV6.Forms.Hermitian.smulM ObeliskV6.Forms.Gauss.GQ.I (ObeliskV6.Bridges.SpinorTwoForms.phiMinus F) ∧
+      (ObeliskV6.Bridges.SpinorTwoForms.phiPlus fun (k : Nat) => -ObeliskV6.Bridges.LorentzCone.applyJ F k) =
+        ObeliskV6.Forms.Hermitian.smulM (-ObeliskV6.Forms.Gauss.GQ.I) (ObeliskV6.Bridges.SpinorTwoForms.phiPlus F)
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.sq_pos` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.sq_pos (x : Int) (h : x ≠ 0) : 0 < x * x
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.sq_nonneg` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.sq_nonneg (x : Int) : 0 ≤ x * x
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.handedness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.handedness (a b c p q r s : Int) (hA : a * a + b * c = -1)
+    (hg : p * s - q * r = 1) :
+    0 <
+      c *
+        (({ a := p, b := q, c := r, d := s }.mul { a := a, b := b, c := c, d := -a }).mul
+            (ObeliskV6.Bridges.DualityOrientation.adjI { a := p, b := q, c := r, d := s })).c
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.S_not_conj_Sinv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.S_not_conj_Sinv (g : ObeliskV6.Forms.HarmonicQuadruple.M2 Int)
+    (hg : g.a * g.d - g.b * g.c = 1) :
+    (g.mul ObeliskV6.Bridges.DualityResponse.mS).mul (ObeliskV6.Bridges.DualityOrientation.adjI g) ≠
+      ObeliskV6.Bridges.DualityOrientation.Sinv
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.reversal` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.reversal :
+    (ObeliskV6.Bridges.DualityOrientation.mZ'.mul ObeliskV6.Bridges.DualityResponse.mS).mul
+          ObeliskV6.Bridges.DualityOrientation.mZ' =
+        ObeliskV6.Bridges.DualityOrientation.Sinv ∧
+      (ObeliskV6.Bridges.DualityOrientation.mZ'.mul ObeliskV6.Bridges.DualityResponse.mT).mul
+            ObeliskV6.Bridges.DualityOrientation.mZ' =
+          ObeliskV6.Bridges.ModularCover.Ti ∧
+        ObeliskV6.Bridges.DualityOrientation.mZ'.a * ObeliskV6.Bridges.DualityOrientation.mZ'.d -
+            ObeliskV6.Bridges.DualityOrientation.mZ'.b * ObeliskV6.Bridges.DualityOrientation.mZ'.c =
+          -1
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.modular_pairs` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.modular_pairs :
+    ObeliskV6.Bridges.DualityOrientation.cube
+          (ObeliskV6.Bridges.DualityResponse.mS.mul ObeliskV6.Bridges.DualityResponse.mT) =
+        ObeliskV6.Bridges.DualityResponse.mS.mul ObeliskV6.Bridges.DualityResponse.mS ∧
+      ObeliskV6.Bridges.DualityOrientation.cube
+            (ObeliskV6.Bridges.DualityOrientation.Sinv.mul ObeliskV6.Bridges.ModularCover.Ti) =
+          ObeliskV6.Bridges.DualityOrientation.Sinv.mul ObeliskV6.Bridges.DualityOrientation.Sinv ∧
+        ObeliskV6.Bridges.DualityOrientation.cube
+              (ObeliskV6.Bridges.DualityOrientation.Sinv.mul ObeliskV6.Bridges.DualityResponse.mT) =
+            ObeliskV6.Forms.HarmonicQuadruple.M2.one ∧
+          ObeliskV6.Bridges.DualityOrientation.Sinv.mul ObeliskV6.Bridges.DualityOrientation.Sinv ≠
+              ObeliskV6.Forms.HarmonicQuadruple.M2.one ∧
+            ObeliskV6.Bridges.DualityOrientation.cube
+                  (ObeliskV6.Bridges.DualityResponse.mS.mul ObeliskV6.Bridges.ModularCover.Ti) =
+                ObeliskV6.Forms.HarmonicQuadruple.M2.one ∧
+              ObeliskV6.Bridges.DualityResponse.mS.mul ObeliskV6.Bridges.DualityResponse.mS ≠
+                ObeliskV6.Forms.HarmonicQuadruple.M2.one
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.q_mirror` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.q_mirror :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        -ObeliskV6.Bridges.OneFormSandwich.qf a % 2 == ObeliskV6.Bridges.OneFormSandwich.qf a) =
+      true
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.chi_mirror` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.chi_mirror :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          -ObeliskV6.Bridges.LadderSurface.chi a b % 2 == ObeliskV6.Bridges.LadderSurface.chi a b) =
+      true
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.gauss_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.gauss_sum :
+    (↑(List.filter (fun (a : ObeliskV6.Cocycles.Z2xZ2.G) => ObeliskV6.Bridges.OneFormSandwich.qf a == 0)
+                ObeliskV6.Cocycles.Z2xZ2.allG).length :
+          Int) -
+        (↑(List.filter (fun (a : ObeliskV6.Cocycles.Z2xZ2.G) => ObeliskV6.Bridges.OneFormSandwich.qf a == 1)
+                ObeliskV6.Cocycles.Z2xZ2.allG).length :
+          Int) =
+      2
+  ```
+- `ObeliskV6.Bridges.DualityOrientation.mod2_collapses` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.DualityOrientation.mod2_collapses :
+    ObeliskV6.Bridges.DualityOrientation.mod2 ObeliskV6.Bridges.DualityResponse.mS =
+        ObeliskV6.Bridges.DualityOrientation.mod2 ObeliskV6.Bridges.DualityOrientation.Sinv ∧
+      ObeliskV6.Bridges.DualityOrientation.mod2 ObeliskV6.Bridges.DualityResponse.mT =
+        ObeliskV6.Bridges.DualityOrientation.mod2 ObeliskV6.Bridges.ModularCover.Ti
   ```
 
 ## Analysis

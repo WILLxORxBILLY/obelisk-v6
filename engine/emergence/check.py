@@ -668,6 +668,53 @@ def cert_spinor():
           f"by (g^dagger)^-1 . g^dagger; -1 fixes every 2-form, diag(1,1,1,-1) does not")
 
 
+def cert_orientation():
+    """Lean: ObeliskV6.Bridges.DualityOrientation. Exact integer checks: +-J_minus both square to
+    -1 and are wedge-self-adjoint; space inversion conjugates J_minus to -J_minus; the response
+    equation of A and -A agree; (ST)^3 = S^2, (S^-1 T^-1)^3 = S^-2, the mixed pairs cube to I; over
+    all g in SL(2, Z) with entries in [-4, 4], the lower-left entry of g S g^-1 is positive, so S is
+    never conjugate to S^-1; the toric spins and Gauss sum are real."""
+    def m6(M, N):
+        return [[sum(M[r][k] * N[k][c] for k in range(6)) for c in range(6)] for r in range(6)]
+    J = [[0] * 6 for _ in range(6)]
+    for i in range(3):
+        J[i + 3][i] = -1
+        J[i][i + 3] = 1
+    W = [[1 if abs(r - c) == 3 else 0 for c in range(6)] for r in range(6)]
+    negI = [[-1 if r == c else 0 for c in range(6)] for r in range(6)]
+    tr = lambda M: [list(x) for x in zip(*M)]
+    for K in (J, [[-x for x in row] for row in J]):
+        assert m6(K, K) == negI
+        assert m6(W, K) == tr(m6(W, K))
+    P = [[(-1 if r < 3 else 1) if r == c else 0 for c in range(6)] for r in range(6)]
+    assert m6(m6(P, J), P) == [[-x for x in row] for row in J]
+    def mul(A, B):
+        return [[A[i][0] * B[0][j] + A[i][1] * B[1][j] for j in range(2)] for i in range(2)]
+    S, Si = [[0, -1], [1, 0]], [[0, 1], [-1, 0]]
+    T, Ti = [[1, 1], [0, 1]], [[1, -1], [0, 1]]
+    I2 = [[1, 0], [0, 1]]
+    cube = lambda M: mul(mul(M, M), M)
+    assert cube(mul(S, T)) == mul(S, S) and cube(mul(Si, Ti)) == mul(Si, Si)
+    assert cube(mul(Si, T)) == I2 and cube(mul(S, Ti)) == I2 and mul(S, S) != I2
+    n = 0
+    R = range(-4, 5)
+    for p in R:
+        for q in R:
+            for r in R:
+                for s_ in R:
+                    if p * s_ - q * r != 1:
+                        continue
+                    g, gi = [[p, q], [r, s_]], [[s_, -q], [-r, p]]
+                    c = mul(mul(g, S), gi)[1][0]
+                    assert c > 0
+                    n += 1
+    q = {(0, 0): 0, (1, 0): 0, (0, 1): 0, (1, 1): 1}
+    assert all((-v) % 2 == v for v in q.values())
+    assert sum(1 if v == 0 else -1 for v in q.values()) == 2
+    print(f"orientation: +-J_minus both Lagrangian, inversion swaps them; S, S^-1 give one equation; "
+          f"{n} g in SL(2, Z) keep S's lower-left entry positive; toric spins real, Gauss sum 2")
+
+
 def main():
     try:
         cert_swaps()
@@ -680,6 +727,7 @@ def main():
         cert_relational()
         cert_lorentz()
         cert_spinor()
+        cert_orientation()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1

@@ -288,8 +288,14 @@ says the same.
   square of the traceless matrices is `−(F ∧ J₋G) − i (F ∧ G)`, nilpotents give the null rays,
   `Λ²L = 1` forces `L = ±1`, and what is left free is a Lorentz transformation, the sign of `v`, a
   positive scale and the orientation (which half goes with `g`; space inversion swaps them)
-  (`Bridges.SpinorTwoForms`). **Next:** fix the orientation from the sandwich (the sign of the
-  braiding, or of `S` versus `S⁻¹`), and the scale from a second datum beyond the response.
+  (`Bridges.SpinorTwoForms`). The orientation is the root of `κ² = −1`: the two roots `±J₋` are
+  both Lagrangian, and space inversion carries one to the other. Neither handedness of the
+  sandwich picks the root. The response equation is even in the generator, so `S` and `S⁻¹` admit
+  the same responses. `S`'s handedness is `T`'s (`(ST)³ = S²` holds only for `(S, T)` and
+  `(S⁻¹, T⁻¹)`), and the toric braiding is its own mirror (spins `0, 1/2`, Gauss sum `2`, and mod 2
+  `S ≡ S⁻¹`, `T ≡ T⁻¹`) (`Bridges.DualityOrientation`). **Next:** the orientation from the sign of
+  the electric–magnetic energy (order, no metric; premetric positivity, to be cited). The scale is
+  the same gap as the Information lane's vacuum condition for Unruh's `2π` (target (i) below).
 
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
@@ -1047,7 +1053,9 @@ Proved:
   `ℓ = log((1+r)/(1−r))`, its modular Hamiltonian is `−ℓ` times the boost generator, and `ℓ` is the
   Hilbert distance from the centre; every `β ≥ 0` occurs (`r = tanh(β/2)`), so the temperature is
   free, set by the state and not by the boost, and Unruh's `2π` would have to come from a vacuum
-  condition (Bisognano–Wichmann), which nothing here supplies yet; flat states have `β = 0`;
+  condition (Bisognano–Wichmann), which nothing here supplies yet; flat states have `β = 0`; this
+  is the same gap as the conformal scale the response leaves free in the light-cone join
+  (`Bridges.SpinorTwoForms`, `Bridges.DualityOrientation`);
   (ii) a link from the crossing count of a cut to the area of a cut of the light cone (a volume or
   clock normalisation that sets the trace); (iii) an entropy whose stationarity under variations of
   the boundary state gives a field equation; (iv) done up to the two facts about words, which are

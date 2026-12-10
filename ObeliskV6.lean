@@ -176,3 +176,4 @@ import ObeliskV6.Bridges.LorentzCone
 import ObeliskV6.Analysis.Information.StabiliserReduction
 import ObeliskV6.Analysis.Information.BoostTemperature
 import ObeliskV6.Bridges.SpinorTwoForms
+import ObeliskV6.Bridges.DualityOrientation
