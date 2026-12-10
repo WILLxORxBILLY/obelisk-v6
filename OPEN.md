@@ -248,6 +248,16 @@ says the same.
   `Π (2^i + 1)` is in the engine for `n ≤ 3`); the joint fixed directions as the boundary states of
   the sandwich, and the Ramond sign on them.
 
+- **The relation no local probe sees.** On two cells in the real slice the local products span 9 of
+  the 10 real symmetric directions; the tenth is `Q = J ⊗ J`, the interior element twice. A
+  coupling keeps the local description closed exactly when it sends `Q` to `±Q`; otherwise one
+  more coordinate is necessary and sufficient. Of the repository's operations (signed words,
+  single-cell flows, the swaps) none reaches `Q`; the flows of the two-cell words pairing an
+  interior with an exterior element do (`Bridges.RelationalCoordinate`). So the coordinate is
+  allowed, not forced. **Next:** a law inside the derivation that makes those two-cell flows happen
+  (without it, the relational coordinate is imported, as in the source document); the even-`Y`
+  count for all `n` in Lean (the engine checks every graph on at most 4 vertices).
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket

@@ -474,6 +474,62 @@ def cert_many_cells():
           f"Lagrangian subgroups {counts[0]}, {counts[1]}, {counts[2]}; 6 bosonic and 9 fermionic at n = 2")
 
 
+def cert_relational():
+    """Lean: ObeliskV6.Bridges.RelationalCoordinate. For every labelled graph on 1..4 vertices
+    (75 graphs), local Y and both edge couplings Y_i X_j, X_i Y_j reach from the local products
+    exactly the Pauli strings with an even number of Y in each component, prod (4^m + 2^m)/2;
+    with only Y1X2, Y3X2 the closure has 35 strings and misses Y1 I2 Y3."""
+    from itertools import combinations
+    def closure(n, gens):
+        def symp(v, w):
+            t = 0
+            for i in range(n):
+                t ^= (((v >> i) & 1) & ((w >> (n + i)) & 1)) ^ (((v >> (n + i)) & 1) & ((w >> i) & 1))
+            return t
+        S = {v for v in range(4 ** n) if all(not (((v >> i) & 1) and ((v >> (n + i)) & 1)) for i in range(n))}
+        while True:
+            new = S | {p ^ g for p in S for g in gens if symp(p, g)}
+            if new == S:
+                return S
+            S = new
+    graphs = 0
+    for n in range(1, 5):
+        Y = lambda i: (1 << i) | (1 << (n + i))
+        X = lambda i: 1 << i
+        pairs = list(combinations(range(n), 2))
+        for mask in range(2 ** len(pairs)):
+            edges = [pairs[k] for k in range(len(pairs)) if (mask >> k) & 1]
+            gens = [Y(i) for i in range(n)] + [Y(i) | X(j) for i, j in edges] + [X(i) | Y(j) for i, j in edges]
+            S = closure(n, gens)
+            # components
+            comp = list(range(n))
+            def find(a):
+                while comp[a] != a:
+                    a = comp[a]
+                return a
+            for i, j in edges:
+                comp[find(i)] = find(j)
+            groups = {}
+            for i in range(n):
+                groups.setdefault(find(i), []).append(i)
+            expect = 1
+            for g in groups.values():
+                m = len(g)
+                expect *= (4 ** m + 2 ** m) // 2
+            assert len(S) == expect, (n, edges, len(S), expect)
+            for v in range(4 ** n):
+                even = all(sum(((v >> i) & 1) & ((v >> (n + i)) & 1) for i in g) % 2 == 0 for g in groups.values())
+                assert (v in S) == even
+            graphs += 1
+    assert graphs == 75
+    n = 3
+    Y = lambda i: (1 << i) | (1 << (n + i)); X = lambda i: 1 << i
+    S = closure(3, [Y(0), Y(1), Y(2), Y(0) | X(1), Y(2) | X(1)])
+    assert len(S) == 35 and (Y(0) | Y(2)) not in S
+    print(f"relational: {graphs} labelled graphs on 1..4 vertices reach prod (4^m + 2^m)/2 strings, the "
+          f"even-Y ones per component; directed control 35, Y1 I2 Y3 hidden")
+
+
 def main():
     try:
         cert_swaps()
@@ -483,6 +539,7 @@ def main():
         cert_three()
         cert_hermitian()
         cert_many_cells()
+        cert_relational()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1

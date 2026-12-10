@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3954 theorems, 2209 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3975 theorems, 2234 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1798 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1082 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1103 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 368 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -26289,6 +26289,300 @@ Definitions locked: `tX`, `tZ`, `tXZ`, `mob`, `same`, `zInf`, `zZero`, `xOne`, `
         ObeliskV6.Bridges.SpinBoundary.same ({ re := u, im := 0 }, { re := w, im := 0 })
             ObeliskV6.Bridges.SpinBoundary.yI →
           u = 0 ∧ w = 0
+  ```
+
+### ObeliskV6.Bridges.RelationalCoordinate
+`core/ObeliskV6/Bridges/RelationalCoordinate.lean`
+Definitions locked: `strings2`, `yCount`, `Jm`, `Xm`, `Zm`, `Im`, `Q`, `locals`, `realStrings`, `tr4`, `mT`, `madd`, `flow`, `swapM`, `sympV`, `noY`, `stepC`, `iterC`, `closureC`, `Yb`, `Xb`, `pathGens`, `directedGens`, `yParityEven`, `outerI`.
+- `ObeliskV6.Bridges.RelationalCoordinate.strings_9_10` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.strings_9_10 :
+    (List.filter (fun (s : Nat × Nat) => decide (ObeliskV6.Bridges.RelationalCoordinate.yCount s = 0))
+            ObeliskV6.Bridges.RelationalCoordinate.strings2).length =
+        9 ∧
+      (List.filter (fun (s : Nat × Nat) => decide (ObeliskV6.Bridges.RelationalCoordinate.yCount s % 2 = 0))
+              ObeliskV6.Bridges.RelationalCoordinate.strings2).length =
+          10 ∧
+        List.filter
+            (fun (s : Nat × Nat) =>
+              decide
+                (ObeliskV6.Bridges.RelationalCoordinate.yCount s % 2 = 0 ∧
+                  ObeliskV6.Bridges.RelationalCoordinate.yCount s ≠ 0))
+            ObeliskV6.Bridges.RelationalCoordinate.strings2 =
+          [(3, 3)]
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.trace_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.trace_orthogonal :
+    ((List.range 10).all fun (i : Nat) =>
+        (List.range 10).all fun (j : Nat) =>
+          ObeliskV6.Bridges.RelationalCoordinate.tr4
+              (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.RelationalCoordinate.realStrings.getD i [])
+                (ObeliskV6.Bridges.RelationalCoordinate.realStrings.getD j [])) ==
+            if i = j then 4 else 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.Q_twice_interior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.Q_twice_interior :
+    ObeliskV6.Bridges.RelationalCoordinate.Q =
+        ObeliskV6.Bridges.ManyCells.kron ObeliskV6.Bridges.RelationalCoordinate.Jm
+          ObeliskV6.Bridges.RelationalCoordinate.Jm ∧
+      { a := 0, b := -1, c := 1 }.sq = -1
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.congruence_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.congruence_det (a b c d : Rat) :
+    have gJ := (a * 0 + b * 1, a * -1 + b * 0, c * 0 + d * 1, c * -1 + d * 0);
+    (gJ.fst * a + gJ.snd.fst * b, gJ.fst * c + gJ.snd.fst * d, gJ.snd.snd.fst * a + gJ.snd.snd.snd * b,
+        gJ.snd.snd.fst * c + gJ.snd.snd.snd * d) =
+      ((a * d - b * c) * 0, (a * d - b * c) * -1, (a * d - b * c) * 1, (a * d - b * c) * 0)
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.sum_sq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.sum_sq_zero (n : Nat) (f : Nat → Rat)
+    (h : (ObeliskV6.Sums.S n fun (i : Nat) => f i * f i) = 0) (i : Nat) : i < n → f i = 0
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.S_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.S_zero (n : Nat) : (ObeliskV6.Sums.S n fun (x : Nat) => 0) = 0
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.corner` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.corner (n : Nat) (f : Nat → Rat)
+    (hf : (ObeliskV6.Sums.S (n + 1) fun (j : Nat) => f j * f j) = 1) (h0 : ∀ (j : Nat), j < n → f j = 0) :
+    f n = 1 ∨ f n = -1
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.rest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.rest (n : Nat) (f : Nat → Rat)
+    (hf : (ObeliskV6.Sums.S (n + 1) fun (j : Nat) => f j * f j) = 1) (hn : f n * f n = 1) (j : Nat) : j < n → f j = 0
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.completion_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.completion_iff (n : Nat) (M : Nat → Nat → Rat)
+    (hrow : (ObeliskV6.Sums.S (n + 1) fun (j : Nat) => M n j * M n j) = 1)
+    (hcol : (ObeliskV6.Sums.S (n + 1) fun (i : Nat) => M i n * M i n) = 1) :
+    (∀ (j : Nat), j < n → M n j = 0) ↔ (∀ (i : Nat), i < n → M i n = 0) ∧ (M n n = 1 ∨ M n n = -1)
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.one_extra_needed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.one_extra_needed (n : Nat) (M : Nat → Nat → Rat)
+    (hrow : (ObeliskV6.Sums.S (n + 1) fun (j : Nat) => M n j * M n j) = 1)
+    (hcol : (ObeliskV6.Sums.S (n + 1) fun (i : Nat) => M i n * M i n) = 1) (hmix : ¬∀ (j : Nat), j < n → M n j = 0) :
+    ∃ (i : Nat), i < n ∧ M i n ≠ 0
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.one_extra_suffices` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.one_extra_suffices (n i : Nat) : i < n + 1 → i < n ∨ i = n
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.reach_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.reach_iff :
+    ((List.range 16).all fun (v : Nat) =>
+        !(ObeliskV6.Bridges.RelationalCoordinate.mT (ObeliskV6.Bridges.ManyCells.W v) ==
+                ObeliskV6.Bridges.ManyCells.smulM (-1) (ObeliskV6.Bridges.ManyCells.W v) &&
+              ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W v) (ObeliskV6.Bridges.ManyCells.W v) ==
+                ObeliskV6.Bridges.ManyCells.smulM (-1) (ObeliskV6.Bridges.ManyCells.W 0)) ||
+          (ObeliskV6.Bridges.ManyCells.mmul
+                  (ObeliskV6.Bridges.ManyCells.mmul
+                    (ObeliskV6.Bridges.RelationalCoordinate.flow 3 4 (ObeliskV6.Bridges.ManyCells.W v))
+                    ObeliskV6.Bridges.RelationalCoordinate.Q)
+                  (ObeliskV6.Bridges.RelationalCoordinate.mT
+                    (ObeliskV6.Bridges.RelationalCoordinate.flow 3 4 (ObeliskV6.Bridges.ManyCells.W v))) ==
+                ObeliskV6.Bridges.ManyCells.smulM 25 ObeliskV6.Bridges.RelationalCoordinate.Q ||
+              ObeliskV6.Bridges.ManyCells.mmul
+                  (ObeliskV6.Bridges.ManyCells.mmul
+                    (ObeliskV6.Bridges.RelationalCoordinate.flow 3 4 (ObeliskV6.Bridges.ManyCells.W v))
+                    ObeliskV6.Bridges.RelationalCoordinate.Q)
+                  (ObeliskV6.Bridges.RelationalCoordinate.mT
+                    (ObeliskV6.Bridges.RelationalCoordinate.flow 3 4 (ObeliskV6.Bridges.ManyCells.W v))) ==
+                ObeliskV6.Bridges.ManyCells.smulM (-25) ObeliskV6.Bridges.RelationalCoordinate.Q) ==
+            (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W v)
+                ObeliskV6.Bridges.RelationalCoordinate.Q ==
+              ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.RelationalCoordinate.Q
+                (ObeliskV6.Bridges.ManyCells.W v))) =
+      true
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.reachers` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.reachers :
+    List.filter
+          (fun (v : Nat) =>
+            ObeliskV6.Bridges.RelationalCoordinate.mT (ObeliskV6.Bridges.ManyCells.W v) ==
+                  ObeliskV6.Bridges.ManyCells.smulM (-1) (ObeliskV6.Bridges.ManyCells.W v) &&
+                ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W v) (ObeliskV6.Bridges.ManyCells.W v) ==
+                  ObeliskV6.Bridges.ManyCells.smulM (-1) (ObeliskV6.Bridges.ManyCells.W 0) &&
+              !ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W v)
+                    ObeliskV6.Bridges.RelationalCoordinate.Q ==
+                  ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.RelationalCoordinate.Q
+                    (ObeliskV6.Bridges.ManyCells.W v))
+          (List.range 16) =
+        [7, 11, 13, 14] ∧
+      ObeliskV6.Bridges.ManyCells.W 7 =
+          ObeliskV6.Bridges.ManyCells.kron ObeliskV6.Bridges.RelationalCoordinate.Jm
+            ObeliskV6.Bridges.RelationalCoordinate.Xm ∧
+        ObeliskV6.Bridges.ManyCells.W 11 =
+            ObeliskV6.Bridges.ManyCells.kron ObeliskV6.Bridges.RelationalCoordinate.Xm
+              ObeliskV6.Bridges.RelationalCoordinate.Jm ∧
+          ObeliskV6.Bridges.ManyCells.W 13 =
+              ObeliskV6.Bridges.ManyCells.kron ObeliskV6.Bridges.RelationalCoordinate.Jm
+                ObeliskV6.Bridges.RelationalCoordinate.Zm ∧
+            ObeliskV6.Bridges.ManyCells.W 14 =
+              ObeliskV6.Bridges.ManyCells.kron ObeliskV6.Bridges.RelationalCoordinate.Zm
+                ObeliskV6.Bridges.RelationalCoordinate.Jm
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.read_out` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.read_out :
+    ObeliskV6.Bridges.ManyCells.mmul
+        (ObeliskV6.Bridges.ManyCells.mmul
+          (ObeliskV6.Bridges.RelationalCoordinate.flow 3 4
+            (ObeliskV6.Bridges.ManyCells.kron ObeliskV6.Bridges.RelationalCoordinate.Jm
+              ObeliskV6.Bridges.RelationalCoordinate.Xm))
+          ObeliskV6.Bridges.RelationalCoordinate.Q)
+        (ObeliskV6.Bridges.RelationalCoordinate.mT
+          (ObeliskV6.Bridges.RelationalCoordinate.flow 3 4
+            (ObeliskV6.Bridges.ManyCells.kron ObeliskV6.Bridges.RelationalCoordinate.Jm
+              ObeliskV6.Bridges.RelationalCoordinate.Xm))) =
+      ObeliskV6.Bridges.RelationalCoordinate.madd
+        (ObeliskV6.Bridges.ManyCells.smulM (-7) ObeliskV6.Bridges.RelationalCoordinate.Q)
+        (ObeliskV6.Bridges.ManyCells.smulM (-24)
+          (ObeliskV6.Bridges.ManyCells.kron ObeliskV6.Bridges.RelationalCoordinate.Im
+            ObeliskV6.Bridges.RelationalCoordinate.Zm))
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.words_keep_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.words_keep_Q :
+    ((List.range 16).all fun (v : Nat) =>
+        ObeliskV6.Bridges.ManyCells.mmul
+              (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W v)
+                ObeliskV6.Bridges.RelationalCoordinate.Q)
+              (ObeliskV6.Bridges.RelationalCoordinate.mT (ObeliskV6.Bridges.ManyCells.W v)) ==
+            ObeliskV6.Bridges.RelationalCoordinate.Q ||
+          ObeliskV6.Bridges.ManyCells.mmul
+              (ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W v)
+                ObeliskV6.Bridges.RelationalCoordinate.Q)
+              (ObeliskV6.Bridges.RelationalCoordinate.mT (ObeliskV6.Bridges.ManyCells.W v)) ==
+            ObeliskV6.Bridges.ManyCells.smulM (-1) ObeliskV6.Bridges.RelationalCoordinate.Q) =
+      true
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.swap_keeps_Q` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.swap_keeps_Q :
+    ObeliskV6.Bridges.ManyCells.mmul
+          (ObeliskV6.Bridges.ManyCells.mmul ObeliskV6.Bridges.RelationalCoordinate.swapM
+            ObeliskV6.Bridges.RelationalCoordinate.Q)
+          (ObeliskV6.Bridges.RelationalCoordinate.mT ObeliskV6.Bridges.RelationalCoordinate.swapM) =
+        ObeliskV6.Bridges.RelationalCoordinate.Q ∧
+      ObeliskV6.Bridges.ManyCells.mmul
+          (ObeliskV6.Bridges.ManyCells.mmul
+            (ObeliskV6.Bridges.ManyCells.kron
+              (ObeliskV6.Bridges.RelationalCoordinate.madd ObeliskV6.Bridges.RelationalCoordinate.Xm
+                ObeliskV6.Bridges.RelationalCoordinate.Zm)
+              ObeliskV6.Bridges.RelationalCoordinate.Im)
+            ObeliskV6.Bridges.RelationalCoordinate.Q)
+          (ObeliskV6.Bridges.RelationalCoordinate.mT
+            (ObeliskV6.Bridges.ManyCells.kron
+              (ObeliskV6.Bridges.RelationalCoordinate.madd ObeliskV6.Bridges.RelationalCoordinate.Xm
+                ObeliskV6.Bridges.RelationalCoordinate.Zm)
+              ObeliskV6.Bridges.RelationalCoordinate.Im)) =
+        ObeliskV6.Bridges.ManyCells.smulM (-2) ObeliskV6.Bridges.RelationalCoordinate.Q
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.closure_path` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.closure_path :
+    (List.filter id
+            (ObeliskV6.Bridges.RelationalCoordinate.closureC 3 ObeliskV6.Bridges.RelationalCoordinate.pathGens)).length =
+        36 ∧
+      ((List.range 64).all fun (v : Nat) =>
+          (ObeliskV6.Bridges.RelationalCoordinate.closureC 3 ObeliskV6.Bridges.RelationalCoordinate.pathGens).getD v
+              false ==
+            ObeliskV6.Bridges.RelationalCoordinate.yParityEven 3 v) =
+        true
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.closure_directed` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.closure_directed :
+    (List.filter id
+            (ObeliskV6.Bridges.RelationalCoordinate.closureC 3
+              ObeliskV6.Bridges.RelationalCoordinate.directedGens)).length =
+        35 ∧
+      (ObeliskV6.Bridges.RelationalCoordinate.closureC 3 ObeliskV6.Bridges.RelationalCoordinate.directedGens).getD
+          (ObeliskV6.Bridges.RelationalCoordinate.Yb 0 + ObeliskV6.Bridges.RelationalCoordinate.Yb 2) false =
+        false
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.Y1Y3_hidden` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.Y1Y3_hidden :
+    (ObeliskV6.Bridges.RelationalCoordinate.directedGens.all fun (g : Nat) =>
+        !ObeliskV6.Bridges.RelationalCoordinate.sympV 3
+            (ObeliskV6.Bridges.RelationalCoordinate.Yb 0 + ObeliskV6.Bridges.RelationalCoordinate.Yb 2) g) =
+      true
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.bell_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.bell_split :
+    ObeliskV6.Bridges.RelationalCoordinate.madd (ObeliskV6.Bridges.RelationalCoordinate.outerI [1, 0, 0, 1])
+          (ObeliskV6.Bridges.RelationalCoordinate.outerI [0, 1, -1, 0]) =
+        ObeliskV6.Bridges.RelationalCoordinate.madd (ObeliskV6.Bridges.ManyCells.W 0)
+          ObeliskV6.Bridges.RelationalCoordinate.Q ∧
+      ObeliskV6.Bridges.RelationalCoordinate.madd (ObeliskV6.Bridges.RelationalCoordinate.outerI [1, 0, 0, -1])
+            (ObeliskV6.Bridges.RelationalCoordinate.outerI [0, 1, 1, 0]) =
+          ObeliskV6.Bridges.RelationalCoordinate.madd (ObeliskV6.Bridges.ManyCells.W 0)
+            (ObeliskV6.Bridges.ManyCells.smulM (-1) ObeliskV6.Bridges.RelationalCoordinate.Q) ∧
+        ((List.range 9).all fun (i : Nat) =>
+              ObeliskV6.Bridges.RelationalCoordinate.tr4
+                  (ObeliskV6.Bridges.ManyCells.mmul
+                    (ObeliskV6.Bridges.RelationalCoordinate.madd (ObeliskV6.Bridges.ManyCells.W 0)
+                      ObeliskV6.Bridges.RelationalCoordinate.Q)
+                    (ObeliskV6.Bridges.RelationalCoordinate.realStrings.getD i [])) ==
+                ObeliskV6.Bridges.RelationalCoordinate.tr4
+                  (ObeliskV6.Bridges.ManyCells.mmul
+                    (ObeliskV6.Bridges.RelationalCoordinate.madd (ObeliskV6.Bridges.ManyCells.W 0)
+                      (ObeliskV6.Bridges.ManyCells.smulM (-1) ObeliskV6.Bridges.RelationalCoordinate.Q))
+                    (ObeliskV6.Bridges.RelationalCoordinate.realStrings.getD i []))) =
+            true ∧
+          ObeliskV6.Bridges.RelationalCoordinate.tr4
+                (ObeliskV6.Bridges.ManyCells.mmul
+                  (ObeliskV6.Bridges.RelationalCoordinate.madd (ObeliskV6.Bridges.ManyCells.W 0)
+                    ObeliskV6.Bridges.RelationalCoordinate.Q)
+                  ObeliskV6.Bridges.RelationalCoordinate.Q) =
+              4 ∧
+            ObeliskV6.Bridges.RelationalCoordinate.tr4
+                (ObeliskV6.Bridges.ManyCells.mmul
+                  (ObeliskV6.Bridges.RelationalCoordinate.madd (ObeliskV6.Bridges.ManyCells.W 0)
+                    (ObeliskV6.Bridges.ManyCells.smulM (-1) ObeliskV6.Bridges.RelationalCoordinate.Q))
+                  ObeliskV6.Bridges.RelationalCoordinate.Q) =
+              -4
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinate.Q_in_bell_lagrangian` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinate.Q_in_bell_lagrangian :
+    ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W 3) (ObeliskV6.Bridges.ManyCells.W 12) =
+        ObeliskV6.Bridges.RelationalCoordinate.Q ∧
+      ObeliskV6.Bridges.ManyCells.lagrangians.contains [0, 3, 12, 15] = true
   ```
 
 ## Analysis

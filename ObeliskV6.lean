@@ -134,3 +134,4 @@ import ObeliskV6.Analysis.Information.ShadowInfo
 import ObeliskV6.Bridges.Games.ComplexPorts
 import ObeliskV6.Bridges.SharedPortShadow
 import ObeliskV6.Bridges.SpinBoundary
+import ObeliskV6.Bridges.RelationalCoordinate
