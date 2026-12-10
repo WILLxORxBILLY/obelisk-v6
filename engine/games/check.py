@@ -1,7 +1,7 @@
 """Full-gate check: recompute the games certificates and compare with certs/*.json."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import two_port_ess, port_graph, triangle_graph, commutator, cubic, three_strategy, complex_ports, hypergraph, response_game, two_cells, chsh, ghz, magic_square, shared_parity
+import two_port_ess, port_graph, triangle_graph, commutator, cubic, three_strategy, complex_ports, hypergraph, response_game, two_cells, chsh, ghz, magic_square, shared_parity, two_port_gluing
 
 here = os.path.dirname(os.path.abspath(__file__))
 
@@ -68,6 +68,11 @@ ok13 = ok13 and ms["commute_failures"] == 0 and ms["product_failures"] == 0 and 
 ok14, sp = same(shared_parity, "shared_parity.json")
 ok14 = ok14 and all(sp[k] == 0 for k in ("marginal_failures", "port_failures", "entropy_failures", "cells_failures")) \
     and sp["null_pair_law_seen_by_pair_marginal"] == sp["null_cases"] > 0
+ok15, tg2 = same(two_port_gluing, "two_port_gluing.json")
+ok15 = ok15 and all(tg2[k] == 0 for k in ("series_failures", "parallel_failures", "agree_failures",
+                                          "duality_failures", "split_failures", "rank_failures")) \
+    and tg2["null_unconditioned_differs"] > 0
+print("engine/games: two-port gluing certificate", "OK" if ok15 else "FAILED")
 print("engine/games: shared parity certificate", "OK" if ok14 else "FAILED")
 print("engine/games: two-port ESS certificate", "OK" if ok1 else "FAILED")
 print("engine/games: magic square certificate", "OK" if ok13 else "FAILED")
@@ -82,4 +87,4 @@ print("engine/games: cubic of a game certificate", "OK" if ok5 else "FAILED")
 print("engine/games: commutator flow certificate", "OK" if ok4 else "FAILED")
 print("engine/games: triangles, stars and linking certificate", "OK" if ok3 else "FAILED")
 print("engine/games: port-graph congestion certificate", "OK" if ok2 else "FAILED")
-sys.exit(0 if ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok13 and ok14 else 1)
+sys.exit(0 if ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok13 and ok14 and ok15 else 1)

@@ -212,3 +212,4 @@ import ObeliskV6.Bridges.HermitianStrata
 import ObeliskV6.Bridges.StarConformal
 import ObeliskV6.Analysis.Information.CutBits
 import ObeliskV6.Bridges.DefectShadowAll
+import ObeliskV6.Bridges.Games.TwoPortGluing

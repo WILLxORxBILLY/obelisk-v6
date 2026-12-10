@@ -226,6 +226,7 @@ import Guardrails.ObeliskV6.Bridges.Games.ResponseGame
 import Guardrails.ObeliskV6.Bridges.Games.SharedParity
 import Guardrails.ObeliskV6.Bridges.Games.ThreeStrategy
 import Guardrails.ObeliskV6.Bridges.Games.TwoCells
+import Guardrails.ObeliskV6.Bridges.Games.TwoPortGluing
 import Guardrails.ObeliskV6.Bridges.GaugedMirror
 import Guardrails.ObeliskV6.Bridges.HermitianBoundary
 import Guardrails.ObeliskV6.Bridges.HermitianStrata

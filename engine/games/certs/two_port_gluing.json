@@ -1,0 +1,11 @@
+{
+  "agree_failures": 0,
+  "duality_failures": 0,
+  "null_unconditioned_differs": 40,
+  "parallel_failures": 0,
+  "rank_failures": 0,
+  "rank_trials": 200,
+  "series_failures": 0,
+  "split_failures": 0,
+  "trials": 40
+}

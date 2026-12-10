@@ -855,6 +855,16 @@ Proved (`Obelisk/Readings/Games/`, core only):
   `λ = 1 + Σ|Jᵢⱼ|` (`shift_posDef`): every pairwise Ising law is the marginal of a positive quadratic
   boundary (`every_pairing`). The shared parity relation is outside this class (`ParityFit.best_fit`).
   No engine certificate: the statement is an integral identity, with no finite table to recompute.
+- `ObeliskV6/Bridges/Games/TwoPortGluing` (**gluing along two ports creates one bit**). Gluing two
+  connected structures at `m` ports adds `m − 1` cycles (`glue_rank`). A two-port structure has a
+  relative polarity of mean `c`: in series the means multiply (`series`); in parallel the two
+  polarities must agree, with probability `(1 + c_X c_Y)/2` (`agree_prob`), and then have mean
+  `c_X ⊕ c_Y = (c_X + c_Y)/(1 + c_X c_Y)` (`parallel`, `oplus_assoc`). `D(c) = (1 − c)/(1 + c)` is an
+  involution exchanging the two laws (`dual_dual`, `dual_series`, `dual_parallel`): on one edge,
+  Kramers–Wannier. The new bit splits as `Δ_op + Δ_spec = 1` bit exactly (`split`), with
+  `Δ_spec = log₂(1 + c_X c_Y)`, half and half exactly at `(1 + c)² = 2`, the self-dual point of `D`
+  (`balanced_iff`, `dual_selfdual_iff`). Exact certificate `engine/games/two_port_gluing.py` (40
+  random networks by full enumeration; 200 glued graph pairs), in the full gate.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

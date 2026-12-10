@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4990 theorems, 2888 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5006 theorems, 2895 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1780 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1796 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 553 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -34182,6 +34182,123 @@ Definitions locked: `isum`, `nsum`, `sgn`, `wt`.
   ```lean
   ObeliskV6.Bridges.DefectShadowAll.defect_shadow_indivisible (N : Nat) (hN : 2 ≤ N) :
     Obelisk.Readings.Dynamics.Indivisible (2 ^ N) (ObeliskV6.Bridges.DefectShadow.shadowProcess N)
+  ```
+
+### ObeliskV6.Bridges.Games.TwoPortGluing
+`core/ObeliskV6/Bridges/Games/TwoPortGluing.lean`
+Definitions locked: `rank`, `sg`, `law`, `oplus`, `dual`, `opRatio`, `specRatio`.
+- `ObeliskV6.Bridges.Games.TwoPortGluing.glue_rank` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.glue_rank (E₁ V₁ E₂ V₂ m : Int) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.rank (E₁ + E₂) (V₁ + V₂ - m) =
+      ObeliskV6.Bridges.Games.TwoPortGluing.rank E₁ V₁ + ObeliskV6.Bridges.Games.TwoPortGluing.rank E₂ V₂ + (m - 1)
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.law_mean` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.law_mean (c : Rat) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.law c false * 1 + ObeliskV6.Bridges.Games.TwoPortGluing.law c true * -1 = c
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.series` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.series (cx cy : Rat) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.law cx false * ObeliskV6.Bridges.Games.TwoPortGluing.law cy false +
+          ObeliskV6.Bridges.Games.TwoPortGluing.law cx true * ObeliskV6.Bridges.Games.TwoPortGluing.law cy true -
+        (ObeliskV6.Bridges.Games.TwoPortGluing.law cx false * ObeliskV6.Bridges.Games.TwoPortGluing.law cy true +
+          ObeliskV6.Bridges.Games.TwoPortGluing.law cx true * ObeliskV6.Bridges.Games.TwoPortGluing.law cy false) =
+      cx * cy
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.agree_prob` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.agree_prob (cx cy : Rat) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.law cx false * ObeliskV6.Bridges.Games.TwoPortGluing.law cy false +
+        ObeliskV6.Bridges.Games.TwoPortGluing.law cx true * ObeliskV6.Bridges.Games.TwoPortGluing.law cy true =
+      (1 + cx * cy) / 2
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.ne_of_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.ne_of_pos {x : Rat} (h : 0 < x) : x ≠ 0
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.parallel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.parallel (cx cy : Rat) (h : 0 < 1 + cx * cy) :
+    (ObeliskV6.Bridges.Games.TwoPortGluing.law cx false * ObeliskV6.Bridges.Games.TwoPortGluing.law cy false -
+          ObeliskV6.Bridges.Games.TwoPortGluing.law cx true * ObeliskV6.Bridges.Games.TwoPortGluing.law cy true) /
+        (ObeliskV6.Bridges.Games.TwoPortGluing.law cx false * ObeliskV6.Bridges.Games.TwoPortGluing.law cy false +
+          ObeliskV6.Bridges.Games.TwoPortGluing.law cx true * ObeliskV6.Bridges.Games.TwoPortGluing.law cy true) =
+      ObeliskV6.Bridges.Games.TwoPortGluing.oplus cx cy
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.oplus_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.oplus_comm (a b : Rat) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.oplus a b = ObeliskV6.Bridges.Games.TwoPortGluing.oplus b a
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.oplus_assoc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.oplus_assoc (a b c : Rat) (hab : 0 < 1 + a * b) (hbc : 0 < 1 + b * c)
+    (h3 : 0 < 1 + a * b + b * c + c * a) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.oplus (ObeliskV6.Bridges.Games.TwoPortGluing.oplus a b) c =
+      ObeliskV6.Bridges.Games.TwoPortGluing.oplus a (ObeliskV6.Bridges.Games.TwoPortGluing.oplus b c)
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.dual_pos_den` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.dual_pos_den (c : Rat) (h : 0 < 1 + c) :
+    0 < 1 + ObeliskV6.Bridges.Games.TwoPortGluing.dual c
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.dual_dual` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.dual_dual (c : Rat) (h : 0 < 1 + c) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.dual (ObeliskV6.Bridges.Games.TwoPortGluing.dual c) = c
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.dual_series` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.dual_series (a b : Rat) (ha : 0 < 1 + a) (hb : 0 < 1 + b) (hab : 0 < 1 + a * b) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.dual (a * b) =
+      ObeliskV6.Bridges.Games.TwoPortGluing.oplus (ObeliskV6.Bridges.Games.TwoPortGluing.dual a)
+        (ObeliskV6.Bridges.Games.TwoPortGluing.dual b)
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.dual_parallel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.dual_parallel (a b : Rat) (ha : 0 < 1 + a) (hb : 0 < 1 + b)
+    (hab : 0 < 1 + a * b) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.dual (ObeliskV6.Bridges.Games.TwoPortGluing.oplus a b) =
+      ObeliskV6.Bridges.Games.TwoPortGluing.dual a * ObeliskV6.Bridges.Games.TwoPortGluing.dual b
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.dual_selfdual_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.dual_selfdual_iff (c : Rat) (h : 0 < 1 + c) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.dual c = c ↔ c * c + 2 * c = 1
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.spec_from_op` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.spec_from_op (c : Rat) :
+    1 / ObeliskV6.Bridges.Games.TwoPortGluing.specRatio c = ObeliskV6.Bridges.Games.TwoPortGluing.opRatio c / 2
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.split (c : Rat) (h : 0 < 1 + c) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.opRatio c * ObeliskV6.Bridges.Games.TwoPortGluing.specRatio c = 2
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.balanced_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.balanced_iff (c : Rat) (h : 0 < 1 + c) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.opRatio c = ObeliskV6.Bridges.Games.TwoPortGluing.specRatio c ↔
+      (1 + c) * (1 + c) = 2
   ```
 
 ## Analysis

@@ -125,3 +125,11 @@ the entropy is `(n − 1) log 2 + h((1 + ρ)/2)` and the divergence from uniform
 `log 2 − h((1 + ρ)/2)`; and `X` read on each cell of the three-cell direction `ψ` (mixed with
 `Z₁ψ`) gives `P_ρ`. Null control: a relation carried by one pair, `2⁻ⁿ(1 + ρ s₁s₂)`, is seen by
 that pair's marginal in all 20 cases with `ρ ≠ 0`.
+
+`two_port_gluing.py` (fractions only) checks `ObeliskV6.Bridges.Games.TwoPortGluing` on 40 random
+networks with edge weights `1 + r s_u s_v`, by full enumeration of vertex labels: gluing two networks
+at one port gives the two-port correlation `c_X c_Y`; gluing at both ports gives
+`(c_X + c_Y)/(1 + c_X c_Y)`; `D(c) = (1 − c)/(1 + c)` exchanges the two laws and is an involution;
+the two increments of the new bit multiply to `2`. On 200 random graph pairs glued at `m` vertices
+the cycle rank adds `m − 1`. Null control: the unconditioned product `c_X c_Y` differs from the
+parallel law in all 40 trials.

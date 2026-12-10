@@ -342,3 +342,11 @@ This chapter puts in order the games built on the boundary between the two field
   \uses{thm:gm-parity-fit}
   Answers $\sigma \in \{\pm1\}^n$ coupled to a real boundary field $b$ with weight $\exp(-\tfrac12 b^{\mathsf T} C^{-1} b + b^{\mathsf T} W\sigma + h^{\mathsf T}\sigma)$: integrating $b$ out (translation by $CW\sigma$) leaves $\exp(\tfrac12 \sigma^{\mathsf T} J \sigma + h^{\mathsf T}\sigma)$ with $J = W^{\mathsf T} C W$, times a factor independent of $\sigma$. A diagonal matrix contributes only its trace on $\pm1$ answers, and $J + \lambda I$ is positive definite for $\lambda = 1 + \sum_{ij}|J_{ij}|$, so every pairwise Ising law is the marginal of a positive quadratic boundary. The parity relation is not of this kind (Mathlib).
 \end{theorem}
+
+\begin{theorem}[Gluing along two ports creates one bit; duality exchanges series and parallel]
+  \label{thm:gm-two-port-gluing}
+  \lean{ObeliskV6.Bridges.Games.TwoPortGluing.glue_rank, ObeliskV6.Bridges.Games.TwoPortGluing.law_mean, ObeliskV6.Bridges.Games.TwoPortGluing.series, ObeliskV6.Bridges.Games.TwoPortGluing.agree_prob, ObeliskV6.Bridges.Games.TwoPortGluing.parallel, ObeliskV6.Bridges.Games.TwoPortGluing.oplus_comm, ObeliskV6.Bridges.Games.TwoPortGluing.oplus_assoc, ObeliskV6.Bridges.Games.TwoPortGluing.dual_pos_den, ObeliskV6.Bridges.Games.TwoPortGluing.dual_dual, ObeliskV6.Bridges.Games.TwoPortGluing.dual_series, ObeliskV6.Bridges.Games.TwoPortGluing.dual_parallel, ObeliskV6.Bridges.Games.TwoPortGluing.dual_selfdual_iff, ObeliskV6.Bridges.Games.TwoPortGluing.spec_from_op, ObeliskV6.Bridges.Games.TwoPortGluing.split, ObeliskV6.Bridges.Games.TwoPortGluing.balanced_iff}
+  \leanok
+  \uses{thm:gm-shared-parity}
+  Gluing two connected structures at $m$ ports adds $m-1$ cycles. A two-port structure has relative polarity of mean $c$: in series two such multiply, $c_Xc_Y$; in parallel they must agree, with probability $(1+c_Xc_Y)/2$, and then have mean $c_X \oplus c_Y = (c_X+c_Y)/(1+c_Xc_Y)$. $D(c) = (1-c)/(1+c)$ is an involution exchanging the two laws. The new bit of a two-port gluing splits as $\Delta_{\mathrm{op}} + \Delta_{\mathrm{spec}} = 1$ bit exactly, $\Delta_{\mathrm{spec}} = \log_2(1+c_Xc_Y)$, half and half exactly when $(1+c_Xc_Y)^2 = 2$, the self-dual point of $D$.
+\end{theorem}
