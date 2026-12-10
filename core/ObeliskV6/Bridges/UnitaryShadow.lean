@@ -30,6 +30,10 @@ squared moduli `|U_{jk}|²` (doubly stochastic, no normalisation needed; `U_unit
 So the interior is an ordinary (divisible) process exactly in the one reading the reals do not
 have: its own pair of conjugate ports. In every real reading it is harmonic to them, and
 indivisible.
+
+**Prior work.** As for `Bridges.ReadingShadow`: indivisibility of unistochastic shadows is Barandes'
+(arXiv:2302.10778, arXiv:2309.03085); the identification of the one divisible reading as the
+interior's conjugate ports is this module's.
 -/
 
 namespace ObeliskV6.Bridges.UnitaryShadow

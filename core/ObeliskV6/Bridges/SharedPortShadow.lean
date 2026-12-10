@@ -25,6 +25,9 @@ flows, of their commutator's flow, of anything that fixes that port.
   divide (exact certificate `engine/dynamics/shared_port_shadow.py`).
 For two agents that share no port the reading has no common fixed direction and the collapse of
 `Bridges.ReadingShadow` applies to the composite as to any flow.
+
+**Prior work.** As for `Bridges.ReadingShadow`: indivisibility of squared-entry shadows is Barandes'
+(arXiv:2302.10778); the criterion by `|r|` along a shared port is this module's.
 -/
 
 namespace ObeliskV6.Bridges.SharedPortShadow

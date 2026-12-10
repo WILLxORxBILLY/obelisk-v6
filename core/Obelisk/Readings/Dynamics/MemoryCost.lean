@@ -42,6 +42,14 @@ diamond at `λ = 1/2`) exactly when `3 r² ≤ 1`. Up to `r = 1/2` the isosceles
 **The answer.** `cost_is_indivisibility`: for every `r > 0` with `3 r² ≤ 1` the memory cost is three,
 exactly what indivisibility forces; above `1/√3` it is four, one more, and the extra state is the
 trace bound's, not indivisibility's.
+
+**Prior work.** The threshold is classical: `P` has eigenvalues `1, ± i r`, and the eigenvalues of
+3 × 3 stochastic matrices fill the Dmitriev–Dynkin region (the triangle `1, ω, ω̄` with the segment
+`[−1, 1]`; Dmitriev and Dynkin, Izv. Akad. Nauk SSSR Ser. Mat. 10 (1946); Karpelevič, ibid. 15
+(1951); Kirkland, Laffey and Šmigoc, "The Karpelevič region revisited", arXiv:2005.02452), which
+contains `i r` exactly when `3 r² ≤ 1`, with `⅓ I + ⅔ C₃` on the boundary. What this module adds is
+the diamond model with explicit three-state constructions on both sides of `r = 1/2`, a
+self-contained trace proof of the bound, and the comparison with the cost indivisibility forces.
 -/
 
 namespace Obelisk.Readings.Dynamics.MemoryCost

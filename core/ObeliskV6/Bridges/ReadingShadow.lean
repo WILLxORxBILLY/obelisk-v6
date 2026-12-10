@@ -36,6 +36,16 @@ equal columns, and no table joins it to one with distinct columns.
 Before the collapse the shadow divides on every tested pair of flow points (exact certificate
 `engine/dynamics/reading_shadow.py`, over rational readings of all three parts), and on the line
 `A_c` of `Bridges.FlowShadow` this is proved for `c = 1`, `0` and up to the eighth turn for `c = −1`.
+
+**Prior work.** That the squared-entry (unistochastic) shadow of a unitary or orthogonal evolution
+is in general an indivisible stochastic process, with the rotation's shadow collapsing at the eighth
+turn, is in Barandes, "The stochastic-quantum correspondence" (arXiv:2302.10778) and "The
+stochastic-quantum theorem" (arXiv:2309.03085), and Pimenta, "Divisible and indivisible
+stochastic-quantum dynamics" (arXiv:2505.08785); the 2 × 2 embedding question goes back to Kingman
+(Z. Wahrscheinlichkeitstheorie 1, 1962). What this module adds is the permanent identity
+`perm M = 1 − 2 q² F(e₀) F(e₁)` for every flow, not only orthogonal ones, and the decision of which
+readings collapse, and when, by the sign of the cross-ratio of the reading directions against the
+ports.
 -/
 
 namespace ObeliskV6.Bridges.ReadingShadow
