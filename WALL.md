@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4055 theorems, 2278 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4090 theorems, 2297 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
-| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1805 |
+| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1147 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 397 |
@@ -17296,6 +17296,312 @@ Definitions locked: `share`, `wdeg`, `ucost`.
         i < m →
           ∀ (r s : Nat),
             r < k i → s < k i → Obelisk.Games.wdeg m k port (port i r) = Obelisk.Games.wdeg m k port (port i s)
+  ```
+
+### Obelisk.Readings.Dynamics.Closure
+`core/Obelisk/Readings/Dynamics/Closure.lean`
+Definitions locked: `Eq2`, `ClosesUnder`, `word`, `poolT`, `isingG`, `isingD`, `isingHalf`, `check4`, `combo`, `tri`.
+- `Obelisk.Readings.Dynamics.Closure.tmul_assoc2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.tmul_assoc2 (m₁ m₂ : Nat) (A B C : Obelisk.Readings.Dynamics.ChanceTable)
+    (i l : Nat) :
+    Obelisk.Readings.Dynamics.tmul m₂ (Obelisk.Readings.Dynamics.tmul m₁ A B) C i l =
+      Obelisk.Readings.Dynamics.tmul m₁ A (Obelisk.Readings.Dynamics.tmul m₂ B C) i l
+  ```
+- `Obelisk.Readings.Dynamics.Closure.tmul_congr_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.tmul_congr_left (m : Nat) (A A' C : Obelisk.Readings.Dynamics.ChanceTable) (i l : Nat)
+    (h : ∀ (j : Nat), j < m → A i j = A' i j) :
+    Obelisk.Readings.Dynamics.tmul m A C i l = Obelisk.Readings.Dynamics.tmul m A' C i l
+  ```
+- `Obelisk.Readings.Dynamics.Closure.tmul_congr_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.tmul_congr_right (m : Nat) (A C C' : Obelisk.Readings.Dynamics.ChanceTable)
+    (i l : Nat) (h : ∀ (j : Nat), j < m → C j l = C' j l) :
+    Obelisk.Readings.Dynamics.tmul m A C i l = Obelisk.Readings.Dynamics.tmul m A C' i l
+  ```
+- `Obelisk.Readings.Dynamics.Closure.tmul_idT_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.tmul_idT_right (B : Nat) (M : Obelisk.Readings.Dynamics.ChanceTable) (i k : Nat)
+    (hk : k < B) : Obelisk.Readings.Dynamics.tmul B M Obelisk.Readings.Dynamics.idT i k = M i k
+  ```
+- `Obelisk.Readings.Dynamics.Closure.closes_iff_obstruction` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.closes_iff_obstruction (B N : Nat) (R J Φ : Obelisk.Readings.Dynamics.ChanceTable)
+    (hRJ :
+      Obelisk.Readings.Dynamics.Closure.Eq2 B B (Obelisk.Readings.Dynamics.tmul N R J) Obelisk.Readings.Dynamics.idT) :
+    Obelisk.Readings.Dynamics.Closure.ClosesUnder B N R Φ ↔
+      Obelisk.Readings.Dynamics.Closure.Eq2 B N (Obelisk.Readings.Dynamics.tmul N R Φ)
+        (Obelisk.Readings.Dynamics.tmul B (Obelisk.Readings.Dynamics.tmul N (Obelisk.Readings.Dynamics.tmul N R Φ) J) R)
+  ```
+- `Obelisk.Readings.Dynamics.Closure.tmul_idT_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.tmul_idT_left (B : Nat) (M : Obelisk.Readings.Dynamics.ChanceTable) (i k : Nat)
+    (hi : i < B) : Obelisk.Readings.Dynamics.tmul B Obelisk.Readings.Dynamics.idT M i k = M i k
+  ```
+- `Obelisk.Readings.Dynamics.Closure.R_P` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.R_P (B N : Nat) (R J : Obelisk.Readings.Dynamics.ChanceTable)
+    (hRJ : Obelisk.Readings.Dynamics.Closure.Eq2 B B (Obelisk.Readings.Dynamics.tmul N R J) Obelisk.Readings.Dynamics.idT)
+    (i k : Nat) (hi : i < B) : Obelisk.Readings.Dynamics.tmul N R (Obelisk.Readings.Dynamics.tmul B J R) i k = R i k
+  ```
+- `Obelisk.Readings.Dynamics.Closure.obstruction_through_R` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.obstruction_through_R (B N : Nat) (R J Φ : Obelisk.Readings.Dynamics.ChanceTable)
+    (hRJ : Obelisk.Readings.Dynamics.Closure.Eq2 B B (Obelisk.Readings.Dynamics.tmul N R J) Obelisk.Readings.Dynamics.idT)
+    (i k : Nat) (hi : i < B) :
+    Obelisk.Readings.Dynamics.tmul N R (Obelisk.Readings.Dynamics.tmul N (Obelisk.Readings.Dynamics.tmul B J R) Φ) i k =
+        Obelisk.Readings.Dynamics.tmul N R Φ i k ∧
+      Obelisk.Readings.Dynamics.tmul N R
+          (Obelisk.Readings.Dynamics.tmul N (Obelisk.Readings.Dynamics.tmul N (Obelisk.Readings.Dynamics.tmul B J R) Φ)
+            (Obelisk.Readings.Dynamics.tmul B J R))
+          i k =
+        Obelisk.Readings.Dynamics.tmul B (Obelisk.Readings.Dynamics.tmul N (Obelisk.Readings.Dynamics.tmul N R Φ) J) R i k
+  ```
+- `Obelisk.Readings.Dynamics.Closure.closes_of_exact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.closes_of_exact (B N : Nat) (R J Φ : Obelisk.Readings.Dynamics.ChanceTable)
+    (hRJ : Obelisk.Readings.Dynamics.Closure.Eq2 B B (Obelisk.Readings.Dynamics.tmul N R J) Obelisk.Readings.Dynamics.idT)
+    (h :
+      Obelisk.Readings.Dynamics.Closure.Eq2 N N
+        (Obelisk.Readings.Dynamics.tmul N (Obelisk.Readings.Dynamics.tmul B J R) Φ)
+        (Obelisk.Readings.Dynamics.tmul N (Obelisk.Readings.Dynamics.tmul N (Obelisk.Readings.Dynamics.tmul B J R) Φ)
+          (Obelisk.Readings.Dynamics.tmul B J R))) :
+    Obelisk.Readings.Dynamics.Closure.ClosesUnder B N R Φ
+  ```
+- `Obelisk.Readings.Dynamics.Closure.closes_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.closes_mul (B N : Nat) (R Φ Ψ : Obelisk.Readings.Dynamics.ChanceTable)
+    (hΦ : Obelisk.Readings.Dynamics.Closure.ClosesUnder B N R Φ)
+    (hΨ : Obelisk.Readings.Dynamics.Closure.ClosesUnder B N R Ψ) :
+    Obelisk.Readings.Dynamics.Closure.ClosesUnder B N R (Obelisk.Readings.Dynamics.tmul N Φ Ψ)
+  ```
+- `Obelisk.Readings.Dynamics.Closure.closes_word` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.closes_word (B N : Nat) (R : Obelisk.Readings.Dynamics.ChanceTable)
+    (w : List Obelisk.Readings.Dynamics.ChanceTable)
+    (hw : ∀ (Φ : Obelisk.Readings.Dynamics.ChanceTable), Φ ∈ w → Obelisk.Readings.Dynamics.Closure.ClosesUnder B N R Φ) :
+    Obelisk.Readings.Dynamics.Closure.ClosesUnder B N R (Obelisk.Readings.Dynamics.Closure.word N w)
+  ```
+- `Obelisk.Readings.Dynamics.Closure.pool_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.pool_mul (N : Nat) (q : Nat → Nat) (K : Obelisk.Readings.Dynamics.ChanceTable)
+    (b k : Nat) :
+    Obelisk.Readings.Dynamics.tmul N (Obelisk.Readings.Dynamics.Closure.poolT q) K b k =
+      Obelisk.Readings.Dynamics.blockMass N q K b k
+  ```
+- `Obelisk.Readings.Dynamics.Closure.mul_pool` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.mul_pool (B : Nat) (q : Nat → Nat) (M : Obelisk.Readings.Dynamics.ChanceTable)
+    (b k : Nat) (hk : q k < B) :
+    Obelisk.Readings.Dynamics.tmul B M (Obelisk.Readings.Dynamics.Closure.poolT q) b k = M b (q k)
+  ```
+- `Obelisk.Readings.Dynamics.Closure.closes_pool_iff_lumpable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.closes_pool_iff_lumpable (B N : Nat) (q : Nat → Nat)
+    (K : Obelisk.Readings.Dynamics.ChanceTable) (hq : ∀ (j : Nat), j < N → q j < B) :
+    Obelisk.Readings.Dynamics.Closure.ClosesUnder B N (Obelisk.Readings.Dynamics.Closure.poolT q) K ↔
+      Obelisk.Readings.Dynamics.Lumpable N q K
+  ```
+- `Obelisk.Readings.Dynamics.Closure.check4_sound` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.check4_sound (A B : Obelisk.Readings.Dynamics.ChanceTable)
+    (h : Obelisk.Readings.Dynamics.Closure.check4 A B = true) : Obelisk.Readings.Dynamics.TEq 4 A B
+  ```
+- `Obelisk.Readings.Dynamics.Closure.ising_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.ising_stochastic :
+    Obelisk.Readings.Dynamics.TEq 4
+        (Obelisk.Readings.Dynamics.tmul 4 Obelisk.Readings.Dynamics.Closure.isingG
+          Obelisk.Readings.Dynamics.Closure.isingG)
+        Obelisk.Readings.Dynamics.idT ∧
+      Obelisk.Readings.Dynamics.TEq 4
+          (Obelisk.Readings.Dynamics.tmul 4 Obelisk.Readings.Dynamics.Closure.isingG
+            Obelisk.Readings.Dynamics.Closure.isingD)
+          Obelisk.Readings.Dynamics.Closure.isingD ∧
+        Obelisk.Readings.Dynamics.TEq 4
+            (Obelisk.Readings.Dynamics.tmul 4 Obelisk.Readings.Dynamics.Closure.isingD
+              Obelisk.Readings.Dynamics.Closure.isingG)
+            Obelisk.Readings.Dynamics.Closure.isingD ∧
+          Obelisk.Readings.Dynamics.TEq 4
+            (Obelisk.Readings.Dynamics.tmul 4 Obelisk.Readings.Dynamics.Closure.isingD
+              Obelisk.Readings.Dynamics.Closure.isingD)
+            Obelisk.Readings.Dynamics.Closure.isingHalf
+  ```
+- `Obelisk.Readings.Dynamics.Closure.isingD_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.isingD_stochastic :
+    Obelisk.Readings.Dynamics.Stochastic 4 Obelisk.Readings.Dynamics.Closure.isingD
+  ```
+- `Obelisk.Readings.Dynamics.Closure.isingD_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.isingD_kernel (i : Nat) :
+    i < 4 →
+      (Obelisk.sumTo 4 fun (j : Nat) =>
+          Obelisk.Readings.Dynamics.Closure.isingD i j * if j = 0 then 1 else if j = 1 then -1 else 0) =
+        0
+  ```
+- `Obelisk.Readings.Dynamics.Closure.ising_independent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.ising_independent (x y z : Rat)
+    (h :
+      ∀ (i j : Nat),
+        i < 4 →
+          j < 4 →
+            x * Obelisk.Readings.Dynamics.idT i j + y * Obelisk.Readings.Dynamics.Closure.isingG i j +
+                z * Obelisk.Readings.Dynamics.Closure.isingD i j =
+              0) :
+    x = 0 ∧ y = 0 ∧ z = 0
+  ```
+- `Obelisk.Readings.Dynamics.Closure.ising_divides` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.ising_divides :
+    Obelisk.Readings.Dynamics.DividesFrom 4 Obelisk.Readings.Dynamics.Closure.isingD
+      (Obelisk.Readings.Dynamics.tmul 4 Obelisk.Readings.Dynamics.Closure.isingD Obelisk.Readings.Dynamics.Closure.isingD)
+  ```
+- `Obelisk.Readings.Dynamics.Closure.triangle_holds_diamond` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.triangle_holds_diamond :
+    Obelisk.Readings.Dynamics.Closure.combo 0 (3 / 4) (1 / 4) Obelisk.Readings.Dynamics.Closure.tri.fst
+          Obelisk.Readings.Dynamics.Closure.tri.snd.fst Obelisk.Readings.Dynamics.Closure.tri.snd.snd =
+        (2 / 3, 0) ∧
+      Obelisk.Readings.Dynamics.Closure.combo (1 / 2) 0 (1 / 2) Obelisk.Readings.Dynamics.Closure.tri.fst
+            Obelisk.Readings.Dynamics.Closure.tri.snd.fst Obelisk.Readings.Dynamics.Closure.tri.snd.snd =
+          (-2 / 3, 0) ∧
+        Obelisk.Readings.Dynamics.Closure.combo 0 (1 / 4) (3 / 4) Obelisk.Readings.Dynamics.Closure.tri.fst
+              Obelisk.Readings.Dynamics.Closure.tri.snd.fst Obelisk.Readings.Dynamics.Closure.tri.snd.snd =
+            (0, 2 / 3) ∧
+          Obelisk.Readings.Dynamics.Closure.combo (1 / 2) (1 / 2) 0 Obelisk.Readings.Dynamics.Closure.tri.fst
+              Obelisk.Readings.Dynamics.Closure.tri.snd.fst Obelisk.Readings.Dynamics.Closure.tri.snd.snd =
+            (0, -2 / 3)
+  ```
+- `Obelisk.Readings.Dynamics.Closure.divides_congr_n` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.divides_congr_n (n : Nat) (A A' B B' : Obelisk.Readings.Dynamics.ChanceTable)
+    (hA : Obelisk.Readings.Dynamics.TEq n A A') (hB : Obelisk.Readings.Dynamics.TEq n B B') :
+    Obelisk.Readings.Dynamics.DividesFrom n A B → Obelisk.Readings.Dynamics.DividesFrom n A' B'
+  ```
+- `Obelisk.Readings.Dynamics.Closure.iter_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.iter_stochastic (n : Nat) (P : Obelisk.Readings.Dynamics.ChanceTable)
+    (hP : Obelisk.Readings.Dynamics.Stochastic n P) (k : Nat) :
+    Obelisk.Readings.Dynamics.Stochastic n (Obelisk.Readings.Dynamics.iter n P k)
+  ```
+- `Obelisk.Readings.Dynamics.Closure.indivisible_not_chain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.indivisible_not_chain (n : Nat) (Γ : Nat → Obelisk.Readings.Dynamics.ChanceTable)
+    (h : Obelisk.Readings.Dynamics.Indivisible n Γ) :
+    ¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+        Obelisk.Readings.Dynamics.Stochastic n P ∧
+          ∀ (k : Nat), Obelisk.Readings.Dynamics.TEq n (Γ k) (Obelisk.Readings.Dynamics.iter n P k)
+  ```
+- `Obelisk.Readings.Dynamics.Closure.twoCell_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Closure.twoCell_memory :
+    ¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+        Obelisk.Readings.Dynamics.Stochastic 2 P ∧
+          ∀ (k : Nat),
+            Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.twoCell k) (Obelisk.Readings.Dynamics.iter 2 P k)
+  ```
+
+### Obelisk.Readings.Dynamics.Observed
+`core/Obelisk/Readings/Dynamics/Observed.lean`
+Definitions locked: `hstep`, `hiddenT`, `readX`, `prepX`, `observed`, `away`, `detT`, `Descends`, `steps`.
+- `Obelisk.Readings.Dynamics.Observed.observed_tables` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Observed.observed_tables :
+    Obelisk.Readings.Dynamics.TEq 3 (Obelisk.Readings.Dynamics.Observed.observed 1)
+        Obelisk.Readings.Dynamics.Observed.away ∧
+      Obelisk.Readings.Dynamics.TEq 3 (Obelisk.Readings.Dynamics.Observed.observed 2) Obelisk.Readings.Dynamics.idT
+  ```
+- `Obelisk.Readings.Dynamics.Observed.hiddenT_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Observed.hiddenT_stochastic :
+    Obelisk.Readings.Dynamics.Stochastic 6 Obelisk.Readings.Dynamics.Observed.hiddenT
+  ```
+- `Obelisk.Readings.Dynamics.Observed.hidden_divisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Observed.hidden_divisible :
+    Obelisk.Readings.Dynamics.Divisible 6 (Obelisk.Readings.Dynamics.iter 6 Obelisk.Readings.Dynamics.Observed.hiddenT)
+  ```
+- `Obelisk.Readings.Dynamics.Observed.away_no_divider` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Observed.away_no_divider :
+    ¬Obelisk.Readings.Dynamics.DividesFrom 3 Obelisk.Readings.Dynamics.Observed.away Obelisk.Readings.Dynamics.idT
+  ```
+- `Obelisk.Readings.Dynamics.Observed.observed_no_divider` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Observed.observed_no_divider :
+    Obelisk.Readings.Dynamics.Indivisible 3 Obelisk.Readings.Dynamics.Observed.observed
+  ```
+- `Obelisk.Readings.Dynamics.Observed.observed_not_chain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Observed.observed_not_chain :
+    ¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+        Obelisk.Readings.Dynamics.Stochastic 3 P ∧
+          ∀ (k : Nat),
+            Obelisk.Readings.Dynamics.TEq 3 (Obelisk.Readings.Dynamics.Observed.observed k)
+              (Obelisk.Readings.Dynamics.iter 3 P k)
+  ```
+- `Obelisk.Readings.Dynamics.Observed.blockMass_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Observed.blockMass_det (N : Nat) (q T : Nat → Nat) (hT : ∀ (j : Nat), j < N → T j < N)
+    (b j : Nat) (hj : j < N) :
+    Obelisk.Readings.Dynamics.blockMass N q (Obelisk.Readings.Dynamics.Observed.detT N T) b j =
+      if q (T j) = b then 1 else 0
+  ```
+- `Obelisk.Readings.Dynamics.Observed.descends_iff_lumpable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Observed.descends_iff_lumpable (N : Nat) (q T : Nat → Nat)
+    (hT : ∀ (j : Nat), j < N → T j < N) :
+    Obelisk.Readings.Dynamics.Observed.Descends N q T ↔
+      Obelisk.Readings.Dynamics.Lumpable N q (Obelisk.Readings.Dynamics.Observed.detT N T)
+  ```
+- `Obelisk.Readings.Dynamics.Observed.invariant_persists` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Observed.invariant_persists (T q : Nat → Nat) (hq : ∀ (x : Nat), q (T x) = q x) (n x : Nat) :
+    q (Obelisk.Readings.Dynamics.Observed.steps T n x) = q x
+  ```
+- `Obelisk.Readings.Dynamics.Observed.invariant_closes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Observed.invariant_closes (N : Nat) (q T : Nat → Nat) (hT : ∀ (j : Nat), j < N → T j < N)
+    (hq : ∀ (j : Nat), j < N → q (T j) = q j) :
+    Obelisk.Readings.Dynamics.Lumpable N q (Obelisk.Readings.Dynamics.Observed.detT N T)
   ```
 
 ## Sums

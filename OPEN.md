@@ -1069,6 +1069,17 @@ Next:
   `2/3` (`triangle_holds_diamond`). Not yet proved: no triangle holds it above `2/3`; the
   quarter-turn's four-state threshold `1/√3` (the three-state spectral region); two reflections
   needing arbitrarily many states together.
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Observed`): a Markov whole with an observed part
+  that is not.** The full state `(x, u)`, `x ∈ ℤ/3`, `u ∈ {1, −1}`, step `(x, u) ↦ (x + u, −u)`, is a
+  permutation of six states, so divisible (`hidden_divisible`); the observed `x`, prepared with `u`
+  uniform, leaves its start uniformly and returns surely (`observed_tables`: `(J − I)/2`, then `I`),
+  and no table joins those (`observed_no_divider`): the observed process is indivisible and no
+  three-state chain (`observed_not_chain`). Read as an agent `x` and a stateful environment `u`, the
+  agent's own sequence is not Markov. A consolidation keeps what a deterministic step needs exactly
+  when it is lumpable for it (`descends_iff_lumpable`), and then for every later sequence
+  (`Closure.closes_word`); an invariant of every step is carried by the present state with no register
+  (`invariant_persists`, `invariant_closes`). Not done: the `κ` bound on the return threshold, the
+  four-state braiding instance and its counts, agents with actions and feedback kernels.
 - **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
   exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
   `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every
