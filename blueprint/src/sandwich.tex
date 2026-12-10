@@ -1,0 +1,169 @@
+% The sandwich side: fusion, cohomology, boundaries, and the ladder toward a fusion 2- and 3-category.
+\chapter{The sandwich side}
+
+This chapter puts in order the sandwich-side mathematics built on the boundary between the two fields: fusion rings and their dimensions, the cohomology of the boundary's intervals, the data of a fusion 2-category and the ladder above it, gapped boundaries as codes, the 1-form sandwich of the signed words, the light cone of a duality response, and the toric code with the mirror acting on it. Lean core only. Where a statement takes a cited fact, the citation is a hypothesis stated in a \texttt{Cited} module and named below. Joins say their stated choice in their module header.
+
+\section{The mirror's fusion rule and the interval cochains}
+
+\begin{theorem}[The mirror is the dimension-2 line of $\mathrm{Rep}(D_4)$]
+  \label{thm:sw-mirror}
+  \lean{ObeliskV6.Bridges.MirrorFusion.mirror_square, ObeliskV6.Bridges.MirrorFusion.mirror_absorbs, ObeliskV6.Bridges.MirrorFusion.rep_D4, ObeliskV6.Bridges.MirrorFusion.rho_even, ObeliskV6.Bridges.MirrorFusion.mirror_not_invertible, ObeliskV6.Bridges.MirrorFusion.one_branch_below_A}
+  \leanok
+  \uses{thm:em-rep-d4}
+  On functions of the signed meridian even under the half-turn, the mirror $L f = f \circ s_1 + f \circ (s_1 s_y)$ satisfies $L^2 = 2(1 + T_{s_x})$, and $1, T_{s_x}, T_{s_y}, T_c, L$ represent the fusion ring of $\mathrm{Rep}(D_4)$, $m \otimes m = 1 + a + b + ab$. Off the axis exactly one branch of $L$ lies below $A$.
+\end{theorem}
+
+\begin{theorem}[The boundary's intervals form a cochain complex]
+  \label{thm:sw-intervals}
+  \lean{Obelisk.IntervalCochains.gradient_iff_triangles, Obelisk.IntervalCochains.flat_iff_coboundary, Obelisk.IntervalCochains.bit_flat_iff_coboundary, Obelisk.IntervalCochains.bit_potential_unique, Obelisk.IntervalCochains.shadow_running, Obelisk.IntervalCochains.shadow_kernel_iff, Obelisk.IntervalCochains.both_landings_iff_squares}
+  \leanok
+  A table on the boundary's points has every triangle sum zero exactly when it is a gradient, for rationals and for bits, the bit potential unique up to the global flip. The flat Shadow landing is a running total of divergence and misses exactly the circulations; with the two-points landing it misses exactly the unit squares of the endpoint kernel.
+\end{theorem}
+
+\begin{theorem}[The prefix transform is Kramers--Wannier on the seams]
+  \label{thm:sw-kw-seams}
+  \lean{ObeliskV6.Bridges.KramersWannierSeams.seam_is_coboundary, ObeliskV6.Bridges.KramersWannierSeams.interval_endpoints, ObeliskV6.Bridges.KramersWannierSeams.interval_field_coboundary, ObeliskV6.Bridges.KramersWannierSeams.prefix_injective, ObeliskV6.Bridges.KramersWannierSeams.intertwine_three, ObeliskV6.Bridges.KramersWannierSeams.intertwine_four}
+  \leanok
+  \uses{thm:sw-intervals}
+  The seam bits are the coboundary of their prefix, an interval's \texttt{xor} is that of its endpoints, and the defect satisfies $X_j D = D Z_j Z_{j+1}$ on 3 and 4 sites.
+\end{theorem}
+
+\section{Fusion rings and their dimensions}
+
+\begin{theorem}[One interface for fusion rings]
+  \label{thm:sw-rings}
+  \lean{ObeliskV6.Fusion.FusionRing, ObeliskV6.Fusion.FusionRing.invertible_iff, ObeliskV6.Fusion.ty_line_not_invertible, ObeliskV6.Fusion.tyKlein_line, ObeliskV6.Fusion.fib_tau_not_invertible, ObeliskV6.Fusion.repS3_std_not_invertible, ObeliskV6.Fusion.ising_eq_ty, ObeliskV6.Fusion.ising_agrees, ObeliskV6.Bridges.FusionRings.pairingDim_eq_one_iff_invertible, ObeliskV6.Bridges.FusionRings.ising_two_encodings}
+  \leanok
+  A fusion ring is a table whose unit, duality, based, associativity and Frobenius checks hold; $\mathrm{Vec}(\mathbb{Z}/n)$, $\mathrm{TY}(\mathbb{Z}/n)$, Ising, Fibonacci, $\mathrm{Rep}(S_3)$ and $\mathrm{Rep}(D_4)$ are fusion rings. The three encodings of Ising are one ring, and the two notions of an invertible label agree.
+\end{theorem}
+
+\begin{theorem}[Quantum dimensions, exactly]
+  \label{thm:sw-dims}
+  \lean{ObeliskV6.Fusion.ising_dim, ObeliskV6.Fusion.fib_dim, ObeliskV6.Fusion.fib_tau_sq, ObeliskV6.Fusion.repS3_dim, ObeliskV6.Fusion.tyKlein_dim, ObeliskV6.Fusion.ty_dim, ObeliskV6.Fusion.ty_line_sq, ObeliskV6.Fusion.ty_unbiased}
+  \leanok
+  \uses{thm:sw-rings, thm:em-angle}
+  The dimension characters in $\mathbb{Z}[\sqrt2]$, $\mathbb{Z}[\phi]$, $\mathbb{Z}[\sqrt n]$: Ising $(1,1,\sqrt2)$, Fibonacci $(1,\phi)$, $\mathrm{Rep}(S_3)$ $(1,1,2)$, $\mathrm{Rep}(D_4)$ $(1,1,1,1,2)$, $\mathrm{TY}(\mathbb{Z}/n)$ $(1,\dots,1,\sqrt n)$. The two pairings of $m,m,m,m$ in $\mathrm{TY}(\mathbb{Z}/n)$ have squared overlap $1/d_m^2 = 1/n$.
+\end{theorem}
+
+\begin{theorem}[Spin structures on a path and on a ring]
+  \label{thm:sw-spin-ring}
+  \lean{ObeliskV6.Cocycles.SpinRing.path_one, ObeliskV6.Cocycles.SpinRing.ring_coboundary_iff, ObeliskV6.Cocycles.SpinRing.ring_same_iff, ObeliskV6.Cocycles.SpinRing.ring_two, ObeliskV6.Cocycles.SpinRing.sum_over_structures}
+  \leanok
+  A path carries one spin structure, a ring two, told apart by the holonomy; summing over them does not depend on the reference.
+\end{theorem}
+
+\section{The 2-category datum}
+
+\begin{theorem}[A Theorem A datum from the meridian]
+  \label{thm:sw-datum}
+  \lean{ObeliskV6.Cited.FusionTwo.klein_nontrivial, ObeliskV6.Bridges.TwoCategory.double_coset_count, ObeliskV6.Bridges.TwoCategory.meridian_components, ObeliskV6.Bridges.TwoCategoryDatum.toSym_mul, ObeliskV6.Bridges.TwoCategoryDatum.pi_vanishes_on_H, ObeliskV6.Bridges.TwoCategoryDatum.double_coset_klein_iff, ObeliskV6.Bridges.TwoCategoryDatum.klein_components}
+  \leanok
+  \uses{thm:pi-not-coboundary, thm:em-cocycle}
+  Cited (Décoppet et al., arXiv:2411.05907, Theorem A, Example 1.6, Corollary E). With $A = \mathrm{Vect}$, $H = \langle s_y\rangle \hookrightarrow G = $ the Klein normalizer, $\rho$ trivial and $\pi$ the nonzero class, $\pi|_H = 0$ on the nose: a full datum. Under Corollary E it has two components; $\langle s_y\rangle \hookrightarrow D_4$ has three.
+\end{theorem}
+
+\section{Gapped boundaries as codes}
+
+\begin{theorem}[Two boundaries, the annulus and the Ramond sign]
+  \label{thm:sw-codes}
+  \lean{ObeliskV6.Forms.CodePair.gtvw_self_dual, ObeliskV6.Forms.CodePair.enriques_self_dual, ObeliskV6.Forms.CodePair.annulus_eight, ObeliskV6.Forms.CodePair.labels_anticommute, ObeliskV6.Forms.RamondSign.counts_tie, ObeliskV6.Forms.RamondSign.signs_differ}
+  \leanok
+  GTVW and an Enriques code are self-dual spin boundaries of $(\mathbb{Z}/4)^4$ meeting in 8 words, with anticommuting junction labels. From the Enriques code, GTVW and a third boundary both meet it in 8 words, with Ramond overlaps $+8$ and $-8$. Exact certificates in \texttt{engine/sandwich}: 67 two-block codes, annulus counts $432/720/612/216/45$, residual fusion the toric code's anyons for all 45 odd codes, the Ramond sign rule on all 2025 pairs; four blocks: 382{,}185 odd codes, and 935 orbits by Burnside over $G_4$.
+\end{theorem}
+
+\begin{theorem}[The swap with Hadamard is electric--magnetic duality]
+  \label{thm:sw-planar}
+  \lean{ObeliskV6.Bridges.PlanarCode.css, ObeliskV6.Bridges.PlanarCode.phi_X_to_Z, ObeliskV6.Bridges.PlanarCode.phi_Z_to_X, ObeliskV6.Bridges.PlanarCode.phi_logicals, ObeliskV6.Bridges.PlanarCode.phi_alone_not_symmetry}
+  \leanok
+  On the distance-3 planar code the swap carries every $X$ check onto a $Z$ check and $\bar Z$ onto $\bar X$; with transversal Hadamard it is a symmetry acting as $e \leftrightarrow m$; alone it is not.
+\end{theorem}
+
+\section{The ladder}
+
+\begin{theorem}[The rungs and the Cartan form]
+  \label{thm:sw-rungs}
+  \lean{ObeliskV6.Bridges.Ladder.rung_rings, ObeliskV6.Bridges.Ladder.jacobi, ObeliskV6.Bridges.Ladder.triple_is_det, ObeliskV6.Bridges.Ladder.star_triple_zero, ObeliskV6.Bridges.Ladder.triangle}
+  \leanok
+  \uses{thm:em-ladder, thm:sw-dims}
+  Ising's $N$ realises rung 2, $\mathrm{TY}(\mathbb{Z}/3)$ rung 3, $\mathrm{Rep}(D_4)$ and $\mathrm{TY}(\mathbb{Z}/4)$ rung 4, $\mathrm{TY}(\mathbb{Z}/5)$ rung 5; Fibonacci and $\mathrm{Rep}(S_3)$ none. Jacobi is an identity; the Cartan form $\operatorname{tr}(A[B,C])$ is zero on a star of shared ports and $-8$ on a triangle.
+\end{theorem}
+
+\begin{theorem}[Degree 5 from the sign]
+  \label{thm:sw-degree5}
+  \lean{ObeliskV6.Bridges.LadderFive.c1_cocycle, ObeliskV6.Bridges.LadderFive.c1_restrictions_vanish, ObeliskV6.Bridges.LadderFive.c2_trivial, ObeliskV6.Bridges.LadderFive.c1_not_coboundary_Q, ObeliskV6.Bridges.LadderFive.cartan_support, ObeliskV6.Bridges.LadderFive.cartan_not_cocycle}
+  \leanok
+  \uses{thm:em-cocycle}
+  From $\omega$ and $\sigma$ by cup products and $\mathrm{Sq}^1$ there is exactly one nonzero degree-5 class, $c_1/2 = (\omega \smile \mathrm{Sq}^1\omega)/2$, detected by a 44-term 6-cycle; it vanishes on every $\mathbb{Z}/2$ subgroup. The Cartan triple on the signed words is four times the triple product of $\omega$'s commutator sign, not a group cocycle.
+\end{theorem}
+
+\begin{theorem}[Carried by the pair, trivial on each duality]
+  \label{thm:sw-boundaries5}
+  \lean{ObeliskV6.Bridges.LadderBoundaries.carried_by_pair, ObeliskV6.Bridges.LadderBoundaries.pi_on_subgroups, ObeliskV6.Bridges.LadderBoundaries.omega_is_delta_eta, ObeliskV6.Bridges.LadderBoundaries.dihedral_pullback_trivial, ObeliskV6.Bridges.LadderBoundaries.comm_class_zero}
+  \leanok
+  \uses{thm:sw-degree5}
+  $c_1/2$ is nonzero on $\mathbb{Z}/2 \times \mathbb{Z}/2$ and zero on $\langle X\rangle, \langle Z\rangle, \langle XZ\rangle$; so is $\pi$. Pulled back to the eight signed words it is a coboundary, because $\omega$ is their extension class; in the commuting law it is zero.
+\end{theorem}
+
+\begin{theorem}[Non-invertible objects over the degree-5 datum]
+  \label{thm:sw-surfaces}
+  \lean{ObeliskV6.Bridges.LadderSurface.chi_nondegenerate, ObeliskV6.Bridges.LadderSurface.ty_exists, ObeliskV6.Bridges.LadderSurface.swap_preserves, ObeliskV6.Bridges.LadderSurface.shear_preserves, ObeliskV6.Bridges.LadderSurface.cycle_preserves, ObeliskV6.Bridges.LadderSurface.swap_on_boundaries, ObeliskV6.Cited.HigherDefects.zero_form_in_four, ObeliskV6.Cited.HigherDefects.one_form_in_four}
+  \leanok
+  \uses{thm:sw-boundaries5}
+  Cited (Bhardwaj--Tachikawa \S5.6; Shao eq.~(6.8); Roumpedakis--Seifnashri--Shao). One level down $\omega$'s commutator sign is the bicharacter $\mathrm{TY}(\mathbb{Z}/2^2, \chi_\omega, \pm\tfrac12)$ needs. One level up, as a 0-form symmetry in $3{+}1$ dimensions, the datum admits three condensation defects and no duality object; every automorphism preserves $c_1/2$, the mirror swapping $\langle X\rangle, \langle Z\rangle$ and fixing $\langle XZ\rangle$.
+\end{theorem}
+
+\section{The 1-form sandwich}
+
+\begin{theorem}[Linking, refinement and the three boundaries]
+  \label{thm:sw-oneform}
+  \lean{ObeliskV6.Bridges.OneFormSandwich.q_refines, ObeliskV6.Bridges.OneFormSandwich.chi_lagrangians, ObeliskV6.Bridges.OneFormSandwich.quadratic_lagrangians, ObeliskV6.Bridges.OneFormSandwich.matches_forms, ObeliskV6.Bridges.OneFormSandwich.swap_preserves_both, ObeliskV6.Bridges.OneFormSandwich.cycle_preserves_chi_not_q, ObeliskV6.Bridges.OneFormSandwich.s3_relations}
+  \leanok
+  \uses{thm:em-cocycle}
+  Stated choice: the words are the surfaces of a $\mathbb{Z}/2$ 1-form symmetry's sandwich, $X$ electric and $Z$ magnetic. $\omega$ gives the linking $\chi$ and its refinement $q(a) = \omega(a,a)$. $\langle X\rangle, \langle Z\rangle, \langle XZ\rangle$ are Lagrangian for $\chi$; only $\langle X\rangle, \langle Z\rangle$ for $q$, $\langle XZ\rangle$ the spin one. The mirror preserves both (the duality), the 3-cycle only $\chi$ (the triality). Cited: Aharony--Seiberg--Tachikawa; Choi--C\'ordova--Hsin--Lam--Shao; Kaidi--Ohmori--Zheng.
+\end{theorem}
+
+\begin{theorem}[The spin boundary is the interior duality]
+  \label{thm:sw-spin-boundary}
+  \lean{ObeliskV6.Bridges.SpinBoundary.word_square, ObeliskV6.Bridges.SpinBoundary.traceless_sign, ObeliskV6.Bridges.SpinBoundary.surface_ratio, ObeliskV6.Bridges.SpinBoundary.duality_on_ports, ObeliskV6.Bridges.SpinBoundary.triality_on_ports, ObeliskV6.Bridges.SpinBoundary.triality_not_real}
+  \leanok
+  \uses{thm:sw-oneform, def:em-traceless, thm:em-complex-change}
+  $W(a)^2 = (-1)^{2q(a)}$: $X, Z$ are exterior ($A^2 = +1$), $XZ$ interior ($A^2 = -1$). On the octahedron of ports the duality is real and swaps the $X$, $Z$ pairs; the triality cycles $X \to Z \to Y$ and leaves the real slice. The $3{+}1$ duality surface has no manifold-independent dimension.
+\end{theorem}
+
+\section{The light cone from a duality response}
+
+\begin{theorem}[An interior generator and a Lagrangian boundary give a light cone]
+  \label{thm:sw-light-cone}
+  \lean{ObeliskV6.Bridges.DualityResponse.invariance_iff, ObeliskV6.Bridges.DualityResponse.completion, ObeliskV6.Bridges.DualityResponse.generators_2x2, ObeliskV6.Bridges.DualityResponse.exterior_no_J, ObeliskV6.Bridges.DualityResponse.wedge_signature, ObeliskV6.Bridges.DualityResponse.lagrangian_is_selfadjoint, ObeliskV6.Bridges.DualityResponse.minkowski_star, ObeliskV6.Bridges.DualityResponse.euclid_control, ObeliskV6.Bridges.DualityResponse.light_cone_from_interior, ObeliskV6.Bridges.DualityResponse.words_in_SL2, ObeliskV6.Bridges.DualityResponse.S_mod2_is_swap}
+  \leanok
+  \uses{def:em-traceless, thm:sw-spin-boundary}
+  A traceless generator preserves $H = \kappa F$ exactly when $b\kappa^2 + 2a\kappa - c = 0$, and then $(b\kappa + a)^2 = a^2 + bc$: an interior generator gives $J^2 = -1$. The wedge pairing on 2-forms has signature $(3,3)$ and a Lagrangian response is wedge-self-adjoint. Cited (Rubilar; Itin--Hehl): the interior case gives a Lorentzian conformal structure; the conformal factor is not fixed. $XZ$ is $S$ in $\mathrm{SL}(2,\mathbb{Z})$, the mirror mod 2.
+\end{theorem}
+
+\section{The four states}
+
+\begin{theorem}[No equivariant merge, a Yang--Baxter map, the braiding $R_4$]
+  \label{thm:sw-four-states}
+  \lean{ObeliskV6.Bridges.FourStates.no_equivariant_merge, ObeliskV6.Bridges.FourStates.R_yang_baxter, ObeliskV6.Bridges.FourStates.R_loses_one, ObeliskV6.Bridges.FourStates.B_braid, ObeliskV6.Bridges.FourStates.B_order, ObeliskV6.Bridges.FourStates.hopf_colourings, ObeliskV6.Bridges.FourStates.inner_is_klein, ObeliskV6.Bridges.FourStates.d1_is_em, ObeliskV6.Bridges.FourStates.d2_moves_unit, ObeliskV6.Bridges.FourStates.holonomy_gauge_invariant}
+  \leanok
+  \uses{thm:em-distinctions}
+  Stated choice: the four distinctions as two rails. No commutative merge respects both dualities; meet and join form a Yang--Baxter map losing one distinction; the dihedral quandle braiding is of order 4 with inner group the Klein four of the dualities. Only \emph{is} $\leftrightarrow$ \emph{is not} is a toric fusion symmetry; holonomy round a ring is gauge-invariant.
+\end{theorem}
+
+\section{The toric code, the mirror and the twist defects}
+
+\begin{theorem}[The four states carry the $e$--$m$ linking; the toric code on the unit]
+  \label{thm:sw-toric}
+  \lean{ObeliskV6.Bridges.ToricDatum.monodromy_is_linking, ObeliskV6.Bridges.ToricDatum.toric_metric, ObeliskV6.Bridges.ToricDatum.toricDatum_spec, ObeliskV6.Bridges.ToricAction.rho_preserves_q, ObeliskV6.Bridges.ToricAction.rho_hom, ObeliskV6.Bridges.ToricAction.kernel_eq_image, ObeliskV6.Bridges.ToricAction.fractionalization_unique, ObeliskV6.Bridges.ToricAction.toric_category}
+  \leanok
+  \uses{thm:sw-four-states, thm:sw-oneform, thm:sw-datum}
+  The double braiding of the four states is trivial exactly when $\chi = 0$. $q$ is the hyperbolic form with the toric code's spins; the datum takes it as $A$. The mirror acts as $e \leftrightarrow m$, preserving $q$; the twisted $H^3$ and $H^2$ vanish. Cited (Barkeshli--Bonderson--Cheng--Wang; Drinfeld--Gelaki--Nikshych--Ostrik Prop.~2.41): the action fractionalizes uniquely and the metric group is the toric code's.
+\end{theorem}
+
+\begin{theorem}[The mirror's two twist defects map onto the Ising duality line]
+  \label{thm:sw-twist}
+  \lean{ObeliskV6.Bridges.TwistDefects.twist_is_bombin, ObeliskV6.Bridges.TwistDefects.twist_is_ising_times_vec2, ObeliskV6.Bridges.TwistDefects.four_classes_split, ObeliskV6.Bridges.TwistDefects.twist_dim, ObeliskV6.Bridges.TwistDefects.twist_rung, ObeliskV6.Bridges.TwistIsing.onto_ising, ObeliskV6.Bridges.TwistIsing.dim_preserved}
+  \leanok
+  \uses{thm:sw-toric, thm:sw-dims, thm:sw-rungs}
+  Cited (Bombin eq.~(6)). The twisted sector of $e \leftrightarrow m$ has two defects $\sigma_\pm$, $\sigma_\pm^2 = 1 + f$, $\sigma_\pm\sigma_\mp = e + m$; the six labels form $\mathrm{Ising} \boxtimes \mathrm{Vec}(\mathbb{Z}/2)$, $d_\sigma = \sqrt2$. Forgetting the $\mathbb{Z}/2$ label is a fusion-ring map onto Ising sending $\sigma_\pm$ to the duality line, so $\cos^2 = 1/2 = 1/d_\sigma^2$ is on the Kramers--Wannier line. The one stated gap: that gauging the mirror gives $\mathrm{Ising} \times \overline{\mathrm{Ising}}$ is not yet quoted.
+\end{theorem}
