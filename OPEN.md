@@ -253,12 +253,24 @@ says the same.
   space `V` and let linear maps that preserve the norm act transitively on `{N = 1}`, the
   boundary rays of the cone `{a ≥ N(u)}` in `ℝ × V`. Then `N` is a constant multiple of the
   norm, and the planewise square map `(a, u) ↦ (a² + N(u)², 2a u)` is the square of a
-  `QuadraticLaw`. This is a theorem under two added hypotheses, neither from
-  `Obelisk/Primitives.lean`: the symmetry, and that it preserves an inner product. **Still
-  open:** removing the second one, that is, proving that the linear automorphisms of a closed
-  pointed convex cone fixing an interior point preserve some inner product (compact stabiliser,
-  averaging). The equivalence with the parallelogram law for `N²`, and the converse, are not in
-  Lean either.
+  `QuadraticLaw`. That file takes two added hypotheses, neither from
+  `Obelisk/Primitives.lean`: the symmetry, and that it preserves an inner product.
+  **Proved** (`Analysis.Substrate.BoundarySymmetryAverage`): the second hypothesis is removed.
+  A finite group of linear automorphisms of a finite-dimensional real space preserves a positive
+  definite symmetric form, the sum of the squares of coordinates over the group
+  (`avgForm_invariant`, `exists_invariant_form_of_finite`); a compact group that acts linearly
+  and continuously preserves one too, the Haar integral (`haarForm_invariant`,
+  `exists_invariant_form_of_compact`). So if a finite group, or a compact group acting
+  continuously, acts linearly and transitively on `{N = 1}`, the planewise square map is the
+  square of a `QuadraticLaw` with unit `(1, 0)`, with no inner product assumed
+  (`exists_quadraticLaw_of_transitive_finite_group`,
+  `exists_quadraticLaw_of_transitive_compact_group`). The hypothesis that remains is the
+  symmetry: a compact group acts transitively on the boundary rays; the rival
+  `l1PlanewiseSquare` shows it cannot be dropped. A finite group is transitive on `{N = 1}` only
+  when `V` has dimension at most 1, so the compact statement is the one with content. **Next:**
+  that the group of all linear automorphisms of the closed region that fix the unit is compact
+  (then "compact" follows from "preserves the closed region and fixes the unit"). The
+  equivalence with the parallelogram law for `N²`, and the converse, are not in Lean either.
 
 ## Games between the two fields
 

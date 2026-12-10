@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9484 theorems, 3170 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9503 theorems, 3175 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Theorems by part. A theorem here is any proved statement, including short helper steps, so
 one result is often many entries.
@@ -21,7 +21,7 @@ one result is often many entries.
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1662 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 402 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 336 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 355 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 131 |
 | Archive, kept checked: the Lean of obelisk v1 (`Analysis/V1/`) | 5814 |
 | Archive, kept checked: the Lean of obelisk-v3 (`Analysis/V3/`) | 939 |
@@ -75792,4 +75792,215 @@ Definitions locked: `pairingField`, `pairingDir`, `boundaryProjector`, `twoChanL
   ```lean
   Obelisk.Substrate.twoChanAxis_not_rational (n : ℕ) (hn : 5 ≤ n) (h6 : n ≠ 6) (h10 : n ≠ 10) (a b : ℕ) (hb : 0 < b) :
     2 / Obelisk.Substrate.twoChanDim n ^ 2 - 1 ≠ Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ))
+  ```
+
+### ObeliskV6.Analysis.Substrate.BoundarySymmetryAverage
+`ObeliskV6/Analysis/Substrate/BoundarySymmetryAverage.lean`
+Definitions locked: `coordForm`, `avgForm`, `haarIntegrand`, `haarForm`, `formLaw`.
+- `Obelisk.Substrate.coordForm_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coordForm_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (u v : E) :
+    ((Obelisk.Substrate.coordForm : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+      ∑ i : Fin (Module.finrank ℝ E),
+        (((Module.finBasis ℝ E).repr : E → Fin (Module.finrank ℝ E) →₀ ℝ) u : Fin (Module.finrank ℝ E) → ℝ) i *
+          (((Module.finBasis ℝ E).repr : E → Fin (Module.finrank ℝ E) →₀ ℝ) v : Fin (Module.finrank ℝ E) → ℝ) i
+  ```
+- `Obelisk.Substrate.coordForm_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coordForm_symm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (u v : E) :
+    ((Obelisk.Substrate.coordForm : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+      ((Obelisk.Substrate.coordForm : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u
+  ```
+- `Obelisk.Substrate.coordForm_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.coordForm_pos.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (u : E)
+    (hu : u ≠ 0) : 0 < ((Obelisk.Substrate.coordForm : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u
+  ```
+- `Obelisk.Substrate.avgForm_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.avgForm_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (G : Subgroup (E ≃ₗ[ℝ] E))
+    [Fintype ↥G] (B : LinearMap.BilinForm ℝ E) (u v : E) :
+    ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+      ∑ g : ↥G, ((B : E → E →ₗ[ℝ] ℝ) (((↑g : E ≃ₗ[ℝ] E) : E → E) u) : E → ℝ) (((↑g : E ≃ₗ[ℝ] E) : E → E) v)
+  ```
+- `Obelisk.Substrate.avgForm_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.avgForm_invariant.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (G : Subgroup (E ≃ₗ[ℝ] E))
+    [Fintype ↥G] (B : LinearMap.BilinForm ℝ E) (h : E ≃ₗ[ℝ] E) (hh : h ∈ G) (u v : E) :
+    ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) ((h : E → E) u) : E → ℝ) ((h : E → E) v) =
+      ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v
+  ```
+- `Obelisk.Substrate.avgForm_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.avgForm_symm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (G : Subgroup (E ≃ₗ[ℝ] E))
+    [Fintype ↥G] (B : LinearMap.BilinForm ℝ E)
+    (hB : ∀ (u v : E), ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v = ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u) (u v : E) :
+    ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+      ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u
+  ```
+- `Obelisk.Substrate.avgForm_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.avgForm_pos.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (G : Subgroup (E ≃ₗ[ℝ] E)) [Fintype ↥G]
+    (B : LinearMap.BilinForm ℝ E) (hB : ∀ (u : E), u ≠ 0 → 0 < ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u) (u : E) (hu : u ≠ 0) :
+    0 < ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u
+  ```
+- `Obelisk.Substrate.exists_invariant_form_of_finite` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.exists_invariant_form_of_finite.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (G : Subgroup (E ≃ₗ[ℝ] E)) [Fintype ↥G] [FiniteDimensional ℝ E] :
+    ∃ (B : LinearMap.BilinForm ℝ E),
+      (∀ (u v : E), ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v = ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u) ∧
+        (∀ (u : E), u ≠ 0 → 0 < ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u) ∧
+          ∀ g ∈ G,
+            ∀ (u v : E), ((B : E → E →ₗ[ℝ] ℝ) ((g : E → E) u) : E → ℝ) ((g : E → E) v) = ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v
+  ```
+- `Obelisk.Substrate.haarIntegrand_continuous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.haarIntegrand_continuous.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2}
+    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+    (hcont :
+      ∀ (u v : E),
+        Continuous fun (g : G) =>
+          ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+    (u v : E) : Continuous (Obelisk.Substrate.haarIntegrand ρ B u v)
+  ```
+- `Obelisk.Substrate.haarIntegrand_integrable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.haarIntegrand_integrable.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2}
+    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+    (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+    (hcont :
+      ∀ (u v : E),
+        Continuous fun (g : G) =>
+          ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+    (u v : E) : MeasureTheory.Integrable (Obelisk.Substrate.haarIntegrand ρ B u v) MeasureTheory.Measure.haar
+  ```
+- `Obelisk.Substrate.haarForm_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.haarForm_apply.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2} [Group G]
+    [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+    (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+    (hcont :
+      ∀ (u v : E),
+        Continuous fun (g : G) =>
+          ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+    (u v : E) :
+    ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+      ∫ (g : G), Obelisk.Substrate.haarIntegrand ρ B u v g ∂MeasureTheory.Measure.haar
+  ```
+- `Obelisk.Substrate.haarForm_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.haarForm_invariant.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2} [Group G]
+    [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+    (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+    (hcont :
+      ∀ (u v : E),
+        Continuous fun (g : G) =>
+          ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+    (h : G) (u v : E) :
+    ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) h : E → E) u) : E → ℝ)
+        (((ρ : G → E →ₗ[ℝ] E) h : E → E) v) =
+      ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v
+  ```
+- `Obelisk.Substrate.haarForm_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.haarForm_symm.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2} [Group G]
+    [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+    (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+    (hcont :
+      ∀ (u v : E),
+        Continuous fun (g : G) =>
+          ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+    (hB : ∀ (u v : E), ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v = ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u) (u v : E) :
+    ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+      ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u
+  ```
+- `Obelisk.Substrate.haarForm_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.haarForm_pos.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2} [Group G]
+    [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+    (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+    (hcont :
+      ∀ (u v : E),
+        Continuous fun (g : G) =>
+          ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+    (hB : ∀ (u : E), u ≠ 0 → 0 < ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u) (u : E) (hu : u ≠ 0) :
+    0 < ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u
+  ```
+- `Obelisk.Substrate.exists_invariant_form_of_compact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.exists_invariant_form_of_compact.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {G : Type u_2} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G]
+    [BorelSpace G] (ρ : G →* E →ₗ[ℝ] E) [FiniteDimensional ℝ E]
+    (hρ : ∀ (f : E →ₗ[ℝ] ℝ) (u : E), Continuous fun (g : G) => (f : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u)) :
+    ∃ (B : LinearMap.BilinForm ℝ E),
+      (∀ (u v : E), ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v = ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u) ∧
+        (∀ (u : E), u ≠ 0 → 0 < ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u) ∧
+          ∀ (g : G) (u v : E),
+            ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v) =
+              ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v
+  ```
+- `Obelisk.Substrate.gauge_sq_eq_const_mul_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.gauge_sq_eq_const_mul_form.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (N : V → ℝ)
+    (hhom : ∀ (t : ℝ) (u : V), 0 ≤ t → N (t • u) = t * N u) (hpos : ∀ (u : V), u ≠ 0 → 0 < N u)
+    (B : LinearMap.BilinForm ℝ V) (hBpos : ∀ (u : V), u ≠ 0 → 0 < ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) u) (G : Set (V →ₗ[ℝ] V))
+    (hinv :
+      ∀ g ∈ G,
+        ∀ (u : V), ((B : V → V →ₗ[ℝ] ℝ) ((g : V → V) u) : V → ℝ) ((g : V → V) u) = ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) u)
+    (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ g ∈ G, (g : V → V) u = v) :
+    ∃ (c : ℝ), 0 < c ∧ ∀ (u : V), N u ^ 2 = c * ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) u
+  ```
+- `Obelisk.Substrate.exists_quadraticLaw_of_transitive_form_isometries` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.exists_quadraticLaw_of_transitive_form_isometries.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    (N : V → ℝ) (hhom : ∀ (t : ℝ) (u : V), 0 ≤ t → N (t • u) = t * N u) (hpos : ∀ (u : V), u ≠ 0 → 0 < N u)
+    (B : LinearMap.BilinForm ℝ V)
+    (hBsymm : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u)
+    (hBpos : ∀ (u : V), u ≠ 0 → 0 < ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) u) (G : Set (V →ₗ[ℝ] V))
+    (hinv :
+      ∀ g ∈ G,
+        ∀ (u : V), ((B : V → V →ₗ[ℝ] ℝ) ((g : V → V) u) : V → ℝ) ((g : V → V) u) = ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) u)
+    (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ g ∈ G, (g : V → V) u = v) :
+    ∃ (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
+      J.e = (1, 0) ∧ ∀ (x : ℝ × V), J.mul x x = (x.1 ^ 2 + N x.2 ^ 2, (2 * x.1) • x.2)
+  ```
+- `Obelisk.Substrate.exists_quadraticLaw_of_transitive_finite_group` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.exists_quadraticLaw_of_transitive_finite_group.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V] (N : V → ℝ) (hhom : ∀ (t : ℝ) (u : V), 0 ≤ t → N (t • u) = t * N u)
+    (hpos : ∀ (u : V), u ≠ 0 → 0 < N u) (G : Subgroup (V ≃ₗ[ℝ] V)) [Fintype ↥G]
+    (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ g ∈ G, (g : V → V) u = v) :
+    ∃ (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
+      J.e = (1, 0) ∧ ∀ (x : ℝ × V), J.mul x x = (x.1 ^ 2 + N x.2 ^ 2, (2 * x.1) • x.2)
+  ```
+- `Obelisk.Substrate.exists_quadraticLaw_of_transitive_compact_group` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.exists_quadraticLaw_of_transitive_compact_group.{u_1, u_2} {V : Type u_1} [AddCommGroup V]
+    [Module ℝ V] [FiniteDimensional ℝ V] (N : V → ℝ) (hhom : ∀ (t : ℝ) (u : V), 0 ≤ t → N (t • u) = t * N u)
+    (hpos : ∀ (u : V), u ≠ 0 → 0 < N u) {G : Type u_2} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G] (ρ : G →* V →ₗ[ℝ] V)
+    (hρ : ∀ (f : V →ₗ[ℝ] ℝ) (u : V), Continuous fun (g : G) => (f : V → ℝ) (((ρ : G → V →ₗ[ℝ] V) g : V → V) u))
+    (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ (g : G), ((ρ : G → V →ₗ[ℝ] V) g : V → V) u = v) :
+    ∃ (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
+      J.e = (1, 0) ∧ ∀ (x : ℝ × V), J.mul x x = (x.1 ^ 2 + N x.2 ^ 2, (2 * x.1) • x.2)
   ```
