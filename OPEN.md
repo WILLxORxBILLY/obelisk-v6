@@ -226,6 +226,19 @@ says the same.
   by all words in commutators meet), and whether shared-port pairs give the codimension-2 defects
   the closed route "rank strata skip codimension two" asks for.
 
+- **Three and one.** Over the Gaussian rationals (`Forms.Gauss`), with `Y = iXZ` put back:
+  `X, Y, Z` pairwise anticommute with `XYZ = iI`, the sixteen words are the Pauli group, the
+  Hermitian forms are `tI + xX + yY + zZ` with `det = t² − x² − y² − z²`, and the real derivation
+  is the slice `y = 0` that conjugation fixes (`Forms.Hermitian`). An exterior form has a circle of
+  isotropic directions. For changes of directions over `ℂ` there is no interior: two ports
+  (`s ≠ 0`), one, or all; in the real slice exterior means ports fixed by conjugation and interior
+  means ports exchanged by it; the ports of `Z`, `X`, `Y` are an octahedron; the shared-port
+  theorem holds verbatim (`Forms.ComplexChange`). The invariants with `r² = x² + y² + z²` are a cone
+  over a sphere, and the contacts of a cell a circle (`Bridges.HermitianBoundary`). **Next:** the
+  general statement that a cross-ratio is real exactly for four concyclic directions; the phase of
+  `s` off the real slice (loxodromic changes) as a field of its own; the circle of contacts as the
+  locus a cell is wired to.
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket

@@ -117,3 +117,7 @@ import ObeliskV6.Bridges.ReadingShadow
 import ObeliskV6.Analysis.Information.HilbertDisk
 import ObeliskV6.Analysis.Information.SeamCut
 import ObeliskV6.Bridges.Games.ThreeStrategy
+import ObeliskV6.Forms.Gauss
+import ObeliskV6.Forms.ComplexChange
+import ObeliskV6.Forms.Hermitian
+import ObeliskV6.Bridges.HermitianBoundary

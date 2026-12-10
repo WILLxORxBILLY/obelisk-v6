@@ -349,6 +349,89 @@ def cert_three():
           f"{n1} with one (disc < 0), none with zero; singular commutator without a shared port")
 
 
+class G:
+    """Gaussian rational re + im i, exact."""
+    def __init__(s, re, im=0):
+        s.re, s.im = F(re), F(im)
+    def __add__(s, o): o = o if isinstance(o, G) else G(o); return G(s.re + o.re, s.im + o.im)
+    __radd__ = __add__
+    def __neg__(s): return G(-s.re, -s.im)
+    def __sub__(s, o): return s + (-(o if isinstance(o, G) else G(o)))
+    def __rsub__(s, o): return G(o) - s
+    def __mul__(s, o):
+        o = o if isinstance(o, G) else G(o)
+        return G(s.re * o.re - s.im * o.im, s.re * o.im + s.im * o.re)
+    __rmul__ = __mul__
+    def conj(s): return G(s.re, -s.im)
+    def n2(s): return s.re * s.re + s.im * s.im
+    def __truediv__(s, o):
+        o = o if isinstance(o, G) else G(o)
+        d = o.n2(); c = s * o.conj(); return G(c.re / d, c.im / d)
+    def __eq__(s, o): o = o if isinstance(o, G) else G(o); return s.re == o.re and s.im == o.im
+    def __hash__(s): return hash((s.re, s.im))
+    def iszero(s): return s.re == 0 and s.im == 0
+
+
+def cm(A, B):
+    return [[A[i][0] * B[0][j] + A[i][1] * B[1][j] for j in range(2)] for i in range(2)]
+
+
+def cert_hermitian():
+    """Lean: ObeliskV6.Forms.Gauss, ComplexChange, Hermitian; Bridges.HermitianBoundary.
+    Pauli relations; det(tI + xX + yY + zZ) = t^2 - x^2 - y^2 - z^2; over Q(i) the shared-port
+    theorem verbatim, the octahedron, and the real slice as the control (exterior ports real,
+    interior ports exchanged by conjugation)."""
+    import random
+    rng = random.Random(11)
+    i = G(0, 1)
+    I2 = [[G(1), G(0)], [G(0), G(1)]]
+    X = [[G(0), G(1)], [G(1), G(0)]]
+    Y = [[G(0), -i], [i, G(0)]]
+    Z = [[G(1), G(0)], [G(0), G(-1)]]
+    neg = lambda M: [[-a for a in r] for r in M]
+    assert cm(X, X) == I2 and cm(Y, Y) == I2 and cm(Z, Z) == I2
+    assert cm(X, Y) == neg(cm(Y, X)) and cm(Y, Z) == neg(cm(Z, Y)) and cm(X, Z) == neg(cm(Z, X))
+    assert cm(cm(X, Y), Z) == [[i, G(0)], [G(0), i]]
+    for _ in range(200):
+        t, x, y, z = (F(rng.randint(-6, 6), rng.randint(1, 4)) for _ in range(4))
+        Q = [[G(t + z), G(x, -y)], [G(x, y), G(t - z)]]
+        d = Q[0][0] * Q[1][1] - Q[0][1] * Q[1][0]
+        assert d == G(t * t - x * x - y * y - z * z)
+    # Complex ports: the element with ports P, Q; shared-port theorem over Q(i).
+    def el(P, Q):
+        return (G(F(1, 2)) * (P[0] * Q[1] + P[1] * Q[0]), -(P[0] * Q[0]), P[1] * Q[1])
+    def comm(A, B):
+        a, b, c = A; a2, b2, c2 = B
+        return (b * c2 - c * b2, G(2) * (a * b2 - b * a2), G(2) * (c * a2 - a * c2))
+    sq = lambda A: A[0] * A[0] + A[1] * A[2]
+    same = lambda P, Q: (P[0] * Q[1] - P[1] * Q[0]).iszero()
+    pts = [(G(1), G(0)), (G(0), G(1)), (G(1), G(1)), (G(1), G(-1)), (G(1), i), (G(1), -i),
+           (G(1), G(2, 1)), (G(2), G(-1, 3)), (i, G(1, 1))]
+    n1 = 0
+    for P, Q, R, S in product(pts, repeat=4):
+        if same(P, Q) or same(R, S):
+            continue
+        A, B = el(P, Q), el(R, S)
+        assert not sq(A).iszero()
+        C = comm(A, B)
+        k = sum(1 for p in (P, Q) if any(same(p, q) for q in (R, S)))
+        if k == 1:
+            assert not all(c.iszero() for c in C) and sq(C).iszero(); n1 += 1
+        elif k == 0:
+            assert all(c.iszero() for c in C) or not sq(C).iszero()
+    # The octahedron: three mutually harmonic pairs.
+    br = lambda P, Q: P[0] * Q[1] - P[1] * Q[0]
+    cr = lambda P, Q, R, S: br(P, R) * br(Q, S) / (br(P, S) * br(Q, R))
+    z0, inf, one, m1, pi, mi = (G(0), G(1)), (G(1), G(0)), (G(1), G(1)), (G(-1), G(1)), (i, G(1)), (-i, G(1))
+    assert cr(z0, inf, one, m1) == G(-1) and cr(z0, inf, pi, mi) == G(-1) and cr(one, m1, pi, mi) == G(-1)
+    # Real slice: s > 0 ports real (both fixed by conjugation); s < 0 ports conjugate.
+    J = (G(0), G(-1), G(1))
+    fix = lambda A, v: A[2] * v[0] * v[0] - G(2) * A[0] * v[0] * v[1] - A[1] * v[1] * v[1]
+    assert fix(J, (G(1), i)).iszero() and fix(J, (G(1), -i)).iszero() and not same((G(1), i), (G(1), -i))
+    print(f"hermitian: Pauli relations; det = t^2 - x^2 - y^2 - z^2 on 200 forms; {n1} complex pairs "
+          f"sharing one port with commutator nonzero of square zero; the octahedron; ports of J conjugate")
+
+
 def main():
     try:
         cert_swaps()
@@ -356,6 +439,7 @@ def main():
         cert_rival()
         cert_shared_port()
         cert_three()
+        cert_hermitian()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1

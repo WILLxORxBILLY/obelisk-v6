@@ -169,6 +169,7 @@ import Guardrails.ObeliskV6.Bridges.FusionShadow
 import Guardrails.ObeliskV6.Bridges.Games.Commutator
 import Guardrails.ObeliskV6.Bridges.Games.CrossRatio
 import Guardrails.ObeliskV6.Bridges.Games.ThreeStrategy
+import Guardrails.ObeliskV6.Bridges.HermitianBoundary
 import Guardrails.ObeliskV6.Bridges.Information.ChiSquare
 import Guardrails.ObeliskV6.Bridges.Information.CrossRatioOdds
 import Guardrails.ObeliskV6.Bridges.Information.EntropicOrder
@@ -205,8 +206,11 @@ import Guardrails.ObeliskV6.Cocycles.Z3
 import Guardrails.ObeliskV6.Forms.Bilinear
 import Guardrails.ObeliskV6.Forms.BinaryForm
 import Guardrails.ObeliskV6.Forms.CodePair
+import Guardrails.ObeliskV6.Forms.ComplexChange
 import Guardrails.ObeliskV6.Forms.Enum
+import Guardrails.ObeliskV6.Forms.Gauss
 import Guardrails.ObeliskV6.Forms.HarmonicQuadruple
+import Guardrails.ObeliskV6.Forms.Hermitian
 import Guardrails.ObeliskV6.Forms.Hyperbolic
 import Guardrails.ObeliskV6.Forms.Mu4
 import Guardrails.ObeliskV6.Forms.Orthogonal

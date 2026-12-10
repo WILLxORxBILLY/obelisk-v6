@@ -287,3 +287,45 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \uses{thm:em-three, thm:em-shared-port}
   Sharing one port makes the commutator singular, sharing two makes it square to zero; sharing one does not make it nilpotent, and a singular commutator can come from two elements with no shared port.
 \end{theorem}
+
+\section{Three and one: Hermitian forms}
+
+\begin{theorem}[The Pauli algebra and the Hermitian forms]
+  \label{thm:em-pauli}
+  \lean{ObeliskV6.Forms.Gauss.GQ.instField, ObeliskV6.Forms.Hermitian.pauli_relations, ObeliskV6.Forms.Hermitian.pauliWord_mul, ObeliskV6.Forms.Hermitian.pauli_center, ObeliskV6.Forms.Hermitian.herm_iff, ObeliskV6.Forms.Hermitian.det_herm, ObeliskV6.Forms.Hermitian.herm_slice, ObeliskV6.Forms.Hermitian.conj_fixed_iff}
+  \leanok
+  \uses{thm:em-sign, thm:em-four-parts}
+  Over the Gaussian rationals, with $Y = iXZ$: $X, Y, Z$ square to $I$, pairwise anticommute and $XYZ = iI$; the sixteen words are the Pauli group, with the four phases as its center and the Klein group as quotient. The Hermitian forms are exactly $tI + xX + yY + zZ$, with $\det = t^2 - x^2 - y^2 - z^2$. The slice $y = 0$ is the symmetric forms, and it is exactly what conjugation fixes.
+\end{theorem}
+
+\begin{theorem}[The parts in three and one]
+  \label{thm:em-herm-parts}
+  \lean{ObeliskV6.Forms.Hermitian.psd_iff, ObeliskV6.Forms.Hermitian.indefinite_of_det_neg, ObeliskV6.Forms.Hermitian.outer_rank_one, ObeliskV6.Forms.Hermitian.rank_one_outer, ObeliskV6.Forms.Hermitian.boundary_angle_iff, ObeliskV6.Forms.Hermitian.Z_isotropic_circle, ObeliskV6.Forms.Hermitian.Z_real_isotropic}
+  \leanok
+  \uses{thm:em-pauli}
+  Positive semidefinite exactly for $t \ge 0$, $\det \ge 0$; $\det < 0$ takes both signs. Rank-one forms are $w w^\dagger$ up to scale, so the boundary rays are the directions of $\mathbb{C}^2$. $\cos^2 = 1/2$ against $I$ exactly on the boundary. An exterior form has a circle of isotropic directions ($Z$: $|w| = 1$), of which the real slice keeps two.
+\end{theorem}
+
+\begin{theorem}[Fixed directions over $\mathbb{C}$]
+  \label{thm:em-complex-change}
+  \lean{ObeliskV6.Forms.ComplexChange.eigen_vecs, ObeliskV6.Forms.ComplexChange.two_ports, ObeliskV6.Forms.ComplexChange.two_ports_distinct, ObeliskV6.Forms.ComplexChange.one_port, ObeliskV6.Forms.ComplexChange.conj_port, ObeliskV6.Forms.ComplexChange.real_exterior_ports_real, ObeliskV6.Forms.ComplexChange.real_interior_ports_swap, ObeliskV6.Forms.ComplexChange.J_ports, ObeliskV6.Forms.ComplexChange.Y_ports, ObeliskV6.Forms.ComplexChange.octahedron}
+  \leanok
+  \uses{thm:em-four-parts, thm:em-ports-XZ}
+  A traceless complex change with $A^2 = sI$ has two fixed directions when $s \ne 0$, one when $s = 0 \ne A$, all when $A = 0$: over $\mathbb{C}$ there is no interior. In the real slice the exterior has two real ports, each fixed by conjugation, and the interior has two conjugate ports, exchanged by it; $J$ has the ports $[1:i]$, $[1:-i]$. The ports of $Z$, $X$, $Y$ are three mutually harmonic pairs: the six vertices of an octahedron.
+\end{theorem}
+
+\begin{theorem}[The shared-port theorem over $\mathbb{C}$]
+  \label{thm:em-complex-shared}
+  \lean{ObeliskV6.Forms.ComplexChange.shares_one_iff, ObeliskV6.Forms.ComplexChange.shared_port_kernel, ObeliskV6.Forms.ComplexChange.second_port}
+  \leanok
+  \uses{thm:em-complex-change, thm:em-shared-port}
+  Verbatim, with exterior read as $s \ne 0$: two elements share exactly one port if and only if their commutator is nonzero with square zero, and the shared port is its kernel.
+\end{theorem}
+
+\begin{theorem}[The invariants as a cone over a sphere]
+  \label{thm:em-herm-boundary}
+  \lean{ObeliskV6.Bridges.HermitianBoundary.four_det, ObeliskV6.Bridges.HermitianBoundary.four_det_eq_detAt, ObeliskV6.Bridges.HermitianBoundary.interior_iff, ObeliskV6.Bridges.HermitianBoundary.boundary_iff, ObeliskV6.Bridges.HermitianBoundary.exterior_iff, ObeliskV6.Bridges.HermitianBoundary.inCone_iff, ObeliskV6.Bridges.HermitianBoundary.pointA_iff, ObeliskV6.Bridges.HermitianBoundary.isCell_iff, ObeliskV6.Bridges.HermitianBoundary.slice, ObeliskV6.Bridges.HermitianBoundary.contact_tangent}
+  \leanok
+  \uses{thm:em-herm-parts, thm:em-invariants}
+  Stated choice: a point is read with $(x, y, z)$, $r^2 = x^2 + y^2 + z^2$. The remainder has $4\det = (1-h)^2 - r^2$, and the invariants are its signatures as before, now a cone over a sphere; cells are exterior sites whose state lies in the Bloch ball. The real slice is the earlier join; the two contacts become a circle.
+\end{theorem}
