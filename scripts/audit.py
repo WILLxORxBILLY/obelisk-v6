@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Source-level audit of the v6 root (no build needed).
 
-Scans every .lean file under Obelisk/, ObeliskV6/, test/ and the archive
-(archive/ObeliskArchive/), comments and strings stripped, for
+Scans every .lean file under core/Obelisk/, core/ObeliskV6/ (the core package), ObeliskV6/
+(the root package), test/ and the archive (archive/ObeliskArchive/), comments and strings
+stripped, for
 declarations or escape hatches that would let something be called "proved"
 without the kernel standing behind it. Exit 0 = clean, 2 = violation.
-The kernel-level check is Guardrails/ (and archive/ArchiveGuardrails/ for the archive), which
-fails `lake build` if a guarded result's axiom footprint or statement changes.
+The kernel-level check is the guard files (core/Guardrails/, Guardrails/, and
+archive/ArchiveGuardrails/ for the archive), which fail `lake build` if a guarded result's axiom
+footprint or statement changes.
 """
 import re, sys, pathlib
 

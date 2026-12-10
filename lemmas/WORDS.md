@@ -46,27 +46,27 @@ Each entry lists where the word is defined in Lean. No entry assigns a meaning t
 not already have.
 
 ## Swap
-- `Obelisk.swap` (`Obelisk/Geometry.lean`): `Φ(r, θ, h) = (1 − h, θ, 1 − r)`. It exchanges the two
+- `Obelisk.swap` (`core/Obelisk/Geometry.lean`): `Φ(r, θ, h) = (1 − h, θ, 1 − r)`. It exchanges the two
   setpoint depths of a point (`Obelisk.SwapFields.x_swap`, `y_swap`).
-- `Obelisk.Slope.slopeSwap` (`Obelisk/SlopeFamily.lean`): the same exchange of depths at slope `m`.
-- `Obelisk.swapped_pairs_same_totals` (`Obelisk/Pairs.lean`): two assignments of weight to pairs,
+- `Obelisk.Slope.slopeSwap` (`core/Obelisk/SlopeFamily.lean`): the same exchange of depths at slope `m`.
+- `Obelisk.swapped_pairs_same_totals` (`core/Obelisk/Pairs.lean`): two assignments of weight to pairs,
   `(i, j), (i′, j′)` against `(i, j′), (i′, j)`. Not a map on points and not a step in time.
 - `ObeliskV6.Forms.Orthogonal.exch`: `(a, b) ↦ (b, a)` on `ℤ/n ⊕ ℤ/n`. Under the labelling chosen in
-  `ObeliskV6/Bridges/Exchange.lean` it is `Obelisk.swap` on the grid (`exch_is_swap`).
+  `core/ObeliskV6/Bridges/Exchange.lean` it is `Obelisk.swap` on the grid (`exch_is_swap`).
 - `ObeliskV6.Cocycles.BraidedZ2.swap`: `(w, t) ↦ (w + 1, t + 2)` on pairs of parameters.
 - `ObeliskV6.Forms.Mu4.swap`: exchanges the first two of the three stored values of a quadratic
   form.
 - `ObeliskV6.Tables.S_swap`: the order of a double sum.
 
 ## Boundary
-- In `Obelisk/`: the set `r = 1 − h` where the two fields meet (`OnLateralInterface`). The
-  cylinder `r = 1` is derived, not typed in (`Obelisk/ImpliedBoundary.lean`).
+- In `core/Obelisk/`: the set `r = 1 − h` where the two fields meet (`OnLateralInterface`). The
+  cylinder `r = 1` is derived, not typed in (`core/Obelisk/ImpliedBoundary.lean`).
 - In the cited papers: a boundary condition of a topological field theory (`DEFINITIONS.md`
   entries 39, 48, 49). Module headers under `ObeliskV6/` use it only in passages marked *reading*.
 - No theorem identifies the two. See `OPEN.md`.
 
 ## Interior and exterior
-- In `Obelisk/`: the two fields, `InInterior` and `IsExteriorSite` of the locked file.
+- In `core/Obelisk/`: the two fields, `InInterior` and `IsExteriorSite` of the locked file.
 - "Bulk" (`DEFINITIONS.md` entry 50) is a literature word. No theorem identifies it with either
   field.
 
@@ -83,7 +83,7 @@ not already have.
 - In Lean: `ObeliskV6.Forms.Bilinear.extra_not_isotropic` and
   `ObeliskV6.Bridges.Exchange.diagonal_not_lagrangian` state that `(1, 1) ∈ ℤ/2 ⊕ ℤ/2` has
   `q = 1/2`. No theorem places a fermion in the interior, the exterior or the boundary of
-  `Obelisk/`.
+  `core/Obelisk/`.
 
 ## Words that are the agents', not the owner's
 These words are used in this repository but did not come from the owner. Each is listed with what

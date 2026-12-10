@@ -2,8 +2,10 @@
 
   python3 -m tools.obelisk guardgen Obelisk.Readings.Foo ObeliskV6.Fusion.Bar ...
 
-Each module has its own guard file at the mirror path (`config.guard_file_of`): the guard file of
-`ObeliskV6.Fusion.Bar` is `Guardrails/ObeliskV6/Fusion/Bar.lean`. For each module: `#print` every
+Each module has its own guard file at the mirror path inside its own package
+(`config.guard_file_of`): the guard file of `ObeliskV6.Fusion.Bar` is
+`core/Guardrails/ObeliskV6/Fusion/Bar.lean`, and the guard file of `ObeliskV6.Analysis.Bar` is
+`Guardrails/ObeliskV6/Analysis/Bar.lean`. For each module: `#print` every
 `def`/`abbrev`/`structure`/`inductive`/`class`, and `#print axioms` + `#check` every
 `theorem`/`lemma`, with names resolved through the module's `namespace` blocks. `private`
 declarations are skipped. A definition that already has a `#print equations` entry is left alone.
@@ -121,8 +123,12 @@ which compares Lean's exact output:
 
 Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`, and nothing else.
 
-One guard file for each module, at the mirror path: the guard file of `ObeliskV6.Fusion.Ising`
-is `Guardrails/ObeliskV6/Fusion/Ising.lean`. It imports that module and nothing else, so Lean
+One guard file for each module, at the mirror path inside the module's own package. The core
+package (`core/`, no Mathlib) holds the guard files of its modules: the guard file of
+`ObeliskV6.Fusion.Ising` is `core/Guardrails/ObeliskV6/Fusion/Ising.lean`, and `lake build` in
+`core/` checks it with no Mathlib present. The guard file of a module of the root package is here:
+`Guardrails/ObeliskV6/Analysis/Bethe.lean` for `ObeliskV6.Analysis.Bethe`. The guard module of
+`X` is `Guardrails.X` in both packages. A guard file imports its module and nothing else, so Lean
 prints a core-only module with core notation, the same with or without Mathlib in the build.
 A new module adds a new guard file and one import line here; it edits no other guard file.
 
@@ -130,7 +136,7 @@ The import lines of this file are generated (`python3 -m tools.obelisk guardgen 
 `python3 -m tools.obelisk land <Module>` runs): one for each guard file, sorted.
 
 Rules (`scripts/layers.py` checks them):
-* nothing under `Obelisk/` or `ObeliskV6/` imports `Guardrails`;
+* no module of `Obelisk` or `ObeliskV6` imports a guard module;
 * every module has exactly one guard file, at its mirror path, and that file imports it;
 * there is no guard file without a module;
 * this file imports every guard file and nothing else;
@@ -343,8 +349,8 @@ def main_with_file(argv):
     cwd = pathlib.Path.cwd()
     if not argv[0].endswith(".lean"):
         return report(generate_modules(argv, repo=cwd))
-    if pathlib.PurePath(argv[0]).parts[0] == config.GUARD_LIB:
+    if config.GUARD_LIB in pathlib.PurePath(argv[0]).parts[:2]:
         print(f"guardgen: note: {argv[0]} is ignored; each module has its own guard file under "
-              f"{config.GUARD_LIB}/, at the mirror of its path")
+              f"{' or '.join(d + '/' for d in config.guard_dirs())}, at the mirror of its path")
         return report(generate_modules(argv[1:], repo=cwd))
     return report(generate(argv[0], argv[1:], repo=cwd))

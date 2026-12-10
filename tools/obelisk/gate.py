@@ -4,11 +4,12 @@
       Layer check, WALL.md freshness, the hash lock, the source audit, the package check, the
       path references, the titles of the closed routes, the vocabulary count and the modules
       that do not need the Mathlib layer (both warning only), and a build of the modules named,
-      the modules changed since origin/main, and the guard files of both. Minutes when warm.
+      the modules changed since origin/main, and the guard files of both. The build is run from
+      the root package, which also builds a module of the core package. Minutes when warm.
 
   python3 -m tools.obelisk gate full
-      Runs tools/check.sh: everything for the live package, ending `check: ALL PASSED`. The
-      archive is not built here.
+      Runs tools/check.sh: everything for the two live packages (`lake build` in `core/` alone,
+      then at the root), ending `check: ALL PASSED`. The archive is not built here.
 
   python3 -m tools.obelisk gate archive
       The archive (`archive/`, its own Lake package): the package check, the layer check, the
@@ -44,22 +45,23 @@ def changed_modules():
     base = git("merge-base", "HEAD", "origin/main") or "HEAD"
     names = (git("diff", "--name-only", base) or "").splitlines()
     names += (git("ls-files", "--others", "--exclude-standard") or "").splitlines()
-    libs = (config.BASE_LIB, config.LAYERED_LIB, config.GUARD_LIB)
+    libs = (config.BASE_LIB, config.LAYERED_LIB, config.GUARD_LIB, config.TEST_LIB,
+            config.NAMES_ROOT)
     out = []
     for p in names:
         if not p.endswith(".lean") or not (config.REPO / p).is_file():
             continue
-        if p.split("/")[0].replace(".lean", "") in libs:
-            out.append(config.module_of(p))
-        elif p.startswith(f"{config.TEST_DIR}/{config.TEST_LIB}/"):
-            out.append(config.module_of(p[len(config.TEST_DIR) + 1:]))  # the smoke test
+        mod = config.module_of(p)
+        # A file at its own place in one of the live libraries (not one at a place that moved).
+        if mod.split(".")[0] in libs and config.source_of(mod) == p:
+            out.append(mod)
     return sorted(set(out))
 
 
 def build_targets(named):
     mods = list(dict.fromkeys(list(named) + changed_modules()))
-    guards = [config.guard_module_of(m) for m in mods]
-    return list(dict.fromkeys(mods + [g for g in guards if g]))
+    guards = [config.guard_module_of(m) for m in mods if config.guard_file_of(m)]
+    return list(dict.fromkeys(mods + guards))
 
 
 def report(step):

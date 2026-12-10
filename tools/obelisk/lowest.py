@@ -9,8 +9,8 @@ library in `config.HEAVY_LIBS`, the module could live in a core-only layer; the 
 one: the latest core-only layer among the modules it reaches, or the base library if it reaches
 no layer. Reports only: the exit code is always 0.
 
-Every name comes from `tools/obelisk/config.py`, so a later split of the repository into
-packages changes that file and not this one.
+Every name and every path comes from `tools/obelisk/config.py`. A module named here would
+move from the root package to the core package (`core/`).
 """
 import re
 
@@ -41,8 +41,8 @@ def reach(module, cache):
 
 
 def live_modules(layer):
-    root = config.REPO / config.LAYERED_LIB / layer
-    return [config.module_of(f.relative_to(config.REPO)) for f in sorted(root.rglob("*.lean"))]
+    root = config.REPO / config.layer_paths(layer)[1]
+    return [config.module_of(f.relative_to(config.REPO).as_posix()) for f in sorted(root.rglob("*.lean"))]
 
 
 def could_move_to(reached):

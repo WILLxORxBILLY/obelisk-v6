@@ -67,7 +67,7 @@ the dual lattice resonate, that is, when `|w_min|^2 a` is a perfect square.
 
 - A round cross-section: the count uses `x^2 + y^2`, a Euclidean norm on each slice. The Lean
   primitives have meridians labelled by an arbitrary type and no distance.
-- A lattice. A lattice fixes the ratio of radial and vertical units. `Obelisk/ScaleGauge.lean`
+- A lattice. A lattice fixes the ratio of radial and vertical units. `core/Obelisk/ScaleGauge.lean`
   proves that this ratio (the slope) is a choice of unit: every slope is the locked cone in its own
   unit. So "45 degrees is singled out" means "slope 1 in the units where the lattice is Z^3". With
   hexagonal layers the singled-out slopes move. The deficit is a fact about the lattice and the

@@ -4,7 +4,9 @@
 
 In order:
   0. with --rebase: fetch, and rebase the current branch on origin/main;
-  1. add `import <Module>` to the library's root file if it is missing;
+  1. add `import <Module>` to each root file that must import it, if it is missing
+     (`ObeliskV6.lean` for a module of the layers; `core/Obelisk.lean` for a module of the core
+     package, so that `import Obelisk` gives the whole core package);
   2. check the layer order;
   3. `lake build` the modules;
   4. write the missing guard entries into each module's own guard file (made if it is not
@@ -17,31 +19,25 @@ A landing adds one guard file for each new module and edits no guard file of ano
 It stops at the first step that fails and says which. It does not commit or push: when it ends
 `land: DONE`, run `bash scripts/check.sh`, then commit.
 """
-import re, subprocess
+import subprocess
 
-from . import config, gate, guardgen
+from . import config, gate, guardgen, port
 
 
-def add_root_import(module):
-    """Add the module's import to its root file, after the last import. True if it was added."""
-    root = config.REPO / config.root_file_of(module)
-    text = root.read_text()
-    if re.search(rf"^import {re.escape(module)}\s*$", text, re.M):
-        return False
-    last = None
-    for m in re.finditer(r"^import \S+[^\n]*$", text, re.M):
-        last = m
-    if last is None:
-        root.write_text(f"import {module}\n" + text)
-    else:
-        root.write_text(text[:last.end()] + f"\nimport {module}" + text[last.end():])
-    return True
+def add_root_imports(module):
+    """Add the module's import to each root file that must import it. Returns the root files
+    it was added to."""
+    return [root for root in config.root_files_of(module)
+            if port.add_import(config.REPO / root, module)]
 
 
 def rebase():
     if gate.sh("git", "fetch", "origin") != 0:
         return "git fetch failed"
-    if gate.sh("git", "rebase", "--autostash", "origin/main") != 0:
+    # directoryRenames: a file this branch added in a folder that origin/main has moved goes to
+    # the folder's new place.
+    if gate.sh("git", "-c", "merge.directoryRenames=true", "rebase", "--autostash",
+               "origin/main") != 0:
         return ("the rebase stopped. Resolve it (or `git rebase --abort`) and run land again. "
                 "For WALL.md and the guard files, take origin/main's side: land writes them again")
     return None
@@ -53,28 +49,34 @@ def run(args):
     if not mods or flags - {"--rebase"}:
         print(__doc__)
         return 2
-    mods = [m[:-len(".lean")].replace("/", ".") if m.endswith(".lean") else m for m in mods]
+    mods = [config.module_of(m) if m.endswith(".lean") else m for m in mods]
 
     def stop(step, why):
         print(f"land: STOPPED at {step}: {why}")
         return 2
 
-    problems = []
-    for m in mods:
-        if config.guard_file_of(m) is None:
-            problems.append(f"{m} is not a module of a declared layer")
-        elif not (config.REPO / config.source_of(m)).is_file():
-            problems.append(f"{config.source_of(m)} does not exist")
-    if problems:
-        return stop("the module names", "; ".join(problems))
+    def problems():
+        out = []
+        for m in mods:
+            if config.guard_file_of(m) is None:
+                out.append(f"{m} is not a module of a declared layer")
+            elif not (config.REPO / config.source_of(m)).is_file():
+                old = [p for p, new, _ in port.files_at_old_places(config.REPO)
+                       if new == config.source_of(m)]
+                out.append(f"{config.source_of(m)} does not exist"
+                           + (f" ({old[0]} is where it was before the core package; run "
+                              f"python3 -m tools.obelisk port)" if old else ""))
+        return out
 
     if "--rebase" in flags:
         why = rebase()
         if why:
             return stop("rebase", why)
+    if problems():
+        return stop("the module names", "; ".join(problems()))
     for m in mods:
-        if add_root_import(m):
-            print(f"land: added `import {m}` to {config.root_file_of(m)}")
+        for root in add_root_imports(m):
+            print(f"land: added `import {m}` to {root}")
     r = subprocess.run(["python3", "scripts/layers.py"], cwd=str(config.REPO),
                        capture_output=True, text=True)
     print(r.stdout, end="")

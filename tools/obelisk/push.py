@@ -7,15 +7,18 @@ It refuses unless all of these hold:
   2. after a fresh fetch, HEAD is a descendant of `origin/main` (a real rebase, so every commit on
      `main` is in HEAD's history);
   3. every file tracked on `origin/main` is still tracked in HEAD, apart from paths named with
-     `--allow-delete` (a deletion has to be said out loud);
+     `--allow-delete` (a deletion has to be said out loud). A file that sat at a place that moved
+     into the core package counts as kept when HEAD tracks it at its new place
+     (`config.moved_path`: `Obelisk/X.lean` is now `core/Obelisk/X.lean`);
   4. the last full check passed on exactly this commit (`tools/check.sh` writes the stamp).
 
 Then it pushes HEAD to `main` as a fast-forward. It never forces.
 
 One landing at a time. The command holds a lock shared by every worktree of this repository while it
 works, so two sessions cannot race each other to `main`. If `main` has moved, it does the catching up
-itself under the lock: rebase onto `origin/main`, write `WALL.md` again, run the full check on the
-result, push. Guard files and the root import files merge by union (`.gitattributes`), since both
+itself under the lock: rebase onto `origin/main`, move any file that arrived at a place that has
+moved (`python3 -m tools.obelisk port`), write `WALL.md` again, run the full check on the result,
+push. Guard files and the root import files merge by union (`.gitattributes`), since both
 sides only add lines. A conflict anywhere else stops it, with the rebase undone.
 
 Why: on 9 December 2026 a commit built with `git reset --soft origin/main` was pushed after `main`
@@ -23,6 +26,8 @@ had moved. Its tree came from the older state, so it silently removed three file
 just landed. Check 2 alone would not have caught that (the commit was a descendant); check 3 does.
 """
 import os, pathlib, subprocess, sys, time
+
+from . import config
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
 STAMP = REPO / ".lake" / "obelisk-check-passed"
@@ -81,7 +86,10 @@ def release(d):
 
 def catch_up():
     """Rebase onto origin/main, regenerate the generated lists, rerun the full check. '' on success."""
-    r = subprocess.run(["git", "rebase", "origin/main"], cwd=REPO, capture_output=True, text=True)
+    # directoryRenames: a file one side added in a folder the other side moved goes to the
+    # folder's new place, without a conflict.
+    r = subprocess.run(["git", "-c", "merge.directoryRenames=true", "rebase", "origin/main"],
+                       cwd=REPO, capture_output=True, text=True)
     while r.returncode != 0:
         unmerged = set(git("diff", "--name-only", "--diff-filter=U").splitlines())
         if not unmerged or unmerged - GENERATED:
@@ -93,6 +101,8 @@ def catch_up():
             git("add", "--", f)
         r = subprocess.run(["git", "-c", "core.editor=true", "rebase", "--continue"], cwd=REPO,
                            capture_output=True, text=True)
+    # A file main gained at a place this branch moved (or the other way round) goes to its place.
+    subprocess.run([sys.executable, "-m", "tools.obelisk", "port"], cwd=REPO, capture_output=True)
     subprocess.run([sys.executable, "scripts/wall.py"], cwd=REPO, capture_output=True)
     if git("status", "--porcelain"):
         git("commit", "-q", "-a", "--amend", "--no-edit")
@@ -138,7 +148,9 @@ def attempt(argv):
         bad.append(f"HEAD is not a descendant of origin/main ({main[:7]}): run `git rebase origin/main`, "
                    "rerun the check, then push")
 
-    dropped = sorted(tracked("origin/main") - tracked("HEAD") - allow)
+    here = tracked("HEAD")
+    dropped = sorted(p for p in tracked("origin/main") - here - allow
+                     if config.moved_path(p) not in here)
     if dropped:
         shown = "\n      ".join(dropped[:20]) + ("" if len(dropped) <= 20 else f"\n      ... and {len(dropped) - 20} more")
         bad.append("these files are on origin/main and missing from HEAD (a commit built on an older "

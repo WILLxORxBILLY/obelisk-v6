@@ -1,0 +1,66 @@
+# The core package: Lean core only. It has no `[[require]]` and must never get one
+# (`scripts/layers.py` and `python3 -m tools.obelisk packages` fail if it does), so another
+# repository can depend on it without Mathlib:
+#
+#   [[require]]
+#   name = "obelisk"
+#   git = "<url of this repository>"
+#   rev = "<commit>"
+#   subDir = "core"
+#
+# and then `import Obelisk`, the one root module: it imports every module of this package.
+name = "obelisk"
+defaultTargets = ["Obelisk", "ObeliskV6Core", "CoreGuardrails"]
+# Build into the `.lake/build` of the folder above (the repository root), the folder the root
+# package builds into. The module prefixes `ObeliskV6` and `Guardrails` are split between this
+# package and the root package, and Lean's search path (`lake env lean`, `lake exe checkdecls`,
+# the export step of `lake check`) looks for all modules with one first name in one folder: the
+# first folder on the path that has that name. With one build folder both halves are there.
+# Lake's own builds do not need this; those three tools do. `scripts/layers.py` checks the line.
+# (`lake clean` here therefore also removes what the root package built.)
+buildDir = "../.lake/build"
+
+# The same block as the root package's lakefile (`python3 -m tools.obelisk packages` checks it).
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# The locked primitives, v5's geometry and the theorems about them. Root: Obelisk.lean, which
+# also imports the modules of the library below.
+[[lean_lib]]
+name = "Obelisk"
+
+# The core-only layers of `ObeliskV6`, under the module names they have always had. The other
+# layers (`ObeliskV6.Analysis.*`, on Mathlib) and the root file `ObeliskV6.lean` are in the root
+# package, so this library has no root module and names its layers one by one: a glob wide
+# enough to match a module of the root package would make Lake look for that module here.
+# A layer that is one file is named as a module; a layer that is a folder as `<Layer>.+`.
+[[lean_lib]]
+name = "ObeliskV6Core"
+roots = []
+globs = [
+  "ObeliskV6.Sums",
+  "ObeliskV6.Cocycles.+",
+  "ObeliskV6.Forms.+",
+  "ObeliskV6.Fusion.+",
+  "ObeliskV6.Tables",
+  "ObeliskV6.Cited.+",
+  "ObeliskV6.Bridges.+",
+]
+
+# The guard files of the two libraries above: `Guardrails.X` locks the results of `X`. Built by
+# default, so `lake build` here checks every statement and axiom list of the core package with no
+# Mathlib present. The guard files of the root package's modules are in the root package.
+[[lean_lib]]
+name = "CoreGuardrails"
+roots = []
+globs = [
+  "Guardrails.Obelisk.+",
+  "Guardrails.ObeliskV6.Sums",
+  "Guardrails.ObeliskV6.Cocycles.+",
+  "Guardrails.ObeliskV6.Forms.+",
+  "Guardrails.ObeliskV6.Fusion.+",
+  "Guardrails.ObeliskV6.Tables",
+  "Guardrails.ObeliskV6.Cited.+",
+  "Guardrails.ObeliskV6.Bridges.+",
+]

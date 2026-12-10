@@ -1,7 +1,7 @@
 """Two-sheet condition (S2): two routes to a proof for every n, tested exactly at sizes.
 
 (S2) says: for n >= 3 the sheet operators `sheetLE n` and `sheetLIT n` of
-`Obelisk/Readings/ConeReductions.lean` share no nonzero eigenvalue. This script tests two routes
+`core/Obelisk/Readings/ConeReductions.lean` share no nonzero eigenvalue. This script tests two routes
 that `OPEN.md` (Track T, obstructions 1 to 6) had not closed. It does not rerun any of those six.
 
 THE OBJECTS

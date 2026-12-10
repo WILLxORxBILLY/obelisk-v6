@@ -1,4 +1,4 @@
-"""Say where a new module belongs: its folder, its root file and its own guard file."""
+"""Say where a new module belongs: its package, its folder, its root files and its own guard file."""
 import re
 
 from . import config
@@ -6,12 +6,13 @@ from . import config
 
 def describe(area):
     if area == config.BASE_LIB:
-        lib, folder = config.BASE_LIB, f"{config.BASE_LIB}/"
+        lib = config.BASE_LIB
+        folder = f"{config.CORE_DIR}/{config.BASE_LIB}/"
         notes = [f"Lean core only; imports nothing outside {config.BASE_LIB}.",
                  f"A module that adds a law, a measure or a chart goes in "
-                 f"{config.BASE_LIB}/{config.READINGS}/ and says so in its header."]
+                 f"{folder}{config.READINGS}/ and says so in its header."]
     else:
-        lib, folder = config.LAYERED_LIB, f"{config.LAYERED_LIB}/{area}/"
+        lib, folder = config.LAYERED_LIB, config.layer_paths(area)[1] + "/"
         layer = next((l for l in config.LAYERS if l.name == area), None)
         if layer is None:
             notes = ["Not a layer: no layer may import it."]
@@ -23,8 +24,12 @@ def describe(area):
                      "May import: its own layer" + (", " + ", ".join(before) if before else "")
                      + (f", {config.BASE_LIB}" if area in config.MAY_IMPORT_BASE else "") + "."]
     example = f"{lib}.{area}.Name" if lib != area else f"{lib}.Name"
+    core = config.in_core(example)
+    print(f"package:    " + (f"core ({config.CORE_DIR}/, no Mathlib)" if core
+                             else "root (may import Mathlib, Physlib and the core package)"))
     print(f"folder:     {folder}")
-    print(f"root file:  {lib}.lean  (must import the module)")
+    print(f"root file:  {', '.join(config.root_files_of(example))}  (must import the module; "
+          f"`land` adds the line)")
     print(f"guard file: {config.guard_file_of(example)}  (its own; `land` makes it)")
     for n in notes:
         print(f"note:       {n}")

@@ -1,7 +1,7 @@
 """Two-sheet condition (S2): a p-adic probe at the primes p in (n, 2n-1], for n = 3..25.
 
 (S2) says: for n >= 3 the two sheet operators `sheetLE n` and `sheetLIT n` of
-`Obelisk/Readings/ConeReductions.lean` share no nonzero eigenvalue. Write f_E = chi(L_E)/x and
+`core/Obelisk/Readings/ConeReductions.lean` share no nonzero eigenvalue. Write f_E = chi(L_E)/x and
 f_I = chi(L_I^T)/x, both of degree n(n+1)/2 - 1 over Q.
 
 THE RULES, FIXED BEFORE THE FIRST RUN (do not edit them after seeing output)

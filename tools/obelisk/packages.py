@@ -1,6 +1,7 @@
 """Check the Lake packages: each has its toolchain file and the option block config expects, the
-toolchain files are identical, and a package pins the dependencies it shares with another at
-the same revisions (so the archive's Mathlib is the root's Mathlib)."""
+toolchain files are identical, a package pins the dependencies it shares with another at the
+same revisions (so the archive's Mathlib is the root's Mathlib), and the core package requires
+nothing (no `[[require]]` in its lakefile.toml, no package in its lake-manifest.json)."""
 import json
 
 from . import config, tomlsub
@@ -34,6 +35,17 @@ def check():
         got = toml.get("leanOptions")
         if got != pkg["leanOptions"]:
             bad.append(f"{shown(lf)}: [leanOptions] is {got}, config expects {pkg['leanOptions']}")
+        if pkg.get("no_require"):
+            for req in toml.get("require", []):
+                bad.append(f"{shown(lf)}: requires `{req.get('name')}`; this package requires "
+                           f"nothing, so that it builds with Lean core alone")
+            listed = manifest_revs(folder)
+            if listed is None:
+                bad.append(f"{shown(folder / 'lake-manifest.json')}: missing (it is committed, "
+                           f"with an empty list of packages)")
+            for name in sorted(listed or {}):
+                bad.append(f"{shown(folder / 'lake-manifest.json')}: lists the package `{name}`; "
+                           f"this package requires nothing")
         other = pkg.get("same_revs_as")
         if other is None:
             continue

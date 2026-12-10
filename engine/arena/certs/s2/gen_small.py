@@ -1,6 +1,6 @@
 """Generate the Lean certificates for SheetsDisjoint n at small n.
 
-Density form of the two sheet eigen-equations (Obelisk/Readings/ConeSpectralPBH.lean,
+Density form of the two sheet eigen-equations (core/Obelisk/Readings/ConeSpectralPBH.lean,
 sheetLE_eigen_density_eq / sheetLIT_eigen_density_eq), on T_n = {(p,q): q <= p < n}:
   E: m(p,q)(2p+1) lam x(p,q) = [p+1<n] 2(p+1)(x(p+1,q)-x) + [q<p] 2p (x(p-1,q)-x)
                                + [q+1<=p](2p+1)(x(p,q+1)-x) + [0<q](2p+1)(x(p,q-1)-x)

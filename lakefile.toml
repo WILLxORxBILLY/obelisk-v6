@@ -1,11 +1,19 @@
 name = "obelisk_v6"
-defaultTargets = ["Obelisk", "ObeliskV6", "Guardrails"]
+defaultTargets = ["ObeliskV6", "Guardrails", "BlueprintNames"]
 # `lake test` builds the dependency smoke test.
 testDriver = "Smoke"
 
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
+
+# The core package (`core/`): the library `Obelisk`, the core-only layers of `ObeliskV6` and
+# their guard files, Lean core only. It requires nothing; this package requires it by path.
+# Its lakefile sets `buildDir = "../.lake/build"`, so its modules are built in this package's
+# build folder, by `lake build` here or in `core/`: the same files either way.
+[[require]]
+name = "obelisk"
+path = "core"
 
 # Physlib pins Mathlib (v4.36.0, fc4f59e5) and the toolchain; v6 inherits both.
 [[require]]
@@ -19,19 +27,31 @@ name = "checkdecls"
 git = "https://github.com/PatrickMassot/checkdecls.git"
 rev = "3d425859e73fcfbef85b9638c2a91708ef4a22d4"
 
-# The locked primitives, v5's geometry, and the theorems about them. Lean core only
-# (scripts/layers.py checks that). Root: Obelisk.lean.
-[[lean_lib]]
-name = "Obelisk"
-
-# Mathematics from the cited papers, in layers. Its Bridges layer may import Obelisk.
+# The layers of `ObeliskV6` that may import Mathlib and Physlib (`ObeliskV6.Analysis.*`), and the
+# root file `ObeliskV6.lean`, which imports every layer. The core-only layers have the same
+# module prefix and are in the core package. Lake looks for a module in this package first, and a
+# library with the root `ObeliskV6` would claim every `ObeliskV6.*` module; so this library has
+# no root and names what it holds by glob (`scripts/layers.py` checks the two lakefiles agree
+# with the tree).
 [[lean_lib]]
 name = "ObeliskV6"
+roots = []
+globs = ["ObeliskV6", "ObeliskV6.Analysis.+"]
 
 # Kernel-level guard: built by default. One guard file for each module, at the mirror of its
-# path under Guardrails/; Guardrails.lean imports them all. Nothing in the root imports them.
+# path under Guardrails/ in the module's own package: this library holds the guard files of the
+# modules above and of the smoke test, and `Guardrails.lean`, which imports every guard file of
+# both packages, so `lake build` here checks them all. Nothing else imports them.
 [[lean_lib]]
 name = "Guardrails"
+roots = []
+globs = ["Guardrails", "Guardrails.ObeliskV6.Analysis.+", "Guardrails.Smoke.+"]
+
+# The one module with a root in this package that imports everything live: `Obelisk` (the whole
+# core package) and `ObeliskV6`. `lake exe checkdecls` imports the roots of this package's
+# libraries, and the two libraries above have none, so the blueprint name check reads this.
+[[lean_lib]]
+name = "BlueprintNames"
 
 # Dependency smoke test (test/Smoke/): shows that Physlib and its Mathlib resolve and build.
 # Not a result and not a layer. `Guardrails/Smoke/Wick.lean` imports it, so the default build

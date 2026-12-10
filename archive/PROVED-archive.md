@@ -6,7 +6,7 @@ The archive is its own Lake package (`archive/`, library `ObeliskArchive`), outs
 live build. It is checked by `python3 -m tools.obelisk gate archive`, and in CI weekly and
 when it changes. Each statement and each axiom list below is Lean's own output, and
 `lake build` in `archive/` fails if either changes. v1 and v3 each have their own
-geometry: nothing here is stated on the invariants of `Obelisk/Primitives.lean`. The live
+geometry: nothing here is stated on the invariants of `core/Obelisk/Primitives.lean`. The live
 results are in `WALL.md`.
 
 Totals: 6751 theorems, 1635 definitions locked. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.

@@ -3,8 +3,9 @@
 
   python3 scripts/guardgen.py Obelisk.Readings.Foo ObeliskV6.Fusion.Bar ...
 
-Each module has its own guard file, `Guardrails/<the module's path>.lean`; it is made if it is
-not there, and its import line is added to `Guardrails.lean`. The older call form
+Each module has its own guard file, `Guardrails/<the module's path>.lean` in the module's own
+package (under `core/` for a module of the core package); it is made if it is not there, and its
+import line is added to `Guardrails.lean`. The older call form
 `python3 scripts/guardgen.py Guardrails/<Layer>.lean <Module> ...` is still accepted: the guard
 file argument is ignored, with a note. For the archive, which keeps one guard file for each
 part, from `archive/`: python3 ../scripts/guardgen.py ArchiveGuardrails/<part>.lean <Module> ...

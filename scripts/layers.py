@@ -1,14 +1,26 @@
 #!/usr/bin/env python3
-"""Import-order check for the v6 root (no build needed).
+"""Import-order check for the two live packages (no build needed).
 
-Two libraries. `Obelisk` holds the locked primitives, v5's geometry and the theorems about
-them; every module in it imports only `Obelisk.*` and Lean core. The root `ObeliskV6` is a
-stack of layers. A module in one layer may import
-only its own layer and the layers before it. A layer marked core-only may
-import nothing outside the root except Lean core (`Init`, `Std`, `Lean`), so
-"Lean core only" is a checked property of the layer, not a sentence in a file
-header. Every module has exactly one guard file, at the mirror of its path under `Guardrails/`
-(`Guardrails/ObeliskV6/Fusion/Ising.lean` for `ObeliskV6.Fusion.Ising`). That guard file imports
+Two libraries in two Lake packages. The core package (`core/`, no `require`, Lean core only)
+holds `Obelisk`: the locked primitives, v5's geometry and the theorems about them; every module
+in it imports only `Obelisk.*` and Lean core. `ObeliskV6` is a stack of layers. Its core-only
+layers are in the core package too, the others in the root package, which requires the core
+package by path. A module in one layer may import only its own layer and the layers before it.
+A layer marked core-only may import nothing outside the two libraries except Lean core (`Init`,
+`Std`, `Lean`), so "Lean core only" is a checked property of the layer, not a sentence in a file
+header.
+
+The core package stands alone: nothing under `core/` imports Mathlib, Physlib or any module
+outside `core/`; `core/lakefile.toml` has no `[[require]]` and `core/lake-manifest.json` lists no
+package; every module is claimed by a library of its own package and by none of the other; and
+`core/Obelisk.lean` imports every module of the core package, so `import Obelisk` gives all of
+it. A file at a place that moved into the core package (`Obelisk/...`, `ObeliskV6/Forms/...`,
+`Guardrails/Obelisk/...`) is a violation that names the one command that moves it:
+`python3 -m tools.obelisk port`.
+
+Every module has exactly one guard file, at the mirror of its path under `Guardrails/` in its own
+package (`core/Guardrails/ObeliskV6/Fusion/Ising.lean` for `ObeliskV6.Fusion.Ising`,
+`Guardrails/ObeliskV6/Analysis/Bethe.lean` for `ObeliskV6.Analysis.Bethe`). That guard file imports
 its module, every public theorem and definition of the module has its own entry in it, there is
 no guard file without a module, and `Guardrails.lean` imports exactly the guard files.
 
@@ -19,15 +31,16 @@ part of the toolchain, as it does for the layers.) No live module may
 import it. Exit 0 = clean, 2 = violation.
 
 To change the order, or to let a layer use Mathlib or Physlib, edit LAYERS
-in `tools/obelisk/config.py`. That edit is the decision; the diff shows it.
+in `tools/obelisk/config.py`. That edit is the decision; the diff shows it. A layer that is not
+core-only is in the root package.
 """
-import pathlib, re, sys
+import json, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from audit import strip  # drops comments and string contents
 from guardgen import decls, missing  # the declarations of a file; the guard entries one lacks
-from tools.obelisk import config  # the layer table and the library names, as data
+from tools.obelisk import config, tomlsub  # the layer table and the library names, as data
 
 ROOT = config.LAYERED_LIB
 # (layer, core_only), in import order: earlier layers know nothing of later ones.
@@ -132,19 +145,115 @@ def archive(repo: pathlib.Path, bad: list):
     return len(amods), n_decl
 
 
+def glob_matches(glob: str, mod: str) -> bool:
+    """Lake's `Glob.matches`: `A.+` is the submodules of A, `A.*` is A and its submodules."""
+    if glob.endswith(".+"):
+        return mod.startswith(glob[:-1])
+    if glob.endswith(".*"):
+        return mod == glob[:-2] or mod.startswith(glob[:-1])
+    return mod == glob
+
+
+def lib_builds(lib: dict, mod: str) -> bool:
+    """Lake's `LeanLibConfig.isBuildableModule`: the library claims the module."""
+    roots = lib.get("roots", [lib.get("name")])
+    globs = lib.get("globs", roots)
+    return any(glob_matches(g, mod) for g in globs) or any(
+        (mod == r or mod.startswith(r + ".")) and any(glob_matches(g, r) for g in globs)
+        for r in roots)
+
+
+def packages(repo: pathlib.Path, bad: list, core_mods: set, root_mods: set):
+    """The two live lakefiles. The core package requires nothing. Each module is claimed by a
+    library of its own package and by no library of the other: Lake looks for a module in the
+    root package first, so a root library that claimed a core module would hide it."""
+    CD = config.CORE_DIR
+    tomls = {}
+    for folder in (CD, "."):
+        lf = repo / folder / "lakefile.toml"
+        shown = lf.relative_to(repo).as_posix()
+        try:
+            tomls[folder] = tomlsub.load(lf)
+        except (OSError, ValueError) as e:
+            bad.append(f"{shown}: not read: {e}")
+            return
+    for req in tomls[CD].get("require", []):
+        bad.append(f"{CD}/lakefile.toml: requires `{req.get('name')}`; the core package has no "
+                   f"`[[require]]`, so that it builds with Lean core alone. Remove the block")
+    if tomls[CD].get("buildDir") != config.CORE_BUILD_DIR or "buildDir" in tomls["."]:
+        bad.append(f"{CD}/lakefile.toml: `buildDir` must be \"{config.CORE_BUILD_DIR}\" and the root "
+                   f"lakefile.toml must set none, so that both packages build into one folder: "
+                   f"the prefixes {ROOT} and {GUARD} are split between them, and `lake exe "
+                   f"checkdecls`, `lake check` and `lake env lean` find a prefix in one folder only")
+    manifest = repo / CD / "lake-manifest.json"
+    try:
+        listed = [q.get("name") for q in json.loads(manifest.read_text()).get("packages", [])]
+    except (OSError, ValueError) as e:
+        listed = None
+        bad.append(f"{CD}/lake-manifest.json: not read: {e}")
+    for name in listed or []:
+        bad.append(f"{CD}/lake-manifest.json: lists the package `{name}`; the core package requires nothing")
+    if not any(r.get("path") == CD for r in tomls["."].get("require", [])):
+        bad.append(f"lakefile.toml: the root package must require the core package by path "
+                   f"(`path = \"{CD}\"`)")
+    libs = {folder: t.get("lean_lib", []) for folder, t in tomls.items()}
+    for own, other, mods in ((CD, ".", core_mods), (".", CD, root_mods)):
+        mine = f"{own}/lakefile.toml" if own != "." else "lakefile.toml"
+        theirs = f"{other}/lakefile.toml" if other != "." else "lakefile.toml"
+        for mod in sorted(mods):
+            if not any(lib_builds(lib, mod) for lib in libs[own]):
+                bad.append(f"{config.source_of(mod)}: no library in {mine} holds {mod} (add a "
+                           f"glob for it to a `[[lean_lib]]` there), so `lake build` does not build it")
+            for lib in libs[other]:
+                if lib_builds(lib, mod):
+                    bad.append(f"{theirs}: library `{lib.get('name')}` claims {mod}, a module of "
+                               f"the other package ({config.source_of(mod)}); narrow its roots or globs")
+    for folder in (CD, "."):
+        for lib in libs[folder]:
+            src = repo / folder / lib.get("srcDir", ".")
+            for g in lib.get("globs", []):
+                if g.endswith((".+", ".*")) and not (src / g[:-2].replace(".", "/")).is_dir():
+                    bad.append(f"{folder}/lakefile.toml: library `{lib.get('name')}` has the glob "
+                               f"`{g}` and there is no folder for it; `lake build` fails on that")
+
+
 def main(repo: pathlib.Path) -> int:
     bad, mods = [], {}
+    CD = config.CORE_DIR
+    core = repo / CD
+    rel = lambda f: f.relative_to(repo).as_posix()
+    read = lambda f: IMPORT.findall(strip(f.read_text()))
+
+    # A file at a place that moved into the core package. Module names did not change, so a
+    # branch cut before the move still builds its files there in its own tree; here they are in
+    # no library. One command moves them.
+    for top_name in (PRIM, ROOT, GUARD):
+        found = [repo / f"{top_name}.lean"] + sorted((repo / top_name).rglob("*"))
+        for f in found:
+            if f.is_file() and config.moved_path(rel(f)):
+                bad.append(f"{rel(f)}: this is where the file was before the core package; it "
+                           f"belongs at {config.moved_path(rel(f))}. Run: python3 -m tools.obelisk port")
+
     # A library whose root file or folder is missing or empty would pass every check below with
     # nothing read, so that is a violation of its own.
-    for lib in (ROOT, PRIM, GUARD):
-        if not (repo / f"{lib}.lean").is_file():
-            bad.append(f"{lib}.lean: the root file of the library is missing")
-        if not any((repo / lib).rglob("*.lean")):
-            bad.append(f"{lib}/: the folder is missing or holds no .lean file")
-    files = [repo / f"{ROOT}.lean"] + sorted((repo / ROOT).rglob("*.lean"))
+    for lib in (ROOT, PRIM, GUARD, config.NAMES_ROOT):
+        if not (repo / config.source_of(lib)).is_file():
+            bad.append(f"{config.source_of(lib)}: the root file is missing")
+    for folder in (f"{CD}/{PRIM}", f"{CD}/{ROOT}", ROOT, f"{CD}/{GUARD}", GUARD):
+        if not any((repo / folder).rglob("*.lean")):
+            bad.append(f"{folder}/: the folder is missing or holds no .lean file")
+    files = [repo / config.source_of(ROOT)] + sorted((core / ROOT).rglob("*.lean")) \
+        + sorted((repo / ROOT).rglob("*.lean"))
     for f in files:
-        mod = ".".join(f.relative_to(repo).with_suffix("").parts)
-        mods[mod] = IMPORT.findall(strip(f.read_text()))
+        if not f.is_file():
+            continue
+        mod = config.module_of(rel(f))
+        if config.source_of(mod) != rel(f):
+            if not config.moved_path(rel(f)):  # a root-package layer under core/
+                bad.append(f"{rel(f)}: layer {area(mod)} is not a core-only layer, so it is not in "
+                           f"the core package; the file belongs at {config.source_of(mod)}")
+            continue
+        mods[mod] = read(f)
 
     for mod, imports in mods.items():
         a = area(mod)
@@ -181,26 +290,34 @@ def main(repo: pathlib.Path) -> int:
             elif a in CORE_ONLY and top(imp) not in CORE:
                 bad.append(f"{mod}: layer {a} is core-only and imports {imp}")
 
-    # The library of the primitives: core-only, self-contained, all reached from its root file.
+    # The library of the primitives: core-only, self-contained. Its root file is the root of the
+    # whole core package: it imports the core-only layers too, and reaches every core module.
     pmods = {}
-    for f in [repo / f"{PRIM}.lean"] + sorted((repo / PRIM).rglob("*.lean")):
+    for f in [repo / config.source_of(PRIM)] + sorted((core / PRIM).rglob("*.lean")):
         if f.exists():
-            pmods[".".join(f.relative_to(repo).with_suffix("").parts)] = IMPORT.findall(strip(f.read_text()))
+            pmods[config.module_of(rel(f))] = read(f)
+    core_layered = {m for m in mods if config.in_core(m)}
     for mod, imports in pmods.items():
         for imp in imports:
+            if mod == PRIM:
+                if top(imp) != PRIM and imp not in core_layered:
+                    bad.append(f"{config.source_of(PRIM)}: the root file of the core package imports "
+                               f"only modules of the core package, not {imp}")
+                continue
             if top(imp) != PRIM and top(imp) not in CORE:
                 bad.append(f"{mod}: {PRIM} is core-only and self-contained; it imports {imp}")
-            if imp.startswith(f"{PRIM}.{READINGS}.") and not mod.startswith(f"{PRIM}.{READINGS}.") and mod != PRIM:
+            if imp.startswith(f"{PRIM}.{READINGS}.") and not mod.startswith(f"{PRIM}.{READINGS}."):
                 bad.append(f"{mod}: imports the reading {imp}; only {PRIM}.lean and other readings may")
     pseen, ptodo = set(), [PRIM]
     while ptodo:
         m = ptodo.pop()
-        if m in pseen or m not in pmods:
+        if m in pseen or not (m in pmods or m in core_layered):
             continue
         pseen.add(m)
-        ptodo.extend(pmods[m])
-    for mod in sorted(set(pmods) - pseen):
-        bad.append(f"{mod}: not imported from {PRIM}.lean, so it is never built or kernel-checked")
+        ptodo.extend(pmods[m] if m in pmods else mods[m])
+    for mod in sorted((set(pmods) | core_layered) - pseen):
+        bad.append(f"{mod}: not imported from {config.source_of(PRIM)}, so `import {PRIM}` does not "
+                   f"give it; run python3 -m tools.obelisk port (or land the module)")
 
     # Every module must be reached from the root, or `lake build` and `lake check` skip it.
     seen, todo = set(), [ROOT]
@@ -213,6 +330,34 @@ def main(repo: pathlib.Path) -> int:
     for mod in sorted(set(mods) - seen):
         bad.append(f"{mod}: not imported from {ROOT}.lean, so it is never built or kernel-checked")
 
+    # The core package stands alone: nothing under core/ imports Mathlib, Physlib or any module
+    # outside core/, and every .lean file there is in one of its three libraries.
+    n_core = 0
+    for f in sorted(core.rglob("*.lean")):
+        if ".lake" in f.relative_to(core).parts:
+            continue
+        n_core += 1
+        mod = config.module_of(rel(f))
+        if top(mod) not in (PRIM, ROOT, GUARD) or (top(mod) == GUARD and "." not in mod):
+            bad.append(f"{rel(f)}: not in a library of the core package ({PRIM}, the core-only "
+                       f"layers of {ROOT}, their guard files)")
+        for imp in read(f):
+            if top(imp) in CORE:
+                continue
+            if top(imp) in config.HEAVY_LIBS:
+                bad.append(f"{rel(f)}: imports {imp}; nothing under {CD}/ imports "
+                           f"{' or '.join(config.HEAVY_LIBS)}. A module that needs it belongs in "
+                           f"{ROOT}/{[l.name for l in config.LAYERS if not l.core_only][0]}/")
+            elif not config.in_core(imp):
+                bad.append(f"{rel(f)}: imports {imp}, a module outside {CD}/; the core package "
+                           f"imports only its own modules and Lean core")
+
+    # The module the blueprint name check loads imports the two root files and nothing else.
+    names_root = repo / config.source_of(config.NAMES_ROOT)
+    if names_root.is_file() and sorted(read(names_root)) != sorted([PRIM, ROOT]):
+        bad.append(f"{config.source_of(config.NAMES_ROOT)}: must import exactly {PRIM} and {ROOT}, "
+                   f"found {read(names_root)}")
+
     # Guardrails: one guard file for each module, at the mirror of the module's path.
     tdir = repo / config.TEST_DIR
     tmods = {".".join(g.relative_to(tdir).with_suffix("").parts)
@@ -223,17 +368,21 @@ def main(repo: pathlib.Path) -> int:
     # too, so that the default build reaches them; they are not results.
     live = {m for m in mods if area(m) is not None} | {m for m in pmods if m != PRIM} | tmods
     fix = "python3 -m tools.obelisk guardgen"
-    gfiles = config.guard_files(repo)
+    gfiles = [g for g in config.guard_files(repo) if not config.moved_path(g)]
     gtext = {}
     for g in gfiles:
         mod = config.guarded_module_of(g)
         if mod not in live:
-            if "/" not in g[len(GUARD) + 1:]:
+            if "." not in mod:
                 bad.append(f"{g}: a guard file for a whole layer; each module has its own guard "
                            f"file now. Run python3 scripts/split_guards.py to split it")
             else:
                 bad.append(f"{g}: a guard file with no module: {mod} does not exist "
                            f"(the guard file of a module is at the mirror of its path)")
+            continue
+        if g != config.guard_file_of(mod):
+            bad.append(f"{g}: the guard file of {mod} belongs in the module's own package, at "
+                       f"{config.guard_file_of(mod)}")
             continue
         gtext[mod] = (repo / g).read_text()
         imports = IMPORT.findall(strip(gtext[mod]))
@@ -256,7 +405,7 @@ def main(repo: pathlib.Path) -> int:
     for mod in sorted(m for m in gtext if m not in tmods):  # the smoke test is not a result
         if area(mod) in OUTSIDE and top(mod) == ROOT:
             continue
-        src = mod.replace(".", "/") + ".lean"
+        src = config.source_of(mod)
         found, unread = decls(repo / src)
         for ln, line in unread:
             bad.append(f"{src}:{ln}: a declaration in a form the guard check does not read: {line}")
@@ -270,18 +419,25 @@ def main(repo: pathlib.Path) -> int:
         want = {config.module_of(g) for g in gfiles}
         got = IMPORT.findall(strip(agg.read_text()))
         for m in sorted(want - set(got)):
-            bad.append(f"{config.GUARD_AGGREGATOR}: does not import {m}, so the guard file "
-                       f"{m.replace('.', '/')}.lean is never built; run {fix} with its module, "
-                       f"or python3 scripts/split_guards.py")
+            bad.append(f"{config.GUARD_AGGREGATOR}: does not import {m}, so the root build does "
+                       f"not check the guard file {config.source_of(m)}; run {fix} with its "
+                       f"module, or python3 -m tools.obelisk port")
         for m in sorted(set(got) - want):
             bad.append(f"{config.GUARD_AGGREGATOR}: imports {m}, which is not a guard file")
         for m in sorted({m for m in got if got.count(m) > 1}):
             bad.append(f"{config.GUARD_AGGREGATOR}: imports {m} more than once")
 
+    core_mods = set(pmods) | core_layered | {config.module_of(g) for g in gfiles if g.startswith(CD + "/")}
+    root_mods = {m for m in mods if not config.in_core(m)} | tmods | {GUARD, config.NAMES_ROOT} \
+        | {config.module_of(g) for g in gfiles if not g.startswith(CD + "/")}
+    packages(repo, bad, core_mods, root_mods)
+
     n_arch, n_adecl = archive(repo, bad)
 
     print(f"layers: {PRIM}: {len(pmods)} modules (core-only)")
     print(f"layers: {ROOT}: {len(mods)} modules; order " + " -> ".join(n for n, _ in LAYERS))
+    print(f"layers: {CD}/ (the core package): {n_core} .lean files, {len(core_layered)} of them "
+          f"modules of the core-only layers; no `require`, no import from outside {CD}/")
     print(f"layers: {GUARD}: {len(gfiles)} guard files, one for each module; {n_decl} public "
           f"declarations read from the source")
     print(f"layers: {config.ARCHIVE_DIR}/ ({ARCHIVE}): {n_arch} modules, {n_adecl} public "

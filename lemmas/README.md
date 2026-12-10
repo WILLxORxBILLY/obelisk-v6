@@ -9,10 +9,10 @@ root `ObeliskV6/` (list "Where each lemma is" below), built by `lake build` and 
 
 **What these lemmas are.** The data of the SymTFT sandwich whose boundary is where Obelisk's two
 fields meet: finite computations and counts, each traced to the literature on topological field
-theories. The invariants are in `Obelisk/` (see the top-level README). Where a module header
+theories. The invariants are in `core/Obelisk/` (see the top-level README). Where a module header
 relates a lemma to the two fields or their boundary before the join is a theorem, the passage is
 marked *reading*; turning those readings into theorems is the work listed in `OPEN.md`. The two modules that do join the
-libraries are `ObeliskV6/Bridges/Meridian.lean` and `ObeliskV6/Bridges/Exchange.lean`; each
+libraries are `core/ObeliskV6/Bridges/Meridian.lean` and `core/ObeliskV6/Bridges/Exchange.lean`; each
 states the choice it makes.
 
 **Vocabulary.** Every technical term is used in the sense of [`DEFINITIONS.md`](DEFINITIONS.md),
@@ -22,41 +22,41 @@ boundary, interior and exterior, fermion) are listed in [`WORDS.md`](WORDS.md).
 
 **Where each lemma is.** No lemma is a file here any more. They are part of the
 Lean root, built by `lake build` and locked by `Guardrails/`:
-- Lemma 8: `ObeliskV6/Sums.lean` (its sums), `ObeliskV6/Cocycles/Loop.lean` (§1) and
-  `ObeliskV6/Cocycles/Cyclic.lean` (§2–§5). Proofs are unchanged.
-- Lemma 0: `ObeliskV6/Cocycles/Z3.lean`. Each of its statements is now the `n = 3` case of Lemma 8;
+- Lemma 8: `core/ObeliskV6/Sums.lean` (its sums), `core/ObeliskV6/Cocycles/Loop.lean` (§1) and
+  `core/ObeliskV6/Cocycles/Cyclic.lean` (§2–§5). Proofs are unchanged.
+- Lemma 0: `core/ObeliskV6/Cocycles/Z3.lean`. Each of its statements is now the `n = 3` case of Lemma 8;
   the module header maps each old name to the new one and keeps the Kapustin–Saulina quotation.
-- Lemma 9: `ObeliskV6/Forms/Hyperbolic.lean` (the subgroups `L_d`, every `n`; the checks for
-  `n ≤ 7`) and `ObeliskV6/Forms/PrimeSquare.lean` (ℤ/p², ℤ/4). Proofs are unchanged.
-- Lemma 2: `ObeliskV6/Forms/Hyperbolic.lean` (the counts 2, 2, 3, now on Lemma 9's enumeration;
+- Lemma 9: `core/ObeliskV6/Forms/Hyperbolic.lean` (the subgroups `L_d`, every `n`; the checks for
+  `n ≤ 7`) and `core/ObeliskV6/Forms/PrimeSquare.lean` (ℤ/p², ℤ/4). Proofs are unchanged.
+- Lemma 2: `core/ObeliskV6/Forms/Hyperbolic.lean` (the counts 2, 2, 3, now on Lemma 9's enumeration;
   `subs_enumeration_agrees` checks Lemma 2's own enumeration against it),
-  `ObeliskV6/Forms/Bilinear.lean` (the three-form table; `extra_is_fermion` is now
-  `extra_not_isotropic`) and `ObeliskV6/Forms/PrimeSquare.lean` (`count_Z9`, now the `p = 3` case).
-- Lemma 6: `ObeliskV6/Forms/Mu4.lean`. Five names changed to say what is counted
+  `core/ObeliskV6/Forms/Bilinear.lean` (the three-form table; `extra_is_fermion` is now
+  `extra_not_isotropic`) and `core/ObeliskV6/Forms/PrimeSquare.lean` (`count_Z9`, now the `p = 3` case).
+- Lemma 6: `core/ObeliskV6/Forms/Mu4.lean`. Five names changed to say what is counted
   (`count_invertible` → `count_nondegenerate`, `count_order_two` → `count_symmetric`; the module
   header has the table).
-- Lemma 3: `ObeliskV6/Fusion/Ising.lean` (parts 1–3 and the grading; proofs unchanged),
-  `ObeliskV6/Forms/Orthogonal.lean` (part 4, now stated on the Lagrangian subgroups of
-  `Forms/Hyperbolic.lean`) and `ObeliskV6/Bridges/IsingExchange.lean` (part 5). Part 5 changed:
+- Lemma 3: `core/ObeliskV6/Fusion/Ising.lean` (parts 1–3 and the grading; proofs unchanged),
+  `core/ObeliskV6/Forms/Orthogonal.lean` (part 4, now stated on the Lagrangian subgroups of
+  `Forms/Hyperbolic.lean`) and `core/ObeliskV6/Bridges/IsingExchange.lean` (part 5). Part 5 changed:
   `N_sits_at_exchange` took three hypotheses, two of them values of an unspecified function
   `simples`. ENO Prop. 10.8 gives that function as a kernel size, which Lean computes. One
   hypothesis is left, `ObeliskV6.Cited.ENO.GradeOneClass`, with its quotations in
-  `ObeliskV6/Cited/ENO.lean`.
-- Lemma 1: `ObeliskV6/Tables.lean`. Proofs are unchanged. It keeps its own sum `S` over `Int`;
+  `core/ObeliskV6/Cited/ENO.lean`.
+- Lemma 1: `core/ObeliskV6/Tables.lean`. Proofs are unchanged. It keeps its own sum `S` over `Int`;
   `S_eq_Sums` states that it equals `ObeliskV6.Sums.S`.
-- Lemma 4: `ObeliskV6/Cocycles/Z2xZ2.lean`. Proofs are unchanged.
-- Lemma 5: `ObeliskV6/Cocycles/BraidedZ2.lean`. Parts 1, 2 and 4 are unchanged. Part 3 had its own
+- Lemma 4: `core/ObeliskV6/Cocycles/Z2xZ2.lean`. Proofs are unchanged.
+- Lemma 5: `core/ObeliskV6/Cocycles/BraidedZ2.lean`. Parts 1, 2 and 4 are unchanged. Part 3 had its own
   coboundary and loop sum on ℤ/2; they are gone, and `omega_not_coboundary` and
   `omega_not_coboundary_Q` are now the case `n = 2` of Lemma 8.
-- Lemma 10: `ObeliskV6/Cocycles/Hexagon.lean`. Its own copy of `h` is gone; it uses
+- Lemma 10: `core/ObeliskV6/Cocycles/Hexagon.lean`. Its own copy of `h` is gone; it uses
   `Cocycles.Cyclic.h` at `n = 3`.
-- Lemma 7: `ObeliskV6/Fusion/Convolution.lean`. Proofs are unchanged.
-- Lemma 11: `ObeliskV6/Fusion/TermCount.lean`. Proofs are unchanged.
+- Lemma 7: `core/ObeliskV6/Fusion/Convolution.lean`. Proofs are unchanged.
+- Lemma 11: `core/ObeliskV6/Fusion/TermCount.lean`. Proofs are unchanged.
 - The ENO statements that Lemmas 3 and 9 cite were read from the paper (arXiv:0909.3140v2) on
-  6 Dec and are quoted in `ObeliskV6/Cited/ENO.lean`. Prop. 10.3 is there as a Lean statement,
+  6 Dec and are quoted in `core/ObeliskV6/Cited/ENO.lean`. Prop. 10.3 is there as a Lean statement,
   kernel-checked for `n ≤ 7`, cited for general `n`.
 - `subs`, `choose` and `allPairs`, which Lemmas 2 and 9 each copied, are once in
-  `ObeliskV6/Forms/Enum.lean`.
+  `core/ObeliskV6/Forms/Enum.lean`.
 
 All stay Lean core only; `scripts/layers.py` checks that.
 

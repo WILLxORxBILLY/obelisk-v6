@@ -108,7 +108,7 @@ def rings():
 
 
 def fusion_tables():
-    """N[a][b][c] for each ring, labels as in `ObeliskV6/Fusion/Rings.lean`."""
+    """N[a][b][c] for each ring, labels as in `core/ObeliskV6/Fusion/Rings.lean`."""
     def fib(a, b, c):
         if a == 0: return int(b == c)
         if b == 0: return int(a == c)

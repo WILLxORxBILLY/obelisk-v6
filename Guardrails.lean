@@ -235,8 +235,12 @@ which compares Lean's exact output:
 
 Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`, and nothing else.
 
-One guard file for each module, at the mirror path: the guard file of `ObeliskV6.Fusion.Ising`
-is `Guardrails/ObeliskV6/Fusion/Ising.lean`. It imports that module and nothing else, so Lean
+One guard file for each module, at the mirror path inside the module's own package. The core
+package (`core/`, no Mathlib) holds the guard files of its modules: the guard file of
+`ObeliskV6.Fusion.Ising` is `core/Guardrails/ObeliskV6/Fusion/Ising.lean`, and `lake build` in
+`core/` checks it with no Mathlib present. The guard file of a module of the root package is here:
+`Guardrails/ObeliskV6/Analysis/Bethe.lean` for `ObeliskV6.Analysis.Bethe`. The guard module of
+`X` is `Guardrails.X` in both packages. A guard file imports its module and nothing else, so Lean
 prints a core-only module with core notation, the same with or without Mathlib in the build.
 A new module adds a new guard file and one import line here; it edits no other guard file.
 
@@ -244,7 +248,7 @@ The import lines of this file are generated (`python3 -m tools.obelisk guardgen 
 `python3 -m tools.obelisk land <Module>` runs): one for each guard file, sorted.
 
 Rules (`scripts/layers.py` checks them):
-* nothing under `Obelisk/` or `ObeliskV6/` imports `Guardrails`;
+* no module of `Obelisk` or `ObeliskV6` imports a guard module;
 * every module has exactly one guard file, at its mirror path, and that file imports it;
 * there is no guard file without a module;
 * this file imports every guard file and nothing else;

@@ -19,7 +19,7 @@ sheet's equations are combined by the rows of the adjugate of its pencil into `�
 nonzero integer. The kernel checks every identity.
 
 `f_E = χ(L_E)/x` and `f_I = χ(L_I^T)/x` are the nonzero characteristic polynomials of the two
-sheet operators `sheetLE n`, `sheetLIT n` of `Obelisk/Readings/ConeReductions.lean`, each of
+sheet operators `sheetLE n`, `sheetLIT n` of `core/Obelisk/Readings/ConeReductions.lean`, each of
 degree `n(n + 1)/2 − 1`. (S2) says they have no common root.
 
 Run: `python3 engine/arena/certs/s2/newton_probe.py` (about 75 seconds; output in

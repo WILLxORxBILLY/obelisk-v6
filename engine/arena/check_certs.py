@@ -442,7 +442,7 @@ def check_s2_bertrand_prime_route_fails():
 
 
 def _lean_L0(ring, n):
-    """`L0 ring n` and `finePooled n` of Obelisk/Readings/ProductChannel.lean, transcribed term
+    """`L0 ring n` and `finePooled n` of core/Obelisk/Readings/ProductChannel.lean, transcribed term
     by term from `colL0`, as matrices on the valid sites: M[x'][x] = colL0 ring n x x'."""
     radUp = lambda i: F(2 * (i + 1), 2 * i + 1) if ring else F(1)
     radDn = lambda i: F(2 * i, 2 * i + 1) if ring else F(1)

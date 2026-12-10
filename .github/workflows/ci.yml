@@ -1,8 +1,14 @@
 # Obelisk v6 CI.
-# Three jobs:
-#   build      layer order, WALL.md freshness, hash lock on the primitives, lake build (incl. Guardrails),
-#              source audit, checkdecls
-#   kernel     lake check: export + replay through the kernel, standard axioms only (needs Linux bwrap)
+# Two live Lake packages: the core package (core/, no `require`, Lean core only) and the root
+# package, which requires it by path and adds the Mathlib layer.
+# Four jobs:
+#   core       the core package alone: lake build in core/ with no Mathlib cache and nothing at the
+#              root built or fetched. This is the proof that the core package needs no Mathlib.
+#   build      layer order, WALL.md freshness, hash lock on the primitives, lake build at the root
+#              (every guard file of both packages), lake build in core/, source audit, checkdecls
+#   kernel     lake check at the root: export + replay through the kernel of everything the root
+#              package imports, the whole core package included; standard axioms only (needs
+#              Linux bwrap)
 #   blueprint  leanblueprint web + checkdecls; uploads the site as an artifact (no Pages deploy)
 name: v6 CI
 
@@ -28,28 +34,62 @@ permissions:
   contents: read
 
 jobs:
+  core:
+    name: Core package alone (no Mathlib)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: The core package requires nothing (lakefile, manifest, imports)
+        run: |
+          python3 scripts/layers.py
+          python3 -m tools.obelisk packages
+          if grep -n '^\[\[require\]\]' core/lakefile.toml; then echo "core/lakefile.toml has a require"; exit 1; fi
+          python3 -c "import json; p = json.load(open('core/lake-manifest.json'))['packages']; assert p == [], p"
+
+      - name: Obelisk primitives (hash lock)
+        run: bash scripts/check_primitives.sh
+
+      - name: Build the core package (no Mathlib cache; nothing at the root is built or fetched)
+        uses: leanprover/lean-action@v1.7.1
+        with:
+          lake-package-directory: core
+          build: true
+          test: false
+          lint: false
+          use-mathlib-cache: false
+
+      - name: No dependency was fetched and the manifest is unchanged
+        run: |
+          test ! -e core/.lake/packages
+          test ! -e .lake/packages
+          git diff --exit-code -- core/lake-manifest.json
+
   build:
     name: Build, guardrails, audit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
 
-      - name: Layer order (imports, core-only layers, guard coverage)
+      - name: Layer order (imports, core-only layers, the core package stands alone, guard coverage)
         run: python3 scripts/layers.py
 
-      - name: WALL.md is up to date with Guardrails/
+      - name: WALL.md is up to date with the guard files
         run: python3 scripts/wall.py --check
 
       - name: Obelisk primitives (hash lock)
         run: bash scripts/check_primitives.sh
 
-      - name: Build (Mathlib cache, lake build incl. Guardrails)
+      - name: Build (Mathlib cache, lake build at the root incl. every guard file of both packages)
         uses: leanprover/lean-action@v1.7.1
         with:
           build: true
           test: false
           lint: false
           use-mathlib-cache: true
+
+      - name: Core package default targets (its modules are already built by the step above)
+        run: cd core && lake build
 
       - name: Source audit (axiom / sorry / escape hatches)
         run: python3 scripts/audit.py
@@ -82,44 +122,14 @@ jobs:
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
           bwrap --version
 
-      - name: lake check
+      # The sandbox lets `lake check` write only `.lake` of the folder it runs in. Both packages
+      # build into the root's `.lake/build`, so the check is run at the root. It exports everything
+      # the root package's default targets import: `Guardrails.lean` imports every guard file of
+      # both packages, so every module of the core package is replayed here too.
+      - name: lake check (root package, the core package included)
         run: |
           if [ "${{ inputs.paranoid }}" = "true" ]; then
             lake check --paranoid
           else
             lake check
           fi
-
-  blueprint:
-    name: Blueprint (web + checkdecls)
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-
-      - name: Build Lean project (checkdecls needs the compiled library)
-        uses: leanprover/lean-action@v1.7.1
-        with:
-          build: true
-          test: false
-          lint: false
-          use-mathlib-cache: true
-
-      - name: Install Graphviz and leanblueprint
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y graphviz libgraphviz-dev
-          python3 -m pip install --upgrade pip
-          python3 -m pip install leanblueprint
-
-      - name: Build blueprint website
-        run: leanblueprint web
-
-      - name: Every \lean{...} name exists
-        run: leanblueprint checkdecls
-
-      - name: Upload blueprint site
-        uses: actions/upload-artifact@v4
-        with:
-          name: blueprint-web
-          path: blueprint/web

@@ -16,7 +16,7 @@ from . import config
 
 SUFFIXES = (".md", ".py", ".sh", ".yml", ".yaml", ".toml", ".lean", ".tex")
 SKIP = {"WALL.md", config.ARCHIVE_WALL, config.PATHS_BASELINE, "lake-manifest.json",
-        f"{config.ARCHIVE_DIR}/lake-manifest.json"}
+        f"{config.CORE_DIR}/lake-manifest.json", f"{config.ARCHIVE_DIR}/lake-manifest.json"}
 WORD = re.compile(r"[A-Za-z0-9_.][A-Za-z0-9_./-]*")
 
 

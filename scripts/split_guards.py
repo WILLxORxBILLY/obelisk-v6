@@ -6,11 +6,11 @@
 
 Before: `Guardrails/<Layer>.lean` held the entries of every module of a layer, so every landing
 appended to the same few files. After: the guard file of a module is at the mirror of its path
-(`Guardrails/ObeliskV6/Fusion/Ising.lean` for `ObeliskV6.Fusion.Ising`), imports that module and
+(`core/Guardrails/ObeliskV6/Fusion/Ising.lean` for `ObeliskV6.Fusion.Ising`), imports that module and
 nothing else, and `Guardrails.lean` imports every guard file, sorted.
 
-What it reads: every `.lean` file under `Guardrails/`. A file directly in `Guardrails/` is a
-layer file; its sections (`/-! ## Title — `path` -/` or `/-! ## `path` -/`) each name the source
+What it reads: every `.lean` file under `Guardrails/` and `core/Guardrails/` (a module's guard
+file is in the module's own package). A file directly in one of those folders is a layer file; its sections (`/-! ## Title — `path` -/` or `/-! ## `path` -/`) each name the source
 file of one module, and a layer file with no section and one import belongs to that import. A
 file deeper down is already the guard file of one module; a section in it whose header names
 another module of this repository is moved to that module's guard file. So the script can be run on a tree that
@@ -41,8 +41,6 @@ from tools.obelisk.guardgen import (ANY_SECTION, ENTRY, SECTION, preamble_of, re
 
 
 def source_exists(repo, mod):
-    if mod.split(".")[0] == config.TEST_LIB:
-        return (repo / config.TEST_DIR / config.source_of(mod)).is_file()
     return config.guard_file_of(mod) is not None and (repo / config.source_of(mod)).is_file()
 
 
@@ -82,8 +80,9 @@ def read_tree(repo):
     mods = collections.OrderedDict()
     n_read, layer_files, failures = 0, [], []
     files = [repo / g for g in config.guard_files(repo)]
-    deep = [f for f in files if f.parent != repo / config.GUARD_LIB]
-    flat = [f for f in files if f.parent == repo / config.GUARD_LIB]
+    tops = [repo / d for d in config.guard_dirs()]
+    deep = [f for f in files if f.parent not in tops]
+    flat = [f for f in files if f.parent in tops]
     for f in deep + flat:
         shown = f.relative_to(repo).as_posix()
         text = f.read_text()

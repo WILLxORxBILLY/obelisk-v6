@@ -1,7 +1,8 @@
 # Both sides only add lines to these, so a merge keeps both (see tools/obelisk/push.py).
+# A name with no slash matches in every folder: `Obelisk.lean` is core/Obelisk.lean.
 Guardrails/**/*.lean merge=union
 Guardrails.lean merge=union
 archive/ArchiveGuardrails/**/*.lean merge=union
-Guardrails.lean merge=union
 Obelisk.lean merge=union
 ObeliskV6.lean merge=union
+core/Guardrails/**/*.lean merge=union

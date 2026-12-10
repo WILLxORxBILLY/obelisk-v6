@@ -2,9 +2,9 @@
 
   land <Module> [...] [--rebase]   add the import, build, write guard entries and WALL.md, fast gate
   gate fast [<Module> ...]         the quick checks and a build of what changed
-  gate full                        everything for the live package; ends `check: ALL PASSED`
+  gate full                        everything for the two live packages; ends `check: ALL PASSED`
   gate archive                     build and check the archive package (archive/)
-  where [<Module> | <layer> | <words>]   the folder and guard file a new module belongs in
+  where [<Module> | <layer> | <words>]   the package, folder and guard file a module belongs in
   guardgen <Module> [...]          write guard entries into each module's own guard file
   packages                         toolchain files, option blocks and shared revisions of the packages
   paths --check | --write          tracked paths that documents and scripts name
@@ -14,7 +14,7 @@
   closed --check                   fail if a closed route lacks its bold title
   push [--allow-delete <path>] [--dry-run]   push to main only if no file on main is dropped
   certs                            list cert.toml files (stub)
-  port                             carry a branch across a file move (stub)
+  port [--dry-run]                 move files at places that moved into core/ (git mv), add missing root imports
 """
 import os, sys
 

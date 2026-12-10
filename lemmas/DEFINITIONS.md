@@ -1,6 +1,6 @@
 # Definitions ledger for the Obelisk v6 lemmas (6 Dec 2026)
 
-**Scope.** The literature terms used in the lemmas. This ledger was compiled by an AI agent on 6 Dec 2026; "I" below is that compiler. "Lemma N" follows the numbering of `lemmas/README.md`, which maps each lemma to its module under `ObeliskV6/`; line numbers such as "Lemma 2:31" refer to the lemma files as they were on 6 Dec, before they moved. Words of the primitives (two fields, boundary, interior, exterior) are defined in `Obelisk/Primitives.lean` and are not in this ledger. The terms come from the top-level `README.md`, `lemmas/README.md`, the comment and docstring text of `lemmas/Lemma0.lean`–`Lemma11.lean`, a keyword grep across those files, and the list in the commission.
+**Scope.** The literature terms used in the lemmas. This ledger was compiled by an AI agent on 6 Dec 2026; "I" below is that compiler. "Lemma N" follows the numbering of `lemmas/README.md`, which maps each lemma to its module under `ObeliskV6/`; line numbers such as "Lemma 2:31" refer to the lemma files as they were on 6 Dec, before they moved. Words of the primitives (two fields, boundary, interior, exterior) are defined in `core/Obelisk/Primitives.lean` and are not in this ledger. The terms come from the top-level `README.md`, `lemmas/README.md`, the comment and docstring text of `lemmas/Lemma0.lean`–`Lemma11.lean`, a keyword grep across those files, and the list in the commission.
 
 **Opened, not recalled.** I opened every source quoted below in this session. Quotes are verbatim from the text I extracted. PDF extraction loses typesetting, so subscripts, superscripts and arrows have been put back into plain notation. Where the extraction lost a symbol and I had to reconstruct it, the entry says so.
 
@@ -349,7 +349,7 @@ KS App. A "Braided monoidal categories", eqs. (35)–(36) (p. 40–41). The two 
 - **Lemma 10** `H1 c a b d = w b d a + c a (b+d) + w a b d − c a b − w b a d − c a d`. This is KS (35) with (X,Y,Z) = (a,b,d), s = c, h = w, written as LHS − RHS, which must be 0 in ℚ/ℤ, i.e. an integer.
 - **Lemma 10** `H2 = −w d a b + c (a+b) d − w a b d − c a d + w a d b − c b d`. This is KS (36), same substitution.
 - Lemma 5's `hexOK` has the same two expressions mod 8.
-- **Citation note.** DGNO contains no such scalar equations. The source that matches them is **KS (arXiv:1008.0654v2) App. A, eqs. (35)–(36)**, which also fixes the coboundary convention (eq. 37) used in Lemmas 0 and 8. `ObeliskV6/Cocycles/Hexagon.lean` cites DGNO §1.1 for the hexagon axioms; `OPEN.md` records that the scalar form has no citation there.
+- **Citation note.** DGNO contains no such scalar equations. The source that matches them is **KS (arXiv:1008.0654v2) App. A, eqs. (35)–(36)**, which also fixes the coboundary convention (eq. 37) used in Lemmas 0 and 8. `core/ObeliskV6/Cocycles/Hexagon.lean` cites DGNO §1.1 for the hexagon axioms; `OPEN.md` records that the scalar form has no citation there.
 
 Supporting, descriptive:
 > "These relations can be expressed by two commutative diagrams called the hexagon equations" Ki App. E.3.

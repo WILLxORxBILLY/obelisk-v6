@@ -5,8 +5,9 @@
 
 Each tree is a checkout of this repository (the new one defaults to this one). A guard entry is
 the text Lean printed (`/-- info: ... -/`), the command and the name. The guard files of a tree
-are read wherever they are under `Guardrails/`, so a tree with one guard file for each layer
-can be compared with a tree with one for each module. An entry belongs to the
+are read wherever they are under `Guardrails/` and `core/Guardrails/`, so a tree with one guard
+file for each layer can be compared with a tree with one for each module, and a tree from before
+the core package with one after it. An entry belongs to the
 archive when its name is in namespace `ObeliskV1`, `ObeliskV3` or `ObeliskV3M`. Prints the
 counts, compares the two multisets of archive entries, and lists every live entry that is only
 in one tree. Exit 0 if the archive entries are identical, 2 if not. No build needed.
@@ -18,7 +19,8 @@ ARCHIVE_NAMESPACES = ("ObeliskV1", "ObeliskV3", "ObeliskV3M")
 
 
 def entries(tree):
-    files = sorted((tree / "Guardrails").rglob("*.lean")) + \
+    files = sorted((tree / "core" / "Guardrails").rglob("*.lean")) + \
+        sorted((tree / "Guardrails").rglob("*.lean")) + \
         sorted((tree / "archive" / "ArchiveGuardrails").glob("*.lean"))
     out, n_marks = [], 0
     for f in files:
@@ -47,11 +49,12 @@ def main(argv):
     ao, lo = split(eo)
     an, ln = split(en)
     in_live_guards = sum(1 for where, e in en if where == "Guardrails")
+    in_core_guards = sum(1 for where, e in en if where == "core")
     misplaced = [e for where, e in en
                  if (where == "archive") != (e[2].split(".")[0] in ARCHIVE_NAMESPACES)]
     print(f"entries before: {no} (archive {sum(ao.values())}, live {sum(lo.values())})")
     print(f"entries after:  {nn} (archive {sum(an.values())} in archive/ArchiveGuardrails/, "
-          f"live {in_live_guards} in Guardrails/)")
+          f"live {in_core_guards} in core/Guardrails/ and {in_live_guards} in Guardrails/)")
     print(f"entries in the wrong package after: {len(misplaced)}")
     same = ao == an
     print("archive entries: " + ("IDENTICAL multiset (printed text, command and name)" if same

@@ -203,7 +203,7 @@ The three products give 24 × 24, 24 × 12 and 12 × 12, which is a second check
   `2 η(τ)⁶ = ϑ₃(2τ) ϑ₂(2τ) (ϑ₃(2τ)⁴ − ϑ₂(2τ)⁴)`. For non-product **Orbit 475**, all odd-coset
   terms cancel and the 256-codeword Ramond–Ramond numerator factors over `ℤ[A, B, Ā, B̄]` as
   `8 ((T₀₀ + T₂₂) T₀₂ − 2 T₁₁ T₁₃)² = 288 η(τ)¹² η̄(τ̄)¹²` (kernel-checked in Lean 4 core in
-  `ObeliskV6/Forms/SpinOrbit475.lean`).
+  `core/ObeliskV6/Forms/SpinOrbit475.lean`).
 - The sign of `Z₁₁` uses the paper's Ramond parity (eq. (2.8)). An Arf phase on one boundary
   reverses it.
 - Orbit 475 has small N=(4,4) at c = 12 and index 288. For a sigma model on a compact
