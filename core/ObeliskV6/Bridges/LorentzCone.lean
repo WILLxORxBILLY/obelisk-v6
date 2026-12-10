@@ -35,9 +35,9 @@ in `DualityResponse`'s basis `e₀₁, e₀₂, e₀₃, e₂₃, e₃₁, e₁�
 `A² = (z₁² + z₂² + z₃²) I`. So `Σ zᵢ Sᵢ ↦ Σ zᵢ σᵢ` carries the wedge form on self-dual 2-forms to
 `2i · sq` on traceless matrices, and `conj_keeps_sq`: conjugation by `g` with `det g = 1` keeps `sq`:
 the Lorentz group acts on the self-dual 2-forms as `SO(3, ℂ)`, the complexified traceless
-matrices of `Forms.ComplexChange`. Cited, not proved here: that this map is equivariant for the
-action of `SL(2, ℂ)` on 2-forms induced from its action on vectors by `g Q g†` (Penrose–Rindler,
-*Spinors and Space-Time* I, §3.4).
+matrices of `Forms.ComplexChange`. The equivariance of this map for the action of `SL(2, ℂ)` on
+2-forms induced from `g Q g†` is proved in `Bridges.SpinorTwoForms`: the `+i` half of `J₋`
+carries `A ↦ (g†)⁻¹ A g†`, the `−i` half carries `A ↦ g A g⁻¹`.
 
 **4. The two cones are one.** `hodge_of_det`: the Hodge star on 2-forms of a diagonal metric
 `η = diag(η₀, η₁, η₂, η₃)`, `*(e⁰ⁱ) = η₀ηᵢ e^{jk}`, `*(e^{jk}) = ηⱼηₖ e⁰ⁱ`, is exactly `J₋` for
@@ -49,7 +49,8 @@ identification of the boundary's four-dimensional space with the Hermitian forms
 `v ↦ tI + xX + yY + zZ`. The cones agree as cones (conformal classes); the scale is not fixed by either
 (`DualityResponse` §4). The caution that the derivation's cone is internal is answered exactly to
 this extent: it is the light cone of the boundary spacetime once that identification is made, and
-the identification is a choice, not a consequence.
+`Bridges.SpinorTwoForms` derives the identification from the wedge pairing and `J₋`, up to a
+Lorentz transformation, the sign of `v`, a positive scale and the orientation.
 -/
 namespace ObeliskV6.Bridges.LorentzCone
 

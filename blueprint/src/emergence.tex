@@ -356,6 +356,22 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   $S_i = e_{0i} + i e_{jk}$ span the self-dual 2-forms of $J_-$, with $S_i \wedge S_j = 2i\delta_{ij}$; $\sum z_i S_i \mapsto \sum z_i \sigma_i$ carries the wedge to $2i$ times the square of the traceless matrix, which conjugation by $\det g = 1$ keeps ($SO(3, \mathbb{C})$; equivariance cited from Penrose--Rindler). The Hodge star of $\mathrm{diag}(-1,1,1,1)$, and of $\mathrm{diag}(1,-1,-1,-1)$, is exactly $J_-$; the Euclidean star is $J_+$. So under the stated identification $v \mapsto tI + xX + yY + zZ$ the null cone of the conformal structure $J_-$ determines is the cone $\det Q = 0$, as conformal classes.
 \end{theorem}
 
+\begin{theorem}[The spinor form of the 2-forms]
+  \label{thm:em-spinor-forms}
+  \lean{ObeliskV6.Bridges.SpinorTwoForms.pair_coords, ObeliskV6.Bridges.SpinorTwoForms.dual_coords, ObeliskV6.Bridges.SpinorTwoForms.pair_lorentz, ObeliskV6.Bridges.SpinorTwoForms.dual_lorentz, ObeliskV6.Bridges.SpinorTwoForms.adj_inv, ObeliskV6.Bridges.SpinorTwoForms.penrose_rindler_minus, ObeliskV6.Bridges.SpinorTwoForms.penrose_rindler_plus, ObeliskV6.Bridges.SpinorTwoForms.phiPlus_J, ObeliskV6.Bridges.SpinorTwoForms.phiMinus_J}
+  \leanok
+  \uses{thm:em-light-cone}
+  For Hermitian forms $P = \mathrm{herm}(v)$, $Q = \mathrm{herm}(w)$: $P\,\mathrm{adj}\,Q - Q\,\mathrm{adj}\,P = -2\sum(p_i + i q_i)\sigma_i$ and $\mathrm{adj}\,P\,Q - \mathrm{adj}\,Q\,P = 2\sum(p_i - i q_i)\sigma_i$, with $(p, q)$ the components of $v \wedge w$. Under $Q \mapsto g Q g^\dagger$ the first is conjugated by $g$ and the second by $(g^\dagger)^{-1}$, times $\overline{\det g}$ and $\det g$. So the $-i$ half of $J_-$ carries $A \mapsto g A g^{-1}$ and the $+i$ half carries $A \mapsto (g^\dagger)^{-1} A g^\dagger$: the step cited from Penrose--Rindler is a theorem.
+\end{theorem}
+
+\begin{theorem}[What the 2-form data fixes]
+  \label{thm:em-spinor-fixes}
+  \lean{ObeliskV6.Bridges.SpinorTwoForms.phiPlus_anticomm, ObeliskV6.Bridges.SpinorTwoForms.nilpotent_null, ObeliskV6.Bridges.SpinorTwoForms.lambda_two_id, ObeliskV6.Bridges.SpinorTwoForms.center, ObeliskV6.Bridges.SpinorTwoForms.lorentz_scalar, ObeliskV6.Bridges.SpinorTwoForms.parity_herm, ObeliskV6.Bridges.SpinorTwoForms.parity_swaps}
+  \leanok
+  \uses{thm:em-spinor-forms}
+  The square of the traceless matrices is $B(F, G) = -(F \wedge J_- G) - i (F \wedge G)$, built from the wedge and $J_-$ alone; its null elements are the nilpotent matrices $A$, and $A A^\dagger$ is a future null form. A linear map with $L v \wedge L w = v \wedge w$ for all $v, w$ is $\pm 1$; a matrix commuting with $X$ and $Z$ is scalar and acts as a positive scale; space inversion $\mathrm{adj}$ exchanges the two halves. So the identification $v \mapsto tI + xX + yY + zZ$ is fixed by the wedge and $J_-$ up to a Lorentz transformation, the sign of $v$, a positive scale and the orientation.
+\end{theorem}
+
 \section{Many cells: the gapped boundaries as maximal sets of dualities}
 
 \begin{theorem}[The words on $n$ cells and their form]

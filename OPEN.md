@@ -281,9 +281,15 @@ says the same.
   `diag(−1, 1, 1, 1)` (equally `diag(1, −1, −1, −1)`, the signature of `det`) is `DualityResponse`'s
   `J₋`, so its light cone is `det Q = 0` under the stated identification `v ↦ tI + xX + yY + zZ`, as
   conformal classes (`Bridges.LorentzCone`). The self-dual 2-forms are the traceless complex
-  matrices with their square (`SO(3, ℂ)`); the equivariance is cited (Penrose–Rindler I §3.4).
-  **Next:** prove that equivariance for the induced action on 2-forms in Lean; derive the
-  identification from the sandwich's Lagrangian rather than choose it.
+  matrices with their square (`SO(3, ℂ)`). The equivariance is proved: `P adj Q − Q adj P` is
+  `−2 Σ (p + iq) σ` for the 2-form `(p, q)` of `v ∧ w` and is conjugated by `g`, while
+  `adj P Q − adj Q P` is `2 Σ (p − iq) σ` and is conjugated by `(g†)⁻¹`; so the two halves of `J₋`
+  are the two spinor representations. The identification is derived from the wedge and `J₋`: the
+  square of the traceless matrices is `−(F ∧ J₋G) − i (F ∧ G)`, nilpotents give the null rays,
+  `Λ²L = 1` forces `L = ±1`, and what is left free is a Lorentz transformation, the sign of `v`, a
+  positive scale and the orientation (which half goes with `g`; space inversion swaps them)
+  (`Bridges.SpinorTwoForms`). **Next:** fix the orientation from the sandwich (the sign of the
+  braiding, or of `S` versus `S⁻¹`), and the scale from a second datum beyond the response.
 
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field

@@ -530,6 +530,26 @@ def cert_relational():
           f"even-Y ones per component; directed control 35, Y1 I2 Y3 hidden")
 
 
+from fractions import Fraction as Fr
+
+
+class GQr:
+    """Gaussian rational re + i im, exact."""
+    def __init__(self, re, im=0):
+        self.re, self.im = Fr(re), Fr(im)
+    def __add__(self, o): return GQr(self.re + o.re, self.im + o.im)
+    def __sub__(self, o): return GQr(self.re - o.re, self.im - o.im)
+    def __mul__(self, o):
+        o = o if isinstance(o, GQr) else GQr(o)
+        return GQr(self.re * o.re - self.im * o.im, self.re * o.im + self.im * o.re)
+    __rmul__ = __mul__
+    def __neg__(self): return GQr(-self.re, -self.im)
+    def __eq__(self, o):
+        o = o if isinstance(o, GQr) else GQr(o)
+        return self.re == o.re and self.im == o.im
+    def conjugate(self): return GQr(self.re, -self.im)
+
+
 def cert_lorentz():
     """Lean: ObeliskV6.Bridges.LorentzCone. Exact Gaussian-rational (Fraction) check: for sample g with
     det g = 1, Q -> g Q g^dagger keeps Hermiticity and det, and -g acts as g; the Hodge star of
@@ -537,22 +557,7 @@ def cert_lorentz():
     null forms w w^dagger have det 0 and t >= 0. Control: det g = 2 scales det by |2|^2 = 4."""
     from fractions import Fraction as Fr
 
-    class G:
-        """Gaussian rational re + i im, exact."""
-        def __init__(self, re, im=0):
-            self.re, self.im = Fr(re), Fr(im)
-        def __add__(self, o): return G(self.re + o.re, self.im + o.im)
-        def __sub__(self, o): return G(self.re - o.re, self.im - o.im)
-        def __mul__(self, o):
-            o = o if isinstance(o, G) else G(o)
-            return G(self.re * o.re - self.im * o.im, self.re * o.im + self.im * o.re)
-        __rmul__ = __mul__
-        def __neg__(self): return G(-self.re, -self.im)
-        def __eq__(self, o):
-            o = o if isinstance(o, G) else G(o)
-            return self.re == o.re and self.im == o.im
-        def conjugate(self): return G(self.re, -self.im)
-    C = G
+    C = GQr
 
     def mul(A, B):
         return [[A[i][0] * B[0][j] + A[i][1] * B[1][j] for j in range(2)] for i in range(2)]
@@ -606,6 +611,63 @@ def cert_lorentz():
           f"{nulls} null forms w w^dagger")
 
 
+def cert_spinor():
+    """Lean: ObeliskV6.Bridges.SpinorTwoForms. For sample v, w and g with det g = 1 (exact
+    Gaussian rationals): P adj Q - Q adj P = -2 sum (p + i q) sigma and adj P Q - adj Q P =
+    2 sum (p - i q) sigma for the 2-form (p, q) of v ^ w; the first transforms by g . g^-1, the
+    second by (g^dagger)^-1 . g^dagger. Control: diag(1, 1, 1, -1) changes some v ^ w, and -1 changes
+    none (Lambda^2 L = 1 only for L = +-1 among the diagonal sign maps)."""
+    C = GQr
+    def mul(A, B):
+        return [[A[i][0] * B[0][j] + A[i][1] * B[1][j] for j in range(2)] for i in range(2)]
+    def sub(A, B):
+        return [[A[i][j] - B[i][j] for j in range(2)] for i in range(2)]
+    def dag(A):
+        return [[A[j][i].conjugate() for j in range(2)] for i in range(2)]
+    def adj(A):
+        return [[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]]
+    def herm(v):
+        t, x, y, z = v
+        return [[C(t + z), C(x, -y)], [C(x, y), C(t - z)]]
+    def unherm(M):
+        return (((M[0][0] + M[1][1]) * Fr(1, 2)).re, M[1][0].re, M[1][0].im, ((M[0][0] - M[1][1]) * Fr(1, 2)).re)
+    def sig(z):
+        return [[z[2], z[0] - C(0, 1) * z[1]], [z[0] + C(0, 1) * z[1], -z[2]]]
+    def form(v, w):
+        p = [v[0] * w[i] - v[i] * w[0] for i in (1, 2, 3)]
+        q = [v[2] * w[3] - v[3] * w[2], v[3] * w[1] - v[1] * w[3], v[1] * w[2] - v[2] * w[1]]
+        return p, q
+    def scale(k, A):
+        return [[A[i][j] * k for j in range(2)] for i in range(2)]
+    def eq(A, B):
+        return all(A[i][j] == B[i][j] for i in range(2) for j in range(2))
+    gs = [[[C(1), C(2)], [C(0), C(1)]], [[C(1, 1), C(Fr(1, 2))], [C(0), C(Fr(1, 2), Fr(-1, 2))]],
+          [[C(2), C(0, 1)], [C(0, 1), C(0)]]]
+    vs = [(3, 1, 2, -1), (1, 0, 0, 0), (0, 2, -1, 5), (Fr(1, 2), 3, 0, 4)]
+    n = 0
+    for v in vs:
+        for w in vs:
+            P, Q = herm(v), herm(w)
+            p, q = form(v, w)
+            Am = sig([C(p[i], q[i]) for i in range(3)])
+            Ap = sig([C(p[i], -q[i]) for i in range(3)])
+            assert eq(sub(mul(P, adj(Q)), mul(Q, adj(P))), scale(-2, Am))
+            assert eq(sub(mul(adj(P), Q), mul(adj(Q), P)), scale(2, Ap))
+            for g in gs:
+                v2, w2 = unherm(mul(mul(g, P), dag(g))), unherm(mul(mul(g, Q), dag(g)))
+                assert eq(herm(v2), mul(mul(g, P), dag(g)))
+                p2, q2 = form(v2, w2)
+                assert eq(sig([C(p2[i], q2[i]) for i in range(3)]), mul(mul(g, Am), adj(g)))
+                assert eq(sig([C(p2[i], -q2[i]) for i in range(3)]), mul(mul(adj(dag(g)), Ap), dag(g)))
+                n += 1
+    flip = lambda v: (v[0], v[1], v[2], -v[3])
+    neg = lambda v: tuple(-c for c in v)
+    assert any(form(flip(v), flip(w)) != form(v, w) for v in vs for w in vs)
+    assert all(form(neg(v), neg(w)) == form(v, w) for v in vs for w in vs)
+    print(f"spinor: {n} (v, w, g) triples: the -i half of J_minus transforms by g . g^-1, the +i half "
+          f"by (g^dagger)^-1 . g^dagger; -1 fixes every 2-form, diag(1,1,1,-1) does not")
+
+
 def main():
     try:
         cert_swaps()
@@ -617,6 +679,7 @@ def main():
         cert_many_cells()
         cert_relational()
         cert_lorentz()
+        cert_spinor()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1
