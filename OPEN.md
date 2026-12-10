@@ -2692,6 +2692,17 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   bit does not bound the worst-case recovery. Witness: `A = P(Q₊ − Q₋)P = diag(1, 0, …, 0)` on a
   code of rank `r` gains `1 − 1/r` bits (`0.9999` at `r = 10⁴`), yet its optimal recovery error stays
   `(1 − 1/√2)/2 ≈ 0.146`. What holds: exact one bit on a faithful state is exact (`P Q± P = ½ P`).
+- **The classical-memory invariant as the causal action.** BM-012's pencil invariant
+  `𝓘(A, B) = tr([A, B]²) / (2 det(B − A))` is not, in general, the causal action
+  `L = ½ max(q, 0)` of `Analysis.Information.CausalAction` (`[A, B]² = qI`), nor `q`, nor `2L`.
+  Witness: a commuting pair has `𝓘 = q = 0`, yet Finster's action on the spectrum of `AB` is `200`
+  (`[[2, 1], [0, 3]]` and its square plus `I`); and the BM-012 path at `π` uniform, `s = 1`,
+  `z = (1/4, 1/2)` has `𝓘 = 1`, `q = −3/16`, `L = 0`. What holds is the join
+  `Bridges.Information.MemoryInvariant`: the two read one commutator square,
+  `q = 𝓘 · det(B − A)`. On dualities `𝓘 = 2(1 + g)` and `q = 𝓘(𝓘 − 4)`, so the action is
+  `½ max(𝓘(𝓘 − 4), 0)`. On rank-one projectors `𝓘 = tr(PQ)`, the transition probability. The
+  realizable regime `det(B − A) < 0 < 𝓘` has `q < 0`. Exact replay:
+  `engine/information/memory_vs_action.py`.
 
 ### Further checkable statements (from a literature pass on causal fermion systems)
 - For `n = 1`, `H = ℂ²`: `F = {x : det x ≤ 0}`; the lightlike class is empty.
