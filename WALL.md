@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9314 theorems, 3087 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9315 theorems, 3087 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -74563,4 +74563,15 @@ Definitions locked: `recouplingOf`, `axisOp`, `mirrorOne`, `mirrorAxis`, `pairRo
   ```lean
   Obelisk.Substrate.exists_coprime_between (n : ℕ) (hn : 5 ≤ n) (h6 : n ≠ 6) (h10 : n ≠ 10) :
     ∃ (j : ℕ), j.Coprime n ∧ n < 3 * j ∧ 2 * j < n
+  ```
+
+### ObeliskV6.Analysis.Substrate.PairingOrder
+`ObeliskV6/Analysis/Substrate/PairingOrder.lean`
+- `Obelisk.Substrate.cos_rational_angle_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cos_rational_angle_ne (n : ℕ) (hn : 5 ≤ n) (h6 : n ≠ 6) (h10 : n ≠ 10) (a b : ℕ) (hb : 0 < b) :
+    Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ)) * (1 + Real.cos (2 * Real.pi / (↑n : ℝ))) +
+        Real.cos (2 * Real.pi / (↑n : ℝ)) ≠
+      0
   ```

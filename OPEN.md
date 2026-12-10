@@ -47,12 +47,14 @@ header says the same.
   the rotation angle is `2 − 16(1 + t)/(2 + t)²` (`mirror_trace_identity`), which exceeds 2 when
   `−2 < t < −1` (`two_lt_of_lt_neg_one`); and for every `n ≥ 5` other than 6 and 10 some `j`
   coprime to `n` has `n/3 < j < n/2` (`exists_coprime_between`).
-  **Next theorem:** for `d² = 2 + 2cos(2π/(k + 2))` and every `k ≥ 3` the product of the two
-  mirrors has infinite order, so in this family only the Ising line gives the cone a finite
-  symmetry. `exact over Q at sizes` `k = 3..40` and `46, 58` (`~/Developer/lean-push/pairing-mirrors`,
-  a claim found by the conjecturer bot and run at levels it did not use). What is left to write in
-  Lean: a number `2cos` of a rational angle has no conjugate above 2; then the pieces above give it
-  for every `n = k + 2` except 6 and 10, where `y = −14/9` and `−6/5` are not algebraic integers.
+  **Proved** (`Analysis.Substrate.PairingOrder`, `cos_rational_angle_ne`): for `d² = 2 + 2cos(2π/n)`
+  and every `n ≥ 5` other than 6 and 10, the cosine of the angle between the two mirrors is not the
+  cosine of any rational multiple of `π`. So at every level `k = n − 2 ≥ 3` other than 4 and 8 the
+  two mirrors generate no finite group. First found by exact computation at `k = 3..40, 46, 58`
+  (`~/Developer/lean-push/pairing-mirrors`, the conjecturer bot's claim, run at levels it did not
+  use). **Next:** the levels `k = 4, 8`, where the cosine of the double angle is `−7/9` and `−3/5`
+  (rational and not in `{0, ±1/2, ±1}`); and the same statement as "no power of `pairRotation` is
+  the identity". With those, in this family only the Ising line gives the cone a finite symmetry.
 
 ## About the primitives
 - `Obelisk.Readings.CellPermanent` and `CellRadical` prove that on tables of total zero on the
@@ -130,9 +132,9 @@ header says the same.
   entropy. That the loss is the entropy the fold adds is the standard qubit identity, not a
   theorem here. The two numeric values (`0.143156` and `0.176398` bits) are a check in the module
   header, not theorems.
-- `Analysis.Substrate` (17 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+- `Analysis.Substrate` (18 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
   `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
-  `PrimitivesBridge`, `Necessity`, `BoundarySymmetry`, `PairingSpace`, `PairingMirrors`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
+  `PrimitivesBridge`, `Necessity`, `BoundarySymmetry`, `PairingSpace`, `PairingMirrors`, `PairingOrder`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
   `QuadraticLaw E` (`x² = 2τ(x)x − q(x)e`), it proves `u ∘ v ∈ ℝ e` on `ker τ`,
   positive-definiteness of the trace bilinear form, operator-trace identity
   `Tr(L_{x ∘ y}) = dim E · metric` (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`,
