@@ -73,8 +73,9 @@ says the same.
   not proved: the dimension of the pairing space, the recoupling matrix `recouplingOf d s`, and
   that the lines with `d = 2cos(π/n)` exist. The assignment `X ↦ d · chanOne` gives the rule
   `X ⊗ X = 1 + Y` and the dimensions; it is not a map of the whole fusion ring of the line.
-  **Next:** the levels `n = 6, 10` and the infinite order of the rotation in terms of
-  `twoChanDim` (with `PairingInfinite` when it lands).
+  With `PairingInfinite`: the same for every `n ≥ 5` (`twoChanAxis_not_rational_all`), and no
+  positive number of applications of the product of the two mirrors is the identity
+  (`twoChanDim_pairRotation_iterate_ne_id`).
 
 - The two pairing mirrors (`Analysis.Substrate.PairingMirrors`): for a line with two fusion
   channels and quantum dimension `d`, each way of pairing four endpoints gives a mirror of the emergent boundary,
@@ -89,9 +90,18 @@ says the same.
   cosine of any rational multiple of `π`. So at every level `k = n − 2 ≥ 3` other than 4 and 8 the
   two mirrors generate no finite group. First found by exact computation at `k = 3..40, 46, 58`
   (`~/Developer/lean-push/pairing-mirrors`, the conjecturer bot's claim, run at levels it did not
-  use). **Next:** the levels `k = 4, 8`, where the cosine of the double angle is `−7/9` and `−3/5`
-  (rational and not in `{0, ±1/2, ±1}`); and the same statement as "no power of `pairRotation` is
-  the identity". With those, in this family only the Ising line gives the emergent boundary a finite symmetry.
+  use). **Proved for every `n ≥ 5`** (`Analysis.Substrate.PairingInfinite`): the two levels left out,
+  `n = 6` and `n = 10`, by Niven's theorem of Mathlib (the cosine is `−1/3` at `n = 6`; at
+  `n = 10` the cosine of the double angle is `−3/5`) (`cos_rational_angle_ne_six`,
+  `cos_rational_angle_ne_ten`, `cos_rational_angle_ne_all`); and the statement on the operator: no
+  positive power of the product of the two mirrors is the identity of `Spin3`
+  (`pairRotation_iterate_ne_id`; in the group of linear equivalences,
+  `pairRotationEquiv_pow_ne_one`, `orderOf_pairRotationEquiv`). Both mirrors are involutions and
+  automorphisms of `spin3Law`, the first conjugates their product to its inverse
+  (`mirrorOne_conj_pairRotation`), and the subgroup they generate is infinite
+  (`pairingMirrors_closure_infinite`). So in this family the levels with a finite group of
+  pairing mirrors are `n = 3` (one channel) and `n = 4` (the Ising line). Not written: the
+  isomorphism of that subgroup with `DihedralGroup 0`.
 - The Ising half-turn (`Analysis.Substrate.PairingHalfTurn`): the product of the two Ising pairing
   mirrors is `x ↦ 2 τ(x) e − x` on the law, and an element times its image is `q(x) e`
   (`pairRotation_ising_eq_conj`, `mul_pairRotation_ising`). It exchanges the projectors onto the
@@ -197,9 +207,9 @@ says the same.
   entropy. That the loss is the entropy the fold adds is the standard qubit identity, not a
   theorem here. The two numeric values (`0.143156` and `0.176398` bits) are a check in the module
   header, not theorems.
-- `Analysis.Substrate` (18 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+- `Analysis.Substrate` (20 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
   `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
-  `PrimitivesBridge`, `Necessity`, `BoundarySymmetry`, `PairingSpace`, `PairingMirrors`, `PairingOrder`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
+  `PrimitivesBridge`, `Necessity`, `BoundarySymmetry`, `PairingSpace`, `PairingMirrors`, `PairingOrder`, `PairingHalfTurn`, `PairingInfinite`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
   `QuadraticLaw E` (`x² = 2τ(x)x − q(x)e`), it proves `u ∘ v ∈ ℝ e` on `ker τ`,
   positive-definiteness of the trace bilinear form, operator-trace identity
   `Tr(L_{x ∘ y}) = dim E · metric` (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`,

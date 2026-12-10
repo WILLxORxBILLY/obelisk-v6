@@ -1,10 +1,11 @@
-import ObeliskV6.Analysis.Substrate.PairingOrder
+import ObeliskV6.Analysis.Substrate.PairingInfinite
 import ObeliskV6.Analysis.Substrate.PrimitivesBridge
 
 /-!
 # The invariants as operators on the pairing space, for any line with two fusion channels
 
-Follows `PrimitivesBridge`, `PairingSpace`, `PairingMirrors` and `PairingOrder`. No new structure
+Follows `PrimitivesBridge`, `PairingSpace`, `PairingMirrors`, `PairingOrder` and
+`PairingInfinite`. No new structure
 on the invariants. Two joins.
 
 **1. The invariants as operator statements.** `pairingField μ p` is the point `p` of
@@ -44,7 +45,11 @@ operator that is `d² − 1` on the channel `1` and `−1` on the channel `Y`.
   real `s` with `s² = d² − 1` exists for `n ≥ 3`; `twoChanDim_four`, `n = 4` is the Ising line;
   `twoChanAxis_not_rational`, for `n ≥ 5` other than 6 and 10 the cosine `2/d² − 1` of the angle
   between the two mirrors is not the cosine of a rational multiple of `π`
-  (from `cos_rational_angle_ne`).
+  (from `cos_rational_angle_ne`); `twoChanAxis_not_rational_all`, the same for every `n ≥ 5`
+  (from `cos_rational_angle_ne_all`); `twoChanDim_pairRotation_iterate_ne_id`, for every `n ≥ 5`
+  no positive number of applications of the product of the two mirrors is the identity
+  (from `pairRotation_iterate_ne_id`). So in this family only the Ising line gives a rotation
+  of finite order.
 
 Taken from the literature, not proved here: that the pairing space of four endpoints of a line
 with two fusion channels has dimension 2; that its recoupling matrix is `recouplingOf d s` with
@@ -458,6 +463,21 @@ theorem twoChanAxis_not_rational (n : ℕ) (hn : 5 ≤ n) (h6 : n ≠ 6) (h10 : 
   have hax := twoChanAxis_cos n (by omega)
   rw [h] at hax
   exact cos_rational_angle_ne n hn h6 h10 a b hb (by linarith)
+
+/-- The same for every `n ≥ 5`, with the levels 6 and 10 of `PairingInfinite`. -/
+theorem twoChanAxis_not_rational_all (n : ℕ) (hn : 5 ≤ n) (a b : ℕ) (hb : 0 < b) :
+    2 / twoChanDim n ^ 2 - 1 ≠ Real.cos (Real.pi * a / b) := by
+  intro h
+  have hax := twoChanAxis_cos n (by omega)
+  rw [h] at hax
+  exact cos_rational_angle_ne_all n hn a b hb (by linarith)
+
+/-- **In the family `d = 2cos(π/n)`, for every `n ≥ 5`, no positive number of applications of
+the product of the two pairing mirrors is the identity.** -/
+theorem twoChanDim_pairRotation_iterate_ne_id (n : ℕ) (hn : 5 ≤ n) (s : ℝ)
+    (hs : s ^ 2 = twoChanDim n ^ 2 - 1) (k : ℕ) (hk : 0 < k) :
+    (pairRotation (2 / twoChanDim n ^ 2 - 1) (2 * s / twoChanDim n ^ 2))^[k] ≠ id :=
+  pairRotation_iterate_ne_id n hn (twoChanDim n) s (twoChanDim_sq n) hs k hk
 
 end
 

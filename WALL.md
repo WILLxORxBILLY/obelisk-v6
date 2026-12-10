@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9503 theorems, 3175 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9529 theorems, 3179 definitions locked, 4 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 Theorems by part. A theorem here is any proved statement, including short helper steps, so
 one result is often many entries.
@@ -21,7 +21,7 @@ one result is often many entries.
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1662 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 402 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 355 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 381 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 131 |
 | Archive, kept checked: the Lean of obelisk v1 (`Analysis/V1/`) | 5814 |
 | Archive, kept checked: the Lean of obelisk-v3 (`Analysis/V3/`) | 939 |
@@ -75471,6 +75471,173 @@ Definitions locked: `recouplingOf`, `axisOp`, `mirrorOne`, `mirrorAxis`, `pairRo
       p.r = 0
   ```
 
+### ObeliskV6.Analysis.Substrate.PairingInfinite
+`ObeliskV6/Analysis/Substrate/PairingInfinite.lean`
+Definitions locked: `spinRot`, `mirrorOneEquiv`, `mirrorAxisEquiv`, `pairRotationEquiv`.
+- `Obelisk.Substrate.cos_rational_angle_ne_six` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cos_rational_angle_ne_six (a b : ℕ) :
+    Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ)) * (1 + Real.cos (2 * Real.pi / (↑6 : ℝ))) +
+        Real.cos (2 * Real.pi / (↑6 : ℝ)) ≠
+      0
+  ```
+- `Obelisk.Substrate.cos_rational_angle_ne_ten` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cos_rational_angle_ne_ten (a b : ℕ) :
+    Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ)) * (1 + Real.cos (2 * Real.pi / (↑10 : ℝ))) +
+        Real.cos (2 * Real.pi / (↑10 : ℝ)) ≠
+      0
+  ```
+- `Obelisk.Substrate.cos_rational_angle_ne_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cos_rational_angle_ne_all (n : ℕ) (hn : 5 ≤ n) (a b : ℕ) (hb : 0 < b) :
+    Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ)) * (1 + Real.cos (2 * Real.pi / (↑n : ℝ))) +
+        Real.cos (2 * Real.pi / (↑n : ℝ)) ≠
+      0
+  ```
+- `Obelisk.Substrate.spinRot_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinRot_add (φ ψ : ℝ) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.spinRot φ (Obelisk.Substrate.spinRot ψ x) = Obelisk.Substrate.spinRot (φ + ψ) x
+  ```
+- `Obelisk.Substrate.spinRot_iterate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.spinRot_iterate (φ : ℝ) (k : ℕ) (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.spinRot φ)^[k] x = Obelisk.Substrate.spinRot ((↑k : ℝ) * φ) x
+  ```
+- `Obelisk.Substrate.pairRotation_eq_spinRot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_eq_spinRot (θ : ℝ) :
+    Obelisk.Substrate.pairRotation (Real.cos θ) (Real.sin θ) = Obelisk.Substrate.spinRot (2 * θ)
+  ```
+- `Obelisk.Substrate.cos_rational_of_pairRotation_iterate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cos_rational_of_pairRotation_iterate (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (k : ℕ) (hk : 0 < k)
+    (hid : (Obelisk.Substrate.pairRotation u v)^[k] = id) : ∃ (a : ℕ), Real.cos (Real.pi * (↑a : ℝ) / (↑k : ℝ)) = u
+  ```
+- `Obelisk.Substrate.mirror_axis_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirror_axis_unit (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    (2 / d ^ 2 - 1) ^ 2 + (2 * s / d ^ 2) ^ 2 = 1
+  ```
+- `Obelisk.Substrate.pairRotation_iterate_ne_id` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotation_iterate_ne_id (n : ℕ) (hn : 5 ≤ n) (d s : ℝ)
+    (hd : d ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑n : ℝ))) (hs : s ^ 2 = d ^ 2 - 1) (k : ℕ) (hk : 0 < k) :
+    (Obelisk.Substrate.pairRotation (2 / d ^ 2 - 1) (2 * s / d ^ 2))^[k] ≠ id
+  ```
+- `Obelisk.Substrate.mirrorOne_mirrorOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorOne_mirrorOne (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.mirrorOne (Obelisk.Substrate.mirrorOne x) = x
+  ```
+- `Obelisk.Substrate.mirrorAxis_mirrorAxis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorAxis_mirrorAxis (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.mirrorAxis u v (Obelisk.Substrate.mirrorAxis u v x) = x
+  ```
+- `Obelisk.Substrate.mirrorOneEquiv_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorOneEquiv_apply (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.mirrorOneEquiv : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x =
+      Obelisk.Substrate.mirrorOne x
+  ```
+- `Obelisk.Substrate.mirrorAxisEquiv_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorAxisEquiv_apply (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.mirrorAxisEquiv u v h : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x =
+      Obelisk.Substrate.mirrorAxis u v x
+  ```
+- `Obelisk.Substrate.pairRotationEquiv_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotationEquiv_apply (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.pairRotationEquiv u v h : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x =
+      Obelisk.Substrate.pairRotation u v x
+  ```
+- `Obelisk.Substrate.mirrorOneEquiv_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorOneEquiv_mul_self : Obelisk.Substrate.mirrorOneEquiv * Obelisk.Substrate.mirrorOneEquiv = 1
+  ```
+- `Obelisk.Substrate.mirrorAxisEquiv_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorAxisEquiv_mul_self (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    Obelisk.Substrate.mirrorAxisEquiv u v h * Obelisk.Substrate.mirrorAxisEquiv u v h = 1
+  ```
+- `Obelisk.Substrate.mirrorOneEquiv_isAut` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorOneEquiv_isAut :
+    Obelisk.Substrate.IsAut Obelisk.Substrate.spin3Law Obelisk.Substrate.mirrorOneEquiv
+  ```
+- `Obelisk.Substrate.mirrorAxisEquiv_isAut` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorAxisEquiv_isAut (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    Obelisk.Substrate.IsAut Obelisk.Substrate.spin3Law (Obelisk.Substrate.mirrorAxisEquiv u v h)
+  ```
+- `Obelisk.Substrate.pairRotationEquiv_mem_aut` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotationEquiv_mem_aut (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    Obelisk.Substrate.pairRotationEquiv u v h ∈ Obelisk.Substrate.autSubgroup Obelisk.Substrate.spin3Law
+  ```
+- `Obelisk.Substrate.mirrorOne_conj_pairRotation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.mirrorOne_conj_pairRotation (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    Obelisk.Substrate.mirrorOneEquiv * Obelisk.Substrate.pairRotationEquiv u v h * Obelisk.Substrate.mirrorOneEquiv =
+      (Obelisk.Substrate.pairRotationEquiv u v h)⁻¹
+  ```
+- `Obelisk.Substrate.pairRotationEquiv_pow_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotationEquiv_pow_apply (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (k : ℕ) (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.pairRotationEquiv u v h ^ k : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x =
+      (Obelisk.Substrate.pairRotation u v)^[k] x
+  ```
+- `Obelisk.Substrate.pairRotationEquiv_pow_ne_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairRotationEquiv_pow_ne_one (n : ℕ) (hn : 5 ≤ n) (d s : ℝ) (hd0 : d ≠ 0)
+    (hd : d ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑n : ℝ))) (hs : s ^ 2 = d ^ 2 - 1) (k : ℕ) (hk : 0 < k) :
+    Obelisk.Substrate.pairRotationEquiv (2 / d ^ 2 - 1) (2 * s / d ^ 2) ⋯ ^ k ≠ 1
+  ```
+- `Obelisk.Substrate.orderOf_pairRotationEquiv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.orderOf_pairRotationEquiv (n : ℕ) (hn : 5 ≤ n) (d s : ℝ) (hd0 : d ≠ 0)
+    (hd : d ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑n : ℝ))) (hs : s ^ 2 = d ^ 2 - 1) :
+    orderOf (Obelisk.Substrate.pairRotationEquiv (2 / d ^ 2 - 1) (2 * s / d ^ 2) ⋯) = 0
+  ```
+- `Obelisk.Substrate.pairingMirrors_closure_infinite` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingMirrors_closure_infinite (n : ℕ) (hn : 5 ≤ n) (d s : ℝ) (hd0 : d ≠ 0)
+    (hd : d ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑n : ℝ))) (hs : s ^ 2 = d ^ 2 - 1) :
+    Subgroup.closure
+          {Obelisk.Substrate.mirrorOneEquiv, Obelisk.Substrate.mirrorAxisEquiv (2 / d ^ 2 - 1) (2 * s / d ^ 2) ⋯} ≤
+        Obelisk.Substrate.autSubgroup Obelisk.Substrate.spin3Law ∧
+      (↑(Subgroup.closure
+              {Obelisk.Substrate.mirrorOneEquiv, Obelisk.Substrate.mirrorAxisEquiv (2 / d ^ 2 - 1) (2 * s / d ^ 2) ⋯}) :
+          Set (Obelisk.Substrate.Spin3 ≃ₗ[ℝ] Obelisk.Substrate.Spin3)).Infinite
+  ```
+
 ### ObeliskV6.Analysis.Substrate.PairingInvariants
 `ObeliskV6/Analysis/Substrate/PairingInvariants.lean`
 Definitions locked: `pairingField`, `pairingDir`, `boundaryProjector`, `twoChanLine`, `twoChanSecond`, `mirrorAxisLin`, `twoChanRepair`, `twoChanDim`.
@@ -76003,4 +76170,22 @@ Definitions locked: `coordForm`, `avgForm`, `haarIntegrand`, `haarForm`, `formLa
     (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ (g : G), ((ρ : G → V →ₗ[ℝ] V) g : V → V) u = v) :
     ∃ (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
       J.e = (1, 0) ∧ ∀ (x : ℝ × V), J.mul x x = (x.1 ^ 2 + N x.2 ^ 2, (2 * x.1) • x.2)
+  ```
+
+### ObeliskV6.Analysis.Substrate.PairingInvariants
+`ObeliskV6/Analysis/Substrate/PairingInvariants.lean`
+- `Obelisk.Substrate.twoChanAxis_not_rational_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanAxis_not_rational_all (n : ℕ) (hn : 5 ≤ n) (a b : ℕ) (hb : 0 < b) :
+    2 / Obelisk.Substrate.twoChanDim n ^ 2 - 1 ≠ Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ))
+  ```
+- `Obelisk.Substrate.twoChanDim_pairRotation_iterate_ne_id` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanDim_pairRotation_iterate_ne_id (n : ℕ) (hn : 5 ≤ n) (s : ℝ)
+    (hs : s ^ 2 = Obelisk.Substrate.twoChanDim n ^ 2 - 1) (k : ℕ) (hk : 0 < k) :
+    (Obelisk.Substrate.pairRotation (2 / Obelisk.Substrate.twoChanDim n ^ 2 - 1)
+          (2 * s / Obelisk.Substrate.twoChanDim n ^ 2))^[k] ≠
+      id
   ```
