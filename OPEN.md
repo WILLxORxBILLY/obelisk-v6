@@ -1075,17 +1075,18 @@ Proved:
   flat, with `β = 0`: the wrong end, as `ω` is on one cell. The normalisation of the boost
   generator is not free: the boost by `iπ` is the wedge reflection. `β = 2π` holds exactly at
   `p = e^{2π}/(1+e^{2π})` (`r = tanh π`), strictly between flat and pure, and no stabiliser state
-  attains it. The boundary of the finite construction is that `2π` is one real number per one-cell
-  cut: the vacuum's Schmidt odds `e^{2π}`, equivalently its Hilbert distance `2π` from the centre.
-  In a field theory it is forced by the spectrum condition (positive translations), which a state
-  on finitely many cells does not have. The smallest extra datum is a positive generator of
-  translations along the boost axis whose ground state restricts to the cell's state; without it
-  `2π` is a convention, and asking the vacuum to keep the duality exchange rules it out. The
-  positivity that fixes the orientation is the classical form of this datum: along the boost axis
-  it is `λ P± ≥ 0` for the null generators, with `P± ↦ a^{±2} P±` under the boost
-  (`Bridges.NullEnergy`). What separates it from the spectrum condition is positive-frequency
-  quantization and restricting the field's vacuum to the cell; given both, Bisognano–Wichmann
-  gives `2π`, and one positivity fixes the orientation and the `2π`;
+  attains it. So `2π` is one real number per one-cell cut: the vacuum's Schmidt odds `e^{2π}`,
+  equivalently its Hilbert distance `2π` from the centre (`FiniteWedge`). The datum that would fix
+  it is in hand in classical form: the positive energy that picks the orientation `J₋` is, along
+  the boost axis, `λ P± ≥ 0` for the null translation generators, with `P± ↦ a^{±2} P±` under the
+  boost (`Bridges.NullEnergy`). It is the same datum as the missing positive generator. Exactly two
+  steps separate it from the spectrum condition that forces `2π`: (a) positive-frequency
+  quantization of the field, which turns `λ P± ≥ 0` into positive spectrum of the null generators
+  and gives a vacuum; (b) restricting that vacuum to the wedge of one cell, where
+  Bisognano–Wichmann gives the boost at `β = 2π`, so Schmidt odds `e^{2π}` at each cut. Both
+  steps are field-theoretic: no state on finitely many cells takes them, since every stabiliser
+  state has a flat or a pure cell and the symmetric vacuum is flat (`VacuumWords`, `FiniteWedge`).
+  Given both, one positivity fixes the orientation and the `2π`;
   (ii) a link from the crossing count of a cut to the area of a cut of the light cone (a volume or
   clock normalisation that sets the trace); (iii) an entropy whose stationarity under variations of
   the boundary state gives a field equation; (iv) done up to the two facts about words, which are
