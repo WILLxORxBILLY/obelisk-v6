@@ -110,6 +110,7 @@ import Obelisk.Readings.Games.Triangle
 import Obelisk.Readings.Games.Linking
 import Obelisk.Readings.Games.Cubic
 import Obelisk.Readings.Dynamics.Selection
+import Obelisk.Readings.Games.Hypergraph
 -- The core-only layers of ObeliskV6: with them, `import Obelisk` gives the whole core package.
 import ObeliskV6.Sums
 import ObeliskV6.Cocycles.Loop
@@ -193,3 +194,4 @@ import ObeliskV6.Bridges.SharedPortShadow
 import ObeliskV6.Bridges.SpinBoundary
 import ObeliskV6.Bridges.RelationalCoordinate
 import ObeliskV6.Bridges.Information.SharedSeed
+import ObeliskV6.Bridges.Games.Composition

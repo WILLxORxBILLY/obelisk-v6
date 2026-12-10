@@ -1,0 +1,10 @@
+{
+ "config_checks": 120,
+ "config_failures": 0,
+ "populations": 6195,
+ "rest_mismatch": 0,
+ "rosenthal_failures": 0,
+ "rosenthal_moves": 1272800,
+ "uniform_rest": 95,
+ "with_three_port_agents": 5810
+}

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3991 theorems, 2248 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4017 theorems, 2264 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,10 +24,10 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
-| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1798 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1105 |
+| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1805 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1117 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 382 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 389 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -17231,6 +17231,73 @@ Definitions locked: `selF`, `f1`, `f2`, `fbar`, `sel`.
           ∀ (x : Rat), g (g x) = Obelisk.Readings.Dynamics.Selection.sel (-1 / 4) 1 1 (-1 / 4) x
   ```
 
+### Obelisk.Readings.Games.Hypergraph
+`core/Obelisk/Readings/Games/Hypergraph.lean`
+Definitions locked: `share`, `wdeg`, `ucost`.
+- `Obelisk.Games.config_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.config_one (a b c d : Obelisk.ExteriorField.Port Rat) :
+    Obelisk.Games.triple (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := a, q := c })
+        (Obelisk.Games.el { p := a, q := d }) =
+      0
+  ```
+- `Obelisk.Games.config_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.config_two (a b c : Obelisk.ExteriorField.Port Rat) (hab : Obelisk.ExteriorField.bracket a b ≠ 0)
+    (hbc : Obelisk.ExteriorField.bracket b c ≠ 0) (hca : Obelisk.ExteriorField.bracket c a ≠ 0) :
+    Obelisk.Games.triple (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := b, q := c })
+        (Obelisk.Games.el { p := c, q := a }) ≠
+      0
+  ```
+- `Obelisk.Games.config_both_meet` (axioms: propext)
+
+  ```lean
+  Obelisk.Games.config_both_meet {P : Type} (a b c d : P) (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) :
+    have A := { p := a, q := b, ne := hab };
+    have B := { p := a, q := c, ne := hac };
+    have C := { p := a, q := d, ne := had };
+    have B' := { p := b, q := c, ne := hbc };
+    have C' := { p := c, q := a, ne := ⋯ };
+    (A.Meet B ∧ B.Meet C ∧ C.Meet A) ∧ A.Meet B' ∧ B'.Meet C' ∧ C'.Meet A
+  ```
+- `Obelisk.Games.hyper_rosenthal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.hyper_rosenthal {P : Type} [DecidableEq P] (m : Nat) (σ : Nat → P) (k : Nat) (hk : k < m) (w : P) :
+    Obelisk.Games.pot m (Obelisk.Games.update σ k w) - Obelisk.Games.pot m σ =
+      2 * (Obelisk.Games.cost m (Obelisk.Games.update σ k w) k - Obelisk.Games.cost m σ k)
+  ```
+- `Obelisk.Games.ucost_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.ucost_eq {P : Type} [DecidableEq P] (m : Nat) (k : Nat → Nat) (port : Nat → Nat → P) (i : Nat)
+    (hi : i < m) (v : P) :
+    Obelisk.Games.ucost m k port i v = Obelisk.Games.wdeg m k port v - Obelisk.Games.share k port i v
+  ```
+- `Obelisk.Games.share_own` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.share_own {P : Type} [DecidableEq P] (k : Nat → Nat) (port : Nat → Nat → P) (i r : Nat) (hr : r < k i)
+    (hnd : ∀ (r s : Nat), r < k i → s < k i → port i r = port i s → r = s) :
+    Obelisk.Games.share k port i (port i r) = 1 / (↑(k i) : Rat)
+  ```
+- `Obelisk.Games.uniform_rest_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.uniform_rest_iff {P : Type} [DecidableEq P] (m : Nat) (k : Nat → Nat) (port : Nat → Nat → P)
+    (hnd : ∀ (i r s : Nat), r < k i → s < k i → port i r = port i s → r = s) :
+    (∀ (i : Nat),
+        i < m →
+          ∀ (r s : Nat),
+            r < k i → s < k i → Obelisk.Games.ucost m k port i (port i r) = Obelisk.Games.ucost m k port i (port i s)) ↔
+      ∀ (i : Nat),
+        i < m →
+          ∀ (r s : Nat),
+            r < k i → s < k i → Obelisk.Games.wdeg m k port (port i r) = Obelisk.Games.wdeg m k port (port i s)
+  ```
+
 ## Sums
 
 ### Sums
@@ -26603,6 +26670,149 @@ Definitions locked: `tableHalves`, `msg`, `answer`, `simCount`, `crossing`.
       ObeliskV6.Bridges.Information.SharedSeed.crossing.length = 4
   ```
 
+### ObeliskV6.Bridges.Games.Composition
+`core/ObeliskV6/Bridges/Games/Composition.lean`
+Definitions locked: `m`, `ad`, `sc`, `I2`, `br`, `Xr`, `Zr`, `Jr`, `Jinv`, `frame`, `frameMat`.
+- `ObeliskV6.Bridges.Games.Composition.group_commutator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.group_commutator (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (t : Rat) :
+    ObeliskV6.Bridges.Games.Composition.m
+        (ObeliskV6.Bridges.Games.Composition.m
+          (ObeliskV6.Bridges.Games.Composition.m
+            (ObeliskV6.Bridges.Games.Composition.ad ObeliskV6.Bridges.Games.Composition.I2
+              (ObeliskV6.Bridges.Games.Composition.sc t A))
+            (ObeliskV6.Bridges.Games.Composition.ad ObeliskV6.Bridges.Games.Composition.I2
+              (ObeliskV6.Bridges.Games.Composition.sc t B)))
+          (ObeliskV6.Bridges.Games.Composition.ad ObeliskV6.Bridges.Games.Composition.I2
+            (ObeliskV6.Bridges.Games.Composition.sc (-t) A)))
+        (ObeliskV6.Bridges.Games.Composition.ad ObeliskV6.Bridges.Games.Composition.I2
+          (ObeliskV6.Bridges.Games.Composition.sc (-t) B)) =
+      ObeliskV6.Bridges.Games.Composition.ad
+        (ObeliskV6.Bridges.Games.Composition.ad
+          (ObeliskV6.Bridges.Games.Composition.ad ObeliskV6.Bridges.Games.Composition.I2
+            (ObeliskV6.Bridges.Games.Composition.sc (t * t)
+              (ObeliskV6.Bridges.Games.Composition.ad (ObeliskV6.Bridges.Games.Composition.br A B)
+                (ObeliskV6.Bridges.Games.Composition.sc (-1)
+                  (ObeliskV6.Bridges.Games.Composition.ad (ObeliskV6.Bridges.Games.Composition.m A A)
+                    (ObeliskV6.Bridges.Games.Composition.m B B))))))
+          (ObeliskV6.Bridges.Games.Composition.sc (t * t * t)
+            (ObeliskV6.Bridges.Games.Composition.ad
+              (ObeliskV6.Bridges.Games.Composition.m (ObeliskV6.Bridges.Games.Composition.ad A B)
+                (ObeliskV6.Bridges.Games.Composition.m A B))
+              (ObeliskV6.Bridges.Games.Composition.sc (-1)
+                (ObeliskV6.Bridges.Games.Composition.m (ObeliskV6.Bridges.Games.Composition.m A B)
+                  (ObeliskV6.Bridges.Games.Composition.ad A B))))))
+        (ObeliskV6.Bridges.Games.Composition.sc (t * t * t * t)
+          (ObeliskV6.Bridges.Games.Composition.m (ObeliskV6.Bridges.Games.Composition.m A B)
+            (ObeliskV6.Bridges.Games.Composition.m A B)))
+  ```
+- `ObeliskV6.Bridges.Games.Composition.exterior_compose_interior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.exterior_compose_interior :
+    ObeliskV6.Bridges.Games.Composition.m ObeliskV6.Bridges.Games.Composition.Xr ObeliskV6.Bridges.Games.Composition.Xr =
+        ObeliskV6.Bridges.Games.Composition.I2 ∧
+      ObeliskV6.Bridges.Games.Composition.m ObeliskV6.Bridges.Games.Composition.Zr
+            ObeliskV6.Bridges.Games.Composition.Zr =
+          ObeliskV6.Bridges.Games.Composition.I2 ∧
+        ObeliskV6.Bridges.Games.Composition.br ObeliskV6.Bridges.Games.Composition.Xr
+              ObeliskV6.Bridges.Games.Composition.Zr =
+            ObeliskV6.Bridges.Games.Composition.sc 2
+              (ObeliskV6.Bridges.Games.Composition.m ObeliskV6.Bridges.Games.Composition.Xr
+                ObeliskV6.Bridges.Games.Composition.Zr) ∧
+          ObeliskV6.Bridges.Games.Composition.m
+              (ObeliskV6.Bridges.Games.Composition.br ObeliskV6.Bridges.Games.Composition.Xr
+                ObeliskV6.Bridges.Games.Composition.Zr)
+              (ObeliskV6.Bridges.Games.Composition.br ObeliskV6.Bridges.Games.Composition.Xr
+                ObeliskV6.Bridges.Games.Composition.Zr) =
+            ObeliskV6.Bridges.Games.Composition.sc (-4) ObeliskV6.Bridges.Games.Composition.I2
+  ```
+- `ObeliskV6.Bridges.Games.Composition.rating_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.rating_unique {S β : Type} [Lean.Grind.CommRing β] (r s : S → β)
+    (h : ∀ (i j : S), r i - r j = s i - s j) (i0 i : S) : r i = s i + (r i0 - s i0)
+  ```
+- `ObeliskV6.Bridges.Games.Composition.symmetries_commute` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.symmetries_commute (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.Games.Composition.m
+        (ObeliskV6.Bridges.Games.Composition.m ObeliskV6.Bridges.Games.Composition.Xr
+          (ObeliskV6.Bridges.Games.Composition.m
+            (ObeliskV6.Bridges.Games.Composition.m ObeliskV6.Bridges.Games.Composition.Jr M)
+            ObeliskV6.Bridges.Games.Composition.Jinv))
+        ObeliskV6.Bridges.Games.Composition.Xr =
+      ObeliskV6.Bridges.Games.Composition.m
+        (ObeliskV6.Bridges.Games.Composition.m ObeliskV6.Bridges.Games.Composition.Jr
+          (ObeliskV6.Bridges.Games.Composition.m
+            (ObeliskV6.Bridges.Games.Composition.m ObeliskV6.Bridges.Games.Composition.Xr M)
+            ObeliskV6.Bridges.Games.Composition.Xr))
+        ObeliskV6.Bridges.Games.Composition.Jinv
+  ```
+- `ObeliskV6.Bridges.Games.Composition.lifts_anticommute_XJ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.lifts_anticommute_XJ :
+    ObeliskV6.Bridges.Games.Composition.m ObeliskV6.Bridges.Games.Composition.Xr ObeliskV6.Bridges.Games.Composition.Jr =
+      ObeliskV6.Bridges.Games.Composition.sc (-1)
+        (ObeliskV6.Bridges.Games.Composition.m ObeliskV6.Bridges.Games.Composition.Jr
+          ObeliskV6.Bridges.Games.Composition.Xr)
+  ```
+- `ObeliskV6.Bridges.Games.Composition.frame_linear` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.frame_linear (a b c v : Rat × Rat) :
+    ObeliskV6.Bridges.Games.Composition.frame a b c v =
+      ObeliskV6.Forms.HarmonicQuadruple.apply (ObeliskV6.Bridges.Games.Composition.frameMat a b c) v
+  ```
+- `ObeliskV6.Bridges.Games.Composition.frame_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.frame_det (a b c : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Bridges.Games.Composition.frameMat a b c) =
+      ObeliskV6.Forms.HarmonicQuadruple.bracket c b * ObeliskV6.Forms.HarmonicQuadruple.bracket c a *
+        ObeliskV6.Forms.HarmonicQuadruple.bracket a b
+  ```
+- `ObeliskV6.Bridges.Games.Composition.frame_a` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.frame_a (a b c : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.Same (ObeliskV6.Bridges.Games.Composition.frame a b c a)
+      ObeliskV6.Forms.HarmonicQuadruple.zero
+  ```
+- `ObeliskV6.Bridges.Games.Composition.frame_b` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.frame_b (a b c : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.Same (ObeliskV6.Bridges.Games.Composition.frame a b c b)
+      ObeliskV6.Forms.HarmonicQuadruple.infty
+  ```
+- `ObeliskV6.Bridges.Games.Composition.frame_c` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.frame_c (a b c : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.Same (ObeliskV6.Bridges.Games.Composition.frame a b c c)
+      ObeliskV6.Forms.HarmonicQuadruple.one
+  ```
+- `ObeliskV6.Bridges.Games.Composition.frame_d` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.frame_d (a b c d : Rat × Rat) :
+    ObeliskV6.Bridges.Games.Composition.frame a b c d =
+      (ObeliskV6.Bridges.Games.CrossRatio.crossDen a b c d, ObeliskV6.Bridges.Games.CrossRatio.crossNum a b c d)
+  ```
+- `ObeliskV6.Bridges.Games.Composition.same_frame_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.Composition.same_frame_iff (a b c d a' b' c' d' : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.Same (ObeliskV6.Bridges.Games.Composition.frame a b c d)
+        (ObeliskV6.Bridges.Games.Composition.frame a' b' c' d') ↔
+      ObeliskV6.Bridges.Games.CrossRatio.crossDen a b c d * ObeliskV6.Bridges.Games.CrossRatio.crossNum a' b' c' d' =
+        ObeliskV6.Bridges.Games.CrossRatio.crossNum a b c d * ObeliskV6.Bridges.Games.CrossRatio.crossDen a' b' c' d'
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -33202,4 +33412,58 @@ Definitions locked: `cond`, `cyc`, `fwd`, `bwd`, `copy`.
   ```lean
   ObeliskV6.Analysis.Information.PathChain.arrow_kept_future_lost :
     ObeliskV6.Analysis.Information.Shannon.sharedInfo ObeliskV6.Analysis.Information.PathChain.copy = Real.log 2
+  ```
+
+### ObeliskV6.Analysis.Games.Credit
+`ObeliskV6/Analysis/Games/Credit.lean`
+Definitions locked: `evenLaw`, `credit`.
+- `ObeliskV6.Analysis.Games.evenLaw_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.evenLaw_pos.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (i : ι) :
+    0 < ObeliskV6.Analysis.Games.evenLaw i
+  ```
+- `ObeliskV6.Analysis.Games.evenLaw_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.evenLaw_sum.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] :
+    ∑ i : ι, ObeliskV6.Analysis.Games.evenLaw i = 1
+  ```
+- `ObeliskV6.Analysis.Games.credit_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.credit_eq.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (p o b : ι → ℝ)
+    (hp : ∀ (i : ι), 0 < p i) (ho : ∀ (i : ι), 0 < o i) (hb : ∀ (i : ι), 0 < b i) :
+    ObeliskV6.Analysis.Games.credit p o b =
+      ObeliskV6.Analysis.Information.Shannon.relEnt p ObeliskV6.Analysis.Games.evenLaw -
+        ObeliskV6.Analysis.Information.Shannon.relEnt p b
+  ```
+- `ObeliskV6.Analysis.Games.credit_uniform_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.credit_uniform_zero.{u_1} {ι : Type u_1} [Fintype ι] (p o : ι → ℝ) :
+    ObeliskV6.Analysis.Games.credit p o ObeliskV6.Analysis.Games.evenLaw = 0
+  ```
+- `ObeliskV6.Analysis.Games.credit_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.credit_le.{u_1} {ι : Type u_1} [Fintype ι] (p o b : ι → ℝ) (hp : ∀ (i : ι), 0 < p i)
+    (ho : ∀ (i : ι), 0 < o i) (hb : ∀ (i : ι), 0 < b i) (hps : ∑ i : ι, p i = 1) (hbs : ∑ i : ι, b i = 1) :
+    ObeliskV6.Analysis.Games.credit p o b ≤ ObeliskV6.Analysis.Games.credit p o p
+  ```
+- `ObeliskV6.Analysis.Games.credit_eq_max_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.credit_eq_max_iff.{u_1} {ι : Type u_1} [Fintype ι] (p o b : ι → ℝ) (hp : ∀ (i : ι), 0 < p i)
+    (ho : ∀ (i : ι), 0 < o i) (hb : ∀ (i : ι), 0 < b i) (hps : ∑ i : ι, p i = 1) (hbs : ∑ i : ι, b i = 1) :
+    ObeliskV6.Analysis.Games.credit p o b = ObeliskV6.Analysis.Games.credit p o p ↔ b = p
+  ```
+- `ObeliskV6.Analysis.Games.credit_pos_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.credit_pos_iff.{u_1} {ι : Type u_1} [Fintype ι] [Nonempty ι] (p o b : ι → ℝ)
+    (hp : ∀ (i : ι), 0 < p i) (ho : ∀ (i : ι), 0 < o i) (hb : ∀ (i : ι), 0 < b i) :
+    0 < ObeliskV6.Analysis.Games.credit p o b ↔
+      ObeliskV6.Analysis.Information.Shannon.relEnt p b <
+        ObeliskV6.Analysis.Information.Shannon.relEnt p ObeliskV6.Analysis.Games.evenLaw
   ```

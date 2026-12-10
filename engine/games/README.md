@@ -72,3 +72,11 @@ parametrised circles the pairs separate exactly when `num · conj(den)` is real 
 264 of 400 concyclic samples have a real cross-ratio without separating; for real points
 `num · conj(den)` is the real resultant; the triple number is zero on stars and
 `−8[a,b][b,c][c,a]` on triangles over `ℚ(i)`.
+
+`hypergraph.py` (fractions only) takes every population of at most four distinct agents with two
+or three ports among five (6195 populations). It checks Rosenthal's identity on all 1272800 single
+moves; that the uniform mix rests exactly when the ports of every agent have the same weighted
+degree `Σ 1/k_j` (95 populations rest); and, for all 120 ordered choices of four distinct ports,
+that three agents through one port and three agents sharing ports pairwise meet pairwise alike
+while their triple numbers are `0` and `-8[a,b][b,c][c,a] ≠ 0`. The Lean side is
+`Obelisk.Readings.Games.Hypergraph`.

@@ -220,3 +220,29 @@ This chapter puts in order the games built on the boundary between the two field
   \uses{thm:em-complex-change, thm:em-complex-shared, thm:gm-port-graph, thm:gm-cross-ratio, thm:gm-triangle, thm:gm-cubic}
   Over $\mathbb{Q}(i)$ a port is a point of the sphere. Everything that was a ring identity survives: agents as pairs and their graph, the projective invariance of the cross-ratio, and the triangle term. The real payoffs are the real functions of $\tau = ((\chi+1)/(\chi-1))^2$, all of common interest. Two pairs of points on a sphere do not separate; four points lie on one circle exactly when the cross-ratio is real, and on it the pairs separate exactly when it is negative. Reality alone is not enough; for real ports the statement is the real linking.
 \end{theorem}
+
+\section{Hypergraphs, composition and credit}
+
+\begin{theorem}[Agents wired to any number of ports]
+  \label{thm:gm-hypergraph}
+  \lean{Obelisk.Games.config_one, Obelisk.Games.config_two, Obelisk.Games.config_both_meet, Obelisk.Games.hyper_rosenthal, Obelisk.Games.uniform_rest_iff}
+  \leanok
+  \uses{thm:gm-congestion, thm:gm-triangle}
+  Three agents through one port and three agents sharing ports pairwise meet pairwise alike, and their triple numbers are $0$ and $-8[a,b][b,c][c,a]$: the triple number keeps what the pairwise graph of agents loses. The potential $\sum_v \mathrm{load}(v)^2$ survives on hypergraphs; the uniform mix rests exactly when the ports of every agent have the same weighted degree $\sum_{j \ni v} 1/k_j$.
+\end{theorem}
+
+\begin{theorem}[Composition, obstruction and gauge]
+  \label{thm:gm-composition}
+  \lean{ObeliskV6.Bridges.Games.Composition.group_commutator, ObeliskV6.Bridges.Games.Composition.exterior_compose_interior, ObeliskV6.Bridges.Games.Composition.rating_unique, ObeliskV6.Bridges.Games.Composition.symmetries_commute, ObeliskV6.Bridges.Games.Composition.lifts_anticommute_XJ, ObeliskV6.Bridges.Games.Composition.frame_det, ObeliskV6.Bridges.Games.Composition.frame_d, ObeliskV6.Bridges.Games.Composition.same_frame_iff}
+  \leanok
+  \uses{thm:gm-cocycle, thm:gm-two-splits, thm:gm-cross-ratio, thm:em-cocycle}
+  Two moves done and undone give their commutator at second order; two exterior moves reach an interior direction. A rating is unique up to a constant (degree 0), consistent ratings exist exactly when triangle sums vanish (degree 1), and the two symmetries of a game commute on payoffs while their matrices anticommute (degree 2). The frame map of three ports sends a fourth to a point fixed by the cross-ratio alone: four ports agree up to a projective change exactly when their cross-ratios agree.
+\end{theorem}
+
+\begin{theorem}[Credit (Mathlib)]
+  \label{thm:gm-credit}
+  \lean{ObeliskV6.Analysis.Games.credit_eq, ObeliskV6.Analysis.Games.credit_uniform_zero, ObeliskV6.Analysis.Games.credit_le, ObeliskV6.Analysis.Games.credit_eq_max_iff, ObeliskV6.Analysis.Games.credit_pos_iff}
+  \leanok
+  \uses{thm:gm-kelly}
+  Credit, growth over the agent that predicts nothing, is $D(p\,\|\,u) - D(p\,\|\,b)$. A prediction that says nothing earns nothing; no prediction earns more than the true law and only it earns that much; credit is positive exactly when the prediction is closer to the outcome than the even law.
+\end{theorem}

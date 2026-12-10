@@ -652,6 +652,32 @@ Proved (`Obelisk/Readings/Games/`, core only):
   264 of 400 certified concyclic samples); `{0, ∞}` and `{1, i}` lie on no circle
   (`not_concyclic`); the three dualities' port pairs are pairwise linked on great circles
   (`octahedron_linked`). Exact certificate `engine/games/complex_ports.py`, in the full gate.
+- `Hypergraph` (**agents wired to any number of ports**; a port with several agents is one
+  attachment of all of them). The pairwise graph of agents loses information that the triple
+  number keeps: three agents through one port and three agents sharing ports pairwise meet
+  pairwise alike (`config_both_meet`) and have triple numbers `0` and `−8[a,b][b,c][c,a] ≠ 0`
+  (`config_one`, `config_two`). The potential `Σ_v load(v)²` survives unchanged
+  (`hyper_rosenthal`). **What replaces "regular"**: the uniform mix rests exactly when the ports of
+  every agent have the same weighted degree `w(v) = Σ_{j wired to v} 1/k_j` (`uniform_rest_iff`).
+  Exact certificate `engine/games/hypergraph.py` (6195 populations of 2- and 3-port agents;
+  Rosenthal on 1272800 moves; 95 at rest).
+- `ObeliskV6/Bridges/Games/Composition` (**composition and credit**, from principles about agents
+  turned into statements). *A composite can do what neither part can*: two moves done and undone
+  give the commutator at second order (`group_commutator`), and two exterior moves `X`, `Z` reach
+  the interior direction `[X, Z] = 2XZ` (`exterior_compose_interior`), while Bayes steps compose
+  within their class (`Bayes.repStep_comp`). *Three degrees of obstruction*: degree 0, a rating is
+  unique up to a constant (`rating_unique`); degree 1, the triangle criterion
+  (`Tables.gradient_iff_cocycle`); degree 2, the exchange of ports and the zero-sum/common-interest
+  transposition commute on every table (`symmetries_commute`) while the matrices `X`, `J` that carry
+  them out anticommute (`lifts_anticommute_XJ`): the sign 2-cocycle is the obstruction to lifting.
+  *Relational invariants modulo gauge*: the frame map of three ports (a projective change,
+  `frame_det`) sends them to `0, ∞, 1` and the fourth to `[den : num]` (`frame_d`); two
+  configurations land alike exactly when their cross-ratios agree (`same_frame_iff`).
+  `ObeliskV6/Analysis/Games/Credit` (Mathlib): credit (growth over the agent that predicts
+  nothing) is `D(p‖u) − D(p‖b)` (`credit_eq`); *a zero witness earns nothing*
+  (`credit_uniform_zero`); *a mismatch buys nothing*: no prediction earns more than the true law,
+  and only it earns that much (`credit_le`, `credit_eq_max_iff`); credit is positive exactly when
+  the prediction is closer to the outcome than the even law (`credit_pos_iff`).
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)
