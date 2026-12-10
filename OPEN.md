@@ -815,6 +815,21 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   transversal Hadamard it is a code symmetry acting as logical Hadamard, the `e ↔ m` exchange of
   the ℤ/2 toric code; alone it is not (`phi_alone_not_symmetry`). **Next:** every `L`, not by
   `decide`.
+- **The ladder above `n = 2`** (`Cocycles.Ladder`, `Bridges.Ladder`). Degree by degree, the class
+  of a pointed fusion `k`-category lives in `H^{k+2}`: the sign `XZ = −ZX` is a nonzero class in
+  degree 2 (`Bridges.SignedWords.omega_not_coboundary_Q`), `Cocycles.Cyclic`/`Z3` give degree 3, `Cocycles.Z2xZ2.pi`
+  degree 4 (the datum of `Bridges.TwoCategoryDatum`), and `π₅ = a₁⋯a₅/2` on `ℤ/2` is a nonzero
+  class in degree 5 (`pi5_not_coboundary_Q`), the pointed datum of a fusion 3-category. The
+  junction labels of `Forms.CodePair` anticommute exactly as `X, Z` (`junction_is_pauli`). With
+  `cos² = 1/n` for rank one in every dimension (`Bridges.SignedWords.rank_one_angle`), Ising's `N`
+  realises rung 2, `TY(ℤ/3)` rung 3, `Rep(D₄)` and `TY(ℤ/4)` rung 4, `TY(ℤ/5)` rung 5, and
+  Fibonacci and `Rep(S₃)` none (`rung_rings`). Three exterior elements: Jacobi is an identity
+  (`jacobi`); the Cartan 3-cocycle `tr(A[B,C])` (`4 det`, `triple_is_det`) vanishes for three
+  elements with a common port (`star_triple_zero`) and is `−8` for a triangle of shared ports
+  (`triangle`). **Next:** a fusion 3-category datum `(ℤ/2, π₅)` read off the boundary (which `ℤ/2`,
+  and its inclusion); the `n = 3` rung's anticommuting generators (three pairwise-anticommuting
+  involutions need `4 × 4`; their signed words form an extraspecial group whose multiplier
+  extends `sign2`); the Cartan form on `sl₃` for three exterior elements of the `n = 3` model.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
@@ -1199,6 +1214,17 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   `π = ω ⌣ σ` (`pi_eq_cup`), with `σ(c, d) = c₂d₂` the multiplier of the lift through `XZ`.
   Likewise the Klein group of `Bridges.TwoCategoryDatum` (`±1, ±Z`) is not the projective Klein
   group of the swaps (`datum_klein_not_projective`).
+- **Rank strata skip codimension two.** The proposal that the rank strata of symmetric `n × n`
+  forms give defects of every codimension fails: rank `≤ r` has codimension
+  `(n − r)(n − r + 1)/2`, so the strata have codimension 1, 3, 6, … (for `n = 2`: the boundary
+  cone, codimension 1, then the point `A`, codimension 3). Witness: `n = 2`, no stratum of
+  codimension 2. What is true: the signature strata `(p, q)` are ordered by `p ≤ p'`, `q ≤ q'`
+  (each is in the closure of the next by `diag(…, s, …)` with `s → 0`); codimension-2 defects
+  need another source.
+- **Jacobi gives no associator.** The proposal that the Jacobi identity restricted to the strata
+  is where a 3-cocycle enters fails: Jacobi holds identically (`Bridges.Ladder.jacobi`). What is
+  true: the Cartan 3-cocycle `tr(A[B,C])` is the degree-3 datum of three elements; it is zero on
+  a star of shared ports and nonzero on a triangle (`star_triple_zero`, `triangle`).
 - **Overlaps to tell the region from a cylinder.** Overlaps cannot tell the closed region `C` from a cylinder: a volume-preserving cylinder twin `(r, D) ↦ (R r/D, D³/3R²)`
   reproduces them. Geometry enters only through gradients.
 - **Geometry as the source of memory.** Geometry does not force memory; endpoint-only transport is a flat cocycle.

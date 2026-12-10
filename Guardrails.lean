@@ -159,6 +159,7 @@ import Guardrails.ObeliskV6.Bridges.Information.FoldDefect
 import Guardrails.ObeliskV6.Bridges.IsingExchange
 import Guardrails.ObeliskV6.Bridges.JunctionPair
 import Guardrails.ObeliskV6.Bridges.KramersWannierSeams
+import Guardrails.ObeliskV6.Bridges.Ladder
 import Guardrails.ObeliskV6.Bridges.Meridian
 import Guardrails.ObeliskV6.Bridges.MirrorFusion
 import Guardrails.ObeliskV6.Bridges.PermanentBridge
@@ -174,6 +175,7 @@ import Guardrails.ObeliskV6.Cited.ZSMV
 import Guardrails.ObeliskV6.Cocycles.BraidedZ2
 import Guardrails.ObeliskV6.Cocycles.Cyclic
 import Guardrails.ObeliskV6.Cocycles.Hexagon
+import Guardrails.ObeliskV6.Cocycles.Ladder
 import Guardrails.ObeliskV6.Cocycles.Loop
 import Guardrails.ObeliskV6.Cocycles.OrderThree
 import Guardrails.ObeliskV6.Cocycles.SpinRing

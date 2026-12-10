@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3455 theorems, 1865 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3464 theorems, 1887 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1752 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 726 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 735 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 273 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -17894,6 +17894,40 @@ Definitions locked: `xorTo`, `prefixPot`, `holonomy`, `RingCoboundary`, `marked`
     g (false ^^ s) + g (true ^^ s) = g false + g true
   ```
 
+### ObeliskV6.Cocycles.Ladder
+`ObeliskV6/Cocycles/Ladder.lean`
+Definitions locked: `vb`, `pi5`, `d5`, `bools`, `cob5Q`, `I5`.
+- `ObeliskV6.Cocycles.Ladder.pi5_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Ladder.pi5_cocycle :
+    (ObeliskV6.Cocycles.Ladder.bools.all fun (g1 : Bool) =>
+        ObeliskV6.Cocycles.Ladder.bools.all fun (g2 : Bool) =>
+          ObeliskV6.Cocycles.Ladder.bools.all fun (g3 : Bool) =>
+            ObeliskV6.Cocycles.Ladder.bools.all fun (g4 : Bool) =>
+              ObeliskV6.Cocycles.Ladder.bools.all fun (g5 : Bool) =>
+                ObeliskV6.Cocycles.Ladder.bools.all fun (g6 : Bool) =>
+                  ObeliskV6.Cocycles.Ladder.d5 ObeliskV6.Cocycles.Ladder.pi5 g1 g2 g3 g4 g5 g6 % 2 == 0) =
+      true
+  ```
+- `ObeliskV6.Cocycles.Ladder.I5_kills_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Ladder.I5_kills_coboundary (β : Bool → Bool → Bool → Bool → Rat) :
+    ObeliskV6.Cocycles.Ladder.I5 (ObeliskV6.Cocycles.Ladder.cob5Q β) = 0
+  ```
+- `ObeliskV6.Cocycles.Ladder.pi5_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Ladder.pi5_not_coboundary_Q :
+    ¬∃ (β : Bool → Bool → Bool → Bool → Rat),
+        ∀ (g1 g2 g3 g4 g5 : Bool),
+          ∃ (m : Int),
+            (↑(ObeliskV6.Cocycles.Ladder.pi5 g1 g2 g3 g4 g5) : Rat) / 2 -
+                ObeliskV6.Cocycles.Ladder.cob5Q β g1 g2 g3 g4 g5 =
+              (↑m : Rat)
+  ```
+
 ## Forms
 
 ### Forms: finite enumeration
@@ -22771,6 +22805,93 @@ Definitions locked: `C`.
         (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
           (ObeliskV6.Fusion.KramersWannier.tr (ObeliskV6.Fusion.KramersWannier.D 4))) =
       true
+  ```
+
+### ObeliskV6.Bridges.Ladder
+`ObeliskV6/Bridges/Ladder.lean`
+Definitions locked: `xLab`, `zLab`, `lab`, `Rung`, `M2`, `mul`, `sub`, `plus`, `br`, `tr`, `zero2`, `one2`, `tl`, `tA`, `tB`, `tC`.
+- `ObeliskV6.Bridges.Ladder.junction_is_pauli` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Ladder.junction_is_pauli :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          decide
+            ((↑(ObeliskV6.Forms.CodePair.beta (ObeliskV6.Bridges.Ladder.lab a) (ObeliskV6.Bridges.Ladder.lab b)) : Int) =
+              2 * ((ObeliskV6.Bridges.SignedWords.omega a b + ObeliskV6.Bridges.SignedWords.omega b a) % 2))) =
+      true
+  ```
+- `ObeliskV6.Bridges.Ladder.rung_rings` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Ladder.rung_rings :
+    ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Fusion.ising 2 2 = true ∧
+      ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Fusion.ty3 3 3 = true ∧
+        ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Fusion.tyKlein 4 4 = true ∧
+          ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Fusion.ty4 4 4 = true ∧
+            ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Fusion.ty5 5 5 = true ∧
+              (∀ (n : Nat), n < 6 → ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Fusion.fib 1 n = false) ∧
+                ∀ (n : Nat), n < 6 → ObeliskV6.Bridges.Ladder.Rung ObeliskV6.Fusion.repS3 2 n = false
+  ```
+- `ObeliskV6.Bridges.Ladder.jacobi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Ladder.jacobi (A B C : ObeliskV6.Bridges.Ladder.M2) :
+    ObeliskV6.Bridges.Ladder.plus
+        (ObeliskV6.Bridges.Ladder.plus (ObeliskV6.Bridges.Ladder.br A (ObeliskV6.Bridges.Ladder.br B C))
+          (ObeliskV6.Bridges.Ladder.br B (ObeliskV6.Bridges.Ladder.br C A)))
+        (ObeliskV6.Bridges.Ladder.br C (ObeliskV6.Bridges.Ladder.br A B)) =
+      ObeliskV6.Bridges.Ladder.zero2
+  ```
+- `ObeliskV6.Bridges.Ladder.triple_is_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Ladder.triple_is_det (x1 z1 t1 x2 z2 t2 x3 z3 t3 : Int) :
+    ObeliskV6.Bridges.Ladder.tr
+        (ObeliskV6.Bridges.Ladder.mul (ObeliskV6.Bridges.Ladder.tl x1 z1 t1)
+          (ObeliskV6.Bridges.Ladder.br (ObeliskV6.Bridges.Ladder.tl x2 z2 t2) (ObeliskV6.Bridges.Ladder.tl x3 z3 t3))) =
+      4 * (x1 * (z2 * t3 - t2 * z3) - z1 * (x2 * t3 - t2 * x3) + t1 * (x2 * z3 - z2 * x3))
+  ```
+- `ObeliskV6.Bridges.Ladder.star_triple_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Ladder.star_triple_zero (a1 b1 a2 b2 a3 b3 : Int) :
+    ObeliskV6.Bridges.Ladder.tr
+        (ObeliskV6.Bridges.Ladder.mul { a := a1, b := b1, c := 0, d := -a1 }
+          (ObeliskV6.Bridges.Ladder.br { a := a2, b := b2, c := 0, d := -a2 } { a := a3, b := b3, c := 0, d := -a3 })) =
+      0
+  ```
+- `ObeliskV6.Bridges.Ladder.triangle` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Ladder.triangle :
+    ObeliskV6.Bridges.Ladder.mul ObeliskV6.Bridges.Ladder.tA ObeliskV6.Bridges.Ladder.tA = ObeliskV6.Bridges.Ladder.one2 ∧
+      ObeliskV6.Bridges.Ladder.mul ObeliskV6.Bridges.Ladder.tB ObeliskV6.Bridges.Ladder.tB =
+          ObeliskV6.Bridges.Ladder.one2 ∧
+        ObeliskV6.Bridges.Ladder.mul ObeliskV6.Bridges.Ladder.tC ObeliskV6.Bridges.Ladder.tC =
+            ObeliskV6.Bridges.Ladder.one2 ∧
+          ObeliskV6.Bridges.Ladder.br ObeliskV6.Bridges.Ladder.tA ObeliskV6.Bridges.Ladder.tB ≠
+              ObeliskV6.Bridges.Ladder.zero2 ∧
+            ObeliskV6.Bridges.Ladder.mul
+                  (ObeliskV6.Bridges.Ladder.br ObeliskV6.Bridges.Ladder.tA ObeliskV6.Bridges.Ladder.tB)
+                  (ObeliskV6.Bridges.Ladder.br ObeliskV6.Bridges.Ladder.tA ObeliskV6.Bridges.Ladder.tB) =
+                ObeliskV6.Bridges.Ladder.zero2 ∧
+              ObeliskV6.Bridges.Ladder.br ObeliskV6.Bridges.Ladder.tB ObeliskV6.Bridges.Ladder.tC ≠
+                  ObeliskV6.Bridges.Ladder.zero2 ∧
+                ObeliskV6.Bridges.Ladder.mul
+                      (ObeliskV6.Bridges.Ladder.br ObeliskV6.Bridges.Ladder.tB ObeliskV6.Bridges.Ladder.tC)
+                      (ObeliskV6.Bridges.Ladder.br ObeliskV6.Bridges.Ladder.tB ObeliskV6.Bridges.Ladder.tC) =
+                    ObeliskV6.Bridges.Ladder.zero2 ∧
+                  ObeliskV6.Bridges.Ladder.br ObeliskV6.Bridges.Ladder.tC ObeliskV6.Bridges.Ladder.tA ≠
+                      ObeliskV6.Bridges.Ladder.zero2 ∧
+                    ObeliskV6.Bridges.Ladder.mul
+                          (ObeliskV6.Bridges.Ladder.br ObeliskV6.Bridges.Ladder.tC ObeliskV6.Bridges.Ladder.tA)
+                          (ObeliskV6.Bridges.Ladder.br ObeliskV6.Bridges.Ladder.tC ObeliskV6.Bridges.Ladder.tA) =
+                        ObeliskV6.Bridges.Ladder.zero2 ∧
+                      ObeliskV6.Bridges.Ladder.tr
+                          (ObeliskV6.Bridges.Ladder.mul ObeliskV6.Bridges.Ladder.tA
+                            (ObeliskV6.Bridges.Ladder.br ObeliskV6.Bridges.Ladder.tB ObeliskV6.Bridges.Ladder.tC)) =
+                        -8
   ```
 
 ## Analysis
