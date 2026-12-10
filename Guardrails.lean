@@ -271,6 +271,7 @@ import Guardrails.ObeliskV6.Bridges.OneFormSandwich
 import Guardrails.ObeliskV6.Bridges.PermanentBridge
 import Guardrails.ObeliskV6.Bridges.PlanarCode
 import Guardrails.ObeliskV6.Bridges.PortTransport
+import Guardrails.ObeliskV6.Bridges.QuaternionClass
 import Guardrails.ObeliskV6.Bridges.ReadingDivides
 import Guardrails.ObeliskV6.Bridges.ReadingShadow
 import Guardrails.ObeliskV6.Bridges.RelationalCoordinate
