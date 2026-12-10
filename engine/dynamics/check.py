@@ -72,6 +72,11 @@ def main():
     assert us == json.loads((HERE / "certs" / "unitary_shadow.json").read_text()), "unitary_shadow differs"
     for r in us:
         assert r["divisible"] == (F(r["w"]) ** 2 == 1), r
+    import shared_port_shadow as SP
+    sp = SP.certificate()
+    assert sp == json.loads((HERE / "certs" / "shared_port_shadow.json").read_text()), "shared_port differs"
+    assert all(r["divisible"] == r["x_nondecreasing"] for r in sp)
+    assert any(r["divisible"] for r in sp) and any(not r["divisible"] for r in sp)
     print(f"engine/dynamics: OK ({len(cases)} divider cases, {len(rates)} escape-rate rows, exact)")
 
 

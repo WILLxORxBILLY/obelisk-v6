@@ -109,6 +109,7 @@ import Obelisk.SharedPorts
 import Obelisk.Readings.Games.Triangle
 import Obelisk.Readings.Games.Linking
 import Obelisk.Readings.Games.Cubic
+import Obelisk.Readings.Dynamics.Selection
 -- The core-only layers of ObeliskV6: with them, `import Obelisk` gives the whole core package.
 import ObeliskV6.Sums
 import ObeliskV6.Cocycles.Loop
@@ -188,3 +189,4 @@ import ObeliskV6.Bridges.OneFormSandwich
 import ObeliskV6.Bridges.UnitaryShadow
 import ObeliskV6.Bridges.ManyCells
 import ObeliskV6.Bridges.Games.ComplexPorts
+import ObeliskV6.Bridges.SharedPortShadow

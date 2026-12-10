@@ -33,6 +33,7 @@ import Guardrails.Obelisk.Readings.Dynamics.Divisible
 import Guardrails.Obelisk.Readings.Dynamics.FoldMemory
 import Guardrails.Obelisk.Readings.Dynamics.Lumpable
 import Guardrails.Obelisk.Readings.Dynamics.PooledReading
+import Guardrails.Obelisk.Readings.Dynamics.Selection
 import Guardrails.Obelisk.Readings.EdgeParity
 import Guardrails.Obelisk.Readings.EqualHalfGrid
 import Guardrails.Obelisk.Readings.FiniteTransport
@@ -193,6 +194,7 @@ import Guardrails.ObeliskV6.Bridges.OneFormSandwich
 import Guardrails.ObeliskV6.Bridges.PermanentBridge
 import Guardrails.ObeliskV6.Bridges.PlanarCode
 import Guardrails.ObeliskV6.Bridges.ReadingShadow
+import Guardrails.ObeliskV6.Bridges.SharedPortShadow
 import Guardrails.ObeliskV6.Bridges.SignedWords
 import Guardrails.ObeliskV6.Bridges.SwapShadow
 import Guardrails.ObeliskV6.Bridges.TwoCategory

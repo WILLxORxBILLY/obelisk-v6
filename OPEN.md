@@ -958,6 +958,21 @@ Next:
   reading of a real interior element is harmonic to its conjugate ports (`χ = −1`, `w = 0`) and gives
   the rotation shadow (`real_reading_is_harmonic`). So the interior is an ordinary process only in the
   reading the reals do not have. Certificate `engine/dynamics/unitary_shadow.py`.
+- **Proved in Lean core (`ObeliskV6.Bridges.SharedPortShadow`): two agents sharing a port.** Read at
+  the shared port, every word in their flows (and their commutator's flow) is upper triangular, so
+  `perm = det = 1`: the shadow never collapses (`never_collapses`). The shadow is `[[1, x], [0, 1 − x]]`
+  with `x` the squared sine of how far the second reading direction has moved toward the shared
+  port (`upper_shadow`), and it divides exactly when `x` does not fall back (`bndT_divides_iff`): a
+  single flow and the commutator's flow always divide; a composite of two flows can push and pull
+  back, and then it does not (`engine/dynamics/shared_port_shadow.py`: 34 of 256 rational pairs).
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Selection`): the replicator as one step.** One
+  generation of selection `s ↦ s f₁/f̄` has the replicator's cubic as its fixed-direction form
+  (`selection_wedge`), and `(sel s − s*) f̄ = (s − s*)(f̄ + κ s (1 − s))` exactly (`step_identity`).
+  Where `f̄ + κ s (1 − s) < 0` the step jumps across `s*` (`overshoot`), and then no
+  order-preserving map squares to it: the step is no step of any flow on the mixes
+  (`no_order_preserving_root`; witness `(−1/4, 1, 1, −1/4)`, `hawk_dove_witness`). It needs `κ < 0`
+  (the game's cross-ratio `χ = p/q < 0` with the interior point stable) and a payoff scale; the
+  three-strategy case (rock–paper–scissors, which conserves `x₁ x₂ x₃`) is not done here.
 - **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
   exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
   `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every

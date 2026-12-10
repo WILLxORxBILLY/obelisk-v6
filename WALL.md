@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3934 theorems, 2190 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3946 theorems, 2196 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,8 +24,8 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
-| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1791 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1069 |
+| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1798 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1074 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 368 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -17169,6 +17169,68 @@ Definitions locked: `cubicC`, `gp`, `gq`, `disc3`, `bracketQ`, `portsAgent`, `re
     Obelisk.Games.cubicC p q s (1 - s) * (s - sstar) = s * (1 - s) * ((p - q) * ((s - sstar) * (s - sstar)))
   ```
 
+### Obelisk.Readings.Dynamics.Selection
+`core/Obelisk/Readings/Dynamics/Selection.lean`
+Definitions locked: `selF`, `f1`, `f2`, `fbar`, `sel`.
+- `Obelisk.Readings.Dynamics.Selection.selection_wedge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Selection.selection_wedge (a b c d x y : Rat) :
+    (Obelisk.Readings.Dynamics.Selection.selF a b c d x y).fst * y -
+        (Obelisk.Readings.Dynamics.Selection.selF a b c d x y).snd * x =
+      Obelisk.Games.cubicC (a - c) (b - d) x y
+  ```
+- `Obelisk.Readings.Dynamics.Selection.step_identity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Selection.step_identity (a b c d s sstar : Rat)
+    (hrest : b - d + (a - c - (b - d)) * sstar = 0) :
+    s * Obelisk.Readings.Dynamics.Selection.f1 a b s - sstar * Obelisk.Readings.Dynamics.Selection.fbar a b c d s =
+      (s - sstar) * (Obelisk.Readings.Dynamics.Selection.fbar a b c d s + (a - c - (b - d)) * s * (1 - s))
+  ```
+- `Obelisk.Readings.Dynamics.Selection.sel_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Selection.sel_sub (a b c d s sstar : Rat)
+    (hf : Obelisk.Readings.Dynamics.Selection.fbar a b c d s ≠ 0) (hrest : b - d + (a - c - (b - d)) * sstar = 0) :
+    Obelisk.Readings.Dynamics.Selection.sel a b c d s - sstar =
+      (s - sstar) * (Obelisk.Readings.Dynamics.Selection.fbar a b c d s + (a - c - (b - d)) * s * (1 - s)) *
+        (Obelisk.Readings.Dynamics.Selection.fbar a b c d s)⁻¹
+  ```
+- `Obelisk.Readings.Dynamics.Selection.sel_rest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Selection.sel_rest (a b c d sstar : Rat)
+    (hf : Obelisk.Readings.Dynamics.Selection.fbar a b c d sstar ≠ 0) (hrest : b - d + (a - c - (b - d)) * sstar = 0) :
+    Obelisk.Readings.Dynamics.Selection.sel a b c d sstar = sstar
+  ```
+- `Obelisk.Readings.Dynamics.Selection.overshoot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Selection.overshoot (a b c d s sstar : Rat)
+    (hf : 0 < Obelisk.Readings.Dynamics.Selection.fbar a b c d s) (hrest : b - d + (a - c - (b - d)) * sstar = 0)
+    (hneg : Obelisk.Readings.Dynamics.Selection.fbar a b c d s + (a - c - (b - d)) * s * (1 - s) < 0) (hs : s ≠ sstar) :
+    (Obelisk.Readings.Dynamics.Selection.sel a b c d s - sstar) * (s - sstar) < 0
+  ```
+- `Obelisk.Readings.Dynamics.Selection.no_order_preserving_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Selection.no_order_preserving_root (a b c d s sstar : Rat)
+    (hf : 0 < Obelisk.Readings.Dynamics.Selection.fbar a b c d s)
+    (hfs : Obelisk.Readings.Dynamics.Selection.fbar a b c d sstar ≠ 0) (hrest : b - d + (a - c - (b - d)) * sstar = 0)
+    (hneg : Obelisk.Readings.Dynamics.Selection.fbar a b c d s + (a - c - (b - d)) * s * (1 - s) < 0) (hs : s ≠ sstar) :
+    ¬∃ (g : Rat → Rat),
+        (∀ (x y : Rat), x ≤ y → g x ≤ g y) ∧ ∀ (x : Rat), g (g x) = Obelisk.Readings.Dynamics.Selection.sel a b c d x
+  ```
+- `Obelisk.Readings.Dynamics.Selection.hawk_dove_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Selection.hawk_dove_witness :
+    ¬∃ (g : Rat → Rat),
+        (∀ (x y : Rat), x ≤ y → g x ≤ g y) ∧
+          ∀ (x : Rat), g (g x) = Obelisk.Readings.Dynamics.Selection.sel (-1 / 4) 1 1 (-1 / 4) x
+  ```
+
 ## Sums
 
 ### Sums
@@ -26083,6 +26145,47 @@ Definitions locked: `PC`, `M2C`, `appC`, `detC`, `crossNumC`, `crossDenC`, `tauN
     Obelisk.Games.triple (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := b, q := c })
         (Obelisk.Games.el { p := c, q := a }) ≠
       0
+  ```
+
+### ObeliskV6.Bridges.SharedPortShadow
+`core/ObeliskV6/Bridges/SharedPortShadow.lean`
+Definitions locked: `Upper`.
+- `ObeliskV6.Bridges.SharedPortShadow.upper_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SharedPortShadow.upper_mul (M N : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (hM : ObeliskV6.Bridges.SharedPortShadow.Upper M) (hN : ObeliskV6.Bridges.SharedPortShadow.Upper N) :
+    ObeliskV6.Bridges.SharedPortShadow.Upper (M.mul N)
+  ```
+- `ObeliskV6.Bridges.SharedPortShadow.perm_upper` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SharedPortShadow.perm_upper (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (h : ObeliskV6.Bridges.SharedPortShadow.Upper M) :
+    ObeliskV6.Bridges.ReadingShadow.perm M = ObeliskV6.Bridges.FlowShadow.det M
+  ```
+- `ObeliskV6.Bridges.SharedPortShadow.never_collapses` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SharedPortShadow.never_collapses (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (h : ObeliskV6.Bridges.SharedPortShadow.Upper M) (hd : ObeliskV6.Bridges.FlowShadow.det M = 1) :
+    ObeliskV6.Bridges.ReadingShadow.perm M = 1
+  ```
+- `ObeliskV6.Bridges.SharedPortShadow.upper_shadow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SharedPortShadow.upper_shadow (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (h : ObeliskV6.Bridges.SharedPortShadow.Upper M) (hd : ObeliskV6.Bridges.FlowShadow.det M ≠ 0) :
+    Obelisk.Readings.Dynamics.TEq 2 (ObeliskV6.Bridges.FlowShadow.shadowM M)
+      (ObeliskV6.Bridges.FlowShadow.bndT (M.b * M.b * (M.b * M.b + M.d * M.d)⁻¹))
+  ```
+- `ObeliskV6.Bridges.SharedPortShadow.bndT_divides_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SharedPortShadow.bndT_divides_iff (x₁ x₂ : Rat) (h₁ : 0 ≤ x₁) (h₁' : x₁ < 1) (h₂ : x₂ ≤ 1) :
+    Obelisk.Readings.Dynamics.DividesFrom 2 (ObeliskV6.Bridges.FlowShadow.bndT x₁)
+        (ObeliskV6.Bridges.FlowShadow.bndT x₂) ↔
+      x₁ ≤ x₂
   ```
 
 ## Analysis
