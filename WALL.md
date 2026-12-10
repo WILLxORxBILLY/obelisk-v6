@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4259 theorems, 2423 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4262 theorems, 2425 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1298 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1301 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 415 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -28908,6 +28908,43 @@ Definitions locked: `dot`, `crs`, `R`, `phi`, `expect`, `add4`, `add2`, `sub2`, 
                 (k, l) *
               ObeliskV6.Bridges.Games.CHSH.phi (k, l)) =
         ObeliskV6.Bridges.Games.CHSH.phi p
+  ```
+
+### ObeliskV6.Bridges.TwistIsing
+`core/ObeliskV6/Bridges/TwistIsing.lean`
+Definitions locked: `p`, `overK`.
+- `ObeliskV6.Bridges.TwistIsing.onto_ising` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.TwistIsing.onto_ising (a : Nat) :
+    a < 6 →
+      ∀ (b : Nat),
+        b < 6 →
+          ∀ (k : Nat),
+            k < 3 →
+              ObeliskV6.Bridges.TwistIsing.overK a b k =
+                ObeliskV6.Fusion.ising.N (ObeliskV6.Bridges.TwistIsing.p a) (ObeliskV6.Bridges.TwistIsing.p b) k
+  ```
+- `ObeliskV6.Bridges.TwistIsing.onto_fusion_ising` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.TwistIsing.onto_fusion_ising :
+    ObeliskV6.Bridges.TwistIsing.p 4 = ObeliskV6.Fusion.isingLabel ObeliskV6.Fusion.Ising.L.N ∧
+      ObeliskV6.Bridges.TwistIsing.p 5 = ObeliskV6.Fusion.isingLabel ObeliskV6.Fusion.Ising.L.N ∧
+        ObeliskV6.Bridges.TwistIsing.p 3 = ObeliskV6.Fusion.isingLabel ObeliskV6.Fusion.Ising.L.eta ∧
+          ObeliskV6.Bridges.TwistIsing.p 0 = ObeliskV6.Fusion.isingLabel ObeliskV6.Fusion.Ising.L.one ∧
+            ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N
+                  ObeliskV6.Fusion.Ising.L.one =
+                1 ∧
+              ObeliskV6.Fusion.Ising.fus ObeliskV6.Fusion.Ising.L.N ObeliskV6.Fusion.Ising.L.N
+                  ObeliskV6.Fusion.Ising.L.eta =
+                1
+  ```
+- `ObeliskV6.Bridges.TwistIsing.dim_preserved` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.TwistIsing.dim_preserved (a : Nat) :
+    a < 6 → ObeliskV6.Bridges.TwistDefects.twistDim a = ObeliskV6.Fusion.isingDim (ObeliskV6.Bridges.TwistIsing.p a)
   ```
 
 ## Analysis

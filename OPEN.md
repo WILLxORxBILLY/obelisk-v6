@@ -1407,9 +1407,14 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   Bombin's eq. (6) holds for the table (`twist_is_bombin`), which is a fusion ring equal to
   `Ising ⊠ Vec(ℤ/2)` (`twist_is_ising_times_vec2`). `d_σ = √2`, global dimension 8 (`twist_dim`);
   `σ±` realise rung 2 (`twist_rung`): `cos² = 1/2 = 1/d_σ²`, as for Ising's `N` in `1+1`.
+  Forgetting the `ℤ/2` label is a fusion-ring homomorphism onto Ising sending `σ±` to the duality
+  line `N` and `f` to `η`, preserving dimensions (`Bridges.TwistIsing`: `onto_ising`,
+  `dim_preserved`): the derivation's `cos² = 1/2` is on Kramers–Wannier's line by a theorem.
   **Not cited yet:** that gauging the mirror gives `Ising × Ising‾` (Barkeshli–Bonderson–Cheng–Wang
-  §XI.9.2 was not reached verbatim); the gauged anyons and their Lagrangian algebras against the
-  derivation's Lagrangians are the next step once it is.
+  §XI.9.2 not reached verbatim; Teo–Hughes–Fradkin arXiv:1503.06812's abstract only says they gauge
+  the `ℤ/2`-symmetric toric code); the gauged anyons and their Lagrangian algebras against the
+  derivation's Lagrangians are the next step once a quotable source is found (the PDF of
+  1410.4540 §XI.9.2 is the candidate).
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
