@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4395 theorems, 2519 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4422 theorems, 2531 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1888 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1348 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1375 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 453 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -29827,6 +29827,212 @@ Definitions locked: `normSq`, `red1`, `purity16`, `onFirst`, `onSecond`.
           (ObeliskV6.Bridges.Information.AreaLaw.onFirst L).length == 1 &&
             (ObeliskV6.Bridges.Information.AreaLaw.onSecond L).length == 1) =
       true
+  ```
+
+### ObeliskV6.Bridges.LorentzCone
+`core/ObeliskV6/Bridges/LorentzCone.lean`
+Definitions locked: `dagger`, `lorentz`, `negM`, `PosDef`, `F2`, `applyJ`, `S`, `wedgeC`, `hodge`, `etaMinkowski`, `etaDet`, `etaEuclid`.
+- `ObeliskV6.Bridges.LorentzCone.conj_conj'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.conj_conj' (a : ObeliskV6.Forms.Gauss.GQ) : a.conj.conj = a
+  ```
+- `ObeliskV6.Bridges.LorentzCone.dagger_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.dagger_mul (A B : ObeliskV6.Forms.Hermitian.MC) :
+    ObeliskV6.Bridges.LorentzCone.dagger (ObeliskV6.Forms.HarmonicQuadruple.M2.mul A B) =
+      ObeliskV6.Forms.HarmonicQuadruple.M2.mul (ObeliskV6.Bridges.LorentzCone.dagger B)
+        (ObeliskV6.Bridges.LorentzCone.dagger A)
+  ```
+- `ObeliskV6.Bridges.LorentzCone.isHerm_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.isHerm_iff (M : ObeliskV6.Forms.Hermitian.MC) :
+    ObeliskV6.Forms.Hermitian.IsHerm M ↔ ObeliskV6.Bridges.LorentzCone.dagger M = M
+  ```
+- `ObeliskV6.Bridges.LorentzCone.mul_assoc'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.mul_assoc' (A B C : ObeliskV6.Forms.Hermitian.MC) :
+    (ObeliskV6.Forms.HarmonicQuadruple.M2.mul A B).mul C =
+      ObeliskV6.Forms.HarmonicQuadruple.M2.mul A (ObeliskV6.Forms.HarmonicQuadruple.M2.mul B C)
+  ```
+- `ObeliskV6.Bridges.LorentzCone.zero_of_mul_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.zero_of_mul_conj (c : ObeliskV6.Forms.Gauss.GQ) (h : c * c.conj = 0) : c = 0
+  ```
+- `ObeliskV6.Bridges.LorentzCone.gq_mul_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.gq_mul_eq_zero {a b : ObeliskV6.Forms.Gauss.GQ} (h : a * b = 0) : a = 0 ∨ b = 0
+  ```
+- `ObeliskV6.Bridges.LorentzCone.sqz` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.sqz (a : Rat) (h : a * a = 0) : a = 0
+  ```
+- `ObeliskV6.Bridges.LorentzCone.lorentz_herm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.lorentz_herm (g Q : ObeliskV6.Forms.Hermitian.MC)
+    (hQ : ObeliskV6.Forms.Hermitian.IsHerm Q) :
+    ObeliskV6.Forms.Hermitian.IsHerm (ObeliskV6.Bridges.LorentzCone.lorentz g Q)
+  ```
+- `ObeliskV6.Bridges.LorentzCone.det_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.det_mul (A B : ObeliskV6.Forms.Hermitian.MC) :
+    ObeliskV6.Forms.Hermitian.detM (ObeliskV6.Forms.HarmonicQuadruple.M2.mul A B) =
+      ObeliskV6.Forms.Hermitian.detM A * ObeliskV6.Forms.Hermitian.detM B
+  ```
+- `ObeliskV6.Bridges.LorentzCone.det_dagger` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.det_dagger (A : ObeliskV6.Forms.Hermitian.MC) :
+    ObeliskV6.Forms.Hermitian.detM (ObeliskV6.Bridges.LorentzCone.dagger A) = (ObeliskV6.Forms.Hermitian.detM A).conj
+  ```
+- `ObeliskV6.Bridges.LorentzCone.lorentz_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.lorentz_det (g Q : ObeliskV6.Forms.Hermitian.MC) :
+    ObeliskV6.Forms.Hermitian.detM (ObeliskV6.Bridges.LorentzCone.lorentz g Q) =
+      ObeliskV6.Forms.Hermitian.detM Q * (ObeliskV6.Forms.Hermitian.detM g * (ObeliskV6.Forms.Hermitian.detM g).conj)
+  ```
+- `ObeliskV6.Bridges.LorentzCone.lorentz_det_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.lorentz_det_one (g Q : ObeliskV6.Forms.Hermitian.MC)
+    (hg : ObeliskV6.Forms.Hermitian.detM g = 1) :
+    ObeliskV6.Forms.Hermitian.detM (ObeliskV6.Bridges.LorentzCone.lorentz g Q) = ObeliskV6.Forms.Hermitian.detM Q
+  ```
+- `ObeliskV6.Bridges.LorentzCone.lorentz_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.lorentz_neg (g Q : ObeliskV6.Forms.Hermitian.MC) :
+    ObeliskV6.Bridges.LorentzCone.lorentz (ObeliskV6.Bridges.LorentzCone.negM g) Q =
+      ObeliskV6.Bridges.LorentzCone.lorentz g Q
+  ```
+- `ObeliskV6.Bridges.LorentzCone.lorentz_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.lorentz_kernel (g : ObeliskV6.Forms.Hermitian.MC)
+    (hg : ObeliskV6.Forms.Hermitian.detM g = 1)
+    (h1 : ObeliskV6.Bridges.LorentzCone.lorentz g ObeliskV6.Forms.Hermitian.Ic = ObeliskV6.Forms.Hermitian.Ic)
+    (hz : ObeliskV6.Bridges.LorentzCone.lorentz g ObeliskV6.Forms.Hermitian.Zc = ObeliskV6.Forms.Hermitian.Zc)
+    (hx : ObeliskV6.Bridges.LorentzCone.lorentz g ObeliskV6.Forms.Hermitian.Xc = ObeliskV6.Forms.Hermitian.Xc) :
+    g = ObeliskV6.Forms.Hermitian.Ic ∨ g = ObeliskV6.Bridges.LorentzCone.negM ObeliskV6.Forms.Hermitian.Ic
+  ```
+- `ObeliskV6.Bridges.LorentzCone.real_slice` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.real_slice (a b c d t x z : Rat) :
+    have g :=
+      { a := ObeliskV6.Forms.Hermitian.rq a, b := ObeliskV6.Forms.Hermitian.rq b, c := ObeliskV6.Forms.Hermitian.rq c,
+        d := ObeliskV6.Forms.Hermitian.rq d };
+    (ObeliskV6.Bridges.LorentzCone.lorentz g (ObeliskV6.Forms.Hermitian.herm t x 0 z)).b.im = 0 ∧
+      (ObeliskV6.Bridges.LorentzCone.lorentz g (ObeliskV6.Forms.Hermitian.herm t x 0 z)).c.im = 0 ∧
+        (ObeliskV6.Bridges.LorentzCone.lorentz g (ObeliskV6.Forms.Hermitian.herm t x 0 z)).a.im = 0 ∧
+          (ObeliskV6.Bridges.LorentzCone.lorentz g (ObeliskV6.Forms.Hermitian.herm t x 0 z)).d.im = 0
+  ```
+- `ObeliskV6.Bridges.LorentzCone.future_causal_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.future_causal_iff (t x y z : Rat) :
+    ObeliskV6.Forms.Hermitian.PSD t x y z ↔ 0 ≤ t ∧ 0 ≤ t * t - x * x - y * y - z * z
+  ```
+- `ObeliskV6.Bridges.LorentzCone.timelike_iff_posDef` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.timelike_iff_posDef (t x y z : Rat) :
+    ObeliskV6.Bridges.LorentzCone.PosDef t x y z ↔ 0 < t ∧ 0 < t * t - x * x - y * y - z * z
+  ```
+- `ObeliskV6.Bridges.LorentzCone.spacelike_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.spacelike_iff (t x y z : Rat) :
+    ((∃ (p : Rat), ∃ (q : Rat), ∃ (r : Rat), ∃ (s : Rat), 0 < ObeliskV6.Forms.Hermitian.hval t x y z p q r s) ∧
+        ∃ (p : Rat), ∃ (q : Rat), ∃ (r : Rat), ∃ (s : Rat), ObeliskV6.Forms.Hermitian.hval t x y z p q r s < 0) ↔
+      t * t - x * x - y * y - z * z < 0
+  ```
+- `ObeliskV6.Bridges.LorentzCone.null_is_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.null_is_square (t x y z : Rat) (hd : t * t - x * x - y * y - z * z = 0) (hp : t + z ≠ 0) :
+    ObeliskV6.Forms.Hermitian.herm t x y z =
+      ObeliskV6.Forms.Hermitian.smulM (ObeliskV6.Forms.Hermitian.rq (1 / (t + z)))
+        (ObeliskV6.Forms.Hermitian.outer (ObeliskV6.Forms.Hermitian.rq (t + z)) { re := x, im := y })
+  ```
+- `ObeliskV6.Bridges.LorentzCone.spinor_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.spinor_unique (w1 w2 v1 v2 : ObeliskV6.Forms.Gauss.GQ) (hw : w1 ≠ 0)
+    (h : ObeliskV6.Forms.Hermitian.outer w1 w2 = ObeliskV6.Forms.Hermitian.outer v1 v2) :
+    ∃ (l : ObeliskV6.Forms.Gauss.GQ), l * l.conj = 1 ∧ v1 = l * w1 ∧ v2 = l * w2
+  ```
+- `ObeliskV6.Bridges.LorentzCone.selfdual_basis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.selfdual_basis (i : Nat) (hi : i < 3) (j : Nat) (hj : j < 6) :
+    ObeliskV6.Bridges.LorentzCone.applyJ (ObeliskV6.Bridges.LorentzCone.S i) j =
+      ObeliskV6.Forms.Gauss.GQ.I * ObeliskV6.Bridges.LorentzCone.S i j
+  ```
+- `ObeliskV6.Bridges.LorentzCone.selfdual_wedge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.selfdual_wedge (i j : Nat) (hi : i < 3) (hj : j < 3) :
+    ObeliskV6.Bridges.LorentzCone.wedgeC (ObeliskV6.Bridges.LorentzCone.S i) (ObeliskV6.Bridges.LorentzCone.S j) =
+      if i = j then 2 * ObeliskV6.Forms.Gauss.GQ.I else 0
+  ```
+- `ObeliskV6.Bridges.LorentzCone.sigma_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.sigma_sq (z1 z2 z3 : ObeliskV6.Forms.Gauss.GQ) :
+    { a := z3, b := z1 - ObeliskV6.Forms.Gauss.GQ.I * z2, c := z1 + ObeliskV6.Forms.Gauss.GQ.I * z2 }.sq =
+      z1 * z1 + z2 * z2 + z3 * z3
+  ```
+- `ObeliskV6.Bridges.LorentzCone.conj_keeps_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.conj_keeps_sq (g A : ObeliskV6.Forms.Hermitian.MC)
+    (hg : ObeliskV6.Forms.Hermitian.detM g = 1) :
+    ObeliskV6.Forms.Hermitian.detM
+        ((ObeliskV6.Forms.HarmonicQuadruple.M2.mul g A).mul { a := g.d, b := -g.b, c := -g.c, d := g.a }) =
+      ObeliskV6.Forms.Hermitian.detM A
+  ```
+- `ObeliskV6.Bridges.LorentzCone.hodge_of_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.hodge_of_det :
+    ((List.range 6).all fun (r : Nat) =>
+        (List.range 6).all fun (c : Nat) =>
+          ObeliskV6.Bridges.LorentzCone.hodge ObeliskV6.Bridges.LorentzCone.etaMinkowski r c ==
+              ObeliskV6.Bridges.DualityResponse.jMinus r c &&
+            ObeliskV6.Bridges.LorentzCone.hodge ObeliskV6.Bridges.LorentzCone.etaDet r c ==
+              ObeliskV6.Bridges.DualityResponse.jMinus r c) =
+      true
+  ```
+- `ObeliskV6.Bridges.LorentzCone.hodge_euclid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.hodge_euclid :
+    ((List.range 6).all fun (r : Nat) =>
+        (List.range 6).all fun (c : Nat) =>
+          ObeliskV6.Bridges.LorentzCone.hodge ObeliskV6.Bridges.LorentzCone.etaEuclid r c ==
+            ObeliskV6.Bridges.DualityResponse.jPlus r c) =
+      true
+  ```
+- `ObeliskV6.Bridges.LorentzCone.det_is_eta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LorentzCone.det_is_eta (t x y z : Rat) :
+    ObeliskV6.Forms.Hermitian.detM (ObeliskV6.Forms.Hermitian.herm t x y z) =
+      ObeliskV6.Forms.Hermitian.rq
+        ((↑(ObeliskV6.Bridges.LorentzCone.etaDet 0) : Rat) * t * t +
+              (↑(ObeliskV6.Bridges.LorentzCone.etaDet 1) : Rat) * x * x +
+            (↑(ObeliskV6.Bridges.LorentzCone.etaDet 2) : Rat) * y * y +
+          (↑(ObeliskV6.Bridges.LorentzCone.etaDet 3) : Rat) * z * z)
   ```
 
 ## Analysis

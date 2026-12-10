@@ -274,6 +274,17 @@ says the same.
   **Next:** the Farey tessellation as a whole (its symmetry group), and the Möbius band of
   unordered port pairs as a topological statement.
 
+- **The derivation's cone is the boundary's light cone.** `Q ↦ g Q g†` keeps Hermiticity and, for
+  `det g = 1`, `det`; `±g` act alike and the kernel is `±I`; the real slice is `SL(2, ℝ)` on the
+  `2 + 1` cone. Interior, exterior, boundary and point `A` are future timelike, spacelike, future
+  null and the origin; null forms are `w w†`, the spinor unique up to a phase. The Hodge star of
+  `diag(−1, 1, 1, 1)` (equally `diag(1, −1, −1, −1)`, the signature of `det`) is `DualityResponse`'s
+  `J₋`, so its light cone is `det Q = 0` under the stated identification `v ↦ tI + xX + yY + zZ`, as
+  conformal classes (`Bridges.LorentzCone`). The self-dual 2-forms are the traceless complex
+  matrices with their square (`SO(3, ℂ)`); the equivariance is cited (Penrose–Rindler I §3.4).
+  **Next:** prove that equivariance for the induced action on 2-forms in Lean; derive the
+  identification from the sandwich's Lagrangian rather than choose it.
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket

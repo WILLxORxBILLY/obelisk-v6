@@ -530,6 +530,82 @@ def cert_relational():
           f"even-Y ones per component; directed control 35, Y1 I2 Y3 hidden")
 
 
+def cert_lorentz():
+    """Lean: ObeliskV6.Bridges.LorentzCone. Exact Gaussian-rational (Fraction) check: for sample g with
+    det g = 1, Q -> g Q g^dagger keeps Hermiticity and det, and -g acts as g; the Hodge star of
+    diag(-1,1,1,1) and of diag(1,-1,-1,-1) on 2-forms is J_minus, of diag(1,1,1,1) is J_plus; the
+    null forms w w^dagger have det 0 and t >= 0. Control: det g = 2 scales det by |2|^2 = 4."""
+    from fractions import Fraction as Fr
+
+    class G:
+        """Gaussian rational re + i im, exact."""
+        def __init__(self, re, im=0):
+            self.re, self.im = Fr(re), Fr(im)
+        def __add__(self, o): return G(self.re + o.re, self.im + o.im)
+        def __sub__(self, o): return G(self.re - o.re, self.im - o.im)
+        def __mul__(self, o):
+            o = o if isinstance(o, G) else G(o)
+            return G(self.re * o.re - self.im * o.im, self.re * o.im + self.im * o.re)
+        __rmul__ = __mul__
+        def __neg__(self): return G(-self.re, -self.im)
+        def __eq__(self, o):
+            o = o if isinstance(o, G) else G(o)
+            return self.re == o.re and self.im == o.im
+        def conjugate(self): return G(self.re, -self.im)
+    C = G
+
+    def mul(A, B):
+        return [[A[i][0] * B[0][j] + A[i][1] * B[1][j] for j in range(2)] for i in range(2)]
+    def dag(A):
+        return [[A[j][i].conjugate() for j in range(2)] for i in range(2)]
+    def det(A):
+        return A[0][0] * A[1][1] - A[0][1] * A[1][0]
+    def herm(t, x, y, z):
+        return [[C(t + z), C(x, -y)], [C(x, y), C(t - z)]]
+    gs = [[[C(1), C(2)], [C(0), C(1)]], [[C(2), C(0, 1)], [C(0, 1), C(0)]],
+          [[C(1, 1), C(Fr(1, 2))], [C(0), C(Fr(1, 2), Fr(-1, 2))]]]
+    count = 0
+    for g in gs:
+        d = det(g)
+        for t, x, y, z in [(3, 1, 2, -1), (1, 1, 0, 0), (0, 2, -1, 5), (5, 3, 0, 4)]:
+            Q = herm(t, x, y, z)
+            R = mul(mul(g, Q), dag(g))
+            assert R == dag(R)
+            assert det(R) == det(Q) * d * d.conjugate()
+            mg = [[-e for e in row] for row in g]
+            assert mul(mul(mg, Q), dag(mg)) == R
+            count += 1
+    assert all(det(g) == 1 for g in gs)
+    g2 = [[C(2), C(0)], [C(0), C(1)]]
+    Q = herm(3, 1, 2, -1)
+    assert det(mul(mul(g2, Q), dag(g2))) == 4 * det(Q)
+    # Hodge star on 2-forms, basis e01 e02 e03 e23 e31 e12
+    def hodge(eta):
+        H = [[0] * 6 for _ in range(6)]
+        jk = {1: (2, 3), 2: (3, 1), 3: (1, 2)}
+        for i in (1, 2, 3):
+            j, k = jk[i]
+            H[i + 2][i - 1] = eta[0] * eta[i]
+            H[i - 1][i + 2] = eta[j] * eta[k]
+        return H
+    jm = hodge((-1, 1, 1, 1))
+    assert hodge((1, -1, -1, -1)) == jm
+    sq = [[sum(jm[i][k] * jm[k][j] for k in range(6)) for j in range(6)] for i in range(6)]
+    assert sq == [[-1 if i == j else 0 for j in range(6)] for i in range(6)]
+    jp = hodge((1, 1, 1, 1))
+    sqp = [[sum(jp[i][k] * jp[k][j] for k in range(6)) for j in range(6)] for i in range(6)]
+    assert sqp == [[1 if i == j else 0 for j in range(6)] for i in range(6)]
+    nulls = 0
+    for w1 in [C(1), C(2, 1), C(0, 3)]:
+        for w2 in [C(0), C(1, -1), C(4)]:
+            N = [[w1 * w1.conjugate(), w1 * w2.conjugate()], [w2 * w1.conjugate(), w2 * w2.conjugate()]]
+            assert det(N) == 0 and (N[0][0] + N[1][1]).re >= 0
+            nulls += 1
+    print(f"lorentz: {count} (g, Q) pairs keep Hermiticity and det, -g acts as g; det g = 2 scales det "
+          f"by 4; Hodge of diag(-1,1,1,1) = diag(1,-1,-1,-1) squares to -1, Euclidean to +1; "
+          f"{nulls} null forms w w^dagger")
+
+
 def main():
     try:
         cert_swaps()
@@ -540,6 +616,7 @@ def main():
         cert_hermitian()
         cert_many_cells()
         cert_relational()
+        cert_lorentz()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1

@@ -172,3 +172,4 @@ import ObeliskV6.Analysis.Information.ScaleAndArea
 import ObeliskV6.Bridges.Information.AreaLaw
 import ObeliskV6.Analysis.Information.FirstLaw
 import ObeliskV6.Analysis.Information.AreaLawN
+import ObeliskV6.Bridges.LorentzCone

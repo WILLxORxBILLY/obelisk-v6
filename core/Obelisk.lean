@@ -224,3 +224,4 @@ import ObeliskV6.Bridges.Information.TestLadder
 import ObeliskV6.Bridges.ModularCover
 import ObeliskV6.Bridges.Information.ResponseScale
 import ObeliskV6.Bridges.Information.AreaLaw
+import ObeliskV6.Bridges.LorentzCone

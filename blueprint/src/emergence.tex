@@ -330,6 +330,32 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   Stated choice: a point is read with $(x, y, z)$, $r^2 = x^2 + y^2 + z^2$. The remainder has $4\det = (1-h)^2 - r^2$, and the invariants are its signatures as before, now a cone over a sphere; cells are exterior sites whose state lies in the Bloch ball. The real slice is the earlier join; the two contacts become a circle.
 \end{theorem}
 
+\section{The Lorentz action and the light cone}
+
+\begin{theorem}[The Lorentz action on the Hermitian forms]
+  \label{thm:em-lorentz}
+  \lean{ObeliskV6.Bridges.LorentzCone.lorentz_herm, ObeliskV6.Bridges.LorentzCone.lorentz_det, ObeliskV6.Bridges.LorentzCone.lorentz_det_one, ObeliskV6.Bridges.LorentzCone.lorentz_neg, ObeliskV6.Bridges.LorentzCone.lorentz_kernel, ObeliskV6.Bridges.LorentzCone.real_slice}
+  \leanok
+  \uses{thm:em-pauli, thm:em-herm-parts}
+  $Q \mapsto g Q g^\dagger$ keeps Hermitian forms and multiplies $\det$ by $|\det g|^2$, so $\det g = 1$ keeps $\det$; $g$ and $-g$ act alike, and a $g$ with $\det g = 1$ fixing $I$, $Z$, $X$ is $\pm I$. Real $g$ keep the real slice: $SL(2, \mathbb{R})$ on the $2 + 1$ cone.
+\end{theorem}
+
+\begin{theorem}[The strata are the causal classes]
+  \label{thm:em-causal}
+  \lean{ObeliskV6.Bridges.LorentzCone.future_causal_iff, ObeliskV6.Bridges.LorentzCone.timelike_iff_posDef, ObeliskV6.Bridges.LorentzCone.spacelike_iff, ObeliskV6.Bridges.LorentzCone.null_is_square, ObeliskV6.Bridges.LorentzCone.spinor_unique}
+  \leanok
+  \uses{thm:em-lorentz}
+  The interior is the future timelike cone ($t > 0$, $\det > 0$, positive definite), the exterior is the spacelike region ($\det < 0$), the boundary is the future light cone and the point $A$ is the origin. A future null form is $w w^\dagger$, and the spinor $w$ is unique up to a phase.
+\end{theorem}
+
+\begin{theorem}[The derivation's cone is the duality response's light cone]
+  \label{thm:em-light-cone}
+  \lean{ObeliskV6.Bridges.LorentzCone.selfdual_basis, ObeliskV6.Bridges.LorentzCone.selfdual_wedge, ObeliskV6.Bridges.LorentzCone.sigma_sq, ObeliskV6.Bridges.LorentzCone.conj_keeps_sq, ObeliskV6.Bridges.LorentzCone.hodge_of_det, ObeliskV6.Bridges.LorentzCone.hodge_euclid, ObeliskV6.Bridges.LorentzCone.det_is_eta}
+  \leanok
+  \uses{thm:em-causal, thm:em-complex-change}
+  $S_i = e_{0i} + i e_{jk}$ span the self-dual 2-forms of $J_-$, with $S_i \wedge S_j = 2i\delta_{ij}$; $\sum z_i S_i \mapsto \sum z_i \sigma_i$ carries the wedge to $2i$ times the square of the traceless matrix, which conjugation by $\det g = 1$ keeps ($SO(3, \mathbb{C})$; equivariance cited from Penrose--Rindler). The Hodge star of $\mathrm{diag}(-1,1,1,1)$, and of $\mathrm{diag}(1,-1,-1,-1)$, is exactly $J_-$; the Euclidean star is $J_+$. So under the stated identification $v \mapsto tI + xX + yY + zZ$ the null cone of the conformal structure $J_-$ determines is the cone $\det Q = 0$, as conformal classes.
+\end{theorem}
+
 \section{Many cells: the gapped boundaries as maximal sets of dualities}
 
 \begin{theorem}[The words on $n$ cells and their form]
