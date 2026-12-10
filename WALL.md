@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9271 theorems, 3073 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9291 theorems, 3080 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -74233,4 +74233,140 @@ Definitions locked: `gaugeSquare`, `innerLaw`.
     (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ g ∈ G, (g : V → V) u = v) :
     ∃ (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
       J.e = (1, 0) ∧ ∀ (x : ℝ × V), J.mul x x = Obelisk.Substrate.gaugeSquare N x
+  ```
+
+### ObeliskV6.Analysis.Substrate.PairingSpace
+`ObeliskV6/Analysis/Substrate/PairingSpace.lean`
+Definitions locked: `pairingOp`, `chanOne`, `chanPsi`, `rootHalf`, `recoupling`, `repair`, `isingElt`.
+- `Obelisk.Substrate.pairingOp_transpose` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_transpose (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.pairingOp x).transpose = Obelisk.Substrate.pairingOp x
+  ```
+- `Obelisk.Substrate.pairingOp_surjective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_surjective (M : Matrix (Fin 2) (Fin 2) ℝ) (hM : M.transpose = M) :
+    ∃ (x : Obelisk.Substrate.Spin3), Obelisk.Substrate.pairingOp x = M
+  ```
+- `Obelisk.Substrate.pairingOp_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_injective : Function.Injective Obelisk.Substrate.pairingOp
+  ```
+- `Obelisk.Substrate.pairingOp_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_mul (x y : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairingOp (Obelisk.Substrate.spin3Law.mul x y) =
+      (1 / 2) •
+        (Obelisk.Substrate.pairingOp x * Obelisk.Substrate.pairingOp y +
+          Obelisk.Substrate.pairingOp y * Obelisk.Substrate.pairingOp x)
+  ```
+- `Obelisk.Substrate.pairingOp_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_unit : Obelisk.Substrate.pairingOp Obelisk.Substrate.spin3Law.e = 1
+  ```
+- `Obelisk.Substrate.pairingOp_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_trace (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) x = (Obelisk.Substrate.pairingOp x).trace / 2
+  ```
+- `Obelisk.Substrate.pairingOp_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_det (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.spin3Law.norm x = (Obelisk.Substrate.pairingOp x).det
+  ```
+- `Obelisk.Substrate.pairingOp_chanOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_chanOne : Obelisk.Substrate.pairingOp Obelisk.Substrate.chanOne = !![1, 0; 0, 0]
+  ```
+- `Obelisk.Substrate.pairingOp_chanPsi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_chanPsi : Obelisk.Substrate.pairingOp Obelisk.Substrate.chanPsi = !![0, 0; 0, 1]
+  ```
+- `Obelisk.Substrate.channels_frame` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.channels_frame :
+    Obelisk.Substrate.spin3Law.mul Obelisk.Substrate.chanOne Obelisk.Substrate.chanOne = Obelisk.Substrate.chanOne ∧
+      Obelisk.Substrate.spin3Law.mul Obelisk.Substrate.chanPsi Obelisk.Substrate.chanPsi = Obelisk.Substrate.chanPsi ∧
+        Obelisk.Substrate.spin3Law.mul Obelisk.Substrate.chanOne Obelisk.Substrate.chanPsi = 0 ∧
+          Obelisk.Substrate.chanOne + Obelisk.Substrate.chanPsi = Obelisk.Substrate.spin3Law.e ∧
+            Obelisk.Substrate.spin3Law.norm Obelisk.Substrate.chanOne = 0 ∧
+              Obelisk.Substrate.spin3Law.norm Obelisk.Substrate.chanPsi = 0
+  ```
+- `Obelisk.Substrate.rootHalf_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.rootHalf_mul_self : Obelisk.Substrate.rootHalf * Obelisk.Substrate.rootHalf = 1 / 2
+  ```
+- `Obelisk.Substrate.recoupling_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.recoupling_mul_self : Obelisk.Substrate.recoupling * Obelisk.Substrate.recoupling = 1
+  ```
+- `Obelisk.Substrate.repair_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.repair_apply (x : Obelisk.Substrate.Spin3) :
+    (Obelisk.Substrate.repair : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x = (x.1, x.2.2, x.2.1)
+  ```
+- `Obelisk.Substrate.pairingOp_repair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_repair (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.pairingOp ((Obelisk.Substrate.repair : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x) =
+      Obelisk.Substrate.recoupling * Obelisk.Substrate.pairingOp x * Obelisk.Substrate.recoupling
+  ```
+- `Obelisk.Substrate.repair_isAut` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.repair_isAut : Obelisk.Substrate.IsAut Obelisk.Substrate.spin3Law Obelisk.Substrate.repair
+  ```
+- `Obelisk.Substrate.repair_channels` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.repair_channels :
+    (Obelisk.Substrate.repair : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) Obelisk.Substrate.chanOne =
+        (1 / 2, 0, 1 / 2) ∧
+      (Obelisk.Substrate.repair : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) Obelisk.Substrate.chanPsi =
+        (1 / 2, 0, -1 / 2)
+  ```
+- `Obelisk.Substrate.ising_fusion_in_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.ising_fusion_in_law (x y : ObeliskV6.Fusion.Ising.L) :
+    Obelisk.Substrate.spin3Law.mul (Obelisk.Substrate.isingElt x) (Obelisk.Substrate.isingElt y) =
+      (↑(ObeliskV6.Fusion.Ising.fus x y ObeliskV6.Fusion.Ising.L.one) : ℝ) •
+            Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.one +
+          (↑(ObeliskV6.Fusion.Ising.fus x y ObeliskV6.Fusion.Ising.L.eta) : ℝ) •
+            Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.eta +
+        (↑(ObeliskV6.Fusion.Ising.fus x y ObeliskV6.Fusion.Ising.L.N) : ℝ) •
+          Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.N
+  ```
+- `Obelisk.Substrate.isingElt_norm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.isingElt_norm :
+    Obelisk.Substrate.spin3Law.norm (Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.N) = 0 ∧
+      Obelisk.Substrate.spin3Law.norm (Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.one) = 1 ∧
+        Obelisk.Substrate.spin3Law.norm (Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.eta) = -1
+  ```
+- `Obelisk.Substrate.isingElt_N` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.isingElt_N :
+    Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.N = (2 * Obelisk.Substrate.rootHalf) • Obelisk.Substrate.chanOne
+  ```
+- `Obelisk.Substrate.pairingSpace_card` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingSpace_card : Fintype.card (Fin 2) = Obelisk.Sandwich.ising.pairingDim 1
   ```

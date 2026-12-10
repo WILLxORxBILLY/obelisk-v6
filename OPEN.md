@@ -24,6 +24,21 @@ header says the same.
   `ObeliskV6.Tables`, whose split is on the full square; the two counts are compared in the
   module header, not in a theorem.
 
+- A join with no grid and no labelling (`Analysis.Substrate.PairingSpace`): the emergent cone's
+  law `spin3Law` is exactly the real symmetric operators on the two-dimensional pairing space of
+  the Ising line `N` (four endpoints, one basis vector for each channel of `N ⊗ N = 1 + ψ`), with
+  the symmetrised operator product (`pairingOp_mul`), identity as unit, half the operator trace
+  as trace and the determinant as norm. The two channel projectors are the two idempotents of one
+  meridian plane and lie on the boundary of the cone (`channels_frame`). Changing which endpoints
+  go together is conjugation by the Ising recoupling matrix, an automorphism of the law that
+  carries one meridian to the one at a right angle (`pairingOp_repair`, `repair_isAut`,
+  `repair_channels`). The Ising fusion rules hold in the law with `1 ↦ e`, `ψ ↦ σ_z`,
+  `N ↦ √2 · chanOne`, and `N` lies on the boundary (`ising_fusion_in_law`, `isingElt_norm`).
+  Taken from the literature, not proved: the dimension count of the pairing space and the
+  recoupling matrix. Next to build: any line with two fusion channels in place of Ising's `N`; the
+  swap of the two fields as an operator on the pairing space; the cells as operators; the same
+  with complex recoupling data, where the law is the four-dimensional one of `abelian_needed`.
+
 ## About the primitives
 - `Obelisk.Readings.CellPermanent` and `CellRadical` prove that on tables of total zero on the
   cells, the null directions of `σ₂` are exactly the multiples of `hook`, for every `n ≥ 3`, and
@@ -100,9 +115,9 @@ header says the same.
   entropy. That the loss is the entropy the fold adds is the standard qubit identity, not a
   theorem here. The two numeric values (`0.143156` and `0.176398` bits) are a check in the module
   header, not theorems.
-- `Analysis.Substrate` (15 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+- `Analysis.Substrate` (16 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
   `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
-  `PrimitivesBridge`, `Necessity`, `BoundarySymmetry`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
+  `PrimitivesBridge`, `Necessity`, `BoundarySymmetry`, `PairingSpace`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
   `QuadraticLaw E` (`x² = 2τ(x)x − q(x)e`), it proves `u ∘ v ∈ ℝ e` on `ker τ`,
   positive-definiteness of the trace bilinear form, operator-trace identity
   `Tr(L_{x ∘ y}) = dim E · metric` (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`,
