@@ -2895,3 +2895,106 @@ info: ObeliskV6.Cocycles.Hexagon.wK_one {n : Nat} (a b c : Fin n) :
 -/
 #guard_msgs in
 #check ObeliskV6.Cocycles.Hexagon.wK_one
+
+/-! ## ObeliskV6.Cocycles.Hexagon — `ObeliskV6/Cocycles/Hexagon.lean` -/
+
+/--
+info: def ObeliskV6.Cocycles.Hexagon.H1G : {n : Nat} →
+  (Fin n → Fin n → Fin n → Rat) → (Fin n → Fin n → Rat) → Fin n → Fin n → Fin n → Rat :=
+fun {n : Nat} (ω : Fin n → Fin n → Fin n → Rat) (c : Fin n → Fin n → Rat) (a b d : Fin n) =>
+  ω b d a + c a (b + d) + ω a b d - c a b - ω b a d - c a d
+-/
+#guard_msgs in
+#print ObeliskV6.Cocycles.Hexagon.H1G
+
+/--
+info: def ObeliskV6.Cocycles.Hexagon.H2G : {n : Nat} →
+  (Fin n → Fin n → Fin n → Rat) → (Fin n → Fin n → Rat) → Fin n → Fin n → Fin n → Rat :=
+fun {n : Nat} (ω : Fin n → Fin n → Fin n → Rat) (c : Fin n → Fin n → Rat) (a b d : Fin n) =>
+  -ω d a b + c (a + b) d - ω a b d - c a d + ω a d b - c b d
+-/
+#guard_msgs in
+#print ObeliskV6.Cocycles.Hexagon.H2G
+
+/--
+info: def ObeliskV6.Cocycles.Hexagon.BraidsG : {n : Nat} → (Fin n → Fin n → Fin n → Rat) → Prop :=
+fun {n : Nat} (ω : Fin n → Fin n → Fin n → Rat) =>
+  ∃ (c : Fin n → Fin n → Rat),
+    (∀ (a b d : Fin n), ∃ (m : Int), ObeliskV6.Cocycles.Hexagon.H1G ω c a b d = (↑m : Rat)) ∧
+      ∀ (a b d : Fin n), ∃ (m : Int), ObeliskV6.Cocycles.Hexagon.H2G ω c a b d = (↑m : Rat)
+-/
+#guard_msgs in
+#print ObeliskV6.Cocycles.Hexagon.BraidsG
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.fin_add_comm'' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.fin_add_comm'
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.fin_add_comm' {n : Nat} (a b : Fin n) : a + b = b + a
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.fin_add_comm'
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.braidsG_of_cohomologous' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.braidsG_of_cohomologous
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.braidsG_of_cohomologous {n : Nat} (ω ω' : Fin n → Fin n → Fin n → Rat)
+  (β : Fin n → Fin n → Rat)
+  (hβ : ∀ (a b c : Fin n), ∃ (m : Int), ω' a b c - ω a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)) :
+  ObeliskV6.Cocycles.Hexagon.BraidsG ω → ObeliskV6.Cocycles.Hexagon.BraidsG ω'
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.braidsG_of_cohomologous
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.braidsG_iff_of_cohomologous' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.braidsG_iff_of_cohomologous
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.braidsG_iff_of_cohomologous {n : Nat} (ω ω' : Fin n → Fin n → Fin n → Rat)
+  (β : Fin n → Fin n → Rat)
+  (hβ : ∀ (a b c : Fin n), ∃ (m : Int), ω' a b c - ω a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)) :
+  ObeliskV6.Cocycles.Hexagon.BraidsG ω ↔ ObeliskV6.Cocycles.Hexagon.BraidsG ω'
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.braidsG_iff_of_cohomologous
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.braids_iff_braidsG' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.braids_iff_braidsG
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.braids_iff_braidsG (n : Nat) (k : Int) :
+  ObeliskV6.Cocycles.Hexagon.Braids n k ↔
+    ObeliskV6.Cocycles.Hexagon.BraidsG fun (a b c : Fin n) => ObeliskV6.Cocycles.Hexagon.wK k a b c
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.braids_iff_braidsG
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.braidsG_iff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.braidsG_iff_dvd
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.braidsG_iff_dvd (n : Nat) (hn : 0 < n) (k : Int) (ω : Fin n → Fin n → Fin n → Rat)
+  (β : Fin n → Fin n → Rat)
+  (hβ :
+    ∀ (a b c : Fin n),
+      ∃ (m : Int), ω a b c - ObeliskV6.Cocycles.Hexagon.wK k a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)) :
+  ObeliskV6.Cocycles.Hexagon.BraidsG ω ↔ (↑n : Int) ∣ 2 * k
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.braidsG_iff_dvd

@@ -55,6 +55,15 @@ Proved here:
    class of `ℤ/n`, `n` even). `[h]` has order `n` (`Cyclic.h_order_exact`), so the two agree.
    The proof was written by an external agent against the fixed statement and accepted by
    `lake comparator` (run without its sandbox) on 9 Dec 2026.
+6. **The class decides** (`braidsG_iff_of_cohomologous`): for any functions `ω`, `ω'` of three
+   elements of `ℤ/n`, if `ω' − ω − δβ` is integer-valued for some `β` (`δβ` is `Cocycles.cob β`),
+   then `ω` admits a braiding exactly when `ω'` does. The braiding moves by
+   `c ↦ c − (β(a,b) − β(b,a))`. No cocycle condition is used. With (5): any `ω` that differs from
+   `k·h/n` by a coboundary and integers admits a braiding exactly when `n ∣ 2k`
+   (`braidsG_iff_dvd`). `H1G`, `H2G`, `BraidsG` are `H1K`, `H2K`, `Braids` for a general `ω`
+   (`braids_iff_braidsG`). Proof of `braidsG_iff_of_cohomologous` by the same external agent,
+   accepted the same way on 9 Dec 2026; `braids_iff_braidsG` and `braidsG_iff_dvd` are
+   compositions written here. That `[h]` generates `H³(ℤ/n, U(1))` stays cited.
 
 Reading (not proved): Lemma 0's ℤ/3 lines are boundary lines that cannot be lifted to a braided
 (2+1D-bulk-free) theory; their anomaly is exactly what forces the ℤ/9 bulk of Lemma 2. That
@@ -400,5 +409,88 @@ theorem braids_iff (n : Nat) (hn : 0 < n) (k : Int) : Braids n k ↔ (n : Int) �
 /-- At `k = 1` the definitions are those of the previous section. -/
 theorem wK_one {n : Nat} (a b c : Fin n) : wK 1 a b c = wN a b c := by
   unfold wK wN; simp
+
+/-! ## The class decides -/
+
+/-- First hexagon for any `ω` on `ℤ/n`, value in ℚ (must be an integer). -/
+def H1G {n : Nat} (ω : Fin n → Fin n → Fin n → Rat) (c : Fin n → Fin n → Rat) (a b d : Fin n) : Rat :=
+  ω b d a + c a (b + d) + ω a b d - c a b - ω b a d - c a d
+
+/-- Second hexagon for any `ω` on `ℤ/n`. -/
+def H2G {n : Nat} (ω : Fin n → Fin n → Fin n → Rat) (c : Fin n → Fin n → Rat) (a b d : Fin n) : Rat :=
+  -ω d a b + c (a + b) d - ω a b d - c a d + ω a d b - c b d
+
+/-- A braiding for `ω` exists: some `c` makes both hexagons integer-valued. -/
+def BraidsG {n : Nat} (ω : Fin n → Fin n → Fin n → Rat) : Prop :=
+  ∃ c : Fin n → Fin n → Rat,
+    (∀ a b d, ∃ m : Int, H1G ω c a b d = m) ∧ (∀ a b d, ∃ m : Int, H2G ω c a b d = m)
+
+/-- Addition in `Fin n` commutes. -/
+theorem fin_add_comm' {n : Nat} (a b : Fin n) : a + b = b + a :=
+  Fin.ext (by simp [Fin.val_add, Nat.add_comm])
+
+/-- One direction: gauge by `c' = c − (β(a,b) − β(b,a))`. -/
+theorem braidsG_of_cohomologous {n : Nat} (ω ω' : Fin n → Fin n → Fin n → Rat)
+    (β : Fin n → Fin n → Rat)
+    (hβ : ∀ a b c, ∃ m : Int, ω' a b c - ω a b c - cob β a b c = m) :
+    BraidsG ω → BraidsG ω' := by
+  rintro ⟨c, h1, h2⟩
+  refine ⟨fun a b => c a b - (β a b - β b a), ?_, ?_⟩
+  · intro a b d
+    obtain ⟨m, hm⟩ := h1 a b d
+    obtain ⟨p1, hp1⟩ := hβ b d a
+    obtain ⟨p2, hp2⟩ := hβ a b d
+    obtain ⟨p3, hp3⟩ := hβ b a d
+    refine ⟨m + p1 + p2 - p3, ?_⟩
+    have e1 : d + a = a + d := fin_add_comm' d a
+    have e2 : b + a = a + b := fin_add_comm' b a
+    unfold H1G at hm ⊢
+    unfold cob at hp1 hp2 hp3
+    rw [e1] at hp1
+    rw [e2] at hp3
+    dsimp only
+    push_cast
+    grind
+  · intro a b d
+    obtain ⟨m, hm⟩ := h2 a b d
+    obtain ⟨p1, hp1⟩ := hβ d a b
+    obtain ⟨p2, hp2⟩ := hβ a b d
+    obtain ⟨p3, hp3⟩ := hβ a d b
+    refine ⟨m - p1 - p2 + p3, ?_⟩
+    have e1 : d + b = b + d := fin_add_comm' d b
+    have e2 : d + a = a + d := fin_add_comm' d a
+    unfold H2G at hm ⊢
+    unfold cob at hp1 hp2 hp3
+    rw [e1] at hp3
+    rw [e2] at hp1
+    dsimp only
+    push_cast
+    grind
+
+/-- **Whether a braiding exists depends only on `ω` modulo coboundaries and integers.** -/
+theorem braidsG_iff_of_cohomologous {n : Nat} (ω ω' : Fin n → Fin n → Fin n → Rat)
+    (β : Fin n → Fin n → Rat)
+    (hβ : ∀ a b c, ∃ m : Int, ω' a b c - ω a b c - cob β a b c = m) :
+    BraidsG ω ↔ BraidsG ω' := by
+  refine ⟨braidsG_of_cohomologous ω ω' β hβ, braidsG_of_cohomologous ω' ω (fun a b => -β a b) ?_⟩
+  intro a b c
+  obtain ⟨m, hm⟩ := hβ a b c
+  refine ⟨-m, ?_⟩
+  unfold cob at hm ⊢
+  push_cast
+  grind
+
+/-- `Braids n k` is `BraidsG` of `k·h/n`. -/
+theorem braids_iff_braidsG (n : Nat) (k : Int) : Braids n k ↔ BraidsG (fun a b c : Fin n => wK k a b c) :=
+  Iff.rfl
+
+/-- **Any `ω` that differs from `k·h/n` by a coboundary and integers admits a braiding exactly when
+`n ∣ 2k`.** -/
+theorem braidsG_iff_dvd (n : Nat) (hn : 0 < n) (k : Int) (ω : Fin n → Fin n → Fin n → Rat)
+    (β : Fin n → Fin n → Rat)
+    (hβ : ∀ a b c, ∃ m : Int, ω a b c - wK k a b c - cob β a b c = m) :
+    BraidsG ω ↔ (n : Int) ∣ 2 * k :=
+  (braidsG_iff_of_cohomologous (fun a b c => wK k a b c) ω β hβ).symm.trans
+    ((braids_iff_braidsG n k).symm.trans (braids_iff n hn k))
 
 end ObeliskV6.Cocycles.Hexagon

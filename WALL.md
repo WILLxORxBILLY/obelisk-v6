@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9266 theorems, 3070 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9271 theorems, 3073 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -16179,6 +16179,48 @@ Definitions locked: `wK`, `H1K`, `H2K`, `Braids`.
   ```lean
   ObeliskV6.Cocycles.Hexagon.wK_one {n : Nat} (a b c : Fin n) :
     ObeliskV6.Cocycles.Hexagon.wK 1 a b c = ObeliskV6.Cocycles.Hexagon.wN a b c
+  ```
+
+### ObeliskV6.Cocycles.Hexagon
+`ObeliskV6/Cocycles/Hexagon.lean`
+Definitions locked: `H1G`, `H2G`, `BraidsG`.
+- `ObeliskV6.Cocycles.Hexagon.fin_add_comm'` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.fin_add_comm' {n : Nat} (a b : Fin n) : a + b = b + a
+  ```
+- `ObeliskV6.Cocycles.Hexagon.braidsG_of_cohomologous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.braidsG_of_cohomologous {n : Nat} (ω ω' : Fin n → Fin n → Fin n → Rat)
+    (β : Fin n → Fin n → Rat)
+    (hβ : ∀ (a b c : Fin n), ∃ (m : Int), ω' a b c - ω a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)) :
+    ObeliskV6.Cocycles.Hexagon.BraidsG ω → ObeliskV6.Cocycles.Hexagon.BraidsG ω'
+  ```
+- `ObeliskV6.Cocycles.Hexagon.braidsG_iff_of_cohomologous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.braidsG_iff_of_cohomologous {n : Nat} (ω ω' : Fin n → Fin n → Fin n → Rat)
+    (β : Fin n → Fin n → Rat)
+    (hβ : ∀ (a b c : Fin n), ∃ (m : Int), ω' a b c - ω a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)) :
+    ObeliskV6.Cocycles.Hexagon.BraidsG ω ↔ ObeliskV6.Cocycles.Hexagon.BraidsG ω'
+  ```
+- `ObeliskV6.Cocycles.Hexagon.braids_iff_braidsG` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.braids_iff_braidsG (n : Nat) (k : Int) :
+    ObeliskV6.Cocycles.Hexagon.Braids n k ↔
+      ObeliskV6.Cocycles.Hexagon.BraidsG fun (a b c : Fin n) => ObeliskV6.Cocycles.Hexagon.wK k a b c
+  ```
+- `ObeliskV6.Cocycles.Hexagon.braidsG_iff_dvd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.braidsG_iff_dvd (n : Nat) (hn : 0 < n) (k : Int) (ω : Fin n → Fin n → Fin n → Rat)
+    (β : Fin n → Fin n → Rat)
+    (hβ :
+      ∀ (a b c : Fin n),
+        ∃ (m : Int), ω a b c - ObeliskV6.Cocycles.Hexagon.wK k a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)) :
+    ObeliskV6.Cocycles.Hexagon.BraidsG ω ↔ (↑n : Int) ∣ 2 * k
   ```
 
 ## Forms

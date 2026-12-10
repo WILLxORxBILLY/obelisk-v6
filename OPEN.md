@@ -175,7 +175,7 @@ header says the same.
   `(ℤ/p², kx²/p²)` for every prime `p`.
 - `Fusion.TermCount`: `homCount_eq_gcd` and `one_term_iff_all` now prove `#Hom(ℤ/m, ℤ/N) = gcd(m, N)`
   and the one-term rule for every `m, N ≥ 1`.
-- `Cocycles.Hexagon`: `no_braiding_all` now proves no braiding for `h` on ℤ/n for every `n ≥ 3`, odd or even (ℤ/3 was `no_braiding`), and `braids_iff` proves that `k·h` admits a braiding exactly when `n ∣ 2k` (every `n ≥ 1`, every integer `k`). The second is in the literature in terms of classes (Galindo–Jaramillo arXiv:1606.01414v4, Theorem 4.8, Corollary 4.9, Remark 4.2). Not proved here: that solvability depends only on the class of the cocycle.
+- `Cocycles.Hexagon`: `no_braiding_all` now proves no braiding for `h` on ℤ/n for every `n ≥ 3`, odd or even (ℤ/3 was `no_braiding`), and `braids_iff` proves that `k·h` admits a braiding exactly when `n ∣ 2k` (every `n ≥ 1`, every integer `k`). `braidsG_iff_of_cohomologous` proves that whether a braiding exists depends only on the cochain modulo coboundaries and integers, so any `ω` in the class of `k·h` braids exactly when `n ∣ 2k` (`braidsG_iff_dvd`). In the literature in terms of classes: Galindo–Jaramillo arXiv:1606.01414v4, Theorem 4.8, Corollary 4.9, Remark 4.2. Still cited: that `h` generates `H³(ℤ/n, U(1))`.
 
 ## Track T: `Cone3D(n)` product-channel & observability (proved for all `n` vs remaining bottleneck)
 - **Proved for all `n` in Lean 4 core (`Obelisk.Readings.ProductChannel`, `Obelisk.Readings.Observability`, `Obelisk.Readings.RingChains`, `Obelisk.Readings.ConeReductions`, `Obelisk.Readings.ConeSpectralPBH`, `Obelisk.Readings.ConePBHClosure`, `Obelisk.Readings.ConeJointPBH`)**:
