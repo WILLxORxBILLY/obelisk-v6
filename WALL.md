@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3101 theorems, 1732 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3120 theorems, 1736 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1740 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 577 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 388 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 407 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 196 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
@@ -25669,4 +25669,142 @@ Definitions locked: `growth`, `informedGrowth`.
         ObeliskV6.Analysis.Games.growth (ObeliskV6.Analysis.Information.Shannon.rowTot P) o
           (ObeliskV6.Analysis.Information.Shannon.rowTot P) =
       ObeliskV6.Analysis.Information.Shannon.sharedInfo P
+  ```
+
+### ObeliskV6.Analysis.Substrate.Harmonic
+`ObeliskV6/Analysis/Substrate/Harmonic.lean`
+Definitions locked: `portForm`, `tR`, `tS`, `probe`.
+- `Obelisk.Substrate.Harmonic.harmonic_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.harmonic_forced (k c : ℝ) (h1 : k * 1 = c) (hc : k * c = 1) (hne : c ≠ 1) : c = -1
+  ```
+- `Obelisk.Substrate.Harmonic.lift_fixing_pair_is_Z` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.lift_fixing_pair_is_Z (M : Matrix (Fin 2) (Fin 2) ℝ) (h01 : M 0 1 = 0) (h10 : M 1 0 = 0)
+    (μ : ℝ) (hswap : M.mulVec ![1, 1] = μ • ![1, -1]) : M = M 0 0 • Obelisk.Substrate.axisOp 1 0
+  ```
+- `Obelisk.Substrate.Harmonic.lift_fixing_other_pair_is_X` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.lift_fixing_other_pair_is_X (M : Matrix (Fin 2) (Fin 2) ℝ) (α β : ℝ)
+    (hp : M.mulVec ![1, 1] = α • ![1, 1]) (hm : M.mulVec ![1, -1] = β • ![1, -1]) (μ : ℝ)
+    (hswap : M.mulVec ![1, 0] = μ • ![0, 1]) : M = M 0 1 • Obelisk.Substrate.axisOp 0 1
+  ```
+- `Obelisk.Substrate.Harmonic.lifts_anticommute` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.lifts_anticommute (a b : ℝ) :
+    a • Obelisk.Substrate.axisOp 1 0 * b • Obelisk.Substrate.axisOp 0 1 =
+      -(b • Obelisk.Substrate.axisOp 0 1 * a • Obelisk.Substrate.axisOp 1 0)
+  ```
+- `Obelisk.Substrate.Harmonic.XZ_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.XZ_sq :
+    Obelisk.Substrate.axisOp 0 1 * Obelisk.Substrate.axisOp 1 0 *
+        (Obelisk.Substrate.axisOp 0 1 * Obelisk.Substrate.axisOp 1 0) =
+      -1
+  ```
+- `Obelisk.Substrate.Harmonic.invariant_form_scalar` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.invariant_form_scalar (G : Matrix (Fin 2) (Fin 2) ℝ) (hs : G.transpose = G)
+    (hX : (Obelisk.Substrate.axisOp 0 1).transpose * G * Obelisk.Substrate.axisOp 0 1 = G)
+    (hZ : (Obelisk.Substrate.axisOp 1 0).transpose * G * Obelisk.Substrate.axisOp 1 0 = G) : G = G 0 0 • 1
+  ```
+- `Obelisk.Substrate.Harmonic.swap_other_pair_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.swap_other_pair_iff (u v : ℝ) :
+    Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.axisOp u v * Obelisk.Substrate.axisOp 1 0 =
+        -Obelisk.Substrate.axisOp u v ↔
+      u = 0
+  ```
+- `Obelisk.Substrate.Harmonic.ising_selects_harmonic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.ising_selects_harmonic (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    Obelisk.Substrate.axisOp 1 0 *
+            (Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.recouplingOf d s) *
+          Obelisk.Substrate.axisOp 1 0 =
+        -(Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.recouplingOf d s) ↔
+      d ^ 2 = 2
+  ```
+- `Obelisk.Substrate.Harmonic.portForm_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.portForm_eq (t z x u v : ℝ) :
+    Obelisk.Substrate.Harmonic.portForm t z x u v = ![u, v] ⬝ᵥ (Obelisk.Substrate.pairingOp (t, z, x)).mulVec ![u, v]
+  ```
+- `Obelisk.Substrate.Harmonic.port_disc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.port_disc (t z x : ℝ) :
+    (2 * x) ^ 2 - 4 * (t + z) * (t - z) = -4 * (Obelisk.Substrate.pairingOp (t, z, x)).det
+  ```
+- `Obelisk.Substrate.Harmonic.interior_no_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.interior_no_port (t z x : ℝ) (h : 0 < (Obelisk.Substrate.pairingOp (t, z, x)).det) (u v : ℝ)
+    (hw : Obelisk.Substrate.Harmonic.portForm t z x u v = 0) : u = 0 ∧ v = 0
+  ```
+- `Obelisk.Substrate.Harmonic.exterior_two_ports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.exterior_two_ports (t z x : ℝ) (h : (Obelisk.Substrate.pairingOp (t, z, x)).det < 0) :
+    ∃ (p : ℝ × ℝ) (q : ℝ × ℝ),
+      Obelisk.Substrate.Harmonic.portForm t z x p.1 p.2 = 0 ∧
+        Obelisk.Substrate.Harmonic.portForm t z x q.1 q.2 = 0 ∧ p.1 * q.2 - p.2 * q.1 ≠ 0
+  ```
+- `Obelisk.Substrate.Harmonic.boundary_one_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.boundary_one_port (t z x : ℝ) (h : (Obelisk.Substrate.pairingOp (t, z, x)).det = 0)
+    (hQ : (t, z, x) ≠ (0, 0, 0)) :
+    ∃ (w : ℝ × ℝ), w ≠ (0, 0) ∧ ∀ (u v : ℝ), Obelisk.Substrate.Harmonic.portForm t z x u v = 0 ↔ u * w.2 - v * w.1 = 0
+  ```
+- `Obelisk.Substrate.Harmonic.apex_every_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.apex_every_port (u v : ℝ) : Obelisk.Substrate.Harmonic.portForm 0 0 0 u v = 0
+  ```
+- `Obelisk.Substrate.Harmonic.tangent_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.tangent_unit {x z t : ℝ} (hR : t ^ 2 < Obelisk.Substrate.Harmonic.tR x z) (σ : ℝ)
+    (hσ : σ ^ 2 = 1) :
+    (Obelisk.Substrate.Harmonic.probe x z t σ).1 ^ 2 + (Obelisk.Substrate.Harmonic.probe x z t σ).2 ^ 2 = 1
+  ```
+- `Obelisk.Substrate.Harmonic.tangent_level` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.tangent_level {x z t : ℝ} (hR : t ^ 2 < Obelisk.Substrate.Harmonic.tR x z) (σ : ℝ) :
+    (Obelisk.Substrate.Harmonic.probe x z t σ).1 * x + (Obelisk.Substrate.Harmonic.probe x z t σ).2 * z = t
+  ```
+- `Obelisk.Substrate.Harmonic.tangent_on_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.tangent_on_boundary {x z t : ℝ} (hR : t ^ 2 < Obelisk.Substrate.Harmonic.tR x z) (σ : ℝ)
+    (hσ : σ ^ 2 = 1) :
+    (t * (Obelisk.Substrate.Harmonic.probe x z t σ).1) ^ 2 + (t * (Obelisk.Substrate.Harmonic.probe x z t σ).2) ^ 2 =
+      t ^ 2
+  ```
+- `Obelisk.Substrate.Harmonic.tangent_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.tangent_orthogonal {x z t : ℝ} (hR : t ^ 2 < Obelisk.Substrate.Harmonic.tR x z) (σ : ℝ)
+    (hσ : σ ^ 2 = 1) :
+    (x - t * (Obelisk.Substrate.Harmonic.probe x z t σ).1) * (t * (Obelisk.Substrate.Harmonic.probe x z t σ).1) +
+        (z - t * (Obelisk.Substrate.Harmonic.probe x z t σ).2) * (t * (Obelisk.Substrate.Harmonic.probe x z t σ).2) =
+      0
+  ```
+- `Obelisk.Substrate.Harmonic.tangent_gap_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Harmonic.tangent_gap_sq {x z t : ℝ} (hR : t ^ 2 < Obelisk.Substrate.Harmonic.tR x z) :
+    (t * (Obelisk.Substrate.Harmonic.probe x z t 1).1 - t * (Obelisk.Substrate.Harmonic.probe x z t (-1)).1) ^ 2 +
+        (t * (Obelisk.Substrate.Harmonic.probe x z t 1).2 - t * (Obelisk.Substrate.Harmonic.probe x z t (-1)).2) ^ 2 =
+      4 * t ^ 2 * (Obelisk.Substrate.Harmonic.tR x z - t ^ 2) / Obelisk.Substrate.Harmonic.tR x z
   ```

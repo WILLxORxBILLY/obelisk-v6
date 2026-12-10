@@ -40,6 +40,36 @@ says the same.
   Taken from the literature, not proved: the dimension count of the pairing space and the
   recoupling matrix. Next to build: the same with complex recoupling data, where the law is the
   four-dimensional one of `abelian_needed`.
+- The four distinctions select the Ising pairing space (`Analysis.Substrate.Harmonic`; source: the
+  emergent-cone derivation of 10 December, private, obelisk-v5 `archive/v6-private-notes-20261207`).
+  Put is, is not, both and neither on a real projective line and ask each duality to be a
+  projectivity that exchanges its own pair and fixes the other pair's two points. **Proved:** the
+  four points form a harmonic quadruple (`harmonic_forced`); the only linear lifts of the two
+  dualities are multiples of `Z` and `X` (`lift_fixing_pair_is_Z`, `lift_fixing_other_pair_is_X`);
+  every pair of lifts anticommutes and `(XZ)² = −1` (`lifts_anticommute`, `XZ_sq`), a projective
+  Klein four-group with a nontrivial sign; the only symmetric form both lifts keep is a multiple
+  of the identity (`invariant_form_scalar`), so roundness and the right angle between the two
+  pairs are forced. The join: on the pairing space of a line with two fusion channels, the channel
+  sign of one pairing exchanges the channels of the other exactly when `d² = 2`
+  (`ising_selects_harmonic`). The duality requirement picks out the Ising line, the same line
+  whose pairing mirrors alone generate a finite group (`PairingInfinite`). Ports are the isotropic
+  directions of the configuration: none in the interior, one line on the boundary, two outside,
+  all at `A` (`interior_no_port`, `boundary_one_port`, `exterior_two_ports`, `apex_every_port`);
+  the discriminant is `−4 det` (`port_disc`). An exterior response has two tangent contacts on the
+  boundary at its own level, at squared distance `4t²(R − t²)/R`, which closes to one contact on
+  the boundary (`tangent_unit`, `tangent_level`, `tangent_on_boundary`, `tangent_orthogonal`,
+  `tangent_gap_sq`). Two exterior configurations with a common linear factor share a port.
+  Next to build, from the same derivation:
+  - every spectral entropy of a normalised `2 × 2` state is a function of its determinant, so all
+    strictly Schur-concave entropies (Shannon, every Rényi and Tsallis order) agree on which field
+    a point is in, and the boundary is where state and reference entropies are equal;
+  - with equal information normalisation of the two channels (the unit choice of `ScaleGauge`) the
+    comparison space is a hemisphere times an interval, the boundary sits at 45°, and its intrinsic
+    curvature is half that of the base (`1/2` against `1`, checked by hand on 10 December);
+  - the interior of the solid cone is contractible and the exterior inside the cylinder is not, so
+    no homeomorphism exchanges them; the exchange lifted to angle × level × level is an
+    involution whose image on the cylinder is a relation `R` with `R³ = R` and `R² ≠ 1`, a
+    candidate join to `Readings.NonInvertibility`.
 - The invariants as operators on the pairing space (`Analysis.Substrate.PairingInvariants`,
   part 1). `pairingField μ p` is a point of `Obelisk/Primitives.lean` sent through
   `meridianField` and `pairingOp`; the chart `μ` is the only choice. **Proved:** its determinant
@@ -208,9 +238,9 @@ says the same.
   entropy. That the loss is the entropy the fold adds is the standard qubit identity, not a
   theorem here. The two numeric values (`0.143156` and `0.176398` bits) are a check in the module
   header, not theorems.
-- `Analysis.Substrate` (20 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+- `Analysis.Substrate` (21 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
   `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
-  `PrimitivesBridge`, `Necessity`, `BoundarySymmetry`, `PairingSpace`, `PairingMirrors`, `PairingOrder`, `PairingHalfTurn`, `PairingInfinite`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
+  `PrimitivesBridge`, `Necessity`, `BoundarySymmetry`, `PairingSpace`, `PairingMirrors`, `PairingOrder`, `PairingHalfTurn`, `PairingInfinite`, `Harmonic`) formalizes metric-free quadratic emergence over `ℝ`: from a formally real
   `QuadraticLaw E` (`x² = 2τ(x)x − q(x)e`), it proves `u ∘ v ∈ ℝ e` on `ker τ`,
   positive-definiteness of the trace bilinear form, operator-trace identity
   `Tr(L_{x ∘ y}) = dim E · metric` (`leftTraceForm = Tr(L_{x ∘ y})` at `dim E = 3`,

@@ -117,6 +117,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.Circular
 import Guardrails.ObeliskV6.Analysis.Substrate.Dual
 import Guardrails.ObeliskV6.Analysis.Substrate.Form
 import Guardrails.ObeliskV6.Analysis.Substrate.FormalReality
+import Guardrails.ObeliskV6.Analysis.Substrate.Harmonic
 import Guardrails.ObeliskV6.Analysis.Substrate.Metric
 import Guardrails.ObeliskV6.Analysis.Substrate.Necessity
 import Guardrails.ObeliskV6.Analysis.Substrate.PairingHalfTurn
