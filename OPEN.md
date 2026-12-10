@@ -210,6 +210,35 @@ says the same.
   pairs of ports, stated in the `PortCrossRatio` header and not proved.
 
 ## About the invariants
+- **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
+  given by ports. A port is a pair of ring elements, two ports have a bracket
+  `[p q] = p.u q.v − p.v q.u`, and an excitation is two ports; nothing else is put in and nothing
+  moves. An excitation is wired to exactly its own two ports (`wired_iff`). Its form is
+  `a u² + h u v + c v²` with `4ac − h² = −[p q]²` (`norm_eq`), so it is never in the interior
+  field (`norm_nonpos`) and is on the boundary exactly when its two ports coincide
+  (`norm_eq_zero_iff`); a form with `4ac − h² > 0` vanishes at no direction
+  (`interior_has_no_port`). Round any three ports the brackets sum to zero against a fourth
+  (`three_term`). The four distinctions are the ports `(0, 1)`, `(1, 0)`, `(1, 1)`, `(1, −1)`: a
+  harmonic quadruple whose fourth member is forced (`fourth_forced`, `harmonic_iff`); the two
+  exchanges differ by the sign in the two orders (`exch_anticommute`, `quarter_twice`); the unit
+  is the sum of squared brackets with either pair, with the factor 2 between them
+  (`unit_from_both`), and has no port (`unit_has_no_port`). Join with the locked file, with the
+  chart stated in the hypotheses and no map defined: a point whose depth and radius are those of
+  an excitation is an exterior site, on `Γ₀` exactly when the two ports coincide
+  (`exteriorSite_of_excitation`, `onInterface_iff_coincide`; a cell meets the chart,
+  `sample_cell`). The same derivation is on the other two sides: over the rationals as forms
+  (`Forms.HarmonicQuadruple`, `Forms.BinaryForm`) and over the reals on the pairing space
+  (`Analysis.Substrate.Harmonic`, where the ports number 2, 1, 0 by the sign of the determinant:
+  `exterior_two_ports`, `boundary_one_port`, `interior_no_port`). Here an excitation is given by
+  its ports, so no square root is taken and the ring is any ordered ring. **Next:** the three
+  files joined by theorems, not by their headers: the form of an excitation as
+  `Forms.BinaryForm`'s `Q = tI + xX + zZ` with `2t = a + c`, `2x = h`, `2z = a − c` (the port
+  names here are those of `Forms.HarmonicQuadruple`; `Analysis.Substrate.Harmonic` has `is` and
+  `is not` the other way round), and `4ac − h²` as four times the determinant of
+  `PairingInvariants.pairingField`; the two exchanges as the two pairing mirrors of
+  `PairingMirrors`; the two ports of `isPair` as the two Lagrangian lines of `Forms.Hyperbolic`;
+  two excitations that share a port; the boundary as the envelope of the planes of forms wired
+  to one port; the cylinder `r ≤ 1` in ports.
 - **Proved** (`Readings.IntervalCochains`): the boundary's intervals form a cochain complex. Cells
   are arrows between cut points (1-cochains); flat is coboundary with no antisymmetry assumed
   (`gradient_iff_triangles`, `flat_iff_coboundary`), for bits too (`bit_flat_iff_coboundary`),

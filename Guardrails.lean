@@ -2,10 +2,12 @@ import Guardrails.Obelisk.Apex
 import Guardrails.Obelisk.BandInversion
 import Guardrails.Obelisk.BaseNorm
 import Guardrails.Obelisk.Contraction
+import Guardrails.Obelisk.Distinctions
 import Guardrails.Obelisk.DomainBoundary
 import Guardrails.Obelisk.DualNorms
 import Guardrails.Obelisk.EndpointGains
 import Guardrails.Obelisk.EndpointKernel
+import Guardrails.Obelisk.ExteriorField
 import Guardrails.Obelisk.Geometry
 import Guardrails.Obelisk.ImpliedBoundary
 import Guardrails.Obelisk.Pairs

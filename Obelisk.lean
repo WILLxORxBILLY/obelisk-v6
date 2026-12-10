@@ -103,3 +103,5 @@ import Obelisk.Readings.Games.Cochains
 import Obelisk.Readings.Information.SeamCells
 import Obelisk.Readings.Games.PortGraph
 import Obelisk.Readings.Games.Congestion
+import Obelisk.ExteriorField
+import Obelisk.Distinctions
