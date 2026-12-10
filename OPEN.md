@@ -293,9 +293,14 @@ says the same.
   sandwich picks the root. The response equation is even in the generator, so `S` and `S⁻¹` admit
   the same responses. `S`'s handedness is `T`'s (`(ST)³ = S²` holds only for `(S, T)` and
   `(S⁻¹, T⁻¹)`), and the toric braiding is its own mirror (spins `0, 1/2`, Gauss sum `2`, and mod 2
-  `S ≡ S⁻¹`, `T ≡ T⁻¹`) (`Bridges.DualityOrientation`). **Next:** the orientation from the sign of
-  the electric–magnetic energy (order, no metric; premetric positivity, to be cited). The scale is
-  the same gap as the Information lane's vacuum condition for Unruh's `2π` (target (i) below).
+  `S ≡ S⁻¹`, `T ≡ T⁻¹`) (`Bridges.DualityOrientation`). **The orientation is closed by the sign of
+  the energy.** In the split `F = E ∧ dσ + B`, `H = −ℋ ∧ dσ + D`, the energy density
+  `½(E ∧ D + B ∧ ℋ)` of `αI + λJ₋` is `½ λ Σ Fₖ²`: positive on every nonzero 2-form exactly when
+  `λ > 0`, with `α` carrying none, so of the roots `±J₋` only `J₋` has positive energy; space
+  inversion negates the energy form (`Bridges.EnergyOrientation`, order only). Under the cited
+  sign of the electromagnetic energy (Itin–Hehl, `Cited.EnergySign`), the identification is fixed
+  up to a proper orthochronous Lorentz transformation and a positive scale. The scale is the same
+  gap as the Information lane's vacuum condition for Unruh's `2π` (target (i) below).
 
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field

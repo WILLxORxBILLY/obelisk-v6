@@ -187,6 +187,7 @@ import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.DefectShadow
 import Guardrails.ObeliskV6.Bridges.DualityOrientation
 import Guardrails.ObeliskV6.Bridges.DualityResponse
+import Guardrails.ObeliskV6.Bridges.EnergyOrientation
 import Guardrails.ObeliskV6.Bridges.Exchange
 import Guardrails.ObeliskV6.Bridges.ExcitationJoin
 import Guardrails.ObeliskV6.Bridges.FlowShadow
@@ -246,6 +247,7 @@ import Guardrails.ObeliskV6.Bridges.TwoCategory
 import Guardrails.ObeliskV6.Bridges.TwoCategoryDatum
 import Guardrails.ObeliskV6.Bridges.UnitaryShadow
 import Guardrails.ObeliskV6.Cited.ENO
+import Guardrails.ObeliskV6.Cited.EnergySign
 import Guardrails.ObeliskV6.Cited.FusionTwo
 import Guardrails.ObeliskV6.Cited.HigherDefects
 import Guardrails.ObeliskV6.Cited.OkadaTachikawa

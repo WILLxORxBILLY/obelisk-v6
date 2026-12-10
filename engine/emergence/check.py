@@ -715,6 +715,39 @@ def cert_orientation():
           f"{n} g in SL(2, Z) keep S's lower-left entry positive; toric spins real, Gauss sum 2")
 
 
+def cert_energy():
+    """Lean: ObeliskV6.Bridges.EnergyOrientation. Exact rational check over a grid of 2-forms F,
+    alpha and lambda: the energy E^D + B^H of alpha I + lambda J_minus is lambda sum F_k^2; the
+    root J_minus is positive on every nonzero sample, -J_minus negative; space inversion negates the
+    energy form of a generic (non-duality) 6 x 6 response too."""
+    from itertools import product as prod
+    def jm(F):
+        return [F[3], F[4], F[5], -F[0], -F[1], -F[2]]
+    def resp(a, l):
+        return lambda F: [a * F[k] + l * jm(F)[k] for k in range(6)]
+    def energy(kap, F):
+        H = kap(F)
+        return sum(-F[i] * H[i + 3] + F[i + 3] * H[i] for i in range(3))
+    vals = [Fr(-2), Fr(0), Fr(1, 3), Fr(1)]
+    n = 0
+    for F in prod(vals, repeat=6):
+        F = list(F)
+        s = sum(x * x for x in F)
+        for a, l in [(Fr(0), Fr(1)), (Fr(2), Fr(-1)), (Fr(-1, 2), Fr(3))]:
+            assert energy(resp(a, l), F) == l * s
+        if s:
+            assert energy(resp(0, 1), F) > 0 and energy(resp(0, -1), F) < 0
+        n += 1
+    M = [[Fr((3 * r + 5 * c) % 7 - 3) for c in range(6)] for r in range(6)]
+    kap = lambda F: [sum(M[r][c] * F[c] for c in range(6)) for r in range(6)]
+    par = lambda F: [-F[k] if k < 3 else F[k] for k in range(6)]
+    for F in [[1, 2, 0, -1, 3, 1], [0, 0, 1, 1, 0, 2]]:
+        F = [Fr(x) for x in F]
+        assert energy(lambda G: par(kap(par(G))), par(F)) == -energy(kap, F)
+    print(f"energy: {n} 2-forms: energy of alpha I + lambda J_minus is lambda sum F^2; only +J_minus "
+          f"positive; space inversion negates the energy form")
+
+
 def main():
     try:
         cert_swaps()
@@ -728,6 +761,7 @@ def main():
         cert_lorentz()
         cert_spinor()
         cert_orientation()
+        cert_energy()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1

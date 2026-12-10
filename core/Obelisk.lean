@@ -228,3 +228,5 @@ import ObeliskV6.Bridges.Information.AreaLaw
 import ObeliskV6.Bridges.LorentzCone
 import ObeliskV6.Bridges.SpinorTwoForms
 import ObeliskV6.Bridges.DualityOrientation
+import ObeliskV6.Cited.EnergySign
+import ObeliskV6.Bridges.EnergyOrientation

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4486 theorems, 2559 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4499 theorems, 2569 definitions locked, 23 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1897 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1419 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1432 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 464 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23510,6 +23510,10 @@ Definitions locked: `PreMetricEquivalence`, `Fractionalization`, `MaxwellSL2R`.
 `core/ObeliskV6/Cited/TwistDefects.lean`
 Definitions locked: `TwistFusion`.
 
+### ObeliskV6.Cited.EnergySign
+`core/ObeliskV6/Cited/EnergySign.lean`
+Definitions locked: `PositiveEnergy`.
+
 ## Bridges
 
 ### Bridges: the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
@@ -30525,6 +30529,105 @@ Definitions locked: `negJ`, `par`, `mul6`, `Sinv`, `adjI`, `mZ'`, `cube`, `mod2`
         ObeliskV6.Bridges.DualityOrientation.mod2 ObeliskV6.Bridges.DualityOrientation.Sinv ∧
       ObeliskV6.Bridges.DualityOrientation.mod2 ObeliskV6.Bridges.DualityResponse.mT =
         ObeliskV6.Bridges.DualityOrientation.mod2 ObeliskV6.Bridges.ModularCover.Ti
+  ```
+
+### ObeliskV6.Bridges.EnergyOrientation
+`core/ObeliskV6/Bridges/EnergyOrientation.lean`
+Definitions locked: `F6`, `jm`, `resp`, `energy`, `sumSq`, `e01`, `PositiveOn`, `NegativeOn`, `parF`.
+- `ObeliskV6.Bridges.EnergyOrientation.jm_matrix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.jm_matrix :
+    (ObeliskV6.Bridges.DualityResponse.six.all fun (r : Nat) =>
+        ObeliskV6.Bridges.DualityResponse.six.all fun (c : Nat) =>
+          ObeliskV6.Bridges.DualityResponse.jMinus r c ==
+            if r < 3 ∧ c = r + 3 then 1 else if 3 ≤ r ∧ c + 3 = r then -1 else 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.energy_resp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.energy_resp (α l : Rat) (F : ObeliskV6.Bridges.EnergyOrientation.F6) :
+    ObeliskV6.Bridges.EnergyOrientation.energy (ObeliskV6.Bridges.EnergyOrientation.resp α l) F =
+      l * ObeliskV6.Bridges.EnergyOrientation.sumSq F
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.sq_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.sq_pos (a : Rat) (h : a ≠ 0) : 0 < a * a
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.sq_nn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.sq_nn (a : Rat) : 0 ≤ a * a
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.sumSq_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.sumSq_pos (F : ObeliskV6.Bridges.EnergyOrientation.F6)
+    (h : ∃ (k : Nat), k < 6 ∧ F k ≠ 0) : 0 < ObeliskV6.Bridges.EnergyOrientation.sumSq F
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.e01_ne` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.e01_ne : ∃ (k : Nat), k < 6 ∧ ObeliskV6.Bridges.EnergyOrientation.e01 k ≠ 0
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.sumSq_e01` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.sumSq_e01 :
+    ObeliskV6.Bridges.EnergyOrientation.sumSq ObeliskV6.Bridges.EnergyOrientation.e01 = 1
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.positive_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.positive_iff (α l : Rat) :
+    ObeliskV6.Bridges.EnergyOrientation.PositiveOn (ObeliskV6.Bridges.EnergyOrientation.resp α l) ↔ 0 < l
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.negative_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.negative_iff (α l : Rat) :
+    ObeliskV6.Bridges.EnergyOrientation.NegativeOn (ObeliskV6.Bridges.EnergyOrientation.resp α l) ↔ l < 0
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.root_selected` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.root_selected :
+    ObeliskV6.Bridges.EnergyOrientation.PositiveOn (ObeliskV6.Bridges.EnergyOrientation.resp 0 1) ∧
+      ¬ObeliskV6.Bridges.EnergyOrientation.PositiveOn (ObeliskV6.Bridges.EnergyOrientation.resp 0 (-1))
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.parity_flips_energy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.parity_flips_energy
+    (κ : ObeliskV6.Bridges.EnergyOrientation.F6 → ObeliskV6.Bridges.EnergyOrientation.F6)
+    (F : ObeliskV6.Bridges.EnergyOrientation.F6) :
+    ObeliskV6.Bridges.EnergyOrientation.energy
+        (fun (G : ObeliskV6.Bridges.EnergyOrientation.F6) =>
+          ObeliskV6.Bridges.EnergyOrientation.parF (κ (ObeliskV6.Bridges.EnergyOrientation.parF G)))
+        (ObeliskV6.Bridges.EnergyOrientation.parF F) =
+      -ObeliskV6.Bridges.EnergyOrientation.energy κ F
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.pauli_orientation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.pauli_orientation :
+    (ObeliskV6.Forms.HarmonicQuadruple.M2.mul ObeliskV6.Forms.Hermitian.Xc ObeliskV6.Forms.Hermitian.Yc).mul
+          ObeliskV6.Forms.Hermitian.Zc =
+        ObeliskV6.Forms.Hermitian.smulM ObeliskV6.Forms.Gauss.GQ.I ObeliskV6.Forms.Hermitian.Ic ∧
+      ((ObeliskV6.Forms.HarmonicQuadruple.M2.neg ObeliskV6.Forms.Hermitian.Xc).mul
+              (ObeliskV6.Forms.HarmonicQuadruple.M2.neg ObeliskV6.Forms.Hermitian.Yc)).mul
+          (ObeliskV6.Forms.HarmonicQuadruple.M2.neg ObeliskV6.Forms.Hermitian.Zc) =
+        ObeliskV6.Forms.Hermitian.smulM (-ObeliskV6.Forms.Gauss.GQ.I) ObeliskV6.Forms.Hermitian.Ic
+  ```
+- `ObeliskV6.Bridges.EnergyOrientation.orientation_from_energy` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.EnergySign.PositiveEnergy`)
+
+  ```lean
+  ObeliskV6.Bridges.EnergyOrientation.orientation_from_energy
+    (physical : (ObeliskV6.Bridges.EnergyOrientation.F6 → ObeliskV6.Bridges.EnergyOrientation.F6) → Prop)
+    (hcite : ObeliskV6.Cited.EnergySign.PositiveEnergy physical ObeliskV6.Bridges.EnergyOrientation.PositiveOn)
+    (α l : Rat) (hphys : physical (ObeliskV6.Bridges.EnergyOrientation.resp α l)) : 0 < l
   ```
 
 ## Analysis
