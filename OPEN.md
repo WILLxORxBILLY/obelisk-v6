@@ -1037,6 +1037,11 @@ Proved:
   wedge, `2π/κ` times the energy flux, which turns `δS = δ⟨K⟩` into `δQ = T dS`. Missing, as
   targets: (i) a `K` that is a physical generator (a boost or clock built from the response, not
   `−log ρ`), which gives a temperature; for the flat states `K` is constant and carries no flux;
+  against a boost (`BoostTemperature`) a qubit state of Bloch length `r` is the boost of rapidity
+  `ℓ = log((1+r)/(1−r))`, its modular Hamiltonian is `−ℓ` times the boost generator, and `ℓ` is the
+  Hilbert distance from the centre; every `β ≥ 0` occurs (`r = tanh(β/2)`), so the temperature is
+  free, set by the state and not by the boost, and Unruh's `2π` would have to come from a vacuum
+  condition (Bisognano–Wichmann), which nothing here supplies yet; flat states have `β = 0`;
   (ii) a link from the crossing count of a cut to the area of a cut of the light cone (a volume or
   clock normalisation that sets the trace); (iii) an entropy whose stationarity under variations of
   the boundary state gives a field equation; (iv) done up to the two facts about words, which are

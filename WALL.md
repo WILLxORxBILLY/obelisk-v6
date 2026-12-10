@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4435 theorems, 2538 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4442 theorems, 2540 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1897 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1375 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 457 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 464 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -37334,4 +37334,65 @@ Definitions locked: `proj`.
     (hout : ∀ g ∉ H, (τ : Matrix ι ι K → Matrix κ κ K) ((ρ : G → Matrix ι ι K) g) = 0) :
     (τ : Matrix ι ι K → Matrix κ κ K) (ObeliskV6.Analysis.Information.StabiliserReduction.proj ρ) =
       (c * (↑(Fintype.card ↥H) : K) / (↑(Fintype.card G) : K)) • ObeliskV6.Analysis.Information.StabiliserReduction.proj σ
+  ```
+
+### ObeliskV6.Analysis.Information.BoostTemperature
+`ObeliskV6/Analysis/Information/BoostTemperature.lean`
+Definitions locked: `boostPlus`, `boostMinus`.
+- `ObeliskV6.Analysis.Information.BoostTemperature.boost_t` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.boost_t (t z η : ℝ) :
+    (ObeliskV6.Analysis.Information.BoostTemperature.boostPlus t z η +
+          ObeliskV6.Analysis.Information.BoostTemperature.boostMinus t z η) /
+        2 =
+      t * Real.cosh η + z * Real.sinh η
+  ```
+- `ObeliskV6.Analysis.Information.BoostTemperature.boost_z` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.boost_z (t z η : ℝ) :
+    (ObeliskV6.Analysis.Information.BoostTemperature.boostPlus t z η -
+          ObeliskV6.Analysis.Information.BoostTemperature.boostMinus t z η) /
+        2 =
+      t * Real.sinh η + z * Real.cosh η
+  ```
+- `ObeliskV6.Analysis.Information.BoostTemperature.boost_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.boost_det (t z x η : ℝ) :
+    ObeliskV6.Analysis.Information.BoostTemperature.boostPlus t z η *
+          ObeliskV6.Analysis.Information.BoostTemperature.boostMinus t z η -
+        x ^ 2 =
+      t ^ 2 - x ^ 2 - z ^ 2
+  ```
+- `ObeliskV6.Analysis.Information.BoostTemperature.state_is_boost` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.state_is_boost {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) :
+    (1 + r) / 2 =
+        Real.exp (ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r) /
+          (Real.exp (ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r) + 1) ∧
+      (1 - r) / 2 = 1 / (Real.exp (ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r) + 1)
+  ```
+- `ObeliskV6.Analysis.Information.BoostTemperature.modular_is_boost` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.modular_is_boost {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) :
+    -Real.log ((1 + r) / 2) - -Real.log ((1 - r) / 2) = -ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r
+  ```
+- `ObeliskV6.Analysis.Information.BoostTemperature.beta_is_distance` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.beta_is_distance {x z r : ℝ} (hr : r ^ 2 = x ^ 2 + z ^ 2) (h0 : 0 ≤ r)
+    (h1 : r < 1) :
+    ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r =
+      ObeliskV6.Analysis.Information.HilbertDisk.hilbert (ObeliskV6.Analysis.Information.HilbertDisk.state x z)
+        ObeliskV6.Analysis.Information.HilbertDisk.omega
+  ```
+- `ObeliskV6.Analysis.Information.BoostTemperature.beta_onto` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.BoostTemperature.beta_onto {β : ℝ} (hβ : 0 ≤ β) :
+    ∃ (r : ℝ), 0 ≤ r ∧ r < 1 ∧ ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r = β
   ```

@@ -130,6 +130,7 @@ import Guardrails.ObeliskV6.Analysis.Games.Replicator
 import Guardrails.ObeliskV6.Analysis.Games.TriangleFlow
 import Guardrails.ObeliskV6.Analysis.Information.AreaLawN
 import Guardrails.ObeliskV6.Analysis.Information.BlochBall
+import Guardrails.ObeliskV6.Analysis.Information.BoostTemperature
 import Guardrails.ObeliskV6.Analysis.Information.BoundaryEntropy
 import Guardrails.ObeliskV6.Analysis.Information.Conditional
 import Guardrails.ObeliskV6.Analysis.Information.CrossRatioInfo
