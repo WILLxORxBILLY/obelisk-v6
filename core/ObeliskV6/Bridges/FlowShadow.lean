@@ -25,7 +25,12 @@ every invertible `M` (`shadowM_stochastic`).
 * **Interior, in every basis.** A 2 × 2 stochastic table that some stochastic table joins back to
   the identity is the identity or the swap (`return_only_permutation`). So once the interior flow's
   shadow leaves the permutations, the return to `−I` cannot be divided: `interior_indivisible`,
-  for every interior `A` and every point of its flow whose shadow is not a permutation.
+  for every interior `A` and every point of its flow whose shadow is not a permutation. The lemma
+  uses only the return to `−I`, whose shadow is the identity: it holds for any process that leaves
+  the permutations and comes back to the identity. What makes it the interior's is that the
+  interior flow reaches `−I` (the flow is a group, `conic_mul`, `flow_one`, `flow_inv`, and the
+  interior's conic is closed), while an exterior or boundary flow from `I` stays on the branch
+  `p ≥ 1`.
 * **Interior, exactly where (rotation basis `A = [[0, 1], [−1, 0]]`).** The shadow of `p I + q A`
   (`p² + q² = 1`) is `sym2 (p² − q²)` (`rot_shadow`), so from one point to a later one it divides
   exactly when `p₂² − q₂² = c (p₁² − q₁²)` with `|c| ≤ 1` (`rot_divides_iff`): divisible up to the
@@ -37,9 +42,11 @@ every invertible `M` (`shadowM_stochastic`).
 * **Boundary (`A = [[0, 1], [0, 0]]`).** The shadow of `I + qA` is `[[1, a], [0, 1 − a]]`,
   `a = q²/(1 + q²)`, and every earlier point divides to every later one (`bnd_divides`).
 So in the basis where all three sit on one line, `A_c = [[0, 1], [c, 0]]` (`A_c² = c I`), the flow's
-shadow is divisible outside and on the boundary, and indivisible inside: the boundary `c = 0` is
-where the change happens. The sweep over rational `c` is the exact certificate
-`engine/dynamics/flow_shadow.py`. In a general basis the exterior and boundary shadows can fail to
+shadow is divisible at `c = 1` and `c = 0` and indivisible at `c = −1` here; for **every** `c ≥ 0`
+divisibility along the flow is `Bridges.ReadingDivides.Ac_divisible`, and for every `c < 0` the
+process `I, P, −I` through a rational point `P` is indivisible (`ReadingDivides.Ac_interior_indivisible`):
+the boundary `c = 0` is where the change happens. The sweep over rational `c` is also the exact
+certificate `engine/dynamics/flow_shadow.py`. In a general basis the exterior and boundary shadows can fail to
 divide (recorded there); the interior's indivisibility holds in every basis.
 
 **Joins.** The rotation's shadow at the identity, the eighth turn (`p² = q² = ½`) and the quarter

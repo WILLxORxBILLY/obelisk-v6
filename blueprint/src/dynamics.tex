@@ -99,7 +99,7 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
   \lean{ObeliskV6.Bridges.FlowShadow.ent, ObeliskV6.Bridges.FlowShadow.colNorm, ObeliskV6.Bridges.FlowShadow.shadowM, ObeliskV6.Bridges.FlowShadow.shadowM_stochastic, ObeliskV6.Bridges.FlowShadow.divides_congr, ObeliskV6.Bridges.FlowShadow.return_only_permutation, ObeliskV6.Bridges.FlowShadow.shadow_minus_one, ObeliskV6.Bridges.FlowShadow.proc, ObeliskV6.Bridges.FlowShadow.interior_indivisible, ObeliskV6.Bridges.FlowShadow.Ac, ObeliskV6.Bridges.FlowShadow.Ac_sq, ObeliskV6.Bridges.FlowShadow.rot_shadow, ObeliskV6.Bridges.FlowShadow.rot_divides_iff, ObeliskV6.Bridges.FlowShadow.rot_witness, ObeliskV6.Bridges.FlowShadow.ext_shadow, ObeliskV6.Bridges.FlowShadow.ext_divides, ObeliskV6.Bridges.FlowShadow.bndT, ObeliskV6.Bridges.FlowShadow.bnd_shadow, ObeliskV6.Bridges.FlowShadow.bnd_divides, ObeliskV6.Bridges.FlowShadow.rot_samples_twoCell, ObeliskV6.Bridges.FlowShadow.eighth_turn_is_z2_transform, ObeliskV6.Bridges.FlowShadow.words, ObeliskV6.Bridges.FlowShadow.words_shadow_perm, ObeliskV6.Bridges.FlowShadow.trace, ObeliskV6.Bridges.FlowShadow.words_trace_is_line}
   \leanok
   \uses{thm:dy-flow, thm:dy-sym2}
-  A shadow returns to the identity only from a permutation, and the interior's flow passes through $-I$ while its shadow does not stay a permutation: the interior is indivisible in every basis. On the line $A_c = \begin{pmatrix}0&1\\c&0\end{pmatrix}$ the shadow is divisible for $c \ge 0$ (exterior, boundary) and indivisible for $c < 0$; the rotation sampled at $0$, an eighth and a quarter turn is the two-cell process, the eighth turn being the $\mathbb{Z}/2$ character transform.
+  A shadow returns to the identity only from a permutation, and the interior's flow passes through $-I$ while its shadow does not stay a permutation: the interior is indivisible in every basis. The lemma uses only the return to $-I$, whose shadow is the identity; the interior is where the flow reaches $-I$. On the line $A_c = \begin{pmatrix}0&1\\c&0\end{pmatrix}$ the shadow is divisible at $c = 1$ and $c = 0$ and indivisible at $c = -1$ here, and for every $c$ in Theorem~\ref{thm:dy-reading-divides}; the rotation sampled at $0$, an eighth and a quarter turn is the two-cell process, the eighth turn being the $\mathbb{Z}/2$ character transform.
 \end{theorem}
 
 \section{Which readings see a flow as divisible}
@@ -109,7 +109,15 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
   \lean{ObeliskV6.Bridges.ReadingShadow.perm, ObeliskV6.Bridges.ReadingShadow.fix_e0, ObeliskV6.Bridges.ReadingShadow.fix_e1, ObeliskV6.Bridges.ReadingShadow.perm_flow, ObeliskV6.Bridges.ReadingShadow.perm_flow_conic, ObeliskV6.Bridges.ReadingShadow.never_singular, ObeliskV6.Bridges.ReadingShadow.singular_exactly_at, ObeliskV6.Bridges.ReadingShadow.colNorm_ne, ObeliskV6.Bridges.ReadingShadow.shadow_singular_of_perm, ObeliskV6.Bridges.ReadingShadow.shadow_regular_of_perm, ObeliskV6.Bridges.ReadingShadow.fails_across, ObeliskV6.Bridges.ReadingShadow.det_flow_conic, ObeliskV6.Bridges.ReadingShadow.sign_is_cross_ratio, ObeliskV6.Bridges.ReadingShadow.interior_reached, ObeliskV6.Bridges.ReadingShadow.exterior_reached, ObeliskV6.Bridges.ReadingShadow.boundary_reading}
   \leanok
   \uses{thm:dy-flow-shadow, thm:em-cross-ratio}
-  Read in a basis $e_0, e_1$, the shadow collapses exactly where the permanent of the flow vanishes, and on the flow the permanent is $1 - 2q^2 F(e_0)F(e_1)$ with $F$ the fixed-direction form. So the shadow never collapses when $F(e_0)F(e_1) \le 0$, and otherwise fails to divide across the collapse. The sign of $F(e_0)F(e_1)$ is the cross-ratio of the reading's two directions with the two ports: a reading sees the flow as divisible exactly when its directions are separated by the ports, or one of them is a port.
+  Read in a basis $e_0, e_1$, the shadow collapses exactly where the permanent of the flow vanishes, and on the flow the permanent is $1 - 2q^2 F(e_0)F(e_1)$ with $F$ the fixed-direction form. So a reading never sees the shadow collapse when the ports separate its two directions or one of them is a port; when both lie on one side, the shadow collapses at exactly one value of $q^2$, and from a collapsed point no table joins to any later uncollapsed point. The sign of $F(e_0)F(e_1)$ is the cross-ratio of the reading's two directions with the two ports.
+\end{theorem}
+
+\begin{theorem}[A separated reading sees a divisible flow]
+  \label{thm:dy-reading-divides}
+  \lean{ObeliskV6.Bridges.ReadingDivides.nested_divides, ObeliskV6.Bridges.ReadingDivides.FlowPt, ObeliskV6.Bridges.ReadingDivides.shadowAlong, ObeliskV6.Bridges.ReadingDivides.xy_pos, ObeliskV6.Bridges.ReadingDivides.slope_falls, ObeliskV6.Bridges.ReadingDivides.separated_divisible, ObeliskV6.Bridges.ReadingDivides.collapse_fails, ObeliskV6.Bridges.ReadingDivides.one_sided_indivisible, ObeliskV6.Bridges.ReadingDivides.FlowPt.double, ObeliskV6.Bridges.ReadingDivides.one_sided_flow_indivisible, ObeliskV6.Bridges.ReadingDivides.Ac_divisible, ObeliskV6.Bridges.ReadingDivides.Ac_interior_indivisible}
+  \leanok
+  \uses{thm:dy-reading, thm:dy-flow-shadow}
+  Two 2 by 2 stochastic tables whose column masses are nested intervals divide. Along the flow, ordered by $q$, a reading with $F(e_0)F(e_1) \le 0$ sees the column masses nest, so the shadow process is divisible; with $F(e_0)F(e_1) > 0$ and a rational collapse point the process through it is indivisible, and so is the whole process along an exterior or boundary flow. On $A_c$ the shadow is divisible for every $c \ge 0$, and for every $c < 0$ the process $I, P, -I$ through a rational point $P$ of the flow is indivisible: the interior's collapse is never rational, and its indivisibility is the return to $-I$.
 \end{theorem}
 
 \section{The unitary interior over $\mathbb{Q}(i)$}
@@ -129,7 +137,7 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
   \lean{ObeliskV6.Bridges.SharedPortShadow.Upper, ObeliskV6.Bridges.SharedPortShadow.upper_mul, ObeliskV6.Bridges.SharedPortShadow.perm_upper, ObeliskV6.Bridges.SharedPortShadow.never_collapses, ObeliskV6.Bridges.SharedPortShadow.upper_shadow, ObeliskV6.Bridges.SharedPortShadow.bndT_divides_iff}
   \leanok
   \uses{thm:dy-reading, thm:em-shared-port}
-  Two agents sharing one port act by upper-triangular tables in a basis through the shared port; their products stay upper triangular, the permanent never vanishes, and the shadow never collapses. The boundary's shadow divides from time $x_1$ to $x_2$ exactly when $x_1 \le x_2$.
+  Two agents sharing one port act by upper-triangular tables in a basis whose first direction is the shared port; their products stay upper triangular, and read with the shared port as the first direction the shadow never collapses: a determinant-one matrix fixing the first direction has permanent one. The boundary's shadow divides from time $x_1$ to $x_2$ exactly when $x_1 \le x_2$.
 \end{theorem}
 
 \section{Selection as a step}
@@ -198,10 +206,10 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
 
 \begin{theorem}[Indivisibility forces three states]
   \label{thm:dy-turn-indivisible}
-  \lean{Obelisk.Readings.Dynamics.MemoryCost.turnX_indivisible, Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain}
+  \lean{Obelisk.Readings.Dynamics.MemoryCost.turnX_no_join, Obelisk.Readings.Dynamics.MemoryCost.turnX_indivisible, Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain, Obelisk.Readings.Dynamics.MemoryCost.two_states_fail}
   \leanok
   \uses{def:dy-turn-model, thm:dy-sym2}
-  The $X$ reading has mean $\lambda, 0, -r^2\lambda, \dots$: nothing joins the first turn to the second, so for $\lambda, r \ne 0$ it is indivisible and no chain on its two readings.
+  The $X$ reading has mean $\lambda, 0, -r^2\lambda, \dots$: nothing joins the first turn to the second, so for $\lambda, r \ne 0$ it is indivisible, and no one stochastic table gives it as its powers applied to the reading at time $0$. Separately, two states' means lie on a line, which cannot hold the diamond for $\lambda \ne 0$: no two-state model exists.
 \end{theorem}
 
 \begin{theorem}[Three states exactly when $3r^2 \le 1$]
@@ -222,7 +230,7 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
   \lean{Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility, Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half, Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters}
   \leanok
   \uses{thm:dy-turn-indivisible, thm:dy-threshold}
-  For $0 < r$ with $3r^2 \le 1$ the classical memory cost is three, exactly what indivisibility forces; above $1/\sqrt 3$ it is four, and the extra state is the trace bound's.
+  For every $r > 0$ the $X$ reading is indivisible and no two-state model holds the diamond. With the diamond at contrast $1/2$, a classical model needs three states exactly when $3r^2 \le 1$, and four always suffice; above $1/\sqrt 3$ the extra state is the trace bound's.
 \end{theorem}
 
 \section{Consolidation, agents and policies}

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4852 theorems, 2824 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4863 theorems, 2827 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,8 +24,8 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
-| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1938 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1678 |
+| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1940 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1687 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 530 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -17613,16 +17613,6 @@ Definitions locked: `turn`, `turns`, `turnX`, `Holds`, `TurnModel`, `det3`, `tri
   Obelisk.Readings.Dynamics.MemoryCost.turnX_indivisible (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) :
     Obelisk.Readings.Dynamics.Indivisible 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX l r)
   ```
-- `Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) :
-    ¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
-        Obelisk.Readings.Dynamics.Stochastic 2 P ∧
-          ∀ (k : Nat),
-            Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX l r k)
-              (Obelisk.Readings.Dynamics.iter 2 P k)
-  ```
 - `Obelisk.Readings.Dynamics.MemoryCost.model_tracks_three` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -17697,32 +17687,6 @@ Definitions locked: `turn`, `turns`, `turnX`, `Holds`, `TurnModel`, `det3`, `tri
     Obelisk.Readings.Dynamics.MemoryCost.TurnModel 4 r l Obelisk.Readings.Dynamics.MemoryCost.sqX
       Obelisk.Readings.Dynamics.MemoryCost.sqZ (Obelisk.Readings.Dynamics.MemoryCost.sqGate r)
   ```
-- `Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half :
-    (¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
-          Obelisk.Readings.Dynamics.Stochastic 2 P ∧
-            ∀ (k : Nat),
-              Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (2 / 3) (1 / 2) k)
-                (Obelisk.Readings.Dynamics.iter 2 P k)) ∧
-      Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (1 / 2) (2 / 3) Obelisk.Readings.Dynamics.MemoryCost.triX
-        Obelisk.Readings.Dynamics.MemoryCost.triZ (Obelisk.Readings.Dynamics.MemoryCost.triGate (1 / 2))
-  ```
-- `Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters :
-    (¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
-          Obelisk.Readings.Dynamics.Stochastic 2 P ∧
-            ∀ (k : Nat),
-              Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (2 / 3) (3 / 4) k)
-                (Obelisk.Readings.Dynamics.iter 2 P k)) ∧
-      (∀ (x z : Nat → Rat) (P : Obelisk.Readings.Dynamics.ChanceTable),
-          ¬Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (3 / 4) (2 / 3) x z P) ∧
-        Obelisk.Readings.Dynamics.MemoryCost.TurnModel 4 (3 / 4) (2 / 3) Obelisk.Readings.Dynamics.MemoryCost.sqX
-          Obelisk.Readings.Dynamics.MemoryCost.sqZ (Obelisk.Readings.Dynamics.MemoryCost.sqGate (3 / 4))
-  ```
 - `Obelisk.Readings.Dynamics.MemoryCost.narrow_suffices` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -17748,20 +17712,64 @@ Definitions locked: `turn`, `turns`, `turnX`, `Holds`, `TurnModel`, `det3`, `tri
             Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 r (1 / 2) x z P) ↔
       3 * (r * r) ≤ 1
   ```
+- `Obelisk.Readings.Dynamics.MemoryCost.turnX_no_join` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.MemoryCost.turnX_no_join (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) :
+    ¬Obelisk.Readings.Dynamics.DividesFrom 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX l r 1)
+        (Obelisk.Readings.Dynamics.MemoryCost.turnX l r 2)
+  ```
+- `Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) :
+    ¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+        Obelisk.Readings.Dynamics.Stochastic 2 P ∧
+          ∀ (k : Nat),
+            Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX l r k)
+              (Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.iter 2 P k)
+                (Obelisk.Readings.Dynamics.MemoryCost.turnX l r 0))
+  ```
+- `Obelisk.Readings.Dynamics.MemoryCost.two_states_fail` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.MemoryCost.two_states_fail (r l : Rat) (hl : l ≠ 0) (x z : Nat → Rat)
+    (P : Obelisk.Readings.Dynamics.ChanceTable) : ¬Obelisk.Readings.Dynamics.MemoryCost.TurnModel 2 r l x z P
+  ```
+- `Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half :
+    Obelisk.Readings.Dynamics.Indivisible 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (2 / 3) (1 / 2)) ∧
+      (∀ (x z : Nat → Rat) (P : Obelisk.Readings.Dynamics.ChanceTable),
+          ¬Obelisk.Readings.Dynamics.MemoryCost.TurnModel 2 (1 / 2) (2 / 3) x z P) ∧
+        Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (1 / 2) (2 / 3) Obelisk.Readings.Dynamics.MemoryCost.triX
+          Obelisk.Readings.Dynamics.MemoryCost.triZ (Obelisk.Readings.Dynamics.MemoryCost.triGate (1 / 2))
+  ```
+- `Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters :
+    Obelisk.Readings.Dynamics.Indivisible 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (2 / 3) (3 / 4)) ∧
+      (∀ (x z : Nat → Rat) (P : Obelisk.Readings.Dynamics.ChanceTable),
+          ¬Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (3 / 4) (2 / 3) x z P) ∧
+        Obelisk.Readings.Dynamics.MemoryCost.TurnModel 4 (3 / 4) (2 / 3) Obelisk.Readings.Dynamics.MemoryCost.sqX
+          Obelisk.Readings.Dynamics.MemoryCost.sqZ (Obelisk.Readings.Dynamics.MemoryCost.sqGate (3 / 4))
+  ```
 - `Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility (r : Rat) (h0 : 0 < r) :
-    (¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
-          Obelisk.Readings.Dynamics.Stochastic 2 P ∧
-            ∀ (k : Nat),
-              Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (1 / 2) r k)
-                (Obelisk.Readings.Dynamics.iter 2 P k)) ∧
-      ((∃ (x : Nat → Rat),
-          ∃ (z : Nat → Rat),
-            ∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
-              Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 r (1 / 2) x z P) ↔
-        3 * (r * r) ≤ 1)
+    Obelisk.Readings.Dynamics.Indivisible 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (1 / 2) r) ∧
+      (¬∃ (x : Nat → Rat),
+            ∃ (z : Nat → Rat),
+              ∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+                Obelisk.Readings.Dynamics.MemoryCost.TurnModel 2 r (1 / 2) x z P) ∧
+        ((∃ (x : Nat → Rat),
+            ∃ (z : Nat → Rat),
+              ∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+                Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 r (1 / 2) x z P) ↔
+          3 * (r * r) ≤ 1)
   ```
 
 ### Obelisk.Readings.Dynamics.Consolidation
@@ -33213,6 +33221,84 @@ Definitions locked: `I3`, `ifuse`, `h`, `P`, `tw`, `nsig`, `dimP`, `all9`, `pfus
     List.filter ObeliskV6.Bridges.GaugedMirror.fermionicCand
         (List.map ObeliskV6.Bridges.GaugedMirror.subsetOf (List.range 512)) =
       [[(0, 0), (0, 1), (1, 0), (1, 1)]]
+  ```
+
+### ObeliskV6.Bridges.ReadingDivides
+`core/ObeliskV6/Bridges/ReadingDivides.lean`
+Definitions locked: `FlowPt`, `shadowAlong`, `double`.
+- `ObeliskV6.Bridges.ReadingDivides.nested_divides` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingDivides.nested_divides (S₁ S₂ : Obelisk.Readings.Dynamics.ChanceTable)
+    (h₁ : Obelisk.Readings.Dynamics.Stochastic 2 S₁) (h₂ : Obelisk.Readings.Dynamics.Stochastic 2 S₂)
+    (hb : S₁ 0 1 ≤ S₂ 0 1) (hba : S₂ 0 1 ≤ S₂ 0 0) (ha : S₂ 0 0 ≤ S₁ 0 0) (hlt : S₁ 0 1 < S₁ 0 0) :
+    Obelisk.Readings.Dynamics.DividesFrom 2 S₁ S₂
+  ```
+- `ObeliskV6.Bridges.ReadingDivides.xy_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingDivides.xy_pos (A : ObeliskV6.Forms.Traceless.Traceless) (hbc : 0 ≤ A.b * A.c) (p q : Rat)
+    (hc : p * p - A.sq * q * q = 1) (hp : 0 < p) :
+    0 < p + q * A.a ∧ 0 < p - q * A.a ∧ (p + q * A.a) * (p - q * A.a) = 1 + q * q * (A.b * A.c)
+  ```
+- `ObeliskV6.Bridges.ReadingDivides.slope_falls` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingDivides.slope_falls (A : ObeliskV6.Forms.Traceless.Traceless)
+    (x y : ObeliskV6.Bridges.ReadingDivides.FlowPt A) (h : x ≤ y) : y.p * x.q ≤ x.p * y.q
+  ```
+- `ObeliskV6.Bridges.ReadingDivides.separated_divisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingDivides.separated_divisible (A : ObeliskV6.Forms.Traceless.Traceless)
+    (hF : A.fixPoly 1 0 * A.fixPoly 0 1 ≤ 0) :
+    Obelisk.Readings.Dynamics.Divisible 2 (ObeliskV6.Bridges.ReadingDivides.shadowAlong A)
+  ```
+- `ObeliskV6.Bridges.ReadingDivides.collapse_fails` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingDivides.collapse_fails (A : ObeliskV6.Forms.Traceless.Traceless)
+    (xc y : ObeliskV6.Bridges.ReadingDivides.FlowPt A) (hc : 2 * (xc.q * xc.q) * (A.fixPoly 1 0 * A.fixPoly 0 1) = 1)
+    (hlt : xc.q < y.q) :
+    ¬Obelisk.Readings.Dynamics.DividesFrom 2 (ObeliskV6.Bridges.ReadingDivides.shadowAlong A xc)
+        (ObeliskV6.Bridges.ReadingDivides.shadowAlong A y)
+  ```
+- `ObeliskV6.Bridges.ReadingDivides.one_sided_indivisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingDivides.one_sided_indivisible (A : ObeliskV6.Forms.Traceless.Traceless)
+    (xc y : ObeliskV6.Bridges.ReadingDivides.FlowPt A) (hc : 2 * (xc.q * xc.q) * (A.fixPoly 1 0 * A.fixPoly 0 1) = 1)
+    (hlt : xc.q < y.q) :
+    Obelisk.Readings.Dynamics.Indivisible 2
+      (ObeliskV6.Bridges.FlowShadow.proc (ObeliskV6.Bridges.FlowShadow.flow A xc.p xc.q)
+        (ObeliskV6.Bridges.FlowShadow.flow A y.p y.q))
+  ```
+- `ObeliskV6.Bridges.ReadingDivides.one_sided_flow_indivisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingDivides.one_sided_flow_indivisible (A : ObeliskV6.Forms.Traceless.Traceless) (hs : 0 ≤ A.sq)
+    (xc : ObeliskV6.Bridges.ReadingDivides.FlowPt A) (hc : 2 * (xc.q * xc.q) * (A.fixPoly 1 0 * A.fixPoly 0 1) = 1) :
+    Obelisk.Readings.Dynamics.Indivisible 2 (ObeliskV6.Bridges.ReadingDivides.shadowAlong A)
+  ```
+- `ObeliskV6.Bridges.ReadingDivides.Ac_divisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingDivides.Ac_divisible (c : Rat) (hc : 0 ≤ c) :
+    Obelisk.Readings.Dynamics.Divisible 2
+      (ObeliskV6.Bridges.ReadingDivides.shadowAlong (ObeliskV6.Bridges.FlowShadow.Ac c))
+  ```
+- `ObeliskV6.Bridges.ReadingDivides.Ac_interior_indivisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingDivides.Ac_interior_indivisible (c : Rat) (hc : c < 0) :
+    ∃ (p : Rat),
+      ∃ (q : Rat),
+        p * p - c * q * q = 1 ∧
+          0 < q ∧
+            Obelisk.Readings.Dynamics.Indivisible 2
+              (ObeliskV6.Bridges.FlowShadow.proc
+                (ObeliskV6.Bridges.FlowShadow.flow (ObeliskV6.Bridges.FlowShadow.Ac c) p q)
+                (ObeliskV6.Bridges.FlowShadow.flow (ObeliskV6.Bridges.FlowShadow.Ac c) (-1) 0))
   ```
 
 ## Analysis

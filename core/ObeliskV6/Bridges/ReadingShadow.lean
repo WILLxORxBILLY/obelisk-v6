@@ -33,9 +33,14 @@ equal columns, and no table joins it to one with distinct columns.
   and never for a reading through it (`boundary_reading`); **interior** collapses in every reading
   (`interior_reached`: `F(e₀) F(e₁) = −bc > 0` always, and the point `q² = 1/(−2bc)`,
   `p² = (a² − bc)/(−2bc)` is on the flow before its half turn).
-Before the collapse the shadow divides on every tested pair of flow points (exact certificate
-`engine/dynamics/reading_shadow.py`, over rational readings of all three parts), and on the line
-`A_c` of `Bridges.FlowShadow` this is proved for `c = 1`, `0` and up to the eighth turn for `c = −1`.
+So a reading never sees the shadow collapse when the ports separate its two directions or one of
+them is a port (`never_singular`); when both directions lie on one side, the shadow collapses at
+exactly one value of `q²`, and from a collapsed point no table joins to any later uncollapsed point
+(`fails_across`). Divisibility itself is `Bridges.ReadingDivides`: for `F(e₀) F(e₁) ≤ 0` the shadow
+process along the flow is divisible (`separated_divisible`), and for `F(e₀) F(e₁) > 0` with a
+rational collapse point the process through it is indivisible (`one_sided_indivisible`,
+`one_sided_flow_indivisible`). The exact certificate `engine/dynamics/reading_shadow.py` checks the
+same over rational readings of all three parts.
 
 **Prior work.** That the squared-entry (unistochastic) shadow of a unitary or orthogonal evolution
 is in general an indivisible stochastic process, with the rotation's shadow collapsing at the eighth

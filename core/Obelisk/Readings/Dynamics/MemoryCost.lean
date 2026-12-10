@@ -19,8 +19,11 @@ model reproduces every later sequence of turns and probes.
 **What indivisibility costs.** The `X` reading of a `±X` preparation after `k` turns is the
 symmetric table `sym2 m_k` with `m_k` the first mean of `turn r` applied `k` times to `(λ, 0)`:
 `λ, 0, −r² λ, 0, …`. For every `λ ≠ 0` and `r ≠ 0` no table joins the first turn to the second
-(`turnX_indivisible`), so the reading is indivisible and is no chain on its two readings
-(`turnX_not_chain`): indivisibility forces at least three states, at every nonzero contrast.
+(`turnX_no_join`, `turnX_indivisible`), so the reading is indivisible, and no stochastic table `P`
+gives it as `Pᵏ` applied to the reading at time `0` (`turnX_not_chain`). Independently of that, no
+two-state model holds the diamond at any contrast `λ ≠ 0` (`two_states_fail`: two states' means lie
+on one line, which cannot pass through `(±λ, 0)` and `(0, λ)`). So at least three states are needed,
+at every nonzero contrast.
 
 **What the memory costs.**
 * `three_states_bound`: a three-state model of the turn that prepares a diamond of contrast
@@ -39,9 +42,10 @@ diamond at `λ = 1/2`) exactly when `3 r² ≤ 1`. Up to `r = 1/2` the isosceles
 `(0, 1), (∓1/(2r), −1/2)` does (`wide_suffices`), its base corners reaching the square's sides at
 `r = 1/2` and its shape becoming equilateral at `r = 1/√3`.
 
-**The answer.** `cost_is_indivisibility`: for every `r > 0` with `3 r² ≤ 1` the memory cost is three,
-exactly what indivisibility forces; above `1/√3` it is four, one more, and the extra state is the
-trace bound's, not indivisibility's.
+**The answer.** `cost_is_indivisibility`: for every `r > 0` the `X` reading is indivisible, no
+two-state model holds the diamond, and, with the diamond at contrast `1/2`, three states carry the
+turn exactly when `3 r² ≤ 1`. So with the diamond at `1/2` a classical model needs three states
+exactly when `3 r² ≤ 1`, and four always suffice; above `1/√3` the extra state is the trace bound's.
 
 **Prior work.** The threshold is classical: `P` has eigenvalues `1, ± i r`, and the eigenvalues of
 3 × 3 stochastic matrices fill the Dmitriev–Dynkin region (the triangle `1, ω, ω̄` with the segment
@@ -70,12 +74,12 @@ def turns (r : Rat) : Nat → Rat × Rat → Rat × Rat
 /-- The `X` reading of a `±X` preparation at contrast `λ` after `k` turns. -/
 def turnX (l r : Rat) (k : Nat) : ChanceTable := sym2 (turns r k (l, 0)).1
 
-/-- **The `X` reading is indivisible at every nonzero contrast**: after one turn its mean is `0`,
-after two it is `−r² λ ≠ 0`, and no table joins the first to the second. -/
-theorem turnX_indivisible (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) : Indivisible 2 (turnX l r) := by
-  intro hD
-  have h := (sym2_divides_iff _ _).1 (hD 1 2 (by decide))
-  obtain ⟨c, -, -, hc⟩ := h
+/-- After one turn the mean is `0`, after two it is `−r² λ ≠ 0`: no table joins the first to the
+second. -/
+theorem turnX_no_join (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) :
+    ¬ DividesFrom 2 (turnX l r 1) (turnX l r 2) := by
+  intro h
+  obtain ⟨c, -, -, hc⟩ := (sym2_divides_iff _ _).1 h
   simp only [turns, turn] at hc
   have hz : r * (r * l) = 0 := by grind
   rcases Rat.mul_eq_zero.1 hz with h1 | h1
@@ -84,10 +88,23 @@ theorem turnX_indivisible (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) : Indivisibl
     · exact hr h2
     · exact hl h2
 
-/-- **So it needs at least three states**: it is no chain on its two readings. -/
+/-- **The `X` reading is indivisible at every nonzero contrast.** -/
+theorem turnX_indivisible (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) : Indivisible 2 (turnX l r) :=
+  fun hD => turnX_no_join l r hl hr (hD 1 2 (by decide))
+
+/-- **So it is no chain on its two readings**: no one stochastic table `P` gives the reading at
+every time as `Pᵏ` applied to the reading at time `0` (else `P` would join time `1` to time `2`). -/
 theorem turnX_not_chain (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) :
-    ¬ ∃ P, Stochastic 2 P ∧ ∀ k, TEq 2 (turnX l r k) (iter 2 P k) :=
-  indivisible_not_chain 2 (turnX l r) (turnX_indivisible l r hl hr)
+    ¬ ∃ P, Stochastic 2 P ∧ ∀ k, TEq 2 (turnX l r k) (tmul 2 (iter 2 P k) (turnX l r 0)) := by
+  rintro ⟨P, hP, h⟩
+  apply turnX_no_join l r hl hr
+  refine ⟨P, hP, fun i k hi hk => ?_⟩
+  rw [h 2 i k hi hk]
+  show tmul 2 (tmul 2 P (iter 2 P 1)) (turnX l r 0) i k = _
+  rw [tmul_assoc]
+  unfold tmul
+  apply sumTo_congr; intro j hj
+  rw [h 1 j k hj hk]; rfl
 
 /-! ## 2. A classical model of the turn -/
 
@@ -116,6 +133,26 @@ theorem model_tracks_three (r l : Rat) (x z : Nat → Rat) (P : ChanceTable)
   obtain ⟨gx2, gz2⟩ := hg 2 (by omega)
   simp only [sumTo, stepV, turn] at *
   refine Prod.ext ?_ ?_ <;> simp only <;> grind
+
+/-- **No two-state model.** Two states' means lie on one line, and a line through `(λ, 0)` and
+`(−λ, 0)` misses `(0, λ)` when `λ ≠ 0`. -/
+theorem two_states_fail (r l : Rat) (hl : l ≠ 0) (x z : Nat → Rat) (P : ChanceTable) :
+    ¬ TurnModel 2 r l x z P := by
+  rintro ⟨-, -, -, ⟨w, -, hw, hx, hz⟩, ⟨w', -, hw', hx', hz'⟩, ⟨u, -, hu, ux, uz⟩, -⟩
+  simp only [sumTo] at hw hx hz hw' hx' hz' hu ux uz
+  -- the three points at parameters `w 1`, `w' 1`, `u 1` on the segment from state 0 to state 1
+  have e1 : (w 1 - w' 1) * (x 1 - x 0) = 2 * l := by grind
+  have e2 : (w 1 - w' 1) * (z 1 - z 0) = 0 := by grind
+  have hst : w 1 - w' 1 ≠ 0 := by intro h; rw [h] at e1; grind
+  have hE : z 1 - z 0 = 0 := by
+    rcases Rat.mul_eq_zero.mp e2 with h | h
+    · exact absurd h hst
+    · exact h
+  have : z 0 = 0 := by
+    have : z 0 + w 1 * (z 1 - z 0) = 0 := by grind
+    rw [hE] at this; grind
+  have : l = z 0 + u 1 * (z 1 - z 0) := by grind
+  rw [hE] at this; grind
 
 /-! ## 3. Three states cost `3 r² ≤ 1` -/
 
@@ -325,21 +362,21 @@ theorem four_states_suffice (r l : Rat) (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (hl0 : 0
 
 /-! ## 5. Memory cost against indivisibility -/
 
-/-- **At `r = 1/2` the memory cost is exactly what indivisibility forces**: the `X` reading is no
-two-state chain, and three states carry the whole process. -/
+/-- **At `r = 1/2` the memory cost is exactly what indivisibility forces**: the `X` reading is
+indivisible, no two-state model holds the diamond, and three states carry the whole process. -/
 theorem cost_is_indivisibility_at_half :
-    (¬ ∃ P, Stochastic 2 P ∧ ∀ k, TEq 2 (turnX (2/3) (1/2) k) (iter 2 P k)) ∧
+    Indivisible 2 (turnX (2/3) (1/2)) ∧ (∀ x z P, ¬ TurnModel 2 (1/2) (2/3) x z P) ∧
     TurnModel 3 (1/2) (2/3) triX triZ (triGate (1/2)) :=
-  ⟨turnX_not_chain _ _ (by decide +kernel) (by decide +kernel),
+  ⟨turnX_indivisible _ _ (by decide +kernel) (by decide +kernel),
+    two_states_fail _ _ (by decide +kernel),
     three_states_suffice _ (by decide +kernel) (by decide +kernel)⟩
 
-/-- **At `r = 3/4` it is one more**: indivisibility forces three, three do not suffice (`3 r² > 1`),
-four do. -/
+/-- **At `r = 3/4` it is one more**: the reading is indivisible, three states do not suffice
+(`3 r² > 1`), four do. -/
 theorem cost_exceeds_indivisibility_at_three_quarters :
-    (¬ ∃ P, Stochastic 2 P ∧ ∀ k, TEq 2 (turnX (2/3) (3/4) k) (iter 2 P k)) ∧
-    (∀ x z P, ¬ TurnModel 3 (3/4) (2/3) x z P) ∧
+    Indivisible 2 (turnX (2/3) (3/4)) ∧ (∀ x z P, ¬ TurnModel 3 (3/4) (2/3) x z P) ∧
     TurnModel 4 (3/4) (2/3) sqX sqZ (sqGate (3/4)) := by
-  refine ⟨turnX_not_chain _ _ (by decide +kernel) (by decide +kernel), fun x z P h => ?_,
+  refine ⟨turnX_indivisible _ _ (by decide +kernel) (by decide +kernel), fun x z P h => ?_,
     four_states_suffice _ _ (by decide +kernel) (by decide +kernel) (by decide +kernel)
       (by decide +kernel)⟩
   have := three_states_bound _ _ x z P (by decide +kernel) h
@@ -477,8 +514,10 @@ theorem three_states_iff (r : Rat) (h0 : 0 ≤ r) :
 `3 r² ≤ 1` the `X` reading is no two-state chain and three states carry the whole process; for
 `3 r² > 1` three do not and four do. -/
 theorem cost_is_indivisibility (r : Rat) (h0 : 0 < r) :
-    (¬ ∃ P, Stochastic 2 P ∧ ∀ k, TEq 2 (turnX (1/2) r k) (iter 2 P k)) ∧
+    Indivisible 2 (turnX (1/2) r) ∧ (¬ ∃ x z P, TurnModel 2 r (1/2) x z P) ∧
     ((∃ x z P, TurnModel 3 r (1/2) x z P) ↔ 3 * (r * r) ≤ 1) :=
-  ⟨turnX_not_chain _ _ (by decide +kernel) (by grind), three_states_iff r (by grind)⟩
+  ⟨turnX_indivisible _ _ (by decide +kernel) (by grind),
+    fun ⟨x, z, P, h⟩ => two_states_fail r (1/2) (by decide +kernel) x z P h,
+    three_states_iff r (by grind)⟩
 
 end Obelisk.Readings.Dynamics.MemoryCost

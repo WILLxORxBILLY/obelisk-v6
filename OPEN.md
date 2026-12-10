@@ -1303,8 +1303,10 @@ Next:
   **On the line `A_c = [[0, 1], [c, 0]]`:** the rotation `c = −1` divides from one point to another
   exactly when `|p₂² − q₂²| ≤ |p₁² − q₁²|` (`rot_divides_iff`): divisible up to the eighth turn and not
   across it (`rot_witness`); the duality `c = 1` (`ext_divides`) and the nilpotent `c = 0`
-  (`bnd_divides`) divide from every earlier point to every later one. So on that line the shadow is
-  divisible outside and on the boundary and indivisible inside; the sweep over rational `c` is
+  (`bnd_divides`) divide from every earlier point to every later one. For every `c ≥ 0` the shadow is
+  divisible along the flow (`ReadingDivides.Ac_divisible`), and for every `c < 0` the process
+  `I, P, −I` through a rational point is indivisible (`ReadingDivides.Ac_interior_indivisible`; the
+  interior lemma uses only the return to `−I`); the sweep over rational `c` is
   `engine/dynamics/flow_shadow.py`. In another basis the exterior and boundary shadows can fail to
   divide (one pair of 276 for the boundary conjugated by `[[2, 1], [1, 1]]`): divisibility outside
   is a statement in the basis of the ports; indivisibility inside holds in every basis. Joins: the
@@ -1325,7 +1327,15 @@ Next:
   seeing its own image as harmonic: `perm M = 0` is `χ(Mu, Mv; u, v) = −1`. Exact certificate
   `engine/dynamics/reading_shadow.py`: over 93 rational readings of the three parts, divisible on
   every tested pair exactly when `F(e₀) F(e₁) ≤ 0`, and the first failure always lies past the
-  collapse. Not yet proved in Lean: divisibility before the collapse for a general reading.
+  collapse. **Divisibility is proved in Lean (`ObeliskV6.Bridges.ReadingDivides`):** two 2 × 2
+  stochastic tables whose column masses are nested intervals divide (`nested_divides`); along the
+  flow, ordered by `q`, a reading with `F(e₀) F(e₁) ≤ 0` sees the masses nest, so the shadow
+  process is divisible (`separated_divisible`); with `F(e₀) F(e₁) > 0` and a rational collapse
+  point, the process through it is indivisible (`collapse_fails`, `one_sided_indivisible`), and for
+  an exterior or boundary flow so is the whole process along the flow
+  (`one_sided_flow_indivisible`). On `A_c`: divisible for every `c ≥ 0` (`Ac_divisible`); for every
+  `c < 0`, the interior's collapse is at `p² = ½`, never rational, and `I, P, −I` is indivisible
+  (`Ac_interior_indivisible`).
 - **Proved in Lean core (`ObeliskV6.Bridges.UnitaryShadow`): the interior over `ℚ(i)`.** A
   Hermitian `H = [[w, z], [z̄, −w]]` (`w² + |z|² = 1`) flows by the unitary `U = c I − i s H`; its
   shadow (squared moduli) is `sym2 (c² − s² + 2 s² w²)` (`shadow_is_sym2`). The ports of `H` are
@@ -1336,9 +1346,10 @@ Next:
   reading of a real interior element is harmonic to its conjugate ports (`χ = −1`, `w = 0`) and gives
   the rotation shadow (`real_reading_is_harmonic`). So the interior is an ordinary process only in the
   reading the reals do not have. Certificate `engine/dynamics/unitary_shadow.py`.
-- **Proved in Lean core (`ObeliskV6.Bridges.SharedPortShadow`): two agents sharing a port.** Read at
-  the shared port, every word in their flows (and their commutator's flow) is upper triangular, so
-  `perm = det = 1`: the shadow never collapses (`never_collapses`). The shadow is `[[1, x], [0, 1 − x]]`
+- **Proved in Lean core (`ObeliskV6.Bridges.SharedPortShadow`): two agents sharing a port.** Read with
+  the shared port as the first direction, every word in their flows (and their commutator's flow) is
+  upper triangular, so `perm = det = 1` (a determinant-one matrix fixing the first direction has
+  permanent one): the shadow never collapses (`never_collapses`). The shadow is `[[1, x], [0, 1 − x]]`
   with `x` the squared sine of how far the second reading direction has moved toward the shared
   port (`upper_shadow`), and it divides exactly when `x` does not fall back (`bndT_divides_iff`): a
   single flow and the commutator's flow always divide; a composite of two flows can push and pull
@@ -1411,20 +1422,22 @@ Next:
   the policy that stays in state `0` and swaps in `1` is not).
 - **Proved in Lean core (`Obelisk.Readings.Dynamics.MemoryCost`): the quarter-turn's memory cost
   against what indivisibility costs.** The `X` reading of a `±X` preparation under the noisy
-  quarter-turn `(x, z) ↦ (−r z, r x)` is indivisible for every `λ, r ≠ 0`, so no chain on its two
-  readings (`turnX_indivisible`, `turnX_not_chain`): indivisibility forces three states. A three-state
+  quarter-turn `(x, z) ↦ (−r z, r x)` is indivisible for every `λ, r ≠ 0` (`turnX_indivisible`), and
+  no stochastic `P` gives it as `Pᵏ` applied to the reading at time `0` (`turnX_not_chain`); no
+  two-state model holds the diamond at `λ ≠ 0` (`two_states_fail`). A three-state
   model that prepares the diamond at `λ ≠ 0` has `3 r² ≤ 1` (`three_states_bound`), proved without the
   cited spectral region: the diamond makes the three means affinely independent
   (`diamond_nondegenerate`), so the table has trace `1` and trace of its square `1 − 2 r²`
   (`trace_one`, `trace_sq`), and a nonnegative table has trace of its square at least `1/3`
   (`trace_sq_ge`). Three states suffice for `0 ≤ r ≤ 1/2` on the triangle of
   `Closure.triangle_holds_diamond` (`three_states_suffice`), four for every `r ≤ 1`, `λ ≤ 1`
-  (`four_states_suffice`). So the memory cost is exactly indivisibility's on `0 < r ≤ 1/2`
+  (`four_states_suffice`). So with the diamond at contrast `1/2` the memory cost is three on `0 < r ≤ 1/2`
   (`cost_is_indivisibility_at_half`) and one more above `1/√3` (`cost_exceeds_indivisibility_at_three_quarters`):
   the fourth state is the trace bound's. The threshold is exact (`three_states_iff`): three states
   carry the turn exactly when `3 r² ≤ 1`, by the triangle `(0, 1), (∓1/(2r), −1/2)` on
-  `1/2 ≤ r ≤ 1/√3` (`wide_suffices`); so the cost equals indivisibility's on all of `0 < r ≤ 1/√3`
-  (`cost_is_indivisibility`).
+  `1/2 ≤ r ≤ 1/√3` (`wide_suffices`); so with the diamond at `1/2` a classical model needs three
+  states exactly when `3 r² ≤ 1`, and four always suffice (`cost_is_indivisibility`: the reading is
+  indivisible, no two-state model exists, and the three-state threshold).
 - **Proved in Lean core (`Obelisk.Readings.Dynamics.CommonPort`): two-state tables share one port,
   and the order effect it fixes.** A two-state stochastic table keeps `ker 1ᵀ` with eigenvalue
   `r = K₀₀ − K₀₁` (`kernel_line`) and acts on the mass of reading `0` as `x ↦ r x + K₀₁`

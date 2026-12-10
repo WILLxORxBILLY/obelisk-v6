@@ -12,7 +12,9 @@ flows, of their commutator's flow, of anything that fixes that port.
 **Proved.**
 * `upper_mul`: products of upper-triangular matrices are upper triangular; `perm_upper`: for them
   `perm = det`. So `never_collapses`: every word in the flows of two agents sharing a port, read
-  at the shared port and any second direction, has `perm = det = 1`: its shadow never collapses.
+  with the shared port as the first direction and any second direction, has `perm = det = 1`: a
+  determinant-one matrix fixing the first direction has permanent one, and its shadow never
+  collapses. Read with the shared port elsewhere, the collapse of `Bridges.ReadingShadow` applies.
 * `upper_shadow`: the shadow of an invertible upper-triangular `M` is `bndT x` (`Bridges.FlowShadow`)
   with `x = M₀₁²/(M₀₁² + M₁₁²)`, the squared sine of how far `M` has moved the second reading
   direction toward the shared port: in the affine coordinate `r = M₀₁/M₁₁` with the shared port at
@@ -46,7 +48,8 @@ theorem upper_mul (M N : M2 Rat) (hM : Upper M) (hN : Upper N) : Upper (M.mul N)
 theorem perm_upper (M : M2 Rat) (h : Upper M) : perm M = det M := by
   simp only [perm, det, Upper] at *; rw [h]; grind
 
-/-- **Words in two agents sharing a port never collapse**, read at that port. -/
+/-- **Words in two agents sharing a port never collapse** when read with the shared port as the
+first direction: a determinant-one matrix fixing the first direction has permanent one. -/
 theorem never_collapses (M : M2 Rat) (h : Upper M) (hd : det M = 1) : perm M = 1 := by
   rw [perm_upper M h, hd]
 

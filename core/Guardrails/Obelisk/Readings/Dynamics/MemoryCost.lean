@@ -43,23 +43,6 @@ info: Obelisk.Readings.Dynamics.MemoryCost.turnX_indivisible (l r : Rat) (hl : l
 #check Obelisk.Readings.Dynamics.MemoryCost.turnX_indivisible
 
 /--
-info: 'Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain
-
-/--
-info: Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) :
-  ¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
-      Obelisk.Readings.Dynamics.Stochastic 2 P ∧
-        ∀ (k : Nat),
-          Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX l r k)
-            (Obelisk.Readings.Dynamics.iter 2 P k)
--/
-#guard_msgs in
-#check Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain
-
-/--
 info: def Obelisk.Readings.Dynamics.MemoryCost.Holds : Nat → (Nat → Rat) → (Nat → Rat) → Rat × Rat → Prop :=
 fun (n : Nat) (x z : Nat → Rat) (v : Rat × Rat) =>
   ∃ (w : Nat → Rat),
@@ -297,50 +280,6 @@ info: Obelisk.Readings.Dynamics.MemoryCost.four_states_suffice (r l : Rat) (hr0 
 #check Obelisk.Readings.Dynamics.MemoryCost.four_states_suffice
 
 /--
-info: 'Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half
-
-/--
-info: Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half :
-  (¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
-        Obelisk.Readings.Dynamics.Stochastic 2 P ∧
-          ∀ (k : Nat),
-            Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (2 / 3) (1 / 2) k)
-              (Obelisk.Readings.Dynamics.iter 2 P k)) ∧
-    Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (1 / 2) (2 / 3) Obelisk.Readings.Dynamics.MemoryCost.triX
-      Obelisk.Readings.Dynamics.MemoryCost.triZ (Obelisk.Readings.Dynamics.MemoryCost.triGate (1 / 2))
--/
-#guard_msgs in
-#check Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half
-
-/--
-info: 'Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters
-
-/--
-info: Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters :
-  (¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
-        Obelisk.Readings.Dynamics.Stochastic 2 P ∧
-          ∀ (k : Nat),
-            Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (2 / 3) (3 / 4) k)
-              (Obelisk.Readings.Dynamics.iter 2 P k)) ∧
-    (∀ (x z : Nat → Rat) (P : Obelisk.Readings.Dynamics.ChanceTable),
-        ¬Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (3 / 4) (2 / 3) x z P) ∧
-      Obelisk.Readings.Dynamics.MemoryCost.TurnModel 4 (3 / 4) (2 / 3) Obelisk.Readings.Dynamics.MemoryCost.sqX
-        Obelisk.Readings.Dynamics.MemoryCost.sqZ (Obelisk.Readings.Dynamics.MemoryCost.sqGate (3 / 4))
--/
-#guard_msgs in
-#check Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters
-
-/--
 info: def Obelisk.Readings.Dynamics.MemoryCost.w3 : Rat → Rat → Rat → Nat → Rat :=
 fun (u v w : Rat) (i : Nat) => if i = 0 then u else if i = 1 then v else w
 -/
@@ -439,6 +378,89 @@ info: Obelisk.Readings.Dynamics.MemoryCost.three_states_iff (r : Rat) (h0 : 0 �
 #check Obelisk.Readings.Dynamics.MemoryCost.three_states_iff
 
 /--
+info: 'Obelisk.Readings.Dynamics.MemoryCost.turnX_no_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.MemoryCost.turnX_no_join
+
+/--
+info: Obelisk.Readings.Dynamics.MemoryCost.turnX_no_join (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) :
+  ¬Obelisk.Readings.Dynamics.DividesFrom 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX l r 1)
+      (Obelisk.Readings.Dynamics.MemoryCost.turnX l r 2)
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.MemoryCost.turnX_no_join
+
+/--
+info: 'Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain
+
+/--
+info: Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain (l r : Rat) (hl : l ≠ 0) (hr : r ≠ 0) :
+  ¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+      Obelisk.Readings.Dynamics.Stochastic 2 P ∧
+        ∀ (k : Nat),
+          Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX l r k)
+            (Obelisk.Readings.Dynamics.tmul 2 (Obelisk.Readings.Dynamics.iter 2 P k)
+              (Obelisk.Readings.Dynamics.MemoryCost.turnX l r 0))
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.MemoryCost.turnX_not_chain
+
+/--
+info: 'Obelisk.Readings.Dynamics.MemoryCost.two_states_fail' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.MemoryCost.two_states_fail
+
+/--
+info: Obelisk.Readings.Dynamics.MemoryCost.two_states_fail (r l : Rat) (hl : l ≠ 0) (x z : Nat → Rat)
+  (P : Obelisk.Readings.Dynamics.ChanceTable) : ¬Obelisk.Readings.Dynamics.MemoryCost.TurnModel 2 r l x z P
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.MemoryCost.two_states_fail
+
+/--
+info: 'Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half
+
+/--
+info: Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half :
+  Obelisk.Readings.Dynamics.Indivisible 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (2 / 3) (1 / 2)) ∧
+    (∀ (x z : Nat → Rat) (P : Obelisk.Readings.Dynamics.ChanceTable),
+        ¬Obelisk.Readings.Dynamics.MemoryCost.TurnModel 2 (1 / 2) (2 / 3) x z P) ∧
+      Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (1 / 2) (2 / 3) Obelisk.Readings.Dynamics.MemoryCost.triX
+        Obelisk.Readings.Dynamics.MemoryCost.triZ (Obelisk.Readings.Dynamics.MemoryCost.triGate (1 / 2))
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility_at_half
+
+/--
+info: 'Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters
+
+/--
+info: Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters :
+  Obelisk.Readings.Dynamics.Indivisible 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (2 / 3) (3 / 4)) ∧
+    (∀ (x z : Nat → Rat) (P : Obelisk.Readings.Dynamics.ChanceTable),
+        ¬Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (3 / 4) (2 / 3) x z P) ∧
+      Obelisk.Readings.Dynamics.MemoryCost.TurnModel 4 (3 / 4) (2 / 3) Obelisk.Readings.Dynamics.MemoryCost.sqX
+        Obelisk.Readings.Dynamics.MemoryCost.sqZ (Obelisk.Readings.Dynamics.MemoryCost.sqGate (3 / 4))
+-/
+#guard_msgs in
+#check Obelisk.Readings.Dynamics.MemoryCost.cost_exceeds_indivisibility_at_three_quarters
+
+/--
 info: 'Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
@@ -446,16 +468,16 @@ info: 'Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility' depends on a
 
 /--
 info: Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility (r : Rat) (h0 : 0 < r) :
-  (¬∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
-        Obelisk.Readings.Dynamics.Stochastic 2 P ∧
-          ∀ (k : Nat),
-            Obelisk.Readings.Dynamics.TEq 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (1 / 2) r k)
-              (Obelisk.Readings.Dynamics.iter 2 P k)) ∧
-    ((∃ (x : Nat → Rat),
-        ∃ (z : Nat → Rat),
-          ∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
-            Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 r (1 / 2) x z P) ↔
-      3 * (r * r) ≤ 1)
+  Obelisk.Readings.Dynamics.Indivisible 2 (Obelisk.Readings.Dynamics.MemoryCost.turnX (1 / 2) r) ∧
+    (¬∃ (x : Nat → Rat),
+          ∃ (z : Nat → Rat),
+            ∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+              Obelisk.Readings.Dynamics.MemoryCost.TurnModel 2 r (1 / 2) x z P) ∧
+      ((∃ (x : Nat → Rat),
+          ∃ (z : Nat → Rat),
+            ∃ (P : Obelisk.Readings.Dynamics.ChanceTable),
+              Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 r (1 / 2) x z P) ↔
+        3 * (r * r) ≤ 1)
 -/
 #guard_msgs in
 #check Obelisk.Readings.Dynamics.MemoryCost.cost_is_indivisibility
