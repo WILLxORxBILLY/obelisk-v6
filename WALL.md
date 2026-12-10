@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3850 theorems, 2102 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3858 theorems, 2110 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1791 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1017 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1025 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 336 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -22085,6 +22085,10 @@ Definitions locked: `TYClassification`, `dualityDegreeOK`, `higherGaugingAllowed
   ObeliskV6.Cited.HigherDefects.zero_form_on_codim_one : ObeliskV6.Cited.HigherDefects.higherGaugingAllowed 1 0 = true
   ```
 
+### ObeliskV6.Cited.OneFormDefects
+`core/ObeliskV6/Cited/OneFormDefects.lean`
+Definitions locked: `ThreeGlobalForms`, `SpinDependence`, `DualitySquare`, `TrialityCube`.
+
 ## Bridges
 
 ### Bridges: the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
@@ -25536,6 +25540,114 @@ Definitions locked: `chi`, `tyRequirement`, `swap`, `shear`, `cycle`, `mono`, `m
                 ObeliskV6.Bridges.LadderBoundaries.gXZ ∧
               ObeliskV6.Bridges.LadderSurface.cycle ObeliskV6.Bridges.LadderBoundaries.gXZ =
                 ObeliskV6.Bridges.LadderBoundaries.gX
+  ```
+
+### ObeliskV6.Bridges.OneFormSandwich
+`core/ObeliskV6/Bridges/OneFormSandwich.lean`
+Definitions locked: `qf`, `chiLagr`, `quadLagr`, `toN`.
+- `ObeliskV6.Bridges.OneFormSandwich.q_values` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.OneFormSandwich.q_values :
+    ObeliskV6.Bridges.OneFormSandwich.qf ObeliskV6.Bridges.LadderBoundaries.gX = 0 ∧
+      ObeliskV6.Bridges.OneFormSandwich.qf ObeliskV6.Bridges.LadderBoundaries.gZ = 0 ∧
+        ObeliskV6.Bridges.OneFormSandwich.qf ObeliskV6.Bridges.LadderBoundaries.gXZ = 1
+  ```
+- `ObeliskV6.Bridges.OneFormSandwich.q_refines` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneFormSandwich.q_refines :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          (ObeliskV6.Bridges.OneFormSandwich.qf (ObeliskV6.Cocycles.Z2xZ2.add a b) -
+                    ObeliskV6.Bridges.OneFormSandwich.qf a -
+                  ObeliskV6.Bridges.OneFormSandwich.qf b -
+                ObeliskV6.Bridges.LadderSurface.chi a b) %
+              2 ==
+            0) =
+      true
+  ```
+- `ObeliskV6.Bridges.OneFormSandwich.chi_lagrangians` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneFormSandwich.chi_lagrangians :
+    ObeliskV6.Bridges.OneFormSandwich.chiLagr =
+        [ObeliskV6.Bridges.LadderBoundaries.gX, ObeliskV6.Bridges.LadderBoundaries.gZ,
+          ObeliskV6.Bridges.LadderBoundaries.gXZ] ∧
+      ObeliskV6.Cocycles.Z2xZ2.allG.length = 2 * 2
+  ```
+- `ObeliskV6.Bridges.OneFormSandwich.quadratic_lagrangians` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneFormSandwich.quadratic_lagrangians :
+    ObeliskV6.Bridges.OneFormSandwich.quadLagr =
+      [ObeliskV6.Bridges.LadderBoundaries.gX, ObeliskV6.Bridges.LadderBoundaries.gZ]
+  ```
+- `ObeliskV6.Bridges.OneFormSandwich.matches_forms` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneFormSandwich.matches_forms :
+    ObeliskV6.Forms.Hyperbolic.lagrangians 2 =
+        [[(0, 0), ObeliskV6.Bridges.OneFormSandwich.toN ObeliskV6.Bridges.LadderBoundaries.gX],
+          [(0, 0), ObeliskV6.Bridges.OneFormSandwich.toN ObeliskV6.Bridges.LadderBoundaries.gZ]] ∧
+      ObeliskV6.Forms.Bilinear.spinLagrangians 2 =
+          [[(0, 0), ObeliskV6.Bridges.OneFormSandwich.toN ObeliskV6.Bridges.LadderBoundaries.gXZ]] ∧
+        (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                ObeliskV6.Forms.Bilinear.bil2 (ObeliskV6.Bridges.OneFormSandwich.toN a)
+                    (ObeliskV6.Bridges.OneFormSandwich.toN b) ==
+                  (ObeliskV6.Bridges.LadderSurface.chi a b == 0)) =
+            true ∧
+          ObeliskV6.Forms.Bilinear.bilinearIsotropic2.length = ObeliskV6.Bridges.OneFormSandwich.chiLagr.length
+  ```
+- `ObeliskV6.Bridges.OneFormSandwich.swap_preserves_both` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneFormSandwich.swap_preserves_both :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Bridges.LadderSurface.chi (ObeliskV6.Bridges.LadderSurface.swap a)
+                (ObeliskV6.Bridges.LadderSurface.swap b) ==
+              ObeliskV6.Bridges.LadderSurface.chi a b) =
+        true ∧
+      (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Bridges.OneFormSandwich.qf (ObeliskV6.Bridges.LadderSurface.swap a) ==
+            ObeliskV6.Bridges.OneFormSandwich.qf a) =
+        true
+  ```
+- `ObeliskV6.Bridges.OneFormSandwich.cycle_preserves_chi_not_q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneFormSandwich.cycle_preserves_chi_not_q :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Bridges.LadderSurface.chi (ObeliskV6.Bridges.LadderSurface.cycle a)
+                (ObeliskV6.Bridges.LadderSurface.cycle b) ==
+              ObeliskV6.Bridges.LadderSurface.chi a b) =
+        true ∧
+      ObeliskV6.Bridges.OneFormSandwich.qf (ObeliskV6.Bridges.LadderSurface.cycle ObeliskV6.Bridges.LadderBoundaries.gZ) ≠
+        ObeliskV6.Bridges.OneFormSandwich.qf ObeliskV6.Bridges.LadderBoundaries.gZ
+  ```
+- `ObeliskV6.Bridges.OneFormSandwich.s3_relations` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.OneFormSandwich.s3_relations :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Bridges.LadderSurface.swap (ObeliskV6.Bridges.LadderSurface.swap a) == a) =
+        true ∧
+      (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Bridges.LadderSurface.cycle
+                (ObeliskV6.Bridges.LadderSurface.cycle (ObeliskV6.Bridges.LadderSurface.cycle a)) ==
+              a) =
+          true ∧
+        ObeliskV6.Bridges.LadderSurface.cycle
+              (ObeliskV6.Bridges.LadderSurface.cycle ObeliskV6.Bridges.LadderBoundaries.gX) ≠
+            ObeliskV6.Bridges.LadderBoundaries.gX ∧
+          (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              ObeliskV6.Bridges.LadderSurface.swap
+                  (ObeliskV6.Bridges.LadderSurface.cycle (ObeliskV6.Bridges.LadderSurface.swap a)) ==
+                ObeliskV6.Bridges.LadderSurface.cycle (ObeliskV6.Bridges.LadderSurface.cycle a)) =
+            true
   ```
 
 ## Analysis

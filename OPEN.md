@@ -1075,6 +1075,18 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   (`swap_on_boundaries`). **Next:** the same datum as a 1-form symmetry, where Shao's (6.8)
   holds and `χ_ω` supplies the self-duality; the fusion of the three condensation defects
   (`𝒞_X × 𝒞_Z`) and their action on each other's boundaries.
+- **The signed words as a ℤ/2 1-form symmetry's sandwich** (`Bridges.OneFormSandwich`,
+  `Cited.OneFormDefects`). Under the stated choice (words = surfaces of the `4+1`d Symmetry TFT, `X`
+  electric, `Z` magnetic), `ω` gives the linking `χ` and the quadratic refinement `q(a) = ω(a,a)`
+  (`q_refines`; `q(XZ) = 1/2`). The `χ`-Lagrangians are `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩`; the `q`-Lagrangians
+  only `⟨X⟩`, `⟨Z⟩`, with `⟨XZ⟩` the spin one, matching `Forms.Hyperbolic` and `Forms.Bilinear`
+  (`matches_forms`). The mirror preserves `χ` and `q` (the duality); the 3-cycle preserves `χ`
+  only (the triality, on spin manifolds); together they generate the six permutations of the
+  three boundaries (`s3_relations`). Cited: the three global forms of su(2) and the spin
+  dependence (Aharony–Seiberg–Tachikawa), the duality and triality fusion rules (Choi–Córdova–
+  Hsin–Lam–Shao (1.4), (3.11); Kaidi–Ohmori–Zheng (5)). **Next:** the fusion rules themselves as
+  finite data (the coefficients `U(1)₂`, `𝒰`) and which condensation defect `𝒞₀`, `𝒞₁` is which of
+  the three; the general `ℤ/N`.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
@@ -1446,6 +1458,11 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **⟨XZ⟩ as a Lagrangian of the quadratic function.** With the refinement `q(a) = ω(a, a)` that
+  `ω` gives, `⟨XZ⟩` is not a Lagrangian: `q(XZ) = 1/2` (`Bridges.OneFormSandwich.quadratic_lagrangians`).
+  What is true: it is Lagrangian for the linking pairing `χ` (`chi_lagrangians`) and is the spin
+  Lagrangian, the boundary that needs a spin structure; the triality that moves it preserves `χ`
+  and not `q` (`cycle_preserves_chi_not_q`).
 - **A duality object over the 0-form datum.** A Tambara–Yamagami-type duality object (a
   single-system defect from half gauging) over `(ℤ/2 × ℤ/2, c₁/2)` read as a 0-form symmetry in
   `3+1` dimensions does not exist: Shao (arXiv:2308.00747, eq. 6.8) requires `q = (d − 2)/2`, and
