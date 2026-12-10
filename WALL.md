@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4157 theorems, 2338 definitions locked, 20 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4166 theorems, 2341 definitions locked, 20 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1205 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1214 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 406 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -27913,6 +27913,136 @@ Definitions locked: `one2`, `scal`, `add2`, `genEq`, `mX`, `mZ`, `mXZ`, `zero2`,
                   ObeliskV6.Forms.HarmonicResponse.infP (x, 1)).fst
               (ObeliskV6.Forms.HarmonicResponse.respond ObeliskV6.Forms.HarmonicResponse.zeroP
                   ObeliskV6.Forms.HarmonicResponse.infP (x, 1)).snd
+  ```
+
+### ObeliskV6.Bridges.Majority
+`core/ObeliskV6/Bridges/Majority.lean`
+Definitions locked: `dirOf`, `Distinct`, `BelowOneBit`.
+- `ObeliskV6.Bridges.Majority.minus_one_is_respond` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Majority.minus_one_is_respond (p q r : Rat × Rat) (hd : ObeliskV6.Bridges.Majority.Distinct p q r) :
+    ObeliskV6.Forms.BinaryForm.Same (ObeliskV6.Bridges.Majority.dirOf p q r (-1)).fst
+      (ObeliskV6.Bridges.Majority.dirOf p q r (-1)).snd (ObeliskV6.Forms.HarmonicResponse.respond p q r).fst
+      (ObeliskV6.Forms.HarmonicResponse.respond p q r).snd
+  ```
+- `ObeliskV6.Bridges.Majority.majority_is_harmonic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Majority.majority_is_harmonic
+    (L : Rat × Rat → Rat × Rat → Rat × Rat → ObeliskV6.Bridges.Information.OneBit.Law)
+    (hL : ObeliskV6.Bridges.Majority.BelowOneBit L) (p q r : Rat × Rat) (hd : ObeliskV6.Bridges.Majority.Distinct p q r)
+    (u : Rat) (hu : 1 / 2 < (L p q r).w u) :
+    u = -1 ∧
+      ObeliskV6.Forms.BinaryForm.Same (ObeliskV6.Bridges.Majority.dirOf p q r u).fst
+        (ObeliskV6.Bridges.Majority.dirOf p q r u).snd (ObeliskV6.Forms.HarmonicResponse.respond p q r).fst
+        (ObeliskV6.Forms.HarmonicResponse.respond p q r).snd
+  ```
+- `ObeliskV6.Bridges.Majority.H_linear` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Majority.H_linear (p q r s : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.bracket p r * ObeliskV6.Forms.HarmonicQuadruple.bracket q s +
+        ObeliskV6.Forms.HarmonicQuadruple.bracket p s * ObeliskV6.Forms.HarmonicQuadruple.bracket q r =
+      ObeliskV6.Forms.HarmonicQuadruple.bracket
+        (ObeliskV6.Forms.HarmonicQuadruple.bracket p r * q.fst + ObeliskV6.Forms.HarmonicQuadruple.bracket q r * p.fst,
+          ObeliskV6.Forms.HarmonicQuadruple.bracket p r * q.snd + ObeliskV6.Forms.HarmonicQuadruple.bracket q r * p.snd)
+        s
+  ```
+- `ObeliskV6.Bridges.Majority.harmonic_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Majority.harmonic_unique (p q r s s' : Rat × Rat) (hd : ObeliskV6.Bridges.Majority.Distinct p q r)
+    (hs : ObeliskV6.Forms.HarmonicResponse.NZ s) (hs' : ObeliskV6.Forms.HarmonicResponse.NZ s')
+    (h : ObeliskV6.Forms.VonStaudt.H p q r s) (h' : ObeliskV6.Forms.VonStaudt.H p q r s') :
+    ObeliskV6.Forms.BinaryForm.Same s.fst s.snd s'.fst s'.snd
+  ```
+- `ObeliskV6.Bridges.Majority.respond_nz` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Majority.respond_nz (p q r : Rat × Rat) (hd : ObeliskV6.Bridges.Majority.Distinct p q r) :
+    ObeliskV6.Forms.HarmonicResponse.NZ (ObeliskV6.Forms.HarmonicResponse.respond p q r)
+  ```
+- `ObeliskV6.Bridges.Majority.H_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Majority.H_self (p q : Rat × Rat) : ObeliskV6.Forms.VonStaudt.H p q p p
+  ```
+- `ObeliskV6.Bridges.Majority.H_self'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Majority.H_self' (p q : Rat × Rat) : ObeliskV6.Forms.VonStaudt.H p q q q
+  ```
+- `ObeliskV6.Bridges.Majority.keeps_of_conjugates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Majority.keeps_of_conjugates (F : Rat × Rat → Rat × Rat)
+    (nz : ∀ (x : Rat × Rat), ObeliskV6.Forms.HarmonicResponse.NZ x → ObeliskV6.Forms.HarmonicResponse.NZ (F x))
+    (lines :
+      ∀ (x y : Rat × Rat),
+        ObeliskV6.Forms.HarmonicResponse.NZ x →
+          ObeliskV6.Forms.HarmonicResponse.NZ y →
+            ObeliskV6.Forms.BinaryForm.Same x.fst x.snd y.fst y.snd →
+              ObeliskV6.Forms.BinaryForm.Same (F x).fst (F x).snd (F y).fst (F y).snd)
+    (inj :
+      ∀ (x y : Rat × Rat),
+        ObeliskV6.Forms.HarmonicResponse.NZ x →
+          ObeliskV6.Forms.HarmonicResponse.NZ y →
+            ObeliskV6.Forms.BinaryForm.Same (F x).fst (F x).snd (F y).fst (F y).snd →
+              ObeliskV6.Forms.BinaryForm.Same x.fst x.snd y.fst y.snd)
+    (conj :
+      ∀ (p q r : Rat × Rat),
+        ObeliskV6.Forms.HarmonicResponse.NZ p →
+          ObeliskV6.Forms.HarmonicResponse.NZ q →
+            ObeliskV6.Forms.HarmonicResponse.NZ r →
+              ObeliskV6.Bridges.Majority.Distinct p q r →
+                ObeliskV6.Forms.BinaryForm.Same (F (ObeliskV6.Forms.HarmonicResponse.respond p q r)).fst
+                  (F (ObeliskV6.Forms.HarmonicResponse.respond p q r)).snd
+                  (ObeliskV6.Forms.HarmonicResponse.respond (F p) (F q) (F r)).fst
+                  (ObeliskV6.Forms.HarmonicResponse.respond (F p) (F q) (F r)).snd)
+    (p q r s : Rat × Rat) (hp : ObeliskV6.Forms.HarmonicResponse.NZ p) (hq : ObeliskV6.Forms.HarmonicResponse.NZ q)
+    (hr : ObeliskV6.Forms.HarmonicResponse.NZ r) (hs : ObeliskV6.Forms.HarmonicResponse.NZ s)
+    (h : ObeliskV6.Forms.VonStaudt.H p q r s) : ObeliskV6.Forms.VonStaudt.H (F p) (F q) (F r) (F s)
+  ```
+- `ObeliskV6.Bridges.Majority.majority_theorem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Majority.majority_theorem
+    (L L' : Rat × Rat → Rat × Rat → Rat × Rat → ObeliskV6.Bridges.Information.OneBit.Law)
+    (hL : ObeliskV6.Bridges.Majority.BelowOneBit L) (hL' : ObeliskV6.Bridges.Majority.BelowOneBit L')
+    (F : Rat × Rat → Rat × Rat)
+    (nz : ∀ (x : Rat × Rat), ObeliskV6.Forms.HarmonicResponse.NZ x → ObeliskV6.Forms.HarmonicResponse.NZ (F x))
+    (lines :
+      ∀ (x y : Rat × Rat),
+        ObeliskV6.Forms.HarmonicResponse.NZ x →
+          ObeliskV6.Forms.HarmonicResponse.NZ y →
+            ObeliskV6.Forms.BinaryForm.Same x.fst x.snd y.fst y.snd →
+              ObeliskV6.Forms.BinaryForm.Same (F x).fst (F x).snd (F y).fst (F y).snd)
+    (inj :
+      ∀ (x y : Rat × Rat),
+        ObeliskV6.Forms.HarmonicResponse.NZ x →
+          ObeliskV6.Forms.HarmonicResponse.NZ y →
+            ObeliskV6.Forms.BinaryForm.Same (F x).fst (F x).snd (F y).fst (F y).snd →
+              ObeliskV6.Forms.BinaryForm.Same x.fst x.snd y.fst y.snd)
+    (carries :
+      ∀ (p q r : Rat × Rat),
+        ObeliskV6.Forms.HarmonicResponse.NZ p →
+          ObeliskV6.Forms.HarmonicResponse.NZ q →
+            ObeliskV6.Forms.HarmonicResponse.NZ r →
+              ObeliskV6.Bridges.Majority.Distinct p q r →
+                ∀ (u u' : Rat),
+                  1 / 2 < (L p q r).w u →
+                    1 / 2 < (L' (F p) (F q) (F r)).w u' →
+                      ObeliskV6.Forms.BinaryForm.Same (F (ObeliskV6.Bridges.Majority.dirOf p q r u)).fst
+                        (F (ObeliskV6.Bridges.Majority.dirOf p q r u)).snd
+                        (ObeliskV6.Bridges.Majority.dirOf (F p) (F q) (F r) u').fst
+                        (ObeliskV6.Bridges.Majority.dirOf (F p) (F q) (F r) u').snd) :
+    ∃ (g : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat),
+      ObeliskV6.Forms.HarmonicQuadruple.det g ≠ 0 ∧
+        ∀ (x : Rat × Rat),
+          ObeliskV6.Forms.HarmonicResponse.NZ x →
+            ObeliskV6.Forms.BinaryForm.Same (F x).fst (F x).snd (ObeliskV6.Forms.HarmonicResponse.act g x).fst
+              (ObeliskV6.Forms.HarmonicResponse.act g x).snd
   ```
 
 ## Analysis

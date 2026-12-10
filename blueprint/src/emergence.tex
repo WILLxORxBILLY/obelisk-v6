@@ -389,3 +389,11 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \uses{thm:em-harmonic-response, thm:em-roots}
   At a boundary element the dilations stabilise the input, so a covariant response is the probe or the merged port. The forms wired to one port make a plane that meets no interior form and touches the boundary along one ray, and every boundary form lies in the plane of its port: the boundary is their envelope. The boundary flows $T = I + N_1$, $U = I + N_2$ satisfy the relations of $\mathrm{SL}(2, \mathbb{Z})$, and harmonic reflections from $\{0, 1, \infty\}$ give $-1, 2, 1/2$.
 \end{theorem}
+
+\begin{theorem}[The majority theorem]
+  \label{thm:em-majority}
+  \lean{ObeliskV6.Bridges.Majority.minus_one_is_respond, ObeliskV6.Bridges.Majority.majority_is_harmonic, ObeliskV6.Bridges.Majority.harmonic_unique, ObeliskV6.Bridges.Majority.keeps_of_conjugates, ObeliskV6.Bridges.Majority.majority_theorem}
+  \leanok
+  \uses{thm:em-von-staudt, thm:em-harmonic-response}
+  In a response system below one bit (every law symmetric under $u \mapsto u^{-1}$, collision probability above $\tfrac12$, leaving the probe not a majority) the majority response of every pair and probe is the harmonic conjugate, the response of the exterior element with those ports. A bijection of directions carrying the majority responses of one such system to those of another is projective, with a matrix of either sign of determinant: the group is $\mathrm{PGL}(2, \mathbb{Q})$ with orientation reversal, which the symmetry of each law already uses.
+\end{theorem}

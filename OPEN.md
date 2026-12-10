@@ -266,10 +266,10 @@ says the same.
   over `ℚ`). At the boundary the dilations stabilise the input, so a covariant response is the
   probe or the merged port; the boundary is the envelope of the planes of forms wired to one port;
   `T = I + N₁`, `U = I + N₂` satisfy the relations of `SL(2, ℤ)` and harmonic reflections from
-  `{0, 1, ∞}` give `−1, 2, 1/2` (`Forms.BoundaryResponse`). **Next:** the one-bit theorem (a
-  symmetric response law with collision probability above `1/2` and no majority at the identity
-  has its majority at harmonic conjugation) over finitely supported rational laws, which composes
-  with `von_staudt` into the majority theorem; that `T`, `U` generate `SL(2, ℤ)`, and the join to the
+  `{0, 1, ∞}` give `−1, 2, 1/2` (`Forms.BoundaryResponse`). The majority theorem is built on the
+  Information lane's one-bit theorem (`Bridges.Majority.majority_theorem`): two systems below one
+  bit whose majority responses correspond by a bijection are related by a projective map.
+  **Next:** that `T`, `U` generate `SL(2, ℤ)`, and the join to the
   Sandwich lane's duality group.
 
 ## About the invariants
