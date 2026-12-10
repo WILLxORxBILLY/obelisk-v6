@@ -237,3 +237,4 @@ import ObeliskV6.Bridges.ClassicalCrossing
 import ObeliskV6.Analysis.Memory.CommonMemorySuff
 import ObeliskV6.Forms.QubitPortBound
 import ObeliskV6.Analysis.Information.RenyiFactor
+import ObeliskV6.Bridges.Information.MemoryInvariant

@@ -271,3 +271,4 @@ import ObeliskV6.Bridges.SelfDualHolonomy
 import ObeliskV6.Fusion.Crossing
 import ObeliskV6.Bridges.ClassicalCrossing
 import ObeliskV6.Forms.QubitPortBound
+import ObeliskV6.Bridges.Information.MemoryInvariant

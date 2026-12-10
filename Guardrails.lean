@@ -250,6 +250,7 @@ import Guardrails.ObeliskV6.Bridges.Information.ChiSquare
 import Guardrails.ObeliskV6.Bridges.Information.CrossRatioOdds
 import Guardrails.ObeliskV6.Bridges.Information.EntropicOrder
 import Guardrails.ObeliskV6.Bridges.Information.FoldDefect
+import Guardrails.ObeliskV6.Bridges.Information.MemoryInvariant
 import Guardrails.ObeliskV6.Bridges.Information.OneBit
 import Guardrails.ObeliskV6.Bridges.Information.OneBitHarmonic
 import Guardrails.ObeliskV6.Bridges.Information.ResponseScale
