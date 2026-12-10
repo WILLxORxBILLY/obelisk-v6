@@ -1210,6 +1210,21 @@ Proved:
   `focusing_sum`: with null energy `σ ≥ 0` taken as a hypothesis, `f` is convex along a null line.
   **Next:** cite Jacobson as a `Cited` hypothesis; derive `σ ≥ 0` from `NullEnergy.one_sign`; the
   step from Hessian `∝ η` pointwise to a constant multiple; loops with nontrivial Lorentz part.
+- `ObeliskV6/Analysis/Information/EntanglementEquilibrium` (Mathlib, a reading; cited hypotheses in
+  `EquilibriumCited`): **entanglement equilibrium across a cut (`DRAFT.md` T3(iii)).** (a)
+  `vacuum_stationary`: for every Lagrangian and every cut, the flat reduced law has entropy
+  `k log 2` with `2k` crossing words, and its first variation is zero. (b) `first_law_gibbs`:
+  `δS = β δ⟨H⟩` for `p = e^{−βH}/Z`; `equilibrium_iff`: the generalised entropy `η N + S` of a
+  varied cut is stationary exactly when `η δN = −β δ⟨H⟩`; `equilibrium_relation`, under
+  `ModularAtTwoPi` (Bisognano–Wichmann) and `MaxVacuumEntanglement` (Jacobson 2016):
+  `η δN = −2π δ⟨H⟩`; `equilibrium_bits`: `½ log 2 · δN = −2π δ⟨H⟩`; (c) `equilibrium_area`: with
+  `CutBits.cutArea` and `η_A = CutBits.eta u`, `η_A δA = −2π δ⟨H⟩`, Jacobson's equilibrium term for
+  term, `u` free (`CutBits.eta_rescale`). `flat_rigid`: at `β = 0`, the derivation's own flat vacuum,
+  stationarity forces `δN = 0`. **Declared choice (the reading):** a variation of a cut's crossing
+  content is a one-parameter family `ε ↦ (N ε, p + ε q)` at a fixed number of cells (the volume
+  held fixed). The tensor equation `G_ab + Λ g_ab = 8πG T_ab` is not derived; that step is
+  Jacobson's, cited. **Next:** derive the Gibbs form at `2π` from T3(a)–(b) instead of citing it;
+  a family of cuts from `ConeField`'s grid so that `N ε` is a count, not a parameter.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.

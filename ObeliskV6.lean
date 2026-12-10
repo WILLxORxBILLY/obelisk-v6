@@ -213,3 +213,5 @@ import ObeliskV6.Bridges.StarConformal
 import ObeliskV6.Analysis.Information.CutBits
 import ObeliskV6.Bridges.DefectShadowAll
 import ObeliskV6.Bridges.Games.TwoPortGluing
+import ObeliskV6.Analysis.Information.EquilibriumCited
+import ObeliskV6.Analysis.Information.EntanglementEquilibrium

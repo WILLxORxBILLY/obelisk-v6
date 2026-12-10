@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5006 theorems, 2895 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5018 theorems, 2898 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1796 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 553 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 565 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -42330,4 +42330,134 @@ Definitions locked: `one_bit_nats`, `eta`, `cutArea`.
   ObeliskV6.Analysis.Information.CutBits.cutArea_rescale (u c : ℝ) (k : ℕ) :
     ObeliskV6.Analysis.Information.CutBits.cutArea (c ^ 2 * u) k =
       c ^ 2 * ObeliskV6.Analysis.Information.CutBits.cutArea u k
+  ```
+
+### ObeliskV6.Analysis.Information.EquilibriumCited
+`ObeliskV6/Analysis/Information/EquilibriumCited.lean`
+Definitions locked: `ModularAtTwoPi`, `MaxVacuumEntanglement`.
+
+### ObeliskV6.Analysis.Information.EntanglementEquilibrium
+`ObeliskV6/Analysis/Information/EntanglementEquilibrium.lean`
+Definitions locked: `sgen`.
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.ent_flat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.ent_flat (N : ℕ) (hN : 0 < N) :
+    (ObeliskV6.Analysis.Information.Shannon.ent fun (x : Fin N) => 1 / (↑N : ℝ)) = Real.log (↑N : ℝ)
+  ```
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.vacuum_stationary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.vacuum_stationary {n : ℕ}
+    {L : Submodule (ZMod 2) (ObeliskV6.Analysis.Information.AreaLawN.V n)}
+    (hiso :
+      ∀ v ∈ L,
+        ∀ w ∈ L,
+          ((ObeliskV6.Analysis.Information.AreaLawN.omega n :
+                    ObeliskV6.Analysis.Information.AreaLawN.V n →
+                      ObeliskV6.Analysis.Information.AreaLawN.V n →ₗ[ZMod 2] ZMod 2)
+                  v :
+                ObeliskV6.Analysis.Information.AreaLawN.V n → ZMod 2)
+              w =
+            0)
+    (hdim : Module.finrank (ZMod 2) ↥L = n) (A : Finset (Fin n)) (k : ℕ)
+    (hk :
+      (↑k : ℤ) = (↑A.card : ℤ) - (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n A)) : ℤ)) :
+    2 * (↑k : ℤ) =
+        (↑(Module.finrank (ZMod 2) ↥L) : ℤ) -
+            (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n A)) : ℤ) -
+          (↑(Module.finrank (ZMod 2) ↥(L ⊓ ObeliskV6.Analysis.Information.AreaLawN.U n Aᶜ)) : ℤ) ∧
+      (ObeliskV6.Analysis.Information.Shannon.ent fun (x : Fin (2 ^ k)) => 1 / (↑(2 ^ k) : ℝ)) = (↑k : ℝ) * Real.log 2 ∧
+        ∀ (q : Fin (2 ^ k) → ℝ),
+          ∑ i : Fin (2 ^ k), q i = 0 →
+            HasDerivAt
+              (fun (ε : ℝ) =>
+                ObeliskV6.Analysis.Information.Shannon.ent fun (i : Fin (2 ^ k)) => 1 / (↑(2 ^ k) : ℝ) + ε * q i)
+              0 0
+  ```
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.gibbs_modH` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.gibbs_modH.{u_1} {ι : Type u_1} [Fintype ι] {p H : ι → ℝ}
+    {β Z : ℝ} (hZ : 0 < Z) (hp : ∀ (i : ι), p i = Real.exp (-β * H i) / Z) (i : ι) :
+    ObeliskV6.Analysis.Information.FirstLaw.modH p i = β * H i + Real.log Z
+  ```
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.gibbs_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.gibbs_pos.{u_1} {ι : Type u_1} [Fintype ι] {p H : ι → ℝ}
+    {β Z : ℝ} (hZ : 0 < Z) (hp : ∀ (i : ι), p i = Real.exp (-β * H i) / Z) (i : ι) : 0 < p i
+  ```
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.first_law_gibbs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.first_law_gibbs.{u_1} {ι : Type u_1} [Fintype ι] {p H q : ι → ℝ}
+    {β Z : ℝ} (hZ : 0 < Z) (hp : ∀ (i : ι), p i = Real.exp (-β * H i) / Z) (hq : ∑ i : ι, q i = 0) :
+    HasDerivAt (fun (ε : ℝ) => ObeliskV6.Analysis.Information.Shannon.ent fun (i : ι) => p i + ε * q i)
+      (β * ∑ i : ι, q i * H i) 0
+  ```
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen_deriv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen_deriv.{u_1} {ι : Type u_1} [Fintype ι] {p H q : ι → ℝ}
+    {β Z η δN : ℝ} {N : ℝ → ℝ} (hZ : 0 < Z) (hp : ∀ (i : ι), p i = Real.exp (-β * H i) / Z) (hq : ∑ i : ι, q i = 0)
+    (hN : HasDerivAt N δN 0) :
+    HasDerivAt (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen η N p q) (η * δN + β * ∑ i : ι, q i * H i) 0
+  ```
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_iff.{u_1} {ι : Type u_1} [Fintype ι] {p H q : ι → ℝ}
+    {β Z η δN : ℝ} {N : ℝ → ℝ} (hZ : 0 < Z) (hp : ∀ (i : ι), p i = Real.exp (-β * H i) / Z) (hq : ∑ i : ι, q i = 0)
+    (hN : HasDerivAt N δN 0) :
+    HasDerivAt (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen η N p q) 0 0 ↔
+      η * δN = -(β * ∑ i : ι, q i * H i)
+  ```
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_relation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_relation.{u_1} {ι : Type u_1} [Fintype ι]
+    {p H q : ι → ℝ} {η δN : ℝ} {N : ℝ → ℝ} (hbw : ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi p H)
+    (hq : ∑ i : ι, q i = 0) (hN : HasDerivAt N δN 0)
+    (hmax :
+      ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement
+        (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen η N p q)) :
+    η * δN = -(2 * Real.pi * ∑ i : ι, q i * H i)
+  ```
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_bits` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_bits.{u_1} {ι : Type u_1} [Fintype ι] {p H q : ι → ℝ}
+    {δN : ℝ} {N : ℝ → ℝ} (hbw : ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi p H)
+    (hq : ∑ i : ι, q i = 0) (hN : HasDerivAt N δN 0)
+    (hmax :
+      ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement
+        (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen (Real.log 2 / 2) N p q)) :
+    Real.log 2 / 2 * δN = -(2 * Real.pi * ∑ i : ι, q i * H i)
+  ```
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.cutArea_matches` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.cutArea_matches (u : ℝ) (k : ℕ) :
+    u * (↑(2 * k) : ℝ) / 2 = ObeliskV6.Analysis.Information.CutBits.cutArea u k
+  ```
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_area` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_area.{u_1} {ι : Type u_1} [Fintype ι] {p H q : ι → ℝ}
+    {δN u : ℝ} {N : ℝ → ℝ} (hu : u ≠ 0) (hbw : ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi p H)
+    (hq : ∑ i : ι, q i = 0) (hN : HasDerivAt N δN 0)
+    (hmax :
+      ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement
+        (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen (Real.log 2 / 2) N p q)) :
+    HasDerivAt (fun (ε : ℝ) => u * N ε / 2) (u * δN / 2) 0 ∧
+      ObeliskV6.Analysis.Information.CutBits.eta u * (u * δN / 2) = -(2 * Real.pi * ∑ i : ι, q i * H i)
+  ```
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.flat_rigid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.EntanglementEquilibrium.flat_rigid.{u_1} {ι : Type u_1} [Fintype ι] {p H q : ι → ℝ}
+    {Z η δN : ℝ} {N : ℝ → ℝ} (hZ : 0 < Z) (hp : ∀ (i : ι), p i = Real.exp (-0 * H i) / Z) (hq : ∑ i : ι, q i = 0)
+    (hN : HasDerivAt N δN 0) (hη : η ≠ 0)
+    (h0 : HasDerivAt (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen η N p q) 0 0) : δN = 0
   ```

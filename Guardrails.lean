@@ -145,7 +145,9 @@ import Guardrails.ObeliskV6.Analysis.Information.CausalAction
 import Guardrails.ObeliskV6.Analysis.Information.Conditional
 import Guardrails.ObeliskV6.Analysis.Information.CrossRatioInfo
 import Guardrails.ObeliskV6.Analysis.Information.CutBits
+import Guardrails.ObeliskV6.Analysis.Information.EntanglementEquilibrium
 import Guardrails.ObeliskV6.Analysis.Information.EntropicOrder
+import Guardrails.ObeliskV6.Analysis.Information.EquilibriumCited
 import Guardrails.ObeliskV6.Analysis.Information.FiniteWedge
 import Guardrails.ObeliskV6.Analysis.Information.FirstLaw
 import Guardrails.ObeliskV6.Analysis.Information.FoldChannel
