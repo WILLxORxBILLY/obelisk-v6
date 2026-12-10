@@ -59,17 +59,14 @@ says the same.
   boundary at its own level, at squared distance `4t²(R − t²)/R`, which closes to one contact on
   the boundary (`tangent_unit`, `tangent_level`, `tangent_on_boundary`, `tangent_orthogonal`,
   `tangent_gap_sq`). Two exterior configurations with a common linear factor share a port.
-  Next to build, from the same derivation:
-  - every spectral entropy of a normalised `2 × 2` state is a function of its determinant, so all
-    strictly Schur-concave entropies (Shannon, every Rényi and Tsallis order) agree on which field
-    a point is in, and the boundary is where state and reference entropies are equal;
-  - with equal information normalisation of the two channels (the unit choice of `ScaleGauge`) the
-    comparison space is a hemisphere times an interval, the boundary sits at 45°, and its intrinsic
-    curvature is half that of the base (`1/2` against `1`, checked by hand on 10 December);
-  - the interior of the solid cone is contractible and the exterior inside the cylinder is not, so
-    no homeomorphism exchanges them; the exchange lifted to angle × level × level is an
-    involution whose image on the cylinder is a relation `R` with `R³ = R` and `R² ≠ 1`, a
-    candidate join to `Readings.NonInvertibility`.
+  Built since, from the same derivation: the entropy boundary and the Fisher angle and curvature
+  (`Analysis.Information.FormEntropy`; the Information lane continues it on `Shannon`); the
+  lifted exchange, an involution above and a relation `R` with `R³ = R`, `R² ≠ 1` on the cylinder
+  that is not lumpable (`Bridges.SwapShadow`). The core-Lean base of the whole derivation is
+  `Forms.HarmonicQuadruple`, `Forms.BinaryForm` and `Forms.Traceless`; `Analysis.Substrate.HarmonicAgree`
+  states that this module's objects are theirs read over `ℝ`, and that `d² = 2` is the binary case
+  of `cos² = 1/n`. Still to build: the interior of the solid cone is contractible and the exterior
+  inside the cylinder is not, so no homeomorphism exchanges them.
 - The invariants as operators on the pairing space (`Analysis.Substrate.PairingInvariants`,
   part 1). `pairingField μ p` is a point of `Obelisk/Primitives.lean` sent through
   `meridianField` and `pairingOp`; the chart `μ` is the only choice. **Proved:** its determinant
@@ -194,6 +191,23 @@ says the same.
   object, toward the fusion 2- and 3-categories; (3) Hermitian `2 × 2` forms (`Y = iXZ` added),
   where the disk becomes the ball and the sign class lives on `(ℤ/2)³`; (4) a law for what a
   shared root (a shared port) does to the two forms that share it.
+
+- **The boundary from what a change leaves fixed, and shared ports.** A change of directions is a
+  traceless `A`; its fixed directions solve `v ∧ Av = 0`, and `A² = (x² + z² − t²)·I`: two fixed
+  directions outside, one on the boundary (`A ≠ 0`, `A² = 0`, image = kernel), none inside, all at
+  `A = 0` (`Forms.Traceless`). It is the same object as the symmetric form: `J Q` with `J = XZ`,
+  whose fixed directions are the roots of `Q`; the form of signature `(2, 1)` is the Killing form.
+  **Proved** (`Forms.SharedPort`): two exterior elements share exactly one port iff their
+  commutator is nonzero with square zero, and the shared port is its kernel; every boundary element
+  is such a commutator of two elements with square `I`. Up to scale an exterior element is its
+  unordered pair of ports, and sharing a port is sharing a member; the four distinctions are the
+  ports of `Z` and `X`, `X` and `Z` share none and `[X, Z] = 2XZ` is interior; the matrix function
+  `tr(AB)²/(tr(A²)tr(B²))` is `((1 + χ)/(1 − χ))²` for the cross-ratio `χ` of the four ports, `1`
+  exactly when a port is shared (`Forms.PortCrossRatio`). Realising the junction labels of the two
+  gapped boundaries of `Forms.CodePair` by `X` and `Z`, each boundary carries one duality and the
+  four distinctions are the junction's four ports (`Bridges.JunctionPair`). **Next:** the games on a shared port
+  (Games lane); `log |χ|` as an information quantity (Analysis); the Möbius-band shape of the
+  pairs of ports, stated in the `PortCrossRatio` header and not proved.
 
 ## About the invariants
 - **Proved** (`Readings.IntervalCochains`): the boundary's intervals form a cochain complex. Cells

@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3323 theorems, 1814 definitions locked, 15 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3367 theorems, 1823 definitions locked, 15 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,8 +24,8 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1752 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 680 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 436 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 718 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 255 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
@@ -19039,6 +19039,293 @@ Definitions locked: `Port`, `Exterior`, `SharesOne`, `reflect`.
             ObeliskV6.Forms.SharedPort.Exterior B ∧ ObeliskV6.Forms.SharedPort.SharesOne A B ∧ A.comm B = N
   ```
 
+### ObeliskV6.Forms.PortCrossRatio
+`ObeliskV6/Forms/PortCrossRatio.lean`
+Definitions locked: `portElt`, `smul2`, `SamePair`, `Zt`, `Xt`, `crossRatio`, `crossInv`, `gapp`.
+- `ObeliskV6.Forms.PortCrossRatio.mul_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.mul_ne {a b : Rat} (ha : a ≠ 0) (hb : b ≠ 0) : a * b ≠ 0
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.fixPoly_portElt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.fixPoly_portElt (P Q : Rat × Rat) (u w : Rat) :
+    (ObeliskV6.Forms.PortCrossRatio.portElt P Q).fixPoly u w =
+      ObeliskV6.Forms.HarmonicQuadruple.bracket P (u, w) * ObeliskV6.Forms.HarmonicQuadruple.bracket Q (u, w)
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.portElt_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.portElt_symm (P Q : Rat × Rat) :
+    ObeliskV6.Forms.PortCrossRatio.portElt P Q = ObeliskV6.Forms.PortCrossRatio.portElt Q P
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.sq_portElt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.sq_portElt (P Q : Rat × Rat) :
+    (ObeliskV6.Forms.PortCrossRatio.portElt P Q).sq =
+      ObeliskV6.Forms.HarmonicQuadruple.bracket P Q * ObeliskV6.Forms.HarmonicQuadruple.bracket P Q / 4
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.ports_portElt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.ports_portElt (P Q : Rat × Rat) (u w : Rat) :
+    (ObeliskV6.Forms.PortCrossRatio.portElt P Q).fixPoly u w = 0 ↔
+      ObeliskV6.Forms.HarmonicQuadruple.bracket P (u, w) = 0 ∨ ObeliskV6.Forms.HarmonicQuadruple.bracket Q (u, w) = 0
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.portElt_exterior_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.portElt_exterior_iff (P Q : Rat × Rat) :
+    ObeliskV6.Forms.SharedPort.Exterior (ObeliskV6.Forms.PortCrossRatio.portElt P Q) ↔
+      ObeliskV6.Forms.HarmonicQuadruple.bracket P Q ≠ 0
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.portElt_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.portElt_boundary (P : Rat × Rat) (hP : P.fst ≠ 0 ∨ P.snd ≠ 0) :
+    (ObeliskV6.Forms.PortCrossRatio.portElt P P).sq = 0 ∧
+      ObeliskV6.Forms.PortCrossRatio.portElt P P ≠ ObeliskV6.Forms.Traceless.Traceless.zero
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.eq_of_fixPoly` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.eq_of_fixPoly (A B : ObeliskV6.Forms.Traceless.Traceless)
+    (h : ∀ (u w : Rat), A.fixPoly u w = B.fixPoly u w) : A = B
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.exterior_is_portElt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.exterior_is_portElt (A : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : ObeliskV6.Forms.SharedPort.Exterior A) (u w : Rat) (hp : ObeliskV6.Forms.SharedPort.Port A u w) :
+    ∃ (Q : Rat × Rat),
+      A = ObeliskV6.Forms.PortCrossRatio.portElt (u, w) Q ∧ ObeliskV6.Forms.HarmonicQuadruple.bracket (u, w) Q ≠ 0
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.same_trans` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.same_trans (P Q : Rat × Rat) (u w : Rat) (hv : u ≠ 0 ∨ w ≠ 0)
+    (h1 : ObeliskV6.Forms.HarmonicQuadruple.bracket P (u, w) = 0)
+    (h2 : ObeliskV6.Forms.HarmonicQuadruple.bracket Q (u, w) = 0) : ObeliskV6.Forms.HarmonicQuadruple.bracket P Q = 0
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.bracket_anti` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.bracket_anti (P Q : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.bracket Q P = -ObeliskV6.Forms.HarmonicQuadruple.bracket P Q
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.fixPoly_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.fixPoly_smul (k : Rat) (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    (ObeliskV6.Forms.PortCrossRatio.smul2 k A).fixPoly u w = k * A.fixPoly u w
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.multiple_of_same` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.multiple_of_same (P P' : Rat × Rat) (hP : P.fst ≠ 0 ∨ P.snd ≠ 0)
+    (h : ObeliskV6.Forms.HarmonicQuadruple.bracket P P' = 0) : ∃ (μ : Rat), P' = (μ * P.fst, μ * P.snd)
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.portElt_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.portElt_scale (μ ν : Rat) (P Q : Rat × Rat) :
+    ObeliskV6.Forms.PortCrossRatio.portElt (μ * P.fst, μ * P.snd) (ν * Q.fst, ν * Q.snd) =
+      ObeliskV6.Forms.PortCrossRatio.smul2 (μ * ν) (ObeliskV6.Forms.PortCrossRatio.portElt P Q)
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.portElt_proportional_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.portElt_proportional_iff (P Q P' Q' : Rat × Rat) (hP : P.fst ≠ 0 ∨ P.snd ≠ 0)
+    (hQ : Q.fst ≠ 0 ∨ Q.snd ≠ 0) (hP' : P'.fst ≠ 0 ∨ P'.snd ≠ 0) (hQ' : Q'.fst ≠ 0 ∨ Q'.snd ≠ 0)
+    (hPQ : ObeliskV6.Forms.HarmonicQuadruple.bracket P Q ≠ 0)
+    (hPQ' : ObeliskV6.Forms.HarmonicQuadruple.bracket P' Q' ≠ 0) :
+    (∃ (κ : Rat),
+        κ ≠ 0 ∧
+          ObeliskV6.Forms.PortCrossRatio.portElt P' Q' =
+            ObeliskV6.Forms.PortCrossRatio.smul2 κ (ObeliskV6.Forms.PortCrossRatio.portElt P Q)) ↔
+      ObeliskV6.Forms.PortCrossRatio.SamePair P Q P' Q'
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.share_iff_member` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.share_iff_member (P Q R S : Rat × Rat) (u w : Rat) :
+    (ObeliskV6.Forms.PortCrossRatio.portElt P Q).fixPoly u w = 0 ∧
+        (ObeliskV6.Forms.PortCrossRatio.portElt R S).fixPoly u w = 0 ↔
+      (ObeliskV6.Forms.HarmonicQuadruple.bracket P (u, w) = 0 ∨ ObeliskV6.Forms.HarmonicQuadruple.bracket Q (u, w) = 0) ∧
+        (ObeliskV6.Forms.HarmonicQuadruple.bracket R (u, w) = 0 ∨ ObeliskV6.Forms.HarmonicQuadruple.bracket S (u, w) = 0)
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.Zt_matrix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.Zt_matrix :
+    ObeliskV6.Forms.PortCrossRatio.Zt.matrix = ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.Z
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.Xt_matrix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.Xt_matrix :
+    ObeliskV6.Forms.PortCrossRatio.Xt.matrix = ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.X
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.X_Z_exterior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.X_Z_exterior :
+    ObeliskV6.Forms.PortCrossRatio.Zt.sq = 1 ∧ ObeliskV6.Forms.PortCrossRatio.Xt.sq = 1
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.ports_Z` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.ports_Z (u w : Rat) :
+    ObeliskV6.Forms.PortCrossRatio.Zt.fixPoly u w = 0 ↔
+      ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.zero (u, w) = 0 ∨
+        ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.infty (u, w) = 0
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.ports_X` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.ports_X (u w : Rat) :
+    ObeliskV6.Forms.PortCrossRatio.Xt.fixPoly u w = 0 ↔
+      ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.one (u, w) = 0 ∨
+        ObeliskV6.Forms.HarmonicQuadruple.bracket (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) (u, w) = 0
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.distinctions_cross_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.distinctions_cross_ratio :
+    ObeliskV6.Forms.PortCrossRatio.crossRatio ObeliskV6.Forms.HarmonicQuadruple.zero
+        ObeliskV6.Forms.HarmonicQuadruple.infty ObeliskV6.Forms.HarmonicQuadruple.one
+        (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) =
+      -1
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.XZ_share_none` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.XZ_share_none (u w : Rat) (hv : u ≠ 0 ∨ w ≠ 0) :
+    ¬(ObeliskV6.Forms.PortCrossRatio.Xt.fixPoly u w = 0 ∧ ObeliskV6.Forms.PortCrossRatio.Zt.fixPoly u w = 0)
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.comm_XZ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.comm_XZ :
+    ObeliskV6.Forms.PortCrossRatio.Xt.comm ObeliskV6.Forms.PortCrossRatio.Zt = { a := 0, b := -2, c := 2 } ∧
+      (ObeliskV6.Forms.PortCrossRatio.Xt.comm ObeliskV6.Forms.PortCrossRatio.Zt).sq = -4 ∧
+        { a := 0, b := -2, c := 2 }.matrix =
+          {
+            a :=
+              2 *
+                (ObeliskV6.Forms.HarmonicQuadruple.toRat
+                    (ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.Z)).a,
+            b :=
+              2 *
+                (ObeliskV6.Forms.HarmonicQuadruple.toRat
+                    (ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.Z)).b,
+            c :=
+              2 *
+                (ObeliskV6.Forms.HarmonicQuadruple.toRat
+                    (ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.Z)).c,
+            d :=
+              2 *
+                (ObeliskV6.Forms.HarmonicQuadruple.toRat
+                    (ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.Z)).d }
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.two_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.two_trace (P Q R S : Rat × Rat) :
+    2 * (ObeliskV6.Forms.PortCrossRatio.portElt P Q).trMul (ObeliskV6.Forms.PortCrossRatio.portElt R S) =
+      -(ObeliskV6.Forms.HarmonicQuadruple.bracket P R * ObeliskV6.Forms.HarmonicQuadruple.bracket Q S +
+          ObeliskV6.Forms.HarmonicQuadruple.bracket P S * ObeliskV6.Forms.HarmonicQuadruple.bracket Q R)
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.plucker` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.plucker (P Q R S : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.bracket P Q * ObeliskV6.Forms.HarmonicQuadruple.bracket R S -
+          ObeliskV6.Forms.HarmonicQuadruple.bracket P R * ObeliskV6.Forms.HarmonicQuadruple.bracket Q S +
+        ObeliskV6.Forms.HarmonicQuadruple.bracket P S * ObeliskV6.Forms.HarmonicQuadruple.bracket Q R =
+      0
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.trMul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.trMul_self (A : ObeliskV6.Forms.Traceless.Traceless) : A.trMul A = 2 * A.sq
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.crossInv_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.crossInv_eq (P Q R S : Rat × Rat)
+    (hPQ : ObeliskV6.Forms.HarmonicQuadruple.bracket P Q ≠ 0) (hRS : ObeliskV6.Forms.HarmonicQuadruple.bracket R S ≠ 0)
+    (hd : ObeliskV6.Forms.HarmonicQuadruple.bracket P S * ObeliskV6.Forms.HarmonicQuadruple.bracket Q R ≠ 0) :
+    ObeliskV6.Forms.PortCrossRatio.crossInv (ObeliskV6.Forms.PortCrossRatio.portElt P Q)
+        (ObeliskV6.Forms.PortCrossRatio.portElt R S) =
+      (1 + ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S) / (1 - ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S) *
+        ((1 + ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S) /
+          (1 - ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S))
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.crossRatio_swap_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.crossRatio_swap_left (P Q R S : Rat × Rat) :
+    ObeliskV6.Forms.PortCrossRatio.crossRatio Q P R S = 1 / ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.crossRatio_swap_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.crossRatio_swap_right (P Q R S : Rat × Rat) :
+    ObeliskV6.Forms.PortCrossRatio.crossRatio P Q S R = 1 / ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.crossRatio_swap_pairs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.crossRatio_swap_pairs (P Q R S : Rat × Rat) :
+    ObeliskV6.Forms.PortCrossRatio.crossRatio R S P Q = ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.bracket_map` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.bracket_map (g : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (P Q : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.bracket (ObeliskV6.Forms.PortCrossRatio.gapp g P)
+        (ObeliskV6.Forms.PortCrossRatio.gapp g Q) =
+      ObeliskV6.Forms.HarmonicQuadruple.det g * ObeliskV6.Forms.HarmonicQuadruple.bracket P Q
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.crossRatio_map` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.crossRatio_map (g : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (hg : ObeliskV6.Forms.HarmonicQuadruple.det g ≠ 0) (P Q R S : Rat × Rat) :
+    ObeliskV6.Forms.PortCrossRatio.crossRatio (ObeliskV6.Forms.PortCrossRatio.gapp g P)
+        (ObeliskV6.Forms.PortCrossRatio.gapp g Q) (ObeliskV6.Forms.PortCrossRatio.gapp g R)
+        (ObeliskV6.Forms.PortCrossRatio.gapp g S) =
+      ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.sq_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.sq_comm (A B : ObeliskV6.Forms.Traceless.Traceless) :
+    (A.comm B).sq = A.trMul B * A.trMul B - A.trMul A * B.trMul B
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.crossInv_one_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.crossInv_one_iff (A B : ObeliskV6.Forms.Traceless.Traceless)
+    (hA : ObeliskV6.Forms.SharedPort.Exterior A) (hB : ObeliskV6.Forms.SharedPort.Exterior B) (u w : Rat)
+    (pA : ObeliskV6.Forms.SharedPort.Port A u w) :
+    ObeliskV6.Forms.PortCrossRatio.crossInv A B = 1 ↔
+      ∃ (u' : Rat), ∃ (w' : Rat), ObeliskV6.Forms.SharedPort.Port A u' w' ∧ ObeliskV6.Forms.SharedPort.Port B u' w'
+  ```
+- `ObeliskV6.Forms.PortCrossRatio.crossRatio_degenerate_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PortCrossRatio.crossRatio_degenerate_iff (P Q R S : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.bracket P R * ObeliskV6.Forms.HarmonicQuadruple.bracket Q S = 0 ∨
+        ObeliskV6.Forms.HarmonicQuadruple.bracket P S * ObeliskV6.Forms.HarmonicQuadruple.bracket Q R = 0 ↔
+      ObeliskV6.Forms.HarmonicQuadruple.bracket P R = 0 ∨
+        ObeliskV6.Forms.HarmonicQuadruple.bracket Q S = 0 ∨
+          ObeliskV6.Forms.HarmonicQuadruple.bracket P S = 0 ∨ ObeliskV6.Forms.HarmonicQuadruple.bracket Q R = 0
+  ```
+
 ## Fusion
 
 ### Fusion: the Ising fusion ring (Lemma 3, parts 1–3)
@@ -21898,6 +22185,45 @@ Definitions locked: `norm`, `sigma`, `R`, `R2`, `R3`, `Cyl`, `Face`, `idx`, `swa
   ```lean
   ObeliskV6.Bridges.SwapShadow.swap_reading_not_closed :
     ¬Obelisk.Readings.Dynamics.Closes 8 6 ObeliskV6.Bridges.SwapShadow.pooling ObeliskV6.Bridges.SwapShadow.swapTable
+  ```
+
+### ObeliskV6.Bridges.JunctionPair
+`ObeliskV6/Bridges/JunctionPair.lean`
+- `ObeliskV6.Bridges.JunctionPair.junction_phase` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.JunctionPair.junction_phase :
+    ObeliskV6.Forms.CodePair.beta [0, 0, 1, 1] [0, 2, 0, 2] / 2 = 1 ∧
+      ObeliskV6.Forms.HarmonicQuadruple.X.mul ObeliskV6.Forms.HarmonicQuadruple.Z =
+          (ObeliskV6.Forms.HarmonicQuadruple.Z.mul ObeliskV6.Forms.HarmonicQuadruple.X).neg ∧
+        (ObeliskV6.Bridges.SignedWords.omega (true, false) (false, true) -
+              ObeliskV6.Bridges.SignedWords.omega (false, true) (true, false)) %
+            2 =
+          1
+  ```
+- `ObeliskV6.Bridges.JunctionPair.junction_ports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.JunctionPair.junction_ports :
+    ObeliskV6.Forms.CodePair.enriques.contains [0, 0, 1, 1] = true ∧
+      ObeliskV6.Forms.CodePair.gtvw.contains [0, 2, 0, 2] = true ∧
+        ObeliskV6.Forms.PortCrossRatio.Xt.matrix =
+            ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.X ∧
+          ObeliskV6.Forms.PortCrossRatio.Zt.matrix =
+              ObeliskV6.Forms.HarmonicQuadruple.toRat ObeliskV6.Forms.HarmonicQuadruple.Z ∧
+            (∀ (u w : Rat),
+                ObeliskV6.Forms.PortCrossRatio.Xt.fixPoly u w = 0 ↔
+                  ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.one (u, w) = 0 ∨
+                    ObeliskV6.Forms.HarmonicQuadruple.bracket (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) (u, w) = 0) ∧
+              (∀ (u w : Rat),
+                  ObeliskV6.Forms.PortCrossRatio.Zt.fixPoly u w = 0 ↔
+                    ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.zero (u, w) = 0 ∨
+                      ObeliskV6.Forms.HarmonicQuadruple.bracket ObeliskV6.Forms.HarmonicQuadruple.infty (u, w) = 0) ∧
+                ObeliskV6.Forms.PortCrossRatio.crossRatio ObeliskV6.Forms.HarmonicQuadruple.zero
+                      ObeliskV6.Forms.HarmonicQuadruple.infty ObeliskV6.Forms.HarmonicQuadruple.one
+                      (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) =
+                    -1 ∧
+                  (ObeliskV6.Forms.PortCrossRatio.Xt.comm ObeliskV6.Forms.PortCrossRatio.Zt).sq < 0
   ```
 
 ## Analysis
@@ -27386,4 +27712,50 @@ Definitions locked: `cliffRep`, `twoChanC`, `formElt`.
           Obelisk.Substrate.axisOp 1 0) ^
         k ≠
       1
+  ```
+
+### ObeliskV6.Analysis.Substrate.HarmonicAgree
+`ObeliskV6/Analysis/Substrate/HarmonicAgree.lean`
+Definitions locked: `realOf`.
+- `ObeliskV6.Analysis.Substrate.HarmonicAgree.Z_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Substrate.HarmonicAgree.Z_agree :
+    Obelisk.Substrate.axisOp 1 0 = ObeliskV6.Analysis.Substrate.HarmonicAgree.realOf ObeliskV6.Forms.HarmonicQuadruple.Z
+  ```
+- `ObeliskV6.Analysis.Substrate.HarmonicAgree.X_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Substrate.HarmonicAgree.X_agree :
+    Obelisk.Substrate.axisOp 0 1 = ObeliskV6.Analysis.Substrate.HarmonicAgree.realOf ObeliskV6.Forms.HarmonicQuadruple.X
+  ```
+- `ObeliskV6.Analysis.Substrate.HarmonicAgree.portForm_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Substrate.HarmonicAgree.portForm_agree (t x z u v : ℚ) :
+    Obelisk.Substrate.Harmonic.portForm (↑t : ℝ) (↑z : ℝ) (↑x : ℝ) (↑u : ℝ) (↑v : ℝ) =
+      (↑({ t := t, x := x, z := z }.val u v) : ℝ)
+  ```
+- `ObeliskV6.Analysis.Substrate.HarmonicAgree.det_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Substrate.HarmonicAgree.det_agree (t x z : ℚ) :
+    (Obelisk.Substrate.pairingOp ((↑t : ℝ), (↑z : ℝ), (↑x : ℝ))).det = (↑{ t := t, x := x, z := z }.det : ℝ)
+  ```
+- `ObeliskV6.Analysis.Substrate.HarmonicAgree.fixPoly_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Substrate.HarmonicAgree.fixPoly_agree (t x z u v : ℚ) :
+    (↑((ObeliskV6.Forms.Traceless.ofForm { t := t, x := x, z := z }).fixPoly u v) : ℝ) =
+      Obelisk.Substrate.Harmonic.portForm (↑t : ℝ) (↑z : ℝ) (↑x : ℝ) (↑u : ℝ) (↑v : ℝ)
+  ```
+- `ObeliskV6.Analysis.Substrate.HarmonicAgree.ising_is_binary_angle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Substrate.HarmonicAgree.ising_is_binary_angle (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    Obelisk.Substrate.axisOp 1 0 *
+            (Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.recouplingOf d s) *
+          Obelisk.Substrate.axisOp 1 0 =
+        -(Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.recouplingOf d s) ↔
+      1 / d ^ 2 = (↑(1 / (↑(ObeliskV6.Fusion.ty2.outcomes 2 2) : ℚ)) : ℝ)
   ```

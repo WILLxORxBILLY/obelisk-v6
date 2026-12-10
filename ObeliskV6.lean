@@ -90,3 +90,6 @@ import ObeliskV6.Analysis.Information.FormEntropy
 import ObeliskV6.Forms.Traceless
 import ObeliskV6.Forms.SharedPort
 import ObeliskV6.Analysis.Substrate.PairingClifford
+import ObeliskV6.Forms.PortCrossRatio
+import ObeliskV6.Bridges.JunctionPair
+import ObeliskV6.Analysis.Substrate.HarmonicAgree
