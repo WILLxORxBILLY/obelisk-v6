@@ -286,6 +286,7 @@ import Guardrails.ObeliskV6.Bridges.PlanarCode
 import Guardrails.ObeliskV6.Bridges.PortTransport
 import Guardrails.ObeliskV6.Bridges.QuaternionClass
 import Guardrails.ObeliskV6.Bridges.QuaternionFourClass
+import Guardrails.ObeliskV6.Bridges.QuaternionSandwich
 import Guardrails.ObeliskV6.Bridges.ReadingDivides
 import Guardrails.ObeliskV6.Bridges.ReadingShadow
 import Guardrails.ObeliskV6.Bridges.RelationalCoordinate
@@ -307,6 +308,7 @@ import Guardrails.ObeliskV6.Bridges.UnitaryShadow
 import Guardrails.ObeliskV6.Bridges.WindingCondensate
 import Guardrails.ObeliskV6.Bridges.WindingReversal
 import Guardrails.ObeliskV6.Cited.CausalFermion
+import Guardrails.ObeliskV6.Cited.DijkgraafWitten
 import Guardrails.ObeliskV6.Cited.ENO
 import Guardrails.ObeliskV6.Cited.EnergySign
 import Guardrails.ObeliskV6.Cited.FusionExtensions
