@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3294 theorems, 1811 definitions locked, 15 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3319 theorems, 1814 definitions locked, 15 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1752 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 680 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 407 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 432 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 255 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
@@ -27183,4 +27183,174 @@ Definitions locked: `shannon`, `collision`, `tsallis`.
     (hf' : Real.sin ℓ' ≠ 0) :
     -deriv (deriv fun (ℓ : ℝ) => Real.sin (ℓ / √2)) ℓ / Real.sin (ℓ / √2) =
       1 / 2 * (-deriv (deriv Real.sin) ℓ' / Real.sin ℓ')
+  ```
+
+### ObeliskV6.Analysis.Substrate.PairingClifford
+`ObeliskV6/Analysis/Substrate/PairingClifford.lean`
+Definitions locked: `cliffRep`, `twoChanC`, `formElt`.
+- `Obelisk.Substrate.chanSign_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.chanSign_sq (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    Obelisk.Substrate.axisOp u v * Obelisk.Substrate.axisOp u v = 1
+  ```
+- `Obelisk.Substrate.chanSign_anticomm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.chanSign_anticomm (u v : ℝ) :
+    Obelisk.Substrate.axisOp u v * Obelisk.Substrate.axisOp 1 0 +
+        Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.axisOp u v =
+      (2 * u) • 1
+  ```
+- `Obelisk.Substrate.cliffRep_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cliffRep_eq (u v : ℝ) (p : ObeliskV6.Forms.HarmonicQuadruple.CliffordC) :
+    Obelisk.Substrate.cliffRep u v p =
+      (↑p.e0 : ℝ) • 1 + (↑p.e1 : ℝ) • Obelisk.Substrate.axisOp u v + (↑p.e2 : ℝ) • Obelisk.Substrate.axisOp 1 0 +
+        (↑p.e3 : ℝ) • (Obelisk.Substrate.axisOp u v * Obelisk.Substrate.axisOp 1 0)
+  ```
+- `Obelisk.Substrate.cliffRep_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cliffRep_one (u v : ℝ) : Obelisk.Substrate.cliffRep u v { e0 := 1, e1 := 0, e2 := 0, e3 := 0 } = 1
+  ```
+- `Obelisk.Substrate.cliffRep_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cliffRep_mul (c : ℚ) (u v : ℝ) (hc : (↑c : ℝ) = u) (h : u ^ 2 + v ^ 2 = 1)
+    (p q : ObeliskV6.Forms.HarmonicQuadruple.CliffordC) :
+    Obelisk.Substrate.cliffRep u v (ObeliskV6.Forms.HarmonicQuadruple.mulC c p q) =
+      Obelisk.Substrate.cliffRep u v p * Obelisk.Substrate.cliffRep u v q
+  ```
+- `Obelisk.Substrate.cliffRep_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cliffRep_square (c : ℚ) (u v : ℝ) (hc : (↑c : ℝ) = u) (h : u ^ 2 + v ^ 2 = 1) (a b : ℚ) :
+    Obelisk.Substrate.cliffRep u v { e0 := 0, e1 := a, e2 := b, e3 := 0 } *
+        Obelisk.Substrate.cliffRep u v { e0 := 0, e1 := a, e2 := b, e3 := 0 } =
+      (↑(ObeliskV6.Forms.HarmonicQuadruple.qc c a b) : ℝ) • 1
+  ```
+- `Obelisk.Substrate.cliffRep_injective_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.cliffRep_injective_iff (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    Function.Injective (Obelisk.Substrate.cliffRep u v) ↔ v ≠ 0
+  ```
+- `Obelisk.Substrate.twoChan_second_sign` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChan_second_sign (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.recouplingOf d s =
+      Obelisk.Substrate.axisOp (Obelisk.Substrate.twoChanC d) (2 * s / d ^ 2)
+  ```
+- `Obelisk.Substrate.twoChan_cliffRep_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChan_cliffRep_mul (c : ℚ) (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1)
+    (hc : (↑c : ℝ) = Obelisk.Substrate.twoChanC d) (p q : ObeliskV6.Forms.HarmonicQuadruple.CliffordC) :
+    Obelisk.Substrate.cliffRep (Obelisk.Substrate.twoChanC d) (2 * s / d ^ 2)
+        (ObeliskV6.Forms.HarmonicQuadruple.mulC c p q) =
+      Obelisk.Substrate.cliffRep (Obelisk.Substrate.twoChanC d) (2 * s / d ^ 2) p *
+        Obelisk.Substrate.cliffRep (Obelisk.Substrate.twoChanC d) (2 * s / d ^ 2) q
+  ```
+- `Obelisk.Substrate.twoChan_anticomm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChan_anticomm (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.recouplingOf d s *
+          Obelisk.Substrate.axisOp 1 0 +
+        Obelisk.Substrate.axisOp 1 0 *
+          (Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.recouplingOf d s) =
+      (2 * Obelisk.Substrate.twoChanC d) • 1
+  ```
+- `Obelisk.Substrate.twoChanC_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanC_zero_iff (d : ℝ) (hd : d ≠ 0) : Obelisk.Substrate.twoChanC d = 0 ↔ d ^ 2 = 2
+  ```
+- `Obelisk.Substrate.twoChanC_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanC_eq (n : ℕ) (hn : 3 ≤ n) :
+    Obelisk.Substrate.twoChanC (Obelisk.Substrate.twoChanDim n) * (1 + Real.cos (2 * Real.pi / (↑n : ℝ))) =
+      -Real.cos (2 * Real.pi / (↑n : ℝ))
+  ```
+- `Obelisk.Substrate.one_add_cos_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.one_add_cos_pos (n : ℕ) (hn : 3 ≤ n) : 0 < 1 + Real.cos (2 * Real.pi / (↑n : ℝ))
+  ```
+- `Obelisk.Substrate.twoChanC_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanC_three : Obelisk.Substrate.twoChanC (Obelisk.Substrate.twoChanDim 3) = 1
+  ```
+- `Obelisk.Substrate.twoChanC_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanC_four : Obelisk.Substrate.twoChanC (Obelisk.Substrate.twoChanDim 4) = 0
+  ```
+- `Obelisk.Substrate.twoChanC_six` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanC_six : Obelisk.Substrate.twoChanC (Obelisk.Substrate.twoChanDim 6) = -1 / 3
+  ```
+- `Obelisk.Substrate.twoChanC_lt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanC_lt (n : ℕ) (hn : 3 ≤ n) :
+    -1 / 2 < Obelisk.Substrate.twoChanC (Obelisk.Substrate.twoChanDim n) ∧
+      Obelisk.Substrate.twoChanC (Obelisk.Substrate.twoChanDim n) ≤ 1
+  ```
+- `Obelisk.Substrate.twoChanC_rational_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChanC_rational_iff (n : ℕ) (hn : 3 ≤ n) :
+    (∃ (q : ℚ), Obelisk.Substrate.twoChanC (Obelisk.Substrate.twoChanDim n) = (↑q : ℝ)) ↔ n = 3 ∨ n = 4 ∨ n = 6
+  ```
+- `Obelisk.Substrate.twoChan_three_degenerate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.twoChan_three_degenerate :
+    Obelisk.Substrate.recouplingOf 1 0 * Obelisk.Substrate.axisOp 1 0 * Obelisk.Substrate.recouplingOf 1 0 =
+      Obelisk.Substrate.axisOp 1 0
+  ```
+- `Obelisk.Substrate.pairingOp_formElt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.pairingOp_formElt (Q : ObeliskV6.Forms.BinaryForm.Form) :
+    Obelisk.Substrate.pairingOp (Obelisk.Substrate.formElt Q) =
+      !![(↑Q.matrix.a : ℝ), (↑Q.matrix.b : ℝ); (↑Q.matrix.c : ℝ), (↑Q.matrix.d : ℝ)]
+  ```
+- `Obelisk.Substrate.norm_formElt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.norm_formElt (Q : ObeliskV6.Forms.BinaryForm.Form) :
+    Obelisk.Substrate.spin3Law.norm (Obelisk.Substrate.formElt Q) = (↑Q.det : ℝ)
+  ```
+- `Obelisk.Substrate.trace_formElt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.trace_formElt (Q : ObeliskV6.Forms.BinaryForm.Form) :
+    (Obelisk.Substrate.spin3Law.trace : Obelisk.Substrate.Spin3 → ℝ) (Obelisk.Substrate.formElt Q) = (↑Q.t : ℝ)
+  ```
+- `Obelisk.Substrate.portForm_formElt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.portForm_formElt (Q : ObeliskV6.Forms.BinaryForm.Form) (u v : ℚ) :
+    Obelisk.Substrate.Harmonic.portForm (↑Q.t : ℝ) (↑Q.z : ℝ) (↑Q.x : ℝ) (↑u : ℝ) (↑v : ℝ) = (↑(Q.val u v) : ℝ)
+  ```
+- `Obelisk.Substrate.repair_formElt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.repair_formElt (Q : ObeliskV6.Forms.BinaryForm.Form) :
+    (Obelisk.Substrate.repair : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) (Obelisk.Substrate.formElt Q) =
+      Obelisk.Substrate.formElt { t := Q.t, x := Q.z, z := Q.x }
+  ```
+- `Obelisk.Substrate.repair_formElt_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.repair_formElt_det (Q : ObeliskV6.Forms.BinaryForm.Form) :
+    { t := Q.t, x := Q.z, z := Q.x }.det = Q.det
   ```

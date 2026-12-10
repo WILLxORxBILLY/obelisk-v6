@@ -89,3 +89,4 @@ import ObeliskV6.Bridges.SwapShadow
 import ObeliskV6.Analysis.Information.FormEntropy
 import ObeliskV6.Forms.Traceless
 import ObeliskV6.Forms.SharedPort
+import ObeliskV6.Analysis.Substrate.PairingClifford

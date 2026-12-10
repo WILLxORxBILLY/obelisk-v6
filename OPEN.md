@@ -106,6 +106,21 @@ says the same.
   With `PairingInfinite`: the same for every `n ≥ 5` (`twoChanAxis_not_rational_all`), and no
   positive number of applications of the product of the two mirrors is the identity
   (`twoChanDim_pairRotation_iterate_ne_id`).
+- The two channel signs obey the law `XZ + ZX = 2c` (`Analysis.Substrate.PairingClifford`, on
+  `Forms.HarmonicQuadruple` and `Forms.BinaryForm`, with nothing of theirs proved again). For a
+  line with two fusion channels and quantum dimension `d`, with `Z` the channel sign of one
+  pairing and `X` the channel sign of the other, the core law `mulC c` is the matrix product on
+  the pairing space with `c = 2/d² − 1` (`cliffRep_mul`, `twoChan_cliffRep_mul`,
+  `twoChan_anticomm`); `c = 0` exactly when `d² = 2` (`twoChanC_zero_iff`), so by `round_iff` the
+  square of the two channel signs is round exactly for the Ising line. In the family
+  `d = 2cos(π/n)`, `c` is rational exactly at `n = 3, 4, 6`, with `c = 1, 0, −1/3`
+  (`twoChanC_rational_iff`, by Niven's theorem); at `n = 3` the two signs are equal
+  (`twoChan_three_degenerate`). The form `Q = tI + xX + zZ` of `Forms.BinaryForm` is an element
+  of the law with norm `Q.det`, trace `Q.t` and port form `Q.val` (`norm_formElt`,
+  `trace_formElt`, `portForm_formElt`), and the Ising change of pairing exchanges its `x` and
+  `z` (`repair_formElt`). **Next:** the group the two channel signs generate as matrices (order
+  8 at `n = 4`, the `Word` group of the core module; order 12 at `n = 6`; infinite at the other
+  levels `n ≥ 5`); the invariant symmetric form of the law `mulC c` for `c ≠ 0` and its ports.
 
 - The two pairing mirrors (`Analysis.Substrate.PairingMirrors`): for a line with two fusion
   channels and quantum dimension `d`, each way of pairing four endpoints gives a mirror of the emergent boundary,
