@@ -13,12 +13,13 @@
   closed [<words>] [--json]        the closed routes in OPEN.md; with words, those that hold them all
   closed --check                   fail if a closed route lacks its bold title
   push [--allow-delete <path>] [--dry-run]   push to main only if no file on main is dropped
+  names [--check | --write-closure]   frozen names of the core package: check them, or snapshot them
   certs                            list cert.toml files (stub)
   port [--dry-run]                 move files at places that moved into core/ (git mv), add missing root imports
 """
 import os, sys
 
-from . import certs, closed, config, gate, guardgen, land, lowest, packages, paths, port, push, vocab, where
+from . import certs, closed, config, gate, guardgen, land, lowest, names, packages, paths, port, push, vocab, where
 
 
 def main(argv):
@@ -37,6 +38,7 @@ def main(argv):
         "vocab": lambda: vocab.run(verbose="--verbose" in rest),
         "lowest": lambda: lowest.run(rest),
         "closed": lambda: closed.run(rest),
+        "names": lambda: names.run(rest),
         "certs": lambda: certs.run(rest),
         "port": lambda: port.run(rest),
         "push": lambda: push.run(rest),

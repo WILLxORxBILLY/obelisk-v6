@@ -2,10 +2,11 @@
 
   python3 -m tools.obelisk gate fast [<Module> ...]
       Layer check, WALL.md freshness, the hash lock, the source audit, the package check, the
-      path references, the titles of the closed routes, the vocabulary count and the modules
-      that do not need the Mathlib layer (both warning only), and a build of the modules named,
-      the modules changed since origin/main, and the guard files of both. The build is run from
-      the root package, which also builds a module of the core package. Minutes when warm.
+      path references, the titles of the closed routes, the frozen names of the core package, the
+      vocabulary count and the modules that do not need the Mathlib layer (both warning only),
+      and a build of the modules named, the modules changed since origin/main, and the guard files
+      of both. The build is run from the root package, which also builds a module of the core
+      package. Minutes when warm.
 
   python3 -m tools.obelisk gate full
       Runs tools/check.sh: everything for the two live packages (`lake build` in `core/` alone,
@@ -18,7 +19,7 @@
 """
 import os, subprocess, sys
 
-from . import closed, config, lowest, packages, paths, vocab
+from . import closed, config, lowest, names, packages, paths, vocab
 
 
 def env():
@@ -84,6 +85,7 @@ def fast(named):
         ("packages", packages.check),
         ("paths",    paths.check),
         ("closed",   closed.check),
+        ("names",    names.check),
         ("vocab",    vocab.run),
         ("lowest",   report(lowest.run)),
     ]

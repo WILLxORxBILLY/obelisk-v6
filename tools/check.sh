@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The full gate: layer order, WALL.md freshness, the hash lock, the package check, the titles of
-# the closed routes, certificates, the build of the core package alone, the build of the root
-# package (incl. every guard file of both), source audit, blueprint name check.
+# the closed routes, the frozen names of the core package, certificates, the build of the core
+# package alone, the build of the root package (incl. every guard file of both), source audit,
+# blueprint name check.
 # Ends `check: ALL PASSED`. The `lowest` line is a report and cannot fail the gate.
 # Same as: python3 -m tools.obelisk gate full
 #
@@ -23,6 +24,7 @@ python3 scripts/wall.py --check
 bash scripts/check_primitives.sh
 python3 -m tools.obelisk packages
 python3 -m tools.obelisk closed --check
+python3 -m tools.obelisk names --check
 python3 -m tools.obelisk lowest || true
 python3 engine/arena/check_certs.py
 python3 engine/dynamics/check.py

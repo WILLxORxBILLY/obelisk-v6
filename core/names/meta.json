@@ -1,0 +1,7 @@
+{
+  "contract_version": 1,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "root_module": "Obelisk",
+  "count": 445,
+  "generated_from_commit": "1f2fd5f80081247a06adb3bdd367f969387d1235"
+}
