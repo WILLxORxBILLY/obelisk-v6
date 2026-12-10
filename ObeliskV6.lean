@@ -105,3 +105,6 @@ import ObeliskV6.Bridges.ExcitationJoin
 import ObeliskV6.Analysis.Games.TriangleFlow
 import ObeliskV6.Bridges.Games.Commutator
 import ObeliskV6.Bridges.LadderFive
+import ObeliskV6.Analysis.Information.SeamShannon
+import ObeliskV6.Bridges.Information.CrossRatioOdds
+import ObeliskV6.Analysis.Information.CrossRatioInfo

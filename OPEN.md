@@ -632,6 +632,26 @@ Proved:
   point is on the boundary `r = 1 − h` exactly when the fold costs its state what it costs at
   `h_max = h` (`boundary_iff_cost_eq`), and outside exactly when it costs more
   (`exterior_iff_cost_gt`).
+- `ObeliskV6/Analysis/Information/SeamShannon` (Mathlib): **the Shannon half of the seam cells.**
+  For a law on sequences `Fin n → α`, the block entropies `H(ω_a, …, ω_{b−1})`; each seam cell
+  (the formula of `BandInversion.intervalCell`) is `I(ω_i ; ω_j | ω_{i+1}, …, ω_{j−1})`
+  (`cell_eq_cmi`) and so `≥ 0` (`cell_nonneg`, strong subadditivity, from
+  `Conditional.condEnt_coarse_ge`). The entropy of an image depends only on the level sets of the
+  reading (`ent_push_eq_of_same_classes`).
+- `ObeliskV6/Bridges/Information/CrossRatioOdds` (core) and
+  `ObeliskV6/Analysis/Information/CrossRatioInfo` (Mathlib): **the cross-ratio of ports is a ratio
+  of odds.** With one element fixed, the cross-ratio multiplies (`crossRatio_mul`) and its log adds
+  (`log_crossRatio_add`): a distance along the axis. On the axis of `X` (ports both, neither) the
+  second element's ports at `m`, `m'` give `χ = odds m' / odds m`, `odds m = (1 + m)/(1 − m)`
+  (`crossRatio_axis`), so `log χ = ℓ(m') − ℓ(m)`, a difference of log-odds of the responses
+  `((1 ± m)/2)` (`log_crossRatio_axis`); the Jeffreys divergence `D(p‖q) + D(q‖p)` is
+  `((m' − m)/2) log χ` (`jeffreys_eq`, with `D` = `Shannon.relEnt`, `klBin_eq_relEnt`). It is not the
+  integrated Fisher distance: `dℓ/dm = 2/(1 − m²)` is twice the Fisher information, not its square
+  root (`hasDerivAt_logOdds`, `logOdds_deriv_twice_fisher`); `|log χ|` is the Hilbert distance of the
+  interval `(−1, 1)`. As a port of the second element meets `both` (`m' → 1`), `χ → 0`
+  (`crossRatio_axis_degenerate`), the log-odds diverges (`logOdds_tendsto_atTop`), and the fold's cost
+  stays finite, tending to one bit at `h_max → 0` (`foldCost_tendsto`); `χ = 1` exactly at `m = m'`
+  (`crossRatio_axis_one_iff`).
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.
@@ -639,10 +659,8 @@ Proved:
   (`Readings.Games.MeasureGuess`, joined to `BaseNorm`).
 
 Next:
-- Block entropies of a law on `Fin n → α` and the theorem that each `SeamCells` cell computed from
-  them *is* `I(U_i ; U_j | between) ≥ 0`, and the cut identity's left side *is* `D(p ‖ q_m)` for the
-  Markov reduction `q_m` (the Shannon half of `cut_identity`; `Conditional` has the three-variable
-  case).
+- The cut identity's Shannon half: `D(p ‖ q_m)` for the order-`m` Markov reduction is the
+  right side of `SeamCells.cut_identity` computed from block entropies.
 - The second-order statement `I(1/n² + εt) = n² Q(t) ε² + O(ε³)` with logarithms.
 - `|M|` in the matrix chart as the fourth name of the fold.
 - Prefix-sign transform = Kramers–Wannier on the seams (`Bridges.KramersWannierSeams` exists): read

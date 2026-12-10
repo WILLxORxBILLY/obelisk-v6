@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3568 theorems, 1940 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3589 theorems, 1948 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,9 +24,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1774 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 809 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 813 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 281 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 298 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -23722,6 +23722,53 @@ Definitions locked: `om`, `sg`, `d3I`, `sq1omega`, `d4I`, `c1`, `c2`, `d6`, `sub
         true
   ```
 
+### ObeliskV6.Bridges.Information.CrossRatioOdds
+`ObeliskV6/Bridges/Information/CrossRatioOdds.lean`
+Definitions locked: `odds`.
+- `ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_mul (a b c d e : Rat × Rat)
+    (h1 : ObeliskV6.Forms.HarmonicQuadruple.bracket a d ≠ 0) (h2 : ObeliskV6.Forms.HarmonicQuadruple.bracket b d ≠ 0)
+    (h3 : ObeliskV6.Forms.HarmonicQuadruple.bracket a e ≠ 0) (h4 : ObeliskV6.Forms.HarmonicQuadruple.bracket b c ≠ 0) :
+    ObeliskV6.Forms.PortCrossRatio.crossRatio a b c d * ObeliskV6.Forms.PortCrossRatio.crossRatio a b d e =
+      ObeliskV6.Forms.PortCrossRatio.crossRatio a b c e
+  ```
+- `ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_axis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_axis (m m' : Rat) (h : m ≠ 1) (h' : m' ≠ 1) (hm : m ≠ -1) :
+    ObeliskV6.Forms.PortCrossRatio.crossRatio (ObeliskV6.Forms.HarmonicQuadruple.pt 1)
+        (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) (ObeliskV6.Forms.HarmonicQuadruple.pt m)
+        (ObeliskV6.Forms.HarmonicQuadruple.pt m') =
+      ObeliskV6.Bridges.Information.CrossRatioOdds.odds m' / ObeliskV6.Bridges.Information.CrossRatioOdds.odds m
+  ```
+- `ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_axis_one_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_axis_one_iff (m m' : Rat) (h : m ≠ 1) (h' : m' ≠ 1)
+    (hm : m ≠ -1) (hm' : m' ≠ -1) :
+    ObeliskV6.Forms.PortCrossRatio.crossRatio (ObeliskV6.Forms.HarmonicQuadruple.pt 1)
+          (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) (ObeliskV6.Forms.HarmonicQuadruple.pt m)
+          (ObeliskV6.Forms.HarmonicQuadruple.pt m') =
+        1 ↔
+      m = m'
+  ```
+- `ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_axis_degenerate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_axis_degenerate (m : Rat) :
+    ObeliskV6.Forms.PortCrossRatio.crossRatio (ObeliskV6.Forms.HarmonicQuadruple.pt 1)
+          (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) (ObeliskV6.Forms.HarmonicQuadruple.pt m)
+          (ObeliskV6.Forms.HarmonicQuadruple.pt 1) =
+        0 ∧
+      ObeliskV6.Forms.HarmonicQuadruple.bracket (ObeliskV6.Forms.HarmonicQuadruple.pt 1)
+            (ObeliskV6.Forms.HarmonicQuadruple.pt 1) *
+          ObeliskV6.Forms.HarmonicQuadruple.bracket (ObeliskV6.Forms.HarmonicQuadruple.pt (-1))
+            (ObeliskV6.Forms.HarmonicQuadruple.pt m) =
+        0
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -29472,4 +29519,158 @@ Definitions locked: `cyc3`, `triangleTable`.
         (ObeliskV6.Analysis.Games.payoff (ObeliskV6.Analysis.Games.triangleTable 0) x i -
           ObeliskV6.Analysis.Games.meanPayoff (ObeliskV6.Analysis.Games.triangleTable 0) x) =
       0
+  ```
+
+### ObeliskV6.Analysis.Information.SeamShannon
+`ObeliskV6/Analysis/Information/SeamShannon.lean`
+Definitions locked: `pushMap`, `joint`, `cmi`, `blockMap`, `blockEnt`, `cell`.
+- `ObeliskV6.Analysis.Information.SeamShannon.ent_push_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.SeamShannon.ent_push_eq.{u_1, u_2} {Ω : Type u_1} [Fintype Ω] {β : Type u_2} [Fintype β]
+    [DecidableEq β] (g : Ω → β) (P : Ω → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.ent (ObeliskV6.Analysis.Information.SeamShannon.pushMap g P) =
+      -∑ ω : Ω, P ω * Real.log (ObeliskV6.Analysis.Information.SeamShannon.pushMap g P (g ω))
+  ```
+- `ObeliskV6.Analysis.Information.SeamShannon.ent_push_eq_of_same_classes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.SeamShannon.ent_push_eq_of_same_classes.{u_1, u_2, u_3} {Ω : Type u_1} [Fintype Ω]
+    {β : Type u_2} {γ : Type u_3} [Fintype β] [DecidableEq β] [Fintype γ] [DecidableEq γ] (g : Ω → β) (g' : Ω → γ)
+    (h : ∀ (ω ω' : Ω), g ω = g ω' ↔ g' ω = g' ω') (P : Ω → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.ent (ObeliskV6.Analysis.Information.SeamShannon.pushMap g P) =
+      ObeliskV6.Analysis.Information.Shannon.ent (ObeliskV6.Analysis.Information.SeamShannon.pushMap g' P)
+  ```
+- `ObeliskV6.Analysis.Information.SeamShannon.pushMap_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.SeamShannon.pushMap_nonneg.{u_1, u_2} {Ω : Type u_1} [Fintype Ω] {β : Type u_2}
+    [DecidableEq β] (g : Ω → β) {P : Ω → ℝ} (hP : ∀ (ω : Ω), 0 ≤ P ω) (b : β) :
+    0 ≤ ObeliskV6.Analysis.Information.SeamShannon.pushMap g P b
+  ```
+- `ObeliskV6.Analysis.Information.SeamShannon.rowTot_pushMap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.SeamShannon.rowTot_pushMap.{u_1, u_5, u_6} {Ω : Type u_1} [Fintype Ω] {A : Type u_5}
+    {B : Type u_6} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B] (a : Ω → A) (b : Ω → B) (P : Ω → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.rowTot
+        (ObeliskV6.Analysis.Information.SeamShannon.pushMap (fun (ω : Ω) => (a ω, b ω)) P) =
+      ObeliskV6.Analysis.Information.SeamShannon.pushMap a P
+  ```
+- `ObeliskV6.Analysis.Information.SeamShannon.coarse_joint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.SeamShannon.coarse_joint.{u_1, u_2, u_3, u_4} {Ω : Type u_1} [Fintype Ω] {X : Type u_2}
+    {Z : Type u_3} {Y : Type u_4} [Fintype X] [Fintype Z] [DecidableEq X] [DecidableEq Z] [DecidableEq Y] (u : Ω → X)
+    (w : Ω → Z) (y : Ω → Y) (P : Ω → ℝ) :
+    ObeliskV6.Analysis.Information.Conditional.coarse Prod.snd
+        (ObeliskV6.Analysis.Information.SeamShannon.joint u w y P) =
+      ObeliskV6.Analysis.Information.SeamShannon.pushMap (fun (ω : Ω) => (w ω, y ω)) P
+  ```
+- `ObeliskV6.Analysis.Information.SeamShannon.cmi_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.SeamShannon.cmi_nonneg.{u_1, u_2, u_3, u_4} {Ω : Type u_1} [Fintype Ω] {X : Type u_2}
+    {Z : Type u_3} {Y : Type u_4} [Fintype X] [Fintype Z] [Fintype Y] [DecidableEq X] [DecidableEq Z] [DecidableEq Y]
+    (u : Ω → X) (w : Ω → Z) (y : Ω → Y) {P : Ω → ℝ} (hP : ∀ (ω : Ω), 0 ≤ P ω) :
+    0 ≤ ObeliskV6.Analysis.Information.SeamShannon.cmi u w y P
+  ```
+- `ObeliskV6.Analysis.Information.SeamShannon.blockMap_eq_iff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.SeamShannon.blockMap_eq_iff.{u_2} {n : ℕ} {α : Type u_2} (a b : ℕ) (ω ω' : Fin n → α) :
+    ObeliskV6.Analysis.Information.SeamShannon.blockMap a b ω =
+        ObeliskV6.Analysis.Information.SeamShannon.blockMap a b ω' ↔
+      ∀ (k : Fin n), a ≤ (↑k : ℕ) → (↑k : ℕ) < b → ω k = ω' k
+  ```
+- `ObeliskV6.Analysis.Information.SeamShannon.cell_eq_cmi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.SeamShannon.cell_eq_cmi.{u_2} {n : ℕ} {α : Type u_2} [Fintype α] [DecidableEq α]
+    (P : (Fin n → α) → ℝ) (i j : ℕ) (hij : i < j) (hj : j < n) :
+    ObeliskV6.Analysis.Information.SeamShannon.cell (ObeliskV6.Analysis.Information.SeamShannon.blockEnt P) i j =
+      ObeliskV6.Analysis.Information.SeamShannon.cmi (fun (ω : Fin n → α) => ω ⟨i, ⋯⟩)
+        (ObeliskV6.Analysis.Information.SeamShannon.blockMap (i + 1) j) (fun (ω : Fin n → α) => ω ⟨j, hj⟩) P
+  ```
+- `ObeliskV6.Analysis.Information.SeamShannon.cell_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.SeamShannon.cell_nonneg.{u_2} {n : ℕ} {α : Type u_2} [Fintype α] [DecidableEq α]
+    {P : (Fin n → α) → ℝ} (hP : ∀ (ω : Fin n → α), 0 ≤ P ω) (i j : ℕ) (hij : i < j) (hj : j < n) :
+    0 ≤ ObeliskV6.Analysis.Information.SeamShannon.cell (ObeliskV6.Analysis.Information.SeamShannon.blockEnt P) i j
+  ```
+
+### ObeliskV6.Analysis.Information.CrossRatioInfo
+`ObeliskV6/Analysis/Information/CrossRatioInfo.lean`
+Definitions locked: `logOdds`.
+- `ObeliskV6.Analysis.Information.CrossRatioInfo.log_crossRatio_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CrossRatioInfo.log_crossRatio_add (a b c d e : ℚ × ℚ)
+    (h1 : ObeliskV6.Forms.HarmonicQuadruple.bracket a d ≠ 0) (h2 : ObeliskV6.Forms.HarmonicQuadruple.bracket b d ≠ 0)
+    (h3 : ObeliskV6.Forms.HarmonicQuadruple.bracket a e ≠ 0) (h4 : ObeliskV6.Forms.HarmonicQuadruple.bracket b c ≠ 0)
+    (h5 : ObeliskV6.Forms.PortCrossRatio.crossRatio a b c d ≠ 0)
+    (h6 : ObeliskV6.Forms.PortCrossRatio.crossRatio a b d e ≠ 0) :
+    Real.log (↑(ObeliskV6.Forms.PortCrossRatio.crossRatio a b c e) : ℝ) =
+      Real.log (↑(ObeliskV6.Forms.PortCrossRatio.crossRatio a b c d) : ℝ) +
+        Real.log (↑(ObeliskV6.Forms.PortCrossRatio.crossRatio a b d e) : ℝ)
+  ```
+- `ObeliskV6.Analysis.Information.CrossRatioInfo.log_crossRatio_axis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CrossRatioInfo.log_crossRatio_axis (m m' : ℚ) (h : m < 1) (h' : m' < 1) (hm : -1 < m)
+    (hm' : -1 < m') :
+    Real.log
+        (↑(ObeliskV6.Forms.PortCrossRatio.crossRatio (ObeliskV6.Forms.HarmonicQuadruple.pt 1)
+              (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) (ObeliskV6.Forms.HarmonicQuadruple.pt m)
+              (ObeliskV6.Forms.HarmonicQuadruple.pt m')) :
+          ℝ) =
+      ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds (↑m' : ℝ) -
+        ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds (↑m : ℝ)
+  ```
+- `ObeliskV6.Analysis.Information.CrossRatioInfo.klBin_eq_relEnt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CrossRatioInfo.klBin_eq_relEnt (p q : ℝ) :
+    ObeliskV6.Analysis.Information.SeamSplit.klBin p q =
+      ObeliskV6.Analysis.Information.Shannon.relEnt ![p, 1 - p] ![q, 1 - q]
+  ```
+- `ObeliskV6.Analysis.Information.CrossRatioInfo.jeffreys_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CrossRatioInfo.jeffreys_eq (m m' : ℚ) (h : m < 1) (h' : m' < 1) (hm : -1 < m)
+    (hm' : -1 < m') :
+    ObeliskV6.Analysis.Information.SeamSplit.klBin ((1 + (↑m : ℝ)) / 2) ((1 + (↑m' : ℝ)) / 2) +
+        ObeliskV6.Analysis.Information.SeamSplit.klBin ((1 + (↑m' : ℝ)) / 2) ((1 + (↑m : ℝ)) / 2) =
+      ((↑m' : ℝ) - (↑m : ℝ)) / 2 *
+        Real.log
+          (↑(ObeliskV6.Forms.PortCrossRatio.crossRatio (ObeliskV6.Forms.HarmonicQuadruple.pt 1)
+                (ObeliskV6.Forms.HarmonicQuadruple.pt (-1)) (ObeliskV6.Forms.HarmonicQuadruple.pt m)
+                (ObeliskV6.Forms.HarmonicQuadruple.pt m')) :
+            ℝ)
+  ```
+- `ObeliskV6.Analysis.Information.CrossRatioInfo.hasDerivAt_logOdds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CrossRatioInfo.hasDerivAt_logOdds (m : ℝ) (h1 : m < 1) (h2 : -1 < m) :
+    HasDerivAt ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds (2 / (1 - m ^ 2)) m
+  ```
+- `ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds_deriv_twice_fisher` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds_deriv_twice_fisher (m : ℝ) (h1 : m < 1) (h2 : -1 < m) :
+    2 / (1 - m ^ 2) = 2 * ((1 / 2) ^ 2 / ((1 + m) / 2) + (-(1 / 2)) ^ 2 / ((1 - m) / 2))
+  ```
+- `ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds_tendsto_atTop` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds_tendsto_atTop :
+    Filter.Tendsto ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds (nhdsWithin 1 (Set.Iio 1)) Filter.atTop
+  ```
+- `ObeliskV6.Analysis.Information.CrossRatioInfo.foldCost_tendsto` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.CrossRatioInfo.foldCost_tendsto :
+    Filter.Tendsto (fun (m : ℝ) => ObeliskV6.Analysis.Information.BoundaryEntropy.foldCost (1 - m))
+      (nhdsWithin 1 (Set.Iio 1)) (nhds (Real.log 2))
   ```
