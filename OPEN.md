@@ -1278,8 +1278,17 @@ Next:
   (`relay_channel`): a one-bit channel through the environment between agents that never read each
   other. A chain read every `k` steps is a semigroup (`sampled_semigroup`); the reset to one state is
   stochastic, idempotent, divisible, and keeps nothing (`reset_idem`, `reset_divisible`,
-  `reset_forgets`). Not done: action and feedback kernels `K(s' | s, a, f)` with policies, and the
-  behavioural-equivalence criterion for a merge.
+  `reset_forgets`). Action and feedback kernels are in `Dynamics.Policy` (below).
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Policy`): actions, policies and feedback, and when
+  a merge is exact under them.** One stochastic table `K a` per action and a policy `π a j`: the step
+  `Σ_a π a j K a` is stochastic (`policyT_stochastic`) and the same at every step, so the agent's own
+  sequence is a chain given its state, action and feedback; feedback read from the agent's own state
+  is again a policy (`feedback_is_policy`). The mass into a block under the policy is the policy's
+  average of the actions' masses (`policy_blockMass`), so a merge lumpable for every action is exact
+  under every policy that reads only the merge (`merge_exact`), and then for every later input
+  sequence (`Closure.closes_word`): the behavioural-equivalence criterion for a merge. The condition
+  on the policy is needed (`policy_reads_hidden`: two blocks, actions stay and swap, each lumpable;
+  the policy that stays in state `0` and swaps in `1` is not).
 - **Proved in Lean core (`Obelisk.Readings.Dynamics.MemoryCost`): the quarter-turn's memory cost
   against what indivisibility costs.** The `X` reading of a `±X` preparation under the noisy
   quarter-turn `(x, z) ↦ (−r z, r x)` is indivisible for every `λ, r ≠ 0`, so no chain on its two

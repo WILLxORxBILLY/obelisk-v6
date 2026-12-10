@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4426 theorems, 2532 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4435 theorems, 2538 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
-| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1888 |
+| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1897 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1375 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 457 |
@@ -18023,6 +18023,79 @@ Definitions locked: `pairT`, `first`, `agent1`, `env`, `agent2`, `relay`, `reset
   ```lean
   Obelisk.Readings.Dynamics.Agents.reset_forgets (i j j' : Nat) :
     Obelisk.Readings.Dynamics.Agents.reset i j = Obelisk.Readings.Dynamics.Agents.reset i j'
+  ```
+
+### Obelisk.Readings.Dynamics.Policy
+`core/Obelisk/Readings/Dynamics/Policy.lean`
+Definitions locked: `policyT`, `IsPolicy`, `feedbackT`, `blocks`, `act`, `hiddenPolicy`.
+- `Obelisk.Readings.Dynamics.Policy.sumTo_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Policy.sumTo_swap (n A : Nat) (f : Nat → Nat → Rat) :
+    (Obelisk.sumTo n fun (i : Nat) => Obelisk.sumTo A fun (a : Nat) => f a i) =
+      Obelisk.sumTo A fun (a : Nat) => Obelisk.sumTo n fun (i : Nat) => f a i
+  ```
+- `Obelisk.Readings.Dynamics.Policy.sumTo_mul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Policy.sumTo_mul_left (n : Nat) (c : Rat) (f : Nat → Rat) :
+    (Obelisk.sumTo n fun (i : Nat) => c * f i) = c * Obelisk.sumTo n f
+  ```
+- `Obelisk.Readings.Dynamics.Policy.policyT_stochastic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Policy.policyT_stochastic (N A : Nat) (K : Nat → Obelisk.Readings.Dynamics.ChanceTable)
+    (π : Nat → Nat → Rat) (hK : ∀ (a : Nat), a < A → Obelisk.Readings.Dynamics.Stochastic N (K a))
+    (hπ : Obelisk.Readings.Dynamics.Policy.IsPolicy N A π) :
+    Obelisk.Readings.Dynamics.Stochastic N (Obelisk.Readings.Dynamics.Policy.policyT A K π)
+  ```
+- `Obelisk.Readings.Dynamics.Policy.feedback_is_policy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Policy.feedback_is_policy (N A Fb : Nat) (F : Obelisk.Readings.Dynamics.ChanceTable)
+    (π : Nat → Nat → Rat) (hFpos : ∀ (f j : Nat), f < Fb → j < N → 0 ≤ F f j)
+    (hFsum : ∀ (j : Nat), j < N → (Obelisk.sumTo Fb fun (f : Nat) => F f j) = 1)
+    (hπ : Obelisk.Readings.Dynamics.Policy.IsPolicy Fb A π) :
+    Obelisk.Readings.Dynamics.Policy.IsPolicy N A (Obelisk.Readings.Dynamics.Policy.feedbackT Fb F π)
+  ```
+- `Obelisk.Readings.Dynamics.Policy.policy_blockMass` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Policy.policy_blockMass (N A : Nat) (q : Nat → Nat)
+    (K : Nat → Obelisk.Readings.Dynamics.ChanceTable) (π : Nat → Nat → Rat) (b j : Nat) :
+    Obelisk.Readings.Dynamics.blockMass N q (Obelisk.Readings.Dynamics.Policy.policyT A K π) b j =
+      Obelisk.sumTo A fun (a : Nat) => π a j * Obelisk.Readings.Dynamics.blockMass N q (K a) b j
+  ```
+- `Obelisk.Readings.Dynamics.Policy.merge_exact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Policy.merge_exact (N A : Nat) (q : Nat → Nat)
+    (K : Nat → Obelisk.Readings.Dynamics.ChanceTable) (π : Nat → Nat → Rat)
+    (hK : ∀ (a : Nat), a < A → Obelisk.Readings.Dynamics.Lumpable N q (K a))
+    (hπ : ∀ (a j j' : Nat), a < A → j < N → j' < N → q j = q j' → π a j = π a j') :
+    Obelisk.Readings.Dynamics.Lumpable N q (Obelisk.Readings.Dynamics.Policy.policyT A K π)
+  ```
+- `Obelisk.Readings.Dynamics.Policy.act_lumpable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Policy.act_lumpable (a : Nat) :
+    a < 2 →
+      Obelisk.Readings.Dynamics.Lumpable 4 Obelisk.Readings.Dynamics.Policy.blocks
+        (Obelisk.Readings.Dynamics.Policy.act a)
+  ```
+- `Obelisk.Readings.Dynamics.Policy.hiddenPolicy_policy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Policy.hiddenPolicy_policy :
+    Obelisk.Readings.Dynamics.Policy.IsPolicy 4 2 Obelisk.Readings.Dynamics.Policy.hiddenPolicy
+  ```
+- `Obelisk.Readings.Dynamics.Policy.policy_reads_hidden` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.Policy.policy_reads_hidden :
+    ¬Obelisk.Readings.Dynamics.Lumpable 4 Obelisk.Readings.Dynamics.Policy.blocks
+        (Obelisk.Readings.Dynamics.Policy.policyT 2 Obelisk.Readings.Dynamics.Policy.act
+          Obelisk.Readings.Dynamics.Policy.hiddenPolicy)
   ```
 
 ## Sums
