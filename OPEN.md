@@ -629,6 +629,19 @@ Proved (`Obelisk/Readings/Games/`, core only):
   `third_edge`): the interior rest point is inside the triangle exactly when on two edges (then all
   three) the corners separate its cevian foot from the edge's pole point. Exact certificate
   `engine/games/three_strategy.py`, in the full gate.
+- `ObeliskV6/Bridges/Games/ComplexPorts` (join with `Forms.ComplexChange`, over `ℚ(i)`): **when
+  ports are complex**, everything that was a ring identity survives: agents as pairs and their
+  graph on the sphere `ℚ(i) ∪ {∞}` (`sphere_two_shared_same`), the projective invariance of the
+  cross-ratio (`crossNumC_apply`), its behaviour under exchanging agents and reading one the other
+  way round (`crossC_swap`, `crossC_flip`), and the triangle term (`triangle_ne_zero_C`). The real
+  payoffs are the real functions of the one invariant `τ = ((χ + 1)/(χ − 1))²` (`tau_flip`,
+  `tau_swap`), all of common interest (`complexTable_commonInterest`). **Linking**: two pairs on a
+  sphere do not separate; four points lie on a circle exactly when the cross-ratio is real
+  (`Concyclic`) and on it separate exactly when it is negative (`CLinked`); for real ports this is
+  the real resultant (`real_points_linked`). Reality alone is not enough (`concyclic_not_linked`;
+  264 of 400 certified concyclic samples); `{0, ∞}` and `{1, i}` lie on no circle
+  (`not_concyclic`); the three dualities' port pairs are pairwise linked on great circles
+  (`octahedron_linked`). Exact certificate `engine/games/complex_ports.py`, in the full gate.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

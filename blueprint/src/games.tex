@@ -210,3 +210,13 @@ This chapter puts in order the games built on the boundary between the two field
   \uses{thm:gm-three-strategy, thm:gm-commutator, thm:em-three}
   Rock--paper--scissors conserves $x_1x_2x_3 = m^3 - ms + d$, written in the invariants $s$ and $d$ of the population's traceless part, and is not a commutator flow of the rung $n = 3$. The interior rest point is inside the triangle exactly when it is linked on two edges.
 \end{theorem}
+
+\section{When ports are complex}
+
+\begin{theorem}[What survives on the sphere, and what replaces linking]
+  \label{thm:gm-complex}
+  \lean{ObeliskV6.Bridges.Games.ComplexPorts.sphere_two_shared_same, ObeliskV6.Bridges.Games.ComplexPorts.crossNumC_apply, ObeliskV6.Bridges.Games.ComplexPorts.crossC_swap, ObeliskV6.Bridges.Games.ComplexPorts.crossC_flip, ObeliskV6.Bridges.Games.ComplexPorts.tau_flip, ObeliskV6.Bridges.Games.ComplexPorts.complexTable_commonInterest, ObeliskV6.Bridges.Games.ComplexPorts.real_points_linked, ObeliskV6.Bridges.Games.ComplexPorts.concyclic_not_linked, ObeliskV6.Bridges.Games.ComplexPorts.not_concyclic, ObeliskV6.Bridges.Games.ComplexPorts.octahedron_linked, ObeliskV6.Bridges.Games.ComplexPorts.triangle_ne_zero_C}
+  \leanok
+  \uses{thm:em-complex-change, thm:em-complex-shared, thm:gm-port-graph, thm:gm-cross-ratio, thm:gm-triangle, thm:gm-cubic}
+  Over $\mathbb{Q}(i)$ a port is a point of the sphere. Everything that was a ring identity survives: agents as pairs and their graph, the projective invariance of the cross-ratio, and the triangle term. The real payoffs are the real functions of $\tau = ((\chi+1)/(\chi-1))^2$, all of common interest. Two pairs of points on a sphere do not separate; four points lie on one circle exactly when the cross-ratio is real, and on it the pairs separate exactly when it is negative. Reality alone is not enough; for real ports the statement is the real linking.
+\end{theorem}

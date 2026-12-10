@@ -62,3 +62,13 @@ single game up to scale). Zero-sum games with an interior rest point conserve th
 to it; rock-paper-scissors' conserved product is `m³ − m s + d` in the `n = 3` invariants; an
 interior rest point is inside the triangle exactly when it is linked on two edges. The Lean side
 is `ObeliskV6.Bridges.Games.ThreeStrategy`.
+
+`complex_ports.py` (Gaussian rationals as pairs of fractions) checks
+`ObeliskV6.Bridges.Games.ComplexPorts` on seeded random data: a complex projective change scales
+the cross-ratio's numerator and denominator by `det²`; exchanging agents and reading one the other
+way round act as on the line, and `τ = ((χ + 1)/(χ − 1))²` is unchanged; four points are concyclic
+exactly when `Im(num · conj(den)) = 0` (against the independent `4 × 4` determinant); on rationally
+parametrised circles the pairs separate exactly when `num · conj(den)` is real and negative, and
+264 of 400 concyclic samples have a real cross-ratio without separating; for real points
+`num · conj(den)` is the real resultant; the triple number is zero on stars and
+`−8[a,b][b,c][c,a]` on triangles over `ℚ(i)`.

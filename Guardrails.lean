@@ -171,6 +171,7 @@ import Guardrails.ObeliskV6.Bridges.FormBoundary
 import Guardrails.ObeliskV6.Bridges.FusionRings
 import Guardrails.ObeliskV6.Bridges.FusionShadow
 import Guardrails.ObeliskV6.Bridges.Games.Commutator
+import Guardrails.ObeliskV6.Bridges.Games.ComplexPorts
 import Guardrails.ObeliskV6.Bridges.Games.CrossRatio
 import Guardrails.ObeliskV6.Bridges.Games.ThreeStrategy
 import Guardrails.ObeliskV6.Bridges.HermitianBoundary

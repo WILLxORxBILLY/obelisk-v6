@@ -1,0 +1,13 @@
+{
+ "concyclic_mismatch": 0,
+ "concyclic_not_linked": 264,
+ "concyclic_samples": 400,
+ "invariance_failures": 0,
+ "on_circle_samples": 400,
+ "real_resultant_failures": 0,
+ "separation_mismatch": 0,
+ "star_nonzero": 0,
+ "swap_flip_failures": 0,
+ "tau_failures": 0,
+ "triangle_failures": 0
+}

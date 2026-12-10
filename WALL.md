@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3919 theorems, 2176 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3934 theorems, 2190 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1791 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1054 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1069 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 368 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -25945,6 +25945,144 @@ Definitions locked: `wordSign`, `symp`, `zeros`, `unit`, `bt`, `a1`, `a2`, `b1`,
     have w10 := g21 * (k11 * v00 + k12 * v01) + g22 * (k11 * v10 + k12 * v11);
     have w11 := g21 * (k21 * v00 + k22 * v01) + g22 * (k21 * v10 + k22 * v11);
     w00 * w11 - w01 * w10 = (g11 * g22 - g12 * g21) * (k11 * k22 - k12 * k21) * (v00 * v11 - v01 * v10)
+  ```
+
+### ObeliskV6.Bridges.Games.ComplexPorts
+`core/ObeliskV6/Bridges/Games/ComplexPorts.lean`
+Definitions locked: `PC`, `M2C`, `appC`, `detC`, `crossNumC`, `crossDenC`, `tauNum`, `tauDen`, `complexTable`, `ratio`, `Concyclic`, `CLinked`, `rp`, `resultantR`.
+- `ObeliskV6.Bridges.Games.ComplexPorts.sphere_two_shared_same` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.sphere_two_shared_same
+    (A B : Obelisk.Games.Agent (Option ObeliskV6.Forms.Gauss.GQ)) (v w : Option ObeliskV6.Forms.Gauss.GQ) (hvw : v ≠ w)
+    (hv : A.Has v ∧ B.Has v) (hw : A.Has w ∧ B.Has w) : A.Same B
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.bracketC_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.bracketC_apply (g : ObeliskV6.Bridges.Games.ComplexPorts.M2C)
+    (p q : ObeliskV6.Bridges.Games.ComplexPorts.PC) :
+    ObeliskV6.Forms.ComplexChange.br (ObeliskV6.Bridges.Games.ComplexPorts.appC g p)
+        (ObeliskV6.Bridges.Games.ComplexPorts.appC g q) =
+      ObeliskV6.Bridges.Games.ComplexPorts.detC g * ObeliskV6.Forms.ComplexChange.br p q
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.crossNumC_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.crossNumC_apply (g : ObeliskV6.Bridges.Games.ComplexPorts.M2C)
+    (a b c d : ObeliskV6.Bridges.Games.ComplexPorts.PC) :
+    ObeliskV6.Bridges.Games.ComplexPorts.crossNumC (ObeliskV6.Bridges.Games.ComplexPorts.appC g a)
+          (ObeliskV6.Bridges.Games.ComplexPorts.appC g b) (ObeliskV6.Bridges.Games.ComplexPorts.appC g c)
+          (ObeliskV6.Bridges.Games.ComplexPorts.appC g d) =
+        ObeliskV6.Bridges.Games.ComplexPorts.detC g * ObeliskV6.Bridges.Games.ComplexPorts.detC g *
+          ObeliskV6.Bridges.Games.ComplexPorts.crossNumC a b c d ∧
+      ObeliskV6.Bridges.Games.ComplexPorts.crossDenC (ObeliskV6.Bridges.Games.ComplexPorts.appC g a)
+          (ObeliskV6.Bridges.Games.ComplexPorts.appC g b) (ObeliskV6.Bridges.Games.ComplexPorts.appC g c)
+          (ObeliskV6.Bridges.Games.ComplexPorts.appC g d) =
+        ObeliskV6.Bridges.Games.ComplexPorts.detC g * ObeliskV6.Bridges.Games.ComplexPorts.detC g *
+          ObeliskV6.Bridges.Games.ComplexPorts.crossDenC a b c d
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.crossC_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.crossC_swap (a b c d : ObeliskV6.Bridges.Games.ComplexPorts.PC) :
+    ObeliskV6.Bridges.Games.ComplexPorts.crossNumC c d a b = ObeliskV6.Bridges.Games.ComplexPorts.crossNumC a b c d ∧
+      ObeliskV6.Bridges.Games.ComplexPorts.crossDenC c d a b = ObeliskV6.Bridges.Games.ComplexPorts.crossDenC a b c d
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.crossC_flip` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.crossC_flip (a b c d : ObeliskV6.Bridges.Games.ComplexPorts.PC) :
+    ObeliskV6.Bridges.Games.ComplexPorts.crossNumC b a c d = ObeliskV6.Bridges.Games.ComplexPorts.crossDenC a b c d ∧
+      ObeliskV6.Bridges.Games.ComplexPorts.crossDenC b a c d = ObeliskV6.Bridges.Games.ComplexPorts.crossNumC a b c d
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.tau_flip` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.tau_flip (a b c d : ObeliskV6.Bridges.Games.ComplexPorts.PC) :
+    ObeliskV6.Bridges.Games.ComplexPorts.tauNum b a c d = ObeliskV6.Bridges.Games.ComplexPorts.tauNum a b c d ∧
+      ObeliskV6.Bridges.Games.ComplexPorts.tauDen b a c d = ObeliskV6.Bridges.Games.ComplexPorts.tauDen a b c d
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.tau_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.tau_swap (a b c d : ObeliskV6.Bridges.Games.ComplexPorts.PC) :
+    ObeliskV6.Bridges.Games.ComplexPorts.tauNum c d a b = ObeliskV6.Bridges.Games.ComplexPorts.tauNum a b c d ∧
+      ObeliskV6.Bridges.Games.ComplexPorts.tauDen c d a b = ObeliskV6.Bridges.Games.ComplexPorts.tauDen a b c d
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.complexTable_commonInterest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.complexTable_commonInterest
+    (f : ObeliskV6.Forms.Gauss.GQ → ObeliskV6.Forms.Gauss.GQ → Rat)
+    (a b : Nat → ObeliskV6.Bridges.Games.ComplexPorts.PC) :
+    Obelisk.Games.CommonInterest (ObeliskV6.Bridges.Games.ComplexPorts.complexTable f a b)
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.real_points_linked` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.real_points_linked (p q r s : Rat × Rat) :
+    (ObeliskV6.Bridges.Games.ComplexPorts.ratio (ObeliskV6.Bridges.Games.ComplexPorts.rp p.fst p.snd)
+            (ObeliskV6.Bridges.Games.ComplexPorts.rp q.fst q.snd) (ObeliskV6.Bridges.Games.ComplexPorts.rp r.fst r.snd)
+            (ObeliskV6.Bridges.Games.ComplexPorts.rp s.fst s.snd)).im =
+        0 ∧
+      (ObeliskV6.Bridges.Games.ComplexPorts.ratio (ObeliskV6.Bridges.Games.ComplexPorts.rp p.fst p.snd)
+            (ObeliskV6.Bridges.Games.ComplexPorts.rp q.fst q.snd) (ObeliskV6.Bridges.Games.ComplexPorts.rp r.fst r.snd)
+            (ObeliskV6.Bridges.Games.ComplexPorts.rp s.fst s.snd)).re =
+        ObeliskV6.Bridges.Games.ComplexPorts.resultantR p q r s
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.concyclic_not_linked` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.concyclic_not_linked :
+    ObeliskV6.Bridges.Games.ComplexPorts.Concyclic ObeliskV6.Forms.ComplexChange.pZero ObeliskV6.Forms.ComplexChange.pInf
+        (ObeliskV6.Bridges.Games.ComplexPorts.rp 1 1) (ObeliskV6.Bridges.Games.ComplexPorts.rp 2 1) ∧
+      ¬ObeliskV6.Bridges.Games.ComplexPorts.CLinked ObeliskV6.Forms.ComplexChange.pZero ObeliskV6.Forms.ComplexChange.pInf
+          (ObeliskV6.Bridges.Games.ComplexPorts.rp 1 1) (ObeliskV6.Bridges.Games.ComplexPorts.rp 2 1)
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.not_concyclic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.not_concyclic :
+    ¬ObeliskV6.Bridges.Games.ComplexPorts.Concyclic ObeliskV6.Forms.ComplexChange.pZero ObeliskV6.Forms.ComplexChange.pInf
+        ObeliskV6.Forms.ComplexChange.pOne ObeliskV6.Forms.ComplexChange.pI
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.octahedron_linked` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.octahedron_linked :
+    ObeliskV6.Bridges.Games.ComplexPorts.CLinked ObeliskV6.Forms.ComplexChange.pZero ObeliskV6.Forms.ComplexChange.pInf
+        ObeliskV6.Forms.ComplexChange.pOne ObeliskV6.Forms.ComplexChange.pMinus ∧
+      ObeliskV6.Bridges.Games.ComplexPorts.CLinked ObeliskV6.Forms.ComplexChange.pZero ObeliskV6.Forms.ComplexChange.pInf
+          ObeliskV6.Forms.ComplexChange.pI ObeliskV6.Forms.ComplexChange.pMinusI ∧
+        ObeliskV6.Bridges.Games.ComplexPorts.CLinked ObeliskV6.Forms.ComplexChange.pOne
+          ObeliskV6.Forms.ComplexChange.pMinus ObeliskV6.Forms.ComplexChange.pI ObeliskV6.Forms.ComplexChange.pMinusI
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.triple_star_C` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.triple_star_C (a b c d : Obelisk.ExteriorField.Port ObeliskV6.Forms.Gauss.GQ) :
+    Obelisk.Games.triple (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := a, q := c })
+        (Obelisk.Games.el { p := a, q := d }) =
+      0
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.triple_triangle_C` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.triple_triangle_C (a b c : Obelisk.ExteriorField.Port ObeliskV6.Forms.Gauss.GQ) :
+    Obelisk.Games.triple (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := b, q := c })
+        (Obelisk.Games.el { p := c, q := a }) =
+      -8 * (Obelisk.ExteriorField.bracket a b * Obelisk.ExteriorField.bracket b c * Obelisk.ExteriorField.bracket c a)
+  ```
+- `ObeliskV6.Bridges.Games.ComplexPorts.triangle_ne_zero_C` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ComplexPorts.triangle_ne_zero_C (a b c : Obelisk.ExteriorField.Port ObeliskV6.Forms.Gauss.GQ)
+    (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+    (hca : Obelisk.ExteriorField.bracket c a ≠ 0) :
+    Obelisk.Games.triple (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := b, q := c })
+        (Obelisk.Games.el { p := c, q := a }) ≠
+      0
   ```
 
 ## Analysis
