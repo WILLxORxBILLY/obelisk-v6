@@ -23,7 +23,7 @@ the Lean kernel with at most the three standard axioms (`propext`, `Classical.ch
 
 ## What is here
 
-### `Obelisk/`: the invariants and theorems about them
+### `core/Obelisk/`: the invariants and theorems about them
 
 Lean core only, no Mathlib.
 
@@ -70,7 +70,7 @@ Lean core only, no Mathlib.
     endpoint-resolved 2×2 cross-ratio does not depend on unknown gains; the closed region `C` and
     the cylinder are the unit balls of two dual norms built from sums and maxima.
 - **`Readings/`**: each file adds one thing the invariants do not give and says so in its first
-  lines. Nothing else in `Obelisk/` may import them (`scripts/layers.py` checks this).
+  lines. Nothing else in `core/Obelisk/` may import them (`scripts/layers.py` checks this).
   - `Readings/Distance.lean` adds a squared distance in a meridian.
   - `Readings/Locality.lean` adds a Hamiltonian and a relation saying which sites touch. It
     proves that `k` commutators with a local Hamiltonian reach at most `k` steps, the exact core
@@ -134,14 +134,14 @@ Lean core only, no Mathlib.
     hook lives on that row and the column on the cylinder, with `+1` and `−1` at the two ends of the
     boundary; it is the only null direction among tables of total zero.
 
-### `ObeliskV6/`: the sandwich side
+### `core/ObeliskV6/`: the sandwich side
 
 Layers `Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges`, Lean core only. These build
 the data of the sandwich: cocycles that are not coboundaries, Lagrangian subgroups of small metric
 groups, the Ising fusion ring, the hexagon equations, and others, each traced to its source. [`lemmas/README.md`](lemmas/README.md) indexes them by lemma number and
 [`lemmas/DEFINITIONS.md`](lemmas/DEFINITIONS.md) quotes a source for each technical term.
 
-**Where the two sides are joined.** Five files under `ObeliskV6/Bridges/` join these layers to the
+**Where the two sides are joined.** Five files under `core/ObeliskV6/Bridges/` join these layers to the
 invariants, each by a choice or hypothesis it states, and `ObeliskV6/Analysis/Substrate/` joins them
 to the emergent boundary: the law of the boundary is the operators on the pairing space of the Ising
 line (`PairingSpace`), with the fusion rules and the change of pairing inside it, and the same for
@@ -188,7 +188,7 @@ The one layer that may import Mathlib and Physlib.
   from nontrivial abelian `Aut₁(J)` (`autOneEquivSpecialOrth`,
   `finrank_eq_three_of_autOne_nontrivial_abelian`), non-vacuity and `MeasureTheory` `1 : 2 : 3`
   volumes (`π/3, 2π/3, π`) on `Spin3` (`spin3Law_formallyReal`, `derived_volume_1_2_3`), and the
-  explicit meridian chart centred at the point `A`, joining `Obelisk/Primitives.lean` to `Obelisk.Substrate`
+  explicit meridian chart centred at the point `A`, joining `core/Obelisk/Primitives.lean` to `Obelisk.Substrate`
   (`meridianField_swap_eq_mul`: `Obelisk.swap = L(μ θ)`, spectral sign classification of
   `InInterior` / `OnLateralInterface` / `IsCell` / `InStrictExterior`, and the `ℓ₁` cross-meridian
   bilinearity no-go `no_bilinear_mul_for_l1PlanewiseSquare`).
@@ -206,7 +206,7 @@ results are listed in `archive/PROVED-archive.md`.
 - `archive/ObeliskArchive/V3/`: the Lean of obelisk-v3 (`lean/Canon`, `lean/Lenses`, `lean/Mathlib/ObeliskMathlib`),
   38 modules (two from v3's open PR #21: `Canon/LogChart`, `ApexLadder`), namespaces `ObeliskV3`
   and `ObeliskV3M`, proofs unchanged except local fixes for
-  the newer Mathlib. v3 has its own geometry; nothing there is stated on `Obelisk/Primitives.lean`.
+  the newer Mathlib. v3 has its own geometry; nothing there is stated on `core/Obelisk/Primitives.lean`.
 
 ### `engine/` and `research/`: executable certificates and catalogues, not Lean
 
@@ -218,20 +218,38 @@ results are listed in `archive/PROVED-archive.md`.
   scripts.
 - [`research/code-boundaries/`](research/code-boundaries/): exact classification of two- and
   four-block odd self-dual codes over `ℤ/4` (with Orbit 475's all-weight Witten index `Z₁₁ = 288`
-  proved in Lean at `ObeliskV6/Forms/SpinOrbit475.lean`).
+  proved in Lean at `core/ObeliskV6/Forms/SpinOrbit475.lean`).
 - [`research/l-gct-086/`](research/l-gct-086/): exact checks and the numerical searches for
   4×4 level spaces.
 - [`research/cone-lattice-deficit/`](research/cone-lattice-deficit/): lattice points in a rational
   cone lose `kappa(a) T^(3/2)` against the volume; the angle with the largest loss depends on the
   lattice (computed, with an independent re-check; not proved).
 
+## Using the core without Mathlib
+
+`core/` is a Lake package of its own, `obelisk`. It requires nothing: `core/Obelisk/` and the layers
+`Sums` to `Bridges` of `core/ObeliskV6/` import only Lean core. Another Lean project depends on it with
+
+```
+[[require]]
+name = "obelisk"
+git = "<the URL of this repository>"
+rev = "<a commit>"
+subDir = "core"
+```
+
+and `import Obelisk`, which imports every module of the package. `ObeliskV6/Analysis/` (on Mathlib),
+the smoke test and the blueprint are in the root package, which requires `core/` by path. Module names
+do not say which package a module is in: `ObeliskV6.Forms.BinaryForm` is `core/ObeliskV6/Forms/BinaryForm.lean`.
+
 ## Checking it
 
 ```
 export PATH=$HOME/.elan/bin:$PATH
 lake exe cache get      # prebuilt Mathlib, used only by the dependency smoke test
-bash scripts/check.sh   # hash lock, layer order, build with Guardrails, source audit
+(cd core && lake build) # the core package alone: no Mathlib needed
+bash scripts/check.sh   # hash lock, layer order, build of both packages with their guard files, source audit
 ```
 
-`Guardrails/` holds the exact statement and axiom list of every result; `lake build` fails if
-one changes. `WALL.md` is generated from it. [`SCAFFOLD.md`](SCAFFOLD.md) describes the tools.
+The guard files (`core/Guardrails/` and `Guardrails/`, one for each module) hold the exact statement
+and axiom list of every result; `lake build` fails if one changes. `WALL.md` is generated from them. [`SCAFFOLD.md`](SCAFFOLD.md) describes the tools.

@@ -47,16 +47,16 @@ Antirule, not a rule (Will, 8 Dec). Whether something sounds like Will, is a quo
 ## When a statement is recorded as proved
 
 ### What checks a statement
-1. **Lean 4.36.0 Kernel (`WALL.md` / `Guardrails/`)**: Every statement in `WALL.md` is kernel-checked with at most the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), zero `sorry`/`admit`/`native_decide`/`unsafe`/`extern`, and locked against signature or axiom drift by `Guardrails/*.lean`.
+1. **Lean 4.36.0 Kernel (`WALL.md` / `core/Guardrails/`, `Guardrails/`)**: Every statement in `WALL.md` is kernel-checked with at most the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), zero `sorry`/`admit`/`native_decide`/`unsafe`/`extern`, and locked against signature or axiom drift by the guard files (one for each module, in `core/Guardrails/` and `Guardrails/`).
 2. **Exact rational engine with rivals and null controls (`engine/`)**: Dynamical, observability, holonomy, and seam runners with exact rational (`Fraction` / modular Krylov) certificates and matched null/rival controls.
-3. **Verbatim Sourced Citations (`ObeliskV6/Cited/` and `*Cited.lean`)**: Unproved external literature facts are declared only as `def … : Prop` hypotheses with exact paper citations and scope notes—never as an `axiom`.
+3. **Verbatim Sourced Citations (`core/ObeliskV6/Cited/` and `*Cited.lean`)**: Unproved external literature facts are declared only as `def … : Prop` hypotheses with exact paper citations and scope notes—never as an `axiom`.
 
 ### Where each claim is recorded
 Every claim in this repository is recorded in exactly one of four places:
 - **proved (`WALL.md`)**: Kernel-checked Lean theorems locked in `Guardrails/`.
 - **closed route (`OPEN.md`, "Obstructions already found", & `engine/` negative certificates)**: Refuted claims recorded with explicit witness, sensor, and regime so a closed route is never silently reopened.
-- **reading (`Obelisk/Readings/`, `ObeliskV6/Analysis/`)**: Statements that add explicit declared structure beyond `Obelisk/Primitives.lean` (a distance, Hamiltonian, transport law, chart, or barrier) and state that addition in the module header.
-- **join with a stated choice (`ObeliskV6/Bridges/`)**: Explicit choices joining the invariants side (`Obelisk/`) and the sandwich side (`ObeliskV6/`) (such as a discrete meridian level grid or a `ℤ/n ⊕ ℤ/n` group labelling).
+- **reading (`core/Obelisk/Readings/`, `ObeliskV6/Analysis/`)**: Statements that add explicit declared structure beyond `core/Obelisk/Primitives.lean` (a distance, Hamiltonian, transport law, chart, or barrier) and state that addition in the module header.
+- **join with a stated choice (`core/ObeliskV6/Bridges/`)**: Explicit choices joining the invariants side (`core/Obelisk/`) and the sandwich side (`core/ObeliskV6/`) (such as a discrete meridian level grid or a `ℤ/n ⊕ ℤ/n` group labelling).
 
 ### Controls for statements about the grid and the sandwich
 Before a transport, observability, memory or holonomy statement about the grid `Cone3D(n)`, or a scattering statement about the sandwich, is recorded as proved, run it against its matched rivals and null controls in `engine/`:
@@ -65,7 +65,7 @@ Before a transport, observability, memory or holonomy statement about the grid `
 - Quantum scattering across the boundary (`engine/seam/`): gauge/coboundary invariance check and thermal equilibrium (`T_L = T_R`) null control.
 
 ### The lock, the record of closed routes, and separate lanes
-- Do **not** edit `Obelisk/Primitives.lean` (`scripts/primitives.sha256` hash lock) without explicit owner sign-off.
+- Do **not** edit `core/Obelisk/Primitives.lean` (`scripts/primitives.sha256` hash lock) without explicit owner sign-off.
 - Routes already tried and closed are recorded once, with their witnesses, in `OPEN.md`. Before starting on a target, run `python3 -m tools.obelisk closed <words>` to see whether its route is already closed.
 - `obelisk-v4` is the context repository for the build repo that depends on this one; nothing here depends on either. `~/Movies/obelisk-video` is a separate lane.
 
@@ -73,11 +73,19 @@ Before a transport, observability, memory or holonomy statement about the grid `
 
 - One lane, one worktree: `git worktree add -b <branch> ~/Developer/obelisk-v6-wt/<name> origin/main`,
   then `cp -Rpc ~/Developer/obelisk-v6/.lake ~/Developer/obelisk-v6-wt/<name>/.lake` (an APFS clone:
-  seconds, no extra disk). Remove the worktree when its branch lands.
+  seconds, no extra disk). Remove the worktree when its branch lands. That one folder is the build
+  of both packages: the core package builds into the root's `.lake/build`.
+- A branch cut before the core package (`core/`) existed: `git fetch origin`, then
+  `git -c merge.directoryRenames=true rebase origin/main`, then `python3 -m tools.obelisk port`.
+  `port` moves any file still at the place it had before (the root's `Obelisk` folder, a core-only
+  layer under the root's `ObeliskV6`, their guard files) to its place under `core/`, with `git mv`,
+  and adds the import lines the root files lack. `scripts/layers.py` fails on a file at such a
+  place and names that command.
 - `bash scripts/check.sh` must end `check: ALL PASSED` before a commit. It fails on any public
   declaration with no guard entry.
 - To land a Lean file: `python3 -m tools.obelisk land <Module> --rebase`. It rebases on `origin/main`,
   adds the root import, builds, writes the guard entries and `WALL.md`, and runs the fast gate.
+  `python3 -m tools.obelisk where <Module>` prints the folder a module belongs in.
 - Two gates: `python3 -m tools.obelisk gate fast` (minutes; the checks and a build of what changed)
   and `python3 -m tools.obelisk gate full` (the same as `bash scripts/check.sh`).
 - To push: `python3 -m tools.obelisk push`.
@@ -86,12 +94,13 @@ Before a transport, observability, memory or holonomy statement about the grid `
 
 ## Architecture & Commands
 
-- `Obelisk/`: The locked invariants and core-only theorems (`Readings/` imported only by `Obelisk.lean` and other readings).
-- `ObeliskV6/`: Layered mathematics (`Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges → Analysis`); core-only through `Bridges`, Mathlib/Physlib permitted only in `Analysis`.
-- `Guardrails/`: Exact `#print`, `#print axioms`, and `#check` locks. Append new modules non-destructively with:
+- Two Lake packages. The core package `core/` (package `obelisk`) has no `require` and builds with Lean core alone; another repository requires it (`subDir = "core"`) and writes `import Obelisk`. The root package requires it by path and adds Mathlib and Physlib. A module's name does not say its package: `Obelisk.*` and the layers `Sums` to `Bridges` of `ObeliskV6.*` are files under `core/`; `ObeliskV6.Analysis.*` is under `ObeliskV6/Analysis/`. Both packages build into `.lake/build`.
+- `core/Obelisk/`: The locked invariants and core-only theorems (`Readings/` imported only by `core/Obelisk.lean` and other readings). `core/Obelisk.lean` imports every module of the core package.
+- `core/ObeliskV6/` and `ObeliskV6/Analysis/`: Layered mathematics (`Sums → Cocycles → Forms → Fusion → Tables → Cited → Bridges → Analysis`); core-only through `Bridges` (in the core package), Mathlib/Physlib permitted only in `Analysis` (in the root package). `ObeliskV6.lean` imports every layer.
+- `core/Guardrails/` and `Guardrails/`: Exact `#print`, `#print axioms`, and `#check` locks, one guard file for each module, in the module's own package; `Guardrails.lean` imports them all. Append new modules non-destructively with:
   ```bash
   lake build <Module1> <Module2>
-  python3 scripts/guardgen.py Guardrails/<Layer>.lean <Module1> <Module2>
+  python3 scripts/guardgen.py <Module1> <Module2>
   python3 scripts/wall.py
   ```
 - `engine/`:
@@ -100,8 +109,9 @@ Before a transport, observability, memory or holonomy statement about the grid `
   - `engine/seam/`: Quantum free-fermion scattering across a weak bond, per-mode ELB splitting, and non-thermal chiral modular commutator `J_mod`.
 - `ontology/vocabulary.toml`: the chosen word for each thing and the words it replaces (`ontology/vocabulary.md` to read; `python3 -m tools.obelisk vocab` counts retired words in the prose).
 - `research/`: Exact computational catalogues (`research/l-gct-086/`, `research/cone-lattice-deficit/`, `research/code-boundaries/`).
-- Full verification gate:
+- Full verification gate (it builds the core package alone, then the root package):
   ```bash
   export PATH="$HOME/.elan/bin:$PATH"
   bash scripts/check.sh
   ```
+- The core package alone, with no Mathlib: `(cd core && lake build)`.
