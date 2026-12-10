@@ -629,8 +629,11 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   45: `ℤ/2 × ℤ/2` with `q = 0, 0, 0, 1/2`, the anyons `1, e, m, f` of the ℤ/2 toric code. In Lean
   (`Forms.CodePair`): GTVW and an Enriques code are both self-dual spin boundaries, they meet in
   8 words spanned by `1313, 0022`, and their junction labels `0011`, `0202` anticommute.
-  **Next:** the Ramond supertrace sign that separates boundaries the count ties (Enriques with
-  GTVW against Enriques with another Enriques code: both 8, signs `+` and `−`).
+  The Ramond overlap (supertrace) is `±|C ∩ D|` on all 2025 pairs, negative on 432, with sign
+  `(−1)^(rank C + rank D + log₂|C ∩ D|)` (engine certificate), and in Lean (`Forms.RamondSign`)
+  it separates two boundaries the count ties: from the Enriques code, GTVW gives `+8` and another
+  spin boundary `−8`. **Next:** the four-block codes (the 935 orbits) in the engine, and the
+  junction size `4^d / |C ∩ D|` as a fusion-ring statement.
 - **Proved** (`Bridges.PlanarCode`): on the distance-3 planar code, the swap `Φ` (`exch` on edge
   coordinates) carries every `X` check onto a `Z` check and conversely, and `Z̄` onto `X̄`; with
   transversal Hadamard it is a code symmetry acting as logical Hadamard, the `e ↔ m` exchange of

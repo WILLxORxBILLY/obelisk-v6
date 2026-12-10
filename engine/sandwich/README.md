@@ -10,6 +10,9 @@ arXiv:2612.06187v1, also replayed in `research/code-boundaries/`). Exhaustive, i
 - residual fusion `A(C) = K^⊥/K`, `K` the bosonic part of `C`: for every odd code it is
   `ℤ/2 × ℤ/2` with `q = 0, 0, 0, 1/2` (in units of 1, the stored values are in units of 1/4):
   the four anyons `1, e, m, f` of the ℤ/2 toric code, the same object for all 45.
+- Ramond sector (shadow `ν = 2w` with `β(ν, c) = q(c)` on `C`, signs `(−1)^{q(c)/2}`): the
+  signed Ramond overlap is `±|C ∩ D|` on every ordered pair, negative on 432, with sign
+  `(−1)^(rank C + rank D + log₂|C ∩ D|)` on all 2025. The sign separates boundaries the count ties.
 - null control: for the zero form no subgroup is self-dual.
 
 ```bash

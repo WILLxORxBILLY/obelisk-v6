@@ -14,6 +14,9 @@
  "null_control_self_dual_for_zero_form": 0,
  "odd": 45,
  "ordered_pairs": 2025,
+ "ramond_sign_rule_holds": 2025,
+ "ramond_trace_is_plus_minus_annulus": 2025,
+ "ramond_trace_negative": 432,
  "residual_signatures": [
   {
    "K_order": 8,

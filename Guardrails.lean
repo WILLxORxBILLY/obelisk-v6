@@ -166,6 +166,7 @@ import Guardrails.ObeliskV6.Forms.Hyperbolic
 import Guardrails.ObeliskV6.Forms.Mu4
 import Guardrails.ObeliskV6.Forms.Orthogonal
 import Guardrails.ObeliskV6.Forms.PrimeSquare
+import Guardrails.ObeliskV6.Forms.RamondSign
 import Guardrails.ObeliskV6.Forms.SpinOrbit475
 import Guardrails.ObeliskV6.Fusion.Convolution
 import Guardrails.ObeliskV6.Fusion.Dimensions

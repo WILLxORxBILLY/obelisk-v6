@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3013 theorems, 1676 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3018 theorems, 1680 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1740 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 492 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 497 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 388 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 193 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -17919,6 +17919,52 @@ Definitions locked: `W`, `addW`, `smul`, `q`, `beta`, `allW`, `span`, `gtvw`, `e
         ObeliskV6.Forms.CodePair.gtvw.contains [0, 2, 0, 2] = true ∧
           ObeliskV6.Forms.CodePair.enriques.contains [0, 2, 0, 2] = false ∧
             ObeliskV6.Forms.CodePair.beta [0, 0, 1, 1] [0, 2, 0, 2] = 2
+  ```
+
+### ObeliskV6.Forms.RamondSign
+`ObeliskV6/Forms/RamondSign.lean`
+Definitions locked: `other`, `IsShadow`, `sgnR`, `ramond`.
+- `ObeliskV6.Forms.RamondSign.shadows` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.RamondSign.shadows :
+    ObeliskV6.Forms.RamondSign.IsShadow ObeliskV6.Forms.CodePair.gtvw [2, 0, 0, 0] = true ∧
+      ObeliskV6.Forms.RamondSign.IsShadow ObeliskV6.Forms.CodePair.enriques [0, 0, 2, 0] = true ∧
+        ObeliskV6.Forms.RamondSign.IsShadow ObeliskV6.Forms.RamondSign.other [2, 0, 0, 0] = true
+  ```
+- `ObeliskV6.Forms.RamondSign.other_self_dual` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.RamondSign.other_self_dual : ObeliskV6.Forms.CodePair.selfDual ObeliskV6.Forms.RamondSign.other = true
+  ```
+- `ObeliskV6.Forms.RamondSign.other_odd` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.RamondSign.other_odd :
+    (ObeliskV6.Forms.RamondSign.other.any fun (w : ObeliskV6.Forms.CodePair.W) => ObeliskV6.Forms.CodePair.q w != 0) =
+      true
+  ```
+- `ObeliskV6.Forms.RamondSign.counts_tie` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.RamondSign.counts_tie :
+    (List.filter (fun (w : ObeliskV6.Forms.CodePair.W) => ObeliskV6.Forms.CodePair.gtvw.contains w)
+            ObeliskV6.Forms.CodePair.enriques).length =
+        8 ∧
+      (List.filter (fun (w : ObeliskV6.Forms.CodePair.W) => ObeliskV6.Forms.RamondSign.other.contains w)
+            ObeliskV6.Forms.CodePair.enriques).length =
+        8
+  ```
+- `ObeliskV6.Forms.RamondSign.signs_differ` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.RamondSign.signs_differ :
+    ObeliskV6.Forms.RamondSign.ramond ObeliskV6.Forms.CodePair.enriques [0, 0, 2, 0] ObeliskV6.Forms.CodePair.gtvw
+          [2, 0, 0, 0] =
+        8 ∧
+      ObeliskV6.Forms.RamondSign.ramond ObeliskV6.Forms.CodePair.enriques [0, 0, 2, 0] ObeliskV6.Forms.RamondSign.other
+          [2, 0, 0, 0] =
+        -8
   ```
 
 ## Fusion

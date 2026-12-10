@@ -14,6 +14,10 @@ What is computed, all by exhaustive enumeration in integers (no sampling, no flo
   * the residual fusion A(C) = K^perp / K with K = {c in C : q(c) = 0} (the bosonic part of C):
     for every odd code it has four elements, and the pair (group type, multiset of q on its
     cosets) is the same for all 45;
+  * the Ramond sector of each odd code: its shadow nu = 2w with beta(nu, c) = q(c) on C, the
+    state C + nu, sign (-1)^(q(c)/2) on c + nu. The signed Ramond overlap (supertrace) of two
+    codes is +-|C ∩ D| on every ordered pair, negative on 432 of the 2025, and its sign is
+    (-1)^(rank C + rank D + log2 |C ∩ D|) (rank of the residue C mod 2) on every pair;
   * a null control: replacing beta by the zero form makes every subgroup "self-dual" for
     nothing, so the code count changes (it is the count of all order-16 subgroups).
 
@@ -119,6 +123,30 @@ def residual(C):
             "K_order": len(K)}
 
 
+def two(w):
+    return encode([2 * ((w >> j) & 1) for j in range(N)])
+
+
+def shadow(C):
+    """The Ramond shadow nu = 2w with beta(nu, c) = q(c) for every c in C."""
+    for w in range(2 ** N):
+        nu = two(w)
+        if all(BETA[nu][c] == q(c) for c in C):
+            return nu
+    raise ValueError("no shadow")
+
+
+def ramond_trace(C, Dd):
+    nc, nd = shadow(C), shadow(Dd)
+    sc = {add(c, nc): (1 if q(c) == 0 else -1) for c in C}
+    sd = {add(c, nd): (1 if q(c) == 0 else -1) for c in Dd}
+    return sum(sc[x] * sd[x] for x in sc if x in sd)
+
+
+def residue_rank(C):
+    return len({encode([a & 1 for a in digits(c)]) for c in C}).bit_length() - 1
+
+
 def run():
     codes = self_dual_codes(BETA)
     odd = sorted((C for C in codes if any(q(c) != 0 for c in C)), key=sorted)
@@ -126,6 +154,13 @@ def run():
     hist = Counter(len(C & Dd) for C in odd for Dd in odd)
     residuals = [residual(C) for C in odd]
     signatures = sorted({json.dumps(r, sort_keys=True) for r in residuals})
+    abs_ok = neg = rule = 0
+    for C in odd:
+        for Dd in odd:
+            i, r = len(C & Dd), ramond_trace(C, Dd)
+            abs_ok += abs(r) == i
+            neg += r < 0
+            rule += (r < 0) == ((residue_rank(C) + residue_rank(Dd) + i.bit_length() - 1) % 2 == 1)
     zero = [[0] * SIZE for _ in range(SIZE)]
     # Null control: with the zero form every subgroup is isotropic and C^perp is everything,
     # so no subgroup of order 16 is self-dual.
@@ -139,6 +174,9 @@ def run():
         "ordered_pairs": sum(hist.values()),
         "residual_signatures": [json.loads(s) for s in signatures],
         "null_control_self_dual_for_zero_form": null_self_dual,
+        "ramond_trace_is_plus_minus_annulus": abs_ok,
+        "ramond_trace_negative": neg,
+        "ramond_sign_rule_holds": rule,
     }
 
 
