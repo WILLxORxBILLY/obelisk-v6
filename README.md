@@ -141,8 +141,9 @@ the data of the sandwich: cocycles that are not coboundaries, Lagrangian subgrou
 groups, the Ising fusion ring, the hexagon equations, and others, each traced to its source. [`lemmas/README.md`](lemmas/README.md) indexes them by lemma number and
 [`lemmas/DEFINITIONS.md`](lemmas/DEFINITIONS.md) quotes a source for each technical term.
 
-**Where the two sides are joined.** Five files under `core/ObeliskV6/Bridges/` join these layers to the
-invariants, each by a choice or hypothesis it states, and `ObeliskV6/Analysis/Substrate/` joins them
+**Where the two sides are joined.** The modules under `core/ObeliskV6/Bridges/` and
+`ObeliskV6/Bridges/` (87 on 10 December 2026; 19 of them import both an invariants module and a
+sandwich module) join these layers to the invariants, each by a choice or hypothesis it states, and `ObeliskV6/Analysis/Substrate/` joins them
 to the emergent boundary: the law of the boundary is the operators on the pairing space of the Ising
 line (`PairingSpace`), with the fusion rules and the change of pairing inside it, and the same for
 any line with two fusion channels is under way (`PairingMirrors`). More joins are the main work

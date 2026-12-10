@@ -8,11 +8,14 @@ says the same.
 
 ## Between the invariants and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion
-  ring) with an object of `Obelisk/` without a declared choice. Five files under `ObeliskV6/Bridges/`
-  join the libraries under stated choices or cited hypotheses: `Bridges.Meridian` (a grid of levels
-  on one meridian), `Bridges.CellKernel` (missing squares on that grid), `Bridges.Exchange` (a
-  labelling of grid points by `ℤ/n ⊕ ℤ/n`), `Bridges.IsingExchange` (taking `Cited.ENO.GradeOneClass`),
-  and `Bridges.PermanentBridge` (linking `Readings.NullPermanent` to `Tables.perm`). The invariants
+  ring) with an object of `Obelisk/` without a declared choice. There are 87 Bridges modules, under
+  `core/ObeliskV6/Bridges/` and `ObeliskV6/Bridges/`; 19 of them import both an invariants module
+  (`Obelisk.*`) and a sandwich module (`ObeliskV6.*` outside Bridges). So the join layer is thinner
+  than its size suggests: most Bridges modules are sandwich-side mathematics. The joins work under
+  stated choices or cited hypotheses, for example `Bridges.Meridian` (a grid of levels on one
+  meridian), `Bridges.CellKernel` (missing squares on that grid), `Bridges.Exchange` (a labelling of
+  grid points by `ℤ/n ⊕ ℤ/n`), `Bridges.IsingExchange` (taking `Cited.ENO.GradeOneClass`), and
+  `Bridges.PermanentBridge` (linking `Readings.NullPermanent` to `Tables.perm`). The invariants
   give order and no group law.
 - Under that labelling the boundary is the diagonal and is not a Lagrangian subgroup
   (`Bridges.Exchange.diagonal_not_isotropic`). So "a Lagrangian subgroup is a way the two fields
@@ -188,9 +191,9 @@ says the same.
   `engine/emergence/check.py`. **Next to build:** (1) the 2-category whose associator is
   `π = ω ⌣ σ`, with `ω` and `σ` as the two layers; (2) the same construction on symmetric
   `n × n` forms, whose determinantal boundary is the rank-drop locus of the `n`-dimensional
-  object, toward the fusion 2- and 3-categories; (3) Hermitian `2 × 2` forms (`Y = iXZ` added),
-  where the disk becomes the ball and the sign class lives on `(ℤ/2)³`; (4) a law for what a
-  shared root (a shared port) does to the two forms that share it.
+  object, toward the fusion 2- and 3-categories. Done: Hermitian `2 × 2` forms (`Forms.Hermitian`,
+  `Forms.ComplexChange`, `Bridges.HermitianBoundary`, `Bridges.HermitianStrata`,
+  `Bridges.LorentzCone`, `Bridges.SpinorTwoForms`); the shared-port law (`Forms.SharedPort`).
 
 - **The boundary from what a change leaves fixed, and shared ports.** A change of directions is a
   traceless `A`; its fixed directions solve `v ∧ Av = 0`, and `A² = (x² + z² − t²)·I`: two fixed
@@ -210,9 +213,10 @@ says the same.
   `portElt` of its ports, its cross is `−2` times the commutator, and `[A, B]²` is their resultant,
   so shared / linked / neither is `[A, B]` on the boundary / interior / exterior, and for no shared
   port the sign of `[A, B]²` is the sign of the cross-ratio; on the affine line negative means the
-  two pairs interleave (`Bridges.ExcitationJoin`). **Next:** the games on a shared port
-  (Games lane); `log |χ|` as an information quantity (Analysis); the Möbius-band shape of the
-  pairs of ports, stated in the `PortCrossRatio` header and not proved.
+  two pairs interleave (`Bridges.ExcitationJoin`). Done: the games on a shared port
+  (`Analysis.Games.SharedPortKelly`, `Bridges.Games.Commutator`, `Bridges.Games.CrossRatio`);
+  `log |χ|` as an information quantity (`Analysis.Information.CrossRatioInfo`). **Next:** the
+  Möbius-band shape of the pairs of ports, stated in the `PortCrossRatio` header and not proved.
 
 - **The rung n = 3.** Traceless `3 × 3` changes of directions (`Forms.TracelessThree`): `A³ = sA + dI`
   with `s = tr(A²)/2`, `d = det A`, and the discriminant `4s³ − 27d²` of the cubic is the square of
@@ -246,7 +250,8 @@ says the same.
   choice; two overlap in `|L ∩ L'|/4` or `0`; the 6 subgroups mixing the cells have entangled joint
   fixed directions (`Bridges.ManyCells`). **Next:** `n` cells in Lean beyond the form (the count
   `Π (2^i + 1)` is in the engine for `n ≤ 3`); the joint fixed directions as the boundary states of
-  the sandwich, and the Ramond sign on them.
+  the sandwich, and the Ramond sign on them. Built since: the joint fixed direction on `n` cells and
+  its reduced state (`Analysis.Information.StabiliserReduction`, `Analysis.Information.AreaLawN`).
 
 - **The relation no local probe sees.** On two cells in the real slice the local products span 9 of
   the 10 real symmetric directions; the tenth is `Q = J ⊗ J`, the interior element twice. A
@@ -320,8 +325,8 @@ says the same.
   the parallelogram defect is `4Δ` and vanishes exactly under sufficiency
   (`Forms.ResponseSufficiency`). The two fields fold into the cone: `det(uvᵀ + vuᵀ) = −[u v]²`,
   real pairs to the exterior, conjugate pairs to the interior, coincident pairs to the boundary
-  (`Bridges.FoldCone`). **Next:** the information reading of `Δ` (Information lane); the rest of
-  the sweep's items in order.
+  (`Bridges.FoldCone`). Done: the information reading of `Δ`
+  (`Analysis.Information.HiddenVariation`). **Next:** the rest of the sweep's items in order.
 
 
 - **A signed cycle derives the angle.** In any ring, for involutions `Uᵢ`:
@@ -1348,9 +1353,9 @@ Proved:
   continuous curvature, and is `−1` exactly at the harmonic quadruple (`square_flat`). Games join
   (`star_triangle_games`): flat star ↔ triple number `0`, curved triangle ↔ `−8[a,b][b,c][c,a]`, so
   the games cocycle condition is the flat case. Controls: constant loop identity (null), and the
-  Wilczek–Zee constant-projector null control and `ApexReference` run. **Next:** the
-  self-dual `SL(2, ℂ)` curvature on the forms with its matrix written out; the Plebański constraints
-  as a cited hypothesis; vary the cross-ratio of loops crossing a cut in `EntanglementEquilibrium`.
+  Wilczek–Zee constant-projector null control and `ApexReference` run. Done: the self-dual
+  `SL(2, ℂ)` curvature on the forms with its matrix written out (`Bridges.SelfDualHolonomy`, next
+  item). **Next:** the Plebański constraints as a cited hypothesis; vary the cross-ratio of loops crossing a cut in `EntanglementEquilibrium`.
 - `ObeliskV6/Bridges/SelfDualHolonomy` (Lean core, `ℚ(i)`): **the self-dual curvature on the forms.**
   Each transport of complex ports is linear (`transport_lin`) with determinant `1`
   (`det_transport`): in `SL(2, ℂ)`. On the forms `Q ↦ g Q g†` it keeps `det Q`
@@ -1362,7 +1367,7 @@ Proved:
   the forms (`square_flat_on_forms`). Cited, not stated: Plebański / Capovilla–Dell–Jacobson /
   Krasnov (a self-dual connection with Plebański-constrained curvature is Einstein), Urbantke (the
   metric from self-dual 2-forms, here C16). **Next:** the Plebański constraints as a `Cited`
-  hypothesis on a grid of cells; the signed-cycle join once `Forms.SignedCycle` lands.
+  hypothesis on a grid of cells; the signed-cycle join on `Forms.SignedCycle` (landed).
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.
@@ -1582,8 +1587,9 @@ Next:
   quarter-turn's shadow at full contrast is no two-state chain and is the reading of the four-state
   cycle (`twoCell_memory`). The first memory threshold is attained: the triangle
   `(−1, −1), (1, −1/3), (−1/3, 1)` holds the diamond of the four preparations `±X, ±Z` at contrast
-  `2/3` (`triangle_holds_diamond`). Not yet proved: no triangle holds it above `2/3`; two reflections
-  needing arbitrarily many states together. The quarter-turn's three-state bound `3 r² ≤ 1` is now
+  `2/3` (`triangle_holds_diamond`). Done: no triangle holds it above `2/3`
+  (`Analysis.Memory.TriangleDiamond`). Not yet proved: two reflections needing arbitrarily many
+  states together. The quarter-turn's three-state bound `3 r² ≤ 1` is now
   proved (`Dynamics.MemoryCost`).
 - **Proved in Lean core (`Obelisk.Readings.Dynamics.Observed`): a Markov whole with an observed part
   that is not.** The full state `(x, u)`, `x ∈ ℤ/3`, `u ∈ {1, −1}`, step `(x, u) ↦ (x + u, −u)`, is a
@@ -2160,7 +2166,8 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - The cell measure: `y dx dy`, or `du dv/(v − u)²`. The second is unchanged by rescaling toward
   `A`, the first picks up `c³`.
 - Real or complex entries: real symmetric 2×2 (as in `Readings.MatrixChart`) or Hermitian 2×2,
-  whose determinant is the `3+1` Minkowski form.
+  whose determinant is the `3+1` Minkowski form. Done for both: the real slice (`Bridges.FormBoundary`)
+  and the Hermitian forms (`Bridges.HermitianStrata`, `Bridges.LorentzCone`).
 
 ### Fold and information
 - The general fold identity: for inverse metric `[[α, β], [β, α]]` the hidden term is
@@ -2176,9 +2183,8 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 - `Analysis.FoldBit`'s loss is the relative entropy of coherence in the `Z` basis (*cited*:
   Baumgratz–Cramer–Plenio 2014). *Candidate* readings: Landauer cost of erasing coherence (Singh
   et al. arXiv:1506.08186); entropic uncertainty (Korzekwa et al. 2014).
-- The decision dictionary: an exterior cell as a binary decision problem (Helstrom); the boundary
-  as where measuring and guessing tie; `Obelisk.BaseNorm`'s `max(|D|, r)` as half the trace norm
-  of the matrix chart. *Candidate*, not stated in Lean.
+- Done: the decision dictionary (`Readings.Games.MeasureGuess`, proved; see "Games between the two
+  fields").
 - Kinematic space (Czech et al., arXiv:1505.05515) already has intervals as points, the two null
   arms and the mixed second difference (`Obelisk.Plaquette`, `Obelisk.BandInversion`). What it
   does not have: the fold as a conditional expectation (`Analysis.FoldBit`), a norm of the closed region `C` that is

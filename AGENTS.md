@@ -81,14 +81,18 @@ Before a transport, observability, memory or holonomy statement about the grid `
   layer under the root's `ObeliskV6`, their guard files) to its place under `core/`, with `git mv`,
   and adds the import lines the root files lack. `scripts/layers.py` fails on a file at such a
   place and names that command.
-- `bash scripts/check.sh` must end `check: ALL PASSED` before a commit. It fails on any public
-  declaration with no guard entry.
 - To land a Lean file: `python3 -m tools.obelisk land <Module> --rebase`. It rebases on `origin/main`,
-  adds the root import, builds, writes the guard entries and `WALL.md`, and runs the fast gate.
-  `python3 -m tools.obelisk where <Module>` prints the folder a module belongs in.
+  adds the root import, builds, writes the guard entries and `WALL.md`, and runs the fast gate. Then
+  commit, then `python3 -m tools.obelisk push`.
+- `push` lands on `main` only a commit on which the full check (`bash scripts/check.sh`, ending
+  `check: ALL PASSED`) has passed. If none has passed on that commit, or `main` has moved, `push`
+  rebases and runs the full check itself under its lock, so a landing needs no separate check
+  before the push. The check fails on any public declaration with no guard entry.
+- One Lean build at a time on this machine: `land` and `bash scripts/check.sh` wait for a
+  machine-wide lock (`obelisk-check.lock` in the git common dir), so landings queue by themselves.
+  A plain `lake build` outside them does not take the lock; keep those to single files.
 - Two gates: `python3 -m tools.obelisk gate fast` (minutes; the checks and a build of what changed)
   and `python3 -m tools.obelisk gate full` (the same as `bash scripts/check.sh`).
-- To push: `python3 -m tools.obelisk push`.
 - Each push to `main` gets its own CI run; the kernel replay takes over an hour. Rebase, do not merge.
 - Bot runs (prover, conjecturer) live in `~/Developer/lean-push/`, a local git repository with no remote.
 
