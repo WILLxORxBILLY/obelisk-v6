@@ -83,19 +83,6 @@ info: ObeliskV6.Analysis.Information.Shannon.relEnt_eq_zero_iff.{u_1} {ι : Type
 #check ObeliskV6.Analysis.Information.Shannon.relEnt_eq_zero_iff
 
 /--
-info: 'ObeliskV6.Analysis.Information.Shannon.relEnt_eq_games' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms ObeliskV6.Analysis.Information.Shannon.relEnt_eq_games
-
-/--
-info: ObeliskV6.Analysis.Information.Shannon.relEnt_eq_games {n : ℕ} (p x : Fin n → ℝ) :
-  ObeliskV6.Analysis.Games.relEntropy p x = ObeliskV6.Analysis.Information.Shannon.relEnt p x
--/
-#guard_msgs in
-#check ObeliskV6.Analysis.Information.Shannon.relEnt_eq_games
-
-/--
 info: def ObeliskV6.Analysis.Information.Shannon.Stochastic.{u_1, u_2} : {ι : Type u_1} →
   {κ : Type u_2} → [Fintype κ] → (ι → κ → ℝ) → Prop :=
 fun {ι : Type u_1} {κ : Type u_2} [Fintype κ] (M : ι → κ → ℝ) =>

@@ -307,9 +307,15 @@ Proved (`Obelisk/Readings/Games/`, core only):
   (`rest_iff_boundary`).
 - `ObeliskV6/Analysis/Games/Replicator` (Mathlib): along the replicator flow of a zero-sum game the
   mean payoff is zero and the relative entropy of an interior rest point to the population is
-  constant (`relEntropy_const`). `relEntropy` is defined in that file; it is to be replaced by the
-  Information lane's definition when that is on `main`.
-
+  constant (`relEnt_const`), with `Information.Shannon.relEnt`, the repository's one relative
+  entropy.
+- `ObeliskV6/Analysis/Games/Kelly` (Mathlib): a bettor who stakes the fractions `b` on a race with
+  law `p` and odds `o` grows at `Σ p log(b o)`, which falls short of staking `p` itself by exactly
+  `relEnt p b` (`growth_gap`), so the law is the best bet and the only one (`kelly_optimal`,
+  `kelly_unique`). **Kelly growth as a channel rate** (`sideInfo_gain`): seeing a side reading
+  before betting raises the best growth by exactly `sharedInfo P`, the mutual information between
+  the outcome and the side reading. The informed bettor stakes the posterior, the replicator step
+  of `Bayes`.
 - `TwoPort`: two-port games (a symmetric game on the radial and vertical ports) and Maynard
   Smith stability over `ℚ`. The swap of the two fields exchanges the ports, and the stable set of
   the swapped game is exactly the swap of the stable set (`ess_portSwap`); in a game the swap
@@ -325,14 +331,6 @@ Proved (`Obelisk/Readings/Games/`, core only):
   table modulo coboundaries.
 
 Next:
-- Kelly growth as a channel rate (Mathlib). Statement: a race with outcomes `X ~ p`, odds `o`, and
-  a bettor who stakes fractions `b` (`Σ b = 1`) grows at `W(b) = Σ_x p(x) log(b(x) o(x))`; `W` is
-  largest exactly at `b = p` (Gibbs), and with side information `Y` the largest growth rises by
-  exactly `I(X; Y)`. The best bettor stakes the posterior, which is the replicator step of
-  `Bayes`. It becomes a theorem here once the Information lane's entropy, conditional entropy,
-  mutual information and Gibbs' inequality are on `main`; the proof is then the two identities
-  `W(b) = W(p) − D(p ‖ b)` and `H(X) − H(X | Y) = I(X; Y)`.
-- Replace `Replicator`'s local `relEntropy` by the Information lane's relative entropy.
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)
   needs irrational pulse amplitudes and agent-chosen rules; carry it in only as a reading with an
   exact payoff table at one rational gain.
@@ -359,8 +357,8 @@ Proved:
 - `ObeliskV6/Analysis/Information/Shannon` (Mathlib): relative entropy, Gibbs, **data processing**
   (`relEnt_push_le`), Shannon entropy; **shared information never grows under processing done on
   each field separately** (`sharedInfo_push_le`, `sharedInfo_antitone`), zero exactly on products.
-  Restated live from the archive `HiddenInformation`. `relEnt_eq_games`: it is the relative entropy
-  the zero-sum replicator conserves (`Analysis.Games.relEntropy`). **The chain rule for the loss of
+  Restated live from the archive `HiddenInformation`. It is the relative entropy the zero-sum
+  replicator conserves (`Analysis.Games.relEnt_const`). **The chain rule for the loss of
   a coarse-graining** (asked 17 Nov): `loss (g ∘ f) p = loss f p + loss (g ∘ f) (avg f p)`
   (`loss_comp`), every step `≥ 0`, and along a chain of any length the total loss is the sum of the
   step losses (`loss_chain`); each loss is `H(E p) − H(p)` (`loss_eq_ent_sub`, the classical

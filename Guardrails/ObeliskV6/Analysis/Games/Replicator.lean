@@ -29,13 +29,6 @@ fun {n : ℕ} (A : Fin n → Fin n → ℝ) (x : Fin n → ℝ) => ∑ i : Fin n
 #print ObeliskV6.Analysis.Games.meanPayoff
 
 /--
-info: def ObeliskV6.Analysis.Games.relEntropy : {n : ℕ} → (Fin n → ℝ) → (Fin n → ℝ) → ℝ :=
-fun {n : ℕ} (p x : Fin n → ℝ) => ∑ i : Fin n, p i * Real.log (p i / x i)
--/
-#guard_msgs in
-#print ObeliskV6.Analysis.Games.relEntropy
-
-/--
 info: 'ObeliskV6.Analysis.Games.quad_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
@@ -109,13 +102,13 @@ info: ObeliskV6.Analysis.Games.potential_const {n : ℕ} (A : Fin n → Fin n �
 #check ObeliskV6.Analysis.Games.potential_const
 
 /--
-info: 'ObeliskV6.Analysis.Games.relEntropy_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'ObeliskV6.Analysis.Games.relEnt_const' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
-#print axioms ObeliskV6.Analysis.Games.relEntropy_const
+#print axioms ObeliskV6.Analysis.Games.relEnt_const
 
 /--
-info: ObeliskV6.Analysis.Games.relEntropy_const {n : ℕ} (A : Fin n → Fin n → ℝ) (hA : ObeliskV6.Analysis.Games.ZeroSum A)
+info: ObeliskV6.Analysis.Games.relEnt_const {n : ℕ} (A : Fin n → Fin n → ℝ) (hA : ObeliskV6.Analysis.Games.ZeroSum A)
   (p : Fin n → ℝ) (hp : ∀ (i : Fin n), ObeliskV6.Analysis.Games.payoff A p i = 0) (x : ℝ → Fin n → ℝ)
   (hx : ∀ (t : ℝ) (i : Fin n), 0 < x t i)
   (hflow :
@@ -123,7 +116,7 @@ info: ObeliskV6.Analysis.Games.relEntropy_const {n : ℕ} (A : Fin n → Fin n �
       HasDerivAt (fun (s : ℝ) => x s i)
         (x t i * (ObeliskV6.Analysis.Games.payoff A (x t) i - ObeliskV6.Analysis.Games.meanPayoff A (x t))) t)
   (hp0 : ∀ (i : Fin n), 0 < p i) (s t : ℝ) :
-  ObeliskV6.Analysis.Games.relEntropy p (x s) = ObeliskV6.Analysis.Games.relEntropy p (x t)
+  ObeliskV6.Analysis.Information.Shannon.relEnt p (x s) = ObeliskV6.Analysis.Information.Shannon.relEnt p (x t)
 -/
 #guard_msgs in
-#check ObeliskV6.Analysis.Games.relEntropy_const
+#check ObeliskV6.Analysis.Games.relEnt_const

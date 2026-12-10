@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.LinearCombination
+import ObeliskV6.Analysis.Information.Shannon
 
 /-!
 # The replicator flow of a zero-sum game conserves relative entropy
@@ -16,14 +17,13 @@ zero-sum game; with `Σ p = 1` this is `(A p)_i = pᵀ A p` for all `i`).
 * `rest_pairing_zero`: `pᵀ A x = 0` for every `x` when `A p = 0`.
 * `potential_hasDerivAt_zero`, `potential_const`: `V(t) = Σ_i p_i log x_i(t)` has derivative zero
   and is constant along the flow.
-* `relEntropy_const`: so the relative entropy `D(p ‖ x(t)) = Σ_i p_i log (p_i / x_i(t))` of the
-  rest point to the population is constant: the flow neither approaches nor leaves the rest point.
-
-`relEntropy` is stated here for this file only; it is to be replaced by the Information lane's
-definition once that is on `main`.
+* `relEnt_const`: so the relative entropy `D(p ‖ x(t)) = Σ_i p_i log (p_i / x_i(t))` of the
+  rest point to the population (`Information.Shannon.relEnt`, the repository's one relative
+  entropy) is constant: the flow neither approaches nor leaves the rest point.
 -/
 namespace ObeliskV6.Analysis.Games
 open Finset
+open ObeliskV6.Analysis.Information.Shannon (relEnt)
 
 variable {n : ℕ}
 
@@ -35,9 +35,6 @@ def payoff (A : Fin n → Fin n → ℝ) (x : Fin n → ℝ) (i : Fin n) : ℝ :
 
 /-- The mean payoff `xᵀ A x`. -/
 def meanPayoff (A : Fin n → Fin n → ℝ) (x : Fin n → ℝ) : ℝ := ∑ i, x i * payoff A x i
-
-/-- The relative entropy `D(p ‖ x) = Σ_i p_i log (p_i / x_i)`. -/
-noncomputable def relEntropy (p x : Fin n → ℝ) : ℝ := ∑ i, p i * Real.log (p i / x i)
 
 theorem quad_zero (A : Fin n → Fin n → ℝ) (hA : ZeroSum A) (x : Fin n → ℝ) :
     meanPayoff A x = 0 := by
@@ -87,11 +84,11 @@ theorem potential_const (s t : ℝ) : potential p (x s) = potential p (x t) := b
 
 /-- **Conservation.** Along the replicator flow of a zero-sum game, the relative entropy of a rest
 point `p` (all `p_i > 0`) to the population is constant. -/
-theorem relEntropy_const (hp0 : ∀ i, 0 < p i) (s t : ℝ) :
-    relEntropy p (x s) = relEntropy p (x t) := by
-  have e : ∀ u, relEntropy p (x u) = ∑ i, p i * Real.log (p i) - potential p (x u) := by
+theorem relEnt_const (hp0 : ∀ i, 0 < p i) (s t : ℝ) :
+    relEnt p (x s) = relEnt p (x t) := by
+  have e : ∀ u, relEnt p (x u) = ∑ i, p i * Real.log (p i) - potential p (x u) := by
     intro u
-    simp only [relEntropy, potential, ← sum_sub_distrib]
+    simp only [relEnt, potential, ← sum_sub_distrib]
     congr 1; ext i
     rw [Real.log_div (hp0 i).ne' (hx u i).ne']; ring
   rw [e s, e t, potential_const A hA p hp x hx hflow s t]

@@ -104,6 +104,7 @@ import Guardrails.ObeliskV6.Analysis.BetheCited
 import Guardrails.ObeliskV6.Analysis.BetheCycle
 import Guardrails.ObeliskV6.Analysis.BetheN
 import Guardrails.ObeliskV6.Analysis.FoldBit
+import Guardrails.ObeliskV6.Analysis.Games.Kelly
 import Guardrails.ObeliskV6.Analysis.Games.Replicator
 import Guardrails.ObeliskV6.Analysis.Information.Shannon
 import Guardrails.ObeliskV6.Analysis.KrylovPBH

@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3018 theorems, 1680 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3021 theorems, 1681 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -26,7 +26,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1740 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 497 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 388 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 193 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 196 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -23911,7 +23911,7 @@ Definitions locked: `spinRot`, `mirrorOneEquiv`, `mirrorAxisEquiv`, `pairRotatio
 
 ### ObeliskV6.Analysis.Games.Replicator
 `ObeliskV6/Analysis/Games/Replicator.lean`
-Definitions locked: `ZeroSum`, `payoff`, `meanPayoff`, `relEntropy`, `potential`.
+Definitions locked: `ZeroSum`, `payoff`, `meanPayoff`, `potential`.
 - `ObeliskV6.Analysis.Games.quad_zero` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -23950,10 +23950,10 @@ Definitions locked: `ZeroSum`, `payoff`, `meanPayoff`, `relEntropy`, `potential`
           (x t i * (ObeliskV6.Analysis.Games.payoff A (x t) i - ObeliskV6.Analysis.Games.meanPayoff A (x t))) t)
     (s t : ℝ) : ObeliskV6.Analysis.Games.potential p (x s) = ObeliskV6.Analysis.Games.potential p (x t)
   ```
-- `ObeliskV6.Analysis.Games.relEntropy_const` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Games.relEnt_const` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Analysis.Games.relEntropy_const {n : ℕ} (A : Fin n → Fin n → ℝ) (hA : ObeliskV6.Analysis.Games.ZeroSum A)
+  ObeliskV6.Analysis.Games.relEnt_const {n : ℕ} (A : Fin n → Fin n → ℝ) (hA : ObeliskV6.Analysis.Games.ZeroSum A)
     (p : Fin n → ℝ) (hp : ∀ (i : Fin n), ObeliskV6.Analysis.Games.payoff A p i = 0) (x : ℝ → Fin n → ℝ)
     (hx : ∀ (t : ℝ) (i : Fin n), 0 < x t i)
     (hflow :
@@ -23961,7 +23961,7 @@ Definitions locked: `ZeroSum`, `payoff`, `meanPayoff`, `relEntropy`, `potential`
         HasDerivAt (fun (s : ℝ) => x s i)
           (x t i * (ObeliskV6.Analysis.Games.payoff A (x t) i - ObeliskV6.Analysis.Games.meanPayoff A (x t))) t)
     (hp0 : ∀ (i : Fin n), 0 < p i) (s t : ℝ) :
-    ObeliskV6.Analysis.Games.relEntropy p (x s) = ObeliskV6.Analysis.Games.relEntropy p (x t)
+    ObeliskV6.Analysis.Information.Shannon.relEnt p (x s) = ObeliskV6.Analysis.Information.Shannon.relEnt p (x t)
   ```
 
 ### ObeliskV6.Analysis.Information.Shannon
@@ -23999,12 +23999,6 @@ Definitions locked: `relEnt`, `Stochastic`, `push`, `ent`, `rowTot`, `colTot`, `
   ObeliskV6.Analysis.Information.Shannon.relEnt_eq_zero_iff.{u_1} {ι : Type u_1} [Fintype ι] {p q : ι → ℝ}
     (hp : ∀ (i : ι), 0 < p i) (hq : ∀ (i : ι), 0 < q i) (htot : ∑ i : ι, p i = ∑ i : ι, q i) :
     ObeliskV6.Analysis.Information.Shannon.relEnt p q = 0 ↔ p = q
-  ```
-- `ObeliskV6.Analysis.Information.Shannon.relEnt_eq_games` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Analysis.Information.Shannon.relEnt_eq_games {n : ℕ} (p x : Fin n → ℝ) :
-    ObeliskV6.Analysis.Games.relEntropy p x = ObeliskV6.Analysis.Information.Shannon.relEnt p x
   ```
 - `ObeliskV6.Analysis.Information.Shannon.push_nonneg` (axioms: propext, Classical.choice, Quot.sound)
 
@@ -24978,4 +24972,41 @@ Definitions locked: `coordForm`, `avgForm`, `haarIntegrand`, `haarForm`, `formLa
               (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true 4) k v) m =
             0)
     (s : Obelisk.Readings.ProductChannel.Side) (i j : ℕ) : Obelisk.Readings.ProductChannel.validSite 4 s i j → v s i j = 0
+  ```
+
+### ObeliskV6.Analysis.Games.Kelly
+`ObeliskV6/Analysis/Games/Kelly.lean`
+Definitions locked: `growth`, `informedGrowth`.
+- `ObeliskV6.Analysis.Games.growth_gap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.growth_gap.{u_1} {ι : Type u_1} [Fintype ι] (p o b : ι → ℝ) (hp : ∀ (i : ι), 0 < p i)
+    (ho : ∀ (i : ι), 0 < o i) (hb : ∀ (i : ι), 0 < b i) :
+    ObeliskV6.Analysis.Games.growth p o p - ObeliskV6.Analysis.Games.growth p o b =
+      ObeliskV6.Analysis.Information.Shannon.relEnt p b
+  ```
+- `ObeliskV6.Analysis.Games.kelly_optimal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.kelly_optimal.{u_1} {ι : Type u_1} [Fintype ι] (p o b : ι → ℝ) (hp : ∀ (i : ι), 0 < p i)
+    (ho : ∀ (i : ι), 0 < o i) (hb : ∀ (i : ι), 0 < b i) (hps : ∑ i : ι, p i = 1) (hbs : ∑ i : ι, b i = 1) :
+    ObeliskV6.Analysis.Games.growth p o b ≤ ObeliskV6.Analysis.Games.growth p o p
+  ```
+- `ObeliskV6.Analysis.Games.kelly_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.kelly_unique.{u_1} {ι : Type u_1} [Fintype ι] (p o b : ι → ℝ) (hp : ∀ (i : ι), 0 < p i)
+    (ho : ∀ (i : ι), 0 < o i) (hb : ∀ (i : ι), 0 < b i) (hps : ∑ i : ι, p i = 1) (hbs : ∑ i : ι, b i = 1) :
+    ObeliskV6.Analysis.Games.growth p o b = ObeliskV6.Analysis.Games.growth p o p ↔ b = p
+  ```
+- `ObeliskV6.Analysis.Games.sideInfo_gain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.sideInfo_gain.{u_1, u_2} {I : Type u_1} {J : Type u_2} [Fintype I] [Fintype J] (P : I × J → ℝ)
+    (o : I → ℝ) (hP : ∀ (z : I × J), 0 < P z) (ho : ∀ (i : I), 0 < o i)
+    (hg : ObeliskV6.Analysis.Information.Shannon.grand P = 1) :
+    ObeliskV6.Analysis.Games.informedGrowth P o -
+        ObeliskV6.Analysis.Games.growth (ObeliskV6.Analysis.Information.Shannon.rowTot P) o
+          (ObeliskV6.Analysis.Information.Shannon.rowTot P) =
+      ObeliskV6.Analysis.Information.Shannon.sharedInfo P
   ```

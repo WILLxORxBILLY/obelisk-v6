@@ -1,5 +1,4 @@
 import Mathlib
-import ObeliskV6.Analysis.Games.Replicator
 
 /-!
 # Shannon on finite sets: relative entropy, data processing, shared information, and the loss
@@ -17,8 +16,8 @@ information between the two readings.
 Proved (sections 1, 2, 4 restate the archive module `ObeliskV6/Analysis/V1/HiddenInformation.lean`
 §§1, 2, 4 live, on finite types rather than on the v1 geometry; the proofs follow the archive's):
 1. `relEnt_nonneg`, `relEnt_eq_zero_iff`: Gibbs's inequality and its equality case.
-   `relEnt_eq_games`: the relative entropy conserved by the zero-sum replicator
-   (`ObeliskV6.Analysis.Games.relEntropy`) is `relEnt`, by definition.
+   It is the relative entropy the zero-sum replicator conserves
+   (`ObeliskV6.Analysis.Games.relEnt_const`).
 2. `relEnt_push_le`: **data processing.** A stochastic map never raises relative entropy.
 3. `ent`: Shannon entropy `Σ −p log p` (`Real.negMulLog`); `relEnt_eq_ent_sub` when the reference
    is constant on the places where it is used.
@@ -122,11 +121,6 @@ theorem relEnt_eq_zero_iff {p q : ι → ℝ} (hp : ∀ i, 0 < p i) (hq : ∀ i,
   · rintro rfl
     unfold relEnt
     exact Finset.sum_eq_zero fun i _ => by rw [div_self (hp i).ne', Real.log_one, mul_zero]
-
-/-- The relative entropy of the Games lane's replicator module is this one: the replicator's
-conserved quantity (`Games.relEntropy_const`) is `relEnt`. -/
-theorem relEnt_eq_games {n : ℕ} (p x : Fin n → ℝ) :
-    ObeliskV6.Analysis.Games.relEntropy p x = relEnt p x := rfl
 
 end Gibbs
 
