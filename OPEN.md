@@ -1055,6 +1055,20 @@ Next:
   (`no_order_preserving_root`; witness `(−1/4, 1, 1, −1/4)`, `hawk_dove_witness`). It needs `κ < 0`
   (the game's cross-ratio `χ = p/q < 0` with the interior point stable) and a payoff scale; the
   three-strategy case (rock–paper–scissors, which conserves `x₁ x₂ x₃`) is not done here.
+- **Proved in Lean core (`Obelisk.Readings.Dynamics.Closure`): exact reduction and its obstruction.**
+  A reading `R` with lift `J` (`R J = 1`, `P = J R`) closes under an operation `Φ` (`R Φ = M R`)
+  exactly when `R Φ = R Φ J R` (`closes_iff_obstruction`), which is the obstruction
+  `Ω = P Φ (1 − P)` read through `R` (`obstruction_through_R`); `P Φ = P Φ P` implies it
+  (`closes_of_exact`). For the pooling of a partition it is Kemeny–Snell lumpability
+  (`closes_pool_iff_lumpable`), and closing under each allowed operation gives closing under every
+  composite (`closes_word`). An indivisible process on `n` readings is not the powers of any table on
+  those readings (`indivisible_not_chain`), so it needs more classical states than readings; the
+  quarter-turn's shadow at full contrast is no two-state chain and is the reading of the four-state
+  cycle (`twoCell_memory`). The first memory threshold is attained: the triangle
+  `(−1, −1), (1, −1/3), (−1/3, 1)` holds the diamond of the four preparations `±X, ±Z` at contrast
+  `2/3` (`triangle_holds_diamond`). Not yet proved: no triangle holds it above `2/3`; the
+  quarter-turn's four-state threshold `1/√3` (the three-state spectral region); two reflections
+  needing arbitrarily many states together.
 - **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
   exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
   `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every
@@ -1627,6 +1641,14 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   `1/2, 1/2, 1, 1, 4` on `S³, L(3,1), ℝP³, S¹ × S², T³` and never `2`
   (`Bridges.SpinBoundary.surface_ratio`). What is true: the surface's square is a sum over the
   condensation defect's surfaces with `|H₂(M₃, ℤ/2)|` terms.
+- **A fusion rule forcing memory between operations.** A fusion rule among channels does not by
+  itself force any state to be kept between uses: each use can run on a fresh resource that is then
+  discarded, and every fusion identity still holds. Witness, exact: the normalised Ising algebra as
+  stochastic tables on four states, `G² = 1`, `G D = D G = D`, `D² = (1 + G)/2`, `D` not invertible,
+  `1, G, D` independent; the process `1, D, D²` is divisible, joined by `D` itself
+  (`Readings.Dynamics.Closure.ising_stochastic`, `ising_independent`, `ising_divides`). The boundary
+  it draws: memory needs a statement about what is retained between operations (and, for
+  indivisibility, the signs of the operation, `Bridges.DefectShadow`), not a fusion rule.
 - **⟨XZ⟩ as a Lagrangian of the quadratic function.** With the refinement `q(a) = ω(a, a)` that
   `ω` gives, `⟨XZ⟩` is not a Lagrangian: `q(XZ) = 1/2` (`Bridges.OneFormSandwich.quadratic_lagrangians`).
   What is true: it is Lagrangian for the linking pairing `χ` (`chi_lagrangians`) and is the spin

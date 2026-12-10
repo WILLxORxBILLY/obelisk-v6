@@ -29,6 +29,7 @@ import Guardrails.Obelisk.Readings.ConeReductions
 import Guardrails.Obelisk.Readings.ConeSpectralPBH
 import Guardrails.Obelisk.Readings.Counterexamples
 import Guardrails.Obelisk.Readings.Distance
+import Guardrails.Obelisk.Readings.Dynamics.Closure
 import Guardrails.Obelisk.Readings.Dynamics.Divisible
 import Guardrails.Obelisk.Readings.Dynamics.FoldMemory
 import Guardrails.Obelisk.Readings.Dynamics.Lumpable

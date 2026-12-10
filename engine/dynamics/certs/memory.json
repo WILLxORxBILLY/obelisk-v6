@@ -1,0 +1,44 @@
+{
+ "triangle_at_2_3": true,
+ "square_holds_at_1": true,
+ "grid_triangles_at_2_3": 4,
+ "grid_triangles_above": 0,
+ "quarter_turn": [
+  {
+   "r": "1/4",
+   "four_state_stochastic": true,
+   "eigenvalue_ir": true,
+   "three_states_possible": true
+  },
+  {
+   "r": "1/2",
+   "four_state_stochastic": true,
+   "eigenvalue_ir": true,
+   "three_states_possible": true
+  },
+  {
+   "r": "4/7",
+   "four_state_stochastic": true,
+   "eigenvalue_ir": true,
+   "three_states_possible": true
+  },
+  {
+   "r": "3/5",
+   "four_state_stochastic": true,
+   "eigenvalue_ir": true,
+   "three_states_possible": false
+  },
+  {
+   "r": "3/4",
+   "four_state_stochastic": true,
+   "eigenvalue_ir": true,
+   "three_states_possible": false
+  },
+  {
+   "r": "1",
+   "four_state_stochastic": true,
+   "eigenvalue_ir": true,
+   "three_states_possible": false
+  }
+ ]
+}

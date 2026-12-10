@@ -111,6 +111,7 @@ import Obelisk.Readings.Games.Linking
 import Obelisk.Readings.Games.Cubic
 import Obelisk.Readings.Dynamics.Selection
 import Obelisk.Readings.Games.Hypergraph
+import Obelisk.Readings.Dynamics.Closure
 -- The core-only layers of ObeliskV6: with them, `import Obelisk` gives the whole core package.
 import ObeliskV6.Sums
 import ObeliskV6.Cocycles.Loop

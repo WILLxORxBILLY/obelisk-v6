@@ -77,6 +77,13 @@ def main():
     assert sp == json.loads((HERE / "certs" / "shared_port_shadow.json").read_text()), "shared_port differs"
     assert all(r["divisible"] == r["x_nondecreasing"] for r in sp)
     assert any(r["divisible"] for r in sp) and any(not r["divisible"] for r in sp)
+    import memory as MEM
+    mem = MEM.certificate()
+    assert mem == json.loads((HERE / "certs" / "memory.json").read_text()), "memory certificate differs"
+    assert mem["triangle_at_2_3"] and mem["grid_triangles_above"] == 0
+    for r in mem["quarter_turn"]:
+        assert r["four_state_stochastic"] and r["eigenvalue_ir"]
+        assert r["three_states_possible"] == (F(r["r"]) ** 2 <= F(1, 3))
     print(f"engine/dynamics: OK ({len(cases)} divider cases, {len(rates)} escape-rate rows, exact)")
 
 
