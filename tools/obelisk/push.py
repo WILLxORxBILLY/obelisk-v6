@@ -104,7 +104,8 @@ def catch_up():
 
 
 def run(argv):
-    if "--dry-run" in argv:
+    # OBELISK_PUSH_LOCK_HELD=1: the caller already holds the lock, so it is not taken or released here.
+    if "--dry-run" in argv or os.environ.get("OBELISK_PUSH_LOCK_HELD") == "1":
         return attempt(argv)
     d = take_lock()
     try:

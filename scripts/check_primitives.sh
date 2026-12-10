@@ -4,7 +4,7 @@
 # sign-off, 9 Dec 2026). This script fails if it differs from
 # scripts/primitives.sha256. Changing the lock is the owner's decision.
 # The file is compiled by `lake build` (library Obelisk); its definitions are also locked in
-# Guardrails/Obelisk.lean.
+# Guardrails/Obelisk/Primitives.lean.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 want="$(cut -d' ' -f1 scripts/primitives.sha256)"

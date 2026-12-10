@@ -4,7 +4,9 @@
   python3 scripts/compare_guards.py <old tree> [<new tree>]
 
 Each tree is a checkout of this repository (the new one defaults to this one). A guard entry is
-the text Lean printed (`/-- info: ... -/`), the command and the name. An entry belongs to the
+the text Lean printed (`/-- info: ... -/`), the command and the name. The guard files of a tree
+are read wherever they are under `Guardrails/`, so a tree with one guard file for each layer
+can be compared with a tree with one for each module. An entry belongs to the
 archive when its name is in namespace `ObeliskV1`, `ObeliskV3` or `ObeliskV3M`. Prints the
 counts, compares the two multisets of archive entries, and lists every live entry that is only
 in one tree. Exit 0 if the archive entries are identical, 2 if not. No build needed.
@@ -16,7 +18,7 @@ ARCHIVE_NAMESPACES = ("ObeliskV1", "ObeliskV3", "ObeliskV3M")
 
 
 def entries(tree):
-    files = sorted((tree / "Guardrails").glob("*.lean")) + \
+    files = sorted((tree / "Guardrails").rglob("*.lean")) + \
         sorted((tree / "archive" / "ArchiveGuardrails").glob("*.lean"))
     out, n_marks = [], 0
     for f in files:

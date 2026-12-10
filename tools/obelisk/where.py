@@ -1,4 +1,4 @@
-"""Say where a new module belongs: its folder, its root file and its guard file."""
+"""Say where a new module belongs: its folder, its root file and its own guard file."""
 import re
 
 from . import config
@@ -25,7 +25,7 @@ def describe(area):
     example = f"{lib}.{area}.Name" if lib != area else f"{lib}.Name"
     print(f"folder:     {folder}")
     print(f"root file:  {lib}.lean  (must import the module)")
-    print(f"guard file: {config.guard_file_of(example)}")
+    print(f"guard file: {config.guard_file_of(example)}  (its own; `land` makes it)")
     for n in notes:
         print(f"note:       {n}")
     print(f"land it:    python3 -m tools.obelisk land {example} --rebase")

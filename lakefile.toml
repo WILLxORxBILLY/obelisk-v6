@@ -28,13 +28,13 @@ name = "Obelisk"
 [[lean_lib]]
 name = "ObeliskV6"
 
-# Kernel-level guard: built by default. Guardrails.lean and Guardrails/<Layer>.lean
-# import the root's layers; nothing in the root imports them.
+# Kernel-level guard: built by default. One guard file for each module, at the mirror of its
+# path under Guardrails/; Guardrails.lean imports them all. Nothing in the root imports them.
 [[lean_lib]]
 name = "Guardrails"
 
 # Dependency smoke test (test/Smoke/): shows that Physlib and its Mathlib resolve and build.
-# Not a result and not a layer. `Guardrails/Smoke.lean` imports it, so the default build
+# Not a result and not a layer. `Guardrails/Smoke/Wick.lean` imports it, so the default build
 # reaches it; `lake test` builds it alone.
 [[lean_lib]]
 name = "Smoke"

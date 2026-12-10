@@ -7,8 +7,10 @@ stack of layers. A module in one layer may import
 only its own layer and the layers before it. A layer marked core-only may
 import nothing outside the root except Lean core (`Init`, `Std`, `Lean`), so
 "Lean core only" is a checked property of the layer, not a sentence in a file
-header. Every module is imported by its layer's file in `Guardrails/`, and every public
-theorem and definition in it has its own entry there.
+header. Every module has exactly one guard file, at the mirror of its path under `Guardrails/`
+(`Guardrails/ObeliskV6/Fusion/Ising.lean` for `ObeliskV6.Fusion.Ising`). That guard file imports
+its module, every public theorem and definition of the module has its own entry in it, there is
+no guard file without a module, and `Guardrails.lean` imports exactly the guard files.
 
 The archive (`archive/`, its own Lake package) is outside the layers. It is checked here to
 import only Mathlib and its own modules, to be reached whole from its root file, and to have a
@@ -41,7 +43,7 @@ MAY_IMPORT_PRIM = config.MAY_IMPORT_BASE
 # Not layers: nothing in a layer may import these.
 OUTSIDE = config.OUTSIDE
 CORE = config.LEAN_CORE
-GUARD = config.GUARD_LIB   # Guardrails.lean and Guardrails/<Layer>.lean; imported by nothing
+GUARD = config.GUARD_LIB   # Guardrails.lean and one guard file for each module; imported by nothing
 TEST = config.TEST_LIB     # the dependency smoke test, under config.TEST_DIR; not a layer
 ARCHIVE, AGUARD = config.ARCHIVE_LIB, config.ARCHIVE_GUARD_LIB  # the archive package's libraries
 
@@ -211,73 +213,77 @@ def main(repo: pathlib.Path) -> int:
     for mod in sorted(set(mods) - seen):
         bad.append(f"{mod}: not imported from {ROOT}.lean, so it is never built or kernel-checked")
 
-    # Guardrails: one file for each layer, importing only that layer; nothing unguarded.
-    guarded = set()
-    for f in sorted((repo / GUARD).glob("*.lean")) if (repo / GUARD).is_dir() else []:
-        a = f.stem
-        imports = IMPORT.findall(strip(f.read_text()))
-        if a == PRIM:
-            for imp in imports:
-                if top(imp) != PRIM:
-                    bad.append(f"{GUARD}.{a}: imports {imp}; it may import only {PRIM}.* modules")
-                guarded.add(imp)
+    # Guardrails: one guard file for each module, at the mirror of the module's path.
+    tdir = repo / config.TEST_DIR
+    tmods = {".".join(g.relative_to(tdir).with_suffix("").parts)
+             for g in sorted((tdir / TEST).rglob("*.lean"))}
+    if not tmods:
+        bad.append(f"{config.TEST_DIR}/{TEST}/: the folder is missing or holds no .lean file")
+    # The modules that need a guard file: all but the two root files. The smoke test's modules
+    # too, so that the default build reaches them; they are not results.
+    live = {m for m in mods if area(m) is not None} | {m for m in pmods if m != PRIM} | tmods
+    fix = "python3 -m tools.obelisk guardgen"
+    gfiles = config.guard_files(repo)
+    gtext = {}
+    for g in gfiles:
+        mod = config.guarded_module_of(g)
+        if mod not in live:
+            if "/" not in g[len(GUARD) + 1:]:
+                bad.append(f"{g}: a guard file for a whole layer; each module has its own guard "
+                           f"file now. Run python3 scripts/split_guards.py to split it")
+            else:
+                bad.append(f"{g}: a guard file with no module: {mod} does not exist "
+                           f"(the guard file of a module is at the mirror of its path)")
             continue
-        if a == TEST:
-            # The smoke test's guard file imports only the smoke test, and all of it.
-            tdir = repo / config.TEST_DIR
-            tmods = {".".join(g.relative_to(tdir).with_suffix("").parts)
-                     for g in sorted((tdir / TEST).rglob("*.lean"))}
-            if not tmods:
-                bad.append(f"{config.TEST_DIR}/{TEST}/: the folder is missing or holds no .lean file")
-            for imp in imports:
-                if imp not in tmods:
-                    bad.append(f"{GUARD}.{a}: imports {imp}; it may import only the modules "
-                               f"under {config.TEST_DIR}/{TEST}/")
-            for m in sorted(tmods - set(imports)):
-                bad.append(f"{m}: not imported by {GUARD}/{TEST}.lean, so it is never built")
-            continue
-        if a not in ORDER and a not in OUTSIDE:
-            bad.append(f"{GUARD}.{a}: '{a}' is not a declared layer")
+        gtext[mod] = (repo / g).read_text()
+        imports = IMPORT.findall(strip(gtext[mod]))
+        if mod not in imports:
+            bad.append(f"{g}: does not import its module {mod}, so it locks nothing of it")
         for imp in imports:
-            if top(imp) != ROOT or area(imp) != a:
-                bad.append(f"{GUARD}.{a}: imports {imp}; it may import only {ROOT}.{a} modules")
-            guarded.add(imp)
-    for mod in sorted(m for m in mods if area(m) is not None and m not in guarded):
-        bad.append(f"{mod}: not imported by {GUARD}/{area(mod)}.lean, so nothing locks its results")
-    for mod in sorted(m for m in pmods if m != PRIM and m not in guarded):
-        bad.append(f"{mod}: not imported by {GUARD}/{PRIM}.lean, so nothing locks its results")
-    # Every public declaration of a guarded module has its own entry in that guard file: a
+            if imp != mod:
+                bad.append(f"{g}: imports {imp}; the guard file of {mod} imports only {mod}")
+    for mod in sorted(live - set(gtext)):
+        g = config.guard_file_of(mod)
+        if g is None:
+            continue  # not in a declared layer: reported above
+        if not (repo / g).is_file():
+            bad.append(f"{mod}: no guard file at {g}, so nothing locks its results; run {fix} {mod}")
+    # Every public declaration of a module has its own entry in the module's guard file: a
     # theorem its `#print axioms` and `#check`, a definition its `#print` (or `#print equations`).
     # Read from the source with guardgen's parser, so a declaration it cannot read is a violation
     # too. Not covered: `instance`, and anything a macro or `deriving` generates.
-    n_decl, gtext = 0, {}
-    for mod in sorted(m for m in set(mods) | set(pmods) if m in guarded):
-        layer = PRIM if top(mod) == PRIM else area(mod)
-        if layer in OUTSIDE:
-            continue  # the smoke test is not a result
-        if layer not in gtext:
-            gtext[layer] = (repo / GUARD / f"{layer}.lean").read_text()
+    n_decl = 0
+    for mod in sorted(m for m in gtext if m not in tmods):  # the smoke test is not a result
+        if area(mod) in OUTSIDE and top(mod) == ROOT:
+            continue
         src = mod.replace(".", "/") + ".lean"
         found, unread = decls(repo / src)
         for ln, line in unread:
             bad.append(f"{src}:{ln}: a declaration in a form the guard check does not read: {line}")
         for kind, full in found:
             n_decl += 1
-            for cmd in missing(kind, full, gtext[layer]):
-                bad.append(f"{full} ({kind}, {src}): no `{cmd}` entry in {GUARD}/{layer}.lean; "
-                           f"run scripts/guardgen.py {GUARD}/{layer}.lean {mod}")
-    agg = repo / f"{GUARD}.lean"
+            for cmd in missing(kind, full, gtext[mod]):
+                bad.append(f"{full} ({kind}, {src}): no `{cmd}` entry in "
+                           f"{config.guard_file_of(mod)}; run {fix} {mod}")
+    agg = repo / config.GUARD_AGGREGATOR
     if agg.exists():
-        want = sorted(f"{GUARD}.{f.stem}" for f in (repo / GUARD).glob("*.lean"))
-        got = sorted(IMPORT.findall(strip(agg.read_text())))
-        if got != want:
-            bad.append(f"{GUARD}: must import exactly {want}, found {got}")
+        want = {config.module_of(g) for g in gfiles}
+        got = IMPORT.findall(strip(agg.read_text()))
+        for m in sorted(want - set(got)):
+            bad.append(f"{config.GUARD_AGGREGATOR}: does not import {m}, so the guard file "
+                       f"{m.replace('.', '/')}.lean is never built; run {fix} with its module, "
+                       f"or python3 scripts/split_guards.py")
+        for m in sorted(set(got) - want):
+            bad.append(f"{config.GUARD_AGGREGATOR}: imports {m}, which is not a guard file")
+        for m in sorted({m for m in got if got.count(m) > 1}):
+            bad.append(f"{config.GUARD_AGGREGATOR}: imports {m} more than once")
 
     n_arch, n_adecl = archive(repo, bad)
 
     print(f"layers: {PRIM}: {len(pmods)} modules (core-only)")
     print(f"layers: {ROOT}: {len(mods)} modules; order " + " -> ".join(n for n, _ in LAYERS))
-    print(f"layers: {GUARD}: {n_decl} public declarations read from the source")
+    print(f"layers: {GUARD}: {len(gfiles)} guard files, one for each module; {n_decl} public "
+          f"declarations read from the source")
     print(f"layers: {config.ARCHIVE_DIR}/ ({ARCHIVE}): {n_arch} modules, {n_adecl} public "
           f"declarations; imports only {', '.join(config.ARCHIVE_MAY_IMPORT)} and its own modules")
     for b in bad:

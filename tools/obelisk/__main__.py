@@ -5,7 +5,7 @@
   gate full                        everything for the live package; ends `check: ALL PASSED`
   gate archive                     build and check the archive package (archive/)
   where [<Module> | <layer> | <words>]   the folder and guard file a new module belongs in
-  guardgen <Module> [...]          append guard entries to each module's guard file
+  guardgen <Module> [...]          write guard entries into each module's own guard file
   packages                         toolchain files, option blocks and shared revisions of the packages
   paths --check | --write          tracked paths that documents and scripts name
   vocab [--verbose]                count retired words in the prose (warning only)

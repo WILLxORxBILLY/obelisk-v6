@@ -16,8 +16,11 @@ BASE_LIB = "Obelisk"
 READINGS = "Readings"
 # The layered library. Root file: ObeliskV6.lean.
 LAYERED_LIB = "ObeliskV6"
-# The guard library: Guardrails.lean and Guardrails/<Layer>.lean. Nothing imports it.
+# The guard library. One guard file for each module, at the mirror path: the guard file of
+# `ObeliskV6.Fusion.Ising` is Guardrails/ObeliskV6/Fusion/Ising.lean. Guardrails.lean imports
+# every one of them and is generated. Nothing imports the guard library.
 GUARD_LIB = "Guardrails"
+GUARD_AGGREGATOR = "Guardrails.lean"
 
 Layer = namedtuple("Layer", "name core_only about")
 
@@ -39,7 +42,7 @@ MAY_IMPORT_BASE = {"Bridges", "Analysis"}
 # Folders of the layered library that are not layers: no layer may import them. None today.
 OUTSIDE = set()
 # The dependency smoke test: a library of the root package, in its own folder. Not a result and
-# not a layer; it may import Physlib and Mathlib. `Guardrails/Smoke.lean` imports it.
+# not a layer; it may import Physlib and Mathlib. Its guard files are under Guardrails/Smoke/.
 TEST_LIB = "Smoke"
 TEST_DIR = "test"
 LEAN_CORE = ("Init", "Std", "Lean")
@@ -120,18 +123,30 @@ def area_of(module):
 
 
 def guard_file_of(module):
-    """Path (from the repo root) of the guard file that locks a module's results, or None."""
+    """Path (from the repo root) of the guard file that locks a module's results, or None. It is
+    the mirror path: GUARD_LIB/<the module's own path>."""
     if module.split(".")[0] == TEST_LIB:
-        return f"{GUARD_LIB}/{TEST_LIB}.lean"
+        return f"{GUARD_LIB}/{source_of(module)}" if "." in module else None
     area = area_of(module)
     if area is None or (area != BASE_LIB and area not in layer_names() and area not in OUTSIDE):
         return None
-    return f"{GUARD_LIB}/{area}.lean"
+    return f"{GUARD_LIB}/{source_of(module)}"
 
 
 def guard_module_of(module):
     path = guard_file_of(module)
     return path[:-len(".lean")].replace("/", ".") if path else None
+
+
+def guarded_module_of(guard_path):
+    """The module a guard file is for, from the guard file's path given from the repo root."""
+    return module_of(str(guard_path)[len(GUARD_LIB) + 1:])
+
+
+def guard_files(repo=None):
+    """Every guard file of the live package, as paths from the repo root, sorted."""
+    repo = pathlib.Path(repo) if repo else REPO
+    return sorted(f.relative_to(repo).as_posix() for f in (repo / GUARD_LIB).rglob("*.lean"))
 
 
 def root_file_of(module):

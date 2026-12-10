@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Append guard entries for whole modules to a guard file, from Lean's own output.
+"""Write the guard entries of whole modules, from Lean's own output.
 
-  python3 scripts/guardgen.py Guardrails/Obelisk.lean Obelisk.Readings.Foo Obelisk.Bar ...
+  python3 scripts/guardgen.py Obelisk.Readings.Foo ObeliskV6.Fusion.Bar ...
 
-The logic lives in `tools/obelisk/guardgen.py`; this path is kept for the command above and for
-`scripts/layers.py`, which reads declarations with the same `decls` and `missing`. To let the
-tool pick the guard file from the module's layer: python3 -m tools.obelisk guardgen <Module> ...
+Each module has its own guard file, `Guardrails/<the module's path>.lean`; it is made if it is
+not there, and its import line is added to `Guardrails.lean`. The older call form
+`python3 scripts/guardgen.py Guardrails/<Layer>.lean <Module> ...` is still accepted: the guard
+file argument is ignored, with a note. For the archive, which keeps one guard file for each
+part, from `archive/`: python3 ../scripts/guardgen.py ArchiveGuardrails/<part>.lean <Module> ...
+
+The logic lives in `tools/obelisk/guardgen.py`; this path is kept for the commands above and for
+`scripts/layers.py`, which reads declarations with the same `decls` and `missing`.
+Same as: python3 -m tools.obelisk guardgen <Module> ...
 """
 import pathlib, sys
 

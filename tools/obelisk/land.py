@@ -7,9 +7,12 @@ In order:
   1. add `import <Module>` to the library's root file if it is missing;
   2. check the layer order;
   3. `lake build` the modules;
-  4. append the missing guard entries to each module's guard file;
+  4. write the missing guard entries into each module's own guard file (made if it is not
+     there) and its import line into Guardrails.lean;
   5. regenerate WALL.md;
   6. run the fast gate (which builds the guard files that changed).
+
+A landing adds one guard file for each new module and edits no guard file of another module.
 
 It stops at the first step that fails and says which. It does not commit or push: when it ends
 `land: DONE`, run `bash scripts/check.sh`, then commit.
@@ -62,9 +65,6 @@ def run(args):
             problems.append(f"{m} is not a module of a declared layer")
         elif not (config.REPO / config.source_of(m)).is_file():
             problems.append(f"{config.source_of(m)} does not exist")
-        elif not (config.REPO / config.guard_file_of(m)).is_file():
-            problems.append(f"{config.guard_file_of(m)} does not exist; a new guard file is made "
-                            f"by hand, with its header, and added to {config.GUARD_LIB}.lean")
     if problems:
         return stop("the module names", "; ".join(problems))
 
@@ -88,9 +88,7 @@ def run(args):
         print("land: the violations above are missing guard entries; the next steps write them")
     if gate.sh("lake", "build", *mods) != 0:
         return stop("lake build", "the modules do not build")
-    groups, failures = guardgen.group_by_guard_file(mods)
-    for g, ms in groups.items():
-        failures += guardgen.generate(config.REPO / g, ms)
+    failures = guardgen.generate_modules(mods)
     if guardgen.report(failures):
         return stop("the guard entries", f"{len(failures)} failure(s), listed above")
     if gate.sh("python3", "scripts/wall.py") != 0:

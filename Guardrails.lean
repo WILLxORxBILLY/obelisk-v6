@@ -1,13 +1,179 @@
-import Guardrails.Obelisk
-import Guardrails.Sums
-import Guardrails.Cocycles
-import Guardrails.Forms
-import Guardrails.Fusion
-import Guardrails.Tables
-import Guardrails.Cited
-import Guardrails.Bridges
-import Guardrails.Analysis
-import Guardrails.Smoke
+import Guardrails.Obelisk.Apex
+import Guardrails.Obelisk.BandInversion
+import Guardrails.Obelisk.BaseNorm
+import Guardrails.Obelisk.Contraction
+import Guardrails.Obelisk.DomainBoundary
+import Guardrails.Obelisk.DualNorms
+import Guardrails.Obelisk.EndpointGains
+import Guardrails.Obelisk.EndpointKernel
+import Guardrails.Obelisk.Geometry
+import Guardrails.Obelisk.ImpliedBoundary
+import Guardrails.Obelisk.Pairs
+import Guardrails.Obelisk.Plaquette
+import Guardrails.Obelisk.Primitives
+import Guardrails.Obelisk.Readings.ArchimedesChart
+import Guardrails.Obelisk.Readings.BandIdentity
+import Guardrails.Obelisk.Readings.BlindEvolution
+import Guardrails.Obelisk.Readings.BlochHalfBall
+import Guardrails.Obelisk.Readings.Block
+import Guardrails.Obelisk.Readings.Ceiling
+import Guardrails.Obelisk.Readings.CellPermanent
+import Guardrails.Obelisk.Readings.CellRadical
+import Guardrails.Obelisk.Readings.CellTouching
+import Guardrails.Obelisk.Readings.CliffordCube
+import Guardrails.Obelisk.Readings.ConeJointPBH
+import Guardrails.Obelisk.Readings.ConePBHClosure
+import Guardrails.Obelisk.Readings.ConeReductions
+import Guardrails.Obelisk.Readings.ConeSpectralPBH
+import Guardrails.Obelisk.Readings.Counterexamples
+import Guardrails.Obelisk.Readings.Distance
+import Guardrails.Obelisk.Readings.Dynamics.Divisible
+import Guardrails.Obelisk.Readings.Dynamics.FoldMemory
+import Guardrails.Obelisk.Readings.Dynamics.Lumpable
+import Guardrails.Obelisk.Readings.Dynamics.PooledReading
+import Guardrails.Obelisk.Readings.EdgeParity
+import Guardrails.Obelisk.Readings.EqualHalfGrid
+import Guardrails.Obelisk.Readings.FiniteTransport
+import Guardrails.Obelisk.Readings.FoldKernel
+import Guardrails.Obelisk.Readings.FortyFive
+import Guardrails.Obelisk.Readings.Games.Bayes
+import Guardrails.Obelisk.Readings.Games.Cochains
+import Guardrails.Obelisk.Readings.Games.MeasureGuess
+import Guardrails.Obelisk.Readings.Games.Split
+import Guardrails.Obelisk.Readings.Games.Swap
+import Guardrails.Obelisk.Readings.Games.Tables
+import Guardrails.Obelisk.Readings.Games.TwoPort
+import Guardrails.Obelisk.Readings.Hierarchy
+import Guardrails.Obelisk.Readings.Information.SeamCells
+import Guardrails.Obelisk.Readings.InteriorGradients
+import Guardrails.Obelisk.Readings.IntervalCochains
+import Guardrails.Obelisk.Readings.JointReading
+import Guardrails.Obelisk.Readings.Locality
+import Guardrails.Obelisk.Readings.MatrixChart
+import Guardrails.Obelisk.Readings.MeridianSymmetry
+import Guardrails.Obelisk.Readings.MirrorCoupling
+import Guardrails.Obelisk.Readings.MirrorQuotient
+import Guardrails.Obelisk.Readings.NonInvertibility
+import Guardrails.Obelisk.Readings.NullPermanent
+import Guardrails.Obelisk.Readings.Observability
+import Guardrails.Obelisk.Readings.Obstructions
+import Guardrails.Obelisk.Readings.PairFold
+import Guardrails.Obelisk.Readings.Pairing.CellSites
+import Guardrails.Obelisk.Readings.Pairing.Chain
+import Guardrails.Obelisk.Readings.Pairing.FMove
+import Guardrails.Obelisk.Readings.Pairing.LocalityCounterexamples
+import Guardrails.Obelisk.Readings.Pairing.Locked
+import Guardrails.Obelisk.Readings.Pairing.Majorana
+import Guardrails.Obelisk.Readings.Pairing.NoGate
+import Guardrails.Obelisk.Readings.Pairing.NoLink
+import Guardrails.Obelisk.Readings.Pairing.PairingCounterexamples
+import Guardrails.Obelisk.Readings.Pairing.PairingSpectator
+import Guardrails.Obelisk.Readings.Pairing.Pairings
+import Guardrails.Obelisk.Readings.Pairing.PauliInstance
+import Guardrails.Obelisk.Readings.Pairing.SignOdd
+import Guardrails.Obelisk.Readings.Pairing.SingletBridge
+import Guardrails.Obelisk.Readings.Pairing.SupportApplied
+import Guardrails.Obelisk.Readings.Pairing.ValueSites
+import Guardrails.Obelisk.Readings.Pairing.ValueWindow
+import Guardrails.Obelisk.Readings.PermanentCone
+import Guardrails.Obelisk.Readings.PermanentLevel
+import Guardrails.Obelisk.Readings.ProductChannel
+import Guardrails.Obelisk.Readings.ReturnedArrival
+import Guardrails.Obelisk.Readings.RingChains
+import Guardrails.Obelisk.Readings.ScaleCone
+import Guardrails.Obelisk.Readings.SealedApex
+import Guardrails.Obelisk.Readings.SealedJordan
+import Guardrails.Obelisk.Readings.SetpointPairing
+import Guardrails.Obelisk.Readings.SetpointSignal
+import Guardrails.Obelisk.Readings.SlopeMetric
+import Guardrails.Obelisk.Readings.SmoothFold
+import Guardrails.Obelisk.Readings.Spectator
+import Guardrails.Obelisk.Readings.SurfaceReading
+import Guardrails.Obelisk.Readings.VolumeLaws
+import Guardrails.Obelisk.Readings.Walk
+import Guardrails.Obelisk.Recovery
+import Guardrails.Obelisk.ScaleGauge
+import Guardrails.Obelisk.SlopeFamily
+import Guardrails.Obelisk.SlopeOne
+import Guardrails.Obelisk.SwapFields
+import Guardrails.Obelisk.Symmetry
+import Guardrails.Obelisk.ThreeOrders
+import Guardrails.ObeliskV6.Analysis.Bethe
+import Guardrails.ObeliskV6.Analysis.BetheBlock
+import Guardrails.ObeliskV6.Analysis.BetheCited
+import Guardrails.ObeliskV6.Analysis.BetheCycle
+import Guardrails.ObeliskV6.Analysis.BetheN
+import Guardrails.ObeliskV6.Analysis.FoldBit
+import Guardrails.ObeliskV6.Analysis.Games.Replicator
+import Guardrails.ObeliskV6.Analysis.Information.Shannon
+import Guardrails.ObeliskV6.Analysis.KrylovPBH
+import Guardrails.ObeliskV6.Analysis.KrylovPBHSmall
+import Guardrails.ObeliskV6.Analysis.LogBarrier
+import Guardrails.ObeliskV6.Analysis.Substrate.AutDimension
+import Guardrails.ObeliskV6.Analysis.Substrate.BoundarySymmetry
+import Guardrails.ObeliskV6.Analysis.Substrate.BoundarySymmetryAverage
+import Guardrails.ObeliskV6.Analysis.Substrate.Circular
+import Guardrails.ObeliskV6.Analysis.Substrate.Dual
+import Guardrails.ObeliskV6.Analysis.Substrate.Form
+import Guardrails.ObeliskV6.Analysis.Substrate.FormalReality
+import Guardrails.ObeliskV6.Analysis.Substrate.Metric
+import Guardrails.ObeliskV6.Analysis.Substrate.Necessity
+import Guardrails.ObeliskV6.Analysis.Substrate.PairingHalfTurn
+import Guardrails.ObeliskV6.Analysis.Substrate.PairingInfinite
+import Guardrails.ObeliskV6.Analysis.Substrate.PairingInvariants
+import Guardrails.ObeliskV6.Analysis.Substrate.PairingMirrors
+import Guardrails.ObeliskV6.Analysis.Substrate.PairingOrder
+import Guardrails.ObeliskV6.Analysis.Substrate.PairingSpace
+import Guardrails.ObeliskV6.Analysis.Substrate.Polarity
+import Guardrails.ObeliskV6.Analysis.Substrate.PrimitivesBridge
+import Guardrails.ObeliskV6.Analysis.Substrate.Quadratic
+import Guardrails.ObeliskV6.Analysis.Substrate.RevolutionVolumes
+import Guardrails.ObeliskV6.Analysis.Substrate.Setpoints
+import Guardrails.ObeliskV6.Analysis.Substrate.Spectral
+import Guardrails.ObeliskV6.Analysis.Substrate.SpinFactor
+import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
+import Guardrails.ObeliskV6.Bridges.CellKernel
+import Guardrails.ObeliskV6.Bridges.DefectShadow
+import Guardrails.ObeliskV6.Bridges.Exchange
+import Guardrails.ObeliskV6.Bridges.FusionRings
+import Guardrails.ObeliskV6.Bridges.Information.ChiSquare
+import Guardrails.ObeliskV6.Bridges.Information.EntropicOrder
+import Guardrails.ObeliskV6.Bridges.IsingExchange
+import Guardrails.ObeliskV6.Bridges.KramersWannierSeams
+import Guardrails.ObeliskV6.Bridges.Meridian
+import Guardrails.ObeliskV6.Bridges.MirrorFusion
+import Guardrails.ObeliskV6.Bridges.PermanentBridge
+import Guardrails.ObeliskV6.Bridges.PlanarCode
+import Guardrails.ObeliskV6.Bridges.TwoCategory
+import Guardrails.ObeliskV6.Bridges.TwoCategoryDatum
+import Guardrails.ObeliskV6.Cited.ENO
+import Guardrails.ObeliskV6.Cited.FusionTwo
+import Guardrails.ObeliskV6.Cited.ZSMV
+import Guardrails.ObeliskV6.Cocycles.BraidedZ2
+import Guardrails.ObeliskV6.Cocycles.Cyclic
+import Guardrails.ObeliskV6.Cocycles.Hexagon
+import Guardrails.ObeliskV6.Cocycles.Loop
+import Guardrails.ObeliskV6.Cocycles.OrderThree
+import Guardrails.ObeliskV6.Cocycles.SpinRing
+import Guardrails.ObeliskV6.Cocycles.SymmetricZ2
+import Guardrails.ObeliskV6.Cocycles.Z2xZ2
+import Guardrails.ObeliskV6.Cocycles.Z3
+import Guardrails.ObeliskV6.Forms.Bilinear
+import Guardrails.ObeliskV6.Forms.Enum
+import Guardrails.ObeliskV6.Forms.Hyperbolic
+import Guardrails.ObeliskV6.Forms.Mu4
+import Guardrails.ObeliskV6.Forms.Orthogonal
+import Guardrails.ObeliskV6.Forms.PrimeSquare
+import Guardrails.ObeliskV6.Forms.SpinOrbit475
+import Guardrails.ObeliskV6.Fusion.Convolution
+import Guardrails.ObeliskV6.Fusion.Dimensions
+import Guardrails.ObeliskV6.Fusion.Ising
+import Guardrails.ObeliskV6.Fusion.KramersWannier
+import Guardrails.ObeliskV6.Fusion.Rings
+import Guardrails.ObeliskV6.Fusion.TermCount
+import Guardrails.ObeliskV6.Sums
+import Guardrails.ObeliskV6.Tables
+import Guardrails.Smoke.Wick
 
 /-!
 # Guardrails — the one list of results the root stands behind
@@ -21,17 +187,24 @@ which compares Lean's exact output:
 
 Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`, and nothing else.
 
-One file for each layer, `Guardrails/<Layer>.lean`. Each imports only its own layer, so Lean
-prints a core-only layer with core notation, the same with or without Mathlib in the build.
+One guard file for each module, at the mirror path: the guard file of `ObeliskV6.Fusion.Ising`
+is `Guardrails/ObeliskV6/Fusion/Ising.lean`. It imports that module and nothing else, so Lean
+prints a core-only module with core notation, the same with or without Mathlib in the build.
+A new module adds a new guard file and one import line here; it edits no other guard file.
+
+The import lines of this file are generated (`python3 -m tools.obelisk guardgen <Module>`, which
+`python3 -m tools.obelisk land <Module>` runs): one for each guard file, sorted.
 
 Rules (`scripts/layers.py` checks them):
-* nothing under `ObeliskV6/` imports `Guardrails`;
-* `Guardrails/<Layer>.lean` imports only modules of `ObeliskV6.<Layer>`;
-* every module under `ObeliskV6/` is imported by its layer's guard file.
+* nothing under `Obelisk/` or `ObeliskV6/` imports `Guardrails`;
+* every module has exactly one guard file, at its mirror path, and that file imports it;
+* there is no guard file without a module;
+* this file imports every guard file and nothing else;
+* every public theorem and definition of a module has its entries in the module's guard file.
 
-`Guardrails/Smoke.lean` guards the dependency smoke test (`test/Smoke/`), which is not a result.
+`Guardrails/Smoke/` guards the dependency smoke test (`test/Smoke/`), which is not a result.
 The guard entries of the archive are in its own package: `archive/ArchiveGuardrails/`.
 
-To add a result: add its entries to the layer's file, with the output Lean prints, in the same
-change that adds the result. Do not put `#print axioms` lists in the modules themselves.
+To add a result: `python3 -m tools.obelisk land <Module>` writes its entries, with the output
+Lean prints. Do not put `#print axioms` lists in the modules themselves.
 -/

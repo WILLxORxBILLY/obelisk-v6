@@ -33,7 +33,7 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
   - `ObeliskV6/Tables.lean`: Lemma 1.
 - `test/Smoke/Wick.lean`: dependency smoke test, library `Smoke`, the test driver (`lake test` builds it). Not a result and not a layer.
 - `archive/`: the archive, its own Lake package `obelisk_archive`, checked weekly and on change. `archive/ObeliskArchive/V1/` holds obelisk v1's Lean (namespace `ObeliskV1`) and `archive/ObeliskArchive/V3/` obelisk-v3's (namespaces `ObeliskV3`, `ObeliskV3M`); `archive/ArchiveGuardrails/` holds their guard entries and `archive/PROVED-archive.md` lists their results. It imports only Mathlib (the root's revision; `python3 -m tools.obelisk packages` checks that) and its own modules, and no live module imports it. Its `lakefile.toml` sets `packagesDir = "../.lake/packages"`, so it uses the root's downloaded Mathlib.
-- `Guardrails.lean`, `Guardrails/Obelisk.lean`, `Guardrails/<Layer>.lean`: the one list of results. `lake build` fails if a registered definition, statement or axiom footprint changes.
+- `Guardrails.lean` and `Guardrails/`: the one list of results. Each module has its own guard file at the mirror of its path (`Guardrails/ObeliskV6/Fusion/Ising.lean` for `ObeliskV6/Fusion/Ising.lean`), and `Guardrails.lean` imports them all; its import lines are generated. `lake build` fails if a registered definition, statement or axiom footprint changes.
 - `scripts/layers.py`: import-order check, no build needed. The declared order and the core-only flags are at the top of the script.
 - `WALL.md`: what is proved, for a person to read. `scripts/wall.py` generates it from `Guardrails/`; `scripts/wall.py --check` (in `scripts/check.sh` and CI) fails if it is out of date. "Not built" goes in `OPEN.md`.
 - `scripts/audit.py`: source-level guard over `Obelisk/`, `ObeliskV6/`, `test/` and `archive/ObeliskArchive/`, no build needed.
@@ -42,10 +42,10 @@ python3 scripts/audit.py  # source scan: axiom/sorry/admit/native_decide/unsafe/
 
 ## Layers
 - **Core-only.** The first seven layers are marked core-only; `Analysis` is not: they import nothing but Lean core and earlier layers. `scripts/layers.py` fails on a Mathlib or Physlib import there. To let a layer use Mathlib, change its flag in `LAYERS`; that edit is the decision.
-- **Guard coverage.** Every module under `ObeliskV6/` must be imported by `ObeliskV6.lean` and by its layer's guard file; every module under `archive/ObeliskArchive/` by `archive/ObeliskArchive.lean` and by `archive/ArchiveGuardrails/V1.lean` or `V3.lean`; every module under `Obelisk/` by `Obelisk.lean` and by `Guardrails/Obelisk.lean`. An unbuilt or unguarded module fails the check.
+- **Guard coverage.** Every module under `ObeliskV6/` must be imported by `ObeliskV6.lean` and by its own guard file, at the mirror of its path under `Guardrails/`; every module under `archive/ObeliskArchive/` by `archive/ObeliskArchive.lean` and by `archive/ArchiveGuardrails/V1.lean` or `V3.lean`; every module under `Obelisk/` by `Obelisk.lean` and by its own guard file. `Guardrails.lean` imports exactly the guard files, and a guard file with no module fails the check. An unbuilt or unguarded module fails the check.
 - **Cited.** A fact taken from a paper is a `def … : Prop` in `ObeliskV6/Cited/`, with the quotation and its location, and a note on what the Lean statement does not capture. It is never an `axiom`. A theorem that uses it takes it as a hypothesis, so the hypothesis shows in the statement that `Guardrails/` locks. Read the paper before you write the `def`.
-- **Adding a Mathlib result.** Put the module in `ObeliskV6/Analysis/`, import it from `ObeliskV6.lean`, and lock its results in `Guardrails/Analysis.lean` (create it with `import ObeliskV6.Analysis.<Module>` and, for each theorem, a `#guard_msgs in #print axioms …` and a `#guard_msgs in #check …` entry with the exact output Lean prints), then add `import Guardrails.Analysis` to `Guardrails.lean`. Mathlib is the version Physlib pins (`fc4f59e5…`, Lean v4.36.0). Run `bash scripts/check.sh`.
-- **Adding a result.** Put it in its layer, add its entries to `Guardrails/<Layer>.lean`, add its blueprint node, and add it to `lemmas/README.md` if it has a lemma number. Do not add a Lean file under `lemmas/`.
+- **Adding a Mathlib result.** Put the module in `ObeliskV6/Analysis/`, import it from `ObeliskV6.lean`, and run `python3 -m tools.obelisk land ObeliskV6.Analysis.<Module>`: it makes the module's guard file `Guardrails/ObeliskV6/Analysis/<Module>.lean`, with a `#print axioms` and a `#check` entry for each theorem holding the exact output Lean prints, and adds its import to `Guardrails.lean`. Mathlib is the version Physlib pins (`fc4f59e5…`, Lean v4.36.0). Run `bash scripts/check.sh`.
+- **Adding a result.** Put it in its layer, write its entries into the module's guard file (`python3 -m tools.obelisk guardgen <Module>`), add its blueprint node, and add it to `lemmas/README.md` if it has a lemma number. Do not add a Lean file under `lemmas/`.
 
 ## Beside the root (never imported)
 Blueprint, arena/certificates, paper. See "Tools" below for status.
@@ -64,7 +64,7 @@ Blueprint, arena/certificates, paper. See "Tools" below for status.
 
 ## Notes
 - Lake warns that Mathlib modules are built for the module system; new v6 files should start with `module` (Physlib does). Harmless now.
-- To add a headline: add it to `Guardrails/<Layer>.lean` with the exact output Lean prints, and a `\lean{...}` node to `blueprint/src/content.tex`. `blueprint/lean_decls` is generated, not committed.
+- To add a headline: add it to its module's guard file with the exact output Lean prints, and a `\lean{...}` node to `blueprint/src/content.tex`. `blueprint/lean_decls` is generated, not committed.
 - To bump: move the Physlib rev, copy its `lean-toolchain`, `lake update`, `lake exe cache get`, `scripts/check.sh`.
 
 ## CI

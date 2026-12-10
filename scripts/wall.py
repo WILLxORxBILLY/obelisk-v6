@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Write WALL.md: the list of what is proved, generated from Guardrails/ (no build needed).
 
+The live package has one guard file for each module. They are listed layer by layer, and within
+a layer in the order the library's root file (`Obelisk.lean`, `ObeliskV6.lean`) imports the
+modules.
+
 `lake build` checks every entry of Guardrails/ against Lean's own output. So a statement in
 WALL.md is the statement Lean printed, and its axiom list is the list Lean printed. WALL.md adds
 nothing; it is the guard files in a form a person can read.
@@ -28,11 +32,33 @@ STANDARD = ["propext", "Classical.choice", "Quot.sound"]
 CITED = re.compile(r"ObeliskV6\.(?:Cited\.[\w.]+|Analysis\.Bethe\.NarangPerkins45)")
 
 
-def read(layer: str, folder: str = "Guardrails"):
-    """[(title, path, defs, theorems)] for one guard file; theorems = (name, statement, axioms)."""
-    f = REPO / folder / f"{layer}.lean"
-    if not f.exists():
-        return []
+def root_order(lib: str):
+    """{module: its place among the imports of the library's root file}."""
+    f = REPO / f"{lib}.lean"
+    found = re.findall(r"^import (\S+)", f.read_text(), re.M) if f.is_file() else []
+    return {m: i for i, m in enumerate(found)}
+
+
+def guard_files_of(layer: str):
+    """The guard files of the modules of one layer (or of the library of the primitives), in the
+    order the library's root file imports the modules; a module it does not import comes last."""
+    lib = PRIM if layer == PRIM else config.LAYERED_LIB
+    order = root_order(lib)
+    mods = [config.guarded_module_of(g) for g in config.guard_files(REPO)]
+    mods = [m for m in mods if m.split(".")[0] == lib and config.area_of(m) == layer]
+    mods.sort(key=lambda m: (order.get(m, len(order)), m))
+    return [REPO / config.guard_file_of(m) for m in mods]
+
+
+def read(layer: str, folder: str = None):
+    """[(title, path, defs, theorems)] for one layer; theorems = (name, statement, axioms).
+    The live package has one guard file for each module. The archive (`folder` given) has one
+    guard file for each part."""
+    files = [REPO / folder / f"{layer}.lean"] if folder else guard_files_of(layer)
+    return [s for f in files if f.exists() for s in read_file(f, layer)]
+
+
+def read_file(f: pathlib.Path, layer: str):
     text, out = f.read_text(), []
     marks = list(SECTION.finditer(text)) or [None]
     for i, m in enumerate(marks):

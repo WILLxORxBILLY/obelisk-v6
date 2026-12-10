@@ -1,5 +1,7 @@
 # Both sides only add lines to these, so a merge keeps both (see tools/obelisk/push.py).
-Guardrails/*.lean merge=union
-archive/ArchiveGuardrails/*.lean merge=union
+Guardrails/**/*.lean merge=union
+Guardrails.lean merge=union
+archive/ArchiveGuardrails/**/*.lean merge=union
+Guardrails.lean merge=union
 Obelisk.lean merge=union
 ObeliskV6.lean merge=union
