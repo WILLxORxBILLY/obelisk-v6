@@ -119,6 +119,7 @@ import Guardrails.ObeliskV6.Analysis.FoldBit
 import Guardrails.ObeliskV6.Analysis.Games.Credit
 import Guardrails.ObeliskV6.Analysis.Games.CubicEntropy
 import Guardrails.ObeliskV6.Analysis.Games.Kelly
+import Guardrails.ObeliskV6.Analysis.Games.MajorityKelly
 import Guardrails.ObeliskV6.Analysis.Games.PortKelly
 import Guardrails.ObeliskV6.Analysis.Games.Replicator
 import Guardrails.ObeliskV6.Analysis.Games.TriangleFlow
@@ -185,6 +186,7 @@ import Guardrails.ObeliskV6.Bridges.Games.Commutator
 import Guardrails.ObeliskV6.Bridges.Games.ComplexPorts
 import Guardrails.ObeliskV6.Bridges.Games.Composition
 import Guardrails.ObeliskV6.Bridges.Games.CrossRatio
+import Guardrails.ObeliskV6.Bridges.Games.ResponseGame
 import Guardrails.ObeliskV6.Bridges.Games.ThreeStrategy
 import Guardrails.ObeliskV6.Bridges.HermitianBoundary
 import Guardrails.ObeliskV6.Bridges.Information.ChiSquare

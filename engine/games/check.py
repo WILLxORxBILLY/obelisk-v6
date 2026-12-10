@@ -1,7 +1,7 @@
 """Full-gate check: recompute the games certificates and compare with certs/*.json."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import two_port_ess, port_graph, triangle_graph, commutator, cubic, three_strategy, complex_ports, hypergraph
+import two_port_ess, port_graph, triangle_graph, commutator, cubic, three_strategy, complex_ports, hypergraph, response_game
 
 here = os.path.dirname(os.path.abspath(__file__))
 
@@ -46,7 +46,13 @@ ok7 = ok7 and all(cp[k] == 0 for k in ("invariance_failures", "swap_flip_failure
 ok8, hg = same(hypergraph, "hypergraph.json")
 ok8 = ok8 and hg["rosenthal_failures"] == 0 and hg["rest_mismatch"] == 0 and hg["config_failures"] == 0 \
     and hg["uniform_rest"] > 0
+ok9, rg = same(response_game, "response_game.json")
+ok9 = ok9 and all(rg[k] == 0 for k in ("harmonic_not_strict_max", "sharp_strict_max", "odds_failures",
+                                       "crossing_failures", "collision_below_half", "runs_not_crossing",
+                                       "coord_tau_failures", "one_bit_not_harmonic")) \
+    and rg["below_one_bit_without_identity_majority"] > 0
 print("engine/games: two-port ESS certificate", "OK" if ok1 else "FAILED")
+print("engine/games: response game certificate", "OK" if ok9 else "FAILED")
 print("engine/games: hypergraph certificate", "OK" if ok8 else "FAILED")
 print("engine/games: complex ports certificate", "OK" if ok7 else "FAILED")
 print("engine/games: three-strategy certificate", "OK" if ok6 else "FAILED")
@@ -54,4 +60,4 @@ print("engine/games: cubic of a game certificate", "OK" if ok5 else "FAILED")
 print("engine/games: commutator flow certificate", "OK" if ok4 else "FAILED")
 print("engine/games: triangles, stars and linking certificate", "OK" if ok3 else "FAILED")
 print("engine/games: port-graph congestion certificate", "OK" if ok2 else "FAILED")
-sys.exit(0 if ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 else 1)
+sys.exit(0 if ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 else 1)

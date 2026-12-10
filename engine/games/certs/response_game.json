@@ -1,0 +1,12 @@
+{
+ "below_one_bit_without_identity_majority": 577,
+ "collision_below_half": 0,
+ "coord_tau_failures": 0,
+ "crossing_failures": 0,
+ "harmonic_not_strict_max": 0,
+ "laws": 3000,
+ "odds_failures": 0,
+ "one_bit_not_harmonic": 0,
+ "runs_not_crossing": 0,
+ "sharp_strict_max": 0
+}

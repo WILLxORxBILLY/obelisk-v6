@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4184 theorems, 2367 definitions locked, 20 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4210 theorems, 2370 definitions locked, 20 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1232 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1253 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 406 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 411 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -28257,6 +28257,157 @@ Definitions locked: `S`, `isS`, `isNotS`, `bothS`, `neitherS`, `all4`, `d1`, `d2
       ObeliskV6.Cocycles.SpinRing.holonomy e m
   ```
 
+### ObeliskV6.Bridges.Games.ResponseGame
+`core/ObeliskV6/Bridges/Games/ResponseGame.lean`
+Definitions locked: `freeGame`, `popC`, `coordGame`.
+- `ObeliskV6.Bridges.Games.ResponseGame.pay_free` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.pay_free (A B q r : Rat) :
+    Obelisk.Games.pay (ObeliskV6.Bridges.Games.ResponseGame.freeGame A B) q r = q * A + (1 - q) * B
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.free_ess_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.free_ess_iff (A B : Rat) :
+    Obelisk.Games.IsESS (ObeliskV6.Bridges.Games.ResponseGame.freeGame A B) 1 ↔ B < A
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.w_le_compl` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.w_le_compl (μ : ObeliskV6.Bridges.Information.OneBit.Law) {a b : Rat}
+    (hab : a ≠ b) : μ.w a + μ.w b ≤ 1
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.harmonic_ess` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.harmonic_ess (μ : ObeliskV6.Bridges.Information.OneBit.Law) (hsym : μ.Symmetric)
+    (hC : 1 / 2 < μ.C) (hid : μ.w 1 ≤ 1 / 2) (t : Rat) (ht : t ≠ -1) :
+    Obelisk.Games.IsESS (ObeliskV6.Bridges.Games.ResponseGame.freeGame (μ.w (-1)) (μ.w t)) 1
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.harmonic_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.harmonic_unique (μ : ObeliskV6.Bridges.Information.OneBit.Law) (hsym : μ.Symmetric)
+    (hC : 1 / 2 < μ.C) (hid : μ.w 1 ≤ 1 / 2) (s : Rat) (hs : s ≠ -1) :
+    ¬Obelisk.Games.IsESS (ObeliskV6.Bridges.Games.ResponseGame.freeGame (μ.w s) (μ.w (-1))) 1
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.sharp_not_ess` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.sharp_not_ess :
+    ¬Obelisk.Games.IsESS
+        (ObeliskV6.Bridges.Games.ResponseGame.freeGame (ObeliskV6.Bridges.Information.OneBit.sharp.w (-1))
+          (ObeliskV6.Bridges.Information.OneBit.sharp.w 2))
+        1
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.sharp_no_strict` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.sharp_no_strict :
+    ¬Obelisk.Games.IsESS
+          (ObeliskV6.Bridges.Games.ResponseGame.freeGame (ObeliskV6.Bridges.Information.OneBit.sharp.w 2)
+            (ObeliskV6.Bridges.Information.OneBit.sharp.w (1 / 2)))
+          1 ∧
+      ¬Obelisk.Games.IsESS
+          (ObeliskV6.Bridges.Games.ResponseGame.freeGame (ObeliskV6.Bridges.Information.OneBit.sharp.w (1 / 2))
+            (ObeliskV6.Bridges.Information.OneBit.sharp.w 2))
+          1
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.neg_mul_pos'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.neg_mul_pos' {x y : Rat} (hx : x < 0) (hy : 0 < y) : x * y < 0
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.pow_nonneg'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.pow_nonneg' (x : Rat) (h : 0 ≤ x) (n : Nat) : 0 ≤ x ^ n
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.pop_collision` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.pop_collision (s : Rat) :
+    ObeliskV6.Bridges.Games.ResponseGame.popC s = 1 / 2 + 2 * ((s - 1 / 2) * (s - 1 / 2))
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.pop_collision_ge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.pop_collision_ge (s : Rat) : 1 / 2 ≤ ObeliskV6.Bridges.Games.ResponseGame.popC s
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.path_crosses` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.path_crosses (s s' : Rat) (h1 : 1 / 2 ≤ s) (h2 : s' ≤ 1 / 2) :
+    ∃ (t : Rat), 0 ≤ t ∧ t ≤ 1 ∧ ObeliskV6.Bridges.Games.ResponseGame.popC ((1 - t) * s + t * s') = 1 / 2
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.odds_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.odds_step (s a b : Rat) (h0 : 0 < s) (h1 : s < 1) (ha : 0 < a) (hb : 0 < b) :
+    Obelisk.Games.step s a b * (1 - s) * b = s * (1 - Obelisk.Games.step s a b) * a
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.step_down` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.step_down (s a b : Rat) (h0 : 0 < s) (h1 : s < 1) (ha : 0 < a) (hab : a < b) :
+    0 < Obelisk.Games.step s a b ∧ Obelisk.Games.step s a b < s
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.pure_rest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.pure_rest (a b : Rat) (ha : 0 < a) : Obelisk.Games.step 1 a b = 1
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.ratio_pow_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.ratio_pow_le (a b : Rat) (ha : 0 < a) (hab : a < b) (n : Nat) :
+    (a / b) ^ (n + 1) * (a + ((↑n : Rat) + 1) * (b - a)) ≤ a
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.crossing_time` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.crossing_time (a b z0 : Rat) (ha : 0 < a) (hab : a < b) (hz : 0 ≤ z0) (n : Nat)
+    (hn : a * z0 ≤ ((↑n : Rat) + 1) * (b - a)) : z0 * (a / b) ^ (n + 1) < 1
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.free_commutator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.free_commutator (A B : Rat) :
+    Obelisk.Games.gp (ObeliskV6.Bridges.Games.ResponseGame.freeGame A B) =
+      Obelisk.Games.gq (ObeliskV6.Bridges.Games.ResponseGame.freeGame A B)
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.coord_pq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.coord_pq (m l : Rat) :
+    Obelisk.Games.gp (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l) = 2 * m - 1 + l ∧
+      Obelisk.Games.gq (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l) = 2 * m - 1 - l
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.coord_tau` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.coord_tau (m l : Rat) :
+    l * l *
+        ((Obelisk.Games.gp (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l) +
+            Obelisk.Games.gq (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l)) *
+          (Obelisk.Games.gp (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l) +
+            Obelisk.Games.gq (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l))) =
+      (2 * ObeliskV6.Bridges.Games.ResponseGame.popC m - 1) *
+        ((Obelisk.Games.gp (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l) -
+            Obelisk.Games.gq (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l)) *
+          (Obelisk.Games.gp (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l) -
+            Obelisk.Games.gq (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l)))
+  ```
+- `ObeliskV6.Bridges.Games.ResponseGame.one_bit_harmonic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.ResponseGame.one_bit_harmonic (m l : Rat)
+    (hC : ObeliskV6.Bridges.Games.ResponseGame.popC m = 1 / 2) :
+    Obelisk.Games.gp (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l) =
+      -Obelisk.Games.gq (ObeliskV6.Bridges.Games.ResponseGame.coordGame m l)
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -35028,4 +35179,39 @@ Definitions locked: `evenLaw`, `credit`.
   ```lean
   ObeliskV6.Analysis.Information.OneBitRefine.no_symmetry_sharp :
     (1 / 2) ^ 2 + (1 / 2) ^ 2 + (1 / 2 * (1 / 2) + 1 / 2 * (1 / 2)) = 1
+  ```
+
+### ObeliskV6.Analysis.Games.MajorityKelly
+`ObeliskV6/Analysis/Games/MajorityKelly.lean`
+- `ObeliskV6.Analysis.Games.evenLaw_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.evenLaw_two : ObeliskV6.Analysis.Games.evenLaw = fun (x : Fin 2) => 1 / 2
+  ```
+- `ObeliskV6.Analysis.Games.twoLaw_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.twoLaw_pos (m : ℝ) (h0 : 0 < m) (h1 : m < 1) (i : Fin 2) :
+    0 < ObeliskV6.Analysis.Games.twoLaw m i
+  ```
+- `ObeliskV6.Analysis.Games.majority_credit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.majority_credit (m : ℝ) (h0 : 0 < m) (h1 : m < 1) (o : Fin 2 → ℝ)
+    (ho : ∀ (i : Fin 2), 0 < o i) :
+    ObeliskV6.Analysis.Games.credit (ObeliskV6.Analysis.Games.twoLaw m) o (ObeliskV6.Analysis.Games.twoLaw m) =
+      ObeliskV6.Analysis.Information.Shannon.relEnt (ObeliskV6.Analysis.Games.twoLaw m) ObeliskV6.Analysis.Games.evenLaw
+  ```
+- `ObeliskV6.Analysis.Games.majority_credit_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.majority_credit_zero_iff (m : ℝ) (h0 : 0 < m) (h1 : m < 1) (o : Fin 2 → ℝ)
+    (ho : ∀ (i : Fin 2), 0 < o i) :
+    ObeliskV6.Analysis.Games.credit (ObeliskV6.Analysis.Games.twoLaw m) o (ObeliskV6.Analysis.Games.twoLaw m) = 0 ↔
+      m = 1 / 2
+  ```
+- `ObeliskV6.Analysis.Games.collision_half_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.collision_half_iff (m : ℝ) : m * m + (1 - m) * (1 - m) = 1 / 2 ↔ m = 1 / 2
   ```

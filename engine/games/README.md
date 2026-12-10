@@ -80,3 +80,10 @@ degree `Σ 1/k_j` (95 populations rest); and, for all 120 ordered choices of fou
 that three agents through one port and three agents sharing ports pairwise meet pairwise alike
 while their triple numbers are `0` and `-8[a,b][b,c][c,a] ≠ 0`. The Lean side is
 `Obelisk.Readings.Games.Hypergraph`.
+
+`response_game.py` (fractions only) checks `ObeliskV6.Bridges.Games.ResponseGame`: over 3000 seeded
+symmetric response laws, the 577 below one bit with no identity majority all have harmonic
+conjugation as the strict maximum (the unique stable response); at the sharp witness no response
+is a strict maximum; two-response replicator runs multiply the odds by `a/b`, cross the even mix
+within the proved number of steps and never go below collision `1/2`; and the coordination game
+has `λ²(p + q)² = (2C − 1)(p − q)²`, cross-ratio `−1` at one bit.

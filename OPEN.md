@@ -692,6 +692,27 @@ Proved (`Obelisk/Readings/Games/`, core only):
   (`credit_uniform_zero`); *a mismatch buys nothing*: no prediction earns more than the true law,
   and only it earns that much (`credit_le`, `credit_eq_max_iff`); credit is positive exactly when
   the prediction is closer to the outcome than the even law (`credit_pos_iff`).
+- `ObeliskV6/Bridges/Games/ResponseGame` (**the one-bit theorem as a game**; join with
+  `Bridges.Information.OneBit`). A responder is paid the weight `w(s)` of its answer in the
+  environment's symmetric law, the same against every population, so the replicator on responses
+  is Bayes' rule and stability is a comparison of weights (`free_ess_iff`). **Below one bit**
+  (symmetric, `C > ½`, identity not a majority) harmonic conjugation is stable against every
+  other response and no other response is stable against it (`harmonic_ess`,
+  `harmonic_unique`); **at the sharp witness** it is paid `0` and not stable, and no response is
+  strictly stable (`sharp_not_ess`, `sharp_no_strict`). **The valley**: for two responses the
+  population's collision is `½ + 2(s − ½)²` (`pop_collision`), so every path from identity to
+  harmonic crosses one bit (`path_crosses`); it is a valley in collision, not in fitness: each
+  replicator step multiplies the odds by `a/b` (`odds_step`, `step_down`) and the population is
+  past one bit once `(n + 1)(b − a) ≥ a z₀` (`crossing_time`). **Selection alone crosses from every
+  mixed start; it cannot leave the pure identity state** (`pure_rest`), so drift is needed only
+  to seed harmonic conjugation. **The cubic**: payoffs that ignore the population are the
+  commutator case `p = q` (`free_commutator`); with a reward `λ` for matching another responder,
+  `λ²(p + q)² = (2C − 1)(p − q)²` (`coord_tau`): `τ = ((χ + 1)/(χ − 1))² = (2C − 1)/λ²`, and **one bit
+  is the harmonic point `χ = −1` of the family** (`one_bit_harmonic`).
+  `ObeliskV6/Analysis/Games/MajorityKelly` (Mathlib): the majority bettor's credit is
+  `D((m, 1 − m) ‖ (½, ½))` (`majority_credit`), zero exactly at `m = ½` (`majority_credit_zero_iff`),
+  which for the two-point law is collision `½` (`collision_half_iff`): at one bit the majority is
+  worth nothing. Exact certificate `engine/games/response_game.py`, in the full gate.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

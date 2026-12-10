@@ -246,3 +246,21 @@ This chapter puts in order the games built on the boundary between the two field
   \uses{thm:gm-kelly}
   Credit, growth over the agent that predicts nothing, is $D(p\,\|\,u) - D(p\,\|\,b)$. A prediction that says nothing earns nothing; no prediction earns more than the true law and only it earns that much; credit is positive exactly when the prediction is closer to the outcome than the even law.
 \end{theorem}
+
+\section{The one-bit theorem as a game}
+
+\begin{theorem}[Below one bit harmonic conjugation is the unique stable response]
+  \label{thm:gm-response}
+  \lean{ObeliskV6.Bridges.Games.ResponseGame.free_ess_iff, ObeliskV6.Bridges.Games.ResponseGame.harmonic_ess, ObeliskV6.Bridges.Games.ResponseGame.harmonic_unique, ObeliskV6.Bridges.Games.ResponseGame.sharp_not_ess, ObeliskV6.Bridges.Games.ResponseGame.sharp_no_strict}
+  \leanok
+  \uses{thm:gm-two-port, thm:em-harmonic-response, thm:gm-bayes}
+  A responder is paid the weight of its answer in the environment's symmetric law. Below one bit of collision entropy, with leaving the probe not a majority, harmonic conjugation is stable against every other response and nothing is stable against it; at the sharp witness it is paid nothing and no response is strictly stable.
+\end{theorem}
+
+\begin{theorem}[The barrier is a valley in collision, crossed by selection]
+  \label{thm:gm-valley}
+  \lean{ObeliskV6.Bridges.Games.ResponseGame.pop_collision, ObeliskV6.Bridges.Games.ResponseGame.path_crosses, ObeliskV6.Bridges.Games.ResponseGame.odds_step, ObeliskV6.Bridges.Games.ResponseGame.step_down, ObeliskV6.Bridges.Games.ResponseGame.crossing_time, ObeliskV6.Bridges.Games.ResponseGame.pure_rest, ObeliskV6.Bridges.Games.ResponseGame.coord_tau, ObeliskV6.Bridges.Games.ResponseGame.one_bit_harmonic, ObeliskV6.Analysis.Games.majority_credit_zero_iff}
+  \leanok
+  \uses{thm:gm-response, thm:gm-cubic, thm:gm-credit}
+  A population of two responses has collision $\tfrac12 + 2(s - \tfrac12)^2$: every path from identity to harmonic crosses one bit. Each replicator step multiplies the odds by $a/b$, so selection crosses from every mixed start within a bounded number of steps but cannot leave the pure identity state. With a reward $\lambda$ for matching another responder, $\lambda^2(p+q)^2 = (2C-1)(p-q)^2$, and one bit is the harmonic point $\chi = -1$. A bettor on the majority earns $D((m,1-m)\,\|\,(\tfrac12,\tfrac12))$, nothing at one bit (Mathlib).
+\end{theorem}
