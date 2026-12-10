@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3837 theorems, 2084 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3850 theorems, 2102 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1791 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1004 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1017 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 336 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -22061,6 +22061,30 @@ Definitions locked: `Eq_4_4`.
 `ObeliskV6/Cited/OkadaTachikawa.lean`
 Definitions locked: `Xop`, `Zop`, `ZZ`, `LocalAction`.
 
+### ObeliskV6.Cited.HigherDefects
+`core/ObeliskV6/Cited/HigherDefects.lean`
+Definitions locked: `TYClassification`, `dualityDegreeOK`, `higherGaugingAllowed`.
+- `ObeliskV6.Cited.HigherDefects.zero_form_in_four` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cited.HigherDefects.zero_form_in_four : ObeliskV6.Cited.HigherDefects.dualityDegreeOK 4 0 = false
+  ```
+- `ObeliskV6.Cited.HigherDefects.one_form_in_four` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cited.HigherDefects.one_form_in_four : ObeliskV6.Cited.HigherDefects.dualityDegreeOK 4 1 = true
+  ```
+- `ObeliskV6.Cited.HigherDefects.zero_form_in_two` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cited.HigherDefects.zero_form_in_two : ObeliskV6.Cited.HigherDefects.dualityDegreeOK 2 0 = true
+  ```
+- `ObeliskV6.Cited.HigherDefects.zero_form_on_codim_one` (axioms: none)
+
+  ```lean
+  ObeliskV6.Cited.HigherDefects.zero_form_on_codim_one : ObeliskV6.Cited.HigherDefects.higherGaugingAllowed 1 0 = true
+  ```
+
 ## Bridges
 
 ### Bridges: the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
@@ -25422,6 +25446,96 @@ Definitions locked: `Reads3`, `remainderH`.
   ```lean
   ObeliskV6.Bridges.HermitianBoundary.contact_tangent (x y z px py pz t : Rat) (h1 : px * px + py * py + pz * pz = t * t)
     (h2 : x * px + y * py + z * pz = t * t) : (x - px) * px + (y - py) * py + (z - pz) * pz = 0
+  ```
+
+### ObeliskV6.Bridges.LadderSurface
+`core/ObeliskV6/Bridges/LadderSurface.lean`
+Definitions locked: `chi`, `tyRequirement`, `swap`, `shear`, `cycle`, `mono`, `monoSum`, `corr`, `preserves`, `swapB1`, `swapMask`, `shearB1`, `shearMask`, `cycleB1`, `cycleMask`.
+- `ObeliskV6.Bridges.LadderSurface.chi_symmetric` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSurface.chi_symmetric :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Bridges.LadderSurface.chi a b == ObeliskV6.Bridges.LadderSurface.chi b a) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderSurface.chi_bicharacter` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSurface.chi_bicharacter :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Bridges.LadderSurface.chi (ObeliskV6.Cocycles.Z2xZ2.add a b) c ==
+                (ObeliskV6.Bridges.LadderSurface.chi a c + ObeliskV6.Bridges.LadderSurface.chi b c) % 2 &&
+              ObeliskV6.Bridges.LadderSurface.chi a (ObeliskV6.Cocycles.Z2xZ2.add b c) ==
+                (ObeliskV6.Bridges.LadderSurface.chi a b + ObeliskV6.Bridges.LadderSurface.chi a c) % 2) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderSurface.chi_nondegenerate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSurface.chi_nondegenerate :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        a == ObeliskV6.Cocycles.Z2xZ2.zero ||
+          ObeliskV6.Cocycles.Z2xZ2.allG.any fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Bridges.LadderSurface.chi a b == 1) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderSurface.ty_requirement_holds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSurface.ty_requirement_holds : ObeliskV6.Bridges.LadderSurface.tyRequirement
+  ```
+- `ObeliskV6.Bridges.LadderSurface.ty_exists` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.HigherDefects.TYClassification`)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSurface.ty_exists (exists_ : Bool → Prop)
+    (h : ObeliskV6.Cited.HigherDefects.TYClassification ObeliskV6.Bridges.LadderSurface.tyRequirement exists_)
+    (ε : Bool) : exists_ ε
+  ```
+- `ObeliskV6.Bridges.LadderSurface.swap_preserves` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSurface.swap_preserves :
+    ObeliskV6.Bridges.LadderSurface.preserves ObeliskV6.Bridges.LadderSurface.swap
+        (ObeliskV6.Bridges.LadderSurface.corr ObeliskV6.Bridges.LadderSurface.swapMask
+          ObeliskV6.Bridges.LadderSurface.swapB1) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderSurface.shear_preserves` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSurface.shear_preserves :
+    ObeliskV6.Bridges.LadderSurface.preserves ObeliskV6.Bridges.LadderSurface.shear
+        (ObeliskV6.Bridges.LadderSurface.corr ObeliskV6.Bridges.LadderSurface.shearMask
+          ObeliskV6.Bridges.LadderSurface.shearB1) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderSurface.cycle_preserves` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSurface.cycle_preserves :
+    ObeliskV6.Bridges.LadderSurface.preserves ObeliskV6.Bridges.LadderSurface.cycle
+        (ObeliskV6.Bridges.LadderSurface.corr ObeliskV6.Bridges.LadderSurface.cycleMask
+          ObeliskV6.Bridges.LadderSurface.cycleB1) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderSurface.swap_on_boundaries` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSurface.swap_on_boundaries :
+    ObeliskV6.Bridges.LadderSurface.swap ObeliskV6.Bridges.LadderBoundaries.gX = ObeliskV6.Bridges.LadderBoundaries.gZ ∧
+      ObeliskV6.Bridges.LadderSurface.swap ObeliskV6.Bridges.LadderBoundaries.gZ = ObeliskV6.Bridges.LadderBoundaries.gX ∧
+        ObeliskV6.Bridges.LadderSurface.swap ObeliskV6.Bridges.LadderBoundaries.gXZ =
+            ObeliskV6.Bridges.LadderBoundaries.gXZ ∧
+          ObeliskV6.Bridges.LadderSurface.cycle ObeliskV6.Bridges.LadderBoundaries.gX =
+              ObeliskV6.Bridges.LadderBoundaries.gZ ∧
+            ObeliskV6.Bridges.LadderSurface.cycle ObeliskV6.Bridges.LadderBoundaries.gZ =
+                ObeliskV6.Bridges.LadderBoundaries.gXZ ∧
+              ObeliskV6.Bridges.LadderSurface.cycle ObeliskV6.Bridges.LadderBoundaries.gXZ =
+                ObeliskV6.Bridges.LadderBoundaries.gX
   ```
 
 ## Analysis
