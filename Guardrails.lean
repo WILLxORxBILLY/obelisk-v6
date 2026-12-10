@@ -212,6 +212,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.ThreeFixed
 import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
 import Guardrails.ObeliskV6.Bridges.CausalCommutator
 import Guardrails.ObeliskV6.Bridges.CellKernel
+import Guardrails.ObeliskV6.Bridges.ClassicalCrossing
 import Guardrails.ObeliskV6.Bridges.ConeField
 import Guardrails.ObeliskV6.Bridges.ConeSign
 import Guardrails.ObeliskV6.Bridges.DefectShadow
@@ -347,6 +348,7 @@ import Guardrails.ObeliskV6.Forms.Traceless
 import Guardrails.ObeliskV6.Forms.TracelessThree
 import Guardrails.ObeliskV6.Forms.VonStaudt
 import Guardrails.ObeliskV6.Fusion.Convolution
+import Guardrails.ObeliskV6.Fusion.Crossing
 import Guardrails.ObeliskV6.Fusion.Dimensions
 import Guardrails.ObeliskV6.Fusion.Ising
 import Guardrails.ObeliskV6.Fusion.KramersWannier

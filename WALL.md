@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5340 theorems, 3065 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5371 theorems, 3081 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1910 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1941 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 773 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -24035,6 +24035,216 @@ Definitions locked: `Quad`, `add`, `mul`, `ofNat`, `nsmul`, `zero`, `sumTo`, `Is
           1 / (↑(ObeliskV6.Fusion.ty5.outcomes 5 5) : Rat) = 1 / 5
   ```
 
+### ObeliskV6.Fusion.Crossing
+`core/ObeliskV6/Fusion/Crossing.lean`
+Definitions locked: `loop`, `Two`, `mul`, `unit`, `cross`, `close2`, `cube`, `Three`, `mul`, `unit`, `close3`, `sigma1`, `sigma2`, `embed`, `figureEight`.
+- `ObeliskV6.Fusion.Crossing.e_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.e_sq {α : Type} [Lean.Grind.CommRing α] (d : α) :
+    ObeliskV6.Fusion.Crossing.Two.mul d { one := 0, e := 1 } { one := 0, e := 1 } = { one := 0, e := d }
+  ```
+- `ObeliskV6.Fusion.Crossing.two_assoc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.two_assoc {α : Type} [Lean.Grind.CommRing α] (d : α)
+    (x y z : ObeliskV6.Fusion.Crossing.Two α) :
+    ObeliskV6.Fusion.Crossing.Two.mul d (ObeliskV6.Fusion.Crossing.Two.mul d x y) z =
+      ObeliskV6.Fusion.Crossing.Two.mul d x (ObeliskV6.Fusion.Crossing.Two.mul d y z)
+  ```
+- `ObeliskV6.Fusion.Crossing.cross_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.cross_inv {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) :
+    ObeliskV6.Fusion.Crossing.Two.mul (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cross A B)
+        (ObeliskV6.Fusion.Crossing.cross B A) =
+      ObeliskV6.Fusion.Crossing.Two.unit
+  ```
+- `ObeliskV6.Fusion.Crossing.cross_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.cross_sq {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) :
+    ObeliskV6.Fusion.Crossing.Two.mul (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cross A B)
+        (ObeliskV6.Fusion.Crossing.cross A B) =
+      { one := A * A, e := 1 - B * B * B * B }
+  ```
+- `ObeliskV6.Fusion.Crossing.cross_sq_eq_one_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.cross_sq_eq_one_iff {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) :
+    ObeliskV6.Fusion.Crossing.Two.mul (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cross A B)
+          (ObeliskV6.Fusion.Crossing.cross A B) =
+        ObeliskV6.Fusion.Crossing.Two.unit ↔
+      A * A = 1
+  ```
+- `ObeliskV6.Fusion.Crossing.cross_sq_eq_neg_one_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.cross_sq_eq_neg_one_iff {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) :
+    ObeliskV6.Fusion.Crossing.Two.mul (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cross A B)
+          (ObeliskV6.Fusion.Crossing.cross A B) =
+        { one := -1, e := 0 } ↔
+      A * A = -1
+  ```
+- `ObeliskV6.Fusion.Crossing.loop_boson` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.loop_boson {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) (h : A * A = 1) :
+    ObeliskV6.Fusion.Crossing.loop A B = -2
+  ```
+- `ObeliskV6.Fusion.Crossing.loop_fermion` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.loop_fermion {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) (h : A * A = -1) :
+    ObeliskV6.Fusion.Crossing.loop A B = 2
+  ```
+- `ObeliskV6.Fusion.Crossing.kink` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.kink {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) :
+    ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cross A B) =
+      -(A * A * A) * ObeliskV6.Fusion.Crossing.loop A B
+  ```
+- `ObeliskV6.Fusion.Crossing.hopf` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.hopf {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) :
+    ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B)
+          (ObeliskV6.Fusion.Crossing.Two.mul (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cross A B)
+            (ObeliskV6.Fusion.Crossing.cross A B)) -
+        ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B) ObeliskV6.Fusion.Crossing.Two.unit =
+      -(ObeliskV6.Fusion.Crossing.loop A B * (ObeliskV6.Fusion.Crossing.loop A B + 2) *
+          (ObeliskV6.Fusion.Crossing.loop A B - 1))
+  ```
+- `ObeliskV6.Fusion.Crossing.hopf_boson` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.hopf_boson {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) (h : A * A = 1) :
+    ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B)
+        (ObeliskV6.Fusion.Crossing.Two.mul (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cross A B)
+          (ObeliskV6.Fusion.Crossing.cross A B)) =
+      ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B) ObeliskV6.Fusion.Crossing.Two.unit
+  ```
+- `ObeliskV6.Fusion.Crossing.hopf_fermion` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.hopf_fermion {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) (h : A * A = -1) :
+    ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B)
+        (ObeliskV6.Fusion.Crossing.Two.mul (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cross A B)
+          (ObeliskV6.Fusion.Crossing.cross A B)) =
+      -ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B) ObeliskV6.Fusion.Crossing.Two.unit
+  ```
+- `ObeliskV6.Fusion.Crossing.trefoil` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.trefoil {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) :
+    ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cube A B) -
+        A * A * A * A * A * A *
+          ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cross A B) =
+      A * ObeliskV6.Fusion.Crossing.loop A B *
+          (ObeliskV6.Fusion.Crossing.loop A B * ObeliskV6.Fusion.Crossing.loop A B - 4) *
+        (ObeliskV6.Fusion.Crossing.loop A B * ObeliskV6.Fusion.Crossing.loop A B - 1)
+  ```
+- `ObeliskV6.Fusion.Crossing.loop_sq_classical` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.loop_sq_classical {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1)
+    (h : A * A * A * A = 1) : ObeliskV6.Fusion.Crossing.loop A B * ObeliskV6.Fusion.Crossing.loop A B = 4
+  ```
+- `ObeliskV6.Fusion.Crossing.trefoil_classical` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.trefoil_classical {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1)
+    (h : A * A * A * A = 1) :
+    ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cube A B) =
+      A * A * A * A * A * A *
+        ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cross A B)
+  ```
+- `ObeliskV6.Fusion.Crossing.ising_loop` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.ising_loop {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1)
+    (h8 : A * A * A * A * A * A * A * A = -1) :
+    ObeliskV6.Fusion.Crossing.loop A B * ObeliskV6.Fusion.Crossing.loop A B = 2
+  ```
+- `ObeliskV6.Fusion.Crossing.trefoil_ising` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.trefoil_ising {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1)
+    (h8 : A * A * A * A * A * A * A * A = -1) :
+    ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cube A B) =
+      -(A * A * A * A * A * A *
+          ObeliskV6.Fusion.Crossing.close2 (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.cross A B))
+  ```
+- `ObeliskV6.Fusion.Crossing.three_assoc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.three_assoc {α : Type} [Lean.Grind.CommRing α] (d : α)
+    (x y z : ObeliskV6.Fusion.Crossing.Three α) :
+    ObeliskV6.Fusion.Crossing.Three.mul d (ObeliskV6.Fusion.Crossing.Three.mul d x y) z =
+      ObeliskV6.Fusion.Crossing.Three.mul d x (ObeliskV6.Fusion.Crossing.Three.mul d y z)
+  ```
+- `ObeliskV6.Fusion.Crossing.sigma1_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.sigma1_inv {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) :
+    ObeliskV6.Fusion.Crossing.Three.mul (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.sigma1 A B)
+        (ObeliskV6.Fusion.Crossing.sigma1 B A) =
+      ObeliskV6.Fusion.Crossing.Three.unit
+  ```
+- `ObeliskV6.Fusion.Crossing.sigma2_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.sigma2_inv {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) :
+    ObeliskV6.Fusion.Crossing.Three.mul (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.sigma2 A B)
+        (ObeliskV6.Fusion.Crossing.sigma2 B A) =
+      ObeliskV6.Fusion.Crossing.Three.unit
+  ```
+- `ObeliskV6.Fusion.Crossing.braid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.braid {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) :
+    ObeliskV6.Fusion.Crossing.Three.mul (ObeliskV6.Fusion.Crossing.loop A B)
+        (ObeliskV6.Fusion.Crossing.Three.mul (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.sigma1 A B)
+          (ObeliskV6.Fusion.Crossing.sigma2 A B))
+        (ObeliskV6.Fusion.Crossing.sigma1 A B) =
+      ObeliskV6.Fusion.Crossing.Three.mul (ObeliskV6.Fusion.Crossing.loop A B)
+        (ObeliskV6.Fusion.Crossing.Three.mul (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.sigma2 A B)
+          (ObeliskV6.Fusion.Crossing.sigma1 A B))
+        (ObeliskV6.Fusion.Crossing.sigma2 A B)
+  ```
+- `ObeliskV6.Fusion.Crossing.markov` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.markov {α : Type} [Lean.Grind.CommRing α] (d : α) (x : ObeliskV6.Fusion.Crossing.Two α) :
+    ObeliskV6.Fusion.Crossing.close3 d (ObeliskV6.Fusion.Crossing.embed x) = d * ObeliskV6.Fusion.Crossing.close2 d x
+  ```
+- `ObeliskV6.Fusion.Crossing.figure_eight` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.figure_eight {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1) :
+    ObeliskV6.Fusion.Crossing.close3 (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.figureEight A B) -
+        ObeliskV6.Fusion.Crossing.loop A B =
+      ObeliskV6.Fusion.Crossing.loop A B * (ObeliskV6.Fusion.Crossing.loop A B * ObeliskV6.Fusion.Crossing.loop A B - 4) *
+        (ObeliskV6.Fusion.Crossing.loop A B * ObeliskV6.Fusion.Crossing.loop A B - 1)
+  ```
+- `ObeliskV6.Fusion.Crossing.figure_eight_classical` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.figure_eight_classical {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1)
+    (h : A * A * A * A = 1) :
+    ObeliskV6.Fusion.Crossing.close3 (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.figureEight A B) =
+      ObeliskV6.Fusion.Crossing.loop A B
+  ```
+- `ObeliskV6.Fusion.Crossing.figure_eight_ising` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Fusion.Crossing.figure_eight_ising {α : Type} [Lean.Grind.CommRing α] {A B : α} (hAB : A * B = 1)
+    (h8 : A * A * A * A * A * A * A * A = -1) :
+    ObeliskV6.Fusion.Crossing.close3 (ObeliskV6.Fusion.Crossing.loop A B) (ObeliskV6.Fusion.Crossing.figureEight A B) =
+      -ObeliskV6.Fusion.Crossing.loop A B
+  ```
+
 ## Tables
 
 ### Tables: the totals part and the hidden part (Lemma 1)
@@ -35380,6 +35590,69 @@ Definitions locked: `P`, `e1`, `e2`, `mat`, `app`, `Lin`, `triangleMat`.
     ObeliskV6.Bridges.LorentzCone.lorentz
         (ObeliskV6.Bridges.SelfDualHolonomy.mat (ObeliskV6.Bridges.PortTransport.squareHol a b c d)) Q =
       Q
+  ```
+
+### ObeliskV6.Bridges.ClassicalCrossing
+`core/ObeliskV6/Bridges/ClassicalCrossing.lean`
+Definitions locked: `onPorts`.
+- `ObeliskV6.Bridges.ClassicalCrossing.classical_crossing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ClassicalCrossing.classical_crossing {α : Type} [Lean.Grind.CommRing α]
+    (p q r s : Obelisk.ExteriorField.Port α) :
+    ObeliskV6.Bridges.ClassicalCrossing.onPorts p q r s (ObeliskV6.Fusion.Crossing.cross 1 1) =
+      Obelisk.ExteriorField.bracket p r * Obelisk.ExteriorField.bracket q s
+  ```
+- `ObeliskV6.Bridges.ClassicalCrossing.classical_crossing_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ClassicalCrossing.classical_crossing_neg {α : Type} [Lean.Grind.CommRing α]
+    (p q r s : Obelisk.ExteriorField.Port α) :
+    ObeliskV6.Bridges.ClassicalCrossing.onPorts p q r s (ObeliskV6.Fusion.Crossing.cross (-1) (-1)) =
+      -(Obelisk.ExteriorField.bracket p r * Obelisk.ExteriorField.bracket q s)
+  ```
+- `ObeliskV6.Bridges.ClassicalCrossing.deformed_crossing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ClassicalCrossing.deformed_crossing {α : Type} [Lean.Grind.CommRing α] (A B : α)
+    (p q r s : Obelisk.ExteriorField.Port α) :
+    ObeliskV6.Bridges.ClassicalCrossing.onPorts p q r s (ObeliskV6.Fusion.Crossing.cross A B) =
+      A * (Obelisk.ExteriorField.bracket p r * Obelisk.ExteriorField.bracket q s) +
+        (B - A) * (Obelisk.ExteriorField.bracket p q * Obelisk.ExteriorField.bracket r s)
+  ```
+- `ObeliskV6.Bridges.ClassicalCrossing.crossing_distinctions` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ClassicalCrossing.crossing_distinctions {α : Type} [Lean.Grind.CommRing α] :
+    ObeliskV6.Bridges.ClassicalCrossing.onPorts Obelisk.Distinctions.is Obelisk.Distinctions.both
+        Obelisk.Distinctions.isNot Obelisk.Distinctions.neither (ObeliskV6.Fusion.Crossing.cross 1 1) =
+      Obelisk.ExteriorField.bracket Obelisk.Distinctions.is Obelisk.Distinctions.isNot *
+        Obelisk.ExteriorField.bracket Obelisk.Distinctions.both Obelisk.Distinctions.neither
+  ```
+- `ObeliskV6.Bridges.ClassicalCrossing.crossing_distinctions_value` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ClassicalCrossing.crossing_distinctions_value {α : Type} [Lean.Grind.CommRing α] :
+    ObeliskV6.Bridges.ClassicalCrossing.onPorts Obelisk.Distinctions.is Obelisk.Distinctions.both
+          Obelisk.Distinctions.isNot Obelisk.Distinctions.neither (ObeliskV6.Fusion.Crossing.cross 1 1) =
+        2 ∧
+      Obelisk.ExteriorField.bracket Obelisk.Distinctions.both Obelisk.Distinctions.isNot *
+            Obelisk.ExteriorField.bracket Obelisk.Distinctions.is Obelisk.Distinctions.neither =
+          1 ∧
+        Obelisk.ExteriorField.bracket Obelisk.Distinctions.is Obelisk.Distinctions.both *
+            Obelisk.ExteriorField.bracket Obelisk.Distinctions.isNot Obelisk.Distinctions.neither =
+          1
+  ```
+- `ObeliskV6.Bridges.ClassicalCrossing.crossing_linked` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ClassicalCrossing.crossing_linked {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] :
+    ObeliskV6.Bridges.ClassicalCrossing.onPorts Obelisk.Distinctions.is Obelisk.Distinctions.both
+          Obelisk.Distinctions.isNot Obelisk.Distinctions.neither (ObeliskV6.Fusion.Crossing.cross 1 1) =
+        Obelisk.ExteriorField.bracket Obelisk.Distinctions.isPair.p Obelisk.Distinctions.isPair.q *
+          Obelisk.ExteriorField.bracket Obelisk.Distinctions.bothPair.p Obelisk.Distinctions.bothPair.q ∧
+      Obelisk.SharedPorts.Linked Obelisk.Distinctions.isPair Obelisk.Distinctions.bothPair
   ```
 
 ## Analysis

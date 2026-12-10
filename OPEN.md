@@ -375,8 +375,33 @@ says the same.
   `is not` the other way round), and `4ac − h²` as four times the determinant of
   `PairingInvariants.pairingField`; the two exchanges as the two pairing mirrors of
   `PairingMirrors`; the two ports of `isPair` as the two Lagrangian lines of `Forms.Hyperbolic`;
-  three or more excitations at once (a closed chain, a knot); the cylinder `r ≤ 1` in ports. (Built since:
-  the boundary as the envelope of the planes of forms wired to one port, `Forms.BoundaryResponse`.)
+  three or more excitations at once (a closed chain); the cylinder `r ≤ 1` in ports. (Built since:
+  the boundary as the envelope of the planes of forms wired to one port, `Forms.BoundaryResponse`;
+  the crossing and the first knots, next entry.)
+- **Proved** (`Fusion.Crossing`, `Bridges.ClassicalCrossing`, core only, ring identities): the
+  crossing and the first knots. One number `A` with inverse `B` and the loop value
+  `d = −A² − B²`; two strands (`1`, `e`, `e e = d e`) and three (`1, e₁, e₂, e₁e₂, e₂e₁`), both
+  associative; the crossing `σ = A + B e`. The crossings satisfy the braid relation (`braid`);
+  `σ² = A² + (1 − B⁴) e`, so `σ² = 1` exactly at `A² = 1` and `σ² = −1` exactly at `A² = −1`
+  (`cross_sq_eq_one_iff`, `cross_sq_eq_neg_one_iff`). Closures, each loop counting `d`: Hopf link
+  minus two loops is `−d (d + 2)(d − 1)` (`hopf`; equal at `A² = 1`, opposite at `A² = −1`);
+  trefoil minus a once-twisted loop at equal twist is `A d (d² − 4)(d² − 1)` (`trefoil`);
+  figure-eight minus a circle is `d (d² − 4)(d² − 1)` (`figure_eight`). So both knots equal the
+  circle at `d² = 4` (`A⁴ = 1`: `trefoil_classical`, `figure_eight_classical`) and at `d² = 1`;
+  at `A⁸ = −1`, `d² = 2` (`ising_loop`, the Ising line's squared dimension) and both are minus
+  the circle (`trefoil_ising`, `figure_eight_ising`). The join: on four ports, reading each
+  strand as the bracket of its two ends, the crossing at `A = 1` is the third pairing
+  `[p r][q s]` (`classical_crossing`, which is `ExteriorField.three_term`), and for the four
+  distinctions it is the linked pair `isPair`, `bothPair` of `SharedPorts` (`crossing_linked`).
+  So the exchange the invariants have is the crossing at the one value where no knot is seen,
+  and `A` is the deformation that sees them. *Reading:* the `−1` at the Ising level is
+  `(−1)^{Arf}` (Murakami 1985), and `(d² − 4)(d² − 1)` divides every knot's distance from the
+  circle (Jones 1985); neither is cited in Lean. **Next:** `e` as the line `N` on the pairing
+  space (`PairingSpace`: `N N = √2 N`), so the crossing is an element of the four-dimensional law
+  and braiding is what calls for the fourth dimension; joining stacked pictures on ports (the
+  inverse bracket, Penrose's binor calculus) so the classical closures are computed from ports;
+  the Ising braids form a finite group and the Fibonacci ones do not (the method of
+  `PairingInfinite`); more strands, and a knot as a closed chain of excitations.
 - **Proved** (`Readings.IntervalCochains`): the boundary's intervals form a cochain complex. Cells
   are arrows between cut points (1-cochains); flat is coboundary with no antisymmetry assumed
   (`gradient_iff_triangles`, `flat_iff_coboundary`), for bits too (`bit_flat_iff_coboundary`),

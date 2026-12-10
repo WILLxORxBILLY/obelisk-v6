@@ -232,3 +232,5 @@ import ObeliskV6.Bridges.Information.SeedClifford
 import ObeliskV6.Forms.GramCompletion
 import ObeliskV6.Bridges.SelfDualHolonomy
 import ObeliskV6.Analysis.Games.ParityWynerTangent
+import ObeliskV6.Fusion.Crossing
+import ObeliskV6.Bridges.ClassicalCrossing
