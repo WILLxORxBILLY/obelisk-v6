@@ -5,8 +5,8 @@ import Obelisk.Readings.SealedApex
 /-!
 # The sealed degree-two mode beyond the circular cone
 
-`SealedApex` proves that `xz` is harmonic and has zero flux on the wall `x² + y² = k² z²`
-exactly when `k² = 1`. Read as a matrix `M = t I + x σ_z + y σ_x`, the 45° cone is the cone of
+`SealedApex` proves that `xz` is harmonic and has zero flux on the boundary `x² + y² = k² z²`
+exactly when `k² = 1`. Read as a matrix `M = t I + x σ_z + y σ_x`, the slope-1 circular cone is the cone of
 positive 2 × 2 real symmetric matrices, and `xz` is `tr (σ_z M²) / 4` with depth `t`. This file
 proves the algebra of the generalisation to symmetric cones, in Lean core.
 
@@ -18,12 +18,12 @@ proves the algebra of the generalisation to symmetric cones, in Lean core.
    `x∘c = 0` (`sealed_of_zero_product`). The laws `K_s` (weight 1 on `e`, `s` on its complement)
    leak `2(1-s)/r ⟨a,x⟩⟨e,c⟩` there (`law_flux`), which vanishes iff `s = 1`
    (`only_unit_law_seals`). No Jordan identity, cone or positivity is used.
-2. `spin3`. The 45° cone as the rank-two algebra `ℝ ⊕ ℝ²` is an instance: its weighted squares
-   are `(3/2) e`, its wall pairs have zero product, and `mode (0,1,0) (t,x,y) = 4·(xz)` at depth
+2. `spin3`. The slope-1 circular cone as the rank-two algebra `ℝ ⊕ ℝ²` is an instance: its weighted squares
+   are `(3/2) e`, its boundary pairs have zero product, and `mode (0,1,0) (t,x,y) = 4·(xz)` at depth
    `t`.
 3. `Lorentz`. The circular cone `|v|² = k² t²` in every dimension and along every horizontal
-   direction `a`: `t ⟨a,v⟩` has every pure second difference zero, its wall flux is
-   `2 t ⟨a,v⟩ (1 - k²)`, and it vanishes on the whole wall iff `k² = 1`. With `v = [x, y]` and
+   direction `a`: `t ⟨a,v⟩` has every pure second difference zero, its boundary flux is
+   `2 t ⟨a,v⟩ (1 - k²)`, and it vanishes on the whole boundary iff `k² = 1`. With `v = [x, y]` and
    `a = [1, 0]` this flux is `SealedApex.flux`.
 
 4. `Sym`. The Casimir of the real symmetric `m × m` matrices at every `m`: over `E_ii` and
@@ -33,8 +33,8 @@ proves the algebra of the generalisation to symmetric cones, in Lean core.
 The skeleton takes two classical inputs as hypotheses. The first is the Casimir
 `Σ bᵢ∘bᵢ / ⟨bᵢ,bᵢ⟩ = (n/r) e` of a simple Euclidean Jordan algebra. It is proved here for rank two
 and for the real symmetric family; the matrix instance of `Data` that would join `Sym.casimir` to
-`harmonic` is not written. The second is the zero product `x∘c = 0` for a wall point `x` and a
-normal `c` of its cone, which is proved here for the 45° cone (`spin3_wall_pair`) only. The note
+`harmonic` is not written. The second is the zero product `x∘c = 0` for a boundary point `x` and a
+normal `c` of its cone, which is proved here for the slope-1 circular cone (`spin3_wall_pair`) only. The note
 `reviews/research-frontiers/sealed-mode-jordan.md` argues both by hand, and
 `reviews/research-frontiers/sealed_mode_jordan.py` checks them in exact arithmetic on each
 simple family at several sizes, the Albert algebra included.
@@ -148,7 +148,7 @@ theorem sealed_of_zero_product (a x c : V) (h : D.mul x c = D.smul 0 c) :
     linearPart (fun s => mode D a (line D x c s)) = 0 := by
   rw [flux, h, form_smul_right]; grind
 
-/-- At a wall pair (`x∘c = 0`) where `⟨a,x⟩` and `⟨e,c⟩` are nonzero, the law `K_s` seals the
+/-- At a boundary pair (`x∘c = 0`) where `⟨a,x⟩` and `⟨e,c⟩` are nonzero, the law `K_s` seals the
 mode exactly when `s = 1`. -/
 theorem only_unit_law_seals (r s : α) (a x c : V) (hr : r ≠ 0) (hxc : D.mul x c = D.smul 0 c)
     (hax : D.form a x ≠ 0) (hec : D.form D.e c ≠ 0) :
@@ -178,7 +178,7 @@ end Skeleton
 section Spin3
 variable {α : Type} [Field α]
 
-/-- The 45° cone as the rank-two Jordan algebra `ℝ ⊕ ℝ²`: a point is `(t, x, y)` with depth `t`,
+/-- The slope-1 circular cone as the rank-two Jordan algebra `ℝ ⊕ ℝ²`: a point is `(t, x, y)` with depth `t`,
 `(t,v)∘(s,w) = (ts + v·w, tw + sv)` and `⟨x,y⟩ = tr (x∘y) = 2 (ts + v·w)`. Its positive cone is
 `t ≥ |v|`, the matrices `t I + x σ_z + y σ_x ⪰ 0`. -/
 def spin3 : Data α (α × α × α) where
@@ -208,9 +208,9 @@ theorem spin3_casimir :
       spin3.smul (3/2) spin3.e := by
   simp only [squares, spin3, Prod.mk.injEq]; grind
 
-/-- On the wall `t² = x² + y²`, take `c = (t, -x, -y)`: half the Euclidean gradient of
-`t² - x² - y²`, so the inward normal there, and itself a wall point. It pairs to zero with the
-wall point and has zero product with it. -/
+/-- On the boundary `t² = x² + y²`, take `c = (t, -x, -y)`: half the Euclidean gradient of
+`t² - x² - y²`, so the inward normal there, and itself a boundary point. It pairs to zero with the
+boundary point and has zero product with it. -/
 theorem spin3_wall_pair (t x y : α) (wall : t * t = x * x + y * y) :
     spin3.form (t, x, y) (t, -x, -y) = 0 ∧
       spin3.mul (t, x, y) (t, -x, -y) = spin3.smul 0 (t, -x, -y) := by
@@ -257,7 +257,7 @@ def unit : Nat → Nat → List α
 /-- The candidate mode `t ⟨a, v⟩`: depth `t`, horizontal vector `v`, horizontal direction `a`. -/
 def mode (a : List α) (t : α) (v : List α) : α := t * dot a v
 
-/-- The wall polynomial of the cone `|v| = k t`. -/
+/-- The boundary polynomial of the cone `|v| = k t`. -/
 def wall (k t : α) (v : List α) : α := dot v v - k * k * t * t
 
 /-- Euclidean product of the gradients of `p` and `q` at `(t, v)`, coordinate by coordinate. -/
@@ -361,7 +361,7 @@ theorem horizontal_sum (a v : List α) (k t : α) :
     rw [tail, ih]
     cases a <;> simp only [linearPart, mode, wall, bump, dot, List.tail] <;> grind
 
-/-- The wall flux of `t ⟨a, v⟩` on the cone `|v| = k t`, in every dimension. -/
+/-- The boundary flux of `t ⟨a, v⟩` on the cone `|v| = k t`, in every dimension. -/
 theorem flux_value (a v : List α) (k t : α) :
     flux (mode a) (wall k) t v = 2 * t * dot a v * (1 - k * k) := by
   simp only [flux, horizontal_sum]
@@ -374,7 +374,7 @@ theorem three_dimensions (k x y z : α) :
 
 variable [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- Zero flux on the whole wall at positive depth holds exactly at unit slope. The dimension is
+/-- Zero flux on the whole boundary at positive depth holds exactly at unit slope. The dimension is
 that of the direction `a`, which needs one nonzero coordinate; each dimension separately. -/
 theorem sealed_iff (a : List α) (j : Nat) (hj : a.getD j 0 ≠ 0) (k : α) (hk : 0 < k) :
     (∀ (t : α) (v : List α), v.length = a.length → 0 < t → wall k t v = 0 →

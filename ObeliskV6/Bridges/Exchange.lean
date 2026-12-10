@@ -3,14 +3,14 @@ import ObeliskV6.Forms.Orthogonal
 import ObeliskV6.Forms.Bilinear
 
 /-!
-# Bridge: the exchange of `Forms.Orthogonal` and the swap of the two setpoints
+# Join: the exchange of `Forms.Orthogonal` and the swap of the two setpoints
 
 Lean core only. Joins `Obelisk` (through `Bridges.Meridian`) to `ObeliskV6.Forms`.
 
 **The choice this file makes.** `ι(a, b) = gridPt x θ a b` sends a pair `(a, b)` with `a, b < n`
 to a grid point of one meridian (`Bridges.Meridian`). The pairs are also the elements of
 `ℤ/n ⊕ ℤ/n` in `ObeliskV6.Forms`. `ι` is a chosen labelling. It uses the order of the levels;
-nothing in the primitives gives the levels a group law. Every statement below that mentions a
+nothing in the invariants gives the levels a group law. Every statement below that mentions a
 subgroup or the form `q` holds under that choice and says nothing without it.
 
 **Proved without the group law (every `n`):**
@@ -39,7 +39,7 @@ gapped boundary at which the fermion `(1,1)` condenses, which needs a spin struc
 Aasen–Lake–Walker arXiv:1709.01941). The exchange fixes `(1,1)`.
 
 **What is missing.** To read a Lagrangian subgroup as a way the two fields meet at the boundary,
-one needs a group law on meridian points that comes from the primitives. The primitives give
+one needs a group law on meridian points that comes from the invariants. The invariants give
 order only. This file does not supply one.
 
 Source: obelisk-v6 branch `claude/project-thread-o5s02g`, `ObeliskV6/Bridge/Exchange.lean`; proofs

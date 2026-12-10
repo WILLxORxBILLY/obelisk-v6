@@ -5,7 +5,7 @@ import Obelisk.EndpointKernel
 
 Lean core only. Finite sums of rationals over pairs of setpoint levels.
 
-**What this adds.** Nothing in the primitives names a permanent. Read a field on the cells of
+**What this adds.** Nothing in the invariants names a permanent. Read a field on the cells of
 `n` setpoint levels as a table `t` (entry `(a, b)` for the cell with radial level `a` and vertical
 level `b`, `a ≤ b`, zero off the cells). The permanent of `J + t` (`J` all ones) expands as
 `Σ_k (n − k)! σ_k(t)`, and its second-order term `σ₂(t)` is the sum of `t_{ab} t_{a'b'}` over

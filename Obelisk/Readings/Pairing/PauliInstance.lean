@@ -1,5 +1,5 @@
 
-/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the primitives give. A concrete local algebra (integer Pauli strings on `n` qubits) satisfying the axioms of `Readings.Locality`, so those theorems are not empty. -/
+/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. A concrete local algebra (integer Pauli strings on `n` qubits) satisfying the axioms of `Readings.Locality`, so those theorems are not empty. -/
 
 /-!
 # A concrete, non-degenerate instance of `LocalAlgebra`: integer Pauli algebra on `n` qubits

@@ -5,7 +5,7 @@ import Obelisk.Readings.Observability
 
 Lean core only (`Obelisk.*` + Lean core; zero Mathlib/Physlib).
 Inherits the discrete `Cone3D(n)` transport generator `L0`, 1D path generator `K1D`,
-meridian pooled sensor `finePooled`, and cone defect `coneD` from `ProductChannel` and
+meridian pooled sensor `finePooled`, and grid defect `coneD` from `ProductChannel` and
 `Observability`, and adds:
 
 1. **Part A — General-`n` `PBH-S` Schur reduction** (polymorphic over `[Lean.Grind.CommRing α]`

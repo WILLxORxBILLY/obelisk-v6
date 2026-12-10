@@ -3,9 +3,9 @@ import Obelisk.EndpointKernel
 import Obelisk.ThreeOrders
 
 /-!
-# Bridge: what the totals at the two setpoints cannot see, on the cells of a meridian grid
+# Join: what the totals at the two setpoints cannot see, on the cells of a meridian grid
 
-Lean core only. Joins `Obelisk` (the primitives, `Obelisk.EndpointKernel`) to the grid of
+Lean core only. Joins `Obelisk` (the invariants, `Obelisk.EndpointKernel`) to the grid of
 `Bridges.Meridian`.
 
 **The choice this file makes.** The same as `Bridges.Meridian`: one meridian `θ` and `n` levels

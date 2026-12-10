@@ -1,11 +1,11 @@
 import Obelisk.Geometry
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/FortyFive.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds the Euclidean metric (v5 primitive 2, provisional there), heat and wave pieces: Euclidean identities at slope 1, the hemisphere split, the two axles. The name is v5's; no angle is imposed by the primitives (`Obelisk.ScaleGauge`). -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/FortyFive.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds the Euclidean metric (v5 primitive 2, provisional there), heat and wave pieces: Euclidean identities at slope 1, the hemisphere split, the two axles. The name is v5's; no angle is imposed by the invariants (`Obelisk.ScaleGauge`). -/
 
 /-!
-# Euclidean identities at 45°
+# Euclidean identities at slope 1
 
-Three identities at 45° within the Euclidean reading, with their arithmetic checked here. They
+Three identities at slope 1 within the Euclidean reading, with their arithmetic checked here. They
 hold under primitive 2's Euclidean metric, which is provisional pending decision 19 (README,
 since #44). They are not independent: the split at A and the axle comparison share one
 quantity. Nothing here chooses how the fields touch, which clock runs, or whether a direction
@@ -15,10 +15,10 @@ is carried around the axis.
 and the 17.03° alias are seat 13 T1. The fold kernel of a mirror-symmetric law is seat 3,
 reconciled in the team synthesis §9b; the sheet residual is §9c, and the two exits are in the
 seat synthesis (`reviews/2026-12-05/`). That swapping the pair coordinates preserves the
-Euclidean form only at slope 1 (`slope_metric_mirror_iff`) is condition 3 of the four 45°
+Euclidean form only at slope 1 (`slope_metric_mirror_iff`) is condition 3 of the four slope-1
 conditions Will signed in v1 (W-103, 13 November; v1 `FoldCondition.lean`, `mirror_iff`, for
 every depth weight), checked again in v3's `FortyFive.lean` (`mirror_iff`,
-`swapM_isometry_iff`). That the mirror partner lies along the surface normal only at slope 1 is
+`swapM_isometry_iff`). That the mirror partner lies along the normal to the boundary only at slope 1 is
 v3's `swapM_eq_reflectM_iff`. v3's file of the same name is a different module.
 
 **What Lean checks.** The shares, turns, generators and potentials are defined below as the
@@ -30,23 +30,23 @@ The witness `s * s = 2`, with `0 < s`, is √2. The theorems are identities in a
 that has such an element. Lean core has no such field, so they are not instantiated here, and
 they are not statements about `Rat`.
 
-**Solid angle.** In the declared body the apex plane cuts the link of A down to a
-hemisphere. A cone of polar cosine `c` gives the interior the share `1 - c` and the
-exterior band the share `c`, in units of `2π`. At 45°, `c * s = 1`, so in units of `π`
+**Solid angle.** In the declared body the plane `h = 1` through A cuts the link of A down to a
+hemisphere. A boundary of polar cosine `c` gives the interior the share `1 - c` and the
+exterior band the share `c`, in units of `2π`. At slope 1, `c * s = 1`, so in units of `π`
 the interior is `2 - s` and the exterior is `s`, and the exterior-to-interior ratio
 is `s + 1`. A smooth point of Γ is a different model: the two sides are equal
-hemispheres of the full neighborhood, ratio 1. Cosine `1/2` is the 60° cone. There the
+hemispheres of the full neighborhood, ratio 1. Cosine `1/2` is the polar angle 60°. There the
 hemisphere shares are equal, and the isotropic and conductive contacts reflect with
 amplitude 0. Their amplitudes are `1 - 2c` for the isotropic contact and `2c - 1` for the
-conductive contact (decisions item 4); at 45° they are `1 - s` and `s - 1`. Seat 5's
+conductive contact (decisions item 4); at slope 1 they are `1 - s` and `s - 1`. Seat 5's
 scale-free circle has a contact with amplitude 0 at every half-angle, so the zero at 60°
 belongs to this pair only. The contact is not adopted. A heat law on the declared volume
 cannot carry it.
 
 **Axles.** These exist only if a field on Γ carries a direction around the axis, which is
-decision 7. At 45° the cell's square already has the two lines: the diagonal through the
-mirror partner is the surface normal n, and the diagonal through the two setpoints is the
-generator e_s. On a cone of slope `m > 0` with hypotenuse `t * t = 1 + m * m`, the turns about
+decision 7. At slope 1 the cell's square already has the two lines: the diagonal through the
+mirror partner is the normal n to the boundary, and the diagonal through the two setpoints is the
+generator e_s. On a boundary of slope `m > 0` with hypotenuse `t * t = 1 + m * m`, the turns about
 n and e_s, as fractions of a circuit, are `1 - m/t` and `1 - 1/t`. They agree if and only if
 `m = 1`. By definition `generatorTurn t = interiorShare (1/t)`, so "the axles agree" and
 "Γ's deficit equals the interior solid angle at A" are one statement (seat 13). The
@@ -65,7 +65,7 @@ becomes `2 (B v ∂u − A u ∂v)`, with eigenvalues `A = (α − β)/2` and `B
 divided powers of `(u², v²)`, with `A ≠ 0`, its kernel is the series in
 `Q = A u² + B v² = α(x² + y²) − 2β xy`. Euclid is `β = 0`, so `A = B`, and the kernel is one
 coefficient per total degree: the functions of squared distance from A, which `SmoothFold`
-already proves in the `(x², y²)` basis. In the cone's pair coordinates `(D, r/m)` the
+already proves in the `(x², y²)` basis. In the slope-`m` pair coordinates `(D, r/m)` the
 Euclidean form is `x² + m² y²`, symmetric under swapping the coordinates if and only if
 `m² = 1` (`slope_metric_mirror_iff`, whose `k` is `m²`). In `clearedGenerator` the parameter
 is `k = m⁻²`: `x y` times the hidden generator is `(1 − k) x y (∂xx − ∂yy) + k (x ∂y − y ∂x)`.
@@ -73,16 +73,16 @@ Its second-order piece vanishes for every frequency if and only if `k = 1`, and 
 is then the angular derivative.
 
 Off unit slope the cleared generator still keeps the radial quadratic `C + A(x² + y²)`; in the
-cone's pair coordinates that is `C + A(D² + r²/m²)`, not a function of distance from A. It also
+slope-`m` pair coordinates that is `C + A(D² + r²/m²)`, not a function of distance from A. It also
 keeps one symmetric polynomial in each even degree, for example `x⁴ + 8x²y² + y⁴` at `m = 2`
 (computed through degree 8; not in Lean). The radial quartic `(x² + y²)²` is not kept. Off unit
 slope `x² + y²` already fails the diagonal seal, but the seal alone does not force constants:
 at `m² = 3/2`, `(x² − y²)²` is kept by the bulk and meets the seal. Removing the rest takes the
-diagonal seal and the no-flow outer wall together. The statement that every smooth
+diagonal seal and the no-flow outer cylinder together. The statement that every smooth
 mirror-symmetric field with both is constant off unit slope is the slope-family argument of
 5 December. It is uniqueness for that boundary-value problem, not a coefficient identity, and
 it is a hand proof; synthesis §3 states it with the seal alone, and the example above shows
-the outer wall is needed. `outer_wall_two_radii` and `radial_three_radii` are one-variable
+the outer cylinder is needed. `outer_wall_two_radii` and `radial_three_radii` are one-variable
 facts about the radial class. An open cylinder has no diagonal seal, so the radial class
 survives there at every slope.
 
@@ -148,7 +148,7 @@ theorem witness_gt_one (s : α) (hs : s * s = 2) (hp : 0 < s) : 1 < s := by
     have : (2 : α) ≤ 1 := by grind
     exact absurd (Preorder.lt_of_lt_of_le h1 this) (Preorder.lt_irrefl (1 : α))
 
-/-- Shares of the hemisphere below the apex plane, in units of `2π`. -/
+/-- Shares of the hemisphere below the plane `h = 1` through A, in units of `2π`. -/
 def interiorShare (c : α) : α := 1 - c
 def exteriorShare (c : α) : α := c
 
@@ -215,7 +215,7 @@ theorem fortyfive_ratio (s c : α) (hs : s * s = 2) (hc : c * s = 1) :
     · exact absurd h2 two_ne_zero
   rw [Field.div_eq_mul_inv, heq, Semiring.mul_assoc, Field.mul_inv_cancel hinter, Semiring.mul_one]
 
-/-- At 45° the isotropic and conductive contacts reflect `1 - s` and `s - 1`
+/-- At slope 1 the isotropic and conductive contacts reflect `1 - s` and `s - 1`
 (decisions item 4: ±0.414214). -/
 theorem fortyfive_reflection (s c : α) (hs : s * s = 2) (hc : c * s = 1) :
     (interiorShare c - exteriorShare c) / (interiorShare c + exteriorShare c) = 1 - s ∧
@@ -225,8 +225,8 @@ theorem fortyfive_reflection (s c : α) (hs : s * s = 2) (hc : c * s = 1) :
   have hsum := hemisphere_split c
   grind
 
-/-- Cosine `1/2` is the 60° cone. The isotropic and conductive amplitudes
-`±(1 - 2c)` vanish there. A smooth wall also
+/-- Cosine `1/2` is the polar angle 60°. The isotropic and conductive amplitudes
+`±(1 - 2c)` vanish there. A smooth boundary also
 reflects with amplitude 0, because its two solid angles are equal, and those
 angles are hemispheres of the full neighborhood rather than equal shares of
 this hemisphere. -/
@@ -247,7 +247,7 @@ theorem smooth_wall (Ω : α) (hΩ : Ω ≠ 0) :
       · exact hΩ hΩ'
     grind
 
-/-- At 45° the transmitted flux fraction `1 - R²` is `2s - 2` (decisions item 4:
+/-- At slope 1 the transmitted flux fraction `1 - R²` is `2s - 2` (decisions item 4:
 0.828427). -/
 theorem fortyfive_transmission (s c : α) (hs : s * s = 2) (hc : c * s = 1) :
     4 * interiorShare c * exteriorShare c = 2 * s - 2 := by
@@ -488,9 +488,9 @@ theorem eigenvalue_scale (a b : α) :
     a + b = 2 * ((a + b) / 2) ∧ b - a = 2 * ((b - a) / 2) := by
   grind
 
-/-- In the cone's pair coordinates `(D, r/m)` the Euclidean form is `x² + m² y²`.
+/-- In the slope-`m` pair coordinates `(D, r/m)` the Euclidean form is `x² + m² y²`.
 With `k = m²`, `x² + k y²` is unchanged by swapping the coordinates exactly when
-`k = 1`: mirror symmetry of `diag(1, k)`. This is condition 3 of the four 45°
+`k = 1`: mirror symmetry of `diag(1, k)`. This is condition 3 of the four slope-1
 conditions in v1 (W-103; `FoldCondition.lean`, `mirror_iff`, for every depth weight)
 and in v3's `FortyFive.lean` (`mirror_iff`, `swapM_isometry_iff`). -/
 theorem slope_metric_mirror_iff (k : α) :
@@ -502,7 +502,7 @@ theorem slope_metric_mirror_iff (k : α) :
   · intro hk x y
     grind
 
-/-- `x y` times the hidden generator on the cone of slope `m`, in pair coordinates
+/-- `x y` times the hidden generator on the boundary of slope `m`, in pair coordinates
 `(D, r/m)`, with `k = m⁻²` (not the `k` of `slope_metric_mirror_iff`). -/
 def clearedGenerator (k x y Fx Fy Fxx Fyy : α) : α :=
   (1 - k) * x * y * (Fxx - Fyy) + k * (x * Fy - y * Fx)

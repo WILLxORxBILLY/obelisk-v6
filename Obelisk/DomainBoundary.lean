@@ -15,7 +15,7 @@ open Lean.Grind
 
 variable {α Θ : Type} [CommRing α] [LE α] [LT α]
 
-/-- The full lateral surface, including the apex. -/
+/-- The full boundary, including the point `A`. -/
 def InGamma (p : Pt α Θ) : Prop := p.r = 1 - p.h ∧ 0 ≤ p.h ∧ p.h ≤ 1
 
 variable [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
@@ -32,8 +32,8 @@ theorem interior_gamma_disjoint (p : Pt α Θ) : ¬ (InInterior p ∧ InGamma p)
 theorem interior_cellDomain_disjoint (p : Pt α Θ) : ¬ (InInterior p ∧ InCellDomain p) := by
   simp only [InInterior, InCellDomain]; grind
 
-/-- fields 2.2, item 2: the cell domain meets `C` exactly in the points of `Γ` below the apex
-point. -/
+/-- fields 2.2, item 2: the cell domain meets `C` exactly in the points of `Γ` below the point
+`A`. -/
 theorem cellDomain_inter_cone (p : Pt α Θ) : (InCellDomain p ∧ InCone p) ↔ OnLateralInterface p := by
   simp only [InCellDomain, InCone, OnLateralInterface]; grind
 
@@ -42,15 +42,15 @@ theorem inGamma0_iff_cell_departure_zero (p : Pt α Θ) :
     OnLateralInterface p ↔ (InCellDomain p ∧ departure p = 0) := by
   simp only [OnLateralInterface, InCellDomain, departure]; grind
 
-/-! #### fields 2.2, item 3 and fields 2.4: approach to `Γ` and to the apex point -/
+/-! #### fields 2.2, item 3 and fields 2.4: approach to `Γ` and to the point `A` -/
 
-/-- fields 2.2, item 3: next to every point of `Γ` below the apex point there are interior
+/-- fields 2.2, item 3: next to every point of `Γ` below the point `A` there are interior
 points. For `0 < ε ≤ r`, the point with the same `θ` and `h` and radius `r - ε` is interior. -/
 theorem interior_points_near_gamma0 (p : Pt α Θ) (hp : OnLateralInterface p) (ε : α) (h0 : 0 < ε)
     (h1 : ε ≤ p.r) : InInterior (⟨p.r - ε, p.θ, p.h⟩ : Pt α Θ) := by
   simp only [OnLateralInterface, InInterior] at *; grind
 
-/-- fields 2.2, item 3 and 2.4: the apex point is on `Γ` and belongs to neither domain. -/
+/-- fields 2.2, item 3 and 2.4: the point `A` is on `Γ` and belongs to neither domain. -/
 theorem apex_on_gamma_in_neither_domain (p : Pt α Θ) (hp : p.r = 0 ∧ p.h = 1) :
     InGamma p ∧ ¬ InInterior p ∧ ¬ InCellDomain p := by
   simp only [InGamma, InInterior, InCellDomain] at *; grind
@@ -89,13 +89,13 @@ theorem separation_margins_positive (p : Pt α Θ) :
     (InInterior p → 0 < 1 - p.h - p.r) := by
   simp only [InCellDomain, OnLateralInterface, InInterior, departure]; grind
 
-/-- Item 4: at a centerline point below the apex, `r = 0, h < 1`, the formula gives radius
+/-- Item 4: at a centerline point below the point `A`, `r = 0, h < 1`, the formula gives radius
 `1 - h > 0` at height exactly `1`. That is neither a cell nor an interior point. -/
 theorem swap_centerline_leaves_domains (p : Pt α Θ) (hr : p.r = 0) (h1 : p.h < 1) :
     0 < (swap p).r ∧ (swap p).h = 1 ∧ ¬ InCellDomain (swap p) ∧ ¬ InInterior (swap p) := by
   simp only [swap, InCellDomain, InInterior]; grind
 
-/-- A centerline point below the apex is in none of `E°`, `I°`, `Γ₀`. -/
+/-- A centerline point below the point `A` is in none of `E°`, `I°`, `Γ₀`. -/
 theorem centerline_in_no_domain (p : Pt α Θ) (hr : p.r = 0) (h1 : p.h < 1) :
     ¬ InStrictExterior p ∧ ¬ InStrictInterior p ∧ ¬ OnLateralInterface p := by
   simp only [InStrictExterior, InStrictInterior, OnLateralInterface]; grind

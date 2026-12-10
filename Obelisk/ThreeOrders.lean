@@ -13,7 +13,7 @@ Then:
 * `interface_iff`: boundary (`OnLateralInterface`)     ⇔ `0 < x = y ≤ 1`
 * `interior_iff`:  interior (`InInterior`)             ⇔ `0 ≤ y < x ≤ 1`
 
-No new primitive and no edit to the locked file.
+No new invariant and no edit to the locked file.
 -/
 namespace Obelisk.ThreeOrders
 open Obelisk Lean.Grind

@@ -11,7 +11,7 @@ give each output coordinate a sign. This is the reflection group of the square, 
 Two of those maps have both been called a half-turn.
 
 * `sy` sends `(x, y)` to `(x, −y)`. On the meridian `v = 0`, with `y` the transverse
-  coordinate and `x = 1 − h` the depth below the apex, this is `halfTurn` from
+  coordinate and `x = 1 − h` the depth below `A`, this is `halfTurn` from
   `Obstructions.lean`. It is a reflection of the meridian and a half-turn about the axis
   in the solid.
 * `c` sends `(x, y)` to `(−x, −y)`. This is the half-turn of the meridian plane itself.
@@ -19,7 +19,7 @@ Two of those maps have both been called a half-turn.
 
 `sy` generates a subgroup of order 2. That subgroup is not normal: reflection in the
 diagonal conjugates it to `sx`, `(x, y) ↦ (−x, y)`, which continues the meridian through
-the apex plane. The normalizer is the Klein group `{e, sx, sy, c}`. The center is
+the plane `h = 1` through `A`. The normalizer is the Klein group `{e, sx, sy, c}`. The center is
 `{e, c}`.
 
 The three double cosets of `⟨sy⟩` have sizes 2, 2 and 4. For the coset of the diagonal
@@ -33,7 +33,7 @@ not normal, that its normalizer is the Klein group and that the double cosets ha
 
 Scope: the group acts on the whole signed meridian plane through A. Only `e` and `sy` map
 the declared body's signed meridian (`0 ≤ x ≤ 1`, `|y| ≤ 1`) to itself. `s1` is the mirror
-Φ on the half `y ≥ 0`. The other five move part of the body above the apex plane, which the
+Φ on the half `y ≥ 0`. The other five move part of the body above the plane `h = 1` through `A`, which the
 body does not contain (decision 8).
 -/
 
@@ -95,13 +95,13 @@ def e : Sym := ⟨false, .pos, .pos⟩
 /-- Axial half-turn on the meridian: `(x, y) ↦ (x, −y)`. -/
 def sy : Sym := ⟨false, .pos, .neg⟩
 
-/-- Reflection through the apex plane: `(x, y) ↦ (−x, y)`. -/
+/-- Reflection through the plane `h = 1` through `A`: `(x, y) ↦ (−x, y)`. -/
 def sx : Sym := ⟨false, .neg, .pos⟩
 
 /-- Half-turn of the meridian plane: `(x, y) ↦ (−x, −y)`. The center. -/
 def c : Sym := ⟨false, .neg, .neg⟩
 
-/-- Reflection in the diagonal wall: `(x, y) ↦ (y, x)`. -/
+/-- Reflection in the diagonal, the boundary `x = y`: `(x, y) ↦ (y, x)`. -/
 def s1 : Sym := ⟨true, .pos, .pos⟩
 
 /-- Quarter turn `(x, y) ↦ (−y, x)`. -/
@@ -234,8 +234,8 @@ theorem h_square (g : Sym) (hg : inH g = true) : g.mul g = e := by
   obtain ⟨s, ex, ey⟩ := g
   cases s <;> cases ex <;> cases ey <;> simp [inH, Sym.mul, Sign.mul, e] at hg ⊢
 
-/-- The diagonal reflection conjugates the axial half-turn to reflection through the apex
-plane, which is outside `⟨sy⟩`. -/
+/-- The diagonal reflection conjugates the axial half-turn to reflection through the plane
+`h = 1` through `A`, which is outside `⟨sy⟩`. -/
 theorem axial_subgroup_not_normal :
     inH sy = true ∧ sy.mul sy = e ∧ s1.mul s1 = e ∧
       (s1.mul sy).mul s1 = sx ∧ inH sx = false := by
@@ -382,7 +382,7 @@ theorem conjugate_iff (g : Sym) :
 
 theorem card_intersection : card (fun g => inH g && inConjugate g) = 1 := by decide
 
-/-- Both indices of the wall coset are 2. The first is `|Hs₁H| / |H|`. The second is
+/-- Both indices of the "wall" coset are 2. The first is `|Hs₁H| / |H|`. The second is
 `|H| / |H ∩ s₁Hs₁⁻¹|`. -/
 theorem mirror_line_index :
     card (fun g => coset g == .wall) / card inH = 2 ∧
@@ -393,10 +393,10 @@ open Lean.Grind
 
 /-! ## The same two maps on the solid's meridian -/
 
-/-- Depth below the apex plane `h = 1`. -/
+/-- Depth below the plane `h = 1` through `A`. -/
 def depthBelowA {α : Type} [CommRing α] (p : Cart α) : α := 1 - p.h
 
-/-- Reflection through the plane of the apex. -/
+/-- Reflection through the plane `h = 1` through `A`. -/
 def throughA {α : Type} [CommRing α] (p : Cart α) : Cart α := ⟨p.u, p.v, 2 - p.h⟩
 
 /-- On the meridian `v = 0`, `halfTurn` preserves depth below A and negates the transverse

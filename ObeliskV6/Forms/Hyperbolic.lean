@@ -43,7 +43,7 @@ Cited / reading (external to Lean core):
   classifying bulk line operators". For `ℤ/2` the two subgroups of `list_Z2` are read as the `e`
   and `m` boundaries of the toric code.
 * *Reading* (not proved): a Lagrangian subgroup as a way the two fields of
-  `Obelisk/Primitives.lean` meet. This module does not import the primitives. What holds under one
+  `Obelisk/Primitives.lean` meet. This module does not import that file. What holds under one
   chosen labelling of meridian points is in `Bridges/Exchange.lean`: there the boundary is the
   diagonal, and the diagonal is not a Lagrangian subgroup.
 -/

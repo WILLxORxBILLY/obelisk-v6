@@ -38,7 +38,7 @@ def foldHomogeneous (c : Nat → Nat → Rat) (u v : Rat) : Nat → Nat → Nat 
   | 0, i, j => c i j
   | k+1, i, j => u * foldHomogeneous c u v k (i+1) j + v * foldHomogeneous c u v k i (j+1)
 
-/-- Each surviving homogeneous layer evaluates to a power of squared apex distance. -/
+/-- Each surviving homogeneous layer evaluates to a power of squared distance to `A`. -/
 theorem smooth_fold_layer_sqDistApex {Θ : Type} (p : Pt Rat Θ) (c : Nat → Nat → Rat)
     (safe : ∀ i j, squaredFoldDifference c i j = 0) (k i j : Nat) :
     foldHomogeneous c ((1-p.h)^2) (p.r^2) k i j = c (i+j+k) 0 * (sqDistApex p)^k := by

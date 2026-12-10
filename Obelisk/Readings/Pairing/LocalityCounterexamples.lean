@@ -1,5 +1,5 @@
 
-/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the primitives give. Counter-instances to `Readings.Locality`: what fails when its hypotheses are dropped. -/
+/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. Counter-instances to `Readings.Locality`: what fails when its hypotheses are dropped. -/
 
 /-!
 # Counter-instances to `Locality.lean`

@@ -1,9 +1,9 @@
 import Obelisk.Readings.PermanentCone
 
 /-!
-# Reading: the matrix chart, where the cone is `det M ≥ 0` and the swap negates `det M`
+# Reading: the matrix chart, where the closed region `C` is `det M ≥ 0` and the swap negates `det M`
 
-Lean core only. **This file adds two things the primitives do not give:** a symmetric 2 × 2
+Lean core only. **This file adds two things the invariants do not give:** a symmetric 2 × 2
 matrix `M = [[t + x, y], [y, t − x]]`, and, as in `Obelisk/Readings/PermanentCone.lean`, a length
 `r` for a pair `(x, y)` through `x² + y² = r²`. The chart is the one of the 5 Dec v5 frame.
 
@@ -13,7 +13,7 @@ matrix `M = [[t + x, y], [y, t − x]]`, and, as in `Obelisk/Readings/PermanentC
 **Proved, in any commutative ring:**
 1. `det_chart`: `det M = t² − x² − y²`. `det M` is the even pairing `(t + x)(t − x)` minus the
    odd pairing `y · y`.
-2. `perm_chart`: `perm M = t² − x² + y²`. On this chart the permanent is not the cone form; on the
+2. `perm_chart`: `perm M = t² − x² + y²`. On this chart the permanent is not the law of the boundary; on the
    table `J + t` of `PermanentCone` it is. Both charts carry the same quadratic form, in two places.
 3. `det_eq_detAt`: with the dictionary, `det M` is the field `detAt = (1 − h)² − r²` on points.
 4. `permAt_eq_detAt`: `permAt = 2 + 2 · detAt`. So `detAt` is `(permAt − 2)/2`, written without
@@ -21,10 +21,10 @@ matrix `M = [[t + x, y], [y, t − x]]`, and, as in `Obelisk/Readings/PermanentC
 5. `detAt_swap`: `detAt (Φ P) = − detAt P`. The swap `Φ` of `Obelisk/Geometry.lean` exchanges the
    two signs of `det M`. `detAt_odd` states it as an odd field in the sense of `Obelisk.SwapFields`.
 
-**Read on the cone's half-space** (`r ≥ 0`, `h ≤ 1`), any ordered ring:
+**Read on the half-space** (`r ≥ 0`, `h ≤ 1`), any ordered ring:
 6. `det_interior`, `det_boundary`, `det_exterior`: `det M > 0` exactly in the interior
    `r < 1 − h`, `det M = 0` exactly on the boundary `r = 1 − h`, `det M < 0` exactly outside.
-7. `chart_zero_iff`: `M = 0` exactly when `t = x = y = 0`; with the dictionary that is the apex
+7. `chart_zero_iff`: `M = 0` exactly when `t = x = y = 0`; with the dictionary that is the point
    `A` (`h = 1`, `r = 0`).
 
 *Scope.* This settles, for two levels, the question left open by the geometry formalization
@@ -32,10 +32,10 @@ session: whether the swap exchanges the two field domains read as the sign of th
 levels it does (item 5). For three or more levels the swap does not act on the preparations
 directly (it sends cells out of the cell field), and nothing here reaches that case.
 
-*Reading (not proved):* the cone is the positive semidefinite cone of `M` (`det M ≥ 0`,
-`trace M ≥ 0`), the boundary is rank 1, the apex is `M = 0`, and a point outside has one negative
+*Reading (not proved):* the closed region `C` is the positive semidefinite cone of `M` (`det M ≥ 0`,
+`trace M ≥ 0`), the boundary is rank 1, `A` is `M = 0`, and a point outside has one negative
 eigenvalue. No slope is fixed by the chart: `Obelisk.ScaleGauge` shows every slope is the same
-cone in another unit.
+boundary in another unit.
 -/
 namespace Obelisk.Readings.MatrixChart
 
@@ -57,7 +57,7 @@ theorem det_chart (t x y : α) :
       t ^ 2 - x ^ 2 - y ^ 2 := by
   simp only [det2, chart]; grind
 
-/-- **`perm M = t² − x² + y²`**: on this chart the permanent is not the cone form. -/
+/-- **`perm M = t² − x² + y²`**: on this chart the permanent is not the law of the boundary. -/
 theorem perm_chart (t x y : α) :
     perm2 (chart t x y).1 (chart t x y).2.1 (chart t x y).2.2.1 (chart t x y).2.2.2 =
       t ^ 2 - x ^ 2 + y ^ 2 := by

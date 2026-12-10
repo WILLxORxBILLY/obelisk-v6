@@ -1,6 +1,6 @@
 import Obelisk.Geometry
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Hierarchy.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds a declared weight (the ring weight `r`) to classes of hosts; the primitives give no weight. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Hierarchy.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds a declared weight (the ring weight `r`) to classes of hosts; the invariants give no weight. -/
 
 /-!
 # Layers
@@ -13,12 +13,12 @@ Three nested classes, so that a theorem's signature shows what it needs.
 3. `WeightedHost`: adds a measure factor `weight` on sites, with no condition on it.
 
 Two weightings are named. `RingWeighted`: `weight = depthY`, the factor `r` that revolution about
-the axis puts on a meridional area. `UniformWeighted`: `weight` is constant. The round cone `Pt` is
+the axis puts on a meridional area. `UniformWeighted`: `weight` is constant. The round host `Pt` is
 ring-weighted. The flat slice `FlatMeridianPt` is uniform and is not ring-weighted
 (`flat_not_ringWeighted`).
 
 What the third layer does and does not do. The ring weight is a function of the depths, so any
-host with a mirror can be given it; no host is "more of a cone" than another at this level. A
+host with a mirror can be given it; no host is "more round" than another at this level. A
 theorem about the ring weight takes `RingWeighted` as a hypothesis, and the flat slice is a host of
 the same class on which that hypothesis and its conclusions fail (`Obstructions.lean`).
 -/
@@ -88,7 +88,7 @@ instance : Meridional2D (Pt α Θ) α where
   partner_swaps_depths p := by
     simp only [PairSpace.depthX, PairSpace.depthY, swap]; grind
 
-/-- The round cone: sites weighted by their radius. -/
+/-- The round host `Pt`: sites weighted by their radius. -/
 instance : WeightedHost (Pt α Θ) α where
   weight p := p.r
 
@@ -105,7 +105,7 @@ structure FlatMeridianPt (α : Type) where
 section FlatRival
 variable {α : Type} [CommRing α] [LE α] [LT α]
 
-/-- Admissible sites are the same pairs as the cone's cells: `0 < x ≤ y ≤ 1`
+/-- Admissible sites are the same pairs as the round host's cells: `0 < x ≤ y ≤ 1`
 (`isCell_ofPair_iff`). -/
 instance : PairSpace (FlatMeridianPt α) α where
   depthX p := p.x

@@ -8,7 +8,7 @@ Lean core only. Carried from obelisk-v5, branch `claude/combine-65-68` (PR #69),
 because they use a squared Euclidean distance, a Euclidean reflection or a Euclidean pairing.
 Proofs unchanged; `slopeSwap` is renamed `slopeSwap` as in v6.
 
-This is a reading: the primitives give no metric. Under the Euclidean metric:
+This is a reading: the invariants give no metric. Under the Euclidean metric:
 * `isometry_iff`, `reflection_iff`: the swap at slope `m` is an isometry of the meridian, and a
   reflection across the boundary, exactly when `m = 1`.
 * `slopeSwap_eq_reflectLine_iff`, `euclidean_slice_self_dual_iff`: over ℚ, the swap is the
@@ -20,7 +20,7 @@ This is a reading: the primitives give no metric. Under the Euclidean metric:
   every slope.
 
 Without a metric the same slope is a choice of unit (`Obelisk.ScaleGauge`); these theorems say
-which unit a Euclidean metric picks, not that the primitives pick one. The name
+which unit a Euclidean metric picks, not that the invariants pick one. The name
 `one_fortyfive_rule` is v5's.
 -/
 
@@ -43,7 +43,7 @@ theorem isometry_iff (m k : α) (hm : 0<m) (inv : m*k=1) (θ : Θ) :
   · intro h p q
     simp only [slopeSwap, distanceSq]; grind
 
-/-- The midpoint lies on the surface and the joining segment is perpendicular
+/-- The midpoint lies on the boundary and the joining segment is perpendicular
 to the tangent (-m,1). These equations characterize Euclidean reflection. -/
 def reflected (m : α) (p q : Pt α Θ) := q.θ = p.θ ∧
   p.r+q.r = m*(2-p.h-q.h) ∧ -m*(p.r-q.r)+(p.h-q.h)=0
@@ -74,7 +74,7 @@ theorem arms_orthogonal_any_slope (m k : α) (p : Pt α Θ) :
   simp only [radial, vertical]; grind
 
 omit [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α] in
-/-- At unit slope the projections are the primitive setpoints. -/
+/-- At unit slope the projections are the setpoints of the locked file. -/
 theorem projections_at_unit_slope (p : Pt α Θ) :
     radial (1 : α) p = radialSetpoint p ∧ vertical (1 : α) p = verticalSetpoint p := by
   cases p
@@ -134,7 +134,7 @@ theorem slopeSwap_eq_reflectLine_iff {Θ : Type} (m k : Rat) (hm : 0<m)
   simp only [← reflected_iff_eq_reflectLine]
   exact reflection_iff m k hm inv θ
 
-/-- The full signed meridional cone with origin at the apex; D is depth. -/
+/-- The full signed meridional cone with origin at `A`; D is depth. -/
 def signedSlice (m r D : Rat) : Prop := 0≤D ∧ -(m*D)≤r ∧ r≤m*D
 
 /-- Positive dual under the pairing r*s+c*D*E. -/

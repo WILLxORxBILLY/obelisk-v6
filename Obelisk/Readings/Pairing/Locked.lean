@@ -1,5 +1,5 @@
 
-/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the primitives give. A test model (formal candidate bridge, not a choice of law): locked registers carry the gate. -/
+/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. A test model (formal candidate bridge, not a choice of law): locked registers carry the gate. -/
 
 /-!
 # FORMAL CANDIDATE BRIDGE: locked registers carry the gate (a test model, not a choice of law)

@@ -1,5 +1,5 @@
 
-/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the primitives give. Pairing states of cells on the Pauli instance; supports and spectators. -/
+/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. Pairing states of cells on the Pauli instance; supports and spectators. -/
 
 /-!
 # Pairings: a concrete `LocalAlgebra` in which operators act on the upper setpoints of cells

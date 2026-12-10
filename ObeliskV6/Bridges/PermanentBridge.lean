@@ -2,14 +2,14 @@ import Obelisk.Readings.NullPermanent
 import ObeliskV6.Tables
 
 /-!
-# Bridges — equality of `NullPermanent.permLap` and `ObeliskV6.Tables.perm`
+# Join: equality of `NullPermanent.permLap` and `ObeliskV6.Tables.perm`
 
 Lean core only. Joins `Obelisk.Readings.NullPermanent.permLap` (row-0 Laplace expansion over `Rat`)
 with `ObeliskV6.Tables.perm` (list-erasure row expansion over `Int`), proving they agree on every
 `n × n` integer matrix `t : Nat → Nat → Int` (`permLap_eq_perm`) and transferring the all-`n`
 border-hook permanent formula `permLap_border` directly onto `ObeliskV6.Tables.perm`.
 
-**What this bridge chooses:** the standard embedding `Int → Rat` on matrix entries, keeping
+**What this join chooses:** the standard embedding `Int → Rat` on matrix entries, keeping
 `Obelisk/` core self-contained (`scripts/layers.py`).
 -/
 namespace ObeliskV6.Bridges.PermanentBridge
@@ -111,7 +111,7 @@ private theorem permLap_eq_permAux (t : Nat → Nat → Int) :
 private theorem range_getD (n c : Nat) (hc : c < n) : (List.range n).getD c 0 = c := by
   simp [List.getD_eq_getElem?_getD, hc]
 
-/-- **Main bridge theorem (`permLap = Tables.perm` for every `n` and every integer matrix `t`):**
+/-- **Main join theorem (`permLap = Tables.perm` for every `n` and every integer matrix `t`):**
 the rational Laplace permanent `Obelisk.Readings.NullPermanent.permLap` agrees identically with
 `ObeliskV6.Tables.perm` on all integer tables. -/
 theorem permLap_eq_perm (n : Nat) (t : Nat → Nat → Int) :

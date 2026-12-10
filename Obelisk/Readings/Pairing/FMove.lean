@@ -1,6 +1,6 @@
 import Obelisk.Readings.Ceiling
 
-/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the primitives give. The spectator lemma and its converse in a tensor model `K ⊗ V`: one F-move term makes a port history depend on `V`. -/
+/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. The spectator lemma and its converse in a tensor model `K ⊗ V`: one F-move term makes a port history depend on `V`. -/
 
 /-!
 # Spectator lemma and its converse in the K⊗V tensor model
@@ -198,7 +198,7 @@ theorem spectator_port_moves_with_state {n : Nat} (HK : Mat n) (BK pK y : Vec n)
 /-- `Fm = [[1,1],[1,-1]] = √2 · F`. -/
 def Fm : M2 := fun a b => if a = 1 ∧ b = 1 then -1 else 1
 def mm (A B : M2) : M2 := fun a c => A a 0 * B 0 c + A a 1 * B 1 c
-/-- Wave-3a wall term on V: projector on P's channel `e0`. -/
+/-- Wave-3a boundary term on V: projector on P's channel `e0`. -/
 def PiP : M2 := fun a b => if a = 0 ∧ b = 0 then 1 else 0
 /-- `Z = diag(1,-1)` in the P basis. -/
 def Zm : M2 := fun a b => if a = b then (if a = 0 then 1 else -1) else 0

@@ -5,7 +5,7 @@ import ObeliskV6.Analysis.Substrate.Quadratic
 
 Added structure, none of it from `Obelisk/Primitives.lean`: a real inner product space `V`, a
 gauge `N` on it (positively homogeneous, positive off zero), and a set `G` of linear maps of `V`
-that preserve the norm and act transitively on the level set `{N = 1}`. The cone is
+that preserve the norm and act transitively on the level set `{N = 1}`. The convex cone is
 `{(a, u) : a ≥ N(u)}` in `ℝ × V`, with unit `(1, 0)`; `{N = 1}` is its set of boundary rays.
 
 Results
@@ -28,7 +28,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- The planewise square map of a gauge `N` on `V`, on `ℝ × V`: `(a, u) ↦ (a² + N(u)², 2a u)`.
 In each plane spanned by `(1, 0)` and `(0, u)` it is the square of the two-dimensional law whose
-idempotents lie on the two boundary rays of the cone `{a ≥ N(u)}`. -/
+idempotents lie on the two boundary rays of the convex cone `{a ≥ N(u)}`. -/
 def gaugeSquare (N : V → ℝ) (x : ℝ × V) : ℝ × V := (x.1 ^ 2 + N x.2 ^ 2, (2 * x.1) • x.2)
 
 /-- The law on `ℝ × V` with coefficient form `c² ⟪u, v⟫`. -/
@@ -117,7 +117,7 @@ theorem gauge_eq_const_mul_norm (N : V → ℝ)
 
 /-- **Boundary symmetry forces the square law, given an invariant inner product.**
 Let `N` be a positively homogeneous, positive gauge on an inner product space `V`, and suppose
-linear maps preserving the norm act transitively on `{N = 1}` (the boundary rays of the cone
+linear maps preserving the norm act transitively on `{N = 1}` (the boundary rays of the convex cone
 `{a ≥ N(u)}` in `ℝ × V`). Then the planewise square map of `N` is the square of a
 `QuadraticLaw` on `ℝ × V` with unit `(1, 0)`.
 

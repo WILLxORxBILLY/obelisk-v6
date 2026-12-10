@@ -1,28 +1,28 @@
 import Obelisk.SlopeFamily
 
 /-!
-# The cone's own norm
+# The base norm: the convex cone's own norm
 
 Lean core only. Uses plus, minus, times and order. No metric is chosen: the norm below is built
-from the cone and the depth function alone.
+from the convex cone `K` and the depth function alone.
 
 In one meridian write a point as `(D, v)`: depth `D = 1 − h` below `A` and a signed horizontal
-coordinate `v` (`|v| = r`). The cone of slope `m` is `K = {|v| ≤ m D}`; `k` is `1 / m`
+coordinate `v` (`|v| = r`). The convex cone of slope `m` is `K = {|v| ≤ m D}`; `k` is `1 / m`
 (`m · k = 1`). The *base norm* of `x` is the least value of `D_a + D_b` over all ways of writing
 `x = a − b` with `a, b ∈ K`.
 
 **Proved:**
 1. `baseNorm_le_split` (any ordered ring) and `baseNorm_attained` (over `ℚ`): that least value is
    `max(|D|, k |v|)` (`baseNorm`).
-2. `setpoints_land_iff`: both setpoints of a point land on the finite slope-`m` cone exactly when
+2. `setpoints_land_iff`: both setpoints of a point land in the closed region at slope `m` exactly when
    `D, r ≥ 0` and `baseNorm (D, r) ≤ 1`. The two-setpoint rule cuts out the unit ball of the
-   cone's own norm; with the cone, that ball is the implied cylinder.
+   convex cone's own norm; with the convex cone `K`, that ball is the implied cylinder.
 3. `arms_equal_baseNorm`: the radial arm and the vertical arm of every point have the same base
    norm, `|k r − D|`, at every slope.
 4. `slopeSwap_isometry`: the swap of the two setpoint depths (`Slope.slopeSwap`) preserves the base
    norm of differences in a meridian, at every slope.
 5. Already proved: `Obelisk.ScaleGauge.unitChange_cell`, `unitChange_slopeSwap`. A change of the
-   unit of radius carries every slope to slope 1. With 1–4, nothing made from the cone, `A` and
+   unit of radius carries every slope to slope 1. With 1–4, nothing made from the convex cone `K`, `A` and
    the setpoint rule singles out a slope.
 
 Source: obelisk-v5 branch `claude/combine-65-68` (PR 69),
@@ -41,10 +41,10 @@ variable {α : Type} [CommRing α] [LE α] [LT α]
 noncomputable def absA (x : α) : α := if 0 ≤ x then x else -x
 noncomputable def maxA (x y : α) : α := if x ≤ y then y else x
 
-/-- The meridian cone of slope `m`, signed `v`. -/
+/-- The convex cone of slope `m` in one meridian, signed `v`. -/
 def InK (m D v : α) : Prop := -(m * D) ≤ v ∧ v ≤ m * D
 
-/-- The cone's own norm, `max(|D|, k |v|)`. -/
+/-- The convex cone's own norm (the base norm), `max(|D|, k |v|)`. -/
 noncomputable def baseNorm (k D v : α) : α := maxA (absA D) (k * absA v)
 
 theorem absA_nonneg (x : α) : 0 ≤ absA x := by
@@ -81,7 +81,7 @@ section Lower
 variable {α : Type} [CommRing α] [LE α] [LT α]
   [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- **Lower bound:** every split `x = a − b` with `a, b` in the cone has `D_a + D_b ≥ baseNorm x`. -/
+/-- **Lower bound:** every split `x = a − b` with `a, b` in the convex cone has `D_a + D_b ≥ baseNorm x`. -/
 theorem baseNorm_le_split (m k : α) (hm : 0 < m) (hk : 0 < k) (inv : m * k = 1)
     (Da va Db vb : α) (ha : InK m Da va) (hb : InK m Db vb) :
     baseNorm k (Da - Db) (va - vb) ≤ Da + Db := by
@@ -108,7 +108,7 @@ theorem baseNorm_le_split (m k : α) (hm : 0 < m) (hk : 0 < k) (inv : m * k = 1)
 
 end Lower
 
-/-- The two edges of the cone through the origin, at depth `a ≥ 0`. -/
+/-- The two edges of the convex cone through the origin, at depth `a ≥ 0`. -/
 theorem edge_inK (m a : Rat) (hm : 0 < m) (ha : 0 ≤ a) : InK m a (m * a) ∧ InK m a (-(m * a)) := by
   have : 0 ≤ m * a := Rat.mul_nonneg (Std.le_of_lt hm) ha
   simp only [InK]; grind
@@ -132,7 +132,7 @@ theorem baseNorm_attained (m k : Rat) (hm : 0 < m) (inv : m * k = 1) (D v : Rat)
   simp only [baseNorm, maxA, absA, InK]
   by_cases hD : 0 ≤ D <;> by_cases hv : 0 ≤ v
   · by_cases hc : D ≤ k * v
-    · -- split along the two edges of the cone
+    · -- split along the two edges of the convex cone
       have e1 := edge_inK m ((D + k * v) / 2) hm (by grind)
       have e2 := edge_inK m ((k * v - D) / 2) hm (by grind)
       refine ⟨(D + k * v) / 2, m * ((D + k * v) / 2), (k * v - D) / 2, -(m * ((k * v - D) / 2)),
@@ -187,13 +187,13 @@ theorem baseNorm_attained (m k : Rat) (hm : 0 < m) (inv : m * k = 1) (D v : Rat)
       · grind
       · grind
 
-/-! ## 2–4. Setpoints, arms and the swap, in the cone's own norm -/
+/-! ## 2–4. Setpoints, arms and the swap, in the base norm -/
 
 section Points
 variable {α Θ : Type} [CommRing α] [LE α] [LT α]
   [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- **2. Both setpoints land on the finite cone ⇔ `D, r ≥ 0` and `baseNorm ≤ 1`.** -/
+/-- **2. Both setpoints land in the closed region ⇔ `D, r ≥ 0` and `baseNorm ≤ 1`.** -/
 theorem setpoints_land_iff (m k : α) (hm : 0 < m) (hk : 0 < k) (inv : m * k = 1) (p : Pt α Θ) :
     (Slope.cone m (Slope.radial m p) ∧ Slope.cone m (Slope.vertical k p)) ↔
       (0 ≤ 1 - p.h ∧ 0 ≤ p.r ∧ baseNorm k (1 - p.h) p.r ≤ 1) := by
@@ -235,7 +235,7 @@ theorem arms_equal_baseNorm (m k : α) (hk : 0 < k) (inv : m * k = 1) (p : Pt α
   repeat' split
   all_goals grind
 
-/-- **4. The swap of the two setpoint depths preserves the cone's own norm**, at every slope. -/
+/-- **4. The swap of the two setpoint depths preserves the base norm**, at every slope. -/
 theorem slopeSwap_isometry (m k : α) (hk : 0 < k) (inv : m * k = 1) (p q : Pt α Θ) :
     baseNorm k ((1 - (Slope.slopeSwap m k p).h) - (1 - (Slope.slopeSwap m k q).h))
         ((Slope.slopeSwap m k p).r - (Slope.slopeSwap m k q).r) =

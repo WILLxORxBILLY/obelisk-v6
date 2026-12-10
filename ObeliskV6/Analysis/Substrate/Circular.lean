@@ -5,7 +5,7 @@ import ObeliskV6.Analysis.Substrate.Metric
 # Circular representation, flat charts, and volumes
 
 The concrete spin factor has circular horizontal coordinates. Its derived trace form is three times
-the Euclidean form, which gives the cone and cylinder first fundamental forms and their flat charts.
+the Euclidean form, which gives the first fundamental forms of the boundary and the cylinder and their flat charts.
 The volume computations use the same representation; the older coordinate geometry is not imported.
 -/
 
@@ -76,7 +76,7 @@ lemma cylinder_theta_form (t θ : ℝ) :
   have ht := Real.cos_sq_add_sin_sq θ
   nlinarith
 
-/-- Cone first fundamental form, now derived from the spin-factor tangent inner products. -/
+/-- First fundamental form of the boundary, now derived from the spin-factor tangent inner products. -/
 def coneForm (s : ℝ) : ℝ × ℝ × ℝ := (6, 0, 3 * s ^ 2)
 
 /-- Cylinder first fundamental form, with constant coefficients. -/
@@ -89,11 +89,11 @@ lemma coneForm_det (s : ℝ) (hs : s ≠ 0) :
 lemma cylinderForm_det : cylinderForm.1 * cylinderForm.2.2 - cylinderForm.2.1 ^ 2 ≠ 0 := by
   simp [cylinderForm]
 
-/-- Cone unrolling: arclength and azimuth on the cone map to the plane. -/
+/-- Unrolling the boundary: arclength and azimuth on the boundary map to the plane. -/
 def coneChart (s θ : ℝ) : ℝ × ℝ :=
   (Real.sqrt 6 * s, θ / Real.sqrt 2)
 
-/-- The cone chart has unit Euclidean first fundamental form. -/
+/-- The chart of the boundary (`coneChart`) has unit Euclidean first fundamental form. -/
 lemma coneChart_flat (s θ : ℝ) (hs : 0 < s) :
     (coneForm s).1 / (Real.sqrt 6) ^ 2 = 1 ∧
       (coneForm s).2.2 * (Real.sqrt 2) ^ 2 / s ^ 2 = 6 := by

@@ -6,7 +6,7 @@ import Obelisk.Pairs
 Lean core only. Carried unchanged from obelisk-v5 `Obelisk/Pairs.lean` (main `cfbdb4f`), the
 sections "v1's sending rule" and "Arrivals by bin and step", which v6's `Obelisk/Pairs.lean` does
 not keep. This is a reading: it adds a law of motion (a walk with a step rule and two headings),
-which the primitives do not give.
+which the invariants do not give.
 
 * `walk`, `kappa`: the walk and its arrival profile; `walk_mass`, `kappa_sum`: mass is kept.
 * `arrivalBy`, `walk_arrival_outside`, `table_told_apart_by_arrivals`: arrivals recorded by bin

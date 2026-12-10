@@ -5,20 +5,20 @@ import ObeliskV6.Analysis.Substrate.AutDimension
 import ObeliskV6.Analysis.Substrate.Volumes
 
 /-!
-# Bridge: `Obelisk/Primitives.lean` and `Obelisk.Substrate`
+# Join: `Obelisk/Primitives.lean` and `Obelisk.Substrate`
 
 Mathlib + `Obelisk` (`Analysis` layer, authorized by `scripts/layers.py` to join `Obelisk` with
 Mathlib modules).
 
 **What this file chooses (the chart) and what it proves.**
 `Obelisk/Primitives.lean` gives cylindrical coordinates `(r, θ, h)` over a ring `α` and an
-unstructured meridian index type `Θ`, with apex `A = (0, θ, 1)`, lateral interface `r = 1 - h`,
+unstructured meridian index type `Θ`, with the point `A = (0, θ, 1)`, the boundary `r = 1 - h`,
 interior `0 ≤ r < 1 - h`, and two-setpoint exterior cells `0 < 1 - h ≤ r ≤ 1`. It postulates no
 vector-space structure across distinct meridians `θ₁ ≠ θ₂`.
 
 Given any `(J : QuadraticLaw E)` and a choice of normalized trace-zero direction `μ : Θ → E` for
 each meridian (`J.trace (μ θ) = 0`, `form J (μ θ) (μ θ) = 1`), we embed `p : Obelisk.Pt ℝ Θ` into
-the meridian plane `ℝ J.e ⊕ ℝ (μ p.θ)` with apex at the origin `0 ∈ E`:
+the meridian plane `ℝ J.e ⊕ ℝ (μ p.θ)` with `A` at the origin `0 ∈ E`:
 `meridianField J μ p = (1 - p.h) • J.e + p.r • μ p.θ`.
 
 1. **Operator-trace characterization (`trace_mul_eq_metric`, `trace_leftMul_mul`,
@@ -116,11 +116,11 @@ structure MeridianDirections (Θ : Type) where
 
 variable {Θ : Type} (μ : MeridianDirections J Θ)
 
-/-- Apex-centered meridian chart mapping `p = (r, θ, h) : Obelisk.Pt ℝ Θ` to `(1 - h) e + r μ(θ)`. -/
+/-- Meridian chart centred at `A`, mapping `p = (r, θ, h) : Obelisk.Pt ℝ Θ` to `(1 - h) e + r μ(θ)`. -/
 def meridianField (p : Obelisk.Pt ℝ Θ) : E :=
   (1 - p.h) • J.e + p.r • μ.dir p.θ
 
-/-- The external apex `A = (r = 0, h = 1)` maps to the cone vertex `0 ∈ E`. -/
+/-- The point `A = (r = 0, h = 1)` of `Obelisk/Primitives.lean` maps to the vertex `0 ∈ E`. -/
 theorem meridianField_apex (θ : Θ) :
     meridianField J μ (Obelisk.apex θ) = 0 := by
   simp [meridianField, Obelisk.apex]
@@ -173,7 +173,7 @@ theorem meridianField_swap_eq_mul (p : Obelisk.Pt ℝ Θ) :
   rw [J.mul_comm (μ.dir p.θ) J.e, J.mul_e, hu2]
   module
 
-/-- On the lateral interface `Γ₀` (`OnLateralInterface p`), `λ₋ = 0`, `J.norm = 0`, and
+/-- On the boundary `Γ₀` (`OnLateralInterface p`), `λ₋ = 0`, `J.norm = 0`, and
 `meridianField` lies on the rank-1 primitive idempotent ray `ℝ₊ · c₊(μ(θ))`. -/
 theorem onLateralInterface_spectral (p : Obelisk.Pt ℝ Θ)
     (hp : Obelisk.OnLateralInterface p) :

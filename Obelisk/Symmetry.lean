@@ -1,7 +1,7 @@
 import Obelisk.Geometry
 
 /-!
-# Symmetries of the primitives: any relabelling of `θ`, and the swap
+# Symmetries of the invariants: any relabelling of `θ`, and the swap
 
 Lean core only. Uses plus, minus and order.
 

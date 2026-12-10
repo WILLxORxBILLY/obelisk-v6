@@ -35,7 +35,7 @@ variable {α : Type} {Θ : Type} [CommRing α]
 /-- `T_c` keeps `θ`. -/
 theorem contract_keeps_θ (c : α) (p : Pt α Θ) : (contract c p).θ = p.θ := rfl
 
-/-- reference 3.6, item 1: `T_c` fixes the apex point, at every `θ`. -/
+/-- reference 3.6, item 1: `T_c` fixes the point `A`, at every `θ`. -/
 theorem contract_apex (c : α) (θ : Θ) : contract c (⟨0, θ, 1⟩ : Pt α Θ) = ⟨0, θ, 1⟩ := by
   simp only [contract, Pt.mk.injEq]; grind
 
@@ -223,7 +223,7 @@ theorem contract_maps_exteriorSites (c : α) (c0 : 0 < c) (c1 : c ≤ 1) (p : Pt
   have e4 := scale_le c (1 - p.h) 1 (Std.le_of_lt c0) (by grind)
   grind
 
-/-- Below unit scale, the only fixed site in a meridian is the apex. -/
+/-- Below unit scale, the only fixed site in a meridian is the point `A`. -/
 theorem contract_fixed_iff_apex (c : α) (hc : c < 1) (p : Pt α Θ) :
     contract c p = p ↔ p = apex p.θ := by
   constructor

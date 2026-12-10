@@ -3,7 +3,7 @@ import Obelisk.SlopeFamily
 import Obelisk.ThreeOrders
 
 /-!
-# `A` as the centre of a scale gauge: the cone, its slope and the cylinder
+# `A` as the centre of a scale gauge: the conical boundary, its slope and the cylinder
 
 Lean core only. Uses plus, minus, times and order; no distance, angle or measure.
 
@@ -11,7 +11,7 @@ Lean core only. Uses plus, minus, times and order; no distance, angle or measure
 of length, measured from `A`. Rescaling about `A` is `contract c` (`Obelisk/Contraction.lean`):
 depth and radius both multiplied by `c`. What follows is proved.
 
-**1. A boundary that no rescaling toward `A` can tell apart from itself is a cone.**
+**1. A boundary that no rescaling toward `A` can tell apart from itself is conical.**
 A boundary in one meridian is given as radius `φ d` at depth `d` below `A`.
 * `contraction_invariant_is_cone`: if `contract c` maps the boundary into itself for every
   `0 < c ≤ 1`, then `φ d = φ 1 · d` for every depth `0 < d ≤ 1`. A straight ray from `A`.
@@ -20,13 +20,13 @@ A boundary in one meridian is given as radius `φ d` at depth `d` below `A`.
 * `cone_is_contraction_invariant`: conversely, every ray `φ d = m · d` is invariant.
 
 **2. The slope is a choice of unit.** Change the unit of radius by `k` (`m · k = 1`):
-* `unitChange_cell`: the cells of the slope-`m` cone are exactly the cells of the locked file
+* `unitChange_cell`: the cells of the slope-`m` boundary are exactly the cells of the locked file
   in the new unit.
 * `unitChange_slopeSwap`: the swap of setpoint depths at slope `m` becomes the swap `Φ` of
   `Obelisk/Geometry.lean`.
-So no slope and no angle is a property of the geometry: every cone is the locked cone in its own
+So no slope and no angle is a property of the geometry: every such boundary is the locked file's boundary in its own
 unit, and in its own norm its arms are equal at every slope (`Obelisk/BaseNorm.lean`). The locked
-file's `r = 1 − h` is the cone written in its own unit.
+file's `r = 1 − h` is the boundary written in its own unit.
 
 **3. The cylinder is where the unit is fixed.** For `0 < c ≤ 1` with `c · c' = 1`:
 * `contract_cell_iff`: a point is the image of a cell under `contract c` exactly when it is a

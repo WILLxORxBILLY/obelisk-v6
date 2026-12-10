@@ -19,8 +19,8 @@ the defect's "stochastic shadow" keeps nothing that tells it from any other such
 
 ESTABLISHED LITERATURE: this is the lattice Kramers–Wannier duality operator (e.g. Aasen–Mong–
 Fendley 2016; Seiberg–Shao 2023). The fusion `N × N = 1 + η` of `ObeliskV6.Fusion.Ising` is the
-statement that (1) realises on the lattice, up to the translation in (3). Nothing here is stated on
-the primitives.
+statement that (1) realises on the lattice, up to the translation in (3). The theorem joining
+this lattice statement to the invariants is still to be built.
 -/
 
 namespace ObeliskV6.Fusion.KramersWannier

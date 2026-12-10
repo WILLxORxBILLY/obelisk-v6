@@ -5,7 +5,7 @@ import ObeliskV6.Analysis.Substrate.Polarity
 /-!
 # Exact volumes in the circular spin-factor representation
 
-The circular representation is explicitly equivalent to `EuclideanSpace ℝ (Fin 2) × ℝ`. The cone,
+The circular representation is explicitly equivalent to `EuclideanSpace ℝ (Fin 2) × ℝ`. The closed-region,
 cylinder, and half-ball volume formulas are transported through that continuous equivalence.
 -/
 
@@ -38,7 +38,7 @@ lemma fromV1_continuous : Continuous fromV1 := by
 lemma fromV1_symm_continuous : Continuous fromV1.symm := by
   exact LinearMap.continuous_of_finiteDimensional fromV1.symm.toLinearMap
 
-/-- The positive cone of the concrete spin factor in trace-first coordinates. -/
+/-- The closed region `C` in the concrete spin factor, in trace-first coordinates. -/
 def spinCone : Set Spin3 := {p | 0 ≤ p.1 ∧ p.1 ≤ 1 ∧
   p.2.1 ^ 2 + p.2.2 ^ 2 ≤ (1 - p.1) ^ 2}
 

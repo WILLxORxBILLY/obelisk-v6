@@ -24,16 +24,16 @@ On a weighted host (`WeightedHost`), ring weight against uniform weight:
 
 On the coordinates:
 * `halfTurn_preserves`, `halfTurn_fixes_only_axis`, `reading_halfTurn`, `no_marker_survives`: the
-  half-turn about the axis keeps the cone and every apex distance, fixes only the axis, and
+  half-turn about the axis keeps the closed region `C` and every distance to `A`, fixes only the axis, and
   reverses every linear marker of horizontal direction.
 * `angle_is_inert`: separately, nothing in `Primitives.lean` or `Geometry.lean` reads the angle.
-* `inside_stays_inside`, `swap_breaks_time_order`: the causal reading of the cone.
+* `inside_stays_inside`, `swap_breaks_time_order`: the causal reading of the boundary.
 * `snapshot_cannot_predict`, `endpoint_totals_cannot_predict`,
   `endpoint_totals_cannot_predict_arrivals`: equal endpoint totals, different coincident mass and
   different arrival records.
 * `sqDistApex_contract`, `secondMoment_contract`, `contraction_fixes_only_apex`,
-  `secondMoment_zero_at_apex`: shrinking toward the tip, for finite weighted samples of points,
-  using squared apex distance (the page speaks of mean distance; squared distance stays rational).
+  `secondMoment_zero_at_apex`: shrinking toward `A`, for finite weighted samples of points,
+  using squared distance to `A` (the page speaks of mean distance; squared distance stays rational).
 
 The rational opposite-gradient witness is in `Obelisk.InteriorGradients`. V3 supplies the
 continuous mirror-norm theorem in `MirrorMeasure.lean` with Mathlib and the hand proof for
@@ -146,7 +146,7 @@ variable {α : Type} [CommRing α]
 /-- Squared distance from the axis. -/
 def sqRadius (c : Cart α) : α := c.u ^ 2 + c.v ^ 2
 
-/-- Squared distance from the apex `(0, 0, 1)`. -/
+/-- Squared distance from the point `A`, `(0, 0, 1)`. -/
 def sqDistApexCart (c : Cart α) : α := sqRadius c + (1 - c.h) ^ 2
 
 /-- The half-turn about the axis. -/
@@ -165,11 +165,11 @@ section HalfTurnOrder
 variable {α : Type}
   [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- Membership in the solid cone: `0 ≤ h ≤ 1` and `r² ≤ (1 - h)²`. -/
+/-- Membership in the closed region `C`: `0 ≤ h ≤ 1` and `r² ≤ (1 - h)²`. -/
 def InConeCart (c : Cart α) : Prop := 0 ≤ c.h ∧ c.h ≤ 1 ∧ sqRadius c ≤ (1 - c.h) ^ 2
 
-/-- The half-turn keeps the cone, the height, the distance from the axis and the distance from
-the apex. -/
+/-- The half-turn keeps the closed region `C`, the height, the distance from the axis and the
+distance from `A`. -/
 theorem halfTurn_preserves (c : Cart α) :
     (InConeCart (halfTurn c) ↔ InConeCart c) ∧ (halfTurn c).h = c.h ∧
     sqRadius (halfTurn c) = sqRadius c ∧ sqDistApexCart (halfTurn c) = sqDistApexCart c := by
@@ -180,7 +180,7 @@ theorem halfTurn_fixes_only_axis (c : Cart α) : halfTurn c = c ↔ c.u = 0 ∧ 
   cases c; simp only [halfTurn, Cart.mk.injEq]; grind
 
 /-- A marker that the half-turn leaves unchanged at a point is zero there. So no linear marker of
-horizontal direction is fixed by the cone's own symmetry. -/
+horizontal direction is fixed by the closed region's own symmetry. -/
 theorem no_marker_survives (a b : α) (c : Cart α)
     (h : reading a b (halfTurn c) = reading a b c) : reading a b c = 0 := by
   rw [reading_halfTurn] at h; grind
@@ -194,7 +194,7 @@ variable {α : Type} {Θ : Type} [CommRing α] [LE α] [LT α]
 
 
 /-- The definitions of `Primitives.lean` and `Geometry.lean` listed here never read the angle:
-they are unchanged by any map of it, including maps that are not symmetries of a cone. This is a
+they are unchanged by any map of it, including maps that are not symmetries of the closed region `C`. This is a
 statement about how the geometry is written in Lean (every theorem there is about one meridian),
 not about the half-turn; for that see `halfTurn_preserves`. -/
 theorem angle_is_inert (τ : Θ → Θ) (p : Pt α Θ) :
@@ -214,8 +214,8 @@ section Causal
 variable {α : Type}
   [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- Read depth below the apex as time, `t = 1 - h`, with speed at most one. A signal that starts
-inside the cone (`r < t`) and has moved no farther than the elapsed time allows is still inside. -/
+/-- Read depth below `A` as time, `t = 1 - h`, with speed at most one. A signal that starts
+inside the boundary (`r < t`) and has moved no farther than the elapsed time allows is still inside. -/
 theorem inside_stays_inside (r t r' t' : α) (hin : r < t) (hspeed : r' ≤ r + (t' - t)) :
     r' < t' := by grind
 
@@ -263,12 +263,12 @@ theorem endpoint_totals_cannot_predict_arrivals (a pD pX : Rat) (hp : pD + pX �
   have h := table_arrival_steps_differ a pD pX
   rw [h.1, h.2]; grind
 
-/-! ## Shrinking toward the tip -/
+/-! ## Shrinking toward `A` -/
 
 section Contract
 variable {α : Type} {Θ : Type} [CommRing α]
 
-/-- Shrinking by `c` multiplies squared apex distance by `c²`. -/
+/-- Shrinking by `c` multiplies squared distance to `A` by `c²`. -/
 theorem sqDistApex_contract (c : α) (p : Pt α Θ) :
     sqDistApex (contract c p) = c ^ 2 * sqDistApex p :=
   contract_scales_sq_dist_to_apex c p
@@ -282,7 +282,7 @@ variable {Θ : Type}
 def secondMoment (s : List (Rat × Pt Rat Θ)) : Rat :=
   s.foldr (fun e acc => e.1 * sqDistApex e.2 + acc) 0
 
-/-- Shrink every point of a sample toward the apex. -/
+/-- Shrink every point of a sample toward `A`. -/
 def contractSample (c : Rat) (s : List (Rat × Pt Rat Θ)) : List (Rat × Pt Rat Θ) :=
   s.map (fun e => (e.1, contract c e.2))
 
@@ -294,7 +294,7 @@ theorem secondMoment_contract (c : Rat) (s : List (Rat × Pt Rat Θ)) :
     simp only [secondMoment, contractSample, List.map, List.foldr] at ih ⊢
     rw [ih, sqDistApex_contract]; grind
 
-/-- A sample whose second moment is unchanged by shrinking toward the tip with `0 ≤ c < 1` has
+/-- A sample whose second moment is unchanged by shrinking toward `A` with `0 ≤ c < 1` has
 second moment zero. -/
 theorem contraction_fixes_only_apex (c : Rat) (h0 : 0 ≤ c) (h1 : c < 1)
     (s : List (Rat × Pt Rat Θ)) (h : secondMoment (contractSample c s) = secondMoment s) :
@@ -318,7 +318,7 @@ theorem sqDistApex_nonneg (p : Pt Rat Θ) : 0 ≤ sqDistApex p := by
   simp only [sqDistApex]; grind
 
 /-- With nonnegative masses, zero second moment means every sample point has zero mass or zero
-apex distance. -/
+distance to `A`. -/
 theorem secondMoment_zero_at_apex (s : List (Rat × Pt Rat Θ)) (hpos : ∀ e ∈ s, 0 ≤ e.1)
     (h : secondMoment s = 0) : ∀ e ∈ s, e.1 * sqDistApex e.2 = 0 := by
   have hnn : ∀ u : List (Rat × Pt Rat Θ), (∀ e ∈ u, 0 ≤ e.1) → 0 ≤ secondMoment u := by

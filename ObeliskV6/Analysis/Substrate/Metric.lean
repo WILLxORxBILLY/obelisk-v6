@@ -4,7 +4,7 @@ import ObeliskV6.Analysis.Substrate.FormalReality
 # The induced trace metric
 
 The metric is the trace coordinate squared plus the positive-definite coefficient form on the
-trace kernel. It is defined from the field law, not from a coordinate primitive.
+trace kernel. It is defined from the field law, not postulated in coordinates.
 -/
 
 namespace Obelisk.Substrate

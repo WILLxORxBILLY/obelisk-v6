@@ -1,6 +1,6 @@
 import Obelisk.Geometry
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/SurfaceReading.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds a volume factor: the mirror stretch `(1 − h)/r`, reciprocal under the swap and `1` on the boundary; an odd surface trace vanishes. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/SurfaceReading.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds a volume factor: the mirror stretch `(1 − h)/r`, reciprocal under the swap and `1` on the boundary; an odd trace on the boundary vanishes. -/
 
 namespace Obelisk
 variable {Θ Y : Type}
@@ -22,7 +22,7 @@ theorem mirror_stretch_one_on_surface (p : Pt Rat Θ) (hp : OnLateralInterface p
   unfold mirrorStretch
   rw [← hp.2.2, Rat.div_def, Rat.mul_inv_cancel _ hr]
 
-/-- Any mirror multiplier that equals one on the surface gives the same vanishing trace. -/
+/-- Any mirror multiplier that equals one on the boundary gives the same vanishing trace. -/
 theorem odd_surface_zero (f w : Pt Rat Θ → Rat)
     (unitWeight : ∀ p, OnLateralInterface p → w p = 1)
     (odd : ∀ p, OnLateralInterface p → w p * f (swap p) = -f p)
@@ -33,9 +33,9 @@ theorem odd_surface_zero (f w : Pt Rat Θ → Rat)
   rw [unitWeight p hp, fixed] at h
   grind
 
-/-- A surface trace only uses the oddness identity on the surface itself.
+/-- A trace on the boundary only uses the oddness identity on the boundary itself.
 This includes cylindrical and half-density multipliers whenever their
-restriction to the surface is one. -/
+restriction to the boundary is one. -/
 theorem surface_trace_blind_of_unit_weight
     (read : ({p : Pt Rat Θ // OnLateralInterface p} → Rat) → Y)
     (base f w : Pt Rat Θ → Rat)

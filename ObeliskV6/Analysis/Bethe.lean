@@ -22,7 +22,7 @@ Proved here:
   `U = V`. So `per / bethe = 2` on a 2×2 block exactly when `ad = bc` (det = 0).
 * `sym_block_gap` (T3): for `D·I + r(cos θ σ_z + sin θ σ_x)` the matching weights differ by
   `D² − r²`; they agree exactly on the cone `r = ±D`. This cone lies in the plane of the matrix's own
-  entries; it is not the boundary of `Obelisk`.
+  entries; the theorem joining it to the boundary of `Obelisk` is still to be built.
 * `wt_swap`, `mass_swap`: swapping the images of rows `i, i'` carries pairing I of a 2×2 block onto
   pairing II, so the two pairing masses satisfy `m_II · U = m_I · V` exactly (`U, V` the matching
   weights of the block).

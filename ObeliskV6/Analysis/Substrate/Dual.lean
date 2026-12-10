@@ -3,7 +3,7 @@ import ObeliskV6.Analysis.Substrate.Polarity
 /-!
 # Polar-body characterization of the cylinder
 
-The cylinder is exactly the unit polar of the cone under the induced metric. The proof uses only
+The cylinder is exactly the unit polar of the sum-norm ball `ConeBall` under the induced metric. The proof uses only
 bilinearity and positive-definiteness of the coefficient form, plus explicit extremal rays.
 -/
 

@@ -5,7 +5,7 @@ import Obelisk.Readings.ConeReductions
 
 Lean core only (`Obelisk.*` + Lean core; zero Mathlib/Physlib).
 Inherits the discrete `Cone3D(n)` transport generator `L0`, 1D path generator `K1D`,
-meridian pooled sensor `finePooled`, cone defect `coneD`, single-sheet operators
+meridian pooled sensor `finePooled`, grid defect `coneD`, single-sheet operators
 `sheetLE` / `sheetLIT`, triangle sensor `triP`, and Schur operator `schurOp` from
 `ProductChannel`, `Observability`, and `ConeReductions`, and adds:
 
@@ -26,7 +26,7 @@ meridian pooled sensor `finePooled`, cone defect `coneD`, single-sheet operators
      `φ(2j + 1) * λ + φ(8(j + 1)) = 0` for some `0 ≤ j < n - 1` (`sheetLE_blind_no_other_eigenvalue`).
    * Exact exclusion of `j = 0` (`λ = -8`, `sheetLE_blind_neg8_eq_zero`) via the closed-form
      interior profile `(-1)^{p - q} (2q + 1)` and `sumTo_alt_odd`.
-   * Exact exclusion of `(n - 1)/2 ≤ j ≤ n - 2` (`sheetLE_blind_upper_j_eq_zero`) via cone
+   * Exact exclusion of `(n - 1)/2 ≤ j ≤ n - 2` (`sheetLE_blind_upper_j_eq_zero`) via anti-diagonal
      propagation from `(j, j)` and single-term `triP` nonvanishing at `q₀ = 2j - (n - 1)`.
    * Unconditional PBH closure of `sheetLE 2` and `sheetLE 3` (`sheetLE_pbh_n2`, `sheetLE_pbh_n3`).
 4. **General-`n` Triangular Spectral-Restriction & Partial PBH Closure for `sheetLIT`**:
@@ -56,11 +56,11 @@ def sheetE_Vec (u : Nat → Nat → Rat) : Vec :=
 def sheetIT_Vec (u : Nat → Nat → Rat) : Vec :=
   fun s i j => match s with | Side.E => 0 | Side.I => u j i
 
-/-- Single-sheet cone defect `coneDE` for `sheetLE`. -/
+/-- Single-sheet grid defect `coneDE` for `sheetLE`. -/
 def coneDE (n : Nat) (u : Nat → Nat → Rat) (k : Nat) : Rat :=
   coneD n (sheetE_Vec u) k
 
-/-- Single-sheet cone defect `coneDIT` for `sheetLIT`. -/
+/-- Single-sheet grid defect `coneDIT` for `sheetLIT`. -/
 def coneDIT (n : Nat) (u : Nat → Nat → Rat) (k : Nat) : Rat :=
   coneD n (sheetIT_Vec u) k
 

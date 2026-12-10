@@ -8,7 +8,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 Mathlib. Does not import `Obelisk`; the two setpoint depths `x`, `y` enter as real numbers.
 
-**This is a reading, not a primitive.** The primitives give two setpoint depths and an order.
+**This is a reading, not an invariant.** The invariants give two setpoint depths and an order.
 They give no Hilbert space, no state and no entropy. This file *selects* a chart, the qubit
 chart, and works in it. Nothing here says the chart is the right one, or the only one.
 
@@ -44,7 +44,7 @@ standard identity below, not a theorem of this file.
   pinching (dephasing) in an eigenbasis does not lower entropy (Nielsen–Chuang, Thm. 11.9).
   Not formalized here.
 * FORMAL CANDIDATE BRIDGE: the chart `site x y` itself, i.e. reading the radial depth as the `Z`
-  component and the vertical depth as the Bloch length. Chosen, not derived from the primitives.
+  component and the vertical depth as the Bloch length. Chosen, not derived from the invariants.
   The fold sends `(x, y)` to `(x, x)`, onto the boundary `x = y` of `Obelisk.SwapFields`.
 * ANALOGY: calling `loss` "the fold bit". It is at most one bit (item 3) and exactly one bit only
   at `(0, 1)`, which lies outside `0 < x`.

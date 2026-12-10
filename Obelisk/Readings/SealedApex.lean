@@ -8,7 +8,7 @@ section Polynomial
 open Lean.Grind
 variable {α : Type} [Field α]
 
-/-- Cartesian sector-one mode and the implicit equation of the wall. -/
+/-- Cartesian sector-one mode and the implicit equation of the boundary (`wall`). -/
 def mode (x _y z : α) : α := x*z
 def wall (k x y z : α) : α := x*x + y*y - k*k*z*z
 

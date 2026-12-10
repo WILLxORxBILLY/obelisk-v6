@@ -2,7 +2,7 @@
 /-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/ArchimedesChart.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds a metric and a volume: a chart of the cells onto a half-ball. -/
 /-
 Archimedes chart of the cell domain: self-contained Lean 4.34 core file (no imports).
-Coordinates as in the v5 dictionary: x = 1 - h is depth below the apex A, y = r is radius.
+Coordinates as in the v5 dictionary: x = 1 - h is depth below the point A, y = r is radius.
 A cell is 0 < x ≤ y ≤ 1. All statements are polynomial identities or short case analyses
 over `Rat`; the measure-theoretic readings are in the accompanying report, not here.
 -/
@@ -46,7 +46,7 @@ theorem slice_ball_unique (c R2 : Rat) :
     grind
   · rintro ⟨rfl, rfl⟩ x _ _; grind
 
-/-- Slope family. At slope m the cell slice has area π m²(1 − x²) (outer wall at r = m).
+/-- Slope family. At slope m the cell slice has area π m²(1 − x²) (outer cylinder at r = m).
 With depth weighted by c in the metric dr² + c·dh², the slices are those of a metric-round
 ball about A exactly when c = m². -/
 theorem slope_slices_round (m c R2 : Rat) :

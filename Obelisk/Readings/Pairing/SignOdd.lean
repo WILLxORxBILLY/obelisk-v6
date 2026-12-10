@@ -1,6 +1,6 @@
 import Obelisk.Readings.Ceiling
 
-/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the primitives give. Sign-odd readings of pairings. -/
+/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. Sign-odd readings of pairings. -/
 
 /-!
 # Sign-odd zeros and odd-step zeros by transposition (four endpoint qubits)
@@ -322,7 +322,7 @@ theorem ports_odd : (∀ t ∈ portX0, chi 15 0 t.2.1 t.2.2 = -1) ∧
     (∀ t ∈ portW0, chi 15 0 t.2.1 t.2.2 = -1) ∧ (∀ t ∈ portZ0, chi 0 15 t.2.1 t.2.2 = -1) := by
   decide +kernel
 
-/-- **Exchange-only walls are blind at one-endpoint ports.** For any sum of `2SWAP`s on even
+/-- **Exchange-only boundary Hamiltonians are blind at one-endpoint ports.** For any sum of `2SWAP`s on even
 masks (every `2SWAP_ij`), any of the three singlet pairings, any drive fixed by both global
 conjugations (e.g. none), and every drive sequence: ports `X₀`, `W₀`, `Z₀` read 0. -/
 theorem exchange_blind (ms : List L) (hms : ∀ m ∈ ms, dot 15 m = false) (ρ : State)
@@ -342,12 +342,12 @@ theorem exchange_blind (ms : List L) (hms : ∀ m ∈ ms, dot 15 m = false) (ρ 
 
 /-- `Z₀ · 2SWAP₁₂` (matrix product checked in `expected.py`). -/
 def ZSW12 : List Term := [(1, 0, 1), (1, 6, 1), (-1, 6, 7), (1, 0, 7)]
-/-- Coupled wall: `Z₀·2SWAP₁₂ + 2SWAP₀₁ + Z₁`. -/
+/-- Coupled boundary Hamiltonian: `Z₀·2SWAP₁₂ + 2SWAP₀₁ + Z₁`. -/
 def Hcoup : List Term := ZSW12 ++ swap2 3 ++ Zq 2
 
 theorem Hcoup_fixed : ∀ t ∈ Hcoup, chi 15 0 t.2.1 t.2.2 = 1 := by decide +kernel
 
-/-- **The coupled wall is blind at `X₀` and `W₀`** (every pairing, drive sequence, fixed drive). -/
+/-- **The coupled boundary Hamiltonian is blind at `X₀` and `W₀`** (every pairing, drive sequence, fixed drive). -/
 theorem coupling_blind (ρ : State) (hρ : ρ = rA ∨ ρ = rB ∨ ρ = rC) (D : State)
     (hD : fixedBy (chi 15 0) D) (us : List Int) :
     read portX0 ((sys Hcoup portX0 D).run ρ us) = 0 ∧
@@ -358,11 +358,11 @@ theorem coupling_blind (ρ : State) (hρ : ρ = rA ∨ ρ = rB ∨ ρ = rC) (D :
 theorem zero_drive_fixed (χ : L → L → Int) : fixedBy χ (fun _ _ => 0) :=
   fun _ _ => Int.mul_zero _
 
-/-- Not vacuous: the ports do not commute with these walls. -/
+/-- Not vacuous: the ports do not commute with these boundary Hamiltonians. -/
 theorem exchange_port_moves : ¬ ∀ x z : L, step (exH [3, 5, 10, 12]) (ofList portX0) x z = 0 := by
   decide +kernel
 theorem Hcoup_port_moves : ¬ ∀ x z : L, step Hcoup (ofList portX0) x z = 0 := by decide +kernel
-/-- Not vacuous: the coupled wall's `Z₀` reading (not covered, `Z₀` is even under `chi 15 0`)
+/-- Not vacuous: the coupled boundary Hamiltonian's `Z₀` reading (not covered, `Z₀` is even under `chi 15 0`)
 is nonzero and pairing-dependent at depth 2. -/
 theorem Hcoup_Z0_sees : tr Hcoup portZ0 rA 2 = 0 ∧ tr Hcoup portZ0 rB 2 = 8 := by decide +kernel
 
@@ -382,12 +382,12 @@ theorem Hdep_Z0_odd_zero (ρ : State) (hρ : ρ = rA ∨ ρ = rB ∨ ρ = rC) (k
     (hk : k % 2 = 1) : tr Hdep portZ0 ρ k = 0 :=
   transpose_odd_zero Hdep portZ0 ρ Hdep_sym portZ0_sym (pairing_fixed ρ hρ).2.2 k hk
 
-/-- Same wall, antisymmetric port `X₀W₁`: every even-step reading is 0. -/
+/-- Same boundary Hamiltonian, antisymmetric port `X₀W₁`: every even-step reading is 0. -/
 theorem Hdep_X0W1_even_zero (ρ : State) (hρ : ρ = rA ∨ ρ = rB ∨ ρ = rC) (k : Nat)
     (hk : k % 2 = 0) : tr Hdep portX0W1 ρ k = 0 :=
   transpose_even_zero Hdep portX0W1 ρ Hdep_sym portX0W1_anti (pairing_fixed ρ hρ).2.2 k hk
 
-/-- Coupled wall, port `Z₀`: odd-step readings vanish. -/
+/-- Coupled boundary Hamiltonian, port `Z₀`: odd-step readings vanish. -/
 theorem Hcoup_Z0_odd_zero (ρ : State) (hρ : ρ = rA ∨ ρ = rB ∨ ρ = rC) (k : Nat)
     (hk : k % 2 = 1) : tr Hcoup portZ0 ρ k = 0 :=
   transpose_odd_zero Hcoup portZ0 ρ Hcoup_sym portZ0_sym (pairing_fixed ρ hρ).2.2 k hk

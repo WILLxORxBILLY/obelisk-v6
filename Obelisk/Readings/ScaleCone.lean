@@ -25,7 +25,7 @@ cells are those of the locked file. The ratio enters only the touching rule.
 
 Compare `Readings/CellTouching`: rules that compare depths with no ratio (intervals meet; a
 shared depth) put every two cells two steps apart and give no cone. A bound on the ratio is what
-gives the cone here. The ratio `ρ` is not given by the primitives; `ρ = 1` makes cells touch only
+gives the cone here. The ratio `ρ` is not given by the invariants; `ρ = 1` makes cells touch only
 when they have the same two depths.
 
 Source of the idea: obelisk-v5 workspace `lemmas/locality/Cells.lean` (`cell_cone`,

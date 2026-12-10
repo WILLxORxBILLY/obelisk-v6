@@ -7,13 +7,13 @@ Declared structure (independent of `Obelisk/Primitives.lean`): an `ℝ`-module `
 `QuadraticLaw E`—a unital commutative bilinear product `mul`, unit `e`, normalized linear trace
 `trace` (`trace e = 1`), and scalar residual `norm` satisfying `x² = 2τ(x)x - q(x)e`.
 
-No cone, metric, angle, dimension, or coordinate primitive is postulated. On `ker trace`,
+No cone, metric, angle, dimension, or coordinate is postulated. On `ker trace`,
 polarization of the square law yields a symmetric bilinear coefficient form (`Form.lean`), which
 `FormallyReal` makes positive definite (`FormalReality.lean`), inducing an inner product
-(`Metric.lean`), primitive idempotents at angle `π/4` (`Spectral.lean`), orthogonal equal-length
-setpoint arms (`Setpoints.lean`, `Polarity.lean`), convex polarity between the cone and cylinder
+(`Metric.lean`), primitive idempotents with cosine-squared `1/2` to the unit (`Spectral.lean`), orthogonal equal-length
+setpoint arms (`Setpoints.lean`, `Polarity.lean`), convex polarity between the closed-region and cylinder
 balls (`Dual.lean`), and in the concrete 3D spin factor `Spin3` (`SpinFactor.lean`) the flat
-surface forms (`Circular.lean`) and `1 : 2 : 3` pushforward volumes (`Volumes.lean`).
+first fundamental forms (`Circular.lean`) and `1 : 2 : 3` pushforward volumes (`Volumes.lean`).
 
 Scope note: both the extraction of a canonical `QuadraticLaw` and normalized endomorphism trace
 `τ(x) = Tr L(x) / dim E` from the pure subspace condition `x² ∈ ℝe + ℝx` (`e ≠ 0`), and the

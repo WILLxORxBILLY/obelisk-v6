@@ -1,6 +1,6 @@
 import Obelisk.Geometry
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/VolumeLaws.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds the volume `r dr dθ dh`: exterior and interior mass ratios, ratio distributions, the Archimedes slice equivalence, and the volumes of cone, exterior and cylinder. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/VolumeLaws.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds the volume `r dr dθ dh`: exterior and interior mass ratios, ratio distributions, the Archimedes slice equivalence, and the volumes of the closed region `C`, the exterior and the cylinder. -/
 
 namespace Obelisk.Volume
 /-- Radial integral of r dr between radii a and b, after the angular integral,
@@ -80,7 +80,7 @@ private theorem ratio_cut (x y t : Rat) (hy : 0 < y) :
     cancel]
 
 /-- At fixed larger coordinate y, the two cutoff intervals follow from the
-primitive domains. Exterior depth zero is excluded. The closed cone gives
+locked file's domains. Exterior depth zero is excluded. The closed region `C` gives
 the same interior integral, including its zero-volume boundary. -/
 theorem ratio_cut_domains {Θ : Type} (θ : Θ) (y x t : Rat)
     (hy : 0 < y) (hy1 : y ≤ 1) (ht : t ≤ 1) :
@@ -125,7 +125,7 @@ theorem archimedes_slice_equivalence (D q w : Rat) :
   simp only [archimedesRadiusSq, archimedesInverseSq]
   grind
 
-/-- For nonnegative source radius, the primitive cell condition singles out
+/-- For nonnegative source radius, the locked file's cell condition singles out
 exactly the annular interval at this depth. -/
 theorem cell_iff_archimedes_disk {Θ : Type} (θ : Θ) (D r : Rat) (hr : 0 ≤ r) :
     IsCell (⟨r, θ, 1-D⟩ : Pt Rat Θ) ↔
@@ -186,7 +186,7 @@ theorem exterior_height_centroid :
   simp only [exteriorHeightMass, exteriorHeightMoment, Rat.div_def]
   grind
 
-/-- Integrating over the unit depth interval at ratio cutoff one gives cone,
+/-- Integrating over the unit depth interval at ratio cutoff one gives the closed region `C`,
 exterior, and cylinder volumes per unit angle in the proportions 1:2:3. -/
 theorem cone_exterior_cylinder_volumes :
     interiorMass 1 1 = 1/6 ∧ exteriorMass 1 1 = 2*(interiorMass 1 1) ∧

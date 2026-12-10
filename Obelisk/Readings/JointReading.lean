@@ -13,7 +13,7 @@ explicit orientation character `ε_θ ∈ {−1, +1}` of `σ`, and the scale-quo
 `OnLateralInterface`, `IsExteriorSite`, `IsCell`, and commutes with `swap`. Consequently the
 membership predicates do not read the orientation of `θ`. Keying a discrete handedness sign to
 `ε_θ` (**Keying A**) keeps it independent of the partner-odd slot (`swap`), so it survives on the
-lateral interface fixed set `swap p = p` where every swap-odd `Rat`-valued functional vanishes
+boundary, inside the fixed set `swap p = p` where every swap-odd `Rat`-valued functional vanishes
 (**Keying B**).
 -/
 namespace Obelisk.Readings.JointReading
@@ -104,14 +104,14 @@ theorem jointReading_separates_orientation (t : Rat) {ε ε' : Int} (hε : ε �
   exact hε (congrArg (fun q => q.2.2.2) h)
 
 /-- Every swap-odd `Rat`-valued functional vanishes on the swap fixed set `r + h = 1`
-(which contains the lateral interface `Γ`). -/
+(which contains the boundary `Γ`). -/
 theorem swap_odd_vanishes_on_fixed (f : Pt Rat Rat → Rat)
     (hodd : ∀ q, f (swap q) = -f q) (p : Pt Rat Rat) (hfix : swap p = p) : f p = 0 := by
   have h := hodd p
   rw [hfix] at h
   grind
 
-/-- **Keying A vs Keying B separation.** On any lateral-interface point `p` (`OnLateralInterface p`),
+/-- **Keying A vs Keying B separation.** On any boundary point `p` (`OnLateralInterface p`),
 every partner-odd (`swap`-odd) rational functional vanishes (`f p = 0`), whereas the Keying A joint
 reading at `t = 1` carries the `1 : 2 : 3` partition and separates `ε = +1` from `ε = −1`. -/
 theorem keying_A_survives_interface_where_partner_odd_vanishes

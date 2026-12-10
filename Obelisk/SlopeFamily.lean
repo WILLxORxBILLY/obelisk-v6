@@ -1,19 +1,19 @@
 import Obelisk.Geometry
 
 /-!
-# The cone at every slope
+# The boundary at every slope
 
 Lean core only. Uses plus, minus, times and order; no distance or angle.
 
 `m` is radius per unit depth and `k` its reciprocal (`m * k = 1`), so no division is needed.
-`m = 1` is the cone of `Obelisk/Primitives.lean`, which writes the boundary in its own unit.
+`m = 1` is the case of `Obelisk/Primitives.lean`, which writes the boundary in its own unit.
 No slope is a property of the geometry (`Obelisk.ScaleGauge`, `Obelisk.BaseNorm`).
 
 * `cell_depths`: at every slope the cells are `0 < x ≤ y ≤ 1` in the two setpoint depths.
 * `slopeSwap_involution`, `slopeSwap_exchanges`: at every slope the swap of the two depths is an
   involution exchanging the strict exterior and the strict interior.
 * `equal_arms_iff`: measured in one shared unit for radius and depth, the two arms of every cell are
-  equal exactly when `m = 1`. In the cone's own norm they are equal at every slope
+  equal exactly when `m = 1`. In the base norm they are equal at every slope
   (`Obelisk.BaseNorm.arms_equal_baseNorm`).
 * `canonical_cells_iff`: the slope-`m` cells are the locked file's cells exactly when `m = 1`.
 
@@ -75,7 +75,7 @@ theorem cancel_positive (a b : α) (hb : 0<b) (zero : a*b=0) : a=0 := by
     · grind
 
 /-- At a nonunit positive slope, either the slope or its reciprocal supplies
-a strictly intermediate depth for the off-interface witness. -/
+a strictly intermediate depth for the witness off the boundary. -/
 theorem equal_arms_iff (m k : α) (hm : 0 < m) (hk : 0 < k) (inv : m*k=1)
     (θ : Θ) :
     (∀ p : Pt α Θ, cell m k p → p.r-(radial m p).r = p.h-(vertical k p).h) ↔ m=1 := by
@@ -123,10 +123,10 @@ theorem equal_arms_rational (m : Rat) (hm : 0<m) (θ : Θ) :
   exact equal_arms_iff m m⁻¹ hm (Rat.inv_pos.mpr hm)
     (Rat.mul_inv_cancel m (by grind)) θ
 
-/-- The strict exterior consists of admissible points off the surface. -/
+/-- The strict exterior consists of admissible points off the boundary. -/
 def strictOuter (m k : α) (p : Pt α Θ) := cell m k p ∧ m*(1-p.h) < p.r
 
-/-- The strict interior excludes the axis and the surface. -/
+/-- The strict interior excludes the axis and the boundary. -/
 def strictInner (m : α) (p : Pt α Θ) :=
   0 ≤ p.h ∧ p.h < 1 ∧ 0 < p.r ∧ p.r < m*(1-p.h)
 

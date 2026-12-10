@@ -1,9 +1,9 @@
 /-!
 # Reading: a local Hamiltonian
 
-Lean core only. **This file adds two things the primitives do not give:** a Hamiltonian (a list
+Lean core only. **This file adds two things the invariants do not give:** a Hamiltonian (a list
 of terms, each acting on a set of sites) and a relation saying which sites touch. It uses no
-distance and no clock. It does not import the primitives: which of Obelisk's sites touch is not
+distance and no clock. It does not import `Obelisk/Primitives.lean`: which of Obelisk's sites touch is not
 chosen here, so nothing in this file is yet a statement about the two fields.
 
 What it proves, for any such Hamiltonian in which every term acts on sites that pairwise touch:

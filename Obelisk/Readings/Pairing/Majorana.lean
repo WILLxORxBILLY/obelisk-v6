@@ -1,5 +1,5 @@
 
-/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the primitives give. The Majorana pairing model gets the locality lemmas of the singlet model. Its "45°" and "60°" are the angles between pairing states (squared overlaps ½ and ¼), not the slope of the cone. -/
+/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. The Majorana pairing model gets the locality lemmas of the singlet model. Its "45°" and "60°" are the angles between pairing states (squared overlaps ½ and ¼), not the slope of the boundary. -/
 
 /-!
 # the 45° (Majorana) model gets the locality lemmas of the 60° (singlet) model

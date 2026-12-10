@@ -2,14 +2,14 @@ import Obelisk.Geometry
 import ObeliskV6.Tables
 
 /-!
-# Bridge: a grid of setpoint levels on one meridian
+# Join: a grid of setpoint levels on one meridian
 
-Lean core only. Joins `Obelisk` (the primitives) to `ObeliskV6.Tables` (totals and hidden parts
+Lean core only. Joins `Obelisk` (the invariants) to `ObeliskV6.Tables` (totals and hidden parts
 of integer tables).
 
 **The choice this file makes.** It fixes one meridian `θ` and `n` levels
 `0 < x 0 < x 1 < … < x (n-1) = 1`, and looks only at the `n × n` points
-`gridPt x θ a b = (r = x b, θ, h = 1 - x a)`. The primitives give no grid; the levels are chosen.
+`gridPt x θ a b = (r = x b, θ, h = 1 - x a)`. The invariants give no grid; the levels are chosen.
 Only their order is used: no distance, no angle, no spacing.
 
 **Proved, for every `n`, any such levels, any ordered ring:**
@@ -19,7 +19,7 @@ Only their order is used: no distance, no angle, no spacing.
 4. `swap_gridPt`: the swap `Φ` of `Obelisk/Geometry.lean` sends `(a, b)` to `(b, a)`.
 5. `lastColumn_r`, `lastColumn_isCell`: the points with `b = n - 1` have `r = 1` and are cells.
    (`Obelisk.ImpliedBoundary.no_cell_beyond`: no point with `1 < r` is a cell.)
-6. `corner_rim`: `(n-1, n-1)` is on the cone and has `r = 1`, `h = 0`.
+6. `corner_rim`: `(n-1, n-1)` is on the boundary and has `r = 1`, `h = 0`.
 7. `levels_witness`: levels `1/2, 1` and `1/4, 1/2, 3/4, 1` over `ℚ` meet the hypotheses.
 
 **The totals/hidden split on the meridian.** For an integer-valued field `f`, `sample x θ f a b`
@@ -50,7 +50,7 @@ open ObeliskV6.Tables (S S_ext rowSum colSum Hidden totals split)
 section Grid
 variable {α : Type} {Θ : Type} [CommRing α]
 
-/-- Grid point `(a, b)`: radius `x b`, depth below the apex `x a`. -/
+/-- Grid point `(a, b)`: radius `x b`, depth `x a` below `A`. -/
 def gridPt (x : Nat → α) (θ : Θ) (a b : Nat) : Pt α Θ := ⟨x b, θ, 1 - x a⟩
 
 /-- **Transpose = swap.** Geometry's swap `Φ(r, h) = (1 − h, 1 − r)` sends entry `(a, b)` to `(b, a)`. -/
@@ -130,7 +130,7 @@ theorem gridPt_isCell_iff {x : Nat → α} {n : Nat} (L : Levels x n) (θ : Θ) 
   · intro h; exact e.1 h.2.2.1
   · intro h; refine ⟨by grind, by grind, e.2 h, o'⟩
 
-/-- **Diagonal = boundary.** Entry `(a, b)` is on the cone `Γ` exactly when `a = b`. -/
+/-- **Diagonal = boundary.** Entry `(a, b)` is on the boundary `Γ` exactly when `a = b`. -/
 theorem gridPt_onInterface_iff {x : Nat → α} {n : Nat} (L : Levels x n) (θ : Θ) {a b : Nat}
     (ha : a < n) (hb : b < n) : OnLateralInterface (gridPt x θ a b) ↔ a = b := by
   simp only [OnLateralInterface, gridPt]
@@ -193,7 +193,7 @@ theorem lastColumn_isCell {x : Nat → α} {n : Nat} (L : Levels x n) (θ : Θ) 
     (ha : a < n) : IsCell (gridPt x θ a (n - 1)) :=
   (gridPt_isCell_iff L θ ha (by have := L.pos; omega)).2 (by omega)
 
-/-- The corner `(n−1, n−1)` is on the cone and on the cylinder, at `h = 0`: the rim. -/
+/-- The corner `(n−1, n−1)` is on the boundary and on the cylinder, at `h = 0`: the rim. -/
 theorem corner_rim {x : Nat → α} {n : Nat} (L : Levels x n) (θ : Θ) :
     OnLateralInterface (gridPt x θ (n - 1) (n - 1)) ∧
     (gridPt x θ (n - 1) (n - 1)).r = 1 ∧ (gridPt x θ (n - 1) (n - 1)).h = 0 := by

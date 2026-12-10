@@ -16,8 +16,8 @@ recursion on the first bit (Huang's signed adjacency matrix when every weight is
 
 ESTABLISHED LITERATURE: with all weights 1 this is the signed hypercube matrix of H. Huang,
 "Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture", Ann. of Math. 190
-(2019) 949–955, whose square is `n·I`. The join to the cone (the branch name says "clifford
-cone") is still to be built: the source file states none.
+(2019) 949–955, whose square is `n·I`. The theorem joining this to the invariants (the branch name says
+"clifford cone") is still to be built: the source file states none.
 -/
 namespace Obelisk.CliffordCube
 open Lean.Grind

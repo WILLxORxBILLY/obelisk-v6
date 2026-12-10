@@ -3,7 +3,7 @@ import ObeliskV6.Fusion.Ising
 import ObeliskV6.Cited.ENO
 
 /-!
-# Bridges — the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
+# Join: the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
 
 Lean core only. This module was part 5 of `lemmas/Lemma3.lean` (`N_sits_at_exchange`).
 

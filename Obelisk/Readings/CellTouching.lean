@@ -8,7 +8,7 @@ Lean core only. Uses `Readings/Locality` (a Hamiltonian and a touching relation)
 setpoint depths `x`, `y` of `Obelisk/ThreeOrders.lean`.
 
 **Question.** `Readings/Locality` proves that `k` nested commutators with a local Hamiltonian
-reach at most `k` touching steps. Which cells touch is not given by the primitives. This file
+reach at most `k` touching steps. Which cells touch is not given by the invariants. This file
 tries the two rules that use the setpoints and nothing else, and one rule that adds a scale.
 
 **Two rules from the setpoints alone:**

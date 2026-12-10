@@ -1,11 +1,11 @@
 import ObeliskV6.Analysis.Substrate.Setpoints
 
 /-!
-# Cone, cylinder, and their common rim
+# The closed region, the cylinder, and their common rim
 
-The cone and cylinder are defined from the derived horizontal coefficient form. Their equal-scale
+The closed region and the cylinder are defined from the derived horizontal coefficient form. Their equal-scale
 coordinates are `α = τ(x)` and `ρ = sqrt(form(u,u))`. The enclosing cylinder is the unit ball of
-the dual cone norm; the common rim is the zero-trace unit horizontal circle.
+the norm dual to the closed region's norm; the common rim is the zero-trace unit horizontal circle.
 -/
 
 namespace Obelisk.Substrate
@@ -24,13 +24,13 @@ lemma radius_sq (h : FormallyReal J) (x : E) :
     radius J x ^ 2 = form J (horizontal J x) (horizontal J x) := by
   exact Real.sq_sqrt (form_nonneg_of_trace_zero J h (trace_horizontal J x))
 
-/-- The equal-scale cone unit ball: `|α| + ρ ≤ 1`. -/
+/-- The equal-scale unit ball of the closed region: `|α| + ρ ≤ 1`. -/
 def ConeBall : Set E := {x | |J.trace x| + radius J x ≤ 1}
 
 /-- The dual cylinder unit ball: `max |α| ρ ≤ 1`. -/
 def CylinderBall : Set E := {x | max (|J.trace x|) (radius J x) ≤ 1}
 
-/-- The common base rim of the cone and cylinder. -/
+/-- The common base rim of the closed region and the cylinder. -/
 def Rim : Set E := {x | J.trace x = 0 ∧ radius J x = 1}
 
 lemma mem_cone_iff (x : E) : x ∈ ConeBall J ↔ |J.trace x| + radius J x ≤ 1 := Iff.rfl
@@ -69,7 +69,7 @@ lemma cylinder_boundary_subset_cone_boundary_of_rim (x : E) (hx : x ∈ Rim J) :
   norm_num
 
 /-- On the nonzero-radius part of the common boundary, the trace coordinate vanishes and the
-radius is one: the cone and cylinder meet along their common rim. -/
+radius is one: the boundary and the cylinder meet along their common rim. -/
 lemma common_rim (x : E) (hr : radius J x ≠ 0)
     (hcone : |J.trace x| + radius J x = 1)
     (hcyl : max (|J.trace x|) (radius J x) = 1) : x ∈ Rim J := by
@@ -96,10 +96,10 @@ lemma cone_radius_eq_one_of_rim (h : FormallyReal J) (x : E) (hx : x ∈ Rim J) 
   · exact hs
   · exact form_nonneg_of_trace_zero J h (trace_horizontal J x)
 
-/-- Radial lateral setpoint on the unit cone boundary `|τ| + ρ = 1` at height `α`. -/
+/-- Radial lateral setpoint on the boundary `|τ| + ρ = 1` at height `α`. -/
 def lateralRadialSetpoint (α : ℝ) (u : E) : E := α • J.e + (1 - α) • u
 
-/-- Axial lateral setpoint on the unit cone boundary `|τ| + ρ = 1` at radius `ρ`. -/
+/-- Axial lateral setpoint on the boundary `|τ| + ρ = 1` at radius `ρ`. -/
 def lateralAxialSetpoint (ρ : ℝ) (u : E) : E := (1 - ρ) • J.e + ρ • u
 
 lemma lateralRadialSetpoint_on_cone_boundary {α : ℝ} {u : E}

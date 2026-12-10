@@ -1,7 +1,7 @@
 import Obelisk.Primitives
 
 /-!
-# Geometry derived from the primitives
+# Geometry derived from the invariants
 
 Lean core only. Uses plus, minus, times and order; no distance, angle or measure.
 
@@ -24,7 +24,7 @@ variable {α : Type} {Θ : Type} [CommRing α] [LE α] [LT α]
 /-- Explicit coordinate bounds derived from two-setpoint admissibility (`0 ≤ h < 1`, `1 - h ≤ r ≤ 1`). -/
 def InCellDomain (p : Pt α Θ) : Prop := 0 ≤ p.h ∧ p.h < 1 ∧ 1 - p.h ≤ p.r ∧ p.r ≤ 1
 
-/-- Off-interface exterior cells (`1 - h < r ≤ 1`, positive departure). -/
+/-- Exterior cells off the boundary (`1 - h < r ≤ 1`, positive departure). -/
 def InStrictExterior (p : Pt α Θ) : Prop := 0 ≤ p.h ∧ p.h < 1 ∧ 1 - p.h < p.r ∧ p.r ≤ 1
 
 /-- Meridional reflection `Φ(r, θ, h) = (1 - h, θ, 1 - r)` across `r + h = 1`. -/
@@ -86,7 +86,7 @@ section Order
 variable {α : Type} {Θ : Type}
   [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- Vertical setpoint lands on the unit cone iff `0 ≤ r ≤ 1` (deriving the implied cylinder `r ≤ 1`). -/
+/-- Vertical setpoint lands in the closed region `C` iff `0 ≤ r ≤ 1` (deriving the implied cylinder `r ≤ 1`). -/
 theorem verticalSetpoint_valid_iff (p : Pt α Θ) :
     InCone (verticalSetpoint p) ↔ (0 ≤ p.r ∧ p.r ≤ 1) := by
   simp only [InCone, verticalSetpoint]; grind
@@ -103,7 +103,7 @@ theorem departure_bounds (p : Pt α Θ) (hp : IsCell p) :
   rw [isCell_iff_inCellDomain] at hp
   simp only [InCellDomain, departure] at *; grind
 
-/-- Every cell lies either on the lateral interface `Γ₀` (`d = 0`) or in the strict exterior (`d > 0`). -/
+/-- Every cell lies either on the boundary `Γ₀` (`d = 0`) or in the strict exterior (`d > 0`). -/
 theorem inCellDomain_iff_split (p : Pt α Θ) :
     InCellDomain p ↔ (OnLateralInterface p ∨ InStrictExterior p) := by
   simp only [InCellDomain, OnLateralInterface, InStrictExterior]; grind
@@ -117,7 +117,7 @@ theorem swap_exchanges_strict_domains (p : Pt α Θ) :
   · intro hp; cases p; simp only [OnLateralInterface, swap, Pt.mk.injEq] at *; grind
   · simp only [InStrictExterior, InStrictInterior, swap]; grind
 
-/-- For every off-interface cell, `0 < 1 - h < r`. -/
+/-- For every cell off the boundary, `0 < 1 - h < r`. -/
 theorem strict_exterior_order (p : Pt α Θ) (hp : InStrictExterior p) :
     0 < 1 - p.h ∧ 1 - p.h < p.r := by
   simp only [InStrictExterior] at hp
@@ -128,7 +128,7 @@ theorem strictExterior_nonempty : ∃ p : Pt Rat Unit, InStrictExterior p :=
   ⟨sampleCell, by simp only [InStrictExterior, sampleCell]; grind⟩
 
 /-- Every cell is off the axis: `r ≥ 1 - h > 0`. There is no uniform gap: cells come arbitrarily
-close to the apex. -/
+close to the point `A`. -/
 theorem cell_off_axis (p : Pt α Θ) (hp : IsCell p) :
     0 < 1 - p.h ∧ 1 - p.h ≤ p.r ∧ 0 < p.r := by
   rw [isCell_iff_inCellDomain] at hp
@@ -141,23 +141,23 @@ section ApexAndDomains
 variable {α : Type} {Θ : Type}
   [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- The apex lies in the closed cone. -/
+/-- The point `A` lies in the closed region `C`. -/
 theorem apex_in_cone (θ : Θ) : InCone (apex θ : Pt α Θ) := by
   simp only [InCone, apex]; grind
 
-/-- The interior field domain lies in the cone, contains the off-axis interior, and shares no
+/-- The interior field domain lies in the closed region `C`, contains the off-axis interior, and shares no
 point with the exterior sites. The two field domains are distinct. -/
 theorem interior_domain (p : Pt α Θ) :
     (InStrictInterior p → InInterior p) ∧ (InInterior p → InCone p) ∧
     (InInterior p → ¬ IsExteriorSite p) := by
   simp only [InStrictInterior, InInterior, InCone, IsExteriorSite]; grind
 
-/-- The axis below the apex lies in the interior domain. -/
+/-- The axis below the point `A` lies in the interior domain. -/
 theorem axis_in_interior (θ : Θ) (h : α) (h0 : 0 ≤ h) (h1 : h < 1) :
     InInterior (⟨0, θ, h⟩ : Pt α Θ) := by
   simp only [InInterior]; grind
 
-/-- The apex belongs to neither field domain. -/
+/-- The point `A` belongs to neither field domain. -/
 theorem apex_in_neither_domain (θ : Θ) :
     ¬ InInterior (apex θ : Pt α Θ) ∧ ¬ IsExteriorSite (apex θ : Pt α Θ) := by
   simp only [InInterior, IsExteriorSite, apex]; grind
@@ -167,13 +167,13 @@ end ApexAndDomains
 section PathLength
 variable {α : Type} {Θ : Type} [CommRing α]
 
-/-- Moving down by `a` and inward by `b` lowers the departure by `a + b`: on the cone, written in its own unit, both
+/-- Moving down by `a` and inward by `b` lowers the departure by `a + b`: with the boundary written in its own unit, both
 kinds of step cost the same. -/
 theorem departure_after_moves (p : Pt α Θ) (a b : α) :
     departure (⟨p.r - b, p.θ, p.h - a⟩ : Pt α Θ) = departure p - (a + b) := by
   simp only [departure]; grind
 
-/-- So a path of down and inward moves reaches the surface exactly when its total length equals
+/-- So a path of down and inward moves reaches the boundary exactly when its total length equals
 the departure, whatever the mix. This is why a cell's arrival step is its endpoint separation. -/
 theorem reaches_surface_iff (p : Pt α Θ) (a b : α) :
     departure (⟨p.r - b, p.θ, p.h - a⟩ : Pt α Θ) = 0 ↔ a + b = departure p := by

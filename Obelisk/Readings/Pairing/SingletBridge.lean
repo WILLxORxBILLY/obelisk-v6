@@ -1,8 +1,8 @@
 
-/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the primitives give. Cell configurations as endpoint singlet states (one qubit per endpoint, a singlet per cell). -/
+/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. Cell configurations as endpoint singlet states (one qubit per endpoint, a singlet per cell). -/
 
 /-!
-# Bridge: cell configurations → endpoint singlet states
+# Join: cell configurations → endpoint singlet states
 
 A cell configuration on `n` cells is a pairing `π : Fin n → Fin n`: cell `k` (lower setpoint
 `d k`) holds upper setpoint `u (π k)`. Its endpoint state puts one qubit on each lower endpoint
@@ -533,7 +533,7 @@ theorem prod_reindex {n : Nat} (i j : Fin n) (g : Fin n → Int) :
 def Psi (n : Nat) (π : Fin n → Fin n) (lo up : Fin n → Bool) : Int :=
   prodL ((List.finRange n).map (fun k => sg (lo k) (up (π k))))
 
-/-- **Bridge (general).** Exchanging lower endpoints `L_i, L_j` = the cell swap `π ↦ π ∘ (i j)`. -/
+/-- **Join (general).** Exchanging lower endpoints `L_i, L_j` = the cell swap `π ↦ π ∘ (i j)`. -/
 theorem bridge_lower {n : Nat} (π : Fin n → Fin n) (i j : Fin n) (lo up : Fin n → Bool) :
     Psi n π (fun k => lo (tswap i j k)) up = Psi n (fun k => π (tswap i j k)) lo up := by
   unfold Psi
@@ -601,7 +601,7 @@ theorem legal_swap_adm (r : Ratio) {n : Nat} (d u : Fin n → Nat) (π : Fin n �
       rw [e]
       exact hadm k
 
-/-- **Bridge (a), general.** A legal swap of cells `i, j` gives an admissible configuration whose
+/-- **Join (a), general.** A legal swap of cells `i, j` gives an admissible configuration whose
 endpoint state is the old endpoint state with lower endpoints `L_i, L_j` exchanged. -/
 theorem bridge_legal_swap (r : Ratio) {n : Nat} (d u : Fin n → Nat) (π : Fin n → Fin n)
     (i j : Fin n) (hadm : Adm r d u π) (h : Legal r d u π i j) (lo up : Fin n → Bool) :
@@ -618,7 +618,7 @@ def swapAll {n : Nat} (i j : Fin n) (w : List (Int × (Fin n → Fin n))) :
     List (Int × (Fin n → Fin n)) :=
   w.map (fun t => (t.1, fun k => t.2 (tswap i j k)))
 
-/-- **Linear bridge, general.** The ungated cell swap intertwines with the lower exchange. -/
+/-- **Linear join, general.** The ungated cell swap intertwines with the lower exchange. -/
 theorem bridge_linear {n : Nat} (i j : Fin n) (w : List (Int × (Fin n → Fin n)))
     (lo up : Fin n → Bool) :
     amp (swapAll i j w) lo up = amp w (fun k => lo (tswap i j k)) up := by
@@ -697,7 +697,7 @@ theorem touches_of_window (r : Ratio) (x e ya yb : Nat) (h1 : x ≤ ya) (h2 : e 
     (h3 : Bounded r ⟨x, yb⟩) (h4 : Bounded r ⟨e, ya⟩) : touches r x e :=
   swap_touches r ⟨x, ya⟩ ⟨e, yb⟩ h1 h2 h3 h4
 
-/-- **Bridge (b), general: the cone transfers.** With lower endpoints pulled back to depths and
+/-- **Join (b), general: the cone transfers.** With lower endpoints pulled back to depths and
 exchanges only between touching cells, `k` commutators of a port at depth `x0` stay within a
 factor `ρ^k` of `x0`, now as operators on endpoint qubits. -/
 theorem endpoint_cone (r : Ratio) (N : Nat) (f : Nat → Nat) (pairs : List (Nat × Nat))

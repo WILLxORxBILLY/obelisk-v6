@@ -4,7 +4,7 @@ import Obelisk.SlopeFamily
 /-!
 # Reading: Euclidean distance in a meridian
 
-Lean core only. **This file adds one thing the primitives do not give:** the squared distance
+Lean core only. **This file adds one thing the invariants do not give:** the squared distance
 `(r - r')² + (h - h')²` between two points of a meridian, with radius and height in the same
 units. `Obelisk/Primitives.lean` uses plus, minus and order and names no distance. Every
 statement about distance that obelisk-v5 had in `Geometry.lean`, `DomainBoundary.lean`,
@@ -27,7 +27,7 @@ open Lean.Grind
 section Definition
 variable {α : Type} {Θ : Type} [CommRing α]
 
-/-- Squared 3D Euclidean distance `ρ² = r² + (1 - h)²` to the apex `(r = 0, h = 1)`. -/
+/-- Squared 3D Euclidean distance `ρ² = r² + (1 - h)²` to the point `A` `(r = 0, h = 1)`. -/
 def sqDistApex (p : Pt α Θ) : α := p.r ^ 2 + (1 - p.h) ^ 2
 
 /-- Horizontal and vertical arm vectors have zero meridional Euclidean dot product. -/
@@ -48,17 +48,17 @@ theorem axle_perp_interface (p : Pt α Θ) :
       (p.h - (swap p).h) * ((verticalSetpoint p).h - (radialSetpoint p).h) = 0 := by
   simp only [swap, radialSetpoint, verticalSetpoint]; grind
 
-/-- `P` and `Φ(P)` lie at equal squared 3D Euclidean distance from the apex. -/
+/-- `P` and `Φ(P)` lie at equal squared 3D Euclidean distance from `A`. -/
 theorem sqDistApex_swap (p : Pt α Θ) : sqDistApex (swap p) = sqDistApex p := by
   simp only [sqDistApex, swap]; grind
 
-/-- Squared 3D apex distances at the setpoints equal `2(1 - h)²` at `P_r` and `2r²` at `P_v`. -/
+/-- Squared 3D distances to `A` at the setpoints equal `2(1 - h)²` at `P_r` and `2r²` at `P_v`. -/
 theorem sqDistApex_setpoints (p : Pt α Θ) :
     sqDistApex (radialSetpoint p) = 2 * (1 - p.h) ^ 2 ∧
     sqDistApex (verticalSetpoint p) = 2 * p.r ^ 2 := by
   simp only [sqDistApex, radialSetpoint, verticalSetpoint]; grind
 
-/-- Difference of squared 3D apex distances across a cell's two setpoints equals `2 d (r + 1 - h)`. -/
+/-- Difference of squared 3D distances to `A` across a cell's two setpoints equals `2 d (r + 1 - h)`. -/
 theorem sqDistApex_setpoint_diff (p : Pt α Θ) :
     sqDistApex (verticalSetpoint p) - sqDistApex (radialSetpoint p) =
       2 * departure p * (p.r + 1 - p.h) := by
@@ -69,7 +69,7 @@ theorem sqDistApex_eq_dist_to_apex (p : Pt α Θ) :
     sqDistApex p = (p.r - (apex p.θ : Pt α Θ).r) ^ 2 + ((apex p.θ : Pt α Θ).h - p.h) ^ 2 := by
   simp only [sqDistApex, apex]; grind
 
-/-- The apex is at distance zero from itself. -/
+/-- The point `A` is at distance zero from itself. -/
 theorem apex_sqDist_zero (θ : Θ) : sqDistApex (apex θ : Pt α Θ) = 0 := by
   simp only [sqDistApex, apex]; grind
 
@@ -80,8 +80,8 @@ theorem contract_scales_sq_dist (c : α) (p q : Pt α Θ) :
       c ^ 2 * ((p.r - q.r) ^ 2 + (p.h - q.h) ^ 2) := by
   simp only [contract]; grind
 
-/-- reference 3.5: the scaling is about the apex point. The squared distance to the apex
-point is multiplied by `c²`. -/
+/-- reference 3.5: the scaling is about the point `A`. The squared distance to the point
+`A` is multiplied by `c²`. -/
 theorem contract_scales_sq_dist_to_apex (c : α) (p : Pt α Θ) :
     (contract c p).r ^ 2 + (1 - (contract c p).h) ^ 2 = c ^ 2 * (p.r ^ 2 + (1 - p.h) ^ 2) := by
   simp only [contract]; grind
@@ -92,7 +92,7 @@ section Order
 variable {α : Type} {Θ : Type}
   [CommRing α] [LE α] [LT α] [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- For every off-interface cell, `0 < 1 - h < r` (volume ratio `(1 - h)/r ∈ (0, 1)`) and `ρ²(P_r) < ρ²(P_v)`. -/
+/-- For every cell off the boundary, `0 < 1 - h < r` (volume ratio `(1 - h)/r ∈ (0, 1)`) and `ρ²(P_r) < ρ²(P_v)`. -/
 theorem strict_exterior_apex_order (p : Pt α Θ) (hp : InStrictExterior p) :
     0 < 1 - p.h ∧ 1 - p.h < p.r ∧
     sqDistApex (radialSetpoint p) < sqDistApex (verticalSetpoint p) := by
@@ -106,8 +106,8 @@ theorem strict_exterior_apex_order (p : Pt α Θ) (hp : InStrictExterior p) :
     exact OrderedRing.mul_pos (OrderedRing.mul_pos h2 hd) hsum
   grind
 
-/-- Every rational meridional ball of positive radius about the apex contains
-a distinct interior point and a strict exterior cell at the specified azimuth. Squared apex distance is the
+/-- Every rational meridional ball of positive radius about the point `A` contains
+a distinct interior point and a strict exterior cell at the specified azimuth. Squared distance to `A` is the
 actual 3D distance squared, including on the axis. -/
 theorem apex_limit_of_both_domains (θ : Θ) (ε : Rat) (pos : 0 < ε) :
     ∃ p q : Pt Rat Θ, p.θ = θ ∧ q.θ = θ ∧ InInterior p ∧ IsCell q ∧ InStrictExterior q ∧
@@ -141,8 +141,8 @@ namespace Obelisk.Slope
 open Lean.Grind
 variable {α Θ : Type} [CommRing α]
 
-/-- The ratio x/y of the setpoint depths is the ratio of their apex
-distances: each squared distance is (1+m²) times the squared depth. -/
+/-- The ratio x/y of the setpoint depths is the ratio of their
+distances to `A`: each squared distance is (1+m²) times the squared depth. -/
 theorem setpoint_ratio (m k : α) (inv : m*k=1) (p : Pt α Θ) :
     sqDistApex (radial m p) = (1+m^2)*(1-p.h)^2 ∧
     sqDistApex (vertical k p) = (1+m^2)*(k*p.r)^2 := by

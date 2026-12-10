@@ -1,12 +1,12 @@
 import Obelisk.Geometry
 
 /-!
-# `A` is the one point of the cone in neither field
+# `A` is the one point of the closed region `C` in neither field
 
 Lean core only. Uses plus, minus and order.
 
 `InInterior` is strict and `IsExteriorSite` requires `h < 1`, so exactly one point of each
-meridian of the closed cone lies in neither field: `r = 0`, `h = 1`. That point is `apex`.
+meridian of the closed region `C` lies in neither field: `r = 0`, `h = 1`. That point is `apex`.
 This locates `A` from the definitions. It does not derive the reference `A`, which the locked
 file supplies.
 

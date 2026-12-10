@@ -1,5 +1,5 @@
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Recovery.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Metric-free and generic: a target is recovered from a reading exactly when it is constant on the reading's fibres; no point of the cone is mentioned. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Recovery.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Metric-free and generic: a target is recovered from a reading exactly when it is constant on the reading's fibres; no point of the geometry is mentioned. -/
 namespace Obelisk
 variable {X Y Z : Type}
 

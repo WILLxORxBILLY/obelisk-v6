@@ -1,5 +1,5 @@
 
-/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the primitives give. Sites are cells, named by the lower setpoint, and touch by a ratio `ρ`: the cone of the touching rule, `A` unreachable, the sharp reach (v6 `Readings.ScaleCone` restates part of it). -/
+/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. Sites are cells, named by the lower setpoint, and touch by a ratio `ρ`: the cone of the touching rule, `A` unreachable, the sharp reach (v6 `Readings.ScaleCone` restates part of it). -/
 
 /-!
 # a local Hamiltonian spreads support one step per commutator

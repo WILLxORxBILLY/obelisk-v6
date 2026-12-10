@@ -8,8 +8,8 @@ Lean core only. Uses plus, minus and order; no distance, angle or measure.
 Nothing in `Obelisk/Primitives.lean` names a cylinder. The two-setpoint rule alone bounds every
 cell:
 
-* `radialSetpoint_inCone_iff`:   the radial setpoint lands on the cone   ⇔ `0 ≤ h ≤ 1`
-* `verticalSetpoint_inCone_iff`: the vertical setpoint lands on the cone ⇔ `0 ≤ r ≤ 1`
+* `radialSetpoint_inCone_iff`:   the radial setpoint lands in the closed region `C`   ⇔ `0 ≤ h ≤ 1`
+* `verticalSetpoint_inCone_iff`: the vertical setpoint lands in the closed region `C` ⇔ `0 ≤ r ≤ 1`
 * `cell_r_le_one`, `no_cell_beyond`: every cell has `r ≤ 1`; no point with `1 < r` is a cell
 * `cylinder_is_cells`: every point with `r = 1` and `0 ≤ h < 1` is a cell
 

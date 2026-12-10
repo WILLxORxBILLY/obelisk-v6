@@ -25,10 +25,10 @@ open Lean.Grind
 section PairCoordinates
 variable {α : Type} {Θ : Type} [CommRing α]
 
-/-- Depth below the apex of the radial setpoint: `x = 1 - h`. -/
+/-- Depth below `A` of the radial setpoint: `x = 1 - h`. -/
 def pairX (p : Pt α Θ) : α := 1 - p.h
 
-/-- Depth below the apex of the vertical setpoint: `y = r`. -/
+/-- Depth below `A` of the vertical setpoint: `y = r`. -/
 def pairY (p : Pt α Θ) : α := p.r
 
 /-- The point whose setpoints sit at depths `x` and `y` in meridian `θ`. -/
@@ -46,7 +46,7 @@ theorem pair_injective (p q : Pt α Θ) (hx : pairX p = pairX q) (hy : pairY p =
     (hθ : p.θ = q.θ) : p = q := by
   cases p; cases q; simp only [pairX, pairY, Pt.mk.injEq] at *; grind
 
-/-- Projecting the cell named by `(x, y)` returns the surface points at depths `x` and `y`. -/
+/-- Projecting the cell named by `(x, y)` returns the boundary points at depths `x` and `y`. -/
 theorem setpoints_ofPair (x y : α) (θ : Θ) :
     radialSetpoint (ofPair x y θ) = ofPair x x θ ∧
     verticalSetpoint (ofPair x y θ) = ofPair y y θ := by

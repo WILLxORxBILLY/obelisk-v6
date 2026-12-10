@@ -2,12 +2,12 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
-# The log-barrier of the unit-slope cone: its Hessian at `(D, r) = (1, 0)`
+# The log-barrier of the unit-slope convex cone: its Hessian at `(D, r) = (1, 0)`
 
 Mathlib. Does not import `Obelisk`. v5 PR 69, `metric-free-core.md`, item 7 (as given in the
 task; the v5 file was not read in this session).
 
-**The choice this file makes.** Unit slope: the cone is `|r| < D`, and its barrier is
+**The choice this file makes.** Unit slope: the convex cone is `|r| < D`, and its barrier is
 `barrier D r = −log(D² − r²)`. The slope is chosen, not derived.
 
 **Proved.**
@@ -18,19 +18,19 @@ task; the v5 file was not read in this session).
 
 **Not proved.** That this is the Fréchet second derivative of `barrier` on `ℝ × ℝ` (only iterated
 partials are computed), the Hessian at any other point, and that the Hessian form is the metric
-of the cone.
+of that cone.
 
 **Tags.**
 * ESTABLISHED LITERATURE: the Hessian of a logarithmic barrier is a Riemannian metric on the
   interior of a cone (Nesterov–Nemirovski, self-concordant barriers). Not formalized here.
-* FORMAL CANDIDATE BRIDGE: taking that Hessian as the metric of the obelisk cone. At `(1, 0)`
+* FORMAL CANDIDATE BRIDGE: taking that Hessian as the metric of the closed region `C`. At `(1, 0)`
   it is `2` times the identity, so it is Euclidean there up to the factor `2`.
 -/
 namespace ObeliskV6.Analysis.LogBarrier
 
 open Real Filter Topology
 
-/-- The log-barrier of the unit-slope cone `|r| < D`. -/
+/-- The log-barrier of the unit-slope convex cone `|r| < D`. -/
 noncomputable def barrier (D r : ℝ) : ℝ := -log (D ^ 2 - r ^ 2)
 
 theorem hasDerivAt_barrier_D (r D : ℝ) (h : D ^ 2 - r ^ 2 ≠ 0) :

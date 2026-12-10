@@ -6,9 +6,9 @@ import Obelisk.Readings.PermanentCone
 
 Lean core only.
 
-**This is a reading.** The primitives give a point `(r, θ, h)` and no table. This file *selects*
+**This is a reading.** The invariants give a point `(r, θ, h)` and no table. This file *selects*
 one table for a point, the block `[[1 − h, r], [r, 1 − h]]`: the depth `1 − h` on the diagonal,
-the radius `r` off it. Nothing in the primitives forces that choice. Every statement below is
+the radius `r` off it. Nothing in the invariants forces that choice. Every statement below is
 about the selected table.
 
 **The Bethe value is defined, not derived.** For a 2 × 2 table `[[a, b], [c, d]]` this file
@@ -56,10 +56,10 @@ of `Obelisk.Readings.PermanentCone`), so in every ordered field, the rationals i
      `(a² + b²)·1`. `clifford_cone`: `t·1 + X` is positive semidefinite (`Psd2`) exactly when
      `0 ≤ t` and `a² + b² ≤ t²`. `block_clifford`: the block is `(1 − h)·1 + r·σ_x`.
      `block_psd_iff`: for `0 ≤ r`, the block is positive semidefinite exactly when `r ≤ 1 − h`:
-     the interior and the boundary of the cone.
+     the interior and the boundary.
 
 **Not proved here.** That `bethe2` is the Bethe permanent (see `analysis/bethe`, `bethe_two`).
-Any statement for tables larger than 2 × 2. Any reason, from the primitives, to select this block.
+Any statement for tables larger than 2 × 2. Any reason, from the invariants, to select this block.
 
 **Provenance of item 5.** `Candidates.lean` states its items over `Int`. Here they hold in
 any commutative ring (the Clifford cone: any ordered one), except `plain_swap_keeps_iff`, which is

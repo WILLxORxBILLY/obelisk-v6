@@ -21,7 +21,7 @@ the sandwich reading, four endpoints labelled `a, ā, a, ā` have a pairing spac
 
 Once rigidity is assumed the arithmetic is short. The reading holds inside fusion-rule models
 only: there, "pairing information" and "non-invertible label" are the same condition. It does not
-hold for the primitives read as configurations of cells. Two admissible preparations can have
+hold for the invariants read as configurations of cells. Two admissible preparations can have
 the same endpoint record and different pairings with no label at all: a concrete case with a
 reading that separates them is `Obelisk.fourBin_paired_pooled_witness`
 (`Readings/Counterexamples.lean`, on the flat slice), and the general case on the cells is

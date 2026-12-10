@@ -1,6 +1,6 @@
 import Init
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/EndpointGains.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Metric-free and generic: the endpoint-resolved 2×2 cross-ratio does not depend on unknown gains; no point of the cone is mentioned. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/EndpointGains.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Metric-free and generic: the endpoint-resolved 2×2 cross-ratio does not depend on unknown gains; no point of the geometry is mentioned. -/
 
 namespace Obelisk
 

@@ -1891,7 +1891,7 @@ theorem Af_L0_delta_zero (m : Nat) (hm : 0 < m) (k : Nat) :
   grind
 
 /-- Diagonal values of `L₀ δ` on `Cone3D(4m)`: ZERO on `I` everywhere, and on `E` nonzero ONLY at
-the two mid-cone interface sites `i = 2m − 1` (`−2/(5m²)`) and `i = 2m` (`−(4m + 1)/(10m³)`). -/
+the two mid-grid boundary sites `i = 2m − 1` (`−2/(5m²)`) and `i = 2m` (`−(4m + 1)/(10m³)`). -/
 theorem L0_delta_diag (m : Nat) (hm : 0 < m) (s : Side) (k : Nat) (hk : k < 4 * m) :
     L0 true (4 * m) (delta true m) s k k =
       match s with
@@ -2292,7 +2292,7 @@ theorem Df_L1_delta_zero (m : Nat) (k : Nat) :
       simp [colDf, hbeq]
   · rfl
 
-/-- Exact marginals of `L₁ δ` on the upper cone `k ∈ [2m, 4m)`:
+/-- Exact marginals of `L₁ δ` on the upper half of the grid, `k ∈ [2m, 4m)`:
 `margI(L₁ δ)(k) = +1/(10m)` on `[2m, 3m)`, `−1/(14m)` on `[3m, 4m)`, and
 `margJ(L₁ δ)(k) = −margI(L₁ δ)(k)`. -/
 theorem marg_L1_delta_upper (m : Nat) (hm : 0 < m) (k : Nat) (hlo : 2 * m ≤ k) (hhi : k < 4 * m) :

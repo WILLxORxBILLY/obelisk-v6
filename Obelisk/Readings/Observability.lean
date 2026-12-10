@@ -21,7 +21,7 @@ under the `n`-bin fine pooled sensor `R = finePooled n`:
      bond space, so the observability rank jumps from `n` to `2n − 1` at `k = 1` and freezes.
 3. **`Cone3D(n)` first rung & parity (all `n ≥ 2`, `g = 0`):**
    * `finePooled_L0_cone_decomp`, `sumTo_coneD_zero`, `bondCoord_coneD`: `R L₀ = K_ax R + D`,
-     exact bond coordinates of the cone defect `D`.
+     exact bond coordinates of the grid defect `D`.
    * `cone_first_rung_odd_surjective`: mirror-odd diagonal partner differences span all `n − 1`
      bond directions inside `ker R`, giving `rank [R; R L₀] = 2n − 1`.
    * `cone_even_ker_dark_order1`: every mirror-even state in `ker R` is dark through order `1`.
@@ -866,7 +866,7 @@ theorem cylinder_first_rung_surjective (n : Nat) (hn : 2 ≤ n) (β : Nat → Ra
 
 /-! ## 3. `Cone3D(n)` first rung & parity (all `n ≥ 2`, `g = 0`) -/
 
-/-- Total cone first-order defect `D = R L₀ − K_ax R`. -/
+/-- Total first-order defect of the grid `Cone3D(n)`, `D = R L₀ − K_ax R`. -/
 def coneD (n : Nat) (v : Vec) (k : Nat) : Rat :=
   finePooled n (L0 true n v) k - K1D false n (finePooled n v) k
 
@@ -966,7 +966,7 @@ theorem sumTo_Df_zero (n : Nat) (v : Vec) :
     · simp [hij, sumTo_zero]
   rw [hE, hI]; grind
 
-/-- Every cone defect vector `coneD n v` is mean-zero (lies in the `(n − 1)`-dim bond space). -/
+/-- Every grid defect vector `coneD n v` is mean-zero (lies in the `(n − 1)`-dim bond space). -/
 theorem sumTo_coneD_zero (n : Nat) (v : Vec) :
     sumTo n (coneD n v) = 0 := by
   have hcongr : sumTo n (coneD n v) =

@@ -67,7 +67,7 @@ theorem mirror_walk_parity {m : Nat} {p q : Pt α Θ} (w : Walk MirrorEdge m p q
     grind
   grind
 
-/-- Including interface fixed points as steps prevents *every* Boolean grading. -/
+/-- Including fixed points on the boundary as steps prevents *every* Boolean grading. -/
 theorem interface_obstructs_flip (label : Pt α Θ → Bool) (p : Pt α Θ)
     (hp : OnLateralInterface p) : label (swap p) ≠ !(label p) := by
   rw [(swap_exchanges_strict_domains p).1 hp]

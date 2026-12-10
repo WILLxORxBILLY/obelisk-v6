@@ -4,7 +4,7 @@ import ObeliskV6.Analysis.Substrate.FormalReality
 # Concrete spin-factor witnesses
 
 The coordinate presentation of the two- and three-dimensional real spin factors. These examples
-show that the quadratic field-law and formal-reality interfaces are inhabited. With `τ(e)=1`, the
+show that the quadratic field-law and formal-reality definitions are inhabited. With `τ(e)=1`, the
 quadratic residual is negative on the horizontal Euclidean directions.
 -/
 

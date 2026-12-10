@@ -4,9 +4,9 @@ import ObeliskV6.Fusion.Ising
 import Obelisk.Readings.NonInvertibility
 
 /-!
-# The cone as the operators on the pairing space of a non-invertible line
+# The emergent geometry as the operators on the pairing space of a non-invertible line
 
-No new structure on the primitives. This file joins `Substrate/` (the emergent cone,
+No new structure on the invariants. This file joins `Substrate/` (the emergent boundary,
 `spin3Law`) to the sandwich data (`ObeliskV6.Fusion.Ising`, `Obelisk.Sandwich.ising`).
 
 The picture. Four endpoints `N, N, N, N` of the Ising line can be paired in a space of
@@ -20,7 +20,7 @@ Proved
   the pairing space; the product of the law is the symmetrised operator product, its unit is the
   identity, its trace is half the operator trace and its norm is the determinant.
 - `channels_frame`: the two channel projectors are the two idempotents of one meridian plane,
-  and lie on the boundary of the cone.
+  and lie on the emergent boundary.
 - `pairingOp_repair`, `repair_isAut`, `repair_channels`: changing which endpoints go together is
   conjugation by the Ising recoupling matrix; on `Spin3` it is an automorphism of the law that
   carries the channels of one pairing to the idempotents of the meridian at a right angle.
@@ -106,7 +106,7 @@ theorem pairingOp_chanPsi : pairingOp chanPsi = !![0, 0; 0, 1] := by
   fin_cases i <;> fin_cases j <;> simp [pairingOp, chanPsi] <;> norm_num
 
 /-- The two channels are idempotents of the law, they annihilate each other, they add up to the
-unit, and both lie on the boundary of the cone (`norm = 0`). They are the two idempotents of the
+unit, and both lie on the emergent boundary (`norm = 0`). They are the two idempotents of the
 meridian plane of `σ_z`. -/
 theorem channels_frame :
     spin3Law.mul chanOne chanOne = chanOne ∧ spin3Law.mul chanPsi chanPsi = chanPsi ∧
@@ -184,7 +184,7 @@ theorem ising_fusion_in_law (x y : L) :
   cases x <;> cases y <;> refine Prod.ext ?_ (Prod.ext ?_ ?_) <;>
     simp [spin3Law, isingElt, fus] <;> nlinarith [h]
 
-/-- The non-invertible line lies on the boundary of the cone; the two invertible lines do not. -/
+/-- The non-invertible line lies on the emergent boundary; the two invertible lines do not. -/
 theorem isingElt_norm :
     spin3Law.norm (isingElt L.N) = 0 ∧ spin3Law.norm (isingElt L.one) = 1 ∧
       spin3Law.norm (isingElt L.eta) = -1 := by

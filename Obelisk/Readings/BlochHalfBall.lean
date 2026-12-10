@@ -5,10 +5,10 @@ import Obelisk.Contraction
 /-!
 # The Bloch half-ball: the `(r, D)` algebra of the qubit reading of a cell
 
-A reading, not a primitive and not a choice. Under the Archimedes chart a cell is read as a qubit
+A reading, not an invariant and not a choice. Under the Archimedes chart a cell is read as a qubit
 state: Bloch length `r`, axial component `±D` with `D = 1 - h`. Whether the program adopts this
 reading, or the rival reading in which the interior points are the states, is open
-(`decisions.md`, items 6 and 19). Nothing here derives the reading from the primitives.
+(`decisions.md`, items 6 and 19). Nothing here derives the reading from the invariants.
 
 Source. This ports the `(r, D)` part of obelisk-v3 `lean/Lenses/QubitChart.lean` at
 `60077f138e0fb75b26fc4d6f2fd8c9fb764306e5` onto v5's definitions:
@@ -80,7 +80,7 @@ theorem setpoints_carry_diagonal_states (p : Pt α Θ) (nx ny nz : α) (hb : Blo
 then `c·n` is related to `T_c p`. Because the relation sees only `|n|` and `|nz|`, the same holds
 for depolarizing followed by any turn about the axis, and for some maps that are not channels.
 With `0 < c ≤ 1`, where `T_c` keeps cells cells (`Contraction`), `n ↦ c·n` is the depolarizing
-channel; in other readings of 45° the contraction is not depolarizing (seat 2 §4). -/
+channel; in other readings of slope 1 the contraction is not depolarizing (seat 2 §4). -/
 theorem contract_scales_bloch (c : α) (p : Pt α Θ) (nx ny nz : α) (hb : BlochFor p nx ny nz) :
     BlochFor (contract c p) (c * nx) (c * ny) (c * nz) := by
   obtain ⟨hz | hz, hn⟩ := hb <;> subst hz <;> simp only [BlochFor, contract] <;> grind
@@ -108,7 +108,7 @@ private theorem le_iff_sq_le (a b : α) (ha : 0 ≤ a) (hb : 0 ≤ b) : a ≤ b 
     have h2 := OrderedRing.mul_le_mul_of_nonneg_left (Std.le_of_lt hba) hb
     grind
 
-/-- On a cell, the transverse square vanishes exactly on the lateral interface: `Γ₀` is where the
+/-- On a cell, the transverse square vanishes exactly on the boundary: `Γ₀` is where the
 related vectors are diagonal (coherence-free). -/
 theorem coherence_zero_iff_interface (p : Pt α Θ) (hp : IsCell p) (nx ny nz : α)
     (hb : BlochFor p nx ny nz) : nx ^ 2 + ny ^ 2 = 0 ↔ OnLateralInterface p := by

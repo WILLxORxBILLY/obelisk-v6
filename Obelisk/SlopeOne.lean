@@ -5,19 +5,19 @@ import Obelisk.SlopeFamily
 
 Lean core only. Uses plus, minus, times and order; no distance or angle.
 
-Setup from `Obelisk/SlopeFamily.lean`: a cone of slope `m > 0` with the same apex, surface
+Setup from `Obelisk/SlopeFamily.lean`: a boundary of slope `m > 0` from the same point `A`,
 `r = m * (1 - h)`, and `k` with `m * k = 1`. `swap` is `Φ(r, h) = (1 - h, 1 - r)` of
 `Obelisk/Geometry.lean`, which treats radius and depth in the same units.
 
 No angle is imposed (`Obelisk.ScaleGauge`, `Obelisk.BaseNorm`). The five statements below compare a
 horizontal amount with a vertical one in one shared unit. Each holds exactly when radius and depth
-are measured in the cone's own unit, `m = 1`. They are statements about the unit, not about the
-cone: in its own unit every cone satisfies all five (`ScaleGauge.unitChange_cell`,
+are measured in the boundary's own unit, `m = 1`. They are statements about the unit, not about the
+boundary: in its own unit the boundary of every slope satisfies all five (`ScaleGauge.unitChange_cell`,
 `unitChange_slopeSwap`), and in its own norm its arms are equal at every slope
 (`BaseNorm.arms_equal_baseNorm`). For every ordered ring and every `m > 0`:
 
 1. `swap_exchanges_setpoints_iff`: `Φ` exchanges the two setpoints of every point ⇔ `m = 1`.
-2. `swap_fixes_surface_iff`: `Φ` fixes every point of the surface ⇔ `m = 1`.
+2. `swap_fixes_surface_iff`: `Φ` fixes every point of the boundary ⇔ `m = 1`.
 3. `swap_exchanges_domains_iff`: `Φ` exchanges the strict exterior and strict interior ⇔ `m = 1`.
 4. `equal_arms_iff` (SlopeFamily): the two arms of every cell are equal ⇔ `m = 1`.
 5. `slope_one_cells`: at `m = 1` the cells are those of the locked file.
@@ -38,7 +38,7 @@ open Lean.Grind
 variable {α Θ : Type} [CommRing α] [LE α] [LT α]
   [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [OrderedRing α]
 
-/-- The slope-`m` surface below the apex. -/
+/-- The slope-`m` boundary below `A`. -/
 def surface (m : α) (p : Pt α Θ) : Prop := 0 ≤ p.h ∧ p.h < 1 ∧ p.r = m * (1 - p.h)
 
 /-- The swap exchanges the two setpoints of every point exactly when `m = 1`. -/
@@ -56,7 +56,7 @@ theorem swap_exchanges_setpoints_iff (m k : α) (inv : m * k = 1) (θ : Θ) :
     simp only [radial, vertical, swap, Pt.mk.injEq]
     grind
 
-/-- The swap fixes every point of the slope-`m` surface exactly when `m = 1`. -/
+/-- The swap fixes every point of the slope-`m` boundary exactly when `m = 1`. -/
 theorem swap_fixes_surface_iff (m : α) (θ : Θ) :
     (∀ p : Pt α Θ, surface m p → swap p = p) ↔ m = 1 := by
   constructor

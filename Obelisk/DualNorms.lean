@@ -1,6 +1,6 @@
 import Obelisk.Geometry
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/DualNorms.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Built from sums and maxima of the coordinates only (no metric): the cone and the cylinder as unit balls of the sum norm and the max norm, which are dual. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/DualNorms.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Built from sums and maxima of the coordinates only (no metric): the closed region `C` and the cylinder as unit balls of the sum norm and the max norm, which are dual. -/
 
 namespace Obelisk
 /-- Upper half of the closed cylinder, including its limiting top face. -/
@@ -110,14 +110,14 @@ theorem spatial_dual_norms [Max α] [Std.LawfulOrderMax α]
          (spatial_support_iff _ _ _ _ _ _ _ ha hb cov es).trans (max_ball_support a b ha hb k)⟩
 
 end Spatial
-/-- Below the top face, the cone and all two-setpoint cells fill the cylinder. -/
+/-- Below the top face, the closed region `C` and all two-setpoint cells fill the cylinder. -/
 theorem cylinder_below_top {Θ : Type} (p : Pt Rat Θ) (below : p.h < 1) :
     InClosedCylinder p ↔ InCone p ∨ IsCell p := by
   rw [isCell_iff_inCellDomain]
   unfold InClosedCylinder InCone InCellDomain
   grind
 
-/-- The top disk is the only face to add to the cone and the cells. -/
+/-- The top disk is the only face to add to the closed region `C` and the cells. -/
 theorem cylinder_from_cells {Θ : Type} (p : Pt Rat Θ) :
     InClosedCylinder p ↔
       InCone p ∨ IsCell p ∨ (p.h = 1 ∧ 0 ≤ p.r ∧ p.r ≤ 1) := by

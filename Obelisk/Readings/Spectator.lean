@@ -7,7 +7,7 @@ import Obelisk.Readings.Ceiling
 
 Lean core, no Mathlib. Sandwich theory (5 December 2026), theorem 4.
 
-**Claim.** If the wall dynamics act as `H_K ⊗ 1` on `K ⊗ V`, with `V` the pairing space, every
+**Claim.** If the boundary dynamics act as `H_K ⊗ 1` on `K ⊗ V`, with `V` the pairing space, every
 port transcript is blind to `V`. One term that acts through a change of pairing makes the
 transcripts depend on `V`.
 

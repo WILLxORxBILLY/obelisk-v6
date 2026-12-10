@@ -4,7 +4,7 @@ import ObeliskV6.Analysis.Substrate.Metric
 # Spectral idempotents of a quadratic field law
 
 A normalized horizontal vector has square `e`. Its two primitive idempotents and their trace-form
-inner product are derived from the product law; no angle primitive is introduced.
+inner product are derived from the product law; no angle is postulated.
 -/
 
 namespace Obelisk.Substrate

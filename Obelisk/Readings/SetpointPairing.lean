@@ -9,7 +9,7 @@ Lean core only. Uses order and equality of setpoint depths; no fusion table, dua
 preparations `P = {(a, c), (b, d)}` and `Q = {(a, d), (b, c)}` are both admissible
 (`setpoint_pairing_without_labels`). They have the same radial endpoints `[a, b]` and the same
 vertical endpoints `{c, d}`, and they differ: `a` is paired with `c` in `P` and not in `Q`. No
-label occurs. So the primitives carry pairing information that the endpoint record does not fix,
+label occurs. So the invariants carry pairing information that the endpoint record does not fix,
 with no non-invertible label anywhere.
 
 The choice needs both radial depths to lie no deeper than both vertical depths
@@ -23,7 +23,7 @@ fusion table. Here `P` and `Q` are two different classical configurations of cel
 depth. In a fusion-rule model two pairings are two vectors of one pairing space, and for an
 invertible label they are the same vector up to a phase. So the file refutes the reading
 "pairing information and non-invertible label are the same condition" only when Obelisk's
-pairings are read as configurations of cells, as the Lean primitives define them. If the pairings
+pairings are read as configurations of cells, as `Obelisk/Primitives.lean` defines them. If the pairings
 are read as vectors of a fusion space, this file says nothing about them. Which reading holds is
 not settled here.
 
@@ -32,7 +32,7 @@ not settled here.
 main). It works on the flat slice (`FlatMeridianPt`: the same setpoint pairs drawn in a plane)
 and swaps the vertical partners of `(1/8, 5/8)` and `(3/8, 7/8)`; every pooled mean is equal,
 and the joint test `x·y` gives `13/64` against `11/64`. This file adds the statement on the cells
-of the locked primitives (`IsCell`), the general depths `0 < a < b < c < d ≤ 1`, and the
+of the locked file (`IsCell`), the general depths `0 < a < b < c < d ≤ 1`, and the
 interleaved case.
 
 **Source.** A hand argument in a Codex session of 5 December 2026 (an audit of the 5 December

@@ -28,7 +28,7 @@ def temp (M : Nat → Nat → Rat) (i j : Nat) : Rat :=
   if i = j then 2 * M i i else M i j
 
 /-- Sealed equal-half triangle walk on masses, for i ≤ j < n.  Off-diagonal cells have
-four faces; a diagonal cell keeps only its left and top faces (the sealed surface carries
+four faces; a diagonal cell keeps only its left and top faces (the sealed boundary carries
 no flux). -/
 def sealedL (n : Nat) (M : Nat → Nat → Rat) (i j : Nat) : Rat :=
   (if 0 < i then temp M (i-1) j - temp M i j else 0) +

@@ -1,5 +1,5 @@
 
-/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the primitives give. Legal configurations when site `i` admits only label ranks `i − 1, i, i + 1`: non-touching neighbour exchanges, counted by Fibonacci numbers; the end-to-end response (v6 PR #3 has a later version). -/
+/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. Legal configurations when site `i` admits only label ranks `i − 1, i, i + 1`: non-touching neighbour exchanges, counted by Fibonacci numbers; the end-to-end response (v6 PR #3 has a later version). -/
 
 /-!
 # Chain: legal configurations when site `i` admits only label ranks `i-1, i, i+1`

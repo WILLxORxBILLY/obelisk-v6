@@ -5,9 +5,9 @@ import ObeliskV6.Analysis.Substrate.PairingSpace
 
 Follows `PairingSpace`. A line with two fusion channels and quantum dimension `d` has the
 recoupling matrix `recouplingOf d s` (`s² = d² − 1`). Each of the two ways of pairing four
-endpoints gives a mirror of the cone: conjugation by the channel sign `Z` of that pairing. The
-two mirrors meet at an angle whose cosine is `2/d² − 1`; their product is a rotation of the cone
-about its axis.
+endpoints gives a mirror of the emergent boundary: conjugation by the channel sign `Z` of that pairing. The
+two mirrors meet at an angle whose cosine is `2/d² − 1`; their product is a rotation of the emergent
+boundary about its axis.
 
 Proved
 - `recouplingOf_mul_self`, `recouplingOf_conj`: the recoupling matrix squares to one, and it
@@ -23,7 +23,7 @@ Proved
 
 Next theorem (found by exact computation at levels 3 to 58, `~/Developer/lean-push/pairing-mirrors`):
 for `d² = 2 + 2cos(2π/(k+2))` and every `k ≥ 3` the rotation has infinite order, so in this
-family only the Ising line gives the cone a finite symmetry. The route: at `t_j = 2cos(2πj/n)`
+family only the Ising line gives the emergent boundary a finite symmetry. The route: at `t_j = 2cos(2πj/n)`
 with `j` from `exists_coprime_between`, `y > 2`; a number `2cos` of a rational angle has no
 conjugate above 2. The levels `k = 4, 8` (`n = 6, 10`) have `y = −14/9, −6/5`, not integers.
 -/

@@ -7,7 +7,7 @@ import Obelisk.Readings.ConeJointPBH
 # Analysis: no blind eigenvector implies no blind vector over time, on `Cone3D(n)`
 
 Mathlib is used for linear algebra over `ℂ`: a nonzero subspace carried into itself by an
-operator contains an eigenvector. Everything about the cone is imported from
+operator contains an eigenvector. Everything about the grid `Cone3D(n)` is imported from
 `Obelisk.Readings.ConeJointPBH`. This file adds no distance, Hamiltonian, transport law or chart
 to that reading. It adds the passage from rational vectors to complex ones, and one named
 hypothesis, `SheetsDisjoint n`.

@@ -1,6 +1,6 @@
 import Obelisk.Readings.Ceiling
 
-/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the primitives give. The spectator lemma applied to four endpoints with one singlet per cell. -/
+/-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. The spectator lemma applied to four endpoints with one singlet per cell. -/
 
 /-!
 # The spectator lemma, symmetry form, on four endpoint qubits
@@ -166,7 +166,7 @@ def portZ0 : List Term := Zq 1
 def portX0 : List Term := [(1, 1, 0)]
 def portZ0Z1 : List Term := Zq 3
 
-/-- Exchange-symmetric wall: `2SWAP₀₁ + 2SWAP₀₂ + Z₁ + Z₂`. -/
+/-- Exchange-symmetric boundary Hamiltonian: `2SWAP₀₁ + 2SWAP₀₂ + Z₁ + Z₂`. -/
 def Hsym : List Term := swap2 3 ++ swap2 5 ++ Zq 2 ++ Zq 4
 /-- Pure re-pairing of the far endpoints: `2SWAP₁₂`. -/
 def Hpure : List Term := swap2 6
@@ -186,7 +186,7 @@ theorem portZ0_sym : (portZ0.map (tmap pi12)).Perm portZ0 := by decide +kernel
 theorem driveZ0_sym : ∀ x z, driveZ0 (pi12 x) (pi12 z) = driveZ0 x z := by decide +kernel
 
 /-- **Blind, for every drive sequence and every number of steps:** under the exchange-symmetric
-wall, port `Z₀` cannot tell (01)(23) from (02)(13). -/
+boundary Hamiltonian, port `Z₀` cannot tell (01)(23) from (02)(13). -/
 theorem Hsym_blind_AB (us : List Int) :
     read portZ0 ((sys Hsym portZ0 driveZ0).run rB us) =
       read portZ0 ((sys Hsym portZ0 driveZ0).run rA us) := by
@@ -225,7 +225,7 @@ theorem Hdep_sees : tr Hdep portZ0 rA 2 = -8 ∧ tr Hdep portZ0 rB 2 = 0 := by d
 /-- Dependence without any exchange term: `X₀X₁ + Z₁`. The criterion is symmetry, not term type. -/
 theorem Hxx_sees : tr Hxx portZ0 rA 2 = -4 ∧ tr Hxx portZ0 rB 2 = 0 := by decide +kernel
 
-/-- The symmetric wall is blind only inside the orbit of the symmetry: (03)(12) differs. -/
+/-- The symmetric boundary Hamiltonian is blind only inside the orbit of the symmetry: (03)(12) differs. -/
 theorem Hsym_sees_C : tr Hsym portZ0 rA 2 = -8 ∧ tr Hsym portZ0 rC 2 = 0 := by decide +kernel
 
 /-- **Not covered by `relabel_spectator`:** `Hsep` has no relabelling symmetry exchanging

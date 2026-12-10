@@ -9,8 +9,8 @@
    A second-order operator with these coefficient types is determined by its
    action on all such monomials (its symbol is a polynomial in a,b).
 2. The defect never vanishes on an angular mode: 4m² ≠ 1 for integer m.
-3. The interface action of the mirror on Cauchy data (γI,νI,γE,νE) at apex
-   distance ρ is an involution; in sheared fluxes it is the plain swap;
+3. The action of the mirror at the boundary on Cauchy data (γI,νI,γE,νE) at
+   distance ρ from A is an involution; in sheared fluxes it is the plain swap;
    it preserves value-continuous (δ) conditions and breaks δ′ and sealed Neumann.
 -/
 

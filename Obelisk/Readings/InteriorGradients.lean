@@ -40,7 +40,7 @@ theorem exterior_and_base_agree (e r h : Rat) :
 theorem interface_jet_zero (h : Rat) : jet (1-h) (perturbation h) = (0,0) := by
   rw [interior_jet]; grind
 
-/-- Along any meridional line through the surface, the interior perturbation
+/-- Along any meridional line through the boundary, the interior perturbation
 has an explicit factor of the squared increment. All first derivatives match
 the constant exterior trace, including the height derivative. -/
 theorem interface_directional_contact (h dr dh t : Rat) :
@@ -95,8 +95,8 @@ theorem opposite_gradients :
       (-1/2 : Rat)*(jet r (perturbation h)).2 = -168/15625 := by
   decide +kernel
 
-/-- A decoder receives the entire exterior density, including the lateral
-surface. The two positive half-amplitude densities supply the same input
+/-- A decoder receives the entire exterior density, including the
+boundary. The two positive half-amplitude densities supply the same input
 and require opposite answers at the interior witness. -/
 theorem exterior_cannot_determine_gradient_sign :
     ¬ ∃ decode : ((p : {p : Pt Rat Unit // IsCell p}) → Rat) → Bool,

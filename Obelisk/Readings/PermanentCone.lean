@@ -1,9 +1,9 @@
 import Obelisk.SwapFields
 
 /-!
-# Reading: the 2 × 2 permanent puts the two fields on either side of the cone
+# Reading: the 2 × 2 permanent puts the two fields on either side of the boundary
 
-Lean core only. **This file adds two things the primitives do not give:** the permanent of a
+Lean core only. **This file adds two things the invariants do not give:** the permanent of a
 2 × 2 table, and a length `r` for a pair of profiles `(p, q)`, through `p² + q² = r²`.
 
 **The table.** On two setpoint levels, a table `t` with total zero has three directions:
@@ -19,7 +19,7 @@ Lean core only. **This file adds two things the primitives do not give:** the pe
 
 **Read on a point of a meridian** (`h = 1 − s`, `r² = p² + q²`), any ordered ring:
 2. `permAt`: the permanent as a field on points, `2 + 2((1 − h)² − r²)`.
-3. `perm_interior`, `perm_boundary`, `perm_exterior`: on the cone's half-space (`r ≥ 0`,
+3. `perm_interior`, `perm_boundary`, `perm_exterior`: on the half-space (`r ≥ 0`,
    `h ≤ 1`), the permanent is above 2 exactly in the interior `r < 1 − h`, equal to 2 exactly on
    the boundary `r = 1 − h`, and below 2 exactly outside.
 4. `permAt_swap`: `permAt − 2` is an odd field under the swap `Φ` of `Obelisk/Geometry.lean`.
@@ -27,11 +27,11 @@ Lean core only. **This file adds two things the primitives do not give:** the pe
    coincide, and the swap exchanges "above 2" with "below 2".
 5. `perm_axis`: on the axis (`p = q = 0`) only the square is present, and `perm(J + t) = 2 + 2s²`.
 
-*Reading (not proved):* the apex `A` is `J`, the boundary is the level set `perm = 2`, the
+*Reading (not proved):* the point `A` is `J`, the boundary is the level set `perm = 2`, the
 interior is where the square (the swap of pairings) dominates, the exterior is where the totals
 dominate. For `n` levels the same split holds at second order, `σ₂ = ½(|Z|² − (n − 1)|W|²)`
 (`ObeliskV6.Tables.Q_formula`). Its slope, `√(n − 1)` when table entries are counted in units of 1,
-is not a property of the cone: `Obelisk.ScaleGauge` shows every slope is the same cone in another
+is not a property of the boundary: `Obelisk.ScaleGauge` shows every slope is the same boundary in another
 unit. Nothing here reaches the terms of degree 3 and up.
 -/
 namespace Obelisk.Readings.PermanentCone
