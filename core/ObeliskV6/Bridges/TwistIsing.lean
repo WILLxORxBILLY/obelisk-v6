@@ -15,10 +15,21 @@ line `N`, and `p(f)` is `η`, with `N ⊗ N = 1 + η` the image of `σ± × σ±
 `dim_preserved`: the dimension character of the twisted ring is the Ising character composed with
 `p`: `d_σ = d_N = √2`, `d_f = d_η = 1`.
 
-So `cos² = 1/2 = 1/d_σ²` is carried to the Ising duality line by a ring homomorphism, not by a
-coincidence of numbers: the derivation's rank-one angle against the identity is the dimension of
-the twist defect, and the twist defect's image under forgetting the `ℤ/2` charge is Kramers–Wannier's
-line.
+What the homomorphism carries is the dimension `d_σ = √2`. The number `cos² = 1/2` (a rank-one
+form against the identity on two states) is a separate, elementary number that equals `1/d_σ²`.
+**The relation is a pattern of the `ℤ/N` family, not special to `N = 2`.** The `e ↔ m` twist defect
+of the `ℤ/N` toric code has `d_σ² = N` (Barkeshli–Jian–Qi §III, below). A rank-one form against the
+identity on `N` states has `cos² = 1/N`. So `d_σ² = 1/cos²` holds for every `N`. The shared source
+is the size of the space the defect acts on (in Tambara–Yamagami form, `d² = |A|`), not anything
+particular to two states.
+
+**Prior work.** The defect data are Bombin, Phys. Rev. Lett. 105 (2010) 030403, arXiv:1004.1838.
+That the toric code with twists has the fusion rules and dimensions of Ising is stated there.
+The `ℤ/N` defects with `d = √N` are Barkeshli–Jian–Qi, Phys. Rev. B 87 (2013) 045130,
+arXiv:1208.4834, §III. The extensions in general are Barkeshli–Bonderson–Cheng–Wang, Phys. Rev. B
+100 (2019) 115147, arXiv:1410.4540. Forgetting the `ℤ/2` label is a routine map once the
+extension's ring is known. No source was found that links the defect's dimension to the angle
+`cos²`, and by the paragraph above that link belongs to the whole family.
 
 Not cited, and not used here: that gauging the mirror gives `Ising × Ising‾` (see
 `Cited.TwistDefects`; Teo–Hughes–Fradkin arXiv:1503.06812 state in their abstract that they

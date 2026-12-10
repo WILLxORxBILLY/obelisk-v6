@@ -59,6 +59,15 @@ duality of `SL(2, ℤ)`, with `S² = −I` (`words_in_SL2`). Reduced mod 2 it ac
 (`ST_mod2_is_cycle`, `T = [[1, 1], [0, 1]]`). So the duality is the interior word: the same
 element is `S` in `SL(2, ℤ)`, the complex structure `J` of the continuous response, and the mirror
 on the finite surfaces.
+
+**Prior work.** The interior case is known. That a linear response compatible with
+electric–magnetic duality is a complex structure on the 2-forms (closure `## = −1`), and that the
+closure gives a conformal metric, is Obukhov–Hehl, Phys. Lett. B 458 (1999) 466,
+arXiv:gr-qc/9904067. Rubilar arXiv:0706.2193 and Itin–Hehl arXiv:gr-qc/0401016 add symmetry and
+reciprocity, and these are the cited inputs here (`Cited.PremetricLightCone`). What this module
+adds is the same equation for all three kinds of generator: the exterior case (an involution,
+`E² = +1`) and the boundary case (nilpotent, with `boundary_b_zero`), each beside the interior case.
+The exterior case matches the remark in that literature that the Euclidean star squares to `+1`.
 -/
 namespace ObeliskV6.Bridges.DualityResponse
 

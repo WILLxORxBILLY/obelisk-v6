@@ -39,6 +39,17 @@ in `1+1` the duality line of `TY(ℤ/2 × ℤ/2)` (dimension 2) and Ising's `N` 
 `2+1` the twist defects `σ±` of the toric code (dimension `√2`, this module); in `3+1` the
 duality surface of the 1-form symmetry (`Bridges.OneFormSandwich`), whose square is a sum over
 `H₂(M₃, ℤ/2)` and has no manifold-independent dimension.
+
+**Prior work.** The twist defects, their fusion `σ × σ = 1 + f` and their dimension `√2` are
+Bombin, "Topological order with a twist: Ising anyons from an abelian model", Phys. Rev. Lett.
+105 (2010) 030403, arXiv:1004.1838 (`Cited.TwistDefects`). Barkeshli–Jian–Qi, "Genons, twist
+defects, and projective non-Abelian braiding statistics", Phys. Rev. B 87 (2013) 045130,
+arXiv:1208.4834, treat the same defects in the `ℤ/N` states (§III, with dimension `√N`).
+The general theory of such extensions (`G`-crossed braided categories) is Barkeshli–Bonderson–
+Cheng–Wang, "Symmetry fractionalization, defects, and gauging of topological phases", Phys. Rev. B
+100 (2019) 115147, arXiv:1410.4540. Gapped domain walls in lattice models are
+Kitaev–Kong, Commun. Math. Phys. 313 (2012) 351, arXiv:1104.5047. The table and the product
+decomposition are known. The checks by `decide` are what this module adds.
 -/
 namespace ObeliskV6.Bridges.TwistDefects
 
