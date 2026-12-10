@@ -190,7 +190,7 @@ header says the same.
   `(ℤ/p², kx²/p²)` for every prime `p`.
 - `Fusion.TermCount`: `homCount_eq_gcd` and `one_term_iff_all` now prove `#Hom(ℤ/m, ℤ/N) = gcd(m, N)`
   and the one-term rule for every `m, N ≥ 1`.
-- `Cocycles.Hexagon`: `no_braiding_all` now proves no braiding for `h` on ℤ/n for every `n ≥ 3`, odd or even (ℤ/3 was `no_braiding`), and `braids_iff` proves that `k·h` admits a braiding exactly when `n ∣ 2k` (every `n ≥ 1`, every integer `k`). `braidsG_iff_of_cohomologous` proves that whether a braiding exists depends only on the cochain modulo coboundaries and integers, so any `ω` in the class of `k·h` braids exactly when `n ∣ 2k` (`braidsG_iff_dvd`). In the literature in terms of classes: Galindo–Jaramillo arXiv:1606.01414v4, Theorem 4.8, Corollary 4.9, Remark 4.2. Still cited: that `h` generates `H³(ℤ/n, U(1))`.
+- `Cocycles.Hexagon`: `no_braiding_all` now proves no braiding for `h` on ℤ/n for every `n ≥ 3`, odd or even (ℤ/3 was `no_braiding`), and `braids_iff` proves that `k·h` admits a braiding exactly when `n ∣ 2k` (every `n ≥ 1`, every integer `k`). `braidsG_iff_of_cohomologous` proves that whether a braiding exists depends only on the cochain modulo coboundaries and integers, so any `ω` in the class of `k·h` braids exactly when `n ∣ 2k` (`braidsG_iff_dvd`). `cocycle_is_multiple_of_h` proves that every 3-cocycle on ℤ/n with values in ℚ modulo ℤ is `k·h/n` up to a coboundary and integers, so a 3-cocycle on ℤ/n admits a braiding exactly when `n ∣ 2k` for its `k` (`cocycle_braids_iff_dvd`). In the literature in terms of classes: Galindo–Jaramillo arXiv:1606.01414v4, Theorem 4.8, Corollary 4.9, Remark 4.2.
 
 ## Track T: `Cone3D(n)` product-channel & observability (proved for all `n` vs remaining bottleneck)
 - **Proved for all `n` in Lean 4 core (`Obelisk.Readings.ProductChannel`, `Obelisk.Readings.Observability`, `Obelisk.Readings.RingChains`, `Obelisk.Readings.ConeReductions`, `Obelisk.Readings.ConeSpectralPBH`, `Obelisk.Readings.ConePBHClosure`, `Obelisk.Readings.ConeJointPBH`)**:
@@ -233,7 +233,6 @@ header says the same.
     6. **A prime in `(n, 2n − 1]` does not separate the two sheet spectra, by Newton-polygon slopes or by residues** (`exact over Q at sizes` `n = 3..25`, `g = 0`; `engine/arena/certs/s2/newton_probe.py`, `REPORT.md` and log beside it; `n = 3, 4, 5` rerun by `check_certs.py` `check_s2_bertrand_prime_route_fails`). The kill rules were written into the script before its first run. Write `f_E = χ(L_E)/x`, `f_I = χ(L_I^T)/x`. *Slopes:* at every `n` in `3..25` and every prime `p` in `(n, 2n − 1]` (83 pairs), both `f_E` and `f_I` have roots of `p`-adic valuation `−1` and roots of valuation `0`, so no such prime separates the two root sets by valuation. First witness `n = 3`, `p = 5`: root valuations `{−1: 2, 0: 2, 1: 1}` on `f_E` and `{−1: 1, 0: 4}` on `f_I`. The different powers of `p` in the denominators recorded in obstruction 3 (`5²` against `5¹`) are these counts; they are not a separation. *Residues:* at 73 of the 83 pairs the residual polynomials at valuation `0` have a common factor over `F_p` (at `n = 3`, `p = 5`: both numerators have the root `−1` modulo 5). The 10 pairs where every shared valuation has coprime residual polynomials all have `p = 2n − 1` (`n = 6, 7, 9, 10, 12, 15, 16, 19, 22, 24`); `p = 2n − 1` is prime and still fails at `n = 3, 4, 21`; and at every `n` with `2n − 1` composite (`5, 8, 11, 13, 14, 17, 18, 20, 23, 25`) no prime in the interval works. This is not obstruction 1: there one prime was fixed for all `n`; here the prime moves with `n`. What would reopen it: an invariant finer than the first-order residue at one prime, or a different family of primes. Not proved for every `n`.
 
 ## Cited, with no Lean statement
-- `Cocycles.Cyclic`: that `h` generates `H³(ℤ/n, U(1))`.
 - `Cocycles.Z3`: that `h` is the boundary associator of Kapustin–Saulina §5.3.
 - `Cocycles.Z2xZ2`: that a class in `H⁴(BG, ℂ×)` is one of the data of a fusion 2-category.
 - `Cocycles.BraidedZ2`: completeness up to braided equivalence (DGNO Prop. 2.41); the string-end
@@ -280,8 +279,9 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   `ℤ/n`. For a general finite abelian `A`: not done.
 - Chirality: `Cocycles.Z3.mirror_not_relabelling` covers `n = 3`, and `Cocycles.Cyclic` now
   proves the general-`n` relabelling law `relabel_h_cohomologous_sq` (`a ↦ ka` scales `h` by `k²`),
-  exact order `h_order_exact`, and `chiral_iff_no_sqrt_neg_one`. That `h` generates `H³(ℤ/n, U(1))`
-  remains cited.
+  exact order `h_order_exact`, and `chiral_iff_no_sqrt_neg_one`. That every 3-cocycle with
+  values in ℚ modulo ℤ is a multiple of `h` up to a coboundary is now
+  `Cocycles.Hexagon.cocycle_is_multiple_of_h`.
 - Open constrained chain end-response (formerly PR #3, now closed and ported into
   `Obelisk/Readings/Pairing/Chain.lean` `EndResponse`): proves `even_orders_vanish` for all `L`
   and closed-form responses at orders `2L + 1`, `2L + 3`, `2L + 5` (with `L ≤ 7` checks). Its

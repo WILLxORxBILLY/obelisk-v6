@@ -26,8 +26,9 @@ Proved for every `n` (general proofs, no case enumeration):
    checked by `decide`.
 
 Cited, not proved: the `n = 3` setting is Kapustin–Saulina's boundary example (arXiv:1008.0654,
-§5.3); that `h/n` generates `H³(ℤ/n, U(1)) ≅ ℤ/n` is standard group cohomology and is not proved
-here (only that it is a nontrivial class).
+§5.3). That every 3-cocycle with values in ℚ modulo ℤ is a multiple of `h/n` up to a coboundary is
+proved downstream, in `ObeliskV6.Cocycles.Hexagon.cocycle_is_multiple_of_h`; here: `[h]` has exact
+order `n` (`h_order_exact`).
 -/
 namespace ObeliskV6.Cocycles.Cyclic
 open ObeliskV6.Sums ObeliskV6.Cocycles

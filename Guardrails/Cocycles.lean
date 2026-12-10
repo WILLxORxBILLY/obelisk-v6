@@ -2998,3 +2998,234 @@ info: ObeliskV6.Cocycles.Hexagon.braidsG_iff_dvd (n : Nat) (hn : 0 < n) (k : Int
 -/
 #guard_msgs in
 #check ObeliskV6.Cocycles.Hexagon.braidsG_iff_dvd
+
+/-! ## ObeliskV6.Cocycles.Hexagon — `ObeliskV6/Cocycles/Hexagon.lean` -/
+
+/--
+info: def ObeliskV6.Cocycles.Hexagon.finMod : (n : Nat) → 0 < n → Nat → Fin n :=
+fun (n : Nat) (hn : 0 < n) (x : Nat) => ⟨x % n, ⋯⟩
+-/
+#guard_msgs in
+#print ObeliskV6.Cocycles.Hexagon.finMod
+
+/--
+info: def ObeliskV6.Cocycles.Hexagon.rowSum : {n : Nat} → 0 < n → (Fin n → Fin n → Fin n → Rat) → Nat → Fin n → Rat :=
+fun {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat) (x : Nat) (x_1 : Fin n) =>
+  Nat.brecOn (motive := fun (x : Nat) => Fin n → Rat) x (ObeliskV6.Cocycles.Hexagon.rowSum._f hn ω) x_1
+-/
+#guard_msgs in
+#print ObeliskV6.Cocycles.Hexagon.rowSum
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.finMod_add' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.finMod_add
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.finMod_add {n : Nat} (hn : 0 < n) (x y : Nat) :
+  ObeliskV6.Cocycles.Hexagon.finMod n hn x + ObeliskV6.Cocycles.Hexagon.finMod n hn y =
+    ObeliskV6.Cocycles.Hexagon.finMod n hn (x + y)
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.finMod_add
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.finMod_add_n' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.finMod_add_n
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.finMod_add_n {n : Nat} (hn : 0 < n) (x : Nat) :
+  ObeliskV6.Cocycles.Hexagon.finMod n hn (x + n) = ObeliskV6.Cocycles.Hexagon.finMod n hn x
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.finMod_add_n
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.finMod_n' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.finMod_n
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.finMod_n {n : Nat} (hn : 0 < n) :
+  ObeliskV6.Cocycles.Hexagon.finMod n hn n = ObeliskV6.Cocycles.Hexagon.finMod n hn 0
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.finMod_n
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.finMod_val' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.finMod_val
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.finMod_val {n : Nat} (hn : 0 < n) (a : Fin n) :
+  ObeliskV6.Cocycles.Hexagon.finMod n hn (↑a : Nat) = a
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.finMod_val
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.finMod_add_fin' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.finMod_add_fin
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.finMod_add_fin {n : Nat} (hn : 0 < n) (x : Nat) (b : Fin n) :
+  ObeliskV6.Cocycles.Hexagon.finMod n hn x + b = ObeliskV6.Cocycles.Hexagon.finMod n hn (x + (↑b : Nat))
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.finMod_add_fin
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.rowSum_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.rowSum_period
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.rowSum_period {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat) (x : Nat)
+  (c : Fin n) :
+  ObeliskV6.Cocycles.Hexagon.rowSum hn ω (x + n) c =
+    ObeliskV6.Cocycles.Hexagon.rowSum hn ω x c + ObeliskV6.Cocycles.Hexagon.rowSum hn ω n c
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.rowSum_period
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.rowSum_period_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.rowSum_period_mul
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.rowSum_period_mul {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat) (x q : Nat)
+  (c : Fin n) :
+  ObeliskV6.Cocycles.Hexagon.rowSum hn ω (x + n * q) c =
+    ObeliskV6.Cocycles.Hexagon.rowSum hn ω x c + (↑q : Rat) * ObeliskV6.Cocycles.Hexagon.rowSum hn ω n c
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.rowSum_period_mul
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.cocycle_row_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.cocycle_row_nat
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.cocycle_row_nat {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+  (hω :
+    ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat))
+  (a : Nat) (b c : Fin n) :
+  ∃ (m : Int),
+    ω (ObeliskV6.Cocycles.Hexagon.finMod n hn a) b c =
+      ω (ObeliskV6.Cocycles.Hexagon.finMod n hn 0) b c + ObeliskV6.Cocycles.Hexagon.rowSum hn ω (a + (↑b : Nat)) c -
+              ObeliskV6.Cocycles.Hexagon.rowSum hn ω (↑b : Nat) c -
+            ObeliskV6.Cocycles.Hexagon.rowSum hn ω a (b + c) +
+          ObeliskV6.Cocycles.Hexagon.rowSum hn ω a b +
+        (↑m : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.cocycle_row_nat
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.cocycle_row_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.cocycle_row_fin
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.cocycle_row_fin {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+  (hω :
+    ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat))
+  (a b c : Fin n) :
+  ∃ (m : Int),
+    ω a b c =
+      ω (ObeliskV6.Cocycles.Hexagon.finMod n hn 0) b c + ObeliskV6.Cocycles.Hexagon.rowSum hn ω (↑(a + b) : Nat) c +
+                (↑(((↑a : Nat) + (↑b : Nat)) / n) : Rat) * ObeliskV6.Cocycles.Hexagon.rowSum hn ω n c -
+              ObeliskV6.Cocycles.Hexagon.rowSum hn ω (↑b : Nat) c -
+            ObeliskV6.Cocycles.Hexagon.rowSum hn ω (↑a : Nat) (b + c) +
+          ObeliskV6.Cocycles.Hexagon.rowSum hn ω (↑a : Nat) b +
+        (↑m : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.cocycle_row_fin
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.rowTotal_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.rowTotal_add
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.rowTotal_add {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+  (hω :
+    ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat))
+  (b c : Fin n) :
+  ∃ (m : Int),
+    ObeliskV6.Cocycles.Hexagon.rowSum hn ω n (b + c) =
+      ObeliskV6.Cocycles.Hexagon.rowSum hn ω n b + ObeliskV6.Cocycles.Hexagon.rowSum hn ω n c + (↑m : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.rowTotal_add
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.rowTotal_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.rowTotal_mul
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.rowTotal_mul {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+  (hω :
+    ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat))
+  (j : Nat) :
+  ∃ (m : Int),
+    ObeliskV6.Cocycles.Hexagon.rowSum hn ω n (ObeliskV6.Cocycles.Hexagon.finMod n hn j) =
+      (↑j : Rat) * ObeliskV6.Cocycles.Hexagon.rowSum hn ω n (ObeliskV6.Cocycles.Hexagon.finMod n hn 1) + (↑m : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.rowTotal_mul
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.cocycle_is_multiple_of_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.cocycle_is_multiple_of_h
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.cocycle_is_multiple_of_h {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+  (hω :
+    ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat)) :
+  ∃ (k : Int),
+    ∃ (β : Fin n → Fin n → Rat),
+      ∀ (a b c : Fin n),
+        ∃ (m : Int), ω a b c - ObeliskV6.Cocycles.Hexagon.wK k a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.cocycle_is_multiple_of_h
+
+/--
+info: 'ObeliskV6.Cocycles.Hexagon.cocycle_braids_iff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Cocycles.Hexagon.cocycle_braids_iff_dvd
+
+/--
+info: ObeliskV6.Cocycles.Hexagon.cocycle_braids_iff_dvd {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+  (hω :
+    ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat)) :
+  ∃ (k : Int),
+    (∃ (β : Fin n → Fin n → Rat),
+        ∀ (a b c : Fin n),
+          ∃ (m : Int), ω a b c - ObeliskV6.Cocycles.Hexagon.wK k a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)) ∧
+      (ObeliskV6.Cocycles.Hexagon.BraidsG ω ↔ (↑n : Int) ∣ 2 * k)
+-/
+#guard_msgs in
+#check ObeliskV6.Cocycles.Hexagon.cocycle_braids_iff_dvd

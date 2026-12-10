@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is not built is in `OPEN.md`, not here. The dependency smoke test
 (`ObeliskV6/Smoke/`) is not a result and is not listed.
 
-Totals: 9291 theorems, 3080 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9304 theorems, 3082 definitions locked, 3 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 ## Obelisk
 
@@ -16221,6 +16221,133 @@ Definitions locked: `H1G`, `H2G`, `BraidsG`.
       ∀ (a b c : Fin n),
         ∃ (m : Int), ω a b c - ObeliskV6.Cocycles.Hexagon.wK k a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)) :
     ObeliskV6.Cocycles.Hexagon.BraidsG ω ↔ (↑n : Int) ∣ 2 * k
+  ```
+
+### ObeliskV6.Cocycles.Hexagon
+`ObeliskV6/Cocycles/Hexagon.lean`
+Definitions locked: `finMod`, `rowSum`.
+- `ObeliskV6.Cocycles.Hexagon.finMod_add` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.finMod_add {n : Nat} (hn : 0 < n) (x y : Nat) :
+    ObeliskV6.Cocycles.Hexagon.finMod n hn x + ObeliskV6.Cocycles.Hexagon.finMod n hn y =
+      ObeliskV6.Cocycles.Hexagon.finMod n hn (x + y)
+  ```
+- `ObeliskV6.Cocycles.Hexagon.finMod_add_n` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.finMod_add_n {n : Nat} (hn : 0 < n) (x : Nat) :
+    ObeliskV6.Cocycles.Hexagon.finMod n hn (x + n) = ObeliskV6.Cocycles.Hexagon.finMod n hn x
+  ```
+- `ObeliskV6.Cocycles.Hexagon.finMod_n` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.finMod_n {n : Nat} (hn : 0 < n) :
+    ObeliskV6.Cocycles.Hexagon.finMod n hn n = ObeliskV6.Cocycles.Hexagon.finMod n hn 0
+  ```
+- `ObeliskV6.Cocycles.Hexagon.finMod_val` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.finMod_val {n : Nat} (hn : 0 < n) (a : Fin n) :
+    ObeliskV6.Cocycles.Hexagon.finMod n hn (↑a : Nat) = a
+  ```
+- `ObeliskV6.Cocycles.Hexagon.finMod_add_fin` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.finMod_add_fin {n : Nat} (hn : 0 < n) (x : Nat) (b : Fin n) :
+    ObeliskV6.Cocycles.Hexagon.finMod n hn x + b = ObeliskV6.Cocycles.Hexagon.finMod n hn (x + (↑b : Nat))
+  ```
+- `ObeliskV6.Cocycles.Hexagon.rowSum_period` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.rowSum_period {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat) (x : Nat)
+    (c : Fin n) :
+    ObeliskV6.Cocycles.Hexagon.rowSum hn ω (x + n) c =
+      ObeliskV6.Cocycles.Hexagon.rowSum hn ω x c + ObeliskV6.Cocycles.Hexagon.rowSum hn ω n c
+  ```
+- `ObeliskV6.Cocycles.Hexagon.rowSum_period_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.rowSum_period_mul {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat) (x q : Nat)
+    (c : Fin n) :
+    ObeliskV6.Cocycles.Hexagon.rowSum hn ω (x + n * q) c =
+      ObeliskV6.Cocycles.Hexagon.rowSum hn ω x c + (↑q : Rat) * ObeliskV6.Cocycles.Hexagon.rowSum hn ω n c
+  ```
+- `ObeliskV6.Cocycles.Hexagon.cocycle_row_nat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.cocycle_row_nat {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω :
+      ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat))
+    (a : Nat) (b c : Fin n) :
+    ∃ (m : Int),
+      ω (ObeliskV6.Cocycles.Hexagon.finMod n hn a) b c =
+        ω (ObeliskV6.Cocycles.Hexagon.finMod n hn 0) b c + ObeliskV6.Cocycles.Hexagon.rowSum hn ω (a + (↑b : Nat)) c -
+                ObeliskV6.Cocycles.Hexagon.rowSum hn ω (↑b : Nat) c -
+              ObeliskV6.Cocycles.Hexagon.rowSum hn ω a (b + c) +
+            ObeliskV6.Cocycles.Hexagon.rowSum hn ω a b +
+          (↑m : Rat)
+  ```
+- `ObeliskV6.Cocycles.Hexagon.cocycle_row_fin` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.cocycle_row_fin {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω :
+      ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat))
+    (a b c : Fin n) :
+    ∃ (m : Int),
+      ω a b c =
+        ω (ObeliskV6.Cocycles.Hexagon.finMod n hn 0) b c + ObeliskV6.Cocycles.Hexagon.rowSum hn ω (↑(a + b) : Nat) c +
+                  (↑(((↑a : Nat) + (↑b : Nat)) / n) : Rat) * ObeliskV6.Cocycles.Hexagon.rowSum hn ω n c -
+                ObeliskV6.Cocycles.Hexagon.rowSum hn ω (↑b : Nat) c -
+              ObeliskV6.Cocycles.Hexagon.rowSum hn ω (↑a : Nat) (b + c) +
+            ObeliskV6.Cocycles.Hexagon.rowSum hn ω (↑a : Nat) b +
+          (↑m : Rat)
+  ```
+- `ObeliskV6.Cocycles.Hexagon.rowTotal_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.rowTotal_add {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω :
+      ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat))
+    (b c : Fin n) :
+    ∃ (m : Int),
+      ObeliskV6.Cocycles.Hexagon.rowSum hn ω n (b + c) =
+        ObeliskV6.Cocycles.Hexagon.rowSum hn ω n b + ObeliskV6.Cocycles.Hexagon.rowSum hn ω n c + (↑m : Rat)
+  ```
+- `ObeliskV6.Cocycles.Hexagon.rowTotal_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.rowTotal_mul {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω :
+      ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat))
+    (j : Nat) :
+    ∃ (m : Int),
+      ObeliskV6.Cocycles.Hexagon.rowSum hn ω n (ObeliskV6.Cocycles.Hexagon.finMod n hn j) =
+        (↑j : Rat) * ObeliskV6.Cocycles.Hexagon.rowSum hn ω n (ObeliskV6.Cocycles.Hexagon.finMod n hn 1) + (↑m : Rat)
+  ```
+- `ObeliskV6.Cocycles.Hexagon.cocycle_is_multiple_of_h` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.cocycle_is_multiple_of_h {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω :
+      ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat)) :
+    ∃ (k : Int),
+      ∃ (β : Fin n → Fin n → Rat),
+        ∀ (a b c : Fin n),
+          ∃ (m : Int), ω a b c - ObeliskV6.Cocycles.Hexagon.wK k a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)
+  ```
+- `ObeliskV6.Cocycles.Hexagon.cocycle_braids_iff_dvd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Cocycles.Hexagon.cocycle_braids_iff_dvd {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω :
+      ∀ (a b c d : Fin n), ∃ (m : Int), ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = (↑m : Rat)) :
+    ∃ (k : Int),
+      (∃ (β : Fin n → Fin n → Rat),
+          ∀ (a b c : Fin n),
+            ∃ (m : Int), ω a b c - ObeliskV6.Cocycles.Hexagon.wK k a b c - ObeliskV6.Cocycles.cob β a b c = (↑m : Rat)) ∧
+        (ObeliskV6.Cocycles.Hexagon.BraidsG ω ↔ (↑n : Int) ∣ 2 * k)
   ```
 
 ## Forms

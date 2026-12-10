@@ -63,7 +63,17 @@ Proved here:
    (`braidsG_iff_dvd`). `H1G`, `H2G`, `BraidsG` are `H1K`, `H2K`, `Braids` for a general `ω`
    (`braids_iff_braidsG`). Proof of `braidsG_iff_of_cohomologous` by the same external agent,
    accepted the same way on 9 Dec 2026; `braids_iff_braidsG` and `braidsG_iff_dvd` are
-   compositions written here. That `[h]` generates `H³(ℤ/n, U(1))` stays cited.
+   compositions written here.
+7. **Every 3-cocycle on `ℤ/n` modulo the integers is a multiple of `h` up to a coboundary**
+   (`cocycle_is_multiple_of_h`, every `n ≥ 1`): for `ω` whose coboundary is integer-valued there
+   are an integer `k` and a `β` with `ω − k·h/n − δβ` integer-valued. With `Cyclic.h_order_exact`
+   this is the statement that `[h]` generates a cyclic group of order `n`. Explicitly, with
+   `F(c) = Σ_{t<n} ω(1,t,c)`: `n·F(1)` is an integer, `k = −n·F(1)`, and
+   `β(a,b) = −Σ_{y<a} ω(1,y,b) + ω(0,0,b) + F(1)·a·b/n`. With (6): a 3-cocycle on `ℤ/n` admits a
+   braiding exactly when `n ∣ 2k` for its `k` (`cocycle_braids_iff_dvd`). The recipe was derived in
+   this repository's sessions from the cocycle identity and checked exactly for `n ≤ 9`; the Lean
+   proof of `cocycle_is_multiple_of_h` was written by the same external agent on 10 Dec 2026;
+   `cocycle_braids_iff_dvd` is a composition written here.
 
 Reading (not proved): Lemma 0's ℤ/3 lines are boundary lines that cannot be lifted to a braided
 (2+1D-bulk-free) theory; their anomaly is exactly what forces the ℤ/9 bulk of Lemma 2. That
@@ -492,5 +502,162 @@ theorem braidsG_iff_dvd (n : Nat) (hn : 0 < n) (k : Int) (ω : Fin n → Fin n �
     BraidsG ω ↔ (n : Int) ∣ 2 * k :=
   (braidsG_iff_of_cohomologous (fun a b c => wK k a b c) ω β hβ).symm.trans
     ((braids_iff_braidsG n k).symm.trans (braids_iff n hn k))
+
+/-! ## Every cocycle is a multiple of `h` -/
+
+/-- `x mod n` as an element of `Fin n`. -/
+def finMod (n : Nat) (hn : 0 < n) (x : Nat) : Fin n := ⟨x % n, Nat.mod_lt _ hn⟩
+
+/-- `rowSum x c = Σ_{y<x} ω(1, y, c)`; `rowSum n c` is the sum over the whole group. -/
+def rowSum {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat) : Nat → Fin n → Rat
+  | 0, _ => 0
+  | x + 1, c => rowSum hn ω x c + ω (finMod n hn 1) (finMod n hn x) c
+
+/-- `finMod` turns addition of naturals into addition in `Fin n`. -/
+theorem finMod_add {n : Nat} (hn : 0 < n) (x y : Nat) : finMod n hn x + finMod n hn y = finMod n hn (x + y) :=
+  Fin.ext (by simp [finMod, Fin.val_add, Nat.add_mod])
+
+/-- `finMod (x + n) = finMod x`. -/
+theorem finMod_add_n {n : Nat} (hn : 0 < n) (x : Nat) : finMod n hn (x + n) = finMod n hn x :=
+  Fin.ext (by simp [finMod])
+
+/-- `finMod n = finMod 0`. -/
+theorem finMod_n {n : Nat} (hn : 0 < n) : finMod n hn n = finMod n hn 0 :=
+  Fin.ext (by simp [finMod])
+
+/-- `finMod` of the value of `a` is `a`. -/
+theorem finMod_val {n : Nat} (hn : 0 < n) (a : Fin n) : finMod n hn a.val = a :=
+  Fin.ext (by simp [finMod, Nat.mod_eq_of_lt a.isLt])
+
+/-- `finMod x + b = finMod (x + b)`. -/
+theorem finMod_add_fin {n : Nat} (hn : 0 < n) (x : Nat) (b : Fin n) :
+    finMod n hn x + b = finMod n hn (x + b.val) :=
+  Fin.ext (by simp [finMod, Fin.val_add, Nat.mod_add_mod])
+
+/-- `rowSum` over `x + n` terms is `rowSum x` plus one full sum. -/
+theorem rowSum_period {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat) (x : Nat) (c : Fin n) :
+    rowSum hn ω (x + n) c = rowSum hn ω x c + rowSum hn ω n c := by
+  induction x with
+  | zero => simp only [rowSum, Nat.zero_add]; grind
+  | succ x ih =>
+    rw [show x + 1 + n = (x + n) + 1 by omega]
+    simp only [rowSum]
+    rw [ih, finMod_add_n]
+    grind
+
+/-- `rowSum` over `x + n·q` terms is `rowSum x` plus `q` full sums. -/
+theorem rowSum_period_mul {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat) (x q : Nat)
+    (c : Fin n) : rowSum hn ω (x + n * q) c = rowSum hn ω x c + (q : Rat) * rowSum hn ω n c := by
+  induction q with
+  | zero => simp only [Nat.mul_zero, Nat.add_zero]; push_cast; grind
+  | succ q ih =>
+    rw [show x + n * (q + 1) = (x + n * q) + n by rw [Nat.mul_succ]; omega, rowSum_period, ih]
+    push_cast
+    grind
+
+/-- Step 1, summed over `y < a`. -/
+theorem cocycle_row_nat {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω : ∀ a b c d, ∃ m : Int,
+      ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = m)
+    (a : Nat) (b c : Fin n) : ∃ m : Int,
+    ω (finMod n hn a) b c = ω (finMod n hn 0) b c + rowSum hn ω (a + b.val) c - rowSum hn ω b.val c
+      - rowSum hn ω a (b + c) + rowSum hn ω a b + m := by
+  induction a with
+  | zero => exact ⟨0, by simp only [rowSum, Nat.zero_add]; push_cast; grind⟩
+  | succ a ih =>
+    obtain ⟨m, hm⟩ := ih
+    obtain ⟨m', hm'⟩ := hω (finMod n hn 1) (finMod n hn a) b c
+    rw [finMod_add, finMod_add_fin, Nat.add_comm 1 a] at hm'
+    rw [show a + 1 + b.val = (a + b.val) + 1 by omega]
+    simp only [rowSum]
+    exact ⟨m - m', by push_cast; grind⟩
+
+/-- Step 1 for group elements: `ω ≡ ω(0,·,·) − cob β₁ + carry·F`. -/
+theorem cocycle_row_fin {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω : ∀ a b c d, ∃ m : Int,
+      ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = m)
+    (a b c : Fin n) : ∃ m : Int,
+    ω a b c = ω (finMod n hn 0) b c + rowSum hn ω (a + b).val c
+      + (((a.val + b.val) / n : Nat) : Rat) * rowSum hn ω n c
+      - rowSum hn ω b.val c - rowSum hn ω a.val (b + c) + rowSum hn ω a.val b + m := by
+  obtain ⟨m, hm⟩ := cocycle_row_nat hn ω hω a.val b c
+  rw [finMod_val] at hm
+  have hs : rowSum hn ω (a.val + b.val) c
+      = rowSum hn ω (a + b).val c + (((a.val + b.val) / n : Nat) : Rat) * rowSum hn ω n c := by
+    rw [Fin.val_add, ← rowSum_period_mul, Nat.mod_add_div]
+  exact ⟨m, by rw [hm, hs]; grind⟩
+
+/-- `F = rowSum n` is additive modulo the integers (step 1 at `a = n`). -/
+theorem rowTotal_add {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω : ∀ a b c d, ∃ m : Int,
+      ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = m)
+    (b c : Fin n) : ∃ m : Int, rowSum hn ω n (b + c) = rowSum hn ω n b + rowSum hn ω n c + m := by
+  obtain ⟨m, hm⟩ := cocycle_row_nat hn ω hω n b c
+  rw [finMod_n, Nat.add_comm n b.val, rowSum_period] at hm
+  exact ⟨m, by grind⟩
+
+/-- `F(j) ≡ j·F(1)`. -/
+theorem rowTotal_mul {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω : ∀ a b c d, ∃ m : Int,
+      ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = m)
+    (j : Nat) : ∃ m : Int,
+    rowSum hn ω n (finMod n hn j) = (j : Rat) * rowSum hn ω n (finMod n hn 1) + m := by
+  induction j with
+  | zero =>
+    obtain ⟨m, hm⟩ := rowTotal_add hn ω hω (finMod n hn 0) (finMod n hn 0)
+    rw [finMod_add] at hm
+    exact ⟨-m, by push_cast; grind⟩
+  | succ j ih =>
+    obtain ⟨m, hm⟩ := ih
+    obtain ⟨m', hm'⟩ := rowTotal_add hn ω hω (finMod n hn j) (finMod n hn 1)
+    rw [finMod_add] at hm'
+    exact ⟨m + m', by push_cast; grind⟩
+
+/-- **Every 3-cocycle on `ℤ/n` modulo the integers is `k·h/n` for some integer `k`, up to a
+coboundary and integers** (`n ≥ 1`). -/
+theorem cocycle_is_multiple_of_h {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω : ∀ a b c d, ∃ m : Int,
+      ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = m) :
+    ∃ (k : Int) (β : Fin n → Fin n → Rat),
+      ∀ a b c, ∃ m : Int, ω a b c - wK k a b c - cob β a b c = m := by
+  have hnne : (n : Rat) ≠ 0 := by
+    have : n ≠ 0 := by omega
+    exact_mod_cast this
+  have hinv : (n : Rat) * (n : Rat)⁻¹ = 1 := Rat.mul_inv_cancel _ hnne
+  -- `n·F(1)` is an integer.
+  obtain ⟨M, hM⟩ : ∃ M : Int, (n : Rat) * rowSum hn ω n (finMod n hn 1) = M := by
+    obtain ⟨m0, h0⟩ := rowTotal_mul hn ω hω 0
+    obtain ⟨mn, hnn⟩ := rowTotal_mul hn ω hω n
+    rw [finMod_n] at hnn
+    exact ⟨m0 - mn, by push_cast; grind⟩
+  refine ⟨-M, fun a b => -rowSum hn ω a.val b + ω (finMod n hn 0) (finMod n hn 0) b
+    + rowSum hn ω n (finMod n hn 1) * a.val * b.val / n, ?_⟩
+  intro a b c
+  obtain ⟨m1, h1⟩ := cocycle_row_fin hn ω hω a b c
+  obtain ⟨m2, h2⟩ := hω (finMod n hn 0) (finMod n hn 0) b c
+  have ez : finMod n hn 0 + finMod n hn 0 = finMod n hn 0 := by rw [finMod_add]
+  have eb : finMod n hn 0 + b = b := by rw [finMod_add_fin, Nat.zero_add, finMod_val]
+  rw [ez, eb] at h2
+  obtain ⟨m3, h3⟩ := rowTotal_mul hn ω hω c.val
+  rw [finMod_val] at h3
+  refine ⟨m1 + m2 + (((a.val + b.val) / n : Nat) : Int) * m3, ?_⟩
+  unfold cob wK h Q
+  dsimp only
+  rw [val_add_cast a b, val_add_cast b c]
+  generalize rowSum hn ω n (finMod n hn 1) = x at *
+  generalize (a.val + b.val) / n = q1 at *
+  generalize (b.val + c.val) / n = q2 at *
+  push_cast
+  grind
+
+/-- **For a 3-cocycle `ω` on `ℤ/n`: it is in the class of some `k·h`, and it admits a braiding
+exactly when `n ∣ 2k`.** -/
+theorem cocycle_braids_iff_dvd {n : Nat} (hn : 0 < n) (ω : Fin n → Fin n → Fin n → Rat)
+    (hω : ∀ a b c d, ∃ m : Int,
+      ω b c d - ω (a + b) c d + ω a (b + c) d - ω a b (c + d) + ω a b c = m) :
+    ∃ k : Int, (∃ β : Fin n → Fin n → Rat, ∀ a b c, ∃ m : Int, ω a b c - wK k a b c - cob β a b c = m) ∧
+      (BraidsG ω ↔ (n : Int) ∣ 2 * k) := by
+  obtain ⟨k, β, hβ⟩ := cocycle_is_multiple_of_h hn ω hω
+  exact ⟨k, ⟨β, hβ⟩, braidsG_iff_dvd n hn k ω β hβ⟩
 
 end ObeliskV6.Cocycles.Hexagon
