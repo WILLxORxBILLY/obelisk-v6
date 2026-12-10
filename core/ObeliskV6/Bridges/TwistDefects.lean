@@ -14,7 +14,7 @@ The untwisted sector is the toric code (`xor`, the metric group of `ToricDatum`)
 sector of the mirror has **two** simple defects, `σ₊` and `σ₋`, one for each anyon the mirror fixes
 (`1` and `f`). `twist_is_bombin`: the table is Bombin's eq. (6): `σ± × σ± = 1 + f`,
 `σ± × σ∓ = e + m`, `σ± × f = σ±`, `σ± × e = σ± × m = σ∓`. `twistRing`: it is a fusion ring
-(associative, based, rigid, by `decide`). `twist_is_ising_times_vec2`: it is the product of the
+(associative, based, rigid, by `decide`). `twist_is_ising_times_vec2`: as a fusion ring it is the product of the
 Ising ring and `Vec(ℤ/2)` (`σ₊ = (N, 0)`, `σ₋ = (N, 1)`, `f = (η, 0)`, `e = (1, 1)`, `m = (η, 1)`).
 
 So the sum of all four signed-word classes is not `σ × σ` for one `σ`: it is

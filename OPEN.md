@@ -1659,13 +1659,14 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   nondegenerate bicharacter (`chi_symmetric`, `chi_bicharacter`, `chi_nondegenerate`), the
   requirement of the Tambara–Yamagami classification (Bhardwaj–Tachikawa §5.6, cited), so
   `TY(ℤ/2 × ℤ/2, χ_ω, ±1/2)` exists (`ty_exists`), with the fusion ring `tyKlein` of the mirror.
-  One level up the datum is a 0-form symmetry in `3+1` dimensions; what it admits as stated
-  are three condensation defects, on `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩`, where the class vanishes, and none on the
-  whole group. Every automorphism of `ℤ/2 × ℤ/2` preserves `c₁/2` (`swap_preserves`,
-  `shear_preserves`, `cycle_preserves`); the mirror exchanges `⟨X⟩ ↔ ⟨Z⟩` and fixes `⟨XZ⟩`
-  (`swap_on_boundaries`). **Next:** the same datum as a 1-form symmetry, where Shao's (6.8)
-  holds and `χ_ω` supplies the self-duality; the fusion of the three condensation defects
-  (`𝒞_X × 𝒞_Z`) and their action on each other's boundaries.
+  One level up the datum is a 0-form symmetry in `3+1` dimensions. The subgroups on which the
+  anomaly `c₁/2` vanishes, and which can therefore be gauged on all of spacetime, are exactly
+  `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩` (`carried_by_pair`); the whole group cannot be gauged. The swap, shear and
+  3-cycle generators of `GL(2, 𝔽₂)` preserve `c₁/2` (`swap_preserves`, `shear_preserves`,
+  `cycle_preserves`). The mirror exchanges `⟨X⟩ ↔ ⟨Z⟩` and fixes `⟨XZ⟩` (`swap_on_boundaries`).
+  (Corrected 10 December after the referee's report: an earlier text counted three condensation
+  defects, which no theorem supports.) **Next:** the same datum as a 1-form symmetry, where Shao's
+  (6.8) holds and `χ_ω` supplies the self-duality.
 - **The mirror extends the degree-5 class** (`Bridges.MirrorExtension`). On
   `D₈ = (ℤ/2 × ℤ/2) ⋊ ℤ/2` (the mirror acting by the swap; `mirror_conj`) the 2-cocycle `w`
   restricts to `ω` exactly (`w_restricts`), and `c̃ = w ⌣ Sq¹w` is a 5-cocycle mod 2
@@ -2229,8 +2230,8 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - **A duality object over the 0-form datum.** A Tambara–Yamagami-type duality object (a
   single-system defect from half gauging) over `(ℤ/2 × ℤ/2, c₁/2)` read as a 0-form symmetry in
   `3+1` dimensions does not exist: Shao (arXiv:2308.00747, eq. 6.8) requires `q = (d − 2)/2`, and
-  `q = 0`, `d = 4` fails (`Cited.HigherDefects.zero_form_in_four`). What is true: the non-invertible
-  objects it admits are the condensation defects of its three anomaly-free subgroups; a duality
+  `q = 0`, `d = 4` fails (`Cited.HigherDefects.zero_form_in_four`). What is true: the subgroups that can
+  be gauged are the three anomaly-free ones, `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩`; a duality
   object needs the group as a 1-form symmetry (`one_form_in_four`), where `χ_ω` is the needed
   identification with the dual (`Bridges.LadderSurface.chi_nondegenerate`).
 - **The swap classes restricted to π₅.** No degree-5 class built from `ω` and `σ` by cup products

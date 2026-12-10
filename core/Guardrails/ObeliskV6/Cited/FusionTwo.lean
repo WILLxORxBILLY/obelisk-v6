@@ -5,7 +5,7 @@ import ObeliskV6.Cited.FusionTwo
 set_option pp.funBinderTypes true
 set_option pp.coercions.types true
 
-/-! ## ObeliskV6.Cited.FusionTwo — `ObeliskV6/Cited/FusionTwo.lean` -/
+/-! ## ObeliskV6.Cited.FusionTwo — `core/ObeliskV6/Cited/FusionTwo.lean` -/
 
 /--
 info: structure ObeliskV6.Cited.FusionTwo.PointedDatum : Type
@@ -69,8 +69,42 @@ info: ObeliskV6.Cited.FusionTwo.klein_nontrivial : ObeliskV6.Cited.FusionTwo.kle
 #check ObeliskV6.Cited.FusionTwo.klein_nontrivial
 
 /--
-info: def ObeliskV6.Cited.FusionTwo.CorollaryE : Nat → Nat → Prop :=
-fun (components doubleCosets : Nat) => components = doubleCosets
+info: structure ObeliskV6.Cited.FusionTwo.Inclusion (α : Type) : Type
+number of parameters: 1
+fields:
+  ObeliskV6.Cited.FusionTwo.Inclusion.elts : List α
+  ObeliskV6.Cited.FusionTwo.Inclusion.mul : α → α → α
+  ObeliskV6.Cited.FusionTwo.Inclusion.inH : α → Bool
+constructor:
+  ObeliskV6.Cited.FusionTwo.Inclusion.mk {α : Type} (elts : List α) (mul : α → α → α) (inH : α → Bool) :
+    ObeliskV6.Cited.FusionTwo.Inclusion α
+-/
+#guard_msgs in
+#print ObeliskV6.Cited.FusionTwo.Inclusion
+
+/--
+info: def ObeliskV6.Cited.FusionTwo.Inclusion.doubleCoset : {α : Type} →
+  [BEq α] → ObeliskV6.Cited.FusionTwo.Inclusion α → α → List α :=
+fun {α : Type} [BEq α] (I : ObeliskV6.Cited.FusionTwo.Inclusion α) (g : α) =>
+  List.filter
+    (fun (x : α) =>
+      I.elts.any fun (h₁ : α) => I.inH h₁ && I.elts.any fun (h₂ : α) => I.inH h₂ && I.mul (I.mul h₁ g) h₂ == x)
+    I.elts
+-/
+#guard_msgs in
+#print ObeliskV6.Cited.FusionTwo.Inclusion.doubleCoset
+
+/--
+info: def ObeliskV6.Cited.FusionTwo.Inclusion.doubleCosetCount : {α : Type} →
+  [BEq α] → ObeliskV6.Cited.FusionTwo.Inclusion α → Nat :=
+fun {α : Type} [BEq α] (I : ObeliskV6.Cited.FusionTwo.Inclusion α) => (List.map I.doubleCoset I.elts).eraseDups.length
+-/
+#guard_msgs in
+#print ObeliskV6.Cited.FusionTwo.Inclusion.doubleCosetCount
+
+/--
+info: def ObeliskV6.Cited.FusionTwo.CorollaryE : {α : Type} → [BEq α] → ObeliskV6.Cited.FusionTwo.Inclusion α → Nat → Prop :=
+fun {α : Type} [BEq α] (I : ObeliskV6.Cited.FusionTwo.Inclusion α) (components : Nat) => components = I.doubleCosetCount
 -/
 #guard_msgs in
 #print ObeliskV6.Cited.FusionTwo.CorollaryE

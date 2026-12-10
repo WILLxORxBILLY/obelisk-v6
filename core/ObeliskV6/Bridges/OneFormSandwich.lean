@@ -25,7 +25,7 @@ carries as `(−1)^{Q(Σ)}` (Kaidi–Ohmori–Zheng arXiv:2111.01141 eq. (5)). `
 
 **The three boundaries (global forms).**
 * `chi_lagrangians`: the subgroups of order 2 isotropic for `χ` are exactly `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩`
-  (each squares to the order of the group): the three condensation defects of
+  (each squares to the order of the group): the three anomaly-free subgroups of
   `LadderSurface`, and the three pairs of directions of the octahedron of `Forms.ComplexChange`
   (the ports of `Z`, `X`, `Y = iXZ`).
 * `quadratic_lagrangians`: those on which `q` also vanishes are only `⟨X⟩` and `⟨Z⟩`; `⟨XZ⟩`,

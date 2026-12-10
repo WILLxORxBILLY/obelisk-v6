@@ -5,7 +5,7 @@ import ObeliskV6.Bridges.TwoCategory
 set_option pp.funBinderTypes true
 set_option pp.coercions.types true
 
-/-! ## ObeliskV6.Bridges.TwoCategory — `ObeliskV6/Bridges/TwoCategory.lean` -/
+/-! ## ObeliskV6.Bridges.TwoCategory — `core/ObeliskV6/Bridges/TwoCategory.lean` -/
 
 /--
 info: def ObeliskV6.Bridges.TwoCategory.cosetLabels : List Obelisk.MeridianSymmetry.Coset :=
@@ -27,6 +27,27 @@ info: ObeliskV6.Bridges.TwoCategory.double_coset_count : ObeliskV6.Bridges.TwoCa
 #check ObeliskV6.Bridges.TwoCategory.double_coset_count
 
 /--
+info: def ObeliskV6.Bridges.TwoCategory.meridianInclusion : ObeliskV6.Cited.FusionTwo.Inclusion
+  Obelisk.MeridianSymmetry.Sym :=
+{ elts := Obelisk.MeridianSymmetry.elts, mul := Obelisk.MeridianSymmetry.Sym.mul, inH := Obelisk.MeridianSymmetry.inH }
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.TwoCategory.meridianInclusion
+
+/--
+info: 'ObeliskV6.Bridges.TwoCategory.meridian_double_cosets' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.TwoCategory.meridian_double_cosets
+
+/--
+info: ObeliskV6.Bridges.TwoCategory.meridian_double_cosets :
+  ObeliskV6.Bridges.TwoCategory.meridianInclusion.doubleCosetCount = 3
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.TwoCategory.meridian_double_cosets
+
+/--
 info: 'ObeliskV6.Bridges.TwoCategory.meridian_components' does not depend on any axioms
 -/
 #guard_msgs in
@@ -34,7 +55,7 @@ info: 'ObeliskV6.Bridges.TwoCategory.meridian_components' does not depend on any
 
 /--
 info: ObeliskV6.Bridges.TwoCategory.meridian_components (components : Nat)
-  (hE : ObeliskV6.Cited.FusionTwo.CorollaryE components ObeliskV6.Bridges.TwoCategory.cosetLabels.length) :
+  (hE : ObeliskV6.Cited.FusionTwo.CorollaryE ObeliskV6.Bridges.TwoCategory.meridianInclusion components) :
   components = 3
 -/
 #guard_msgs in

@@ -25,23 +25,22 @@ duality defect is `q = (d − 2)/2`; for `q = 0`, `d = 4` it fails
 stands; it needs the same group as a **1-form** symmetry, where the bicharacter `χ_ω` is exactly
 what identifies `ℤ/2 × ℤ/2` with its dual (`chi_nondegenerate`).
 
-What can be added as it stands are **condensation defects**: higher gauging of a subgroup on a
-codimension-1 submanifold (`higherGaugingAllowed 1 0`), possible exactly for the subgroups on
-which the anomaly vanishes. `c₁/2` vanishes on each of `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩`
-(`LadderBoundaries.carried_by_pair`) and not on the whole group, so the non-pointed objects are
-three condensation defects `𝒞_X, 𝒞_Z, 𝒞_XZ`, one for each boundary, and the whole group cannot be
-condensed. Each satisfies `𝒞 × 𝒞 = (a 2+1d TQFT) × 𝒞` (Roumpedakis–Seifnashri–Shao, cited); it is
-twice a projector, as `C² = 2C` (`Fusion.Convolution.C_sq`) one level down.
+What is true as it stands: as a 0-form symmetry in `3+1`, the subgroups on which the anomaly
+`c₁/2` vanishes, and which can therefore be gauged on all of spacetime, are exactly `⟨X⟩`, `⟨Z⟩`,
+`⟨XZ⟩` (`LadderBoundaries.carried_by_pair`). The whole group cannot be gauged. (No count of
+condensation defects is claimed: `zero_form_in_four` is only Shao's degree condition, and higher
+gauging of a 0-form symmetry on codimension 1 is not restricted by the anomaly in this way.)
 
 **Which boundaries the symmetries exchange.** `swap_preserves`, `shear_preserves`,
-`cycle_preserves`: every automorphism of `ℤ/2 × ℤ/2` preserves the class: `(φ*c₁ − c₁)/2 =
-δ(B/4)` modulo integers with explicit `B`. The swap `X ↔ Z` (the mirror) even does so mod 2;
+`cycle_preserves`: the swap, the shear and the 3-cycle of `GL(2, 𝔽₂)` each preserve the class:
+`(φ*c₁ − c₁)/2 = δ(B/4)` modulo integers with explicit `B`. These generate `GL(2, 𝔽₂)`, and
+pullback carries coboundaries to coboundaries, so the other three automorphisms preserve it too.
+That argument is not in Lean. The swap `X ↔ Z` (the mirror) even does so mod 2;
 it exchanges `⟨X⟩` and `⟨Z⟩` and fixes `⟨XZ⟩` (`swap_on_boundaries`). The order-3 automorphism
 `X → Z → XZ` also preserves the class and moves all three. So the class does not single out the
 interior element `XZ`; the mirror does: it is the symmetry of the derivation that fixes it.
 
-**Dimension and rung.** The condensation defect of a `ℤ/2` has dimension `|ℤ/2| = 2` and realises
-no rung (`𝒞 × 𝒞` is not a sum of invertibles). The duality object one level down, `m` of
+**Dimension and rung.** The duality object one level down, `m` of
 `Rep(D₄)`, has dimension 2 and sits on rung 4 (`Bridges.Ladder.rung_rings`); the `n = 3` rung
 (`Forms.TracelessThree`, `TY(ℤ/3)`, dimension `√3`) is not reached by a group of order 4.
 -/

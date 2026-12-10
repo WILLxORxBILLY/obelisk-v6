@@ -34,9 +34,13 @@ A *pointed datum* is the case `A = Vect`, `H = 1` of Theorem A: a finite group `
 * `klein`: the datum built from `Cocycles.Z2xZ2.pi`, and `klein_nontrivial`: its class is not
   zero (`Cocycles.Z2xZ2.pi_not_coboundary_Q`). So `2Vect^π_{ℤ/2×ℤ/2}` with this `π` is a fusion
   2-category that is not `2Vect_{ℤ/2×ℤ/2}`, by the citation.
-* `CorollaryE components doubleCosets`: the counting statement Corollary E gives, as a hypothesis:
-  the number of connected components equals the number of double cosets. `Bridges` uses it with
-  `MeridianSymmetry`'s three double cosets.
+* `Inclusion`: an inclusion of finite groups `H ↪ G`, given by the list of the elements of `G`, its
+  product and membership in `H`. `Inclusion.doubleCosetCount` counts `H\G/H` from those data.
+* `CorollaryE I components`: the counting part of Corollary E, as a hypothesis. A fusion 2-category
+  whose inclusion is `I` has `components` connected components, and this number is the number of
+  double cosets `H\G/H` computed from `I`. The double cosets are part of the statement, so a
+  theorem using it must compute them from the group. Lean has no 2-category, so `components` is the
+  number Corollary E assigns, and the bijection and its compatibility with fusion are not captured.
 
 Not captured: the 2-categories themselves, the equivalence of `H⁴` classes with 2-categories up to
 monoidal equivalence, the braided data `A`, `ρ` and the homotopy.
@@ -60,8 +64,24 @@ def klein : PointedDatum := ⟨pi, pi_cocycle⟩
 
 theorem klein_nontrivial : klein.Nontrivial := pi_not_coboundary_Q
 
-/-- Corollary E as a count: a fusion 2-category with inclusion `H ↪ G` has as many connected
-components as there are double cosets `H\G/H`. -/
-def CorollaryE (components doubleCosets : Nat) : Prop := components = doubleCosets
+/-- An inclusion of finite groups `H ↪ G`: the elements of `G`, its product, membership in `H`. -/
+structure Inclusion (α : Type) where
+  elts : List α
+  mul : α → α → α
+  inH : α → Bool
+
+/-- The double coset `H g H`, as the elements of `G` it contains, in the order of `elts`. -/
+def Inclusion.doubleCoset {α : Type} [BEq α] (I : Inclusion α) (g : α) : List α :=
+  I.elts.filter fun x => I.elts.any fun h₁ => I.inH h₁ &&
+    I.elts.any fun h₂ => I.inH h₂ && I.mul (I.mul h₁ g) h₂ == x
+
+/-- The number of double cosets `H\G/H`. -/
+def Inclusion.doubleCosetCount {α : Type} [BEq α] (I : Inclusion α) : Nat :=
+  (I.elts.map I.doubleCoset).eraseDups.length
+
+/-- Corollary E, counting part: a fusion 2-category whose inclusion of finite groups is `I` has
+`components` connected components, and they correspond to the double cosets `H\G/H` of `I`. -/
+def CorollaryE {α : Type} [BEq α] (I : Inclusion α) (components : Nat) : Prop :=
+  components = I.doubleCosetCount
 
 end ObeliskV6.Cited.FusionTwo

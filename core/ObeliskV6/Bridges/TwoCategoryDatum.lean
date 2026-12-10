@@ -19,15 +19,18 @@ anomaly of `ρ` and `π|_H`. This module assembles all five from the meridian, w
 * **`H`**: the half-turn subgroup `⟨sy⟩`, `{(0,0), (0,1)}` (`inHG_iff`).
 * **`A = Vect`, `ρ` trivial**: the anomaly of the trivial functor is zero.
 * **`π`**: `Cocycles.Z2xZ2.pi`, with nonzero class (`Cited.FusionTwo.klein_nontrivial`).
-* **The homotopy**: `pi_vanishes_on_H`: `π` restricted to `H` is zero on the nose, so the zero
-  homotopy joins it to the zero anomaly. (Any `π` would do here up to homotopy, since
-  `H⁴(ℤ/2, ℂ×) = 0`; with this `π` no choice is needed.)
+* **The homotopy**: `pi_vanishes_on_H`: `π` vanishes whenever its first argument is in `H`, so
+  `π|_H = 0` on the nose. The zero 3-cochain is taken as the homotopy. It is one of two choices,
+  since `H³(ℤ/2, ℂ×) ≅ ℤ/2`.
 
-So `(Vect, ⟨sy⟩ ↪ Klein, trivial, π, 0)` is a Theorem A datum, and by the citation it names a
-bosonic fusion 2-category whose `π` is not trivial. `double_coset_klein_iff`: the double cosets
-of `H` in this `G` are the two cosets `x₁ = 0` (the axial ones, `e, sy`) and `x₁ = 1` (the ones
-through `A`, `sx, c`), so under Corollary E it has two connected components
-(`klein_components`). Against `Bridges.TwoCategory.meridian_components` (three, for
+So: take `G` the Klein group of the meridian, `H = ⟨s_y⟩` and `π = a₁b₂c₂d₂/2`, whose class is
+nonzero. With `A = Vect`, trivial `ρ` and the zero 3-cochain as homotopy, this is a Theorem A
+datum of the group-theoretical kind. By Corollary E, the fusion 2-category it names has
+`|H\G/H| = 2` components. `double_coset_klein_iff`: the double cosets are the two cosets
+`x₁ = 0` (the axial ones, `e, sy`) and `x₁ = 1` (the ones through `A`, `sx, c`).
+`klein_double_cosets` counts them from the group, and `klein_components` applies Corollary E.
+Lean checks `π|_H = 0`, the nonzero class and the double-coset count; the 2-category is not
+built. Against `Bridges.TwoCategory.meridian_components` (three, for
 `⟨sy⟩ ↪ D₄`): the `wall` component, where the mirror lives, is exactly what is lost when `G` is cut
 from `D₄` down to the normalizer.
 
@@ -111,9 +114,14 @@ def kleinLabels : List Bool := (allG.map (fun g => g.1)).eraseDups
 
 theorem klein_label_count : kleinLabels.length = 2 := by decide
 
+/-- `⟨sy⟩ ↪ ℤ/2 × ℤ/2`. -/
+def kleinInclusion : Inclusion G := ⟨allG, add, inHG⟩
+
+theorem klein_double_cosets : kleinInclusion.doubleCosetCount = 2 := by decide
+
 /-- Under Corollary E, `⟨sy⟩ ↪ Klein` gives two connected components. -/
 theorem klein_components (components : Nat)
-    (hE : CorollaryE components kleinLabels.length) : components = 2 := by
-  rw [hE, klein_label_count]
+    (hE : CorollaryE kleinInclusion components) : components = 2 := by
+  rw [hE, klein_double_cosets]
 
 end ObeliskV6.Bridges.TwoCategoryDatum

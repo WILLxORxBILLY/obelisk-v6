@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4848 theorems, 2809 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4850 theorems, 2814 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1938 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1674 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1676 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 530 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23840,8 +23840,8 @@ Definitions locked: `Prop_10_3_cyclic`, `GradeOneClass`.
   ```
 
 ### ObeliskV6.Cited.FusionTwo
-`ObeliskV6/Cited/FusionTwo.lean`
-Definitions locked: `PointedDatum`, `Nontrivial`, `klein`, `CorollaryE`.
+`core/ObeliskV6/Cited/FusionTwo.lean`
+Definitions locked: `PointedDatum`, `Nontrivial`, `klein`, `Inclusion`, `doubleCoset`, `doubleCosetCount`, `CorollaryE`.
 - `ObeliskV6.Cited.FusionTwo.klein_nontrivial` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -24522,18 +24522,24 @@ Definitions locked: `Z`, `U`, `seamXor`, `Xop`, `ZZop`.
   ```
 
 ### ObeliskV6.Bridges.TwoCategory
-`ObeliskV6/Bridges/TwoCategory.lean`
-Definitions locked: `cosetLabels`.
+`core/ObeliskV6/Bridges/TwoCategory.lean`
+Definitions locked: `cosetLabels`, `meridianInclusion`.
 - `ObeliskV6.Bridges.TwoCategory.double_coset_count` (axioms: none)
 
   ```lean
   ObeliskV6.Bridges.TwoCategory.double_coset_count : ObeliskV6.Bridges.TwoCategory.cosetLabels.length = 3
   ```
+- `ObeliskV6.Bridges.TwoCategory.meridian_double_cosets` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategory.meridian_double_cosets :
+    ObeliskV6.Bridges.TwoCategory.meridianInclusion.doubleCosetCount = 3
+  ```
 - `ObeliskV6.Bridges.TwoCategory.meridian_components` (axioms: none; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionTwo.CorollaryE`)
 
   ```lean
   ObeliskV6.Bridges.TwoCategory.meridian_components (components : Nat)
-    (hE : ObeliskV6.Cited.FusionTwo.CorollaryE components ObeliskV6.Bridges.TwoCategory.cosetLabels.length) :
+    (hE : ObeliskV6.Cited.FusionTwo.CorollaryE ObeliskV6.Bridges.TwoCategory.meridianInclusion components) :
     components = 3
   ```
 - `ObeliskV6.Bridges.TwoCategory.klein_datum_nontrivial` (axioms: propext, Classical.choice, Quot.sound)
@@ -24737,8 +24743,8 @@ Definitions locked: `checkTEq`, `shadow`, `DD`, `shadowTwice`, `shadowProcess`, 
   ```
 
 ### ObeliskV6.Bridges.TwoCategoryDatum
-`ObeliskV6/Bridges/TwoCategoryDatum.lean`
-Definitions locked: `sgn`, `toSym`, `inHG`, `kleinLabels`.
+`core/ObeliskV6/Bridges/TwoCategoryDatum.lean`
+Definitions locked: `sgn`, `toSym`, `inHG`, `kleinLabels`, `kleinInclusion`.
 - `ObeliskV6.Bridges.TwoCategoryDatum.toSym_mul` (axioms: none)
 
   ```lean
@@ -24803,11 +24809,17 @@ Definitions locked: `sgn`, `toSym`, `inHG`, `kleinLabels`.
   ```lean
   ObeliskV6.Bridges.TwoCategoryDatum.klein_label_count : ObeliskV6.Bridges.TwoCategoryDatum.kleinLabels.length = 2
   ```
+- `ObeliskV6.Bridges.TwoCategoryDatum.klein_double_cosets` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.TwoCategoryDatum.klein_double_cosets :
+    ObeliskV6.Bridges.TwoCategoryDatum.kleinInclusion.doubleCosetCount = 2
+  ```
 - `ObeliskV6.Bridges.TwoCategoryDatum.klein_components` (axioms: none; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionTwo.CorollaryE`)
 
   ```lean
   ObeliskV6.Bridges.TwoCategoryDatum.klein_components (components : Nat)
-    (hE : ObeliskV6.Cited.FusionTwo.CorollaryE components ObeliskV6.Bridges.TwoCategoryDatum.kleinLabels.length) :
+    (hE : ObeliskV6.Cited.FusionTwo.CorollaryE ObeliskV6.Bridges.TwoCategoryDatum.kleinInclusion components) :
     components = 2
   ```
 

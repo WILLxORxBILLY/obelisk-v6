@@ -5,7 +5,7 @@ import ObeliskV6.Bridges.LadderSurface
 
 Lean core only. Continues `Bridges.LadderFive` (the class `c₁/2 = (ω ⌣ Sq¹ω)/2` on
 `K = ℤ/2 × ℤ/2`, not a coboundary over `ℚ/ℤ`: `c1_not_coboundary_Q`) and `Bridges.LadderSurface`
-(every automorphism of `K` preserves the class: `swap_preserves`).
+(the swap `X ↔ Z` preserves the class: `swap_preserves`).
 
 **The question.** `c₁/2 ∈ H⁵(K; ℚ/ℤ)` gives the pointed fusion 3-category `3Vec^{c₁/2}_K`.
 Extending it by the mirror is extending the class along `K ↪ K ⋊ ℤ/2`, with `ℤ/2` acting by the

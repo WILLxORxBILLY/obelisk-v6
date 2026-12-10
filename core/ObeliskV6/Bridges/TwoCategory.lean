@@ -12,6 +12,7 @@ Lean core only. Joins `Obelisk.Readings.MeridianSymmetry` to `ObeliskV6.Cited.Fu
   group of the signed meridian are exactly three, `axial`, `apex` and `wall`
   (`MeridianSymmetry.axial_double_coset` and its two companions identify each with a fibre of
   `coset`), of sizes 2, 2, 4.
+* `meridian_double_cosets`: the same count computed from the group (`Cited.FusionTwo.Inclusion`).
 * `meridian_components`: so, under Corollary E, a fusion 2-category whose inclusion of finite groups
   is `⟨sy⟩ ↪ D₄` has three connected components. One is the component of the unit (`axial`);
   the `wall` component is the one the mirror lives in, the dimension-2 line of
@@ -32,9 +33,14 @@ def cosetLabels : List Coset := (elts.map coset).eraseDups
 
 theorem double_coset_count : cosetLabels.length = 3 := by decide
 
+/-- `⟨sy⟩ ↪ D₄`, the order-8 group of the signed meridian. -/
+def meridianInclusion : Inclusion Sym := ⟨elts, Sym.mul, inH⟩
+
+theorem meridian_double_cosets : meridianInclusion.doubleCosetCount = 3 := by decide
+
 theorem meridian_components (components : Nat)
-    (hE : CorollaryE components cosetLabels.length) : components = 3 := by
-  rw [hE, double_coset_count]
+    (hE : CorollaryE meridianInclusion components) : components = 3 := by
+  rw [hE, meridian_double_cosets]
 
 theorem klein_datum_nontrivial : klein.Nontrivial := klein_nontrivial
 

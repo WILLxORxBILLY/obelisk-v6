@@ -5,7 +5,7 @@ import ObeliskV6.Bridges.TwoCategoryDatum
 set_option pp.funBinderTypes true
 set_option pp.coercions.types true
 
-/-! ## ObeliskV6.Bridges.TwoCategoryDatum — `ObeliskV6/Bridges/TwoCategoryDatum.lean` -/
+/-! ## ObeliskV6.Bridges.TwoCategoryDatum — `core/ObeliskV6/Bridges/TwoCategoryDatum.lean` -/
 
 /--
 info: def ObeliskV6.Bridges.TwoCategoryDatum.sgn : Bool → Obelisk.MeridianSymmetry.Sign :=
@@ -165,6 +165,28 @@ info: ObeliskV6.Bridges.TwoCategoryDatum.klein_label_count : ObeliskV6.Bridges.T
 #check ObeliskV6.Bridges.TwoCategoryDatum.klein_label_count
 
 /--
+info: def ObeliskV6.Bridges.TwoCategoryDatum.kleinInclusion : ObeliskV6.Cited.FusionTwo.Inclusion
+  ObeliskV6.Cocycles.Z2xZ2.G :=
+{ elts := ObeliskV6.Cocycles.Z2xZ2.allG, mul := ObeliskV6.Cocycles.Z2xZ2.add,
+  inH := ObeliskV6.Bridges.TwoCategoryDatum.inHG }
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.TwoCategoryDatum.kleinInclusion
+
+/--
+info: 'ObeliskV6.Bridges.TwoCategoryDatum.klein_double_cosets' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.TwoCategoryDatum.klein_double_cosets
+
+/--
+info: ObeliskV6.Bridges.TwoCategoryDatum.klein_double_cosets :
+  ObeliskV6.Bridges.TwoCategoryDatum.kleinInclusion.doubleCosetCount = 2
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.TwoCategoryDatum.klein_double_cosets
+
+/--
 info: 'ObeliskV6.Bridges.TwoCategoryDatum.klein_components' does not depend on any axioms
 -/
 #guard_msgs in
@@ -172,7 +194,7 @@ info: 'ObeliskV6.Bridges.TwoCategoryDatum.klein_components' does not depend on a
 
 /--
 info: ObeliskV6.Bridges.TwoCategoryDatum.klein_components (components : Nat)
-  (hE : ObeliskV6.Cited.FusionTwo.CorollaryE components ObeliskV6.Bridges.TwoCategoryDatum.kleinLabels.length) :
+  (hE : ObeliskV6.Cited.FusionTwo.CorollaryE ObeliskV6.Bridges.TwoCategoryDatum.kleinInclusion components) :
   components = 2
 -/
 #guard_msgs in
