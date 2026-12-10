@@ -29,6 +29,8 @@ import ObeliskV6.Analysis.Substrate.RevolutionVolumes
 import ObeliskV6.Analysis.Substrate.PairingInfinite
 import ObeliskV6.Analysis.Games.Replicator
 import ObeliskV6.Analysis.Information.Shannon
+import ObeliskV6.Analysis.Substrate.PairingInvariants
+import ObeliskV6.Analysis.Substrate.BoundarySymmetryAverage
 
 /-! # Guardrails for the layer `Analysis`. See `Guardrails.lean` for the rules. -/
 
@@ -8901,3 +8903,1186 @@ info: ObeliskV6.Analysis.Information.Shannon.fold_loss_point :
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.Information.Shannon.fold_loss_point
+
+/-! ## ObeliskV6.Analysis.Substrate.PairingInvariants — `ObeliskV6/Analysis/Substrate/PairingInvariants.lean` -/
+
+/--
+info: def Obelisk.Substrate.pairingField : {Θ : Type} →
+  Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ → Obelisk.Pt ℝ Θ → Matrix (Fin 2) (Fin 2) ℝ :=
+fun {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ) =>
+  Obelisk.Substrate.pairingOp (Obelisk.Substrate.meridianField Obelisk.Substrate.spin3Law μ p)
+-/
+#guard_msgs in
+#print Obelisk.Substrate.pairingField
+
+/--
+info: def Obelisk.Substrate.pairingDir : {Θ : Type} →
+  Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ → Θ → Matrix (Fin 2) (Fin 2) ℝ :=
+fun {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (θ : Θ) =>
+  Obelisk.Substrate.pairingOp (μ.dir θ)
+-/
+#guard_msgs in
+#print Obelisk.Substrate.pairingDir
+
+/--
+info: def Obelisk.Substrate.boundaryProjector : {Θ : Type} →
+  Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ → Θ → Matrix (Fin 2) (Fin 2) ℝ :=
+fun {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (θ : Θ) =>
+  Obelisk.Substrate.pairingOp (Obelisk.Substrate.spectralIdempotent Obelisk.Substrate.spin3Law (μ.dir θ) 1)
+-/
+#guard_msgs in
+#print Obelisk.Substrate.boundaryProjector
+
+/--
+info: 'Obelisk.Substrate.pairingField_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingField_eq
+
+/--
+info: Obelisk.Substrate.pairingField_eq {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+  (p : Obelisk.Pt ℝ Θ) : Obelisk.Substrate.pairingField μ p = (1 - p.h) • 1 + p.r • Obelisk.Substrate.pairingDir μ p.θ
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingField_eq
+
+/--
+info: 'Obelisk.Substrate.pairingField_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingField_det
+
+/--
+info: Obelisk.Substrate.pairingField_det {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+  (p : Obelisk.Pt ℝ Θ) : (Obelisk.Substrate.pairingField μ p).det = (1 - p.h) ^ 2 - p.r ^ 2
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingField_det
+
+/--
+info: 'Obelisk.Substrate.pairingField_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingField_trace
+
+/--
+info: Obelisk.Substrate.pairingField_trace {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+  (p : Obelisk.Pt ℝ Θ) : (Obelisk.Substrate.pairingField μ p).trace = 2 * (1 - p.h)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingField_trace
+
+/--
+info: 'Obelisk.Substrate.pairingField_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingField_apex
+
+/--
+info: Obelisk.Substrate.pairingField_apex {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+  (θ : Θ) : Obelisk.Substrate.pairingField μ (Obelisk.apex θ) = 0
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingField_apex
+
+/--
+info: 'Obelisk.Substrate.inInterior_iff_det_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.inInterior_iff_det_pos
+
+/--
+info: Obelisk.Substrate.inInterior_iff_det_pos {Θ : Type}
+  (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ) (hh0 : 0 ≤ p.h)
+  (hh1 : p.h < 1) (hr0 : 0 ≤ p.r) : Obelisk.InInterior p ↔ 0 < (Obelisk.Substrate.pairingField μ p).det
+-/
+#guard_msgs in
+#check Obelisk.Substrate.inInterior_iff_det_pos
+
+/--
+info: 'Obelisk.Substrate.onLateralInterface_iff_det_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.onLateralInterface_iff_det_zero
+
+/--
+info: Obelisk.Substrate.onLateralInterface_iff_det_zero {Θ : Type}
+  (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ) (hh0 : 0 ≤ p.h)
+  (hh1 : p.h < 1) (hr0 : 0 ≤ p.r) : Obelisk.OnLateralInterface p ↔ (Obelisk.Substrate.pairingField μ p).det = 0
+-/
+#guard_msgs in
+#check Obelisk.Substrate.onLateralInterface_iff_det_zero
+
+/--
+info: 'Obelisk.Substrate.isCell_iff_det_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.isCell_iff_det_nonpos
+
+/--
+info: Obelisk.Substrate.isCell_iff_det_nonpos {Θ : Type}
+  (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ) (hh1 : p.h < 1)
+  (hr0 : 0 ≤ p.r) (hr1 : p.r ≤ 1) : Obelisk.IsCell p ↔ (Obelisk.Substrate.pairingField μ p).det ≤ 0
+-/
+#guard_msgs in
+#check Obelisk.Substrate.isCell_iff_det_nonpos
+
+/--
+info: 'Obelisk.Substrate.boundaryProjector_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.boundaryProjector_idem
+
+/--
+info: Obelisk.Substrate.boundaryProjector_idem {Θ : Type}
+  (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (θ : Θ) :
+  Obelisk.Substrate.boundaryProjector μ θ * Obelisk.Substrate.boundaryProjector μ θ =
+    Obelisk.Substrate.boundaryProjector μ θ
+-/
+#guard_msgs in
+#check Obelisk.Substrate.boundaryProjector_idem
+
+/--
+info: 'Obelisk.Substrate.boundaryProjector_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.boundaryProjector_trace
+
+/--
+info: Obelisk.Substrate.boundaryProjector_trace {Θ : Type}
+  (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (θ : Θ) :
+  (Obelisk.Substrate.boundaryProjector μ θ).trace = 1
+-/
+#guard_msgs in
+#check Obelisk.Substrate.boundaryProjector_trace
+
+/--
+info: 'Obelisk.Substrate.boundaryProjector_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.boundaryProjector_det
+
+/--
+info: Obelisk.Substrate.boundaryProjector_det {Θ : Type}
+  (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (θ : Θ) :
+  (Obelisk.Substrate.boundaryProjector μ θ).det = 0
+-/
+#guard_msgs in
+#check Obelisk.Substrate.boundaryProjector_det
+
+/--
+info: 'Obelisk.Substrate.pairingField_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingField_boundary
+
+/--
+info: Obelisk.Substrate.pairingField_boundary {Θ : Type}
+  (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ)
+  (hp : Obelisk.OnLateralInterface p) :
+  Obelisk.Substrate.pairingField μ p = (2 * (1 - p.h)) • Obelisk.Substrate.boundaryProjector μ p.θ
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingField_boundary
+
+/--
+info: 'Obelisk.Substrate.pairingDir_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingDir_mul_self
+
+/--
+info: Obelisk.Substrate.pairingDir_mul_self {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+  (θ : Θ) : Obelisk.Substrate.pairingDir μ θ * Obelisk.Substrate.pairingDir μ θ = 1
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingDir_mul_self
+
+/--
+info: 'Obelisk.Substrate.pairingDir_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingDir_trace
+
+/--
+info: Obelisk.Substrate.pairingDir_trace {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+  (θ : Θ) : (Obelisk.Substrate.pairingDir μ θ).trace = 0
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingDir_trace
+
+/--
+info: 'Obelisk.Substrate.pairingDir_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingDir_commute
+
+/--
+info: Obelisk.Substrate.pairingDir_commute {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+  (p : Obelisk.Pt ℝ Θ) :
+  Obelisk.Substrate.pairingDir μ p.θ * Obelisk.Substrate.pairingField μ p =
+    Obelisk.Substrate.pairingField μ p * Obelisk.Substrate.pairingDir μ p.θ
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingDir_commute
+
+/--
+info: 'Obelisk.Substrate.pairingField_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingField_swap
+
+/--
+info: Obelisk.Substrate.pairingField_swap {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ)
+  (p : Obelisk.Pt ℝ Θ) :
+  Obelisk.Substrate.pairingField μ (Obelisk.swap p) =
+    Obelisk.Substrate.pairingDir μ p.θ * Obelisk.Substrate.pairingField μ p
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingField_swap
+
+/--
+info: 'Obelisk.Substrate.pairingField_swap_jordan' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingField_swap_jordan
+
+/--
+info: Obelisk.Substrate.pairingField_swap_jordan {Θ : Type}
+  (μ : Obelisk.Substrate.MeridianDirections Obelisk.Substrate.spin3Law Θ) (p : Obelisk.Pt ℝ Θ) :
+  Obelisk.Substrate.pairingField μ (Obelisk.swap p) =
+    (1 / 2) •
+      (Obelisk.Substrate.pairingDir μ p.θ * Obelisk.Substrate.pairingField μ p +
+        Obelisk.Substrate.pairingField μ p * Obelisk.Substrate.pairingDir μ p.θ)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingField_swap_jordan
+
+/--
+info: def Obelisk.Substrate.twoChanLine : ℝ → Obelisk.Substrate.Spin3 :=
+fun (d : ℝ) => (d / 2, d / 2, 0)
+-/
+#guard_msgs in
+#print Obelisk.Substrate.twoChanLine
+
+/--
+info: def Obelisk.Substrate.twoChanSecond : ℝ → Obelisk.Substrate.Spin3 :=
+fun (d : ℝ) => (d ^ 2 / 2 - 1, d ^ 2 / 2, 0)
+-/
+#guard_msgs in
+#print Obelisk.Substrate.twoChanSecond
+
+/--
+info: 'Obelisk.Substrate.twoChanLine_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanLine_eq
+
+/--
+info: Obelisk.Substrate.twoChanLine_eq (d : ℝ) : Obelisk.Substrate.twoChanLine d = d • Obelisk.Substrate.chanOne
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanLine_eq
+
+/--
+info: 'Obelisk.Substrate.twoChanSecond_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanSecond_eq
+
+/--
+info: Obelisk.Substrate.twoChanSecond_eq (d : ℝ) :
+  Obelisk.Substrate.twoChanSecond d = (d ^ 2 - 1) • Obelisk.Substrate.chanOne - Obelisk.Substrate.chanPsi
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanSecond_eq
+
+/--
+info: 'Obelisk.Substrate.pairingOp_twoChanLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingOp_twoChanLine
+
+/--
+info: Obelisk.Substrate.pairingOp_twoChanLine (d : ℝ) :
+  Obelisk.Substrate.pairingOp (Obelisk.Substrate.twoChanLine d) = !![d, 0; 0, 0]
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingOp_twoChanLine
+
+/--
+info: 'Obelisk.Substrate.pairingOp_twoChanSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingOp_twoChanSecond
+
+/--
+info: Obelisk.Substrate.pairingOp_twoChanSecond (d : ℝ) :
+  Obelisk.Substrate.pairingOp (Obelisk.Substrate.twoChanSecond d) = !![d ^ 2 - 1, 0; 0, -1]
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingOp_twoChanSecond
+
+/--
+info: 'Obelisk.Substrate.twoChanLine_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanLine_sq
+
+/--
+info: Obelisk.Substrate.twoChanLine_sq (d : ℝ) :
+  Obelisk.Substrate.spin3Law.mul (Obelisk.Substrate.twoChanLine d) (Obelisk.Substrate.twoChanLine d) =
+    Obelisk.Substrate.spin3Law.e + Obelisk.Substrate.twoChanSecond d
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanLine_sq
+
+/--
+info: 'Obelisk.Substrate.twoChanLine_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanLine_mul_self
+
+/--
+info: Obelisk.Substrate.twoChanLine_mul_self (d : ℝ) :
+  Obelisk.Substrate.spin3Law.mul (Obelisk.Substrate.twoChanLine d) (Obelisk.Substrate.twoChanLine d) =
+    d • Obelisk.Substrate.twoChanLine d
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanLine_mul_self
+
+/--
+info: 'Obelisk.Substrate.twoChanSecond_mul_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanSecond_mul_line
+
+/--
+info: Obelisk.Substrate.twoChanSecond_mul_line (d : ℝ) :
+  Obelisk.Substrate.spin3Law.mul (Obelisk.Substrate.twoChanSecond d) (Obelisk.Substrate.twoChanLine d) =
+    (d ^ 2 - 1) • Obelisk.Substrate.twoChanLine d
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanSecond_mul_line
+
+/--
+info: 'Obelisk.Substrate.twoChanLine_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanLine_norm
+
+/--
+info: Obelisk.Substrate.twoChanLine_norm (d : ℝ) : Obelisk.Substrate.spin3Law.norm (Obelisk.Substrate.twoChanLine d) = 0
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanLine_norm
+
+/--
+info: 'Obelisk.Substrate.twoChanSecond_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanSecond_norm
+
+/--
+info: Obelisk.Substrate.twoChanSecond_norm (d : ℝ) :
+  Obelisk.Substrate.spin3Law.norm (Obelisk.Substrate.twoChanSecond d) = -(d ^ 2 - 1)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanSecond_norm
+
+/--
+info: 'Obelisk.Substrate.recouplingOf_eq_axisOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.recouplingOf_eq_axisOp
+
+/--
+info: Obelisk.Substrate.recouplingOf_eq_axisOp (d s : ℝ) :
+  Obelisk.Substrate.recouplingOf d s = Obelisk.Substrate.axisOp (1 / d) (s / d)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.recouplingOf_eq_axisOp
+
+/--
+info: 'Obelisk.Substrate.mirrorAxis_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.mirrorAxis_involutive
+
+/--
+info: Obelisk.Substrate.mirrorAxis_involutive (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x : Obelisk.Substrate.Spin3) :
+  Obelisk.Substrate.mirrorAxis u v (Obelisk.Substrate.mirrorAxis u v x) = x
+-/
+#guard_msgs in
+#check Obelisk.Substrate.mirrorAxis_involutive
+
+/--
+info: 'Obelisk.Substrate.mirrorAxis_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.mirrorAxis_mul
+
+/--
+info: Obelisk.Substrate.mirrorAxis_mul (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) (x y : Obelisk.Substrate.Spin3) :
+  Obelisk.Substrate.mirrorAxis u v (Obelisk.Substrate.spin3Law.mul x y) =
+    Obelisk.Substrate.spin3Law.mul (Obelisk.Substrate.mirrorAxis u v x) (Obelisk.Substrate.mirrorAxis u v y)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.mirrorAxis_mul
+
+/--
+info: def Obelisk.Substrate.mirrorAxisLin : ℝ → ℝ → Obelisk.Substrate.Spin3 →ₗ[ℝ] Obelisk.Substrate.Spin3 :=
+fun (u v : ℝ) => { toFun := Obelisk.Substrate.mirrorAxis u v, map_add' := ⋯, map_smul' := ⋯ }
+-/
+#guard_msgs in
+#print Obelisk.Substrate.mirrorAxisLin
+
+/--
+info: 'Obelisk.Substrate.recoupling_axis_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.recoupling_axis_unit
+
+/--
+info: Obelisk.Substrate.recoupling_axis_unit (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) : (1 / d) ^ 2 + (s / d) ^ 2 = 1
+-/
+#guard_msgs in
+#check Obelisk.Substrate.recoupling_axis_unit
+
+/--
+info: def Obelisk.Substrate.twoChanRepair : (d s : ℝ) →
+  d ≠ 0 → s ^ 2 = d ^ 2 - 1 → Obelisk.Substrate.Spin3 ≃ₗ[ℝ] Obelisk.Substrate.Spin3 :=
+fun (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) =>
+  LinearEquiv.ofInvolutive (Obelisk.Substrate.mirrorAxisLin (1 / d) (s / d)) ⋯
+-/
+#guard_msgs in
+#print Obelisk.Substrate.twoChanRepair
+
+/--
+info: 'Obelisk.Substrate.twoChanRepair_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanRepair_apply
+
+/--
+info: Obelisk.Substrate.twoChanRepair_apply (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) (x : Obelisk.Substrate.Spin3) :
+  (Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x =
+    Obelisk.Substrate.mirrorAxis (1 / d) (s / d) x
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanRepair_apply
+
+/--
+info: 'Obelisk.Substrate.pairingOp_twoChanRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.pairingOp_twoChanRepair
+
+/--
+info: Obelisk.Substrate.pairingOp_twoChanRepair (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1)
+  (x : Obelisk.Substrate.Spin3) :
+  Obelisk.Substrate.pairingOp
+      ((Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x) =
+    Obelisk.Substrate.recouplingOf d s * Obelisk.Substrate.pairingOp x * Obelisk.Substrate.recouplingOf d s
+-/
+#guard_msgs in
+#check Obelisk.Substrate.pairingOp_twoChanRepair
+
+/--
+info: 'Obelisk.Substrate.twoChanRepair_isAut' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanRepair_isAut
+
+/--
+info: Obelisk.Substrate.twoChanRepair_isAut (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+  Obelisk.Substrate.IsAut Obelisk.Substrate.spin3Law (Obelisk.Substrate.twoChanRepair d s hd hs)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanRepair_isAut
+
+/--
+info: 'Obelisk.Substrate.twoChanRepair_chanOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanRepair_chanOne
+
+/--
+info: Obelisk.Substrate.twoChanRepair_chanOne (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+  (Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3)
+      Obelisk.Substrate.chanOne =
+    (1 / 2, (2 / d ^ 2 - 1) / 2, 2 * s / d ^ 2 / 2)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanRepair_chanOne
+
+/--
+info: 'Obelisk.Substrate.twoChanRepair_chanPsi' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanRepair_chanPsi
+
+/--
+info: Obelisk.Substrate.twoChanRepair_chanPsi (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+  (Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3)
+      Obelisk.Substrate.chanPsi =
+    (1 / 2, -(2 / d ^ 2 - 1) / 2, -(2 * s / d ^ 2) / 2)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanRepair_chanPsi
+
+/--
+info: 'Obelisk.Substrate.twoChan_axis_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChan_axis_unit
+
+/--
+info: Obelisk.Substrate.twoChan_axis_unit (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+  (2 / d ^ 2 - 1) ^ 2 + (2 * s / d ^ 2) ^ 2 = 1
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChan_axis_unit
+
+/--
+info: 'Obelisk.Substrate.mirrorAxis_eq_repair_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.mirrorAxis_eq_repair_conj
+
+/--
+info: Obelisk.Substrate.mirrorAxis_eq_repair_conj (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1)
+  (x : Obelisk.Substrate.Spin3) :
+  Obelisk.Substrate.mirrorAxis (2 / d ^ 2 - 1) (2 * s / d ^ 2) x =
+    (Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3)
+      (Obelisk.Substrate.mirrorOne
+        ((Obelisk.Substrate.twoChanRepair d s hd hs : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x))
+-/
+#guard_msgs in
+#check Obelisk.Substrate.mirrorAxis_eq_repair_conj
+
+/--
+info: 'Obelisk.Substrate.two_rootHalf_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.two_rootHalf_sq
+
+/--
+info: Obelisk.Substrate.two_rootHalf_sq : (2 * Obelisk.Substrate.rootHalf) ^ 2 = 2
+-/
+#guard_msgs in
+#check Obelisk.Substrate.two_rootHalf_sq
+
+/--
+info: 'Obelisk.Substrate.twoChanLine_ising' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanLine_ising
+
+/--
+info: Obelisk.Substrate.twoChanLine_ising :
+  Obelisk.Substrate.twoChanLine (2 * Obelisk.Substrate.rootHalf) = Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.N
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanLine_ising
+
+/--
+info: 'Obelisk.Substrate.twoChanSecond_ising' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanSecond_ising
+
+/--
+info: Obelisk.Substrate.twoChanSecond_ising :
+  Obelisk.Substrate.twoChanSecond (2 * Obelisk.Substrate.rootHalf) =
+    Obelisk.Substrate.isingElt ObeliskV6.Fusion.Ising.L.eta
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanSecond_ising
+
+/--
+info: 'Obelisk.Substrate.inv_two_rootHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.inv_two_rootHalf
+
+/--
+info: Obelisk.Substrate.inv_two_rootHalf : 1 / (2 * Obelisk.Substrate.rootHalf) = Obelisk.Substrate.rootHalf
+-/
+#guard_msgs in
+#check Obelisk.Substrate.inv_two_rootHalf
+
+/--
+info: 'Obelisk.Substrate.recouplingOf_ising' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.recouplingOf_ising
+
+/--
+info: Obelisk.Substrate.recouplingOf_ising :
+  Obelisk.Substrate.recouplingOf (2 * Obelisk.Substrate.rootHalf) 1 = Obelisk.Substrate.recoupling
+-/
+#guard_msgs in
+#check Obelisk.Substrate.recouplingOf_ising
+
+/--
+info: 'Obelisk.Substrate.twoChanRepair_ising' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanRepair_ising
+
+/--
+info: Obelisk.Substrate.twoChanRepair_ising (hd : 2 * Obelisk.Substrate.rootHalf ≠ 0)
+  (hs : 1 ^ 2 = (2 * Obelisk.Substrate.rootHalf) ^ 2 - 1) (x : Obelisk.Substrate.Spin3) :
+  (Obelisk.Substrate.twoChanRepair (2 * Obelisk.Substrate.rootHalf) 1 hd hs :
+        Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3)
+      x =
+    (Obelisk.Substrate.repair : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3) x
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanRepair_ising
+
+/--
+info: def Obelisk.Substrate.twoChanDim : ℕ → ℝ :=
+fun (n : ℕ) => 2 * Real.cos (Real.pi / (↑n : ℝ))
+-/
+#guard_msgs in
+#print Obelisk.Substrate.twoChanDim
+
+/--
+info: 'Obelisk.Substrate.twoChanDim_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanDim_sq
+
+/--
+info: Obelisk.Substrate.twoChanDim_sq (n : ℕ) : Obelisk.Substrate.twoChanDim n ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑n : ℝ))
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanDim_sq
+
+/--
+info: 'Obelisk.Substrate.twoChanDim_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanDim_pos
+
+/--
+info: Obelisk.Substrate.twoChanDim_pos (n : ℕ) (hn : 3 ≤ n) : 0 < Obelisk.Substrate.twoChanDim n
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanDim_pos
+
+/--
+info: 'Obelisk.Substrate.twoChanDim_exists_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanDim_exists_s
+
+/--
+info: Obelisk.Substrate.twoChanDim_exists_s (n : ℕ) (hn : 3 ≤ n) :
+  ∃ (s : ℝ), 0 ≤ s ∧ s ^ 2 = Obelisk.Substrate.twoChanDim n ^ 2 - 1
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanDim_exists_s
+
+/--
+info: 'Obelisk.Substrate.twoChanDim_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanDim_four
+
+/--
+info: Obelisk.Substrate.twoChanDim_four : Obelisk.Substrate.twoChanDim 4 ^ 2 = 2
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanDim_four
+
+/--
+info: 'Obelisk.Substrate.twoChanAxis_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanAxis_cos
+
+/--
+info: Obelisk.Substrate.twoChanAxis_cos (n : ℕ) (hn : 3 ≤ n) :
+  (2 / Obelisk.Substrate.twoChanDim n ^ 2 - 1) * (1 + Real.cos (2 * Real.pi / (↑n : ℝ))) =
+    -Real.cos (2 * Real.pi / (↑n : ℝ))
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanAxis_cos
+
+/--
+info: 'Obelisk.Substrate.twoChanAxis_not_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanAxis_not_rational
+
+/--
+info: Obelisk.Substrate.twoChanAxis_not_rational (n : ℕ) (hn : 5 ≤ n) (h6 : n ≠ 6) (h10 : n ≠ 10) (a b : ℕ) (hb : 0 < b) :
+  2 / Obelisk.Substrate.twoChanDim n ^ 2 - 1 ≠ Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ))
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanAxis_not_rational
+
+/--
+info: 'Obelisk.Substrate.twoChanAxis_not_rational_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanAxis_not_rational_all
+
+/--
+info: Obelisk.Substrate.twoChanAxis_not_rational_all (n : ℕ) (hn : 5 ≤ n) (a b : ℕ) (hb : 0 < b) :
+  2 / Obelisk.Substrate.twoChanDim n ^ 2 - 1 ≠ Real.cos (Real.pi * (↑a : ℝ) / (↑b : ℝ))
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanAxis_not_rational_all
+
+/--
+info: 'Obelisk.Substrate.twoChanDim_pairRotation_iterate_ne_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.twoChanDim_pairRotation_iterate_ne_id
+
+/--
+info: Obelisk.Substrate.twoChanDim_pairRotation_iterate_ne_id (n : ℕ) (hn : 5 ≤ n) (s : ℝ)
+  (hs : s ^ 2 = Obelisk.Substrate.twoChanDim n ^ 2 - 1) (k : ℕ) (hk : 0 < k) :
+  (Obelisk.Substrate.pairRotation (2 / Obelisk.Substrate.twoChanDim n ^ 2 - 1)
+        (2 * s / Obelisk.Substrate.twoChanDim n ^ 2))^[k] ≠
+    id
+-/
+#guard_msgs in
+#check Obelisk.Substrate.twoChanDim_pairRotation_iterate_ne_id
+
+/-! ## ObeliskV6.Analysis.Substrate.BoundarySymmetryAverage — `ObeliskV6/Analysis/Substrate/BoundarySymmetryAverage.lean` -/
+
+/--
+info: def Obelisk.Substrate.coordForm.{u_1} : {E : Type u_1} →
+  [inst : AddCommGroup E] → [inst_1 : Module ℝ E] → [FiniteDimensional ℝ E] → LinearMap.BilinForm ℝ E :=
+fun {E : Type u_1} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] =>
+  LinearMap.mk₂ ℝ
+    (fun (u v : E) =>
+      ∑ i : Fin (Module.finrank ℝ E),
+        (((Module.finBasis ℝ E).repr : E → Fin (Module.finrank ℝ E) →₀ ℝ) u : Fin (Module.finrank ℝ E) → ℝ) i *
+          (((Module.finBasis ℝ E).repr : E → Fin (Module.finrank ℝ E) →₀ ℝ) v : Fin (Module.finrank ℝ E) → ℝ) i)
+    ⋯ ⋯ ⋯ ⋯
+-/
+#guard_msgs in
+#print Obelisk.Substrate.coordForm
+
+/--
+info: 'Obelisk.Substrate.coordForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.coordForm_apply
+
+/--
+info: Obelisk.Substrate.coordForm_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (u v : E) :
+  ((Obelisk.Substrate.coordForm : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+    ∑ i : Fin (Module.finrank ℝ E),
+      (((Module.finBasis ℝ E).repr : E → Fin (Module.finrank ℝ E) →₀ ℝ) u : Fin (Module.finrank ℝ E) → ℝ) i *
+        (((Module.finBasis ℝ E).repr : E → Fin (Module.finrank ℝ E) →₀ ℝ) v : Fin (Module.finrank ℝ E) → ℝ) i
+-/
+#guard_msgs in
+#check Obelisk.Substrate.coordForm_apply
+
+/--
+info: 'Obelisk.Substrate.coordForm_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.coordForm_symm
+
+/--
+info: Obelisk.Substrate.coordForm_symm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (u v : E) :
+  ((Obelisk.Substrate.coordForm : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+    ((Obelisk.Substrate.coordForm : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u
+-/
+#guard_msgs in
+#check Obelisk.Substrate.coordForm_symm
+
+/--
+info: 'Obelisk.Substrate.coordForm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.coordForm_pos
+
+/--
+info: Obelisk.Substrate.coordForm_pos.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E] (u : E)
+  (hu : u ≠ 0) : 0 < ((Obelisk.Substrate.coordForm : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u
+-/
+#guard_msgs in
+#check Obelisk.Substrate.coordForm_pos
+
+/--
+info: def Obelisk.Substrate.avgForm.{u_1} : {E : Type u_1} →
+  [inst : AddCommGroup E] →
+    [inst_1 : Module ℝ E] →
+      (G : Subgroup (E ≃ₗ[ℝ] E)) → [Fintype ↥G] → LinearMap.BilinForm ℝ E → LinearMap.BilinForm ℝ E :=
+fun {E : Type u_1} [AddCommGroup E] [Module ℝ E] (G : Subgroup (E ≃ₗ[ℝ] E)) [Fintype ↥G]
+    (B : LinearMap.BilinForm ℝ E) =>
+  ∑ g : ↥G, LinearMap.compl₁₂ B (↑(↑g : E ≃ₗ[ℝ] E) : E →ₗ[ℝ] E) (↑(↑g : E ≃ₗ[ℝ] E) : E →ₗ[ℝ] E)
+-/
+#guard_msgs in
+#print Obelisk.Substrate.avgForm
+
+/--
+info: 'Obelisk.Substrate.avgForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.avgForm_apply
+
+/--
+info: Obelisk.Substrate.avgForm_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (G : Subgroup (E ≃ₗ[ℝ] E))
+  [Fintype ↥G] (B : LinearMap.BilinForm ℝ E) (u v : E) :
+  ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+    ∑ g : ↥G, ((B : E → E →ₗ[ℝ] ℝ) (((↑g : E ≃ₗ[ℝ] E) : E → E) u) : E → ℝ) (((↑g : E ≃ₗ[ℝ] E) : E → E) v)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.avgForm_apply
+
+/--
+info: 'Obelisk.Substrate.avgForm_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.avgForm_invariant
+
+/--
+info: Obelisk.Substrate.avgForm_invariant.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (G : Subgroup (E ≃ₗ[ℝ] E))
+  [Fintype ↥G] (B : LinearMap.BilinForm ℝ E) (h : E ≃ₗ[ℝ] E) (hh : h ∈ G) (u v : E) :
+  ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) ((h : E → E) u) : E → ℝ) ((h : E → E) v) =
+    ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v
+-/
+#guard_msgs in
+#check Obelisk.Substrate.avgForm_invariant
+
+/--
+info: 'Obelisk.Substrate.avgForm_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.avgForm_symm
+
+/--
+info: Obelisk.Substrate.avgForm_symm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (G : Subgroup (E ≃ₗ[ℝ] E))
+  [Fintype ↥G] (B : LinearMap.BilinForm ℝ E)
+  (hB : ∀ (u v : E), ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v = ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u) (u v : E) :
+  ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+    ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u
+-/
+#guard_msgs in
+#check Obelisk.Substrate.avgForm_symm
+
+/--
+info: 'Obelisk.Substrate.avgForm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.avgForm_pos
+
+/--
+info: Obelisk.Substrate.avgForm_pos.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (G : Subgroup (E ≃ₗ[ℝ] E)) [Fintype ↥G]
+  (B : LinearMap.BilinForm ℝ E) (hB : ∀ (u : E), u ≠ 0 → 0 < ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u) (u : E) (hu : u ≠ 0) :
+  0 < ((Obelisk.Substrate.avgForm G B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u
+-/
+#guard_msgs in
+#check Obelisk.Substrate.avgForm_pos
+
+/--
+info: 'Obelisk.Substrate.exists_invariant_form_of_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.exists_invariant_form_of_finite
+
+/--
+info: Obelisk.Substrate.exists_invariant_form_of_finite.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+  (G : Subgroup (E ≃ₗ[ℝ] E)) [Fintype ↥G] [FiniteDimensional ℝ E] :
+  ∃ (B : LinearMap.BilinForm ℝ E),
+    (∀ (u v : E), ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v = ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u) ∧
+      (∀ (u : E), u ≠ 0 → 0 < ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u) ∧
+        ∀ g ∈ G,
+          ∀ (u v : E), ((B : E → E →ₗ[ℝ] ℝ) ((g : E → E) u) : E → ℝ) ((g : E → E) v) = ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v
+-/
+#guard_msgs in
+#check Obelisk.Substrate.exists_invariant_form_of_finite
+
+/--
+info: def Obelisk.Substrate.haarIntegrand.{u_1, u_2} : {E : Type u_1} →
+  [inst : AddCommGroup E] →
+    [inst_1 : Module ℝ E] →
+      {G : Type u_2} → [inst_2 : Group G] → (G →* E →ₗ[ℝ] E) → LinearMap.BilinForm ℝ E → E → E → G → ℝ :=
+fun {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2} [Group G] (ρ : G →* E →ₗ[ℝ] E)
+    (B : LinearMap.BilinForm ℝ E) (u v : E) (g : G) =>
+  ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g⁻¹ : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g⁻¹ : E → E) v)
+-/
+#guard_msgs in
+#print Obelisk.Substrate.haarIntegrand
+
+/--
+info: 'Obelisk.Substrate.haarIntegrand_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.haarIntegrand_continuous
+
+/--
+info: Obelisk.Substrate.haarIntegrand_continuous.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2}
+  [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+  (hcont :
+    ∀ (u v : E),
+      Continuous fun (g : G) =>
+        ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+  (u v : E) : Continuous (Obelisk.Substrate.haarIntegrand ρ B u v)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.haarIntegrand_continuous
+
+/--
+info: 'Obelisk.Substrate.haarIntegrand_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.haarIntegrand_integrable
+
+/--
+info: Obelisk.Substrate.haarIntegrand_integrable.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2}
+  [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+  (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+  (hcont :
+    ∀ (u v : E),
+      Continuous fun (g : G) =>
+        ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+  (u v : E) : MeasureTheory.Integrable (Obelisk.Substrate.haarIntegrand ρ B u v) MeasureTheory.Measure.haar
+-/
+#guard_msgs in
+#check Obelisk.Substrate.haarIntegrand_integrable
+
+/--
+info: def Obelisk.Substrate.haarForm.{u_1, u_2} : {E : Type u_1} →
+  [inst : AddCommGroup E] →
+    [inst_1 : Module ℝ E] →
+      {G : Type u_2} →
+        [inst_2 : Group G] →
+          [inst_3 : TopologicalSpace G] →
+            [IsTopologicalGroup G] →
+              [CompactSpace G] →
+                [T2Space G] →
+                  [inst_7 : MeasurableSpace G] →
+                    [BorelSpace G] →
+                      (ρ : G →* E →ₗ[ℝ] E) →
+                        (B : LinearMap.BilinForm ℝ E) →
+                          (∀ (u v : E),
+                              Continuous fun (g : G) =>
+                                ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ)
+                                  (((ρ : G → E →ₗ[ℝ] E) g : E → E) v)) →
+                            LinearMap.BilinForm ℝ E :=
+fun {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G] (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+    (hcont :
+      ∀ (u v : E),
+        Continuous fun (g : G) =>
+          ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v)) =>
+  LinearMap.mk₂ ℝ (fun (u v : E) => ∫ (g : G), Obelisk.Substrate.haarIntegrand ρ B u v g ∂MeasureTheory.Measure.haar) ⋯
+    ⋯ ⋯ ⋯
+-/
+#guard_msgs in
+#print Obelisk.Substrate.haarForm
+
+/--
+info: 'Obelisk.Substrate.haarForm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.haarForm_apply
+
+/--
+info: Obelisk.Substrate.haarForm_apply.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2} [Group G]
+  [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+  (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+  (hcont :
+    ∀ (u v : E),
+      Continuous fun (g : G) =>
+        ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+  (u v : E) :
+  ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+    ∫ (g : G), Obelisk.Substrate.haarIntegrand ρ B u v g ∂MeasureTheory.Measure.haar
+-/
+#guard_msgs in
+#check Obelisk.Substrate.haarForm_apply
+
+/--
+info: 'Obelisk.Substrate.haarForm_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.haarForm_invariant
+
+/--
+info: Obelisk.Substrate.haarForm_invariant.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2} [Group G]
+  [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+  (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+  (hcont :
+    ∀ (u v : E),
+      Continuous fun (g : G) =>
+        ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+  (h : G) (u v : E) :
+  ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) h : E → E) u) : E → ℝ)
+      (((ρ : G → E →ₗ[ℝ] E) h : E → E) v) =
+    ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v
+-/
+#guard_msgs in
+#check Obelisk.Substrate.haarForm_invariant
+
+/--
+info: 'Obelisk.Substrate.haarForm_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.haarForm_symm
+
+/--
+info: Obelisk.Substrate.haarForm_symm.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2} [Group G]
+  [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+  (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+  (hcont :
+    ∀ (u v : E),
+      Continuous fun (g : G) =>
+        ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+  (hB : ∀ (u v : E), ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v = ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u) (u v : E) :
+  ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v =
+    ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u
+-/
+#guard_msgs in
+#check Obelisk.Substrate.haarForm_symm
+
+/--
+info: 'Obelisk.Substrate.haarForm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.haarForm_pos
+
+/--
+info: Obelisk.Substrate.haarForm_pos.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {G : Type u_2} [Group G]
+  [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
+  (ρ : G →* E →ₗ[ℝ] E) (B : LinearMap.BilinForm ℝ E)
+  (hcont :
+    ∀ (u v : E),
+      Continuous fun (g : G) =>
+        ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v))
+  (hB : ∀ (u : E), u ≠ 0 → 0 < ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u) (u : E) (hu : u ≠ 0) :
+  0 < ((Obelisk.Substrate.haarForm ρ B hcont : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u
+-/
+#guard_msgs in
+#check Obelisk.Substrate.haarForm_pos
+
+/--
+info: 'Obelisk.Substrate.exists_invariant_form_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.exists_invariant_form_of_compact
+
+/--
+info: Obelisk.Substrate.exists_invariant_form_of_compact.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+  {G : Type u_2} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G] [T2Space G] [MeasurableSpace G]
+  [BorelSpace G] (ρ : G →* E →ₗ[ℝ] E) [FiniteDimensional ℝ E]
+  (hρ : ∀ (f : E →ₗ[ℝ] ℝ) (u : E), Continuous fun (g : G) => (f : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u)) :
+  ∃ (B : LinearMap.BilinForm ℝ E),
+    (∀ (u v : E), ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v = ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) u) ∧
+      (∀ (u : E), u ≠ 0 → 0 < ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) u) ∧
+        ∀ (g : G) (u v : E),
+          ((B : E → E →ₗ[ℝ] ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) u) : E → ℝ) (((ρ : G → E →ₗ[ℝ] E) g : E → E) v) =
+            ((B : E → E →ₗ[ℝ] ℝ) u : E → ℝ) v
+-/
+#guard_msgs in
+#check Obelisk.Substrate.exists_invariant_form_of_compact
+
+/--
+info: def Obelisk.Substrate.formLaw.{u_1} : {V : Type u_1} →
+  [inst : AddCommGroup V] →
+    [inst_1 : Module ℝ V] →
+      (B : LinearMap.BilinForm ℝ V) →
+        (∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u) →
+          Obelisk.Substrate.QuadraticLaw (ℝ × V) :=
+fun {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : LinearMap.BilinForm ℝ V)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u) =>
+  { mul := fun (x y : ℝ × V) => (x.1 * y.1 + ((B : V → V →ₗ[ℝ] ℝ) x.2 : V → ℝ) y.2, x.1 • y.2 + y.1 • x.2), e := (1, 0),
+    mul_e := ⋯, mul_comm := ⋯, mul_add := ⋯, mul_smul := ⋯, trace := LinearMap.fst ℝ ℝ V, trace_e := ⋯,
+    norm := fun (x : ℝ × V) => x.1 ^ 2 - ((B : V → V →ₗ[ℝ] ℝ) x.2 : V → ℝ) x.2, square := ⋯ }
+-/
+#guard_msgs in
+#print Obelisk.Substrate.formLaw
+
+/--
+info: 'Obelisk.Substrate.gauge_sq_eq_const_mul_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.gauge_sq_eq_const_mul_form
+
+/--
+info: Obelisk.Substrate.gauge_sq_eq_const_mul_form.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (N : V → ℝ)
+  (hhom : ∀ (t : ℝ) (u : V), 0 ≤ t → N (t • u) = t * N u) (hpos : ∀ (u : V), u ≠ 0 → 0 < N u)
+  (B : LinearMap.BilinForm ℝ V) (hBpos : ∀ (u : V), u ≠ 0 → 0 < ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) u) (G : Set (V →ₗ[ℝ] V))
+  (hinv :
+    ∀ g ∈ G,
+      ∀ (u : V), ((B : V → V →ₗ[ℝ] ℝ) ((g : V → V) u) : V → ℝ) ((g : V → V) u) = ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) u)
+  (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ g ∈ G, (g : V → V) u = v) :
+  ∃ (c : ℝ), 0 < c ∧ ∀ (u : V), N u ^ 2 = c * ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) u
+-/
+#guard_msgs in
+#check Obelisk.Substrate.gauge_sq_eq_const_mul_form
+
+/--
+info: 'Obelisk.Substrate.exists_quadraticLaw_of_transitive_form_isometries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.exists_quadraticLaw_of_transitive_form_isometries
+
+/--
+info: Obelisk.Substrate.exists_quadraticLaw_of_transitive_form_isometries.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  (N : V → ℝ) (hhom : ∀ (t : ℝ) (u : V), 0 ≤ t → N (t • u) = t * N u) (hpos : ∀ (u : V), u ≠ 0 → 0 < N u)
+  (B : LinearMap.BilinForm ℝ V)
+  (hBsymm : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u)
+  (hBpos : ∀ (u : V), u ≠ 0 → 0 < ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) u) (G : Set (V →ₗ[ℝ] V))
+  (hinv :
+    ∀ g ∈ G,
+      ∀ (u : V), ((B : V → V →ₗ[ℝ] ℝ) ((g : V → V) u) : V → ℝ) ((g : V → V) u) = ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) u)
+  (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ g ∈ G, (g : V → V) u = v) :
+  ∃ (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
+    J.e = (1, 0) ∧ ∀ (x : ℝ × V), J.mul x x = (x.1 ^ 2 + N x.2 ^ 2, (2 * x.1) • x.2)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.exists_quadraticLaw_of_transitive_form_isometries
+
+/--
+info: 'Obelisk.Substrate.exists_quadraticLaw_of_transitive_finite_group' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.exists_quadraticLaw_of_transitive_finite_group
+
+/--
+info: Obelisk.Substrate.exists_quadraticLaw_of_transitive_finite_group.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  [FiniteDimensional ℝ V] (N : V → ℝ) (hhom : ∀ (t : ℝ) (u : V), 0 ≤ t → N (t • u) = t * N u)
+  (hpos : ∀ (u : V), u ≠ 0 → 0 < N u) (G : Subgroup (V ≃ₗ[ℝ] V)) [Fintype ↥G]
+  (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ g ∈ G, (g : V → V) u = v) :
+  ∃ (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
+    J.e = (1, 0) ∧ ∀ (x : ℝ × V), J.mul x x = (x.1 ^ 2 + N x.2 ^ 2, (2 * x.1) • x.2)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.exists_quadraticLaw_of_transitive_finite_group
+
+/--
+info: 'Obelisk.Substrate.exists_quadraticLaw_of_transitive_compact_group' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Substrate.exists_quadraticLaw_of_transitive_compact_group
+
+/--
+info: Obelisk.Substrate.exists_quadraticLaw_of_transitive_compact_group.{u_1, u_2} {V : Type u_1} [AddCommGroup V]
+  [Module ℝ V] [FiniteDimensional ℝ V] (N : V → ℝ) (hhom : ∀ (t : ℝ) (u : V), 0 ≤ t → N (t • u) = t * N u)
+  (hpos : ∀ (u : V), u ≠ 0 → 0 < N u) {G : Type u_2} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G] (ρ : G →* V →ₗ[ℝ] V)
+  (hρ : ∀ (f : V →ₗ[ℝ] ℝ) (u : V), Continuous fun (g : G) => (f : V → ℝ) (((ρ : G → V →ₗ[ℝ] V) g : V → V) u))
+  (htrans : ∀ (u v : V), N u = 1 → N v = 1 → ∃ (g : G), ((ρ : G → V →ₗ[ℝ] V) g : V → V) u = v) :
+  ∃ (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
+    J.e = (1, 0) ∧ ∀ (x : ℝ × V), J.mul x x = (x.1 ^ 2 + N x.2 ^ 2, (2 * x.1) • x.2)
+-/
+#guard_msgs in
+#check Obelisk.Substrate.exists_quadraticLaw_of_transitive_compact_group
