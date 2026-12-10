@@ -54,6 +54,11 @@ braiding (a non-real spin) would fix only `S`'s handedness, which by §2 does no
 of the electric–magnetic pair, which uses order and no metric (premetric positivity, Hehl–Obukhov,
 not quoted here), is the candidate. **The scale** stays the stated gap of `SpinorTwoForms` §5; it is
 the same gap as the Information lane's vacuum condition for Unruh's `2π` (`OPEN.md` target (i)).
+
+**Prior work.** That a duality-invariant linear response is a complex structure on 2-forms,
+`κ = α + λ #` with `#² = −1`, and that the root is a sign to be fixed, is in premetric electrodynamics
+(Obukhov–Hehl, arXiv:gr-qc/9904067 (Phys. Lett. B 458 (1999) 466); Rubilar–Obukhov–Hehl, arXiv:gr-qc/0109012; Hehl–Obukhov, arXiv:physics/0404101 (Found. Phys. 35 (2005) 2007–2025)). So the two roots are classical; this module adds that the duality's handedness and the
+toric braiding on the unit do not fix the root, with the handedness of `S` tied to that of `T`.
 -/
 namespace ObeliskV6.Bridges.DualityOrientation
 

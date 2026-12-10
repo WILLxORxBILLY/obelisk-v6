@@ -47,6 +47,11 @@ Given both, the Bisognano–Wichmann theorem (not quoted here; named in
 `Analysis.Information.FiniteWedge`) makes the modular flow of the wedge the boost with parameter
 `2π`. So one positivity datum fixes the orientation (proved) and, through those two steps and the
 cited theorem, the `2π`; the scale left free by the response is fixed by the same `2π`.
+
+**Prior work.** Splitting the boosted Maxwell energy into the null components `T₀₀ ± T₀₃` is
+the standard light-cone decomposition; the response `α + λ #` is premetric electrodynamics (Obukhov–Hehl, arXiv:gr-qc/9904067 (Phys. Lett. B 458 (1999) 466); Rubilar–Obukhov–Hehl, arXiv:gr-qc/0109012; Hehl–Obukhov, arXiv:physics/0404101 (Found. Phys. 35 (2005) 2007–2025)).
+So the split is classical; this module adds that the positivity picking the root is the positivity of
+the null generators along the boost axis, and records how it differs from the spectrum condition.
 -/
 namespace ObeliskV6.Bridges.NullEnergy
 

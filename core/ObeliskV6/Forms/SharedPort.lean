@@ -30,6 +30,13 @@ one).
 
 `Obelisk.Readings.Games.TwoPort` is a 2 × 2 game between two strategies, not a pair of
 directions; its objects do not carry ports, so the theorem is stated here on the matrices.
+
+**Prior work.** Two `2 × 2` matrices share an eigenvector exactly when `det [A, B] = 0` (the
+`2 × 2` case of Shemesh, "Common eigenvectors of two matrices", Linear Algebra Appl. 62 (1984)
+11–18), and for traceless matrices Cayley–Hamilton gives `[A, B]² = −det [A, B] · I`; in
+`sl(2, ℝ)` as `ℝ^{2,1}` it is the criterion for two hyperbolic lines to be parallel. So the
+criterion is classical; this module adds the "exactly one" form, the shared port as the kernel of
+the commutator, the converse for square-zero elements, and the proof over `ℚ` in Lean core.
 -/
 namespace ObeliskV6.Forms.SharedPort
 

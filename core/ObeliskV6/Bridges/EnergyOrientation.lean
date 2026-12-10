@@ -40,6 +40,12 @@ Hermitian forms is then fixed by the sandwich's data (the wedge pairing, the int
 the sign of its energy) up to a proper orthochronous Lorentz transformation and a positive scale.
 The orientation is closed. The scale is the one gap left; it is the same gap as the Information
 lane's vacuum condition for Unruh's `2π` (`OPEN.md`, target (i)).
+
+**Prior work.** The decomposition `κ = α + λ #` (axion part `α`, admittance `λ`) and the positivity
+of `λ` from the energy are in premetric electrodynamics (Obukhov–Hehl, arXiv:gr-qc/9904067 (Phys. Lett. B 458 (1999) 466); Rubilar–Obukhov–Hehl, arXiv:gr-qc/0109012; Hehl–Obukhov, arXiv:physics/0404101 (Found. Phys. 35 (2005) 2007–2025); Hehl–Obukhov, *Foundations of
+Classical Electrodynamics*, Birkhäuser 2003, not re-opened here). So the selection of the root by
+the energy is classical; this module adds the finite proof by order only and its consequence for
+the orientation of the identification of 4-vectors with Hermitian forms.
 -/
 namespace ObeliskV6.Bridges.EnergyOrientation
 

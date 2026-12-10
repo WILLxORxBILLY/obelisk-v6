@@ -51,6 +51,12 @@ identification of the boundary's four-dimensional space with the Hermitian forms
 this extent: it is the light cone of the boundary spacetime once that identification is made, and
 `Bridges.SpinorTwoForms` derives the identification from the wedge pairing and `J₋`, up to a
 Lorentz transformation, the sign of `v`, a positive scale and the orientation.
+
+**Prior work.** `g Q g†` as the proper orthochronous Lorentz group with kernel `±I`, positive
+semidefinite as future causal, rank one as `w w†` with the spinor unique up to phase, and the
+self-dual 2-forms as the traceless complex matrices with `SO(3, ℂ)`, are classical (Penrose–Rindler, *Spinors and Space-Time*, vol. 1 (Cambridge University Press, 1984), ch. 1 and 3;
+Bengtsson–Życzkowski, *Geometry of Quantum States: An Introduction to Quantum Entanglement* (Cambridge University Press, 2nd ed. 2017)). This module adds the proofs over the Gaussian rationals in Lean core and the join to
+`DualityResponse`: the Hodge star of `det` is exactly `J₋`.
 -/
 namespace ObeliskV6.Bridges.LorentzCone
 

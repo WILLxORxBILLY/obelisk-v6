@@ -59,6 +59,12 @@ null rays of the 4-space, and with them the cone, are read off the 2-form data.
 So the identification `v ↦ tI + xX + yY + zZ` is derived from the wedge pairing and `J₋` up to a
 Lorentz transformation, the sign of `v`, a positive scale, and the orientation; the coordinates
 `(t, x, y, z)` name one frame among the Lorentz-equivalent ones.
+
+**Prior work.** The correspondence of the two halves of the 2-forms with the two spinor
+representations is classical (Penrose–Rindler, *Spinors and Space-Time*, vol. 1 (Cambridge University Press, 1984), ch. 3; Plebański's self-dual formalism). This module adds the
+proof over the Gaussian rationals through `P adj Q − Q adj P`, and the derivation of the
+identification of 4-vectors with Hermitian forms from the wedge pairing and `J₋`, with what it leaves
+free.
 -/
 namespace ObeliskV6.Bridges.SpinorTwoForms
 

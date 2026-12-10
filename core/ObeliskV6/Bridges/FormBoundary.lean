@@ -62,6 +62,13 @@ multiplies `D` by `c` and its determinant by `c²`, so the zero set is rescaling
 `boundary_is_ray`: in each meridian that zero set is the graph of `φ(d) = d` (`d = 1 − h`, the
 depth below `A`), and `φ` is `ScaleGauge.ContractionInvariant` with `φ 1 = 1`. The same ray, from
 the sandwich side's data.
+
+**Prior work.** Hermitian or real symmetric `2 × 2` forms as Minkowski space, with definite,
+indefinite and degenerate forms as timelike, spacelike and null, and the Bloch ball as a slice of the
+future cone, are classical (Penrose–Rindler, *Spinors and Space-Time*, vol. 1 (Cambridge University Press, 1984); Bengtsson–Życzkowski, *Geometry of Quantum States: An Introduction to Quantum Entanglement* (Cambridge University Press, 2nd ed. 2017); derived from operational axioms in Masanes–Mueller,
+arXiv:1004.1483, New J. Phys. 13 (2011) 063001). This module adds the dictionary from the four
+invariants of `Obelisk/Primitives.lean` to the signature strata of the remainder, and the contact
+and setpoint statements.
 -/
 namespace ObeliskV6.Bridges.FormBoundary
 

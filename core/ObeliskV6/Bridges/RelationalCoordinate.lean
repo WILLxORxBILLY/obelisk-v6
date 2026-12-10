@@ -58,6 +58,14 @@ and real operations keep the parity of `Y` in each component.
 real Bell states are `(I ± Q)/4`; every local product has the same value on both, and `Q` is `±1`.
 `Q` is `XX · ZZ` (`Q_in_bell_lagrangian`): the third element of the entangled Lagrangian subgroup
 `⟨XX, ZZ⟩` of `ManyCells`, whose joint fixed directions are the Bell states.
+
+**Prior work.** That local real products on two rebits span 9 of the 10 real symmetric
+directions and miss `Y ⊗ Y` is the failure of local tomography in real quantum theory (Hardy–Wootters,
+"Limited Holism and Real-Vector-Space Quantum Theory", arXiv:1005.4870; the two-rebit concurrence
+`|tr ρ (σ_y ⊗ σ_y)|` is in Caves–Fuchs–Rungta, arXiv:quant-ph/0009063), and `(4^m + 2^m)/2` is the
+dimension of the real symmetric `2^m × 2^m` matrices. So the hidden direction is classical; this
+module adds which couplings keep the local description closed and which read `Q`
+(`completion_iff`, `reachers`), and the count over graphs with its directed counterexample.
 -/
 namespace ObeliskV6.Bridges.RelationalCoordinate
 
