@@ -9,7 +9,9 @@ Asserts, exactly over the rationals:
   * on `Cone3D` the partners of fibre (0, 1) escape at rates 4 and 3 for n = 3..8 (3 and 5/3 at n = 2),
     while on `FlatMeridian` every fibre's partners escape at equal rates;
   * the character transforms of Fibonacci, Ising, Rep(S3) and Rep(D4) cast indivisible shadows
-    (`fusion_shadow.py`; Fibonacci's only divider back is [[1 - phi, phi], [phi, 1 - phi]]).
+    (`fusion_shadow.py`; Fibonacci's only divider back is [[1 - phi, phi], [phi, 1 - phi]]);
+  * the flow of A_c = [[0, 1], [c, 0]] has a divisible shadow for c >= 0 and an indivisible one for
+    c < 0 (`flow_shadow.py`), with the zero element as null control.
 """
 import json
 import sys
@@ -50,6 +52,12 @@ def main():
     assert fs["Fibonacci"]["divider"] == [["1/2 + -1/2*sqrt5", "1/2 + 1/2*sqrt5"],
                                           ["1/2 + 1/2*sqrt5", "1/2 + -1/2*sqrt5"]]
     assert all(fs[k]["singular"] for k in ("Ising", "Rep(S3)", "Rep(D4)"))
+    import flow_shadow as FL
+    fl = FL.certificate()
+    assert fl == json.loads((HERE / "certs" / "flow_shadow.json").read_text()), "flow_shadow certificate differs"
+    for c, r in fl["line"].items():
+        assert (r["indivisible_pairs"] == 0) == (F(c) >= 0), f"flow shadow on A_c, c = {c}"
+    assert fl["null"]["indivisible_pairs"] == 0 and fl["conjugated"]["-1"]["indivisible_pairs"] > 0
     print(f"engine/dynamics: OK ({len(cases)} divider cases, {len(rates)} escape-rate rows, exact)")
 
 

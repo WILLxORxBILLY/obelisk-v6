@@ -25,3 +25,9 @@ on `FlatMeridian` every fibre's partners escape at equal rates. The Lean side is
 ring, exact over `ℚ(√d)`. Fibonacci, Ising, `Rep(S₃)` and `Rep(D₄)` all cast indivisible shadows; Ising,
 `Rep(S₃)` and `Rep(D₄)` have singular shadows, and Fibonacci's only divider back to the identity is
 `[[1 − φ, φ], [φ, 1 − φ]]`. The rational cases are proved in Lean, `ObeliskV6.Bridges.FusionShadow`.
+
+`flow_shadow.py` (also in the gate, `certs/flow_shadow.json`): the flow `p I + q A` of a change of directions,
+on rational points of `p² − s q² = 1`, and its shadow. On the line `A_c = [[0, 1], [c, 0]]` the shadow is
+divisible on every pair of flow points for `c ≥ 0` (exterior, boundary) and indivisible for `c < 0`
+(interior); the zero element is the null control. Conjugated into another basis the interior stays
+indivisible while the boundary can fail to divide on a pair. Lean: `ObeliskV6.Bridges.FlowShadow`.

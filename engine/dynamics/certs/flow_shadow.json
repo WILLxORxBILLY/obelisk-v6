@@ -1,0 +1,132 @@
+{
+ "line": {
+  "-2": {
+   "pairs": 276,
+   "indivisible_pairs": 129,
+   "min_entry": "-323556870772032/30218341607753",
+   "at": [
+    "7/4",
+    "23/8"
+   ]
+  },
+  "-1": {
+   "pairs": 276,
+   "indivisible_pairs": 67,
+   "min_entry": "-936806663/211341049",
+   "at": [
+    "19/8",
+    "23/8"
+   ]
+  },
+  "-1/2": {
+   "pairs": 276,
+   "indivisible_pairs": 113,
+   "min_entry": "-89743751806976/12008498093991",
+   "at": [
+    "5/8",
+    "11/8"
+   ]
+  },
+  "-1/10": {
+   "pairs": 276,
+   "indivisible_pairs": 194,
+   "min_entry": "-143180798202916367/3753906690573553",
+   "at": [
+    "5/4",
+    "23/8"
+   ]
+  },
+  "0": {
+   "pairs": 276,
+   "indivisible_pairs": 0,
+   "min_entry": "0",
+   "at": [
+    "0",
+    "1/8"
+   ]
+  },
+  "1/10": {
+   "pairs": 276,
+   "indivisible_pairs": 0,
+   "min_entry": "256/411137",
+   "at": [
+    "0",
+    "1/8"
+   ]
+  },
+  "1/2": {
+   "pairs": 66,
+   "indivisible_pairs": 0,
+   "min_entry": "256/16897",
+   "at": [
+    "0",
+    "1/8"
+   ]
+  },
+  "1": {
+   "pairs": 28,
+   "indivisible_pairs": 0,
+   "min_entry": "256/4481",
+   "at": [
+    "0",
+    "1/8"
+   ]
+  },
+  "2": {
+   "pairs": 15,
+   "indivisible_pairs": 0,
+   "min_entry": "64/1153",
+   "at": [
+    "0",
+    "1/8"
+   ]
+  },
+  "5": {
+   "pairs": 6,
+   "indivisible_pairs": 0,
+   "min_entry": "256/5017",
+   "at": [
+    "0",
+    "1/8"
+   ]
+  }
+ },
+ "null": {
+  "pairs": 276,
+  "indivisible_pairs": 0,
+  "min_entry": "0",
+  "at": [
+   "0",
+   "1/8"
+  ]
+ },
+ "conjugated": {
+  "-1": {
+   "pairs": 276,
+   "indivisible_pairs": 196,
+   "min_entry": "-2469128023296/3977163253375",
+   "at": [
+    "1/8",
+    "1/4"
+   ]
+  },
+  "0": {
+   "pairs": 276,
+   "indivisible_pairs": 1,
+   "min_entry": "-13/64",
+   "at": [
+    "1/8",
+    "1/4"
+   ]
+  },
+  "1": {
+   "pairs": 28,
+   "indivisible_pairs": 0,
+   "min_entry": "0",
+   "at": [
+    "0",
+    "1/8"
+   ]
+  }
+ }
+}

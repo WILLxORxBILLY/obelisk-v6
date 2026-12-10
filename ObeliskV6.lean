@@ -108,3 +108,4 @@ import ObeliskV6.Bridges.LadderFive
 import ObeliskV6.Analysis.Information.SeamShannon
 import ObeliskV6.Bridges.Information.CrossRatioOdds
 import ObeliskV6.Analysis.Information.CrossRatioInfo
+import ObeliskV6.Bridges.FlowShadow

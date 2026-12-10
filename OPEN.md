@@ -784,6 +784,25 @@ Next:
   quantum dimension. Next on this line: the lattice realisations of the `Rep(S₃)` and Fibonacci
   defects (the golden chain) with their shadows over time, and a statement for every fusion ring
   with a non-invertible label.
+- **Proved in Lean core (`ObeliskV6.Bridges.FlowShadow`): the dynamics of each part.** For a
+  traceless `A` with `A² = s·I`, `p·I + q·A` on `p² − s q² = 1` is a group (the flow up to
+  reparametrising; `flow_mul`, `flow_inv`). Exterior: one port stretched by `p + qr > 1`, the other
+  shrunk by `1/(p + qr)` (`exterior_attract_repel`); boundary: every direction moves toward the one
+  port (`boundary_moves_to_port`); interior: no port, and the flow passes `−I`. The shadow (entries
+  squared, columns normalised) is stochastic for every invertible matrix. **Interior, every basis:**
+  only a permutation can be joined back to the identity (`return_only_permutation`), so the interior
+  flow's shadow is indivisible as soon as it leaves the permutations (`interior_indivisible`).
+  **On the line `A_c = [[0, 1], [c, 0]]`:** the rotation `c = −1` divides from one point to another
+  exactly when `|p₂² − q₂²| ≤ |p₁² − q₁²|` (`rot_divides_iff`): divisible up to the eighth turn and not
+  across it (`rot_witness`); the duality `c = 1` (`ext_divides`) and the nilpotent `c = 0`
+  (`bnd_divides`) divide from every earlier point to every later one. So on that line the shadow is
+  divisible outside and on the boundary and indivisible inside; the sweep over rational `c` is
+  `engine/dynamics/flow_shadow.py`. In another basis the exterior and boundary shadows can fail to
+  divide (one pair of 276 for the boundary conjugated by `[[2, 1], [1, 1]]`): divisibility outside
+  is a statement in the basis of the ports; indivisibility inside holds in every basis. Joins: the
+  rotation's shadow at the identity, eighth and quarter turn is `twoCell`; the eighth turn is the
+  `ℤ/2` character transform's shadow; the eight signed words of `X`, `Z` have permutation shadows and
+  traces `2, −2, 0, 0, 0`, the line `m` of `Rep(D₄)`.
 - **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
   exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
   `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every
