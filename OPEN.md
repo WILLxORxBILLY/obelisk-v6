@@ -838,6 +838,21 @@ Next:
   rotation's shadow at the identity, eighth and quarter turn is `twoCell`; the eighth turn is the
   `ℤ/2` character transform's shadow; the eight signed words of `X`, `Z` have permutation shadows and
   traces `2, −2, 0, 0, 0`, the line `m` of `Rep(D₄)`.
+- **Proved in Lean core (`ObeliskV6.Bridges.ReadingShadow`): which readings see a flow as
+  divisible.** Write the generator in the reading as `[[a, b], [c, −a]]` and let `F` be its
+  fixed-direction quadratic. Along the flow `p I + q A`, `perm = 1 − 2 q² F(e₀) F(e₁)`
+  (`perm_flow`), and the shadow is singular exactly where `perm = 0` (`shadow_singular_of_perm`,
+  `shadow_regular_of_perm`); across that point no table at all joins (`fails_across`). For rational
+  ports, `F(e₀) F(e₁) = χ · (square)` with `χ` the cross-ratio of the two reading directions with the
+  two ports (`sign_is_cross_ratio`). So: a reading the ports separate (`χ < 0`), or that contains a
+  port, never collapses (`never_singular`); a one-sided reading (`χ > 0`) collapses at exactly
+  `q² = 1/(2 F(e₀) F(e₁))` and is indivisible across it (`exterior_reached`); the boundary collapses
+  in every reading off its port and never in one through it (`boundary_reading`); the interior
+  collapses in every reading before its half turn (`interior_reached`). The collapse is the reading
+  seeing its own image as harmonic: `perm M = 0` is `χ(Mu, Mv; u, v) = −1`. Exact certificate
+  `engine/dynamics/reading_shadow.py`: over 93 rational readings of the three parts, divisible on
+  every tested pair exactly when `F(e₀) F(e₁) ≤ 0`, and the first failure always lies past the
+  collapse. Not yet proved in Lean: divisibility before the collapse for a general reading.
 - **Next.** The coarsest closed partition (refine the target partition until it is lumpable). The two
   exits where the fold is memoryless (weight `r²`, angular order `½`) as a residual identity in
   `Analysis`. The entropy test for strong lumpability (`H(Z_{t+1}|Z_t) = H(Z_{t+1}|X_t)` for every

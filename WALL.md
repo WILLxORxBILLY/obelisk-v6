@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3663 theorems, 2005 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3678 theorems, 2006 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1791 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 866 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 881 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 300 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -24397,6 +24397,125 @@ Definitions locked: `gX`, `gZ`, `gXZ`, `vanishes4On`, `gnum`, `cob4I`, `proj`, `
   ```lean
   ObeliskV6.Bridges.LadderBoundaries.comm_class_zero (a b c d e : ObeliskV6.Cocycles.Z2xZ2.G) :
     ObeliskV6.Bridges.LadderBoundaries.c1Of (fun (x x_1 : ObeliskV6.Cocycles.Z2xZ2.G) => 0) a b c d e = 0
+  ```
+
+### ObeliskV6.Bridges.ReadingShadow
+`core/ObeliskV6/Bridges/ReadingShadow.lean`
+Definitions locked: `perm`.
+- `ObeliskV6.Bridges.ReadingShadow.fix_e0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.fix_e0 (A : ObeliskV6.Forms.Traceless.Traceless) : A.fixPoly 1 0 = A.c
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.fix_e1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.fix_e1 (A : ObeliskV6.Forms.Traceless.Traceless) : A.fixPoly 0 1 = -A.b
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.perm_flow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.perm_flow (A : ObeliskV6.Forms.Traceless.Traceless) (p q : Rat) :
+    ObeliskV6.Bridges.ReadingShadow.perm (ObeliskV6.Bridges.FlowShadow.flow A p q) =
+      p * p - A.sq * q * q - 2 * (q * q) * (A.fixPoly 1 0 * A.fixPoly 0 1)
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.perm_flow_conic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.perm_flow_conic (A : ObeliskV6.Forms.Traceless.Traceless) (p q : Rat)
+    (h : p * p - A.sq * q * q = 1) :
+    ObeliskV6.Bridges.ReadingShadow.perm (ObeliskV6.Bridges.FlowShadow.flow A p q) =
+      1 - 2 * (q * q) * (A.fixPoly 1 0 * A.fixPoly 0 1)
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.never_singular` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.never_singular (A : ObeliskV6.Forms.Traceless.Traceless)
+    (hF : A.fixPoly 1 0 * A.fixPoly 0 1 ≤ 0) (p q : Rat) (h : p * p - A.sq * q * q = 1) :
+    1 ≤ ObeliskV6.Bridges.ReadingShadow.perm (ObeliskV6.Bridges.FlowShadow.flow A p q)
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.singular_exactly_at` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.singular_exactly_at (A : ObeliskV6.Forms.Traceless.Traceless) (p q : Rat)
+    (h : p * p - A.sq * q * q = 1) :
+    ObeliskV6.Bridges.ReadingShadow.perm (ObeliskV6.Bridges.FlowShadow.flow A p q) = 0 ↔
+      2 * (q * q) * (A.fixPoly 1 0 * A.fixPoly 0 1) = 1
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.colNorm_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.colNorm_ne (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (hM : ObeliskV6.Bridges.FlowShadow.det M ≠ 0) (j : Nat) (hj : j < 2) : ObeliskV6.Bridges.FlowShadow.colNorm M j ≠ 0
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.shadow_singular_of_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.shadow_singular_of_perm (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (hM : ObeliskV6.Bridges.FlowShadow.det M ≠ 0) (hp : ObeliskV6.Bridges.ReadingShadow.perm M = 0) :
+    ObeliskV6.Bridges.FlowShadow.shadowM M 0 0 = ObeliskV6.Bridges.FlowShadow.shadowM M 0 1 ∧
+      ObeliskV6.Bridges.FlowShadow.shadowM M 1 0 = ObeliskV6.Bridges.FlowShadow.shadowM M 1 1
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.shadow_regular_of_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.shadow_regular_of_perm (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (hM : ObeliskV6.Bridges.FlowShadow.det M ≠ 0) (hp : ObeliskV6.Bridges.ReadingShadow.perm M ≠ 0) :
+    ObeliskV6.Bridges.FlowShadow.shadowM M 0 0 ≠ ObeliskV6.Bridges.FlowShadow.shadowM M 0 1
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.fails_across` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.fails_across (M₁ M₂ : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (h₁ : ObeliskV6.Bridges.FlowShadow.det M₁ ≠ 0) (h₂ : ObeliskV6.Bridges.FlowShadow.det M₂ ≠ 0)
+    (hp₁ : ObeliskV6.Bridges.ReadingShadow.perm M₁ = 0) (hp₂ : ObeliskV6.Bridges.ReadingShadow.perm M₂ ≠ 0) :
+    ¬∃ (K : Obelisk.Readings.Dynamics.ChanceTable),
+        Obelisk.Readings.Dynamics.Joins 2 K (ObeliskV6.Bridges.FlowShadow.shadowM M₁)
+          (ObeliskV6.Bridges.FlowShadow.shadowM M₂)
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.det_flow_conic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.det_flow_conic (A : ObeliskV6.Forms.Traceless.Traceless) (p q : Rat)
+    (h : p * p - A.sq * q * q = 1) : ObeliskV6.Bridges.FlowShadow.det (ObeliskV6.Bridges.FlowShadow.flow A p q) ≠ 0
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.sign_is_cross_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.sign_is_cross_ratio (P Q : Rat × Rat)
+    (hD : ObeliskV6.Forms.HarmonicQuadruple.bracket (1, 0) Q * ObeliskV6.Forms.HarmonicQuadruple.bracket (0, 1) P ≠ 0) :
+    (ObeliskV6.Forms.PortCrossRatio.portElt P Q).fixPoly 1 0 * (ObeliskV6.Forms.PortCrossRatio.portElt P Q).fixPoly 0 1 =
+      ObeliskV6.Forms.PortCrossRatio.crossRatio (1, 0) (0, 1) P Q *
+        (ObeliskV6.Forms.HarmonicQuadruple.bracket (1, 0) Q * ObeliskV6.Forms.HarmonicQuadruple.bracket (0, 1) P *
+          (ObeliskV6.Forms.HarmonicQuadruple.bracket (1, 0) Q * ObeliskV6.Forms.HarmonicQuadruple.bracket (0, 1) P))
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.interior_reached` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.interior_reached (A : ObeliskV6.Forms.Traceless.Traceless) (hA : A.sq < 0) :
+    0 < A.fixPoly 1 0 * A.fixPoly 0 1 ∧
+      ∃ (P2 : Rat), ∃ (Q2 : Rat), 0 ≤ P2 ∧ 0 < Q2 ∧ P2 - A.sq * Q2 = 1 ∧ 2 * Q2 * (A.fixPoly 1 0 * A.fixPoly 0 1) = 1
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.exterior_reached` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.exterior_reached (A : ObeliskV6.Forms.Traceless.Traceless) (hA : 0 < A.sq)
+    (hF : 0 < A.fixPoly 1 0 * A.fixPoly 0 1) :
+    ∃ (P2 : Rat), ∃ (Q2 : Rat), 1 ≤ P2 ∧ 0 < Q2 ∧ P2 - A.sq * Q2 = 1 ∧ 2 * Q2 * (A.fixPoly 1 0 * A.fixPoly 0 1) = 1
+  ```
+- `ObeliskV6.Bridges.ReadingShadow.boundary_reading` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ReadingShadow.boundary_reading (A : ObeliskV6.Forms.Traceless.Traceless) (h : A.sq = 0) :
+    A.fixPoly 1 0 * A.fixPoly 0 1 = A.a * A.a ∧
+      (A.a = 0 →
+          ∀ (p q : Rat),
+            p * p - A.sq * q * q = 1 →
+              1 ≤ ObeliskV6.Bridges.ReadingShadow.perm (ObeliskV6.Bridges.FlowShadow.flow A p q)) ∧
+        (A.a ≠ 0 →
+          ∀ (q : Rat),
+            ObeliskV6.Bridges.ReadingShadow.perm (ObeliskV6.Bridges.FlowShadow.flow A 1 q) = 0 ↔
+              2 * (q * q) * (A.a * A.a) = 1)
   ```
 
 ## Analysis

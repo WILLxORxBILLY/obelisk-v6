@@ -31,3 +31,8 @@ on rational points of `p² − s q² = 1`, and its shadow. On the line `A_c = [[
 divisible on every pair of flow points for `c ≥ 0` (exterior, boundary) and indivisible for `c < 0`
 (interior); the zero element is the null control. Conjugated into another basis the interior stays
 indivisible while the boundary can fail to divide on a pair. Lean: `ObeliskV6.Bridges.FlowShadow`.
+
+`reading_shadow.py` (in the gate, `certs/reading_shadow.json`): the same flows read in 93 rational bases.
+The shadow divides on every tested pair exactly when the reading's two directions are separated by the
+ports (or one is a port), `F(e₀) F(e₁) ≤ 0`; otherwise it fails just past `q² = 1/(2 F(e₀) F(e₁))`, where
+the shadow collapses. Lean: `ObeliskV6.Bridges.ReadingShadow`.

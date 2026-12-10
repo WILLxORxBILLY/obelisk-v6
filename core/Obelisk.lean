@@ -175,3 +175,4 @@ import ObeliskV6.Bridges.Information.CrossRatioOdds
 import ObeliskV6.Bridges.FlowShadow
 import ObeliskV6.Forms.TracelessThree
 import ObeliskV6.Bridges.LadderBoundaries
+import ObeliskV6.Bridges.ReadingShadow

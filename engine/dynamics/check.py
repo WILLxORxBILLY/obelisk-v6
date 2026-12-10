@@ -58,6 +58,15 @@ def main():
     for c, r in fl["line"].items():
         assert (r["indivisible_pairs"] == 0) == (F(c) >= 0), f"flow shadow on A_c, c = {c}"
     assert fl["null"]["indivisible_pairs"] == 0 and fl["conjugated"]["-1"]["indivisible_pairs"] > 0
+    import reading_shadow as RS
+    rs = RS.certificate()
+    assert rs == json.loads((HERE / "certs" / "reading_shadow.json").read_text()), "reading_shadow differs"
+    for r in rs:
+        assert r["divisible"] == (F(r["FF"]) <= 0), r
+        if not r["divisible"]:
+            assert F(r["first_fail_q2"]) > F(r["collapse_q2"]), r
+        if r["part"] == "exterior" and r["chi"] is not None:
+            assert (F(r["chi"]) > 0) == (F(r["FF"]) > 0), r
     print(f"engine/dynamics: OK ({len(cases)} divider cases, {len(rates)} escape-rate rows, exact)")
 
 
