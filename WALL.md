@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3867 theorems, 2118 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3887 theorems, 2165 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1791 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1034 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1054 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 336 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -25739,6 +25739,212 @@ Definitions locked: `u00`, `u01`, `u10`, `u11`, `shadow`, `happ`, `brk`, `proc`.
     -(1 - 0) / (1 + 0) = -1 ∧
       Obelisk.Readings.Dynamics.TEq 2 (ObeliskV6.Bridges.UnitaryShadow.shadow c s 0 z)
         (Obelisk.Readings.Dynamics.sym2 (c * c - s * s))
+  ```
+
+### ObeliskV6.Bridges.ManyCells
+`core/ObeliskV6/Bridges/ManyCells.lean`
+Definitions locked: `wordSign`, `symp`, `zeros`, `unit`, `bt`, `a1`, `a2`, `b1`, `b2`, `sympN`, `signN`, `qN`, `addN`, `Mat`, `mmul`, `kron`, `oneCell`, `W`, `smulM`, `sgnI`, `ins`, `isort`, `dedupL`, `sub4`, `isotropic`, `lagrangians`, `a1'`, `b1'`, `GI`, `gadd`, `gmulE`, `GMat`, `gmm`, `gadd'`, `gscale`, `ofInt`, `gI4`, `ipow`, `hW`, `sg`, `fourP`, `gtr`, `bools`, `common`, `firstCol`, `gdet`, `isProduct`.
+- `ObeliskV6.Bridges.ManyCells.commSign_eq_symp` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.commSign_eq_symp (a b a' b' : List Bool) :
+    (ObeliskV6.Bridges.ManyCells.wordSign a b a' b' ^^ ObeliskV6.Bridges.ManyCells.wordSign a' b' a b) =
+      ObeliskV6.Bridges.ManyCells.symp a b a' b'
+  ```
+- `ObeliskV6.Bridges.ManyCells.symp_self` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.symp_self (a b : List Bool) : ObeliskV6.Bridges.ManyCells.symp a b a b = false
+  ```
+- `ObeliskV6.Bridges.ManyCells.symp_comm` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.symp_comm (a b a' b' : List Bool) :
+    ObeliskV6.Bridges.ManyCells.symp a b a' b' = ObeliskV6.Bridges.ManyCells.symp a' b' a b
+  ```
+- `ObeliskV6.Bridges.ManyCells.symp_zeros` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.symp_zeros (n : Nat) (a b : List Bool) :
+    ObeliskV6.Bridges.ManyCells.symp a b (ObeliskV6.Bridges.ManyCells.zeros n) (ObeliskV6.Bridges.ManyCells.zeros n) =
+      false
+  ```
+- `ObeliskV6.Bridges.ManyCells.symp_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.symp_unit (n : Nat) (a b : List Bool) (ha : a.length = n) (hb : b.length = n) (k : Nat) :
+    ObeliskV6.Bridges.ManyCells.symp a b (ObeliskV6.Bridges.ManyCells.zeros n) (ObeliskV6.Bridges.ManyCells.unit n k) =
+        a.getD k false ∧
+      ObeliskV6.Bridges.ManyCells.symp a b (ObeliskV6.Bridges.ManyCells.unit n k) (ObeliskV6.Bridges.ManyCells.zeros n) =
+        b.getD k false
+  ```
+- `ObeliskV6.Bridges.ManyCells.symp_nondegenerate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.symp_nondegenerate (n : Nat) (a b : List Bool) (ha : a.length = n) (hb : b.length = n)
+    (k : Nat) :
+    (a.getD k false = true →
+        ObeliskV6.Bridges.ManyCells.symp a b (ObeliskV6.Bridges.ManyCells.zeros n)
+            (ObeliskV6.Bridges.ManyCells.unit n k) =
+          true) ∧
+      (b.getD k false = true →
+        ObeliskV6.Bridges.ManyCells.symp a b (ObeliskV6.Bridges.ManyCells.unit n k)
+            (ObeliskV6.Bridges.ManyCells.zeros n) =
+          true)
+  ```
+- `ObeliskV6.Bridges.ManyCells.kron_rule` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.kron_rule :
+    ((List.range 16).all fun (v : Nat) =>
+        (List.range 16).all fun (w : Nat) =>
+          ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W v) (ObeliskV6.Bridges.ManyCells.W w) ==
+            ObeliskV6.Bridges.ManyCells.smulM (ObeliskV6.Bridges.ManyCells.sgnI (ObeliskV6.Bridges.ManyCells.signN v w))
+              (ObeliskV6.Bridges.ManyCells.W (ObeliskV6.Bridges.ManyCells.addN v w))) =
+      true
+  ```
+- `ObeliskV6.Bridges.ManyCells.sq_sign` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.sq_sign :
+    ((List.range 16).all fun (v : Nat) =>
+        ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.ManyCells.W v) (ObeliskV6.Bridges.ManyCells.W v) ==
+          ObeliskV6.Bridges.ManyCells.smulM (ObeliskV6.Bridges.ManyCells.sgnI (ObeliskV6.Bridges.ManyCells.qN v))
+            (ObeliskV6.Bridges.ManyCells.W 0)) =
+      true
+  ```
+- `ObeliskV6.Bridges.ManyCells.lagrangian_count` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.lagrangian_count : ObeliskV6.Bridges.ManyCells.lagrangians.length = 15
+  ```
+- `ObeliskV6.Bridges.ManyCells.no_isotropic_eight` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.no_isotropic_eight :
+    ((List.range 16).all fun (x : Nat) =>
+        (List.range 16).all fun (y : Nat) =>
+          (List.range 16).all fun (z : Nat) =>
+            have S :=
+              [0, x, y, z, ObeliskV6.Bridges.ManyCells.addN x y, ObeliskV6.Bridges.ManyCells.addN x z,
+                ObeliskV6.Bridges.ManyCells.addN y z,
+                ObeliskV6.Bridges.ManyCells.addN (ObeliskV6.Bridges.ManyCells.addN x y) z];
+            (ObeliskV6.Bridges.ManyCells.dedupL S).length != 8 || !ObeliskV6.Bridges.ManyCells.isotropic S) =
+      true
+  ```
+- `ObeliskV6.Bridges.ManyCells.isotropic_extends` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.isotropic_extends :
+    ((List.range 16).all fun (v : Nat) =>
+        ObeliskV6.Bridges.ManyCells.lagrangians.any fun (x : List Nat) => x.contains v) =
+      true
+  ```
+- `ObeliskV6.Bridges.ManyCells.bosonic_count` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.bosonic_count :
+    (List.filter (fun (S : List Nat) => S.all fun (v : Nat) => !ObeliskV6.Bridges.ManyCells.qN v)
+            ObeliskV6.Bridges.ManyCells.lagrangians).length =
+        6 ∧
+      (List.filter (fun (S : List Nat) => S.any ObeliskV6.Bridges.ManyCells.qN)
+            ObeliskV6.Bridges.ManyCells.lagrangians).length =
+        9
+  ```
+- `ObeliskV6.Bridges.ManyCells.one_cell` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.one_cell :
+    List.map (fun (x : Nat) => [0, x]) (List.filter (fun (x : Nat) => decide (x ≠ 0)) (List.range 4)) =
+        [[0, 1], [0, 2], [0, 3]] ∧
+      ((List.range 4).all fun (v : Nat) =>
+          (List.range 4).all fun (w : Nat) =>
+            v == 0 || w == 0 || v == w ||
+              ObeliskV6.Bridges.ManyCells.a1' v && ObeliskV6.Bridges.ManyCells.b1' w ^^
+                ObeliskV6.Bridges.ManyCells.b1' v && ObeliskV6.Bridges.ManyCells.a1' w) =
+        true
+  ```
+- `ObeliskV6.Bridges.ManyCells.one_cell_hyperbolic` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.one_cell_hyperbolic :
+    (∀ (a b : Nat), a < 2 → b < 2 → (ObeliskV6.Forms.Hyperbolic.inL 2 1 (a, b) ↔ b = 0)) ∧
+      (∀ (a b : Nat), a < 2 → b < 2 → (ObeliskV6.Forms.Hyperbolic.inL 2 2 (a, b) ↔ a = 0)) ∧
+        List.filter (fun (v : Nat × Nat) => v.fst == v.snd) (ObeliskV6.Forms.allPairs 2) = [(0, 0), (1, 1)]
+  ```
+- `ObeliskV6.Bridges.ManyCells.stabiliser_rank_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.stabiliser_rank_one :
+    (ObeliskV6.Bridges.ManyCells.lagrangians.all fun (L : List Nat) =>
+        ObeliskV6.Bridges.ManyCells.bools.all fun (e : Bool) =>
+          ObeliskV6.Bridges.ManyCells.bools.all fun (e' : Bool) =>
+            ObeliskV6.Bridges.ManyCells.gmm (ObeliskV6.Bridges.ManyCells.fourP L e e')
+                  (ObeliskV6.Bridges.ManyCells.fourP L e e') ==
+                ObeliskV6.Bridges.ManyCells.gscale (4, 0) (ObeliskV6.Bridges.ManyCells.fourP L e e') &&
+              ObeliskV6.Bridges.ManyCells.gtr (ObeliskV6.Bridges.ManyCells.fourP L e e') == (4, 0)) =
+      true
+  ```
+- `ObeliskV6.Bridges.ManyCells.overlap_rule` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.overlap_rule :
+    (ObeliskV6.Bridges.ManyCells.lagrangians.all fun (L : List Nat) =>
+        ObeliskV6.Bridges.ManyCells.lagrangians.all fun (L' : List Nat) =>
+          have m := ObeliskV6.Bridges.ManyCells.common L L';
+          have vals :=
+            List.flatMap
+              (fun (f : Bool) =>
+                List.map
+                  (fun (f' : Bool) =>
+                    ObeliskV6.Bridges.ManyCells.gtr
+                      (ObeliskV6.Bridges.ManyCells.gmm (ObeliskV6.Bridges.ManyCells.fourP L false false)
+                        (ObeliskV6.Bridges.ManyCells.fourP L' f f')))
+                  ObeliskV6.Bridges.ManyCells.bools)
+              ObeliskV6.Bridges.ManyCells.bools;
+          (vals.all fun (z : ObeliskV6.Bridges.ManyCells.GI) => z == (0, 0) || z == ((↑(4 * m) : Int), 0)) &&
+            (List.filter (fun (x : Int × Int) => x != (0, 0)) vals).length * m == 4) =
+      true
+  ```
+- `ObeliskV6.Bridges.ManyCells.product_lagrangians` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.product_lagrangians :
+    (ObeliskV6.Bridges.ManyCells.lagrangians.all fun (L : List Nat) =>
+          ObeliskV6.Bridges.ManyCells.bools.all fun (e : Bool) =>
+            ObeliskV6.Bridges.ManyCells.bools.all fun (e' : Bool) =>
+              (ObeliskV6.Bridges.ManyCells.gdet
+                    (ObeliskV6.Bridges.ManyCells.firstCol (ObeliskV6.Bridges.ManyCells.fourP L e e')) ==
+                  (0, 0)) ==
+                ObeliskV6.Bridges.ManyCells.isProduct L) =
+        true ∧
+      (List.filter ObeliskV6.Bridges.ManyCells.isProduct ObeliskV6.Bridges.ManyCells.lagrangians).length = 9
+  ```
+- `ObeliskV6.Bridges.ManyCells.product_det_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.product_det_zero (u1 u2 w1 w2 : ObeliskV6.Forms.Gauss.GQ) :
+    u1 * w1 * (u2 * w2) - u1 * w2 * (u2 * w1) = 0
+  ```
+- `ObeliskV6.Bridges.ManyCells.det_zero_product` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.det_zero_product (v00 v01 v10 v11 : ObeliskV6.Forms.Gauss.GQ)
+    (h : v00 * v11 - v01 * v10 = 0) (hv : v00 ≠ 0 ∨ v01 ≠ 0 ∨ v10 ≠ 0 ∨ v11 ≠ 0) :
+    ∃ (u1 : ObeliskV6.Forms.Gauss.GQ),
+      ∃ (u2 : ObeliskV6.Forms.Gauss.GQ),
+        ∃ (w1 : ObeliskV6.Forms.Gauss.GQ),
+          ∃ (w2 : ObeliskV6.Forms.Gauss.GQ), v00 = u1 * w1 ∧ v01 = u1 * w2 ∧ v10 = u2 * w1 ∧ v11 = u2 * w2
+  ```
+- `ObeliskV6.Bridges.ManyCells.det_local` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ManyCells.det_local (g11 g12 g21 g22 k11 k12 k21 k22 v00 v01 v10 v11 : ObeliskV6.Forms.Gauss.GQ) :
+    have w00 := g11 * (k11 * v00 + k12 * v01) + g12 * (k11 * v10 + k12 * v11);
+    have w01 := g11 * (k21 * v00 + k22 * v01) + g12 * (k21 * v10 + k22 * v11);
+    have w10 := g21 * (k11 * v00 + k12 * v01) + g22 * (k11 * v10 + k12 * v11);
+    have w11 := g21 * (k21 * v00 + k22 * v01) + g22 * (k21 * v10 + k22 * v11);
+    w00 * w11 - w01 * w10 = (g11 * g22 - g12 * g21) * (k11 * k22 - k12 * k21) * (v00 * v11 - v01 * v10)
   ```
 
 ## Analysis

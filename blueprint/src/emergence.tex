@@ -329,3 +329,29 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \uses{thm:em-herm-parts, thm:em-invariants}
   Stated choice: a point is read with $(x, y, z)$, $r^2 = x^2 + y^2 + z^2$. The remainder has $4\det = (1-h)^2 - r^2$, and the invariants are its signatures as before, now a cone over a sphere; cells are exterior sites whose state lies in the Bloch ball. The real slice is the earlier join; the two contacts become a circle.
 \end{theorem}
+
+\section{Many cells: the gapped boundaries as maximal sets of dualities}
+
+\begin{theorem}[The words on $n$ cells and their form]
+  \label{thm:em-many-words}
+  \lean{ObeliskV6.Bridges.ManyCells.commSign_eq_symp, ObeliskV6.Bridges.ManyCells.symp_self, ObeliskV6.Bridges.ManyCells.symp_comm, ObeliskV6.Bridges.ManyCells.symp_nondegenerate, ObeliskV6.Bridges.ManyCells.kron_rule, ObeliskV6.Bridges.ManyCells.sq_sign}
+  \leanok
+  \uses{thm:em-cocycle}
+  On $n$ cells the one-cell sign applies cell by cell; the sign by which two words fail to commute is $\sum_i (a_i b'_i + b_i a'_i)$, alternating and nondegenerate, for every $n$. For two cells the Kronecker products obey the rule exactly, and a word squares to $(-1)^{\sum a_i b_i}$.
+\end{theorem}
+
+\begin{theorem}[The maximal commuting sets are the Lagrangian subgroups]
+  \label{thm:em-lagrangians}
+  \lean{ObeliskV6.Bridges.ManyCells.lagrangian_count, ObeliskV6.Bridges.ManyCells.no_isotropic_eight, ObeliskV6.Bridges.ManyCells.isotropic_extends, ObeliskV6.Bridges.ManyCells.bosonic_count, ObeliskV6.Bridges.ManyCells.one_cell, ObeliskV6.Bridges.ManyCells.one_cell_hyperbolic}
+  \leanok
+  \uses{thm:em-many-words, thm:count-eq-divisors}
+  For two cells the maximal sets of words that commute pairwise are exactly the 15 Lagrangian subgroups, 6 bosonic and 9 fermionic. For one cell they are the three lines $\langle X\rangle$, $\langle Z\rangle$, $\langle XZ\rangle$: the hyperbolic $L_1$, $L_2$ and the spin Lagrangian, the three boundaries of the degree-5 ladder and the three pairs of the octahedron.
+\end{theorem}
+
+\begin{theorem}[Joint fixed directions and entanglement]
+  \label{thm:em-stabiliser}
+  \lean{ObeliskV6.Bridges.ManyCells.stabiliser_rank_one, ObeliskV6.Bridges.ManyCells.overlap_rule, ObeliskV6.Bridges.ManyCells.product_det_zero, ObeliskV6.Bridges.ManyCells.det_zero_product, ObeliskV6.Bridges.ManyCells.det_local, ObeliskV6.Bridges.ManyCells.product_lagrangians}
+  \leanok
+  \uses{thm:em-lagrangians, thm:em-complex-shared}
+  Each Lagrangian subgroup and choice of signs has exactly one joint fixed direction. Two of them overlap in $0$ or $|L \cap L'|/4$, so different boundaries share no joint fixed direction and meet as much as their common words. A vector of two cells is a product exactly when its coefficient determinant vanishes, a quantity local changes only rescale; the joint fixed directions are products for the 9 product subgroups and entangled for the other 6.
+\end{theorem}

@@ -432,6 +432,48 @@ def cert_hermitian():
           f"sharing one port with commutator nonzero of square zero; the octahedron; ports of J conjugate")
 
 
+def cert_many_cells():
+    """Lean: ObeliskV6.Bridges.ManyCells. Words on n cells: the commutator sign is the symplectic
+    form; Lagrangian subgroups of (Z/2)^(2n) number 3, 15, 135 (= prod (2^i + 1)) for n = 1, 2, 3,
+    and for n = 2, 6 are bosonic (q = sum a_i b_i = 0 throughout) and 9 fermionic."""
+    from itertools import combinations
+    def symp(n, v, w):
+        a, b = v[:n], v[n:]; a2, b2 = w[:n], w[n:]
+        return sum(x * y2 + y * x2 for x, y, x2, y2 in zip(a, b, a2, b2)) % 2
+    def sign(n, v, w):
+        return sum(y * x2 for y, x2 in zip(v[n:], w[:n])) % 2
+    def add(v, w): return tuple((x + y) % 2 for x, y in zip(v, w))
+    counts = []
+    for n in (1, 2, 3):
+        vecs = list(product((0, 1), repeat=2 * n))
+        for v in vecs:
+            assert symp(n, v, v) == 0
+            for w in vecs:
+                assert (sign(n, v, w) + sign(n, w, v)) % 2 == symp(n, v, w)
+            if any(v):
+                assert any(symp(n, v, w) for w in vecs)
+        # Lagrangians: isotropic subgroups of size 2^n, found by spanning.
+        zero = tuple([0] * (2 * n))
+        lag = set()
+        def span(gens):
+            S = {zero}
+            for g in gens:
+                S |= {add(s, g) for s in S}
+            return frozenset(S)
+        for gens in combinations([v for v in vecs if any(v)], n):
+            S = span(gens)
+            if len(S) == 2 ** n and all(symp(n, v, w) == 0 for v in S for w in S):
+                lag.add(S)
+        counts.append(len(lag))
+        if n == 2:
+            q = lambda v: sum(x * y for x, y in zip(v[:2], v[2:])) % 2
+            bos = sum(1 for S in lag if all(q(v) == 0 for v in S))
+            assert bos == 6
+    assert counts == [3, 15, 135]
+    print(f"many cells: commutator sign = symplectic form, alternating and nondegenerate (n = 1, 2, 3); "
+          f"Lagrangian subgroups {counts[0]}, {counts[1]}, {counts[2]}; 6 bosonic and 9 fermionic at n = 2")
+
+
 def main():
     try:
         cert_swaps()
@@ -440,6 +482,7 @@ def main():
         cert_shared_port()
         cert_three()
         cert_hermitian()
+        cert_many_cells()
     except AssertionError as e:
         print("emergence: FAILED", e)
         return 1

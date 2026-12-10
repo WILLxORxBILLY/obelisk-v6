@@ -126,3 +126,4 @@ import ObeliskV6.Bridges.LadderSurface
 import ObeliskV6.Cited.OneFormDefects
 import ObeliskV6.Bridges.OneFormSandwich
 import ObeliskV6.Bridges.UnitaryShadow
+import ObeliskV6.Bridges.ManyCells

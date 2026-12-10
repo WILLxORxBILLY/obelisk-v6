@@ -239,6 +239,15 @@ says the same.
   `s` off the real slice (loxodromic changes) as a field of its own; the circle of contacts as the
   locus a cell is wired to.
 
+- **Many cells.** On `n` cells the words of the two dualities commute exactly when the symplectic
+  form `Σ (aᵢb'ᵢ + bᵢa'ᵢ)` vanishes (every `n`); for two cells the maximal commuting sets are exactly
+  the 15 Lagrangian subgroups (6 bosonic, 9 fermionic), for one cell the three lines
+  `⟨X⟩, ⟨Z⟩, ⟨XZ⟩` (`L₁`, `L₂` and the spin Lagrangian). Each has one joint fixed direction per sign
+  choice; two overlap in `|L ∩ L'|/4` or `0`; the 6 subgroups mixing the cells have entangled joint
+  fixed directions (`Bridges.ManyCells`). **Next:** `n` cells in Lean beyond the form (the count
+  `Π (2^i + 1)` is in the engine for `n ≤ 3`); the joint fixed directions as the boundary states of
+  the sandwich, and the Ramond sign on them.
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket
