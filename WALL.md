@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4292 theorems, 2459 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4310 theorems, 2466 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1325 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1343 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 421 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -29220,6 +29220,135 @@ Definitions locked: `frame`, `Sg`, `Tg`, `negI`.
             (ObeliskV6.Bridges.Information.TestLadder.Sg.mul ObeliskV6.Bridges.Information.TestLadder.Tg)).mul
         (ObeliskV6.Bridges.Information.TestLadder.Sg.mul ObeliskV6.Bridges.Information.TestLadder.Tg) =
       ObeliskV6.Bridges.Information.TestLadder.negI
+  ```
+
+### ObeliskV6.Bridges.ModularCover
+`core/ObeliskV6/Bridges/ModularCover.lean`
+Definitions locked: `negT`, `T`, `Ti`, `U`, `Ui`, `Gen`, `detI`.
+- `ObeliskV6.Bridges.ModularCover.lifts_same_ports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.lifts_same_ports (P Q : Rat × Rat) (u w : Rat) :
+    (ObeliskV6.Bridges.ModularCover.negT (ObeliskV6.Forms.PortCrossRatio.portElt P Q)).fixPoly u w = 0 ↔
+      (ObeliskV6.Forms.PortCrossRatio.portElt P Q).fixPoly u w = 0
+  ```
+- `ObeliskV6.Bridges.ModularCover.lifts_order_ports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.lifts_order_ports (P Q : Rat × Rat) :
+    (ObeliskV6.Bridges.ModularCover.negT (ObeliskV6.Forms.PortCrossRatio.portElt P Q)).app P.fst P.snd =
+        (-(ObeliskV6.Forms.HarmonicQuadruple.bracket P Q / 2) * P.fst,
+          -(ObeliskV6.Forms.HarmonicQuadruple.bracket P Q / 2) * P.snd) ∧
+      (ObeliskV6.Bridges.ModularCover.negT (ObeliskV6.Forms.PortCrossRatio.portElt P Q)).app Q.fst Q.snd =
+        (ObeliskV6.Forms.HarmonicQuadruple.bracket P Q / 2 * Q.fst,
+          ObeliskV6.Forms.HarmonicQuadruple.bracket P Q / 2 * Q.snd)
+  ```
+- `ObeliskV6.Bridges.ModularCover.lifts_same_response` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.lifts_same_response (P Q R : Rat × Rat) :
+    (ObeliskV6.Bridges.ModularCover.negT (ObeliskV6.Forms.PortCrossRatio.portElt P Q)).app R.fst R.snd =
+        (-(ObeliskV6.Forms.HarmonicResponse.respond P Q R).fst, -(ObeliskV6.Forms.HarmonicResponse.respond P Q R).snd) ∧
+      ObeliskV6.Forms.HarmonicResponse.respond Q P R = ObeliskV6.Forms.HarmonicResponse.respond P Q R
+  ```
+- `ObeliskV6.Bridges.ModularCover.lift_law_one_bit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.lift_law_one_bit :
+    (ObeliskV6.Bridges.Information.OneBit.lsum [-1, 1] fun (u : Rat) =>
+        (if u = -1 then 1 / 2 else 1 - 1 / 2) * if u = -1 then 1 / 2 else 1 - 1 / 2) =
+      1 / 2
+  ```
+- `ObeliskV6.Bridges.ModularCover.exchange_fixes_harmonic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.exchange_fixes_harmonic (u : Rat) (h0 : u ≠ 0) (h : u = u⁻¹) :
+    (u = 1 ∨ u = -1) ∧ -1 = (-1)⁻¹
+  ```
+- `ObeliskV6.Bridges.ModularCover.T_Ti` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.T_Ti (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Int) :
+    ObeliskV6.Bridges.ModularCover.Ti.mul (ObeliskV6.Bridges.ModularCover.T.mul M) = M
+  ```
+- `ObeliskV6.Bridges.ModularCover.Ti_T` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.Ti_T (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Int) :
+    ObeliskV6.Bridges.ModularCover.T.mul (ObeliskV6.Bridges.ModularCover.Ti.mul M) = M
+  ```
+- `ObeliskV6.Bridges.ModularCover.U_Ui` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.U_Ui (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Int) :
+    ObeliskV6.Bridges.ModularCover.Ui.mul (ObeliskV6.Bridges.ModularCover.U.mul M) = M
+  ```
+- `ObeliskV6.Bridges.ModularCover.Ui_U` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.Ui_U (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Int) :
+    ObeliskV6.Bridges.ModularCover.U.mul (ObeliskV6.Bridges.ModularCover.Ui.mul M) = M
+  ```
+- `ObeliskV6.Bridges.ModularCover.gen_of_T` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.gen_of_T (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Int)
+    (h : ObeliskV6.Bridges.ModularCover.Gen (ObeliskV6.Bridges.ModularCover.T.mul M)) :
+    ObeliskV6.Bridges.ModularCover.Gen M
+  ```
+- `ObeliskV6.Bridges.ModularCover.gen_of_Ti` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.gen_of_Ti (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Int)
+    (h : ObeliskV6.Bridges.ModularCover.Gen (ObeliskV6.Bridges.ModularCover.Ti.mul M)) :
+    ObeliskV6.Bridges.ModularCover.Gen M
+  ```
+- `ObeliskV6.Bridges.ModularCover.gen_of_U` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.gen_of_U (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Int)
+    (h : ObeliskV6.Bridges.ModularCover.Gen (ObeliskV6.Bridges.ModularCover.U.mul M)) :
+    ObeliskV6.Bridges.ModularCover.Gen M
+  ```
+- `ObeliskV6.Bridges.ModularCover.gen_of_Ui` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.gen_of_Ui (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Int)
+    (h : ObeliskV6.Bridges.ModularCover.Gen (ObeliskV6.Bridges.ModularCover.Ui.mul M)) :
+    ObeliskV6.Bridges.ModularCover.Gen M
+  ```
+- `ObeliskV6.Bridges.ModularCover.unit_int` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.unit_int {a d : Int} (h : a * d = 1) : a = 1 ∨ a = -1
+  ```
+- `ObeliskV6.Bridges.ModularCover.gen_Tpow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.gen_Tpow (k : Int) :
+    ObeliskV6.Bridges.ModularCover.Gen { a := 1, b := k, c := 0, d := 1 }
+  ```
+- `ObeliskV6.Bridges.ModularCover.gen_negTpow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.gen_negTpow (k : Int) :
+    ObeliskV6.Bridges.ModularCover.Gen { a := -1, b := k, c := 0, d := -1 }
+  ```
+- `ObeliskV6.Bridges.ModularCover.generate_SL2Z` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.generate_SL2Z (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Int)
+    (hM : ObeliskV6.Bridges.ModularCover.detI M = 1) : ObeliskV6.Bridges.ModularCover.Gen M
+  ```
+- `ObeliskV6.Bridges.ModularCover.S_is_dual` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ModularCover.S_is_dual :
+    (ObeliskV6.Bridges.ModularCover.T.mul ObeliskV6.Bridges.ModularCover.Ui).mul ObeliskV6.Bridges.ModularCover.T =
+        { a := 0, b := 1, c := -1, d := 0 } ∧
+      ((ObeliskV6.Bridges.ModularCover.T.mul ObeliskV6.Bridges.ModularCover.Ui).mul ObeliskV6.Bridges.ModularCover.T).mul
+          ObeliskV6.Bridges.DualityResponse.mXZ =
+        ObeliskV6.Forms.HarmonicQuadruple.M2.one
   ```
 
 ## Analysis

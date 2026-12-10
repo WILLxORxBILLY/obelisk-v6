@@ -166,3 +166,4 @@ import ObeliskV6.Bridges.Games.GHZ
 import ObeliskV6.Bridges.Games.MagicSquare
 import ObeliskV6.Analysis.Information.OneBitApprox
 import ObeliskV6.Bridges.Information.TestLadder
+import ObeliskV6.Bridges.ModularCover

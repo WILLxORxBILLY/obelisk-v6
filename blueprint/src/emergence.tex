@@ -397,3 +397,11 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \uses{thm:em-von-staudt, thm:em-harmonic-response}
   In a response system below one bit (every law symmetric under $u \mapsto u^{-1}$, collision probability above $\tfrac12$, leaving the probe not a majority) the majority response of every pair and probe is the harmonic conjugate, the response of the exterior element with those ports. A bijection of directions carrying the majority responses of one such system to those of another is projective, with a matrix of either sign of determinant: the group is $\mathrm{PGL}(2, \mathbb{Q})$ with orientation reversal, which the symmetry of each law already uses.
 \end{theorem}
+
+\begin{theorem}[One bit from the two lifts; the modular group from two boundary flows]
+  \label{thm:em-modular-cover}
+  \lean{ObeliskV6.Bridges.ModularCover.lifts_same_ports, ObeliskV6.Bridges.ModularCover.lifts_order_ports, ObeliskV6.Bridges.ModularCover.lifts_same_response, ObeliskV6.Bridges.ModularCover.lift_law_one_bit, ObeliskV6.Bridges.ModularCover.exchange_fixes_harmonic, ObeliskV6.Bridges.ModularCover.generate_SL2Z, ObeliskV6.Bridges.ModularCover.S_is_dual}
+  \leanok
+  \uses{thm:em-boundary-response, thm:em-majority}
+  An exterior element and its negative have the same ports in opposite order and the same response; an even choice between them has collision probability exactly $\tfrac12$, the one-bit threshold, and the label exchange fixes exactly the multipliers $\pm 1$, the harmonic one being $-1$. Every integer matrix of determinant $1$ is a product of the boundary flows $T = I + N_1$, $U = I + N_2$ and their inverses, and $S = T U^{-1} T$ is the inverse of the interior generator $XZ$ of the duality response.
+\end{theorem}

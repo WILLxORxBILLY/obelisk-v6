@@ -214,6 +214,7 @@ import Guardrails.ObeliskV6.Bridges.Majority
 import Guardrails.ObeliskV6.Bridges.ManyCells
 import Guardrails.ObeliskV6.Bridges.Meridian
 import Guardrails.ObeliskV6.Bridges.MirrorFusion
+import Guardrails.ObeliskV6.Bridges.ModularCover
 import Guardrails.ObeliskV6.Bridges.OneFormSandwich
 import Guardrails.ObeliskV6.Bridges.PermanentBridge
 import Guardrails.ObeliskV6.Bridges.PlanarCode

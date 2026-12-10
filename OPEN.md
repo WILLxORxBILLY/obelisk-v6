@@ -269,8 +269,10 @@ says the same.
   `{0, 1, ∞}` give `−1, 2, 1/2` (`Forms.BoundaryResponse`). The majority theorem is built on the
   Information lane's one-bit theorem (`Bridges.Majority.majority_theorem`): two systems below one
   bit whose majority responses correspond by a bijection are related by a projective map.
-  **Next:** that `T`, `U` generate `SL(2, ℤ)`, and the join to the
-  Sandwich lane's duality group.
+  `T`, `U` generate `SL(2, ℤ)`, `S = T U⁻¹ T` is the inverse of
+  `DualityResponse`'s `XZ`, and the two lifts `±A` give the one-bit law (`Bridges.ModularCover`).
+  **Next:** the Farey tessellation as a whole (its symmetry group), and the Möbius band of
+  unordered port pairs as a topological statement.
 
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
