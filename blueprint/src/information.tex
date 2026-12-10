@@ -323,3 +323,11 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \uses{thm:inf-one-bit-clifford}
   In any ring whose $-$ corners are finite, the equalities $P_i U_j P_i = 0$ ($i < j$) together with $Q_0 U_1 Q_0 = 0$ force $U_iU_j + U_jU_i = 0$ for every pair, every port is balanced, and $(\sum c_i U_i)^2 = \sum c_i^2$. Without the seed's second sector this fails: $U = \operatorname{diag}(1,-1,-1)$, $V = X \oplus (-1)$.
 \end{theorem}
+
+\begin{theorem}[A fair and private port adds one bit at every integer Rényi order]
+  \label{thm:inf-renyi-factor}
+  \lean{ObeliskV6.Analysis.Information.RenyiFactor.corner_pow, ObeliskV6.Analysis.Information.RenyiFactor.compl_half, ObeliskV6.Analysis.Information.RenyiFactor.orth_pow, ObeliskV6.Analysis.Information.RenyiFactor.trace_pow, ObeliskV6.Analysis.Information.RenyiFactor.renyi_gain, ObeliskV6.Analysis.Information.RenyiFactor.tsallis_affine}
+  \leanok
+  \uses{thm:inf-one-bit-clifford}
+  If $PQP = \tfrac12 P$ and $\rho$ is supported on $P$, then $(Q\rho Q)^{k+1} = 2^{-k} Q\rho^{k+1}Q$ and $\operatorname{tr} N(\rho)^\alpha = 2^{1-\alpha}\operatorname{tr}\rho^\alpha$ for every integer $\alpha \ge 1$, so every integer-order Rényi entropy rises by exactly $\log 2$ and the Tsallis entropy changes affinely.
+\end{theorem}

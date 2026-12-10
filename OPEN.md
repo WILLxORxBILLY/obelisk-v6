@@ -1255,6 +1255,14 @@ Proved:
   `(Σ cᵢUᵢ)² = Σ cᵢ²` (`square_law`). Its witness `untested_sector_witness` shows the seed's second
   sector is needed. Still to build: the von Neumann form with a general faithful state
   (`ΔS = H(B) − I(R; B)`), finiteness of the matrix corners as a theorem, and `2^{⌊n/2⌋} | dim H`.
+- **One bit at every Rényi order** (`Analysis.Information.RenyiFactor`, branch-gaps item 65 at
+  integer orders). If the next port is fair and private on a sector (`PQP = ½P`), then for every
+  state `ρ` on the sector, faithful or not, `(QρQ)^{k+1} = 2^{−k} Qρ^{k+1}Q` and
+  `tr N(ρ)^α = 2^{1−α} tr ρ^α` for every integer `α ≥ 1`. So every integer-order Rényi entropy
+  rises by exactly `log 2`, the purity halves, and the Tsallis entropy changes affinely. All
+  integer moments of `N(ρ)` are those of `½I₂ ⊗ ρ`, so the von Neumann gain is one bit and the rank
+  doubles; that moments determine the spectrum is stated, not formalised. Still open: non-integer
+  orders, the faithful converse in von Neumann form, and the `1 − 1/r` witness.
 - **What this gives of a Jacobson-type step, and what is missing.** In hand: entropy proportional to
   area, exactly and on every number of cells (half the crossing words); the first law `δS = δ⟨K⟩`
   with `K` the modular Hamiltonian; a light cone from the interior generator
