@@ -3,6 +3,10 @@ import ObeliskV6.Bridges.Meridian
 import ObeliskV6.Bridges.Exchange
 import ObeliskV6.Bridges.CellKernel
 import ObeliskV6.Bridges.PermanentBridge
+import ObeliskV6.Bridges.MirrorFusion
+import ObeliskV6.Bridges.FusionRings
+import ObeliskV6.Bridges.KramersWannierSeams
+import ObeliskV6.Bridges.TwoCategory
 
 /-! # Guardrails for the layer `Bridges`. See `Guardrails.lean` for the rules. -/
 
@@ -849,3 +853,475 @@ info: ObeliskV6.Bridges.PermanentBridge.perm_border_tables (m : Nat) (T : Nat �
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.PermanentBridge.perm_border_tables
+
+/-! ## ObeliskV6.Bridges.MirrorFusion — `ObeliskV6/Bridges/MirrorFusion.lean` -/
+
+/--
+info: def ObeliskV6.Bridges.MirrorFusion.T : Obelisk.MeridianSymmetry.Sym →
+  (Obelisk.MeridianSymmetry.Plane → Int) → Obelisk.MeridianSymmetry.Plane → Int :=
+fun (g : Obelisk.MeridianSymmetry.Sym) (f : Obelisk.MeridianSymmetry.Plane → Int)
+    (p : Obelisk.MeridianSymmetry.Plane) =>
+  f (Obelisk.MeridianSymmetry.act g p)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.MirrorFusion.T
+
+/--
+info: def ObeliskV6.Bridges.MirrorFusion.HalfTurnEven : (Obelisk.MeridianSymmetry.Plane → Int) → Prop :=
+fun (f : Obelisk.MeridianSymmetry.Plane → Int) =>
+  ∀ (p : Obelisk.MeridianSymmetry.Plane), f (Obelisk.MeridianSymmetry.act Obelisk.MeridianSymmetry.sy p) = f p
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.MirrorFusion.HalfTurnEven
+
+/--
+info: def ObeliskV6.Bridges.MirrorFusion.L : (Obelisk.MeridianSymmetry.Plane → Int) → Obelisk.MeridianSymmetry.Plane → Int :=
+fun (f : Obelisk.MeridianSymmetry.Plane → Int) (p : Obelisk.MeridianSymmetry.Plane) =>
+  f (Obelisk.MeridianSymmetry.act Obelisk.MeridianSymmetry.s1 p) +
+    f (Obelisk.MeridianSymmetry.act (Obelisk.MeridianSymmetry.s1.mul Obelisk.MeridianSymmetry.sy) p)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.MirrorFusion.L
+
+/--
+info: 'ObeliskV6.Bridges.MirrorFusion.L_apply' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorFusion.L_apply
+
+/--
+info: ObeliskV6.Bridges.MirrorFusion.L_apply (f : Obelisk.MeridianSymmetry.Plane → Int) (x y : Int) :
+  ObeliskV6.Bridges.MirrorFusion.L f { x := x, y := y } = f { x := y, y := x } + f { x := -y, y := x }
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorFusion.L_apply
+
+/--
+info: 'ObeliskV6.Bridges.MirrorFusion.even_apply' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorFusion.even_apply
+
+/--
+info: ObeliskV6.Bridges.MirrorFusion.even_apply {f : Obelisk.MeridianSymmetry.Plane → Int}
+  (hf : ObeliskV6.Bridges.MirrorFusion.HalfTurnEven f) (a b : Int) : f { x := a, y := -b } = f { x := a, y := b }
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorFusion.even_apply
+
+/--
+info: 'ObeliskV6.Bridges.MirrorFusion.mirror_square' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorFusion.mirror_square
+
+/--
+info: ObeliskV6.Bridges.MirrorFusion.mirror_square (f : Obelisk.MeridianSymmetry.Plane → Int)
+  (hf : ObeliskV6.Bridges.MirrorFusion.HalfTurnEven f) (p : Obelisk.MeridianSymmetry.Plane) :
+  ObeliskV6.Bridges.MirrorFusion.L (ObeliskV6.Bridges.MirrorFusion.L f) p =
+    2 * (f p + ObeliskV6.Bridges.MirrorFusion.T Obelisk.MeridianSymmetry.sx f p)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorFusion.mirror_square
+
+/--
+info: 'ObeliskV6.Bridges.MirrorFusion.mirror_absorbs' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorFusion.mirror_absorbs
+
+/--
+info: ObeliskV6.Bridges.MirrorFusion.mirror_absorbs (f : Obelisk.MeridianSymmetry.Plane → Int)
+  (hf : ObeliskV6.Bridges.MirrorFusion.HalfTurnEven f) (p : Obelisk.MeridianSymmetry.Plane) :
+  ObeliskV6.Bridges.MirrorFusion.T Obelisk.MeridianSymmetry.sx (ObeliskV6.Bridges.MirrorFusion.L f) p =
+      ObeliskV6.Bridges.MirrorFusion.L f p ∧
+    ObeliskV6.Bridges.MirrorFusion.L (ObeliskV6.Bridges.MirrorFusion.T Obelisk.MeridianSymmetry.sx f) p =
+      ObeliskV6.Bridges.MirrorFusion.L f p
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorFusion.mirror_absorbs
+
+/--
+info: def ObeliskV6.Bridges.MirrorFusion.rho : Nat →
+  (Obelisk.MeridianSymmetry.Plane → Int) → Obelisk.MeridianSymmetry.Plane → Int :=
+fun (x : Nat) =>
+  match (motive := Nat → (Obelisk.MeridianSymmetry.Plane → Int) → Obelisk.MeridianSymmetry.Plane → Int) x with
+  | 0 => fun (f : Obelisk.MeridianSymmetry.Plane → Int) => f
+  | 1 => ObeliskV6.Bridges.MirrorFusion.T Obelisk.MeridianSymmetry.sx
+  | 2 => ObeliskV6.Bridges.MirrorFusion.T Obelisk.MeridianSymmetry.sy
+  | 3 => ObeliskV6.Bridges.MirrorFusion.T Obelisk.MeridianSymmetry.c
+  | x => ObeliskV6.Bridges.MirrorFusion.L
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.MirrorFusion.rho
+
+/--
+info: def ObeliskV6.Bridges.MirrorFusion.fuse : Nat →
+  Nat → (Obelisk.MeridianSymmetry.Plane → Int) → Obelisk.MeridianSymmetry.Plane → Int :=
+fun (i j : Nat) (f : Obelisk.MeridianSymmetry.Plane → Int) (p : Obelisk.MeridianSymmetry.Plane) =>
+  (↑(ObeliskV6.Fusion.tyKlein.N i j 0) : Int) * ObeliskV6.Bridges.MirrorFusion.rho 0 f p +
+          (↑(ObeliskV6.Fusion.tyKlein.N i j 1) : Int) * ObeliskV6.Bridges.MirrorFusion.rho 1 f p +
+        (↑(ObeliskV6.Fusion.tyKlein.N i j 2) : Int) * ObeliskV6.Bridges.MirrorFusion.rho 2 f p +
+      (↑(ObeliskV6.Fusion.tyKlein.N i j 3) : Int) * ObeliskV6.Bridges.MirrorFusion.rho 3 f p +
+    (↑(ObeliskV6.Fusion.tyKlein.N i j 4) : Int) * ObeliskV6.Bridges.MirrorFusion.rho 4 f p
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.MirrorFusion.fuse
+
+/--
+info: 'ObeliskV6.Bridges.MirrorFusion.rho_even' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorFusion.rho_even
+
+/--
+info: ObeliskV6.Bridges.MirrorFusion.rho_even (i : Nat) (f : Obelisk.MeridianSymmetry.Plane → Int)
+  (hf : ObeliskV6.Bridges.MirrorFusion.HalfTurnEven f) :
+  ObeliskV6.Bridges.MirrorFusion.HalfTurnEven (ObeliskV6.Bridges.MirrorFusion.rho i f)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorFusion.rho_even
+
+/--
+info: 'ObeliskV6.Bridges.MirrorFusion.rep_D4' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorFusion.rep_D4
+
+/--
+info: ObeliskV6.Bridges.MirrorFusion.rep_D4 (f : Obelisk.MeridianSymmetry.Plane → Int)
+  (hf : ObeliskV6.Bridges.MirrorFusion.HalfTurnEven f) (p : Obelisk.MeridianSymmetry.Plane) (i : Nat) :
+  i < 5 →
+    ∀ (j : Nat),
+      j < 5 →
+        ObeliskV6.Bridges.MirrorFusion.rho i (ObeliskV6.Bridges.MirrorFusion.rho j f) p =
+          ObeliskV6.Bridges.MirrorFusion.fuse i j f p
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorFusion.rep_D4
+
+/--
+info: 'ObeliskV6.Bridges.MirrorFusion.mirror_not_invertible' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorFusion.mirror_not_invertible
+
+/--
+info: ObeliskV6.Bridges.MirrorFusion.mirror_not_invertible :
+  ¬ObeliskV6.Fusion.tyKlein.Invertible 4 ∧ ObeliskV6.Fusion.tyKlein.outcomes 4 4 = 4
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorFusion.mirror_not_invertible
+
+/--
+info: 'ObeliskV6.Bridges.MirrorFusion.one_branch_below_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorFusion.one_branch_below_A
+
+/--
+info: ObeliskV6.Bridges.MirrorFusion.one_branch_below_A (x y : Int) (hy : y ≠ 0) :
+  (Obelisk.MeridianSymmetry.act Obelisk.MeridianSymmetry.s1 { x := x, y := y }).x > 0 ∧
+      ¬(Obelisk.MeridianSymmetry.act (Obelisk.MeridianSymmetry.s1.mul Obelisk.MeridianSymmetry.sy)
+              { x := x, y := y }).x >
+          0 ∨
+    ¬(Obelisk.MeridianSymmetry.act Obelisk.MeridianSymmetry.s1 { x := x, y := y }).x > 0 ∧
+      (Obelisk.MeridianSymmetry.act (Obelisk.MeridianSymmetry.s1.mul Obelisk.MeridianSymmetry.sy)
+            { x := x, y := y }).x >
+        0
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorFusion.one_branch_below_A
+
+/-! ## ObeliskV6.Bridges.FusionRings — `ObeliskV6/Bridges/FusionRings.lean` -/
+
+/--
+info: def ObeliskV6.Bridges.FusionRings.toRules : ObeliskV6.Fusion.FusionRing → Obelisk.Sandwich.FusionRules :=
+fun (F : ObeliskV6.Fusion.FusionRing) => { rank := F.size - 1, N := F.N, dual := F.dual, unit_once := ⋯ }
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.FusionRings.toRules
+
+/--
+info: 'ObeliskV6.Bridges.FusionRings.sumBelow_eq_sumTo' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.FusionRings.sumBelow_eq_sumTo
+
+/--
+info: ObeliskV6.Bridges.FusionRings.sumBelow_eq_sumTo (g : Nat → Nat) (m : Nat) :
+  Obelisk.Sandwich.sumBelow g m = ObeliskV6.Fusion.sumTo g m
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.FusionRings.sumBelow_eq_sumTo
+
+/--
+info: 'ObeliskV6.Bridges.FusionRings.pairingDim_eq_one_iff_invertible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.FusionRings.pairingDim_eq_one_iff_invertible
+
+/--
+info: ObeliskV6.Bridges.FusionRings.pairingDim_eq_one_iff_invertible (F : ObeliskV6.Fusion.FusionRing) {a : Nat}
+  (ha : a < F.size) : (ObeliskV6.Bridges.FusionRings.toRules F).pairingDim a = 1 ↔ F.Invertible a
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.FusionRings.pairingDim_eq_one_iff_invertible
+
+/--
+info: def ObeliskV6.Bridges.FusionRings.swapLabel : Nat → Nat :=
+fun (x : Nat) =>
+  match x with
+  | 1 => 2
+  | 2 => 1
+  | a => a
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.FusionRings.swapLabel
+
+/--
+info: 'ObeliskV6.Bridges.FusionRings.ising_two_encodings' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.FusionRings.ising_two_encodings
+
+/--
+info: ObeliskV6.Bridges.FusionRings.ising_two_encodings (a : Nat) :
+  a < 3 →
+    ∀ (b : Nat),
+      b < 3 →
+        ∀ (c : Nat),
+          c < 3 →
+            Obelisk.Sandwich.ising.N a b c =
+              ObeliskV6.Fusion.ising.N (ObeliskV6.Bridges.FusionRings.swapLabel a)
+                (ObeliskV6.Bridges.FusionRings.swapLabel b) (ObeliskV6.Bridges.FusionRings.swapLabel c)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.FusionRings.ising_two_encodings
+
+/-! ## ObeliskV6.Bridges.KramersWannierSeams — `ObeliskV6/Bridges/KramersWannierSeams.lean` -/
+
+/--
+info: def ObeliskV6.Bridges.KramersWannierSeams.Z : (Nat → Bool) → Nat → Bool :=
+fun (X : Nat → Bool) (x : Nat) => Nat.brecOn x (ObeliskV6.Bridges.KramersWannierSeams.Z._f X)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.KramersWannierSeams.Z
+
+/--
+info: def ObeliskV6.Bridges.KramersWannierSeams.U : (Nat → Bool) → Nat → Nat → Bool :=
+fun (X : Nat → Bool) (a b : Nat) =>
+  ObeliskV6.Bridges.KramersWannierSeams.Z X a ^^ ObeliskV6.Bridges.KramersWannierSeams.Z X b
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.KramersWannierSeams.U
+
+/--
+info: 'ObeliskV6.Bridges.KramersWannierSeams.seam_is_coboundary' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KramersWannierSeams.seam_is_coboundary
+
+/--
+info: ObeliskV6.Bridges.KramersWannierSeams.seam_is_coboundary (X : Nat → Bool) (i : Nat) :
+  X i = (ObeliskV6.Bridges.KramersWannierSeams.Z X i ^^ ObeliskV6.Bridges.KramersWannierSeams.Z X (i + 1))
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KramersWannierSeams.seam_is_coboundary
+
+/--
+info: def ObeliskV6.Bridges.KramersWannierSeams.seamXor : (Nat → Bool) → Nat → Nat → Bool :=
+fun (X : Nat → Bool) (a x : Nat) => Nat.brecOn x (ObeliskV6.Bridges.KramersWannierSeams.seamXor._f X a)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.KramersWannierSeams.seamXor
+
+/--
+info: 'ObeliskV6.Bridges.KramersWannierSeams.interval_endpoints' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KramersWannierSeams.interval_endpoints
+
+/--
+info: ObeliskV6.Bridges.KramersWannierSeams.interval_endpoints (X : Nat → Bool) (a m : Nat) :
+  ObeliskV6.Bridges.KramersWannierSeams.seamXor X a m =
+    (ObeliskV6.Bridges.KramersWannierSeams.Z X a ^^ ObeliskV6.Bridges.KramersWannierSeams.Z X (a + m))
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KramersWannierSeams.interval_endpoints
+
+/--
+info: 'ObeliskV6.Bridges.KramersWannierSeams.interval_field_flat' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KramersWannierSeams.interval_field_flat
+
+/--
+info: ObeliskV6.Bridges.KramersWannierSeams.interval_field_flat (X : Nat → Bool) (n i j k : Nat) :
+  i < n →
+    j < n →
+      k < n →
+        (ObeliskV6.Bridges.KramersWannierSeams.U X i j ^^ ObeliskV6.Bridges.KramersWannierSeams.U X j k ^^
+            ObeliskV6.Bridges.KramersWannierSeams.U X k i) =
+          false
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KramersWannierSeams.interval_field_flat
+
+/--
+info: 'ObeliskV6.Bridges.KramersWannierSeams.interval_field_coboundary' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KramersWannierSeams.interval_field_coboundary
+
+/--
+info: ObeliskV6.Bridges.KramersWannierSeams.interval_field_coboundary (X : Nat → Bool) (n : Nat) :
+  ∃ (v : Nat → Bool), ∀ (i j : Nat), i < n → j < n → ObeliskV6.Bridges.KramersWannierSeams.U X i j = (v i ^^ v j)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KramersWannierSeams.interval_field_coboundary
+
+/--
+info: 'ObeliskV6.Bridges.KramersWannierSeams.seam_of_prefix' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KramersWannierSeams.seam_of_prefix
+
+/--
+info: ObeliskV6.Bridges.KramersWannierSeams.seam_of_prefix (X Y : Nat → Bool)
+  (h : ∀ (j : Nat), ObeliskV6.Bridges.KramersWannierSeams.Z X j = ObeliskV6.Bridges.KramersWannierSeams.Z Y j)
+  (i : Nat) : X i = Y i
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KramersWannierSeams.seam_of_prefix
+
+/--
+info: 'ObeliskV6.Bridges.KramersWannierSeams.prefix_injective' depends on axioms: [Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KramersWannierSeams.prefix_injective
+
+/--
+info: ObeliskV6.Bridges.KramersWannierSeams.prefix_injective (X Y : Nat → Bool)
+  (h : ObeliskV6.Bridges.KramersWannierSeams.Z X = ObeliskV6.Bridges.KramersWannierSeams.Z Y) : X = Y
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KramersWannierSeams.prefix_injective
+
+/--
+info: 'ObeliskV6.Bridges.KramersWannierSeams.prefix_surjective' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KramersWannierSeams.prefix_surjective
+
+/--
+info: ObeliskV6.Bridges.KramersWannierSeams.prefix_surjective (W : Nat → Bool) (h0 : W 0 = false) (j : Nat) :
+  ObeliskV6.Bridges.KramersWannierSeams.Z (fun (i : Nat) => W i ^^ W (i + 1)) j = W j
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KramersWannierSeams.prefix_surjective
+
+/--
+info: def ObeliskV6.Bridges.KramersWannierSeams.Xop : Nat → Nat → Nat → Int :=
+fun (j s' s : Nat) => if s' = s ^^^ 2 ^ j then 1 else 0
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.KramersWannierSeams.Xop
+
+/--
+info: def ObeliskV6.Bridges.KramersWannierSeams.ZZop : Nat → Nat → Nat → Nat → Int :=
+fun (N j s' s : Nat) =>
+  if s' = s then
+    if (ObeliskV6.Fusion.KramersWannier.bit s j + ObeliskV6.Fusion.KramersWannier.bit s ((j + 1) % N)) % 2 = 0 then 1
+    else -1
+  else 0
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.KramersWannierSeams.ZZop
+
+/--
+info: 'ObeliskV6.Bridges.KramersWannierSeams.intertwine_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KramersWannierSeams.intertwine_three
+
+/--
+info: ObeliskV6.Bridges.KramersWannierSeams.intertwine_three :
+  ((List.range 3).all fun (j : Nat) =>
+      ObeliskV6.Fusion.KramersWannier.allEq 8
+        (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+          (ObeliskV6.Fusion.KramersWannier.D 3))
+        (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+          (ObeliskV6.Bridges.KramersWannierSeams.ZZop 3 j))) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KramersWannierSeams.intertwine_three
+
+/--
+info: 'ObeliskV6.Bridges.KramersWannierSeams.intertwine_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KramersWannierSeams.intertwine_four
+
+/--
+info: ObeliskV6.Bridges.KramersWannierSeams.intertwine_four :
+  ((List.range 4).all fun (j : Nat) =>
+      ObeliskV6.Fusion.KramersWannier.allEq 16
+        (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+          (ObeliskV6.Fusion.KramersWannier.D 4))
+        (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+          (ObeliskV6.Bridges.KramersWannierSeams.ZZop 4 j))) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KramersWannierSeams.intertwine_four
+
+/-! ## ObeliskV6.Bridges.TwoCategory — `ObeliskV6/Bridges/TwoCategory.lean` -/
+
+/--
+info: def ObeliskV6.Bridges.TwoCategory.cosetLabels : List Obelisk.MeridianSymmetry.Coset :=
+(List.map Obelisk.MeridianSymmetry.coset Obelisk.MeridianSymmetry.elts).eraseDups
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.TwoCategory.cosetLabels
+
+/--
+info: 'ObeliskV6.Bridges.TwoCategory.double_coset_count' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.TwoCategory.double_coset_count
+
+/--
+info: ObeliskV6.Bridges.TwoCategory.double_coset_count : ObeliskV6.Bridges.TwoCategory.cosetLabels.length = 3
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.TwoCategory.double_coset_count
+
+/--
+info: 'ObeliskV6.Bridges.TwoCategory.meridian_components' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.TwoCategory.meridian_components
+
+/--
+info: ObeliskV6.Bridges.TwoCategory.meridian_components (components : Nat)
+  (hE : ObeliskV6.Cited.FusionTwo.CorollaryE components ObeliskV6.Bridges.TwoCategory.cosetLabels.length) :
+  components = 3
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.TwoCategory.meridian_components
+
+/--
+info: 'ObeliskV6.Bridges.TwoCategory.klein_datum_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.TwoCategory.klein_datum_nontrivial
+
+/--
+info: ObeliskV6.Bridges.TwoCategory.klein_datum_nontrivial : ObeliskV6.Cited.FusionTwo.klein.Nontrivial
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.TwoCategory.klein_datum_nontrivial
