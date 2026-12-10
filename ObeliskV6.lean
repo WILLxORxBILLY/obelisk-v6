@@ -227,3 +227,5 @@ import ObeliskV6.Analysis.Memory.CommonMemory
 import ObeliskV6.Bridges.QuaternionClass
 import ObeliskV6.Analysis.Games.PortRecords
 import ObeliskV6.Analysis.Memory.DesignGap
+import ObeliskV6.Analysis.Information.OneBitClifford
+import ObeliskV6.Bridges.Information.SeedClifford

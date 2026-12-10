@@ -165,6 +165,7 @@ import Guardrails.ObeliskV6.Analysis.Information.MarkovCut
 import Guardrails.ObeliskV6.Analysis.Information.MemoryRank
 import Guardrails.ObeliskV6.Analysis.Information.OneBitApprox
 import Guardrails.ObeliskV6.Analysis.Information.OneBitBarrier
+import Guardrails.ObeliskV6.Analysis.Information.OneBitClifford
 import Guardrails.ObeliskV6.Analysis.Information.OneBitRefine
 import Guardrails.ObeliskV6.Analysis.Information.PathChain
 import Guardrails.ObeliskV6.Analysis.Information.ScaleAndArea
@@ -248,6 +249,7 @@ import Guardrails.ObeliskV6.Bridges.Information.FoldDefect
 import Guardrails.ObeliskV6.Bridges.Information.OneBit
 import Guardrails.ObeliskV6.Bridges.Information.OneBitHarmonic
 import Guardrails.ObeliskV6.Bridges.Information.ResponseScale
+import Guardrails.ObeliskV6.Bridges.Information.SeedClifford
 import Guardrails.ObeliskV6.Bridges.Information.SharedSeed
 import Guardrails.ObeliskV6.Bridges.Information.TestLadder
 import Guardrails.ObeliskV6.Bridges.Information.VacuumWords

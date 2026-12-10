@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5257 theorems, 3030 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5276 theorems, 3042 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1881 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1890 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 719 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 729 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -35085,6 +35085,103 @@ Definitions locked: `δ2`, `pair3`, `pair2`, `bd`, `negc`, `half`, `posPart`, `q
                   (↑m : Rat)
   ```
 
+### ObeliskV6.Bridges.Information.SeedClifford
+`core/ObeliskV6/Bridges/Information/SeedClifford.lean`
+Definitions locked: `lsum`, `csq`, `mul3`, `eq3`, `U3`, `V3`, `P3`, `Q3`, `I3`, `Z3`, `anti`.
+- `ObeliskV6.Bridges.Information.SeedClifford.ma` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Information.SeedClifford.ma {R : Type} [Lean.Grind.Ring R] (a b c : R) : a * b * c = a * (b * c)
+  ```
+- `ObeliskV6.Bridges.Information.SeedClifford.seed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.SeedClifford.seed {R : Type} [Lean.Grind.Ring R] (P Q V : R) (h : P + Q = 1)
+    (hP : P * V * P = 0) (hQ : Q * V * Q = 0) : (P - Q) * V + V * (P - Q) = 0
+  ```
+- `ObeliskV6.Bridges.Information.SeedClifford.balance` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.SeedClifford.balance {R : Type} [Lean.Grind.Ring R] (P Q V : R) (h : P + Q = 1)
+    (hV : V * V = 1) (two : ∀ (x y : R), x + x = y + y → x = y) (hac : (P - Q) * V + V * (P - Q) = 0) : V * P * V = Q
+  ```
+- `ObeliskV6.Bridges.Information.SeedClifford.spread` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.SeedClifford.spread {R : Type} [Lean.Grind.Ring R] (P Q V W : R) (h : P + Q = 1)
+    (hPP : P * P = P) (hQQ : Q * Q = Q) (hPQ : P * Q = 0) (hQP : Q * P = 0) (hV : V * V = 1) (hbal : V * P * V = Q)
+    (fin : ∀ (x y : R), Q * x * Q = x → Q * y * Q = y → y * x = Q → x * y = Q) (hW : W * W = 1) (hPW : P * W * P = 0) :
+    Q * W * Q = 0
+  ```
+- `ObeliskV6.Bridges.Information.SeedClifford.one_bit_clifford` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.SeedClifford.one_bit_clifford {R : Type} [Lean.Grind.Ring R] (n : Nat) (U P Q : Nat → R)
+    (hsum : ∀ (i : Nat), P i + Q i = 1) (hPP : ∀ (i : Nat), P i * P i = P i) (hQQ : ∀ (i : Nat), Q i * Q i = Q i)
+    (hPQ : ∀ (i : Nat), P i * Q i = 0) (hQP : ∀ (i : Nat), Q i * P i = 0) (hU : ∀ (i : Nat), U i = P i - Q i)
+    (hinv : ∀ (i : Nat), U i * U i = 1)
+    (fin : ∀ (i : Nat) (x y : R), Q i * x * Q i = x → Q i * y * Q i = y → y * x = Q i → x * y = Q i)
+    (two : ∀ (x y : R), x + x = y + y → x = y) (plus : ∀ (i j : Nat), i < j → j < n → P i * U j * P i = 0)
+    (seedQ : Q 0 * U 1 * Q 0 = 0) (hn : 2 ≤ n) (i j : Nat) : i < j → j < n → U i * U j + U j * U i = 0
+  ```
+- `ObeliskV6.Bridges.Information.SeedClifford.all_balanced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.SeedClifford.all_balanced {R : Type} [Lean.Grind.Ring R] (n : Nat) (U P Q : Nat → R)
+    (hsum : ∀ (i : Nat), P i + Q i = 1) (hU : ∀ (i : Nat), U i = P i - Q i) (hinv : ∀ (i : Nat), U i * U i = 1)
+    (two : ∀ (x y : R), x + x = y + y → x = y) (ac : ∀ (i j : Nat), i < j → j < n → U i * U j + U j * U i = 0)
+    (hn : 2 ≤ n) : U 1 * P 0 * U 1 = Q 0 ∧ ∀ (i : Nat), 0 < i → i < n → U 0 * P i * U 0 = Q i
+  ```
+- `ObeliskV6.Bridges.Information.SeedClifford.anticomm_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.SeedClifford.anticomm_sum {R : Type} [Lean.Grind.Ring R] (u : R) (l : List (R × R))
+    (hc : ∀ (p : R × R), p ∈ l → ∀ (x : R), p.fst * x = x * p.fst)
+    (ha : ∀ (p : R × R), p ∈ l → u * p.snd + p.snd * u = 0) :
+    u * ObeliskV6.Bridges.Information.SeedClifford.lsum l + ObeliskV6.Bridges.Information.SeedClifford.lsum l * u = 0
+  ```
+- `ObeliskV6.Bridges.Information.SeedClifford.square_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.SeedClifford.square_law {R : Type} [Lean.Grind.Ring R] (l : List (R × R))
+    (hc : ∀ (p : R × R), p ∈ l → ∀ (x : R), p.fst * x = x * p.fst) (hu : ∀ (p : R × R), p ∈ l → p.snd * p.snd = 1)
+    (hpair : List.Pairwise (fun (p q : R × R) => p.snd * q.snd + q.snd * p.snd = 0) l) :
+    ObeliskV6.Bridges.Information.SeedClifford.lsum l * ObeliskV6.Bridges.Information.SeedClifford.lsum l =
+      ObeliskV6.Bridges.Information.SeedClifford.csq l
+  ```
+- `ObeliskV6.Bridges.Information.SeedClifford.untested_sector_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.SeedClifford.untested_sector_witness :
+    ObeliskV6.Bridges.Information.SeedClifford.eq3
+          (ObeliskV6.Bridges.Information.SeedClifford.mul3 ObeliskV6.Bridges.Information.SeedClifford.V3
+            ObeliskV6.Bridges.Information.SeedClifford.V3)
+          ObeliskV6.Bridges.Information.SeedClifford.I3 =
+        true ∧
+      ObeliskV6.Bridges.Information.SeedClifford.eq3
+            (ObeliskV6.Bridges.Information.SeedClifford.mul3
+              (ObeliskV6.Bridges.Information.SeedClifford.mul3 ObeliskV6.Bridges.Information.SeedClifford.P3
+                ObeliskV6.Bridges.Information.SeedClifford.V3)
+              ObeliskV6.Bridges.Information.SeedClifford.P3)
+            ObeliskV6.Bridges.Information.SeedClifford.Z3 =
+          true ∧
+        ObeliskV6.Bridges.Information.SeedClifford.eq3
+              (ObeliskV6.Bridges.Information.SeedClifford.mul3
+                (ObeliskV6.Bridges.Information.SeedClifford.mul3 ObeliskV6.Bridges.Information.SeedClifford.Q3
+                  ObeliskV6.Bridges.Information.SeedClifford.V3)
+                ObeliskV6.Bridges.Information.SeedClifford.Q3)
+              ObeliskV6.Bridges.Information.SeedClifford.Z3 =
+            false ∧
+          ObeliskV6.Bridges.Information.SeedClifford.anti ObeliskV6.Bridges.Information.SeedClifford.U3
+                ObeliskV6.Bridges.Information.SeedClifford.V3 0 0 =
+              0 ∧
+            ObeliskV6.Bridges.Information.SeedClifford.anti ObeliskV6.Bridges.Information.SeedClifford.U3
+                  ObeliskV6.Bridges.Information.SeedClifford.V3 2 2 =
+                2 ∧
+              (List.map (fun (i : Nat) => ObeliskV6.Bridges.Information.SeedClifford.P3 i i) [0, 1, 2]).sum = 1 ∧
+                (List.map (fun (i : Nat) => ObeliskV6.Bridges.Information.SeedClifford.Q3 i i) [0, 1, 2]).sum = 2
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -44475,4 +44572,90 @@ Definitions locked: `avgP`, `contractU`, `contractV`, `Bext`, `CentralEnvelope`,
     (hpeak : ObeliskV6.Analysis.Memory.BoundaryMemory.dist a' b' (1 / 2) = ε)
     (hcen : ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope ε a')
     (hext : ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank) : ObeliskV6.Analysis.Memory.BoundaryMemory.DesignOptimum
+  ```
+
+### ObeliskV6.Analysis.Information.OneBitClifford
+`ObeliskV6/Analysis/Information/OneBitClifford.lean`
+Definitions locked: `luders`.
+- `ObeliskV6.Analysis.Information.OneBitClifford.trace_sq_sym` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.trace_sq_sym.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {A : Matrix d d ℝ} (hA : A.transpose = A) : (A * A).trace = ∑ i : d, ∑ j : d, A i j ^ 2
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.trace_sq_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.trace_sq_nonneg.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {A : Matrix d d ℝ} (hA : A.transpose = A) : 0 ≤ (A * A).trace
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.trace_sq_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.trace_sq_eq_zero.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {A : Matrix d d ℝ} (hA : A.transpose = A) : (A * A).trace = 0 ↔ A = 0
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.collision_after` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.collision_after.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {P Q : Matrix d d ℝ} (hP : P * P = P) (hQ : Q * Q = Q) :
+    (ObeliskV6.Analysis.Information.OneBitClifford.luders Q P *
+          ObeliskV6.Analysis.Information.OneBitClifford.luders Q P).trace =
+      (P * Q * P * (P * Q * P)).trace + ((P - P * Q * P) * (P - P * Q * P)).trace
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.collision_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.collision_split.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {P X : Matrix d d ℝ} (hP : P * P = P) (hPX : P * X = X) (hXP : X * P = X) :
+    (X * X).trace + ((P - X) * (P - X)).trace = 1 / 2 * P.trace + 2 * ((X - (1 / 2) • P) * (X - (1 / 2) • P)).trace
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.one_bit_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.one_bit_iff.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {P Q : Matrix d d ℝ} (hP : P * P = P) (hQ : Q * Q = Q) (hPs : P.transpose = P) (hQs : Q.transpose = Q) :
+    1 / 2 * P.trace ≤
+        (ObeliskV6.Analysis.Information.OneBitClifford.luders Q P *
+            ObeliskV6.Analysis.Information.OneBitClifford.luders Q P).trace ∧
+      ((ObeliskV6.Analysis.Information.OneBitClifford.luders Q P *
+              ObeliskV6.Analysis.Information.OneBitClifford.luders Q P).trace =
+          1 / 2 * P.trace ↔
+        P * Q * P = (1 / 2) • P)
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.compress_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.compress_zero_iff.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {P Q : Matrix d d ℝ} (hP : P * P = P) : P * Q * P = (1 / 2) • P ↔ P * (2 • Q - 1) * P = 0
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.anticomm_of_sectors` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.anticomm_of_sectors.{u_2} {R : Type u_2} [Ring R] {Pp Pm V : R}
+    (hsum : Pp + Pm = 1) (hp : Pp * V * Pp = 0) (hm : Pm * V * Pm = 0) : (Pp - Pm) * V + V * (Pp - Pm) = 0
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.one_bit_forces_anticomm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.one_bit_forces_anticomm.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {Q Pp Pm : Matrix d d ℝ} (hsum : Pp + Pm = 1) (hp : Pp * Pp = Pp) (hm : Pm * Pm = Pm) (hps : Pp.transpose = Pp)
+    (hms : Pm.transpose = Pm) (hQ : Q * Q = Q) (hQs : Q.transpose = Q)
+    (bp :
+      (ObeliskV6.Analysis.Information.OneBitClifford.luders Q Pp *
+            ObeliskV6.Analysis.Information.OneBitClifford.luders Q Pp).trace =
+        1 / 2 * Pp.trace)
+    (bm :
+      (ObeliskV6.Analysis.Information.OneBitClifford.luders Q Pm *
+            ObeliskV6.Analysis.Information.OneBitClifford.luders Q Pm).trace =
+        1 / 2 * Pm.trace) :
+    (Pp - Pm) * (2 • Q - 1) + (2 • Q - 1) * (Pp - Pm) = 0
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.compress_zero_of_anticomm` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.compress_zero_of_anticomm.{u_2} {R : Type u_2} [Ring R] {Pp Pm V : R}
+    (hsum : Pp + Pm = 1) (hp : Pp * Pp = Pp) (hpm : Pp * Pm = 0) (hmp : Pm * Pp = 0)
+    (h : (Pp - Pm) * V + V * (Pp - Pm) = 0) (two : ∀ (x : R), x + x = 0 → x = 0) : Pp * V * Pp = 0
   ```
