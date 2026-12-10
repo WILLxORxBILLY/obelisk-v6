@@ -133,3 +133,15 @@ at one port gives the two-port correlation `c_X c_Y`; gluing at both ports gives
 the two increments of the new bit multiply to `2`. On 200 random graph pairs glued at `m` vertices
 the cycle rank adds `m − 1`. Null control: the unconditioned product `c_X c_Y` differs from the
 parallel law in all 40 trials.
+
+`parity_wyner.py` (fractions only; logarithms bounded by the artanh series with a rigorous tail,
+outward-rounded to `2^-100`) supplies the minorants and points that
+`ObeliskV6.Analysis.Games.ParityWyner` turns into values of the common information of the noisy
+parity family, for `n = 2, …, 6`. For `n ≥ 3` it brackets the tangent point `a_n`
+(`a f'(a) = n f(a)`) to `10^-12`, and certifies the line `κ_lo z` as a minorant of `g_n` on `[0, 1]`
+by interval subdivision. It bounds `g_n(z₀)/z₀ ≤ κ_hi` at `z₀ = a_lo^n`, with
+`κ_hi − κ_lo ≤ 10^-10 κ_hi`, so `κ_lo|λ| ≤ Ĝ_n(λ) ≤ κ_hi|λ|` for `|λ| ≤ z₀`. Above `z_n` it certifies
+12 supporting lines, touching `g_n` within `10^-9`. It brackets `C_n(1/2)` in bits: `0.6095260`,
+`1.2656982`, `1.7987388`, `2.3076193`, `2.8102074`. Controls: a line `10^-6` steeper than `κ_hi`
+is violated at a certified point, and inside the linear regime the single source at `z = λ` costs
+strictly more than the two-point mixture.

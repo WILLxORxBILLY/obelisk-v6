@@ -1,0 +1,131 @@
+{
+  "cases": [
+    {
+      "C_at_one_bits": 1,
+      "C_half_bits": [
+        0.6095260496307257,
+        0.6095260510737243
+      ],
+      "a_n": null,
+      "intervals_checked": 2086,
+      "line_minorant_certified": null,
+      "n": 2,
+      "supporting_lines": 12,
+      "supporting_lines_certified": true,
+      "supporting_max_gap": 1e-09
+    },
+    {
+      "C_at_one_bits": 2,
+      "C_half_bits": [
+        1.2656982061149162,
+        1.2656982062603583
+      ],
+      "a_n": [
+        0.9480592069072181,
+        0.9480592069081185
+      ],
+      "control_single_source_dearer": true,
+      "control_steeper_line_violated": true,
+      "intervals_checked": 1089,
+      "kappa": [
+        2.0162543578989434,
+        2.0162543581005687
+      ],
+      "kappa_rel_gap": 1e-10,
+      "line_minorant_certified": true,
+      "n": 3,
+      "supporting_lines": 12,
+      "supporting_lines_certified": true,
+      "supporting_max_gap": 1e-09,
+      "z_n": [
+        0.8521310304227633,
+        0.8521310304251912
+      ]
+    },
+    {
+      "C_at_one_bits": 3,
+      "C_half_bits": [
+        1.7987387769672372,
+        1.7987387771659833
+      ],
+      "a_n": [
+        0.990610932291719,
+        0.9906109322926194
+      ],
+      "control_single_source_dearer": true,
+      "control_steeper_line_violated": true,
+      "intervals_checked": 1029,
+      "kappa": [
+        2.755205495519643,
+        2.755205495795164
+      ],
+      "kappa_rel_gap": 1e-10,
+      "line_minorant_certified": true,
+      "n": 4,
+      "supporting_lines": 12,
+      "supporting_lines_certified": true,
+      "supporting_max_gap": 1e-09,
+      "z_n": [
+        0.9629693537349439,
+        0.9629693537384449
+      ]
+    },
+    {
+      "C_at_one_bits": 4,
+      "C_half_bits": [
+        2.307619291787515,
+        2.3076192920371494
+      ],
+      "a_n": [
+        0.9979121106299398,
+        0.9979121106308402
+      ],
+      "control_single_source_dearer": true,
+      "control_steeper_line_violated": true,
+      "intervals_checked": 985,
+      "kappa": [
+        3.4606636836987814,
+        3.460663684044848
+      ],
+      "kappa_rel_gap": 1e-10,
+      "line_minorant_certified": true,
+      "n": 5,
+      "supporting_lines": 12,
+      "supporting_lines_certified": true,
+      "supporting_max_gap": 1e-09,
+      "z_n": [
+        0.9896040550479062,
+        0.9896040550523707
+      ]
+    },
+    {
+      "C_at_one_bits": 5,
+      "C_half_bits": [
+        2.810207449384553,
+        2.810207449684446
+      ],
+      "a_n": [
+        0.999500118309751,
+        0.9995001183106514
+      ],
+      "control_single_source_dearer": true,
+      "control_steeper_line_violated": true,
+      "intervals_checked": 993,
+      "kappa": [
+        4.1573988125411905,
+        4.15739881295693
+      ],
+      "kappa_rel_gap": 1e-10,
+      "line_minorant_certified": true,
+      "n": 6,
+      "supporting_lines": 12,
+      "supporting_lines_certified": true,
+      "supporting_max_gap": 1e-09,
+      "z_n": [
+        0.9970044555867803,
+        0.9970044555921692
+      ]
+    }
+  ],
+  "prec_bits": 100
+}

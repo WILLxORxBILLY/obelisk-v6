@@ -1,7 +1,7 @@
 """Full-gate check: recompute the games certificates and compare with certs/*.json."""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import two_port_ess, port_graph, triangle_graph, commutator, cubic, three_strategy, complex_ports, hypergraph, response_game, two_cells, chsh, ghz, magic_square, shared_parity, two_port_gluing
+import two_port_ess, port_graph, triangle_graph, commutator, cubic, three_strategy, complex_ports, hypergraph, response_game, two_cells, chsh, ghz, magic_square, shared_parity, two_port_gluing, parity_wyner
 
 here = os.path.dirname(os.path.abspath(__file__))
 
@@ -72,6 +72,12 @@ ok15, tg2 = same(two_port_gluing, "two_port_gluing.json")
 ok15 = ok15 and all(tg2[k] == 0 for k in ("series_failures", "parallel_failures", "agree_failures",
                                           "duality_failures", "split_failures", "rank_failures")) \
     and tg2["null_unconditioned_differs"] > 0
+ok16, pw = same(parity_wyner, "parity_wyner.json")
+ok16 = ok16 and all(c["supporting_lines_certified"] for c in pw["cases"]) \
+    and all(c["line_minorant_certified"] and c["control_steeper_line_violated"]
+            and c["control_single_source_dearer"] for c in pw["cases"] if c["n"] >= 3) \
+    and all(c["C_at_one_bits"] == c["n"] - 1 for c in pw["cases"])
+print("engine/games: noisy parity common information certificate", "OK" if ok16 else "FAILED")
 print("engine/games: two-port gluing certificate", "OK" if ok15 else "FAILED")
 print("engine/games: shared parity certificate", "OK" if ok14 else "FAILED")
 print("engine/games: two-port ESS certificate", "OK" if ok1 else "FAILED")
@@ -87,4 +93,4 @@ print("engine/games: cubic of a game certificate", "OK" if ok5 else "FAILED")
 print("engine/games: commutator flow certificate", "OK" if ok4 else "FAILED")
 print("engine/games: triangles, stars and linking certificate", "OK" if ok3 else "FAILED")
 print("engine/games: port-graph congestion certificate", "OK" if ok2 else "FAILED")
-sys.exit(0 if ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok13 and ok14 and ok15 else 1)
+sys.exit(0 if ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7 and ok8 and ok9 and ok10 and ok11 and ok12 and ok13 and ok14 and ok15 and ok16 else 1)

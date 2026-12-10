@@ -872,6 +872,22 @@ Proved (`Obelisk/Readings/Games/`, core only):
   same (`reply_le`). For a protocol of `c` one-bit messages, each computed from the sender's
   current view (`Reach`), `I(end) ≤ I(start) + c log 2` (`protocol_le`); the bound is attained by
   sending a fair bit (`bound_sharp`).
+- `ObeliskV6/Analysis/Games/ParityWyner` (Mathlib; **the common information of the noisy parity
+  family, exactly**). Wyner's common information `C_n(λ)` of `P_λ` (the least `I(S; W)` over finite
+  shared sources given which the answers are independent) equals `Ĝ_n(λ) − f(λ)` (`wyner_eq`), with
+  `f(a) = log 2 − h((1 + a)/2)` and `Ĝ_n` the lower convex envelope of `g_n(z) = n f(|z|^{1/n})`, for
+  every `n ≥ 1` and every `λ`. Converse: `v ↦ f(e^v)` is convex (`psi_convex`), so
+  `Σ f(aᵢ) ≥ g_n(∏ aᵢ)` (`sum_fN_ge`): for a fixed product of conditional means, equal magnitudes
+  carry the least information. Achievability: random sign patterns with `∏ Rᵢ = sign z` and means
+  `|z|^{1/n} Rᵢ`, mixed over points (`realize`, `info_realize`), reproduce `P_λ` exactly. Also
+  `C_n(±1) = n − 1` bits (`wyner_one`). The explicit form follows from minorants (`wyner_line`,
+  `wyner_support`): `C_n(λ) = κ_n|λ| − f(λ)` for `|λ| ≤ z_n = a_n^n` (`a_n f'(a_n) = n f(a_n)`), and
+  `g_n(λ) − f(λ)` above. Exact rational certificate `engine/games/parity_wyner.py` for `n = 2, …, 6`:
+  `κ_n` pinned to `10^-10` (two-sided, `κ_lo|λ| ≤ Ĝ_n(λ) ≤ κ_hi|λ|`), supporting lines above `z_n`
+  within `10^-9`, and `C_n(1/2) = 0.6095260, 1.2656982, 1.7987388, 2.3076193, 2.8102074` bits; `κ_n/n`
+  approaches `log 2`, so `C_n(λ)/n` approaches `|λ|` bits. Open: the exact explicit form for every `n` in
+  Lean needs the attainment of `min g_n(z)/z` and the convexity of `g_n` above `z_n`, both certified
+  here only for `n ≤ 6`.
 - **Theorem types for populations of agents, and where each stands.** Six kinds of statement a
   theory of interacting agents on the boundary should have, with the module that gives each:
   - *representation* (every law of a class arises from a boundary): `IsingBoundary.every_pairing`,

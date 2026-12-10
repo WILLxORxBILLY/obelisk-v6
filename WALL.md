@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5063 theorems, 2922 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5127 theorems, 2946 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1835 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 571 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 635 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -42819,4 +42819,450 @@ Definitions locked: `sgen`.
     {Z η δN : ℝ} {N : ℝ → ℝ} (hZ : 0 < Z) (hp : ∀ (i : ι), p i = Real.exp (-0 * H i) / Z) (hq : ∑ i : ι, q i = 0)
     (hN : HasDerivAt N δN 0) (hη : η ≠ 0)
     (h0 : HasDerivAt (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen η N p q) 0 0) : δN = 0
+  ```
+
+### ObeliskV6.Analysis.Games.Communication
+`ObeliskV6/Analysis/Games/Communication.lean`
+Definitions locked: `send`, `Q`, `condMsg`, `swapL`, `reply`, `Stage`, `Reach`, `fair`.
+- `ObeliskV6.Analysis.Games.Communication.sum_send` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.sum_send.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {M : Type u_3} [Fintype A]
+    [Fintype B] [Fintype M] [DecidableEq M] (f : A → M) (P : A × B → ℝ) (h : A × B × M → ℝ) :
+    ∑ z : A × B × M, ObeliskV6.Analysis.Games.Communication.send f P z * h z = ∑ z : A × B, P z * h (z.1, z.2, f z.1)
+  ```
+- `ObeliskV6.Analysis.Games.Communication.rowTot_send` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.rowTot_send.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {M : Type u_3}
+    [Fintype A] [Fintype B] [Fintype M] [DecidableEq M] (f : A → M) (P : A × B → ℝ) (a : A) :
+    ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.Communication.send f P) a =
+      ObeliskV6.Analysis.Information.Shannon.rowTot P a
+  ```
+- `ObeliskV6.Analysis.Games.Communication.colTot_send` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.colTot_send.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {M : Type u_3}
+    [Fintype A] [Fintype B] [Fintype M] [DecidableEq M] (f : A → M) (P : A × B → ℝ) (b : B) (m : M) :
+    ObeliskV6.Analysis.Information.Shannon.colTot (ObeliskV6.Analysis.Games.Communication.send f P) (b, m) =
+      ObeliskV6.Analysis.Games.Communication.Q f P b m
+  ```
+- `ObeliskV6.Analysis.Games.Communication.grand_send` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.grand_send.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {M : Type u_3}
+    [Fintype A] [Fintype B] [Fintype M] [DecidableEq M] (f : A → M) (P : A × B → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.grand (ObeliskV6.Analysis.Games.Communication.send f P) =
+      ObeliskV6.Analysis.Information.Shannon.grand P
+  ```
+- `ObeliskV6.Analysis.Games.Communication.sum_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.sum_Q.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {M : Type u_3} [Fintype A]
+    [Fintype B] [Fintype M] [DecidableEq M] (f : A → M) (P : A × B → ℝ) (b : B) :
+    ∑ m : M, ObeliskV6.Analysis.Games.Communication.Q f P b m = ObeliskV6.Analysis.Information.Shannon.colTot P b
+  ```
+- `ObeliskV6.Analysis.Games.Communication.le_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.le_Q.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {M : Type u_3} [Fintype A]
+    [Fintype B] [Fintype M] [DecidableEq M] (f : A → M) {P : A × B → ℝ} (hP : ∀ (z : A × B), 0 ≤ P z) (a : A) (b : B) :
+    P (a, b) ≤ ObeliskV6.Analysis.Games.Communication.Q f P b (f a)
+  ```
+- `ObeliskV6.Analysis.Games.Communication.Q_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.Q_nonneg.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {M : Type u_3} [Fintype A]
+    [Fintype B] [Fintype M] [DecidableEq M] (f : A → M) {P : A × B → ℝ} (hP : ∀ (z : A × B), 0 ≤ P z) (b : B) (m : M) :
+    0 ≤ ObeliskV6.Analysis.Games.Communication.Q f P b m
+  ```
+- `ObeliskV6.Analysis.Games.Communication.send_gain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.send_gain.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {M : Type u_3}
+    [Fintype A] [Fintype B] [Fintype M] [DecidableEq M] (f : A → M) {P : A × B → ℝ} (hP : ∀ (z : A × B), 0 ≤ P z) :
+    ObeliskV6.Analysis.Information.Shannon.sharedInfo (ObeliskV6.Analysis.Games.Communication.send f P) =
+      ObeliskV6.Analysis.Information.Shannon.sharedInfo P + ObeliskV6.Analysis.Games.Communication.condMsg f P
+  ```
+- `ObeliskV6.Analysis.Games.Communication.condMsg_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.condMsg_le.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {M : Type u_3}
+    [Fintype A] [Fintype B] [Fintype M] [DecidableEq M] (f : A → M) {P : A × B → ℝ} (hP : ∀ (z : A × B), 0 ≤ P z)
+    (hg : ObeliskV6.Analysis.Information.Shannon.grand P = 1) :
+    ObeliskV6.Analysis.Games.Communication.condMsg f P ≤ Real.log (↑(Fintype.card M) : ℝ)
+  ```
+- `ObeliskV6.Analysis.Games.Communication.send_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.send_le.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {M : Type u_3} [Fintype A]
+    [Fintype B] [Fintype M] [DecidableEq M] (f : A → M) {P : A × B → ℝ} (hP : ∀ (z : A × B), 0 ≤ P z)
+    (hg : ObeliskV6.Analysis.Information.Shannon.grand P = 1) :
+    ObeliskV6.Analysis.Information.Shannon.sharedInfo (ObeliskV6.Analysis.Games.Communication.send f P) ≤
+      ObeliskV6.Analysis.Information.Shannon.sharedInfo P + Real.log (↑(Fintype.card M) : ℝ)
+  ```
+- `ObeliskV6.Analysis.Games.Communication.grand_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.grand_swap.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Fintype A] [Fintype B]
+    (P : A × B → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.grand (ObeliskV6.Analysis.Games.Communication.swapL P) =
+      ObeliskV6.Analysis.Information.Shannon.grand P
+  ```
+- `ObeliskV6.Analysis.Games.Communication.swap_sharedInfo` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.swap_sharedInfo.{u_1, u_2} {A : Type u_1} {B : Type u_2} [Fintype A] [Fintype B]
+    (P : A × B → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.sharedInfo (ObeliskV6.Analysis.Games.Communication.swapL P) =
+      ObeliskV6.Analysis.Information.Shannon.sharedInfo P
+  ```
+- `ObeliskV6.Analysis.Games.Communication.reply_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.reply_le.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {M : Type u_3} [Fintype A]
+    [Fintype B] [Fintype M] [DecidableEq M] (g : B → M) {P : A × B → ℝ} (hP : ∀ (z : A × B), 0 ≤ P z)
+    (hg : ObeliskV6.Analysis.Information.Shannon.grand P = 1) :
+    ObeliskV6.Analysis.Information.Shannon.sharedInfo (ObeliskV6.Analysis.Games.Communication.reply g P) ≤
+      ObeliskV6.Analysis.Information.Shannon.sharedInfo P + Real.log (↑(Fintype.card M) : ℝ)
+  ```
+- `ObeliskV6.Analysis.Games.Communication.reach_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.reach_law {s t : ObeliskV6.Analysis.Games.Communication.Stage} {c : ℕ}
+    (h : ObeliskV6.Analysis.Games.Communication.Reach s t c) (hP : ∀ (z : s.A × s.B), 0 ≤ s.P z)
+    (hg : ObeliskV6.Analysis.Information.Shannon.grand s.P = 1) :
+    (∀ (z : t.A × t.B), 0 ≤ t.P z) ∧ ObeliskV6.Analysis.Information.Shannon.grand t.P = 1
+  ```
+- `ObeliskV6.Analysis.Games.Communication.protocol_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.protocol_le {s t : ObeliskV6.Analysis.Games.Communication.Stage} {c : ℕ}
+    (h : ObeliskV6.Analysis.Games.Communication.Reach s t c) (hP : ∀ (z : s.A × s.B), 0 ≤ s.P z)
+    (hg : ObeliskV6.Analysis.Information.Shannon.grand s.P = 1) :
+    ObeliskV6.Analysis.Information.Shannon.sharedInfo t.P ≤
+      ObeliskV6.Analysis.Information.Shannon.sharedInfo s.P + (↑c : ℝ) * Real.log 2
+  ```
+- `ObeliskV6.Analysis.Games.Communication.bound_sharp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Communication.bound_sharp :
+    ObeliskV6.Analysis.Information.Shannon.sharedInfo ObeliskV6.Analysis.Games.Communication.fair = 0 ∧
+      ObeliskV6.Analysis.Information.Shannon.sharedInfo
+          (ObeliskV6.Analysis.Games.Communication.send id ObeliskV6.Analysis.Games.Communication.fair) =
+        Real.log 2
+  ```
+
+### ObeliskV6.Analysis.Games.ParityWyner
+`ObeliskV6/Analysis/Games/ParityWyner.lean`
+Definitions locked: `fN`, `psi`, `psi2`, `g`, `prodLaw`, `Decomp`, `info`, `wyner`, `Cand`, `value`, `env`, `point`, `candOf`, `sgnR`, `wt`, `realize`.
+- `ObeliskV6.Analysis.Games.ParityWyner.binEnt_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.binEnt_eq (p : ℝ) : ObeliskV6.Analysis.Games.ParityFit.binEnt p = Real.binEntropy p
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.fN_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.fN_neg (a : ℝ) :
+    ObeliskV6.Analysis.Games.ParityWyner.fN (-a) = ObeliskV6.Analysis.Games.ParityWyner.fN a
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.fN_abs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.fN_abs (a : ℝ) :
+    ObeliskV6.Analysis.Games.ParityWyner.fN |a| = ObeliskV6.Analysis.Games.ParityWyner.fN a
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.fN_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.fN_nonneg (a : ℝ) : 0 ≤ ObeliskV6.Analysis.Games.ParityWyner.fN a
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.fN_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.fN_zero : ObeliskV6.Analysis.Games.ParityWyner.fN 0 = 0
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.fN_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.fN_one : ObeliskV6.Analysis.Games.ParityWyner.fN 1 = Real.log 2
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.hasDerivAt_psi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.hasDerivAt_psi {v : ℝ} (hv : v < 0) :
+    HasDerivAt ObeliskV6.Analysis.Games.ParityWyner.psi
+      (Real.exp v / 2 * (Real.log (1 + Real.exp v) - Real.log (1 - Real.exp v))) v
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.hasDerivAt_psi'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.hasDerivAt_psi' {v : ℝ} (hv : v < 0) :
+    HasDerivAt (fun (v : ℝ) => Real.exp v / 2 * (Real.log (1 + Real.exp v) - Real.log (1 - Real.exp v)))
+      (ObeliskV6.Analysis.Games.ParityWyner.psi2 v) v
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.psi2_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.psi2_nonneg {v : ℝ} (hv : v < 0) : 0 ≤ ObeliskV6.Analysis.Games.ParityWyner.psi2 v
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.continuous_psi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.continuous_psi : Continuous ObeliskV6.Analysis.Games.ParityWyner.psi
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.psi_convex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.psi_convex : ConvexOn ℝ (Set.Iic 0) ObeliskV6.Analysis.Games.ParityWyner.psi
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.g_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.g_nonneg (n : ℕ) (z : ℝ) : 0 ≤ ObeliskV6.Analysis.Games.ParityWyner.g n z
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.g_abs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.g_abs (n : ℕ) (z : ℝ) :
+    ObeliskV6.Analysis.Games.ParityWyner.g n |z| = ObeliskV6.Analysis.Games.ParityWyner.g n z
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.g_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.g_zero {n : ℕ} (hn : 0 < n) : ObeliskV6.Analysis.Games.ParityWyner.g n 0 = 0
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.g_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.g_one (n : ℕ) : ObeliskV6.Analysis.Games.ParityWyner.g n 1 = (↑n : ℝ) * Real.log 2
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.sum_fN_ge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.sum_fN_ge {n : ℕ} (hn : 0 < n) (a : Fin n → ℝ) (ha : ∀ (i : Fin n), |a i| ≤ 1) :
+    ObeliskV6.Analysis.Games.ParityWyner.g n (∏ i : Fin n, a i) ≤
+      ∑ i : Fin n, ObeliskV6.Analysis.Games.ParityWyner.fN (a i)
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.sum_prod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.sum_prod {n : ℕ} (h : Fin n → Bool → ℝ) :
+    ∑ s : Fin n → Bool, ∏ i : Fin n, h i (s i) = ∏ i : Fin n, (h i false + h i true)
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.sum_prodLaw` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.sum_prodLaw {n : ℕ} (a : Fin n → ℝ) :
+    ∑ s : Fin n → Bool, ObeliskV6.Analysis.Games.ParityWyner.prodLaw a s = 1
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.moment_prodLaw` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.moment_prodLaw {n : ℕ} (a : Fin n → ℝ) :
+    ∑ s : Fin n → Bool, ObeliskV6.Analysis.Games.ParityWyner.prodLaw a s * ObeliskV6.Analysis.Games.ParityFit.chi s =
+      ∏ i : Fin n, a i
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.prodLaw_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.prodLaw_nonneg {n : ℕ} (a : Fin n → ℝ) (ha : ∀ (i : Fin n), |a i| ≤ 1)
+    (s : Fin n → Bool) : 0 ≤ ObeliskV6.Analysis.Games.ParityWyner.prodLaw a s
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.sum_chi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.sum_chi {n : ℕ} (hn : 0 < n) :
+    ∑ s : Fin n → Bool, ObeliskV6.Analysis.Games.ParityFit.chi s = 0
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.chi_sq'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.chi_sq' {n : ℕ} (s : Fin n → Bool) :
+    ObeliskV6.Analysis.Games.ParityFit.chi s * ObeliskV6.Analysis.Games.ParityFit.chi s = 1
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.moment_parity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.moment_parity {n : ℕ} (hn : 0 < n) (lam : ℝ) :
+    ∑ s : Fin n → Bool, ObeliskV6.Analysis.Games.ParityFit.parity lam s * ObeliskV6.Analysis.Games.ParityFit.chi s = lam
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.negMulLog_prod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.negMulLog_prod {n : ℕ} (x : Fin n → ℝ) :
+    (∏ i : Fin n, x i).negMulLog = ∑ j : Fin n, (x j).negMulLog * ∏ i ∈ Finset.univ.erase j, x i
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.ent_prodLaw` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.ent_prodLaw {n : ℕ} (a : Fin n → ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.ent (ObeliskV6.Analysis.Games.ParityWyner.prodLaw a) =
+      ∑ i : Fin n, ObeliskV6.Analysis.Games.ParityFit.binEnt ((1 + a i) / 2)
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.binEnt_eq_fN` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.binEnt_eq_fN (a : ℝ) :
+    ObeliskV6.Analysis.Games.ParityFit.binEnt ((1 + a) / 2) = Real.log 2 - ObeliskV6.Analysis.Games.ParityWyner.fN a
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.ent_parity'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.ent_parity' {n : ℕ} (hn : 0 < n) (lam : ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.ent (ObeliskV6.Analysis.Games.ParityFit.parity lam) =
+      (↑n : ℝ) * Real.log 2 - ObeliskV6.Analysis.Games.ParityWyner.fN lam
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.info_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.info_eq {n : ℕ} (hn : 0 < n) {lam : ℝ}
+    (D : ObeliskV6.Analysis.Games.ParityWyner.Decomp n lam) :
+    ObeliskV6.Analysis.Games.ParityWyner.info D =
+      ∑ w : D.W, D.q w * ∑ i : Fin n, ObeliskV6.Analysis.Games.ParityWyner.fN (D.a w i) -
+        ObeliskV6.Analysis.Games.ParityWyner.fN lam
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.moment` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.moment {n : ℕ} (hn : 0 < n) {lam : ℝ}
+    (D : ObeliskV6.Analysis.Games.ParityWyner.Decomp n lam) : ∑ w : D.W, D.q w * ∏ i : Fin n, D.a w i = lam
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.value_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.value_nonneg (n : ℕ) {lam : ℝ}
+    (c : ObeliskV6.Analysis.Games.ParityWyner.Cand lam) : 0 ≤ ObeliskV6.Analysis.Games.ParityWyner.value n c
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.value_le_info` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.value_le_info {n : ℕ} (hn : 0 < n) {lam : ℝ}
+    (D : ObeliskV6.Analysis.Games.ParityWyner.Decomp n lam) :
+    ObeliskV6.Analysis.Games.ParityWyner.value n (ObeliskV6.Analysis.Games.ParityWyner.candOf hn D) -
+        ObeliskV6.Analysis.Games.ParityWyner.fN lam ≤
+      ObeliskV6.Analysis.Games.ParityWyner.info D
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.sgnR_mul_abs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.sgnR_mul_abs (z : ℝ) : ObeliskV6.Analysis.Games.ParityWyner.sgnR z * |z| = z
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.sgnR_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.sgnR_sq (z : ℝ) :
+    ObeliskV6.Analysis.Games.ParityWyner.sgnR z = 1 ∨ ObeliskV6.Analysis.Games.ParityWyner.sgnR z = -1
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.wt_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.wt_nonneg {n : ℕ} (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (R : Fin n → Bool) :
+    0 ≤ ObeliskV6.Analysis.Games.ParityWyner.wt n σ R
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.sum_wt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.sum_wt {n : ℕ} (hn : 0 < n) (σ : ℝ) :
+    ∑ R : Fin n → Bool, ObeliskV6.Analysis.Games.ParityWyner.wt n σ R = 1
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.point_mix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.point_mix {n : ℕ} (σ r : ℝ) (s : Fin n → Bool) :
+    ∑ R : Fin n → Bool,
+        ObeliskV6.Analysis.Games.ParityWyner.wt n σ R *
+          ObeliskV6.Analysis.Games.ParityWyner.prodLaw
+            (fun (i : Fin n) => r * ObeliskV6.Analysis.Games.ParityFit.sgn (R i)) s =
+      ObeliskV6.Analysis.Games.ParityFit.parity (σ * r ^ n) s
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.ent_point` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.ent_point {n : ℕ} (r : ℝ) (R : Fin n → Bool) :
+    ObeliskV6.Analysis.Information.Shannon.ent
+        (ObeliskV6.Analysis.Games.ParityWyner.prodLaw fun (i : Fin n) =>
+          r * ObeliskV6.Analysis.Games.ParityFit.sgn (R i)) =
+      (↑n : ℝ) * ObeliskV6.Analysis.Games.ParityFit.binEnt ((1 + r) / 2)
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.info_realize` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.info_realize {n : ℕ} (hn : 0 < n) {lam : ℝ}
+    (c : ObeliskV6.Analysis.Games.ParityWyner.Cand lam) :
+    ObeliskV6.Analysis.Games.ParityWyner.info (ObeliskV6.Analysis.Games.ParityWyner.realize hn c) =
+      ObeliskV6.Analysis.Games.ParityWyner.value n c - ObeliskV6.Analysis.Games.ParityWyner.fN lam
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.decomp_nonempty` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.decomp_nonempty {n : ℕ} (hn : 0 < n) {lam : ℝ} (h : |lam| ≤ 1) :
+    Nonempty (ObeliskV6.Analysis.Games.ParityWyner.Decomp n lam)
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.info_bdd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.info_bdd {n : ℕ} (hn : 0 < n) (lam : ℝ) :
+    BddBelow
+      (Set.range fun (D : ObeliskV6.Analysis.Games.ParityWyner.Decomp n lam) =>
+        ObeliskV6.Analysis.Games.ParityWyner.info D)
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.value_bdd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.value_bdd (n : ℕ) (lam : ℝ) :
+    BddBelow
+      (Set.range fun (c : ObeliskV6.Analysis.Games.ParityWyner.Cand lam) =>
+        ObeliskV6.Analysis.Games.ParityWyner.value n c)
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.wyner_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.wyner_eq {n : ℕ} (hn : 0 < n) {lam : ℝ} (h : |lam| ≤ 1) :
+    ObeliskV6.Analysis.Games.ParityWyner.wyner n lam =
+      ObeliskV6.Analysis.Games.ParityWyner.env n lam - ObeliskV6.Analysis.Games.ParityWyner.fN lam
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.env_le_g` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.env_le_g (n : ℕ) {lam : ℝ} (h : |lam| ≤ 1) :
+    ObeliskV6.Analysis.Games.ParityWyner.env n lam ≤ ObeliskV6.Analysis.Games.ParityWyner.g n lam
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.env_le_chord` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.env_le_chord {n : ℕ} (hn : 0 < n) {lam z₀ : ℝ} (hz0 : 0 < z₀) (hz1 : z₀ ≤ 1)
+    (hl : |lam| ≤ z₀) :
+    ObeliskV6.Analysis.Games.ParityWyner.env n lam ≤ |lam| / z₀ * ObeliskV6.Analysis.Games.ParityWyner.g n z₀
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.env_ge_affine` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.env_ge_affine {n : ℕ} {lam c s : ℝ} (hs : 0 ≤ s)
+    (hmin : ∀ (z : ℝ), 0 ≤ z → z ≤ 1 → c + s * z ≤ ObeliskV6.Analysis.Games.ParityWyner.g n z) (h : |lam| ≤ 1) :
+    c + s * |lam| ≤ ObeliskV6.Analysis.Games.ParityWyner.env n lam
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.wyner_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.wyner_one {n : ℕ} (hn : 0 < n) :
+    ObeliskV6.Analysis.Games.ParityWyner.wyner n 1 = ((↑n : ℝ) - 1) * Real.log 2
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.wyner_line` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.wyner_line {n : ℕ} (hn : 0 < n) {κ z₀ lam : ℝ} (hκ : 0 ≤ κ)
+    (hmin : ∀ (z : ℝ), 0 ≤ z → z ≤ 1 → κ * z ≤ ObeliskV6.Analysis.Games.ParityWyner.g n z) (hz0 : 0 < z₀) (hz1 : z₀ ≤ 1)
+    (htouch : ObeliskV6.Analysis.Games.ParityWyner.g n z₀ = κ * z₀) (hl : |lam| ≤ z₀) :
+    ObeliskV6.Analysis.Games.ParityWyner.wyner n lam = κ * |lam| - ObeliskV6.Analysis.Games.ParityWyner.fN lam
+  ```
+- `ObeliskV6.Analysis.Games.ParityWyner.wyner_support` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.ParityWyner.wyner_support {n : ℕ} (hn : 0 < n) {c s lam : ℝ} (hs : 0 ≤ s)
+    (hmin : ∀ (z : ℝ), 0 ≤ z → z ≤ 1 → c + s * z ≤ ObeliskV6.Analysis.Games.ParityWyner.g n z) (h : |lam| ≤ 1)
+    (htouch : c + s * |lam| = ObeliskV6.Analysis.Games.ParityWyner.g n lam) :
+    ObeliskV6.Analysis.Games.ParityWyner.wyner n lam =
+      ObeliskV6.Analysis.Games.ParityWyner.g n lam - ObeliskV6.Analysis.Games.ParityWyner.fN lam
   ```
