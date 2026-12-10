@@ -25,13 +25,15 @@ one port adds nothing, along two ports one new cycle, one new relational bit.
   Series and parallel composition are exchanged by `D`, which on one edge (`c = tanh J`) is the
   Kramers–Wannier map `e^{−2J}`.
 
-**The new bit and its split.** Conditioning on the constituents' own cycles being trivial, the new
-cycle's holonomy `h = S_X S_Y` has `Q(0)/Q(L) = (1 + c)/2`, `c = c_X c_Y`, and the character dual to it
-has `P(L⊥) = Q(L)/(2 Q(0)) = 1/(1 + c)`. With `Δ_op = log₂ Q(L)/Q(0)` and `Δ_spec = −log₂ P(L⊥)`:
-* `split`: `(Q(L)/Q(0)) · (1/P(L⊥)) = 2`: **`Δ_op + Δ_spec = 1` bit exactly**, for every `c > −1`,
-  with `Δ_spec = log₂(1 + c)`.
-* `balanced_iff`: the two increments are equal (half a bit each) exactly when `(1 + c)² = 2`, that is
-  `c_X c_Y = √2 − 1`: the self-dual point of `D` (`dual_selfdual_iff`: `D(c) = c ⟺ c² + 2c = 1`).
+**The new bit and its split.** The new cycle's holonomy (`0` when the two constituents' polarities
+agree, `ℓ` otherwise) has the law `Q(0) = (1 + c)/2`, `Q(ℓ) = (1 − c)/2`, `c = c_X c_Y`, derived from the
+gluing law (`holo_total`, `holo_diff`). Its Fourier dual on `L = ℤ/2` gives the trivial character
+`P(L⊥) = Q(L)/(2 Q(0)) = 1/(1 + c)` (`dual_orthogonality`). For `0 ≤ c ≤ 1` these are the largest
+weights (`maxima`), so the min-entropies are `H∞(Q) = −log Q(0)` and `H∞(P) = −log P(L⊥)`, and
+* `one_bit`: `Q(0) · P(L⊥) = 1/2`: **`H∞(Q) + H∞(P) = log 2`, one bit, split between the operational
+  increment `log(2/(1 + c))` and the spectral increment `log(1 + c)`.**
+The point where the two increments are equal, `c = √2 − 1` (the self-dual point of `D`), is irrational:
+it is stated over `ℝ` in `ObeliskV6.Analysis.Games.TwoPortGluingReal`.
 -/
 
 namespace ObeliskV6.Bridges.Games.TwoPortGluing
@@ -196,53 +198,71 @@ theorem dual_parallel (a b : Rat) (ha : 0 < 1 + a) (hb : 0 < 1 + b) (hab : 0 < 1
   rw [dual_dual a ha, dual_dual b hb] at this
   rw [← this, dual_dual _ h12]
 
-/-- The self-dual polarity: `D(c) = c ⟺ c² + 2c = 1`, that is `c = √2 − 1`. -/
-theorem dual_selfdual_iff (c : Rat) (h : 0 < 1 + c) : dual c = c ↔ c * c + 2 * c = 1 := by
-  unfold dual
-  have e := ne_of_pos h
-  have i : (1 + c) * (1 + c)⁻¹ = 1 := Rat.mul_inv_cancel _ e
-  rw [Rat.div_def]
-  constructor
-  · intro hd
-    have : (1 - c) = c * (1 + c) := by
-      calc (1 - c) = (1 - c) * (1 + c)⁻¹ * (1 + c) := by grind
-        _ = c * (1 + c) := by rw [hd]
-    grind
-  · intro hc
-    have : 1 - c = c * (1 + c) := by grind
-    rw [this]; grind
-
 /-! ## The new bit and its split -/
 
-/-- `Q(L)/Q(0)` for the new cycle: the inverse probability that its holonomy is trivial. -/
-def opRatio (c : Rat) : Rat := 2 / (1 + c)
+/-- The holonomy of the new cycle: `0` when the two constituents' polarities agree. -/
+def holo0 (cx cy : Rat) : Rat := law cx false * law cy false + law cx true * law cy true
 
-/-- `1/P(L⊥)`, with `P(L⊥) = Q(L)/(2 Q(0))`. -/
-def specRatio (c : Rat) : Rat := 1 + c
+/-- The holonomy `ℓ`: the polarities disagree. -/
+def holoL (cx cy : Rat) : Rat := law cx false * law cy true + law cx true * law cy false
 
-/-- `P(L⊥) = Q(L) / (|L| Q(0))` with `|L| = 2`: the spectral weight of the sector blind to the new bit. -/
-theorem spec_from_op (c : Rat) : 1 / specRatio c = opRatio c / 2 := by
-  unfold specRatio opRatio
-  rw [Rat.div_def, Rat.div_def, Rat.div_def, Rat.one_mul]
-  have h2 : (2 : Rat) * 2⁻¹ = 1 := Rat.mul_inv_cancel 2 (by decide)
+theorem holo_total (cx cy : Rat) : holo0 cx cy + holoL cx cy = 1 := by
+  simp [holo0, holoL, law, sg]; grind
+
+theorem holo_diff (cx cy : Rat) : holo0 cx cy - holoL cx cy = cx * cy := by
+  simp [holo0, holoL, law, sg]; grind
+
+/-- The Fourier dual of the holonomy law on `L = ℤ/2`, normalised: the trivial character has
+weight `Q(0) + Q(ℓ)`, the sign character `Q(0) − Q(ℓ)`. -/
+def dualTriv (cx cy : Rat) : Rat :=
+  (holo0 cx cy + holoL cx cy) / ((holo0 cx cy + holoL cx cy) + (holo0 cx cy - holoL cx cy))
+
+def dualSign (cx cy : Rat) : Rat :=
+  (holo0 cx cy - holoL cx cy) / ((holo0 cx cy + holoL cx cy) + (holo0 cx cy - holoL cx cy))
+
+/-- `P(L⊥) = Q(L) / (|L| Q(0))`: character orthogonality, with `|L| = 2`. -/
+theorem dual_orthogonality (cx cy : Rat) (h : 0 < 1 + cx * cy) :
+    dualTriv cx cy = (holo0 cx cy + holoL cx cy) / (2 * holo0 cx cy) := by
+  unfold dualTriv
+  congr 1
+  have := holo_total cx cy; have := holo_diff cx cy
   grind
 
-/-- **Exactly one bit**: `2^{Δ_op} · 2^{Δ_spec} = 2`. -/
-theorem split (c : Rat) (h : 0 < 1 + c) : opRatio c * specRatio c = 2 := by
-  unfold opRatio specRatio
-  rw [Rat.div_def]
-  have : (1 + c)⁻¹ * (1 + c) = 1 := Rat.inv_mul_cancel _ (ne_of_pos h)
-  grind
-
-/-- **Half a bit each** exactly when `(1 + c)² = 2`. -/
-theorem balanced_iff (c : Rat) (h : 0 < 1 + c) : opRatio c = specRatio c ↔ (1 + c) * (1 + c) = 2 := by
-  have hs := split c h
+/-- With `0 ≤ c_X c_Y ≤ 1` the largest holonomy probability is `Q(0)` and the largest dual weight is
+the trivial character's. -/
+theorem maxima (cx cy : Rat) (h0 : 0 ≤ cx * cy) (h1 : cx * cy ≤ 1) :
+    holoL cx cy ≤ holo0 cx cy ∧ dualSign cx cy ≤ dualTriv cx cy := by
+  have ht := holo_total cx cy
+  have hd := holo_diff cx cy
   constructor
-  · intro he; rw [he] at hs; exact hs
-  · intro hc
-    unfold opRatio specRatio
-    rw [Rat.div_def, ← hc]
-    have : (1 + c) * (1 + c)⁻¹ = 1 := Rat.mul_inv_cancel _ (ne_of_pos h)
+  · grind
+  · unfold dualSign dualTriv
+    rw [ht, hd]
+    have hp : 0 < 1 + cx * cy := by grind
+    rw [Rat.div_def, Rat.div_def]
+    exact Rat.mul_le_mul_of_nonneg_right (by grind) (Rat.le_of_lt (Rat.inv_pos.mpr hp))
+
+/-- **The new bit, split**: with `max Q = Q(0)` and `max P = P(trivial)` (`maxima`), the min-entropies
+`H∞(Q) = −log Q(0)` (operational) and `H∞(P) = −log P(trivial)` (spectral) satisfy
+`(1/Q(0)) · (1/P(trivial)) = 2`: `H∞(Q) + H∞(P) = log 2`, one bit. Derived from the gluing law
+(`holo_total`, `holo_diff`) and the Fourier dual, with `Q(0) = (1 + c_X c_Y)/2` and
+`P(trivial) = 1/(1 + c_X c_Y)`. -/
+theorem one_bit (cx cy : Rat) (h0 : 0 ≤ cx * cy) :
+    holo0 cx cy * dualTriv cx cy = 1 / 2 ∧ holo0 cx cy = (1 + cx * cy) / 2 ∧
+      dualTriv cx cy = 1 / (1 + cx * cy) := by
+  have ht := holo_total cx cy
+  have hd := holo_diff cx cy
+  have hp : 0 < 1 + cx * cy := by grind
+  have hne : (1 + cx * cy) ≠ 0 := ne_of_pos hp
+  have hq : holo0 cx cy = (1 + cx * cy) / 2 := by
+    rw [Rat.div_def]
+    have : (2 : Rat) * 2⁻¹ = 1 := Rat.mul_inv_cancel 2 (by decide)
     grind
+  have hP : dualTriv cx cy = 1 / (1 + cx * cy) := by
+    unfold dualTriv; rw [ht, hd]
+  refine ⟨?_, hq, hP⟩
+  rw [hq, hP, Rat.div_def, Rat.div_def, Rat.div_def]
+  have : (1 + cx * cy) * (1 + cx * cy)⁻¹ = 1 := Rat.mul_inv_cancel _ hne
+  grind
 
 end ObeliskV6.Bridges.Games.TwoPortGluing

@@ -215,68 +215,109 @@ info: ObeliskV6.Bridges.Games.TwoPortGluing.dual_parallel (a b : Rat) (ha : 0 < 
 #check ObeliskV6.Bridges.Games.TwoPortGluing.dual_parallel
 
 /--
-info: 'ObeliskV6.Bridges.Games.TwoPortGluing.dual_selfdual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: def ObeliskV6.Bridges.Games.TwoPortGluing.holo0 : Rat → Rat → Rat :=
+fun (cx cy : Rat) =>
+  ObeliskV6.Bridges.Games.TwoPortGluing.law cx false * ObeliskV6.Bridges.Games.TwoPortGluing.law cy false +
+    ObeliskV6.Bridges.Games.TwoPortGluing.law cx true * ObeliskV6.Bridges.Games.TwoPortGluing.law cy true
 -/
 #guard_msgs in
-#print axioms ObeliskV6.Bridges.Games.TwoPortGluing.dual_selfdual_iff
+#print ObeliskV6.Bridges.Games.TwoPortGluing.holo0
 
 /--
-info: ObeliskV6.Bridges.Games.TwoPortGluing.dual_selfdual_iff (c : Rat) (h : 0 < 1 + c) :
-  ObeliskV6.Bridges.Games.TwoPortGluing.dual c = c ↔ c * c + 2 * c = 1
+info: def ObeliskV6.Bridges.Games.TwoPortGluing.holoL : Rat → Rat → Rat :=
+fun (cx cy : Rat) =>
+  ObeliskV6.Bridges.Games.TwoPortGluing.law cx false * ObeliskV6.Bridges.Games.TwoPortGluing.law cy true +
+    ObeliskV6.Bridges.Games.TwoPortGluing.law cx true * ObeliskV6.Bridges.Games.TwoPortGluing.law cy false
 -/
 #guard_msgs in
-#check ObeliskV6.Bridges.Games.TwoPortGluing.dual_selfdual_iff
+#print ObeliskV6.Bridges.Games.TwoPortGluing.holoL
 
 /--
-info: def ObeliskV6.Bridges.Games.TwoPortGluing.opRatio : Rat → Rat :=
-fun (c : Rat) => 2 / (1 + c)
+info: 'ObeliskV6.Bridges.Games.TwoPortGluing.holo_total' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
-#print ObeliskV6.Bridges.Games.TwoPortGluing.opRatio
+#print axioms ObeliskV6.Bridges.Games.TwoPortGluing.holo_total
 
 /--
-info: def ObeliskV6.Bridges.Games.TwoPortGluing.specRatio : Rat → Rat :=
-fun (c : Rat) => 1 + c
+info: ObeliskV6.Bridges.Games.TwoPortGluing.holo_total (cx cy : Rat) :
+  ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy + ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy = 1
 -/
 #guard_msgs in
-#print ObeliskV6.Bridges.Games.TwoPortGluing.specRatio
+#check ObeliskV6.Bridges.Games.TwoPortGluing.holo_total
 
 /--
-info: 'ObeliskV6.Bridges.Games.TwoPortGluing.spec_from_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'ObeliskV6.Bridges.Games.TwoPortGluing.holo_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
-#print axioms ObeliskV6.Bridges.Games.TwoPortGluing.spec_from_op
+#print axioms ObeliskV6.Bridges.Games.TwoPortGluing.holo_diff
 
 /--
-info: ObeliskV6.Bridges.Games.TwoPortGluing.spec_from_op (c : Rat) :
-  1 / ObeliskV6.Bridges.Games.TwoPortGluing.specRatio c = ObeliskV6.Bridges.Games.TwoPortGluing.opRatio c / 2
+info: ObeliskV6.Bridges.Games.TwoPortGluing.holo_diff (cx cy : Rat) :
+  ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy - ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy = cx * cy
 -/
 #guard_msgs in
-#check ObeliskV6.Bridges.Games.TwoPortGluing.spec_from_op
+#check ObeliskV6.Bridges.Games.TwoPortGluing.holo_diff
 
 /--
-info: 'ObeliskV6.Bridges.Games.TwoPortGluing.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: def ObeliskV6.Bridges.Games.TwoPortGluing.dualTriv : Rat → Rat → Rat :=
+fun (cx cy : Rat) =>
+  (ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy + ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy) /
+    (ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy + ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy +
+      (ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy - ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy))
 -/
 #guard_msgs in
-#print axioms ObeliskV6.Bridges.Games.TwoPortGluing.split
+#print ObeliskV6.Bridges.Games.TwoPortGluing.dualTriv
 
 /--
-info: ObeliskV6.Bridges.Games.TwoPortGluing.split (c : Rat) (h : 0 < 1 + c) :
-  ObeliskV6.Bridges.Games.TwoPortGluing.opRatio c * ObeliskV6.Bridges.Games.TwoPortGluing.specRatio c = 2
+info: def ObeliskV6.Bridges.Games.TwoPortGluing.dualSign : Rat → Rat → Rat :=
+fun (cx cy : Rat) =>
+  (ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy - ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy) /
+    (ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy + ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy +
+      (ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy - ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy))
 -/
 #guard_msgs in
-#check ObeliskV6.Bridges.Games.TwoPortGluing.split
+#print ObeliskV6.Bridges.Games.TwoPortGluing.dualSign
 
 /--
-info: 'ObeliskV6.Bridges.Games.TwoPortGluing.balanced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'ObeliskV6.Bridges.Games.TwoPortGluing.dual_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
-#print axioms ObeliskV6.Bridges.Games.TwoPortGluing.balanced_iff
+#print axioms ObeliskV6.Bridges.Games.TwoPortGluing.dual_orthogonality
 
 /--
-info: ObeliskV6.Bridges.Games.TwoPortGluing.balanced_iff (c : Rat) (h : 0 < 1 + c) :
-  ObeliskV6.Bridges.Games.TwoPortGluing.opRatio c = ObeliskV6.Bridges.Games.TwoPortGluing.specRatio c ↔
-    (1 + c) * (1 + c) = 2
+info: ObeliskV6.Bridges.Games.TwoPortGluing.dual_orthogonality (cx cy : Rat) (h : 0 < 1 + cx * cy) :
+  ObeliskV6.Bridges.Games.TwoPortGluing.dualTriv cx cy =
+    (ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy + ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy) /
+      (2 * ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy)
 -/
 #guard_msgs in
-#check ObeliskV6.Bridges.Games.TwoPortGluing.balanced_iff
+#check ObeliskV6.Bridges.Games.TwoPortGluing.dual_orthogonality
+
+/--
+info: 'ObeliskV6.Bridges.Games.TwoPortGluing.maxima' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Games.TwoPortGluing.maxima
+
+/--
+info: ObeliskV6.Bridges.Games.TwoPortGluing.maxima (cx cy : Rat) (h0 : 0 ≤ cx * cy) (h1 : cx * cy ≤ 1) :
+  ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy ≤ ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy ∧
+    ObeliskV6.Bridges.Games.TwoPortGluing.dualSign cx cy ≤ ObeliskV6.Bridges.Games.TwoPortGluing.dualTriv cx cy
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Games.TwoPortGluing.maxima
+
+/--
+info: 'ObeliskV6.Bridges.Games.TwoPortGluing.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Games.TwoPortGluing.one_bit
+
+/--
+info: ObeliskV6.Bridges.Games.TwoPortGluing.one_bit (cx cy : Rat) (h0 : 0 ≤ cx * cy) :
+  ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy * ObeliskV6.Bridges.Games.TwoPortGluing.dualTriv cx cy = 1 / 2 ∧
+    ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy = (1 + cx * cy) / 2 ∧
+      ObeliskV6.Bridges.Games.TwoPortGluing.dualTriv cx cy = 1 / (1 + cx * cy)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Games.TwoPortGluing.one_bit

@@ -239,3 +239,6 @@ import ObeliskV6.Forms.QubitPortBound
 import ObeliskV6.Analysis.Information.RenyiFactor
 import ObeliskV6.Bridges.Information.MemoryInvariant
 import ObeliskV6.Analysis.Tunnelling
+import ObeliskV6.Bridges.Games.CycleGame
+import ObeliskV6.Analysis.Games.TwoPortGluingReal
+import ObeliskV6.Analysis.Games.Rigidity

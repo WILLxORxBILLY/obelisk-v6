@@ -913,9 +913,14 @@ Proved (`Obelisk/Readings/Games/`, core only):
   polarities must agree, with probability `(1 + c_X c_Y)/2` (`agree_prob`), and then have mean
   `c_X ⊕ c_Y = (c_X + c_Y)/(1 + c_X c_Y)` (`parallel`, `oplus_assoc`). `D(c) = (1 − c)/(1 + c)` is an
   involution exchanging the two laws (`dual_dual`, `dual_series`, `dual_parallel`): on one edge,
-  Kramers–Wannier. The new bit splits as `Δ_op + Δ_spec = 1` bit exactly (`split`), with
-  `Δ_spec = log₂(1 + c_X c_Y)`, half and half exactly at `(1 + c)² = 2`, the self-dual point of `D`
-  (`balanced_iff`, `dual_selfdual_iff`). Exact certificate `engine/games/two_port_gluing.py` (40
+  Kramers–Wannier. The new cycle's holonomy law, derived from the gluing law, has
+  `Q(0) = (1 + c)/2` (`holo_total`, `holo_diff`); its Fourier dual on `ℤ/2` gives
+  `P(L⊥) = Q(L)/(2 Q(0)) = 1/(1 + c)` (`dual_orthogonality`); for `0 ≤ c ≤ 1` these are the largest
+  weights (`maxima`) and `Q(0) P(L⊥) = 1/2`: `H∞(Q) + H∞(P) = log 2`, one bit (`one_bit`). Over `ℝ`
+  (`Analysis/Games/TwoPortGluingReal`) the two increments are equal, and `D(c) = c`, exactly at
+  `c = √2 − 1`, where each is half a bit (`balanced_iff`, `selfdual_iff`, `half_bit`); over `ℚ` that
+  point does not exist. (Referee C71: the earlier split was definitional and the `√2 − 1` statements
+  over `ℚ` were empty; both replaced.) Exact certificate `engine/games/two_port_gluing.py` (40
   random networks by full enumeration; 200 glued graph pairs), in the full gate.
 - `ObeliskV6/Analysis/Games/Communication` (Mathlib; **communication bounds the dependence agents
   can create**). One message `m = f(a)` from Alice raises the shared information of the two views
@@ -956,6 +961,22 @@ Proved (`Obelisk/Readings/Games/`, core only):
   A private state choosing the port is expressed by the choice only: `I(M; J, B) = I(M; J)` when the
   response depends on `M` through `J` alone (`port_choice`). A `±1` reading of mean `κ(e)` has Fisher
   information `κ'²/(1 − κ²)` (`fisher_binary`).
+- `ObeliskV6/Bridges/Games/CycleGame` (**the signed cycle as a game**): the referee asks one edge of a
+  signed cycle; the signed cycle sum is `2·wins − n` (`cycleSum_wins`), so the value is `½ + S/(2n)`.
+  In the negative class every classical strategy loses an edge and some lose exactly one: value
+  `(n − 1)/n` (`classical_value`, `n = 3, …, 6`), the frustration of `Forms.SignedCycle`. The triangle's
+  `3/2` is the value `3/4`; the square's `2√2` is CHSH's `(2 + √2)/4`, and CHSH is the negative square
+  (`chsh_is_square`). The cycle, Mermin's game and the magic square share one obstruction: every
+  variable in two constraints, required signs multiplying to `−1` (`cycle_frustrated`,
+  `mermin_frustrated`, `square_frustrated`).
+- `ObeliskV6/Analysis/Games/Rigidity` (Mathlib; **rigidity**): for real symmetric involutions and any
+  state, `L₁² + L₂² = 8 − √2 S_A` gives `S ≤ 2√2` (`square_bound`); on a faithful state
+  `tr(ρ L²) = 0` forces `L = 0` (`zero_of_trace`), so the optimum forces `√2 U₂ = U₁ + U₃`,
+  `√2 U₄ = U₃ − U₁`, `U₁U₃ + U₃U₁ = 0` (`square_rigid`): unique up to the choice of an anticommuting
+  pair. On the maximally entangled real state the two-cell correlation is the sequential one on the
+  faithful `I/|ι|` (`bell_is_sequential`), so every real strategy reaching Tsirelson's bound has
+  anticommuting settings (`chsh_rigid`); the triangle forces `120°` (`triangle_rigid`). The magic
+  square's rigidity (referee C61) is still open.
 - **Theorem types for populations of agents, and where each stands.** Six kinds of statement a
   theory of interacting agents on the boundary should have, with the module that gives each:
   - *representation* (every law of a class arises from a boundary): `IsingBoundary.every_pairing`,
@@ -968,7 +989,8 @@ Proved (`Obelisk/Readings/Games/`, core only):
     exchanged bits; `SharedPortKelly.shared_gain`, the value of a shared port;
   - *closure* (composition stays in the class): `TwoPortGluing`, series and parallel and their
     duality; `Population.pop_gradient_iff`, when a population's game is a coboundary;
-  - *rigidity* (every optimal strategy has a given form): open. The first target is the real magic
+  - *rigidity* (every optimal strategy has a given form): `Rigidity.square_rigid`, `chsh_rigid`,
+    `triangle_rigid`. Open: the real magic
     square (referee C61): that every certain win of the real square measures a non-product
     two-rebit observable. Cite the complex self-testing theorem (Wu, Bancal, McKague, Scarani, "Device-independent
     parallel self-testing of two singlets", Phys. Rev. A 93 (2016)) as a
