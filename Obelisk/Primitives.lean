@@ -1,14 +1,24 @@
 /-!
-# Constitutional Primitives
+# The invariants
 
-Only the four primitives of Obelisk v5 live in this file:
-1. Fixed apex reference `A` at `(r = 0, h = 1)`.
-2. Unit 45° conical interface `r = 1 - h` (`0 ≤ h ≤ 1`) in 3D cylindrical coordinates `(r, θ, h)`.
-3. Two distinct field domains: strict interior `I` (`0 ≤ r < 1 - h`, off-axis `0 < r < 1 - h`) and
-   candidate exterior sites (`r ≥ 1 - h`, `0 ≤ h < 1`), meeting along `Γ`.
-4. Two-setpoint admissibility (`IsCell`): horizontal and vertical projections must both land on `C`.
+Obelisk is a metric-free model of the boundary between two fields. This file states the invariants
+it starts from. Every condition is an equation or an order between sums and differences: no
+distance, angle or measure is put in. Points are labelled `(r, θ, h)`; `θ` names a meridian and
+carries no structure.
 
-`tools/obelisk.py` hash-locks this file. Any edit requires explicit founder sign-off.
+1. The point `A` at `(r = 0, h = 1)` in every meridian.
+2. The boundary `Γ`: `r = 1 - h` (`0 ≤ h ≤ 1`). Below `A` (`h < 1`) it is `Γ₀`.
+3. Two fields: the interior field (`0 ≤ h < 1`, `0 ≤ r < 1 - h`; off the axis, `0 < r < 1 - h`) and
+   the exterior field of sites (`0 ≤ h < 1`, `r ≥ 1 - h`). They meet along `Γ₀`.
+4. Two-setpoint admissibility (`IsCell`): an exterior site is a cell when its horizontal and its
+   vertical setpoint both lie in the closed region `C` (`0 ≤ h ≤ 1`, `0 ≤ r ≤ 1 - h`), which is the
+   interior field, `Γ₀` and `A`.
+
+The shape of the boundary is derived from these invariants, not assumed
+(`Obelisk.ScaleGauge.contraction_invariant_is_cone`).
+
+Carried from obelisk-v5; since then only this comment has changed. This file is hash-locked and the
+gate checks its digest. Any edit requires the owner's sign-off.
 -/
 namespace Obelisk
 

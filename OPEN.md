@@ -786,8 +786,9 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   repository or beside it.
 
 ### Questions the invariants leave open
-- The header of the locked `Obelisk/Primitives.lean` still reads `Unit 45° conical interface` and
-  lists `A` as one of the invariants. Only the owner can change the locked file.
+- The header of the locked `Obelisk/Primitives.lean` was reworded with the owner's sign-off on
+  9 December 2026: it names the boundary `r = 1 − h` and no angle. It still lists the point `A` as
+  one of the invariants; whether `A` is one is the owner's question.
 - Is the setpoint rule one of the invariants, or the picture of the table statement? What do the setpoints
   measure: geometry, or totals?
 - Boundary roughness; an interior that is topological and an exterior with emergent dynamics: no

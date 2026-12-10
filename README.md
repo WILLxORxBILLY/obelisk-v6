@@ -27,7 +27,7 @@ the Lean kernel with at most the three standard axioms (`propext`, `Classical.ch
 
 Lean core only, no Mathlib.
 
-- **`Primitives.lean`** is the locked file, byte-identical to obelisk-v5's (SHA-256 `8a2bfb28…`,
+- **`Primitives.lean`** is the locked file, carried from obelisk-v5; since then only its header comment has changed (SHA-256 `7bcdaf75…`,
   checked by `scripts/check_primitives.sh` on every run; changing it is the owner's decision).
   It defines a point `(r, θ, h)`, the point `A` at `r = 0`, `h = 1`, the closed region `C`
   (`InCone`), the interior field, the boundary `r = 1 − h` (slope 1: the boundary written in its
