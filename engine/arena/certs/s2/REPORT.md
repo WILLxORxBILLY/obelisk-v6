@@ -65,3 +65,23 @@ and compared entrywise with `certs/pbh/verify_schur.py` for `n ≤ 10`.
 It does not say (S2) is false or hard in general. It says that one prime in `(n, 2n − 1]`, read
 to first order, is not the reason (S2) holds. A finer invariant at such a prime, or another
 family of primes, is not tested here.
+
+## The taper family: two routes closed, one target sharpened (2026-12-10)
+
+`taper_probe.py` (kill rules in its docstring, fixed before the run; output in `taper_probe.log`,
+run with `--max-n 4` and stopped after the last result was printed) gives the radial weights a
+parameter `ε`: ring weight `n + ε(2p + 1 − n)`, face weight `n + ε(2p + 2 − n)`. `ε = 1` is the
+grid, `ε = 0` makes the two sheets equal, and the interior sheet at `ε` is the exterior sheet at
+`−ε` after `(p, q) → (n − 1 − q, n − 1 − p)` (symbolic, `n = 2..8`).
+
+- **Rule B3, closed at `n = 3`**: the resultant `σ_3(t)`, `t = ε²`, has coefficients of both signs.
+- **Rule B2, closed at `n = 4`**: `taper_root4.py` (log `taper_root4.log`, about a minute) refines
+  the one real root of `σ_4` on `(0, 1)` by exact sign changes to
+  `t ∈ [456711249011/2^40, 913422498023/2^41]`, `ε ≈ 0.6444970607`. All masses are positive there
+  and `λ = 0` is excluded, so the two sheets of size 4 share the nonzero eigenvalue `λ ≈ −4.10646`
+  at that taper. No argument valid at every taper in `(0, 1]` proves `(S2)`.
+- **Rule A1, closed at `n = 3..8`**: `triP(range L_E)` and `triP(range L_I^T)` are both the whole
+  space of mean-zero vectors, so no fixed functional on the sensor separates the sheets.
+- **Rule A2, survives at `n = 3, 4`**: at 8 points of the family over `F_10009` and `F_10037` where
+  the two sheets share a nonzero eigenvalue, the stacked joint matrix has full column rank. The
+  joint statement holds where `(S2)` fails; it is strictly weaker in this family and is the target.

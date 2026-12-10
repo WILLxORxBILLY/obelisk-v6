@@ -1,0 +1,59 @@
+Two-sheet condition (S2): routes A and B, exact at sizes
+check 0: at eps = 1 the pencil is the Lean density equation, n = 2..8: True
+
+Fact B0: I_n(eps) = E_n(-eps) after (p,q) -> (n-1-q, n-1-p), symbolic in eps
+  n = 2: True
+  n = 3: True
+  n = 4: True
+  n = 5: True
+  n = 6: True
+  n = 7: True
+  n = 8: True
+
+Rule B1: trace powers D_k = tr(L_E^k) - tr(L_I^k) (they compare multisets only)
+  n = 3: D_1 = -4/3, D_2 = 724/75
+  n = 4: D_1 = -104/105, D_2 = 5648/735
+  n = 5: D_1 = -152/315, D_2 = 1292/315
+  n = 6: D_1 = 428/3465, D_2 = -15448/38115
+  n = 7: D_1 = 35804/45045, D_2 = -3228692/585585
+  n = 8: D_1 = 68144/45045, D_2 = -2487712/225225
+
+Rule A1: dimensions of T_E, T_I and of their intersection, in Q^n
+  n = 3: dim T_E = 2, dim T_I = 2, dim(T_E meet T_I) = 2
+  n = 4: dim T_E = 3, dim T_I = 3, dim(T_E meet T_I) = 3
+  n = 5: dim T_E = 4, dim T_I = 4, dim(T_E meet T_I) = 4
+  n = 6: dim T_E = 5, dim T_I = 5, dim(T_E meet T_I) = 5
+  n = 7: dim T_E = 6, dim T_I = 6, dim(T_E meet T_I) = 6
+  n = 8: dim T_E = 7, dim T_I = 7, dim(T_E meet T_I) = 7
+  Rule A1: KILLED, first witness n = 3
+
+Rules B2, B3: rho_n(eps) = Res_lam(F_E(lam, eps), F_E(lam, -eps)) = eps^s t^a sigma_n(t), t = eps^2
+  n = 3:
+    33 exact resultants in 0.2s
+    order of vanishing at eps = 0: 9; degree of sigma_n in t: 22 (bound 26)
+    sigma_n(1) != 0 (this is (S2) at n): True
+    real roots of sigma_n with t in (0, 1): 0; at t = 1: 0; in (1, (n/(n-1))^2): 3
+    coefficients of sigma_n in t of one sign: False
+    (0.2s)
+  n = 4:
+    93 exact resultants in 3.2s
+    order of vanishing at eps = 0: 19; degree of sigma_n in t: 76 (bound 81)
+    sigma_n(1) != 0 (this is (S2) at n): True
+    real roots of sigma_n with t in (0, 1): 1; at t = 1: 0; in (1, (n/(n-1))^2): 10
+    coefficients of sigma_n in t of one sign: False
+    isolating intervals for eps (first six, decimals for reading only): [0, 1.00000]
+    (792.8s)
+  Rule B2: KILLED, first witness n = 4
+  Rule B3: KILLED, first witness n = 3
+
+Rule A2: at a taper where the two sheets share a nonzero eigenvalue, is there a blind pair?
+  n = 3, F_10009: eps = 1005, lam = 9727: stacked rank 12 of 12 (no blind pair)
+  n = 3, F_10009: eps = 9004, lam = 9727: stacked rank 12 of 12 (no blind pair)
+  n = 3, F_10037: eps = 1880, lam = 6405: stacked rank 12 of 12 (no blind pair)
+  n = 3, F_10037: eps = 8157, lam = 6405: stacked rank 12 of 12 (no blind pair)
+  n = 4, F_10009: eps = 2152, lam = 5819: stacked rank 20 of 20 (no blind pair)
+  n = 4, F_10009: eps = 3900, lam = 6398: stacked rank 20 of 20 (no blind pair)
+  n = 4, F_10009: eps = 6109, lam = 6398: stacked rank 20 of 20 (no blind pair)
+  n = 4, F_10009: eps = 7857, lam = 5819: stacked rank 20 of 20 (no blind pair)
+
+[exited with code 144]

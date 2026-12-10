@@ -1,0 +1,9 @@
+degree of sigma_4 in t: 76
+sign changes of sigma_4 on the grid k/1024 in (0, 1): 1
+rule 1: sigma_4(a) and sigma_4(b) have opposite signs: True
+  t in [456711249011/1099511627776, 913422498023/2199023255552]
+  t  ~ 0.415376461216,  eps ~ 0.644497060673  (decimals for reading only)
+rule 2: every mass of both pencils is positive on [0, 1]: True
+rule 3: roots of the constant coefficient of F_E on [0.644497060672, 0.644497060673]: 0
+reading only: closest pair of nonzero eigenvalues at eps ~ 0.644497060673: gap 1.776e-15 at lam ~ -4.1064617214
+VERDICT: Rule B2 KILLED at n = 4
