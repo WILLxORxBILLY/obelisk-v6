@@ -3,64 +3,65 @@ import ObeliskV6.Analysis.Information.HilbertDisk
 import ObeliskV6.Analysis.Information.BoostTemperature
 
 /-!
-# Tunnelling: the forbidden region is the exterior stratum, and the transmission is the rapidity
+# Tunnelling: the forbidden region is the exterior stratum, and the decay rate is the growth rate
+# of the Hilbert distance from ω
 
-Mathlib. **Reading:** a tight-binding seam. Sites `n ∈ ℤ`, hopping `1`, amplitude `ψ` with
-`ψ_{n+1} + ψ_{n−1} + V_n ψ_n = E ψ_n`; the leads have `V = 0` and energy `E = 2c`,
-`c = cos k`, `s = sin k ≠ 0` (`c² + s² = 1`); the barrier is `N` sites at potential `V`. The
-incoming wave is `z^n`, `z = c + is`; the reflected one `r z^{−n}`; the transmitted one `t z^n`.
-This adds a wave equation and a scattering model, which the invariants do not give.
+Mathlib. **Reading** (a scattering model, which the invariants do not give): a tight-binding
+seam. Sites `n ∈ ℤ`, hopping `1`, amplitude `ψ` with `ψ_{n+1} + ψ_{n−1} + V_n ψ_n = E ψ_n`; the
+leads have `V = 0` and energy `E = 2c`, `c = cos k`, `s = sin k ≠ 0` (`c² + s² = 1`); the barrier
+is `N` sites at potential `V`. The incoming wave is `z^n`, `z = c + is`; the reflected one
+`r z^{−n}`; the transmitted one `t z^n`; `T = |t|²`, `R = 1 − T`.
 
-**The strata.** One step of the wave equation is the transfer matrix `M = !![a, b; c, d]`,
-`det M = 1`, acting on `(ψ_n, ψ_{n−1})`. It keeps its own binary form
+**1. The stratum theorem.** One step of the wave equation is the transfer matrix
+`M = !![a, b; c, d]`, `det M = 1`. It keeps its own binary form
 `Q_M(u, v) = ω((u, v), M(u, v)) = c u² + (d − a) uv − b v²` (`stepForm_invariant`), and
-`det Q_M = 1 − (tr M / 2)²` (`stepForm_det`). So:
-* `|tr M| < 2` (a propagating step, an allowed band): `Q_M` definite, the **interior**;
+`det Q_M = 1 − (tr M / 2)²` (`stepForm_det`). So band, band edge and gap are exactly the three
+strata of the step's own form:
+* `|tr M| < 2` (propagating, an allowed band): `Q_M` definite, the **interior**;
 * `|tr M| = 2` (the band edge): `Q_M` degenerate, the **boundary**;
-* `|tr M| > 2` (an evanescent step, the classically forbidden region): `Q_M` indefinite, the
-  **exterior**.
+* `|tr M| > 2` (evanescent, the classically forbidden region): `Q_M` indefinite, the **exterior**.
 For the barrier step (`a = E − V`, `b = −1`, `c = 1`, `d = 0`) the form is a positive multiple of
 a remainder `ρ − hω` with `r/(1 − h) = |E − V|/2` (`barrierForm_remainder`): the cone `r = 1 − h`
 is the band edge.
 
-**One law for all three** (`transmission`). The matching equations are solved exactly
+**2. One law for the three strata** (`transmission`). The matching equations are solved exactly
 (`matching`): `τ · (s(p₁₁ + p₂₂) + i(c(p₁₁ − p₂₂) + p₁₂ − p₂₁)) = 2s det P` for the transfer `P`
 of the barrier. For `N` barrier sites, with `u_N = U_{N−1}((E − V)/2)` (Chebyshev, second kind:
-`cheb`), the transmission `T = |t|²` satisfies
-`T · (4s² + V² u_N²) = 4s²`, i.e. `R/T = V² u_N² / (4s²)` with `R = 1 − T`.
+`cheb`, `step_pow`), `T · (4s² + V² u_N²) = 4s²`, i.e. `R/T = V² u_N² / (4s²)` (`refl_ratio`).
 The three strata are the three behaviours of `u_N`:
-* interior, `(E − V)/2 = cos θ`: `u_N sin θ = sin Nθ` (`cheb_cos`): `R/T` bounded, `T = 1` at
-  `sin Nθ = 0` (`interior_bounded`);
-* boundary, `(E − V)/2 = ±1`: `u_N = ±N` (`cheb_one`): `R/T = V²N²/(4s²)` (`edge_law`);
+* interior, `(E − V)/2 = cos θ`: `u_N sin θ = sin Nθ` (`cheb_cos`): `R/T` bounded in `N`, `T = 1`
+  at `sin Nθ = 0` (`interior_bounded`);
+* boundary, `(E − V)/2 = ±1`: `u_N = ±N` (`cheb_one`, `cheb_neg`): `R/T = V²N²/(4s²)`
+  (`edge_law`);
 * exterior, `(E − V)/2 = ±cosh κ`: `u_N sinh κ = sinh Nκ` (`cheb_cosh`):
   `R/T = V² sinh² Nκ / (4s² sinh² κ)` (`gap_law`).
-No barrier, `V = 0`: `T = 1` (`no_barrier`).
+Null control: no barrier, `V = 0`, gives `T = 1` (`no_barrier`).
 
-**The rapidity** (`rapidity`). For `0 ≤ R < 1` put `η = log((1 + √R)/(1 − √R))`: the Hilbert
-distance from `ω` of the state of Bloch length `√R` (`rapidity_is_distance`), which is its inverse
-temperature (`FormTemperature.one_quantity`), and the rapidity of the transfer matrix as a boost
-(`√R = tanh(η/2)` is `BoostTemperature.rapidity_half`). Then exactly
-`T = sech²(η/2)`, `R/T = sinh²(η/2)`, and `T = 4f(1 − f)` with `f = e^η/(e^η + 1)` (`fermi`).
-So in the gap `sinh(η/2) · 2|s| sinh κ = |V| sinh Nκ` (`gap_rapidity`).
+**3. The decay rate is the growth rate of a distance.** Let `η = log((1 + √R)/(1 − √R))`, the
+Hilbert distance from `ω` of the state of Bloch length `√R` (`rapidity_is_distance`), which is its
+inverse temperature (`FormTemperature.one_quantity`) and the rapidity of the transfer matrix as a
+boost (`√R = tanh(η/2)`, `BoostTemperature.rapidity_half`). In the gap
+`sinh²(η/2) · 4s² sinh² κ = V² sinh² Nκ` (`gap_rapidity`), and **`η_N / N → 2κ`**
+(`gap_distance_rate`), `cosh κ = |E − V|/2`: the tunnelling exponent is the growth rate of the
+Hilbert distance from `ω`. The same holds for `−log T_N / N` (`gap_rate`, with explicit bounds
+`gap_decay_bounds`), because `η − 2 log 2 < −log T < η` (`neg_log_bounds`): the decay is the
+distance up to less than `2 log 2`, not equal to it. Inside a band the distance stays bounded.
 
-**The decay rate.** `−log T = 2 log cosh(η/2)`, and `η − 2 log 2 < −log T < η` for `η > 0`
-(`neg_log_bounds`): the decay is the rapidity up to a bounded amount, not equal to it. In the gap
-the rapidity per site is `2κ`, `cosh κ = |E − V|/2`: `2Nκ + log(A²(1 − e^{−2κ})²/4) ≤ −log T ≤
-2Nκ + log(1 + A²)`, `A² = V²/(4s² sinh² κ)` (`gap_decay_bounds`), so `−log T_N / N → 2κ`
-(`gap_rate`).
+Restatements, not results: with `√R = tanh(η/2)`, `T = sech²(η/2)` and `R/T = sinh²(η/2)`
+(`rapidity`) are `T = 1 − R`; `T = 4f(1 − f)` with `f = e^η/(e^η + 1)` (`fermi`) is the same.
 
 **The coherent path.** `(√R, √T)` is the scattered state `t|transmit⟩ + r|reflect⟩` up to phases:
 pure all along, like `OneBitBarrier.coherent_path`. Its angle `θ = arcsin(tanh(η/2))` (the
-Gudermannian of `η/2`) has `cos² θ = T` (`coherent_angle`): the circular angle of the unitary
-scattering and the hyperbolic rapidity of the transfer are the two sides of one boost.
+Gudermannian of `η/2`) has `cos² θ = T` (`coherent_angle`).
 
-**Prior work.** That lossless transfer matrices form `SU(1,1) ≅ SO(2,1)`, that `T` is a Lorentz
-parameter, and the trace criterion elliptic/parabolic/hyperbolic: Monzón, Sánchez-Soto et al.,
-Opt. Commun. 1999 ("Lossless multilayers and Lorentz transformations: more than an analogy");
-Sánchez-Soto, Monzón, Barriuso, Cariñena, Phys. Rep. 513 (2012) ("The transfer matrix: a
-geometrical perspective"). The Chebyshev law for `N` periods is Abelès's. What is added here: the
+**Prior work.** That lossless transfer matrices form `SU(1,1) ≅ SO(2,1)`, with transmission and
+reflection the parameters of a Lorentz transformation: Monzón, Sánchez-Soto et al., "Lossless
+multilayers and Lorentz transformations: more than an analogy", Opt. Commun. (1999). The trace
+criterion sorting transfer matrices into elliptic, parabolic and hyperbolic, with the action on the
+unit disk: Sánchez-Soto, Monzón, Barriuso, Cariñena, "The transfer matrix: a geometrical
+perspective", Phys. Rep. (2012). The Chebyshev law for `N` periods is Abelès's. Added here: the
 trace criterion as the signature stratum of the step's own form, the band edge as the cone of
-`ρ − hω`, and the rapidity as the Hilbert distance and inverse temperature of the `√R` state.
+`ρ − hω`, and the decay rate as the growth rate of the Hilbert distance from `ω`.
 -/
 
 namespace ObeliskV6.Analysis.Tunnelling
@@ -428,6 +429,20 @@ theorem gap_rapidity {s V κ x : ℝ} (hs : s ≠ 0) (hκ : κ ≠ 0) (hx : x = 
   rw [this, hg]
   field_simp
 
+/-- In the gap, a barrier of `N ≥ 1` sites reflects: `T < 1`. -/
+theorem trans_lt_one {s V κ x : ℝ} (hs : s ≠ 0) (hV : V ≠ 0) (hκ : 0 < κ)
+    (hx : x = cosh κ ∨ x = -cosh κ) {N : ℕ} (hN : 1 ≤ N) : trans s V (cheb x N) < 1 := by
+  have hT0 : 0 < trans s V (cheb x N) := trans_pos hs
+  have hg := gap_law (V := V) hs hκ.ne' hx N
+  have hNk : 0 < (N : ℝ) * κ := by
+    have : (0 : ℝ) < N := by exact_mod_cast hN
+    positivity
+  have hsN : 0 < sinh (N * κ) := sinh_pos_iff.mpr hNk
+  have hpos : 0 < (1 - trans s V (cheb x N)) / trans s V (cheb x N) := by
+    rw [hg]; positivity
+  have := (div_pos_iff_of_pos_right hT0).mp hpos
+  linarith
+
 /-- **The decay rate in the gap is `2κ` per site, within fixed bounds.** With
 `A² = V²/(4s² sinh² κ)` and `N ≥ 1`:
 `2Nκ + log(A² (1 − e^{−2κ})²/4) ≤ −log T ≤ 2Nκ + log(1 + A²)`. -/
@@ -511,6 +526,27 @@ theorem gap_rate {s V κ x : ℝ} (hs : s ≠ 0) (hV : V ≠ 0) (hκ : 0 < κ)
     rw [div_le_iff₀ hNp]
     have e : (2 * κ + C2 / N) * N = 2 * N * κ + C2 := by field_simp
     rw [e]; exact this
+
+/-- **The tunnelling exponent is the growth rate of the Hilbert distance from `ω`:**
+`η_N / N → 2κ`, `η_N = log((1 + √R_N)/(1 − √R_N))`. -/
+theorem gap_distance_rate {s V κ x : ℝ} (hs : s ≠ 0) (hV : V ≠ 0) (hκ : 0 < κ)
+    (hx : x = cosh κ ∨ x = -cosh κ) :
+    Tendsto (fun N : ℕ => CrossRatioInfo.logOdds (Real.sqrt (1 - trans s V (cheb x N))) / N)
+      atTop (𝓝 (2 * κ)) := by
+  have hg := gap_rate hs hV hκ hx
+  have h2 : Tendsto (fun N : ℕ => -log (trans s V (cheb x N)) / N + 2 * log 2 / N) atTop
+      (𝓝 (2 * κ)) := by
+    simpa using hg.add (tendsto_const_div_atTop_nhds_zero_nat (2 * log 2))
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hg h2
+  · filter_upwards [eventually_ge_atTop 1] with N hN
+    have hNp : (0 : ℝ) < N := by exact_mod_cast hN
+    obtain ⟨-, -, h⟩ := neg_log_bounds (trans_pos (V := V) (u := cheb x N) hs) (trans_lt_one hs hV hκ hx hN)
+    exact div_le_div_of_nonneg_right h.le hNp.le
+  · filter_upwards [eventually_ge_atTop 1] with N hN
+    have hNp : (0 : ℝ) < N := by exact_mod_cast hN
+    obtain ⟨-, h, -⟩ := neg_log_bounds (trans_pos (V := V) (u := cheb x N) hs) (trans_lt_one hs hV hκ hx hN)
+    rw [← add_div]
+    exact div_le_div_of_nonneg_right (by linarith) hNp.le
 
 /-! ## The coherent path -/
 

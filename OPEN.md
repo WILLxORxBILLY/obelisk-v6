@@ -2703,6 +2703,14 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   `½ max(𝓘(𝓘 − 4), 0)`. On rank-one projectors `𝓘 = tr(PQ)`, the transition probability. The
   realizable regime `det(B − A) < 0 < 𝓘` has `q < 0`. Exact replay:
   `engine/information/memory_vs_action.py`.
+- **The tunnelling decay equal to the Hilbert distance.** `−log T = η` with
+  `η = log((1 + √R)/(1 − √R))` (the Hilbert distance from `ω` of the state of Bloch length `√R`) is
+  false for every barrier: `−log T = 2 log cosh(η/2)`, and `η − 2 log 2 < −log T < η`
+  (`Analysis.Tunnelling.neg_log_bounds`). Witness: one barrier site, `E = 1`, `V = 4` gives
+  `T = 3/19`, `η = 2 log((4 + √19)/√3) ≈ 3.149`, `−log T = log(19/3) ≈ 1.846`. What is true: the
+  rates agree, `η_N/N → 2κ` and `−log T_N/N → 2κ` with `cosh κ = |E − V|/2`
+  (`gap_distance_rate`, `gap_rate`); the gap is the exterior stratum of the step's own form
+  (`stepForm_det`).
 
 ### Further checkable statements (from a literature pass on causal fermion systems)
 - For `n = 1`, `H = ℂ²`: `F = {x : det x ≤ 0}`; the lightlike class is empty.

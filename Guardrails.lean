@@ -212,6 +212,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.Spectral
 import Guardrails.ObeliskV6.Analysis.Substrate.SpinFactor
 import Guardrails.ObeliskV6.Analysis.Substrate.ThreeFixed
 import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
+import Guardrails.ObeliskV6.Analysis.Tunnelling
 import Guardrails.ObeliskV6.Bridges.CausalCommutator
 import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.ClassicalCrossing
