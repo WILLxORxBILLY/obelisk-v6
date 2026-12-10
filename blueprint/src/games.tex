@@ -350,3 +350,11 @@ This chapter puts in order the games built on the boundary between the two field
   \uses{thm:gm-shared-parity}
   Gluing two connected structures at $m$ ports adds $m-1$ cycles. A two-port structure has relative polarity of mean $c$: in series two such multiply, $c_Xc_Y$; in parallel they must agree, with probability $(1+c_Xc_Y)/2$, and then have mean $c_X \oplus c_Y = (c_X+c_Y)/(1+c_Xc_Y)$. $D(c) = (1-c)/(1+c)$ is an involution exchanging the two laws. The new bit of a two-port gluing splits as $\Delta_{\mathrm{op}} + \Delta_{\mathrm{spec}} = 1$ bit exactly, $\Delta_{\mathrm{spec}} = \log_2(1+c_Xc_Y)$, half and half exactly when $(1+c_Xc_Y)^2 = 2$, the self-dual point of $D$.
 \end{theorem}
+
+\begin{theorem}[Communication bounds the dependence agents can create (Mathlib)]
+  \label{thm:gm-communication}
+  \lean{ObeliskV6.Analysis.Games.Communication.sum_send, ObeliskV6.Analysis.Games.Communication.rowTot_send, ObeliskV6.Analysis.Games.Communication.colTot_send, ObeliskV6.Analysis.Games.Communication.grand_send, ObeliskV6.Analysis.Games.Communication.sum_Q, ObeliskV6.Analysis.Games.Communication.le_Q, ObeliskV6.Analysis.Games.Communication.Q_nonneg, ObeliskV6.Analysis.Games.Communication.send_gain, ObeliskV6.Analysis.Games.Communication.condMsg_le, ObeliskV6.Analysis.Games.Communication.send_le, ObeliskV6.Analysis.Games.Communication.grand_swap, ObeliskV6.Analysis.Games.Communication.swap_sharedInfo, ObeliskV6.Analysis.Games.Communication.reply_le, ObeliskV6.Analysis.Games.Communication.reach_law, ObeliskV6.Analysis.Games.Communication.protocol_le, ObeliskV6.Analysis.Games.Communication.bound_sharp}
+  \leanok
+  \uses{thm:gm-shared-port-kelly}
+  One message $m = f(a)$ from Alice raises the shared information of the two agents' views by exactly $H(M \mid B)$, at most $\log|M|$; the same holds for Bob's replies. So after $c$ one-bit messages, each computed from the sender's current view, the shared information has grown by at most $c\log 2$; the bound is attained by sending a fair bit.
+\end{theorem}

@@ -865,6 +865,31 @@ Proved (`Obelisk/Readings/Games/`, core only):
   `Δ_spec = log₂(1 + c_X c_Y)`, half and half exactly at `(1 + c)² = 2`, the self-dual point of `D`
   (`balanced_iff`, `dual_selfdual_iff`). Exact certificate `engine/games/two_port_gluing.py` (40
   random networks by full enumeration; 200 glued graph pairs), in the full gate.
+- `ObeliskV6/Analysis/Games/Communication` (Mathlib; **communication bounds the dependence agents
+  can create**). One message `m = f(a)` from Alice raises the shared information of the two views
+  by exactly `H(M | B)` (`send_gain`), at most `log |M|` (`condMsg_le`, `send_le`); shared
+  information does not see which agent is first (`swap_sharedInfo`), so Bob's replies obey the
+  same (`reply_le`). For a protocol of `c` one-bit messages, each computed from the sender's
+  current view (`Reach`), `I(end) ≤ I(start) + c log 2` (`protocol_le`); the bound is attained by
+  sending a fair bit (`bound_sharp`).
+- **Theorem types for populations of agents, and where each stands.** Six kinds of statement a
+  theory of interacting agents on the boundary should have, with the module that gives each:
+  - *representation* (every law of a class arises from a boundary): `IsingBoundary.every_pairing`,
+    every pairwise Ising law from a positive quadratic boundary; `SharedParity.port_law` and
+    `cells_noisy`, the parity law from a shared port and from three cells;
+  - *reduction* (a richer model collapses to a smaller one): `IsingBoundary.integrate_out`;
+  - *separation* (a relation outside a class, with its gap): `ParityFit.best_fit` and `gap_parity`,
+    one bit outside every model of lower order;
+  - *information bound* (what interaction can create): `Communication.protocol_le`, `c` bits for `c`
+    exchanged bits; `SharedPortKelly.shared_gain`, the value of a shared port;
+  - *closure* (composition stays in the class): `TwoPortGluing`, series and parallel and their
+    duality; `Population.pop_gradient_iff`, when a population's game is a coboundary;
+  - *rigidity* (every optimal strategy has a given form): open. The first target is the real magic
+    square (referee C61): that every certain win of the real square measures a non-product
+    two-rebit observable. Cite the complex self-testing theorem (Wu, Bancal, McKague, Scarani, "Device-independent
+    parallel self-testing of two singlets", Phys. Rev. A 93 (2016)) as a
+    `Cited` hypothesis with its exact statement, or prove the real case on the 64 × 64 strategy
+    table's quantum counterpart.
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)
