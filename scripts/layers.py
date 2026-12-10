@@ -11,40 +11,31 @@ header. Every module is imported by its layer's file in `Guardrails/`, and every
 theorem and definition in it has its own entry there. Exit 0 = clean, 2 = violation.
 
 To change the order, or to let a layer use Mathlib or Physlib, edit LAYERS
-below. That edit is the decision; the diff shows it.
+in `tools/obelisk/config.py`. That edit is the decision; the diff shows it.
 """
 import pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from audit import strip  # drops comments and string contents
 from guardgen import decls, missing  # the declarations of a file; the guard entries one lacks
+from tools.obelisk import config  # the layer table and the library names, as data
 
-ROOT = "ObeliskV6"
-
+ROOT = config.LAYERED_LIB
 # (layer, core_only), in import order: earlier layers know nothing of later ones.
-LAYERS = [
-    ("Sums",     True),   # finite sums over Nat and Fin n
-    ("Cocycles", True),   # cochains, coboundaries, loop sums
-    ("Forms",    True),   # quadratic forms, Lagrangian subgroups
-    ("Fusion",   True),   # fusion rings, units, gradings, group rings
-    ("Tables",   True),   # tables, totals, permanents
-    ("Cited",    True),   # facts taken from papers, as `def ... : Prop`; never an axiom
-    ("Bridges",  True),   # statements that join layers; may take a Cited fact as a hypothesis
-    ("Analysis", False),  # real analysis on Mathlib (logarithms, the Bethe permanent); may import
-                          # Mathlib, Physlib, `Obelisk` and every layer above
-]
-# The library of the primitives. Core-only; imports nothing from the root.
-PRIM = "Obelisk"
-# Under PRIM, modules in this folder add something the primitives do not give (a distance, a
+LAYERS = [(layer.name, layer.core_only) for layer in config.LAYERS]
+# The library of the locked file. Core-only; imports nothing from the root.
+PRIM = config.BASE_LIB
+# Under PRIM, modules in this folder add something the locked file does not give (a distance, a
 # Hamiltonian) and say so. Nothing else in PRIM may import them.
-READINGS = "Readings"
+READINGS = config.READINGS
 # Layers of the root that may import PRIM. Each such module says what it chooses in order to
 # join the two libraries.
-MAY_IMPORT_PRIM = {"Bridges", "Analysis"}
+MAY_IMPORT_PRIM = config.MAY_IMPORT_BASE
 # Not layers: nothing in a layer may import these.
-OUTSIDE = {"Smoke"}        # dependency smoke test; may import Physlib and Mathlib
-CORE = ("Init", "Std", "Lean")
-GUARD = "Guardrails"       # Guardrails.lean and Guardrails/<Layer>.lean; imported by nothing
+OUTSIDE = config.OUTSIDE
+CORE = config.LEAN_CORE
+GUARD = config.GUARD_LIB   # Guardrails.lean and Guardrails/<Layer>.lean; imported by nothing
 
 IMPORT = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.«»]+)", re.M)
 ORDER = {name: i for i, (name, _) in enumerate(LAYERS)}
@@ -63,6 +54,13 @@ def area(mod: str):
 
 def main(repo: pathlib.Path) -> int:
     bad, mods = [], {}
+    # A library whose root file or folder is missing or empty would pass every check below with
+    # nothing read, so that is a violation of its own.
+    for lib in (ROOT, PRIM, GUARD):
+        if not (repo / f"{lib}.lean").is_file():
+            bad.append(f"{lib}.lean: the root file of the library is missing")
+        if not any((repo / lib).rglob("*.lean")):
+            bad.append(f"{lib}/: the folder is missing or holds no .lean file")
     files = [repo / f"{ROOT}.lean"] + sorted((repo / ROOT).rglob("*.lean"))
     for f in files:
         mod = ".".join(f.relative_to(repo).with_suffix("").parts)
@@ -76,7 +74,7 @@ def main(repo: pathlib.Path) -> int:
                     bad.append(f"{mod}: the root imports only {ROOT}.* modules, not {imp}")
             continue
         if a not in ORDER and a not in OUTSIDE:
-            bad.append(f"{mod}: '{a}' is not a declared layer (see LAYERS in scripts/layers.py)")
+            bad.append(f"{mod}: '{a}' is not a declared layer (see LAYERS in tools/obelisk/config.py)")
             continue
         for imp in imports:
             if top(imp) == GUARD:

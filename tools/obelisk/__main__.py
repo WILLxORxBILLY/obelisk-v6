@@ -1,0 +1,43 @@
+"""python3 -m tools.obelisk <command>, from the repo root.
+
+  land <Module> [...] [--rebase]   add the import, build, write guard entries and WALL.md, fast gate
+  gate fast [<Module> ...]         the quick checks and a build of what changed
+  gate full                        everything; ends `check: ALL PASSED`
+  where [<Module> | <layer> | <words>]   the folder and guard file a new module belongs in
+  guardgen <Module> [...]          append guard entries to each module's guard file
+  packages                         toolchain file and lakefile option block, against config
+  paths --check | --write          tracked paths that documents and scripts name
+  vocab [--verbose]                count retired words in the prose (warning only)
+  certs                            list cert.toml files (stub)
+  port                             carry a branch across a file move (stub)
+"""
+import os, sys
+
+from . import certs, config, gate, guardgen, land, packages, paths, port, vocab, where
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        print(__doc__)
+        return 0 if argv else 2
+    os.environ["PATH"] = os.path.expanduser("~/.elan/bin") + os.pathsep + os.environ.get("PATH", "")
+    cmd, rest = argv[0], argv[1:]
+    table = {
+        "land": lambda: land.run(rest),
+        "gate": lambda: gate.run(rest),
+        "where": lambda: where.run(rest),
+        "guardgen": lambda: guardgen.run(rest) if rest else 2,
+        "packages": packages.check,
+        "paths": lambda: paths.run(rest),
+        "vocab": lambda: vocab.run(verbose="--verbose" in rest),
+        "certs": lambda: certs.run(rest),
+        "port": lambda: port.run(rest),
+    }
+    if cmd not in table:
+        print(f"unknown command '{cmd}'\n{__doc__}")
+        return 2
+    return table[cmd]()
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

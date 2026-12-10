@@ -10,7 +10,11 @@ result's axiom footprint or statement changes.
 import re, sys, pathlib
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-ROOTS = [REPO / "Obelisk", REPO / "ObeliskV6"]
+sys.path.insert(0, str(REPO))
+from tools.obelisk import config
+from tools.obelisk.source import strip  # noqa: F401  (also imported from here by layers.py)
+
+ROOTS = [REPO / r for r in config.SOURCE_ROOTS]
 FORBIDDEN = {
     "axiom":          r"(?<![\w.])axiom\s",
     "sorry":          r"(?<![\w.])sorry(?![\w])",
@@ -22,27 +26,12 @@ FORBIDDEN = {
     "debug.skipKernelTC": r"debug\.skipKernelTC",
 }
 
-def strip(src: str) -> str:
-    out, i, depth, n = [], 0, 0, len(src)
-    while i < n:
-        if src.startswith("/-", i):
-            depth += 1; i += 2; continue
-        if depth and src.startswith("-/", i):
-            depth -= 1; i += 2; continue
-        if depth:
-            out.append("\n" if src[i] == "\n" else " "); i += 1; continue
-        if src.startswith("--", i):
-            j = src.find("\n", i); i = n if j < 0 else j; continue
-        if src[i] == '"':
-            j = i + 1
-            while j < n and src[j] != '"':
-                j += 2 if src[j] == "\\" else 1
-            out.append('""'); i = j + 1; continue
-        out.append(src[i]); i += 1
-    return "".join(out)
-
 def main() -> int:
     bad = []
+    for r in ROOTS:
+        # A folder that is missing or empty would be "clean" with nothing read.
+        if not any(r.rglob("*.lean")):
+            bad.append(f"{r.name}/: the folder is missing or holds no .lean file")
     files = sorted(f for r in ROOTS for f in r.rglob("*.lean"))
     for f in files:
         text = strip(f.read_text())

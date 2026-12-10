@@ -72,6 +72,10 @@ Before a transport, observability, memory or holonomy statement about the grid i
   seconds, no extra disk). Remove the worktree when its branch lands.
 - `bash scripts/check.sh` must end `check: ALL PASSED` before a commit. It fails on any public
   declaration with no guard entry.
+- To land a Lean file: `python3 -m tools.obelisk land <Module> --rebase`. It rebases on `origin/main`,
+  adds the root import, builds, writes the guard entries and `WALL.md`, and runs the fast gate.
+- Two gates: `python3 -m tools.obelisk gate fast` (minutes; the checks and a build of what changed)
+  and `python3 -m tools.obelisk gate full` (the same as `bash scripts/check.sh`).
 - Each push to `main` gets its own CI run; the kernel replay takes over an hour. Rebase, do not merge.
 - Bot runs (prover, conjecturer) live in `~/Developer/lean-push/`, a local git repository with no remote.
 
