@@ -195,3 +195,4 @@ import ObeliskV6.Bridges.SpinBoundary
 import ObeliskV6.Bridges.RelationalCoordinate
 import ObeliskV6.Bridges.Information.SharedSeed
 import ObeliskV6.Bridges.Games.Composition
+import ObeliskV6.Forms.HarmonicResponse

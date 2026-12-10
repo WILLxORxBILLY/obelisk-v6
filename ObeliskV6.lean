@@ -140,3 +140,4 @@ import ObeliskV6.Analysis.Information.PathChain
 import ObeliskV6.Bridges.Information.SharedSeed
 import ObeliskV6.Bridges.Games.Composition
 import ObeliskV6.Analysis.Games.Credit
+import ObeliskV6.Forms.HarmonicResponse

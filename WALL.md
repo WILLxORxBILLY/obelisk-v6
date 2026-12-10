@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4017 theorems, 2264 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4027 theorems, 2272 definitions locked, 19 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1805 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1117 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1127 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 389 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -21064,6 +21064,112 @@ Definitions locked: `MC`, `rq`, `Ic`, `Xc`, `Yc`, `Zc`, `smulM`, `pauliWord`, `s
   ```lean
   ObeliskV6.Forms.Hermitian.Z_real_isotropic (a : Rat) :
     ObeliskV6.Forms.Hermitian.hval 0 0 0 1 1 0 a 0 = 0 ↔ a = 1 ∨ a = -1
+  ```
+
+### ObeliskV6.Forms.HarmonicResponse
+`core/ObeliskV6/Forms/HarmonicResponse.lean`
+Definitions locked: `respond`, `act`, `NZ`, `zeroP`, `infP`, `oneP`, `swapM`, `ResponseRule`.
+- `ObeliskV6.Forms.HarmonicResponse.response_involution` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicResponse.response_involution (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    A.app (A.app u w).fst (A.app u w).snd = (A.sq * u, A.sq * w)
+  ```
+- `ObeliskV6.Forms.HarmonicResponse.response_fixed_iff_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicResponse.response_fixed_iff_port (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    ObeliskV6.Forms.BinaryForm.Same u w (A.app u w).fst (A.app u w).snd ↔ A.fixPoly u w = 0
+  ```
+- `ObeliskV6.Forms.HarmonicResponse.portElt_eigen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicResponse.portElt_eigen (P Q : Rat × Rat) :
+    (ObeliskV6.Forms.PortCrossRatio.portElt P Q).app P.fst P.snd =
+        (ObeliskV6.Forms.HarmonicQuadruple.bracket P Q / 2 * P.fst,
+          ObeliskV6.Forms.HarmonicQuadruple.bracket P Q / 2 * P.snd) ∧
+      (ObeliskV6.Forms.PortCrossRatio.portElt P Q).app Q.fst Q.snd =
+        (-(ObeliskV6.Forms.HarmonicQuadruple.bracket P Q / 2) * Q.fst,
+          -(ObeliskV6.Forms.HarmonicQuadruple.bracket P Q / 2) * Q.snd)
+  ```
+- `ObeliskV6.Forms.HarmonicResponse.harmonic_response` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicResponse.harmonic_response (P Q R : Rat × Rat) :
+    ObeliskV6.Forms.HarmonicQuadruple.bracket P R *
+          ObeliskV6.Forms.HarmonicQuadruple.bracket Q (ObeliskV6.Forms.HarmonicResponse.respond P Q R) +
+        ObeliskV6.Forms.HarmonicQuadruple.bracket P (ObeliskV6.Forms.HarmonicResponse.respond P Q R) *
+          ObeliskV6.Forms.HarmonicQuadruple.bracket Q R =
+      0
+  ```
+- `ObeliskV6.Forms.HarmonicResponse.respond_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicResponse.respond_split (P Q : Rat × Rat) (l m : Rat) :
+    ObeliskV6.Forms.HarmonicResponse.respond P Q (l * Q.fst + m * P.fst, l * Q.snd + m * P.snd) =
+      (ObeliskV6.Forms.HarmonicQuadruple.bracket P Q / 2 * (m * P.fst - l * Q.fst),
+        ObeliskV6.Forms.HarmonicQuadruple.bracket P Q / 2 * (m * P.snd - l * Q.snd))
+  ```
+- `ObeliskV6.Forms.HarmonicResponse.same_trans` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicResponse.same_trans (a b c : Rat × Rat) (hb : ObeliskV6.Forms.HarmonicResponse.NZ b)
+    (h1 : ObeliskV6.Forms.BinaryForm.Same a.fst a.snd b.fst b.snd)
+    (h2 : ObeliskV6.Forms.BinaryForm.Same b.fst b.snd c.fst c.snd) :
+    ObeliskV6.Forms.BinaryForm.Same a.fst a.snd c.fst c.snd
+  ```
+- `ObeliskV6.Forms.HarmonicResponse.frame_value` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicResponse.frame_value (F : Rat × Rat → Rat × Rat → Rat × Rat → Rat × Rat)
+    (hF : ObeliskV6.Forms.HarmonicResponse.ResponseRule F) :
+    ObeliskV6.Forms.BinaryForm.Same
+      (F ObeliskV6.Forms.HarmonicResponse.zeroP ObeliskV6.Forms.HarmonicResponse.infP
+          ObeliskV6.Forms.HarmonicResponse.oneP).fst
+      (F ObeliskV6.Forms.HarmonicResponse.zeroP ObeliskV6.Forms.HarmonicResponse.infP
+          ObeliskV6.Forms.HarmonicResponse.oneP).snd
+      1 (-1)
+  ```
+- `ObeliskV6.Forms.HarmonicResponse.response_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicResponse.response_unique (F : Rat × Rat → Rat × Rat → Rat × Rat → Rat × Rat)
+    (hF : ObeliskV6.Forms.HarmonicResponse.ResponseRule F) (p q r : Rat × Rat)
+    (hp : ObeliskV6.Forms.HarmonicResponse.NZ p) (hq : ObeliskV6.Forms.HarmonicResponse.NZ q)
+    (hpq : ObeliskV6.Forms.HarmonicQuadruple.bracket p q ≠ 0) (hpr : ObeliskV6.Forms.HarmonicQuadruple.bracket p r ≠ 0)
+    (hrq : ObeliskV6.Forms.HarmonicQuadruple.bracket r q ≠ 0) :
+    ObeliskV6.Forms.BinaryForm.Same (F p q r).fst (F p q r).snd (ObeliskV6.Forms.HarmonicResponse.respond p q r).fst
+      (ObeliskV6.Forms.HarmonicResponse.respond p q r).snd
+  ```
+- `ObeliskV6.Forms.HarmonicResponse.swap_frame_det_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicResponse.swap_frame_det_neg (g : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (h0 :
+      ObeliskV6.Forms.BinaryForm.Same (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.zeroP).fst
+        (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.zeroP).snd 1 0)
+    (hi :
+      ObeliskV6.Forms.BinaryForm.Same (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.infP).fst
+        (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.infP).snd 0 1)
+    (h1 :
+      ObeliskV6.Forms.BinaryForm.Same (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.oneP).fst
+        (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.oneP).snd 1 1)
+    (hg : ObeliskV6.Forms.HarmonicQuadruple.det g ≠ 0) : ObeliskV6.Forms.HarmonicQuadruple.det g < 0
+  ```
+- `ObeliskV6.Forms.HarmonicResponse.frame_stabiliser_scalar` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.HarmonicResponse.frame_stabiliser_scalar (g : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (h0 :
+      ObeliskV6.Forms.BinaryForm.Same (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.zeroP).fst
+        (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.zeroP).snd 0 1)
+    (hi :
+      ObeliskV6.Forms.BinaryForm.Same (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.infP).fst
+        (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.infP).snd 1 0)
+    (h1 :
+      ObeliskV6.Forms.BinaryForm.Same (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.oneP).fst
+        (ObeliskV6.Forms.HarmonicResponse.act g ObeliskV6.Forms.HarmonicResponse.oneP).snd 1 1) :
+    g.b = 0 ∧ g.c = 0 ∧ g.a = g.d
   ```
 
 ## Fusion
