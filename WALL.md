@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4956 theorems, 2884 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4990 theorems, 2888 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1746 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1780 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 553 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -33940,6 +33940,248 @@ Definitions locked: `hodgeD`.
       c' < 6 →
         ObeliskV6.Bridges.StarConformal.hodgeD (fun (i : Nat) => if i = 0 then -c else c) μ r c' =
           (↑(ObeliskV6.Bridges.DualityResponse.jMinus r c') : Rat)
+  ```
+
+### ObeliskV6.Bridges.DefectShadowAll
+`core/ObeliskV6/Bridges/DefectShadowAll.lean`
+Definitions locked: `isum`, `nsum`, `sgn`, `wt`.
+- `ObeliskV6.Bridges.DefectShadowAll.foldl_isum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.foldl_isum (n : Nat) (f : Nat → Int) (c : Int) :
+    List.foldl (fun (acc : Int) (j : Nat) => acc + f j) c (List.range n) = c + ObeliskV6.Bridges.DefectShadowAll.isum n f
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.foldl_nsum` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.foldl_nsum (n : Nat) (f : Nat → Nat) (c : Nat) :
+    List.foldl (fun (acc j : Nat) => acc + f j) c (List.range n) = c + ObeliskV6.Bridges.DefectShadowAll.nsum n f
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.isum_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.isum_congr (n : Nat) (f g : Nat → Int) (h : ∀ (j : Nat), j < n → f j = g j) :
+    ObeliskV6.Bridges.DefectShadowAll.isum n f = ObeliskV6.Bridges.DefectShadowAll.isum n g
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.nsum_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.nsum_congr (n : Nat) (f g : Nat → Nat) (h : ∀ (j : Nat), j < n → f j = g j) :
+    ObeliskV6.Bridges.DefectShadowAll.nsum n f = ObeliskV6.Bridges.DefectShadowAll.nsum n g
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.isum_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.isum_add (a : Nat) (f : Nat → Int) :
+    ObeliskV6.Bridges.DefectShadowAll.isum (a + a) f =
+      ObeliskV6.Bridges.DefectShadowAll.isum a f + ObeliskV6.Bridges.DefectShadowAll.isum a fun (x : Nat) => f (x + a)
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.isum_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.isum_mul (n : Nat) (c : Int) (f : Nat → Int) :
+    (ObeliskV6.Bridges.DefectShadowAll.isum n fun (x : Nat) => c * f x) = c * ObeliskV6.Bridges.DefectShadowAll.isum n f
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.nsum_add` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.nsum_add (n : Nat) (f g : Nat → Nat) :
+    (ObeliskV6.Bridges.DefectShadowAll.nsum n fun (j : Nat) => f j + g j) =
+      ObeliskV6.Bridges.DefectShadowAll.nsum n f + ObeliskV6.Bridges.DefectShadowAll.nsum n g
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.nsum_shift` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.nsum_shift (n : Nat) (g : Nat → Nat) :
+    ObeliskV6.Bridges.DefectShadowAll.nsum (n + 1) g =
+      g 0 + ObeliskV6.Bridges.DefectShadowAll.nsum n fun (j : Nat) => g (j + 1)
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.rotate_sum` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.rotate_sum (N : Nat) (hN : 1 ≤ N) (g : Nat → Nat) :
+    (ObeliskV6.Bridges.DefectShadowAll.nsum N fun (j : Nat) => g ((j + 1) % N)) =
+      ObeliskV6.Bridges.DefectShadowAll.nsum N g
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.sgn_add` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.sgn_add (a b : Nat) :
+    ObeliskV6.Bridges.DefectShadowAll.sgn (a + b) =
+      ObeliskV6.Bridges.DefectShadowAll.sgn a * ObeliskV6.Bridges.DefectShadowAll.sgn b
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.sgn_mod` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.sgn_mod (a : Nat) :
+    ObeliskV6.Bridges.DefectShadowAll.sgn (a % 2) = ObeliskV6.Bridges.DefectShadowAll.sgn a
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.sgn_sq` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.sgn_sq (a : Nat) :
+    ObeliskV6.Bridges.DefectShadowAll.sgn a * ObeliskV6.Bridges.DefectShadowAll.sgn a = 1
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.bit_le` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.bit_le (s j : Nat) : ObeliskV6.Fusion.KramersWannier.bit s j ≤ 1
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.bit_add_pow` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.bit_add_pow (N x j : Nat) (hx : x < 2 ^ N) :
+    ObeliskV6.Fusion.KramersWannier.bit (x + 2 ^ N) j = if j = N then 1 else ObeliskV6.Fusion.KramersWannier.bit x j
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.char_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.char_sum (N : Nat) (w : Nat → Nat) :
+    (ObeliskV6.Bridges.DefectShadowAll.isum (2 ^ N) fun (x : Nat) =>
+        ObeliskV6.Bridges.DefectShadowAll.sgn
+          (ObeliskV6.Bridges.DefectShadowAll.nsum N fun (j : Nat) => ObeliskV6.Fusion.KramersWannier.bit x j * w j)) =
+      if ∀ (j : Nat), j < N → w j % 2 = 0 then 2 ^ N else 0
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.D_sgn` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.D_sgn (N s' s : Nat) :
+    ObeliskV6.Fusion.KramersWannier.D N s' s =
+      ObeliskV6.Bridges.DefectShadowAll.sgn
+        (ObeliskV6.Bridges.DefectShadowAll.nsum N fun (j : Nat) =>
+          ObeliskV6.Fusion.KramersWannier.bit s' j *
+            ((ObeliskV6.Fusion.KramersWannier.bit s j + ObeliskV6.Fusion.KramersWannier.bit s ((j + 1) % N)) % 2))
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.D_sq` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.D_sq (N s' s : Nat) :
+    ObeliskV6.Fusion.KramersWannier.D N s' s * ObeliskV6.Fusion.KramersWannier.D N s' s = 1
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.nsum_mod2` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.nsum_mod2 (n : Nat) (f g : Nat → Nat) (h : ∀ (j : Nat), j < n → f j % 2 = g j % 2) :
+    ObeliskV6.Bridges.DefectShadowAll.nsum n f % 2 = ObeliskV6.Bridges.DefectShadowAll.nsum n g % 2
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.DD_term` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.DD_term (N : Nat) (hN : 1 ≤ N) (s'' s' s : Nat) :
+    ObeliskV6.Fusion.KramersWannier.D N s'' s' * ObeliskV6.Fusion.KramersWannier.D N s' s =
+      ObeliskV6.Bridges.DefectShadowAll.sgn
+        (ObeliskV6.Bridges.DefectShadowAll.nsum N fun (j : Nat) =>
+          ObeliskV6.Fusion.KramersWannier.bit s' j * ObeliskV6.Bridges.DefectShadowAll.wt N s'' s j)
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.DD_char` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.DD_char (N : Nat) (hN : 1 ≤ N) (s'' s : Nat) :
+    ObeliskV6.Bridges.DefectShadow.DD N s'' s =
+      if ∀ (j : Nat), j < N → ObeliskV6.Bridges.DefectShadowAll.wt N s'' s j % 2 = 0 then 2 ^ N else 0
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.bit_cases` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.bit_cases (s j : Nat) :
+    ObeliskV6.Fusion.KramersWannier.bit s j = 0 ∨ ObeliskV6.Fusion.KramersWannier.bit s j = 1
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.bit_nsum` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.bit_nsum (N : Nat) (b : Nat → Nat) (hb : ∀ (j : Nat), b j ≤ 1) (k : Nat) :
+    (ObeliskV6.Bridges.DefectShadowAll.nsum N fun (j : Nat) => b j * 2 ^ j) < 2 ^ N ∧
+      ObeliskV6.Fusion.KramersWannier.bit (ObeliskV6.Bridges.DefectShadowAll.nsum N fun (j : Nat) => b j * 2 ^ j) k =
+        if k < N then b k else 0
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.shift_bits` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.shift_bits (N s k : Nat) :
+    ObeliskV6.Fusion.KramersWannier.shiftState N s < 2 ^ N ∧
+      ObeliskV6.Fusion.KramersWannier.bit (ObeliskV6.Fusion.KramersWannier.shiftState N s) k =
+        if k < N then ObeliskV6.Fusion.KramersWannier.bit s ((k + 1) % N) else 0
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.comp_bits` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.comp_bits (N x : Nat) (hx : x < 2 ^ N) (k : Nat) :
+    2 ^ N - 1 ^^^ x < 2 ^ N ∧
+      ObeliskV6.Fusion.KramersWannier.bit (2 ^ N - 1 ^^^ x) k =
+        if k < N then 1 - ObeliskV6.Fusion.KramersWannier.bit x k else 0
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.eq_of_bits` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.eq_of_bits (N x y : Nat) (hx : x < 2 ^ N) (hy : y < 2 ^ N)
+    (h : ∀ (j : Nat), j < N → ObeliskV6.Fusion.KramersWannier.bit x j = ObeliskV6.Fusion.KramersWannier.bit y j) : x = y
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.wt_even_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.wt_even_iff (N : Nat) (hN : 1 ≤ N) (s'' s : Nat) (hs'' : s'' < 2 ^ N) :
+    (∀ (j : Nat), j < N → ObeliskV6.Bridges.DefectShadowAll.wt N s'' s j % 2 = 0) ↔
+      s'' = ObeliskV6.Fusion.KramersWannier.shiftState N s ∨
+        s'' = 2 ^ N - 1 ^^^ ObeliskV6.Fusion.KramersWannier.shiftState N s
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.DD_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.DD_eq (N : Nat) (hN : 1 ≤ N) (s'' s : Nat) (hs'' : s'' < 2 ^ N) :
+    ObeliskV6.Bridges.DefectShadow.DD N s'' s =
+      if
+          s'' = ObeliskV6.Fusion.KramersWannier.shiftState N s ∨
+            s'' = 2 ^ N - 1 ^^^ ObeliskV6.Fusion.KramersWannier.shiftState N s then
+        2 ^ N
+      else 0
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.shadow_uniform` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.shadow_uniform (N i j : Nat) : ObeliskV6.Bridges.DefectShadow.shadow N i j = (2 ^ N)⁻¹
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.shadow_stochastic_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.shadow_stochastic_all (N : Nat) :
+    Obelisk.Readings.Dynamics.Stochastic (2 ^ N) (ObeliskV6.Bridges.DefectShadow.shadow N)
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.shadowTwice_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.shadowTwice_eq (N : Nat) (hN : 1 ≤ N) (i j : Nat) (hi : i < 2 ^ N) :
+    ObeliskV6.Bridges.DefectShadow.shadowTwice N i j =
+      if
+          i = ObeliskV6.Fusion.KramersWannier.shiftState N j ∨
+            i = 2 ^ N - 1 ^^^ ObeliskV6.Fusion.KramersWannier.shiftState N j then
+        1 / 2
+      else 0
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.shadowTwice_stochastic_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.shadowTwice_stochastic_all (N : Nat) (hN : 1 ≤ N) :
+    Obelisk.Readings.Dynamics.Stochastic (2 ^ N) (ObeliskV6.Bridges.DefectShadow.shadowTwice N)
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.shadowTwice_columns_differ_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.shadowTwice_columns_differ_all (N : Nat) (hN : 2 ≤ N) :
+    ObeliskV6.Bridges.DefectShadow.shadowTwice N 0 0 ≠ ObeliskV6.Bridges.DefectShadow.shadowTwice N 0 1
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.no_join_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.no_join_all (N : Nat) (hN : 2 ≤ N) :
+    ¬∃ (K : Obelisk.Readings.Dynamics.ChanceTable),
+        Obelisk.Readings.Dynamics.Joins (2 ^ N) K (ObeliskV6.Bridges.DefectShadow.shadow N)
+          (ObeliskV6.Bridges.DefectShadow.shadowTwice N)
+  ```
+- `ObeliskV6.Bridges.DefectShadowAll.defect_shadow_indivisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DefectShadowAll.defect_shadow_indivisible (N : Nat) (hN : 2 ≤ N) :
+    Obelisk.Readings.Dynamics.Indivisible (2 ^ N) (ObeliskV6.Bridges.DefectShadow.shadowProcess N)
   ```
 
 ## Analysis

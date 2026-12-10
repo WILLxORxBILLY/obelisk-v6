@@ -1293,6 +1293,14 @@ Next:
   is not, so no table joins them and the shadow process `1, |V|², ½|V²|²` is indivisible
   (`defect_shadow_indivisible_three/four`); the invertible `η` divides (`eta_shadow_divides_*`).
   The defect's shadow carries no information at one time; its memory is in the lag.
+- **Proved in Lean core (`ObeliskV6.Bridges.DefectShadowAll`): the same on every chain.** For every
+  `N`, `Σ_{x < 2^N} (−1)^{Σ_j x_j w_j}` is `2^N` when every `w_j` is even and `0` otherwise
+  (`char_sum`); reindexing the cyclic sum (`rotate_sum`, `DD_term`) gives `D · D = 2^N (1 + η) T`
+  (`DD_eq`): the defect squared reaches exactly `T s` and `η T s` (`wt_even_iff`). So the shadow of
+  `V` is uniform and stochastic (`shadow_stochastic_all`), the halved shadow of `V²` sends `s` to
+  `T s` and `η T s` with chance `½` each and is stochastic (`shadowTwice_stochastic_all`), and on
+  every chain of at least two sites no table joins them (`no_join_all`): the shadow process is
+  indivisible (`defect_shadow_indivisible`). On one site both shadows are uniform.
 - **Exact certificate (`engine/dynamics/divider.py`, gate `engine/dynamics/check.py`).** With the
   rational step `P = I + hL` in place of `e^{tL}`, the read process `G(k) = R P^k J` and its only
   candidate divider `G(t) G(s)^{-1}`, all in `Fraction`: pooled reading and fold both divisible on

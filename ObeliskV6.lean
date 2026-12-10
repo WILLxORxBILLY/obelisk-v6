@@ -211,3 +211,4 @@ import ObeliskV6.Forms.NoRationalPort
 import ObeliskV6.Bridges.HermitianStrata
 import ObeliskV6.Bridges.StarConformal
 import ObeliskV6.Analysis.Information.CutBits
+import ObeliskV6.Bridges.DefectShadowAll

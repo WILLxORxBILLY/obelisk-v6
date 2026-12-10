@@ -76,6 +76,14 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
   The Kramers--Wannier defect on $\mathbb{Z}/3$ and $\mathbb{Z}/4$ has a uniform shadow, and its square's shadow has differing columns, so nothing joins them: the defect's shadow is indivisible. The invertible $\eta$ line's shadow divides; the boundary's sign is invisible to the shadow; the mirror's shadow is divisible.
 \end{theorem}
 
+\begin{theorem}[The defect's shadow is indivisible on every chain]
+  \label{thm:dy-defect-all}
+  \lean{ObeliskV6.Bridges.DefectShadowAll.isum, ObeliskV6.Bridges.DefectShadowAll.nsum, ObeliskV6.Bridges.DefectShadowAll.char_sum, ObeliskV6.Bridges.DefectShadowAll.rotate_sum, ObeliskV6.Bridges.DefectShadowAll.sgn, ObeliskV6.Bridges.DefectShadowAll.D_sgn, ObeliskV6.Bridges.DefectShadowAll.D_sq, ObeliskV6.Bridges.DefectShadowAll.wt, ObeliskV6.Bridges.DefectShadowAll.DD_term, ObeliskV6.Bridges.DefectShadowAll.DD_char, ObeliskV6.Bridges.DefectShadowAll.shift_bits, ObeliskV6.Bridges.DefectShadowAll.comp_bits, ObeliskV6.Bridges.DefectShadowAll.wt_even_iff, ObeliskV6.Bridges.DefectShadowAll.DD_eq, ObeliskV6.Bridges.DefectShadowAll.shadow_uniform, ObeliskV6.Bridges.DefectShadowAll.shadow_stochastic_all, ObeliskV6.Bridges.DefectShadowAll.shadowTwice_eq, ObeliskV6.Bridges.DefectShadowAll.shadowTwice_stochastic_all, ObeliskV6.Bridges.DefectShadowAll.shadowTwice_columns_differ_all, ObeliskV6.Bridges.DefectShadowAll.no_join_all, ObeliskV6.Bridges.DefectShadowAll.defect_shadow_indivisible}
+  \leanok
+  \uses{thm:dy-defect}
+  For every $N$ the defect squared is $D \cdot D = 2^N(1 + \eta)T$: a character sum over the $2^N$ states, after a cyclic reindexing, is nonzero exactly at $T s$ and $\eta T s$. So on every chain the shadow of $V = 2^{-N/2}D$ is uniform and the halved shadow of $V^2$ sends each state to $Ts$ and $\eta T s$ with chance $\tfrac12$; both are stochastic, and on every chain of at least two sites nothing joins them: the defect's shadow process is indivisible.
+\end{theorem}
+
 \begin{theorem}[Character transforms cast indivisible shadows]
   \label{thm:dy-fusion}
   \lean{ObeliskV6.Bridges.FusionShadow.no_return_of_kernel, ObeliskV6.Bridges.FusionShadow.charCheck, ObeliskV6.Bridges.FusionShadow.orthCheck, ObeliskV6.Bridges.FusionShadow.normSq, ObeliskV6.Bridges.FusionShadow.shadow, ObeliskV6.Bridges.FusionShadow.shadowProcess, ObeliskV6.Bridges.FusionShadow.repS3Chi, ObeliskV6.Bridges.FusionShadow.repS3_chars, ObeliskV6.Bridges.FusionShadow.repS3_orth, ObeliskV6.Bridges.FusionShadow.repS3_shadow_stochastic, ObeliskV6.Bridges.FusionShadow.repS3_shadow_kernel, ObeliskV6.Bridges.FusionShadow.repS3_shadow_indivisible, ObeliskV6.Bridges.FusionShadow.tyKleinChi, ObeliskV6.Bridges.FusionShadow.tyKlein_chars, ObeliskV6.Bridges.FusionShadow.tyKlein_orth, ObeliskV6.Bridges.FusionShadow.tyKlein_shadow_stochastic, ObeliskV6.Bridges.FusionShadow.tyKlein_shadow_indivisible}

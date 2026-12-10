@@ -203,6 +203,7 @@ import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.ConeField
 import Guardrails.ObeliskV6.Bridges.ConeSign
 import Guardrails.ObeliskV6.Bridges.DefectShadow
+import Guardrails.ObeliskV6.Bridges.DefectShadowAll
 import Guardrails.ObeliskV6.Bridges.DualityOrientation
 import Guardrails.ObeliskV6.Bridges.DualityResponse
 import Guardrails.ObeliskV6.Bridges.EnergyOrientation

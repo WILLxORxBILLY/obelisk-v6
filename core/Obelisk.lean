@@ -259,3 +259,4 @@ import ObeliskV6.Bridges.CausalCommutator
 import ObeliskV6.Forms.NoRationalPort
 import ObeliskV6.Bridges.HermitianStrata
 import ObeliskV6.Bridges.StarConformal
+import ObeliskV6.Bridges.DefectShadowAll
