@@ -83,3 +83,7 @@ import ObeliskV6.Analysis.Substrate.Harmonic
 import ObeliskV6.Analysis.Information.Conditional
 import ObeliskV6.Analysis.Information.EntropicOrder
 import ObeliskV6.Analysis.Information.SeamSplit
+import ObeliskV6.Bridges.FormBoundary
+import ObeliskV6.Bridges.SignedWords
+import ObeliskV6.Bridges.SwapShadow
+import ObeliskV6.Analysis.Information.FormEntropy

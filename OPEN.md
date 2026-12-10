@@ -147,6 +147,35 @@ says the same.
   and the same for a line with more than two channels, where the product of the mirrors has
   infinite order.
 
+- **A second derivation of the boundary, from the two swaps of the harmonic quadruple.** Asking
+  each duality (is / is not, both / neither) to be a projective map of a line that exchanges its
+  own pair and fixes the other forces the harmonic quadruple `0, ∞, 1, −1` and the two swaps
+  `X`, `Z`, which commute as maps of the line and anticommute as matrices
+  (`Forms.HarmonicQuadruple`). Every symmetric form is `tI + xX + zZ`, and the remainder
+  `ρ − hω` of a state after removing a share `h` of the invariant state has
+  `4 det = (1 − h)² − x² − z²` (`Forms.BinaryForm`). Proved: the point `A`, `Γ₀`, the interior,
+  the exterior sites, `C` and the cells are exactly the zero, rank-one, positive definite,
+  non-positive-determinant, positive semidefinite and "exterior with `ρ` a state" cases
+  (`Bridges.FormBoundary`); the contacts of an exterior form are tangent, lie on `Γ₀` at the
+  cell's height, straddle the radial setpoint and never lie in the cell's meridian; the vertical
+  setpoint is the comparison at `h_max = 1 − r`; rescaling about `A` scales the form, so its
+  zero set is the ray `φ(d) = d` of `ScaleGauge`. On the sandwich side (`Bridges.SignedWords`):
+  the sign is the 2-cocycle `ω(a, b) = a₁b₂`, not a coboundary over `ℚ/ℤ`, and the
+  repository's 4-cocycle is `π = ω ⌣ σ` with `σ` the multiplier of the complex structure `XZ`;
+  the signed words are `MeridianSymmetry.Sym`, and their plane has the character of the line `m`
+  of `Rep(D₄)` (`m ⊗ m = 1 + a + b + ab`); a rank-one form makes `cos² = 1/n` with the identity
+  in every dimension `n`, the number `Fusion.ty_unbiased` gives. The swap of the two magnitudes
+  is an involution above and a relation `R` with `R³ = R`, `R² ≠ 1` on the cylinder, not
+  lumpable (`Bridges.SwapShadow`). The boundary is the equality of every strictly decreasing
+  entropy of the magnitude; `cos² φ = 1/2` and curvature `1/2` under equal Fisher weights
+  (`Analysis.Information.FormEntropy`). Exact certificate with the commuting law as control:
+  `engine/emergence/check.py`. **Next to build:** (1) the 2-category whose associator is
+  `π = ω ⌣ σ`, with `ω` and `σ` as the two layers; (2) the same construction on symmetric
+  `n × n` forms, whose determinantal boundary is the rank-drop locus of the `n`-dimensional
+  object, toward the fusion 2- and 3-categories; (3) Hermitian `2 × 2` forms (`Y = iXZ` added),
+  where the disk becomes the ball and the sign class lives on `(ℤ/2)³`; (4) a law for what a
+  shared root (a shared port) does to the two forms that share it.
+
 ## About the invariants
 - **Proved** (`Readings.IntervalCochains`): the boundary's intervals form a cochain complex. Cells
   are arrows between cut points (1-cochains); flat is coboundary with no antisymmetry assumed
@@ -1047,6 +1076,19 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **A cell's two setpoints as its two contacts.** The two contacts of an exterior form (the
+  tangent rank-one forms at its roots) are not the cell's two setpoints. Witness
+  (`Bridges.FormBoundary.cell_contacts_witness`): the cell `(x, z) = (1, 0)`, `h = 1/5` has radial
+  setpoint `(4/5, 0)` at height `1/5`, vertical setpoint at height `0`, and contacts
+  `(16/25, ±12/25)` at height `1/5`. The exact boundary: the four coincide exactly on `Γ₀`
+  (`boundary_all_one`). What holds instead: the contacts lie on the radial setpoint's level circle
+  and straddle it (`contacts_straddle`); the vertical setpoint is the comparison at `h_max`.
+- **The swap sign as the 4-cocycle.** The sign by which the lifts `X`, `Z` fail to
+  commute is a degree-2 class on `ℤ/2 × ℤ/2` (`ω(a, b) = a₁b₂`, `Bridges.SignedWords`); `π` of
+  `Cocycles.Z2xZ2` has degree 4, so they are not the same class. What holds instead:
+  `π = ω ⌣ σ` (`pi_eq_cup`), with `σ(c, d) = c₂d₂` the multiplier of the lift through `XZ`.
+  Likewise the Klein group of `Bridges.TwoCategoryDatum` (`±1, ±Z`) is not the projective Klein
+  group of the swaps (`datum_klein_not_projective`).
 - **Overlaps to tell the region from a cylinder.** Overlaps cannot tell the closed region `C` from a cylinder: a volume-preserving cylinder twin `(r, D) ↦ (R r/D, D³/3R²)`
   reproduces them. Geometry enters only through gradients.
 - **Geometry as the source of memory.** Geometry does not force memory; endpoint-only transport is a flat cocycle.
