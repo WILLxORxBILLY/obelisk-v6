@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3007 theorems, 1665 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3013 theorems, 1676 definitions locked, 12 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,7 +24,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 200 |
 | Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1740 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 486 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 492 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 388 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 193 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -17871,6 +17871,54 @@ Definitions locked: `Word8`, `addW`, `smulW`, `q4`, `beta4`, `nu475`, `orbit475G
         (ObeliskV6.Forms.SpinOrbit475.blockT22 A B C Ab Bb Cb) (ObeliskV6.Forms.SpinOrbit475.blockT02 A B Ab Bb)
         (ObeliskV6.Forms.SpinOrbit475.blockT11 A B Ab Bb) (ObeliskV6.Forms.SpinOrbit475.blockT13 A B Ab Bb) =
       288 * eta6 ^ 2 * etab6 ^ 2
+  ```
+
+### ObeliskV6.Forms.CodePair
+`ObeliskV6/Forms/CodePair.lean`
+Definitions locked: `W`, `addW`, `smul`, `q`, `beta`, `allW`, `span`, `gtvw`, `enriques`, `selfDual`, `common`.
+- `ObeliskV6.Forms.CodePair.gtvw_self_dual` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.CodePair.gtvw_self_dual : ObeliskV6.Forms.CodePair.selfDual ObeliskV6.Forms.CodePair.gtvw = true
+  ```
+- `ObeliskV6.Forms.CodePair.enriques_self_dual` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.CodePair.enriques_self_dual : ObeliskV6.Forms.CodePair.selfDual ObeliskV6.Forms.CodePair.enriques = true
+  ```
+- `ObeliskV6.Forms.CodePair.both_odd` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.CodePair.both_odd :
+    (ObeliskV6.Forms.CodePair.gtvw.any fun (w : ObeliskV6.Forms.CodePair.W) => ObeliskV6.Forms.CodePair.q w != 0) = true ∧
+      (ObeliskV6.Forms.CodePair.enriques.any fun (w : ObeliskV6.Forms.CodePair.W) => ObeliskV6.Forms.CodePair.q w != 0) =
+        true
+  ```
+- `ObeliskV6.Forms.CodePair.annulus_eight` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.CodePair.annulus_eight : ObeliskV6.Forms.CodePair.common.length = 8
+  ```
+- `ObeliskV6.Forms.CodePair.intersection_generated` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.CodePair.intersection_generated :
+    ((ObeliskV6.Forms.CodePair.span [[1, 3, 1, 3], [0, 0, 2, 2]]).all fun (w : ObeliskV6.Forms.CodePair.W) =>
+          ObeliskV6.Forms.CodePair.common.contains w) =
+        true ∧
+      (ObeliskV6.Forms.CodePair.common.all fun (w : ObeliskV6.Forms.CodePair.W) =>
+          (ObeliskV6.Forms.CodePair.span [[1, 3, 1, 3], [0, 0, 2, 2]]).contains w) =
+        true
+  ```
+- `ObeliskV6.Forms.CodePair.labels_anticommute` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.CodePair.labels_anticommute :
+    ObeliskV6.Forms.CodePair.enriques.contains [0, 0, 1, 1] = true ∧
+      ObeliskV6.Forms.CodePair.gtvw.contains [0, 0, 1, 1] = false ∧
+        ObeliskV6.Forms.CodePair.gtvw.contains [0, 2, 0, 2] = true ∧
+          ObeliskV6.Forms.CodePair.enriques.contains [0, 2, 0, 2] = false ∧
+            ObeliskV6.Forms.CodePair.beta [0, 0, 1, 1] [0, 2, 0, 2] = 2
   ```
 
 ## Fusion

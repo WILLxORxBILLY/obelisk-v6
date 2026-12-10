@@ -625,9 +625,11 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   code boundaries of `(ℤ/4)^4`: 67 self-dual codes (45 odd, 22 even); the annulus counts
   `|C ∩ D|` over the 2025 ordered odd pairs are 1, 2, 4, 8, 16 with multiplicities 432, 720, 612,
   216, 45; the residual fusion `A(C) = K^⊥/K` (`K` the bosonic part of `C`) is the same for all
-  45: `ℤ/2 × ℤ/2` with `q = 0, 0, 0, 1/2`, the anyons `1, e, m, f` of the ℤ/2 toric code. **Next:**
-  the same in Lean for a chosen pair (GTVW and one Enriques code, `|C ∩ D| = 8`) by `decide`; the
-  Ramond supertrace sign that separates boundaries the count ties.
+  45: `ℤ/2 × ℤ/2` with `q = 0, 0, 0, 1/2`, the anyons `1, e, m, f` of the ℤ/2 toric code. In Lean
+  (`Forms.CodePair`): GTVW and an Enriques code are both self-dual spin boundaries, they meet in
+  8 words spanned by `1313, 0022`, and their junction labels `0011`, `0202` anticommute.
+  **Next:** the Ramond supertrace sign that separates boundaries the count ties (Enriques with
+  GTVW against Enriques with another Enriques code: both 8, signs `+` and `−`).
 - **Proved** (`Bridges.PlanarCode`): on the distance-3 planar code, the swap `Φ` (`exch` on edge
   coordinates) carries every `X` check onto a `Z` check and conversely, and `Z̄` onto `X̄`; with
   transversal Hadamard it is a code symmetry acting as logical Hadamard, the `e ↔ m` exchange of

@@ -160,6 +160,7 @@ import Guardrails.ObeliskV6.Cocycles.SymmetricZ2
 import Guardrails.ObeliskV6.Cocycles.Z2xZ2
 import Guardrails.ObeliskV6.Cocycles.Z3
 import Guardrails.ObeliskV6.Forms.Bilinear
+import Guardrails.ObeliskV6.Forms.CodePair
 import Guardrails.ObeliskV6.Forms.Enum
 import Guardrails.ObeliskV6.Forms.Hyperbolic
 import Guardrails.ObeliskV6.Forms.Mu4
