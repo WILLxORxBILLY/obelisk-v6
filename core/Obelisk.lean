@@ -122,6 +122,7 @@ import Obelisk.Readings.Dynamics.Sufficiency
 import Obelisk.Readings.Dynamics.Switching
 import Obelisk.Readings.Dynamics.ParityProcess
 import Obelisk.Readings.Dynamics.FrameHolonomy
+import Obelisk.Readings.Games.Population
 -- The core-only layers of ObeliskV6: with them, `import Obelisk` gives the whole core package.
 import ObeliskV6.Sums
 import ObeliskV6.Cocycles.Loop

@@ -105,12 +105,20 @@ This chapter puts in order the games built on the boundary between the two field
   An agent pays the number of agents on the port it uses. One agent's change of port changes $\sum_v \mathrm{load}(v)^2$ by twice its change of cost: an exact potential game. The half-and-half mix rests exactly when every agent joins two ports of equal degree, and along a cycle of agents the replicator field points away from it: a cycle settles on one of its two orientations.
 \end{theorem}
 
-\begin{theorem}[What a shared port is worth (Mathlib)]
+\begin{theorem}[The value of knowing which port is live (Mathlib, Kelly 1956)]
   \label{thm:gm-port-kelly}
   \lean{ObeliskV6.Analysis.Games.known_gain, ObeliskV6.Analysis.Games.shared_port_worth, ObeliskV6.Analysis.Games.shared_port_half, ObeliskV6.Analysis.Games.independent_worth_zero}
   \leanok
   \uses{thm:gm-kelly, thm:gm-port-graph}
-  A neighbour sharing a port reads the agent's outcome itself, so a shared port is worth the whole entropy of the agent's choice of port, one bit at the half-and-half mix; an independent reading is worth nothing.
+  If an agent learns which of its two ports is live (for example through a shared port, by the reading of the module), that knowledge is worth the entropy of its port law, one bit at the even mix (Kelly 1956); an independent reading is worth nothing.
+\end{theorem}
+
+\begin{theorem}[What a second agent's reading is worth, derived from sharing a port (Mathlib)]
+  \label{thm:gm-shared-port-kelly}
+  \lean{ObeliskV6.Analysis.Games.SharedPortKelly.ind_prod, ObeliskV6.Analysis.Games.SharedPortKelly.joint_factor, ObeliskV6.Analysis.Games.SharedPortKelly.sum_bool, ObeliskV6.Analysis.Games.SharedPortKelly.joint_shared, ObeliskV6.Analysis.Games.SharedPortKelly.joint_disjoint, ObeliskV6.Analysis.Games.SharedPortKelly.rowTot_shared, ObeliskV6.Analysis.Games.SharedPortKelly.colTot_shared, ObeliskV6.Analysis.Games.SharedPortKelly.shared_gain, ObeliskV6.Analysis.Games.SharedPortKelly.shared_gain_half, ObeliskV6.Analysis.Games.SharedPortKelly.disjoint_gain}
+  \leanok
+  \uses{thm:gm-port-kelly, thm:gm-kelly}
+  Ports carry independent states with laws $\mu_v$. Agent $A$ bets on the state of its port $p$; agent $B$ reads the states of its own two ports. The joint law of $A$'s outcome and $B$'s reading is derived from the port states: if $B$ holds $p$ it is $[a = b_1]\,\mu_p(a)\,\mu_t(b_2)$, and if $B$ holds neither it is a product. Seeing $B$'s reading raises $A$'s Kelly growth by exactly $H(\mu_p)$ when they share the port bet on (one bit at the even law), and by nothing when they share no port.
 \end{theorem}
 
 \section{Cross-ratio payoffs}
@@ -138,7 +146,15 @@ This chapter puts in order the games built on the boundary between the two field
   \lean{Obelisk.Games.triple_star, Obelisk.Games.triple_triangle, Obelisk.Games.cyc_three, Obelisk.Games.medium_gradient_iff, Obelisk.Games.star_gradient, Obelisk.Games.triangle_not_gradient}
   \leanok
   \uses{thm:em-ladder, thm:gm-split}
-  The triple number $\operatorname{tr}(A[B,C])$ of three agents is zero on a star and $-8[a,b][b,c][c,a]$ on a triangle. On three strategies the cyclic part of every zero-sum table is its triangle sum over $3$ times rock--paper--scissors. The game in which each pair plays through the third is a coboundary exactly on a star; a population's game is a coboundary exactly when its graph of agents has no triangle (exact certificate).
+  The triple number $\operatorname{tr}(A[B,C])$ of three agents is zero on a star and $-8[a,b][b,c][c,a]$ on a triangle. On three strategies the cyclic part of every zero-sum table is its triangle sum over $3$ times rock--paper--scissors. The game in which each pair plays through the third is a coboundary exactly on a star.
+\end{theorem}
+
+\begin{theorem}[A population's game is a coboundary exactly when its graph has no triangle]
+  \label{thm:gm-population}
+  \lean{Obelisk.Games.Population.agentEl_at, Obelisk.Games.Population.star_zero, Obelisk.Games.Population.shape_case, Obelisk.Games.Population.triangle_shape, Obelisk.Games.Population.triangle_ne, Obelisk.Games.Population.meet_symm, Obelisk.Games.Population.common_rot, Obelisk.Games.Population.closer_unique, Obelisk.Games.Population.pop_on_triangle, Obelisk.Games.Population.pop_zero_of_free, Obelisk.Games.Population.pop_gradient_iff}
+  \leanok
+  \uses{thm:gm-triangle, thm:gm-cocycle}
+  For every finite simple graph of agents on ports in general position, let each pair of meeting agents play through every third agent meeting both. A third agent meeting two agents either shares their common port, contributing $0$, or closes a triangle with them, and in a simple graph at most one agent does; on a triangle the triangle sum is $3\omega \ne 0$. So the population's game is a coboundary exactly when the graph of agents has no triangle.
 \end{theorem}
 
 \begin{theorem}[Shared, linked, unlinked]
@@ -298,7 +314,7 @@ This chapter puts in order the games built on the boundary between the two field
   \lean{ObeliskV6.Bridges.Games.MagicSquare.rows_commute, ObeliskV6.Bridges.Games.MagicSquare.cols_commute, ObeliskV6.Bridges.Games.MagicSquare.row_products, ObeliskV6.Bridges.Games.MagicSquare.col_products, ObeliskV6.Bridges.Games.MagicSquare.classical_eight_of_nine, ObeliskV6.Bridges.Games.MagicSquare.quantum_certain, ObeliskV6.Bridges.Games.MagicSquare.corner_forced, ObeliskV6.Bridges.Games.MagicSquare.corner_not_local}
   \leanok
   \uses{thm:gm-two-cells, thm:gm-ghz, thm:em-relational}
-  The square $XI\ IX\ XX / IZ\ ZI\ ZZ / XZ\ ZX\ J{\otimes}J$ commutes along rows and columns, with rows multiplying to $+I, +I, -I$ and columns to $+I$: it lives in the real slice. Classically at most $8$ of $9$ questions are won; on two real Bell states every question is. Only $J \otimes J$ closes the third row, and it is no multiple of a product of real local readings: the certain win needs the one observable every locally played game is blind to.
+  The square $XI\ IX\ XX / IZ\ ZI\ ZZ / XZ\ ZX\ J{\otimes}J$ commutes along rows and columns, with rows multiplying to $+I, +I, -I$ and columns to $+I$: it lives in the real slice. Classically at most $8$ of $9$ questions are won; on two real Bell states every question is. With $XZ$ and $ZX$ in the third row only $J \otimes J$ among the two-cell words closes it, and $J \otimes J$ is no multiple of a product of real symmetric one-cell readings. So in this square each party reads, on its own two rebits, the one two-rebit observable that real local tomography of those two rebits misses.
 \end{theorem}
 
 \section{Many agents and a shared port}

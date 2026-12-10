@@ -57,6 +57,7 @@ import Guardrails.Obelisk.Readings.Games.Cubic
 import Guardrails.Obelisk.Readings.Games.Hypergraph
 import Guardrails.Obelisk.Readings.Games.Linking
 import Guardrails.Obelisk.Readings.Games.MeasureGuess
+import Guardrails.Obelisk.Readings.Games.Population
 import Guardrails.Obelisk.Readings.Games.PortGraph
 import Guardrails.Obelisk.Readings.Games.Split
 import Guardrails.Obelisk.Readings.Games.Swap
@@ -134,6 +135,7 @@ import Guardrails.ObeliskV6.Analysis.Games.MajorityKelly
 import Guardrails.ObeliskV6.Analysis.Games.ParityFit
 import Guardrails.ObeliskV6.Analysis.Games.PortKelly
 import Guardrails.ObeliskV6.Analysis.Games.Replicator
+import Guardrails.ObeliskV6.Analysis.Games.SharedPortKelly
 import Guardrails.ObeliskV6.Analysis.Games.TriangleFlow
 import Guardrails.ObeliskV6.Analysis.Information.AreaLawN
 import Guardrails.ObeliskV6.Analysis.Information.BlochBall

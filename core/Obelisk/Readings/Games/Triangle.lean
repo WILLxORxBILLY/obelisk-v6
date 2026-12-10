@@ -28,9 +28,10 @@ three agents the number that first appears is the triple `ω(A, B, C) = tr(A [B,
   star; `triangle_not_gradient`, it is purely cyclic on every triangle of distinct ports.
 
 For a population, each pair of agents that meet plays through every third agent meeting both;
-on a simple graph that third agent closes a star (contributing `0`) or a triangle. So the
-population's game is a coboundary exactly when the graph of agents has no triangle: exact
-certificate `engine/games/port_graph.py` on every graph on at most five ports.
+on a simple graph that third agent closes a star (contributing `0`) or a triangle. The population's
+game is a coboundary exactly when the graph of agents has no triangle, for every finite simple
+graph on ports in general position: `Obelisk.Games.Population.pop_gradient_iff`; the exact
+certificate `engine/games/triangle_graph.py` checks every graph on at most five ports.
 -/
 namespace Obelisk.Games
 open Obelisk.ExteriorField

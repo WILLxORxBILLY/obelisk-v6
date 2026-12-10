@@ -593,10 +593,17 @@ Proved (`Obelisk/Readings/Games/`, core only):
   `dualities_harmonic`). Two agents with one port in common share exactly one port in the sense
   of `Forms.SharedPort`, so their commutator is a nonzero boundary element (`agents_share_one`).
 - `ObeliskV6/Analysis/Games/PortKelly` (Mathlib): knowing the outcome is worth exactly its entropy
-  (`known_gain`). An agent sharing a port reads the first agent's outcome itself, so **a shared
-  port is worth the whole entropy of the agent's choice of port** (`shared_port_worth`), exactly
-  one bit, `log 2`, at the half-and-half mix (`shared_port_half`); a reading independent of the
-  outcome (no port in common, nothing joining them) is worth nothing (`independent_worth_zero`).
+  (`known_gain`). If an agent learns which of its two ports is live (for example through a shared
+  port, by the reading of `PortKelly`), that knowledge is worth the entropy of its port law
+  (`shared_port_worth`), one bit at the even mix (`shared_port_half`): Kelly 1956, classical. A
+  reading independent of the outcome is worth nothing (`independent_worth_zero`).
+- `ObeliskV6/Analysis/Games/SharedPortKelly` (Mathlib; **the join for referee C54**): ports carry
+  independent states; agent `A` bets on the state of its port `p`, agent `B` reads its own two
+  ports. The joint law of `A`'s outcome and `B`'s reading is derived from the port states
+  (`joint_shared`: `[a = b₁] μ_p(a) μ_t(b₂)` when `B` holds `p`; `joint_disjoint`: a product when it
+  holds neither). Seeing `B`'s reading raises `A`'s Kelly growth by exactly `H(μ_p)` when they share
+  the port bet on (`shared_gain`, one bit at the even law, `shared_gain_half`) and by nothing when
+  they share no port (`disjoint_gain`).
 - `Triangle` (three agents). The number that first appears with three agents is the triple
   `ω = tr(A[B, C])` (`Bridges.Ladder`); on agents it is `0` on every star (`triple_star`) and
   `−8 [a,b][b,c][c,a]` on every triangle (`triple_triangle`), nonzero for distinct ports. On three
@@ -606,8 +613,11 @@ Proved (`Obelisk/Readings/Games/`, core only):
   `3ω`, so it is a coboundary exactly when `ω = 0` (`medium_gradient_iff`): always on a star
   (`star_gradient`), never on a triangle of distinct ports (`triangle_not_gradient`). For a
   population (each meeting pair plays through every third agent meeting both), **the game is a
-  coboundary exactly when the graph of agents has no triangle**: exact certificate
-  `engine/games/triangle_graph.py` on all 1023 graphs on five ports, in the full gate.
+  coboundary exactly when the graph of agents has no triangle**, for every finite simple graph on
+  ports in general position (`Population.pop_gradient_iff`: a third agent meeting two agents either
+  shares their port, `star_zero`, or closes the unique triangle on them, `triangle_ne`,
+  `closer_unique`); exact certificate `engine/games/triangle_graph.py` on all 1023 graphs on five
+  ports, in the full gate.
 - `Linking`: the contact of two agents (shared, linked, unlinked; `Obelisk.SharedPorts`) is
   symmetric (`contact_symm`), so every game read from it is common interest with no zero-sum or
   cyclic part (`contactTable_commonInterest`, `contactTable_zeroSum_iff`). In a two-strategy
@@ -800,10 +810,12 @@ Proved (`Obelisk/Readings/Games/`, core only):
   (`row_products`, `col_products`): with the real corner the one `−I` moves from a column to a row,
   and the whole square lives in the real slice. Classical value `8/9` (`classical_eight_of_nine`,
   all 64 × 64 strategy pairs); on two copies of the real Bell state the square is won with
-  certainty (`quantum_certain`). **The corner is the relation no local game sees**: only `Q` closes
-  the third row (`corner_forced`), and `Q` is no multiple of any product of real local readings
-  (`corner_not_local`, from `TwoCells.tr_Q_kron`): the certain win needs exactly the coordinate that
-  `TwoCells.local_blind` shows every locally played game is blind to. Exact certificate
+  certainty (`quantum_certain`). **The corner**: with `XZ` and `ZX` in the third row, only `J ⊗ J`
+  among the two-cell words closes it (`corner_forced`), and `J ⊗ J` is no multiple of a product of
+  real symmetric one-cell readings (`corner_not_local`, from `TwoCells.tr_Q_kron`). So in this
+  square each party reads, on its own two rebits, the one two-rebit observable that real local
+  tomography of those two rebits misses. (Referee C61: that every certain win must measure it would
+  need a rigidity theorem for the real square; none is proved or cited.) Exact certificate
   `engine/games/magic_square.py`, in the full gate.
 - `ObeliskV6/Bridges/Games/SharedParity` and `ObeliskV6/Analysis/Games/ParityFit` (**a shared
   port makes the parity relation; lower order sees only the uniform law**). For `n` agents

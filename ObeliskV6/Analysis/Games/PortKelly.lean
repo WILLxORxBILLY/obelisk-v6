@@ -1,7 +1,7 @@
 import ObeliskV6.Analysis.Games.Kelly
 
 /-!
-# Kelly on ports: what a shared port is worth
+# Kelly on ports: the value of knowing which port is live
 
 Reading, on Mathlib: real numbers and logarithms. Uses `Information.Shannon`'s `ent` and
 `sharedInfo`, and `Games.Kelly`.
@@ -11,10 +11,12 @@ An agent with ports `p, q` bets each round on which of its two ports is live; th
 
 * `known_gain`: a bettor who knows the outcome stakes everything on it; that knowledge is worth
   exactly the entropy of the outcome, `ent p`, in growth per round.
-* `shared_port_worth` (**a shared port**): an agent that shares the port `p` reads whether `p` is
-  live, and for the first agent that reading is the outcome itself. So a shared port is worth the
-  whole entropy of the agent's choice of port, `H(s) = −s log s − (1 − s) log (1 − s)`, and
-  `shared_port_half`: at the half-and-half mix exactly `log 2`, one bit.
+* `shared_port_worth`: if an agent learns which of its two ports is live (for example through a
+  shared port, by the reading of this module), that knowledge is worth the entropy of its port law,
+  `H(s) = −s log s − (1 − s) log (1 − s)`; `shared_port_half`: one bit at the even mix. This is
+  Kelly's value of knowing the outcome (Kelly 1956; Cover–Thomas ch. 6), specialised to `portLaw`;
+  no second agent appears in the statement. The model in which a second agent's reading is derived
+  from sharing a port is `ObeliskV6.Analysis.Games.SharedPortKelly`.
 * `independent_worth_zero` (**no shared port**): a reading whose joint law with the outcome is a
   product (an agent with no port in common and nothing else joining them) is worth nothing:
   `sideInfo_gain` gives `sharedInfo P`, which is zero on products.
@@ -42,7 +44,7 @@ end Known
 /-- The law of an agent's live port: `s` on its first port, `1 − s` on its second. -/
 def portLaw (s : ℝ) : Fin 2 → ℝ := fun i => if i = 0 then s else 1 - s
 
-/-- **A shared port is worth the whole entropy of the agent's choice of port.** -/
+/-- **Knowing which port is live is worth the entropy of the port law** (Kelly 1956). -/
 theorem shared_port_worth (s : ℝ) (hs0 : 0 < s) (hs1 : s < 1) (o : Fin 2 → ℝ) (ho : ∀ i, 0 < o i) :
     knownGrowth (portLaw s) o - growth (portLaw s) o (portLaw s) = negMulLog s + negMulLog (1 - s) := by
   have hp : ∀ i, 0 < portLaw s i := by
@@ -50,7 +52,7 @@ theorem shared_port_worth (s : ℝ) (hs0 : 0 < s) (hs1 : s < 1) (o : Fin 2 → �
   rw [known_gain _ o hp ho]
   simp [ent, portLaw, Fin.sum_univ_two]
 
-/-- At the half-and-half mix a shared port is worth exactly one bit, `log 2`. -/
+/-- At the even mix that knowledge is worth exactly one bit, `log 2`. -/
 theorem shared_port_half (o : Fin 2 → ℝ) (ho : ∀ i, 0 < o i) :
     knownGrowth (portLaw (1 / 2)) o - growth (portLaw (1 / 2)) o (portLaw (1 / 2)) = Real.log 2 := by
   rw [shared_port_worth (1 / 2) (by norm_num) (by norm_num) o ho]

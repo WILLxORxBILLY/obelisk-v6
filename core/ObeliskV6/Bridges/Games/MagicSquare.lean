@@ -2,7 +2,7 @@ import ObeliskV6.Bridges.Games.TwoCells
 import ObeliskV6.Bridges.Games.GHZ
 
 /-!
-# Games — the magic square on the derivation's words: its corner is the relation no local game sees
+# Games — the magic square on the derivation's words: its corner is the observable real local tomography misses
 
 Lean core only. The two-cell signed words `W v` of `ObeliskV6.Bridges.ManyCells` (bit code
 `a₁ a₂ b₁ b₂`: `X` on a cell is `a`, `Z` is `b`, both is `J = XZ`); every finite statement is closed by
@@ -31,14 +31,18 @@ on the shared cell.
   shared word agree with certainty, and each party's three readings multiply to the row's (column's)
   sign because the three words commute and multiply to it. The square is won with certainty.
 
-**The corner is the relation no local game sees.**
-* `corner_forced`: among all 16 two-cell words, the only one that closes the third row (`XZ · ZX ·
-  w = ±I`) is `w = Q`. A quantum strategy that wins the square must read `Q`.
-* `corner_not_local`: `Q` is not a multiple `c (A ⊗ B)` of any real symmetric local readings `A`, `B`
-  (`tr(Q(A ⊗ B)) = tr(JA)tr(JB) = 0` by `TwoCells.tr_Q_kron`, `tr_J_symm`, while `tr(QQ) = 4`). So
-  replacing the corner by any product of local readings breaks the third row, and the certainty is
-  lost; and `Q` is exactly the coordinate that `TwoCells.local_blind` shows no locally played game
-  can see. **The certain win of the square needs the one observable local games cannot see.**
+**The corner.**
+* `corner_forced`: with `XZ` and `ZX` in the third row, only `J ⊗ J` among the 16 two-cell words
+  closes it (`XZ · ZX · w = ±I`). Given two entries the third is fixed up to sign, so this says
+  nothing about other squares or other assignments of observables.
+* `corner_not_local`: `J ⊗ J` is no multiple `c (A ⊗ B)` of a product of real symmetric one-cell
+  readings `A`, `B` (`tr(Q(A ⊗ B)) = tr(JA)tr(JB) = 0` by `TwoCells.tr_Q_kron`, `tr_J_symm`, while
+  `tr(QQ) = 4`).
+So in this square each party reads, on its own two rebits, the one two-rebit observable that real
+local tomography of those two rebits misses (`TwoCells.local_blind`, where the two cells are one
+party's). In the game this is a single-party measurement; that every certain win must measure a
+non-product observable would need a rigidity theorem for the real square, which is not proved or
+cited here.
 
 Exact certificate: `engine/games/magic_square.py`.
 
@@ -48,9 +52,10 @@ Tapp, Found. Phys. 35 (2005) 1877 (arXiv:quant-ph/0407221); that the square live
 Delfosse, Allard Guerin, Bian, Raussendorf, Phys. Rev. X 5 (2015) 021003 (arXiv:1409.5170); and
 that `Y ⊗ Y` is the one two-rebit direction local real measurements miss is Hardy and Wootters,
 Found. Phys. 42 (2012) 454 (arXiv:1005.4870). All of this is classical. What this module adds is
-the joining of the two facts as theorems: the corner is forced to be exactly `Q = J ⊗ J`
-(`corner_forced`), the one coordinate no local reading sees (`corner_not_local`), so the certain
-win needs it.
+the joining of the two facts as theorems: with `XZ` and `ZX` in the third row the corner is
+`Q = J ⊗ J` (`corner_forced`), which no product of real one-cell readings gives
+(`corner_not_local`): each party reads, on its own two rebits, the observable real local tomography
+of those two rebits misses.
 -/
 namespace ObeliskV6.Bridges.Games.MagicSquare
 open ObeliskV6.Bridges.ManyCells

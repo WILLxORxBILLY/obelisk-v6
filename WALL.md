@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4863 theorems, 2827 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4884 theorems, 2844 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -24,10 +24,10 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
-| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1940 |
+| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1687 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 530 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 540 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -18490,6 +18490,121 @@ Definitions locked: `Frame`, `sign`, `act`, `comp`, `recal`.
           g ∈ hs →
             ∀ (h : Obelisk.Readings.Dynamics.FrameHolonomy.Frame),
               h ∈ hs → g.flip = true → h.flip = true → (g.comp h).s = 0
+  ```
+
+### Obelisk.Readings.Games.Population
+`core/Obelisk/Readings/Games/Population.lean`
+Definitions locked: `Edge`, `inE`, `meet`, `common`, `sameEdge`, `General`, `agentEl`, `E`, `Simple`, `term`, `popN`, `pop`, `HasTriangle`.
+- `Obelisk.Games.Population.agentEl_at` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.Population.agentEl_at (pt : Nat → Obelisk.ExteriorField.Port Rat) (v : Nat)
+    (e : Obelisk.Games.Population.Edge) (h : Obelisk.Games.Population.inE v e) :
+    ∃ (x : Nat), Obelisk.Games.Population.agentEl pt e = Obelisk.Games.el { p := pt v, q := pt x }
+  ```
+- `Obelisk.Games.Population.star_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.Population.star_zero (pt : Nat → Obelisk.ExteriorField.Port Rat) (e f g : Obelisk.Games.Population.Edge)
+    (h : Obelisk.Games.Population.common e f g) :
+    Obelisk.Games.triple (Obelisk.Games.Population.agentEl pt e) (Obelisk.Games.Population.agentEl pt f)
+        (Obelisk.Games.Population.agentEl pt g) =
+      0
+  ```
+- `Obelisk.Games.Population.shape_case` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.Population.shape_case (b a c : Nat) (g : Obelisk.Games.Population.Edge)
+    (hb : ¬Obelisk.Games.Population.inE b g) (ha : Obelisk.Games.Population.inE a g)
+    (hcg : Obelisk.Games.Population.inE c g) (hca : c ≠ a) : a ≠ b ∧ b ≠ c ∧ c ≠ a ∧ (g = (c, a) ∨ g = (a, c))
+  ```
+- `Obelisk.Games.Population.triangle_shape` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.Population.triangle_shape (e f g : Obelisk.Games.Population.Edge)
+    (hef : Obelisk.Games.Population.meet e f) (hfg : Obelisk.Games.Population.meet f g)
+    (hge : Obelisk.Games.Population.meet g e) (hc : ¬Obelisk.Games.Population.common e f g)
+    (sef : ¬Obelisk.Games.Population.sameEdge e f) :
+    ∃ (a : Nat),
+      ∃ (b : Nat),
+        ∃ (c : Nat),
+          a ≠ b ∧ b ≠ c ∧ c ≠ a ∧ (e = (a, b) ∨ e = (b, a)) ∧ (f = (b, c) ∨ f = (c, b)) ∧ (g = (c, a) ∨ g = (a, c))
+  ```
+- `Obelisk.Games.Population.triangle_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.Population.triangle_ne (pt : Nat → Obelisk.ExteriorField.Port Rat)
+    (hpt : Obelisk.Games.Population.General pt) (e f g : Obelisk.Games.Population.Edge) (he : e.fst ≠ e.snd)
+    (hf : f.fst ≠ f.snd) (hg : g.fst ≠ g.snd) (hef : Obelisk.Games.Population.meet e f)
+    (hfg : Obelisk.Games.Population.meet f g) (hge : Obelisk.Games.Population.meet g e)
+    (hc : ¬Obelisk.Games.Population.common e f g) (sef : ¬Obelisk.Games.Population.sameEdge e f) :
+    Obelisk.Games.triple (Obelisk.Games.Population.agentEl pt e) (Obelisk.Games.Population.agentEl pt f)
+        (Obelisk.Games.Population.agentEl pt g) ≠
+      0
+  ```
+- `Obelisk.Games.Population.meet_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.Population.meet_symm (e f : Obelisk.Games.Population.Edge) :
+    Obelisk.Games.Population.meet e f ↔ Obelisk.Games.Population.meet f e
+  ```
+- `Obelisk.Games.Population.common_rot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.Population.common_rot (e f g : Obelisk.Games.Population.Edge) (hef : Obelisk.Games.Population.meet e f)
+    (hfg : Obelisk.Games.Population.meet f g) (hge : Obelisk.Games.Population.meet g e) :
+    Obelisk.Games.Population.common e f g ↔ Obelisk.Games.Population.common f g e
+  ```
+- `Obelisk.Games.Population.closer_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.Population.closer_unique (es : List Obelisk.Games.Population.Edge)
+    (hs : Obelisk.Games.Population.Simple es) (i j k k' : Nat) (hk : k < es.length) (hk' : k' < es.length)
+    (hij : Obelisk.Games.Population.meet (Obelisk.Games.Population.E es i) (Obelisk.Games.Population.E es j))
+    (hki : Obelisk.Games.Population.meet (Obelisk.Games.Population.E es k) (Obelisk.Games.Population.E es i))
+    (hkj : Obelisk.Games.Population.meet (Obelisk.Games.Population.E es k) (Obelisk.Games.Population.E es j))
+    (hk'i : Obelisk.Games.Population.meet (Obelisk.Games.Population.E es k') (Obelisk.Games.Population.E es i))
+    (hk'j : Obelisk.Games.Population.meet (Obelisk.Games.Population.E es k') (Obelisk.Games.Population.E es j))
+    (hc :
+      ¬Obelisk.Games.Population.common (Obelisk.Games.Population.E es i) (Obelisk.Games.Population.E es j)
+          (Obelisk.Games.Population.E es k))
+    (hc' :
+      ¬Obelisk.Games.Population.common (Obelisk.Games.Population.E es i) (Obelisk.Games.Population.E es j)
+          (Obelisk.Games.Population.E es k'))
+    (sij : ¬Obelisk.Games.Population.sameEdge (Obelisk.Games.Population.E es i) (Obelisk.Games.Population.E es j)) :
+    k = k'
+  ```
+- `Obelisk.Games.Population.pop_on_triangle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.Population.pop_on_triangle (es : List Obelisk.Games.Population.Edge)
+    (pt : Nat → Obelisk.ExteriorField.Port Rat) (hs : Obelisk.Games.Population.Simple es) (i j k : Nat)
+    (hi : i < es.length) (hj : j < es.length) (hk : k < es.length) (hij : i ≠ j) (hjk : j ≠ k) (hki : k ≠ i)
+    (mij : Obelisk.Games.Population.meet (Obelisk.Games.Population.E es i) (Obelisk.Games.Population.E es j))
+    (mjk : Obelisk.Games.Population.meet (Obelisk.Games.Population.E es j) (Obelisk.Games.Population.E es k))
+    (mki : Obelisk.Games.Population.meet (Obelisk.Games.Population.E es k) (Obelisk.Games.Population.E es i))
+    (hc :
+      ¬Obelisk.Games.Population.common (Obelisk.Games.Population.E es i) (Obelisk.Games.Population.E es j)
+          (Obelisk.Games.Population.E es k)) :
+    Obelisk.Games.Population.popN es pt i j =
+      Obelisk.Games.triple (Obelisk.Games.Population.agentEl pt (Obelisk.Games.Population.E es i))
+        (Obelisk.Games.Population.agentEl pt (Obelisk.Games.Population.E es j))
+        (Obelisk.Games.Population.agentEl pt (Obelisk.Games.Population.E es k))
+  ```
+- `Obelisk.Games.Population.pop_zero_of_free` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.Population.pop_zero_of_free (es : List Obelisk.Games.Population.Edge)
+    (pt : Nat → Obelisk.ExteriorField.Port Rat) (hfree : ¬Obelisk.Games.Population.HasTriangle es) (i j : Nat)
+    (hi : i < es.length) (hj : j < es.length) : Obelisk.Games.Population.popN es pt i j = 0
+  ```
+- `Obelisk.Games.Population.pop_gradient_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.Population.pop_gradient_iff (es : List Obelisk.Games.Population.Edge)
+    (pt : Nat → Obelisk.ExteriorField.Port Rat) (hs : Obelisk.Games.Population.Simple es)
+    (hpt : Obelisk.Games.Population.General pt) :
+    Obelisk.Games.Gradient (Obelisk.Games.Population.pop es pt) ↔ ¬Obelisk.Games.Population.HasTriangle es
   ```
 
 ## Sums
@@ -41127,4 +41242,95 @@ Definitions locked: `E`.
         ∃ (c : ℝ),
           ∀ (σ : n → ℝ),
             (∀ (i : n), σ i = 1 ∨ σ i = -1) → σ ⬝ᵥ (Matrix.transpose 1 * C * 1).mulVec σ = σ ⬝ᵥ J.mulVec σ + c
+  ```
+
+### ObeliskV6.Analysis.Games.SharedPortKelly
+`ObeliskV6/Analysis/Games/SharedPortKelly.lean`
+Definitions locked: `pi`, `ind`, `joint`, `w`.
+- `ObeliskV6.Analysis.Games.SharedPortKelly.ind_prod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.SharedPortKelly.ind_prod {n : ℕ} (p r t : Fin n) (a b1 b2 : Bool) (x : Fin n → Bool) :
+    ObeliskV6.Analysis.Games.SharedPortKelly.ind (x p) a * ObeliskV6.Analysis.Games.SharedPortKelly.ind (x r) b1 *
+        ObeliskV6.Analysis.Games.SharedPortKelly.ind (x t) b2 =
+      ∏ v : Fin n, ObeliskV6.Analysis.Games.SharedPortKelly.w p r t a b1 b2 v (x v)
+  ```
+- `ObeliskV6.Analysis.Games.SharedPortKelly.joint_factor` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.SharedPortKelly.joint_factor {n : ℕ} (μ : Fin n → Bool → ℝ) (p r t : Fin n) (a b1 b2 : Bool) :
+    ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p r t (a, b1, b2) =
+      ∏ v : Fin n, ∑ b : Bool, μ v b * ObeliskV6.Analysis.Games.SharedPortKelly.w p r t a b1 b2 v b
+  ```
+- `ObeliskV6.Analysis.Games.SharedPortKelly.sum_bool` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.SharedPortKelly.sum_bool (f : Bool → ℝ) : ∑ b : Bool, f b = f false + f true
+  ```
+- `ObeliskV6.Analysis.Games.SharedPortKelly.joint_shared` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.SharedPortKelly.joint_shared {n : ℕ} (μ : Fin n → Bool → ℝ)
+    (hμ : ∀ (v : Fin n), μ v false + μ v true = 1) (p t : Fin n) (htp : t ≠ p) (a b1 b2 : Bool) :
+    ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p p t (a, b1, b2) =
+      ObeliskV6.Analysis.Games.SharedPortKelly.ind a b1 * μ p a * μ t b2
+  ```
+- `ObeliskV6.Analysis.Games.SharedPortKelly.joint_disjoint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.SharedPortKelly.joint_disjoint {n : ℕ} (μ : Fin n → Bool → ℝ)
+    (hμ : ∀ (v : Fin n), μ v false + μ v true = 1) (p r t : Fin n) (hpr : p ≠ r) (hpt : p ≠ t) (hrt : r ≠ t)
+    (a b1 b2 : Bool) : ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p r t (a, b1, b2) = μ p a * μ r b1 * μ t b2
+  ```
+- `ObeliskV6.Analysis.Games.SharedPortKelly.rowTot_shared` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.SharedPortKelly.rowTot_shared {n : ℕ} (μ : Fin n → Bool → ℝ)
+    (hμ : ∀ (v : Fin n), μ v false + μ v true = 1) (p t : Fin n) (htp : t ≠ p) (a : Bool) :
+    ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p p t) a = μ p a
+  ```
+- `ObeliskV6.Analysis.Games.SharedPortKelly.colTot_shared` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.SharedPortKelly.colTot_shared {n : ℕ} (μ : Fin n → Bool → ℝ)
+    (hμ : ∀ (v : Fin n), μ v false + μ v true = 1) (p t : Fin n) (htp : t ≠ p) (b1 b2 : Bool) :
+    ObeliskV6.Analysis.Information.Shannon.colTot (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p p t) (b1, b2) =
+      μ p b1 * μ t b2
+  ```
+- `ObeliskV6.Analysis.Games.SharedPortKelly.shared_gain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.SharedPortKelly.shared_gain {n : ℕ} (μ : Fin n → Bool → ℝ)
+    (hμ : ∀ (v : Fin n), μ v false + μ v true = 1) (p t : Fin n) (htp : t ≠ p)
+    (hpos : ∀ (v : Fin n) (b : Bool), 0 < μ v b) (o : Bool → ℝ) (ho : ∀ (i : Bool), 0 < o i) :
+    ObeliskV6.Analysis.Games.informedGrowth (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p p t) o -
+        ObeliskV6.Analysis.Games.growth
+          (ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p p t)) o
+          (ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p p t)) =
+      ObeliskV6.Analysis.Information.Shannon.ent (μ p)
+  ```
+- `ObeliskV6.Analysis.Games.SharedPortKelly.shared_gain_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.SharedPortKelly.shared_gain_half {n : ℕ} (μ : Fin n → Bool → ℝ)
+    (hμ : ∀ (v : Fin n), μ v false + μ v true = 1) (p t : Fin n) (htp : t ≠ p)
+    (hpos : ∀ (v : Fin n) (b : Bool), 0 < μ v b) (hhalf : ∀ (b : Bool), μ p b = 1 / 2) (o : Bool → ℝ)
+    (ho : ∀ (i : Bool), 0 < o i) :
+    ObeliskV6.Analysis.Games.informedGrowth (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p p t) o -
+        ObeliskV6.Analysis.Games.growth
+          (ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p p t)) o
+          (ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p p t)) =
+      Real.log 2
+  ```
+- `ObeliskV6.Analysis.Games.SharedPortKelly.disjoint_gain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.SharedPortKelly.disjoint_gain {n : ℕ} (μ : Fin n → Bool → ℝ)
+    (hμ : ∀ (v : Fin n), μ v false + μ v true = 1) (p r t : Fin n) (hpr : p ≠ r) (hpt : p ≠ t) (hrt : r ≠ t)
+    (hpos : ∀ (v : Fin n) (b : Bool), 0 < μ v b) (o : Bool → ℝ) (ho : ∀ (i : Bool), 0 < o i) :
+    ObeliskV6.Analysis.Games.informedGrowth (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p r t) o -
+        ObeliskV6.Analysis.Games.growth
+          (ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p r t)) o
+          (ObeliskV6.Analysis.Information.Shannon.rowTot (ObeliskV6.Analysis.Games.SharedPortKelly.joint μ p r t)) =
+      0
   ```
