@@ -22,3 +22,13 @@ coordination on ports flips the sign, and the same cycle directions become stabl
 agents used on the same port in every potential minimiser (410 graphs have one, for instance an
 agent hanging off a triangle is pushed to its free port). The Lean side is
 `Obelisk.Readings.Games.Congestion`.
+
+`triangle_graph.py` (fractions only) puts the five ports at the directions `[k : 1]`, `k = 0..4`, and
+takes every graph of agents on them. It checks that the triple number `tr(A[B, C])` of three
+agents is `0` on every star and `-8 [a,b][b,c][c,a]` on every triangle; that the population's
+three-agent game (agents that meet play through every third agent meeting both) is a coboundary
+exactly when the graph has no triangle; and that adding a payoff read from the contact (shared,
+linked, unlinked) to congestion leaves the replicator field unchanged. Control: the contact game is
+common interest on every graph, so never cyclic. It tabulates triangles, stars and linked pairs
+against rest, coboundary and the least congestion potential (`certs/triangle_graph.json`). The
+Lean side is `Obelisk.Readings.Games.Triangle` and `Obelisk.Readings.Games.Linking`.

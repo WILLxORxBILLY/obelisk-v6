@@ -1,0 +1,512 @@
+{
+ "coboundary_mismatch_triangle_free": 0,
+ "control_contact_game_cyclic": 0,
+ "graphs": 1023,
+ "linking_changes_field": 0,
+ "star_nonzero": 0,
+ "table": {
+  "triangles=0 stars=0 linked=0": {
+   "coboundary": 131,
+   "graphs": 131,
+   "least_potential": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "rest": 26
+  },
+  "triangles=0 stars=0 linked=1": {
+   "coboundary": 75,
+   "graphs": 75,
+   "least_potential": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "rest": 20
+  },
+  "triangles=0 stars=0 linked=2": {
+   "coboundary": 20,
+   "graphs": 20,
+   "least_potential": [
+    3,
+    4,
+    5
+   ],
+   "rest": 5
+  },
+  "triangles=0 stars=0 linked=3": {
+   "coboundary": 5,
+   "graphs": 5,
+   "least_potential": [
+    4
+   ],
+   "rest": 0
+  },
+  "triangles=0 stars=0 linked=5": {
+   "coboundary": 1,
+   "graphs": 1,
+   "least_potential": [
+    5
+   ],
+   "rest": 1
+  },
+  "triangles=0 stars=1 linked=0": {
+   "coboundary": 60,
+   "graphs": 60,
+   "least_potential": [
+    3,
+    4,
+    5
+   ],
+   "rest": 0
+  },
+  "triangles=0 stars=1 linked=1": {
+   "coboundary": 50,
+   "graphs": 50,
+   "least_potential": [
+    4,
+    5
+   ],
+   "rest": 0
+  },
+  "triangles=0 stars=1 linked=2": {
+   "coboundary": 20,
+   "graphs": 20,
+   "least_potential": [
+    4,
+    5
+   ],
+   "rest": 0
+  },
+  "triangles=0 stars=1 linked=3": {
+   "coboundary": 10,
+   "graphs": 10,
+   "least_potential": [
+    5
+   ],
+   "rest": 0
+  },
+  "triangles=0 stars=2 linked=1": {
+   "coboundary": 5,
+   "graphs": 5,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=0 stars=2 linked=3": {
+   "coboundary": 5,
+   "graphs": 5,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=0 stars=4 linked=0": {
+   "coboundary": 5,
+   "graphs": 5,
+   "least_potential": [
+    4
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=0 linked=0": {
+   "coboundary": 0,
+   "graphs": 15,
+   "least_potential": [
+    3,
+    4
+   ],
+   "rest": 15
+  },
+  "triangles=1 stars=0 linked=2": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    4
+   ],
+   "rest": 5
+  },
+  "triangles=1 stars=1 linked=0": {
+   "coboundary": 0,
+   "graphs": 60,
+   "least_potential": [
+    4,
+    5
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=1 linked=1": {
+   "coboundary": 0,
+   "graphs": 30,
+   "least_potential": [
+    4,
+    5
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=1 linked=2": {
+   "coboundary": 0,
+   "graphs": 20,
+   "least_potential": [
+    5
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=1 linked=3": {
+   "coboundary": 0,
+   "graphs": 10,
+   "least_potential": [
+    5
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=2 linked=0": {
+   "coboundary": 0,
+   "graphs": 25,
+   "least_potential": [
+    5,
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=2 linked=1": {
+   "coboundary": 0,
+   "graphs": 40,
+   "least_potential": [
+    5,
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=2 linked=2": {
+   "coboundary": 0,
+   "graphs": 35,
+   "least_potential": [
+    5,
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=2 linked=3": {
+   "coboundary": 0,
+   "graphs": 15,
+   "least_potential": [
+    5,
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=2 linked=5": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=4 linked=0": {
+   "coboundary": 0,
+   "graphs": 15,
+   "least_potential": [
+    5
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=4 linked=1": {
+   "coboundary": 0,
+   "graphs": 10,
+   "least_potential": [
+    5
+   ],
+   "rest": 0
+  },
+  "triangles=1 stars=4 linked=2": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    5
+   ],
+   "rest": 0
+  },
+  "triangles=10 stars=20 linked=5": {
+   "coboundary": 0,
+   "graphs": 1,
+   "least_potential": [
+    20
+   ],
+   "rest": 1
+  },
+  "triangles=2 stars=2 linked=0": {
+   "coboundary": 0,
+   "graphs": 10,
+   "least_potential": [
+    7
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=2 linked=1": {
+   "coboundary": 0,
+   "graphs": 20,
+   "least_potential": [
+    7
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=3 linked=0": {
+   "coboundary": 0,
+   "graphs": 10,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=3 linked=1": {
+   "coboundary": 0,
+   "graphs": 20,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=3 linked=2": {
+   "coboundary": 0,
+   "graphs": 10,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=3 linked=3": {
+   "coboundary": 0,
+   "graphs": 20,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=4 linked=0": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=4 linked=1": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=4 linked=2": {
+   "coboundary": 0,
+   "graphs": 15,
+   "least_potential": [
+    8,
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=4 linked=3": {
+   "coboundary": 0,
+   "graphs": 15,
+   "least_potential": [
+    8,
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=4 linked=5": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=5 linked=0": {
+   "coboundary": 0,
+   "graphs": 10,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=5 linked=1": {
+   "coboundary": 0,
+   "graphs": 30,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=5 linked=2": {
+   "coboundary": 0,
+   "graphs": 10,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=2 stars=5 linked=3": {
+   "coboundary": 0,
+   "graphs": 10,
+   "least_potential": [
+    8
+   ],
+   "rest": 0
+  },
+  "triangles=3 stars=6 linked=0": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=3 stars=6 linked=1": {
+   "coboundary": 0,
+   "graphs": 10,
+   "least_potential": [
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=3 stars=6 linked=2": {
+   "coboundary": 0,
+   "graphs": 15,
+   "least_potential": [
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=3 stars=6 linked=3": {
+   "coboundary": 0,
+   "graphs": 25,
+   "least_potential": [
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=3 stars=6 linked=5": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=3 stars=8 linked=1": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=3 stars=8 linked=3": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=4 stars=4 linked=1": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    10
+   ],
+   "rest": 5
+  },
+  "triangles=4 stars=7 linked=1": {
+   "coboundary": 0,
+   "graphs": 10,
+   "least_potential": [
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=4 stars=7 linked=3": {
+   "coboundary": 0,
+   "graphs": 10,
+   "least_potential": [
+    11
+   ],
+   "rest": 0
+  },
+  "triangles=4 stars=8 linked=2": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    14
+   ],
+   "rest": 0
+  },
+  "triangles=4 stars=8 linked=3": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    14
+   ],
+   "rest": 0
+  },
+  "triangles=4 stars=8 linked=5": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    14
+   ],
+   "rest": 0
+  },
+  "triangles=5 stars=10 linked=1": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    14
+   ],
+   "rest": 0
+  },
+  "triangles=5 stars=10 linked=3": {
+   "coboundary": 0,
+   "graphs": 20,
+   "least_potential": [
+    14
+   ],
+   "rest": 0
+  },
+  "triangles=5 stars=10 linked=5": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    14
+   ],
+   "rest": 0
+  },
+  "triangles=7 stars=14 linked=3": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    17
+   ],
+   "rest": 0
+  },
+  "triangles=7 stars=14 linked=5": {
+   "coboundary": 0,
+   "graphs": 5,
+   "least_potential": [
+    17
+   ],
+   "rest": 0
+  }
+ },
+ "triangle_formula_failures": 0
+}

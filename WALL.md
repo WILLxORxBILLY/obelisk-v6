@@ -11,7 +11,7 @@ from a paper (`ObeliskV6/Cited/`); that fact is in its statement and is not prov
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 3510 theorems, 1898 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 3536 theorems, 1910 definitions locked, 18 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -23,10 +23,10 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`Obelisk/`) | 262 |
-| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1752 |
+| Readings: each adds one law, measure or chart and says so (`Obelisk/Readings/`) | 1774 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 777 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 442 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 277 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 281 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -16897,6 +16897,168 @@ Definitions locked: `resultant`, `Shares`, `cross`, `crossA`, `crossH`, `crossC`
     Obelisk.SharedPorts.Linked Obelisk.Distinctions.isPair Obelisk.Distinctions.bothPair
   ```
 
+### Obelisk.Readings.Games.Triangle
+`Obelisk/Readings/Games/Triangle.lean`
+Definitions locked: `TL`, `el`, `comm`, `trMul`, `triple`, `rpsQ`, `medium`.
+- `Obelisk.Games.triple_cyclic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.triple_cyclic {α : Type} [Lean.Grind.CommRing α] (A B C : Obelisk.Games.TL α) :
+    Obelisk.Games.triple B C A = Obelisk.Games.triple A B C
+  ```
+- `Obelisk.Games.triple_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.triple_swap {α : Type} [Lean.Grind.CommRing α] (A B C : Obelisk.Games.TL α) :
+    Obelisk.Games.triple A C B = -Obelisk.Games.triple A B C
+  ```
+- `Obelisk.Games.el_flip` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.el_flip {α : Type} [Lean.Grind.CommRing α] (p q : Obelisk.ExteriorField.Port α) :
+    Obelisk.Games.el { p := q, q := p } = Obelisk.Games.el { p := p, q := q }
+  ```
+- `Obelisk.Games.triple_star` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.triple_star {α : Type} [Lean.Grind.CommRing α] (a b c d : Obelisk.ExteriorField.Port α) :
+    Obelisk.Games.triple (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := a, q := c })
+        (Obelisk.Games.el { p := a, q := d }) =
+      0
+  ```
+- `Obelisk.Games.triple_triangle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.triple_triangle {α : Type} [Lean.Grind.CommRing α] (a b c : Obelisk.ExteriorField.Port α) :
+    Obelisk.Games.triple (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := b, q := c })
+        (Obelisk.Games.el { p := c, q := a }) =
+      -8 * (Obelisk.ExteriorField.bracket a b * Obelisk.ExteriorField.bracket b c * Obelisk.ExteriorField.bracket c a)
+  ```
+- `Obelisk.Games.triangle_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.triangle_ne_zero (a b c : Obelisk.ExteriorField.Port Rat) (hab : Obelisk.ExteriorField.bracket a b ≠ 0)
+    (hbc : Obelisk.ExteriorField.bracket b c ≠ 0) (hca : Obelisk.ExteriorField.bracket c a ≠ 0) :
+    Obelisk.Games.triple (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := b, q := c })
+        (Obelisk.Games.el { p := c, q := a }) ≠
+      0
+  ```
+- `Obelisk.Games.cyc_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.cyc_three (G : Nat → Nat → Rat) (h : ∀ (i j : Nat), G i j + G j i = 0) (i j : Nat) (hi : i < 3)
+    (hj : j < 3) : Obelisk.Games.cyc 3 G i j = -(Obelisk.Games.triangle G 0 1 2 / 3) * Obelisk.Games.rpsQ i j
+  ```
+- `Obelisk.Games.medium_zeroSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.medium_zeroSum {α : Type} [Lean.Grind.CommRing α] (X Y Z : Obelisk.Games.TL α) :
+    Obelisk.Games.ZeroSum (Obelisk.Games.medium X Y Z)
+  ```
+- `Obelisk.Games.medium_triangle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.medium_triangle {α : Type} [Lean.Grind.CommRing α] (X Y Z : Obelisk.Games.TL α) :
+    Obelisk.Games.triangle (Obelisk.Games.medium X Y Z) 0 1 2 = 3 * Obelisk.Games.triple X Y Z
+  ```
+- `Obelisk.Games.medium_gradient_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.medium_gradient_iff {α : Type} [Lean.Grind.CommRing α] [Lean.Grind.NoNatZeroDivisors α]
+    (X Y Z : Obelisk.Games.TL α) : Obelisk.Games.Gradient (Obelisk.Games.medium X Y Z) ↔ Obelisk.Games.triple X Y Z = 0
+  ```
+- `Obelisk.Games.star_gradient` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.star_gradient {α : Type} [Lean.Grind.CommRing α] [Lean.Grind.NoNatZeroDivisors α]
+    (a b c d : Obelisk.ExteriorField.Port α) :
+    Obelisk.Games.Gradient
+      (Obelisk.Games.medium (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := a, q := c })
+        (Obelisk.Games.el { p := a, q := d }))
+  ```
+- `Obelisk.Games.triangle_not_gradient` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.triangle_not_gradient (a b c : Obelisk.ExteriorField.Port Rat)
+    (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+    (hca : Obelisk.ExteriorField.bracket c a ≠ 0) :
+    ¬Obelisk.Games.Gradient
+        (Obelisk.Games.medium (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := b, q := c })
+          (Obelisk.Games.el { p := c, q := a }))
+  ```
+
+### Obelisk.Readings.Games.Linking
+`Obelisk/Readings/Games/Linking.lean`
+Definitions locked: `Contact`, `contact`, `contactTable`.
+- `Obelisk.Games.contact_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.contact_symm (E F : Obelisk.ExteriorField.Excitation Rat) :
+    Obelisk.Games.contact F E = Obelisk.Games.contact E F
+  ```
+- `Obelisk.Games.contact_shared_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.contact_shared_iff (E F : Obelisk.ExteriorField.Excitation Rat) :
+    Obelisk.Games.contact E F = Obelisk.Games.Contact.shared ↔ Obelisk.SharedPorts.Shares E F
+  ```
+- `Obelisk.Games.contact_linked_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.contact_linked_iff (E F : Obelisk.ExteriorField.Excitation Rat) :
+    Obelisk.Games.contact E F = Obelisk.Games.Contact.linked ↔ Obelisk.SharedPorts.Linked E F
+  ```
+- `Obelisk.Games.contact_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.contact_self (E : Obelisk.ExteriorField.Excitation Rat) :
+    Obelisk.Games.contact E E = Obelisk.Games.Contact.shared
+  ```
+- `Obelisk.Games.contactTable_commonInterest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.contactTable_commonInterest (f : Obelisk.Games.Contact → Rat)
+    (pop : Nat → Obelisk.ExteriorField.Excitation Rat) : Obelisk.Games.CommonInterest (Obelisk.Games.contactTable f pop)
+  ```
+- `Obelisk.Games.contactTable_zeroSum_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.contactTable_zeroSum_iff (f : Obelisk.Games.Contact → Rat)
+    (pop : Nat → Obelisk.ExteriorField.Excitation Rat) :
+    Obelisk.Games.ZeroSum (Obelisk.Games.contactTable f pop) ↔ ∀ (i j : Nat), Obelisk.Games.contactTable f pop i j = 0
+  ```
+- `Obelisk.Games.pay_swapFixed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.pay_swapFixed (s t q r : Rat) :
+    Obelisk.Games.pay { a := s, b := t, c := t, d := s } q r - Obelisk.Games.pay { a := s, b := t, c := t, d := s } r r =
+      (q - r) * ((r + r - 1) * (s - t))
+  ```
+- `Obelisk.Games.swapFixed_ess_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.swapFixed_ess_iff (s t h : Rat) (hh : h + h = 1) :
+    Obelisk.Games.IsESS { a := s, b := t, c := t, d := s } h ↔ s < t
+  ```
+- `Obelisk.Games.pair_contact_ess_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.pair_contact_ess_iff (f : Obelisk.Games.Contact → Rat) (E F : Obelisk.ExteriorField.Excitation Rat)
+    (h : Rat) (hh : h + h = 1) :
+    Obelisk.Games.IsESS
+        { a := f (Obelisk.Games.contact E E), b := f (Obelisk.Games.contact E F), c := f (Obelisk.Games.contact F E),
+          d := f (Obelisk.Games.contact F F) }
+        h ↔
+      f Obelisk.Games.Contact.shared < f (Obelisk.Games.contact E F)
+  ```
+- `Obelisk.Games.orientation_free_field` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Games.orientation_free_field {P : Type} [DecidableEq P] (m : Nat) (a b : Nat → P) (κ x : Nat → Rat) (i : Nat) :
+    x i * (1 - x i) * (Obelisk.Games.ecost m a b x i (b i) - κ i - (Obelisk.Games.ecost m a b x i (a i) - κ i)) =
+      Obelisk.Games.rep m a b x i
+  ```
+
 ## Sums
 
 ### Sums
@@ -28959,5 +29121,45 @@ Definitions locked: `knownGrowth`, `portLaw`.
     ObeliskV6.Analysis.Games.informedGrowth P o -
         ObeliskV6.Analysis.Games.growth (ObeliskV6.Analysis.Information.Shannon.rowTot P) o
           (ObeliskV6.Analysis.Information.Shannon.rowTot P) =
+      0
+  ```
+
+### ObeliskV6.Analysis.Games.TriangleFlow
+`ObeliskV6/Analysis/Games/TriangleFlow.lean`
+Definitions locked: `cyc3`, `triangleTable`.
+- `ObeliskV6.Analysis.Games.triangleTable_zeroSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.triangleTable_zeroSum (w : ℝ) :
+    ObeliskV6.Analysis.Games.ZeroSum (ObeliskV6.Analysis.Games.triangleTable w)
+  ```
+- `ObeliskV6.Analysis.Games.uniform_rest` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.uniform_rest (w : ℝ) (i : Fin 3) :
+    ObeliskV6.Analysis.Games.payoff (ObeliskV6.Analysis.Games.triangleTable w) (fun (x : Fin 3) => 1 / 3) i = 0
+  ```
+- `ObeliskV6.Analysis.Games.triangle_relEnt_const` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.triangle_relEnt_const (w : ℝ) (x : ℝ → Fin 3 → ℝ) (hx : ∀ (t : ℝ) (i : Fin 3), 0 < x t i)
+    (hflow :
+      ∀ (t : ℝ) (i : Fin 3),
+        HasDerivAt (fun (s : ℝ) => x s i)
+          (x t i *
+            (ObeliskV6.Analysis.Games.payoff (ObeliskV6.Analysis.Games.triangleTable w) (x t) i -
+              ObeliskV6.Analysis.Games.meanPayoff (ObeliskV6.Analysis.Games.triangleTable w) (x t)))
+          t)
+    (s t : ℝ) :
+    ObeliskV6.Analysis.Information.Shannon.relEnt (fun (x : Fin 3) => 1 / 3) (x s) =
+      ObeliskV6.Analysis.Information.Shannon.relEnt (fun (x : Fin 3) => 1 / 3) (x t)
+  ```
+- `ObeliskV6.Analysis.Games.star_still` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.star_still (x : Fin 3 → ℝ) (i : Fin 3) :
+    x i *
+        (ObeliskV6.Analysis.Games.payoff (ObeliskV6.Analysis.Games.triangleTable 0) x i -
+          ObeliskV6.Analysis.Games.meanPayoff (ObeliskV6.Analysis.Games.triangleTable 0) x) =
       0
   ```

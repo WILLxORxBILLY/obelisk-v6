@@ -503,6 +503,31 @@ Proved (`Obelisk/Readings/Games/`, core only):
   port is worth the whole entropy of the agent's choice of port** (`shared_port_worth`), exactly
   one bit, `log 2`, at the half-and-half mix (`shared_port_half`); a reading independent of the
   outcome (no port in common, nothing joining them) is worth nothing (`independent_worth_zero`).
+- `Triangle` (three agents). The number that first appears with three agents is the triple
+  `ω = tr(A[B, C])` (`Bridges.Ladder`); on agents it is `0` on every star (`triple_star`) and
+  `−8 [a,b][b,c][c,a]` on every triangle (`triple_triangle`), nonzero for distinct ports. On three
+  strategies the cyclic part of every zero-sum table is `−(triangle sum / 3)` times
+  rock–paper–scissors (`cyc_three`): **the cyclic part of a three-agent game is exactly its triangle
+  term.** The game in which each pair of three agents plays through the third has triangle sum
+  `3ω`, so it is a coboundary exactly when `ω = 0` (`medium_gradient_iff`): always on a star
+  (`star_gradient`), never on a triangle of distinct ports (`triangle_not_gradient`). For a
+  population (each meeting pair plays through every third agent meeting both), **the game is a
+  coboundary exactly when the graph of agents has no triangle**: exact certificate
+  `engine/games/triangle_graph.py` on all 1023 graphs on five ports, in the full gate.
+- `Linking`: the contact of two agents (shared, linked, unlinked; `Obelisk.SharedPorts`) is
+  symmetric (`contact_symm`), so every game read from it is common interest with no zero-sum or
+  cyclic part (`contactTable_commonInterest`, `contactTable_zeroSum_iff`). In a two-strategy
+  game the swap fixes, half and half is stable exactly when meeting the other pays more than
+  meeting oneself (`swapFixed_ess_iff`); so two agents coexist at half and half exactly when their
+  contact pays more than sharing (`pair_contact_ess_iff`). **Linking does not change which
+  graphs rest**: a payoff that does not depend on which port an agent uses leaves the congestion
+  field unchanged (`orientation_free_field`). The certificate tabulates triangles, stars and
+  linked pairs against rest, coboundary and the least potential (`certs/triangle_graph.json`).
+- `ObeliskV6/Analysis/Games/TriangleFlow` (Mathlib): the triangle game is `ω` times the cyclic
+  table, zero-sum, with the even mix at rest; along its replicator flow the relative entropy of
+  the even mix to the population is constant (`triangle_relEnt_const`). **Triangles do not break
+  the conservation**: they make the flow turn round the even mix; on a star nothing moves
+  (`star_still`).
 
 Next:
 - The two-port game of obelisk-v2's shared-interior runs (Brier payoffs through the qubit pulse)

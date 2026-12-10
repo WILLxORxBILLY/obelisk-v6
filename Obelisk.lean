@@ -106,3 +106,5 @@ import Obelisk.Readings.Games.Congestion
 import Obelisk.ExteriorField
 import Obelisk.Distinctions
 import Obelisk.SharedPorts
+import Obelisk.Readings.Games.Triangle
+import Obelisk.Readings.Games.Linking
