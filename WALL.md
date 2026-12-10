@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5050 theorems, 2915 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5063 theorems, 2922 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1822 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1835 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 571 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -34470,6 +34470,144 @@ Definitions locked: `rank`, `sg`, `law`, `oplus`, `dual`, `opRatio`, `specRatio`
   ObeliskV6.Bridges.Games.TwoPortGluing.balanced_iff (c : Rat) (h : 0 < 1 + c) :
     ObeliskV6.Bridges.Games.TwoPortGluing.opRatio c = ObeliskV6.Bridges.Games.TwoPortGluing.specRatio c ↔
       (1 + c) * (1 + c) = 2
+  ```
+
+### ObeliskV6.Bridges.PortTransport
+`core/ObeliskV6/Bridges/PortTransport.lean`
+Definitions locked: `smulP`, `addP`, `negP`, `transport`, `triangleHol`, `trace2`, `squareHol`.
+- `ObeliskV6.Bridges.PortTransport.transport_shared` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.transport_shared {α : Type} [Lean.Grind.Field α] (x s y : Obelisk.ExteriorField.Port α)
+    (hx : Obelisk.ExteriorField.bracket x s ≠ 0) : ObeliskV6.Bridges.PortTransport.transport x s y s = s
+  ```
+- `ObeliskV6.Bridges.PortTransport.transport_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.transport_port {α : Type} [Lean.Grind.Field α] (x s y : Obelisk.ExteriorField.Port α) :
+    ObeliskV6.Bridges.PortTransport.transport x s y x =
+      ObeliskV6.Bridges.PortTransport.smulP (Obelisk.ExteriorField.bracket x s / Obelisk.ExteriorField.bracket y s) y
+  ```
+- `ObeliskV6.Bridges.PortTransport.transport_bracket` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.transport_bracket {α : Type} [Lean.Grind.Field α] (x s y : Obelisk.ExteriorField.Port α)
+    (hx : Obelisk.ExteriorField.bracket x s ≠ 0) (hy : Obelisk.ExteriorField.bracket y s ≠ 0)
+    (v w : Obelisk.ExteriorField.Port α) :
+    Obelisk.ExteriorField.bracket (ObeliskV6.Bridges.PortTransport.transport x s y v)
+        (ObeliskV6.Bridges.PortTransport.transport x s y w) =
+      Obelisk.ExteriorField.bracket v w
+  ```
+- `ObeliskV6.Bridges.PortTransport.transport_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.transport_forced {α : Type} [Lean.Grind.Field α] (x s y : Obelisk.ExteriorField.Port α)
+    (l : α)
+    (hb :
+      Obelisk.ExteriorField.bracket (ObeliskV6.Bridges.PortTransport.smulP l y) s = Obelisk.ExteriorField.bracket x s) :
+    l * Obelisk.ExteriorField.bracket y s = Obelisk.ExteriorField.bracket x s
+  ```
+- `ObeliskV6.Bridges.PortTransport.transport_trans` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.transport_trans {α : Type} [Lean.Grind.Field α] (p s q r : Obelisk.ExteriorField.Port α)
+    (hp : Obelisk.ExteriorField.bracket p s ≠ 0) (hq : Obelisk.ExteriorField.bracket q s ≠ 0)
+    (hr : Obelisk.ExteriorField.bracket r s ≠ 0) (v : Obelisk.ExteriorField.Port α) :
+    ObeliskV6.Bridges.PortTransport.transport q s r (ObeliskV6.Bridges.PortTransport.transport p s q v) =
+      ObeliskV6.Bridges.PortTransport.transport p s r v
+  ```
+- `ObeliskV6.Bridges.PortTransport.transport_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.transport_self {α : Type} [Lean.Grind.Field α] (p s : Obelisk.ExteriorField.Port α)
+    (hp : Obelisk.ExteriorField.bracket p s ≠ 0) (v : Obelisk.ExteriorField.Port α) :
+    ObeliskV6.Bridges.PortTransport.transport p s p v = v
+  ```
+- `ObeliskV6.Bridges.PortTransport.star_flat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.star_flat {α : Type} [Lean.Grind.Field α] (b c d s : Obelisk.ExteriorField.Port α)
+    (hb : Obelisk.ExteriorField.bracket b s ≠ 0) (hc : Obelisk.ExteriorField.bracket c s ≠ 0)
+    (hd : Obelisk.ExteriorField.bracket d s ≠ 0) (v : Obelisk.ExteriorField.Port α) :
+    ObeliskV6.Bridges.PortTransport.transport d s b
+        (ObeliskV6.Bridges.PortTransport.transport c s d (ObeliskV6.Bridges.PortTransport.transport b s c v)) =
+      v
+  ```
+- `ObeliskV6.Bridges.PortTransport.triangle_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.triangle_sq {α : Type} [Lean.Grind.Field α] (a b c : Obelisk.ExteriorField.Port α)
+    (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+    (hca : Obelisk.ExteriorField.bracket c a ≠ 0) (v : Obelisk.ExteriorField.Port α) :
+    ObeliskV6.Bridges.PortTransport.triangleHol a b c (ObeliskV6.Bridges.PortTransport.triangleHol a b c v) =
+      ObeliskV6.Bridges.PortTransport.negP v
+  ```
+- `ObeliskV6.Bridges.PortTransport.triangle_flips` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.triangle_flips {α : Type} [Lean.Grind.Field α] (a b c : Obelisk.ExteriorField.Port α)
+    (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+    (hca : Obelisk.ExteriorField.bracket c a ≠ 0) :
+    Obelisk.ExteriorField.bracket (ObeliskV6.Bridges.PortTransport.triangleHol a b c a) b = 0 ∧
+      Obelisk.ExteriorField.bracket (ObeliskV6.Bridges.PortTransport.triangleHol a b c b) a = 0
+  ```
+- `ObeliskV6.Bridges.PortTransport.triangle_curved` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.triangle_curved {α : Type} [Lean.Grind.Field α] (a b c : Obelisk.ExteriorField.Port α)
+    (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+    (hca : Obelisk.ExteriorField.bracket c a ≠ 0) :
+    ObeliskV6.Bridges.PortTransport.triangleHol a b c a ≠ a ∧
+      ObeliskV6.Bridges.PortTransport.triangleHol a b c a ≠ ObeliskV6.Bridges.PortTransport.negP a
+  ```
+- `ObeliskV6.Bridges.PortTransport.square_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.square_trace {α : Type} [Lean.Grind.Field α] (a b c d : Obelisk.ExteriorField.Port α)
+    (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+    (hcd : Obelisk.ExteriorField.bracket c d ≠ 0) (hda : Obelisk.ExteriorField.bracket d a ≠ 0) :
+    ObeliskV6.Bridges.PortTransport.trace2 (ObeliskV6.Bridges.PortTransport.squareHol a b c d) *
+        (Obelisk.ExteriorField.bracket a b * Obelisk.ExteriorField.bracket c d *
+          (Obelisk.ExteriorField.bracket a d * Obelisk.ExteriorField.bracket b c)) =
+      -(Obelisk.ExteriorField.bracket a b * Obelisk.ExteriorField.bracket c d *
+            (Obelisk.ExteriorField.bracket a b * Obelisk.ExteriorField.bracket c d) +
+          Obelisk.ExteriorField.bracket a d * Obelisk.ExteriorField.bracket b c *
+            (Obelisk.ExteriorField.bracket a d * Obelisk.ExteriorField.bracket b c))
+  ```
+- `ObeliskV6.Bridges.PortTransport.square_flat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.square_flat {α : Type} [Lean.Grind.Field α] (a b c d : Obelisk.ExteriorField.Port α)
+    (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+    (hcd : Obelisk.ExteriorField.bracket c d ≠ 0) (hda : Obelisk.ExteriorField.bracket d a ≠ 0)
+    (hx :
+      Obelisk.ExteriorField.bracket a b * Obelisk.ExteriorField.bracket c d =
+        Obelisk.ExteriorField.bracket a d * Obelisk.ExteriorField.bracket b c)
+    (v : Obelisk.ExteriorField.Port α) :
+    ObeliskV6.Bridges.PortTransport.squareHol a b c d v = ObeliskV6.Bridges.PortTransport.negP v
+  ```
+- `ObeliskV6.Bridges.PortTransport.star_triangle_games` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortTransport.star_triangle_games {α : Type} [Lean.Grind.Field α]
+    (a b c d s : Obelisk.ExteriorField.Port α) (hb : Obelisk.ExteriorField.bracket b s ≠ 0)
+    (hc : Obelisk.ExteriorField.bracket c s ≠ 0) (hd : Obelisk.ExteriorField.bracket d s ≠ 0)
+    (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+    (hca : Obelisk.ExteriorField.bracket c a ≠ 0) :
+    (∀ (v : Obelisk.ExteriorField.Port α),
+        ObeliskV6.Bridges.PortTransport.transport d s b
+            (ObeliskV6.Bridges.PortTransport.transport c s d (ObeliskV6.Bridges.PortTransport.transport b s c v)) =
+          v) ∧
+      Obelisk.Games.triple (Obelisk.Games.el { p := s, q := b }) (Obelisk.Games.el { p := s, q := c })
+            (Obelisk.Games.el { p := s, q := d }) =
+          0 ∧
+        (∀ (v : Obelisk.ExteriorField.Port α),
+            ObeliskV6.Bridges.PortTransport.triangleHol a b c (ObeliskV6.Bridges.PortTransport.triangleHol a b c v) =
+              ObeliskV6.Bridges.PortTransport.negP v) ∧
+          Obelisk.Games.triple (Obelisk.Games.el { p := a, q := b }) (Obelisk.Games.el { p := b, q := c })
+              (Obelisk.Games.el { p := c, q := a }) =
+            -8 *
+              (Obelisk.ExteriorField.bracket a b * Obelisk.ExteriorField.bracket b c * Obelisk.ExteriorField.bracket c a)
   ```
 
 ## Analysis

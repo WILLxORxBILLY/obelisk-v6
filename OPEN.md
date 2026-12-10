@@ -1226,6 +1226,21 @@ Proved:
   held fixed). The tensor equation `G_ab + Λ g_ab = 8πG T_ab` is not derived; that step is
   Jacobson's, cited. **Next:** derive the Gibbs form at `2π` from T3(a)–(b) instead of citing it;
   a family of cuts from `ConeField`'s grid so that `N ε` is a count, not a parameter.
+- `ObeliskV6/Bridges/PortTransport` (Lean core, any field: `ℚ` and `ℚ(i)`; certificate
+  `engine/dynamics/cell_holonomy.py`): **transport between cells that share a port, and curvature
+  as its holonomy.** The transport from cell `{x, s}` to `{y, s}` keeps the shared port vector, sends
+  `x` to the line of `y` and keeps the bracket; these fix it (`transport_forced`). **Stated choice:**
+  the shared port is kept as a vector; keeping only its line leaves one scale per link, the
+  calibration of `FrameHolonomy`. Stars are flat (`star_flat`, any length via `transport_trans`); a
+  triangle's holonomy has `H² = −1` and swaps the base cell's ports (`triangle_sq`,
+  `triangle_flips`, `triangle_curved`): a fixed quarter turn, the `e^{−iπZ/4}` of `port_loops.py`;
+  a square's has trace `−(x + 1/x)` with `x = [a,b][c,d]/([a,d][b,c])` (`square_trace`), a
+  continuous curvature, and is `−1` exactly at the harmonic quadruple (`square_flat`). Games join
+  (`star_triangle_games`): flat star ↔ triple number `0`, curved triangle ↔ `−8[a,b][b,c][c,a]`, so
+  the games cocycle condition is the flat case. Controls: constant loop identity (null), and the
+  Wilczek–Zee constant-projector null control and `ApexReference` run. **Next:** the
+  self-dual `SL(2, ℂ)` curvature on the forms with its matrix written out; the Plebański constraints
+  as a cited hypothesis; vary the cross-ratio of loops crossing a cut in `EntanglementEquilibrium`.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.

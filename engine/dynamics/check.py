@@ -17,7 +17,10 @@ Asserts, exactly over the rationals:
     parity, while the whole's is not (`parity.py`);
   * a closed loop of anticommuting port readings applies a quarter-turn to an internal qubit with
     chance 1/8, two such loops satisfy the braid relation, and discarding the record dephases instead,
-    with the constant-projector loop as null control (`port_loops.py`).
+    with the constant-projector loop as null control (`port_loops.py`);
+  * the transport between cells sharing a port has determinant 1, stars are flat, a triangle's
+    holonomy squares to -I (a quarter turn), a square's trace is -(x + 1/x) with x a cross-ratio,
+    the harmonic square is flat, and the constant loop is the identity (`cell_holonomy.py`).
 """
 import json
 import sys
@@ -117,6 +120,15 @@ def main():
         assert pl[k], k
     deph = pl["dephasing"]
     assert deph["X"] == deph["Y"] == {"I": "0", "X": "0", "Y": "0", "Z": "0"} and deph["Z"]["Z"] == "1"
+    import cell_holonomy as CH
+    ch = CH.certificate()
+    assert ch == json.loads(CH.CERT.read_text()), "cell_holonomy certificate differs"
+    for fam in ch.values():
+        assert fam["transports_det_one"] and all(fam["star_flat"].values())
+        assert fam["triangle_H_sq_minus_I"] and fam["triangle_trace_zero"] and fam["triangle_sends_a_to_line_b"]
+        assert fam["square_not_flat"] and not fam["square_is_quarter_turn"]
+        assert fam["square_trace_is_minus_x_plus_inverse"] and fam["harmonic_square_minus_I"]
+        assert fam["null_constant_loop_identity"]
     print(f"engine/dynamics: OK ({len(cases)} divider cases, {len(rates)} escape-rate rows, exact)")
 
 

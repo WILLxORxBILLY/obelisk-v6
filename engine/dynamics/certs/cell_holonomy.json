@@ -1,0 +1,44 @@
+{
+ "real": {
+  "transports_det_one": true,
+  "star_flat": {
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true
+  },
+  "triangle_H_sq_minus_I": true,
+  "triangle_trace_zero": true,
+  "triangle_sends_a_to_line_b": true,
+  "square_not_flat": true,
+  "square_trace": [
+   "275354/137605",
+   "0"
+  ],
+  "square_is_quarter_turn": false,
+  "square_trace_is_minus_x_plus_inverse": true,
+  "harmonic_square_minus_I": true,
+  "null_constant_loop_identity": true
+ },
+ "complex": {
+  "transports_det_one": true,
+  "star_flat": {
+   "3": true,
+   "4": true,
+   "5": true,
+   "6": true
+  },
+  "triangle_H_sq_minus_I": true,
+  "triangle_trace_zero": true,
+  "triangle_sends_a_to_line_b": true,
+  "square_not_flat": true,
+  "square_trace": [
+   "1437/728",
+   "-163/3640"
+  ],
+  "square_is_quarter_turn": false,
+  "square_trace_is_minus_x_plus_inverse": true,
+  "harmonic_square_minus_I": true,
+  "null_constant_loop_identity": true
+ }
+}
