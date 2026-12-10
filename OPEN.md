@@ -245,12 +245,12 @@ says the same.
     1. **`(S2)` is the one named gap for `n ≥ 3`.** In Lean it is `ObeliskV6.Analysis.KrylovPBH.SheetsDisjoint n`. Given it, `cone_blind_over_time_eq_zero` gives no blind vector over time on `Cone3D(n)`, and `cone_pbh_of_sheet_disjoint` gives the eigenvector form. Nothing else between the proved theorems and those two statements is open. The statement itself: **Two-sheet joint PBH for `n ≥ 3`** (`L_E u = λ u, L_I^T v = λ v, triP(u + v) = 0, λ ≠ 0 ⇒ u = v = 0`): equivalently, excluding cross-sheet cancellation at a shared nonzero eigenvalue `λ` — which follows directly from **`(S2)`** (`gcd(χ(L_E)/x, χ(L_I^T)/x) = 1`, verified `exact over Q at sizes` `n = 2..25`) via `cone_pbh_of_sheet_disjoint` (or via a direct non-spectral / 2D joint-PBH proof).
     2. Full `Cone3D(n)` Krylov staircase `min(n + k(n − 1), n(n + 1))` for `k ≥ 3` and Core Lemma `(M)` for general `n` (and `allg` for general `n`).
   - **Proved mathematical obstructions (do not reopen failed proof templates)**:
-    1. **2-adic / fixed-prime modular separation fails on 2D sheets**: `χ(L_E)/x ≡ χ(L_I)/x (mod 2)` (`n = 2..5`), and `χ(S_E)` / `χ(S_IT)` factor with small factors mod small primes `p`, so fixed-prime congruences cannot prove `S2` for all `n`.
-    2. **`S_C` is non-symmetric and non-interlacing**: the Schur update `− C_IO P_O^{-1} P_I` has rank `≤ n − 1`, is supported on row `p = n − 2`, and couples boundary indices globally, breaking self-adjointness, Sturm eigenvalue interlacing, and global interval separation (`engine/arena/certs/pbh/REPORT.md`).
-    3. **Rayleigh bounds, uncoupled 1D mass balance, raw-mass `triP`, higher flat moments, and raw Green's form do not close two-sheet joint PBH**: at `n = 6`, the `sheetLE` spectrum reaches `≈ −7.59`; the coupled 1D mass-balance system `(S, C, δ)` alone has `2n` equations in `3n − 1` unknowns; `triP_eq_raw_masses` shows `triP` weights cells by raw mass (not `1/vol`) and is annihilated by mean-zero 2-cycles; higher `q`-moments along flat rows do not close because vertical flux introduces a new moment field; raw Green's form `(L_E u)·v − u·(L_I^T v)` does not cancel into a pure boundary/sensor form; and for `n = 3..6` both `χ(L_E)/x` and `χ(L_I^T)/x` are full-degree `n(n + 1)/2 − 1` irreducible polynomials over `ℚ` (with strictly higher `(2n − 1)`-adic denominators on `L_E` than `L_I^T`, e.g. `5² vs 5¹`, `7³ vs 7¹`, `11⁵ vs 11¹`).
-    4. **Outer-layer deletion is not an induction step** (`exact over Q at sizes` `n = 4, 5, 6`, `g = 0`; `engine/arena/check_certs.py` `check_outer_layer_deletion_fails`): deleting every site with an index `n − 1` does not leave `Cone3D(n − 1)`. Off the diagonal the inner block of `L_0` equals the smaller generator, so no scalar can repair it, and on the inner face the diagonals differ by the deleted link (at `n = 4`, site `("E", 2, 0)`: `−3` against `−9/5`). The Schur complement of the outer block adds return paths between non-neighbours (into `("I", 0, n − 2)` from `("I", 2, n − 2)`: `16/159` at `n = 4`, `104/3033` at `n = 5`, against `0`). The inner bins of the sensor still read outer sites. Not proved for every `n`.
-    5. **The free radial chain's modes (the Legendre recurrence) are not eigenvectors of `Cone3D`** (exact at `n = 4`, `g = 0, 1, 4`, symbolic in the eigenvalue; `check_legendre_not_eigenbasis`): lift a non-constant mode of the free radial chain to the grid as a density of radius alone, with eigenvalue `λ ≠ 0`. At the interior half of the cell at `A`, `("I", 0, 0)`, which has no radial link, the lift is nonzero and `L u = 0`; at `("E", 0, 0)` the rate is `λ`, and at `("I", 0, 1)` it is `(1 + g) λ`. So the lift is not an eigenvector at any of the three partner strengths. Off the diagonal the radial departure rates do equal the free chain's; on a diagonal half they are twice it.
-    6. **A prime in `(n, 2n − 1]` does not separate the two sheet spectra, by Newton-polygon slopes or by residues** (`exact over Q at sizes` `n = 3..25`, `g = 0`; `engine/arena/certs/s2/newton_probe.py`, `REPORT.md` and log beside it; `n = 3, 4, 5` rerun by `check_certs.py` `check_s2_bertrand_prime_route_fails`). The kill rules were written into the script before its first run. Write `f_E = χ(L_E)/x`, `f_I = χ(L_I^T)/x`. *Slopes:* at every `n` in `3..25` and every prime `p` in `(n, 2n − 1]` (83 pairs), both `f_E` and `f_I` have roots of `p`-adic valuation `−1` and roots of valuation `0`, so no such prime separates the two root sets by valuation. First witness `n = 3`, `p = 5`: root valuations `{−1: 2, 0: 2, 1: 1}` on `f_E` and `{−1: 1, 0: 4}` on `f_I`. The different powers of `p` in the denominators recorded in obstruction 3 (`5²` against `5¹`) are these counts; they are not a separation. *Residues:* at 73 of the 83 pairs the residual polynomials at valuation `0` have a common factor over `F_p` (at `n = 3`, `p = 5`: both numerators have the root `−1` modulo 5). The 10 pairs where every shared valuation has coprime residual polynomials all have `p = 2n − 1` (`n = 6, 7, 9, 10, 12, 15, 16, 19, 22, 24`); `p = 2n − 1` is prime and still fails at `n = 3, 4, 21`; and at every `n` with `2n − 1` composite (`5, 8, 11, 13, 14, 17, 18, 20, 23, 25`) no prime in the interval works. This is not obstruction 1: there one prime was fixed for all `n`; here the prime moves with `n`. What would reopen it: an invariant finer than the first-order residue at one prime, or a different family of primes. Not proved for every `n`.
+    1. **Fixed-prime congruences to separate the sheets.** **2-adic / fixed-prime modular separation fails on 2D sheets**: `χ(L_E)/x ≡ χ(L_I)/x (mod 2)` (`n = 2..5`), and `χ(S_E)` / `χ(S_IT)` factor with small factors mod small primes `p`, so fixed-prime congruences cannot prove `S2` for all `n`.
+    2. **Symmetry and interlacing of the Schur operator.** **`S_C` is non-symmetric and non-interlacing**: the Schur update `− C_IO P_O^{-1} P_I` has rank `≤ n − 1`, is supported on row `p = n − 2`, and couples boundary indices globally, breaking self-adjointness, Sturm eigenvalue interlacing, and global interval separation (`engine/arena/certs/pbh/REPORT.md`).
+    3. **Rayleigh bounds, mass balance, moments and Green's form.** **Rayleigh bounds, uncoupled 1D mass balance, raw-mass `triP`, higher flat moments, and raw Green's form do not close two-sheet joint PBH**: at `n = 6`, the `sheetLE` spectrum reaches `≈ −7.59`; the coupled 1D mass-balance system `(S, C, δ)` alone has `2n` equations in `3n − 1` unknowns; `triP_eq_raw_masses` shows `triP` weights cells by raw mass (not `1/vol`) and is annihilated by mean-zero 2-cycles; higher `q`-moments along flat rows do not close because vertical flux introduces a new moment field; raw Green's form `(L_E u)·v − u·(L_I^T v)` does not cancel into a pure boundary/sensor form; and for `n = 3..6` both `χ(L_E)/x` and `χ(L_I^T)/x` are full-degree `n(n + 1)/2 − 1` irreducible polynomials over `ℚ` (with strictly higher `(2n − 1)`-adic denominators on `L_E` than `L_I^T`, e.g. `5² vs 5¹`, `7³ vs 7¹`, `11⁵ vs 11¹`).
+    4. **Outer-layer deletion as an induction step.** **Outer-layer deletion is not an induction step** (`exact over Q at sizes` `n = 4, 5, 6`, `g = 0`; `engine/arena/check_certs.py` `check_outer_layer_deletion_fails`): deleting every site with an index `n − 1` does not leave `Cone3D(n − 1)`. Off the diagonal the inner block of `L_0` equals the smaller generator, so no scalar can repair it, and on the inner face the diagonals differ by the deleted link (at `n = 4`, site `("E", 2, 0)`: `−3` against `−9/5`). The Schur complement of the outer block adds return paths between non-neighbours (into `("I", 0, n − 2)` from `("I", 2, n − 2)`: `16/159` at `n = 4`, `104/3033` at `n = 5`, against `0`). The inner bins of the sensor still read outer sites. Not proved for every `n`.
+    5. **Radial chain modes as eigenvectors of the grid.** **The free radial chain's modes (the Legendre recurrence) are not eigenvectors of `Cone3D`** (exact at `n = 4`, `g = 0, 1, 4`, symbolic in the eigenvalue; `check_legendre_not_eigenbasis`): lift a non-constant mode of the free radial chain to the grid as a density of radius alone, with eigenvalue `λ ≠ 0`. At the interior half of the cell at `A`, `("I", 0, 0)`, which has no radial link, the lift is nonzero and `L u = 0`; at `("E", 0, 0)` the rate is `λ`, and at `("I", 0, 1)` it is `(1 + g) λ`. So the lift is not an eigenvector at any of the three partner strengths. Off the diagonal the radial departure rates do equal the free chain's; on a diagonal half they are twice it.
+    6. **Moving primes to separate the sheet spectra.** **A prime in `(n, 2n − 1]` does not separate the two sheet spectra, by Newton-polygon slopes or by residues** (`exact over Q at sizes` `n = 3..25`, `g = 0`; `engine/arena/certs/s2/newton_probe.py`, `REPORT.md` and log beside it; `n = 3, 4, 5` rerun by `check_certs.py` `check_s2_bertrand_prime_route_fails`). The kill rules were written into the script before its first run. Write `f_E = χ(L_E)/x`, `f_I = χ(L_I^T)/x`. *Slopes:* at every `n` in `3..25` and every prime `p` in `(n, 2n − 1]` (83 pairs), both `f_E` and `f_I` have roots of `p`-adic valuation `−1` and roots of valuation `0`, so no such prime separates the two root sets by valuation. First witness `n = 3`, `p = 5`: root valuations `{−1: 2, 0: 2, 1: 1}` on `f_E` and `{−1: 1, 0: 4}` on `f_I`. The different powers of `p` in the denominators recorded in obstruction 3 (`5²` against `5¹`) are these counts; they are not a separation. *Residues:* at 73 of the 83 pairs the residual polynomials at valuation `0` have a common factor over `F_p` (at `n = 3`, `p = 5`: both numerators have the root `−1` modulo 5). The 10 pairs where every shared valuation has coprime residual polynomials all have `p = 2n − 1` (`n = 6, 7, 9, 10, 12, 15, 16, 19, 22, 24`); `p = 2n − 1` is prime and still fails at `n = 3, 4, 21`; and at every `n` with `2n − 1` composite (`5, 8, 11, 13, 14, 17, 18, 20, 23, 25`) no prime in the interval works. This is not obstruction 1: there one prime was fixed for all `n`; here the prime moves with `n`. What would reopen it: an invariant finer than the first-order residue at one prime, or a different family of primes. Not proved for every `n`.
 
 ## Cited, with no Lean statement
 - `Cocycles.Z3`: that `h` is the boundary associator of Kapustin–Saulina §5.3.
@@ -666,43 +666,43 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
-- Overlaps cannot tell the closed region `C` from a cylinder: a volume-preserving cylinder twin `(r, D) ↦ (R r/D, D³/3R²)`
+- **Overlaps to tell the region from a cylinder.** Overlaps cannot tell the closed region `C` from a cylinder: a volume-preserving cylinder twin `(r, D) ↦ (R r/D, D³/3R²)`
   reproduces them. Geometry enters only through gradients.
-- Geometry does not force memory; endpoint-only transport is a flat cocycle.
-- Amounts alone cannot make coherence (v1 `FoldBridge.lean`).
-- A point has zero capacity in three dimensions: `A` cannot enter as a prescribed value.
-- The Archimedes map and the fold do not join.
-- Hidden memory is not hysteresis; conservation does not fix the boundary; memory is not from the
+- **Geometry as the source of memory.** Geometry does not force memory; endpoint-only transport is a flat cocycle.
+- **Coherence from amounts alone.** Amounts alone cannot make coherence (v1 `FoldBridge.lean`).
+- **The point A as a prescribed value.** A point has zero capacity in three dimensions: `A` cannot enter as a prescribed value.
+- **Joining the Archimedes map to the fold.** The Archimedes map and the fold do not join.
+- **Memory from hysteresis, conservation or shape.** Hidden memory is not hysteresis; conservation does not fix the boundary; memory is not from the
   shape (straightening the boundary keeps it).
-- A hidden site can reverse an observed loop sign; order `m` needs `m` synchronized
+- **Joint laws from pairwise tables and local charts.** A hidden site can reverse an observed loop sign; order `m` needs `m` synchronized
   coordinates; consistent pairwise tables can have no joint law; local charts do not fix joint
   states.
-- A real 3D chart cannot serve pairs of cells. The "slope 1 in Hilbert space" of an equal-norm
+- **Real charts, co-moving readouts and arc averaging.** A real 3D chart cannot serve pairs of cells. The "slope 1 in Hilbert space" of an equal-norm
   isometric pairing is not the boundary's. A model whose modes live only inside has no mirror
   operator. A co-moving readout cancels the law it reads. Statics do not fix memory. Arc
   averaging kills harmonics. The fold forgets at most one bit.
-- Every reading of one cell's two setpoints is a function of the cell's two eigenvalues, so no
+- **One-cell readings to tell the region apart.** Every reading of one cell's two setpoints is a function of the cell's two eigenvalues, so no
   one-cell reading can tell the closed region `C` from anything else. The sealed cylinder rival was the closed region `C` itself.
-- Axisymmetric fields on the boundary are isospectral to a flat disk of radius `√2`.
-- No positive partner split makes the fold Markov; the residual is a difference of
+- **Spectrum of axisymmetric fields on the boundary.** Axisymmetric fields on the boundary are isospectral to a flat disk of radius `√2`.
+- **A partner split that makes the fold Markov.** No positive partner split makes the fold Markov; the residual is a difference of
   inverse-square potentials; the two ways out are weight `r²` and angular order `1/2`.
-- An earlier fold theorem used `r = 1` as a no-flow hypothesis; that hypothesis puts in a sealed outer face, so
+- **Fold theorem with a no-flow hypothesis.** An earlier fold theorem used `r = 1` as a no-flow hypothesis; that hypothesis puts in a sealed outer face, so
   the proof does not stand as written.
-- With pairings read as configurations of cells (as the Lean invariants define them), pairing
+- **Pairing information as a non-invertible label.** With pairings read as configurations of cells (as the Lean invariants define them), pairing
   information does not need a non-invertible label: two admissible preparations with the same
   endpoint record differ in pairing, with no label (`Readings.Counterexamples`,
   `fourBin_paired_pooled_witness`, on the flat slice, where the joint test `x·y` separates them;
   general case on the cells: `Readings.SetpointPairing`). `Readings.NonInvertibility` equates "pairing information" with
   "non-invertible label" only for pairings read as vectors of a fusion space. Which reading
   Obelisk uses is open.
-- Boundary-cone dynamics of 12 November, a v1-era model of opposed groups on a cone, not the v6
+- **Rotation without a directed term.** Boundary-cone dynamics of 12 November, a v1-era model of opposed groups on a cone, not the v6
   invariants (claude.ai documents "Obelisk Part 3" and "Part 4", with `obelisk_testbed_v2.py`
   and `v3.py`; in the owner's Claude data export). The run outputs in the chat show no rotation
   without a directed term; the count of 215 runs is from the chat's summary and was not
   recounted. With no directed term, a contested seam did not rotate around that cone. It pinned, or it went around
   about once and the system collapsed. Rotation needed a directed bias (threshold 0.3 to 1.0). So
   attention moving away from exhausted seams does not by itself drive a cycle in that model.
-- Seam heat and information flow are not functions of the cohomology class (classical cochain
+- **Heat and information flow as class functions.** Seam heat and information flow are not functions of the cohomology class (classical cochain
   model on `(ℤ/3)³`, 8 December; float; computed in an arkenOS session on private obelisk-v5 and not
   re-run here, except the rank). `δ : C² → C³` has rank 6 over `ℚ` and over `𝔽₃` (re-checked,
   exact), so a class has `3⁶ = 729` representatives mod 3. The odd part of the partial-relaxation
@@ -714,7 +714,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   temperatures. The loop sum is a class function, and it cancels on return. This is the route
   `AGENTS.md` closes as "coboundary-variant classical cochain seam-heat averages". Not ruled out:
   an observable of the class that is neither this heat nor the loop sum.
-- Reversible transport does not give the product law (9 December). The arena generator is
+- **The product law from reversible transport.** Reversible transport does not give the product law (9 December). The arena generator is
   reversible against the cell volumes (`exact over Q at sizes`, `Cone3D(n)`, `n = 2..8`,
   `g = 0, 1/4, 1`; `check_detailed_balance`), so `diag(1/vol)` is an inner product in which `L` is
   self-adjoint. That inner product is on functions of cells, whose product is pointwise: with three
@@ -726,7 +726,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   under "Readings in Analysis" and `no_bilinear_mul_for_l1PlanewiseSquare`. (The pointwise-product
   and carré du champ steps are an arkenOS paper argument of 9 December with exact checks at
   `Cone3D(3)` and `Cone3D(6)`; only the reversibility is re-checked here.)
-- Empirical: no held-out win over matched rivals on four comparisons (v3); cone labels lost to
+- **Held-out wins over matched rivals.** Empirical: no held-out win over matched rivals on four comparisons (v3); cone labels lost to
   generic ones (v2); the setpoint pair tied its rotated copy; classical beat quantum 30 of 30.
 
 ### Further checkable statements (from a literature pass on causal fermion systems)

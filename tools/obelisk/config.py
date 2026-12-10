@@ -40,6 +40,25 @@ MAY_IMPORT_BASE = {"Bridges", "Analysis"}
 OUTSIDE = {"Smoke"}  # dependency smoke test; may import Physlib and Mathlib
 LEAN_CORE = ("Init", "Std", "Lean")
 
+# Libraries outside this repository that only a layer with `core_only = False` may import. A
+# module of such a layer whose imports, followed through the repository's own modules, reach
+# none of these does not need that layer (`python3 -m tools.obelisk lowest`).
+HEAVY_LIBS = ("Mathlib", "Physlib")
+# Folders that hold the archive, by layer: kept and built, not live, and left out of `lowest`.
+ARCHIVE = {"Analysis": ("V1", "V3")}
+
+# Where the closed routes are recorded (`python3 -m tools.obelisk closed`). Each entry: the
+# name of the part of the record, the text that begins the line opening it, and the kind of
+# item ("bullet": top-level `- ` items up to the next heading; "numbered": the run of `1. `
+# items that follows the opening line). The record itself stays in CLOSED_FILE.
+CLOSED_FILE = "OPEN.md"
+CLOSED_SECTIONS = [
+    {"name": "grid",    "opens": "- **Proved mathematical obstructions", "items": "numbered"},
+    {"name": "general", "opens": "### Obstructions already found",       "items": "bullet"},
+]
+# A title is this many words, in bold, ending with a full stop: `**<title>.** <text>`.
+CLOSED_TITLE_WORDS = (3, 8)
+
 # Folders whose .lean files the source audit scans.
 SOURCE_ROOTS = [BASE_LIB, LAYERED_LIB]
 

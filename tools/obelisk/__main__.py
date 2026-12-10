@@ -8,12 +8,15 @@
   packages                         toolchain file and lakefile option block, against config
   paths --check | --write          tracked paths that documents and scripts name
   vocab [--verbose]                count retired words in the prose (warning only)
+  lowest                           modules in the Mathlib layer that reach no Mathlib (report only)
+  closed [<words>] [--json]        the closed routes in OPEN.md; with words, those that hold them all
+  closed --check                   fail if a closed route lacks its bold title
   certs                            list cert.toml files (stub)
   port                             carry a branch across a file move (stub)
 """
 import os, sys
 
-from . import certs, config, gate, guardgen, land, packages, paths, port, vocab, where
+from . import certs, closed, config, gate, guardgen, land, lowest, packages, paths, port, vocab, where
 
 
 def main(argv):
@@ -30,6 +33,8 @@ def main(argv):
         "packages": packages.check,
         "paths": lambda: paths.run(rest),
         "vocab": lambda: vocab.run(verbose="--verbose" in rest),
+        "lowest": lambda: lowest.run(rest),
+        "closed": lambda: closed.run(rest),
         "certs": lambda: certs.run(rest),
         "port": lambda: port.run(rest),
     }

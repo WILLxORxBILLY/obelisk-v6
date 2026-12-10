@@ -2,7 +2,8 @@
 
   python3 -m tools.obelisk gate fast [<Module> ...]
       Layer check, WALL.md freshness, the hash lock, the source audit, the package check, the
-      path references, the vocabulary count (warning only), and a build of the modules named,
+      path references, the titles of the closed routes, the vocabulary count and the modules
+      that do not need the Mathlib layer (both warning only), and a build of the modules named,
       the modules changed since origin/main, and the guard files of both. Minutes when warm.
 
   python3 -m tools.obelisk gate full
@@ -10,7 +11,7 @@
 """
 import os, subprocess, sys
 
-from . import config, packages, paths, vocab
+from . import closed, config, lowest, packages, paths, vocab
 
 
 def env():
@@ -50,6 +51,17 @@ def build_targets(named):
     return list(dict.fromkeys(mods + [g for g in guards if g]))
 
 
+def report(step):
+    """A step that prints and cannot fail the gate, whatever it returns or raises."""
+    def run():
+        try:
+            step()
+        except Exception as e:  # a report that breaks is said, not counted
+            print(f"  (report not produced: {e})")
+        return 0
+    return run
+
+
 def fast(named):
     steps = [
         ("layers",   lambda: sh("python3", "scripts/layers.py")),
@@ -58,7 +70,9 @@ def fast(named):
         ("audit",    lambda: sh("python3", "scripts/audit.py")),
         ("packages", packages.check),
         ("paths",    paths.check),
+        ("closed",   closed.check),
         ("vocab",    vocab.run),
+        ("lowest",   report(lowest.run)),
     ]
     failed = []
     for name, step in steps:

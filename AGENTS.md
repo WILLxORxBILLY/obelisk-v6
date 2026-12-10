@@ -65,7 +65,7 @@ Before a transport, observability, memory or holonomy statement about the grid `
 
 ### The lock, the record of closed routes, and separate lanes
 - Do **not** edit `Obelisk/Primitives.lean` (`scripts/primitives.sha256` hash lock) without explicit owner sign-off.
-- Routes already tried and closed are recorded once, with their witnesses, in `OPEN.md` ("Obstructions already found"). Read that list before starting on the grid, on scattering across the boundary (`engine/seam/`) or on the unitary engine.
+- Routes already tried and closed are recorded once, with their witnesses, in `OPEN.md`. Before starting on a target, run `python3 -m tools.obelisk closed <words>` to see whether its route is already closed.
 - `obelisk-v4` is the context repository for the build repo that depends on this one; nothing here depends on either. `~/Movies/obelisk-video` is a separate lane.
 
 ## Landing work
