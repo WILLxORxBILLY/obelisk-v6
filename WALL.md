@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4661 theorems, 2674 definitions locked, 25 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4706 theorems, 2706 definitions locked, 28 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1897 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1569 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1614 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 489 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23508,7 +23508,7 @@ Definitions locked: `PreMetricEquivalence`, `Fractionalization`, `MaxwellSL2R`.
 
 ### ObeliskV6.Cited.TwistDefects
 `core/ObeliskV6/Cited/TwistDefects.lean`
-Definitions locked: `TwistFusion`.
+Definitions locked: `TwistFusion`, `GaugedMirror`.
 
 ### ObeliskV6.Cited.EnergySign
 `core/ObeliskV6/Cited/EnergySign.lean`
@@ -23517,6 +23517,10 @@ Definitions locked: `PositiveEnergy`.
 ### ObeliskV6.Cited.LocalTomography
 `core/ObeliskV6/Cited/LocalTomography.lean`
 Definitions locked: `JordanLocalTomography`, `BlochBallThree`, `ReconstructionByLocality`.
+
+### ObeliskV6.Cited.FusionExtensions
+`core/ObeliskV6/Cited/FusionExtensions.lean`
+Definitions locked: `Grouplike`, `TYDefectCriterion`, `TYDefectFusion`.
 
 ## Bridges
 
@@ -31778,6 +31782,505 @@ Definitions locked: `par`, `sq`, `law`, `flipAt`, `deliver`, `portBit`, `vk`, `s
   ```lean
   ObeliskV6.Bridges.Games.SharedParity.three_is_xor (a b c : Bool) :
     ObeliskV6.Bridges.Games.SharedParity.law 1 [a, b, c] = (↑(ObeliskV6.Cocycles.OrderThree.xorW a b c) : Rat) / 8
+  ```
+
+### ObeliskV6.Bridges.MirrorExtension
+`core/ObeliskV6/Bridges/MirrorExtension.lean`
+Definitions locked: `D`, `sw`, `mul`, `one`, `inv`, `iota`, `mirror`, `allD`, `bv`, `d3`, `d4`, `d6`, `w`, `sq1w`, `ct`, `cob5Q`.
+- `ObeliskV6.Bridges.MirrorExtension.allD_complete` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.allD_complete (x : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.allD.contains x = true
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.mul_assoc'` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.mul_assoc' (x y z : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.mul (ObeliskV6.Bridges.MirrorExtension.mul x y) z =
+      ObeliskV6.Bridges.MirrorExtension.mul x (ObeliskV6.Bridges.MirrorExtension.mul y z)
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.mul_one'` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.mul_one' (x : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.mul x ObeliskV6.Bridges.MirrorExtension.one = x
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.one_mul'` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.one_mul' (x : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.mul ObeliskV6.Bridges.MirrorExtension.one x = x
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.inv_mul` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.inv_mul (x : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.mul (ObeliskV6.Bridges.MirrorExtension.inv x) x =
+      ObeliskV6.Bridges.MirrorExtension.one
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.mul_inv` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.mul_inv (x : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.mul x (ObeliskV6.Bridges.MirrorExtension.inv x) =
+      ObeliskV6.Bridges.MirrorExtension.one
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.iota_mul` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.iota_mul (a b : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.MirrorExtension.iota (ObeliskV6.Cocycles.Z2xZ2.add a b) =
+      ObeliskV6.Bridges.MirrorExtension.mul (ObeliskV6.Bridges.MirrorExtension.iota a)
+        (ObeliskV6.Bridges.MirrorExtension.iota b)
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.mirror_conj` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.mirror_conj (k : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.MirrorExtension.mul
+        (ObeliskV6.Bridges.MirrorExtension.mul ObeliskV6.Bridges.MirrorExtension.mirror
+          (ObeliskV6.Bridges.MirrorExtension.iota k))
+        (ObeliskV6.Bridges.MirrorExtension.inv ObeliskV6.Bridges.MirrorExtension.mirror) =
+      ObeliskV6.Bridges.MirrorExtension.iota (ObeliskV6.Bridges.MirrorExtension.sw k)
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.not_abelian` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.not_abelian :
+    ObeliskV6.Bridges.MirrorExtension.mul ObeliskV6.Bridges.MirrorExtension.mirror
+        (ObeliskV6.Bridges.MirrorExtension.iota (true, false)) ≠
+      ObeliskV6.Bridges.MirrorExtension.mul (ObeliskV6.Bridges.MirrorExtension.iota (true, false))
+        ObeliskV6.Bridges.MirrorExtension.mirror
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.w_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.w_cocycle :
+    (ObeliskV6.Bridges.MirrorExtension.allD.all fun (a : ObeliskV6.Bridges.MirrorExtension.D) =>
+        ObeliskV6.Bridges.MirrorExtension.allD.all fun (b : ObeliskV6.Bridges.MirrorExtension.D) =>
+          ObeliskV6.Bridges.MirrorExtension.allD.all fun (c : ObeliskV6.Bridges.MirrorExtension.D) =>
+            ObeliskV6.Bridges.MirrorExtension.d3 ObeliskV6.Bridges.MirrorExtension.w a b c % 2 == 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.w_restricts` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.w_restricts (a b : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.MirrorExtension.w (ObeliskV6.Bridges.MirrorExtension.iota a)
+        (ObeliskV6.Bridges.MirrorExtension.iota b) =
+      ObeliskV6.Bridges.LadderFive.om a b
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.sq1w_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.sq1w_cocycle :
+    (ObeliskV6.Bridges.MirrorExtension.allD.all fun (a : ObeliskV6.Bridges.MirrorExtension.D) =>
+        ObeliskV6.Bridges.MirrorExtension.allD.all fun (b : ObeliskV6.Bridges.MirrorExtension.D) =>
+          ObeliskV6.Bridges.MirrorExtension.allD.all fun (c : ObeliskV6.Bridges.MirrorExtension.D) =>
+            ObeliskV6.Bridges.MirrorExtension.allD.all fun (d : ObeliskV6.Bridges.MirrorExtension.D) =>
+              ObeliskV6.Bridges.MirrorExtension.d4 ObeliskV6.Bridges.MirrorExtension.sq1w a b c d % 2 == 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.sq1w_restricts` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.sq1w_restricts (a b c : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.MirrorExtension.sq1w (ObeliskV6.Bridges.MirrorExtension.iota a)
+        (ObeliskV6.Bridges.MirrorExtension.iota b) (ObeliskV6.Bridges.MirrorExtension.iota c) =
+      ObeliskV6.Bridges.LadderFive.sq1omega a b c
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.leibniz` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.leibniz
+    (f : ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Int)
+    (g :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Int)
+    (a b c d e h : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.d6 (fun (a b c d e : ObeliskV6.Bridges.MirrorExtension.D) => f a b * g c d e) a b c
+        d e h =
+      ObeliskV6.Bridges.MirrorExtension.d3 f a b c * g d e h + f a b * ObeliskV6.Bridges.MirrorExtension.d4 g c d e h
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.w_cocycle'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.w_cocycle' (a b c : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.d3 ObeliskV6.Bridges.MirrorExtension.w a b c % 2 = 0
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.sq1w_cocycle'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.sq1w_cocycle' (a b c d : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.d4 ObeliskV6.Bridges.MirrorExtension.sq1w a b c d % 2 = 0
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.ct_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.ct_cocycle (a b c d e h : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.d6 ObeliskV6.Bridges.MirrorExtension.ct a b c d e h % 2 = 0
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.ct_restricts` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.ct_restricts (a b c d e : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.MirrorExtension.ct (ObeliskV6.Bridges.MirrorExtension.iota a)
+        (ObeliskV6.Bridges.MirrorExtension.iota b) (ObeliskV6.Bridges.MirrorExtension.iota c)
+        (ObeliskV6.Bridges.MirrorExtension.iota d) (ObeliskV6.Bridges.MirrorExtension.iota e) =
+      ObeliskV6.Bridges.LadderFive.c1 a b c d e
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.ct_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.ct_not_coboundary_Q :
+    ¬∃ (β :
+        ObeliskV6.Bridges.MirrorExtension.D →
+          ObeliskV6.Bridges.MirrorExtension.D →
+            ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat),
+        ∀ (a b c d e : ObeliskV6.Bridges.MirrorExtension.D),
+          ∃ (m : Int),
+            (↑(ObeliskV6.Bridges.MirrorExtension.ct a b c d e) : Rat) / 2 -
+                ObeliskV6.Bridges.MirrorExtension.cob5Q β a b c d e =
+              (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorExtension.ct_on_boundaries` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorExtension.ct_on_boundaries :
+    ((ObeliskV6.Bridges.LadderFive.sub (true, false)).all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          (ObeliskV6.Bridges.LadderFive.sub (true, false)).all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            (ObeliskV6.Bridges.LadderFive.sub (true, false)).all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              (ObeliskV6.Bridges.LadderFive.sub (true, false)).all fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                (ObeliskV6.Bridges.LadderFive.sub (true, false)).all fun (e : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                  ObeliskV6.Bridges.MirrorExtension.ct (ObeliskV6.Bridges.MirrorExtension.iota a)
+                      (ObeliskV6.Bridges.MirrorExtension.iota b) (ObeliskV6.Bridges.MirrorExtension.iota c)
+                      (ObeliskV6.Bridges.MirrorExtension.iota d) (ObeliskV6.Bridges.MirrorExtension.iota e) ==
+                    0) =
+        true ∧
+      ((ObeliskV6.Bridges.LadderFive.sub (false, true)).all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          (ObeliskV6.Bridges.LadderFive.sub (false, true)).all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            (ObeliskV6.Bridges.LadderFive.sub (false, true)).all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              (ObeliskV6.Bridges.LadderFive.sub (false, true)).all fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                (ObeliskV6.Bridges.LadderFive.sub (false, true)).all fun (e : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                  ObeliskV6.Bridges.MirrorExtension.ct (ObeliskV6.Bridges.MirrorExtension.iota a)
+                      (ObeliskV6.Bridges.MirrorExtension.iota b) (ObeliskV6.Bridges.MirrorExtension.iota c)
+                      (ObeliskV6.Bridges.MirrorExtension.iota d) (ObeliskV6.Bridges.MirrorExtension.iota e) ==
+                    0) =
+        true
+  ```
+
+### ObeliskV6.Bridges.MirrorTwoCategory
+`core/ObeliskV6/Bridges/MirrorTwoCategory.lean`
+Definitions locked: `piMove`, `piS`, `x`, `d5`, `xx`, `pt`, `BsSupport`, `Bs`, `conj`, `Hset`, `odd`, `tyData`.
+- `ObeliskV6.Bridges.MirrorTwoCategory.no_noninvertible_over_vect` (axioms: none; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.Grouplike`)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.no_noninvertible_over_vect (unitIsVect allInvertible : Prop)
+    (hJFY : ObeliskV6.Cited.FusionExtensions.Grouplike unitIsVect allInvertible) (h : unitIsVect) : allInvertible
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.piS_swap` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.piS_swap (a b c d : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.MirrorTwoCategory.piS (ObeliskV6.Bridges.MirrorExtension.sw a)
+        (ObeliskV6.Bridges.MirrorExtension.sw b) (ObeliskV6.Bridges.MirrorExtension.sw c)
+        (ObeliskV6.Bridges.MirrorExtension.sw d) =
+      ObeliskV6.Bridges.MirrorTwoCategory.piS a b c d
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.detector` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.detector
+    (f :
+      ObeliskV6.Cocycles.Z2xZ2.G →
+        ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Int)
+    (hβ :
+      ∃ (β : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Rat),
+        ∀ (a b c d : ObeliskV6.Cocycles.Z2xZ2.G),
+          ∃ (m : Int), (↑(f a b c d) : Rat) / 2 - ObeliskV6.Cocycles.Z2xZ2.cobQ β a b c d = (↑m : Rat)) :
+    ObeliskV6.Cocycles.Z2xZ2.J f ObeliskV6.Bridges.MirrorTwoCategory.X✝ ObeliskV6.Bridges.MirrorTwoCategory.Z✝ % 2 = 0
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.J_piMove` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.J_piMove :
+    ObeliskV6.Cocycles.Z2xZ2.J ObeliskV6.Bridges.MirrorTwoCategory.piMove ObeliskV6.Bridges.MirrorTwoCategory.X✝
+        ObeliskV6.Bridges.MirrorTwoCategory.Z✝ =
+      -1
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.J_piS` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.J_piS :
+    ObeliskV6.Cocycles.Z2xZ2.J ObeliskV6.Bridges.MirrorTwoCategory.piS ObeliskV6.Bridges.MirrorTwoCategory.X✝
+        ObeliskV6.Bridges.MirrorTwoCategory.Z✝ =
+      1
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.mirror_moves_pi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.mirror_moves_pi :
+    ¬∃ (β : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Rat),
+        ∀ (a b c d : ObeliskV6.Cocycles.Z2xZ2.G),
+          ∃ (m : Int),
+            (↑(ObeliskV6.Bridges.MirrorTwoCategory.piMove a b c d) : Rat) / 2 - ObeliskV6.Cocycles.Z2xZ2.cobQ β a b c d =
+              (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.piS_not_coboundary_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.piS_not_coboundary_Q :
+    ¬∃ (β : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Rat),
+        ∀ (a b c d : ObeliskV6.Cocycles.Z2xZ2.G),
+          ∃ (m : Int),
+            (↑(ObeliskV6.Bridges.MirrorTwoCategory.piS a b c d) : Rat) / 2 - ObeliskV6.Cocycles.Z2xZ2.cobQ β a b c d =
+              (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.x_hom` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.x_hom :
+    (ObeliskV6.Bridges.MirrorExtension.allD.all fun (c : ObeliskV6.Bridges.MirrorExtension.D) =>
+        ObeliskV6.Bridges.MirrorExtension.allD.all fun (d : ObeliskV6.Bridges.MirrorExtension.D) =>
+          (ObeliskV6.Bridges.MirrorTwoCategory.x d -
+                  ObeliskV6.Bridges.MirrorTwoCategory.x (ObeliskV6.Bridges.MirrorExtension.mul c d) +
+                ObeliskV6.Bridges.MirrorTwoCategory.x c) %
+              2 ==
+            0) =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.xx_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.xx_cocycle :
+    (ObeliskV6.Bridges.MirrorExtension.allD.all fun (a : ObeliskV6.Bridges.MirrorExtension.D) =>
+        ObeliskV6.Bridges.MirrorExtension.allD.all fun (b : ObeliskV6.Bridges.MirrorExtension.D) =>
+          ObeliskV6.Bridges.MirrorExtension.allD.all fun (c : ObeliskV6.Bridges.MirrorExtension.D) =>
+            ObeliskV6.Bridges.MirrorExtension.d3 ObeliskV6.Bridges.MirrorTwoCategory.xx a b c % 2 == 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.leibniz22` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.leibniz22
+    (f u : ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Int)
+    (a b c d e : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorTwoCategory.d5 (fun (a b c d : ObeliskV6.Bridges.MirrorExtension.D) => f a b * u c d) a b c d
+        e =
+      ObeliskV6.Bridges.MirrorExtension.d3 f a b c * u d e + f a b * ObeliskV6.Bridges.MirrorExtension.d3 u c d e
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.xx_cocycle'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.xx_cocycle' (a b c : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.d3 ObeliskV6.Bridges.MirrorTwoCategory.xx a b c % 2 = 0
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.pt_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.pt_cocycle (a b c d e : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorTwoCategory.d5 ObeliskV6.Bridges.MirrorTwoCategory.pt a b c d e % 2 = 0
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.pt_restricts` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.pt_restricts :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Cocycles.Z2xZ2.allG.all fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              (ObeliskV6.Bridges.MirrorTwoCategory.pt (ObeliskV6.Bridges.MirrorExtension.iota a)
+                        (ObeliskV6.Bridges.MirrorExtension.iota b) (ObeliskV6.Bridges.MirrorExtension.iota c)
+                        (ObeliskV6.Bridges.MirrorExtension.iota d) -
+                      ObeliskV6.Bridges.MirrorTwoCategory.piS a b c d -
+                    ObeliskV6.Cocycles.Z2xZ2.cob ObeliskV6.Bridges.MirrorTwoCategory.Bs a b c d) %
+                  2 ==
+                0) =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.pt_restricts'` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.pt_restricts' (a b c d : ObeliskV6.Cocycles.Z2xZ2.G) :
+    (ObeliskV6.Bridges.MirrorTwoCategory.pt (ObeliskV6.Bridges.MirrorExtension.iota a)
+              (ObeliskV6.Bridges.MirrorExtension.iota b) (ObeliskV6.Bridges.MirrorExtension.iota c)
+              (ObeliskV6.Bridges.MirrorExtension.iota d) -
+            ObeliskV6.Bridges.MirrorTwoCategory.piS a b c d -
+          ObeliskV6.Cocycles.Z2xZ2.cob ObeliskV6.Bridges.MirrorTwoCategory.Bs a b c d) %
+        2 =
+      0
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.piS_extends` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.piS_extends (a b c d : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ∃ (m : Int),
+      (↑(ObeliskV6.Bridges.MirrorTwoCategory.pt (ObeliskV6.Bridges.MirrorExtension.iota a)
+                    (ObeliskV6.Bridges.MirrorExtension.iota b) (ObeliskV6.Bridges.MirrorExtension.iota c)
+                    (ObeliskV6.Bridges.MirrorExtension.iota d)) :
+                Rat) /
+              2 -
+            (↑(ObeliskV6.Bridges.MirrorTwoCategory.piS a b c d) : Rat) / 2 -
+          ObeliskV6.Cocycles.Z2xZ2.cobQ
+            (fun (a b c : ObeliskV6.Cocycles.Z2xZ2.G) => (↑(ObeliskV6.Bridges.MirrorTwoCategory.Bs a b c) : Rat) / 2) a b
+            c d =
+        (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.pt_on_X` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.pt_on_X :
+    ([ObeliskV6.Bridges.MirrorExtension.one,
+              ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.X✝].all
+          fun (a : ObeliskV6.Bridges.MirrorExtension.D) =>
+          [ObeliskV6.Bridges.MirrorExtension.one,
+                ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.X✝].all
+            fun (b : ObeliskV6.Bridges.MirrorExtension.D) =>
+            [ObeliskV6.Bridges.MirrorExtension.one,
+                  ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.X✝].all
+              fun (c : ObeliskV6.Bridges.MirrorExtension.D) =>
+              [ObeliskV6.Bridges.MirrorExtension.one,
+                    ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.X✝].all
+                fun (d : ObeliskV6.Bridges.MirrorExtension.D) => ObeliskV6.Bridges.MirrorTwoCategory.pt a b c d == 0) =
+        true ∧
+      ([ObeliskV6.Bridges.MirrorExtension.one,
+              ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝].all
+          fun (a : ObeliskV6.Bridges.MirrorExtension.D) =>
+          [ObeliskV6.Bridges.MirrorExtension.one,
+                ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝].all
+            fun (b : ObeliskV6.Bridges.MirrorExtension.D) =>
+            [ObeliskV6.Bridges.MirrorExtension.one,
+                  ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝].all
+              fun (c : ObeliskV6.Bridges.MirrorExtension.D) =>
+              [ObeliskV6.Bridges.MirrorExtension.one,
+                    ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝].all
+                fun (d : ObeliskV6.Bridges.MirrorExtension.D) => ObeliskV6.Bridges.MirrorTwoCategory.pt a b c d == 0) =
+        true
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.conj_odd` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.conj_odd :
+    (ObeliskV6.Bridges.MirrorTwoCategory.odd.all fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+        ObeliskV6.Bridges.MirrorTwoCategory.conj g
+            (ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.X✝) ==
+          ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝) =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.conj_H` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.conj_H :
+    (ObeliskV6.Bridges.MirrorTwoCategory.odd.all fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+        List.map (ObeliskV6.Bridges.MirrorTwoCategory.conj g) ObeliskV6.Bridges.MirrorTwoCategory.Hset ==
+          [ObeliskV6.Bridges.MirrorExtension.one,
+            ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝]) =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.one_double_coset` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.one_double_coset :
+    (ObeliskV6.Bridges.MirrorTwoCategory.odd.all fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+        ObeliskV6.Bridges.MirrorTwoCategory.odd.all fun (g' : ObeliskV6.Bridges.MirrorExtension.D) =>
+          ObeliskV6.Bridges.MirrorTwoCategory.Hset.any fun (h1 : ObeliskV6.Bridges.MirrorExtension.D) =>
+            ObeliskV6.Bridges.MirrorTwoCategory.Hset.any fun (h2 : ObeliskV6.Bridges.MirrorExtension.D) =>
+              ObeliskV6.Bridges.MirrorExtension.mul (ObeliskV6.Bridges.MirrorExtension.mul h1 g) h2 == g') =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.exact_factorization` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.exact_factorization :
+    List.filter
+          (fun (h : ObeliskV6.Bridges.MirrorExtension.D) =>
+            [ObeliskV6.Bridges.MirrorExtension.one,
+                  ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝].contains
+              h)
+          ObeliskV6.Bridges.MirrorTwoCategory.Hset =
+        [ObeliskV6.Bridges.MirrorExtension.one] ∧
+      (List.flatMap
+                (fun (h : ObeliskV6.Bridges.MirrorExtension.D) =>
+                  List.map (fun (f : ObeliskV6.Bridges.MirrorExtension.D) => ObeliskV6.Bridges.MirrorExtension.mul h f)
+                    [ObeliskV6.Bridges.MirrorExtension.one,
+                      ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝])
+                ObeliskV6.Bridges.MirrorTwoCategory.Hset).eraseDups.length =
+          4 ∧
+        ((List.flatMap
+                (fun (h : ObeliskV6.Bridges.MirrorExtension.D) =>
+                  List.map (fun (f : ObeliskV6.Bridges.MirrorExtension.D) => ObeliskV6.Bridges.MirrorExtension.mul h f)
+                    [ObeliskV6.Bridges.MirrorExtension.one,
+                      ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝])
+                ObeliskV6.Bridges.MirrorTwoCategory.Hset).all
+            fun (y : ObeliskV6.Bridges.MirrorExtension.D) => !y.snd) =
+          true
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.closure_is_K` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.closure_is_K :
+    (ObeliskV6.Bridges.MirrorExtension.allD.any fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+          !ObeliskV6.Bridges.MirrorTwoCategory.Hset.contains
+              (ObeliskV6.Bridges.MirrorTwoCategory.conj g
+                (ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.X✝))) =
+        true ∧
+      (ObeliskV6.Bridges.MirrorExtension.allD.all fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+            ObeliskV6.Cocycles.Z2xZ2.allG.all fun (k : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              (ObeliskV6.Bridges.MirrorTwoCategory.conj g (ObeliskV6.Bridges.MirrorExtension.iota k)).snd == false) =
+          true ∧
+        (List.map
+                  (fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+                    ObeliskV6.Bridges.MirrorTwoCategory.conj g
+                      (ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.X✝))
+                  ObeliskV6.Bridges.MirrorExtension.allD).contains
+              (ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝) =
+            true ∧
+          ObeliskV6.Bridges.MirrorExtension.mul
+              (ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.X✝)
+              (ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝) =
+            ObeliskV6.Bridges.MirrorExtension.iota (true, true)
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.tyData_holds` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.tyData_holds : ObeliskV6.Bridges.MirrorTwoCategory.tyData = true
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect` (axioms: none; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectCriterion`)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect (hasDefect : Prop)
+    (hDY :
+      ObeliskV6.Cited.FusionExtensions.TYDefectCriterion (ObeliskV6.Bridges.MirrorTwoCategory.tyData = true) hasDefect) :
+    hasDefect
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion` (axioms: none; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectFusion`)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion (fusionIs : List ObeliskV6.Bridges.MirrorExtension.D → Prop)
+    (hDY :
+      ObeliskV6.Cited.FusionExtensions.TYDefectFusion
+        (List.map (ObeliskV6.Bridges.MirrorTwoCategory.conj ObeliskV6.Bridges.MirrorExtension.mirror)
+          ObeliskV6.Bridges.MirrorTwoCategory.Hset)
+        fusionIs) :
+    fusionIs
+      [ObeliskV6.Bridges.MirrorExtension.one,
+        ObeliskV6.Bridges.MirrorExtension.iota ObeliskV6.Bridges.MirrorTwoCategory.Z✝]
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.even_components` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.even_components :
+    (ObeliskV6.Cocycles.Z2xZ2.allG.all fun (k : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (k' : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            (ObeliskV6.Bridges.MirrorTwoCategory.Hset.any fun (h1 : ObeliskV6.Bridges.MirrorExtension.D) =>
+                ObeliskV6.Bridges.MirrorTwoCategory.Hset.any fun (h2 : ObeliskV6.Bridges.MirrorExtension.D) =>
+                  ObeliskV6.Bridges.MirrorExtension.mul
+                      (ObeliskV6.Bridges.MirrorExtension.mul h1 (ObeliskV6.Bridges.MirrorExtension.iota k)) h2 ==
+                    ObeliskV6.Bridges.MirrorExtension.iota k') ==
+              (k.snd == k'.snd)) =
+        true ∧
+      (List.map (fun (k : ObeliskV6.Cocycles.Z2xZ2.G) => k.snd) ObeliskV6.Cocycles.Z2xZ2.allG).eraseDups.length = 2
   ```
 
 ## Analysis

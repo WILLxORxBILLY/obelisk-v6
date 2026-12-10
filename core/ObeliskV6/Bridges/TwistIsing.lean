@@ -31,9 +31,9 @@ arXiv:1208.4834, §III. The extensions in general are Barkeshli–Bonderson–Ch
 extension's ring is known. No source was found that links the defect's dimension to the angle
 `cos²`, and by the paragraph above that link belongs to the whole family.
 
-Not cited, and not used here: that gauging the mirror gives `Ising × Ising‾` (see
-`Cited.TwistDefects`; Teo–Hughes–Fradkin arXiv:1503.06812 state in their abstract that they
-"explicitly demonstrate the gauging of the Z_2-symmetric toric code", without the identification).
+Cited, not used here: gauging the mirror gives `Ising ⊠ Ising‾` for one sign of the twist
+defects' Frobenius–Schur indicator and `SU(2)₂ ⊠ SU(2)₂‾` for the other
+(`Cited.TwistDefects.GaugedMirror`, Barkeshli–Bonderson–Cheng–Wang §XI.I.2, quoted).
 -/
 namespace ObeliskV6.Bridges.TwistIsing
 

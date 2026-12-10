@@ -233,7 +233,9 @@ import Guardrails.ObeliskV6.Bridges.LorentzCone
 import Guardrails.ObeliskV6.Bridges.Majority
 import Guardrails.ObeliskV6.Bridges.ManyCells
 import Guardrails.ObeliskV6.Bridges.Meridian
+import Guardrails.ObeliskV6.Bridges.MirrorExtension
 import Guardrails.ObeliskV6.Bridges.MirrorFusion
+import Guardrails.ObeliskV6.Bridges.MirrorTwoCategory
 import Guardrails.ObeliskV6.Bridges.ModularCover
 import Guardrails.ObeliskV6.Bridges.NullEnergy
 import Guardrails.ObeliskV6.Bridges.OneFormSandwich
@@ -256,6 +258,7 @@ import Guardrails.ObeliskV6.Bridges.TwoCategoryDatum
 import Guardrails.ObeliskV6.Bridges.UnitaryShadow
 import Guardrails.ObeliskV6.Cited.ENO
 import Guardrails.ObeliskV6.Cited.EnergySign
+import Guardrails.ObeliskV6.Cited.FusionExtensions
 import Guardrails.ObeliskV6.Cited.FusionTwo
 import Guardrails.ObeliskV6.Cited.HigherDefects
 import Guardrails.ObeliskV6.Cited.LocalTomography

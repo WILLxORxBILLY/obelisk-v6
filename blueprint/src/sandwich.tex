@@ -112,6 +112,22 @@ This chapter puts in order the sandwich-side mathematics built on the boundary b
   Cited (Bhardwaj--Tachikawa \S5.6; Shao eq.~(6.8); Roumpedakis--Seifnashri--Shao). One level down $\omega$'s commutator sign is the bicharacter $\mathrm{TY}(\mathbb{Z}/2^2, \chi_\omega, \pm\tfrac12)$ needs. One level up, as a 0-form symmetry in $3{+}1$ dimensions, the datum admits three condensation defects and no duality object; every automorphism preserves $c_1/2$, the mirror swapping $\langle X\rangle, \langle Z\rangle$ and fixing $\langle XZ\rangle$.
 \end{theorem}
 
+\begin{theorem}[The mirror extends the degree-5 class]
+  \label{thm:sw-mirror3}
+  \lean{ObeliskV6.Bridges.MirrorExtension.mirror_conj, ObeliskV6.Bridges.MirrorExtension.w_cocycle, ObeliskV6.Bridges.MirrorExtension.w_restricts, ObeliskV6.Bridges.MirrorExtension.sq1w_cocycle, ObeliskV6.Bridges.MirrorExtension.leibniz, ObeliskV6.Bridges.MirrorExtension.ct_cocycle, ObeliskV6.Bridges.MirrorExtension.ct_restricts, ObeliskV6.Bridges.MirrorExtension.ct_not_coboundary_Q, ObeliskV6.Bridges.MirrorExtension.ct_on_boundaries}
+  \leanok
+  \uses{thm:sw-surfaces}
+  On $D_8 = (\mathbb{Z}/2)^2 \rtimes \mathbb{Z}/2$, the mirror acting by the swap, the 2-cocycle $w$ restricts to $\omega$ and $\tilde c = w \smile \mathrm{Sq}^1 w$ is a 5-cocycle mod 2 that restricts to $c_1$ as a cochain. So $c_1/2$ is a restriction: every obstruction to extending it along the mirror vanishes, and $\tilde c/2$ is not a coboundary. It vanishes on $\langle X\rangle$ and $\langle Z\rangle$. This gives the pointed $3\mathrm{Vec}^{\tilde c/2}_{D_8}$, in which the mirror is invertible.
+\end{theorem}
+
+\begin{theorem}[The mirror in a fusion 2-category]
+  \label{thm:sw-mirror2}
+  \lean{ObeliskV6.Bridges.MirrorTwoCategory.no_noninvertible_over_vect, ObeliskV6.Bridges.MirrorTwoCategory.mirror_moves_pi, ObeliskV6.Bridges.MirrorTwoCategory.piS_swap, ObeliskV6.Bridges.MirrorTwoCategory.piS_not_coboundary_Q, ObeliskV6.Bridges.MirrorTwoCategory.pt_cocycle, ObeliskV6.Bridges.MirrorTwoCategory.piS_extends, ObeliskV6.Bridges.MirrorTwoCategory.pt_on_X, ObeliskV6.Bridges.MirrorTwoCategory.conj_H, ObeliskV6.Bridges.MirrorTwoCategory.one_double_coset, ObeliskV6.Bridges.MirrorTwoCategory.exact_factorization, ObeliskV6.Bridges.MirrorTwoCategory.closure_is_K, ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect, ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_fusion, ObeliskV6.Bridges.MirrorTwoCategory.even_components}
+  \leanok
+  \uses{thm:sw-mirror3, thm:sw-datum}
+  Cited (Johnson-Freyd--Yu Theorem A; Décoppet--Yu Props.~5.3.4, 5.3.7). Over $A = \mathrm{Vect}$ every simple object is invertible, so the Klein datum takes no non-invertible $D$. The mirror does not preserve $\pi$: $(\mathrm{swap}^*\pi - \pi)/2$ is not a coboundary. The symmetric class $\pi_s = \pi + \mathrm{swap}^*\pi$ is nonzero and extends to $D_8$ as $w \smile x \smile x$. Gauging $\langle X\rangle$ in $2\mathrm{Vec}^{\tilde\pi}_{D_8}$ satisfies the Tambara--Yamagami defect criterion. The defect $D$ has $D \Box D = V_{[e]} \boxplus V_{[Z]}$: the mirror squared lands on the unit and on the boundary $\langle Z\rangle$ it exchanges with $\langle X\rangle$.
+\end{theorem}
+
 \section{The 1-form sandwich}
 
 \begin{theorem}[Linking, refinement and the three boundaries]
@@ -165,5 +181,5 @@ This chapter puts in order the sandwich-side mathematics built on the boundary b
   \lean{ObeliskV6.Bridges.TwistDefects.twist_is_bombin, ObeliskV6.Bridges.TwistDefects.twist_is_ising_times_vec2, ObeliskV6.Bridges.TwistDefects.four_classes_split, ObeliskV6.Bridges.TwistDefects.twist_dim, ObeliskV6.Bridges.TwistDefects.twist_rung, ObeliskV6.Bridges.TwistIsing.onto_ising, ObeliskV6.Bridges.TwistIsing.dim_preserved}
   \leanok
   \uses{thm:sw-toric, thm:sw-dims, thm:sw-rungs}
-  Cited (Bombin eq.~(6)). The twisted sector of $e \leftrightarrow m$ has two defects $\sigma_\pm$, $\sigma_\pm^2 = 1 + f$, $\sigma_\pm\sigma_\mp = e + m$; the six labels form $\mathrm{Ising} \boxtimes \mathrm{Vec}(\mathbb{Z}/2)$, $d_\sigma = \sqrt2$. Forgetting the $\mathbb{Z}/2$ label is a fusion-ring map onto Ising sending $\sigma_\pm$ to the duality line, so $\cos^2 = 1/2 = 1/d_\sigma^2$ is on the Kramers--Wannier line. The one stated gap: that gauging the mirror gives $\mathrm{Ising} \times \overline{\mathrm{Ising}}$ is not yet quoted.
+  Cited (Bombin eq.~(6)). The twisted sector of $e \leftrightarrow m$ has two defects $\sigma_\pm$, $\sigma_\pm^2 = 1 + f$, $\sigma_\pm\sigma_\mp = e + m$; the six labels form $\mathrm{Ising} \boxtimes \mathrm{Vec}(\mathbb{Z}/2)$, $d_\sigma = \sqrt2$. Forgetting the $\mathbb{Z}/2$ label is a fusion-ring map onto Ising sending $\sigma_\pm$ to the duality line, so $\cos^2 = 1/2 = 1/d_\sigma^2$ is on the Kramers--Wannier line. Cited (Barkeshli--Bonderson--Cheng--Wang \S XI.I.2): gauging the mirror gives $\mathrm{Ising} \boxtimes \overline{\mathrm{Ising}}$ for one sign of the defects' Frobenius--Schur indicator and $SU(2)_2 \boxtimes \overline{SU(2)_2}$ for the other.
 \end{theorem}

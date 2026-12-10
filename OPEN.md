@@ -1546,6 +1546,35 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   (`swap_on_boundaries`). **Next:** the same datum as a 1-form symmetry, where Shao's (6.8)
   holds and `χ_ω` supplies the self-duality; the fusion of the three condensation defects
   (`𝒞_X × 𝒞_Z`) and their action on each other's boundaries.
+- **The mirror extends the degree-5 class** (`Bridges.MirrorExtension`). On
+  `D₈ = (ℤ/2 × ℤ/2) ⋊ ℤ/2` (the mirror acting by the swap; `mirror_conj`) the 2-cocycle `w`
+  restricts to `ω` exactly (`w_restricts`), and `c̃ = w ⌣ Sq¹w` is a 5-cocycle mod 2
+  (`ct_cocycle`, by the Leibniz rule) that restricts to `c₁` as a cochain (`ct_restricts`). So
+  `c₁/2` is a restriction from `D₈`: every Lyndon–Hochschild–Serre obstruction to extending it
+  along the mirror (the differentials out of `E^{0,5}`) vanishes, with no group computed.
+  `c̃/2` is not a coboundary (`ct_not_coboundary_Q`) and vanishes on `⟨X⟩`, `⟨Z⟩`
+  (`ct_on_boundaries`). It gives the pointed `3Vec^{c̃/2}_{D₈}`, `ℤ/2`-graded with even part
+  `3Vec^{c₁/2}_K`, in which the mirror is an **invertible** object. **Citation gap:** extension
+  theory for fusion 3-categories is announced (Johnson-Freyd–Reutter; Décoppet arXiv:2403.03211
+  before Thm 3.11: "A more general version of the next result has been announced"), not published,
+  and no verbatim sentence that `nVec^ω_G` is a fusion `n`-category for `n = 3` has been quoted yet.
+  **Next:** the non-pointed version: gauge `⟨X⟩` in `3Vec^{c̃/2}_{D₈}` (`c̃` vanishes on it as a
+  cochain), the 3-categorical analogue of `Bridges.MirrorTwoCategory`'s Tambara–Yamagami defect;
+  it needs a group-theoretical theory of fusion 3-categories, which is not yet in the literature
+  read.
+- **The mirror in a fusion 2-category** (`Bridges.MirrorTwoCategory`, `Cited.FusionExtensions`).
+  Two boundaries (see "Obstructions already found") and what is true. The symmetric class
+  `πₛ = π + swap*π` is invariant (`piS_swap`), nonzero (`piS_not_coboundary_Q`) and extends to
+  `D₈` as `π̃ = w ⌣ x ⌣ x` (`pt_cocycle`; restriction `πₛ + δBs` mod 2, `piS_extends`). With
+  `H = ⟨X⟩ ⊂ D₈`: every odd element conjugates `X` to `Z` (`conj_odd`, `conj_H`), one double
+  coset (`one_double_coset`), `H ∩ ⟨Z⟩ = e` and `H⟨Z⟩ = K` (`exact_factorization`), normal
+  closure `K` (`closure_is_K`), `π̃|_H = 0` as a cochain (`pt_on_X`). Under Décoppet–Yu
+  Props. 5.3.4 and 5.3.7 (cited, arXiv:2306.08117), `C(D₈, ⟨X⟩, π̃, 0)` has a Tambara–Yamagami
+  defect `D` with `D □ D = V_[e] ⊞ V_[Z]` (`mirror_ty_defect`, `mirror_ty_fusion`); its even part
+  has two components (`even_components`). **Next:** the Drinfeld centre. `C(D₈, ⟨X⟩, π̃, 0)` is a
+  gauging of `2Vect^{π̃}_{D₈}`, so its centre is the `D₈` Dijkgraaf–Witten theory, not the `K`
+  one; find which gapped boundaries of it are the three Lagrangians `⟨X⟩, ⟨Z⟩, ⟨XZ⟩`, and whether
+  `D □ D^♯` sums the three condensation objects there (here it has two summands, `e` and `Z`).
 - **The signed words as a ℤ/2 1-form symmetry's sandwich** (`Bridges.OneFormSandwich`,
   `Cited.OneFormDefects`). Under the stated choice (words = surfaces of the `4+1`d Symmetry TFT, `X`
   electric, `Z` magnetic), `ω` gives the linking `χ` and the quadratic refinement `q(a) = ω(a,a)`
@@ -1622,25 +1651,10 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   Forgetting the `ℤ/2` label is a fusion-ring homomorphism onto Ising sending `σ±` to the duality
   line `N` and `f` to `η`, preserving dimensions (`Bridges.TwistIsing`: `onto_ising`,
   `dim_preserved`): the derivation's `cos² = 1/2` is on Kramers–Wannier's line by a theorem.
-  **Not cited yet:** that gauging the mirror gives `Ising × Ising‾` (Barkeshli–Bonderson–Cheng–Wang
-  §XI.9.2 not reached verbatim; Teo–Hughes–Fradkin arXiv:1503.06812's abstract only says they gauge
-  the `ℤ/2`-symmetric toric code); the gauged anyons and their Lagrangian algebras against the
-  derivation's Lagrangians are the next step once a quotable source is found (the PDF of
-  1410.4540 §XI.9.2 is the candidate).
-- **The coherence sign on the cone** (`Bridges.ConeSign`). On a pair of root lines, conjugation
-  fixes the ordered pair outside the cone (positive discriminant) and exchanges it inside (negative
-  discriminant). On the ordering line, the sign line of the ordered cover, the inside eigenvalue
-  over the outside one is `−1` for both extensions (`ordering_ratio`). At a real diagonal point the
-  spin lifts of exchange and conjugation are `e₃e₄`, `e₂e₄`: quaternionic (`quaternion_lift`), with
-  `w₂ = a² + ab + b²` irreducible over `𝔽₂` (`w2_tangent`, `w2_irreducible`). The normal link is
-  `L(4,1)`. On its `ℤ/4` the linking form is `xy/4`, refined by the lattice `[4]` to `q = x²/8`
-  (`qf_refines`). The central winding is a fermion (`central_fermion`) and a boson after mirror
-  doubling (`doubled_boson`). Its character is `(−1)^x` (`central_character`), with two
-  extensions over reflection (`two_extensions`).
-  **Next:** cite the Thom isomorphism and the self-intersection formula. With them, the module's
-  §5 derivation becomes a theorem: `H³(𝒴, 𝒰; U(1)) ≅ ℤ/2`, the Gysin image of the sign character is
-  `(−1)^{a³}`, and the cubic response equals the sign holonomy `(−1)^{∫_Z a}` along the curve where
-  a configuration meets the cone. Then build a finite check of `ℝP³` with a cubic of `−1`.
+  **Cited** (`Cited.TwistDefects.GaugedMirror`, Barkeshli–Bonderson–Cheng–Wang arXiv:1410.4540
+  §XI.I.2, quoted from the PDF): gauging the mirror gives `Ising ⊠ Ising‾` for `κ_σ = 1` and
+  `SU(2)₂ ⊠ SU(2)₂‾` for `κ_σ = −1`. **Next:** the nine gauged anyons and their Lagrangian
+  algebras against the derivation's Lagrangians.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
@@ -2012,6 +2026,18 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **A non-invertible object over the Klein datum.** No fusion 2-category whose
+  unit has endomorphisms `Vect` has a non-invertible simple object (Johnson-Freyd–Yu Theorem A,
+  quoted in `Cited.FusionExtensions`; `Bridges.MirrorTwoCategory.no_noninvertible_over_vect`). Every
+  extension of `2Vect^π_K` keeps `ΩC = Vect`, so no `D` with `D □ D^♯` a sum of condensation objects
+  is added to `TwoCategoryDatum`'s datum as it stands. What is true: after gauging `⟨X⟩` in `D₈`
+  the mirror is a Tambara–Yamagami defect (`mirror_ty_defect`), and the invertible objects change.
+- **The mirror preserving the Klein datum's π.** The swap does not preserve `π = ω ⌣ σ`:
+  `(swap*π − π)/2` is not a coboundary over `ℚ/ℤ` (`Bridges.MirrorTwoCategory.mirror_moves_pi`;
+  detector `J` at `(X, Z)`: `0` for `swap*π`, `1` for `π`). In mod-2 terms `π = x₁x₂³/2`,
+  `swap*π = x₁³x₂/2`. What is true: `πₛ = π + swap*π` is invariant, nonzero, and extends to `D₈`
+  (`piS_extends`). One degree up the mirror does preserve `c₁/2` (`LadderSurface.swap_preserves`)
+  and extends it (`MirrorExtension.ct_restricts`).
 - **A single twist defect squaring to everything.** The mirror `e ↔ m` of the toric code has two
   twist defects, not one with `σ × σ = 1 + e + m + f`: `σ± × σ± = 1 + f` and `σ± × σ∓ = e + m` (Bombin arXiv:1004.1838 eq. (6);
   `Bridges.TwistDefects.four_classes_split`). What is true: the sum of the four classes is

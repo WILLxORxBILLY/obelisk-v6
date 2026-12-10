@@ -188,3 +188,6 @@ import ObeliskV6.Cited.LocalTomography
 import ObeliskV6.Bridges.LocalTomography
 import ObeliskV6.Bridges.Games.SharedParity
 import ObeliskV6.Analysis.Games.ParityFit
+import ObeliskV6.Cited.FusionExtensions
+import ObeliskV6.Bridges.MirrorExtension
+import ObeliskV6.Bridges.MirrorTwoCategory

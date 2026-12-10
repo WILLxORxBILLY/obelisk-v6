@@ -16,15 +16,27 @@ generalized topological charges in the model: 1, e, m, ϵ, σ+ and σ−." Eq. (
 model, because anyonic charges are not modified through braiding." "In conclusion, σ+ twists
 exactly mimic Ising anyons under braiding and fusion."
 
-**Not found verbatim** in what was read (Barkeshli–Bonderson–Cheng–Wang arXiv:1410.4540 has the
-example in its §XI.9.2, which was not reached): the statement that gauging the `e ↔ m` symmetry
-gives `Ising × Ising‾`, and the quantum dimension `√2` of the twists. The dimension is proved in
-`Bridges.TwistDefects` from the fusion rules; the gauged theory is left uncited.
+**Barkeshli–Bonderson–Cheng–Wang, "Symmetry Fractionalization, Defects, and Gauging of
+Topological Phases", arXiv:1410.4540 v4, §XI.I.2 "Electric-magnetic duality symmetry"** (read
+from the PDF, pp. 84–86, on 2026-12-10). "The fusion rules indicate that the quantum dimensions of
+the defects are d_{σ_s} = √2." After the fusion rules (637)–(645) of the gauged theory and the
+identification (646) of its nine charges with pairs `(a_L, a_R)`, and the S-matrix (650),
+`S_{(a_L,a_R)(b_L,b_R)} = S^Ising_{a_L b_L} S^Ising_{a_R b_R}`: "This allows us to uniquely
+identify the gauged theory as Ising ⊠ \overline{Ising} for κ_σ = 1 and SU(2)_2 ⊠
+\overline{SU(2)_2} for κ_σ = −1." (`κ_σ` is the Frobenius–Schur indicator of the twist defects;
+the two values are the two classes of `H³(ℤ/2, U(1)) = ℤ/2`.) The PDF's text layer drops
+overbars; the bar is fixed by the quoted twists (649), "θ_{(σ±,q)} = q(√κ_σ e^{−iπ/8})^{±1}", read
+through (646), "(I_L, σ_R) = (σ+, +)", "(σ_L, I_R) = (σ−, +)": for `κ_σ = 1` the two `σ`'s have
+twists `e^{−iπ/8}` and `e^{+iπ/8}`, one factor of each chirality.
 
 ## What is stated
 
 * `TwistFusion`: Bombin's eq. (6) as a hypothesis about a labelled fusion table: the six charges
   fuse by eq. (6). `Bridges.TwistDefects` checks that its table satisfies it.
+* `GaugedMirror gaugedIs`: BBCW §XI.I.2: gauging the `e ↔ m` symmetry of the toric code gives
+  `Ising ⊠ Ising‾` when `κ_σ = 1` and `SU(2)₂ ⊠ SU(2)₂‾` when `κ_σ = −1`. `gaugedIs κ` is the
+  (uninterpreted) statement that the gauged theory with indicator sign `κ` (`true` for `+1`) is
+  the product named for that sign.
 -/
 namespace ObeliskV6.Cited.TwistDefects
 
@@ -37,5 +49,10 @@ def TwistFusion (N : Nat → Nat → Nat → Nat) : Prop :=
     N 4 3 c = (if c = 4 then 1 else 0) ∧ N 5 3 c = (if c = 5 then 1 else 0) ∧
     N 4 1 c = (if c = 5 then 1 else 0) ∧ N 4 2 c = (if c = 5 then 1 else 0) ∧
     N 5 1 c = (if c = 4 then 1 else 0) ∧ N 5 2 c = (if c = 4 then 1 else 0)
+
+/-- BBCW §XI.I.2, as a hypothesis: for each sign of the twist defects' Frobenius–Schur indicator
+(`true` for `κ_σ = 1`, giving `Ising ⊠ Ising‾`; `false` for `κ_σ = −1`, giving
+`SU(2)₂ ⊠ SU(2)₂‾`), the gauged toric code is that product. -/
+def GaugedMirror (gaugedIs : Bool → Prop) : Prop := ∀ κ, gaugedIs κ
 
 end ObeliskV6.Cited.TwistDefects

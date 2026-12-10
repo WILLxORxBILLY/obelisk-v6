@@ -23,3 +23,10 @@ fun (N : Nat → Nat → Nat → Nat) =>
 -/
 #guard_msgs in
 #print ObeliskV6.Cited.TwistDefects.TwistFusion
+
+/--
+info: def ObeliskV6.Cited.TwistDefects.GaugedMirror : (Bool → Prop) → Prop :=
+fun (gaugedIs : Bool → Prop) => ∀ (κ : Bool), gaugedIs κ
+-/
+#guard_msgs in
+#print ObeliskV6.Cited.TwistDefects.GaugedMirror
