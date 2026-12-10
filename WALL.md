@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4281 theorems, 2454 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4292 theorems, 2459 definitions locked, 22 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1320 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1325 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 415 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 421 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -29161,6 +29161,67 @@ Definitions locked: `I4`, `sq`, `rowW`, `rowSign`, `colSign`, `aliceAns`, `bobAn
     ¬∀ (p q : Bool × Bool), ObeliskV6.Bridges.Games.TwoCells.Q p q = c * ObeliskV6.Bridges.Games.TwoCells.kron A B p q
   ```
 
+### ObeliskV6.Bridges.Information.TestLadder
+`core/ObeliskV6/Bridges/Information/TestLadder.lean`
+Definitions locked: `frame`, `Sg`, `Tg`, `negI`.
+- `ObeliskV6.Bridges.Information.TestLadder.three_points_no_evidence` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.TestLadder.three_points_no_evidence (P Q R : Rat × Rat)
+    (hPQ : ObeliskV6.Forms.HarmonicQuadruple.bracket P Q ≠ 0) (hPR : ObeliskV6.Forms.HarmonicQuadruple.bracket P R ≠ 0)
+    (hRQ : ObeliskV6.Forms.HarmonicQuadruple.bracket R Q ≠ 0) :
+    ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Bridges.Information.TestLadder.frame P Q R) ≠ 0 ∧
+      ObeliskV6.Forms.PortCrossRatio.gapp (ObeliskV6.Bridges.Information.TestLadder.frame P Q R)
+            ObeliskV6.Forms.HarmonicQuadruple.infty =
+          (ObeliskV6.Forms.HarmonicQuadruple.bracket P R / ObeliskV6.Forms.HarmonicQuadruple.bracket P Q * Q.fst,
+            ObeliskV6.Forms.HarmonicQuadruple.bracket P R / ObeliskV6.Forms.HarmonicQuadruple.bracket P Q * Q.snd) ∧
+        ObeliskV6.Forms.PortCrossRatio.gapp (ObeliskV6.Bridges.Information.TestLadder.frame P Q R)
+              ObeliskV6.Forms.HarmonicQuadruple.zero =
+            (ObeliskV6.Forms.HarmonicQuadruple.bracket R Q / ObeliskV6.Forms.HarmonicQuadruple.bracket P Q * P.fst,
+              ObeliskV6.Forms.HarmonicQuadruple.bracket R Q / ObeliskV6.Forms.HarmonicQuadruple.bracket P Q * P.snd) ∧
+          ObeliskV6.Forms.PortCrossRatio.gapp (ObeliskV6.Bridges.Information.TestLadder.frame P Q R)
+              ObeliskV6.Forms.HarmonicQuadruple.one =
+            R
+  ```
+- `ObeliskV6.Bridges.Information.TestLadder.fourth_point_cross_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.TestLadder.fourth_point_cross_ratio (x : Rat) (hx : x ≠ 0) :
+    ObeliskV6.Forms.PortCrossRatio.crossRatio ObeliskV6.Forms.HarmonicQuadruple.zero
+        ObeliskV6.Forms.HarmonicQuadruple.infty ObeliskV6.Forms.HarmonicQuadruple.one
+        (ObeliskV6.Forms.HarmonicQuadruple.pt x) =
+      1 / x
+  ```
+- `ObeliskV6.Bridges.Information.TestLadder.fourth_point_determines` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.TestLadder.fourth_point_determines (x y : Rat) (hx : x ≠ 0) (hy : y ≠ 0)
+    (h :
+      ObeliskV6.Forms.PortCrossRatio.crossRatio ObeliskV6.Forms.HarmonicQuadruple.zero
+          ObeliskV6.Forms.HarmonicQuadruple.infty ObeliskV6.Forms.HarmonicQuadruple.one
+          (ObeliskV6.Forms.HarmonicQuadruple.pt x) =
+        ObeliskV6.Forms.PortCrossRatio.crossRatio ObeliskV6.Forms.HarmonicQuadruple.zero
+          ObeliskV6.Forms.HarmonicQuadruple.infty ObeliskV6.Forms.HarmonicQuadruple.one
+          (ObeliskV6.Forms.HarmonicQuadruple.pt y)) :
+    x = y
+  ```
+- `ObeliskV6.Bridges.Information.TestLadder.composition_S` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.TestLadder.composition_S :
+    ObeliskV6.Bridges.Information.TestLadder.Sg.mul ObeliskV6.Bridges.Information.TestLadder.Sg =
+      ObeliskV6.Bridges.Information.TestLadder.negI
+  ```
+- `ObeliskV6.Bridges.Information.TestLadder.composition_ST` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.TestLadder.composition_ST :
+    ((ObeliskV6.Bridges.Information.TestLadder.Sg.mul ObeliskV6.Bridges.Information.TestLadder.Tg).mul
+            (ObeliskV6.Bridges.Information.TestLadder.Sg.mul ObeliskV6.Bridges.Information.TestLadder.Tg)).mul
+        (ObeliskV6.Bridges.Information.TestLadder.Sg.mul ObeliskV6.Bridges.Information.TestLadder.Tg) =
+      ObeliskV6.Bridges.Information.TestLadder.negI
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -36000,4 +36061,50 @@ Definitions locked: `couplingLaw`.
   ```lean
   ObeliskV6.Analysis.Games.coupling_value_pos_iff (β : ℝ) (h1 : β < 1) (h2 : -1 < β) :
     0 < ObeliskV6.Analysis.Information.Shannon.sharedInfo (ObeliskV6.Analysis.Games.couplingLaw β) ↔ β ≠ 0
+  ```
+
+### ObeliskV6.Analysis.Information.OneBitApprox
+`ObeliskV6/Analysis/Information/OneBitApprox.lean`
+Definitions locked: `S`.
+- `ObeliskV6.Analysis.Information.OneBitApprox.inv_mem_S` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitApprox.inv_mem_S {A : Finset ℚ} {u : ℚ}
+    (h : u ∈ ObeliskV6.Analysis.Information.OneBitApprox.S A) : u⁻¹ ∈ ObeliskV6.Analysis.Information.OneBitApprox.S A
+  ```
+- `ObeliskV6.Analysis.Information.OneBitApprox.sum_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitApprox.sum_inv {A : Finset ℚ} (f : ℚ → ℚ) :
+    ∑ u ∈ ObeliskV6.Analysis.Information.OneBitApprox.S A, f u⁻¹ =
+      ∑ u ∈ ObeliskV6.Analysis.Information.OneBitApprox.S A, f u
+  ```
+- `ObeliskV6.Analysis.Information.OneBitApprox.sum_S_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitApprox.sum_S_eq {A : Finset ℚ} {w : ℚ → ℚ} (hsupp : ∀ u ∉ A, w u = 0) (f : ℚ → ℚ)
+    (hf : ∀ (u : ℚ), w u = 0 → f u = 0) : ∑ u ∈ ObeliskV6.Analysis.Information.OneBitApprox.S A, f u = ∑ u ∈ A, f u
+  ```
+- `ObeliskV6.Analysis.Information.OneBitApprox.collision_sub_return` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitApprox.collision_sub_return {A : Finset ℚ} {w : ℚ → ℚ} (hsupp : ∀ u ∉ A, w u = 0)
+    (hA0 : 0 ∉ A) :
+    ∑ u ∈ A, w u ^ 2 - ∑ u ∈ A, w u * w u⁻¹ ≤
+      ((∑ u ∈ ObeliskV6.Analysis.Information.OneBitApprox.S A, |w u - w u⁻¹|) / 2) ^ 2
+  ```
+- `ObeliskV6.Analysis.Information.OneBitApprox.one_bit_approx` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitApprox.one_bit_approx {A : Finset ℚ} {w : ℚ → ℚ} (hnn : ∀ (u : ℚ), 0 ≤ w u)
+    (hsupp : ∀ u ∉ A, w u = 0) (h0 : 0 ∉ A) (htot : ∑ u ∈ A, w u = 1) (δ : ℚ)
+    (hδ : (∑ u ∈ ObeliskV6.Analysis.Information.OneBitApprox.S A, |w u - w u⁻¹|) / 2 ≤ δ)
+    (hC : (1 + δ ^ 2) / 2 < ∑ u ∈ A, w u ^ 2) (hid : w 1 ≤ 1 / 2) : 1 / 2 < w (-1)
+  ```
+- `ObeliskV6.Analysis.Information.OneBitApprox.approx_sharp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitApprox.approx_sharp (δ : ℚ) :
+    ((1 + δ) / 2) ^ 2 + ((1 - δ) / 2) ^ 2 = (1 + δ ^ 2) / 2 ∧
+      (|(1 + δ) / 2 - (1 - δ) / 2| + |(1 - δ) / 2 - (1 + δ) / 2|) / 2 = |δ|
   ```

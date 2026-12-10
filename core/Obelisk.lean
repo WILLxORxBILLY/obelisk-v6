@@ -217,3 +217,4 @@ import ObeliskV6.Bridges.Games.CHSH
 import ObeliskV6.Bridges.TwistIsing
 import ObeliskV6.Bridges.Games.GHZ
 import ObeliskV6.Bridges.Games.MagicSquare
+import ObeliskV6.Bridges.Information.TestLadder

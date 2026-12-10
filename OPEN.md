@@ -966,9 +966,19 @@ Proved:
   has `C = ½`, `two_thirds_sharp`). With identity weight `¼`, `C > 11/32` already forces a
   harmonic majority (`eleven_32`; sharp at `¼δ₁ + ½δ₋₁ + ⅛δ₂ + ⅛δ_{1/2}`, `eleven_32_sharp`).
   Without symmetry, with `R = Σ w(u)w(u⁻¹)`: `C + R > 1` and `w(1) ≤ ½` force `w(−1) > ½`
-  (`no_symmetry`; sharp: `½δ₂ + ½δ_{1/2}` has `C + R = 1`, `no_symmetry_sharp`). Next: the
-  approximate-symmetry threshold `C > (1 + δ²)/2` for a law within total variation `δ` of its
-  inversion, with its sharpness pair `(1 ± δ)/2`.
+  (`no_symmetry`; sharp: `½δ₂ + ½δ_{1/2}` has `C + R = 1`, `no_symmetry_sharp`).
+- `ObeliskV6/Analysis/Information/OneBitApprox` (Mathlib, exact over ℚ): **approximate symmetry.**
+  With `δ` the total-variation distance of a law from its inversion, `C − R ≤ δ²`
+  (`collision_sub_return`), so `C > (1 + δ²)/2` (collision entropy below `1 − log₂(1 + δ²)`
+  bits) and `w(1) ≤ ½` force a harmonic majority (`one_bit_approx`); the pair `(1 ± δ)/2` at
+  `2, ½` sits exactly at the threshold (`approx_sharp`).
+- `ObeliskV6/Bridges/Information/TestLadder` (core): **the test ladder for comparing two
+  representations.** Three points carry no evidence: any three distinct directions are the image of
+  `0, ∞, 1` under an explicit invertible matrix (`three_points_no_evidence`). The fourth point is the
+  first test: its cross-ratio with `0, ∞, 1` is `1/x` and determines it
+  (`fourth_point_cross_ratio`, `fourth_point_determines`), and cross-ratios are invariant
+  (`PortCrossRatio.crossRatio_map`). Composition: `S² = −I` and `(ST)³ = −I`, the modular
+  relations (`composition_S`, `composition_ST`).
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.
