@@ -1,8 +1,8 @@
 name = "obelisk_archive"
 defaultTargets = ["ObeliskArchive", "ArchiveGuardrails"]
-# The archive shares the root package's downloaded dependencies, so Mathlib is fetched and
-# stored once. Delete this line to give the archive its own copy under archive/.lake/packages.
-packagesDir = "../.lake/packages"
+# The archive keeps its own copy of its dependencies under archive/.lake/packages. A packages
+# folder shared with the root (`packagesDir = "../.lake/packages"`) builds, but `lake check`
+# runs in a sandbox that sees only this folder, so it cannot use one.
 
 [leanOptions]
 autoImplicit = false

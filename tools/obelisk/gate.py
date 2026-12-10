@@ -12,7 +12,8 @@
 
   python3 -m tools.obelisk gate archive
       The archive (`archive/`, its own Lake package): the package check, the layer check, the
-      freshness of its list of results, the source audit, then `lake build` there, which builds
+      freshness of its list of results, the source audit, then `lake exe cache get` (the
+      prebuilt Mathlib, into the archive's own packages folder) and `lake build` there, which builds
       its library and its guard files. Ends `gate archive: PASSED`. Long from a cold start.
 """
 import os, subprocess, sys
@@ -113,6 +114,9 @@ def archive():
         ("layers",   lambda: sh("python3", "scripts/layers.py")),
         ("wall",     lambda: sh("python3", "scripts/wall.py", "--check")),
         ("audit",    lambda: sh("python3", "scripts/audit.py")),
+        # The archive has its own packages folder; without the prebuilt Mathlib there, the
+        # build would compile Mathlib from source.
+        ("cache",    lambda: sh("lake", "exe", "cache", "get", cwd=config.ARCHIVE_DIR)),
         ("build",    lambda: sh("lake", "build", cwd=config.ARCHIVE_DIR)),
     ]
     failed = []
