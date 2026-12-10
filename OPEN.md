@@ -875,11 +875,23 @@ Proved:
   quantity read from the two ends, the barrier at `h_max = 1`, the fold's payment at `h_max = 0`.
   **Quantum:** the coherent path `cos(πt/2)|I⟩ + sin(πt/2)|H⟩` stays pure (spectral entropy `0`)
   while its reading in `{I, H}` is a fair bit at the midpoint (`coherent_path`); purity `> ½` is
-  exactly a unique dominant eigenray (`purity_dominant`). Next: identify the multiplier `−1` with the
-  involution of an exterior element once the Emergence lane's statement lands; the refinements of
-  the derivation that need inverse-pair bookkeeping (harmonic mass `> 2/3` when the identity is
-  absent; the `11/32` threshold at identity mass `¼`; the reduction without symmetry, `C + R > 1`;
-  approximate symmetry, `C > (1 + δ²)/2`).
+  exactly a unique dominant eigenray (`purity_dominant`).
+- `ObeliskV6/Bridges/Information/OneBitHarmonic` (core): **below one bit, the unique majority
+  response is the harmonic conjugation of an exterior element.** The exterior element with ports
+  `0`, `∞` (`Forms.HarmonicResponse.respond`) multiplies every probe by `−1`
+  (`harmonic_is_minus_one`), so the one-bit theorem's majority acts on every probe exactly as that
+  element (`one_bit_harmonic`).
+- `ObeliskV6/Analysis/Information/OneBitRefine` (Mathlib, exact over ℚ): **refinements.** For a
+  symmetric law, `C ≤ w(1)² + w(−1)² + (1 − w(1) − w(−1))²/2` (`invariant_mass`: every other
+  multiplier is paired with a distinct inverse of equal weight); so below one bit the two
+  self-inverse responses carry `> 2/3` (`invariant_two_thirds`), and with the identity absent
+  harmonic conjugation alone does (`harmonic_two_thirds`; sharp: `(2/3)δ₋₁ + (1/6)δ₂ + (1/6)δ_{1/2}`
+  has `C = ½`, `two_thirds_sharp`). With identity weight `¼`, `C > 11/32` already forces a
+  harmonic majority (`eleven_32`; sharp at `¼δ₁ + ½δ₋₁ + ⅛δ₂ + ⅛δ_{1/2}`, `eleven_32_sharp`).
+  Without symmetry, with `R = Σ w(u)w(u⁻¹)`: `C + R > 1` and `w(1) ≤ ½` force `w(−1) > ½`
+  (`no_symmetry`; sharp: `½δ₂ + ½δ_{1/2}` has `C + R = 1`, `no_symmetry_sharp`). Next: the
+  approximate-symmetry threshold `C > (1 + δ²)/2` for a law within total variation `δ` of its
+  inversion, with its sharpness pair `(1 ± δ)/2`.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 4146 theorems, 2338 definitions locked, 20 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 4157 theorems, 2338 definitions locked, 20 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1840 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1203 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1205 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 397 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 406 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -27887,6 +27887,34 @@ Definitions locked: `one2`, `scal`, `add2`, `genEq`, `mX`, `mZ`, `mXZ`, `zero2`,
       true
   ```
 
+### ObeliskV6.Bridges.Information.OneBitHarmonic
+`core/ObeliskV6/Bridges/Information/OneBitHarmonic.lean`
+- `ObeliskV6.Bridges.Information.OneBitHarmonic.harmonic_is_minus_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBitHarmonic.harmonic_is_minus_one (x : Rat) :
+    ObeliskV6.Forms.BinaryForm.Same (-x) 1
+      (ObeliskV6.Forms.HarmonicResponse.respond ObeliskV6.Forms.HarmonicResponse.zeroP
+          ObeliskV6.Forms.HarmonicResponse.infP (x, 1)).fst
+      (ObeliskV6.Forms.HarmonicResponse.respond ObeliskV6.Forms.HarmonicResponse.zeroP
+          ObeliskV6.Forms.HarmonicResponse.infP (x, 1)).snd
+  ```
+- `ObeliskV6.Bridges.Information.OneBitHarmonic.one_bit_harmonic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.OneBitHarmonic.one_bit_harmonic (μ : ObeliskV6.Bridges.Information.OneBit.Law)
+    (hsym : μ.Symmetric) (hC : 1 / 2 < μ.C) (hid : μ.w 1 ≤ 1 / 2) :
+    ∃ (u : Rat),
+      1 / 2 < μ.w u ∧
+        (∀ (v : Rat), 1 / 2 < μ.w v → v = u) ∧
+          ∀ (x : Rat),
+            ObeliskV6.Forms.BinaryForm.Same (u * x) 1
+              (ObeliskV6.Forms.HarmonicResponse.respond ObeliskV6.Forms.HarmonicResponse.zeroP
+                  ObeliskV6.Forms.HarmonicResponse.infP (x, 1)).fst
+              (ObeliskV6.Forms.HarmonicResponse.respond ObeliskV6.Forms.HarmonicResponse.zeroP
+                  ObeliskV6.Forms.HarmonicResponse.infP (x, 1)).snd
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -34597,4 +34625,65 @@ Definitions locked: `evenLaw`, `credit`.
   ```lean
   ObeliskV6.Analysis.Information.OneBitBarrier.purity_dominant (r : ℝ) :
     1 / 2 < (1 + r ^ 2) / 2 ↔ (1 + r) / 2 ≠ (1 - r) / 2
+  ```
+
+### ObeliskV6.Analysis.Information.OneBitRefine
+`ObeliskV6/Analysis/Information/OneBitRefine.lean`
+- `ObeliskV6.Analysis.Information.OneBitRefine.self_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitRefine.self_inv {u : ℚ} (h0 : u ≠ 0) (h : u = u⁻¹) : u = 1 ∨ u = -1
+  ```
+- `ObeliskV6.Analysis.Information.OneBitRefine.invariant_mass` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitRefine.invariant_mass {A : Finset ℚ} {w : ℚ → ℚ} (hnn : ∀ (u : ℚ), 0 ≤ w u)
+    (hsupp : ∀ u ∉ A, w u = 0) (h0 : 0 ∉ A) (htot : ∑ u ∈ A, w u = 1) (hsym : ∀ (u : ℚ), w u = w u⁻¹) :
+    ∑ u ∈ A, w u ^ 2 ≤ w 1 ^ 2 + w (-1) ^ 2 + (1 - (w 1 + w (-1))) ^ 2 / 2
+  ```
+- `ObeliskV6.Analysis.Information.OneBitRefine.invariant_two_thirds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitRefine.invariant_two_thirds {A : Finset ℚ} {w : ℚ → ℚ} (hnn : ∀ (u : ℚ), 0 ≤ w u)
+    (hsupp : ∀ u ∉ A, w u = 0) (h0 : 0 ∉ A) (htot : ∑ u ∈ A, w u = 1) (hsym : ∀ (u : ℚ), w u = w u⁻¹)
+    (hC : 1 / 2 < ∑ u ∈ A, w u ^ 2) : 2 / 3 < w 1 + w (-1)
+  ```
+- `ObeliskV6.Analysis.Information.OneBitRefine.harmonic_two_thirds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitRefine.harmonic_two_thirds {A : Finset ℚ} {w : ℚ → ℚ} (hnn : ∀ (u : ℚ), 0 ≤ w u)
+    (hsupp : ∀ u ∉ A, w u = 0) (h0 : 0 ∉ A) (htot : ∑ u ∈ A, w u = 1) (hsym : ∀ (u : ℚ), w u = w u⁻¹)
+    (hC : 1 / 2 < ∑ u ∈ A, w u ^ 2) (hid : w 1 = 0) : 2 / 3 < w (-1)
+  ```
+- `ObeliskV6.Analysis.Information.OneBitRefine.eleven_32` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitRefine.eleven_32 {A : Finset ℚ} {w : ℚ → ℚ} (hnn : ∀ (u : ℚ), 0 ≤ w u)
+    (hsupp : ∀ u ∉ A, w u = 0) (h0 : 0 ∉ A) (htot : ∑ u ∈ A, w u = 1) (hsym : ∀ (u : ℚ), w u = w u⁻¹)
+    (hC : 11 / 32 < ∑ u ∈ A, w u ^ 2) (hid : w 1 = 1 / 4) : 1 / 2 < w (-1)
+  ```
+- `ObeliskV6.Analysis.Information.OneBitRefine.two_thirds_sharp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitRefine.two_thirds_sharp :
+    (2 / 3) ^ 2 + (1 / 6) ^ 2 + (1 / 6) ^ 2 = 1 / 2 ∧ 2⁻¹ = 1 / 2
+  ```
+- `ObeliskV6.Analysis.Information.OneBitRefine.eleven_32_sharp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitRefine.eleven_32_sharp :
+    (1 / 4) ^ 2 + (1 / 2) ^ 2 + (1 / 8) ^ 2 + (1 / 8) ^ 2 = 11 / 32
+  ```
+- `ObeliskV6.Analysis.Information.OneBitRefine.no_symmetry` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitRefine.no_symmetry {A : Finset ℚ} {w : ℚ → ℚ} (hnn : ∀ (u : ℚ), 0 ≤ w u)
+    (hsupp : ∀ u ∉ A, w u = 0) (h0 : 0 ∉ A) (htot : ∑ u ∈ A, w u = 1) (hCR : 1 < ∑ u ∈ A, w u ^ 2 + ∑ u ∈ A, w u * w u⁻¹)
+    (hid : w 1 ≤ 1 / 2) : 1 / 2 < w (-1)
+  ```
+- `ObeliskV6.Analysis.Information.OneBitRefine.no_symmetry_sharp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitRefine.no_symmetry_sharp :
+    (1 / 2) ^ 2 + (1 / 2) ^ 2 + (1 / 2 * (1 / 2) + 1 / 2 * (1 / 2)) = 1
   ```
