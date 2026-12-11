@@ -402,3 +402,10 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
   \uses{thm:dy-reflection-memory}
   The regular $k$-gon cycle generator carries $v(t) = v(0)e^{-\gamma t}R(\omega t)$ with nonnegative rates exactly when $|\omega|/\gamma \le \cot(\pi/k)$, i.e. $k \ge \pi/\arctan(\gamma/|\omega|)$; given the stochastic sector inequality, no $k$-state generator with eigenvalue $-\gamma + i\omega$ has fewer states, so the cost is $\max\{3, \lceil \pi/\arctan(\gamma/|\omega|)\rceil\}$.
 \end{theorem}
+
+\begin{theorem}[An exactly reproduced response exponent is an eigenvalue]
+  \label{thm:dy-spectral-inheritance}
+  \lean{ObeliskV6.Analysis.Memory.SpectralInheritance.charpoly_root, ObeliskV6.Analysis.Memory.SpectralInheritance.eigen, ObeliskV6.Analysis.Memory.SpectralInheritance.eigen_real}
+  \leanok
+  If $p T^n w = \lambda z^n$ for every $n$ with $\lambda \ne 0$, then $z$ is a root of the characteristic polynomial of $T$, so an eigenvalue of $T$.
+\end{theorem}

@@ -2065,6 +2065,26 @@ Next:
   commute (`minimisers_reversible`), although competitors were arbitrary stochastic gates.
   Computer-assisted and not stated here: BM-011's minimax curve `d(a, c/a, 1/2) = r(a)/4` and its
   uniform linear stability.
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.SpectralInheritance`): an exactly reproduced
+  response exponent is an eigenvalue (BM-002 section 5.1, discrete time).** If a model repeating one
+  transition matrix `T` reads `p Tⁿ w = λ zⁿ` for every `n` with `λ ≠ 0`, then `χ_T(z) = 0`
+  (`charpoly_root`, by Cayley–Hamilton) and `T v = z v` for some `v ≠ 0` (`eigen`, `eigen_real`); no
+  stochasticity, irreducibility or diagonalisability is used.
+- **Next, the memory line (Dynamics lane, recorded at wrap-up on 11 December).**
+  - The continuous-time spectral inheritance: the exponent `μ` of `p e^{tQ} w = λ e^{μt}` is an
+    eigenvalue of the generator `Q` (characteristic differential operator, or sampling plus spectral
+    mapping), so that `SpiralMemory`'s count rests only on the cited sector inequality.
+  - Item 78 against BM-003: three-state models in `ℝ` for each single word type (identity, half-turn,
+    reflection, quarter-turn of strength `ab ≤ 1/√3`), and the rank and nonnegative rank `3` of the
+    full predictive matrix.
+  - Item 80: BM-005's general-`s` family (`λ ≤ 1/(2√D_s)`), the failure point above `s_c`
+    (`s = (14 + √82849)/400`), and the linear stability rate.
+  - Item 77: the damped `3 + 3 → 4` example and the robust 16-entry certificate.
+  - Item 72: the `U(r)` frame gauge on a wiring graph, the equivalence of `ν` with the leakage `ℓ`,
+    and the PSD-completion criterion.
+  - BM-011: its minimax curve `d(a, c/a, 1/2) = r(a)/4` as a theorem from named certificates.
+  - At the back: discharging DesignGap's central envelope (BM-010's 60 slabs) and peak value
+    (BM-009's 228 LP certificates) in the kernel.
 - **Proved in Mathlib (`ObeliskV6.Analysis.Memory.SpiralMemory`), from a cited sector inequality: the
   classical cost of a continuous spiral (BM-002 formula (2), branch-gaps item 77 in continuous
   time).** For `v(t) = v(0) e^{−γt} R(ωt)`, `γ > 0`, `ω ≠ 0`: the regular `k`-gon with the cycle
