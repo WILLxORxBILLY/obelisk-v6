@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 10663 theorems, 5550 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 10665 theorems, 5550 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 318 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2327 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4434 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4436 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2314 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -64765,6 +64765,20 @@ Definitions locked: `castPath`, `appendPath`, `splitPath`, `GluedVec`, `glueVec`
     ObeliskV6.Bridges.PairingPlanarCompleteness.DiagramInIdeal
       (ObeliskV6.Bridges.PairingHorizontalGluing.horizDiagram d e)
   ```
+- `ObeliskV6.Bridges.PairingHorizontalGluing.pairing_horizontal_gluing_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingHorizontalGluing.pairing_horizontal_gluing_witness :
+    ObeliskV6.Bridges.PairingHorizontalGluing.horizDiagram
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.ofTerm
+          (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero 0 0))
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.ofTerm
+          (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero 0 0)) =
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.ofTerm
+        (ObeliskV6.Bridges.PairingHorizontalGluing.horizTerm
+          (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero 0 0)
+          (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero 0 0))
+  ```
 
 ### ObeliskV6.Bridges.SwapConeBoundaries
 `core/ObeliskV6/Bridges/SwapConeBoundaries.lean`
@@ -64887,6 +64901,20 @@ Definitions locked: `q8Mask`, `countInD8Class`, `hasMirror`.
     m ∈ ObeliskV6.Bridges.SwapGappedBoundaries.masks →
       ObeliskV6.Bridges.SwapConeBoundaries.hasMirror m = true →
         m &&& 4369 = 4097 → m ∈ ObeliskV6.Bridges.SwapGappedBoundaries.obsMasks
+  ```
+- `ObeliskV6.Bridges.SwapConeBoundaries.swap_cone_boundaries_witness` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapConeBoundaries.swap_cone_boundaries_witness :
+    (List.filter (fun (m : Nat) => ObeliskV6.Bridges.SwapConeBoundaries.hasMirror m && m &&& 4369 == 1)
+            ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks).length =
+        8 ∧
+      (List.filter (fun (m : Nat) => ObeliskV6.Bridges.SwapConeBoundaries.hasMirror m && m &&& 4369 == 17)
+              ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks).length =
+          7 ∧
+        (List.filter (fun (m : Nat) => ObeliskV6.Bridges.SwapConeBoundaries.hasMirror m && m &&& 4369 == 257)
+              ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks).length =
+          4
   ```
 
 ## Analysis

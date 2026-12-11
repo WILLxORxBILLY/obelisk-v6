@@ -1102,3 +1102,26 @@ info: ObeliskV6.Bridges.PairingHorizontalGluing.diagramInIdeal_horizDiagram_righ
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.PairingHorizontalGluing.diagramInIdeal_horizDiagram_right
+
+/--
+info: 'ObeliskV6.Bridges.PairingHorizontalGluing.pairing_horizontal_gluing_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.PairingHorizontalGluing.pairing_horizontal_gluing_witness
+
+/--
+info: ObeliskV6.Bridges.PairingHorizontalGluing.pairing_horizontal_gluing_witness :
+  ObeliskV6.Bridges.PairingHorizontalGluing.horizDiagram
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.ofTerm
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero 0 0))
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.ofTerm
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero 0 0)) =
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.ofTerm
+      (ObeliskV6.Bridges.PairingHorizontalGluing.horizTerm
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero 0 0)
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero 0 0))
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.PairingHorizontalGluing.pairing_horizontal_gluing_witness

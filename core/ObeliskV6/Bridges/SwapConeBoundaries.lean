@@ -111,4 +111,12 @@ theorem mirror_minus_nappe_obstructed :
     ∀ m ∈ masks, hasMirror m = true → m &&& 4369 = 4097 → m ∈ obsMasks := by
   decide +kernel
 
+/-- Concrete ground witness that mirror-containing unobstructed lifts exist (`8 + 7 + 4 = 19`). -/
+theorem swap_cone_boundaries_witness :
+    (freeMasks.filter (fun m => hasMirror m && (m &&& 4369 == 1))).length = 8 ∧
+    (freeMasks.filter (fun m => hasMirror m && (m &&& 4369 == 17))).length = 7 ∧
+    (freeMasks.filter (fun m => hasMirror m && (m &&& 4369 == 257))).length = 4 := by
+  have h := mirror_free_meetN_counts
+  exact ⟨h.1, h.2.1, h.2.2.1⟩
+
 end ObeliskV6.Bridges.SwapConeBoundaries

@@ -244,3 +244,24 @@ info: ObeliskV6.Bridges.SwapConeBoundaries.mirror_minus_nappe_obstructed (m : Na
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.SwapConeBoundaries.mirror_minus_nappe_obstructed
+
+/--
+info: 'ObeliskV6.Bridges.SwapConeBoundaries.swap_cone_boundaries_witness' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.SwapConeBoundaries.swap_cone_boundaries_witness
+
+/--
+info: ObeliskV6.Bridges.SwapConeBoundaries.swap_cone_boundaries_witness :
+  (List.filter (fun (m : Nat) => ObeliskV6.Bridges.SwapConeBoundaries.hasMirror m && m &&& 4369 == 1)
+          ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks).length =
+      8 ∧
+    (List.filter (fun (m : Nat) => ObeliskV6.Bridges.SwapConeBoundaries.hasMirror m && m &&& 4369 == 17)
+            ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks).length =
+        7 ∧
+      (List.filter (fun (m : Nat) => ObeliskV6.Bridges.SwapConeBoundaries.hasMirror m && m &&& 4369 == 257)
+            ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks).length =
+        4
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.SwapConeBoundaries.swap_cone_boundaries_witness

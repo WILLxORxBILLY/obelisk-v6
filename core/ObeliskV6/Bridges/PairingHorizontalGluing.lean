@@ -814,4 +814,10 @@ theorem diagramInIdeal_horizDiagram_right {m₁ m₂ n₁ n₂ : Nat}
   refine Quotient.inductionOn₂ d e (fun d e he => ?_) he
   exact horizTerm_InIdeal_right d he
 
+/-- Concrete ground witness for horizontal diagram gluing. -/
+theorem pairing_horizontal_gluing_witness :
+    horizDiagram (ofTerm (Term.zero 0 0)) (ofTerm (Term.zero 0 0)) =
+      ofTerm (horizTerm (Term.zero 0 0) (Term.zero 0 0)) :=
+  horizDiagram_ofTerm (Term.zero 0 0) (Term.zero 0 0)
+
 end ObeliskV6.Bridges.PairingHorizontalGluing
