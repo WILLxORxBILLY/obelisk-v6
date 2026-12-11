@@ -321,7 +321,8 @@ $A^2 \ne 0$ is, up to scale, an involution of the directions, so it leaves the a
 place, and $J$ defeats self-description on directions but not on agents. With $(Ap) \wedge q =
 \mathrm{tr}(\mathrm{ofPorts}(p, q)\,A)$, $A$ swaps $p$ and $q$ exactly when the agent's element
 anticommutes with $A$; for $J$ these are the pairs with $p_u q_u + p_w q_w = 0$, the agent of $Z$
-among them.
+among them. This keeps C62's **CLASSICAL**: $A^2 = sI \ne 0$ makes $A$ an involution of the
+directions, so $\{d, Ad\}$ is fixed.
 `ObeliskV6.Forms.DiagonalPairs.pair_not_escape`, `ObeliskV6.Forms.DiagonalPairs.J_directions_not_agents`,
 `ObeliskV6.Forms.DiagonalPairs.wedge_app`, `ObeliskV6.Forms.DiagonalPairs.swap_iff_trMul`,
 `ObeliskV6.Forms.DiagonalPairs.J_fixes_agent_iff`, `ObeliskV6.Forms.DiagonalPairs.J_fixes_Z_agent`.
@@ -493,8 +494,10 @@ class is classical: $H^3(Q_8; \mathbb{Q}/\mathbb{Z}) \cong \mathbb{Z}/8$ and thi
 (Atiyah 1961; Davighi–Gripaios–Lohitsiri 2022). Computed outside Lean and not claimed here: that the
 class is the only such one, that no untwisted class on $E$ does this, and that the detecting cycle is
 the fundamental class of $S^3/Q_8$.
-In the sandwich (a JOIN, under Ostrik's classification of module categories and Coste–Gannon–Ruelle's
-twisted 2-cocycles, both cited in `Cited.DijkgraafWitten`): the class is trivial on a subgroup $H$
+In the sandwich (**CITED**: `boundaries` takes Ostrik's classification of module categories as a
+hypothesis, and that no anyon twist changes rests on Coste–Gannon–Ruelle's Eq. 5.21, quoted and not
+formalised, both in `Cited.DijkgraafWitten`; the $Q_8$ class is classical, so C63's NEW does not pass
+to this reading): the class is trivial on a subgroup $H$
 exactly when $H \ne Q_8$, so $\mathrm{Vec}^{Q_8}_\omega$ and $\mathrm{Vec}^{Q_8}$ have module
 categories over every abelian subgroup and differ only at $Q_8$ itself, which only the untwisted
 boundary carries. Every $\beta_a$ has a trivialisation with $\varepsilon_a(a) = 0$, forced to be an
@@ -631,8 +634,8 @@ OneBitClifford sentence, the entropy-to-compression step is proved for the maxim
 each sector; for general faithful states it is open (T1).
 The other direction holds for every state on the sector: if the port is fair and private there
 ($PQP = \tfrac12 P$), then $\mathrm{tr}\,N(\rho)^\alpha = 2^{1-\alpha}\,\mathrm{tr}\,\rho^\alpha$ for every
-integer $\alpha \ge 1$, so every integer-order Rényi entropy rises by exactly one bit, faithful or
-not. (That von Neumann entropy then rises by one bit too follows because the moments fix the
+integer $\alpha \ge 1$, so the Rényi entropy of every integer order $\alpha \ge 2$ rises by exactly one bit,
+faithful or not. (That von Neumann entropy then rises by one bit too follows because the moments fix the
 spectrum; this step is stated, not formalised.)
 `ObeliskV6.Analysis.Information.RenyiFactor.corner_pow`,
 `ObeliskV6.Analysis.Information.RenyiFactor.trace_pow`,
@@ -950,7 +953,9 @@ the edge's sign. The classical value is $(n-1)/n$ in the negative sign class ($n
 the frustration is the classical defect; the triangle's bound $3/2$ is the value $3/4$ against the
 classical $2/3$; and the CHSH game is the negative square. The negative cycle, Mermin's game and the
 magic square share one obstruction: every classical variable occurs in exactly two constraints while
-the required signs multiply to $-1$.
+the required signs multiply to $-1$. The classical values are decided for $n = 3, \dots, 6$ only; the
+triangle's and the square's values are arithmetic, so the quantum values rest on C59's cited
+positivity step.
 `ObeliskV6.Bridges.Games.CycleGame.cycleSum_wins`, `ObeliskV6.Bridges.Games.CycleGame.classical_value`,
 `ObeliskV6.Bridges.Games.CycleGame.triangle_value`, `ObeliskV6.Bridges.Games.CycleGame.chsh_is_square`,
 `ObeliskV6.Bridges.Games.CycleGame.cycle_frustrated`, `ObeliskV6.Bridges.Games.CycleGame.mermin_frustrated`,

@@ -42,8 +42,8 @@ on `main`):
   collision entropy to a sector exactly when it compresses to zero there; one bit on every later
   sector plus the seed's second sector forces every pair of ports to anticommute, so the span is the
   spin factor with a round positive cone (`Analysis.Information.OneBitClifford`, `Bridges.Information.SeedClifford`)
-  [JOIN, C38 and C72]. Conversely, a fair and private port raises every integer-order Rényi entropy
-  by exactly one bit for every state of the sector (`Analysis.Information.RenyiFactor`). [C38, C72](THEORY.md#46-information)
+  [JOIN, C38 and C72]. Conversely, a fair and private port raises the Rényi entropy of every integer
+  order `α ≥ 2` by exactly one bit for every state of the sector (`Analysis.Information.RenyiFactor`). [C38, C72](THEORY.md#46-information)
 - **Temperature is distance from `ω`, and the state is a boost.** A state of Bloch length `r` is the
   centre boosted by rapidity `artanh r`; its modular Hamiltonian is the boost generator, and its
   inverse temperature is its Hilbert distance `log((1 + r)/(1 − r))` from `ω`, equal to `2π` exactly
@@ -66,8 +66,7 @@ on `main`):
   coboundary, yet is one on every abelian subgroup; under Décoppet's Morita criterion every abelian
   sub-sandwich is untwisted and the whole is not (`Bridges.QuaternionFourClass`) [JOIN, C76]. In
   2+1 the `Q₈` class is invisible to every abelian boundary and to every anyon twist, and seen only
-  by the one boundary that gauges all of `Q₈` (`Bridges.QuaternionSandwich`) [JOIN, under cited
-  facts; see C63].
+  by the one boundary that gauges all of `Q₈` (`Bridges.QuaternionSandwich`) [CITED, see C63].
 - **The sandwich data.** The sign of the two dualities is the 2-cocycle of the sandwich, its cup
   product is the 4-cocycle of a fusion 2-category datum (C26) [CITED], the degree-5 class is carried
   only by the pair (C28) [JOIN], and the spin boundary is the interior duality `XZ` (C27) [JOIN].
