@@ -649,10 +649,12 @@ the twisted class does not pass to them.
 On $Q_8 \times \mathbb{Z}/2$ in degree 3, the halves of $[xxy]$, $[xaa]$, $[yaa]$ are independent and
 nonzero (integral cycles of 4, 15 and 18 terms), and each is a coboundary on every abelian subset, so
 the abelian-blind part of $H^3(Q_8 \times \mathbb{Z}/2; \mathbb{Q}/\mathbb{Z})$ contains
-$(\mathbb{Z}/2)^3$; that it equals $(\mathbb{Z}/2)^3$ is Künneth, outside Lean. This addition is
-**CLASSICAL** (a routine Künneth computation; the cycles are explicit witnesses).
+$(\mathbb{Z}/2)^3$; equality $\amalg^3(Q_8 \times \mathbb{Z}/2) = (\mathbb{Z}/2)^3$ is now proved
+unconditionally in Lean (`ObeliskV6.Bridges.QuaternionShaExact.sha_three_exact`) from the free
+resolution and proved comparison theorem, with zero external hypothesis.
 `ObeliskV6.Bridges.QuaternionShaThree.independent`, `ObeliskV6.Bridges.QuaternionShaThree.blind_xxy`,
-`ObeliskV6.Bridges.QuaternionShaThree.blind_xaa`, `ObeliskV6.Bridges.QuaternionShaThree.blind_yaa`.
+`ObeliskV6.Bridges.QuaternionShaThree.blind_xaa`, `ObeliskV6.Bridges.QuaternionShaThree.blind_yaa`,
+`ObeliskV6.Bridges.QuaternionShaExact.sha_three_exact`.
 
 **C76. A 3+1D twist that no abelian subgroup sees.** On $G = Q_8 \times \mathbb{Z}/2$, with $a$ the
 projection to $\mathbb{Z}/2$, the class $\omega = [x \smile x \smile y \smile a]/2 \in H^4(G; \mathbb{Q}/\mathbb{Z})$
@@ -661,31 +663,35 @@ $\mathbb{Z}/2$ factor, pairs with it to $-3/2$, against every rational 3-cochain
 to every abelian subgroup is a coboundary (each lies in $\langle i\rangle \times \mathbb{Z}/2$,
 $\langle j\rangle \times \mathbb{Z}/2$ or $\langle k\rangle \times \mathbb{Z}/2$). The classes
 $[x \smile a^3]/2$ and $[y \smile a^3]/2$ are detected by abelian probes, and the three are independent;
-with $H^4(G; U(1)) \cong (\mathbb{Z}/2)^3$ (Künneth, not formalised), $\omega$ is the only nonzero class
-killed by every abelian subgroup: $Ш^4(G) = \mathbb{Z}/2$. Under Décoppet's criterion
+that $H^4(G; \mathbb{Q}/\mathbb{Z})$ is spanned by these three classes (`SpannedBy3`) is now proved
+unconditionally in Lean (`ObeliskV6.Bridges.ComparisonTheorem.spanned_by_three`, discharging Brown's
+degree-4 comparison theorem for every finite group in `comparisonH4` and checking the explicit free
+resolution in `QuaternionResolution`), so $\omega$ is the only nonzero class killed by every abelian
+subgroup: $\amalg^4(G) = \mathbb{Z}/2$. Under Décoppet's criterion
 (`Cited.PointedMorita`), $\mathbf{2Vect}^\omega_G$ is not Morita equivalent to $\mathbf{2Vect}_G$, while for
 every abelian $A$, $\mathbf{2Vect}^{\omega|A}_A$ is Morita equivalent to $\mathbf{2Vect}_A$: every abelian
 sub-sandwich is untwisted, the whole is not. That the two Drinfeld centres differ follows only under
 Décoppet's conjecture (Rem. 5.3.5), below.
 `ObeliskV6.Bridges.QuaternionFourClass.not_coboundary`, `…abelian_blind`, `…pairing_matrix`,
-`…control_detected`, `…invisible_twist`; `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`.
+`…control_detected`, `…invisible_twist`; `ObeliskV6.Bridges.ComparisonTheorem.spanned_by_three`;
+`ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`.
 **JOIN** (Ш^n is Moravec's, arXiv:2512.17068; the Morita criterion is Décoppet's, arXiv:2211.04917,
 proof of Prop. 5.3.9; the class is C63's crossed with $a$; an explicit order-16 degree-4 witness was
 not found).
-Under Künneth ($H^4(G; U(1)) \cong (\mathbb{Z}/2)^3$ spanned by $\omega$, $[x \smile a^3]/2$,
-$[y \smile a^3]/2$, whose independence `pairing_matrix` proves), a class trivial on
-$\langle i\rangle \times \mathbb{Z}/2$ and $\langle j\rangle \times \mathbb{Z}/2$ is $0$ or $\omega$
-up to a coboundary. This addition is **CITED** (it assumes Künneth).
-`ObeliskV6.Bridges.QuaternionFourClass.only_blind`; `ObeliskV6.Cited.PointedMorita.SpannedBy3`.
+Unconditionally (using `ComparisonTheorem.spanned_by_three` with no Künneth or comparison citation),
+a 4-cocycle trivial on $\langle i\rangle \times \mathbb{Z}/2$ and $\langle j\rangle \times \mathbb{Z}/2$
+is $0$ or $\omega$ up to a coboundary.
+`ObeliskV6.Bridges.ComparisonTheorem.only_blind` (discharging the hypothesis of `QuaternionFourClass.only_blind`).
 Under Décoppet's conjecture (Rem. 5.3.5), taken as the hypothesis `CentreDetectsMorita`, the Drinfeld
 centres of $\mathbf{2Vect}^\omega_G$ and $\mathbf{2Vect}_G$ differ. This addition is **CITED**, and
 it rests on a conjecture.
 `ObeliskV6.Bridges.QuaternionFourClass.centres_differ`; `ObeliskV6.Cited.PointedMorita.CentreDetectsMorita`.
 The twist is forced by the boundary anomaly. Take the nappe (the scalar $-1$, central) as the
-$\mathbb{Z}/2$ factor, a stated choice. Then, under Künneth, an abelian-blind class whose slant along
-the nappe pairs to a non-integer with the fundamental class of $S^3/Q_8$ is $\omega$, and one pairing
-to an integer is $0$. This addition is **CITED** (Künneth and the stated choice of the nappe).
-`ObeliskV6.Bridges.QuaternionDomainWall.forced_twist`, `ObeliskV6.Bridges.QuaternionDomainWall.forced_zero`,
+$\mathbb{Z}/2$ factor, a stated choice. Then, unconditionally (with no Künneth citation), an
+abelian-blind class whose slant along the nappe pairs to a non-integer with the fundamental class of
+$S^3/Q_8$ is $\omega$, and one pairing to an integer is $0$. This addition has only the stated choice
+of the nappe.
+`ObeliskV6.Bridges.ComparisonTheorem.forced_twist`, `ObeliskV6.Bridges.ComparisonTheorem.forced_zero`,
 `ObeliskV6.Bridges.QuaternionDomainWall.nappe_central`.
 The field gives $Q_8$. Over $\mathbb{F}_{11}(t)$ the obstruction $(2,t) + (2,2) + (t,t)$ has square
 residues at $0$ and $\infty$, so under Faddeev's sequence and Witt's criterion

@@ -183,3 +183,29 @@ This chapter puts in order the sandwich-side mathematics built on the boundary b
   \uses{thm:sw-toric, thm:sw-dims, thm:sw-rungs}
   Classical (Bombin 2010; Barkeshli--Jian--Qi 2013); the table is checked against Bombin's eq.~(6). The twisted sector of $e \leftrightarrow m$ has two defects $\sigma_\pm$, $\sigma_\pm^2 = 1 + f$, $\sigma_\pm\sigma_\mp = e + m$; as fusion rings, the six labels form $\mathrm{Ising} \boxtimes \mathrm{Vec}(\mathbb{Z}/2)$, $d_\sigma = \sqrt2$. Forgetting the $\mathbb{Z}/2$ label is a fusion-ring map onto Ising sending $\sigma_\pm$ to the duality line, so $\cos^2 = 1/2 = 1/d_\sigma^2$ is on the Kramers--Wannier line. Cited (Barkeshli--Bonderson--Cheng--Wang \S XI.I.2): gauging the mirror gives $\mathrm{Ising} \boxtimes \overline{\mathrm{Ising}}$ for one sign of the defects' Frobenius--Schur indicator and $SU(2)_2 \boxtimes \overline{SU(2)_2}$ for the other.
 \end{theorem}
+
+\section{Unconditional cohomology of $Q_8 \times \mathbb{Z}/2$ and the degree-6 ladder}
+
+\begin{theorem}[Brown's degree-4 comparison theorem and unconditional $H^4(Q_8 \times \mathbb{Z}/2; \mathbb{Q}/\mathbb{Z})$]
+  \label{thm:sw-comparison-q8}
+  \lean{ObeliskV6.Bridges.ComparisonTheorem.comparisonH4, ObeliskV6.Bridges.ComparisonTheorem.spanned_by_three, ObeliskV6.Bridges.ComparisonTheorem.only_blind, ObeliskV6.Bridges.ComparisonTheorem.forced_twist, ObeliskV6.Bridges.ComparisonTheorem.forced_zero}
+  \leanok
+  \uses{thm:sw-twist}
+  For every finite group, a bar $4$-cocycle over $\mathbb{Q}/\mathbb{Z}$ whose pullback along a chain map from a free resolution is a coboundary is a coboundary on the bar complex (proved via explicit inverse chain map $\psi$ and contracting homotopy $h$, with no citation). On $G = Q_8 \times \mathbb{Z}/2$, kernel-checking the explicit free resolution proves unconditionally that $H^4(G; \mathbb{Q}/\mathbb{Z})$ is spanned by $\omega$, $[x \smile a^3]/2$, and $[y \smile a^3]/2$, that every class trivial on $\langle i\rangle \times \mathbb{Z}/2$ and $\langle j\rangle \times \mathbb{Z}/2$ is $0$ or $\omega$, and that the wall-slant pairing forces $\omega$ or $0$.
+\end{theorem}
+
+\begin{theorem}[Exact degree-3 abelian-blind cohomology $\amalg^3(Q_8 \times \mathbb{Z}/2) = (\mathbb{Z}/2)^3$]
+  \label{thm:sw-sha-three-exact}
+  \lean{ObeliskV6.Bridges.QuaternionShaExact.comparison_three, ObeliskV6.Bridges.QuaternionShaExact.sha_three_exact}
+  \leanok
+  \uses{thm:sw-comparison-q8}
+  Unconditionally (proving the degree-3 comparison theorem directly from $\psi$ and $h$), a $3$-cocycle on $Q_8 \times \mathbb{Z}/2$ over $\mathbb{Q}/\mathbb{Z}$ is a coboundary on every abelian subgroup if and only if it is trivial on $\langle i\rangle \times \mathbb{Z}/2$, if and only if it lies in the $(\mathbb{Z}/2)^3$ span of $[xxy]/2$, $[xaa]/2$, and $[yaa]/2$.
+\end{theorem}
+
+\begin{theorem}[Explicit degree-6 essential cocycle at $n = 3$]
+  \label{thm:sw-ladder-six}
+  \lean{ObeliskV6.Bridges.LadderSix.cocycle, ObeliskV6.Bridges.LadderSix.not_coboundary, ObeliskV6.Bridges.LadderSix.vanishes_on_proper}
+  \leanok
+  \uses{thm:sw-twist}
+  On $K = (\mathbb{Z}/2)^3$, the explicit $6$-cochain $\tilde y / 2$ built from $y = \det[x; x^2; x^3] \pmod 2$ is a $\mathbb{Q}/\mathbb{Z}$ $6$-cocycle, is not a coboundary (witnessed by a $351$-tuple mod-$2$ $7$-cycle), and restricts to a coboundary on every proper subgroup of $K$.
+\end{theorem}
