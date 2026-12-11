@@ -2182,6 +2182,62 @@ Next:
   `Analysis`. The continuous-time divider of
   `e^{tL}` (not rational): an interval-certified bound.
 
+## Checked forgetting: what a component must remember for an interface, and what ports cost together
+
+Lane: the Obelisk language note (`~/Developer/obelisk-target/language/lang.pdf`; write-up
+`EXPLORATION.md` and exact checks `checks.py` beside it). The checker and the
+`authorization-workflow.json` fixture the note names are not on this machine; the fixture is rebuilt
+in `checks.py` §1 and in `MemoryKinds`.
+
+- **Proved** (`Obelisk.Readings.Dynamics.Interface`, core): a component is a Moore machine whose
+  actions may be refused, seen through `view` (output and permissions). `Equiv` is the coarsest
+  relation constant on the view and closed under actions (`equiv_coarsest`), with quotient
+  `quotient` (`quotient_represents`). `compose_valid`: a faithful replacement is valid in every
+  environment that uses only the interface; `network_valid`: replacing every component of a network
+  with Moore reads (a delay on every cycle) keeps every view; `instant_loop_unsound`: without the
+  delay it fails. `bits_mul`, `bits_prod`: bits add. `extension_iff`: the exact break criterion for
+  an extended interface; `shortest_replay`, `stable`: a least separating word, and refinement stops
+  at the first level that splits nothing. All classical (Myhill–Nerode, bisimulation congruence,
+  compositional minimisation, circular assume–guarantee).
+- **Proved** (`ObeliskV6.Bridges.SharedPortMemory`, core): two involutive port transports `A`, `B`
+  with the component's state a port vector. `port_alone` (one bit each), `share_both_flat`
+  (commuting: the loop squares to 1), `share_one_square`, `share_one_iter`, `off_port_moved`,
+  `share_one_unbounded` (sharing exactly one port: `(AB)^{2n}v = v + n s [A,B]v`, pairwise distinct
+  from every start off the shared port), `on_port_still` (a start on it is fixed), `orbit_closed`
+  (a loop of order `m` costs at most `2m`), `quarter_turn`, `star_memoryless`, `triangle_four`,
+  `triangle_lines` (a star of cells costs nothing, a triangle four vectors and two lines).
+- **Proved** (`ObeliskV6.Analysis.Memory.PortHolonomy`): the per-port accounting, the new part.
+  With `N` the normal closure of the loops `a b a⁻¹ b⁻¹`: `commute_mod`, `hol_cover`,
+  `card_le_holonomy` (`|G| ≤ |A| |B| |N|`), `hol_le_commutator`, `card_le_flat` (commuting ports:
+  `|G| ≤ |A| |B|`), `orbit_le`; `heisenberg_sharp`: `H₃` mod 3 attains it (3, 3, 27, `|N| = 3`).
+- **Proved** (`ObeliskV6.Bridges.Information.PortCost`, core): the cost read by the memory
+  invariant `𝓘`. `shares_one_iff_g` (exactly one shared port iff `[A,B] ≠ 0` and `g = ±1`),
+  `shares_one_iff_inv` (with `g ≠ 1`: iff `𝓘 = 0`), `g_ne_one_of_inv`, `cost_three`, `cost_four`,
+  `cost_six` (`𝓘 = 1, 2, 3`: at most 6, 8, 12 states), `port_cost` (the ledger in one statement).
+- **Proved** (`ObeliskV6.Analysis.Memory.PortCostWindow`): both backends by one invariant for
+  `a·S₀`, `a·S_{π/m}`. `refl_refl`, `loop_pow`, `loop_order`, `deterministic_cost` (undamped: at most
+  `2m` states, `𝓘 = 4cos²(π/m)`, `inv_undamped`), `index_wins`, `bisector_wins` (the index placement
+  of the regular `k`-gon is better for `k ≤ m ≤ 2k`, the bisector one for `m ≥ 2k`), `window_rule`
+  (damped: `k` states whenever `𝓘 ≤ 4cos²(π/k)`, any `m ≥ k`), `better_rule`,
+  `port_cost_two_backends`.
+- **Proved** (`ObeliskV6.Analysis.Memory.MemoryKinds`): for a deterministic contract with `n`
+  classes, `bits_needed`, `classical_ge` (a classical stochastic memory needs `n` states) and
+  `quantum_ge` (`n` nonzero Hermitian matrices with pairwise products `0` need dimension `n`); the
+  approval workflow: `approval_index` (6), `approval_bits` (3), `boolean_fails` (replay `select v2`),
+  `hankel_relation`, `hankel_rank_five` (signed linear dimension 5).
+- **Open, next step.** Necessity of the `k`-gon rule above `k = 3`: show that a common `k`-state
+  model of `a·S₀`, `a·S_{π/m}` forces `a·cos(max(π/m, π/k − π/m)) ≤ cos(π/k)` (numerical optima
+  match it at `m = 4, 5, 6, 8, 10, 12`; `k = 3` at `m = 4` is BM-004 / `MemoryIndex`). Then the
+  per-port cost of two damped ports is exact in both backends. After it: the network version
+  (a bound on per-edge certificates by the holonomy of each independent cycle, cycle rank
+  `E − V + 1`, a tree costing nothing), and porting the `.obl` draft's hydrated migration (old
+  checkpoint plus an external store) into `Interface`; that draft's own Lean
+  (`Obelisk/Compiler/CheckedForgetting.lean` in "Obelisk Master Synthesis …" in `~/Downloads`)
+  does not compile (32 errors under Lean 4.36).
+- **Proof gaps.** `quantum_ge` takes orthogonal supports (`ρᵢρⱼ = 0`) as its hypothesis; the step
+  from perfect distinguishability to orthogonality is not formalised. The tree case of
+  `network_valid` (instantaneous reads on a tree) is not stated separately.
+
 ## Cited, with no Lean statement
 - `Cocycles.Z3`: that `h` is the boundary associator of Kapustin–Saulina §5.3.
 - `Cocycles.Z2xZ2`: that a class in `H⁴(BG, ℂ×)` is one of the data of a fusion 2-category.
