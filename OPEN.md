@@ -1801,15 +1801,20 @@ flat connections, removes the 24 with image Q₈).
   `swap_partition.py`: the even order-4 classes 6 → 0); the full kernel of H⁴(Gt) → H⁴(G₊) is not
   computed, so Z = 19 is proved only on the explicit span.
 
-## Held back from the final pass (11 Dec): written, do not build yet
+## Held back from the final pass (11 Dec): repaired, landing
 
-These four modules are pushed on their own branches. They are not in the repository's build, because the
-final pass's land found that they do not compile. Each needs a short repair, then a land.
-- `Analysis.Junction.QuaternionMarks` (branch `sandwich-junction-seams`): a `decide` at line 98 and a `simp`
-  at line 111 fail. It holds the junction's four q-type marks against the four boundaries H_φ of Q₈ × ℤ/2.
-- `Analysis.Projective.CrossRatio`, `Incidence`, `SharedPort` (branch `letta/metric-free-substrate`):
-  CrossRatio has unsolved goals at line 24 and a docstring parse error at line 53; SharedPort has leftover
-  tactics at lines 56 and 58; Incidence imports them.
+`Analysis.Junction.QuaternionMarks` and `Analysis.Projective.{CrossRatio, Incidence, SharedPort}` compile
+on their own, using only the three standard axioms. The final pass held them back because the first
+versions did not build.
+- QuaternionMarks: the old lemma `involutions` ("p is the only involution of the junction group") was
+  false; `decide` refutes it. The junction group has seven involutions. The replacement
+  `q8_central_involution` is a kernel check over all 32³ triples: a copy of Q₈ in the junction group has no
+  central involution but its own −1. `no_embedding` (Q₈ × ℤ/2 does not embed) is reproved from it.
+- CrossRatio: `twoPortInvariant` is written with `abs`, because the `|…|` notation did not parse. Proof
+  steps that were already finished are trimmed, and `moebius_sub` uses `div_sub_div`.
+- SharedPort: proof steps that were already finished are trimmed.
+- `Bridges.HilbertCross`: the cone's own distance is a cross-ratio, for every n. It was written off main
+  and is landing with these four.
 
 ## Referee corrections pending
 
