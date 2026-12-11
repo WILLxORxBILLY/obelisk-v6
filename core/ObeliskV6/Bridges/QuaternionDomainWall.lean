@@ -5,7 +5,7 @@ import ObeliskV6.Cited.QuaternionEmbedding
 # Join: the twist is forced — the nappe's wall carries the boundary anomaly
 
 Lean core only. Joins the invariants (`Bridges.ConeSign`: the cone's exchange `F` and conjugation
-`c` lift to `Q₈`; `Forms.OneForm.nappe_invisible`: the nappe `M ↦ −M` is the orientation bit the
+`c` lift to `Q₈`; `Bridges.OneForm.nappe_invisible`: the nappe `M ↦ −M` is the orientation bit the
 form does not give) and the field (`Cited.QuaternionEmbedding`) to the twist `ω` of
 `Bridges.QuaternionFourClass`.
 
