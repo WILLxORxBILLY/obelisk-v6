@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5582 theorems, 3207 definitions locked, 32 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5590 theorems, 3216 definitions locked, 32 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2091 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2099 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 834 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23961,6 +23961,88 @@ Definitions locked: `M`, `mul`, `sub`, `tr`, `det`, `comm`, `tp`, `adj`, `smul`,
               (ObeliskV6.Forms.PencilInvariant.T (ObeliskV6.Forms.PencilInvariant.pOf α β)
                 (ObeliskV6.Forms.PencilInvariant.qOf α β) (ObeliskV6.Forms.PencilInvariant.rhoOf α β) 1 zA))) =
       1
+  ```
+
+### ObeliskV6.Forms.PathTrace
+`core/ObeliskV6/Forms/PathTrace.lean`
+Definitions locked: `mul3`, `sub3`, `tr3`, `gate`, `Uw`, `Vw`, `Kw`, `Dw`, `Iw`.
+- `ObeliskV6.Forms.PathTrace.path_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PathTrace.path_trace {R : Type} [Lean.Grind.CommRing R] (a b c d e f s : R) :
+    have U := ObeliskV6.Forms.PathTrace.gate a b c s;
+    have V := ObeliskV6.Forms.PathTrace.gate d e f s;
+    have D := ObeliskV6.Forms.PathTrace.sub3 V U;
+    have K := ObeliskV6.Forms.PathTrace.sub3 (ObeliskV6.Forms.PathTrace.mul3 U V) (ObeliskV6.Forms.PathTrace.mul3 V U);
+    ObeliskV6.Forms.PathTrace.tr3 (ObeliskV6.Forms.PathTrace.mul3 K K) =
+      s * s *
+          (ObeliskV6.Forms.PathTrace.tr3 D * ObeliskV6.Forms.PathTrace.tr3 D -
+            ObeliskV6.Forms.PathTrace.tr3 (ObeliskV6.Forms.PathTrace.mul3 D D)) +
+        2 * K 2 2 * (K 2 2 + s * ObeliskV6.Forms.PathTrace.tr3 D)
+  ```
+- `ObeliskV6.Forms.PathTrace.kappa_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PathTrace.kappa_eq {R : Type} [Lean.Grind.CommRing R] (a b c d e f s : R) :
+    ObeliskV6.Forms.PathTrace.sub3
+        (ObeliskV6.Forms.PathTrace.mul3 (ObeliskV6.Forms.PathTrace.gate a b c s) (ObeliskV6.Forms.PathTrace.gate d e f s))
+        (ObeliskV6.Forms.PathTrace.mul3 (ObeliskV6.Forms.PathTrace.gate d e f s) (ObeliskV6.Forms.PathTrace.gate a b c s))
+        2 2 =
+      c * d + (s - c) * e - f * a - (s - f) * b
+  ```
+- `ObeliskV6.Forms.PathTrace.stationary_kappa` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PathTrace.stationary_kappa {R : Type} [Lean.Grind.CommRing R] (a b c d e f s p1 p2 p3 : R)
+    (h1 : p1 * a = p3 * c) (h2 : p2 * b = p3 * (s - c)) (h3 : p1 * d = p3 * f) (h4 : p2 * e = p3 * (s - f))
+    (hp1 : ∀ (x : R), p1 * x = 0 → x = 0) (hp2 : ∀ (x : R), p2 * x = 0 → x = 0) :
+    c * d + (s - c) * e - f * a - (s - f) * b = 0
+  ```
+- `ObeliskV6.Forms.PathTrace.scalar_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PathTrace.scalar_form (trK2 s T δ κ : Rat) (hδ : δ ≠ 0)
+    (h : trK2 = s * s * (2 * δ) + 2 * κ * (κ + s * T)) :
+    trK2 / (2 * δ) = s * s + κ * (κ + s * T) / δ ∧ (trK2 / (2 * δ) = s * s ↔ κ = 0 ∨ κ = -(s * T))
+  ```
+- `ObeliskV6.Forms.PathTrace.sq_nn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PathTrace.sq_nn (x : Rat) : 0 ≤ x * x
+  ```
+- `ObeliskV6.Forms.PathTrace.ceiling` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PathTrace.ceiling (s T δ κ I : Rat) (hδ : δ < 0) (hI : I = s * s + κ * (κ + s * T) / δ) :
+    s * s * (T * T) + 4 * δ * (I - s * s) = (2 * κ + s * T) * (2 * κ + s * T) ∧
+      I ≤ s * s + s * s * (T * T) / (4 * -δ) ∧ (I = s * s + s * s * (T * T) / (4 * -δ) ↔ 2 * κ + s * T = 0)
+  ```
+- `ObeliskV6.Forms.PathTrace.witnesses` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PathTrace.witnesses :
+    ObeliskV6.Forms.PathTrace.Iw (1 / 4) = 1 ∧
+      ObeliskV6.Forms.PathTrace.Iw (3 / 10) = 809 / 800 ∧ ObeliskV6.Forms.PathTrace.Iw (1 / 2) = 9 / 8
+  ```
+- `ObeliskV6.Forms.PathTrace.no_common_row` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PathTrace.no_common_row :
+    (fun (j : Nat) =>
+            10 / 37 * ObeliskV6.Forms.PathTrace.Uw 0 j + 15 / 37 * ObeliskV6.Forms.PathTrace.Uw 1 j +
+              12 / 37 * ObeliskV6.Forms.PathTrace.Uw 2 j)
+          0 =
+        10 / 37 ∧
+      (fun (j : Nat) =>
+              10 / 37 * ObeliskV6.Forms.PathTrace.Uw 0 j + 15 / 37 * ObeliskV6.Forms.PathTrace.Uw 1 j +
+                12 / 37 * ObeliskV6.Forms.PathTrace.Uw 2 j)
+            1 =
+          15 / 37 ∧
+        (fun (j : Nat) =>
+              10 / 37 * ObeliskV6.Forms.PathTrace.Vw (1 / 4) 0 j + 15 / 37 * ObeliskV6.Forms.PathTrace.Vw (1 / 4) 1 j +
+                12 / 37 * ObeliskV6.Forms.PathTrace.Vw (1 / 4) 2 j)
+            0 ≠
+          10 / 37
   ```
 
 ## Fusion

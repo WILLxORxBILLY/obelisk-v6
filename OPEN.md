@@ -363,6 +363,13 @@ says the same.
   has `𝓘 = 1` (`Forms.PencilInvariant`). **Next:** the full constructive recognition; that the global
   minimisers near composition onset lie in the family is BM-014's certificate result, cited.
 
+- **The path trace identity (BM-015).** For two gates with a common hub of escape `s`,
+  `½ tr [U, V]² = s²δ + κ(κ + sT)` with `κ` the return asymmetry, over any commutative ring; so
+  `𝓘 = s² + κ(κ + sT)/δ`, equal to `s²` exactly when `κ = 0` or `κ = −sT`; common stationarity gives
+  `κ = 0`, not conversely (`𝓘 = 1` without a common row); for `δ < 0`, `𝓘 ≤ s²(1 + T²/(4|δ|))`,
+  attained (`9/8`) (`Forms.PathTrace`). The locally optimal model breaking common stationarity is the
+  package's computer-assisted result, cited.
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket

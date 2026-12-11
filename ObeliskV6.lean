@@ -249,3 +249,4 @@ import ObeliskV6.Bridges.QuaternionSandwich
 import ObeliskV6.Forms.DiagonalPairs
 import ObeliskV6.Bridges.ChartForced
 import ObeliskV6.Forms.PencilInvariant
+import ObeliskV6.Forms.PathTrace

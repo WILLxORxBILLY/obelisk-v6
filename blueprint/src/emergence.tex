@@ -484,6 +484,14 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   $\mathcal I(A, B) = \operatorname{tr}([A,B]^2)/(2\det(B - A))$ is invariant under simultaneous similarity, transposition and the choice of gates on the pencil, and scales by $l^2$ under lazification. For rank-one endpoint defects $\mathcal I = \operatorname{tr}(R_0R_1)$. For the reversible three-state path $\mathcal I = s^2$; $\mathcal I \le 1$ is not universal ($81/25$); the reconstructed zero-holding family has $\mathcal I = 1$.
 \end{theorem}
 
+\begin{theorem}[The path trace identity]
+  \label{thm:em-path-trace}
+  \lean{ObeliskV6.Forms.PathTrace.path_trace, ObeliskV6.Forms.PathTrace.kappa_eq, ObeliskV6.Forms.PathTrace.stationary_kappa, ObeliskV6.Forms.PathTrace.scalar_form, ObeliskV6.Forms.PathTrace.ceiling, ObeliskV6.Forms.PathTrace.witnesses, ObeliskV6.Forms.PathTrace.no_common_row}
+  \leanok
+  \uses{thm:em-pencil}
+  For two gates with a common hub of escape $s$: $\tfrac12\operatorname{tr}[U,V]^2 = s^2\delta + \kappa(\kappa + sT)$, $\kappa$ the return asymmetry. So $\mathcal I = s^2 + \kappa(\kappa + sT)/\delta$, equal to $s^2$ exactly when $\kappa = 0$ or $\kappa = -sT$; common stationarity gives $\kappa = 0$, not conversely; for $\delta < 0$, $\mathcal I \le s^2(1 + T^2/(4|\delta|))$, attained.
+\end{theorem}
+
 \begin{theorem}[The two fields fold into the cone]
   \label{thm:em-fold}
   \lean{ObeliskV6.Bridges.FoldCone.fold_det, ObeliskV6.Bridges.FoldCone.tensor_split, ObeliskV6.Bridges.FoldCone.real_never_interior, ObeliskV6.Bridges.FoldCone.conj_real, ObeliskV6.Bridges.FoldCone.conj_norm, ObeliskV6.Bridges.FoldCone.real_norm, ObeliskV6.Bridges.FoldCone.conj_interior, ObeliskV6.Bridges.FoldCone.conj_boundary}

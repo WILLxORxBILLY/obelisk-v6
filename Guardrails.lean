@@ -350,6 +350,7 @@ import Guardrails.ObeliskV6.Forms.Hyperbolic
 import Guardrails.ObeliskV6.Forms.Mu4
 import Guardrails.ObeliskV6.Forms.NoRationalPort
 import Guardrails.ObeliskV6.Forms.Orthogonal
+import Guardrails.ObeliskV6.Forms.PathTrace
 import Guardrails.ObeliskV6.Forms.PencilInvariant
 import Guardrails.ObeliskV6.Forms.PortCrossRatio
 import Guardrails.ObeliskV6.Forms.PrimeSquare
