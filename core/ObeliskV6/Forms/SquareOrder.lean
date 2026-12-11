@@ -125,7 +125,7 @@ theorem no_port_iff_neg (A : T F) : (¬ ∃ u w : F, IsPort A u w) ↔ Lt A.sq 0
   · intro h
     rcases le_total R 0 A.sq with h1 | h1
     · exact absurd h1 h
-    · exact ⟨h1, fun e => h (by rw [e]; exact le_refl R _)⟩
+    · exact ⟨h1, fun e => h (by rw [e]; exact le_refl _)⟩
   · rintro ⟨h1, h2⟩ h3
     exact h2 (le_antisymm R h1 h3)
 
