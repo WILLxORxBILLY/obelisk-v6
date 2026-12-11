@@ -94,6 +94,22 @@ Before a transport, observability, memory or holonomy statement about the grid `
   A plain `lake build` outside them does not take the lock; keep those to single files.
 - Two gates: `python3 -m tools.obelisk gate fast` (minutes; the checks and a build of what changed)
   and `python3 -m tools.obelisk gate full` (the same as `bash scripts/check.sh`).
+- Structural & hygiene ratchets (checked in `gate fast` / `scripts/layers.py`):
+  - `python3 -m tools.obelisk unify --check`: enforces spine connectivity (`islands.baseline`,
+    0 new disconnected modules), `Bridges/` multi-layer grounding (`bridges_grounding.baseline`),
+    `Bridges/` choice/forcing `/-! ... -/` headers (`bridges_choice.baseline`), `Readings/`
+    declared-structure opening headers (zero exceptions), stale draft-meta hygiene (zero
+    exceptions), canonical `structure` deduplication (`dup_structs.baseline`, `M2` singleton
+    lock), and `dup_helpers.baseline` (`det`/`tr` drift lock in `Bridges/`).
+  - `python3 -m tools.obelisk vocab --check`: enforces `ontology/vocabulary.toml` against
+    `vocab.baseline` across prose docs and Lean `/-! ... -/` headers (0 new retired-word hits).
+  - `python3 -m tools.obelisk sat --check` & `sat --bridges --check`: runs `tools/hypotheses/Sat.lean`
+    and `SatBridges.lean` (`open_prop_bridges.baseline`), failing if `impossible > 0` (`sat --bridges-witness`
+    is advisory).
+  - `python3 tools/depgraph/joins.py --full-coverage` / `--check-coverage`: 22-area full module
+    coverage across all live modules (default 10-area output preserved).
+  - `python3 scripts/wall.py --check` & `--audit-external`: structural binder/antecedent external
+    assumption and inline certificate tracking.
 - Each push to `main` gets its own CI run; the kernel replay takes over an hour. Rebase, do not merge.
 - Bot runs (prover, conjecturer) live in `~/Developer/lean-push/`, a local git repository with no remote.
 

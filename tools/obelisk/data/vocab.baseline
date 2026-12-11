@@ -23,7 +23,6 @@ ObeliskV6/Analysis/Substrate/Quadratic.lean	1
 ObeliskV6/Analysis/Substrate/RevolutionVolumes.lean	2
 ObeliskV6/Analysis/Substrate/Spectral.lean	1
 ObeliskV6/Analysis/Tunnelling.lean	2
-README.md	1
 core/Obelisk/BaseNorm.lean	1
 core/Obelisk/ExteriorField.lean	1
 core/Obelisk/Readings/CellTouching.lean	2
