@@ -1,0 +1,26 @@
+n=2 QZ-degree d=1: classes=2 seen only by the whole group=0
+n=2 QZ-degree d=2: classes=1 seen only by the whole group=1
+n=3 QZ-degree d=1: classes=3 seen only by the whole group=0
+n=3 QZ-degree d=2: classes=3 seen only by the whole group=0
+n=3 QZ-degree d=3: classes=7 seen only by the whole group=0
+n=3 QZ-degree d=4: classes=8 seen only by the whole group=0
+n=3 QZ-degree d=5: classes=13 seen only by the whole group=0
+n=3 QZ-degree d=6: classes=15 seen only by the whole group=1
+n=4 QZ-degree d=1: classes=4 seen only by the whole group=0
+n=4 QZ-degree d=2: classes=6 seen only by the whole group=0
+n=4 QZ-degree d=3: classes=14 seen only by the whole group=0
+n=4 QZ-degree d=4: classes=21 seen only by the whole group=0
+n=4 QZ-degree d=5: classes=35 seen only by the whole group=0
+n=4 QZ-degree d=6: classes=49 seen only by the whole group=0
+n=4 QZ-degree d=7: classes=71 seen only by the whole group=0
+n=4 QZ-degree d=8: classes=94 seen only by the whole group=0
+n=4 QZ-degree d=9: classes=126 seen only by the whole group=0
+n=4 QZ-degree d=10: classes=160 seen only by the whole group=0
+n=4 QZ-degree d=11: classes=204 seen only by the whole group=0
+n=4 QZ-degree d=12: classes=251 seen only by the whole group=0
+n=4 QZ-degree d=13: classes=309 seen only by the whole group=0
+n=4 QZ-degree d=14: classes=371 seen only by the whole group=1
+degree 5:
+n=2 QZ-degree 5: classes=4 seen only by the whole group=1
+n=3 QZ-degree 5: classes=13 seen only by the whole group=0
+n=4 QZ-degree 5: classes=35 seen only by the whole group=0

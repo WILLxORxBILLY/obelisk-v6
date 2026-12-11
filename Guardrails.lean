@@ -343,6 +343,7 @@ import Guardrails.ObeliskV6.Bridges.LadderBoundaries
 import Guardrails.ObeliskV6.Bridges.LadderFive
 import Guardrails.ObeliskV6.Bridges.LadderN
 import Guardrails.ObeliskV6.Bridges.LadderSurface
+import Guardrails.ObeliskV6.Bridges.LadderThree
 import Guardrails.ObeliskV6.Bridges.LiftVariation
 import Guardrails.ObeliskV6.Bridges.LocalTomography
 import Guardrails.ObeliskV6.Bridges.LorentzCone

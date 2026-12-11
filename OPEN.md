@@ -2697,6 +2697,19 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   words is `4 ×` the triple product of `ω`'s commutator sign (`cartan_support`) and defines no
   class in `H³` (`cartan_not_cocycle`). **Next:** whether `c₁/2` (or `π₅` with a chosen
   character) is the class the boundary carries; the four-block codes.
+- **Which `n` has a degree-5 class seen only by all its generators** (`Bridges.LadderN`,
+  `Bridges.LadderThree`, `research/essential-classes/`). For every `n` the sign of `n`
+  anticommuting generators is a 2-cocycle on `(ℤ/2)ⁿ` and `c₁/2 = (ω ⌣ Sq¹ω)/2` is nonzero
+  (`LadderN.c1_not_coboundary`). At `n = 3` it is seen by exactly the four Klein subgroups whose
+  generators anticommute and is zero on the three through `γ₁γ₂γ₃` (`LadderThree.sees_12` …
+  `blind_34`, kernel-checked). The exact count (`research/essential-classes/essential.py`): a class
+  over `ℚ/ℤ` vanishing on every proper subgroup first occurs in degree `2ⁿ − 2`, once (degree 2 at
+  `n = 2`, 6 at `n = 3`, 14 at `n = 4`); in degree 5 only `n = 2` has one, `LadderFive`'s `c₁/2`.
+  So the sandwich side, in the degree of 3+1D anomalies, selects the pair, while the tomography
+  count of T1 (`LocalTomography`) selects `n = 3`. **Next:** the general bound in Lean, with the
+  polynomial ring `H*((ℤ/2)ⁿ; 𝔽₂) = 𝔽₂[x₁ … xₙ]` and the Bockstein description of `H*(−; ℤ)` as a
+  `Cited` hypothesis (Quillen; Mùi) and the divisibility by the product of all linear forms proved;
+  then the degree-6 class at `n = 3` as an explicit cocycle.
 - **The boundary's own degree-5 class** (`Bridges.LadderBoundaries`). `c₁/2` is carried only by
   the pair of dualities: nonzero on `ℤ/2 × ℤ/2`, zero on each of `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩`
   (`carried_by_pair`), each trivialised by the zero cochain, with no relative degree-4 datum
