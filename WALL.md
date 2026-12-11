@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6678 theorems, 3790 definitions locked, 39 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6682 theorems, 3799 definitions locked, 39 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2551 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2555 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1447 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -41849,6 +41849,51 @@ Definitions locked: `s`, `sym`, `sy`.
                 ObeliskV6.Bridges.QuaternionClass.δ2 ObeliskV6.Bridges.QuaternionClass.mul
                   ObeliskV6.Bridges.QuaternionClass.one η g h k =
               (↑m : Rat)
+  ```
+
+### ObeliskV6.Bridges.QuaternionPartitionFunction
+`core/ObeliskV6/Bridges/QuaternionPartitionFunction.lean`
+Definitions locked: `extG`, `isHomG`, `homsG`, `push`, `pint`, `phase`, `sixteenZ`, `invols`, `sixteenZRP3`.
+- `ObeliskV6.Bridges.QuaternionPartitionFunction.homsG_length` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionPartitionFunction.homsG_length :
+    ObeliskV6.Bridges.QuaternionPartitionFunction.homsG.length = 112
+  ```
+- `ObeliskV6.Bridges.QuaternionPartitionFunction.partition_S1_S3Q8` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionPartitionFunction.partition_S1_S3Q8 :
+    ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZ
+          (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.QuaternionFourClass.G) => 0) ObeliskV6.Bridges.QuaternionClass.cyc
+          ObeliskV6.Bridges.QuaternionPartitionFunction.homsG =
+        640 ∧
+      ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZ ObeliskV6.Bridges.QuaternionFourClass.om
+            ObeliskV6.Bridges.QuaternionClass.cyc ObeliskV6.Bridges.QuaternionPartitionFunction.homsG =
+          256 ∧
+        ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZ ObeliskV6.Bridges.QuaternionFourClass.xa3
+            ObeliskV6.Bridges.QuaternionClass.cyc ObeliskV6.Bridges.QuaternionPartitionFunction.homsG =
+          448
+  ```
+- `ObeliskV6.Bridges.QuaternionPartitionFunction.twisted_ne_untwisted` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionPartitionFunction.twisted_ne_untwisted :
+    ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZ ObeliskV6.Bridges.QuaternionFourClass.om
+        ObeliskV6.Bridges.QuaternionClass.cyc ObeliskV6.Bridges.QuaternionPartitionFunction.homsG ≠
+      ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZ
+        (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.QuaternionFourClass.G) => 0) ObeliskV6.Bridges.QuaternionClass.cyc
+        ObeliskV6.Bridges.QuaternionPartitionFunction.homsG
+  ```
+- `ObeliskV6.Bridges.QuaternionPartitionFunction.partition_S1_RP3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionPartitionFunction.partition_S1_RP3 :
+    (ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZRP3
+          fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.QuaternionFourClass.G) => 0) =
+        64 ∧
+      ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZRP3 ObeliskV6.Bridges.QuaternionFourClass.om = 64 ∧
+        ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZRP3 ObeliskV6.Bridges.QuaternionFourClass.xa3 = 32
   ```
 
 ## Analysis
