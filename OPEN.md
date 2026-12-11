@@ -2575,13 +2575,17 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   (`SpannedBy3`), Décoppet 5.3.9 and his Rem. 5.3.5: the `Q₈`-extension exists; `C` is not Morita
   trivial while every abelian sub-2-category is; the centres differ; `ω` is the unique blind twist
   and is forced by the nappe-wall reduction. `swap_extends`: the swap preserves `ω` and `ω` extends.
-  **Next:** the fusion lane's partition function `Z = 16` against `40` on `S¹ × S³/Q₈`, as an
-  unconditional field once it lands.
+  `theories_differ`: `Z(S¹ × S³/Q₈)` is `16` with `ω` and `40` without (`QuaternionPartitionFunction`),
+  so the theories differ unconditionally; Rem. 5.3.5 is kept only for inequivalence of the centres.
 - **The twist extends over the swap** (`Bridges.OmegaExtension`). `Gt = (Q₈ ⋊ ⟨s⟩) × ⟨nappe⟩`
   (`Gt_split`). An explicit `ℤ/2` 3-cocycle `c̄` on `Q₈ ⋊ ⟨s⟩` (a 4096-bit table) restricts to
   `x ∪ x ∪ y + δη` on `Q₈` (`cbar_cocycle`, `cbar_restricts`). So `Ω = c̄ ∪ a` is a 4-cocycle on
   `Gt` (`Omega_cocycle`) restricting to `ω + δ(η ∪ a)` (`Omega_restricts`, `Omega_extends`). The
-  obstruction in `H²(ℤ/2; H³)` vanishes. **Next:** the odd sector `Mod(Vect^ξ_N)` and its fusion,
+  obstruction in `H²(ℤ/2; H³)` vanishes. With the swap the anomaly becomes visible to abelian probes
+  that contain an odd element: on `Gt`, `Z(S¹ × S³/Q₈)` is `52` untwisted and `19` with `Ω`, and the
+  order-4 classes of `Q₈ × ℤ/2` drop out because their centralizers meet the swap sector (the fusion
+  lane, `research/abelian-blind-twist/swap_partition.py`; `19` for every extension in the span it
+  tested). **Next:** the odd sector `Mod(Vect^ξ_N)` and its fusion,
   quoting Décoppet–Yu Cor. 5.1.6.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is

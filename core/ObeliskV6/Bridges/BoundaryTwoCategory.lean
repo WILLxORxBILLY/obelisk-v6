@@ -1,6 +1,7 @@
 import ObeliskV6.Bridges.QuaternionFieldAnomaly
 import ObeliskV6.Bridges.QuaternionDomainWall
 import ObeliskV6.Bridges.OmegaExtension
+import ObeliskV6.Bridges.QuaternionPartitionFunction
 import ObeliskV6.Bridges.QuaternionSETBoundaries
 import ObeliskV6.Bridges.KummerAnomaly
 import ObeliskV6.Bridges.QuaternionSandwich
@@ -57,6 +58,10 @@ identifications this join chooses. The properties of `C` are proved, or cited as
     abelian-blind twist;
   * such a class whose reduction to the nappe's wall pairs to a non-integer is `ω`: the twist is
     forced by the boundary anomaly.
+* **The theories differ, unconditionally** (`theories_differ`). The Dijkgraaf–Witten partition
+  function on `S¹ × S³/Q₈` is `Z_ω = 16` and `Z_0 = 40` (`QuaternionPartitionFunction`). This rests
+  only on reading that sum as Dijkgraaf–Witten's `Z`. Décoppet's Rem. 5.3.5 is still needed, but only
+  for the stronger claim that the two Drinfeld centres are inequivalent as braided 2-categories.
 * **Boundaries**, stated in their modules:
   * subgroup type, `QuaternionBoundaries`: `(Q₈, 0)` and `(Q₈, β)` agree on every abelian probe,
     and under `ω` the nappe glues them (`slant_om`, `twisted_pairings`);
@@ -175,5 +180,14 @@ theorem swap_extends :
     ∧ TrivialOn gmul univ (half4 SwapExtension.omMove)
     ∧ TrivialOn gmul univ (half4 OmegaExtension.OmegaMinus) :=
   ⟨SwapExtension.sigma_aut.1, SwapExtension.sigma_preserves_omega, OmegaExtension.Omega_extends⟩
+
+/-- **The twisted and untwisted theories differ:** `16 · Z(S¹ × S³/Q₈)` is `256` with `ω` and `640`
+without, so `Z_ω = 16 ≠ 40 = Z_0`. -/
+theorem theories_differ :
+    QuaternionPartitionFunction.sixteenZ om QuaternionClass.cyc QuaternionPartitionFunction.homsG
+        = 256 ∧
+      QuaternionPartitionFunction.sixteenZ (fun _ _ _ _ => 0) QuaternionClass.cyc
+        QuaternionPartitionFunction.homsG = 640 :=
+  ⟨QuaternionPartitionFunction.partition_S1_S3Q8.2.1, QuaternionPartitionFunction.partition_S1_S3Q8.1⟩
 
 end ObeliskV6.Bridges.BoundaryTwoCategory
