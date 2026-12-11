@@ -360,6 +360,7 @@ import Guardrails.ObeliskV6.Bridges.QuaternionShaThree
 import Guardrails.ObeliskV6.Bridges.QuaternionStateSpace
 import Guardrails.ObeliskV6.Bridges.ReadingDivides
 import Guardrails.ObeliskV6.Bridges.ReadingShadow
+import Guardrails.ObeliskV6.Bridges.RefinementTable
 import Guardrails.ObeliskV6.Bridges.RelationalCoordinate
 import Guardrails.ObeliskV6.Bridges.SeamClasses
 import Guardrails.ObeliskV6.Bridges.SelfDualHolonomy
