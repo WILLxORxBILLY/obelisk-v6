@@ -460,3 +460,5 @@ import ObeliskV6.Bridges.KramersWannierSeamsN
 import ObeliskV6.Bridges.RelationalCoordinateN
 import ObeliskV6.Bridges.MirrorFluxMajoranaJoin
 import ObeliskV6.Bridges.PairingAdaptiveProtocol
+import ObeliskV6.Bridges.PairingHorizontalGluing
+import ObeliskV6.Bridges.SwapConeBoundaries

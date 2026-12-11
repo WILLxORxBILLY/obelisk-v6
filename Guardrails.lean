@@ -493,6 +493,7 @@ import Guardrails.ObeliskV6.Bridges.PairingDiagramVacuum
 import Guardrails.ObeliskV6.Bridges.PairingGram
 import Guardrails.ObeliskV6.Bridges.PairingGramRecursion
 import Guardrails.ObeliskV6.Bridges.PairingGramStep
+import Guardrails.ObeliskV6.Bridges.PairingHorizontalGluing
 import Guardrails.ObeliskV6.Bridges.PairingIntervalLists
 import Guardrails.ObeliskV6.Bridges.PairingIntervalReduction
 import Guardrails.ObeliskV6.Bridges.PairingIntervalStates
@@ -555,6 +556,7 @@ import Guardrails.ObeliskV6.Bridges.SpinFactor
 import Guardrails.ObeliskV6.Bridges.SpinorTwoForms
 import Guardrails.ObeliskV6.Bridges.SquareFoundationJoin
 import Guardrails.ObeliskV6.Bridges.StarConformal
+import Guardrails.ObeliskV6.Bridges.SwapConeBoundaries
 import Guardrails.ObeliskV6.Bridges.SwapExtension
 import Guardrails.ObeliskV6.Bridges.SwapFusion
 import Guardrails.ObeliskV6.Bridges.SwapGappedBoundaries

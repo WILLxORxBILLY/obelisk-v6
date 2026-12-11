@@ -526,3 +526,5 @@ import ObeliskV6.Bridges.MirrorFluxMajoranaJoin
 import ObeliskV6.Bridges.PairingAdaptiveProtocol
 import ObeliskV6.Analysis.TunnellingHilbert
 import ObeliskV6.Analysis.HermitianHilbert
+import ObeliskV6.Bridges.PairingHorizontalGluing
+import ObeliskV6.Bridges.SwapConeBoundaries
