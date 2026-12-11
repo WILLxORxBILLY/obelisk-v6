@@ -1,6 +1,6 @@
 import Obelisk.Readings.Ceiling
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Sandwich/Spectator.lean`, branch `claude/project-thread-b0eazd` (v5 PR #70, open). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. The sandwich foundation's spectator theorems. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Sandwich/Spectator.lean`, branch `claude/project-thread-b0eazd` (v5 PR #70, open). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds a product state-space coupling (`K × V`) to the discrete-time driven system `Sys` of `Readings.Ceiling`: the spectator theorems. -/
 
 /-!
 # The spectator lemma: what v5's single-port ceiling is in the sandwich reading

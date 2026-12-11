@@ -2,8 +2,11 @@ import Obelisk.Readings.Pairing.PairingIsingDiagramEvaluation
 import Obelisk.Readings.Pairing.PairingIsingPathRelations
 
 /-!
-# Composition-preserving action of planar diagrams in every charge sector
+# Reading: composition-preserving action of planar diagrams in every charge sector
 
+Lean core only. **This file adds nothing beyond `PairingIsingDiagramSyntax` and
+`PairingIsingDiagramEvaluation`:** it proves that the added linear evaluation map on `A₃`
+charge-sector path vectors descends to the syntactic planar cup-cap quotient.
 The positioned path maps satisfy every generator of the syntactic relation
 in PairingIsingDiagramSyntax. Evaluation therefore descends to its quotient,
 independently of the chosen cup-cap expression, and preserves identity,

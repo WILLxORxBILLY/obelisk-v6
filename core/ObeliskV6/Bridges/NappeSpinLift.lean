@@ -23,7 +23,8 @@ blade multiplication with `eᵢ² = −1`, `eᵢeⱼ = −eⱼeᵢ`) and `NappeC
      while keeping `Q₈`'s central `−1 = (−1, 0)` (which conjugates every `eᵢ` to `+eᵢ`) distinct
      from `Ω = (1, 15)` (which conjugates every `eᵢ` to `−eᵢ`).
 
-**Scope.** Conditional on the tangent realization of the nappe as `−I` on `(m₁, m₂, δ₁, δ₂)`
+**Stated choice (`NappeChoice` tangent realization + `Cl(0, 4)` blade identification `t ↦ Ω`):**
+conditional on the tangent realization of the nappe as `−I` on `(m₁, m₂, δ₁, δ₂)`
 (`NappeChoice`), this constructs the independent `Q₈ × C₂` spin group concretely inside `Cl(0, 4)`.
 It does not automatically identify a form's sign ambiguity with that tangent action or select a
 nontrivial 4-cocycle twist.

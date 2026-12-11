@@ -5,6 +5,8 @@ import ObeliskV6.Bridges.PairingPlanarIdeal
 /-!
 # Bending arbitrary rectangular morphisms to vacuum morphisms
 
+Lean core only. **Stated choice:** left-cup bending bijection between rectangular `(n, m)` planar diagrams and vacuum `(0, n + m)` diagrams in the presentation of `PairingIsingDiagramSyntax`.
+
 One leading input can be moved to the output by adding a cup. The inverse
 uses a cap. Their identities follow from syntactic naturality and snakes,
 independently of the path action. Induction on the input count then transports

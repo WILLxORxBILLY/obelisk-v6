@@ -5,6 +5,8 @@ import ObeliskV6.Bridges.PairingPlanarUniversal
 /-!
 # All-size planar completeness of the Ising path action
 
+Lean core only. **Forced completeness theorem (no new choice beyond `PairingIsingDiagramAction` and `PairingPlanarIdeal`):** kernel of the all-sector `A₃` path action equals the `f₃` planar ideal.
+
 For every pair of endpoint counts, two diagrams have the same action in all
 charge sectors exactly when their difference belongs to the independently
 generated planar f3 ideal. The vacuum kernel theorem is proved by syntactic

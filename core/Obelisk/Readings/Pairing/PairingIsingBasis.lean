@@ -1,9 +1,11 @@
 import Obelisk.Readings.Pairing.PairingIsingEndpoints
 
 /-!
-# Explicit all-size interval cup states and their coordinate basis
+# Reading: explicit all-size interval cup states and their coordinate basis
 
-Core-only source checked with Lean 4.36 in the standalone core package.
+Lean core only. **This file adds one thing the invariants do not give:** the `2^n`-element family
+of `Scalar`-valued interval-cup states on the Boolean cube (`BitWord n` internal even-height words)
+together with its invertible synthesis and analysis linear transforms.
 
 A BitWord n records the internal even heights of an A3 vacuum path on
 2*(n+1) endpoints. The interval states start with the single-cup coefficient

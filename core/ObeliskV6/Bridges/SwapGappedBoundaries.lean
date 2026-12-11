@@ -4,7 +4,7 @@ import ObeliskV6.Bridges.MirrorGappedBoundaries
 /-!
 # Gapped boundaries of the swap-extended boundary 2-category: `Ω` on all 54 subgroups of `Gt`
 
-Lean core only. Lifts `Bridges.MirrorGappedBoundaries` (the anomaly of `π̃` on the ten subgroups of
+Lean core only. **Forced subgroup anomaly classification under the stated `Gt` extension (`SwapExtension`, `OmegaExtension`):** lifts `Bridges.MirrorGappedBoundaries` (the anomaly of `π̃` on the ten subgroups of
 `D₈`) across the quotient `SwapExtension.to_mirror : Gt → D₈`, kernel `N = ⟨−1, nappe⟩`, to the
 32-element group `Gt = (Q₈ × ⟨nappe⟩) ⋊ ⟨s⟩` with the 4-cocycle `Ω/2` of
 `Bridges.OmegaExtension` (`OmegaExtension.Omega`, the twist `SwapTwist.Om 0`).

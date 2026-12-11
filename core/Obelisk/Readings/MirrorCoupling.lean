@@ -1,5 +1,5 @@
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/MirrorCoupling.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Operator-identity certificates for a coupling across the mirror (here `ρ` is a distance to `A`, not a touching ratio). -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/MirrorCoupling.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds second-order radial-angular differential symbols and boundary Cauchy-flux shears at radial distance `ρ` from `A` (not a touching ratio). -/
 /-! Core-Lean certificates for the mirror-as-unitary computation (no Mathlib).
 
 1. Monomial certificate of  U Δ_E U* = Δ_I + (X⁻² − Y⁻²)(∂θ² + 1/4).

@@ -4,7 +4,8 @@ import ObeliskV6.Bridges.PairingIsingGram
 /-!
 # Finite linear combinations of actual loop pairings
 
-Finite lists represent formal sums of valid noncrossing partner lists. The
+Lean core only. **Forced bilinear extension of the stated `PairingOperationalJoin` choice:** finite
+lists represent formal `Scalar`-linear combinations of valid noncrossing partner lists. The
 loop form is defined directly from the executable loop count and then proved
 equal to the coordinate form by bilinearity. No realization-kernel quotient
 or nondegeneracy conclusion is built into either definition.

@@ -4,7 +4,7 @@ import ObeliskV6.Bridges.PairingCapSurgery
 /-!
 # Coordinate evaluation of the concrete pairing paths
 
-Core-only bridge from the Boolean path coordinates to the height constraints
+Lean core only. Join from the Boolean path coordinates to the height constraints
 used by raw matching surgery. The normalization and path choice are those in
 PairingOperationalJoin; no Gram identity is assumed here.
 -/

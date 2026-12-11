@@ -3,6 +3,8 @@ import Obelisk.Readings.Pairing.PairingIsingDiagramAction
 /-!
 # Adding an exterior identity strand
 
+Lean core only. **Stated choice:** left and right exterior identity-strand padding endofunctors on `PairingIsingDiagramSyntax`.
+
 Left and right padding are defined on the independent cup-cap syntax. Both
 preserve its defining relations. Left padding also agrees with restriction
 to each initial edge of the concrete charge-path action.

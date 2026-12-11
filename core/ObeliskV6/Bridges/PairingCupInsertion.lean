@@ -3,6 +3,8 @@ import ObeliskV6.Bridges.PairingIntervalLists
 /-!
 # Raw cup insertion identities
 
+Lean core only. **Forced given the stated `2m`-endpoint convention of `PairingGram`:** raw cup deletion and reinsertion identities on executable partner lists.
+
 These statements concern the executable partner lists themselves. Removing
 an existing adjacent cup and reinserting it is exact; disjoint insertions
 commute with their required index shift. No operator equality is used.

@@ -1,6 +1,6 @@
 import Obelisk.Readings.Obstructions
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/MeridianSymmetry.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Linear maps of the signed meridian plane: the order-8 reflection group, its subgroups, cosets and normalizer. Order and linear algebra only; it is a reading because it imports `Obstructions`. Its words for cosets ("wall", "apex", "axial") are v5's labels. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/MeridianSymmetry.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Linear maps of the signed meridian plane: the order-8 reflection group, its subgroups, cosets and normalizer. Adds linear reflections of the signed meridian plane and inherits the weight/metric declarations of `Readings.Obstructions`. Its words for cosets ("wall", "apex", "axial") are v5's labels. -/
 
 /-!
 # The square in the signed meridian

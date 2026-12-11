@@ -1,9 +1,11 @@
 import Obelisk.Pairs
 
 /-!
-# Pairing information with no label: the setpoint counterexample
+# Reading: pairing information with no label — the setpoint counterexample
 
-Lean core only. Uses order and equality of setpoint depths; no fusion table, dual or label.
+Lean core only. **This file adds one thing the invariants do not give:** finite multi-cell
+preparations as lists of cells together with their multiset of radial and vertical setpoint records
+(using only order and equality of depths; no fusion table, dual or label).
 
 **What this file proves.** Take four depths `0 < a < b < c < d ≤ 1` on one meridian. The two
 preparations `P = {(a, c), (b, d)}` and `Q = {(a, d), (b, c)}` are both admissible

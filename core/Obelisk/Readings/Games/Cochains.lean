@@ -2,9 +2,10 @@ import Obelisk.Readings.IntervalCochains
 import Obelisk.Readings.Games.Split
 
 /-!
-# Games on the boundary's intervals: the cyclic part is the cohomology obstruction
+# Reading: games on the boundary's intervals — the cyclic part is the cohomology obstruction
 
-Lean core only. Join of `Obelisk.Readings.Games.Split` with `Obelisk.Readings.IntervalCochains`.
+Lean core only. Adds nothing beyond the payoff tables of `Obelisk.Readings.Games.Split` and the
+interval 1-cochain complex of `Obelisk.Readings.IntervalCochains`, joining the two readings.
 Read a game table on `n` strategies as a 1-cochain on the simplex of `n` points
 (`IntervalCochains`: tables on the boundary's points are 1-cochains, gradients are coboundaries).
 

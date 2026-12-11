@@ -1,6 +1,6 @@
 import Obelisk.Geometry
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/PermanentCone.lean`, branch `claude/project-thread-m20e8n` (no PR). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Level sets of the permanent near `J`. It shares the 2×2 identity with `Readings.PermanentCone` and adds the `n = 3` expansion, the `σ₂` identity for `n = 3`, the real level-space bound and the complex centred line. Its "45°" wording is v5's; here the cone is `det = 0` of the block (`Readings.MatrixChart`). -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/PermanentCone.lean`, branch `claude/project-thread-m20e8n` (no PR). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds `2 × 2` and `3 × 3` matrix permanents and second elementary symmetric polynomials `σ₂` near the all-ones matrix `J`: level sets of the permanent. It shares the 2×2 identity with `Readings.PermanentCone` and adds the `n = 3` expansion, the `σ₂` identity for `n = 3`, the real level-space bound and the complex centred line. Its "45°" wording is v5's; here the cone is `det = 0` of the block (`Readings.MatrixChart`). -/
 
 /-!
 # The permanent's level cone at the all-ones matrix

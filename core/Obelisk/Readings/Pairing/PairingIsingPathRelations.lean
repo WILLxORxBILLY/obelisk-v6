@@ -1,9 +1,11 @@
 import Obelisk.Readings.Pairing.PairingIsingPathMaps
 
 /-!
-# Planar cup and cap relations in every charge sector
+# Reading: planar cup and cap relations in every charge sector
 
-The relations below are actual equalities of the concrete A3 path maps.
+Lean core only. **This file adds nothing beyond `PairingIsingPathMaps`:** it proves planar loop,
+snake, and disjoint-interchange identities for the positioned `A₃` path operators declared there.
+The relations below are actual equalities of the concrete `A₃` path maps.
 They include loops, both snake cancellations, and every disjoint interchange.
 Thus they can be used to interpret a syntactically presented planar diagram
 category without defining its diagram relations by equality of operators.

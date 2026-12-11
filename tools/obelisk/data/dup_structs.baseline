@@ -2,6 +2,9 @@
 # <structure name><tab><distinct modules defining `structure <name>`>
 Cell	5
 Dir	2
+Law	2
+Matching	2
+Model	2
 Op	5
 PointedDatum	2
 Ratio	7

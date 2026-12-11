@@ -1,6 +1,6 @@
 import Obelisk.Geometry
 
-/-! **Carried into v6** from an uncommitted Codex worktree on the owner's Mac (`codex/clifford-cone`, based on obelisk-v5 `380bafd`; path there `Obelisk/Bridges/CliffordCube.lean`). It was never committed or built there. Proofs unchanged. Archived copy: obelisk-v5 branch `archive/mac-codex-researchpass-20261207`. -/
+/-! **Carried into v6** from an uncommitted Codex worktree on the owner's Mac (`codex/clifford-cone`, based on obelisk-v5 `380bafd`; path there `Obelisk/Bridges/CliffordCube.lean`). It was never committed or built there. Proofs unchanged. Archived copy: obelisk-v5 branch `archive/mac-codex-researchpass-20261207`. Adds weighted signed hypercube (Huang) matrices and the Boolean-cube inner product. -/
 
 /-!
 # Weighted Huang matrices on the n-cube

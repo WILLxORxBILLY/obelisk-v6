@@ -1,6 +1,6 @@
 import Init
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/BandIdentity.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Generic strip identity, including the remixed bracket. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/BandIdentity.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds a scalar amplitude channel and squared-power readout on three driven strips: generic strip identity, including the remixed bracket. -/
 
 /-! Algebra of a common scalar return from three disjoint driven strips.
 The interval returns and the squared-amplitude instrument are hypotheses

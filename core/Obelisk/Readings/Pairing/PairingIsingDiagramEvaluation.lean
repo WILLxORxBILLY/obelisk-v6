@@ -2,9 +2,12 @@ import Obelisk.Readings.Pairing.PairingIsingDiagramSyntax
 import Obelisk.Readings.Pairing.PairingIsingPathMaps
 
 /-!
-# Exact evaluation of diagram expressions on charge-sector paths
+# Reading: exact evaluation of diagram expressions on charge-sector paths
 
-Every term n -> m acts on paths from a to b, for all external charges a,b.
+Lean core only. **This file adds one thing the invariants do not give:** the linear evaluation map
+sending syntactic planar cup-cap diagram expressions (`PairingIsingDiagramSyntax`) to operators on
+`A₃` charge-sector path vectors (`PairingIsingPathMaps`). Every term `n -> m` acts on paths from `a`
+to `b`, for all external charges `a, b`.
 Evaluation uses the concrete positioned cups and caps and is linear in the
 input vector. Soundness for the syntactic planar relations is a separate
 theorem in PairingIsingDiagramAction.

@@ -3,9 +3,11 @@ import Obelisk.Readings.Pairing.PairingIsingPathCoordinates
 import Obelisk.Readings.Pairing.PairingIsingCoordinates
 
 /-!
-# Every cup position in the Boolean path coordinates
+# Reading: every cup position in the Boolean path coordinates
 
-The endpoint charges are arbitrary outer charges. Odd cups insert a free bit;
+Lean core only. **This file adds nothing beyond `PairingIsingPathMaps` and
+`PairingIsingPathCoordinates`:** it expresses every positioned `A₃` charge-sector cup in the
+Boolean path coordinates declared there. The endpoint charges are arbitrary outer charges. Odd cups insert a free bit;
 even cups repeat the outer charge at their anchor and multiply by delta.
 The terminal even cup repeats the fixed right endpoint charge.
 -/

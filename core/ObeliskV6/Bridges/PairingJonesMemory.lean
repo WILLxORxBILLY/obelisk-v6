@@ -7,6 +7,8 @@ import Init.Grind.Ordered.Field
 /-!
 # Jones positivity and the two-channel memory invariant
 
+Lean core only. **Stated choice:** transports `Cited.JonesIndex` through the two-channel loop identification `c = 2 / d² − 1`, `𝓘 = 4 / d²` (`Bridges.ChannelMemory`) over an ordered field.
+
 The external Jones classification is an explicit Cited hypothesis. The
 transport from its index range to the memory range is proved here. The Ising
 all-size positivity witness is proved from the existing exact Gram factorization

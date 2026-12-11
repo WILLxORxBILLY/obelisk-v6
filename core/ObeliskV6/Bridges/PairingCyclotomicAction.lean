@@ -4,6 +4,8 @@ import Obelisk.Readings.Pairing.PairingIsingDiagramAction
 /-!
 # Extension of the exact diagram action to the bracket coefficient algebra
 
+Lean core only. **Stated choice:** componentwise extension of the `Scalar`-linear `A₃` path action to the eight-dimensional Kauffman bracket coefficient ring of `PairingIsingCyclotomic`.
+
 Every scalar-linear path operator extends componentwise through the two
 quadratic extensions. This preserves composition and the original relations,
 and makes the extended operators linear over the full bracket algebra.

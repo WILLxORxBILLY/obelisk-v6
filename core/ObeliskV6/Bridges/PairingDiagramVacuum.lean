@@ -3,6 +3,8 @@ import ObeliskV6.Bridges.PairingDiagramLinear
 /-!
 # Syntactic normalization of arbitrary vacuum terms
 
+Lean core only. **Forced normal-ordering reduction (no new choice):** cap-before-cup reduction of vacuum terms in `PairingIsingDiagramSyntax` using only loop, snake, and disjoint moves.
+
 Cap/cup normal ordering uses only bubbles, snakes, and the disjoint planar
 moves. Thus general terms out of zero reduce to finite sums of cup words,
 before imposing any Ising kernel relation or using any representation.

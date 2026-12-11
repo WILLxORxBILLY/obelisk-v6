@@ -4,7 +4,8 @@ import Obelisk.Readings.Pairing.PairingIsingCoordinates
 /-!
 # Arbitrary-position insertion of the concrete Ising paths
 
-The ordered Boolean coordinate insertion is identified with a detour in the
+Lean core only. **Stated choice:** under the path-height encoding chosen in
+`PairingOperationalJoin`, ordered Boolean coordinate insertion is identified with a detour in the
 actual `PairingOperationalJoin.pathHeight` function. These are coordinate
 identities; no Gram statement is assumed.
 -/

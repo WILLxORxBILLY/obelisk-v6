@@ -1,6 +1,6 @@
 import Obelisk.Readings.Obstructions
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/MirrorQuotient.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Linear readings on mirror orbits. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/MirrorQuotient.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds signed site-transfer lists and linear test functionals inherited from `Readings.Obstructions`: factorization through swap-partner orbits. -/
 
 /-!
 # Linear readings on mirror orbits

@@ -1,9 +1,11 @@
 import Obelisk.Readings.Pairing.PairingIsingScalar
 
 /-!
-# A linear planar cup-cap presentation
+# Reading: a linear planar cup-cap presentation
 
-Objects are natural endpoint counts. Terms are built from identity strands,
+Lean core only. **This file adds one thing the invariants do not give:** the free `Scalar`-linear
+planar cup-cap diagram syntax on endpoint counts and its syntactic Temperley–Lieb quotient category
+at loop weight `δ` (`δ² = 2`). Objects are natural endpoint counts. Terms are built from identity strands,
 positioned cups and caps, vertical composition, and exact linear combinations.
 The relation is generated syntactically by the linear category laws, circle
 evaluation at delta, the two straightening laws, and the four disjoint moves.

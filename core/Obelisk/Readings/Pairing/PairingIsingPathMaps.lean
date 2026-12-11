@@ -1,9 +1,11 @@
 import Obelisk.Readings.Pairing.PairingIsingCharges
 
 /-!
-# Cups and caps on every endpoint-charge sector
+# Reading: cups and caps on every endpoint-charge sector
 
-Vectors are exact Scalar-valued functions on finite A3 paths with both endpoint
+Lean core only. **This file adds one thing the invariants do not give:** positioned cup and cap
+linear operators over `Scalar` acting on finite `A₃` charge-sector path vectors with both endpoint
+charges retained. Vectors are exact `Scalar`-valued functions on finite `A₃` paths with both endpoint
 charges retained. A cup inserts a two-step return at any path vertex; a cap
 sums over its intermediate charge. The coefficients depend on the anchor
 charge and use only delta and its exact inverse. These maps preserve both

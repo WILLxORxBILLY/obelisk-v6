@@ -3,7 +3,9 @@ import ObeliskV6.Bridges.ChannelMemory
 /-!
 # The channel-memory invariant over a characteristic-zero field
 
-Lean core only. This is the scalar extension of `Information.MemoryInvariant`
+Lean core only. **Forced scalar extension (no new choice):** extends the stated two-channel anticommutator identification of `Bridges.ChannelMemory` from `ℚ` to any characteristic-zero field.
+
+This is the scalar extension of `Information.MemoryInvariant`
 and `ChannelMemory` from rational entries to an arbitrary characteristic-zero
 field. It uses the same `HarmonicQuadruple.M2` matrices and the same coordinate
 determinant, trace, commutator, and duality equations. The rational
@@ -13,7 +15,7 @@ For traceless involutions the actual matrix invariant
 `tr([X,Z]²) / (2 det(Z-X))` is `2 (1 + tr(XZ)/2)` away from overlap one.
 The pairing anticommutator consequently gives `4/(d*d)` whenever `d ≠ 0`
 and the two-channel parameter is nondegenerate (`d*d ≠ 1`). No positivity,
-Jones theorem, or analytic assumptions enter this algebraic bridge.
+Jones theorem, or analytic assumptions enter this algebraic join.
 -/
 
 namespace ObeliskV6.Bridges.PairingChannelMemory

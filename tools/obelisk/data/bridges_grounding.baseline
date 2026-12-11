@@ -17,6 +17,7 @@ ObeliskV6.Bridges.LiftVariation
 ObeliskV6.Bridges.Majority
 ObeliskV6.Bridges.PairingCapLoops
 ObeliskV6.Bridges.PairingCapSurgery
+ObeliskV6.Bridges.PairingChannelMemory
 ObeliskV6.Bridges.PairingGram
 ObeliskV6.Bridges.PairingLoopSemantics
 ObeliskV6.Bridges.PlanarCode
@@ -24,6 +25,7 @@ ObeliskV6.Bridges.QuaternionBoundaries
 ObeliskV6.Bridges.QuaternionClass
 ObeliskV6.Bridges.QuaternionDomainWall
 ObeliskV6.Bridges.QuaternionFieldAnomaly
+ObeliskV6.Bridges.QuaternionFiveClass
 ObeliskV6.Bridges.QuaternionFourClass
 ObeliskV6.Bridges.QuaternionPartitionFunction
 ObeliskV6.Bridges.QuaternionSETBoundaries

@@ -1,6 +1,6 @@
 import Obelisk.Readings.FiniteTransport
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Counterexamples.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Witnesses for the transport law: pooled means that do not separate. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Counterexamples.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds concrete finite volume and conductance assignments to the transport law of `Readings.FiniteTransport`: witnesses where pooled means do not separate. -/
 
 /-!
 # Exact finite witnesses for the limits of pooled readings

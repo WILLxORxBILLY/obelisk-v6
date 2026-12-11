@@ -1,9 +1,11 @@
 import Obelisk.Readings.Pairing.PairingIsingScalar
 
 /-!
-# All three A3 endpoint charges
+# Reading: all three A3 endpoint charges
 
-Paths carry their length and both endpoint charges in their type. The cup
+Lean core only. **This file adds one thing the invariants do not give:** the three `A₃` fusion
+endpoint charges (`1, σ, ψ`), typed alternating `A₃` charge paths, and local `ℚ[δ]` cup and cap
+transition weights. Paths carry their length and both endpoint charges in their type. The cup
 and cap coefficients are exact elements of Q[delta]. Their neighboring
 products give the two zigzags; summing a closed backtrack gives delta.
 -/

@@ -2,7 +2,7 @@ import Obelisk.Readings.Walk
 
 /-! **Carried into v6** from the folder `obelisk-2031-research-2026-12-05` (`ReturnedArrival.lean`,
 5–6 December 2026), which was in no repository. Proof unchanged; the import now points to
-`Obelisk.Readings.Walk`, and the trailing `#print axioms` line is replaced by the guard. -/
+`Obelisk.Readings.Walk`, and the trailing `#print axioms` line is replaced by the guard. Adds nothing beyond the two-heading walk and bin-arrival law of `Obelisk.Readings.Walk`. -/
 
 /-!
 # The returned arrival at the first occupied bin (a reading of the step walk)

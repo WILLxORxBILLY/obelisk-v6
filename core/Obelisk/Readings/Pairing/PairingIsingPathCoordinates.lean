@@ -2,9 +2,11 @@ import Obelisk.Readings.Pairing.PairingIsingCharges
 import Obelisk.Readings.Pairing.PairingIsingBasis
 
 /-!
-# Boolean coordinates for the endpoint-charge sectors
+# Reading: Boolean coordinates for the endpoint-charge sectors
 
-Every A3 path starting at an outer charge alternates through sigma. Each
+Lean core only. **This file adds one thing the invariants do not give:** explicit two-sided
+Boolean-cube coordinate codecs for the typed `A₃` endpoint-charge path spaces of
+`PairingIsingCharges`. Every `A₃` path starting at an outer charge alternates through `sigma`. Each
 internal outer charge is one Boolean choice. These codecs give explicit
 two-sided inverses, including the previously used vacuum Cube n space.
 -/

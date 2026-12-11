@@ -4,7 +4,9 @@ import ObeliskV6.Bridges.PairingIsingLinear
 /-!
 # Exact rank and radical of the all-size Ising loop Gram form
 
-Core-only constructive linear algebra over Scalar = Q[delta], delta^2 = 2.
+Lean core only. **Forced rank and radical over the chosen coefficient ring `Scalar = ℚ[δ]`
+(`δ² = 2`) and `PairingOperationalJoin` coordinates:** constructive linear algebra without Mathlib
+`finrank`.
 The index n means n+1 cells, hence 2*(n+1) endpoints. The actual interval
 pairings form a free basis of the loop-row space, indexed by the complete,
 duplicate-free list Basis.words n of length 2^n. This is an explicit rank

@@ -5,6 +5,8 @@ import ObeliskV6.Bridges.PairingPlanarIdeal
 /-!
 # All-size Ising Kauffman braiding
 
+Lean core only. **Stated choice:** Kauffman bracket crossing `σ_i = a I + a⁻¹ e_i` at `a² = ζ₈³` (`−a² − a⁻² = δ`) acting on all `A₃` charge-sector path spaces.
+
 The exact bracket generators act on every A3 charge-sector path space after
 the proved cyclotomic scalar extension. Reidemeister II, distant commutation,
 and Reidemeister III follow algebraically from the actual all-size TL laws.

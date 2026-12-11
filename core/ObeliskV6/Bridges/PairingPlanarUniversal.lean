@@ -3,6 +3,8 @@ import ObeliskV6.Bridges.PairingPlanarIdeal
 /-!
 # Universal characterization of the planar Jones-Wenzl ideal
 
+Lean core only. **Forced universal property (no new choice):** any monoidal linear quotient of `PairingIsingDiagramSyntax` killing the single three-strand `f₃` element kills `PairingPlanarIdeal`.
+
 Every placed local generator follows from the single three-strand f3 relation
 by exterior identity padding. Consequently EqMod is the least linear planar
 congruence extending Related and imposing f3 = 0. This characterization is

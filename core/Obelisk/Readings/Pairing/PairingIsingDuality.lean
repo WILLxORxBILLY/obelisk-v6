@@ -1,9 +1,12 @@
 import Obelisk.Readings.Pairing.PairingIsingBasis
 
 /-!
-# Exact coordinate duality for the Ising pairing basis
+# Reading: exact coordinate duality for the Ising pairing basis
 
-The level-(n+1) form is the Boolean coordinate dot product multiplied by
+Lean core only. **This file adds one thing the invariants do not give:** the weighted coordinate
+bilinear form `invDelta^(n+1) · dot` on `Cube n → Scalar` and dual coordinate extraction for the
+interval-cup basis of `PairingIsingBasis`. The level-`(n+1)` form is the Boolean coordinate dot
+product multiplied by
 invDelta^(n+1). Its inverse weight is explicit, so nondegeneracy requires
 neither an order nor a field instance. Orthogonality can be tested against
 the interval-state basis because its synthesis map has an explicit inverse.

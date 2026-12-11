@@ -1,6 +1,6 @@
 import Obelisk.Geometry
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/EdgeParity.lean`, branch `codex/edge-parity` (commit `33c7ae6`, 5 December 2026; pushed to GitHub 7 December). Proofs unchanged. Not reviewed in v5. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/EdgeParity.lean`, branch `codex/edge-parity` (commit `33c7ae6`, 5 December 2026; pushed to GitHub 7 December). Proofs unchanged. Not reviewed in v5. Adds a graph-walk step relation (`Walk`) on bit-cubes and across the field-exchanging swap. -/
 
 /-! Edge parity for walks, with two separate instances: the one-bit cube
 and the geometric mirror on the strict Obelisk domains. -/

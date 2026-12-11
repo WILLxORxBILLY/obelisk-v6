@@ -3,7 +3,6 @@
 ObeliskV6.Bridges.AbelianStokes
 ObeliskV6.Bridges.BranchCharacters
 ObeliskV6.Bridges.CausalCommutator
-ObeliskV6.Bridges.ComparisonTheorem
 ObeliskV6.Bridges.ConeFluxProbes
 ObeliskV6.Bridges.CutHolonomy
 ObeliskV6.Bridges.CycleHolonomy
@@ -49,17 +48,6 @@ ObeliskV6.Bridges.MirrorTwoCategory
 ObeliskV6.Bridges.NullEnergy
 ObeliskV6.Bridges.NullVacuum
 ObeliskV6.Bridges.OddSector
-ObeliskV6.Bridges.PairingCapSurgery
-ObeliskV6.Bridges.PairingCapWeights
-ObeliskV6.Bridges.PairingGramRecursion
-ObeliskV6.Bridges.PairingGramStep
-ObeliskV6.Bridges.PairingIntervalLists
-ObeliskV6.Bridges.PairingIntervalStates
-ObeliskV6.Bridges.PairingIsingLinear
-ObeliskV6.Bridges.PairingIsingRank
-ObeliskV6.Bridges.PairingIsingSectorJoin
-ObeliskV6.Bridges.PairingLoopSemantics
-ObeliskV6.Bridges.PairingPathInsertion
 ObeliskV6.Bridges.PermanentBridge
 ObeliskV6.Bridges.PlanarCode
 ObeliskV6.Bridges.PortStabiliser

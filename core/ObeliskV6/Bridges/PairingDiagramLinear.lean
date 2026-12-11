@@ -3,6 +3,8 @@ import ObeliskV6.Bridges.PairingDiagramNormalForm
 /-!
 # Finite sums in the syntactic planar presentation
 
+Lean core only. **Forced linear normalization (no new choice):** finite-sum identities inside the syntactic planar cup-cap quotient of `PairingIsingDiagramSyntax`.
+
 All normalization identities here use the defining linear relations. The
 lists are finite formal sums; they are not identified through an operator
 representation.

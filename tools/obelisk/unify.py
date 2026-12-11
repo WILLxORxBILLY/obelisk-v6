@@ -4,7 +4,7 @@
                                              or new duplicate `structure` definitions
   python3 -m tools.obelisk unify --write     write the four shrinking baselines from HEAD
 
-Four build-free ratchets (pure source scan, runs inside `scripts/layers.py` and `gate fast`):
+Four build-free ratchets plus two zero-exception header hygiene checks (runs inside `scripts/layers.py` and `gate fast`):
   1. Spine connectivity (`islands.baseline`): every live module of `Obelisk` and `ObeliskV6` must
      lie in the connected component of `Obelisk.Primitives` in the undirected module-import graph,
      unless listed in the shrinking baseline. New orphan modules fail immediately.
@@ -19,6 +19,12 @@ Four build-free ratchets (pure source scan, runs inside `scripts/layers.py` and 
   4. Canonical structures (`dup_structs.baseline`): a `structure <Name>` already defined in a live
      module should be imported (or aliased via `abbrev`), not re-declared as a fresh nominal
      `structure` in another module.
+  5. Reading declared-structure header (`AGENTS.md:58`, `README.md:181`, zero exceptions): every
+     `Obelisk.Readings.*` module must state in its opening `/-! ... -/` header what declared
+     structure it adds (or inherits from an imported reading) beyond `Obelisk/Primitives.lean`.
+  6. Draft/meta-claim hygiene (zero exceptions): live module docblocks must not carry contradictory
+     or stale sandbox claims (`no guard or WALL`, `irrational rational`, `Checked with Lean 4.36 in
+     the standalone core package`).
 """
 import collections, pathlib, re
 
@@ -31,6 +37,19 @@ STRUCT_DECL = re.compile(r"^(?:@\[[^\]]*\]\s*)*(?:(?:protected|noncomputable)\s+
 CHOICE_RE = re.compile(
     r"\b(stated choices?|choices?|chosen|no choices?|without (?:a )?choice|choice-free|"
     r"forced|forces|forcing|dictionary|settles|recovers?|canonical|identifying|bijects?)\b",
+    re.I,
+)
+READING_HEADER_RE = re.compile(
+    r"(#\s*Reading:|Reading:|\*\*Reading[:.]\*\*|\*\*This\s+is\s+a\s+reading\.\*\*|"
+    r"\*\*Declared\s+structure\s+\(why\s+this\s+is\s+a\s+reading\)\.\*\*|"
+    r"\bThis\s+(?:file|module|reading)\s+(?:adds|selects)\b|"
+    r"\*\*What\s+this\s+(?:reading\s+)?adds[:.]\*\*|"
+    r"(?:^|\.\s+)Adds\s+(?:a|an|the|to|squared|nothing|concrete|linear|ring|signed|second-order|weighted|`2)\b)",
+    re.M,
+)
+DRAFT_META_RE = re.compile(
+    r"(no\s+guard\s+or\s+WALL|no\s+guard\s+entry|irrational\s+rational|"
+    r"checked\s+with\s+Lean\s+4\.36\s+in\s+the\s+standalone\s+core\s+package)",
     re.I,
 )
 SANDWICH_LAYERS = {"Sums", "Cocycles", "Forms", "Fusion", "Tables", "Cited"}
@@ -62,6 +81,8 @@ def scan(repo=None):
     dir_imports = {m: set() for m in all_mods}
     adj = collections.defaultdict(set)
     unlabelled_bridges = set()
+    unlabelled_readings = set()
+    draft_meta_hits = []
     struct_mods = collections.defaultdict(set)
 
     for m, f in sorted(mod_files.items()):
@@ -72,10 +93,19 @@ def scan(repo=None):
                 dir_imports[m].add(imp)
                 adj[m].add(imp)
                 adj[imp].add(m)
+        all_docs = DOCBLOCK.findall(raw)
         if m.startswith(f"{config.LAYERED_LIB}.Bridges."):
-            docs = "\n".join(b for b in DOCBLOCK.findall(raw) if "**Carried into v6**" not in b)
+            docs = "\n".join(b for b in all_docs if "**Carried into v6**" not in b)
             if not docs.strip() or not CHOICE_RE.search(docs):
                 unlabelled_bridges.add(m)
+        if m.startswith(f"{config.BASE_LIB}.Readings."):
+            first_doc = all_docs[0] if all_docs else ""
+            if not first_doc.strip() or not READING_HEADER_RE.search(first_doc):
+                unlabelled_readings.add(m)
+        joined_docs = "\n".join(all_docs)
+        hit = DRAFT_META_RE.search(joined_docs)
+        if hit:
+            draft_meta_hits.append((m, hit.group(0)))
         for sname in STRUCT_DECL.findall(cleaned):
             struct_mods[sname].add(m)
 
@@ -113,7 +143,8 @@ def scan(repo=None):
                     q.append(y)
     islands = sorted(all_mods - main_comp)
     return (all_mods, main_comp, islands, sorted(ungrounded_bridges),
-            sorted(unlabelled_bridges), struct_mods, memo)
+            sorted(unlabelled_bridges), struct_mods, memo,
+            sorted(unlabelled_readings), draft_meta_hits)
 
 
 def _read_set(path):
@@ -137,7 +168,7 @@ def _read_counts(path):
 
 def write(repo=None):
     repo = pathlib.Path(repo) if repo else config.REPO
-    all_mods, main_comp, islands, ungrounded, unlabelled, struct_mods, _ = scan(repo)
+    all_mods, main_comp, islands, ungrounded, unlabelled, struct_mods, _, _, _ = scan(repo)
 
     ib = repo / config.ISLANDS_BASELINE
     ib.parent.mkdir(parents=True, exist_ok=True)
@@ -182,7 +213,8 @@ def write(repo=None):
 def check_into(repo, bad):
     """Append any violations to `bad`; return summary line."""
     repo = pathlib.Path(repo) if repo else config.REPO
-    all_mods, main_comp, islands, ungrounded, unlabelled, struct_mods, scan_anc = scan(repo)
+    (all_mods, main_comp, islands, ungrounded, unlabelled,
+     struct_mods, scan_anc, unlabelled_readings, draft_meta_hits) = scan(repo)
 
     ibase = _read_set(repo / config.ISLANDS_BASELINE)
     gbase = _read_set(repo / config.BRIDGES_GROUNDING_BASELINE)
@@ -210,6 +242,14 @@ def check_into(repo, bad):
     for m in new_unlabelled:
         bad.append(f"{m} ({config.source_of(m)}): Bridges module header (`/-! ... -/`) does not "
                    f"state whether the join uses a stated choice or is forced")
+
+    for m in unlabelled_readings:
+        bad.append(f"{m} ({config.source_of(m)}): Readings module opening `/-! ... -/` header "
+                   f"does not state what structure it adds (or inherits) beyond Obelisk/Primitives.lean")
+
+    for m, phrase in draft_meta_hits:
+        bad.append(f"{m} ({config.source_of(m)}): module header contains stale or contradictory "
+                   f"draft text ({phrase!r})")
 
     dup_growth = 0
     for sname, mods in sorted(struct_mods.items()):

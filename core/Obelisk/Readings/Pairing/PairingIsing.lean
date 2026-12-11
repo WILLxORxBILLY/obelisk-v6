@@ -2,9 +2,11 @@ import Std
 import Lean
 
 /-!
-# Rational Ising operators at every finite size
+# Reading: rational Ising operators at every finite size
 
-Lean core only. Concrete rational functions on n Boolean coordinates carry the unnormalized
+Lean core only. **This file adds one thing the invariants do not give:** the unnormalized rational
+Ising operator algebra `T_i = I + S_i` acting on `ℚ`-valued functions on `n` Boolean coordinates.
+Concrete rational functions on `n` Boolean coordinates carry the unnormalized
 Ising generators T = I + S. They obey T_i^2 = 2 T_i, the adjacent sandwich
 T_i T_j T_i = 2 T_i, and distant commutation.
 

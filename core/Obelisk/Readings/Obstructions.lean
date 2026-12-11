@@ -5,7 +5,7 @@ import Obelisk.Readings.Distance
 import Obelisk.Symmetry
 import Obelisk.Readings.Walk
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Obstructions.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Mixed: pooled readings, ring and uniform weights, the half-turn, `inside_stays_inside`, and squared distance to `A` (`Readings.Distance`). Uses a weight and a metric in parts; `relabel` is now `Obelisk.Symmetry.relabel`. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Obstructions.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Mixed: pooled readings, ring and uniform weights, the half-turn, `inside_stays_inside`, and squared distance to `A` (`Readings.Distance`). Adds ring and uniform pooling weights and squared Euclidean distance (`Readings.Distance`) in parts; `relabel` is now `Obelisk.Symmetry.relabel`. -/
 
 /-!
 # What is ruled out, and what each layer adds

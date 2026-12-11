@@ -1,9 +1,11 @@
 import Obelisk.Readings.Pairing.PairingIsingEndpoints
 
 /-!
-# Arbitrary-coordinate insertion and the exact Boolean-cube sum
+# Reading: arbitrary-coordinate insertion and the exact Boolean-cube sum
 
-The coordinate convention is the ordered Boolean cube already used in
+Lean core only. **This file adds one thing the invariants do not give:** arbitrary-slot bit
+insertion and finite summation (`cubeSum`) on the ordered Boolean-cube state space of
+`PairingIsing`. The coordinate convention is the ordered Boolean cube already used in
 PairingIsing. Insertion leaves earlier coordinates fixed and shifts later
 coordinates by one. The finite sum is the existing Endpoint.cubeSum.
 No reindexing or finite-sum identity is assumed.

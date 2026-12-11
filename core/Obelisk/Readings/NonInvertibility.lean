@@ -1,5 +1,5 @@
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Sandwich/NonInvertibility.lean`, branch `claude/project-thread-b0eazd` (v5 PR #70, open). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. The sandwich foundation's non-invertibility theorem. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Sandwich/NonInvertibility.lean`, branch `claude/project-thread-b0eazd` (v5 PR #70, open). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds a rigid fusion-multiplicity table `N a b c` and the four-endpoint TQFT pairing-dimension formula `Σ_c (N^c_{a ā})²`: the sandwich non-invertibility criterion. -/
 /-!
 # Non-invertibility: when a cell's pairing carries information
 

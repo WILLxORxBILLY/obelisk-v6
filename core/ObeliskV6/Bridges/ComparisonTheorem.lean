@@ -3,7 +3,9 @@ import ObeliskV6.Bridges.QuaternionResolution
 /-!
 # Join: the comparison theorem in degree `4`, proved, so `H⁴(Q₈ × ℤ/2; ℚ/ℤ)` needs no citation
 
-Lean core only. Proves `Cited.Comparison.ComparisonH4 mul e` for every finite group (`comparisonH4`),
+Lean core only. **Forced join (no new choice):** the canonical bar-to-resolution comparison chain
+map and contracting homotopy force `Cited.Comparison.ComparisonH4 mul e` for every finite group
+(`comparisonH4`),
 so the cited statement is a theorem, and restates the theorems of `Bridges.QuaternionResolution`
 (`spanned_by_three`, `only_blind`, `forced_twist`, `forced_zero`, `boundary_two_category`) with no
 comparison hypothesis.

@@ -1,9 +1,12 @@
 import Obelisk.Readings.Pairing.PairingIsingScalar
 
 /-!
-# Exact cyclotomic coefficients for the Ising Kauffman bracket
+# Reading: exact cyclotomic coefficients for the Ising Kauffman bracket
 
-The first quadratic extension is Q(delta)[i], with delta²=2 and i²=-1.
+Lean core only. **This file adds one thing the invariants do not give:** the eight-dimensional
+rational cyclotomic bracket algebra adjoining `i` (`i² = −1`) and `a` (`a² = ζ₈³`, `a⁸ = −1`,
+`−a² − a⁻² = δ`) over `Scalar = ℚ[δ]`.
+The first quadratic extension is `Q(delta)[i]`, with `delta² = 2` and `i² = -1`.
 It contains zeta8=(1+i)/delta and zeta8+zeta8⁻¹=delta. The normalized
 Kauffman bracket unit requires a further square root: a²=zeta8³, so a⁸=-1.
 The resulting eight-dimensional rational algebra supplies the exact

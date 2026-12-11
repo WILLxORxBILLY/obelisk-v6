@@ -4,7 +4,8 @@ import ObeliskV6.Bridges.PairingCapSurgery
 /-!
 # Actual interval-cut partner lists
 
-The Boolean word records cuts between consecutive cells. Starting from one
+Lean core only. **Stated choice:** encodes interval pairings by a Boolean word recording cuts
+between consecutive cells in the ordered endpoint labelling of `PairingGram`. Starting from one
 cup, a true bit inserts a cup before the previous matching; a false bit
 inserts a cup just inside its first endpoint. Both are concrete operations
 on the repository's raw partner lists. Inserting a cup preserves validity

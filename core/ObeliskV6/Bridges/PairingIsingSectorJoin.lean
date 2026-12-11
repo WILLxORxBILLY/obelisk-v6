@@ -9,7 +9,9 @@ import Obelisk.Readings.Pairing.PairingIsingDiagramAction
 The all-charge maps retain the nonvacuum sectors lost by a fixed-vacuum
 restriction. At two endpoints the normalized complementary cup-cap map
 vanishes in the vacuum sector and acts as the identity in the psi sector.
-The coordinate joins below identify the original leading-bit operators with
+Lean core only. **Stated choice:** embeds the vacuum Boolean-cube coordinates of
+`PairingIsingEndpoints` into the `(1, σ)` / `(1, 1)` `A₃` endpoint-charge sectors of
+`PairingIsingPathMaps`. The coordinate joins below identify the original leading-bit operators with
 the new maps after retaining both endpoint charges.
 -/
 

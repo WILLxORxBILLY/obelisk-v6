@@ -4,7 +4,8 @@ import ObeliskV6.Bridges.PairingCapSurgery
 /-!
 # The zero/one-cell bases and structural cap induction
 
-This module checks the actual coordinate Gram identity at zero and one cell.
+Lean core only. **Forced given the stated coordinate choice of `PairingOperationalJoin`:** this
+module checks the coordinate Gram identity at zero and one cell.
 It also supplies a generic two-base-case induction principle on pairs of valid
 noncrossing raw partner lists. The induction property F is arbitrary, and the
 step is an explicit structural induction hypothesis.

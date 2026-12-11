@@ -1,7 +1,7 @@
 
 import Obelisk.Recovery
 
-/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/Ceiling.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Generic intertwined readings: a ceiling on what one reading can return about another. -/
+/-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/Ceiling.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Adds a discrete-time driven state-transition system (`Sys`): intertwined systems give identical output readings, and two-node rational port transfer. -/
 /-!
 # Ceiling statements in Lean core (no Mathlib)
 

@@ -5,6 +5,8 @@ import ObeliskV6.Bridges.PairingCupInsertion
 /-!
 # Cup-word normal forms for raw noncrossing partner lists
 
+Lean core only. **Stated choice:** canonical cup-word normal-form encoding of noncrossing raw partner lists (`PairingGram`) inside `PairingIsingDiagramSyntax`.
+
 A cup word is built from the empty diagram by inserting adjacent cups.
 Its interpretation is an actual raw partner list and a term in the independent
 linear planar cup-cap presentation. The completeness proof uses only the

@@ -7,10 +7,8 @@ import ObeliskV6.Bridges.Information.MemoryInvariant
 /-!
 # Explicit pairing coordinates and the selected local operational model
 
-Checked with Lean 4.36 in the standalone core package.
-This module supplies the coordinate definitions and local joins. The all-size
-Gram factorization for these definitions is proved in PairingIsingGram.
-No guard or WALL registration is performed here.
+Lean core only. This module supplies the coordinate definitions and local joins; the all-size
+Gram factorization for these definitions is proved in `PairingIsingGram`.
 
 The stated choice is delta² = 2 with the positive-real interpretation of delta
 reserved for an ordered extension. Vacuum paths have odd heights 1, internal

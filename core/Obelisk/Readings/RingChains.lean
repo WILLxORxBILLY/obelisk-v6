@@ -1,9 +1,10 @@
 import Obelisk.Readings.Observability
 
 /-!
-# Core Lemma `(M-ring)`: All-`b` Ring-Chain Observability for `Cone3D(b + 1)`
+# Reading: Core Lemma `(M-ring)` — All-`b` Ring-Chain Observability for `Cone3D(b + 1)`
 
-This core-only reading module formalizes a complete, unconditional, all-`b ≥ 1` proof of Core
+Lean core only. Adds nothing beyond the discrete `Cone3D(n)` finite-volume generator `L0` and
+meridian sensor `finePooled` declared in `Obelisk.Readings.Observability`. This module formalizes a complete, unconditional, all-`b ≥ 1` proof of Core
 Lemma `(M-ring)` (`CORE.md` §3, `V5`–`V6`): for every `b ≥ 1`, the sealed (`g = 0`) core ring of
 `Cone3D(b + 1)` (the `2b` sites `{("E", b - 1, q) | q < b} ∪ {("I", q, b - 1) | q < b}`) observed
 by the single meridian bin `b - 1` (`s = (1/2, …, 1/2, 1)`) has **full Krylov rank `2b`** over `ℚ`.

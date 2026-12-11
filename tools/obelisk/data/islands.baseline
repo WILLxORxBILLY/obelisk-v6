@@ -19,14 +19,12 @@ ObeliskV6.Analysis.Information.CycleBit
 ObeliskV6.Analysis.Information.HiddenVariation
 ObeliskV6.Analysis.Information.LeakRecovery
 ObeliskV6.Analysis.Information.LoopTrace
-ObeliskV6.Analysis.Information.MemoryContact
 ObeliskV6.Analysis.Information.MemoryRank
 ObeliskV6.Analysis.Information.OneBitApprox
 ObeliskV6.Analysis.Information.OneBitRefine
 ObeliskV6.Analysis.Information.RenyiFactor
 ObeliskV6.Analysis.Information.UnreadEntropy
 ObeliskV6.Analysis.LogBarrier
-ObeliskV6.Analysis.Memory.CentredPair
 ObeliskV6.Analysis.Memory.MemoryKinds
 ObeliskV6.Analysis.Memory.PortHolonomy
 ObeliskV6.Analysis.Memory.PrepReadoutDuality
@@ -34,7 +32,6 @@ ObeliskV6.Analysis.Memory.ReflectionMemory
 ObeliskV6.Analysis.Memory.SpectralInheritance
 ObeliskV6.Analysis.Memory.SpiralCited
 ObeliskV6.Analysis.Memory.SpiralMemory
-ObeliskV6.Analysis.Substrate.QueryBudget
 ObeliskV6.Analysis.Substrate.ThreeFixed
 ObeliskV6.Analysis.TransportRobustness
 ObeliskV6.Forms.SpinOrbit475

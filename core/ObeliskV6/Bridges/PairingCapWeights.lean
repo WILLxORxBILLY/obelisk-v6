@@ -4,7 +4,8 @@ import ObeliskV6.Bridges.PairingOperationalJoin
 /-!
 # Even-left-endpoint counts under actual cap surgery
 
-The count is the existing `PairingOperationalJoin.evenLeftCount` on raw
+Lean core only. **Forced given the stated choice of `PairingOperationalJoin`:** the count is the
+chosen `PairingOperationalJoin.evenLeftCount` on raw
 partner lists. The proofs compare its endpoint indicators through the explicit
 skip/drop surgery, without assuming a recurrence for the count.
 -/

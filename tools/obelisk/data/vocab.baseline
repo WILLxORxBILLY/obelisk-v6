@@ -11,6 +11,7 @@ ObeliskV6/Analysis/Junction/SuperBimodule.lean	1
 ObeliskV6/Analysis/LogBarrier.lean	2
 ObeliskV6/Analysis/Memory/CommonMemory.lean	2
 ObeliskV6/Analysis/Memory/CommonMemoryFour.lean	5
+ObeliskV6/Analysis/Memory/FourStateOperationalBound.lean	2
 ObeliskV6/Analysis/Memory/MemoryKinds.lean	1
 ObeliskV6/Analysis/Memory/NonInvertibleCharge.lean	4
 ObeliskV6/Analysis/Memory/PortHolonomy.lean	2
@@ -42,7 +43,6 @@ core/Obelisk/Readings/Pairing/LocalityCounterexamples.lean	2
 core/Obelisk/Readings/Pairing/Locked.lean	1
 core/Obelisk/Readings/Pairing/Majorana.lean	4
 core/Obelisk/Readings/Pairing/NoLink.lean	1
-core/Obelisk/Readings/Pairing/PairingIsingScalar.lean	1
 core/Obelisk/Readings/Pairing/PauliInstance.lean	1
 core/Obelisk/Readings/Pairing/SingletBridge.lean	3
 core/Obelisk/Readings/Pairing/ValueSites.lean	3
@@ -79,8 +79,6 @@ core/ObeliskV6/Bridges/MirrorExtension.lean	1
 core/ObeliskV6/Bridges/NappeChoice.lean	1
 core/ObeliskV6/Bridges/NullVacuum.lean	8
 core/ObeliskV6/Bridges/OneForm.lean	6
-core/ObeliskV6/Bridges/PairingOperationalJoin.lean	1
-core/ObeliskV6/Bridges/PairingPathEvaluation.lean	1
 core/ObeliskV6/Bridges/QuaternionClass.lean	1
 core/ObeliskV6/Bridges/QuaternionDomainWall.lean	4
 core/ObeliskV6/Bridges/QuaternionFourClass.lean	1
@@ -95,6 +93,7 @@ core/ObeliskV6/Bridges/SymmetryDictionary.lean	1
 core/ObeliskV6/Bridges/TriangleSense.lean	1
 core/ObeliskV6/Bridges/TwistDefects.lean	1
 core/ObeliskV6/Cited/HigherDefects.lean	3
+core/ObeliskV6/Cited/JonesIndex.lean	2
 core/ObeliskV6/Cited/PremetricLightCone.lean	1
 core/ObeliskV6/Cocycles/BraidedZ2.lean	2
 core/ObeliskV6/Forms/AdaptiveProtocol.lean	4

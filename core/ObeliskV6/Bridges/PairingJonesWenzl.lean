@@ -3,6 +3,8 @@ import Obelisk.Readings.Pairing.PairingIsingDiagramAction
 /-!
 # The exact three-strand Jones-Wenzl kernel
 
+Lean core only. **Forced kernel identity at the stated Ising parameter `δ² = 2`:** the five-term three-strand Jones–Wenzl combination vanishes on every `A₃` charge-sector path space.
+
 The generators are actual cup-cap terms in the independent planar presentation.
 Their five-term span acts with a one-dimensional kernel in every A3 charge
 sector. The kernel generator is I-delta*(e1+e2)+e1*e2+e2*e1.

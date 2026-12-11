@@ -3,6 +3,8 @@ import Obelisk.Readings.Pairing.PairingIsingDiagramAction
 /-!
 # Temperley-Lieb generators on all charge-sector path spaces
 
+Lean core only. **Stated choice:** packages the positioned `A₃` cup-cap compositions `e_i = cup_i ∘ cap_i` (`PairingIsingPathMaps`) as Temperley–Lieb generators at loop weight `δ`.
+
 The generators are the existing positioned cup-cap operators. Their quadratic,
 adjacent, and distant relations follow from the previously proved bubble,
 snake, and disjoint-interchange identities, at every strand count.

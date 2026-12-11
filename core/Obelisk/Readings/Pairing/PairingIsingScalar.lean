@@ -2,18 +2,15 @@ import Std
 import Lean
 
 /-!
-# Exact coefficients for the Ising pairing construction
+# Reading: exact coefficients for the Ising pairing construction
 
-Lean core only. Scalar is the two-dimensional rational algebra with
-delta * delta = 2. The distinguished inverse of delta is constructed
-explicitly as delta / 2; no irrational rational parameter is assumed.
+Lean core only. **This file adds one thing the invariants do not give:** the two-dimensional
+rational coefficient algebra `Scalar = ℚ[δ] / (δ² − 2)` with formal generator `delta * delta = 2`
+and explicit inverse `invDelta = delta / 2`; no rational stand-in for `√2` is assumed.
 
 This file supplies exact algebraic coefficients. An interpretation in an ordered
 field must choose the positive square root to read Gram factorizations as
 positivity statements.
-
-Checked with Lean 4.36 in the standalone core package.
-No guard or WALL entry is supplied by this module.
 -/
 namespace Obelisk.Readings.Pairing.PairingIsing
 

@@ -8,7 +8,9 @@ import ObeliskV6.Bridges.PairingIntervalLists
 An interval cut either introduces a leading cup, or extends the first interval
 by inserting an odd cup. The exact shared-cup recurrences identify these raw
 partner-list states with the previously constructed invertible basis transform.
-All normalization factors are those of PairingOperationalJoin.
+**Stated choice:** all normalization factors (`δ² = 2`, `evenLeftCount` weights) are the chosen
+coordinates of `PairingOperationalJoin`, identifying raw interval-cut partner lists with the
+`PairingIsingBasis` synthesis basis.
 -/
 
 namespace ObeliskV6.Bridges.PairingIntervalStates

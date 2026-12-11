@@ -2,9 +2,12 @@ import Obelisk.Readings.Pairing.PairingIsing
 import Obelisk.Readings.Pairing.PairingIsingScalar
 
 /-!
-# Exact Ising cups and caps at a leading bit
+# Reading: exact Ising cups and caps at a leading bit
 
-The even cup inserts false with coefficient delta; its cap restricts to false.
+Lean core only. **This file adds one thing the invariants do not give:** leading-bit Ising cup and
+cap linear operators over `Scalar` and the weighted coordinate bilinear form `invDelta^n · cubeSum`
+for which caps are adjoint to cups. The even cup inserts `false` with coefficient `delta`; its cap
+restricts to `false`.
 The odd cup repeats at both values; its cap sums with coefficient invDelta.
 Both bubbles equal delta, both mixed bubbles equal one, and the cup-cap maps
 obey the neighboring normalized Temperley-Lieb relations.

@@ -3,7 +3,9 @@ import ObeliskV6.Bridges.PairingLoopSemantics
 /-!
 # Concrete cap surgery on endpoint partner lists
 
-The endpoint convention and Boolean matching tests are those of `PairingGram`.
+Lean core only. **Stated choice:** uses the ordered `2m`-endpoint convention and Boolean matching
+tests of `PairingGram`, together with order-preserving skip/drop reindexing across an adjacent deleted
+cup `r, r + 1`.
 Deleting the adjacent endpoints `r,r+1` joins their former partners, using an
 explicit order-preserving skip/drop reindexing. No Gram identity is assumed.
 

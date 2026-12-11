@@ -4,7 +4,8 @@ import ObeliskV6.Bridges.PairingPathInsertion
 /-!
 # The concrete weighted Gram recurrence under a cap
 
-The raw pairing states, their existing Boolean-cube sum, and their exact
+Lean core only. **Forced given the stated normalization choice (`δ² = 2`, weight `invDelta^m`) of
+`PairingOperationalJoin`:** the raw pairing states, their Boolean-cube sum, and their exact
 level-dependent weight are reduced through actual cap surgery. The fiber
 coefficient is two for a shared cup and delta for a nonshared cap; the metric
 weight changes these to delta and one respectively.

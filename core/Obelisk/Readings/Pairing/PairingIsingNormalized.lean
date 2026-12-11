@@ -2,14 +2,13 @@ import Obelisk.Readings.Pairing.PairingIsing
 import Obelisk.Readings.Pairing.PairingIsingScalar
 
 /-!
-# Exact normalization at delta squared equal to two
+# Reading: exact normalization at delta squared equal to two
 
-Core-only algebraic Ising representation, at every finite size.
-The generators act on Scalar-valued functions on the concrete Boolean cube.
+Lean core only. **This file adds one thing the invariants do not give:** the normalized
+`Scalar`-valued Ising Temperley–Lieb generators (`e_i² = δ e_i`, `e_i e_{i±1} e_i = e_i`) acting
+on `Scalar`-valued functions on the concrete Boolean cube, at every finite size.
 No Gram, positivity, faithfulness, or operational reconstruction conclusion is
 assumed in their definitions or in the proofs of the local composition laws.
-
-Checked with Lean 4.36 in the standalone core package.
 -/
 
 namespace Obelisk.Readings.Pairing.PairingIsing.Exact
