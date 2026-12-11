@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7399 theorems, 4141 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7410 theorems, 4141 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3032 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3043 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 573 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1558 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -46110,6 +46110,134 @@ Definitions locked: `act`, `toClass`, `toComplex`.
   ```lean
   ObeliskV6.Bridges.ThreeSums.convolution_S_eq {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → α) :
     ObeliskV6.Fusion.Convolution.S n f = ObeliskV6.Sums.S n f
+  ```
+
+### ObeliskV6.Bridges.ConeQuaternionMemory
+`core/ObeliskV6/Bridges/ConeQuaternionMemory.lean`
+- `ObeliskV6.Bridges.ConeQuaternionMemory.tX_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeQuaternionMemory.tX_sq : ObeliskV6.Bridges.SpinBoundary.tX.sq = 1
+  ```
+- `ObeliskV6.Bridges.ConeQuaternionMemory.tZ_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeQuaternionMemory.tZ_sq : ObeliskV6.Bridges.SpinBoundary.tZ.sq = 1
+  ```
+- `ObeliskV6.Bridges.ConeQuaternionMemory.tX_duality` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeQuaternionMemory.tX_duality :
+    ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality ObeliskV6.Bridges.SpinBoundary.tX.matrix
+  ```
+- `ObeliskV6.Bridges.ConeQuaternionMemory.tZ_duality` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeQuaternionMemory.tZ_duality :
+    ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality ObeliskV6.Bridges.SpinBoundary.tZ.matrix
+  ```
+- `ObeliskV6.Bridges.ConeQuaternionMemory.g_tX_tZ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeQuaternionMemory.g_tX_tZ :
+    ObeliskV6.Bridges.Information.MemoryInvariant.g ObeliskV6.Bridges.SpinBoundary.tX.matrix
+        ObeliskV6.Bridges.SpinBoundary.tZ.matrix =
+      0
+  ```
+- `ObeliskV6.Bridges.ConeQuaternionMemory.loop_is_k` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeQuaternionMemory.loop_is_k :
+    ObeliskV6.Bridges.SpinBoundary.tX.matrix.mul ObeliskV6.Bridges.SpinBoundary.tZ.matrix =
+        ObeliskV6.Bridges.SpinBoundary.tXZ.matrix ∧
+      ObeliskV6.Bridges.QuaternionFourClass.gmul
+          (ObeliskV6.Bridges.QuaternionFourClass.ι
+            (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, ObeliskV6.Bridges.RefinementTable.gX)))
+          (ObeliskV6.Bridges.QuaternionFourClass.ι
+            (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, ObeliskV6.Bridges.RefinementTable.gZ))) =
+        ObeliskV6.Bridges.QuaternionFourClass.ι
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, ObeliskV6.Bridges.RefinementTable.gXZ))
+  ```
+- `ObeliskV6.Bridges.ConeQuaternionMemory.q8_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeQuaternionMemory.q8_memory :
+    ObeliskV6.Bridges.Information.MemoryInvariant.g ObeliskV6.Bridges.SpinBoundary.tX.matrix
+          ObeliskV6.Bridges.SpinBoundary.tZ.matrix =
+        0 ∧
+      ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.SpinBoundary.tX.matrix
+            ObeliskV6.Bridges.SpinBoundary.tZ.matrix =
+          2 ∧
+        ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.SpinBoundary.tZ.matrix
+              ObeliskV6.Bridges.SpinBoundary.tX.matrix =
+            2 ∧
+          ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.SpinBoundary.tX.matrix
+              (ObeliskV6.Bridges.Information.MemoryInvariant.neg ObeliskV6.Bridges.SpinBoundary.tZ.matrix) =
+            2
+  ```
+- `ObeliskV6.Bridges.ConeQuaternionMemory.q8_holonomy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeQuaternionMemory.q8_holonomy :
+    ObeliskV6.Bridges.SelfDualHolonomy.mat
+          (ObeliskV6.Bridges.SelfDualHolonomy.app
+            (ObeliskV6.Bridges.MemoryHolonomy.embed ObeliskV6.Bridges.SpinBoundary.tXZ.matrix)) =
+        ObeliskV6.Bridges.MemoryHolonomy.embed ObeliskV6.Bridges.SpinBoundary.tXZ.matrix ∧
+      (∀ (v : Rat × Rat),
+          ObeliskV6.Bridges.SharedPortMemory.loop
+              (ObeliskV6.Bridges.SharedPortMemory.ap ObeliskV6.Bridges.SpinBoundary.tX)
+              (ObeliskV6.Bridges.SharedPortMemory.ap ObeliskV6.Bridges.SpinBoundary.tZ) v =
+            ObeliskV6.Bridges.Information.PortCost.mv ObeliskV6.Bridges.SpinBoundary.tXZ.matrix v) ∧
+        ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.SpinBoundary.tX.matrix
+              ObeliskV6.Bridges.SpinBoundary.tZ.matrix =
+            2 + (ObeliskV6.Bridges.MemoryHolonomy.embed ObeliskV6.Bridges.SpinBoundary.tXZ.matrix).a.re +
+              (ObeliskV6.Bridges.MemoryHolonomy.embed ObeliskV6.Bridges.SpinBoundary.tXZ.matrix).d.re ∧
+          ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.SpinBoundary.tX.matrix
+              ObeliskV6.Bridges.SpinBoundary.tZ.matrix =
+            2
+  ```
+- `ObeliskV6.Bridges.ConeQuaternionMemory.commutator_is_anticommutation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeQuaternionMemory.commutator_is_anticommutation :
+    ObeliskV6.Bridges.QuaternionFourClass.gmul 1 2 =
+        ObeliskV6.Bridges.QuaternionFourClass.gmul (ObeliskV6.Bridges.QuaternionFourClass.gmul 1 1)
+          (ObeliskV6.Bridges.QuaternionFourClass.gmul 2 1) ∧
+      ObeliskV6.Bridges.QuaternionFourClass.gmul 1 1 =
+          ObeliskV6.Bridges.QuaternionFourClass.ι (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (true, false, false)) ∧
+        ObeliskV6.Bridges.SpinBoundary.tX.matrix.mul ObeliskV6.Bridges.SpinBoundary.tZ.matrix =
+            ObeliskV6.Bridges.Information.MemoryInvariant.neg
+              (ObeliskV6.Bridges.SpinBoundary.tZ.matrix.mul ObeliskV6.Bridges.SpinBoundary.tX.matrix) ∧
+          ObeliskV6.Bridges.Information.MemoryInvariant.add
+              (ObeliskV6.Bridges.SpinBoundary.tX.matrix.mul ObeliskV6.Bridges.SpinBoundary.tZ.matrix)
+              (ObeliskV6.Bridges.SpinBoundary.tZ.matrix.mul ObeliskV6.Bridges.SpinBoundary.tX.matrix) =
+            { a := 2 * 0, b := 0, c := 0, d := 2 * 0 }
+  ```
+- `ObeliskV6.Bridges.ConeQuaternionMemory.channel_constant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeQuaternionMemory.channel_constant (d : Rat) (hd : d ≠ 0) :
+    (ObeliskV6.Bridges.Information.MemoryInvariant.add
+            (ObeliskV6.Bridges.SpinBoundary.tX.matrix.mul ObeliskV6.Bridges.SpinBoundary.tZ.matrix)
+            (ObeliskV6.Bridges.SpinBoundary.tZ.matrix.mul ObeliskV6.Bridges.SpinBoundary.tX.matrix) =
+          { a := 2 * ObeliskV6.Bridges.PairingGram.gramC d, b := 0, c := 0,
+            d := 2 * ObeliskV6.Bridges.PairingGram.gramC d } ↔
+        4 / d ^ 2 =
+          ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.SpinBoundary.tX.matrix
+            ObeliskV6.Bridges.SpinBoundary.tZ.matrix) ∧
+      (4 / d ^ 2 = 2 ↔ d ^ 2 = 2)
+  ```
+- `ObeliskV6.Bridges.ConeQuaternionMemory.q8_gram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeQuaternionMemory.q8_gram (d : Rat) (hd : 0 < d) :
+    ObeliskV6.Bridges.PairingGram.det
+          (ObeliskV6.Bridges.PairingGram.gram d (ObeliskV6.Bridges.PairingGram.ncPairings 6)) =
+        0 ↔
+      4 / d ^ 2 = 4 ∨
+        4 / d ^ 2 =
+          ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.SpinBoundary.tX.matrix
+            ObeliskV6.Bridges.SpinBoundary.tZ.matrix
   ```
 
 ### ObeliskV6.Bridges.SharesOneField

@@ -388,6 +388,7 @@ import ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4
 import ObeliskV6.Analysis.Memory.HadamardStatesExact
 import ObeliskV6.Analysis.Memory.HadamardStatesNine
 import ObeliskV6.Bridges.ThreeSums
+import ObeliskV6.Bridges.ConeQuaternionMemory
 import ObeliskV6.Bridges.SharesOneField
 import ObeliskV6.Bridges.Games.BoundaryCocycle
 import ObeliskV6.Analysis.Memory.CommonMemoryFour

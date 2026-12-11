@@ -358,6 +358,7 @@ import ObeliskV6.Bridges.DictionaryForced
 import ObeliskV6.Bridges.PortNotions
 import ObeliskV6.Forms.AdaptiveProtocol
 import ObeliskV6.Bridges.ThreeSums
+import ObeliskV6.Bridges.ConeQuaternionMemory
 import ObeliskV6.Bridges.SharesOneField
 import ObeliskV6.Bridges.Games.BoundaryCocycle
 import ObeliskV6.Bridges.NappeChoice
