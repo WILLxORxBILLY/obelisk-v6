@@ -2955,7 +2955,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   crossing word of `EntanglementEquilibrium`'s matching cannot come from holonomy, whatever the loop
   size. What is open instead: a datum with a scale (the trace normalisation of target (ii), or the
   `2π` of T3 through the first law).
-- **A Tambara–Yamagami swap defect over `Q₈ × ℤ/2`.** No defect whose odd sector is `2Vect`
+- **A Tambara–Yamagami swap defect over Q₈ × ℤ/2.** No defect whose odd sector is `2Vect`
   extends `C = 2Vect^ω_{Q₈×ℤ/2}` by the swap. Décoppet–Yu's Prop. 5.3.4 needs `H` and `gHg⁻¹` to
   factor the 16-element group exactly, so `|H| = 4`, but every subgroup of order 4 contains
   `(−1, 0)` (`Bridges.SwapExtension.order4_contains`, `ty_route_closed`). The witness is `(−1, 0)`.
