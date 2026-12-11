@@ -1,8 +1,8 @@
-import ObeliskV6.Forms.HarmonicQuadruple
+import ObeliskV6.Forms.PortCrossRatio
 
 /-!
-# The classical-memory invariant is the transition probability, and the causal action reads the
-# same commutator square from the other side
+# The classical-memory invariant and the causal action read one commutator square; on
+# self-adjoint projectors the invariant is a transition probability, on idempotents a cross-ratio
 
 Lean core only. Rationals. A join of the memory invariant of two gates (BM-012),
 `𝓘(A, B) = tr([A, B]²) / (2 det(B − A))`, to the commutator square `q` that carries the causal
@@ -20,9 +20,24 @@ Proved:
   `duality_inv_mul_neg` `𝓘(A, B) · 𝓘(A, −B) = −q`. `duality_elliptic_iff`: `q ≤ 0` exactly when
   `0 ≤ 𝓘 ≤ 4`. So with `CausalAction` (`L = ½ max(q, 0)` on dualities) the action is
   `½ max(𝓘(𝓘 − 4), 0)`, zero exactly on `0 ≤ 𝓘 ≤ 4`.
-* **The memory invariant is the transition probability.** `proj_inv`: for two rank-one projectors
-  (`IsRankOneProj`: `tr P = 1`, `P² = P`) with `det(Q − P) ≠ 0`, `𝓘(P, Q) = tr(PQ)`, and
-  `proj_sqc`: `q = −tr(PQ)(1 − tr(PQ))`. On ports `p, q` this is the Born overlap `|⟨p|q⟩|²`.
+* **Which overlap.** `proj_inv`: for two rank-one idempotents (`IsRankOneProj`: `tr P = 1`,
+  `P² = P`) with `det(Q − P) ≠ 0`, `𝓘(P, Q) = tr(PQ)`, and `proj_sqc`:
+  `q = −tr(PQ)(1 − tr(PQ))`. For an idempotent with image `u` and kernel `k` (`along`),
+  `trace_along`, `inv_along`: `tr(PQ)` is the **cross-ratio** `[k, v][l, u] / ([k, u][l, v])` of
+  the two images and two kernels (`Forms.PortCrossRatio.crossRatio`). It is a **Born overlap**
+  only for projectors self-adjoint for a symmetric form `G` (`gproj`, `gproj_selfAdjoint`):
+  `trace_gproj`, `inv_gproj`: `𝓘 = (uᵀGv)² / ((uᵀGu)(vᵀGv))`, with
+  `gram_gap`: `(uᵀGu)(vᵀGv) − (uᵀGv)² = det G · [u, v]²`, so the overlap is at most `1` for `G`
+  positive definite. With `G = I` (`gproj_euclid`) this is the transition probability
+  `⟨u, v⟩²/(|u|²|v|²)` of symmetric projectors.
+* **Which gates BM-012 realises.** Its gates are reversible, so on functions modulo constants they
+  are self-adjoint for the variance form of `π`, and not symmetric in coordinates. `path_gates`:
+  for the path pair at `π` uniform, `s = 1`, `z = (1/4, 1/2)`, `b ≠ c`, but `G A` and `G B` are
+  symmetric (`G = varUniform`). The pencil defects at the roots `t = −1, 3` are `2·gproj G (1, 2)`
+  and `2·gproj G (2, 1)`, with Born overlap `1/4` in the variance form, so
+  `𝓘 = tr R₀ · tr R₁ · overlap = 2 · 2 · 1/4 = 1`. So BM-012's `𝓘` is the product of the
+  defect traces and a transition probability in the metric that `π` supplies; the bare
+  `𝓘 = tr(PQ)` reading is a cross-ratio.
 * **The memory optimum is a rotation of order three.** `duality_order_three`: two dualities with
   `𝓘 = 1` (`g = −½`) have `(AB)³ = I`. `transpositions_*`: the transpositions `(2 3)` and `(1 3)`
   of three states, acting on functions modulo constants, are dualities with `𝓘 = 1` whose product
@@ -37,7 +52,8 @@ Proved:
 -/
 namespace ObeliskV6.Bridges.Information.MemoryInvariant
 
-open ObeliskV6.Forms.HarmonicQuadruple (M2 det)
+open ObeliskV6.Forms.HarmonicQuadruple (M2 det bracket)
+open ObeliskV6.Forms.PortCrossRatio (crossRatio)
 
 def sub (M N : M2 Rat) : M2 Rat := ⟨M.a - N.a, M.b - N.b, M.c - N.c, M.d - N.d⟩
 def add (M N : M2 Rat) : M2 Rat := ⟨M.a + N.a, M.b + N.b, M.c + N.c, M.d + N.d⟩
@@ -257,6 +273,115 @@ theorem path_witness :
 /-- A commuting pair: `𝓘 = q = 0`. -/
 theorem commuting_witness :
     inv ⟨2, 1, 0, 3⟩ ⟨5, 5, 0, 10⟩ = 0 ∧ sqc ⟨2, 1, 0, 3⟩ ⟨5, 5, 0, 10⟩ = 0 := by
+  decide +kernel
+
+/-! ## Which overlap: a cross-ratio for idempotents, a Born overlap for self-adjoint projectors -/
+
+/-- `φ(x)`. -/
+def pair (φ x : Rat × Rat) : Rat := φ.1 * x.1 + φ.2 * x.2
+/-- The rank-one map `x ↦ φ(x) u`. -/
+def idem (u φ : Rat × Rat) : M2 Rat := ⟨u.1 * φ.1, u.1 * φ.2, u.2 * φ.1, u.2 * φ.2⟩
+
+theorem idem_proj {u φ : Rat × Rat} (h : pair φ u = 1) : IsRankOneProj (idem u φ) := by
+  simp only [pair] at h
+  refine ⟨by simp only [idem]; grind, ?_⟩
+  simp only [idem, M2.mul, M2.mk.injEq]; refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
+
+theorem trace_idem (u φ v ψ : Rat × Rat) :
+    trace ((idem u φ).mul (idem v ψ)) = pair φ v * pair ψ u := by
+  simp only [trace, idem, M2.mul, pair]; grind
+
+/-- The rank-one idempotent with image `u` and kernel `k`: `x ↦ ([k, x]/[k, u]) u`. -/
+def along (u k : Rat × Rat) : M2 Rat :=
+  idem u (-k.2 / bracket k u, k.1 / bracket k u)
+
+theorem along_proj {u k : Rat × Rat} (h : bracket k u ≠ 0) : IsRankOneProj (along u k) := by
+  apply idem_proj; simp only [pair, bracket] at *; grind
+
+/-- **For rank-one idempotents `tr(PQ)` is a cross-ratio:** with images `u, v` and kernels
+`k, l`, `tr(PQ) = [k, v][l, u] / ([k, u][l, v])`, the cross-ratio of the four points. -/
+theorem trace_along {u v k l : Rat × Rat} (hk : bracket k u ≠ 0) (hl : bracket l v ≠ 0) :
+    trace ((along u k).mul (along v l)) = crossRatio k l v u := by
+  rw [along, along, trace_idem]
+  simp only [pair, crossRatio, bracket] at *; grind
+
+/-- **`𝓘` of two rank-one idempotents is the cross-ratio of their images and kernels.** -/
+theorem inv_along {u v k l : Rat × Rat} (hk : bracket k u ≠ 0) (hl : bracket l v ≠ 0)
+    (h : det (sub (along v l) (along u k)) ≠ 0) :
+    inv (along u k) (along v l) = crossRatio k l v u := by
+  rw [proj_inv (along_proj hk) (along_proj hl) h, trace_along hk hl]
+
+/-- The bilinear form `uᵀ G v`. -/
+def gdot (G : M2 Rat) (u v : Rat × Rat) : Rat :=
+  u.1 * (G.a * v.1 + G.b * v.2) + u.2 * (G.c * v.1 + G.d * v.2)
+
+/-- The projector onto `u` self-adjoint for `G`: `x ↦ (uᵀGx / uᵀGu) u`. -/
+def gproj (G : M2 Rat) (u : Rat × Rat) : M2 Rat :=
+  idem u ((G.a * u.1 + G.c * u.2) / gdot G u u, (G.b * u.1 + G.d * u.2) / gdot G u u)
+
+theorem gproj_pair (G : M2 Rat) (u x : Rat × Rat) :
+    pair ((G.a * u.1 + G.c * u.2) / gdot G u u, (G.b * u.1 + G.d * u.2) / gdot G u u) x =
+      gdot G u x / gdot G u u := by
+  simp only [pair, gdot]; grind
+
+theorem gproj_proj {G : M2 Rat} {u : Rat × Rat} (hn : gdot G u u ≠ 0) :
+    IsRankOneProj (gproj G u) := by
+  apply idem_proj; rw [gproj_pair G u u]; grind
+
+/-- `gproj G u` is self-adjoint for `G`: `G P` is symmetric. -/
+theorem gproj_selfAdjoint {G : M2 Rat} {u : Rat × Rat} (hG : G.b = G.c) :
+    (G.mul (gproj G u)).b = (G.mul (gproj G u)).c := by
+  simp only [gproj, idem, M2.mul, gdot]; grind
+
+/-- **For `G`-self-adjoint projectors `tr(PQ)` is the Born overlap**
+`(uᵀGv)² / ((uᵀGu)(vᵀGv))`. -/
+theorem trace_gproj {G : M2 Rat} {u v : Rat × Rat} (hG : G.b = G.c) :
+    trace ((gproj G u).mul (gproj G v)) = gdot G u v * gdot G u v / (gdot G u u * gdot G v v) := by
+  rw [gproj, gproj, trace_idem, gproj_pair G u v, gproj_pair G v u]
+  have : gdot G v u = gdot G u v := by simp only [gdot]; grind
+  rw [this]
+  by_cases hu : gdot G u u = 0
+  · rw [hu]; simp only [Rat.div_def, Rat.inv_zero, Rat.mul_zero, Rat.zero_mul]
+  · by_cases hv : gdot G v v = 0
+    · rw [hv]; simp only [Rat.div_def, Rat.inv_zero, Rat.mul_zero]
+    · grind
+
+/-- **The overlap gap is the bracket:** `(uᵀGu)(vᵀGv) − (uᵀGv)² = det G · [u, v]²`, so for `G`
+positive definite the overlap is at most `1`, and equal to `1` exactly on one line. -/
+theorem gram_gap {G : M2 Rat} (hG : G.b = G.c) (u v : Rat × Rat) :
+    gdot G u u * gdot G v v - gdot G u v * gdot G u v = det G * (bracket u v * bracket u v) := by
+  simp only [gdot, det, bracket]; grind
+
+/-- **`𝓘` of two `G`-self-adjoint rank-one projectors is their Born overlap.** -/
+theorem inv_gproj {G : M2 Rat} {u v : Rat × Rat} (hG : G.b = G.c) (hu : gdot G u u ≠ 0)
+    (hv : gdot G v v ≠ 0) (h : det (sub (gproj G v) (gproj G u)) ≠ 0) :
+    inv (gproj G u) (gproj G v) = gdot G u v * gdot G u v / (gdot G u u * gdot G v v) := by
+  rw [proj_inv (gproj_proj hu) (gproj_proj hv) h, trace_gproj hG]
+
+/-- **Euclidean case:** for symmetric projectors (`G = I`) the overlap is `⟨u, v⟩²/(|u|²|v|²)`,
+the transition probability. -/
+theorem gproj_euclid (u v : Rat × Rat) :
+    gdot M2.one u v = u.1 * v.1 + u.2 * v.2 ∧ (gproj M2.one u).b = (gproj M2.one u).c := by
+  refine ⟨by simp only [gdot, M2.one]; grind, ?_⟩
+  simp only [gproj, idem, gdot, M2.one]; grind
+
+/-! ### Which gates BM-012 realises -/
+
+/-- The variance form of the uniform law on three states, in the coordinates
+`(f₁ − f₃, f₂ − f₃)` of functions modulo constants. -/
+def varUniform : M2 Rat := ⟨2 / 9, -1 / 9, -1 / 9, 2 / 9⟩
+
+/-- **BM-012's gates are self-adjoint for the variance form of `π`, not symmetric:** the path
+pair has `b ≠ c` but `G A`, `G B` symmetric. Their pencil defects at the roots `t = −1, 3` of
+`det(I − A − t(B − A))` are `2·gproj G (1, 2)` and `2·gproj G (2, 1)`, of trace `2`, with
+Born overlap `1/4` in the variance form, and `𝓘 = 2 · 2 · 1/4 = 1`. -/
+theorem path_gates :
+    pathA.b ≠ pathA.c ∧ (varUniform.mul pathA).b = (varUniform.mul pathA).c ∧
+    (varUniform.mul pathB).b = (varUniform.mul pathB).c ∧
+    sub (sub M2.one pathA) (shift (-1) 0 (sub pathB pathA)) = shift 2 0 (gproj varUniform (1, 2)) ∧
+    sub (sub M2.one pathA) (shift 3 0 (sub pathB pathA)) = shift 2 0 (gproj varUniform (2, 1)) ∧
+    trace ((gproj varUniform (1, 2)).mul (gproj varUniform (2, 1))) = 1 / 4 ∧
+    inv pathA pathB = 2 * 2 * (1 / 4) := by
   decide +kernel
 
 end ObeliskV6.Bridges.Information.MemoryInvariant
