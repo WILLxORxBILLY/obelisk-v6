@@ -367,6 +367,7 @@ import Guardrails.ObeliskV6.Bridges.SpinFactor
 import Guardrails.ObeliskV6.Bridges.SpinorTwoForms
 import Guardrails.ObeliskV6.Bridges.StarConformal
 import Guardrails.ObeliskV6.Bridges.SwapExtension
+import Guardrails.ObeliskV6.Bridges.SwapFusion
 import Guardrails.ObeliskV6.Bridges.SwapShadow
 import Guardrails.ObeliskV6.Bridges.ToricAction
 import Guardrails.ObeliskV6.Bridges.ToricDatum

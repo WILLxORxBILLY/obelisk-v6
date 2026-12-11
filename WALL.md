@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6719 theorems, 3839 definitions locked, 40 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6726 theorems, 3846 definitions locked, 41 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2592 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2599 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1447 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -42386,6 +42386,88 @@ Definitions locked: `cent`, `phaseSum`, `abelianImage`.
               fun (p : ObeliskV6.Bridges.QuaternionFourClass.G × ObeliskV6.Bridges.QuaternionFourClass.G) =>
               (ObeliskV6.Bridges.QuaternionStateSpace.cent p).length == 16) =
             true
+  ```
+
+### ObeliskV6.Bridges.SwapFusion
+`core/ObeliskV6/Bridges/SwapFusion.lean`
+Definitions locked: `evens`, `coset`, `NG`, `nmul`, `ιN`, `memN`, `subN`.
+- `ObeliskV6.Bridges.SwapFusion.even_cosets` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapFusion.even_cosets :
+    (List.filter (fun (u : ObeliskV6.Bridges.SwapExtension.Gt) => ObeliskV6.Bridges.SwapFusion.coset u == 0)
+            ObeliskV6.Bridges.SwapFusion.evens).length =
+        8 ∧
+      (List.filter (fun (u : ObeliskV6.Bridges.SwapExtension.Gt) => ObeliskV6.Bridges.SwapFusion.coset u == 1)
+              ObeliskV6.Bridges.SwapFusion.evens).length =
+          8 ∧
+        ∀ (u : ObeliskV6.Bridges.SwapExtension.Gt),
+          u ∈ ObeliskV6.Bridges.SwapFusion.evens →
+            ∀ (v : ObeliskV6.Bridges.SwapExtension.Gt),
+              v ∈ ObeliskV6.Bridges.SwapFusion.evens →
+                ObeliskV6.Bridges.SwapFusion.coset (ObeliskV6.Bridges.SwapExtension.tmul u v) =
+                  (ObeliskV6.Bridges.SwapFusion.coset u + ObeliskV6.Bridges.SwapFusion.coset v) % 2
+  ```
+- `ObeliskV6.Bridges.SwapFusion.odd_odd_even` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapFusion.odd_odd_even (c : Fin 2) :
+    ∃ (u : ObeliskV6.Bridges.SwapExtension.Gt),
+      u ∈ ObeliskV6.Bridges.SwapExtension.odds ∧
+        ∃ (v : ObeliskV6.Bridges.SwapExtension.Gt),
+          v ∈ ObeliskV6.Bridges.SwapExtension.odds ∧
+            (↑(ObeliskV6.Bridges.SwapExtension.tmul u v) : Nat) < 16 ∧
+              ObeliskV6.Bridges.SwapFusion.coset (ObeliskV6.Bridges.SwapExtension.tmul u v) = (↑c : Nat)
+  ```
+- `ObeliskV6.Bridges.SwapFusion.support_is_conj` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapFusion.support_is_conj :
+    (List.map ObeliskV6.Bridges.SwapFusion.coset
+          (List.map (ObeliskV6.Bridges.SwapExtension.tconj ObeliskV6.Bridges.SwapExtension.s)
+            ObeliskV6.Bridges.SwapExtension.Hl)).eraseDups =
+      [0, 1]
+  ```
+- `ObeliskV6.Bridges.SwapFusion.support_to_mirror` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapFusion.support_to_mirror (u : ObeliskV6.Bridges.SwapExtension.Gt) :
+    u ∈ ObeliskV6.Bridges.SwapFusion.evens →
+      (ObeliskV6.Bridges.SwapFusion.coset u = 0 ↔
+          ObeliskV6.Bridges.MirrorTwoCategory.Hset.contains (ObeliskV6.Bridges.SwapExtension.toD u) = true) ∧
+        (ObeliskV6.Bridges.SwapFusion.coset u = 1 ↔
+          ObeliskV6.Bridges.MirrorTwoCategory.Hset.contains
+              (ObeliskV6.Bridges.MirrorExtension.mul (ObeliskV6.Bridges.MirrorExtension.iota (false, true))
+                (ObeliskV6.Bridges.SwapExtension.toD u)) =
+            true)
+  ```
+- `ObeliskV6.Bridges.SwapFusion.ιN_hom` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapFusion.ιN_hom :
+    (∀ (a b : ObeliskV6.Bridges.SwapFusion.NG),
+        ObeliskV6.Bridges.SwapFusion.ιN (ObeliskV6.Bridges.SwapFusion.nmul a b) =
+          ObeliskV6.Bridges.QuaternionFourClass.gmul (ObeliskV6.Bridges.SwapFusion.ιN a)
+            (ObeliskV6.Bridges.SwapFusion.ιN b)) ∧
+      ∀ (g : ObeliskV6.Bridges.QuaternionFourClass.G),
+        (decide ((↑g : Nat) % 8 = 0) || decide ((↑g : Nat) % 8 = 4)) = true →
+          ∃ (a : ObeliskV6.Bridges.SwapFusion.NG), ObeliskV6.Bridges.SwapFusion.ιN a = g
+  ```
+- `ObeliskV6.Bridges.SwapFusion.N_subgroups` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.SwapFusion.N_subgroups : (List.filter ObeliskV6.Bridges.SwapFusion.subN (List.finRange 16)).length = 5
+  ```
+- `ObeliskV6.Bridges.SwapFusion.odd_sector_simples` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.ModuleCategories`)
+
+  ```lean
+  ObeliskV6.Bridges.SwapFusion.odd_sector_simples (hasModule : (ObeliskV6.Bridges.SwapFusion.NG → Bool) → Prop)
+    (hO :
+      ObeliskV6.Cited.DijkgraafWitten.ModuleCategories ⋯ ObeliskV6.Bridges.SwapFusion.nmul (fun (x x_1 x_2 : Fin 4) => 0)
+        hasModule)
+    (m : Fin 16) :
+    ObeliskV6.Cited.DijkgraafWitten.IsSubgroup ⋯ ObeliskV6.Bridges.SwapFusion.nmul (ObeliskV6.Bridges.SwapFusion.memN m) →
+      hasModule (ObeliskV6.Bridges.SwapFusion.memN m)
   ```
 
 ## Analysis
