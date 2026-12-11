@@ -20,7 +20,9 @@ choice is the cell encoding of `PairingGram`.
 * `gramCReal_four`: at the Ising line `d² = 2` the constant is `0`, where the two configurations
   are at angle `π/4` as vectors (`cos² θ = 1/2`).
 
-Not built here: positivity of the Gram matrix at every number of cells (cited, Jones).
+Proved at the Ising value `d = √2` in `PairingIsingRealJoin` (and over `ℚ[δ]` with `δ² = 2` in
+`Bridges.PairingIsingGram` / `Bridges.PairingIsingPositivity`); general `d` is cited to Jones in
+`Cited.JonesIndex`.
 -/
 
 namespace Obelisk.Substrate

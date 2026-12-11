@@ -2453,6 +2453,12 @@ and `CentralRank` are already made.)
     `no_hadamard_ten`, `ten_states_fail`, `holdsFull_ge`, `eleven_least`): eleven classical states
     in `{−1, 0, 1}⁹` hold nine anticommuting dualities at full contrast, ten cannot (no order-10
     Hadamard matrix), and eleven is the least.
+  * Proved (on main): `Analysis.Memory.HadamardRounding`, `Analysis.Memory.FourStatePolygon`,
+    `Analysis.Memory.CommonFaceGram`, `Analysis.Memory.FourStateOperationalBound`: entrywise sign
+    rounding of an `m`-state simplex at contrast `λ ≥ 1 − 1/m²` yields an exact Hadamard matrix;
+    four-state operational word agreement closes at length two (56 entries) and reduces to an
+    invariant ≤4-gon; three hidden states fail outside the disc while four suffice; and quotient
+    orthonormal coordinates satisfy `Gram_q = SᵀS − zzᵀ`.
   * Numerical (`~/Developer/obelisk-target/general-theory/nlaw/`): `λ_{n+1}(n)` = `2/3, 1, ≈0.6715,
     3 − 4√3/3 (attained), ≈0.690, 1` for `n = 2…7`. Open sub-threshold items: whether
     `3 − 4√3/3` is optimal at `n = 5` with `6` states; whether `λ₅(4) ≈ 0.671532` is the root of
@@ -2876,10 +2882,15 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   the shuffle product of `[γ₁]`, `[γ₂|γ₂]`, `[γ₃|γ₃|γ₃|γ₃]` closed up), and zero on every proper
   subgroup (`vanishes_on_proper`). On six of the seven Klein subgroups `ỹ` is zero as a cochain;
   on the even words `ker(x₁ + x₂ + x₃)` it is `δ((c₁ + 2κ)/4)`, the Bockstein of `LadderFive`'s
-  `c₁`. **Next:** the general bound in Lean, with the polynomial ring
-  `H*((ℤ/2)ⁿ; 𝔽₂) = 𝔽₂[x₁ … xₙ]` and the Bockstein description of `H*(−; ℤ)` as a `Cited`
-  hypothesis (Quillen; Mùi) and the divisibility by the product of all linear forms proved; the
-  same determinant `det[x; x²; …; x^{2ⁿ⁻²}; x^{2ⁿ⁻¹−1}]` is the candidate cocycle for every `n ≥ 3`.
+  `c₁`. **Proved** (`Analysis.LadderBound`, `Analysis.LadderBoundDischarge`): under cited
+  `QuillenPolynomial` (with the rational half `H^{>0}((ℤ/2)ⁿ; ℚ) = 0` proved by averaging in
+  `rational_exact` and `BocksteinExponentTwo ↔ IntegralExponentTwo` in `bocksteinExponentTwo_iff`),
+  every nonzero `ℚ/ℤ` class on `(ℤ/2)ⁿ` vanishing on every proper subgroup has degree `≥ 2ⁿ − 2`
+  (`ladder_bound`, `ladder_bound_bock`), its Bockstein in degree `2ⁿ − 1` is the product `L`
+  of all nonzero linear forms (`ladder_reading`, `Sq¹ det[x; x²; x³] = L` at `n = 3`), and two
+  such classes differ by a coboundary (`ladder_unique`). **Next:** prove
+  `Sq¹ det[x; x²; …; x^{2ⁿ⁻²}; x^{2ⁿ⁻¹−1}] = L` for every `n ≥ 3` and discharge
+  `IntegralExponentTwo` for `m ≥ 2`.
 - **The boundary's own degree-5 class** (`Bridges.LadderBoundaries`). `c₁/2` is carried only by
   the pair of dualities: nonzero on `ℤ/2 × ℤ/2`, zero on each of `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩`
   (`carried_by_pair`), each trivialised by the zero cochain, with no relative degree-4 datum
@@ -2953,10 +2964,16 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   `{e}, ⟨X⟩, ⟨Z⟩, ⟨XZ⟩` survive (`preimage_status`); every mirror-containing one is obstructed, and the
   mirror boundaries survive only on lifts meeting `N` in a proper subgroup (`lift_table`). Six
   obstructed subgroups have order 4 and are abelian.
-  **Next:** the step from subgroup classes to gapped boundaries, which needs the
-  classification of boundaries of the `D₈` theory by `(H, ψ)` up to conjugacy as a `Cited`
-  hypothesis; then the choices of `ψ` on each line (`H³(ℤ/2; ℚ/ℤ) = ℤ/2`, so possibly two on
-  each).
+  **Proved** (`Bridges.MirrorBoundaryCount`, `Bridges.MirrorConeDefect`): under Décoppet–Yu
+  Lemmas 3.1.4 and 3.4.3 (`MinimalBoundaryClassification`), the `D₈` theory with `π̃` has
+  **14** minimal gapped boundaries `(H, ψ)` across the six anomaly-free subgroup classes
+  (`boundary_count`: `{e}` 1, `⟨X⟩ ~ ⟨Z⟩` 1, `⟨XZ⟩` 2, `⟨m⟩ ~ ⟨XZ·m⟩` 2, `C₄` 2, `⟨XZ, m⟩` 6;
+  23 trivialisations complete via integral `H³` certificates, 9 gluings, loop-sum separation,
+  and `dΩ_g = π − Ad*_g π` mod 1). On the quaternion lift (`Bridges.MirrorConeDefect`), `LadderSurface.chi`
+  equals the `Q₈` commutator sign of `ConeBoundaryGroup.toQ` (`chi_eq_cone_comm`), every odd swap
+  element `u ∈ Gt` conjugates `{±toQ(g)}` to `{±toQ(sw g)}` (`odd_conj_cone_lift`, exchanging the
+  two ordered `π̃` probes while fixing their mod-2 sum on `XZ`), and condensing `H = ⟨X⟩`
+  separates `D □ D = V_[e] ⊞ V_[Z]` by the `X`-commutator sign (`X_boundary_identifies_iff_comm_sign`).
 - **The signed words as a ℤ/2 1-form symmetry's sandwich** (`Bridges.OneFormSandwich`,
   `Cited.OneFormDefects`). Under the stated choice (words = surfaces of the `4+1`d Symmetry TFT, `X`
   electric, `Z` magnetic), `ω` gives the linking `χ` and the quadratic refinement `q(a) = ω(a,a)`
@@ -3316,10 +3333,21 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   for every `n` (not case by case); the quantum dimensions as a character of each ring.
 - Bulk from boundary through the enriched centre (arXiv:2606.19137), and the question whether two
   histories with the same boundary shape that a later probe tells apart are the same state.
-- What `Readings.CliffordCube` is for. Its source branch is named `codex/clifford-cone`, but the
-  file states no link to the boundary. It proves that weighted Huang matrices on the n-cube are
-  linear, symmetric, and square to `|v|²·I` (Huang 2019, with all weights 1). A reading on cells
-  is not stated.
+- `Readings.CliffordCube` now carries the explicit operational representation and physical
+  composition hierarchy (`Analysis.Substrate.CliffordCubeMatrix`,
+  `OperationalMatrixRepresentation`, `CliffordSignLaw`, `CliffordSignProjections`,
+  `CliffordChoiSignLaw`, `CliffordWords`, `CliffordMultiplierChannel`, `CliffordQ8FusionJoin`,
+  `CliffordRetentionHierarchy`, `CliffordRetentionRoots`, `CliffordForgettingDefect`,
+  `CliffordForgettingSVD`, `CliffordMemoryBound`, `CliffordNativeOperations`): every
+  finite-dimensional affine reciprocal model embeds into the `D = 2^d` balanced Clifford cube
+  carrier preserving its state cone, valid effects, and all finite adaptive sharp-test histories;
+  first-order-forgetting CPTP transformations `x ↦ Mx` exist iff `‖M‖_* ≤ 1` (with measure-and-prepare
+  attainment in any SVD frame pair and isotropic ceiling `1/d`); degree-`k` uniform retention `p_{d,k}`
+  is attained at `k`-root grid polynomials (`p_{d,1} = 1/d`, `p_{d,2} = (a+b)/(d+ab)`,
+  `p_{d,d-1} = 1 − 1/d`); the physical forgetting defect is `½(((2m+1)C(2m,m))/4^m − 1)`
+  (`m = ⌊d/2⌋`); factorisation through an `m`-dimensional quantum memory forces
+  `log₂ m ≥ (d/2)(1 − h₂((1+p)/2))`; and at `d = 2` the doubled sign projections match the four
+  `Q₈` fusion channels of `ρ̄ ⊗ ρ`, making the fermion word `Y = iXZ` necessary whenever `p > 1/2`.
 - Whether the setpoint matchings of `Readings.SetpointPairing` and the fusion channels of
   `Readings.NonInvertibility` can live in one model. A hand argument says not with depths as
   labels: `P` needs `ℓ c = dual (ℓ a)`, `Q` needs `ℓ d = dual (ℓ a)`, and `c ≠ d`. With one label
@@ -4126,7 +4154,18 @@ came from are in `research/thinkers-2026-12-10/`.
   (`loops_table`), the normalised overlap squared is `1/d²` (`overlapSq_eq`), and the constant
   of the channel-sign law is `2/d² − 1` (`gramC_eq`), the same `twoChanC` of
   `PairingClifford` (`Analysis.Substrate.PairingGramJoin`, `twoChan_anticomm_loops`). On three
-  cells the Gram determinant is `d⁵(d − 1)⁴(d + 1)⁴(d² − 2)` (`gram_three_det`). What the two
+  cells the Gram determinant is `d⁵(d − 1)⁴(d + 1)⁴(d² − 2)` (`gram_three_det`).
+  **Proved at all sizes (`d = √2`)** (`Readings.Pairing.PairingIsing*`,
+  `Bridges.PairingIsingGram`, `PairingIsingRank`, `PairingIsingSectorJoin`,
+  `PairingPlanarCompleteness`, `PairingIsingBraid`, `PairingJonesMemory`,
+  `Analysis.Substrate.PairingIsingRealJoin`, `PairingBraid`): the `A₃` path vectors satisfy
+  `⟨E_m(p), E_m(q)⟩ = δ^{loops(p,q)}` (`δ² = 2`) for every valid non-crossing pair on `2m`
+  endpoints, making the real `√2` loop Gram matrix positive semidefinite of exact rank `2^(m−1)`
+  with radical `ker E_m`; the three charge sectors `1, σ, ψ` compose across all planar cup-cap
+  diagrams with kernel generated by the three-strand Jones–Wenzl projector `f₃`; Kauffman
+  bracket crossings satisfy the braid and `8`-th root relations over `ℚ[ζ₁₆]`; and under
+  `Cited.JonesIndex` all-size loop-Gram positivity restricts `I = 4/d²` to
+  `(0, 1] ∪ {sec²(π/k) : k ≥ 4}` (`I = 2` at Ising). What the two
   readings still say differently: on the first, pairing information needs no non-invertible
   label (`Readings.Counterexamples`, `Readings.SetpointPairing`); on the second, it needs one
   (`Readings.NonInvertibility`).

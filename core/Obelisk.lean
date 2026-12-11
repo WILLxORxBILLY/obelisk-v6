@@ -447,3 +447,5 @@ import ObeliskV6.Bridges.NappeSpinLift
 import ObeliskV6.Bridges.SquareFoundationJoin
 import ObeliskV6.Forms.TriangleCapacityRealisation
 import ObeliskV6.Bridges.PairingSelection
+import ObeliskV6.Bridges.MirrorBoundaryCount
+import ObeliskV6.Bridges.MirrorConeDefect

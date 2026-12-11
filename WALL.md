@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 9474 theorems, 5121 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 10093 theorems, 5349 definitions locked; 70 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,9 +27,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 301 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2313 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4199 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 797 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1864 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4251 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1958 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -61888,6 +61888,651 @@ Definitions locked: `nc8List`, `loopTable8`, `Vec14`, `Vec5`, `get`, `get`, `tab
       d ^ 14 * (d ^ 2 - 1) ^ 13 * (d ^ 2 - 2) ^ 6 * (d ^ 4 - 3 * d ^ 2 + 1)
   ```
 
+### ObeliskV6.Bridges.MirrorBoundaryCount
+`core/ObeliskV6/Bridges/MirrorBoundaryCount.lean`
+Definitions locked: `T3`, `T4`, `el`, `el3`, `el4`, `cob3Q`, `Trivialises`, `CohomOn`, `Om8`, `Omega`, `PairEquiv`, `MinimalBoundaryClassification`, `hsOf`, `pw`, `lg4`, `bi`, `k1`, `k2`, `eta8`, `comb`, `psi8`, `psiQ`, `den`, `sCert`, `eqC1`, `eqC3`, `eqC5`, `eqC9`, `eqC17`, `eqC105`, `eqC129`, `eqC153`, `eqCert`, `torsCert`, `reps`, `classReps`, `glue`, `ev`, `negChain`, `scale`, `ins`, `collect`, `bd4`, `loopChain`, `qChain`, `rChain`, `slook`, `sBd`, `eqFor`, `big`, `triplesOf`, `quadIn`, `torsOrd`, `torsChain`, `certOK`, `d4Q`, `bases`, `trivOK`, `chi8`, `fLook`, `glueOK`, `loop8`, `sepOK`, `repsOf`, `vecs`, `agree`, `loopD`, `pickOK`.
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_append` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_append
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (c d : List (Int × ObeliskV6.Bridges.MirrorBoundaryCount.T3)) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.ev z (c ++ d) =
+      ObeliskV6.Bridges.MirrorBoundaryCount.ev z c + ObeliskV6.Bridges.MirrorBoundaryCount.ev z d
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_neg
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (c : List (Int × ObeliskV6.Bridges.MirrorBoundaryCount.T3)) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.ev z (ObeliskV6.Bridges.MirrorBoundaryCount.negChain c) =
+      -ObeliskV6.Bridges.MirrorBoundaryCount.ev z c
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_scale
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (k : Int) (c : List (Int × ObeliskV6.Bridges.MirrorBoundaryCount.T3)) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.ev z (ObeliskV6.Bridges.MirrorBoundaryCount.scale k c) =
+      (↑k : Rat) * ObeliskV6.Bridges.MirrorBoundaryCount.ev z c
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_sub
+    (z w :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (c : List (Int × ObeliskV6.Bridges.MirrorBoundaryCount.T3)) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.ev (fun (a b d : ObeliskV6.Bridges.MirrorExtension.D) => z a b d - w a b d) c =
+      ObeliskV6.Bridges.MirrorBoundaryCount.ev z c - ObeliskV6.Bridges.MirrorBoundaryCount.ev w c
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_ins` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_ins
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (p : Int × ObeliskV6.Bridges.MirrorBoundaryCount.T3) (c : List (Int × ObeliskV6.Bridges.MirrorBoundaryCount.T3)) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.ev z (ObeliskV6.Bridges.MirrorBoundaryCount.ins p c) =
+      (↑p.fst : Rat) * z p.snd.fst p.snd.snd.fst p.snd.snd.snd + ObeliskV6.Bridges.MirrorBoundaryCount.ev z c
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_collect` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_collect
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (c : List (Int × ObeliskV6.Bridges.MirrorBoundaryCount.T3)) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.ev z (ObeliskV6.Bridges.MirrorBoundaryCount.collect c) =
+      ObeliskV6.Bridges.MirrorBoundaryCount.ev z c
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_of_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_of_zero
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (c : List (Int × ObeliskV6.Bridges.MirrorBoundaryCount.T3))
+    (h : (c.all fun (p : Int × ObeliskV6.Bridges.MirrorBoundaryCount.T3) => p.fst == 0) = true) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.ev z c = 0
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_bd4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_bd4
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (a b c d : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.ev z (ObeliskV6.Bridges.MirrorBoundaryCount.bd4 (a, b, c, d)) =
+      ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q z a b c d
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_loop_cob` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_loop_cob
+    (f : ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (h : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.ev (ObeliskV6.Bridges.MirrorBoundaryCount.cob3Q f)
+        (ObeliskV6.Bridges.MirrorBoundaryCount.loopChain h) =
+      0
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_flat_int` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_flat_int {α : Type}
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (ch : α → List (Int × ObeliskV6.Bridges.MirrorBoundaryCount.T3)) (Q : List (Int × α))
+    (h : ∀ (r : Int × α), r ∈ Q → ∃ (n : Int), ObeliskV6.Bridges.MirrorBoundaryCount.ev z (ch r.snd) = (↑n : Rat)) :
+    ∃ (n : Int),
+      ObeliskV6.Bridges.MirrorBoundaryCount.ev z
+          (List.flatMap (fun (r : Int × α) => ObeliskV6.Bridges.MirrorBoundaryCount.scale r.fst (ch r.snd)) Q) =
+        (↑n : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_loop_int` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_loop_int
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (h : ObeliskV6.Bridges.MirrorExtension.D) (l : List ObeliskV6.Bridges.MirrorExtension.D)
+    (hl : ∀ (y : ObeliskV6.Bridges.MirrorExtension.D), y ∈ l → ∃ (n : Int), z h y h = (↑n : Rat)) :
+    ∃ (n : Int),
+      ObeliskV6.Bridges.MirrorBoundaryCount.ev z
+          (List.map (fun (y : ObeliskV6.Bridges.MirrorExtension.D) => (1, h, y, h)) l) =
+        (↑n : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.mem_L` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.mem_L {m : Nat} {x : ObeliskV6.Bridges.MirrorExtension.D} :
+    x ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m ↔ ObeliskV6.Bridges.MirrorGappedBoundaries.memM m x = true
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.loop_int_of_cohom` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.loop_int_of_cohom (m : Nat)
+    (χ :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (h : ObeliskV6.Bridges.MirrorExtension.D)
+    (hh :
+      ∀ (y : ObeliskV6.Bridges.MirrorExtension.D),
+        y ∈ ObeliskV6.Bridges.MirrorBoundaryCount.pw h →
+          h ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m ∧ y ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m)
+    (hc : ObeliskV6.Bridges.MirrorBoundaryCount.CohomOn m χ) :
+    ∃ (n : Int),
+      ObeliskV6.Bridges.MirrorBoundaryCount.ev χ (ObeliskV6.Bridges.MirrorBoundaryCount.loopChain h) = (↑n : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.certs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.certs :
+    ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks.all ObeliskV6.Bridges.MirrorBoundaryCount.certOK = true
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.dz_chain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.dz_chain (m : Nat)
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (hd :
+      ∀ (a : ObeliskV6.Bridges.MirrorExtension.D),
+        a ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+          ∀ (b : ObeliskV6.Bridges.MirrorExtension.D),
+            b ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+              ∀ (c : ObeliskV6.Bridges.MirrorExtension.D),
+                c ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+                  ∀ (d : ObeliskV6.Bridges.MirrorExtension.D),
+                    d ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+                      ∃ (n : Int), ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q z a b c d = (↑n : Rat))
+    (Q : List (Int × Nat))
+    (hQ : (Q.all fun (r : Int × Nat) => ObeliskV6.Bridges.MirrorBoundaryCount.quadIn m r.snd) = true) :
+    ∃ (n : Int), ObeliskV6.Bridges.MirrorBoundaryCount.ev z (ObeliskV6.Bridges.MirrorBoundaryCount.qChain Q) = (↑n : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.cohom_of_cert` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.cohom_of_cert (m : Nat)
+    (hc : ObeliskV6.Bridges.MirrorBoundaryCount.certOK m = true)
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (hd :
+      ∀ (a : ObeliskV6.Bridges.MirrorExtension.D),
+        a ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+          ∀ (b : ObeliskV6.Bridges.MirrorExtension.D),
+            b ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+              ∀ (c : ObeliskV6.Bridges.MirrorExtension.D),
+                c ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+                  ∀ (d : ObeliskV6.Bridges.MirrorExtension.D),
+                    d ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+                      ∃ (n : Int), ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q z a b c d = (↑n : Rat))
+    (hi :
+      ∀ (h : ObeliskV6.Bridges.MirrorExtension.D),
+        h ∈ ObeliskV6.Bridges.MirrorBoundaryCount.hsOf m →
+          ∃ (n : Int),
+            ObeliskV6.Bridges.MirrorBoundaryCount.ev z (ObeliskV6.Bridges.MirrorBoundaryCount.loopChain h) = (↑n : Rat)) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.CohomOn m z
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.loops_rational` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.loops_rational (m : Nat)
+    (hc : ObeliskV6.Bridges.MirrorBoundaryCount.certOK m = true)
+    (z :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (hd :
+      ∀ (a : ObeliskV6.Bridges.MirrorExtension.D),
+        a ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+          ∀ (b : ObeliskV6.Bridges.MirrorExtension.D),
+            b ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+              ∀ (c : ObeliskV6.Bridges.MirrorExtension.D),
+                c ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+                  ∀ (d : ObeliskV6.Bridges.MirrorExtension.D),
+                    d ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+                      ∃ (n : Int), ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q z a b c d = (↑n : Rat))
+    (h : ObeliskV6.Bridges.MirrorExtension.D) (hh : h ∈ ObeliskV6.Bridges.MirrorBoundaryCount.hsOf m) :
+    (ObeliskV6.Bridges.MirrorBoundaryCount.torsOrd m h = 2 ∨ ObeliskV6.Bridges.MirrorBoundaryCount.torsOrd m h = 4) ∧
+      ∃ (N : Int),
+        (↑(ObeliskV6.Bridges.MirrorBoundaryCount.torsOrd m h) : Rat) *
+            ObeliskV6.Bridges.MirrorBoundaryCount.ev z (ObeliskV6.Bridges.MirrorBoundaryCount.loopChain h) =
+          (↑N : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.triv_checks` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.triv_checks :
+    (ObeliskV6.Bridges.MirrorBoundaryCount.reps ++ ObeliskV6.Bridges.MirrorBoundaryCount.bases).all
+        ObeliskV6.Bridges.MirrorBoundaryCount.trivOK =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.cob4Q_div8` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.cob4Q_div8
+    (F :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Int)
+    (a b c d : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q
+        (fun (x y w : ObeliskV6.Bridges.MirrorExtension.D) => (↑(F x y w) : Rat) / 8) a b c d =
+      (↑(ObeliskV6.Bridges.MirrorExtension.d4 F a b c d) : Rat) / 8
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.trivialises_of` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.trivialises_of (p : Nat × List Nat)
+    (hp : ObeliskV6.Bridges.MirrorBoundaryCount.trivOK p = true) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.Trivialises p.fst (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ p)
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.reps_trivialise` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.reps_trivialise (p : Nat × List Nat) :
+    p ∈ ObeliskV6.Bridges.MirrorBoundaryCount.reps →
+      ObeliskV6.Bridges.MirrorBoundaryCount.Trivialises p.fst (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ p)
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.bases_trivialise` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.bases_trivialise (p : Nat × List Nat) :
+    p ∈ ObeliskV6.Bridges.MirrorBoundaryCount.bases →
+      ObeliskV6.Bridges.MirrorBoundaryCount.Trivialises p.fst (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ p)
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.glue_checks` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.glue_checks :
+    ObeliskV6.Bridges.MirrorBoundaryCount.glue.all ObeliskV6.Bridges.MirrorBoundaryCount.glueOK = true
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.glued` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.glued (r : (Nat × List Nat) × (Nat × List Nat) × Nat × List (Nat × Int)) :
+    r ∈ ObeliskV6.Bridges.MirrorBoundaryCount.glue →
+      ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv r.fst.fst (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ r.fst)
+        r.snd.fst.fst (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ r.snd.fst)
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.ev_div8_loop` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.ev_div8_loop
+    (F :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Int)
+    (h : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.ev (fun (a b c : ObeliskV6.Bridges.MirrorExtension.D) => (↑(F a b c) : Rat) / 8)
+        (ObeliskV6.Bridges.MirrorBoundaryCount.loopChain h) =
+      (↑(ObeliskV6.Bridges.MirrorBoundaryCount.loop8 F h) : Rat) / 8
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.sep_checks` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.sep_checks :
+    List.Pairwise
+      (fun (p q : Nat × List Nat) =>
+        ObeliskV6.Bridges.MirrorBoundaryCount.sepOK p q = true ∧ ObeliskV6.Bridges.MirrorBoundaryCount.sepOK q p = true)
+      ObeliskV6.Bridges.MirrorBoundaryCount.classReps
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.not_equiv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.not_equiv (p q : Nat × List Nat)
+    (hs : ObeliskV6.Bridges.MirrorBoundaryCount.sepOK p q = true) :
+    ¬ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv p.fst (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ p) q.fst
+        (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ q)
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.separated` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.separated :
+    List.Pairwise
+      (fun (p q : Nat × List Nat) =>
+        ¬ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv p.fst (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ p) q.fst
+              (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ q) ∧
+          ¬ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv q.fst (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ q) p.fst
+              (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ p))
+      ObeliskV6.Bridges.MirrorBoundaryCount.classReps
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.omega_relation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.omega_relation :
+    (ObeliskV6.Bridges.MirrorExtension.allD.all fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+        ObeliskV6.Bridges.MirrorExtension.allD.all fun (a : ObeliskV6.Bridges.MirrorExtension.D) =>
+          ObeliskV6.Bridges.MirrorExtension.allD.all fun (b : ObeliskV6.Bridges.MirrorExtension.D) =>
+            ObeliskV6.Bridges.MirrorExtension.allD.all fun (c : ObeliskV6.Bridges.MirrorExtension.D) =>
+              ObeliskV6.Bridges.MirrorExtension.allD.all fun (d : ObeliskV6.Bridges.MirrorExtension.D) =>
+                (ObeliskV6.Bridges.MirrorExtension.d4 (ObeliskV6.Bridges.MirrorBoundaryCount.Om8 g) a b c d -
+                        4 * ObeliskV6.Bridges.MirrorTwoCategory.pt a b c d +
+                      4 *
+                        ObeliskV6.Bridges.MirrorTwoCategory.pt (ObeliskV6.Bridges.MirrorTwoCategory.conj g a)
+                          (ObeliskV6.Bridges.MirrorTwoCategory.conj g b) (ObeliskV6.Bridges.MirrorTwoCategory.conj g c)
+                          (ObeliskV6.Bridges.MirrorTwoCategory.conj g d)) %
+                    8 ==
+                  0) =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.pick_checks` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.pick_checks :
+    ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks.all ObeliskV6.Bridges.MirrorBoundaryCount.pickOK = true
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.agree_map` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.agree_map (F : ObeliskV6.Bridges.MirrorExtension.D → Int → Bool)
+    (g : ObeliskV6.Bridges.MirrorExtension.D → Int) (hs : List ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.agree F hs (List.map g hs) = true ↔
+      ∀ (h : ObeliskV6.Bridges.MirrorExtension.D), h ∈ hs → F h (g h) = true
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.mem_vecs` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.mem_vecs (w : List Int) (hw : ∀ (x : Int), x ∈ w → 0 ≤ x ∧ x < 8) :
+    w ∈ ObeliskV6.Bridges.MirrorBoundaryCount.vecs w.length
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.cob4Q_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.cob4Q_sub
+    (φ ψ :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (a b c d : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q
+        (fun (x y w : ObeliskV6.Bridges.MirrorExtension.D) => φ x y w - ψ x y w) a b c d =
+      ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q φ a b c d - ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q ψ a b c d
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.dz_of_triv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.dz_of_triv (m : Nat)
+    (φ ψ :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (hφ : ObeliskV6.Bridges.MirrorBoundaryCount.Trivialises m φ)
+    (hψ : ObeliskV6.Bridges.MirrorBoundaryCount.Trivialises m ψ) (a : ObeliskV6.Bridges.MirrorExtension.D) :
+    a ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+      ∀ (b : ObeliskV6.Bridges.MirrorExtension.D),
+        b ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+          ∀ (c : ObeliskV6.Bridges.MirrorExtension.D),
+            c ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+              ∀ (d : ObeliskV6.Bridges.MirrorExtension.D),
+                d ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+                  ∃ (n : Int),
+                    ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q
+                        (fun (x y w : ObeliskV6.Bridges.MirrorExtension.D) => φ x y w - ψ x y w) a b c d =
+                      (↑n : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.complete` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.complete (m : Nat) (hm : m ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks)
+    (ψ :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat)
+    (hψ : ObeliskV6.Bridges.MirrorBoundaryCount.Trivialises m ψ) :
+    ∃ (p : Nat × List Nat),
+      p ∈ ObeliskV6.Bridges.MirrorBoundaryCount.reps ∧
+        p.fst = m ∧
+          ObeliskV6.Bridges.MirrorBoundaryCount.CohomOn m fun (a b c : ObeliskV6.Bridges.MirrorExtension.D) =>
+            ObeliskV6.Bridges.MirrorBoundaryCount.psiQ p a b c - ψ a b c
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.conj_one` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.conj_one (x : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorTwoCategory.conj ObeliskV6.Bridges.MirrorExtension.one x = x
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.om_one_check` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.om_one_check :
+    (ObeliskV6.Bridges.MirrorExtension.allD.all fun (a : ObeliskV6.Bridges.MirrorExtension.D) =>
+        ObeliskV6.Bridges.MirrorExtension.allD.all fun (b : ObeliskV6.Bridges.MirrorExtension.D) =>
+          ObeliskV6.Bridges.MirrorExtension.allD.all fun (c : ObeliskV6.Bridges.MirrorExtension.D) =>
+            ObeliskV6.Bridges.MirrorBoundaryCount.Om8 ObeliskV6.Bridges.MirrorExtension.one a b c == 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.omega_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.omega_one (a b c : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorBoundaryCount.Omega ObeliskV6.Bridges.MirrorExtension.one a b c = 0
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.conjM_one` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.conjM_one :
+    (ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks.all fun (m : Nat) =>
+        ObeliskV6.Bridges.MirrorGappedBoundaries.conjM ObeliskV6.Bridges.MirrorExtension.one m == m) =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.data_checks` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.data_checks :
+    (ObeliskV6.Bridges.MirrorBoundaryCount.reps.all fun (p : Nat × List Nat) =>
+          ObeliskV6.Bridges.MirrorGappedBoundaries.subMasks.contains p.fst) =
+        true ∧
+      (ObeliskV6.Bridges.MirrorBoundaryCount.reps.all fun (p : Nat × List Nat) =>
+            ObeliskV6.Bridges.MirrorBoundaryCount.classReps.contains p ||
+              ObeliskV6.Bridges.MirrorBoundaryCount.glue.any
+                fun (r : (Nat × List Nat) × (Nat × List Nat) × Nat × List (Nat × Int)) => r.fst == p) =
+          true ∧
+        (ObeliskV6.Bridges.MirrorBoundaryCount.glue.all
+              fun (r : (Nat × List Nat) × (Nat × List Nat) × Nat × List (Nat × Int)) =>
+              ObeliskV6.Bridges.MirrorBoundaryCount.classReps.contains r.snd.fst &&
+                  ObeliskV6.Bridges.MirrorBoundaryCount.reps.contains r.fst &&
+                ObeliskV6.Bridges.MirrorBoundaryCount.reps.contains r.snd.fst) =
+            true ∧
+          ObeliskV6.Bridges.MirrorBoundaryCount.classReps.all ObeliskV6.Bridges.MirrorBoundaryCount.reps.contains = true
+  ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.boundary_count` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Bridges.MirrorBoundaryCount.MinimalBoundaryClassification`)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.boundary_count (Bd : Type)
+    (hB : ObeliskV6.Bridges.MirrorBoundaryCount.MinimalBoundaryClassification Bd) :
+    ∃ (l : List Bd), l.length = 14 ∧ l.Nodup ∧ ∀ (b : Bd), b ∈ l
+  ```
+
+### ObeliskV6.Bridges.MirrorConeDefect
+`core/ObeliskV6/Bridges/MirrorConeDefect.lean`
+Definitions locked: `coneGt`, `diagProbe`.
+- `ObeliskV6.Bridges.MirrorConeDefect.diagProbe_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorConeDefect.diagProbe_invariant {f h : ObeliskV6.Bridges.KleinFluxProbes.Co}
+    (e : ObeliskV6.Bridges.KleinFluxProbes.same f h) :
+    ObeliskV6.Bridges.MirrorConeDefect.diagProbe f = ObeliskV6.Bridges.MirrorConeDefect.diagProbe h
+  ```
+- `ObeliskV6.Bridges.MirrorConeDefect.chi_reorders` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorConeDefect.chi_reorders (g h : ObeliskV6.Cocycles.Z2xZ2.G) (s t : Bool) :
+    ObeliskV6.Bridges.QuaternionClass.mul (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, g))
+        (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, h)) =
+      ObeliskV6.Bridges.QuaternionClass.mul
+        (ObeliskV6.Bridges.ConeBoundaryGroup.toQ
+          (ObeliskV6.Bridges.LadderSurface.chi g h == 1, ObeliskV6.Cocycles.Z2xZ2.zero))
+        (ObeliskV6.Bridges.QuaternionClass.mul (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, h))
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, g)))
+  ```
+- `ObeliskV6.Bridges.MirrorConeDefect.chi_from_ordered_probes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorConeDefect.chi_from_ordered_probes (g : ObeliskV6.Cocycles.Z2xZ2.G)
+    (f : ObeliskV6.Bridges.KleinFluxProbes.Co)
+    (hf : ObeliskV6.Bridges.KleinFluxProbes.same f (ObeliskV6.Bridges.KleinFluxProbes.F g)) :
+    ObeliskV6.Bridges.LadderSurface.chi g ObeliskV6.Cocycles.Z2xZ2.zero = 0 ∧
+      ObeliskV6.Bridges.LadderSurface.chi g (ObeliskV6.Bridges.ConeFluxProbes.axis false) =
+          ObeliskV6.Bridges.KleinFluxProbes.probe f (ObeliskV6.Bridges.ConeFluxProbes.axis false) ∧
+        ObeliskV6.Bridges.LadderSurface.chi g (ObeliskV6.Bridges.ConeFluxProbes.axis true) =
+            ObeliskV6.Bridges.KleinFluxProbes.probe f (ObeliskV6.Bridges.ConeFluxProbes.axis true) ∧
+          ObeliskV6.Bridges.LadderSurface.chi g (true, true) = ObeliskV6.Bridges.MirrorConeDefect.diagProbe f
+  ```
+- `ObeliskV6.Bridges.MirrorConeDefect.diagonal_commutator_from_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorConeDefect.diagonal_commutator_from_sum (g : ObeliskV6.Cocycles.Z2xZ2.G)
+    (f : ObeliskV6.Bridges.KleinFluxProbes.Co)
+    (hf : ObeliskV6.Bridges.KleinFluxProbes.same f (ObeliskV6.Bridges.KleinFluxProbes.F g)) (s t : Bool) :
+    ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F g) (true, true) = 0 ∧
+      ObeliskV6.Bridges.QuaternionClass.mul (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, g))
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, true, true)) =
+        ObeliskV6.Bridges.QuaternionClass.mul
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ
+            (ObeliskV6.Bridges.MirrorConeDefect.diagProbe f == 1, ObeliskV6.Cocycles.Z2xZ2.zero))
+          (ObeliskV6.Bridges.QuaternionClass.mul (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, true, true))
+            (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, g)))
+  ```
+- `ObeliskV6.Bridges.MirrorConeDefect.odd_conj_cone_lift` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorConeDefect.odd_conj_cone_lift (u : ObeliskV6.Bridges.SwapExtension.Gt) (hu : (↑u : Nat) ≥ 16) :
+    (ObeliskV6.Bridges.SwapExtension.toD u).snd = true ∧
+      ∀ (s : Bool) (g : ObeliskV6.Cocycles.Z2xZ2.G),
+        ∃ (s' : Bool),
+          ObeliskV6.Bridges.SwapExtension.tconj u (ObeliskV6.Bridges.MirrorConeDefect.coneGt s g) =
+            ObeliskV6.Bridges.MirrorConeDefect.coneGt s' (ObeliskV6.Bridges.MirrorExtension.sw g)
+  ```
+- `ObeliskV6.Bridges.MirrorConeDefect.odd_conj_swaps_axes_fixes_XZ` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorConeDefect.odd_conj_swaps_axes_fixes_XZ (u : ObeliskV6.Bridges.SwapExtension.Gt) :
+    (↑u : Nat) ≥ 16 →
+      ∀ (s : Bool),
+        (∃ (s' : Bool),
+            ObeliskV6.Bridges.SwapExtension.tconj u
+                (ObeliskV6.Bridges.MirrorConeDefect.coneGt s (ObeliskV6.Bridges.ConeFluxProbes.axis false)) =
+              ObeliskV6.Bridges.MirrorConeDefect.coneGt s' (ObeliskV6.Bridges.ConeFluxProbes.axis true)) ∧
+          (∃ (s' : Bool),
+              ObeliskV6.Bridges.SwapExtension.tconj u
+                  (ObeliskV6.Bridges.MirrorConeDefect.coneGt s (ObeliskV6.Bridges.ConeFluxProbes.axis true)) =
+                ObeliskV6.Bridges.MirrorConeDefect.coneGt s' (ObeliskV6.Bridges.ConeFluxProbes.axis false)) ∧
+            ∃ (s' : Bool),
+              ObeliskV6.Bridges.SwapExtension.tconj u (ObeliskV6.Bridges.MirrorConeDefect.coneGt s (true, true)) =
+                ObeliskV6.Bridges.MirrorConeDefect.coneGt s' (true, true)
+  ```
+- `ObeliskV6.Bridges.MirrorConeDefect.mirror_swaps_probes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorConeDefect.mirror_swaps_probes (g : ObeliskV6.Cocycles.Z2xZ2.G)
+    (f : ObeliskV6.Bridges.KleinFluxProbes.Co)
+    (hf : ObeliskV6.Bridges.KleinFluxProbes.same f (ObeliskV6.Bridges.KleinFluxProbes.F g)) (b : Bool) :
+    ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Bridges.MirrorExtension.sw g))
+          (ObeliskV6.Bridges.ConeFluxProbes.axis b) =
+        ObeliskV6.Bridges.KleinFluxProbes.probe f (ObeliskV6.Bridges.ConeFluxProbes.axis !b) ∧
+      ObeliskV6.Bridges.KleinFluxProbes.decode
+            (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Bridges.MirrorExtension.sw g)) =
+          ObeliskV6.Bridges.MirrorExtension.sw (ObeliskV6.Bridges.KleinFluxProbes.decode f) ∧
+        ObeliskV6.Bridges.MirrorConeDefect.diagProbe
+            (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Bridges.MirrorExtension.sw g)) =
+          ObeliskV6.Bridges.MirrorConeDefect.diagProbe f
+  ```
+- `ObeliskV6.Bridges.MirrorConeDefect.chi_mirror_invariant` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorConeDefect.chi_mirror_invariant (g h : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderSurface.chi (ObeliskV6.Bridges.MirrorExtension.sw g)
+        (ObeliskV6.Bridges.MirrorExtension.sw h) =
+      ObeliskV6.Bridges.LadderSurface.chi g h
+  ```
+- `ObeliskV6.Bridges.MirrorConeDefect.cosetX_iff_probe` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorConeDefect.cosetX_iff_probe (g h : ObeliskV6.Cocycles.Z2xZ2.G) :
+    (ObeliskV6.Bridges.MirrorTwoCategory.Hset.any fun (h1 : ObeliskV6.Bridges.MirrorExtension.D) =>
+        ObeliskV6.Bridges.MirrorTwoCategory.Hset.any fun (h2 : ObeliskV6.Bridges.MirrorExtension.D) =>
+          ObeliskV6.Bridges.MirrorExtension.mul
+              (ObeliskV6.Bridges.MirrorExtension.mul h1 (ObeliskV6.Bridges.MirrorExtension.iota g)) h2 ==
+            ObeliskV6.Bridges.MirrorExtension.iota h) =
+      (ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F g)
+          (ObeliskV6.Bridges.ConeFluxProbes.axis false) ==
+        ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F h)
+          (ObeliskV6.Bridges.ConeFluxProbes.axis false))
+  ```
+- `ObeliskV6.Bridges.MirrorConeDefect.ty_fusion_transversal_by_probe` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorConeDefect.ty_fusion_transversal_by_probe :
+    List.map ObeliskV6.Bridges.MirrorExtension.iota
+          [ObeliskV6.Cocycles.Z2xZ2.zero, ObeliskV6.Bridges.ConeFluxProbes.axis true] =
+        [ObeliskV6.Bridges.MirrorExtension.one, ObeliskV6.Bridges.MirrorExtension.iota (false, true)] ∧
+      ObeliskV6.Bridges.MirrorTwoCategory.d8X.conjH ObeliskV6.Bridges.MirrorExtension.mirror =
+          [ObeliskV6.Bridges.MirrorExtension.one, ObeliskV6.Bridges.MirrorExtension.iota (false, true)] ∧
+        ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F ObeliskV6.Cocycles.Z2xZ2.zero)
+              (ObeliskV6.Bridges.ConeFluxProbes.axis false) =
+            0 ∧
+          ObeliskV6.Bridges.KleinFluxProbes.probe
+                (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Bridges.ConeFluxProbes.axis true))
+                (ObeliskV6.Bridges.ConeFluxProbes.axis false) =
+              1 ∧
+            ∀ (g : ObeliskV6.Cocycles.Z2xZ2.G),
+              ∃ (c : Bool),
+                ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F g)
+                      (ObeliskV6.Bridges.ConeFluxProbes.axis false) =
+                    ObeliskV6.Bridges.KleinFluxProbes.probe
+                      (ObeliskV6.Bridges.KleinFluxProbes.F
+                        (if c = true then ObeliskV6.Bridges.ConeFluxProbes.axis true else ObeliskV6.Cocycles.Z2xZ2.zero))
+                      (ObeliskV6.Bridges.ConeFluxProbes.axis false) ∧
+                  ∀ (c' : Bool),
+                    ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F g)
+                          (ObeliskV6.Bridges.ConeFluxProbes.axis false) =
+                        ObeliskV6.Bridges.KleinFluxProbes.probe
+                          (ObeliskV6.Bridges.KleinFluxProbes.F
+                            (if c' = true then ObeliskV6.Bridges.ConeFluxProbes.axis true
+                            else ObeliskV6.Cocycles.Z2xZ2.zero))
+                          (ObeliskV6.Bridges.ConeFluxProbes.axis false) →
+                      c' = c
+  ```
+- `ObeliskV6.Bridges.MirrorConeDefect.mirror_defect_fusion_reads_X_commutator` (axioms: propext; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectFusion`)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorConeDefect.mirror_defect_fusion_reads_X_commutator
+    (fusionIs : List ObeliskV6.Bridges.MirrorExtension.D → Prop)
+    (hDY : ObeliskV6.Cited.FusionExtensions.TYDefectFusion ObeliskV6.Bridges.MirrorTwoCategory.d8X fusionIs) :
+    fusionIs
+        (List.map ObeliskV6.Bridges.MirrorExtension.iota
+          [ObeliskV6.Cocycles.Z2xZ2.zero, ObeliskV6.Bridges.ConeFluxProbes.axis true]) ∧
+      (∀ (s t : Bool),
+          ObeliskV6.Bridges.QuaternionClass.mul
+              (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, ObeliskV6.Cocycles.Z2xZ2.zero))
+              (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis false)) =
+            ObeliskV6.Bridges.QuaternionClass.mul
+              (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis false))
+              (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, ObeliskV6.Cocycles.Z2xZ2.zero))) ∧
+        ∀ (s t : Bool),
+          ObeliskV6.Bridges.QuaternionClass.mul
+              (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, ObeliskV6.Bridges.ConeFluxProbes.axis true))
+              (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis false)) =
+            ObeliskV6.Bridges.QuaternionClass.mul
+              (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (true, ObeliskV6.Cocycles.Z2xZ2.zero))
+              (ObeliskV6.Bridges.QuaternionClass.mul
+                (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis false))
+                (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, ObeliskV6.Bridges.ConeFluxProbes.axis true)))
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -84260,4 +84905,4917 @@ Definitions locked: `DefectStep`, `applyRaw`, `applyProj`, `planarRot`, `projZ`.
                     ((ObeliskV6.Analysis.Information.HistoryTelescoping.planarRot θ)^[L] xPlus)).1| =
           1 ∧
         0 < Real.sin θ ∧ Real.sin θ ≤ Real.pi / (2 * (↑L : ℝ))
+  ```
+
+### ObeliskV6.Analysis.LadderBound
+`ObeliskV6/Analysis/LadderBound.lean`
+Definitions locked: `V`, `R`, `form`, `nonzero`, `L`, `Sq1`, `lin`, `proj`, `pullPoly`, `QCochain`, `BCochain`, `dQ`, `dB`, `CocycleQ`, `CoboundaryQ`, `CocycleB`, `CoboundaryB`, `bock`, `pullQ`, `pullB`, `VanishesOnProper`, `dZ`, `Reading`, `QuillenPolynomial`, `BocksteinExponentTwo`, `SqOneImage`, `y3`.
+- `ObeliskV6.Analysis.LadderBound.coeff_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.coeff_form {n : ℕ} (v : ObeliskV6.Analysis.LadderBound.V n) (i : Fin n) :
+    (((ObeliskV6.Analysis.LadderBound.form v).coeff : (Fin n →₀ ℕ) → ZMod 2) fun₀ | i => 1) = v i
+  ```
+- `ObeliskV6.Analysis.LadderBound.form_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.form_ne_zero {n : ℕ} {v : ObeliskV6.Analysis.LadderBound.V n} (hv : v ≠ 0) :
+    ObeliskV6.Analysis.LadderBound.form v ≠ 0
+  ```
+- `ObeliskV6.Analysis.LadderBound.totalDegree_form_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.totalDegree_form_le {n : ℕ} (v : ObeliskV6.Analysis.LadderBound.V n) :
+    MvPolynomial.totalDegree (ObeliskV6.Analysis.LadderBound.form v) ≤ 1
+  ```
+- `ObeliskV6.Analysis.LadderBound.totalDegree_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.totalDegree_form {n : ℕ} {v : ObeliskV6.Analysis.LadderBound.V n} (hv : v ≠ 0) :
+    MvPolynomial.totalDegree (ObeliskV6.Analysis.LadderBound.form v) = 1
+  ```
+- `ObeliskV6.Analysis.LadderBound.isUnit_of_totalDegree_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.isUnit_of_totalDegree_zero {n : ℕ} {a : ObeliskV6.Analysis.LadderBound.R n} (ha : a ≠ 0)
+    (h : MvPolynomial.totalDegree a = 0) : IsUnit a
+  ```
+- `ObeliskV6.Analysis.LadderBound.form_irreducible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.form_irreducible {n : ℕ} {v : ObeliskV6.Analysis.LadderBound.V n} (hv : v ≠ 0) :
+    Irreducible (ObeliskV6.Analysis.LadderBound.form v)
+  ```
+- `ObeliskV6.Analysis.LadderBound.zmod2_eq_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.zmod2_eq_one {a : ZMod 2} (h : a ≠ 0) : a = 1
+  ```
+- `ObeliskV6.Analysis.LadderBound.form_not_dvd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.form_not_dvd {n : ℕ} {v w : ObeliskV6.Analysis.LadderBound.V n} (hv : v ≠ 0) (hw : w ≠ 0)
+    (hvw : v ≠ w) : ¬ObeliskV6.Analysis.LadderBound.form v ∣ ObeliskV6.Analysis.LadderBound.form w
+  ```
+- `ObeliskV6.Analysis.LadderBound.form_isRelPrime` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.form_isRelPrime {n : ℕ} {v w : ObeliskV6.Analysis.LadderBound.V n} (hv : v ≠ 0)
+    (hw : w ≠ 0) (hvw : v ≠ w) :
+    IsRelPrime (ObeliskV6.Analysis.LadderBound.form v) (ObeliskV6.Analysis.LadderBound.form w)
+  ```
+- `ObeliskV6.Analysis.LadderBound.L_dvd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.L_dvd {n : ℕ} {P : ObeliskV6.Analysis.LadderBound.R n}
+    (h : ∀ (v : ObeliskV6.Analysis.LadderBound.V n), v ≠ 0 → ObeliskV6.Analysis.LadderBound.form v ∣ P) :
+    ObeliskV6.Analysis.LadderBound.L n ∣ P
+  ```
+- `ObeliskV6.Analysis.LadderBound.card_nonzero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.card_nonzero (n : ℕ) : (ObeliskV6.Analysis.LadderBound.nonzero n).card = 2 ^ n - 1
+  ```
+- `ObeliskV6.Analysis.LadderBound.L_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.L_ne_zero (n : ℕ) : ObeliskV6.Analysis.LadderBound.L n ≠ 0
+  ```
+- `ObeliskV6.Analysis.LadderBound.totalDegree_prod_forms` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.totalDegree_prod_forms {n : ℕ} (s : Finset (ObeliskV6.Analysis.LadderBound.V n))
+    (hs : ∀ v ∈ s, v ≠ 0) : MvPolynomial.totalDegree (∏ v ∈ s, ObeliskV6.Analysis.LadderBound.form v) = s.card
+  ```
+- `ObeliskV6.Analysis.LadderBound.totalDegree_L` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.totalDegree_L (n : ℕ) :
+    MvPolynomial.totalDegree (ObeliskV6.Analysis.LadderBound.L n) = 2 ^ n - 1
+  ```
+- `ObeliskV6.Analysis.LadderBound.degree_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.degree_bound {n : ℕ} {P : ObeliskV6.Analysis.LadderBound.R n} (hP : P ≠ 0)
+    (h : ∀ (v : ObeliskV6.Analysis.LadderBound.V n), v ≠ 0 → ObeliskV6.Analysis.LadderBound.form v ∣ P) :
+    2 ^ n - 1 ≤ MvPolynomial.totalDegree P
+  ```
+- `ObeliskV6.Analysis.LadderBound.eq_L` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.eq_L {n k : ℕ} {P : ObeliskV6.Analysis.LadderBound.R n} (hP : P ≠ 0) (hk : k = 2 ^ n - 1)
+    (hhom : MvPolynomial.IsHomogeneous P k)
+    (h : ∀ (v : ObeliskV6.Analysis.LadderBound.V n), v ≠ 0 → ObeliskV6.Analysis.LadderBound.form v ∣ P) :
+    P = ObeliskV6.Analysis.LadderBound.L n
+  ```
+- `ObeliskV6.Analysis.LadderBound.Sq1_X` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.Sq1_X {n : ℕ} (i : Fin n) :
+    (ObeliskV6.Analysis.LadderBound.Sq1 n : ObeliskV6.Analysis.LadderBound.R n → ObeliskV6.Analysis.LadderBound.R n)
+        (MvPolynomial.X i) =
+      MvPolynomial.X i ^ 2
+  ```
+- `ObeliskV6.Analysis.LadderBound.form_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.form_sq {n : ℕ} (v : ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBound.form v * ObeliskV6.Analysis.LadderBound.form v =
+      ∑ i : Fin n, v i • MvPolynomial.X i ^ 2
+  ```
+- `ObeliskV6.Analysis.LadderBound.Sq1_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.Sq1_form {n : ℕ} (v : ObeliskV6.Analysis.LadderBound.V n) :
+    (ObeliskV6.Analysis.LadderBound.Sq1 n : ObeliskV6.Analysis.LadderBound.R n → ObeliskV6.Analysis.LadderBound.R n)
+        (ObeliskV6.Analysis.LadderBound.form v) =
+      ObeliskV6.Analysis.LadderBound.form v * ObeliskV6.Analysis.LadderBound.form v
+  ```
+- `ObeliskV6.Analysis.LadderBound.Sq1_prod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.Sq1_prod {n : ℕ} (s : Finset (ObeliskV6.Analysis.LadderBound.V n)) :
+    (ObeliskV6.Analysis.LadderBound.Sq1 n : ObeliskV6.Analysis.LadderBound.R n → ObeliskV6.Analysis.LadderBound.R n)
+        (∏ v ∈ s, ObeliskV6.Analysis.LadderBound.form v) =
+      (∏ v ∈ s, ObeliskV6.Analysis.LadderBound.form v) * ∑ v ∈ s, ObeliskV6.Analysis.LadderBound.form v
+  ```
+- `ObeliskV6.Analysis.LadderBound.sum_coord` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.sum_coord {n : ℕ} (hn : 2 ≤ n) (i : Fin n) :
+    ∑ v : ObeliskV6.Analysis.LadderBound.V n, v i = 0
+  ```
+- `ObeliskV6.Analysis.LadderBound.sum_forms` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.sum_forms {n : ℕ} (hn : 2 ≤ n) :
+    ∑ v ∈ ObeliskV6.Analysis.LadderBound.nonzero n, ObeliskV6.Analysis.LadderBound.form v = 0
+  ```
+- `ObeliskV6.Analysis.LadderBound.Sq1_L` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.Sq1_L {n : ℕ} (hn : 2 ≤ n) :
+    (ObeliskV6.Analysis.LadderBound.Sq1 n : ObeliskV6.Analysis.LadderBound.R n → ObeliskV6.Analysis.LadderBound.R n)
+        (ObeliskV6.Analysis.LadderBound.L n) =
+      0
+  ```
+- `ObeliskV6.Analysis.LadderBound.lin_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.lin_add {n : ℕ} (v y z : ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBound.lin v (y + z) =
+      ObeliskV6.Analysis.LadderBound.lin v y + ObeliskV6.Analysis.LadderBound.lin v z
+  ```
+- `ObeliskV6.Analysis.LadderBound.lin_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.lin_single {n : ℕ} (v : ObeliskV6.Analysis.LadderBound.V n) (p : Fin n) :
+    ObeliskV6.Analysis.LadderBound.lin v (Pi.single p 1) = v p
+  ```
+- `ObeliskV6.Analysis.LadderBound.lin_proj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.lin_proj {n : ℕ} {v : ObeliskV6.Analysis.LadderBound.V n} {p : Fin n} (hp : v p = 1)
+    (y : ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBound.lin v
+        ((ObeliskV6.Analysis.LadderBound.proj v p :
+            ObeliskV6.Analysis.LadderBound.V n → ObeliskV6.Analysis.LadderBound.V n)
+          y) =
+      0
+  ```
+- `ObeliskV6.Analysis.LadderBound.proj_not_surjective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.proj_not_surjective {n : ℕ} {v : ObeliskV6.Analysis.LadderBound.V n} {p : Fin n}
+    (hp : v p = 1) :
+    ¬Function.Surjective
+        (⇑(ObeliskV6.Analysis.LadderBound.proj v p) :
+          ObeliskV6.Analysis.LadderBound.V n → ObeliskV6.Analysis.LadderBound.V n)
+  ```
+- `ObeliskV6.Analysis.LadderBound.pullPoly_proj_X` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.pullPoly_proj_X {n : ℕ} (v : ObeliskV6.Analysis.LadderBound.V n) (p i : Fin n) :
+    (ObeliskV6.Analysis.LadderBound.pullPoly (ObeliskV6.Analysis.LadderBound.proj v p) :
+          ObeliskV6.Analysis.LadderBound.R n → ObeliskV6.Analysis.LadderBound.R n)
+        (MvPolynomial.X i) =
+      MvPolynomial.X i + Pi.single p 1 i • ObeliskV6.Analysis.LadderBound.form v
+  ```
+- `ObeliskV6.Analysis.LadderBound.form_dvd_of_pullPoly` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.form_dvd_of_pullPoly {n : ℕ} {v : ObeliskV6.Analysis.LadderBound.V n} {p : Fin n}
+    {P : ObeliskV6.Analysis.LadderBound.R n}
+    (h :
+      (ObeliskV6.Analysis.LadderBound.pullPoly (ObeliskV6.Analysis.LadderBound.proj v p) :
+            ObeliskV6.Analysis.LadderBound.R n → ObeliskV6.Analysis.LadderBound.R n)
+          P =
+        0) :
+    ObeliskV6.Analysis.LadderBound.form v ∣ P
+  ```
+- `ObeliskV6.Analysis.LadderBound.contractNth_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.contractNth_comp {m n d : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m →+ ObeliskV6.Analysis.LadderBound.V n) (j : Fin (d + 1))
+    (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V m) :
+    j.contractNth (fun (x1 x2 : ObeliskV6.Analysis.LadderBound.V n) => x1 + x2)
+        ((⇑φ : ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V n) ∘ g) =
+      (⇑φ : ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V n) ∘
+        j.contractNth (fun (x1 x2 : ObeliskV6.Analysis.LadderBound.V m) => x1 + x2) g
+  ```
+- `ObeliskV6.Analysis.LadderBound.dQ_pull` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.dQ_pull {m n d : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m →+ ObeliskV6.Analysis.LadderBound.V n)
+    (f : ObeliskV6.Analysis.LadderBound.QCochain n d) (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderBound.dQ (ObeliskV6.Analysis.LadderBound.pullQ φ f) g =
+      ObeliskV6.Analysis.LadderBound.dQ f
+        ((⇑φ : ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V n) ∘ g)
+  ```
+- `ObeliskV6.Analysis.LadderBound.cocycleQ_pull` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.cocycleQ_pull {m n d : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m →+ ObeliskV6.Analysis.LadderBound.V n)
+    {f : ObeliskV6.Analysis.LadderBound.QCochain n d} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) :
+    ObeliskV6.Analysis.LadderBound.CocycleQ (ObeliskV6.Analysis.LadderBound.pullQ φ f)
+  ```
+- `ObeliskV6.Analysis.LadderBound.bock_pull` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.bock_pull {m n d : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m →+ ObeliskV6.Analysis.LadderBound.V n)
+    (f : ObeliskV6.Analysis.LadderBound.QCochain n d) :
+    ObeliskV6.Analysis.LadderBound.bock (ObeliskV6.Analysis.LadderBound.pullQ φ f) =
+      ObeliskV6.Analysis.LadderBound.pullB φ (ObeliskV6.Analysis.LadderBound.bock f)
+  ```
+- `ObeliskV6.Analysis.LadderBound.dQ_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.dQ_sub {n d : ℕ} (f f' : ObeliskV6.Analysis.LadderBound.QCochain n d)
+    (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBound.dQ (f - f') g =
+      ObeliskV6.Analysis.LadderBound.dQ f g - ObeliskV6.Analysis.LadderBound.dQ f' g
+  ```
+- `ObeliskV6.Analysis.LadderBound.cocycleQ_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.cocycleQ_sub {n d : ℕ} {f f' : ObeliskV6.Analysis.LadderBound.QCochain n d}
+    (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) (hf' : ObeliskV6.Analysis.LadderBound.CocycleQ f') :
+    ObeliskV6.Analysis.LadderBound.CocycleQ (f - f')
+  ```
+- `ObeliskV6.Analysis.LadderBound.bock_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.bock_sub {n d : ℕ} {f f' : ObeliskV6.Analysis.LadderBound.QCochain n d}
+    (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) (hf' : ObeliskV6.Analysis.LadderBound.CocycleQ f') :
+    ObeliskV6.Analysis.LadderBound.bock (f - f') =
+      ObeliskV6.Analysis.LadderBound.bock f + ObeliskV6.Analysis.LadderBound.bock f'
+  ```
+- `ObeliskV6.Analysis.LadderBound.dQ_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.dQ_eq {n d : ℕ} (f : ObeliskV6.Analysis.LadderBound.QCochain n d)
+    (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBound.dQ f g =
+      (ModuleCat.Hom.hom
+            (inhomogeneousCochains.d (Rep.trivial ℚ (Multiplicative (ObeliskV6.Analysis.LadderBound.V n)) ℚ) d) :
+          (↑↧((Fin d → Multiplicative (ObeliskV6.Analysis.LadderBound.V n)) →
+                    (↑(Rep.trivial ℚ (Multiplicative (ObeliskV6.Analysis.LadderBound.V n)) ℚ) : Type)) :
+              Type) →
+            (↑↧((Fin (d + 1) → Multiplicative (ObeliskV6.Analysis.LadderBound.V n)) →
+                    (↑(Rep.trivial ℚ (Multiplicative (ObeliskV6.Analysis.LadderBound.V n)) ℚ) : Type)) :
+              Type))
+        (fun (h : Fin d → Multiplicative (ObeliskV6.Analysis.LadderBound.V n)) =>
+          f fun (i : Fin d) =>
+            (Multiplicative.toAdd :
+                Multiplicative (ObeliskV6.Analysis.LadderBound.V n) → ObeliskV6.Analysis.LadderBound.V n)
+              (h i))
+        fun (i : Fin (d + 1)) =>
+        (Multiplicative.ofAdd : ObeliskV6.Analysis.LadderBound.V n → Multiplicative (ObeliskV6.Analysis.LadderBound.V n))
+          (g i)
+  ```
+- `ObeliskV6.Analysis.LadderBound.dQ_dQ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.dQ_dQ {n d : ℕ} (f : ObeliskV6.Analysis.LadderBound.QCochain n d)
+    (g : Fin (d + 2) → ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBound.dQ (ObeliskV6.Analysis.LadderBound.dQ f) g = 0
+  ```
+- `ObeliskV6.Analysis.LadderBound.dQ_cast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.dQ_cast {n d : ℕ} (K : (Fin d → ObeliskV6.Analysis.LadderBound.V n) → ℤ)
+    (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBound.dQ (fun (x : Fin d → ObeliskV6.Analysis.LadderBound.V n) => (↑(K x) : ℚ)) g =
+      (↑(ObeliskV6.Analysis.LadderBound.dZ K g) : ℚ)
+  ```
+- `ObeliskV6.Analysis.LadderBound.dB_cast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.dB_cast {n d : ℕ} (K : (Fin d → ObeliskV6.Analysis.LadderBound.V n) → ℤ)
+    (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBound.dB (fun (x : Fin d → ObeliskV6.Analysis.LadderBound.V n) => (↑(K x) : ZMod 2)) g =
+      (↑(ObeliskV6.Analysis.LadderBound.dZ K g) : ZMod 2)
+  ```
+- `ObeliskV6.Analysis.LadderBound.dQ_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.dQ_add {n d : ℕ} (f f' : ObeliskV6.Analysis.LadderBound.QCochain n d)
+    (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBound.dQ (f + f') g =
+      ObeliskV6.Analysis.LadderBound.dQ f g + ObeliskV6.Analysis.LadderBound.dQ f' g
+  ```
+- `ObeliskV6.Analysis.LadderBound.floor_dQ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.floor_dQ {n d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain n d}
+    (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) :
+    (fun (x : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) => (↑⌊ObeliskV6.Analysis.LadderBound.dQ f x⌋ : ℚ)) =
+      ObeliskV6.Analysis.LadderBound.dQ f
+  ```
+- `ObeliskV6.Analysis.LadderBound.bock_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.bock_cocycle {n d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain n d}
+    (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) :
+    ObeliskV6.Analysis.LadderBound.CocycleB (ObeliskV6.Analysis.LadderBound.bock f)
+  ```
+- `ObeliskV6.Analysis.LadderBound.bock_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.bock_coboundary {n d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)}
+    (hf : ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+    ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f)
+  ```
+- `ObeliskV6.Analysis.LadderBound.reading_essential` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.reading_essential {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+    {n d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+    Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) ≠ 0 ∧
+      MvPolynomial.IsHomogeneous (Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f)) (d + 2) ∧
+        ∀ (v : ObeliskV6.Analysis.LadderBound.V n),
+          v ≠ 0 → ObeliskV6.Analysis.LadderBound.form v ∣ Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f)
+  ```
+- `ObeliskV6.Analysis.LadderBound.ladder_bound` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.ladder_bound {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+    {n d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+    2 ^ n - 2 ≤ d + 1
+  ```
+- `ObeliskV6.Analysis.LadderBound.ladder_reading` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.ladder_reading {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+    {n d : ℕ} (hd : d + 1 = 2 ^ n - 2) {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)}
+    (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f)
+    (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+    Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n
+  ```
+- `ObeliskV6.Analysis.LadderBound.ladder_unique` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.ladder_unique {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+    {n d : ℕ} (hd : d + 1 = 2 ^ n - 2) {f f' : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)}
+    (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f)
+    (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) (hf' : ObeliskV6.Analysis.LadderBound.CocycleQ f')
+    (hvan' : ObeliskV6.Analysis.LadderBound.VanishesOnProper f') (hnz' : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f') :
+    ObeliskV6.Analysis.LadderBound.CoboundaryQ (f - f')
+  ```
+- `ObeliskV6.Analysis.LadderBound.form_isHomogeneous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.form_isHomogeneous {n : ℕ} (v : ObeliskV6.Analysis.LadderBound.V n) :
+    MvPolynomial.IsHomogeneous (ObeliskV6.Analysis.LadderBound.form v) 1
+  ```
+- `ObeliskV6.Analysis.LadderBound.L_isHomogeneous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.L_isHomogeneous (n : ℕ) :
+    MvPolynomial.IsHomogeneous (ObeliskV6.Analysis.LadderBound.L n) (2 ^ n - 1)
+  ```
+- `ObeliskV6.Analysis.LadderBound.pullPoly_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.pullPoly_form {m n : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m →+ ObeliskV6.Analysis.LadderBound.V n)
+    (v : ObeliskV6.Analysis.LadderBound.V n) :
+    (ObeliskV6.Analysis.LadderBound.pullPoly φ : ObeliskV6.Analysis.LadderBound.R n → ObeliskV6.Analysis.LadderBound.R m)
+        (ObeliskV6.Analysis.LadderBound.form v) =
+      ∑ j : Fin m,
+        ObeliskV6.Analysis.LadderBound.lin v
+            ((φ : ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V n) (Pi.single j 1)) •
+          MvPolynomial.X j
+  ```
+- `ObeliskV6.Analysis.LadderBound.exists_annihilator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.exists_annihilator {m n : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m →+ ObeliskV6.Analysis.LadderBound.V n)
+    (h : ¬Function.Surjective (⇑φ : ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V n)) :
+    ∃ (v : ObeliskV6.Analysis.LadderBound.V n),
+      v ≠ 0 ∧
+        ∀ (y : ObeliskV6.Analysis.LadderBound.V m),
+          ObeliskV6.Analysis.LadderBound.lin v
+              ((φ : ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V n) y) =
+            0
+  ```
+- `ObeliskV6.Analysis.LadderBound.pullPoly_L` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.pullPoly_L {m n : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m →+ ObeliskV6.Analysis.LadderBound.V n)
+    (h : ¬Function.Surjective (⇑φ : ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V n)) :
+    (ObeliskV6.Analysis.LadderBound.pullPoly φ : ObeliskV6.Analysis.LadderBound.R n → ObeliskV6.Analysis.LadderBound.R m)
+        (ObeliskV6.Analysis.LadderBound.L n) =
+      0
+  ```
+- `ObeliskV6.Analysis.LadderBound.ladder_exists` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBound.SqOneImage`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.ladder_exists {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+    (hS : ObeliskV6.Analysis.LadderBound.SqOneImage Θ) {n d : ℕ} (hn : 2 ≤ n) (hd : d + 1 = 2 ^ n - 2) :
+    ∃ (f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)),
+      ObeliskV6.Analysis.LadderBound.CocycleQ f ∧
+        ObeliskV6.Analysis.LadderBound.VanishesOnProper f ∧
+          ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f ∧
+            Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n
+  ```
+- `ObeliskV6.Analysis.LadderBound.nonzero_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.nonzero_three :
+    ObeliskV6.Analysis.LadderBound.nonzero 3 =
+      {![1, 0, 0], ![0, 1, 0], ![0, 0, 1], ![1, 1, 0], ![1, 0, 1], ![0, 1, 1], ![1, 1, 1]}
+  ```
+- `ObeliskV6.Analysis.LadderBound.L_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.L_three :
+    ObeliskV6.Analysis.LadderBound.L 3 =
+      MvPolynomial.X 0 * MvPolynomial.X 1 * MvPolynomial.X 2 * (MvPolynomial.X 0 + MvPolynomial.X 1) *
+            (MvPolynomial.X 0 + MvPolynomial.X 2) *
+          (MvPolynomial.X 1 + MvPolynomial.X 2) *
+        (MvPolynomial.X 0 + MvPolynomial.X 1 + MvPolynomial.X 2)
+  ```
+- `ObeliskV6.Analysis.LadderBound.Sq1_y3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.Sq1_y3 :
+    (ObeliskV6.Analysis.LadderBound.Sq1 3 : ObeliskV6.Analysis.LadderBound.R 3 → ObeliskV6.Analysis.LadderBound.R 3)
+        ObeliskV6.Analysis.LadderBound.y3 =
+      ObeliskV6.Analysis.LadderBound.L 3
+  ```
+- `ObeliskV6.Analysis.LadderBound.ladder_three` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`, `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBound.ladder_three {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hB : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo)
+    {d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain 3 (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+    6 ≤ d + 1 ∧
+      (d + 1 = 6 →
+        Θ 3 (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) =
+          (ObeliskV6.Analysis.LadderBound.Sq1 3 : ObeliskV6.Analysis.LadderBound.R 3 → ObeliskV6.Analysis.LadderBound.R 3)
+            ObeliskV6.Analysis.LadderBound.y3)
+  ```
+
+### ObeliskV6.Analysis.LadderBoundDischarge
+`ObeliskV6/Analysis/LadderBoundDischarge.lean`
+Definitions locked: `dR`, `avg`, `CocycleZ`, `IntegralKilled`, `IntegralExponentTwo`, `BocksteinExponentTwoAt`, `BockVanishesOnProper`.
+- `ObeliskV6.Analysis.LadderBoundDischarge.dQ_eq_dR` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.dQ_eq_dR {n d : ℕ} (f : ObeliskV6.Analysis.LadderBound.QCochain n d) :
+    ObeliskV6.Analysis.LadderBound.dQ f = ObeliskV6.Analysis.LadderBoundDischarge.dR f
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.dZ_eq_dR` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.dZ_eq_dR {n d : ℕ} (K : (Fin d → ObeliskV6.Analysis.LadderBound.V n) → ℤ) :
+    ObeliskV6.Analysis.LadderBound.dZ K = ObeliskV6.Analysis.LadderBoundDischarge.dR K
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.contract_cons_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.contract_cons_zero {n k : ℕ} (s : ObeliskV6.Analysis.LadderBound.V n)
+    (x : Fin (k + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    Fin.contractNth 0 (fun (x1 x2 : ObeliskV6.Analysis.LadderBound.V n) => x1 + x2) (Fin.cons s x) =
+      Fin.cons (s + x 0) fun (i : Fin k) => x i.succ
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.contract_cons_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.contract_cons_succ {n k : ℕ} (s : ObeliskV6.Analysis.LadderBound.V n)
+    (x : Fin (k + 1) → ObeliskV6.Analysis.LadderBound.V n) (j : Fin (k + 1)) :
+    j.succ.contractNth (fun (x1 x2 : ObeliskV6.Analysis.LadderBound.V n) => x1 + x2) (Fin.cons s x) =
+      Fin.cons s (j.contractNth (fun (x1 x2 : ObeliskV6.Analysis.LadderBound.V n) => x1 + x2) x)
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.sum_dR_cons` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.sum_dR_cons.{u_1} {A : Type u_1} [CommRing A] {n k : ℕ}
+    (h : (Fin (k + 1) → ObeliskV6.Analysis.LadderBound.V n) → A) (x : Fin (k + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    ∑ s : ObeliskV6.Analysis.LadderBound.V n, ObeliskV6.Analysis.LadderBoundDischarge.dR h (Fin.cons s x) =
+      (↑(Fintype.card (ObeliskV6.Analysis.LadderBound.V n)) : A) * h x -
+        ObeliskV6.Analysis.LadderBoundDischarge.dR (ObeliskV6.Analysis.LadderBoundDischarge.avg h) x
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.card_V` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.card_V (n : ℕ) : Fintype.card (ObeliskV6.Analysis.LadderBound.V n) = 2 ^ n
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.pow_mul_eq_dR` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.pow_mul_eq_dR.{u_1} {A : Type u_1} [CommRing A] {n k : ℕ}
+    {h : (Fin (k + 1) → ObeliskV6.Analysis.LadderBound.V n) → A}
+    (hh :
+      ∀ (g : Fin (k + 1 + 1) → ObeliskV6.Analysis.LadderBound.V n), ObeliskV6.Analysis.LadderBoundDischarge.dR h g = 0)
+    (x : Fin (k + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    2 ^ n * h x = ObeliskV6.Analysis.LadderBoundDischarge.dR (ObeliskV6.Analysis.LadderBoundDischarge.avg h) x
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.dR_const_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.dR_const_mul.{u_1} {A : Type u_1} [CommRing A] {n d : ℕ} (a : A)
+    (f : (Fin d → ObeliskV6.Analysis.LadderBound.V n) → A) (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBoundDischarge.dR (fun (x : Fin d → ObeliskV6.Analysis.LadderBound.V n) => a * f x) g =
+      a * ObeliskV6.Analysis.LadderBoundDischarge.dR f g
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.dR_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.dR_add.{u_1} {A : Type u_1} [CommRing A] {n d : ℕ}
+    (f f' : (Fin d → ObeliskV6.Analysis.LadderBound.V n) → A) (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBoundDischarge.dR (fun (x : Fin d → ObeliskV6.Analysis.LadderBound.V n) => f x + f' x) g =
+      ObeliskV6.Analysis.LadderBoundDischarge.dR f g + ObeliskV6.Analysis.LadderBoundDischarge.dR f' g
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.dR_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.dR_sub.{u_1} {A : Type u_1} [CommRing A] {n d : ℕ}
+    (f f' : (Fin d → ObeliskV6.Analysis.LadderBound.V n) → A) (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBoundDischarge.dR (fun (x : Fin d → ObeliskV6.Analysis.LadderBound.V n) => f x - f' x) g =
+      ObeliskV6.Analysis.LadderBoundDischarge.dR f g - ObeliskV6.Analysis.LadderBoundDischarge.dR f' g
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.dR_map` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.dR_map.{u_1, u_2} {A : Type u_1} {B : Type u_2} [CommRing A] [CommRing B]
+    (φ : A →+* B) {n d : ℕ} (f : (Fin d → ObeliskV6.Analysis.LadderBound.V n) → A)
+    (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBoundDischarge.dR (fun (x : Fin d → ObeliskV6.Analysis.LadderBound.V n) => (φ : A → B) (f x))
+        g =
+      (φ : A → B) (ObeliskV6.Analysis.LadderBoundDischarge.dR f g)
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.dZ_dZ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.dZ_dZ {n d : ℕ} (K : (Fin d → ObeliskV6.Analysis.LadderBound.V n) → ℤ)
+    (g : Fin (d + 2) → ObeliskV6.Analysis.LadderBound.V n) :
+    ObeliskV6.Analysis.LadderBound.dZ (ObeliskV6.Analysis.LadderBound.dZ K) g = 0
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.rational_exact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.rational_exact {n k : ℕ} {h : ObeliskV6.Analysis.LadderBound.QCochain n (k + 1)}
+    (hh : ∀ (g : Fin (k + 1 + 1) → ObeliskV6.Analysis.LadderBound.V n), ObeliskV6.Analysis.LadderBound.dQ h g = 0) :
+    ∃ (β : ObeliskV6.Analysis.LadderBound.QCochain n k),
+      ∀ (x : Fin (k + 1) → ObeliskV6.Analysis.LadderBound.V n), h x = ObeliskV6.Analysis.LadderBound.dQ β x
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.integral_pow_exact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.integral_pow_exact {n k : ℕ}
+    {z : (Fin (k + 1) → ObeliskV6.Analysis.LadderBound.V n) → ℤ}
+    (hz : ObeliskV6.Analysis.LadderBoundDischarge.CocycleZ z) :
+    ∃ (c : (Fin k → ObeliskV6.Analysis.LadderBound.V n) → ℤ),
+      ∀ (x : Fin (k + 1) → ObeliskV6.Analysis.LadderBound.V n), 2 ^ n * z x = ObeliskV6.Analysis.LadderBound.dZ c x
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.integralKilled_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.integralKilled_pow (m k : ℕ) :
+    ObeliskV6.Analysis.LadderBoundDischarge.IntegralKilled m k (2 ^ m)
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.integralKilled_of_dvd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.integralKilled_of_dvd {m k : ℕ} {N N' : ℤ}
+    (h : ObeliskV6.Analysis.LadderBoundDischarge.IntegralKilled m k N) (hd : N ∣ N') :
+    ObeliskV6.Analysis.LadderBoundDischarge.IntegralKilled m k N'
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.cocycleZ_floor` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.cocycleZ_floor {n d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain n d}
+    (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) :
+    ObeliskV6.Analysis.LadderBoundDischarge.CocycleZ fun (x : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) =>
+      ⌊ObeliskV6.Analysis.LadderBound.dQ f x⌋
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.coboundaryQ_mul_of_bock` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.coboundaryQ_mul_of_bock {m d : ℕ} {e : ℤ}
+    (hK : ObeliskV6.Analysis.LadderBoundDischarge.IntegralKilled m d (2 * e))
+    {f : ObeliskV6.Analysis.LadderBound.QCochain m (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hb : ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f)) :
+    ObeliskV6.Analysis.LadderBound.CoboundaryQ fun (x : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V m) =>
+      (↑e : ℚ) * f x
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwo_iff_at` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwo_iff_at :
+    ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo ↔
+      ∀ (m : ℕ), ObeliskV6.Analysis.LadderBoundDischarge.BocksteinExponentTwoAt m
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwoAt_of_killed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwoAt_of_killed {m : ℕ}
+    (h : ∀ (d : ℕ), ObeliskV6.Analysis.LadderBoundDischarge.IntegralKilled m d 2) :
+    ObeliskV6.Analysis.LadderBoundDischarge.BocksteinExponentTwoAt m
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwo_of_integral` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwo_of_integral
+    (h : ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo) :
+    ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.integral_of_bocksteinExponentTwo` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.integral_of_bocksteinExponentTwo
+    (h : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo) :
+    ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwo_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwo_iff :
+    ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo ↔ ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwoAt_le_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.bocksteinExponentTwoAt_le_one {m : ℕ} (hm : m ≤ 1) :
+    ObeliskV6.Analysis.LadderBoundDischarge.BocksteinExponentTwoAt m
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.coboundaryQ_pow_of_bock` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.coboundaryQ_pow_of_bock {m d : ℕ}
+    {f : ObeliskV6.Analysis.LadderBound.QCochain m (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hb : ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f)) :
+    ObeliskV6.Analysis.LadderBound.CoboundaryQ fun (x : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V m) =>
+      2 ^ (m - 1) * f x
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.not_coboundaryB_of_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.not_coboundaryB_of_pow {m d : ℕ}
+    {f : ObeliskV6.Analysis.LadderBound.QCochain m (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (h :
+      ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ fun (x : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V m) =>
+          2 ^ (m - 1) * f x) :
+    ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f)
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.bockVanishesOnProper_of` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.bockVanishesOnProper_of {n d : ℕ}
+    {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (h : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) :
+    ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.reading_essential_bock` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.reading_essential_bock {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ}
+    {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f)
+    (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f)) :
+    Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) ≠ 0 ∧
+      MvPolynomial.IsHomogeneous (Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f)) (d + 2) ∧
+        ∀ (v : ObeliskV6.Analysis.LadderBound.V n),
+          v ≠ 0 → ObeliskV6.Analysis.LadderBound.form v ∣ Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f)
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_bock` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_bock {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ}
+    {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f)
+    (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f)) : 2 ^ n - 2 ≤ d + 1
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_pow` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_pow {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ}
+    {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f)
+    (hnz :
+      ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ fun (x : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) =>
+          2 ^ (n - 1) * f x) :
+    2 ^ n - 2 ≤ d + 1
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.ladder_reading_bock` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.ladder_reading_bock {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+    {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f)
+    (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f)) :
+    Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.ladder_unique_bock` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.ladder_unique_bock {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+    {f f' : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f)
+    (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f))
+    (hf' : ObeliskV6.Analysis.LadderBound.CocycleQ f')
+    (hvan' : ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f')
+    (hnz' : ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f')) :
+    ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock (f - f')) ∧
+      ObeliskV6.Analysis.LadderBound.CoboundaryQ fun (x : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V n) =>
+        2 ^ (n - 1) * (f - f') x
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.ladder_exists_bock` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBound.SqOneImage`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.ladder_exists_bock {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hS : ObeliskV6.Analysis.LadderBound.SqOneImage Θ) {n d : ℕ}
+    (hn : 2 ≤ n) (hd : d + 1 = 2 ^ n - 2) :
+    ∃ (f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)),
+      ObeliskV6.Analysis.LadderBound.CocycleQ f ∧
+        ObeliskV6.Analysis.LadderBoundDischarge.BockVanishesOnProper f ∧
+          (∀ (m : ℕ) (φ : ObeliskV6.Analysis.LadderBound.V m →+ ObeliskV6.Analysis.LadderBound.V n),
+              ¬Function.Surjective (⇑φ : ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V n) →
+                ObeliskV6.Analysis.LadderBound.CoboundaryQ fun (x : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V m) =>
+                  2 ^ (m - 1) * ObeliskV6.Analysis.LadderBound.pullQ φ f x) ∧
+            ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f ∧
+              ¬ObeliskV6.Analysis.LadderBound.CoboundaryB (ObeliskV6.Analysis.LadderBound.bock f) ∧
+                Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_integral` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.ladder_bound_integral {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ)
+    (hI : ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo) {n d : ℕ}
+    {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+    2 ^ n - 2 ≤ d + 1
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.ladder_unique_integral` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.ladder_unique_integral {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ)
+    (hI : ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo) {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+    {f f' : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f)
+    (hf' : ObeliskV6.Analysis.LadderBound.CocycleQ f') (hvan' : ObeliskV6.Analysis.LadderBound.VanishesOnProper f')
+    (hnz' : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f') : ObeliskV6.Analysis.LadderBound.CoboundaryQ (f - f')
+  ```
+- `ObeliskV6.Analysis.LadderBoundDischarge.ladder_exists_integral` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBound.SqOneImage`, `ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderBoundDischarge.ladder_exists_integral {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ)
+    (hI : ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo) (hS : ObeliskV6.Analysis.LadderBound.SqOneImage Θ)
+    {n d : ℕ} (hn : 2 ≤ n) (hd : d + 1 = 2 ^ n - 2) :
+    ∃ (f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)),
+      ObeliskV6.Analysis.LadderBound.CocycleQ f ∧
+        ObeliskV6.Analysis.LadderBound.VanishesOnProper f ∧
+          ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f ∧
+            Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n
+  ```
+
+### ObeliskV6.Analysis.Substrate.PairingBraid
+`ObeliskV6/Analysis/Substrate/PairingBraid.lean`
+Definitions locked: `toC`, `turnOne`, `turnTwo`, `braidOne`, `braidTwo`, `onPairing`.
+- `Obelisk.Substrate.toC_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.toC_mul (M N : Matrix (Fin 2) (Fin 2) ℝ) :
+    Obelisk.Substrate.toC (M * N) = Obelisk.Substrate.toC M * Obelisk.Substrate.toC N
+  ```
+- `Obelisk.Substrate.toC_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.toC_one : Obelisk.Substrate.toC 1 = 1
+  ```
+- `Obelisk.Substrate.toC_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.toC_neg (M : Matrix (Fin 2) (Fin 2) ℝ) : Obelisk.Substrate.toC (-M) = -Obelisk.Substrate.toC M
+  ```
+- `Obelisk.Substrate.toC_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.toC_injective : Function.Injective Obelisk.Substrate.toC
+  ```
+- `Obelisk.Substrate.toC_recoupling_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.toC_recoupling_sq (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s) *
+        Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s) =
+      1
+  ```
+- `Obelisk.Substrate.turnTwo_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.turnTwo_eq (d s : ℝ) (hd : d ≠ 0) :
+    Obelisk.Substrate.turnTwo d s = !![1 / (↑d : ℂ), (↑s : ℂ) / (↑d : ℂ); (↑s : ℂ) / (↑d : ℂ), (↑s : ℂ) ^ 2 / (↑d : ℂ)]
+  ```
+- `Obelisk.Substrate.turnOne_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.turnOne_sq (d : ℝ) :
+    Obelisk.Substrate.turnOne d * Obelisk.Substrate.turnOne d = (↑d : ℂ) • Obelisk.Substrate.turnOne d
+  ```
+- `Obelisk.Substrate.toC_recoupling` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.toC_recoupling (d s : ℝ) :
+    Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s) =
+      !![(↑(1 / d) : ℂ), (↑(s / d) : ℂ); (↑(s / d) : ℂ), (↑(-(1 / d)) : ℂ)]
+  ```
+- `Obelisk.Substrate.turnOne_rec_turnOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.turnOne_rec_turnOne (d s : ℝ) (hd : d ≠ 0) :
+    Obelisk.Substrate.turnOne d * Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s) *
+        Obelisk.Substrate.turnOne d =
+      Obelisk.Substrate.turnOne d
+  ```
+- `Obelisk.Substrate.turnOne_rec_turnOne_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.turnOne_rec_turnOne_right (d s : ℝ) (hd : d ≠ 0) (X : Matrix (Fin 2) (Fin 2) ℂ) :
+    Obelisk.Substrate.turnOne d *
+        (Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s) * (Obelisk.Substrate.turnOne d * X)) =
+      Obelisk.Substrate.turnOne d * X
+  ```
+- `Obelisk.Substrate.turnTwo_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.turnTwo_sq (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    Obelisk.Substrate.turnTwo d s * Obelisk.Substrate.turnTwo d s = (↑d : ℂ) • Obelisk.Substrate.turnTwo d s
+  ```
+- `Obelisk.Substrate.turn_one_two_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.turn_one_two_one (d s : ℝ) (hd : d ≠ 0) :
+    Obelisk.Substrate.turnOne d * Obelisk.Substrate.turnTwo d s * Obelisk.Substrate.turnOne d =
+      Obelisk.Substrate.turnOne d
+  ```
+- `Obelisk.Substrate.turn_two_one_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.turn_two_one_two (d s : ℝ) (hd : d ≠ 0) :
+    Obelisk.Substrate.turnTwo d s * Obelisk.Substrate.turnOne d * Obelisk.Substrate.turnTwo d s =
+      Obelisk.Substrate.turnTwo d s
+  ```
+- `Obelisk.Substrate.braid_of_turns` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.braid_of_turns {E F : Matrix (Fin 2) (Fin 2) ℂ} {A B d : ℂ} (hAB : A * B = 1)
+    (hd : d = -A ^ 2 - B ^ 2) (hE : E * E = d • E) (hF : F * F = d • F) (hEFE : E * F * E = E) (hFEF : F * E * F = F) :
+    (A • 1 + B • E) * (A • 1 + B • F) * (A • 1 + B • E) = (A • 1 + B • F) * (A • 1 + B • E) * (A • 1 + B • F)
+  ```
+- `Obelisk.Substrate.braid_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.braid_pairing (A B : ℂ) (d s : ℝ) (hAB : A * B = 1) (hdA : (↑d : ℂ) = -A ^ 2 - B ^ 2) (hd : d ≠ 0)
+    (hs : s ^ 2 = d ^ 2 - 1) :
+    Obelisk.Substrate.braidOne A B d * Obelisk.Substrate.braidTwo A B d s * Obelisk.Substrate.braidOne A B d =
+      Obelisk.Substrate.braidTwo A B d s * Obelisk.Substrate.braidOne A B d * Obelisk.Substrate.braidTwo A B d s
+  ```
+- `Obelisk.Substrate.braidTwo_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.braidTwo_eq (A B : ℂ) (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) :
+    Obelisk.Substrate.braidTwo A B d s =
+      Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s) * Obelisk.Substrate.braidOne A B d *
+        Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s)
+  ```
+- `Obelisk.Substrate.braidTwo_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.braidTwo_pow (A B : ℂ) (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) (k : ℕ) :
+    Obelisk.Substrate.braidTwo A B d s ^ k =
+      Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s) * Obelisk.Substrate.braidOne A B d ^ k *
+        Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s)
+  ```
+- `Obelisk.Substrate.onPairing_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.onPairing_mul (d : ℝ) (x y : ObeliskV6.Fusion.Crossing.Two ℂ) :
+    Obelisk.Substrate.onPairing d (ObeliskV6.Fusion.Crossing.Two.mul (↑d : ℂ) x y) =
+      Obelisk.Substrate.onPairing d x * Obelisk.Substrate.onPairing d y
+  ```
+- `Obelisk.Substrate.braidOne_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.braidOne_pow (A B : ℂ) (d : ℝ) (hdA : (↑d : ℂ) = -A ^ 2 - B ^ 2) (k : ℕ) :
+    Obelisk.Substrate.braidOne A B d ^ k = Obelisk.Substrate.onPairing d (ObeliskV6.Fusion.CrossingPowers.crossPow A B k)
+  ```
+- `Obelisk.Substrate.onPairing_reflection` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.onPairing_reflection (d : ℝ) (hd : d ≠ 0) (c : ℂ) :
+    Obelisk.Substrate.onPairing d { one := c, e := -(2 * c) / (↑d : ℂ) } =
+      c • Obelisk.Substrate.toC (-Obelisk.Substrate.axisOp 1 0)
+  ```
+- `Obelisk.Substrate.braidOne_fifth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.braidOne_fifth (A B : ℂ) (d : ℝ) (hAB : A * B = 1) (hdA : (↑d : ℂ) = -A ^ 2 - B ^ 2) (hd : d ≠ 0)
+    (h20 : B ^ 20 = 1) :
+    Obelisk.Substrate.braidOne A B d ^ 5 = A ^ 5 • Obelisk.Substrate.toC (-Obelisk.Substrate.axisOp 1 0)
+  ```
+- `Obelisk.Substrate.braidOne_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.braidOne_square (A B : ℂ) (d : ℝ) (hAB : A * B = 1) (hdA : (↑d : ℂ) = -A ^ 2 - B ^ 2) (hd : d ≠ 0)
+    (h8 : B ^ 8 = -1) :
+    Obelisk.Substrate.braidOne A B d ^ 2 = A ^ 2 • Obelisk.Substrate.toC (-Obelisk.Substrate.axisOp 1 0)
+  ```
+- `Obelisk.Substrate.axisOp_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.axisOp_sq (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    Obelisk.Substrate.axisOp u v * Obelisk.Substrate.axisOp u v = 1
+  ```
+- `Obelisk.Substrate.intertwine_sign` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.intertwine_sign (c : ℂ) (S P : Matrix (Fin 2) (Fin 2) ℝ) (hS : S * S = 1) :
+    c • Obelisk.Substrate.toC (-S) * Obelisk.Substrate.toC P =
+      Obelisk.Substrate.toC (S * P * S) * c • Obelisk.Substrate.toC (-S)
+  ```
+- `Obelisk.Substrate.conj_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.conj_one (A : ℂ) (k : ℕ) (x : Obelisk.Substrate.Spin3) :
+    A ^ k • Obelisk.Substrate.toC (-Obelisk.Substrate.axisOp 1 0) *
+        Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp x) =
+      Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp (Obelisk.Substrate.mirrorOne x)) *
+        A ^ k • Obelisk.Substrate.toC (-Obelisk.Substrate.axisOp 1 0)
+  ```
+- `Obelisk.Substrate.conj_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.conj_two (A : ℂ) (k : ℕ) (d s : ℝ) (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1)
+    (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s) *
+            A ^ k • Obelisk.Substrate.toC (-Obelisk.Substrate.axisOp 1 0) *
+          Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s) *
+        Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp x) =
+      Obelisk.Substrate.toC
+          (Obelisk.Substrate.pairingOp (Obelisk.Substrate.mirrorAxis (2 / d ^ 2 - 1) (2 * s / d ^ 2) x)) *
+        (Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s) *
+            A ^ k • Obelisk.Substrate.toC (-Obelisk.Substrate.axisOp 1 0) *
+          Obelisk.Substrate.toC (Obelisk.Substrate.recouplingOf d s))
+  ```
+- `Obelisk.Substrate.fibonacci_conj_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.fibonacci_conj_one (A B : ℂ) (d : ℝ) (hAB : A * B = 1) (hdA : (↑d : ℂ) = -A ^ 2 - B ^ 2) (hd : d ≠ 0)
+    (h20 : B ^ 20 = 1) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.braidOne A B d ^ 5 * Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp x) =
+      Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp (Obelisk.Substrate.mirrorOne x)) *
+        Obelisk.Substrate.braidOne A B d ^ 5
+  ```
+- `Obelisk.Substrate.fibonacci_conj_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.fibonacci_conj_two (A B : ℂ) (d s : ℝ) (hAB : A * B = 1) (hdA : (↑d : ℂ) = -A ^ 2 - B ^ 2)
+    (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) (h20 : B ^ 20 = 1) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.braidTwo A B d s ^ 5 * Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp x) =
+      Obelisk.Substrate.toC
+          (Obelisk.Substrate.pairingOp (Obelisk.Substrate.mirrorAxis (2 / d ^ 2 - 1) (2 * s / d ^ 2) x)) *
+        Obelisk.Substrate.braidTwo A B d s ^ 5
+  ```
+- `Obelisk.Substrate.ising_conj_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.ising_conj_one (A B : ℂ) (d : ℝ) (hAB : A * B = 1) (hdA : (↑d : ℂ) = -A ^ 2 - B ^ 2) (hd : d ≠ 0)
+    (h8 : B ^ 8 = -1) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.braidOne A B d ^ 2 * Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp x) =
+      Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp (Obelisk.Substrate.mirrorOne x)) *
+        Obelisk.Substrate.braidOne A B d ^ 2
+  ```
+- `Obelisk.Substrate.ising_conj_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.ising_conj_two (A B : ℂ) (d s : ℝ) (hAB : A * B = 1) (hdA : (↑d : ℂ) = -A ^ 2 - B ^ 2) (hd : d ≠ 0)
+    (hs : s ^ 2 = d ^ 2 - 1) (h8 : B ^ 8 = -1) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.braidTwo A B d s ^ 2 * Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp x) =
+      Obelisk.Substrate.toC
+          (Obelisk.Substrate.pairingOp (Obelisk.Substrate.mirrorAxis (2 / d ^ 2 - 1) (2 * s / d ^ 2) x)) *
+        Obelisk.Substrate.braidTwo A B d s ^ 2
+  ```
+- `Obelisk.Substrate.iterate_intertwine` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.iterate_intertwine (h : Matrix (Fin 2) (Fin 2) ℂ)
+    (f : Obelisk.Substrate.Spin3 → Obelisk.Substrate.Spin3)
+    (hf :
+      ∀ (x : Obelisk.Substrate.Spin3),
+        h * Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp x) =
+          Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp (f x)) * h)
+    (k : ℕ) (x : Obelisk.Substrate.Spin3) :
+    h ^ k * Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp x) =
+      Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp (f^[k] x)) * h ^ k
+  ```
+- `Obelisk.Substrate.det_sign` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.det_sign (c : ℂ) (u v : ℝ) (h : u ^ 2 + v ^ 2 = 1) :
+    (c • Obelisk.Substrate.toC (-Obelisk.Substrate.axisOp u v)).det = -c ^ 2
+  ```
+- `Obelisk.Substrate.fibonacci_braids_infinite` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.fibonacci_braids_infinite (A B : ℂ) (d s : ℝ) (hAB : A * B = 1) (hdA : (↑d : ℂ) = -A ^ 2 - B ^ 2)
+    (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) (h20 : B ^ 20 = 1) (h5 : d ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑5 : ℝ)))
+    (k : ℕ) (hk : 0 < k) (c : ℂ) :
+    (Obelisk.Substrate.braidTwo A B d s ^ 5 * Obelisk.Substrate.braidOne A B d ^ 5) ^ k ≠ c • 1
+  ```
+- `Obelisk.Substrate.fibonacci_parameters` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.fibonacci_parameters :
+    ∃ (A : ℂ) (B : ℂ) (d : ℝ) (s : ℝ),
+      A * B = 1 ∧
+        (↑d : ℂ) = -A ^ 2 - B ^ 2 ∧
+          d ≠ 0 ∧ s ^ 2 = d ^ 2 - 1 ∧ B ^ 20 = 1 ∧ d ^ 2 = 2 + 2 * Real.cos (2 * Real.pi / (↑5 : ℝ))
+  ```
+- `Obelisk.Substrate.ising_square_half_turn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.ising_square_half_turn (A B : ℂ) (d s : ℝ) (hAB : A * B = 1) (hdA : (↑d : ℂ) = -A ^ 2 - B ^ 2)
+    (hd : d ≠ 0) (hs : s ^ 2 = d ^ 2 - 1) (h8 : B ^ 8 = -1) (h2 : d ^ 2 = 2) (x : Obelisk.Substrate.Spin3) :
+    Obelisk.Substrate.braidTwo A B d s ^ 2 * Obelisk.Substrate.braidOne A B d ^ 2 *
+        Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp x) =
+      Obelisk.Substrate.toC (Obelisk.Substrate.pairingOp (x.1, -x.2.1, -x.2.2)) *
+        (Obelisk.Substrate.braidTwo A B d s ^ 2 * Obelisk.Substrate.braidOne A B d ^ 2)
+  ```
+
+### ObeliskV6.Analysis.Substrate.PairingIsingRealJoin
+`ObeliskV6/Analysis/Substrate/PairingIsingRealJoin.lean`
+Definitions locked: `realOf`, `weight`, `realState`, `realGram`, `coordMatrix`, `intervalFamily`, `m₁`, `m₂`.
+- `Obelisk.Substrate.PairingIsingReal.sqrt_two_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.sqrt_two_mul_self : √2 * √2 = 2
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_add (a b : Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    Obelisk.Substrate.PairingIsingReal.realOf (a + b) =
+      Obelisk.Substrate.PairingIsingReal.realOf a + Obelisk.Substrate.PairingIsingReal.realOf b
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_mul (a b : Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    Obelisk.Substrate.PairingIsingReal.realOf (a * b) =
+      Obelisk.Substrate.PairingIsingReal.realOf a * Obelisk.Substrate.PairingIsingReal.realOf b
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_neg (a : Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    Obelisk.Substrate.PairingIsingReal.realOf (-a) = -Obelisk.Substrate.PairingIsingReal.realOf a
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_sub (a b : Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    Obelisk.Substrate.PairingIsingReal.realOf (a - b) =
+      Obelisk.Substrate.PairingIsingReal.realOf a - Obelisk.Substrate.PairingIsingReal.realOf b
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_zero : Obelisk.Substrate.PairingIsingReal.realOf 0 = 0
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_one : Obelisk.Substrate.PairingIsingReal.realOf 1 = 1
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_pow (a : Obelisk.Readings.Pairing.PairingIsing.Scalar) (k : ℕ) :
+    Obelisk.Substrate.PairingIsingReal.realOf (a ^ k) = Obelisk.Substrate.PairingIsingReal.realOf a ^ k
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_delta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_delta :
+    Obelisk.Substrate.PairingIsingReal.realOf Obelisk.Readings.Pairing.PairingIsing.Scalar.delta = √2
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_invDelta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_invDelta :
+    Obelisk.Substrate.PairingIsingReal.realOf Obelisk.Readings.Pairing.PairingIsing.Scalar.invDelta = √2 / 2
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_metricWeight` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_metricWeight (m : ℕ) :
+    Obelisk.Substrate.PairingIsingReal.realOf (Obelisk.Readings.Pairing.PairingIsing.Scalar.metricWeight m) = (√2 / 2) ^ m
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_injective : Function.Injective Obelisk.Substrate.PairingIsingReal.realOf
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realOf_cubeSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realOf_cubeSum (n : ℕ)
+    (f : Obelisk.Readings.Pairing.PairingIsing.Cube n → Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    Obelisk.Substrate.PairingIsingReal.realOf (Obelisk.Readings.Pairing.PairingIsing.Endpoint.cubeSum n f) =
+      ∑ x : Obelisk.Readings.Pairing.PairingIsing.Cube n, Obelisk.Substrate.PairingIsingReal.realOf (f x)
+  ```
+- `Obelisk.Substrate.PairingIsingReal.weight_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.weight_pos (n : ℕ) : 0 < Obelisk.Substrate.PairingIsingReal.weight n
+  ```
+- `Obelisk.Substrate.PairingIsingReal.sqrt_two_pow_loops` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.sqrt_two_pow_loops (n : ℕ) (p q : ObeliskV6.Bridges.PairingIsingLinear.Matching n) :
+    √2 ^ ObeliskV6.Bridges.PairingGram.loops p.raw q.raw =
+      Obelisk.Substrate.PairingIsingReal.weight n *
+        ∑ x : Obelisk.Readings.Pairing.PairingIsing.Cube n,
+          Obelisk.Substrate.PairingIsingReal.realState n p x * Obelisk.Substrate.PairingIsingReal.realState n q x
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realGram_eq_transpose_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realGram_eq_transpose_mul.{u_1} {ι : Type u_1} (n : ℕ)
+    (P : ι → ObeliskV6.Bridges.PairingIsingLinear.Matching n) :
+    Obelisk.Substrate.PairingIsingReal.realGram n P =
+      (Obelisk.Substrate.PairingIsingReal.coordMatrix n P).transpose * Obelisk.Substrate.PairingIsingReal.coordMatrix n P
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realGram_posSemidef` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realGram_posSemidef.{u_1} {ι : Type u_1} [Fintype ι] (n : ℕ)
+    (P : ι → ObeliskV6.Bridges.PairingIsingLinear.Matching n) :
+    (Obelisk.Substrate.PairingIsingReal.realGram n P).PosSemidef
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realGram_quadratic_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realGram_quadratic_nonneg.{u_1} {ι : Type u_1} [Fintype ι] (n : ℕ)
+    (P : ι → ObeliskV6.Bridges.PairingIsingLinear.Matching n) (c : ι → ℝ) :
+    0 ≤ ∑ i : ι, ∑ j : ι, c i * c j * √2 ^ ObeliskV6.Bridges.PairingGram.loops (P i).raw (P j).raw
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realGram_rank_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realGram_rank_le.{u_1} {ι : Type u_1} [Fintype ι] (n : ℕ)
+    (P : ι → ObeliskV6.Bridges.PairingIsingLinear.Matching n) :
+    (Obelisk.Substrate.PairingIsingReal.realGram n P).rank ≤ 2 ^ n
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realize_mem_span` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realize_mem_span.{u_1} {ι : Type u_1} (n : ℕ)
+    (P : ι → ObeliskV6.Bridges.PairingIsingLinear.Matching n) (c : ObeliskV6.Bridges.PairingIsingLinear.FormalSum n)
+    (hc : ∀ ap ∈ c, ∃ (i : ι), P i = ap.2) :
+    (fun (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) =>
+        Obelisk.Substrate.PairingIsingReal.realOf (ObeliskV6.Bridges.PairingIsingLinear.realize n c x)) ∈
+      Submodule.span ℝ (Set.range (Obelisk.Substrate.PairingIsingReal.coordMatrix n P).col)
+  ```
+- `Obelisk.Substrate.PairingIsingReal.span_cols_eq_top` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.span_cols_eq_top.{u_1} {ι : Type u_1} (n : ℕ)
+    (P : ι → ObeliskV6.Bridges.PairingIsingLinear.Matching n)
+    (hP :
+      ∀ (s : Obelisk.Readings.Pairing.PairingIsing.Basis.BitWord n),
+        ∃ (i : ι), P i = ObeliskV6.Bridges.PairingIsingRank.intervalMatching n s) :
+    Submodule.span ℝ (Set.range (Obelisk.Substrate.PairingIsingReal.coordMatrix n P).col) = ⊤
+  ```
+- `Obelisk.Substrate.PairingIsingReal.realGram_rank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.realGram_rank.{u_1} {ι : Type u_1} [Fintype ι] (n : ℕ)
+    (P : ι → ObeliskV6.Bridges.PairingIsingLinear.Matching n)
+    (hP :
+      ∀ (s : Obelisk.Readings.Pairing.PairingIsing.Basis.BitWord n),
+        ∃ (i : ι), P i = ObeliskV6.Bridges.PairingIsingRank.intervalMatching n s) :
+    (Obelisk.Substrate.PairingIsingReal.realGram n P).rank = 2 ^ n
+  ```
+- `Obelisk.Substrate.PairingIsingReal.intervalFamily_complete` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.intervalFamily_complete (n : ℕ)
+    (s : Obelisk.Readings.Pairing.PairingIsing.Basis.BitWord n) :
+    ∃ (x : Obelisk.Readings.Pairing.PairingIsing.Cube n),
+      Obelisk.Substrate.PairingIsingReal.intervalFamily n x = ObeliskV6.Bridges.PairingIsingRank.intervalMatching n s
+  ```
+- `Obelisk.Substrate.PairingIsingReal.intervalGram_posDef` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.intervalGram_posDef (n : ℕ) :
+    (Obelisk.Substrate.PairingIsingReal.realGram n (Obelisk.Substrate.PairingIsingReal.intervalFamily n)).PosDef
+  ```
+- `Obelisk.Substrate.PairingIsingReal.twoCell_posDef` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.twoCell_posDef :
+    (Obelisk.Substrate.PairingIsingReal.realGram 1
+        ![Obelisk.Substrate.PairingIsingReal.m₁, Obelisk.Substrate.PairingIsingReal.m₂]).PosDef
+  ```
+- `Obelisk.Substrate.PairingIsingReal.twoCell_constant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.PairingIsingReal.twoCell_constant : Obelisk.Substrate.gramCReal √2 = 0
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordWords
+`ObeliskV6/Analysis/Substrate/CliffordWords.lean`
+Definitions locked: `Mask`, `Carrier`, `gen`, `tri`, `rawList`, `word`, `signC`, `signMatrix`, `char`, `maskOf`, `rhoEntry`, `NativeIndex`, `NativeIntMat`, `nativeDoubleInt`, `giComplex`, `nativeRho`, `castNative`, `nativeFourSector`, `nativeProjection`, `cubeMask`, `cubeDouble`.
+- `Obelisk.Substrate.CliffordCarrier.Words.gen_hermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.gen_hermitian (d : ℕ) (i : Fin d) :
+    Matrix.conjTranspose (Obelisk.Substrate.CliffordCarrier.Words.gen d i) =
+      Obelisk.Substrate.CliffordCarrier.Words.gen d i
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.gen_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.gen_square (d : ℕ) (i : Fin d) :
+    Obelisk.Substrate.CliffordCarrier.Words.gen d i * Obelisk.Substrate.CliffordCarrier.Words.gen d i = 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.gen_transpose` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.gen_transpose (d : ℕ) (i : Fin d) :
+    Matrix.transpose (Obelisk.Substrate.CliffordCarrier.Words.gen d i) = Obelisk.Substrate.CliffordCarrier.Words.gen d i
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.gen_anti` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.gen_anti (d : ℕ) (i j : Fin d) (hij : i ≠ j) :
+    Obelisk.Substrate.CliffordCarrier.Words.gen d i * Obelisk.Substrate.CliffordCarrier.Words.gen d j =
+      -(Obelisk.Substrate.CliffordCarrier.Words.gen d j * Obelisk.Substrate.CliffordCarrier.Words.gen d i)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.raw_nil` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.raw_nil (d : ℕ) : Obelisk.Substrate.CliffordCarrier.Words.rawList d [] = 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.raw_cons` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.raw_cons (d : ℕ) (i : Fin d) (l : List (Fin d)) :
+    Obelisk.Substrate.CliffordCarrier.Words.rawList d (i :: l) =
+      Obelisk.Substrate.CliffordCarrier.Words.gen d i * Obelisk.Substrate.CliffordCarrier.Words.rawList d l
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.raw_mul_gen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.raw_mul_gen (d : ℕ) (l : List (Fin d)) (i : Fin d) (hi : i ∉ l) :
+    Obelisk.Substrate.CliffordCarrier.Words.rawList d l * Obelisk.Substrate.CliffordCarrier.Words.gen d i =
+      (-1) ^ l.length •
+        (Obelisk.Substrate.CliffordCarrier.Words.gen d i * Obelisk.Substrate.CliffordCarrier.Words.rawList d l)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.raw_transpose` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.raw_transpose (d : ℕ) (l : List (Fin d)) (hl : l.Nodup) :
+    Matrix.transpose (Obelisk.Substrate.CliffordCarrier.Words.rawList d l) =
+      (-1) ^ Obelisk.Substrate.CliffordCarrier.Words.tri l.length • Obelisk.Substrate.CliffordCarrier.Words.rawList d l
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.raw_adjoint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.raw_adjoint (d : ℕ) (l : List (Fin d)) :
+    Matrix.conjTranspose (Obelisk.Substrate.CliffordCarrier.Words.rawList d l) =
+      Matrix.transpose (Obelisk.Substrate.CliffordCarrier.Words.rawList d l)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.raw_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.raw_orthogonal (d : ℕ) (l : List (Fin d)) :
+    Matrix.transpose (Obelisk.Substrate.CliffordCarrier.Words.rawList d l) *
+        Obelisk.Substrate.CliffordCarrier.Words.rawList d l =
+      1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.word_empty` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.word_empty (d : ℕ) : Obelisk.Substrate.CliffordCarrier.Words.word d ∅ = 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.word_singleton` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.word_singleton (d : ℕ) (i : Fin d) :
+    Obelisk.Substrate.CliffordCarrier.Words.word d {i} = Obelisk.Substrate.CliffordCarrier.Words.gen d i
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.word_transpose` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.word_transpose (d : ℕ) (S : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Matrix.transpose (Obelisk.Substrate.CliffordCarrier.Words.word d S) =
+      (-1) ^ Obelisk.Substrate.CliffordCarrier.Words.tri (Finset.card S) •
+        Obelisk.Substrate.CliffordCarrier.Words.word d S
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.word_hermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.word_hermitian (d : ℕ) (S : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Matrix.conjTranspose (Obelisk.Substrate.CliffordCarrier.Words.word d S) =
+      Obelisk.Substrate.CliffordCarrier.Words.word d S
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.word_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.word_square (d : ℕ) (S : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Obelisk.Substrate.CliffordCarrier.Words.word d S * Obelisk.Substrate.CliffordCarrier.Words.word d S = 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.signC_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.signC_sq (b : Bool) :
+    Obelisk.Substrate.CliffordCarrier.Words.signC b * Obelisk.Substrate.CliffordCarrier.Words.signC b = 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.signC_star` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.signC_star (b : Bool) :
+    star (Obelisk.Substrate.CliffordCarrier.Words.signC b) = Obelisk.Substrate.CliffordCarrier.Words.signC b
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.signMatrix_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.signMatrix_square (n : ℕ) (s : Fin n → Bool) :
+    Obelisk.Substrate.CliffordCarrier.Words.signMatrix n s * Obelisk.Substrate.CliffordCarrier.Words.signMatrix n s = 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.signMatrix_hermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.signMatrix_hermitian (n : ℕ) (s : Fin n → Bool) :
+    Matrix.conjTranspose (Obelisk.Substrate.CliffordCarrier.Words.signMatrix n s) =
+      Obelisk.Substrate.CliffordCarrier.Words.signMatrix n s
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.signMatrix_conj_cube` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.signMatrix_conj_cube (n : ℕ) (s : Fin n → Bool) (x : Fin n → ℂ) :
+    Obelisk.Substrate.CliffordCarrier.Words.signMatrix n s * Obelisk.Substrate.CliffordCarrier.Cube.cube n x *
+        Obelisk.Substrate.CliffordCarrier.Words.signMatrix n s =
+      Obelisk.Substrate.CliffordCarrier.Cube.cube n fun (i : Fin n) =>
+        Obelisk.Substrate.CliffordCarrier.Words.signC (s i) * x i
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.signMatrix_conj_gen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.signMatrix_conj_gen (d : ℕ) (s : Fin d → Bool) (i : Fin d) :
+    Obelisk.Substrate.CliffordCarrier.Words.signMatrix d s * Obelisk.Substrate.CliffordCarrier.Words.gen d i *
+        Obelisk.Substrate.CliffordCarrier.Words.signMatrix d s =
+      Obelisk.Substrate.CliffordCarrier.Words.signC (s i) • Obelisk.Substrate.CliffordCarrier.Words.gen d i
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.signMatrix_conj_raw` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.signMatrix_conj_raw (d : ℕ) (s : Fin d → Bool) (l : List (Fin d)) :
+    Obelisk.Substrate.CliffordCarrier.Words.signMatrix d s * Obelisk.Substrate.CliffordCarrier.Words.rawList d l *
+        Obelisk.Substrate.CliffordCarrier.Words.signMatrix d s =
+      (List.map (fun (i : Fin d) => Obelisk.Substrate.CliffordCarrier.Words.signC (s i)) l).prod •
+        Obelisk.Substrate.CliffordCarrier.Words.rawList d l
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.char_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.char_symm {d : ℕ} (S T : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Obelisk.Substrate.CliffordCarrier.Words.char S T = Obelisk.Substrate.CliffordCarrier.Words.char T S
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.char_empty_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.char_empty_left {d : ℕ} (T : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Obelisk.Substrate.CliffordCarrier.Words.char ∅ T = 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.char_empty_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.char_empty_right {d : ℕ} (S : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Obelisk.Substrate.CliffordCarrier.Words.char S ∅ = 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.char_single_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.char_single_left {d : ℕ} (i : Fin d)
+    (T : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Obelisk.Substrate.CliffordCarrier.Words.char {i} T = if i ∈ T then -1 else 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.char_single_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.char_single_right {d : ℕ} (S : Obelisk.Substrate.CliffordCarrier.Words.Mask d)
+    (i : Fin d) : Obelisk.Substrate.CliffordCarrier.Words.char S {i} = if i ∈ S then -1 else 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.signMatrix_conj_word` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.signMatrix_conj_word (d : ℕ)
+    (T S : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    ((Obelisk.Substrate.CliffordCarrier.Words.signMatrix d fun (i : Fin d) => decide (i ∈ T)) *
+          Obelisk.Substrate.CliffordCarrier.Words.word d S *
+        Obelisk.Substrate.CliffordCarrier.Words.signMatrix d fun (i : Fin d) => decide (i ∈ T)) =
+      (↑(Obelisk.Substrate.CliffordCarrier.Words.char S T) : ℂ) • Obelisk.Substrate.CliffordCarrier.Words.word d S
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.trace_word_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.trace_word_pair (d : ℕ) (S T : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    (Obelisk.Substrate.CliffordCarrier.Words.word d S * Obelisk.Substrate.CliffordCarrier.Words.word d T).trace =
+      if S = T then (↑(2 ^ d) : ℂ) else 0
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.trace_word` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.trace_word (d : ℕ) (S : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Matrix.trace (Obelisk.Substrate.CliffordCarrier.Words.word d S) = if S = ∅ then (↑(2 ^ d) : ℂ) else 0
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.word_double_raw` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.word_double_raw (d : ℕ) (S : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Matrix.transpose (Obelisk.Substrate.CliffordCarrier.Words.word d S))
+        (Obelisk.Substrate.CliffordCarrier.Words.word d S) =
+      Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2)
+        (Obelisk.Substrate.CliffordCarrier.Words.rawList d (Finset.sort S fun (x1 x2 : Fin d) => x1 ≤ x2))
+        (Obelisk.Substrate.CliffordCarrier.Words.rawList d (Finset.sort S fun (x1 x2 : Fin d) => x1 ≤ x2))
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.word_pair_ordered` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.word_pair_ordered (d : ℕ) (i j : Fin d) (hij : i < j) :
+    Obelisk.Substrate.CliffordCarrier.Words.word d {i, j} =
+      Complex.I • (Obelisk.Substrate.CliffordCarrier.Words.gen d i * Obelisk.Substrate.CliffordCarrier.Words.gen d j)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.gen_eq_sign_gen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.gen_eq_sign_gen (d : ℕ) (i : Fin d) :
+    Obelisk.Substrate.CliffordCarrier.Words.gen d i =
+      Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d) i
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.doubled_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.doubled_eq (d : ℕ) (i : Fin d) :
+    Obelisk.Substrate.CliffordSign.doubled (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+        (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d) i =
+      Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Obelisk.Substrate.CliffordCarrier.Words.gen d i)
+        (Obelisk.Substrate.CliffordCarrier.Words.gen d i)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.doubled_mul_joint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.doubled_mul_joint (d : ℕ) (i : Fin d)
+    (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Obelisk.Substrate.CliffordCarrier.Words.gen d i)
+          (Obelisk.Substrate.CliffordCarrier.Words.gen d i) *
+        Obelisk.Substrate.CliffordSign.joint
+          (Obelisk.Substrate.CliffordSign.doubled (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+            (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d))
+          s =
+      Obelisk.Substrate.CliffordSign.sign (s i) •
+        Obelisk.Substrate.CliffordSign.joint
+          (Obelisk.Substrate.CliffordSign.doubled (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+            (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d))
+          s
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.raw_double_mul_joint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.raw_double_mul_joint (d : ℕ) (l : List (Fin d))
+    (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Obelisk.Substrate.CliffordCarrier.Words.rawList d l)
+          (Obelisk.Substrate.CliffordCarrier.Words.rawList d l) *
+        Obelisk.Substrate.CliffordSign.joint
+          (Obelisk.Substrate.CliffordSign.doubled (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+            (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d))
+          s =
+      (List.map (fun (i : Fin d) => Obelisk.Substrate.CliffordSign.sign (s i)) l).prod •
+        Obelisk.Substrate.CliffordSign.joint
+          (Obelisk.Substrate.CliffordSign.doubled (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+            (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d))
+          s
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.chi_maskOf` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.chi_maskOf {d : ℕ} (S : Obelisk.Substrate.CliffordCarrier.Words.Mask d)
+    (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.chi (Obelisk.Substrate.CliffordCarrier.Words.maskOf S) s =
+      (List.map (fun (i : Fin d) => Obelisk.Substrate.CliffordSign.sign (s i))
+          (Finset.sort S fun (x1 x2 : Fin d) => x1 ≤ x2)).prod
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.word_double_eq_sign_word` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.word_double_eq_sign_word (d : ℕ)
+    (S : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Matrix.transpose (Obelisk.Substrate.CliffordCarrier.Words.word d S))
+        (Obelisk.Substrate.CliffordCarrier.Words.word d S) =
+      Obelisk.Substrate.CliffordSign.word
+        (Obelisk.Substrate.CliffordSign.doubled (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+          (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d))
+        (Obelisk.Substrate.CliffordCarrier.Words.maskOf S)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.two_tri` (axioms: propext)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.two_tri (n : ℕ) :
+    2 * Obelisk.Substrate.CliffordCarrier.Words.tri n = n * (n - 1)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.tri_eq` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.tri_eq (n : ℕ) : Obelisk.Substrate.CliffordCarrier.Words.tri n = n * (n - 1) / 2
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.word_transpose_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.word_transpose_closed (d : ℕ)
+    (S : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Matrix.transpose (Obelisk.Substrate.CliffordCarrier.Words.word d S) =
+      (-1) ^ (Finset.card S * (Finset.card S - 1) / 2) • Obelisk.Substrate.CliffordCarrier.Words.word d S
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Words.cube_words` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Words.cube_words (d : ℕ) (S T : Obelisk.Substrate.CliffordCarrier.Words.Mask d) :
+    Matrix.conjTranspose (Obelisk.Substrate.CliffordCarrier.Words.word d S) =
+        Obelisk.Substrate.CliffordCarrier.Words.word d S ∧
+      Obelisk.Substrate.CliffordCarrier.Words.word d S * Obelisk.Substrate.CliffordCarrier.Words.word d S = 1 ∧
+        Matrix.transpose (Obelisk.Substrate.CliffordCarrier.Words.word d S) =
+            (-1) ^ (Finset.card S * (Finset.card S - 1) / 2) • Obelisk.Substrate.CliffordCarrier.Words.word d S ∧
+          (Obelisk.Substrate.CliffordCarrier.Words.word d S * Obelisk.Substrate.CliffordCarrier.Words.word d T).trace =
+            if S = T then (↑(2 ^ d) : ℂ) else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.nativeDouble_imag_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.nativeDouble_imag_zero (g : ObeliskV6.Bridges.QuaternionClass.Q)
+    (u v : Obelisk.Substrate.CliffordSign.NativeJoin.NativeIndex) :
+    (Obelisk.Substrate.CliffordSign.NativeJoin.rhoEntry g u.1 v.1).1 *
+          (Obelisk.Substrate.CliffordSign.NativeJoin.rhoEntry g u.2 v.2).2 -
+        (Obelisk.Substrate.CliffordSign.NativeJoin.rhoEntry g u.1 v.1).2 *
+          (Obelisk.Substrate.CliffordSign.NativeJoin.rhoEntry g u.2 v.2).1 =
+      0
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.nativeDouble_tensor` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.nativeDouble_tensor (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    Obelisk.Substrate.CliffordSign.NativeJoin.castNative (Obelisk.Substrate.CliffordSign.NativeJoin.nativeDoubleInt g) =
+      Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2)
+        (Matrix.map (Obelisk.Substrate.CliffordSign.NativeJoin.nativeRho g) (⇑(starRingEnd ℂ) : ℂ → ℂ))
+        (Obelisk.Substrate.CliffordSign.NativeJoin.nativeRho g)
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.native_sector_certificate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.native_sector_certificate :
+    (∀ (s : Obelisk.Substrate.CliffordSign.Mask 2)
+        (uv :
+          Obelisk.Substrate.CliffordSign.NativeJoin.NativeIndex × Obelisk.Substrate.CliffordSign.NativeJoin.NativeIndex),
+        (Obelisk.Substrate.CliffordSign.NativeJoin.nativeFourSector s *
+              Obelisk.Substrate.CliffordSign.NativeJoin.nativeFourSector s)
+            uv.1 uv.2 =
+          4 * Obelisk.Substrate.CliffordSign.NativeJoin.nativeFourSector s uv.1 uv.2) ∧
+      (∀ (s : Obelisk.Substrate.CliffordSign.Mask 2)
+          (uv :
+            Obelisk.Substrate.CliffordSign.NativeJoin.NativeIndex ×
+              Obelisk.Substrate.CliffordSign.NativeJoin.NativeIndex),
+          Obelisk.Substrate.CliffordSign.NativeJoin.nativeFourSector s uv.2 uv.1 =
+            Obelisk.Substrate.CliffordSign.NativeJoin.nativeFourSector s uv.1 uv.2) ∧
+        (∀ (s : Obelisk.Substrate.CliffordSign.Mask 2),
+            Matrix.trace (Obelisk.Substrate.CliffordSign.NativeJoin.nativeFourSector s) = 4) ∧
+          (∀ (s : Obelisk.Substrate.CliffordSign.Mask 2) (g : ObeliskV6.Bridges.QuaternionClass.Q)
+              (uv :
+                Obelisk.Substrate.CliffordSign.NativeJoin.NativeIndex ×
+                  Obelisk.Substrate.CliffordSign.NativeJoin.NativeIndex),
+              (Obelisk.Substrate.CliffordSign.NativeJoin.nativeDoubleInt g *
+                    Obelisk.Substrate.CliffordSign.NativeJoin.nativeFourSector s)
+                  uv.1 uv.2 =
+                ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s) g *
+                  Obelisk.Substrate.CliffordSign.NativeJoin.nativeFourSector s uv.1 uv.2) ∧
+            ∀
+              (uv :
+                Obelisk.Substrate.CliffordSign.NativeJoin.NativeIndex ×
+                  Obelisk.Substrate.CliffordSign.NativeJoin.NativeIndex),
+              (∑ s : Obelisk.Substrate.CliffordSign.Mask 2, Obelisk.Substrate.CliffordSign.NativeJoin.nativeFourSector s)
+                  uv.1 uv.2 =
+                4 * 1 uv.1 uv.2
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection_hermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection_hermitian (s : Obelisk.Substrate.CliffordSign.Mask 2) :
+    Matrix.conjTranspose (Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s) =
+      Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection_idempotent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection_idempotent (s : Obelisk.Substrate.CliffordSign.Mask 2) :
+    Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s *
+        Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s =
+      Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection_trace (s : Obelisk.Substrate.CliffordSign.Mask 2) :
+    Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s) = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection_total` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection_total :
+    ∑ s : Obelisk.Substrate.CliffordSign.Mask 2, Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.native_fusion_eigen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.native_fusion_eigen (s : Obelisk.Substrate.CliffordSign.Mask 2)
+    (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2)
+          (Matrix.map (Obelisk.Substrate.CliffordSign.NativeJoin.nativeRho g) (⇑(starRingEnd ℂ) : ℂ → ℂ))
+          (Obelisk.Substrate.CliffordSign.NativeJoin.nativeRho g) *
+        Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s =
+      (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s) g) : ℂ) •
+        Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.cubeMask_char` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.cubeMask_char (s : Obelisk.Substrate.CliffordSign.Mask 2)
+    (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    (∏ i : Fin 2,
+        if Obelisk.Substrate.CliffordSign.NativeJoin.cubeMask g i = true then Obelisk.Substrate.CliffordSign.signInt (s i)
+        else 1) =
+      ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s) g
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.chi_cubeMask` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.chi_cubeMask (s : Obelisk.Substrate.CliffordSign.Mask 2)
+    (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    Obelisk.Substrate.CliffordSign.chi (Obelisk.Substrate.CliffordSign.NativeJoin.cubeMask g) s =
+      (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s) g) : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.cube_fusion_eigen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.cube_fusion_eigen (s : Obelisk.Substrate.CliffordSign.Mask 2)
+    (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    Obelisk.Substrate.CliffordSign.NativeJoin.cubeDouble g * Obelisk.Substrate.CliffordSign.P s =
+      (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s) g) : ℝ) •
+        Obelisk.Substrate.CliffordSign.P s
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.cube_sector_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.cube_sector_trace (s : Obelisk.Substrate.CliffordSign.Mask 2) :
+    Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.P s) = 4
+  ```
+- `Obelisk.Substrate.CliffordSign.NativeJoin.native_cube_fusion_join` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.NativeJoin.native_cube_fusion_join (s : Obelisk.Substrate.CliffordSign.Mask 2) :
+    Matrix.conjTranspose (Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s) =
+        Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s ∧
+      Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s *
+            Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s =
+          Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s ∧
+        Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s) = 1 ∧
+          Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.P s) = 4 ∧
+            ∀ (g : ObeliskV6.Bridges.QuaternionClass.Q),
+              Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2)
+                      (Matrix.map (Obelisk.Substrate.CliffordSign.NativeJoin.nativeRho g) (⇑(starRingEnd ℂ) : ℂ → ℂ))
+                      (Obelisk.Substrate.CliffordSign.NativeJoin.nativeRho g) *
+                    Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s =
+                  (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s) g) : ℂ) •
+                    Obelisk.Substrate.CliffordSign.NativeJoin.nativeProjection s ∧
+                Obelisk.Substrate.CliffordSign.NativeJoin.cubeDouble g * Obelisk.Substrate.CliffordSign.P s =
+                  (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s) g) : ℝ) •
+                    Obelisk.Substrate.CliffordSign.P s
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordMultiplierChannel
+`ObeliskV6/Analysis/Substrate/CliffordMultiplierChannel.lean`
+Definitions locked: `WordTraceless`, `tableChoi`, `tableMap`, `multiplierChoi`, `multiplier`, `firstMap`.
+- `Obelisk.Substrate.CliffordSign.tr_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_sum.{u, u_1} {ι : Type u} [Fintype ι] [DecidableEq ι] {α : Type u_1} (s : Finset α)
+    (f : α → Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    Obelisk.Substrate.CliffordCarrier.tr (∑ x ∈ s, f x) = ∑ x ∈ s, Obelisk.Substrate.CliffordCarrier.tr (f x)
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_neg.{u} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    Obelisk.Substrate.CliffordCarrier.tr (-A) = -Obelisk.Substrate.CliffordCarrier.tr A
+  ```
+- `Obelisk.Substrate.CliffordSign.word_mul_conjTranspose` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.word_mul_conjTranspose.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (K : Fin d → Obelisk.Substrate.CliffordCarrier.Mat ι) (hh : ∀ (i : Fin d), Matrix.conjTranspose (K i) = K i)
+    (hsq : ∀ (i : Fin d), K i * K i = 1) (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.word K a * Matrix.conjTranspose (Obelisk.Substrate.CliffordSign.word K a) = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.word_doubled_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.word_doubled_zero.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) :
+    Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.doubled D F)
+        (Obelisk.Substrate.CliffordSign.zeroMask d) =
+      1
+  ```
+- `Obelisk.Substrate.CliffordSign.trace_word_doubled` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.trace_word_doubled.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (hF : Obelisk.Substrate.CliffordSign.WordTraceless F)
+    (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Matrix.trace (Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.doubled D F) a) =
+      if a = Obelisk.Substrate.CliffordSign.zeroMask d then (↑(Fintype.card ι) : ℂ) * (↑(Fintype.card ι) : ℂ) else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_word_doubled` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_word_doubled.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (hF : Obelisk.Substrate.CliffordSign.WordTraceless F)
+    (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordCarrier.tr
+        (Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.doubled D F) a) =
+      if a = Obelisk.Substrate.CliffordSign.zeroMask d then (↑(Fintype.card ι) : ℝ) * (↑(Fintype.card ι) : ℝ) else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_joint_doubled` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_joint_doubled.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (hF : Obelisk.Substrate.CliffordSign.WordTraceless F)
+    (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordCarrier.tr
+        (Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F) s) =
+      (Obelisk.Substrate.CliffordSign.scale d)⁻¹ * ((↑(Fintype.card ι) : ℝ) * (↑(Fintype.card ι) : ℝ))
+  ```
+- `Obelisk.Substrate.CliffordSign.word_mul_joint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.word_mul_joint.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (s a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.doubled D F) a *
+        Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F) s =
+      Obelisk.Substrate.CliffordSign.chi a s •
+        Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F) s
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_word_mul_word` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_word_mul_word.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (hF : Obelisk.Substrate.CliffordSign.WordTraceless F)
+    (a b : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordCarrier.tr
+        (Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.doubled D F) a *
+          Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.doubled D F) b) =
+      if a = b then (↑(Fintype.card ι) : ℝ) * (↑(Fintype.card ι) : ℝ) else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.tableChoi_eq_joint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tableChoi_eq_joint.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (c : Obelisk.Substrate.CliffordSign.Mask d → ℝ) :
+    Obelisk.Substrate.CliffordSign.tableChoi D F c =
+      (Obelisk.Substrate.CliffordSign.scale d / (↑(Fintype.card ι) : ℝ)) •
+        ∑ s : Obelisk.Substrate.CliffordSign.Mask d,
+          Obelisk.Substrate.CliffordSign.inverse c s •
+            Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F) s
+  ```
+- `Obelisk.Substrate.CliffordSign.tableChoi_mul_joint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tableChoi_mul_joint.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (c : Obelisk.Substrate.CliffordSign.Mask d → ℝ)
+    (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.tableChoi D F c *
+        Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F) s =
+      (Obelisk.Substrate.CliffordSign.scale d / (↑(Fintype.card ι) : ℝ) * Obelisk.Substrate.CliffordSign.inverse c s) •
+        Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F) s
+  ```
+- `Obelisk.Substrate.CliffordSign.tableChoi_psd_of_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tableChoi_psd_of_nonneg.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (c : Obelisk.Substrate.CliffordSign.Mask d → ℝ)
+    (hc : ∀ (s : Obelisk.Substrate.CliffordSign.Mask d), 0 ≤ Obelisk.Substrate.CliffordSign.inverse c s) :
+    Matrix.PosSemidef (Obelisk.Substrate.CliffordSign.tableChoi D F c)
+  ```
+- `Obelisk.Substrate.CliffordSign.card_ne_zero'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.card_ne_zero'.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι] :
+    (↑(Fintype.card ι) : ℝ) ≠ 0
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_joint_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_joint_pos.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    0 <
+      Obelisk.Substrate.CliffordCarrier.tr
+        (Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F) s)
+  ```
+- `Obelisk.Substrate.CliffordSign.inverse_nonneg_of_psd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.inverse_nonneg_of_psd.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (c : Obelisk.Substrate.CliffordSign.Mask d → ℝ)
+    (h : Matrix.PosSemidef (Obelisk.Substrate.CliffordSign.tableChoi D F c)) (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    0 ≤ Obelisk.Substrate.CliffordSign.inverse c s
+  ```
+- `Obelisk.Substrate.CliffordSign.tableMap_cp_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tableMap_cp_iff.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (c : Obelisk.Substrate.CliffordSign.Mask d → ℝ) :
+    Obelisk.Substrate.CliffordSign.CompletelyPositive (Obelisk.Substrate.CliffordSign.tableMap D F c) ↔
+      ∀ (s : Obelisk.Substrate.CliffordSign.Mask d), 0 ≤ Obelisk.Substrate.CliffordSign.inverse c s
+  ```
+- `Obelisk.Substrate.CliffordSign.ptrOut_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.ptrOut_one.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι] :
+    (Obelisk.Substrate.CliffordSign.ptrOut :
+          Obelisk.Substrate.CliffordCarrier.Mat (ι × ι) → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        1 =
+      (↑(Fintype.card ι) : ℝ) • 1
+  ```
+- `Obelisk.Substrate.CliffordSign.ptrOut_word` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.ptrOut_word.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    (Obelisk.Substrate.CliffordSign.ptrOut :
+          Obelisk.Substrate.CliffordCarrier.Mat (ι × ι) → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        (Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.doubled D F) a) =
+      if a = Obelisk.Substrate.CliffordSign.zeroMask d then (↑(Fintype.card ι) : ℝ) • 1 else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.ptrOut_tableChoi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.ptrOut_tableChoi.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (c : Obelisk.Substrate.CliffordSign.Mask d → ℝ) :
+    (Obelisk.Substrate.CliffordSign.ptrOut :
+          Obelisk.Substrate.CliffordCarrier.Mat (ι × ι) → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        (Obelisk.Substrate.CliffordSign.tableChoi D F c) =
+      c (Obelisk.Substrate.CliffordSign.zeroMask d) • 1
+  ```
+- `Obelisk.Substrate.CliffordSign.tableMap_tp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tableMap_tp.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (c : Obelisk.Substrate.CliffordSign.Mask d → ℝ)
+    (h0 : c (Obelisk.Substrate.CliffordSign.zeroMask d) = 1) :
+    Obelisk.Substrate.CliffordSign.TracePreserving (Obelisk.Substrate.CliffordSign.tableMap D F c)
+  ```
+- `Obelisk.Substrate.CliffordSign.transfer_tableMap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.transfer_tableMap.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (c : Obelisk.Substrate.CliffordSign.Mask d → ℝ)
+    (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.transfer D F (Obelisk.Substrate.CliffordSign.tableMap D F c) a = c a
+  ```
+- `Obelisk.Substrate.CliffordSign.tableMap_cptp_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tableMap_cptp_iff.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (c : Obelisk.Substrate.CliffordSign.Mask d → ℝ) :
+    Obelisk.Substrate.CliffordSign.CPTP (Obelisk.Substrate.CliffordSign.tableMap D F c) ↔
+      ∃ (μ : Obelisk.Substrate.CliffordSign.Law d),
+        ∀ (a : Obelisk.Substrate.CliffordSign.Mask d), Obelisk.Substrate.CliffordSign.moment μ.mass a = c a
+  ```
+- `Obelisk.Substrate.CliffordSign.multiplierChoi_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.multiplierChoi_eq.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι] (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    Obelisk.Substrate.CliffordSign.multiplierChoi D F μ =
+      Obelisk.Substrate.CliffordSign.tableChoi D F (Obelisk.Substrate.CliffordSign.moment μ.mass)
+  ```
+- `Obelisk.Substrate.CliffordSign.multiplier_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.multiplier_eq.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι] (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    Obelisk.Substrate.CliffordSign.multiplier D F μ =
+      Obelisk.Substrate.CliffordSign.tableMap D F (Obelisk.Substrate.CliffordSign.moment μ.mass)
+  ```
+- `Obelisk.Substrate.CliffordSign.multiplierChoi_psd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.multiplierChoi_psd.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι] (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    Matrix.PosSemidef (Obelisk.Substrate.CliffordSign.multiplierChoi D F μ)
+  ```
+- `Obelisk.Substrate.CliffordSign.multiplier_cp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.multiplier_cp.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι] (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    Obelisk.Substrate.CliffordSign.CompletelyPositive (Obelisk.Substrate.CliffordSign.multiplier D F μ)
+  ```
+- `Obelisk.Substrate.CliffordSign.ptrOut_multiplierChoi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.ptrOut_multiplierChoi.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    (Obelisk.Substrate.CliffordSign.ptrOut :
+          Obelisk.Substrate.CliffordCarrier.Mat (ι × ι) → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        (Obelisk.Substrate.CliffordSign.multiplierChoi D F μ) =
+      1
+  ```
+- `Obelisk.Substrate.CliffordSign.multiplier_tp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.multiplier_tp.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    Obelisk.Substrate.CliffordSign.TracePreserving (Obelisk.Substrate.CliffordSign.multiplier D F μ)
+  ```
+- `Obelisk.Substrate.CliffordSign.multiplier_cptp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.multiplier_cptp.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    Obelisk.Substrate.CliffordSign.CPTP (Obelisk.Substrate.CliffordSign.multiplier D F μ)
+  ```
+- `Obelisk.Substrate.CliffordSign.transfer_multiplier` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.transfer_multiplier.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (μ : Obelisk.Substrate.CliffordSign.Law d)
+    (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.transfer D F (Obelisk.Substrate.CliffordSign.multiplier D F μ) a =
+      Obelisk.Substrate.CliffordSign.moment μ.mass a
+  ```
+- `Obelisk.Substrate.CliffordSign.word_doubled_hermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.word_doubled_hermitian.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Matrix.conjTranspose (Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.doubled D F) a) =
+      Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.doubled D F) a
+  ```
+- `Obelisk.Substrate.CliffordSign.trace_doubled_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.trace_doubled_pairing.{u} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (X Y : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Matrix.conjTranspose X).transpose X *
+          (Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Matrix.conjTranspose Y).transpose Y).conjTranspose).trace =
+      star (X * Matrix.conjTranspose Y).trace * (X * Matrix.conjTranspose Y).trace
+  ```
+- `Obelisk.Substrate.CliffordSign.word_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.word_orthogonal.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (b c : Obelisk.Substrate.CliffordSign.Mask d) :
+    (Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.gen F) b *
+          Matrix.conjTranspose (Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.gen F) c)).trace =
+      if b = c then (↑(Fintype.card ι) : ℂ) else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.tableMap_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tableMap_apply.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (c : Obelisk.Substrate.CliffordSign.Mask d → ℝ) (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (Obelisk.Substrate.CliffordSign.tableMap D F c :
+          Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        A =
+      ∑ b : Obelisk.Substrate.CliffordSign.Mask d,
+        ((↑(Fintype.card ι) : ℂ)⁻¹ * (↑(c b) : ℂ) *
+            (A *
+                Matrix.conjTranspose
+                  (Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.gen D) b)).trace) •
+          Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.gen F) b
+  ```
+- `Obelisk.Substrate.CliffordSign.tableMap_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tableMap_comp.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F G : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (c₁ c₂ : Obelisk.Substrate.CliffordSign.Mask d → ℝ) :
+    Obelisk.Substrate.CliffordSign.tableMap F G c₁ ∘ₗ Obelisk.Substrate.CliffordSign.tableMap D F c₂ =
+      Obelisk.Substrate.CliffordSign.tableMap D G fun (a : Obelisk.Substrate.CliffordSign.Mask d) => c₁ a * c₂ a
+  ```
+- `Obelisk.Substrate.CliffordSign.multiplier_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.multiplier_apply.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι] (μ : Obelisk.Substrate.CliffordSign.Law d)
+    (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (Obelisk.Substrate.CliffordSign.multiplier D F μ :
+          Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        A =
+      ∑ b : Obelisk.Substrate.CliffordSign.Mask d,
+        ((↑(Fintype.card ι) : ℂ)⁻¹ * (↑(Obelisk.Substrate.CliffordSign.moment μ.mass b) : ℂ) *
+            (A *
+                Matrix.conjTranspose
+                  (Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.gen D) b)).trace) •
+          Obelisk.Substrate.CliffordSign.word (Obelisk.Substrate.CliffordSign.gen F) b
+  ```
+- `Obelisk.Substrate.CliffordSign.multiplier_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.multiplier_comp.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F G : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (μ ν : Obelisk.Substrate.CliffordSign.Law d) :
+    Obelisk.Substrate.CliffordSign.multiplier F G μ ∘ₗ Obelisk.Substrate.CliffordSign.multiplier D F ν =
+      Obelisk.Substrate.CliffordSign.multiplier D G (Obelisk.Substrate.CliffordSign.convolution μ ν)
+  ```
+- `Obelisk.Substrate.CliffordSign.firstMap_tp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.firstMap_tp.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) :
+    Obelisk.Substrate.CliffordSign.TracePreserving (Obelisk.Substrate.CliffordSign.firstMap D F)
+  ```
+- `Obelisk.Substrate.CliffordSign.transfer_firstMap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.transfer_firstMap.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.transfer D F (Obelisk.Substrate.CliffordSign.firstMap D F) a =
+      Obelisk.Substrate.CliffordSign.firstTable (fun (x : Fin d) => 1) a
+  ```
+- `Obelisk.Substrate.CliffordSign.firstMap_not_cp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.firstMap_not_cp.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (hd : 2 ≤ d) :
+    ¬Obelisk.Substrate.CliffordSign.CompletelyPositive (Obelisk.Substrate.CliffordSign.firstMap D F)
+  ```
+- `Obelisk.Substrate.CliffordSign.sum_sign_full` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sum_sign_full {d : ℕ} :
+    ∑ i : Fin d, Obelisk.Substrate.CliffordSign.sign (Obelisk.Substrate.CliffordSign.fullMask d i) = -(↑d : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.firstMap_eigen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.firstMap_eigen.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι] (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.normalizedChoi (Obelisk.Substrate.CliffordSign.firstMap D F) *
+        Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F) s =
+      ((1 + ∑ i : Fin d, Obelisk.Substrate.CliffordSign.sign (s i)) /
+          ((↑(Fintype.card ι) : ℝ) * (↑(Fintype.card ι) : ℝ))) •
+        Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F) s
+  ```
+- `Obelisk.Substrate.CliffordSign.firstMap_negative_eigen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.firstMap_negative_eigen.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (hd : 2 ≤ d) :
+    Obelisk.Substrate.CliffordSign.normalizedChoi (Obelisk.Substrate.CliffordSign.firstMap D F) *
+          Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F)
+            (Obelisk.Substrate.CliffordSign.fullMask d) =
+        ((1 - (↑d : ℝ)) / ((↑(Fintype.card ι) : ℝ) * (↑(Fintype.card ι) : ℝ))) •
+          Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F)
+            (Obelisk.Substrate.CliffordSign.fullMask d) ∧
+      (1 - (↑d : ℝ)) / ((↑(Fintype.card ι) : ℝ) * (↑(Fintype.card ι) : ℝ)) < 0 ∧
+        0 <
+          Obelisk.Substrate.CliffordCarrier.tr
+            (Obelisk.Substrate.CliffordSign.joint (Obelisk.Substrate.CliffordSign.doubled D F)
+              (Obelisk.Substrate.CliffordSign.fullMask d))
+  ```
+- `Obelisk.Substrate.CliffordSign.diagonal_nuclear_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.diagonal_nuclear_iff.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (hF : Obelisk.Substrate.CliffordSign.WordTraceless F) (v : Fin d → ℝ) :
+    (∃ (L : Obelisk.Substrate.CliffordSign.ChannelMap ι),
+        Obelisk.Substrate.CliffordSign.CPTP L ∧
+          (∀ (i : Fin d),
+              Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.singletonMask i) = v i) ∧
+            ∀ (a : Obelisk.Substrate.CliffordSign.Mask d),
+              Obelisk.Substrate.CliffordSign.Higher a → Obelisk.Substrate.CliffordSign.transfer D F L a = 0) ↔
+      ∑ i : Fin d, |v i| ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.block_word` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.block_word.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] {m : ℕ}
+    (C : Fin m → Obelisk.Substrate.CliffordCarrier.Mat κ) (b : Obelisk.Substrate.CliffordSign.Mask m) :
+    ∃ (z : ℂ),
+      Obelisk.Substrate.CliffordSign.word (fun (j : Fin m) => Matrix.fromBlocks (C j) 0 0 (-C j)) b =
+        Matrix.fromBlocks (Obelisk.Substrate.CliffordSign.word C b) 0 0 (z • Obelisk.Substrate.CliffordSign.word C b)
+  ```
+- `Obelisk.Substrate.CliffordSign.cube_zero_arg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.cube_zero_arg (n : ℕ) : Obelisk.Substrate.CliffordCarrier.Cube.cube n 0 = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.gen_cube_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.gen_cube_zero (n : ℕ) :
+    Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube (n + 1)) 0 =
+      Matrix.fromBlocks 0 1 1 0
+  ```
+- `Obelisk.Substrate.CliffordSign.gen_cube_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.gen_cube_succ (n : ℕ) (j : Fin n) :
+    Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube (n + 1)) j.succ =
+      Matrix.fromBlocks (Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube n) j) 0 0
+        (-Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube n) j)
+  ```
+- `Obelisk.Substrate.CliffordSign.trace_fromBlocks_index` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.trace_fromBlocks_index {n : ℕ}
+    (A B C E : Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index n)) :
+    (Matrix.fromBlocks A B C E).trace = Matrix.trace A + Matrix.trace E
+  ```
+- `Obelisk.Substrate.CliffordSign.cube_wordTraceless` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.cube_wordTraceless (n : ℕ) :
+    Obelisk.Substrate.CliffordSign.WordTraceless (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube n)
+  ```
+- `Obelisk.Substrate.CliffordSign.firstMap_cube_eigen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.firstMap_cube_eigen (d : ℕ) (hd : 2 ≤ d) :
+    Obelisk.Substrate.CliffordSign.normalizedChoi
+            (Obelisk.Substrate.CliffordSign.firstMap (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+              (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)) *
+          Obelisk.Substrate.CliffordSign.joint
+            (Obelisk.Substrate.CliffordSign.doubled (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+              (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d))
+            (Obelisk.Substrate.CliffordSign.fullMask d) =
+        ((1 - (↑d : ℝ)) / 4 ^ d) •
+          Obelisk.Substrate.CliffordSign.joint
+            (Obelisk.Substrate.CliffordSign.doubled (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+              (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d))
+            (Obelisk.Substrate.CliffordSign.fullMask d) ∧
+      (1 - (↑d : ℝ)) / 4 ^ d < 0
+  ```
+- `Obelisk.Substrate.CliffordSign.firstMap_cube_not_cp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.firstMap_cube_not_cp (d : ℕ) (hd : 2 ≤ d) :
+    ¬Obelisk.Substrate.CliffordSign.CompletelyPositive
+        (Obelisk.Substrate.CliffordSign.firstMap (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+          (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d))
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordQ8FusionJoin
+`ObeliskV6/Analysis/Substrate/CliffordQ8FusionJoin.lean`
+Definitions locked: `Γ`, `Ld`, `P`, `W₁₂`, `ℓ`, `signInt`.
+- `Obelisk.Substrate.CliffordSign.gen_cube_transpose` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.gen_cube_transpose {n : ℕ} (i : Fin n) :
+    Matrix.transpose (Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube n) i) =
+      Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube n) i
+  ```
+- `Obelisk.Substrate.CliffordSign.doubled_cube_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.doubled_cube_eq (i : Fin 2) :
+    Obelisk.Substrate.CliffordSign.Ld i =
+      Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Obelisk.Substrate.CliffordSign.Γ i)
+        (Obelisk.Substrate.CliffordSign.Γ i)
+  ```
+- `Obelisk.Substrate.CliffordSign.W₁₂_hermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.W₁₂_hermitian :
+    Matrix.conjTranspose Obelisk.Substrate.CliffordSign.W₁₂ = Obelisk.Substrate.CliffordSign.W₁₂
+  ```
+- `Obelisk.Substrate.CliffordSign.pair_word_doubled` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.pair_word_doubled :
+    Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Matrix.transpose Obelisk.Substrate.CliffordSign.W₁₂)
+        Obelisk.Substrate.CliffordSign.W₁₂ =
+      Obelisk.Substrate.CliffordSign.Ld 0 * Obelisk.Substrate.CliffordSign.Ld 1
+  ```
+- `Obelisk.Substrate.CliffordSign.word_doubled_full` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.word_doubled_full :
+    Obelisk.Substrate.CliffordSign.word
+        (Obelisk.Substrate.CliffordSign.doubled (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube 2)
+          (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube 2))
+        (Obelisk.Substrate.CliffordSign.fullMask 2) =
+      Obelisk.Substrate.CliffordSign.Ld 0 * Obelisk.Substrate.CliffordSign.Ld 1
+  ```
+- `Obelisk.Substrate.CliffordSign.sign_eq_signInt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sign_eq_signInt (b : Bool) :
+    Obelisk.Substrate.CliffordSign.sign b = (↑(Obelisk.Substrate.CliffordSign.signInt b) : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.ℓ_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.ℓ_injective : Function.Injective Obelisk.Substrate.CliffordSign.ℓ
+  ```
+- `Obelisk.Substrate.CliffordSign.ℓ_surjective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.ℓ_surjective : Function.Surjective Obelisk.Substrate.CliffordSign.ℓ
+  ```
+- `Obelisk.Substrate.CliffordSign.ℓ_bijective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.ℓ_bijective : Function.Bijective Obelisk.Substrate.CliffordSign.ℓ
+  ```
+- `Obelisk.Substrate.CliffordSign.lin_ℓ_table` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.lin_ℓ_table (s : Obelisk.Substrate.CliffordSign.Mask 2) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s)
+          (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ 0) =
+        Obelisk.Substrate.CliffordSign.signInt (s 0) ∧
+      ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s)
+            (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ 1) =
+          Obelisk.Substrate.CliffordSign.signInt (s 1) ∧
+        ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s)
+            (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ 2) =
+          Obelisk.Substrate.CliffordSign.signInt (s 0) * Obelisk.Substrate.CliffordSign.signInt (s 1)
+  ```
+- `Obelisk.Substrate.CliffordSign.channel_reads` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.channel_reads (s : Obelisk.Substrate.CliffordSign.Mask 2) :
+    (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s)
+              (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ 0)) :
+          ℝ) =
+        Obelisk.Substrate.CliffordSign.sign (s 0) ∧
+      (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s)
+                (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ 1)) :
+            ℝ) =
+          Obelisk.Substrate.CliffordSign.sign (s 1) ∧
+        (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s)
+                (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ 2)) :
+            ℝ) =
+          Obelisk.Substrate.CliffordSign.sign (s 0) * Obelisk.Substrate.CliffordSign.sign (s 1)
+  ```
+- `Obelisk.Substrate.CliffordSign.rho_rho_channels` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.rho_rho_channels (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g * ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g =
+      ∑ s : Obelisk.Substrate.CliffordSign.Mask 2,
+        ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s) g
+  ```
+- `Obelisk.Substrate.CliffordSign.Ld_mul_P` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.Ld_mul_P (i : Fin 2) (s : Obelisk.Substrate.CliffordSign.Mask 2) :
+    Obelisk.Substrate.CliffordSign.Ld i * Obelisk.Substrate.CliffordSign.P s =
+      Obelisk.Substrate.CliffordSign.sign (s i) • Obelisk.Substrate.CliffordSign.P s
+  ```
+- `Obelisk.Substrate.CliffordSign.q8_fusion_join` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.q8_fusion_join :
+    Function.Bijective Obelisk.Substrate.CliffordSign.ℓ ∧
+      ∑ s : Obelisk.Substrate.CliffordSign.Mask 2, Obelisk.Substrate.CliffordSign.P s = 1 ∧
+        (∀ (s : Obelisk.Substrate.CliffordSign.Mask 2),
+            Obelisk.Substrate.CliffordSign.Ld 0 * Obelisk.Substrate.CliffordSign.P s =
+              (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s)
+                      (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ 0)) :
+                  ℝ) •
+                Obelisk.Substrate.CliffordSign.P s) ∧
+          (∀ (s : Obelisk.Substrate.CliffordSign.Mask 2),
+              Obelisk.Substrate.CliffordSign.Ld 1 * Obelisk.Substrate.CliffordSign.P s =
+                (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s)
+                        (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ 1)) :
+                    ℝ) •
+                  Obelisk.Substrate.CliffordSign.P s) ∧
+            (∀ (s : Obelisk.Substrate.CliffordSign.Mask 2),
+                Obelisk.Substrate.CliffordSign.Ld 0 * Obelisk.Substrate.CliffordSign.Ld 1 *
+                    Obelisk.Substrate.CliffordSign.P s =
+                  (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s)
+                          (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ 2)) :
+                      ℝ) •
+                    Obelisk.Substrate.CliffordSign.P s) ∧
+              ∀ (g : ObeliskV6.Bridges.QuaternionClass.Q),
+                ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g *
+                    ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g =
+                  ∑ s : Obelisk.Substrate.CliffordSign.Mask 2,
+                    ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (Obelisk.Substrate.CliffordSign.ℓ s) g
+  ```
+- `Obelisk.Substrate.CliffordSign.fermion_point` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.fermion_point (s : Obelisk.Substrate.CliffordSign.Mask 2) :
+    (1 - Obelisk.Substrate.CliffordSign.sign (s 0)) * (1 - Obelisk.Substrate.CliffordSign.sign (s 1)) =
+      4 * if s = Obelisk.Substrate.CliffordSign.fullMask 2 then 1 else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.fermion_mass` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.fermion_mass (μ : Obelisk.Substrate.CliffordSign.Law 2) :
+    4 * μ.mass (Obelisk.Substrate.CliffordSign.fullMask 2) =
+      1 - Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask 0) -
+          Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask 1) +
+        Obelisk.Substrate.CliffordSign.moment μ.mass
+          (Obelisk.Substrate.CliffordSign.xorMask (Obelisk.Substrate.CliffordSign.singletonMask 0)
+            (Obelisk.Substrate.CliffordSign.singletonMask 1))
+  ```
+- `Obelisk.Substrate.CliffordSign.pair_moment_lower_iff_fermion` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.pair_moment_lower_iff_fermion (μ : Obelisk.Substrate.CliffordSign.Law 2) :
+    Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask 0) +
+            Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask 1) -
+          1 ≤
+        Obelisk.Substrate.CliffordSign.moment μ.mass
+          (Obelisk.Substrate.CliffordSign.xorMask (Obelisk.Substrate.CliffordSign.singletonMask 0)
+            (Obelisk.Substrate.CliffordSign.singletonMask 1)) ↔
+      0 ≤ μ.mass (Obelisk.Substrate.CliffordSign.fullMask 2)
+  ```
+- `Obelisk.Substrate.CliffordSign.choi_fermion_channel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.choi_fermion_channel
+    (J :
+      Obelisk.Substrate.CliffordCarrier.Mat
+        (Obelisk.Substrate.CliffordCarrier.Cube.Index 2 × Obelisk.Substrate.CliffordCarrier.Cube.Index 2))
+    (hJ : Matrix.PosSemidef J) (ht : Obelisk.Substrate.CliffordCarrier.tr J = 1) :
+    4 *
+          Obelisk.Substrate.CliffordCarrier.tr
+            (Obelisk.Substrate.CliffordSign.P (Obelisk.Substrate.CliffordSign.fullMask 2) * J) =
+        1 - Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.Ld 0 * J) -
+            Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.Ld 1 * J) +
+          Obelisk.Substrate.CliffordCarrier.tr
+            (Obelisk.Substrate.CliffordSign.Ld 0 * Obelisk.Substrate.CliffordSign.Ld 1 * J) ∧
+      0 ≤
+        Obelisk.Substrate.CliffordCarrier.tr
+          (Obelisk.Substrate.CliffordSign.P (Obelisk.Substrate.CliffordSign.fullMask 2) * J)
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordRetentionHierarchy
+`ObeliskV6/Analysis/Substrate/CliffordRetentionHierarchy.lean`
+Definitions locked: `signSum`, `levelSum`, `pointLaw`, `halfLaw`, `twoTable`, `Bracket`, `pTwo`, `permMask`, `levelCount`, `prefixMask`.
+- `Obelisk.Substrate.CliffordSign.degree_eq_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_eq_sum {d : ℕ} (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.degree a = ∑ i : Fin d, if a i = true then 1 else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.degree_cons` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_cons {d : ℕ} (c : Bool) (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.degree (Fin.cons c a) =
+      (if c = true then 1 else 0) + Obelisk.Substrate.CliffordSign.degree a
+  ```
+- `Obelisk.Substrate.CliffordSign.degree_zeroMask` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_zeroMask (d : ℕ) :
+    Obelisk.Substrate.CliffordSign.degree (Obelisk.Substrate.CliffordSign.zeroMask d) = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.degree_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_le {d : ℕ} (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.degree a ≤ d
+  ```
+- `Obelisk.Substrate.CliffordSign.degree_eq_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_eq_zero_iff {d : ℕ} (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.degree a = 0 ↔ a = Obelisk.Substrate.CliffordSign.zeroMask d
+  ```
+- `Obelisk.Substrate.CliffordSign.degree_singleton` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_singleton {d : ℕ} (i : Fin d) :
+    Obelisk.Substrate.CliffordSign.degree (Obelisk.Substrate.CliffordSign.singletonMask i) = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.degree_eq_one_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_eq_one_iff {d : ℕ} (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.degree a = 1 ↔ ∃ (i : Fin d), a = Obelisk.Substrate.CliffordSign.singletonMask i
+  ```
+- `Obelisk.Substrate.CliffordSign.higher_iff_degree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.higher_iff_degree {d : ℕ} (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.Higher a ↔ 1 < Obelisk.Substrate.CliffordSign.degree a
+  ```
+- `Obelisk.Substrate.CliffordSign.degree_fullMask` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_fullMask (d : ℕ) :
+    Obelisk.Substrate.CliffordSign.degree (Obelisk.Substrate.CliffordSign.fullMask d) = d
+  ```
+- `Obelisk.Substrate.CliffordSign.degree_eq_top_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_eq_top_iff {d : ℕ} (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.degree a = d ↔ a = Obelisk.Substrate.CliffordSign.fullMask d
+  ```
+- `Obelisk.Substrate.CliffordSign.signSum_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.signSum_eq {d : ℕ} (x : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.signSum x = (↑d : ℝ) - 2 * (↑(Obelisk.Substrate.CliffordSign.degree x) : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.signSum_cons` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.signSum_cons {d : ℕ} (b : Bool) (x : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.signSum (Fin.cons b x) =
+      Obelisk.Substrate.CliffordSign.sign b + Obelisk.Substrate.CliffordSign.signSum x
+  ```
+- `Obelisk.Substrate.CliffordSign.chi_cons_cons` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.chi_cons_cons {d : ℕ} (c b : Bool) (y x : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.chi (Fin.cons c y) (Fin.cons b x) =
+      (if c = true then Obelisk.Substrate.CliffordSign.sign b else 1) * Obelisk.Substrate.CliffordSign.chi y x
+  ```
+- `Obelisk.Substrate.CliffordSign.levelSum_cons` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelSum_cons {d : ℕ} (r : ℕ) (b : Bool) (x : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.levelSum r (Fin.cons b x) =
+      Obelisk.Substrate.CliffordSign.levelSum r x +
+        if r = 0 then 0 else Obelisk.Substrate.CliffordSign.sign b * Obelisk.Substrate.CliffordSign.levelSum (r - 1) x
+  ```
+- `Obelisk.Substrate.CliffordSign.levelSum_nil` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelSum_nil (r : ℕ) (x : Obelisk.Substrate.CliffordSign.Mask 0) :
+    Obelisk.Substrate.CliffordSign.levelSum r x = if r = 0 then 1 else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.levelSum_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelSum_zero {d : ℕ} (x : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.levelSum 0 x = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.levelSum_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelSum_one {d : ℕ} (x : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.levelSum 1 x = Obelisk.Substrate.CliffordSign.signSum x
+  ```
+- `Obelisk.Substrate.CliffordSign.sign_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sign_mul_self (b : Bool) :
+    Obelisk.Substrate.CliffordSign.sign b * Obelisk.Substrate.CliffordSign.sign b = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.levelSum_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelSum_two {d : ℕ} (x : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.levelSum 2 x = (Obelisk.Substrate.CliffordSign.signSum x ^ 2 - (↑d : ℝ)) / 2
+  ```
+- `Obelisk.Substrate.CliffordSign.feasible_one_upper` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.feasible_one_upper {d : ℕ} (hd : 1 ≤ d) {p : ℝ}
+    (h : Obelisk.Substrate.CliffordSign.RetentionFeasible d 1 p) : p ≤ 1 / (↑d : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.p_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.p_one {d : ℕ} (hd : 1 ≤ d) :
+    IsGreatest {p : ℝ | Obelisk.Substrate.CliffordSign.RetentionFeasible d 1 p} (1 / (↑d : ℝ))
+  ```
+- `Obelisk.Substrate.CliffordSign.pointLaw_moment` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.pointLaw_moment {d : ℕ} (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.moment (Obelisk.Substrate.CliffordSign.pointLaw d).mass a = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.p_top` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.p_top {d : ℕ} (hd : 1 ≤ d) :
+    IsGreatest {p : ℝ | Obelisk.Substrate.CliffordSign.RetentionFeasible d d p} 1
+  ```
+- `Obelisk.Substrate.CliffordSign.prod_sign_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.prod_sign_sq {d : ℕ} (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    (∏ i : Fin d, Obelisk.Substrate.CliffordSign.sign (s i)) * ∏ i : Fin d, Obelisk.Substrate.CliffordSign.sign (s i) = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.chi_fullMask` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.chi_fullMask {d : ℕ} (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.chi (Obelisk.Substrate.CliffordSign.fullMask d) s =
+      ∏ i : Fin d, Obelisk.Substrate.CliffordSign.sign (s i)
+  ```
+- `Obelisk.Substrate.CliffordSign.signSum_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.signSum_le {d : ℕ} (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.signSum s ≤ (↑d : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.parity_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.parity_bound {d : ℕ} (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.signSum s ≤ (↑d : ℝ) - 1 + ∏ i : Fin d, Obelisk.Substrate.CliffordSign.sign (s i)
+  ```
+- `Obelisk.Substrate.CliffordSign.sum_first_moments` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sum_first_moments {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    ∑ i : Fin d, Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask i) =
+      ∑ s : Obelisk.Substrate.CliffordSign.Mask d, Obelisk.Substrate.CliffordSign.signSum s * μ.mass s
+  ```
+- `Obelisk.Substrate.CliffordSign.feasible_top_sub_one_upper` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.feasible_top_sub_one_upper {d : ℕ} (hd : 1 ≤ d) {p : ℝ}
+    (h : Obelisk.Substrate.CliffordSign.RetentionFeasible d (d - 1) p) : p ≤ 1 - 1 / (↑d : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.halfLaw_moment` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.halfLaw_moment {d : ℕ} (hd : 1 ≤ d) (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.moment (Obelisk.Substrate.CliffordSign.halfLaw d hd).mass a =
+      1 / 2 +
+        1 / (2 * (↑d : ℝ)) *
+          ∑ j : Fin d, Obelisk.Substrate.CliffordSign.chi a (Obelisk.Substrate.CliffordSign.singletonMask j)
+  ```
+- `Obelisk.Substrate.CliffordSign.sum_chi_single_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sum_chi_single_single {d : ℕ} (i : Fin d) :
+    ∑ j : Fin d,
+        Obelisk.Substrate.CliffordSign.chi (Obelisk.Substrate.CliffordSign.singletonMask i)
+          (Obelisk.Substrate.CliffordSign.singletonMask j) =
+      (↑d : ℝ) - 2
+  ```
+- `Obelisk.Substrate.CliffordSign.chi_full_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.chi_full_single {d : ℕ} (j : Fin d) :
+    Obelisk.Substrate.CliffordSign.chi (Obelisk.Substrate.CliffordSign.fullMask d)
+        (Obelisk.Substrate.CliffordSign.singletonMask j) =
+      -1
+  ```
+- `Obelisk.Substrate.CliffordSign.p_top_sub_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.p_top_sub_one {d : ℕ} (hd : 1 ≤ d) :
+    IsGreatest {p : ℝ | Obelisk.Substrate.CliffordSign.RetentionFeasible d (d - 1) p} (1 - 1 / (↑d : ℝ))
+  ```
+- `Obelisk.Substrate.CliffordSign.inverse_twoTable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.inverse_twoTable {d : ℕ} (p q : ℝ) (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.inverse (Obelisk.Substrate.CliffordSign.twoTable p q) s =
+      (Obelisk.Substrate.CliffordSign.scale d)⁻¹ *
+        (1 + p * Obelisk.Substrate.CliffordSign.signSum s +
+          q * ((Obelisk.Substrate.CliffordSign.signSum s ^ 2 - (↑d : ℝ)) / 2))
+  ```
+- `Obelisk.Substrate.CliffordSign.even_mul_add_two_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.even_mul_add_two_nonneg (n : ℤ) (h : Even n) : 0 ≤ n * (n + 2)
+  ```
+- `Obelisk.Substrate.CliffordSign.grid_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.grid_nonneg {d a : ℕ} (hb : Obelisk.Substrate.CliffordSign.Bracket d a)
+    (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    0 ≤
+      (Obelisk.Substrate.CliffordSign.signSum s + (↑a : ℝ)) * (Obelisk.Substrate.CliffordSign.signSum s + ((↑a : ℝ) + 2))
+  ```
+- `Obelisk.Substrate.CliffordSign.two_attained` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.two_attained {d a : ℕ} (hb : Obelisk.Substrate.CliffordSign.Bracket d a) :
+    Obelisk.Substrate.CliffordSign.RetentionFeasible d 2 (Obelisk.Substrate.CliffordSign.pTwo d a)
+  ```
+- `Obelisk.Substrate.CliffordSign.chi_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.chi_perm {d : ℕ} (σ : Equiv.Perm (Fin d)) (y x : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.chi (y ∘ (⇑σ : Fin d → Fin d)) (x ∘ (⇑σ : Fin d → Fin d)) =
+      Obelisk.Substrate.CliffordSign.chi y x
+  ```
+- `Obelisk.Substrate.CliffordSign.degree_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_perm {d : ℕ} (σ : Equiv.Perm (Fin d))
+    (y : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.degree (y ∘ (⇑σ : Fin d → Fin d)) = Obelisk.Substrate.CliffordSign.degree y
+  ```
+- `Obelisk.Substrate.CliffordSign.levelSum_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelSum_perm {d : ℕ} (w : ℕ) (σ : Equiv.Perm (Fin d))
+    (x : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.levelSum w (x ∘ (⇑σ : Fin d → Fin d)) = Obelisk.Substrate.CliffordSign.levelSum w x
+  ```
+- `Obelisk.Substrate.CliffordSign.exists_perm_of_degree_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.exists_perm_of_degree_eq {d : ℕ} (a a' : Obelisk.Substrate.CliffordSign.Mask d)
+    (h : Obelisk.Substrate.CliffordSign.degree a = Obelisk.Substrate.CliffordSign.degree a') :
+    ∃ (σ : Equiv.Perm (Fin d)), a' = a ∘ (⇑σ : Fin d → Fin d)
+  ```
+- `Obelisk.Substrate.CliffordSign.levelSum_degree_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelSum_degree_eq {d : ℕ} (w : ℕ) (a a' : Obelisk.Substrate.CliffordSign.Mask d)
+    (h : Obelisk.Substrate.CliffordSign.degree a = Obelisk.Substrate.CliffordSign.degree a') :
+    Obelisk.Substrate.CliffordSign.levelSum w a = Obelisk.Substrate.CliffordSign.levelSum w a'
+  ```
+- `Obelisk.Substrate.CliffordSign.degree_prefixMask` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_prefixMask {d w : ℕ} (h : w ≤ d) :
+    Obelisk.Substrate.CliffordSign.degree (Obelisk.Substrate.CliffordSign.prefixMask d w) = w
+  ```
+- `Obelisk.Substrate.CliffordSign.levelCount_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelCount_pos {d w : ℕ} (h : w ≤ d) : 0 < Obelisk.Substrate.CliffordSign.levelCount d w
+  ```
+- `Obelisk.Substrate.CliffordSign.levelSum_zeroMask` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelSum_zeroMask {d : ℕ} (w : ℕ) :
+    Obelisk.Substrate.CliffordSign.levelSum w (Obelisk.Substrate.CliffordSign.zeroMask d) =
+      Obelisk.Substrate.CliffordSign.levelCount d w
+  ```
+- `Obelisk.Substrate.CliffordSign.levelSum_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelSum_swap {d : ℕ} (r w : ℕ) :
+    (∑ a : Obelisk.Substrate.CliffordSign.Mask d,
+        if Obelisk.Substrate.CliffordSign.degree a = r then Obelisk.Substrate.CliffordSign.levelSum w a else 0) =
+      ∑ s : Obelisk.Substrate.CliffordSign.Mask d,
+        if Obelisk.Substrate.CliffordSign.degree s = w then Obelisk.Substrate.CliffordSign.levelSum r s else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.signSum_zeroMask` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.signSum_zeroMask (d : ℕ) :
+    Obelisk.Substrate.CliffordSign.signSum (Obelisk.Substrate.CliffordSign.zeroMask d) = (↑d : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.level_mass` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.level_mass {d : ℕ} (hd : 2 ≤ d) {p : ℝ} (μ : Obelisk.Substrate.CliffordSign.Law d)
+    (h1 :
+      ∀ (i : Fin d), Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask i) = p)
+    (hh :
+      ∀ (a : Obelisk.Substrate.CliffordSign.Mask d),
+        2 < Obelisk.Substrate.CliffordSign.degree a → Obelisk.Substrate.CliffordSign.moment μ.mass a = 0) :
+    ∃ (q : ℝ),
+      ∀ (w : ℕ),
+        (Obelisk.Substrate.CliffordSign.scale d *
+            ∑ s : Obelisk.Substrate.CliffordSign.Mask d,
+              if Obelisk.Substrate.CliffordSign.degree s = w then μ.mass s else 0) =
+          Obelisk.Substrate.CliffordSign.levelCount d w *
+            (1 + p * ((↑d : ℝ) - 2 * (↑w : ℝ)) + q * ((((↑d : ℝ) - 2 * (↑w : ℝ)) ^ 2 - (↑d : ℝ)) / 2))
+  ```
+- `Obelisk.Substrate.CliffordSign.two_upper` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.two_upper {d a : ℕ} (hb : Obelisk.Substrate.CliffordSign.Bracket d a) {p : ℝ}
+    (h : Obelisk.Substrate.CliffordSign.RetentionFeasible d 2 p) : p ≤ Obelisk.Substrate.CliffordSign.pTwo d a
+  ```
+- `Obelisk.Substrate.CliffordSign.p_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.p_two {d a : ℕ} (hb : Obelisk.Substrate.CliffordSign.Bracket d a) :
+    IsGreatest {p : ℝ | Obelisk.Substrate.CliffordSign.RetentionFeasible d 2 p} (Obelisk.Substrate.CliffordSign.pTwo d a)
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordRetentionRoots
+`ObeliskV6/Analysis/Substrate/CliffordRetentionRoots.lean`
+Definitions locked: `kraw`, `GridFeasible`, `gridObj`, `polyLaw`, `symmLaw`, `lvl`, `levelOf`, `gridZeros`, `vanish`, `candPoly`.
+- `Obelisk.Substrate.CliffordSign.levelSum_recurrence` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelSum_recurrence {d : ℕ} (r : ℕ) (x : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.signSum x * Obelisk.Substrate.CliffordSign.levelSum (r + 1) x =
+      ((↑r : ℝ) + 2) * Obelisk.Substrate.CliffordSign.levelSum (r + 2) x +
+        ((↑d : ℝ) - (↑r : ℝ)) * Obelisk.Substrate.CliffordSign.levelSum r x
+  ```
+- `Obelisk.Substrate.CliffordSign.kraw_eval` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.kraw_eval {d : ℕ} (x : Obelisk.Substrate.CliffordSign.Mask d) (r : ℕ) :
+    Polynomial.eval (Obelisk.Substrate.CliffordSign.signSum x) (Obelisk.Substrate.CliffordSign.kraw d r) =
+      Obelisk.Substrate.CliffordSign.levelSum r x
+  ```
+- `Obelisk.Substrate.CliffordSign.kraw_natDegree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.kraw_natDegree (d r : ℕ) : (Obelisk.Substrate.CliffordSign.kraw d r).natDegree ≤ r
+  ```
+- `Obelisk.Substrate.CliffordSign.degree_le_xor_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.degree_le_xor_single {d : ℕ} (a : Obelisk.Substrate.CliffordSign.Mask d) (i : Fin d) :
+    Obelisk.Substrate.CliffordSign.degree a ≤
+      Obelisk.Substrate.CliffordSign.degree
+          (Obelisk.Substrate.CliffordSign.xorMask a (Obelisk.Substrate.CliffordSign.singletonMask i)) +
+        1
+  ```
+- `Obelisk.Substrate.CliffordSign.chi_xor_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.chi_xor_single {d : ℕ} (a : Obelisk.Substrate.CliffordSign.Mask d) (i : Fin d)
+    (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.chi
+        (Obelisk.Substrate.CliffordSign.xorMask a (Obelisk.Substrate.CliffordSign.singletonMask i)) s =
+      Obelisk.Substrate.CliffordSign.chi a s * Obelisk.Substrate.CliffordSign.sign (s i)
+  ```
+- `Obelisk.Substrate.CliffordSign.sum_pow_chi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sum_pow_chi (j : ℕ) {d : ℕ} (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    j < Obelisk.Substrate.CliffordSign.degree a →
+      ∑ s : Obelisk.Substrate.CliffordSign.Mask d,
+          Obelisk.Substrate.CliffordSign.signSum s ^ j * Obelisk.Substrate.CliffordSign.chi a s =
+        0
+  ```
+- `Obelisk.Substrate.CliffordSign.sum_poly_chi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sum_poly_chi {d : ℕ} (F : Polynomial ℝ) (a : Obelisk.Substrate.CliffordSign.Mask d)
+    (h : F.natDegree < Obelisk.Substrate.CliffordSign.degree a) :
+    ∑ s : Obelisk.Substrate.CliffordSign.Mask d,
+        Polynomial.eval (Obelisk.Substrate.CliffordSign.signSum s) F * Obelisk.Substrate.CliffordSign.chi a s =
+      0
+  ```
+- `Obelisk.Substrate.CliffordSign.signSum_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.signSum_perm {d : ℕ} (σ : Equiv.Perm (Fin d))
+    (x : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.signSum (x ∘ (⇑σ : Fin d → Fin d)) = Obelisk.Substrate.CliffordSign.signSum x
+  ```
+- `Obelisk.Substrate.CliffordSign.moment_single_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.moment_single_swap {d : ℕ} (mass : Obelisk.Substrate.CliffordSign.Mask d → ℝ)
+    (hinv : ∀ (σ : Equiv.Perm (Fin d)) (s : Fin d → Bool), mass (s ∘ (⇑σ : Fin d → Fin d)) = mass s) (i j : Fin d) :
+    Obelisk.Substrate.CliffordSign.moment mass (Obelisk.Substrate.CliffordSign.singletonMask i) =
+      Obelisk.Substrate.CliffordSign.moment mass (Obelisk.Substrate.CliffordSign.singletonMask j)
+  ```
+- `Obelisk.Substrate.CliffordSign.polyLaw_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.polyLaw_invariant {d k : ℕ} {F : Polynomial ℝ}
+    (hF : Obelisk.Substrate.CliffordSign.GridFeasible d k F) (σ : Equiv.Perm (Fin d))
+    (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    (Obelisk.Substrate.CliffordSign.polyLaw hF).mass (s ∘ (⇑σ : Fin d → Fin d)) =
+      (Obelisk.Substrate.CliffordSign.polyLaw hF).mass s
+  ```
+- `Obelisk.Substrate.CliffordSign.polyLaw_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.polyLaw_single {d k : ℕ} (hd : 1 ≤ d) {F : Polynomial ℝ}
+    (hF : Obelisk.Substrate.CliffordSign.GridFeasible d k F) (i : Fin d) :
+    Obelisk.Substrate.CliffordSign.moment (Obelisk.Substrate.CliffordSign.polyLaw hF).mass
+        (Obelisk.Substrate.CliffordSign.singletonMask i) =
+      Obelisk.Substrate.CliffordSign.gridObj d F / (Obelisk.Substrate.CliffordSign.scale d * (↑d : ℝ))
+  ```
+- `Obelisk.Substrate.CliffordSign.polyLaw_high` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.polyLaw_high {d k : ℕ} {F : Polynomial ℝ}
+    (hF : Obelisk.Substrate.CliffordSign.GridFeasible d k F) (a : Obelisk.Substrate.CliffordSign.Mask d)
+    (ha : k < Obelisk.Substrate.CliffordSign.degree a) :
+    Obelisk.Substrate.CliffordSign.moment (Obelisk.Substrate.CliffordSign.polyLaw hF).mass a = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.polyLaw_feasible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.polyLaw_feasible {d k : ℕ} (hd : 1 ≤ d) {F : Polynomial ℝ}
+    (hF : Obelisk.Substrate.CliffordSign.GridFeasible d k F) :
+    Obelisk.Substrate.CliffordSign.RetentionFeasible d k
+      (Obelisk.Substrate.CliffordSign.gridObj d F / (Obelisk.Substrate.CliffordSign.scale d * (↑d : ℝ)))
+  ```
+- `Obelisk.Substrate.CliffordSign.symmLaw_moment` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.symmLaw_moment {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d)
+    (a : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.moment (Obelisk.Substrate.CliffordSign.symmLaw μ).mass a =
+      (↑(Fintype.card (Equiv.Perm (Fin d))) : ℝ)⁻¹ *
+        ∑ σ : Equiv.Perm (Fin d), Obelisk.Substrate.CliffordSign.moment μ.mass (a ∘ (⇑σ : Fin d → Fin d))
+  ```
+- `Obelisk.Substrate.CliffordSign.symmLaw_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.symmLaw_invariant {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d)
+    (τ : Equiv.Perm (Fin d)) (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    (Obelisk.Substrate.CliffordSign.symmLaw μ).mass (s ∘ (⇑τ : Fin d → Fin d)) =
+      (Obelisk.Substrate.CliffordSign.symmLaw μ).mass s
+  ```
+- `Obelisk.Substrate.CliffordSign.moment_perm_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.moment_perm_invariant {d : ℕ} (mass : Obelisk.Substrate.CliffordSign.Mask d → ℝ)
+    (hinv : ∀ (σ : Equiv.Perm (Fin d)) (s : Fin d → Bool), mass (s ∘ (⇑σ : Fin d → Fin d)) = mass s)
+    (a : Obelisk.Substrate.CliffordSign.Mask d) (τ : Equiv.Perm (Fin d)) :
+    Obelisk.Substrate.CliffordSign.moment mass (a ∘ (⇑τ : Fin d → Fin d)) = Obelisk.Substrate.CliffordSign.moment mass a
+  ```
+- `Obelisk.Substrate.CliffordSign.moment_degree_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.moment_degree_eq {d : ℕ} (mass : Obelisk.Substrate.CliffordSign.Mask d → ℝ)
+    (hinv : ∀ (σ : Equiv.Perm (Fin d)) (s : Fin d → Bool), mass (s ∘ (⇑σ : Fin d → Fin d)) = mass s)
+    (a a' : Obelisk.Substrate.CliffordSign.Mask d)
+    (h : Obelisk.Substrate.CliffordSign.degree a = Obelisk.Substrate.CliffordSign.degree a') :
+    Obelisk.Substrate.CliffordSign.moment mass a = Obelisk.Substrate.CliffordSign.moment mass a'
+  ```
+- `Obelisk.Substrate.CliffordSign.levelSum_eq_zero_of_lt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.levelSum_eq_zero_of_lt {d : ℕ} (r : ℕ) (x : Obelisk.Substrate.CliffordSign.Mask d)
+    (h : d < r) : Obelisk.Substrate.CliffordSign.levelSum r x = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.invariant_poly` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.invariant_poly {d k : ℕ} (ν : Obelisk.Substrate.CliffordSign.Law d)
+    (hinv : ∀ (σ : Equiv.Perm (Fin d)) (s : Fin d → Bool), ν.mass (s ∘ (⇑σ : Fin d → Fin d)) = ν.mass s)
+    (hk :
+      ∀ (a : Obelisk.Substrate.CliffordSign.Mask d),
+        k < Obelisk.Substrate.CliffordSign.degree a → Obelisk.Substrate.CliffordSign.moment ν.mass a = 0) :
+    ∃ (F : Polynomial ℝ),
+      F.natDegree ≤ k ∧
+        ∀ (s : Obelisk.Substrate.CliffordSign.Mask d),
+          ν.mass s =
+            (Obelisk.Substrate.CliffordSign.scale d)⁻¹ * Polynomial.eval (Obelisk.Substrate.CliffordSign.signSum s) F
+  ```
+- `Obelisk.Substrate.CliffordSign.feasible_to_grid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.feasible_to_grid {d k : ℕ} {p : ℝ}
+    (h : Obelisk.Substrate.CliffordSign.RetentionFeasible d k p) :
+    ∃ (F : Polynomial ℝ),
+      Obelisk.Substrate.CliffordSign.GridFeasible d k F ∧
+        Obelisk.Substrate.CliffordSign.gridObj d F = Obelisk.Substrate.CliffordSign.scale d * (↑d : ℝ) * p
+  ```
+- `Obelisk.Substrate.CliffordSign.lvl_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.lvl_injective (d : ℕ) : Function.Injective (Obelisk.Substrate.CliffordSign.lvl d)
+  ```
+- `Obelisk.Substrate.CliffordSign.signSum_levelOf` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.signSum_levelOf {d : ℕ} (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.signSum s =
+      Obelisk.Substrate.CliffordSign.lvl d (Obelisk.Substrate.CliffordSign.levelOf s)
+  ```
+- `Obelisk.Substrate.CliffordSign.signSum_prefix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.signSum_prefix {d : ℕ} (w : Fin (d + 1)) :
+    Obelisk.Substrate.CliffordSign.signSum (Obelisk.Substrate.CliffordSign.prefixMask d (↑w : ℕ)) =
+      Obelisk.Substrate.CliffordSign.lvl d w
+  ```
+- `Obelisk.Substrate.CliffordSign.mem_gridZeros` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.mem_gridZeros {d : ℕ} {F : Polynomial ℝ} {w : Fin (d + 1)} :
+    w ∈ Obelisk.Substrate.CliffordSign.gridZeros d F ↔ Polynomial.eval (Obelisk.Substrate.CliffordSign.lvl d w) F = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.exists_grid_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.exists_grid_ne_zero {d : ℕ} {G : Polynomial ℝ} (hG : G ≠ 0) (hdeg : G.natDegree ≤ d) :
+    ∃ (w : Fin (d + 1)), Polynomial.eval (Obelisk.Substrate.CliffordSign.lvl d w) G ≠ 0
+  ```
+- `Obelisk.Substrate.CliffordSign.vanish_monic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.vanish_monic {d : ℕ} (Z : Finset (Fin (d + 1))) :
+    (Obelisk.Substrate.CliffordSign.vanish d Z).Monic
+  ```
+- `Obelisk.Substrate.CliffordSign.vanish_natDegree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.vanish_natDegree {d : ℕ} (Z : Finset (Fin (d + 1))) :
+    (Obelisk.Substrate.CliffordSign.vanish d Z).natDegree = Z.card
+  ```
+- `Obelisk.Substrate.CliffordSign.vanish_eval_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.vanish_eval_zero {d : ℕ} {Z : Finset (Fin (d + 1))} {w : Fin (d + 1)} (hw : w ∈ Z) :
+    Polynomial.eval (Obelisk.Substrate.CliffordSign.lvl d w) (Obelisk.Substrate.CliffordSign.vanish d Z) = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.gridObj_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.gridObj_add {d : ℕ} (F G : Polynomial ℝ) (c : ℝ) :
+    Obelisk.Substrate.CliffordSign.gridObj d (F + (Polynomial.C : ℝ → Polynomial ℝ) c * G) =
+      Obelisk.Substrate.CliffordSign.gridObj d F + c * Obelisk.Substrate.CliffordSign.gridObj d G
+  ```
+- `Obelisk.Substrate.CliffordSign.pivot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.pivot {d k : ℕ} (hkd : k ≤ d) {F : Polynomial ℝ}
+    (hF : Obelisk.Substrate.CliffordSign.GridFeasible d k F)
+    (hz : (Obelisk.Substrate.CliffordSign.gridZeros d F).card < k) :
+    ∃ (F' : Polynomial ℝ),
+      Obelisk.Substrate.CliffordSign.GridFeasible d k F' ∧
+        Obelisk.Substrate.CliffordSign.gridObj d F ≤ Obelisk.Substrate.CliffordSign.gridObj d F' ∧
+          (Obelisk.Substrate.CliffordSign.gridZeros d F).card < (Obelisk.Substrate.CliffordSign.gridZeros d F').card
+  ```
+- `Obelisk.Substrate.CliffordSign.to_vertex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.to_vertex {d k : ℕ} (hkd : k ≤ d) (n : ℕ) (F : Polynomial ℝ) :
+    Obelisk.Substrate.CliffordSign.GridFeasible d k F →
+      k - (Obelisk.Substrate.CliffordSign.gridZeros d F).card ≤ n →
+        ∃ (F' : Polynomial ℝ),
+          Obelisk.Substrate.CliffordSign.GridFeasible d k F' ∧
+            Obelisk.Substrate.CliffordSign.gridObj d F ≤ Obelisk.Substrate.CliffordSign.gridObj d F' ∧
+              k ≤ (Obelisk.Substrate.CliffordSign.gridZeros d F').card
+  ```
+- `Obelisk.Substrate.CliffordSign.vertex_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.vertex_eq {d k : ℕ} {F : Polynomial ℝ}
+    (hF : Obelisk.Substrate.CliffordSign.GridFeasible d k F) {R : Finset (Fin (d + 1))}
+    (hR : R ⊆ Obelisk.Substrate.CliffordSign.gridZeros d F) (hRk : R.card = k) :
+    F = Obelisk.Substrate.CliffordSign.candPoly d R
+  ```
+- `Obelisk.Substrate.CliffordSign.retention_roots` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.retention_roots {d k : ℕ} (hk : 1 ≤ k) (hkd : k ≤ d) :
+    ∃ (R : Finset (Fin (d + 1))) (c : ℝ) (p : ℝ),
+      R.card = k ∧
+        IsGreatest {p : ℝ | Obelisk.Substrate.CliffordSign.RetentionFeasible d k p} p ∧
+          ((Polynomial.C : ℝ → Polynomial ℝ) c * Obelisk.Substrate.CliffordSign.vanish d R).natDegree ≤ k ∧
+            (∀ (w : Fin (d + 1)),
+                0 ≤
+                  Polynomial.eval (Obelisk.Substrate.CliffordSign.lvl d w)
+                    ((Polynomial.C : ℝ → Polynomial ℝ) c * Obelisk.Substrate.CliffordSign.vanish d R)) ∧
+              (∀ w ∈ R,
+                  Polynomial.eval (Obelisk.Substrate.CliffordSign.lvl d w)
+                      ((Polynomial.C : ℝ → Polynomial ℝ) c * Obelisk.Substrate.CliffordSign.vanish d R) =
+                    0) ∧
+                ∃ (μ : Obelisk.Substrate.CliffordSign.Law d),
+                  (∀ (s : Obelisk.Substrate.CliffordSign.Mask d),
+                      μ.mass s =
+                        (Obelisk.Substrate.CliffordSign.scale d)⁻¹ *
+                          Polynomial.eval (Obelisk.Substrate.CliffordSign.signSum s)
+                            ((Polynomial.C : ℝ → Polynomial ℝ) c * Obelisk.Substrate.CliffordSign.vanish d R)) ∧
+                    (∀ (i : Fin d),
+                        Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask i) =
+                          p) ∧
+                      ∀ (a : Obelisk.Substrate.CliffordSign.Mask d),
+                        k < Obelisk.Substrate.CliffordSign.degree a → Obelisk.Substrate.CliffordSign.moment μ.mass a = 0
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordMemoryBound
+`ObeliskV6/Analysis/Substrate/CliffordMemoryBound.lean`
+Definitions locked: `entropy`, `marg`, `prodMarg`, `information`, `prodFactor`, `productLaw`, `activeCount`.
+- `Obelisk.Substrate.CliffordSign.indicator_sign` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.indicator_sign (b c : Bool) :
+    (if c = b then 1 else 0) = (1 + Obelisk.Substrate.CliffordSign.sign b * Obelisk.Substrate.CliffordSign.sign c) / 2
+  ```
+- `Obelisk.Substrate.CliffordSign.marginal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.marginal {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) (i : Fin d) (b : Bool) :
+    Obelisk.Substrate.CliffordSign.marg μ i b =
+      (1 +
+          Obelisk.Substrate.CliffordSign.sign b *
+            Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask i)) /
+        2
+  ```
+- `Obelisk.Substrate.CliffordSign.mass_le_marg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.mass_le_marg {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d)
+    (s : Obelisk.Substrate.CliffordSign.Mask d) (i : Fin d) : μ.mass s ≤ Obelisk.Substrate.CliffordSign.marg μ i (s i)
+  ```
+- `Obelisk.Substrate.CliffordSign.marg_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.marg_nonneg {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) (i : Fin d) (b : Bool) :
+    0 ≤ Obelisk.Substrate.CliffordSign.marg μ i b
+  ```
+- `Obelisk.Substrate.CliffordSign.marg_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.marg_sum {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) (i : Fin d) :
+    Obelisk.Substrate.CliffordSign.marg μ i false + Obelisk.Substrate.CliffordSign.marg μ i true = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.sum_prodMarg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sum_prodMarg {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    ∑ s : Obelisk.Substrate.CliffordSign.Mask d, Obelisk.Substrate.CliffordSign.prodMarg μ s = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.sum_mul_marg_fn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sum_mul_marg_fn {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) (i : Fin d)
+    (f : Bool → ℝ) :
+    ∑ s : Obelisk.Substrate.CliffordSign.Mask d, μ.mass s * f (s i) =
+      ∑ b : Bool, Obelisk.Substrate.CliffordSign.marg μ i b * f b
+  ```
+- `Obelisk.Substrate.CliffordSign.binEntropy_marg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.binEntropy_marg {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) (i : Fin d) :
+    (Obelisk.Substrate.CliffordSign.marg μ i true).negMulLog + (Obelisk.Substrate.CliffordSign.marg μ i false).negMulLog =
+      Real.binEntropy
+        ((1 + |Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask i)|) / 2)
+  ```
+- `Obelisk.Substrate.CliffordSign.cross_entropy_product` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.cross_entropy_product {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    -∑ s : Obelisk.Substrate.CliffordSign.Mask d, μ.mass s * Real.log (Obelisk.Substrate.CliffordSign.prodMarg μ s) =
+      ∑ i : Fin d,
+        Real.binEntropy
+          ((1 + |Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask i)|) / 2)
+  ```
+- `Obelisk.Substrate.CliffordSign.gibbs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.gibbs {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d)
+    (q : Obelisk.Substrate.CliffordSign.Mask d → ℝ) (hnn : ∀ (s : Obelisk.Substrate.CliffordSign.Mask d), 0 ≤ q s)
+    (hq : ∀ (s : Obelisk.Substrate.CliffordSign.Mask d), 0 < μ.mass s → 0 < q s)
+    (hsum : ∑ s : Obelisk.Substrate.CliffordSign.Mask d, q s ≤ 1) :
+    ∑ s : Obelisk.Substrate.CliffordSign.Mask d, μ.mass s * Real.log (q s) ≤
+      ∑ s : Obelisk.Substrate.CliffordSign.Mask d, μ.mass s * Real.log (μ.mass s)
+  ```
+- `Obelisk.Substrate.CliffordSign.entropy_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.entropy_eq {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    Obelisk.Substrate.CliffordSign.entropy μ =
+      -∑ s : Obelisk.Substrate.CliffordSign.Mask d, μ.mass s * Real.log (μ.mass s)
+  ```
+- `Obelisk.Substrate.CliffordSign.prodMarg_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.prodMarg_nonneg {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d)
+    (s : Obelisk.Substrate.CliffordSign.Mask d) : 0 ≤ Obelisk.Substrate.CliffordSign.prodMarg μ s
+  ```
+- `Obelisk.Substrate.CliffordSign.entropy_le_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.entropy_le_sum {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    Obelisk.Substrate.CliffordSign.entropy μ ≤
+      ∑ i : Fin d,
+        Real.binEntropy
+          ((1 + |Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask i)|) / 2)
+  ```
+- `Obelisk.Substrate.CliffordSign.information_lower` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.information_lower {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    ∑ i : Fin d,
+        (Real.log 2 -
+          Real.binEntropy
+            ((1 + |Obelisk.Substrate.CliffordSign.moment μ.mass (Obelisk.Substrate.CliffordSign.singletonMask i)|) / 2)) ≤
+      Obelisk.Substrate.CliffordSign.information μ
+  ```
+- `Obelisk.Substrate.CliffordSign.channel_information_lower` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.channel_information_lower.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι)
+    (L : Obelisk.Substrate.CliffordSign.ChannelMap ι) (h : Obelisk.Substrate.CliffordSign.CPTP L) :
+    ∑ i : Fin d,
+        (Real.log 2 -
+          Real.binEntropy
+            ((1 + |Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.singletonMask i)|) /
+              2)) ≤
+      Obelisk.Substrate.CliffordSign.information (Obelisk.Substrate.CliffordSign.channelSignLaw D F L h)
+  ```
+- `Obelisk.Substrate.CliffordSign.prodFactor_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.prodFactor_nonneg {d : ℕ} (v : Fin d → ℝ) (hv : ∀ (i : Fin d), |v i| ≤ 1) (i : Fin d)
+    (b : Bool) : 0 ≤ Obelisk.Substrate.CliffordSign.prodFactor v i b
+  ```
+- `Obelisk.Substrate.CliffordSign.prodFactor_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.prodFactor_sum {d : ℕ} (v : Fin d → ℝ) (i : Fin d) :
+    ∑ b : Bool, Obelisk.Substrate.CliffordSign.prodFactor v i b = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.prodFactor_moment` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.prodFactor_moment {d : ℕ} (v : Fin d → ℝ) (i : Fin d) :
+    ∑ b : Bool, Obelisk.Substrate.CliffordSign.sign b * Obelisk.Substrate.CliffordSign.prodFactor v i b = v i
+  ```
+- `Obelisk.Substrate.CliffordSign.productLaw_moment` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.productLaw_moment {d : ℕ} (v : Fin d → ℝ) (hv : ∀ (i : Fin d), |v i| ≤ 1) (i : Fin d) :
+    Obelisk.Substrate.CliffordSign.moment (Obelisk.Substrate.CliffordSign.productLaw v hv).mass
+        (Obelisk.Substrate.CliffordSign.singletonMask i) =
+      v i
+  ```
+- `Obelisk.Substrate.CliffordSign.productLaw_marg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.productLaw_marg {d : ℕ} (v : Fin d → ℝ) (hv : ∀ (i : Fin d), |v i| ≤ 1) (i : Fin d)
+    (b : Bool) :
+    Obelisk.Substrate.CliffordSign.marg (Obelisk.Substrate.CliffordSign.productLaw v hv) i b =
+      Obelisk.Substrate.CliffordSign.prodFactor v i b
+  ```
+- `Obelisk.Substrate.CliffordSign.productLaw_entropy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.productLaw_entropy {d : ℕ} (v : Fin d → ℝ) (hv : ∀ (i : Fin d), |v i| ≤ 1) :
+    Obelisk.Substrate.CliffordSign.entropy (Obelisk.Substrate.CliffordSign.productLaw v hv) =
+      ∑ i : Fin d, Real.binEntropy ((1 + |v i|) / 2)
+  ```
+- `Obelisk.Substrate.CliffordSign.productLaw_information` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.productLaw_information {d : ℕ} (v : Fin d → ℝ) (hv : ∀ (i : Fin d), |v i| ≤ 1) :
+    Obelisk.Substrate.CliffordSign.information (Obelisk.Substrate.CliffordSign.productLaw v hv) =
+      ∑ i : Fin d, (Real.log 2 - Real.binEntropy ((1 + |v i|) / 2))
+  ```
+- `Obelisk.Substrate.CliffordSign.collision_lower` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.collision_lower {d : ℕ} (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    Real.exp (-Obelisk.Substrate.CliffordSign.entropy μ) ≤ ∑ s : Obelisk.Substrate.CliffordSign.Mask d, μ.mass s ^ 2
+  ```
+- `Obelisk.Substrate.CliffordSign.activeCount_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.activeCount_pos (d k : ℕ) : 0 < Obelisk.Substrate.CliffordSign.activeCount d k
+  ```
+- `Obelisk.Substrate.CliffordSign.binEntropy_abs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.binEntropy_abs (p : ℝ) : Real.binEntropy ((1 + |p|) / 2) = Real.binEntropy ((1 + p) / 2)
+  ```
+- `Obelisk.Substrate.CliffordSign.active_word_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.active_word_bound {d k : ℕ} {p : ℝ}
+    (h : Obelisk.Substrate.CliffordSign.RetentionFeasible d k p) :
+    (↑d : ℝ) * (Real.log 2 - Real.binEntropy ((1 + p) / 2)) ≤ Real.log (Obelisk.Substrate.CliffordSign.activeCount d k)
+  ```
+- `Obelisk.Substrate.CliffordSign.active_word_bound_rpow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.active_word_bound_rpow {d k : ℕ} {p : ℝ}
+    (h : Obelisk.Substrate.CliffordSign.RetentionFeasible d k p) :
+    2 ^ ((↑d : ℝ) * (1 - Real.binEntropy ((1 + p) / 2) / Real.log 2)) ≤ Obelisk.Substrate.CliffordSign.activeCount d k
+  ```
+- `Obelisk.Substrate.CliffordSign.card_degree_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.card_degree_eq (d j : ℕ) :
+    {a : Obelisk.Substrate.CliffordSign.Mask d | Obelisk.Substrate.CliffordSign.degree a = j}.card = d.choose j
+  ```
+- `Obelisk.Substrate.CliffordSign.activeCount_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.activeCount_eq (d k : ℕ) :
+    Obelisk.Substrate.CliffordSign.activeCount d k = ∑ j ∈ Finset.range (k + 1), (↑(d.choose j) : ℝ)
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordForgettingDefect
+`ObeliskV6/Analysis/Substrate/CliffordForgettingDefect.lean`
+Definitions locked: `flipAll`, `negMass`, `absSum`, `zeroCount`, `IsProj`, `measuredGap`, `Pc`, `spec`, `J₁`, `lam`, `negIndicator`, `posLaw`, `posChannel`, `hAmplify`, `HCPTP`, `hChoi`, `blockMove`.
+- `Obelisk.Substrate.CliffordSign.signSum_flipAll` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.signSum_flipAll {d : ℕ} (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.signSum
+        ((Obelisk.Substrate.CliffordSign.flipAll d :
+            Obelisk.Substrate.CliffordSign.Mask d → Obelisk.Substrate.CliffordSign.Mask d)
+          s) =
+      -Obelisk.Substrate.CliffordSign.signSum s
+  ```
+- `Obelisk.Substrate.CliffordSign.signSum_int` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.signSum_int {d : ℕ} (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.signSum s = (↑((↑d : ℤ) - 2 * (↑(Obelisk.Substrate.CliffordSign.degree s) : ℤ)) : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.card_masks` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.card_masks (d : ℕ) :
+    (↑(Fintype.card (Obelisk.Substrate.CliffordSign.Mask d)) : ℝ) = Obelisk.Substrate.CliffordSign.scale d
+  ```
+- `Obelisk.Substrate.CliffordSign.sum_signSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sum_signSum (d : ℕ) :
+    ∑ s : Obelisk.Substrate.CliffordSign.Mask d, Obelisk.Substrate.CliffordSign.signSum s = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.negMass_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.negMass_nonneg (d : ℕ) : 0 ≤ Obelisk.Substrate.CliffordSign.negMass d
+  ```
+- `Obelisk.Substrate.CliffordSign.absSum_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.absSum_succ (d : ℕ) :
+    Obelisk.Substrate.CliffordSign.absSum (d + 1) =
+      2 * Obelisk.Substrate.CliffordSign.absSum d + 2 * Obelisk.Substrate.CliffordSign.zeroCount d
+  ```
+- `Obelisk.Substrate.CliffordSign.zeroCount_even` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.zeroCount_even (m : ℕ) :
+    Obelisk.Substrate.CliffordSign.zeroCount (2 * m) = (↑m.centralBinom : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.zeroCount_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.zeroCount_odd (m : ℕ) : Obelisk.Substrate.CliffordSign.zeroCount (2 * m + 1) = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.absSum_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.absSum_zero : Obelisk.Substrate.CliffordSign.absSum 0 = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.absSum_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.absSum_closed (m : ℕ) :
+    Obelisk.Substrate.CliffordSign.absSum (2 * m) = 2 * (↑m : ℝ) * (↑m.centralBinom : ℝ) ∧
+      Obelisk.Substrate.CliffordSign.absSum (2 * m + 1) = 2 * (2 * (↑m : ℝ) + 1) * (↑m.centralBinom : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.negMass_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.negMass_eq (d : ℕ) :
+    Obelisk.Substrate.CliffordSign.negMass d =
+      (Obelisk.Substrate.CliffordSign.absSum d - Obelisk.Substrate.CliffordSign.scale d +
+          Obelisk.Substrate.CliffordSign.zeroCount d) /
+        (2 * Obelisk.Substrate.CliffordSign.scale d)
+  ```
+- `Obelisk.Substrate.CliffordSign.negMass_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.negMass_closed (d : ℕ) :
+    Obelisk.Substrate.CliffordSign.negMass d =
+      ((↑(2 * (d / 2) + 1) : ℝ) * (↑(d / 2).centralBinom : ℝ) / 4 ^ (d / 2) - 1) / 2
+  ```
+- `Obelisk.Substrate.CliffordSign.IsProj.compl` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.IsProj.compl.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {E : Obelisk.Substrate.CliffordCarrier.Mat κ} (h : Obelisk.Substrate.CliffordSign.IsProj E) :
+    Obelisk.Substrate.CliffordSign.IsProj (1 - E)
+  ```
+- `Obelisk.Substrate.CliffordSign.IsProj.zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.IsProj.zero.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ] :
+    Obelisk.Substrate.CliffordSign.IsProj 0
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_proj_mul_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_proj_mul_nonneg.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {E A : Obelisk.Substrate.CliffordCarrier.Mat κ} (hE : Obelisk.Substrate.CliffordSign.IsProj E)
+    (hA : Matrix.PosSemidef A) : 0 ≤ Obelisk.Substrate.CliffordCarrier.tr (E * A)
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_proj_mul_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_proj_mul_le.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {E A : Obelisk.Substrate.CliffordCarrier.Mat κ} (hE : Obelisk.Substrate.CliffordSign.IsProj E)
+    (hA : Matrix.PosSemidef A) : Obelisk.Substrate.CliffordCarrier.tr (E * A) ≤ Obelisk.Substrate.CliffordCarrier.tr A
+  ```
+- `Obelisk.Substrate.CliffordSign.le_measuredGap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.le_measuredGap.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {A B E : Obelisk.Substrate.CliffordCarrier.Mat κ} (hE : Obelisk.Substrate.CliffordSign.IsProj E) {c : ℝ}
+    (hc :
+      ∀ (Q : Obelisk.Substrate.CliffordCarrier.Mat κ),
+        Obelisk.Substrate.CliffordSign.IsProj Q → Obelisk.Substrate.CliffordCarrier.tr (Q * (A - B)) ≤ c) :
+    Obelisk.Substrate.CliffordCarrier.tr (E * (A - B)) ≤ Obelisk.Substrate.CliffordSign.measuredGap A B
+  ```
+- `Obelisk.Substrate.CliffordSign.measuredGap_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.measuredGap_le.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {A B : Obelisk.Substrate.CliffordCarrier.Mat κ} {c : ℝ}
+    (hc :
+      ∀ (Q : Obelisk.Substrate.CliffordCarrier.Mat κ),
+        Obelisk.Substrate.CliffordSign.IsProj Q → Obelisk.Substrate.CliffordCarrier.tr (Q * (A - B)) ≤ c) :
+    Obelisk.Substrate.CliffordSign.measuredGap A B ≤ c
+  ```
+- `Obelisk.Substrate.CliffordSign.Pc_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.Pc_mul (d : ℕ) (s t : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.Pc d s * Obelisk.Substrate.CliffordSign.Pc d t =
+      if s = t then Obelisk.Substrate.CliffordSign.Pc d s else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.Pc_proj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.Pc_proj (d : ℕ) (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.IsProj (Obelisk.Substrate.CliffordSign.Pc d s)
+  ```
+- `Obelisk.Substrate.CliffordSign.Pc_psd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.Pc_psd (d : ℕ) (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Matrix.PosSemidef (Obelisk.Substrate.CliffordSign.Pc d s)
+  ```
+- `Obelisk.Substrate.CliffordSign.card_index_real` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.card_index_real (d : ℕ) :
+    (↑(Fintype.card (Obelisk.Substrate.CliffordCarrier.Cube.Index d)) : ℝ) = Obelisk.Substrate.CliffordSign.scale d
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_Pc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_Pc (d : ℕ) (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.Pc d s) = Obelisk.Substrate.CliffordSign.scale d
+  ```
+- `Obelisk.Substrate.CliffordSign.spec_mul_Pc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.spec_mul_Pc (d : ℕ) (a : Obelisk.Substrate.CliffordSign.Mask d → ℝ)
+    (t : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordSign.spec d a * Obelisk.Substrate.CliffordSign.Pc d t =
+      a t • Obelisk.Substrate.CliffordSign.Pc d t
+  ```
+- `Obelisk.Substrate.CliffordSign.spec_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.spec_mul (d : ℕ) (a b : Obelisk.Substrate.CliffordSign.Mask d → ℝ) :
+    Obelisk.Substrate.CliffordSign.spec d a * Obelisk.Substrate.CliffordSign.spec d b =
+      Obelisk.Substrate.CliffordSign.spec d fun (s : Obelisk.Substrate.CliffordSign.Mask d) => a s * b s
+  ```
+- `Obelisk.Substrate.CliffordSign.spec_hermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.spec_hermitian (d : ℕ) (a : Obelisk.Substrate.CliffordSign.Mask d → ℝ) :
+    Matrix.conjTranspose (Obelisk.Substrate.CliffordSign.spec d a) = Obelisk.Substrate.CliffordSign.spec d a
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_mul_spec` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_mul_spec (d : ℕ)
+    (Q :
+      Obelisk.Substrate.CliffordCarrier.Mat
+        (Obelisk.Substrate.CliffordCarrier.Cube.Index d × Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (a : Obelisk.Substrate.CliffordSign.Mask d → ℝ) :
+    Obelisk.Substrate.CliffordCarrier.tr (Q * Obelisk.Substrate.CliffordSign.spec d a) =
+      ∑ s : Obelisk.Substrate.CliffordSign.Mask d,
+        a s * Obelisk.Substrate.CliffordCarrier.tr (Q * Obelisk.Substrate.CliffordSign.Pc d s)
+  ```
+- `Obelisk.Substrate.CliffordSign.eq_spec_of_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.eq_spec_of_mul (d : ℕ)
+    (X :
+      Obelisk.Substrate.CliffordCarrier.Mat
+        (Obelisk.Substrate.CliffordCarrier.Cube.Index d × Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (a : Obelisk.Substrate.CliffordSign.Mask d → ℝ)
+    (h :
+      ∀ (s : Obelisk.Substrate.CliffordSign.Mask d),
+        X * Obelisk.Substrate.CliffordSign.Pc d s = a s • Obelisk.Substrate.CliffordSign.Pc d s) :
+    X = Obelisk.Substrate.CliffordSign.spec d a
+  ```
+- `Obelisk.Substrate.CliffordSign.J₁_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.J₁_eq (d : ℕ) :
+    Obelisk.Substrate.CliffordSign.J₁ d = Obelisk.Substrate.CliffordSign.spec d (Obelisk.Substrate.CliffordSign.lam d)
+  ```
+- `Obelisk.Substrate.CliffordSign.multiplier_choi_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.multiplier_choi_eq (d : ℕ) (μ : Obelisk.Substrate.CliffordSign.Law d) :
+    Obelisk.Substrate.CliffordSign.normalizedChoi
+        (Obelisk.Substrate.CliffordSign.multiplier (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+          (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d) μ) =
+      Obelisk.Substrate.CliffordSign.spec d fun (s : Obelisk.Substrate.CliffordSign.Mask d) =>
+        (Obelisk.Substrate.CliffordSign.scale d)⁻¹ * μ.mass s
+  ```
+- `Obelisk.Substrate.CliffordSign.negMass_spectral` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.negMass_spectral (d : ℕ) :
+    Obelisk.Substrate.CliffordSign.negMass d =
+      ∑ s : Obelisk.Substrate.CliffordSign.Mask d,
+        max 0 (-Obelisk.Substrate.CliffordSign.lam d s) *
+          Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.Pc d s)
+  ```
+- `Obelisk.Substrate.CliffordSign.negProj_proj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.negProj_proj (d : ℕ) :
+    Obelisk.Substrate.CliffordSign.IsProj
+      (Obelisk.Substrate.CliffordSign.spec d (Obelisk.Substrate.CliffordSign.negIndicator d))
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_negProj_J₁` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_negProj_J₁ (d : ℕ) :
+    Obelisk.Substrate.CliffordCarrier.tr
+        (Obelisk.Substrate.CliffordSign.spec d (Obelisk.Substrate.CliffordSign.negIndicator d) *
+          Obelisk.Substrate.CliffordSign.J₁ d) =
+      -Obelisk.Substrate.CliffordSign.negMass d
+  ```
+- `Obelisk.Substrate.CliffordSign.defect_lower` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.defect_lower (d : ℕ)
+    (L : Obelisk.Substrate.CliffordSign.ChannelMap (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (hL : Obelisk.Substrate.CliffordSign.CPTP L) :
+    Obelisk.Substrate.CliffordSign.negMass d ≤
+      Obelisk.Substrate.CliffordCarrier.tr
+        (Obelisk.Substrate.CliffordSign.spec d (Obelisk.Substrate.CliffordSign.negIndicator d) *
+          (Obelisk.Substrate.CliffordSign.normalizedChoi L - Obelisk.Substrate.CliffordSign.J₁ d))
+  ```
+- `Obelisk.Substrate.CliffordSign.gap_bounded` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.gap_bounded (d : ℕ)
+    (L : Obelisk.Substrate.CliffordSign.ChannelMap (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (hL : Obelisk.Substrate.CliffordSign.CPTP L)
+    (Q :
+      Obelisk.Substrate.CliffordCarrier.Mat
+        (Obelisk.Substrate.CliffordCarrier.Cube.Index d × Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (hQ : Obelisk.Substrate.CliffordSign.IsProj Q) :
+    Obelisk.Substrate.CliffordCarrier.tr
+        (Q * (Obelisk.Substrate.CliffordSign.normalizedChoi L - Obelisk.Substrate.CliffordSign.J₁ d)) ≤
+      1 +
+        ∑ s : Obelisk.Substrate.CliffordSign.Mask d,
+          |Obelisk.Substrate.CliffordSign.lam d s| *
+            Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.Pc d s)
+  ```
+- `Obelisk.Substrate.CliffordSign.defect_lower_gap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.defect_lower_gap (d : ℕ)
+    (L : Obelisk.Substrate.CliffordSign.ChannelMap (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (hL : Obelisk.Substrate.CliffordSign.CPTP L) :
+    Obelisk.Substrate.CliffordSign.negMass d ≤
+      Obelisk.Substrate.CliffordSign.measuredGap (Obelisk.Substrate.CliffordSign.normalizedChoi L)
+        (Obelisk.Substrate.CliffordSign.J₁ d)
+  ```
+- `Obelisk.Substrate.CliffordSign.sum_pos_part` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sum_pos_part (d : ℕ) :
+    ∑ s : Obelisk.Substrate.CliffordSign.Mask d,
+        (Obelisk.Substrate.CliffordSign.scale d)⁻¹ * max 0 (1 + Obelisk.Substrate.CliffordSign.signSum s) =
+      1 + Obelisk.Substrate.CliffordSign.negMass d
+  ```
+- `Obelisk.Substrate.CliffordSign.posChannel_cptp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.posChannel_cptp (d : ℕ) :
+    Obelisk.Substrate.CliffordSign.CPTP (Obelisk.Substrate.CliffordSign.posChannel d)
+  ```
+- `Obelisk.Substrate.CliffordSign.defect_upper` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.defect_upper (d : ℕ)
+    (Q :
+      Obelisk.Substrate.CliffordCarrier.Mat
+        (Obelisk.Substrate.CliffordCarrier.Cube.Index d × Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (hQ : Obelisk.Substrate.CliffordSign.IsProj Q) :
+    Obelisk.Substrate.CliffordCarrier.tr
+        (Q *
+          (Obelisk.Substrate.CliffordSign.normalizedChoi (Obelisk.Substrate.CliffordSign.posChannel d) -
+            Obelisk.Substrate.CliffordSign.J₁ d)) ≤
+      Obelisk.Substrate.CliffordSign.negMass d
+  ```
+- `Obelisk.Substrate.CliffordSign.defect_upper_gap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.defect_upper_gap (d : ℕ) :
+    Obelisk.Substrate.CliffordSign.measuredGap
+        (Obelisk.Substrate.CliffordSign.normalizedChoi (Obelisk.Substrate.CliffordSign.posChannel d))
+        (Obelisk.Substrate.CliffordSign.J₁ d) ≤
+      Obelisk.Substrate.CliffordSign.negMass d
+  ```
+- `Obelisk.Substrate.CliffordSign.forgetting_defect` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.forgetting_defect (d : ℕ) :
+    IsLeast
+        {δ : ℝ |
+          ∃ (L : Obelisk.Substrate.CliffordSign.ChannelMap (Obelisk.Substrate.CliffordCarrier.Cube.Index d)),
+            Obelisk.Substrate.CliffordSign.CPTP L ∧
+              Obelisk.Substrate.CliffordSign.measuredGap (Obelisk.Substrate.CliffordSign.normalizedChoi L)
+                  (Obelisk.Substrate.CliffordSign.J₁ d) =
+                δ}
+        (Obelisk.Substrate.CliffordSign.negMass d) ∧
+      Obelisk.Substrate.CliffordSign.negMass d =
+          ∑ s : Obelisk.Substrate.CliffordSign.Mask d,
+            max 0 (-Obelisk.Substrate.CliffordSign.lam d s) *
+              Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.Pc d s) ∧
+        Obelisk.Substrate.CliffordSign.negMass d =
+          ((↑(2 * (d / 2) + 1) : ℝ) * (↑(d / 2).centralBinom : ℝ) / 4 ^ (d / 2) - 1) / 2
+  ```
+- `Obelisk.Substrate.CliffordSign.hAmplify_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.hAmplify_sub {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    {κ : Type} (L : Obelisk.Substrate.CliffordCarrier.Mat α →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat β)
+    (A B : Obelisk.Substrate.CliffordCarrier.Mat (κ × α)) :
+    Obelisk.Substrate.CliffordSign.hAmplify L (A - B) =
+      Obelisk.Substrate.CliffordSign.hAmplify L A - Obelisk.Substrate.CliffordSign.hAmplify L B
+  ```
+- `Obelisk.Substrate.CliffordSign.hAmplify_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.hAmplify_smul {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    {κ : Type} (L : Obelisk.Substrate.CliffordCarrier.Mat α →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat β) (c : ℂ)
+    (A : Obelisk.Substrate.CliffordCarrier.Mat (κ × α)) :
+    Obelisk.Substrate.CliffordSign.hAmplify L (c • A) = c • Obelisk.Substrate.CliffordSign.hAmplify L A
+  ```
+- `Obelisk.Substrate.CliffordSign.hAmplify_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.hAmplify_one {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    {κ : Type} [Fintype κ] [DecidableEq κ]
+    (L : Obelisk.Substrate.CliffordCarrier.Mat α →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat β) :
+    Obelisk.Substrate.CliffordSign.hAmplify L 1 =
+      Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) 1
+        ((L : Obelisk.Substrate.CliffordCarrier.Mat α → Obelisk.Substrate.CliffordCarrier.Mat β) 1)
+  ```
+- `Obelisk.Substrate.CliffordSign.hChoi_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.hChoi_apply {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    (L : Obelisk.Substrate.CliffordCarrier.Mat α →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat β) (p q : α × β) :
+    Obelisk.Substrate.CliffordSign.hChoi L p q =
+      (L : Obelisk.Substrate.CliffordCarrier.Mat α → Obelisk.Substrate.CliffordCarrier.Mat β) (Matrix.single p.1 q.1 1)
+        p.2 q.2
+  ```
+- `Obelisk.Substrate.CliffordSign.hChoi_psd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.hChoi_psd {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    {L : Obelisk.Substrate.CliffordCarrier.Mat α →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat β}
+    (hL : Obelisk.Substrate.CliffordSign.HCPTP L) : Matrix.PosSemidef (Obelisk.Substrate.CliffordSign.hChoi L)
+  ```
+- `Obelisk.Substrate.CliffordSign.hChoi_ptr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.hChoi_ptr {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    {L : Obelisk.Substrate.CliffordCarrier.Mat α →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat β}
+    (hL : Obelisk.Substrate.CliffordSign.HCPTP L) (i j : α) :
+    ∑ b : β, Obelisk.Substrate.CliffordSign.hChoi L (i, b) (j, b) = if i = j then 1 else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.amplify_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.amplify_comp {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    (Enc : Obelisk.Substrate.CliffordCarrier.Mat α →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat β)
+    (Dec : Obelisk.Substrate.CliffordCarrier.Mat β →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat α)
+    (A : Obelisk.Substrate.CliffordCarrier.Mat (α × α)) :
+    Obelisk.Substrate.CliffordSign.amplify (Dec ∘ₗ Enc) A =
+      Obelisk.Substrate.CliffordSign.hAmplify Dec (Obelisk.Substrate.CliffordSign.hAmplify Enc A)
+  ```
+- `Obelisk.Substrate.CliffordSign.comp_cptp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.comp_cptp {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    {Enc : Obelisk.Substrate.CliffordCarrier.Mat α →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat β}
+    {Dec : Obelisk.Substrate.CliffordCarrier.Mat β →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat α}
+    (hE : Obelisk.Substrate.CliffordSign.HCPTP Enc) (hD : Obelisk.Substrate.CliffordSign.HCPTP Dec) :
+    Obelisk.Substrate.CliffordSign.CPTP (Dec ∘ₗ Enc)
+  ```
+- `Obelisk.Substrate.CliffordSign.rawChoi_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.rawChoi_comp {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    (Enc : Obelisk.Substrate.CliffordCarrier.Mat α →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat β)
+    (Dec : Obelisk.Substrate.CliffordCarrier.Mat β →ₗ[ℂ] Obelisk.Substrate.CliffordCarrier.Mat α) :
+    Obelisk.Substrate.CliffordSign.rawChoi (Dec ∘ₗ Enc) =
+      Obelisk.Substrate.CliffordSign.hAmplify Dec (Obelisk.Substrate.CliffordSign.hChoi Enc)
+  ```
+- `Obelisk.Substrate.CliffordSign.memory_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.memory_le {α β : Type} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
+    {C : Obelisk.Substrate.CliffordCarrier.Mat (α × β)} (hC : Matrix.PosSemidef C)
+    (hptr : ∀ (i j : α), ∑ b : β, C (i, b) (j, b) = if i = j then 1 else 0) :
+    Matrix.PosSemidef ((↑(Fintype.card β) : ℂ) • 1 - C)
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_natCast_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_natCast_smul.{u_1} {κ : Type u_1} [Fintype κ] (n : ℕ)
+    (A : Obelisk.Substrate.CliffordCarrier.Mat κ) :
+    Obelisk.Substrate.CliffordCarrier.tr ((↑n : ℂ) • A) = (↑n : ℝ) * Obelisk.Substrate.CliffordCarrier.tr A
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_Pc_kron` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_Pc_kron (d : ℕ) (s : Obelisk.Substrate.CliffordSign.Mask d)
+    (X : Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d)) :
+    Obelisk.Substrate.CliffordCarrier.tr
+        (Obelisk.Substrate.CliffordSign.Pc d s * Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) 1 X) =
+      Obelisk.Substrate.CliffordCarrier.tr X
+  ```
+- `Obelisk.Substrate.CliffordSign.trace_one_fin` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.trace_one_fin (m : ℕ) : Obelisk.Substrate.CliffordCarrier.tr 1 = (↑m : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.memory_mass_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.memory_mass_le (d : ℕ) {m : ℕ}
+    (Enc :
+      Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d) →ₗ[ℂ]
+        Obelisk.Substrate.CliffordCarrier.Mat (Fin m))
+    (Dec :
+      Obelisk.Substrate.CliffordCarrier.Mat (Fin m) →ₗ[ℂ]
+        Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (hE : Obelisk.Substrate.CliffordSign.HCPTP Enc) (hD : Obelisk.Substrate.CliffordSign.HCPTP Dec)
+    (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    Obelisk.Substrate.CliffordCarrier.tr
+        (Obelisk.Substrate.CliffordSign.Pc d s * Obelisk.Substrate.CliffordSign.rawChoi (Dec ∘ₗ Enc)) ≤
+      (↑m : ℝ) * (↑m : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.channelSignLaw_mass` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.channelSignLaw_mass (d : ℕ)
+    {L : Obelisk.Substrate.CliffordSign.ChannelMap (Obelisk.Substrate.CliffordCarrier.Cube.Index d)}
+    (hL : Obelisk.Substrate.CliffordSign.CPTP L) (s : Obelisk.Substrate.CliffordSign.Mask d) :
+    (Obelisk.Substrate.CliffordSign.channelSignLaw (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+            (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d) L hL).mass
+        s =
+      (Obelisk.Substrate.CliffordSign.scale d)⁻¹ *
+        Obelisk.Substrate.CliffordCarrier.tr
+          (Obelisk.Substrate.CliffordSign.Pc d s * Obelisk.Substrate.CliffordSign.rawChoi L)
+  ```
+- `Obelisk.Substrate.CliffordSign.entropy_ge_of_mass_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.entropy_ge_of_mass_le (d : ℕ) {μ : Obelisk.Substrate.CliffordSign.Law d} {M : ℝ}
+    (hM : 0 < M) (h : ∀ (s : Obelisk.Substrate.CliffordSign.Mask d), μ.mass s ≤ M) :
+    -Real.log M ≤ Obelisk.Substrate.CliffordSign.entropy μ
+  ```
+- `Obelisk.Substrate.CliffordSign.quantum_memory_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.quantum_memory_bound (d : ℕ) {m : ℕ}
+    (Enc :
+      Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d) →ₗ[ℂ]
+        Obelisk.Substrate.CliffordCarrier.Mat (Fin m))
+    (Dec :
+      Obelisk.Substrate.CliffordCarrier.Mat (Fin m) →ₗ[ℂ]
+        Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (hE : Obelisk.Substrate.CliffordSign.HCPTP Enc) (hD : Obelisk.Substrate.CliffordSign.HCPTP Dec) {ε : ℝ} (hε0 : 0 ≤ ε)
+    (hε1 : ε ≤ 1)
+    (hret :
+      ∀ (i : Fin d),
+        1 - ε ≤
+          Obelisk.Substrate.CliffordSign.transfer (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+            (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d) (Dec ∘ₗ Enc)
+            (Obelisk.Substrate.CliffordSign.singletonMask i)) :
+    (↑d : ℝ) / 2 * (1 - Real.binEntropy (ε / 2) / Real.log 2) ≤ Real.logb 2 (↑m : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordSign.entry_norm_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.entry_norm_le {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n ℂ) (j : n) :
+    ‖A j j‖ ≤ ‖A‖
+  ```
+- `Obelisk.Substrate.CliffordSign.norm_le_one_of_unitary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.norm_le_one_of_unitary {n : Type} [Fintype n] [DecidableEq n] (U : Matrix n n ℂ)
+    (hU : U.conjTranspose * U = 1) : ‖U‖ ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.re_trace_mul_ge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.re_trace_mul_ge {n : Type} [Fintype n] [DecidableEq n] (E U : Matrix n n ℂ)
+    (hU : U.conjTranspose * U = 1) : -((↑(Fintype.card n) : ℝ) * ‖E‖) ≤ (E * U).trace.re
+  ```
+- `Obelisk.Substrate.CliffordSign.transfer_ge_of_dual` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.transfer_ge_of_dual (d : ℕ)
+    (Λ Λstar : Obelisk.Substrate.CliffordSign.ChannelMap (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (hadj :
+      ∀ (X Y : Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d)),
+        (X *
+              (Λ :
+                  Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d) →
+                    Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+                Y).trace =
+          ((Λstar :
+                  Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d) →
+                    Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+                X *
+              Y).trace)
+    (i : Fin d) {ε : ℝ}
+    (h :
+      ‖(Λstar :
+                Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d) →
+                  Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+              (Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d) i) -
+            Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d) i‖ ≤
+        ε) :
+    1 - ε ≤
+      Obelisk.Substrate.CliffordSign.transfer (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d)
+        (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d) Λ (Obelisk.Substrate.CliffordSign.singletonMask i)
+  ```
+- `Obelisk.Substrate.CliffordSign.quantum_memory_bound_opNorm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.quantum_memory_bound_opNorm (d : ℕ) {m : ℕ}
+    (Enc :
+      Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d) →ₗ[ℂ]
+        Obelisk.Substrate.CliffordCarrier.Mat (Fin m))
+    (Dec :
+      Obelisk.Substrate.CliffordCarrier.Mat (Fin m) →ₗ[ℂ]
+        Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (hE : Obelisk.Substrate.CliffordSign.HCPTP Enc) (hD : Obelisk.Substrate.CliffordSign.HCPTP Dec)
+    (Λstar : Obelisk.Substrate.CliffordSign.ChannelMap (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (hadj :
+      ∀ (X Y : Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d)),
+        (X *
+              (Dec ∘ₗ Enc :
+                  Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d) →
+                    Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+                Y).trace =
+          ((Λstar :
+                  Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d) →
+                    Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+                X *
+              Y).trace)
+    {ε : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1)
+    (hret :
+      ∀ (i : Fin d),
+        ‖(Λstar :
+                  Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d) →
+                    Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+                (Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d) i) -
+              Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube d) i‖ ≤
+          ε) :
+    (↑d : ℝ) / 2 * (1 - Real.binEntropy (ε / 2) / Real.log 2) ≤ Real.logb 2 (↑m : ℝ)
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordForgettingSVD
+`ObeliskV6/Analysis/Substrate/CliffordForgettingSVD.lean`
+Definitions locked: `traceNorm`, `eU`, `posProj`, `RMat`, `pairing`, `gramEig`, `singular`, `nuclearNorm`, `rU`, `rW`, `firstMatrix`, `ErasesHigher`, `rotate`, `mpChoi`, `mpChannel`.
+- `Obelisk.Substrate.CliffordSign.tr_mul_diagonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_mul_diagonal.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    (R : Obelisk.Substrate.CliffordCarrier.Mat κ) (f : κ → ℝ) :
+    Obelisk.Substrate.CliffordCarrier.tr (R * Matrix.diagonal fun (i : κ) => (↑(f i) : ℂ)) = ∑ i : κ, (R i i).re * f i
+  ```
+- `Obelisk.Substrate.CliffordSign.proj_diag_re_mem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.proj_diag_re_mem.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {R : Obelisk.Substrate.CliffordCarrier.Mat κ} (hR : Obelisk.Substrate.CliffordSign.IsProj R) (i : κ) :
+    0 ≤ (R i i).re ∧ (R i i).re ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_proj_mul_diagonal_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_proj_mul_diagonal_le.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {R : Obelisk.Substrate.CliffordCarrier.Mat κ} (hR : Obelisk.Substrate.CliffordSign.IsProj R) (f : κ → ℝ) :
+    Obelisk.Substrate.CliffordCarrier.tr (R * Matrix.diagonal fun (i : κ) => (↑(f i) : ℂ)) ≤ ∑ i : κ, max 0 (f i)
+  ```
+- `Obelisk.Substrate.CliffordSign.eU_star_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.eU_star_mul.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {H : Obelisk.Substrate.CliffordCarrier.Mat κ} (hH : Matrix.IsHermitian H) :
+    star (Obelisk.Substrate.CliffordSign.eU hH) * Obelisk.Substrate.CliffordSign.eU hH = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.eU_mul_star` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.eU_mul_star.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {H : Obelisk.Substrate.CliffordCarrier.Mat κ} (hH : Matrix.IsHermitian H) :
+    Obelisk.Substrate.CliffordSign.eU hH * star (Obelisk.Substrate.CliffordSign.eU hH) = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.H_spectral` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.H_spectral.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {H : Obelisk.Substrate.CliffordCarrier.Mat κ} (hH : Matrix.IsHermitian H) :
+    H =
+      (Obelisk.Substrate.CliffordSign.eU hH * Matrix.diagonal fun (i : κ) => (↑(hH.eigenvalues i) : ℂ)) *
+        star (Obelisk.Substrate.CliffordSign.eU hH)
+  ```
+- `Obelisk.Substrate.CliffordSign.conj_proj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.conj_proj.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {H : Obelisk.Substrate.CliffordCarrier.Mat κ} (hH : Matrix.IsHermitian H)
+    {Q : Obelisk.Substrate.CliffordCarrier.Mat κ} (hQ : Obelisk.Substrate.CliffordSign.IsProj Q) :
+    Obelisk.Substrate.CliffordSign.IsProj
+      (star (Obelisk.Substrate.CliffordSign.eU hH) * Q * Obelisk.Substrate.CliffordSign.eU hH)
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_proj_mul_le_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_proj_mul_le_pos.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {H : Obelisk.Substrate.CliffordCarrier.Mat κ} (hH : Matrix.IsHermitian H)
+    {Q : Obelisk.Substrate.CliffordCarrier.Mat κ} (hQ : Obelisk.Substrate.CliffordSign.IsProj Q) :
+    Obelisk.Substrate.CliffordCarrier.tr (Q * H) ≤ ∑ i : κ, max 0 (hH.eigenvalues i)
+  ```
+- `Obelisk.Substrate.CliffordSign.posProj_proj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.posProj_proj.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {H : Obelisk.Substrate.CliffordCarrier.Mat κ} (hH : Matrix.IsHermitian H) :
+    Obelisk.Substrate.CliffordSign.IsProj (Obelisk.Substrate.CliffordSign.posProj hH)
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_posProj_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_posProj_mul.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {H : Obelisk.Substrate.CliffordCarrier.Mat κ} (hH : Matrix.IsHermitian H) :
+    Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.posProj hH * H) =
+      ∑ i : κ, max 0 (hH.eigenvalues i)
+  ```
+- `Obelisk.Substrate.CliffordSign.measuredGap_eq_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.measuredGap_eq_pos.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {A B : Obelisk.Substrate.CliffordCarrier.Mat κ} (hAB : Matrix.IsHermitian (A - B)) :
+    Obelisk.Substrate.CliffordSign.measuredGap A B = ∑ i : κ, max 0 (hAB.eigenvalues i)
+  ```
+- `Obelisk.Substrate.CliffordSign.sum_eigenvalues_eq_tr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sum_eigenvalues_eq_tr.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {H : Obelisk.Substrate.CliffordCarrier.Mat κ} (hH : Matrix.IsHermitian H) :
+    ∑ i : κ, hH.eigenvalues i = Obelisk.Substrate.CliffordCarrier.tr H
+  ```
+- `Obelisk.Substrate.CliffordSign.measuredGap_eq_half_traceNorm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.measuredGap_eq_half_traceNorm.{u_1} {κ : Type u_1} [Fintype κ] [DecidableEq κ]
+    {A B : Obelisk.Substrate.CliffordCarrier.Mat κ} (hAB : Matrix.IsHermitian (A - B))
+    (htr : Obelisk.Substrate.CliffordCarrier.tr A = Obelisk.Substrate.CliffordCarrier.tr B) :
+    Obelisk.Substrate.CliffordSign.measuredGap A B = Obelisk.Substrate.CliffordSign.traceNorm hAB / 2
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.pairing_eq_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.pairing_eq_trace {d : ℕ} (O M : Obelisk.Substrate.CliffordSign.SVD.RMat d) :
+    Obelisk.Substrate.CliffordSign.SVD.pairing O M = (Matrix.transpose O * M).trace
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.gram_psd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.gram_psd {d : ℕ} (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) :
+    (Matrix.conjTranspose M * M).PosSemidef
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.gramEig_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.gramEig_nonneg {d : ℕ} (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) (k : Fin d) :
+    0 ≤ Obelisk.Substrate.CliffordSign.SVD.gramEig M k
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.singular_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.singular_sq {d : ℕ} (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) (k : Fin d) :
+    Obelisk.Substrate.CliffordSign.SVD.singular M k ^ 2 = Obelisk.Substrate.CliffordSign.SVD.gramEig M k
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.gram_entry` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.gram_entry {d : ℕ} (P : Obelisk.Substrate.CliffordSign.SVD.RMat d) (k l : Fin d) :
+    (Matrix.transpose P * P) k l = ∑ i : Fin d, P i k * P i l
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.col_sq_of_orth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.col_sq_of_orth {d : ℕ} (P : Obelisk.Substrate.CliffordSign.SVD.RMat d)
+    (hP : Matrix.transpose P * P = 1) (k : Fin d) : ∑ i : Fin d, P i k ^ 2 = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.rU_tmul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.rU_tmul {d : ℕ} (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) :
+    Matrix.transpose (Obelisk.Substrate.CliffordSign.SVD.rU M) * Obelisk.Substrate.CliffordSign.SVD.rU M = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.rU_mult` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.rU_mult {d : ℕ} (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) :
+    Obelisk.Substrate.CliffordSign.SVD.rU M * Matrix.transpose (Obelisk.Substrate.CliffordSign.SVD.rU M) = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.rW_gram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.rW_gram {d : ℕ} (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) :
+    Matrix.transpose (Obelisk.Substrate.CliffordSign.SVD.rW M) * Obelisk.Substrate.CliffordSign.SVD.rW M =
+      Matrix.diagonal (Obelisk.Substrate.CliffordSign.SVD.gramEig M)
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.rW_col` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.rW_col {d : ℕ} (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) (k l : Fin d) :
+    ∑ i : Fin d, Obelisk.Substrate.CliffordSign.SVD.rW M i k * Obelisk.Substrate.CliffordSign.SVD.rW M i l =
+      if k = l then Obelisk.Substrate.CliffordSign.SVD.gramEig M k else 0
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.rW_col_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.rW_col_sq {d : ℕ} (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) (k : Fin d) :
+    ∑ i : Fin d, Obelisk.Substrate.CliffordSign.SVD.rW M i k * Obelisk.Substrate.CliffordSign.SVD.rW M i k =
+      Obelisk.Substrate.CliffordSign.SVD.gramEig M k
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.M_eq_rW` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.M_eq_rW {d : ℕ} (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) :
+    M = Obelisk.Substrate.CliffordSign.SVD.rW M * Matrix.transpose (Obelisk.Substrate.CliffordSign.SVD.rU M)
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.pairing_eq_cols` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.pairing_eq_cols {d : ℕ} (O M : Obelisk.Substrate.CliffordSign.SVD.RMat d) :
+    Obelisk.Substrate.CliffordSign.SVD.pairing O M =
+      ∑ k : Fin d,
+        ∑ i : Fin d, (O * Obelisk.Substrate.CliffordSign.SVD.rU M) i k * Obelisk.Substrate.CliffordSign.SVD.rW M i k
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.pairing_le_nuclearNorm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.pairing_le_nuclearNorm {d : ℕ} (M O : Obelisk.Substrate.CliffordSign.SVD.RMat d)
+    (hO : Matrix.transpose O * O = 1) :
+    Obelisk.Substrate.CliffordSign.SVD.pairing O M ≤ Obelisk.Substrate.CliffordSign.SVD.nuclearNorm M
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.exists_pairing_eq_nuclearNorm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.exists_pairing_eq_nuclearNorm {d : ℕ}
+    (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) :
+    ∃ (O : Obelisk.Substrate.CliffordSign.SVD.RMat d),
+      Matrix.transpose O * O = 1 ∧
+        Obelisk.Substrate.CliffordSign.SVD.pairing O M = Obelisk.Substrate.CliffordSign.SVD.nuclearNorm M
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.isGreatest_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.isGreatest_pairing {d : ℕ} (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) :
+    IsGreatest
+      {x : ℝ |
+        ∃ (O : Obelisk.Substrate.CliffordSign.SVD.RMat d),
+          Matrix.transpose O * O = 1 ∧ Obelisk.Substrate.CliffordSign.SVD.pairing O M = x}
+      (Obelisk.Substrate.CliffordSign.SVD.nuclearNorm M)
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.fromChoi_add_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.fromChoi_add_apply.{u} {ι : Type u} [Fintype ι]
+    (J₁ J₂ : Obelisk.Substrate.CliffordCarrier.Mat (ι × ι)) (X : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (Obelisk.Substrate.CliffordSign.fromChoi (J₁ + J₂) :
+          Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        X =
+      (Obelisk.Substrate.CliffordSign.fromChoi J₁ :
+            Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+          X +
+        (Obelisk.Substrate.CliffordSign.fromChoi J₂ :
+            Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+          X
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.fromChoi_smul_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.fromChoi_smul_apply.{u} {ι : Type u} [Fintype ι] (r : ℝ)
+    (J : Obelisk.Substrate.CliffordCarrier.Mat (ι × ι)) (X : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (Obelisk.Substrate.CliffordSign.fromChoi (r • J) :
+          Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        X =
+      r •
+        (Obelisk.Substrate.CliffordSign.fromChoi J :
+            Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+          X
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.fromChoi_sum_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.fromChoi_sum_apply.{u, u_1} {ι : Type u} [Fintype ι] {K : Type u_1} (s : Finset K)
+    (J : K → Obelisk.Substrate.CliffordCarrier.Mat (ι × ι)) (X : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (Obelisk.Substrate.CliffordSign.fromChoi (∑ k ∈ s, J k) :
+          Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        X =
+      ∑ k ∈ s,
+        (Obelisk.Substrate.CliffordSign.fromChoi (J k) :
+            Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+          X
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.fromChoi_kron_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.fromChoi_kron_apply.{u} {ι : Type u} [Fintype ι]
+    (E ρ X : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (Obelisk.Substrate.CliffordSign.fromChoi (Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Matrix.transpose E) ρ) :
+          Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        X =
+      (E * X).trace • ρ
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.gamma_expand` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.gamma_expand.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x =
+      ∑ i : Fin d, x i • Obelisk.Substrate.CliffordSign.gen D i
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.dot_mulVec_orth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.dot_mulVec_orth {d : ℕ} (O : Obelisk.Substrate.CliffordSign.SVD.RMat d)
+    (hO : Matrix.transpose O * O = 1) (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.dot (Matrix.mulVec O x) (Matrix.mulVec O x) =
+      Obelisk.Substrate.CliffordCarrier.dot x x
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.gen_rotate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.gen_rotate.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (O : Obelisk.Substrate.CliffordSign.SVD.RMat d)
+    (hO : Matrix.transpose O * O = 1) (j : Fin d) :
+    Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordSign.SVD.rotate F O hO) j =
+      ∑ i : Fin d, O i j • Obelisk.Substrate.CliffordSign.gen F i
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.transfer_rotate_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.transfer_rotate_single.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {d : ℕ} (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (L : Obelisk.Substrate.CliffordSign.ChannelMap ι)
+    (O : Obelisk.Substrate.CliffordSign.SVD.RMat d) (hO : Matrix.transpose O * O = 1) (j : Fin d) :
+    Obelisk.Substrate.CliffordSign.transfer D (Obelisk.Substrate.CliffordSign.SVD.rotate F O hO) L
+        (Obelisk.Substrate.CliffordSign.singletonMask j) =
+      ∑ i : Fin d, O i j * Obelisk.Substrate.CliffordSign.SVD.firstMatrix D F L i j
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.pairing_le_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.pairing_le_one.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (L : Obelisk.Substrate.CliffordSign.ChannelMap ι)
+    (hL : Obelisk.Substrate.CliffordSign.CPTP L) (hE : Obelisk.Substrate.CliffordSign.SVD.ErasesHigher D L)
+    (O : Obelisk.Substrate.CliffordSign.SVD.RMat d) (hO : Matrix.transpose O * O = 1) :
+    Obelisk.Substrate.CliffordSign.SVD.pairing O (Obelisk.Substrate.CliffordSign.SVD.firstMatrix D F L) ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.nuclearNorm_firstMatrix_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.nuclearNorm_firstMatrix_le.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {d : ℕ} (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (L : Obelisk.Substrate.CliffordSign.ChannelMap ι)
+    (hL : Obelisk.Substrate.CliffordSign.CPTP L) (hE : Obelisk.Substrate.CliffordSign.SVD.ErasesHigher D L) :
+    Obelisk.Substrate.CliffordSign.SVD.nuclearNorm (Obelisk.Substrate.CliffordSign.SVD.firstMatrix D F L) ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.mpChannel_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.mpChannel_apply.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) {K : Type} [Fintype K]
+    (v w : K → Obelisk.Substrate.CliffordCarrier.Contrast d) (X : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (Obelisk.Substrate.CliffordSign.SVD.mpChannel D F v w :
+          Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        X =
+      (↑(Fintype.card ι) : ℝ)⁻¹ •
+        (Matrix.trace X • 1 +
+          ∑ k : K,
+            ((D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) (v k) *
+                  X).trace •
+              (F.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) (w k))
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.trace_gamma_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.trace_gamma_mul.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (x y : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    ((D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x *
+          (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) y).trace =
+      (↑((↑(Fintype.card ι) : ℝ) * Obelisk.Substrate.CliffordCarrier.dot x y) : ℂ)
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.mpChannel_tp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.mpChannel_tp.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) {K : Type} [Fintype K]
+    (v w : K → Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordSign.TracePreserving (Obelisk.Substrate.CliffordSign.SVD.mpChannel D F v w)
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.mpChoi_separable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.mpChoi_separable.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) {K : Type} [Fintype K] (σ : K → ℝ)
+    (v w : K → Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) 1 1 +
+        ∑ k : K,
+          Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2)
+            (Matrix.transpose
+              ((D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) (v k)))
+            ((F.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) (w k)) =
+      (1 - ∑ k : K, σ k) • Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) 1 1 +
+        ∑ k : K,
+          (1 / 2) •
+            (Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Matrix.transpose (D.unnorm 1 (v k)))
+                (F.unnorm (σ k) (w k)) +
+              Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (Matrix.transpose (D.unnorm 1 (-v k)))
+                (F.unnorm (σ k) (-w k)))
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.mpChoi_psd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.mpChoi_psd.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) {K : Type} [Fintype K] (σ : K → ℝ)
+    (v w : K → Obelisk.Substrate.CliffordCarrier.Contrast d) (hσ : ∀ (k : K), 0 ≤ σ k)
+    (hv : ∀ (k : K), Obelisk.Substrate.CliffordCarrier.dot (v k) (v k) ≤ 1)
+    (hw : ∀ (k : K), Obelisk.Substrate.CliffordCarrier.dot (w k) (w k) ≤ σ k ^ 2) (hsum : ∑ k : K, σ k ≤ 1) :
+    Matrix.PosSemidef (Obelisk.Substrate.CliffordSign.SVD.mpChoi D F v w)
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.mpChannel_cptp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.mpChannel_cptp.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) {K : Type} [Fintype K] (σ : K → ℝ)
+    (v w : K → Obelisk.Substrate.CliffordCarrier.Contrast d) (hσ : ∀ (k : K), 0 ≤ σ k)
+    (hv : ∀ (k : K), Obelisk.Substrate.CliffordCarrier.dot (v k) (v k) ≤ 1)
+    (hw : ∀ (k : K), Obelisk.Substrate.CliffordCarrier.dot (w k) (w k) ≤ σ k ^ 2) (hsum : ∑ k : K, σ k ≤ 1) :
+    Obelisk.Substrate.CliffordSign.CPTP (Obelisk.Substrate.CliffordSign.SVD.mpChannel D F v w)
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.mpChannel_measure_prepare` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.mpChannel_measure_prepare.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) {K : Type} [Fintype K] (σ : K → ℝ)
+    (v w : K → Obelisk.Substrate.CliffordCarrier.Contrast d) (X : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (Obelisk.Substrate.CliffordSign.SVD.mpChannel D F v w :
+          Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        X =
+      (↑(Fintype.card ι) : ℝ)⁻¹ •
+        ((1 - ∑ k : K, σ k) • Matrix.trace X • 1 +
+          ∑ k : K,
+            (1 / 2) •
+              ((D.unnorm 1 (v k) * X).trace • F.unnorm (σ k) (w k) +
+                (D.unnorm 1 (-v k) * X).trace • F.unnorm (σ k) (-w k)))
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.mpChannel_first` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.mpChannel_first.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) {K : Type} [Fintype K]
+    (v w : K → Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordSign.SVD.firstMatrix D F (Obelisk.Substrate.CliffordSign.SVD.mpChannel D F v w) =
+      (Matrix.of : (Fin d → Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ) fun (i j : Fin d) => ∑ k : K, w k i * v k j
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.mpChannel_erases` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.mpChannel_erases.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι] {d : ℕ}
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) {K : Type} [Fintype K]
+    (hD : Obelisk.Substrate.CliffordSign.WordTraceless D) (v w : K → Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordSign.SVD.ErasesHigher D (Obelisk.Substrate.CliffordSign.SVD.mpChannel D F v w)
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.first_order_nuclear_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.first_order_nuclear_iff.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {d : ℕ} (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι)
+    (hD : Obelisk.Substrate.CliffordSign.WordTraceless D) (M : Obelisk.Substrate.CliffordSign.SVD.RMat d) :
+    (∃ (L : Obelisk.Substrate.CliffordSign.ChannelMap ι),
+        Obelisk.Substrate.CliffordSign.CPTP L ∧
+          Obelisk.Substrate.CliffordSign.SVD.ErasesHigher D L ∧
+            Obelisk.Substrate.CliffordSign.SVD.firstMatrix D F L = M) ↔
+      Obelisk.Substrate.CliffordSign.SVD.nuclearNorm M ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.SVD.measure_prepare_attains` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SVD.measure_prepare_attains.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {d : ℕ} (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι)
+    (hD : Obelisk.Substrate.CliffordSign.WordTraceless D) (M : Obelisk.Substrate.CliffordSign.SVD.RMat d)
+    (h : Obelisk.Substrate.CliffordSign.SVD.nuclearNorm M ≤ 1) :
+    Obelisk.Substrate.CliffordSign.CPTP
+        (Obelisk.Substrate.CliffordSign.SVD.mpChannel D F
+          (fun (k j : Fin d) => Obelisk.Substrate.CliffordSign.SVD.rU M j k) fun (k i : Fin d) =>
+          Obelisk.Substrate.CliffordSign.SVD.rW M i k) ∧
+      Obelisk.Substrate.CliffordSign.SVD.ErasesHigher D
+          (Obelisk.Substrate.CliffordSign.SVD.mpChannel D F
+            (fun (k j : Fin d) => Obelisk.Substrate.CliffordSign.SVD.rU M j k) fun (k i : Fin d) =>
+            Obelisk.Substrate.CliffordSign.SVD.rW M i k) ∧
+        Obelisk.Substrate.CliffordSign.SVD.firstMatrix D F
+            (Obelisk.Substrate.CliffordSign.SVD.mpChannel D F
+              (fun (k j : Fin d) => Obelisk.Substrate.CliffordSign.SVD.rU M j k) fun (k i : Fin d) =>
+              Obelisk.Substrate.CliffordSign.SVD.rW M i k) =
+          M
+  ```
+- `Obelisk.Substrate.CliffordSign.J₁_hermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.J₁_hermitian (d : ℕ) : Matrix.IsHermitian (Obelisk.Substrate.CliffordSign.J₁ d)
+  ```
+- `Obelisk.Substrate.CliffordSign.tr_J₁` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.tr_J₁ (d : ℕ) :
+    Obelisk.Substrate.CliffordCarrier.tr (Obelisk.Substrate.CliffordSign.J₁ d) = 1
+  ```
+- `Obelisk.Substrate.CliffordSign.measuredGap_choi_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.measuredGap_choi_eq (d : ℕ)
+    (L : Obelisk.Substrate.CliffordSign.ChannelMap (Obelisk.Substrate.CliffordCarrier.Cube.Index d))
+    (hL : Obelisk.Substrate.CliffordSign.CPTP L) :
+    Obelisk.Substrate.CliffordSign.measuredGap (Obelisk.Substrate.CliffordSign.normalizedChoi L)
+        (Obelisk.Substrate.CliffordSign.J₁ d) =
+      Obelisk.Substrate.CliffordSign.traceNorm ⋯ / 2
+  ```
+- `Obelisk.Substrate.CliffordSign.forgetting_defect_traceNorm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.forgetting_defect_traceNorm (d : ℕ) :
+    IsLeast
+        {δ : ℝ |
+          ∃ (L : Obelisk.Substrate.CliffordSign.ChannelMap (Obelisk.Substrate.CliffordCarrier.Cube.Index d)) (hL :
+            Obelisk.Substrate.CliffordSign.CPTP L), Obelisk.Substrate.CliffordSign.traceNorm ⋯ / 2 = δ}
+        (Obelisk.Substrate.CliffordSign.negMass d) ∧
+      Obelisk.Substrate.CliffordSign.traceNorm ⋯ / 2 = Obelisk.Substrate.CliffordSign.negMass d
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordNativeOperations
+`ObeliskV6/Analysis/Substrate/CliffordNativeOperations.lean`
+Definitions locked: `CMat`, `pairing`, `pairingSet`, `nuclearNorm`, `rotate`, `contrast`, `QFactoring`, `MeasurePrepare`, `choi`, `map`, `SharpMixture`, `contrastMatrix`, `realize`, `ludersMap`, `single`, `planeRotation`, `braidStep`, `edgeLaw`.
+- `Obelisk.Substrate.CliffordSign.pairing_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.pairing_eq {d : ℕ} (O M : Obelisk.Substrate.CliffordSign.CMat d) :
+    Obelisk.Substrate.CliffordSign.pairing O M = ∑ i : Fin d, ∑ j : Fin d, O j i * M j i
+  ```
+- `Obelisk.Substrate.CliffordSign.orth_entry_abs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.orth_entry_abs {d : ℕ} {O : Obelisk.Substrate.CliffordSign.CMat d}
+    (hO : O ∈ Matrix.orthogonalGroup (Fin d) ℝ) (i j : Fin d) : |O i j| ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.pairing_le_entries` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.pairing_le_entries {d : ℕ} {O : Obelisk.Substrate.CliffordSign.CMat d}
+    (hO : O ∈ Matrix.orthogonalGroup (Fin d) ℝ) (M : Obelisk.Substrate.CliffordSign.CMat d) :
+    Obelisk.Substrate.CliffordSign.pairing O M ≤ ∑ i : Fin d, ∑ j : Fin d, |M j i|
+  ```
+- `Obelisk.Substrate.CliffordSign.pairingSet_nonempty` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.pairingSet_nonempty {d : ℕ} (M : Obelisk.Substrate.CliffordSign.CMat d) :
+    (Obelisk.Substrate.CliffordSign.pairingSet M).Nonempty
+  ```
+- `Obelisk.Substrate.CliffordSign.pairingSet_bdd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.pairingSet_bdd {d : ℕ} (M : Obelisk.Substrate.CliffordSign.CMat d) :
+    BddAbove (Obelisk.Substrate.CliffordSign.pairingSet M)
+  ```
+- `Obelisk.Substrate.CliffordSign.nuclearNorm_le_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.nuclearNorm_le_iff {d : ℕ} (M : Obelisk.Substrate.CliffordSign.CMat d) (r : ℝ) :
+    Obelisk.Substrate.CliffordSign.nuclearNorm M ≤ r ↔
+      ∀ O ∈ Matrix.orthogonalGroup (Fin d) ℝ, Obelisk.Substrate.CliffordSign.pairing O M ≤ r
+  ```
+- `Obelisk.Substrate.CliffordSign.pairing_le_nuclearNorm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.pairing_le_nuclearNorm {d : ℕ} (M : Obelisk.Substrate.CliffordSign.CMat d)
+    {O : Obelisk.Substrate.CliffordSign.CMat d} (hO : O ∈ Matrix.orthogonalGroup (Fin d) ℝ) :
+    Obelisk.Substrate.CliffordSign.pairing O M ≤ Obelisk.Substrate.CliffordSign.nuclearNorm M
+  ```
+- `Obelisk.Substrate.CliffordSign.lt_nuclearNorm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.lt_nuclearNorm {d : ℕ} (M : Obelisk.Substrate.CliffordSign.CMat d)
+    {O : Obelisk.Substrate.CliffordSign.CMat d} (hO : O ∈ Matrix.orthogonalGroup (Fin d) ℝ) {r : ℝ}
+    (h : r < Obelisk.Substrate.CliffordSign.pairing O M) : r < Obelisk.Substrate.CliffordSign.nuclearNorm M
+  ```
+- `Obelisk.Substrate.CliffordSign.dot_eq_dotProduct` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.dot_eq_dotProduct {d : ℕ} (x y : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.dot x y = x ⬝ᵥ y
+  ```
+- `Obelisk.Substrate.CliffordSign.dot_mulVec_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.dot_mulVec_self {d : ℕ} {O : Obelisk.Substrate.CliffordSign.CMat d}
+    (hO : O ∈ Matrix.orthogonalGroup (Fin d) ℝ) (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.dot (Matrix.mulVec O x) (Matrix.mulVec O x) =
+      Obelisk.Substrate.CliffordCarrier.dot x x
+  ```
+- `Obelisk.Substrate.CliffordSign.dot_le_of_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.dot_le_of_cone {d : ℕ} {x y : Obelisk.Substrate.CliffordCarrier.Contrast d} {s t : ℝ}
+    (hs : 0 ≤ s) (ht : 0 ≤ t) (hx : Obelisk.Substrate.CliffordCarrier.dot x x ≤ s ^ 2)
+    (hy : Obelisk.Substrate.CliffordCarrier.dot y y ≤ t ^ 2) : Obelisk.Substrate.CliffordCarrier.dot x y ≤ s * t
+  ```
+- `Obelisk.Substrate.CliffordSign.gamma_eq_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.gamma_eq_sum.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    (F.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x =
+      ∑ j : Fin d, x j • Obelisk.Substrate.CliffordSign.gen F j
+  ```
+- `Obelisk.Substrate.CliffordSign.gen_rotate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.gen_rotate.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (O : Obelisk.Substrate.CliffordSign.CMat d)
+    (hO : O ∈ Matrix.orthogonalGroup (Fin d) ℝ) (i : Fin d) :
+    Obelisk.Substrate.CliffordSign.gen (Obelisk.Substrate.CliffordSign.rotate F O hO) i =
+      ∑ j : Fin d, O j i • Obelisk.Substrate.CliffordSign.gen F j
+  ```
+- `Obelisk.Substrate.CliffordSign.transfer_single_contrast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.transfer_single_contrast.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι)
+    (L : Obelisk.Substrate.CliffordSign.ChannelMap ι) (i : Fin d) :
+    Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.singletonMask i) =
+      Obelisk.Substrate.CliffordSign.contrast D F L i i
+  ```
+- `Obelisk.Substrate.CliffordSign.transfer_rotate_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.transfer_rotate_single.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (O : Obelisk.Substrate.CliffordSign.CMat d)
+    (hO : O ∈ Matrix.orthogonalGroup (Fin d) ℝ) (L : Obelisk.Substrate.CliffordSign.ChannelMap ι) (i : Fin d) :
+    Obelisk.Substrate.CliffordSign.transfer D (Obelisk.Substrate.CliffordSign.rotate F O hO) L
+        (Obelisk.Substrate.CliffordSign.singletonMask i) =
+      ∑ j : Fin d, O j i * Obelisk.Substrate.CliffordSign.contrast D F L j i
+  ```
+- `Obelisk.Substrate.CliffordSign.pairing_contrast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.pairing_contrast.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (O : Obelisk.Substrate.CliffordSign.CMat d)
+    (hO : O ∈ Matrix.orthogonalGroup (Fin d) ℝ) (L : Obelisk.Substrate.CliffordSign.ChannelMap ι) :
+    Obelisk.Substrate.CliffordSign.pairing O (Obelisk.Substrate.CliffordSign.contrast D F L) =
+      ∑ i : Fin d,
+        Obelisk.Substrate.CliffordSign.transfer D (Obelisk.Substrate.CliffordSign.rotate F O hO) L
+          (Obelisk.Substrate.CliffordSign.singletonMask i)
+  ```
+- `Obelisk.Substrate.CliffordSign.q_zero_of_traces` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.q_zero_of_traces.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (H : Obelisk.Substrate.CliffordCarrier.Mat ι)
+    (h0 : Matrix.trace H = 0) (h1 : ∀ (i : Fin d), (H * Obelisk.Substrate.CliffordSign.gen D i).trace = 0) : D.q H = D.q 0
+  ```
+- `Obelisk.Substrate.CliffordSign.QFactoring.apply_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.QFactoring.apply_eq_zero.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    {D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι} {L : Obelisk.Substrate.CliffordSign.ChannelMap ι}
+    (hL : Obelisk.Substrate.CliffordSign.QFactoring D L) (A : Obelisk.Substrate.CliffordCarrier.Mat ι)
+    (h0 : Matrix.trace A = 0) (h1 : ∀ (i : Fin d), (A * Obelisk.Substrate.CliffordSign.gen D i).trace = 0) :
+    (L : Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι) A = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.QFactoring.transfer_higher` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.QFactoring.transfer_higher.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    {D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι} {L : Obelisk.Substrate.CliffordSign.ChannelMap ι}
+    [Nonempty ι] (hD : Obelisk.Substrate.CliffordSign.WordTraceless D)
+    (hL : Obelisk.Substrate.CliffordSign.QFactoring D L) (F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι)
+    (a : Obelisk.Substrate.CliffordSign.Mask d) (ha : Obelisk.Substrate.CliffordSign.Higher a) :
+    Obelisk.Substrate.CliffordSign.transfer D F L a = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.QFactoring.pairing_le_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.QFactoring.pairing_le_one.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    {D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι} {L : Obelisk.Substrate.CliffordSign.ChannelMap ι}
+    [Nonempty ι] (hD : Obelisk.Substrate.CliffordSign.WordTraceless D)
+    (hL : Obelisk.Substrate.CliffordSign.QFactoring D L) (hc : Obelisk.Substrate.CliffordSign.CPTP L)
+    (F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) {O : Obelisk.Substrate.CliffordSign.CMat d}
+    (hO : O ∈ Matrix.orthogonalGroup (Fin d) ℝ) :
+    Obelisk.Substrate.CliffordSign.pairing O (Obelisk.Substrate.CliffordSign.contrast D F L) ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.QFactoring.nuclearNorm_le_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.QFactoring.nuclearNorm_le_one.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    {D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι} {L : Obelisk.Substrate.CliffordSign.ChannelMap ι}
+    [Nonempty ι] (hD : Obelisk.Substrate.CliffordSign.WordTraceless D)
+    (hL : Obelisk.Substrate.CliffordSign.QFactoring D L) (hc : Obelisk.Substrate.CliffordSign.CPTP L)
+    (F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) :
+    Obelisk.Substrate.CliffordSign.nuclearNorm (Obelisk.Substrate.CliffordSign.contrast D F L) ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.MeasurePrepare.map_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.MeasurePrepare.map_apply.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {K : Type}
+    [Fintype K] (m : Obelisk.Substrate.CliffordSign.MeasurePrepare ι K) (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (m.map : Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι) A =
+      ∑ k : K, (A * m.E k).trace • m.ρ k
+  ```
+- `Obelisk.Substrate.CliffordSign.MeasurePrepare.cptp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.MeasurePrepare.cptp.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] {K : Type} [Fintype K]
+    (m : Obelisk.Substrate.CliffordSign.MeasurePrepare ι K) : Obelisk.Substrate.CliffordSign.CPTP m.map
+  ```
+- `Obelisk.Substrate.CliffordSign.trace_mul_im_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.trace_mul_im_eq_zero.{u} {ι : Type u} [Fintype ι]
+    {A B : Obelisk.Substrate.CliffordCarrier.Mat ι} (hA : Matrix.conjTranspose A = A) (hB : Matrix.conjTranspose B = B) :
+    (A * B).trace.im = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.trace_mul_eq_tr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.trace_mul_eq_tr.{u} {ι : Type u} [Fintype ι]
+    {A B : Obelisk.Substrate.CliffordCarrier.Mat ι} (hA : Matrix.conjTranspose A = A) (hB : Matrix.conjTranspose B = B) :
+    (A * B).trace = (↑(Obelisk.Substrate.CliffordCarrier.tr (A * B)) : ℂ)
+  ```
+- `Obelisk.Substrate.CliffordSign.MeasurePrepare.contrast_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.MeasurePrepare.contrast_eq.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    {K : Type} [Fintype K] (m : Obelisk.Substrate.CliffordSign.MeasurePrepare ι K)
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (j i : Fin d) :
+    Obelisk.Substrate.CliffordSign.contrast D F m.map j i =
+      (↑(Fintype.card ι) : ℝ)⁻¹ * ∑ k : K, (D.q (m.E k)).2 i * (F.q (m.ρ k)).2 j
+  ```
+- `Obelisk.Substrate.CliffordSign.MeasurePrepare.pairing_le_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.MeasurePrepare.pairing_le_one.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] {K : Type} [Fintype K] (m : Obelisk.Substrate.CliffordSign.MeasurePrepare ι K)
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) {O : Obelisk.Substrate.CliffordSign.CMat d}
+    (hO : O ∈ Matrix.orthogonalGroup (Fin d) ℝ) :
+    Obelisk.Substrate.CliffordSign.pairing O (Obelisk.Substrate.CliffordSign.contrast D F m.map) ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.MeasurePrepare.nuclearNorm_le_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.MeasurePrepare.nuclearNorm_le_one.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] {K : Type} [Fintype K] (m : Obelisk.Substrate.CliffordSign.MeasurePrepare ι K)
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) :
+    Obelisk.Substrate.CliffordSign.nuclearNorm (Obelisk.Substrate.CliffordSign.contrast D F m.map) ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.signedAxis_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.signedAxis_unit {d : ℕ} (v : Obelisk.Substrate.CliffordCarrier.UnitAxis d) (b : Bool) :
+    Obelisk.Substrate.CliffordCarrier.dot
+        (↑(Obelisk.Substrate.CliffordCarrier.signedAxis v b) : Obelisk.Substrate.CliffordCarrier.Contrast d)
+        (↑(Obelisk.Substrate.CliffordCarrier.signedAxis v b) : Obelisk.Substrate.CliffordCarrier.Contrast d) =
+      1
+  ```
+- `Obelisk.Substrate.CliffordSign.signedAxis_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.signedAxis_mul {d : ℕ} (v : Obelisk.Substrate.CliffordCarrier.UnitAxis d) (b : Bool)
+    (i j : Fin d) :
+    (↑(Obelisk.Substrate.CliffordCarrier.signedAxis v b) : Obelisk.Substrate.CliffordCarrier.Contrast d) j *
+        (↑(Obelisk.Substrate.CliffordCarrier.signedAxis v b) : Obelisk.Substrate.CliffordCarrier.Contrast d) i =
+      (↑v : Obelisk.Substrate.CliffordCarrier.Contrast d) j * (↑v : Obelisk.Substrate.CliffordCarrier.Contrast d) i
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.proj_add_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.proj_add_neg.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (u : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    D.proj u + D.proj (-u) = 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.proj_psd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.proj_psd.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (u : Obelisk.Substrate.CliffordCarrier.Contrast d)
+    (hu : Obelisk.Substrate.CliffordCarrier.dot u u = 1) : Matrix.PosSemidef (D.proj u)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.tr_proj_gen` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.tr_proj_gen.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (u : Obelisk.Substrate.CliffordCarrier.Contrast d)
+    (i : Fin d) :
+    Obelisk.Substrate.CliffordCarrier.tr (D.proj u * Obelisk.Substrate.CliffordSign.gen D i) =
+      (↑(Fintype.card ι) : ℝ) * u i / 2
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.trace_Phi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.trace_Phi.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι)
+    (z : Obelisk.Substrate.CliffordCarrier.Boundary d) : Matrix.trace (D.Phi z) = (↑z.1 : ℂ)
+  ```
+- `Obelisk.Substrate.CliffordSign.SharpMixture.realize_cptp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SharpMixture.realize_cptp.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] {K : Type} [Fintype K] (S : Obelisk.Substrate.CliffordSign.SharpMixture d K)
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) : Obelisk.Substrate.CliffordSign.CPTP (S.realize D).map
+  ```
+- `Obelisk.Substrate.CliffordSign.SharpMixture.realize_qfactoring` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SharpMixture.realize_qfactoring.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] {K : Type} [Fintype K] (S : Obelisk.Substrate.CliffordSign.SharpMixture d K)
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) :
+    Obelisk.Substrate.CliffordSign.QFactoring D (S.realize D).map
+  ```
+- `Obelisk.Substrate.CliffordSign.SharpMixture.contrast_realize` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SharpMixture.contrast_realize.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] {K : Type} [Fintype K] (S : Obelisk.Substrate.CliffordSign.SharpMixture d K)
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) :
+    Obelisk.Substrate.CliffordSign.contrast D D (S.realize D).map = S.contrastMatrix
+  ```
+- `Obelisk.Substrate.CliffordSign.SharpMixture.first_order_sufficient` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SharpMixture.first_order_sufficient.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] {K : Type} [Fintype K] (S : Obelisk.Substrate.CliffordSign.SharpMixture d K)
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) :
+    Obelisk.Substrate.CliffordSign.CPTP (S.realize D).map ∧
+      Obelisk.Substrate.CliffordSign.QFactoring D (S.realize D).map ∧
+        Obelisk.Substrate.CliffordSign.contrast D D (S.realize D).map = S.contrastMatrix ∧
+          Obelisk.Substrate.CliffordSign.nuclearNorm S.contrastMatrix ≤ 1
+  ```
+- `Obelisk.Substrate.CliffordSign.ludersMap_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.ludersMap_apply.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (u : Obelisk.Substrate.CliffordCarrier.Contrast d)
+    (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (Obelisk.Substrate.CliffordSign.ludersMap D u :
+          Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Mat ι)
+        A =
+      D.luders u A
+  ```
+- `Obelisk.Substrate.CliffordSign.contrast_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.contrast_add.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (L₁ L₂ : Obelisk.Substrate.CliffordSign.ChannelMap ι) :
+    Obelisk.Substrate.CliffordSign.contrast D F (L₁ + L₂) =
+      Obelisk.Substrate.CliffordSign.contrast D F L₁ + Obelisk.Substrate.CliffordSign.contrast D F L₂
+  ```
+- `Obelisk.Substrate.CliffordSign.contrast_ludersMap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.contrast_ludersMap.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (u : Obelisk.Substrate.CliffordCarrier.UnitAxis d) :
+    Obelisk.Substrate.CliffordSign.contrast D D
+        (Obelisk.Substrate.CliffordSign.ludersMap D (↑u : Obelisk.Substrate.CliffordCarrier.Contrast d)) =
+      (Matrix.of : (Fin d → Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ) fun (j i : Fin d) =>
+        1 / 2 *
+          ((↑u : Obelisk.Substrate.CliffordCarrier.Contrast d) j * (↑u : Obelisk.Substrate.CliffordCarrier.Contrast d) i)
+  ```
+- `Obelisk.Substrate.CliffordSign.SharpMixture.single_contrast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.SharpMixture.single_contrast {d : ℕ} (u : Obelisk.Substrate.CliffordCarrier.UnitAxis d) :
+    (Obelisk.Substrate.CliffordSign.SharpMixture.single u).contrastMatrix =
+      (Matrix.of : (Fin d → Fin d → ℝ) → Matrix (Fin d) (Fin d) ℝ) fun (j i : Fin d) =>
+        (↑u : Obelisk.Substrate.CliffordCarrier.Contrast d) j * (↑u : Obelisk.Substrate.CliffordCarrier.Contrast d) i
+  ```
+- `Obelisk.Substrate.CliffordSign.pairing_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.pairing_smul {d : ℕ} (O M : Obelisk.Substrate.CliffordSign.CMat d) (c : ℝ) :
+    Obelisk.Substrate.CliffordSign.pairing O (c • M) = c * Obelisk.Substrate.CliffordSign.pairing O M
+  ```
+- `Obelisk.Substrate.CliffordSign.sharp_projection_first_order` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.sharp_projection_first_order.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι)
+    (u : Obelisk.Substrate.CliffordCarrier.UnitAxis d) :
+    Obelisk.Substrate.CliffordSign.nuclearNorm
+          (Obelisk.Substrate.CliffordSign.contrast D D
+            (Obelisk.Substrate.CliffordSign.ludersMap D (↑u : Obelisk.Substrate.CliffordCarrier.Contrast d))) ≤
+        1 / 2 ∧
+      Obelisk.Substrate.CliffordSign.contrast D D
+            (Obelisk.Substrate.CliffordSign.ludersMap D (↑u : Obelisk.Substrate.CliffordCarrier.Contrast d) +
+              Obelisk.Substrate.CliffordSign.ludersMap D
+                (↑(Obelisk.Substrate.CliffordCarrier.signedAxis u false) :
+                  Obelisk.Substrate.CliffordCarrier.Contrast d)) =
+          Obelisk.Substrate.CliffordSign.contrast D D
+            ((Obelisk.Substrate.CliffordSign.SharpMixture.single u).realize D).map ∧
+        Obelisk.Substrate.CliffordSign.nuclearNorm
+            (Obelisk.Substrate.CliffordSign.contrast D D
+              (Obelisk.Substrate.CliffordSign.ludersMap D (↑u : Obelisk.Substrate.CliffordCarrier.Contrast d) +
+                Obelisk.Substrate.CliffordSign.ludersMap D
+                  (↑(Obelisk.Substrate.CliffordCarrier.signedAxis u false) :
+                    Obelisk.Substrate.CliffordCarrier.Contrast d))) ≤
+          1
+  ```
+- `Obelisk.Substrate.CliffordSign.threshold_crossing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.threshold_crossing.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι} (hD : Obelisk.Substrate.CliffordSign.WordTraceless D)
+    (F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (M : Obelisk.Substrate.CliffordSign.CMat d)
+    {O : Obelisk.Substrate.CliffordSign.CMat d} (hO : O ∈ Matrix.orthogonalGroup (Fin d) ℝ)
+    (h : 1 < Obelisk.Substrate.CliffordSign.pairing O M) :
+    1 < Obelisk.Substrate.CliffordSign.nuclearNorm M ∧
+      (∀ (L : Obelisk.Substrate.CliffordSign.ChannelMap ι),
+          Obelisk.Substrate.CliffordSign.CPTP L →
+            Obelisk.Substrate.CliffordSign.QFactoring D L → Obelisk.Substrate.CliffordSign.contrast D F L ≠ M) ∧
+        ∀ (K : Type) [inst : Fintype K] (m : Obelisk.Substrate.CliffordSign.MeasurePrepare ι K),
+          Obelisk.Substrate.CliffordSign.contrast D F m.map ≠ M
+  ```
+- `Obelisk.Substrate.CliffordSign.orthogonal_crosses` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.orthogonal_crosses {d : ℕ} {M : Obelisk.Substrate.CliffordSign.CMat d}
+    (hM : M ∈ Matrix.orthogonalGroup (Fin d) ℝ) (hd : 2 ≤ d) : 1 < Obelisk.Substrate.CliffordSign.pairing M M
+  ```
+- `Obelisk.Substrate.CliffordSign.planeRotation_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.planeRotation_orthogonal {d : ℕ} {i j : Fin d} (hij : i ≠ j) {c s : ℝ}
+    (hcs : c ^ 2 + s ^ 2 = 1) : Obelisk.Substrate.CliffordSign.planeRotation i j c s ∈ Matrix.orthogonalGroup (Fin d) ℝ
+  ```
+- `Obelisk.Substrate.CliffordSign.braidStep_orthogonal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.braidStep_orthogonal {d : ℕ} {i j : Fin d} (hij : i ≠ j) :
+    Obelisk.Substrate.CliffordSign.braidStep i j ∈ Matrix.orthogonalGroup (Fin d) ℝ
+  ```
+- `Obelisk.Substrate.CliffordSign.planeRotation_not_first_order` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.planeRotation_not_first_order.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] {D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι}
+    (hD : Obelisk.Substrate.CliffordSign.WordTraceless D) (F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι)
+    (hd : 2 ≤ d) {i j : Fin d} (hij : i ≠ j) {c s : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) :
+    1 < Obelisk.Substrate.CliffordSign.nuclearNorm (Obelisk.Substrate.CliffordSign.planeRotation i j c s) ∧
+      (∀ (L : Obelisk.Substrate.CliffordSign.ChannelMap ι),
+          Obelisk.Substrate.CliffordSign.CPTP L →
+            Obelisk.Substrate.CliffordSign.QFactoring D L →
+              Obelisk.Substrate.CliffordSign.contrast D F L ≠ Obelisk.Substrate.CliffordSign.planeRotation i j c s) ∧
+        ∀ (K : Type) [inst : Fintype K] (m : Obelisk.Substrate.CliffordSign.MeasurePrepare ι K),
+          Obelisk.Substrate.CliffordSign.contrast D F m.map ≠ Obelisk.Substrate.CliffordSign.planeRotation i j c s
+  ```
+- `Obelisk.Substrate.CliffordSign.braidStep_not_first_order` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.braidStep_not_first_order.{u} {d : ℕ} {ι : Type u} [Fintype ι] [DecidableEq ι]
+    [Nonempty ι] {D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι}
+    (hD : Obelisk.Substrate.CliffordSign.WordTraceless D) (F : Obelisk.Substrate.CliffordCarrier.BalancedData d ι)
+    (hd : 2 ≤ d) {i j : Fin d} (hij : i ≠ j) :
+    1 < Obelisk.Substrate.CliffordSign.nuclearNorm (Obelisk.Substrate.CliffordSign.braidStep i j) ∧
+      (∀ (L : Obelisk.Substrate.CliffordSign.ChannelMap ι),
+          Obelisk.Substrate.CliffordSign.CPTP L →
+            Obelisk.Substrate.CliffordSign.QFactoring D L →
+              Obelisk.Substrate.CliffordSign.contrast D F L ≠ Obelisk.Substrate.CliffordSign.braidStep i j) ∧
+        ∀ (K : Type) [inst : Fintype K] (m : Obelisk.Substrate.CliffordSign.MeasurePrepare ι K),
+          Obelisk.Substrate.CliffordSign.contrast D F m.map ≠ Obelisk.Substrate.CliffordSign.braidStep i j
+  ```
+- `Obelisk.Substrate.CliffordSign.xor_single_zero_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.xor_single_zero_one :
+    Obelisk.Substrate.CliffordSign.xorMask (Obelisk.Substrate.CliffordSign.singletonMask 0)
+        (Obelisk.Substrate.CliffordSign.singletonMask 1) =
+      Obelisk.Substrate.CliffordSign.fullMask 2
+  ```
+- `Obelisk.Substrate.CliffordSign.two_axis_fermion_transfer` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.two_axis_fermion_transfer.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData 2 ι) (L : Obelisk.Substrate.CliffordSign.ChannelMap ι)
+    (hL : Obelisk.Substrate.CliffordSign.CPTP L) {p : ℝ}
+    (h0 : p ≤ Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.singletonMask 0))
+    (h1 : p ≤ Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.singletonMask 1)) :
+    2 * p - 1 ≤ Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.fullMask 2) ∧
+      4 * (Obelisk.Substrate.CliffordSign.channelSignLaw D F L hL).mass (Obelisk.Substrate.CliffordSign.fullMask 2) =
+          1 - Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.singletonMask 0) -
+              Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.singletonMask 1) +
+            Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.fullMask 2) ∧
+        0 ≤ (Obelisk.Substrate.CliffordSign.channelSignLaw D F L hL).mass (Obelisk.Substrate.CliffordSign.fullMask 2)
+  ```
+- `Obelisk.Substrate.CliffordSign.two_axis_fermion_positive` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.two_axis_fermion_positive.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData 2 ι) (L : Obelisk.Substrate.CliffordSign.ChannelMap ι)
+    (hL : Obelisk.Substrate.CliffordSign.CPTP L) {p : ℝ} (hp : 1 / 2 < p)
+    (h0 : p ≤ Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.singletonMask 0))
+    (h1 : p ≤ Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.singletonMask 1)) :
+    0 < 2 * p - 1 ∧ 0 < Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.fullMask 2)
+  ```
+- `Obelisk.Substrate.CliffordSign.two_axis_fermion_lossless` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.two_axis_fermion_lossless.{u} {ι : Type u} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (D F : Obelisk.Substrate.CliffordCarrier.BalancedData 2 ι) (L : Obelisk.Substrate.CliffordSign.ChannelMap ι)
+    (hL : Obelisk.Substrate.CliffordSign.CPTP L)
+    (h0 : Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.singletonMask 0) = 1)
+    (h1 : Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.singletonMask 1) = 1) :
+    Obelisk.Substrate.CliffordSign.transfer D F L (Obelisk.Substrate.CliffordSign.fullMask 2) = 1 ∧
+      (Obelisk.Substrate.CliffordSign.channelSignLaw D F L hL).mass (Obelisk.Substrate.CliffordSign.fullMask 2) = 0
+  ```
+- `Obelisk.Substrate.CliffordSign.edgeLaw_moments` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.edgeLaw_moments (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
+    Obelisk.Substrate.CliffordSign.moment (Obelisk.Substrate.CliffordSign.edgeLaw p hp0 hp1).mass
+          (Obelisk.Substrate.CliffordSign.singletonMask 0) =
+        p ∧
+      Obelisk.Substrate.CliffordSign.moment (Obelisk.Substrate.CliffordSign.edgeLaw p hp0 hp1).mass
+            (Obelisk.Substrate.CliffordSign.singletonMask 1) =
+          p ∧
+        Obelisk.Substrate.CliffordSign.moment (Obelisk.Substrate.CliffordSign.edgeLaw p hp0 hp1).mass
+            (Obelisk.Substrate.CliffordSign.fullMask 2) =
+          2 * p - 1
+  ```
+- `Obelisk.Substrate.CliffordSign.two_axis_fermion_sharp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.two_axis_fermion_sharp (p : ℝ) (hp0 : 0 ≤ p) (hp1 : p ≤ 1) :
+    have D := Obelisk.Substrate.CliffordCarrier.Cube.balancedCube 2;
+    Obelisk.Substrate.CliffordSign.CPTP
+        (Obelisk.Substrate.CliffordSign.multiplier D D (Obelisk.Substrate.CliffordSign.edgeLaw p hp0 hp1)) ∧
+      Obelisk.Substrate.CliffordSign.transfer D D
+            (Obelisk.Substrate.CliffordSign.multiplier D D (Obelisk.Substrate.CliffordSign.edgeLaw p hp0 hp1))
+            (Obelisk.Substrate.CliffordSign.singletonMask 0) =
+          p ∧
+        Obelisk.Substrate.CliffordSign.transfer D D
+              (Obelisk.Substrate.CliffordSign.multiplier D D (Obelisk.Substrate.CliffordSign.edgeLaw p hp0 hp1))
+              (Obelisk.Substrate.CliffordSign.singletonMask 1) =
+            p ∧
+          Obelisk.Substrate.CliffordSign.transfer D D
+              (Obelisk.Substrate.CliffordSign.multiplier D D (Obelisk.Substrate.CliffordSign.edgeLaw p hp0 hp1))
+              (Obelisk.Substrate.CliffordSign.fullMask 2) =
+            2 * p - 1
+  ```
+- `Obelisk.Substrate.CliffordSign.transfer_full_cube` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.transfer_full_cube
+    (L : Obelisk.Substrate.CliffordSign.ChannelMap (Obelisk.Substrate.CliffordCarrier.Cube.Index 2)) :
+    Obelisk.Substrate.CliffordSign.transfer (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube 2)
+        (Obelisk.Substrate.CliffordCarrier.Cube.balancedCube 2) L (Obelisk.Substrate.CliffordSign.fullMask 2) =
+      1 / 4 *
+        Obelisk.Substrate.CliffordCarrier.tr
+          (Obelisk.Substrate.CliffordSign.W₁₂ *
+            (L :
+                Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index 2) →
+                  Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index 2))
+              Obelisk.Substrate.CliffordSign.W₁₂)
+  ```
+- `Obelisk.Substrate.CliffordSign.q8_fermion_necessity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordSign.q8_fermion_necessity
+    (L : Obelisk.Substrate.CliffordSign.ChannelMap (Obelisk.Substrate.CliffordCarrier.Cube.Index 2))
+    (hL : Obelisk.Substrate.CliffordSign.CPTP L) {p : ℝ} (hp : 1 / 2 < p)
+    (h0 :
+      p ≤
+        1 / 4 *
+          Obelisk.Substrate.CliffordCarrier.tr
+            (Obelisk.Substrate.CliffordSign.Γ 0 *
+              (L :
+                  Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index 2) →
+                    Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index 2))
+                (Obelisk.Substrate.CliffordSign.Γ 0)))
+    (h1 :
+      p ≤
+        1 / 4 *
+          Obelisk.Substrate.CliffordCarrier.tr
+            (Obelisk.Substrate.CliffordSign.Γ 1 *
+              (L :
+                  Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index 2) →
+                    Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index 2))
+                (Obelisk.Substrate.CliffordSign.Γ 1))) :
+    2 * p - 1 ≤
+        1 / 4 *
+          Obelisk.Substrate.CliffordCarrier.tr
+            (Obelisk.Substrate.CliffordSign.W₁₂ *
+              (L :
+                  Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index 2) →
+                    Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index 2))
+                Obelisk.Substrate.CliffordSign.W₁₂) ∧
+      0 < 2 * p - 1 ∧
+        (p = 1 →
+          1 / 4 *
+              Obelisk.Substrate.CliffordCarrier.tr
+                (Obelisk.Substrate.CliffordSign.W₁₂ *
+                  (L :
+                      Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index 2) →
+                        Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index 2))
+                    Obelisk.Substrate.CliffordSign.W₁₂) =
+            1)
   ```

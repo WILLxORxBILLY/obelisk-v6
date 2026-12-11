@@ -84,7 +84,12 @@ EXTERNAL_KIND = {
     "ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement": "cited",
     "ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi": "cited",
     "ObeliskV6.Analysis.Information.EquilibriumCited.PointwiseClausius": "cited",
+    "ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo": "cited",
+    "ObeliskV6.Analysis.LadderBound.QuillenPolynomial": "cited",
+    "ObeliskV6.Analysis.LadderBound.SqOneImage": "cited",
+    "ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo": "cited",
     "ObeliskV6.Analysis.Memory.SpiralCited.GeneratorSector": "cited",
+    "ObeliskV6.Bridges.MirrorBoundaryCount.MinimalBoundaryClassification": "cited",
     "ObeliskV6.Forms.GodelBridge.RobinsonHard": "cited",
 }
 
@@ -93,9 +98,12 @@ EXTERNAL_PAT = re.compile(
     r"Cited\.[\w.]+"
     r"|Analysis\.Bethe\.NarangPerkins45"
     r"|Analysis\.Information\.EquilibriumCited\.[\w.]+"
+    r"|Analysis\.LadderBound\.(?:BocksteinExponentTwo|QuillenPolynomial|SqOneImage)"
+    r"|Analysis\.LadderBoundDischarge\.IntegralExponentTwo"
     r"|Analysis\.Memory\.SpiralCited\.[\w.]+"
     r"|Analysis\.Memory\.DesignGap\.(?:CentralEnvelope|ExteriorBank)"
     r"|Analysis\.Memory\.ReversibleArchitecture\.GateClassification"
+    r"|Bridges\.MirrorBoundaryCount\.MinimalBoundaryClassification"
     r"|Forms\.GodelBridge\.RobinsonHard"
     r")"
 )
