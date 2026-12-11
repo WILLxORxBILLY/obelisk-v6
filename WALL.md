@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 10731 theorems, 5577 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 10815 theorems, 5603 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -29,7 +29,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2327 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4436 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2380 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2464 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -97158,4 +97158,920 @@ Definitions locked: `contrast`, `V`, `weight`, `mixture`.
   ```lean
   ObeliskV6.Analysis.Memory.HadamardSix.holdsAt :
     ObeliskV6.Analysis.Memory.HadamardRounding.HoldsAt (3 - 4 * √3 / 3) ObeliskV6.Analysis.Memory.HadamardSix.V
+  ```
+
+### ObeliskV6.Analysis.Games.MixedFluxMultiplicity
+`ObeliskV6/Analysis/Games/MixedFluxMultiplicity.lean`
+Definitions locked: `ElemAb2`, `NormalizedCocycle3`, `alpha`, `gamma`, `B`, `rad`, `ProjRep`, `IsIrreducible`, `tensorRep`, `IntertwinerSpace`, `EndSpace`, `projChar`, `reynoldsProj`, `centralScalar`, `AltTrilinear`, `sliceMap`, `radT`, `radOn`, `rankHalf`, `hodgeCoeff`, `n6Form`, `pm1`, `n6Cocycle`, `n6BForm`, `n6_triples_m2`, `n6_triples_m4`.
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.elemAb2_add_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.elemAb2_add_self {n : ℕ}
+    (x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) : x + x = 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.card_elemAb2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.card_elemAb2 (n : ℕ) :
+    Fintype.card (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) = 2 ^ n
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.zmod2_eq_zero_or_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.zmod2_eq_zero_or_one (x : ZMod 2) : x = 0 ∨ x = 1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3.ω_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3.ω_ne_zero {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (a b d : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) : c.ω a b d ≠ 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3.star_eq_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3.star_eq_inv {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (a b d : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) : star (c.ω a b d) = (c.ω a b d)⁻¹
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha_ne_zero {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c g x y ≠ 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma_ne_zero {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g h x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma c g h x ≠ 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_ne_zero {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x y ≠ 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha_unit_mod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha_unit_mod {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c g x y *
+        star (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c g x y) =
+      1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma_unit_mod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma_unit_mod {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g h x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma c g h x *
+        star (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma c g h x) =
+      1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha_star_eq_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha_star_eq_inv {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    star (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c g x y) =
+      (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c g x y)⁻¹
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma_star_eq_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma_star_eq_inv {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g h x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    star (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma c g h x) =
+      (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma c g h x)⁻¹
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma_zero {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma c g h 0 = 1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha_cocycle {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x y z : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c g y z *
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c g x (y + z) =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c g (x + y) z *
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c g x y
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma_tensor_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma_tensor_cocycle {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g h x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma c g h x *
+            ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma c g h y *
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c g x y *
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c h x y =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma c g h (x + y) *
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c (g + h) x y
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_alt_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_alt_self {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x x = 1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_antisymm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_antisymm {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x y =
+      (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g y x)⁻¹
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_bimult_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_bimult_right {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x y z : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x (y + z) =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x y * ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x z
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_sq_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_sq_one {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x y ^ 2 = 1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_eq_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_eq_inv {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x y)⁻¹ =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x y
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_symm {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g y x = ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x y
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_bimult_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_bimult_left {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g x y z : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g (x + y) z =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x z * ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g y z
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_trilinear_flux` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_trilinear_flux {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g h x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c (g + h) x y =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g x y * ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c h x y
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_self_flux` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_self_flux {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g g y = 1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.mem_rad_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.mem_rad_iff {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g z : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    z ∈ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g ↔
+      ∀ (y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n),
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g z y = 1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad_inter_le_rad_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad_inter_le_rad_add {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g ⊓ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c h ≤
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c (g + h)
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep.unitary_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep.unitary_left {n : ℕ}
+    {c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n}
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (ρ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι)
+    (x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) : (ρ.U x).conjTranspose * ρ.U x = 1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep.comm_of_B_eq_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep.comm_of_B_eq_one {n : ℕ}
+    {c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n}
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (ρ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι)
+    (z y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n)
+    (hB : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B c g z y = 1) : ρ.U z * ρ.U y = ρ.U y * ρ.U z
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.irred_central_scalar` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.irred_central_scalar {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (ρ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι)
+    (hIrr : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c ρ)
+    (z : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n)
+    (hz : z ∈ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g) : ∃ (lam : ℂ), lam * star lam = 1 ∧ ρ.U z = lam • 1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.kron_conjTranspose` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.kron_conjTranspose {ι₁ ι₂ : Type} [Fintype ι₁] [Fintype ι₂]
+    (A : Matrix ι₁ ι₁ ℂ) (B : Matrix ι₂ ι₂ ℂ) :
+    (Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) A B).conjTranspose =
+      Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) A.conjTranspose B.conjTranspose
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.kron_mul_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.kron_mul_mul {ι₁ ι₂ : Type} [Fintype ι₁] [Fintype ι₂]
+    (A₁ A₂ : Matrix ι₁ ι₁ ℂ) (B₁ B₂ : Matrix ι₂ ι₂ ℂ) :
+    Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) (A₁ * A₂) (B₁ * B₂) =
+      Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) A₁ B₁ * Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) A₂ B₂
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.kron_one_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.kron_one_one {ι₁ ι₂ : Type} [Fintype ι₁] [DecidableEq ι₁] [Fintype ι₂]
+    [DecidableEq ι₂] : Matrix.kroneckerMap (fun (x1 x2 : ℂ) => x1 * x2) 1 1 = 1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar_eq_zero_of_not_mem_rad` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar_eq_zero_of_not_mem_rad {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (ρ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι)
+    (x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n)
+    (hx : x ∉ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar c ρ x = 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar_on_rad` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar_on_rad {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (ρ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι)
+    (hIrr : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c ρ)
+    (x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n)
+    (hx : x ∈ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g) :
+    ∃ (lam : ℂ),
+      lam * star lam = 1 ∧
+        ρ.U x = lam • 1 ∧ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar c ρ x = (↑(Fintype.card ι) : ℂ) * lam
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.reynoldsProj_shift` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.reynoldsProj_shift {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι₁ ι₂ : Type} [Fintype ι₁] [DecidableEq ι₁]
+    [Nonempty ι₁] [Fintype ι₂] [DecidableEq ι₂] [Nonempty ι₂]
+    (ρ₁ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι₁)
+    (ρ₂ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι₂)
+    (y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) (M : Matrix ι₁ ι₂ ℂ) :
+    ρ₁.U y * (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.reynoldsProj c ρ₁ ρ₂ : Matrix ι₁ ι₂ ℂ → Matrix ι₁ ι₂ ℂ) M *
+        (ρ₂.U y).conjTranspose =
+      (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.reynoldsProj c ρ₁ ρ₂ : Matrix ι₁ ι₂ ℂ → Matrix ι₁ ι₂ ℂ) M
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.mem_range_reynoldsProj_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.mem_range_reynoldsProj_iff {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι₁ ι₂ : Type} [Fintype ι₁] [DecidableEq ι₁]
+    [Nonempty ι₁] [Fintype ι₂] [DecidableEq ι₂] [Nonempty ι₂]
+    (ρ₁ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι₁)
+    (ρ₂ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι₂) (M : Matrix ι₁ ι₂ ℂ) :
+    M ∈ (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.reynoldsProj c ρ₁ ρ₂).range ↔
+      M ∈ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IntertwinerSpace c ρ₁ ρ₂
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.reynoldsProj_idempotent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.reynoldsProj_idempotent {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι₁ ι₂ : Type} [Fintype ι₁] [DecidableEq ι₁]
+    [Nonempty ι₁] [Fintype ι₂] [DecidableEq ι₂] [Nonempty ι₂]
+    (ρ₁ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι₁)
+    (ρ₂ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι₂) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.reynoldsProj c ρ₁ ρ₂ ∘ₗ
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.reynoldsProj c ρ₁ ρ₂ =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.reynoldsProj c ρ₁ ρ₂
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.trace_idempotent_eq_finrank_range` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.trace_idempotent_eq_finrank_range.{u_1} {V : Type u_1} [AddCommGroup V]
+    [Module ℂ V] [FiniteDimensional ℂ V] (P : V →ₗ[ℂ] V) (hP : P ∘ₗ P = P) :
+    (LinearMap.trace ℂ V : (V →ₗ[ℂ] V) → ℂ) P = (↑(Module.finrank ℂ ↥P.range) : ℂ)
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.trace_reynoldsProj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.trace_reynoldsProj {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι₁ ι₂ : Type} [Fintype ι₁] [DecidableEq ι₁]
+    [Nonempty ι₁] [Fintype ι₂] [DecidableEq ι₂] [Nonempty ι₂]
+    (ρ₁ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι₁)
+    (ρ₂ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι₂) :
+    (LinearMap.trace ℂ (Matrix ι₁ ι₂ ℂ) : (Matrix ι₁ ι₂ ℂ →ₗ[ℂ] Matrix ι₁ ι₂ ℂ) → ℂ)
+        (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.reynoldsProj c ρ₁ ρ₂) =
+      (2 ^ n)⁻¹ *
+        ∑ x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n,
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar c ρ₁ x *
+            star (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar c ρ₂ x)
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.finrank_intertwiner_eq_char_inner` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.finrank_intertwiner_eq_char_inner {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι₁ ι₂ : Type} [Fintype ι₁] [DecidableEq ι₁]
+    [Nonempty ι₁] [Fintype ι₂] [DecidableEq ι₂] [Nonempty ι₂]
+    (ρ₁ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι₁)
+    (ρ₂ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι₂) :
+    (↑(Module.finrank ℂ ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IntertwinerSpace c ρ₁ ρ₂)) : ℂ) =
+      (2 ^ n)⁻¹ *
+        ∑ x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n,
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar c ρ₁ x *
+            star (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar c ρ₂ x)
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.irred_card_sq_mul_rad` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.irred_card_sq_mul_rad {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (ρ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι)
+    (hIrr : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c ρ) :
+    Fintype.card ι ^ 2 * Fintype.card ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g) = 2 ^ n
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.card_submodule_zmod2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.card_submodule_zmod2 {n : ℕ}
+    (S : Submodule (ZMod 2) (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n)) [Fintype ↥S] :
+    Fintype.card ↥S = 2 ^ Module.finrank (ZMod 2) ↥S
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.card_rad_eq_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.card_rad_eq_pow {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    (g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n)
+    [Fintype ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g)] :
+    Fintype.card ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g) =
+      2 ^ Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g)
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.fin_char_sum_dichotomy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.fin_char_sum_dichotomy.{u_1} {G : Type u_1} [AddCommGroup G] [Fintype G]
+    [DecidableEq G] (ξ : G → ℂ) (h0 : ξ 0 = 1) (hmul : ∀ (x y : G), ξ (x + y) = ξ x * ξ y) :
+    ∑ x : G, ξ x = if ∀ (x : G), ξ x = 1 then (↑(Fintype.card G) : ℂ) else 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar_tensorRep` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar_tensorRep {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι₁ ι₂ : Type} [Fintype ι₁] [DecidableEq ι₁]
+    [Nonempty ι₁] [Fintype ι₂] [DecidableEq ι₂] [Nonempty ι₂]
+    (ρ₁ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι₁)
+    (ρ₂ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c h ι₂)
+    (x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar c
+        (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.tensorRep c ρ₁ ρ₂) x =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma c g h x *
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar c ρ₁ x *
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.projChar c ρ₂ x
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar_unit {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (ρ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι)
+    (hIrr : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c ρ)
+    (x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n)
+    (hx : x ∈ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar c ρ hIrr x hx *
+        star (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar c ρ hIrr x hx) =
+      1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar_spec` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar_spec {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (ρ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι)
+    (hIrr : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c ρ)
+    (x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n)
+    (hx : x ∈ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g) :
+    ρ.U x = ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar c ρ hIrr x hx • 1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar_zero {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (ρ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι)
+    (hIrr : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c ρ)
+    (h0 : 0 ∈ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar c ρ hIrr 0 h0 = 1
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar_mul {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ι : Type} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (ρ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ι)
+    (hIrr : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c ρ)
+    {u v : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n}
+    (hu : u ∈ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g)
+    (hv : v ∈ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g)
+    (huv : u + v ∈ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar c ρ hIrr (u + v) huv =
+      (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.alpha c g u v)⁻¹ *
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar c ρ hIrr u hu *
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar c ρ hIrr v hv
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.mixed_flux_multiplicity_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.mixed_flux_multiplicity_law {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ιa ιb ιd : Type} [Fintype ιa] [DecidableEq ιa]
+    [Nonempty ιa] [Fintype ιb] [DecidableEq ιb] [Nonempty ιb] [Fintype ιd] [DecidableEq ιd] [Nonempty ιd]
+    (a : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ιa)
+    (b : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c h ιb)
+    (d : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c (g + h) ιd)
+    (ha : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c a)
+    (hb : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c b)
+    (hd : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c d) (rg rh rk : ℕ)
+    (hca : Fintype.card ιa = 2 ^ rg) (hcb : Fintype.card ιb = 2 ^ rh) (hcd : Fintype.card ιd = 2 ^ rk) :
+    let S :=
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g ⊓ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c h;
+    have x := Fintype.ofFinite ↥S;
+    have ℓ := Module.finrank (ZMod 2) ↥S;
+    have ξ := fun (x : ↥S) =>
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.gamma c g h
+              (↑x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) *
+            ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar c a ha
+              (↑x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) ⋯ *
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar c b hb
+            (↑x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) ⋯ *
+        star
+          (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.centralScalar c d hd
+            (↑x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) ⋯);
+    ((∀ (x : ↥S), ξ x = 1) →
+        n ≤ rg + rh + rk + ℓ ∧
+          Module.finrank ℂ
+              ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IntertwinerSpace c
+                  (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.tensorRep c a b) d) =
+            2 ^ (rg + rh + rk + ℓ - n)) ∧
+      ((¬∀ (x : ↥S), ξ x = 1) →
+        Module.finrank ℂ
+            ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IntertwinerSpace c
+                (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.tensorRep c a b) d) =
+          0)
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.mixed_flux_end_dim_and_summands` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.mixed_flux_end_dim_and_summands {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ιa ιb : Type} [Fintype ιa] [DecidableEq ιa]
+    [Nonempty ιa] [Fintype ιb] [DecidableEq ιb] [Nonempty ιb]
+    (a : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ιa)
+    (b : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c h ιb)
+    (ha : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c a)
+    (hb : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c b) (rg rh rk : ℕ)
+    (hca : Fintype.card ιa = 2 ^ rg) (hcb : Fintype.card ιb = 2 ^ rh)
+    (hrk : (2 ^ rk) ^ 2 * Fintype.card ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c (g + h)) = 2 ^ n) :
+    have S :=
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g ⊓ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c h;
+    have x := Fintype.ofFinite ↥S;
+    have ℓ := Module.finrank (ZMod 2) ↥S;
+    n ≤ 2 * rg + 2 * rh + ℓ ∧
+      2 * rk + ℓ ≤ n ∧
+        Module.finrank ℂ
+              ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.EndSpace c
+                  (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.tensorRep c a b)) =
+            2 ^ (2 * rg + 2 * rh + ℓ - n) ∧
+          have m := 2 ^ (rg + rh + rk + ℓ - n);
+          have L := 2 ^ (n - 2 * rk - ℓ);
+          n ≤ rg + rh + rk + ℓ →
+            L * m * 2 ^ rk = 2 ^ rg * 2 ^ rh ∧
+              L * m ^ 2 =
+                Module.finrank ℂ
+                  ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.EndSpace c
+                      (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.tensorRep c a b))
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.same_flux_multiplicity_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.same_flux_multiplicity_one {n : ℕ}
+    (c : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.NormalizedCocycle3 n)
+    {g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n} {ιa ιb : Type} [Fintype ιa] [DecidableEq ιa]
+    [Nonempty ιa] [Fintype ιb] [DecidableEq ιb] [Nonempty ιb]
+    (a : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ιa)
+    (b : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep c g ιb)
+    (ha : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c a)
+    (hb : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible c b) (rg : ℕ) (hca : Fintype.card ιa = 2 ^ rg)
+    (hcb : Fintype.card ιb = 2 ^ rg) :
+    have S :=
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g ⊓ ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g;
+    have x := Fintype.ofFinite ↥S;
+    have ℓ := Module.finrank (ZMod 2) ↥S;
+    rg + rg + 0 + ℓ = n ∧
+      2 ^ (rg + rg + 0 + ℓ - n) = 1 ∧
+        Module.finrank ℂ
+            ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.EndSpace c
+                (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.tensorRep c a b)) =
+          2 ^ (2 * rg)
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.alt_13` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.alt_13 {n : ℕ}
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n)
+    (g x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) : T.T g x g = 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.skew_23` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.skew_23 {n : ℕ}
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n)
+    (g x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) : T.T g x y = T.T g y x
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.skew_12` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.skew_12 {n : ℕ}
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n)
+    (g h y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) : T.T g h y = T.T h g y
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.mem_radT_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.mem_radT_iff {n : ℕ}
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n)
+    (g x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    x ∈ T.radT g ↔ ∀ (y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n), T.T g x y = 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.g_mem_radT` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.g_mem_radT {n : ℕ}
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n)
+    (g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) : g ∈ T.radT g
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.radT_inter_le_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.radT_inter_le_add {n : ℕ}
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n)
+    (g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) : T.radT g ⊓ T.radT h ≤ T.radT (g + h)
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.ker_sliceMap_eq_radT` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.ker_sliceMap_eq_radT {n : ℕ}
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n)
+    (g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) : (T.sliceMap g).ker = T.radT g
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.exists_symplectic_rank_of_altBilin` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.exists_symplectic_rank_of_altBilin {n : ℕ}
+    (B :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n →
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n → ZMod 2)
+    (hadd1 : ∀ (x₁ x₂ y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n), B (x₁ + x₂) y = B x₁ y + B x₂ y)
+    (hadd2 : ∀ (x y₁ y₂ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n), B x (y₁ + y₂) = B x y₁ + B x y₂)
+    (halt : ∀ (x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n), B x x = 0) (d : ℕ)
+    (V : Submodule (ZMod 2) (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n)) :
+    Module.finrank (ZMod 2) ↥V = d →
+      ∃ (r : ℕ),
+        Module.finrank (ZMod 2) ↥V =
+          2 * r + Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.radOn B hadd1 V)
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.sliceMap_rank_even` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.sliceMap_rank_even {n : ℕ}
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n)
+    (g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    ∃ (r : ℕ), Module.finrank (ZMod 2) ↥(T.sliceMap g).range = 2 * r ∧ 2 * r + Module.finrank (ZMod 2) ↥(T.radT g) = n
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.rankHalf_spec` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.rankHalf_spec {n : ℕ}
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n)
+    (g : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    Module.finrank (ZMod 2) ↥(T.sliceMap g).range = 2 * T.rankHalf g ∧
+      2 * T.rankHalf g + Module.finrank (ZMod 2) ↥(T.radT g) = n
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.rankHalf_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.rankHalf_zero {n : ℕ}
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n) : T.rankHalf 0 = 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.eq_of_radT_eq_codim_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.eq_of_radT_eq_codim_two {n : ℕ}
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n)
+    (g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) (hgh : T.radT g = T.radT h) (hrg : T.rankHalf g = 1)
+    (hrh : T.rankHalf h = 1) (x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) : T.T g x y = T.T h x y
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.multExp_le_zero_of_n_le_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.multExp_le_zero_of_n_le_four {n : ℕ} (hn : n ≤ 4)
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear n)
+    (g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 n) :
+    T.rankHalf g + T.rankHalf h + T.rankHalf (g + h) + Module.finrank (ZMod 2) ↥(T.radT g ⊓ T.radT h) ≤ n
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.hodgeCoeff_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.hodgeCoeff_self
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear 5) (a : Fin 5) : T.hodgeCoeff a a = 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.hodgeCoeff_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.hodgeCoeff_symm
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear 5) (a b : Fin 5) :
+    T.hodgeCoeff a b = T.hodgeCoeff b a
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.exists_ker_hodge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.exists_ker_hodge
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear 5) :
+    ∃ (v₀ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 5),
+      v₀ ≠ 0 ∧ ∀ (a : Fin 5), ∑ b : Fin 5, T.hodgeCoeff a b * v₀ b = 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.exists_vanishing_hyperplane_five` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.exists_vanishing_hyperplane_five
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear 5) :
+    ∃ (v₀ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 5),
+      v₀ ≠ 0 ∧
+        ∀ (x y z : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 5),
+          ∑ i : Fin 5, v₀ i * x i = 0 → ∑ i : Fin 5, v₀ i * y i = 0 → ∑ i : Fin 5, v₀ i * z i = 0 → T.T x y z = 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.multExp_le_zero_of_n_eq_five` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear.multExp_le_zero_of_n_eq_five
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear 5)
+    (g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 5) :
+    T.rankHalf g + T.rankHalf h + T.rankHalf (g + h) + Module.finrank (ZMod 2) ↥(T.radT g ⊓ T.radT h) ≤ 5
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form_cocycle (triples : List (Fin 6 × Fin 6 × Fin 6))
+    (a b d e : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples b d e +
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples a (b + d) e +
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples a b d =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples (a + b) d e +
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples a b (d + e)
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.pm1_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.pm1_add (x y : ZMod 2) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.pm1 (x + y) =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.pm1 x * ObeliskV6.Analysis.Games.MixedFluxMultiplicity.pm1 y
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_n6Cocycle_eq_one_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B_n6Cocycle_eq_one_iff (triples : List (Fin 6 × Fin 6 × Fin 6))
+    (g x y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.B (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle triples) g
+          x y =
+        1 ↔
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm triples g x y = 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form_add_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form_add_right (triples : List (Fin 6 × Fin 6 × Fin 6))
+    (a b d₁ d₂ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples a b (d₁ + d₂) =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples a b d₁ +
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples a b d₂
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form_add_mid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form_add_mid (triples : List (Fin 6 × Fin 6 × Fin 6))
+    (a b₁ b₂ d : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples a (b₁ + b₂) d =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples a b₁ d +
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples a b₂ d
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form_add_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form_add_left (triples : List (Fin 6 × Fin 6 × Fin 6))
+    (a₁ a₂ b d : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples (a₁ + a₂) b d =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples a₁ b d +
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Form triples a₂ b d
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm_add_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm_add_right (triples : List (Fin 6 × Fin 6 × Fin 6))
+    (g x y₁ y₂ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm triples g x (y₁ + y₂) =
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm triples g x y₁ +
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm triples g x y₂
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm_zero_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm_zero_right (triples : List (Fin 6 × Fin 6 × Fin 6))
+    (g x : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6) :
+    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm triples g x 0 = 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm_eq_zero_forall_iff_basis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm_eq_zero_forall_iff_basis (triples : List (Fin 6 × Fin 6 × Fin 6))
+    (g z : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6) :
+    (∀ (y : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6),
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm triples g z y = 0) ↔
+      ∀ (i : Fin 6), ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6BForm triples g z (Pi.single i 1) = 0
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad_n6_m2_common` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad_n6_m2_common :
+    have c :=
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m2;
+    have g := Pi.single 0 1;
+    have h := Pi.single 1 1;
+    Fintype.card ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g) = 4 ∧
+      Fintype.card ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c h) = 16 ∧
+        Fintype.card ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c (g + h)) = 4 ∧
+          Fintype.card
+              ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g ⊓
+                  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c h) =
+            4
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad_n6_m4_common` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad_n6_m4_common :
+    have c :=
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m4;
+    have g := Pi.single 0 1;
+    have h := Pi.single 1 1;
+    Fintype.card ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g) = 4 ∧
+      Fintype.card ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c h) = 4 ∧
+        Fintype.card ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c (g + h)) = 4 ∧
+          Fintype.card
+              ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c g ⊓
+                  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.rad c h) =
+            4
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_witness_m2_end_dim` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_witness_m2_end_dim {ιa ιb : Type} [Fintype ιa] [DecidableEq ιa]
+    [Nonempty ιa] [Fintype ιb] [DecidableEq ιb] [Nonempty ιb]
+    (a :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep
+        (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m2)
+        (Pi.single 0 1) ιa)
+    (b :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep
+        (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m2)
+        (Pi.single 1 1) ιb)
+    (ha :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible
+        (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m2)
+        a)
+    (hb :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible
+        (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m2)
+        b) :
+    Fintype.card ιa = 4 ∧
+      Fintype.card ιb = 2 ∧
+        Module.finrank ℂ
+            ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.EndSpace
+                (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+                  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m2)
+                (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.tensorRep
+                  (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+                    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m2)
+                  a b)) =
+          4
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_witness_m4_end_dim` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_witness_m4_end_dim {ιa ιb : Type} [Fintype ιa] [DecidableEq ιa]
+    [Nonempty ιa] [Fintype ιb] [DecidableEq ιb] [Nonempty ιb]
+    (a :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep
+        (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m4)
+        (Pi.single 0 1) ιa)
+    (b :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep
+        (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m4)
+        (Pi.single 1 1) ιb)
+    (ha :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible
+        (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m4)
+        a)
+    (hb :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible
+        (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+          ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m4)
+        b) :
+    Fintype.card ιa = 4 ∧
+      Fintype.card ιb = 4 ∧
+        Module.finrank ℂ
+            ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.EndSpace
+                (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+                  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m4)
+                (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.tensorRep
+                  (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6Cocycle
+                    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.n6_triples_m4)
+                  a b)) =
+          16
+  ```
+- `ObeliskV6.Analysis.Games.MixedFluxMultiplicity.conditional_stability_fifteen_primitives` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.conditional_stability_fifteen_primitives (ε : ℝ) (hε : 0 ≤ ε)
+    (hlt : ε < 1 / 135) : 8 / 9 < 1 - 15 * ε
   ```

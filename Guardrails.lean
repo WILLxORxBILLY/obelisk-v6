@@ -154,6 +154,7 @@ import Guardrails.ObeliskV6.Analysis.Games.CubicEntropy
 import Guardrails.ObeliskV6.Analysis.Games.IsingBoundary
 import Guardrails.ObeliskV6.Analysis.Games.Kelly
 import Guardrails.ObeliskV6.Analysis.Games.MajorityKelly
+import Guardrails.ObeliskV6.Analysis.Games.MixedFluxMultiplicity
 import Guardrails.ObeliskV6.Analysis.Games.ParityFit
 import Guardrails.ObeliskV6.Analysis.Games.ParityWyner
 import Guardrails.ObeliskV6.Analysis.Games.ParityWynerTangent
