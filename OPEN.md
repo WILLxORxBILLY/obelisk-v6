@@ -655,6 +655,27 @@ says the same.
   (then "compact" follows from "preserves the closed region and fixes the unit"). The
   equivalence with the parallelogram law for `N²`, and the converse, are not in Lean either.
 
+- **Tunnelling and transport: transmits or tunnels is the stratum of the holonomy.** Proved:
+  `Analysis.Tunnelling` (`stepForm_det`: band, band edge and gap are the definite, degenerate and
+  indefinite strata of the step's own form; `barrierForm_remainder`: the band edge is the cone of
+  `ρ − hω`; `transmission`, `refl_ratio`, `gap_law`, `edge_law`, `interior_bounded`: one Chebyshev
+  law `R/T = V²U_{N−1}(tr M/2)²/(4s²)`; `gap_distance_rate`, `gap_rate`: `η_N/N → 2κ`;
+  `neg_log_bounds`: `η − 2 log 2 < −log T < η`); `Analysis.TunnellingHolonomy`
+  (`transmission_general`, `lead_pairing`, `inv_trans_cosh`: `1/T = (1 + cosh d)/2` with `cosh d`
+  the Lorentz pairing of the lead's form and its image; `resonance_iff`: `T = 1` exactly when
+  `Q_P ∝ Q_L`; `chain_law`, `chain_gap`: `R/T` of `N` links is `U_{N−1}(tr H/2)²` times one link's;
+  `triangle_trace`, `square_stratum`, `square_rapidity`: the triangle is interior, the square
+  exterior with rate `2|log x|` per loop); `Bridges.LosslessHolonomy` (core, `ℚ(i)`:
+  `lossless_iff`: keeping the exterior current form `Z` is `SU(1,1)`; `transmission`,
+  `inv_trans_cosh`, `resonance_iff`: resonance is fixing the centre; `trace_real`: keeping any
+  invertible form forces a real trace; `square_lossless_real`: a lossless complex square has `x`
+  real or `|x|² = 1`). **Next:** (1) run the scattering statements through `engine/seam/`'s
+  controls (gauge/coboundary invariance, `T_L = T_R` null), as AGENTS.md asks for scattering
+  statements about the sandwich; (2) prove `η = d` as a statement about `HilbertDisk.hilbert`
+  (now it is the Lorentz pairing `cosh d`, with `hilbert = 2d` by convention); (3) with the GR lane
+  (handed over 10 Dec): whether `2|log x|` per crossing square is the area per crossing word, and
+  whether the value `2 log 2` (`x = 2`) of `EntanglementEquilibrium` is forced.
+
 ## Games between the two fields
 
 Proved (`Obelisk/Readings/Games/`, core only):
