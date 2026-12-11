@@ -1,4 +1,5 @@
 import Mathlib
+import ObeliskV6.Forms.PortCrossRatio
 
 /-!
 # The projective cross-ratio
@@ -75,5 +76,15 @@ lemma twoPortInvariant_moebius (α β γ δ a b c d : ℝ)
       (moebius α β γ δ c) (moebius α β γ δ d) = twoPortInvariant a b c d := by
   unfold twoPortInvariant
   rw [crossRatio_moebius α β γ δ a b c d hdet hden hcr]
+
+/-- On the affine chart `(x, 1)` over `ℚ`, the real cross-ratio coincides with the homogeneous
+port cross-ratio `ObeliskV6.Forms.PortCrossRatio.crossRatio`. -/
+theorem crossRatio_rat_affine (a b c d : ℚ) :
+    crossRatio (a : ℝ) (b : ℝ) (c : ℝ) (d : ℝ) =
+      (ObeliskV6.Forms.PortCrossRatio.crossRatio (a, 1) (b, 1) (c, 1) (d, 1) : ℝ) := by
+  simp only [crossRatio, ObeliskV6.Forms.PortCrossRatio.crossRatio,
+    ObeliskV6.Forms.HarmonicQuadruple.bracket]
+  push_cast
+  ring
 
 end Obelisk.Projective

@@ -99,3 +99,17 @@ info: Obelisk.Projective.twoPortInvariant_moebius (α β γ δ a b c d : ℝ) (h
 -/
 #guard_msgs in
 #check Obelisk.Projective.twoPortInvariant_moebius
+
+/--
+info: 'Obelisk.Projective.crossRatio_rat_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Projective.crossRatio_rat_affine
+
+/--
+info: Obelisk.Projective.crossRatio_rat_affine (a b c d : ℚ) :
+  Obelisk.Projective.crossRatio (↑a : ℝ) (↑b : ℝ) (↑c : ℝ) (↑d : ℝ) =
+    (↑(ObeliskV6.Forms.PortCrossRatio.crossRatio (a, 1) (b, 1) (c, 1) (d, 1)) : ℝ)
+-/
+#guard_msgs in
+#check Obelisk.Projective.crossRatio_rat_affine

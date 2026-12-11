@@ -127,6 +127,8 @@ Guardrails/ObeliskV6/Analysis/Information/EntropicOrder.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/EntropicOrder.lean	ObeliskV6/Analysis/Information/EntropicOrder.lean
 Guardrails/ObeliskV6/Analysis/Information/EquilibriumCited.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/EquilibriumCited.lean	ObeliskV6/Analysis/Information/EquilibriumCited.lean
+Guardrails/ObeliskV6/Analysis/Information/ExpectedCrossingCount.lean	Guardrails.lean
+Guardrails/ObeliskV6/Analysis/Information/ExpectedCrossingCount.lean	ObeliskV6/Analysis/Information/ExpectedCrossingCount.lean
 Guardrails/ObeliskV6/Analysis/Information/FaithfulOneBit.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/FaithfulOneBit.lean	ObeliskV6/Analysis/Information/FaithfulOneBit.lean
 Guardrails/ObeliskV6/Analysis/Information/FiniteWedge.lean	Guardrails.lean
@@ -175,6 +177,8 @@ Guardrails/ObeliskV6/Analysis/Information/OneBitRefine.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/OneBitRefine.lean	ObeliskV6/Analysis/Information/OneBitRefine.lean
 Guardrails/ObeliskV6/Analysis/Information/PathChain.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/PathChain.lean	ObeliskV6/Analysis/Information/PathChain.lean
+Guardrails/ObeliskV6/Analysis/Information/PauliAreaLawN.lean	Guardrails.lean
+Guardrails/ObeliskV6/Analysis/Information/PauliAreaLawN.lean	ObeliskV6/Analysis/Information/PauliAreaLawN.lean
 Guardrails/ObeliskV6/Analysis/Information/RenyiFactor.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/RenyiFactor.lean	ObeliskV6/Analysis/Information/RenyiFactor.lean
 Guardrails/ObeliskV6/Analysis/Information/ScaleAndArea.lean	Guardrails.lean
@@ -191,6 +195,10 @@ Guardrails/ObeliskV6/Analysis/Information/Shannon.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/Shannon.lean	ObeliskV6/Analysis/Information/Shannon.lean
 Guardrails/ObeliskV6/Analysis/Information/StabiliserReduction.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/StabiliserReduction.lean	ObeliskV6/Analysis/Information/StabiliserReduction.lean
+Guardrails/ObeliskV6/Analysis/Information/StabiliserTemperatureSplit.lean	Guardrails.lean
+Guardrails/ObeliskV6/Analysis/Information/StabiliserTemperatureSplit.lean	ObeliskV6/Analysis/Information/StabiliserTemperatureSplit.lean
+Guardrails/ObeliskV6/Analysis/Information/SystemOMultiplicity.lean	Guardrails.lean
+Guardrails/ObeliskV6/Analysis/Information/SystemOMultiplicity.lean	ObeliskV6/Analysis/Information/SystemOMultiplicity.lean
 Guardrails/ObeliskV6/Analysis/Information/UnreadEntropy.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/UnreadEntropy.lean	ObeliskV6/Analysis/Information/UnreadEntropy.lean
 Guardrails/ObeliskV6/Analysis/Junction/CentralRank.lean	Guardrails.lean
@@ -1370,6 +1378,8 @@ core/Guardrails/ObeliskV6/Forms/Traceless.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Forms/TracelessThree.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Forms/TriangleCapacity.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Forms/TriangleCapacity.lean	core/ObeliskV6/Forms/TriangleCapacity.lean
+core/Guardrails/ObeliskV6/Forms/TriangleCapacityRealisation.lean	Guardrails.lean
+core/Guardrails/ObeliskV6/Forms/TriangleCapacityRealisation.lean	core/ObeliskV6/Forms/TriangleCapacityRealisation.lean
 core/Guardrails/ObeliskV6/Forms/VonStaudt.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Forms/VonStaudt.lean	core/ObeliskV6/Forms/VonStaudt.lean
 core/Guardrails/ObeliskV6/Fusion/Convolution.lean	Guardrails.lean

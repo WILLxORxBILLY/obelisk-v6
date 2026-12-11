@@ -1,4 +1,5 @@
 import ObeliskV6.Analysis.Projective.Incidence
+import ObeliskV6.Forms.SharedPort
 
 /-!
 # Shared ports and the boundary as commutator
@@ -72,6 +73,22 @@ lemma realized_boundary_nonzero (n : ℝ) (hn : n ≠ 0) :
     have := congrArg Generator.b h
     simp at this
     exact hn this
+
+/-- Embedding of rational `Forms.Traceless` elements into real projective generators, preserving
+the quadratic invariant (`sq` → `discr`) and Lie bracket (`comm` → `commutator`). -/
+def ofTraceless (T : ObeliskV6.Forms.Traceless.Traceless) : Generator :=
+  ⟨(T.a : ℝ), (T.b : ℝ), (T.c : ℝ)⟩
+
+theorem ofTraceless_discr_and_comm (A B : ObeliskV6.Forms.Traceless.Traceless) :
+    (ofTraceless A).discr = (A.sq : ℝ) ∧
+      (ofTraceless A).commutator (ofTraceless B) =
+        ofTraceless (ObeliskV6.Forms.Traceless.Traceless.comm A B) := by
+  refine ⟨?_, ?_⟩
+  · simp [ofTraceless, discr, ObeliskV6.Forms.Traceless.Traceless.sq, sq]
+  · apply Generator.ext
+    · simp [ofTraceless, commutator, ObeliskV6.Forms.Traceless.Traceless.comm]
+    · simp [ofTraceless, commutator, ObeliskV6.Forms.Traceless.Traceless.comm]
+    · simp [ofTraceless, commutator, ObeliskV6.Forms.Traceless.Traceless.comm]
 
 end Generator
 

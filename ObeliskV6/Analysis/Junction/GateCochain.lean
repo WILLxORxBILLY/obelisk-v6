@@ -1,4 +1,6 @@
 import ObeliskV6.Analysis.Junction.Compensator
+import ObeliskV6.Bridges.CrossedJunction
+import ObeliskV6.Forms.Mu4
 
 /-!
 # A closed gate field for the transfer needs two central squares and an eight-dimensional space
@@ -313,6 +315,32 @@ theorem gates_faithful (i j : ℕ) : E0 ^ i * M0 ^ j = 1 ↔ 4 ∣ i ∧ 4 ∣ j
     exact ⟨(U_pow_eq_one_iff i).mp h2, (U_pow_eq_one_iff j).mp h1⟩
   · rintro ⟨hi, hj⟩
     rw [(U_pow_eq_one_iff i).mpr hi, (U_pow_eq_one_iff j).mpr hj]
+
+/-- **Join to `Bridges.CrossedJunction`:** the `ε = 0` subgroup `(x, y, 0)` of the 32-element
+crossed-module junction group `CrossedJunction.G` reproduces the `ℤ/4 ⊕ ℤ/4` gate group `⟨E₀, M₀⟩`
+with `eh * mh = fh` and `fh * fh = P`. -/
+theorem crossedJunction_gate_subgroup :
+    (∀ x1 y1 x2 y2 : Fin 4,
+      ObeliskV6.Bridges.CrossedJunction.gmul
+        (ObeliskV6.Bridges.CrossedJunction.mk x1.val y1.val 0)
+        (ObeliskV6.Bridges.CrossedJunction.mk x2.val y2.val 0) =
+      ObeliskV6.Bridges.CrossedJunction.mk (x1.val + x2.val) (y1.val + y2.val) 0) ∧
+    ObeliskV6.Bridges.CrossedJunction.gmul
+      ObeliskV6.Bridges.CrossedJunction.eh ObeliskV6.Bridges.CrossedJunction.mh =
+      ObeliskV6.Bridges.CrossedJunction.fh ∧
+    ObeliskV6.Bridges.CrossedJunction.gmul
+      ObeliskV6.Bridges.CrossedJunction.fh ObeliskV6.Bridges.CrossedJunction.fh =
+      ObeliskV6.Bridges.CrossedJunction.P := by
+  decide +kernel
+
+/-- **Join to `Forms.Mu4`:** the toric topological-spin form `(q(e), q(m), q(f)) = (0, 0, 2)` in
+`ℤ/4` (`e, m` bosonic, `f = e + m` fermionic with `U² = P`, mutual braiding `Bil(q)(e, m) = 2`) is
+one of the four exchange-symmetric nondegenerate quadratic forms on `ℤ/2 ⊕ ℤ/2` in `Mu4.Qsym`. -/
+theorem toric_charge_in_mu4_survivors :
+    (0, 0, 2) ∈ ObeliskV6.Forms.Mu4.Qsym ∧
+    ObeliskV6.Forms.Mu4.ev (0, 0, 2) (1, 1) = 2 ∧
+    ObeliskV6.Forms.Mu4.bil (0, 0, 2) (1, 0) (0, 1) = 2 := by
+  decide
 
 end
 

@@ -599,3 +599,37 @@ info: Obelisk.Junction.gates_faithful (i j : ℕ) : Obelisk.Junction.E0 ^ i * Ob
 -/
 #guard_msgs in
 #check Obelisk.Junction.gates_faithful
+
+/--
+info: 'Obelisk.Junction.crossedJunction_gate_subgroup' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Junction.crossedJunction_gate_subgroup
+
+/--
+info: Obelisk.Junction.crossedJunction_gate_subgroup :
+  (∀ (x1 y1 x2 y2 : Fin 4),
+      ObeliskV6.Bridges.CrossedJunction.gmul (ObeliskV6.Bridges.CrossedJunction.mk (↑x1 : ℕ) (↑y1 : ℕ) 0)
+          (ObeliskV6.Bridges.CrossedJunction.mk (↑x2 : ℕ) (↑y2 : ℕ) 0) =
+        ObeliskV6.Bridges.CrossedJunction.mk ((↑x1 : ℕ) + (↑x2 : ℕ)) ((↑y1 : ℕ) + (↑y2 : ℕ)) 0) ∧
+    ObeliskV6.Bridges.CrossedJunction.gmul ObeliskV6.Bridges.CrossedJunction.eh ObeliskV6.Bridges.CrossedJunction.mh =
+        ObeliskV6.Bridges.CrossedJunction.fh ∧
+      ObeliskV6.Bridges.CrossedJunction.gmul ObeliskV6.Bridges.CrossedJunction.fh ObeliskV6.Bridges.CrossedJunction.fh =
+        ObeliskV6.Bridges.CrossedJunction.P
+-/
+#guard_msgs in
+#check Obelisk.Junction.crossedJunction_gate_subgroup
+
+/--
+info: 'Obelisk.Junction.toric_charge_in_mu4_survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Junction.toric_charge_in_mu4_survivors
+
+/--
+info: Obelisk.Junction.toric_charge_in_mu4_survivors :
+  (0, 0, 2) ∈ ObeliskV6.Forms.Mu4.Qsym ∧
+    ObeliskV6.Forms.Mu4.ev (0, 0, 2) (1, 1) = 2 ∧ ObeliskV6.Forms.Mu4.bil (0, 0, 2) (1, 0) (0, 1) = 2
+-/
+#guard_msgs in
+#check Obelisk.Junction.toric_charge_in_mu4_survivors

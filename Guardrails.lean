@@ -175,6 +175,7 @@ import Guardrails.ObeliskV6.Analysis.Information.CycleBit
 import Guardrails.ObeliskV6.Analysis.Information.EntanglementEquilibrium
 import Guardrails.ObeliskV6.Analysis.Information.EntropicOrder
 import Guardrails.ObeliskV6.Analysis.Information.EquilibriumCited
+import Guardrails.ObeliskV6.Analysis.Information.ExpectedCrossingCount
 import Guardrails.ObeliskV6.Analysis.Information.FaithfulOneBit
 import Guardrails.ObeliskV6.Analysis.Information.FiniteWedge
 import Guardrails.ObeliskV6.Analysis.Information.FirstLaw
@@ -199,6 +200,7 @@ import Guardrails.ObeliskV6.Analysis.Information.OneBitBarrier
 import Guardrails.ObeliskV6.Analysis.Information.OneBitClifford
 import Guardrails.ObeliskV6.Analysis.Information.OneBitRefine
 import Guardrails.ObeliskV6.Analysis.Information.PathChain
+import Guardrails.ObeliskV6.Analysis.Information.PauliAreaLawN
 import Guardrails.ObeliskV6.Analysis.Information.RenyiFactor
 import Guardrails.ObeliskV6.Analysis.Information.ScaleAndArea
 import Guardrails.ObeliskV6.Analysis.Information.SeamCut
@@ -207,6 +209,8 @@ import Guardrails.ObeliskV6.Analysis.Information.SeamSplit
 import Guardrails.ObeliskV6.Analysis.Information.ShadowInfo
 import Guardrails.ObeliskV6.Analysis.Information.Shannon
 import Guardrails.ObeliskV6.Analysis.Information.StabiliserReduction
+import Guardrails.ObeliskV6.Analysis.Information.StabiliserTemperatureSplit
+import Guardrails.ObeliskV6.Analysis.Information.SystemOMultiplicity
 import Guardrails.ObeliskV6.Analysis.Information.UnreadEntropy
 import Guardrails.ObeliskV6.Analysis.Junction.CentralRank
 import Guardrails.ObeliskV6.Analysis.Junction.Compensator
@@ -608,6 +612,7 @@ import Guardrails.ObeliskV6.Forms.SquareOrder
 import Guardrails.ObeliskV6.Forms.Traceless
 import Guardrails.ObeliskV6.Forms.TracelessThree
 import Guardrails.ObeliskV6.Forms.TriangleCapacity
+import Guardrails.ObeliskV6.Forms.TriangleCapacityRealisation
 import Guardrails.ObeliskV6.Forms.VonStaudt
 import Guardrails.ObeliskV6.Fusion.Convolution
 import Guardrails.ObeliskV6.Fusion.Crossing

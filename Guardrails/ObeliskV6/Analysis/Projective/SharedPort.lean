@@ -113,3 +113,25 @@ info: Obelisk.Projective.Generator.realized_boundary_nonzero (n : ℝ) (hn : n �
 -/
 #guard_msgs in
 #check Obelisk.Projective.Generator.realized_boundary_nonzero
+
+/--
+info: def Obelisk.Projective.Generator.ofTraceless : ObeliskV6.Forms.Traceless.Traceless → Obelisk.Projective.Generator :=
+fun (T : ObeliskV6.Forms.Traceless.Traceless) => { a := (↑T.a : ℝ), b := (↑T.b : ℝ), c := (↑T.c : ℝ) }
+-/
+#guard_msgs in
+#print Obelisk.Projective.Generator.ofTraceless
+
+/--
+info: 'Obelisk.Projective.Generator.ofTraceless_discr_and_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Obelisk.Projective.Generator.ofTraceless_discr_and_comm
+
+/--
+info: Obelisk.Projective.Generator.ofTraceless_discr_and_comm (A B : ObeliskV6.Forms.Traceless.Traceless) :
+  (Obelisk.Projective.Generator.ofTraceless A).discr = (↑A.sq : ℝ) ∧
+    (Obelisk.Projective.Generator.ofTraceless A).commutator (Obelisk.Projective.Generator.ofTraceless B) =
+      Obelisk.Projective.Generator.ofTraceless (A.comm B)
+-/
+#guard_msgs in
+#check Obelisk.Projective.Generator.ofTraceless_discr_and_comm
