@@ -144,3 +144,91 @@ info: ObeliskV6.Bridges.ChartForced.curved_witness :
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.ChartForced.curved_witness
+
+/--
+info: def ObeliskV6.Bridges.ChartForced.ptReading : {Θ : Type} → (Rat → Rat → Rat × Rat) → Obelisk.Pt Rat Θ → Rat × Rat :=
+fun {Θ : Type} (Φ : Rat → Rat → Rat × Rat) (p : Obelisk.Pt Rat Θ) => Φ p.r (1 - p.h)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.ChartForced.ptReading
+
+/--
+info: def ObeliskV6.Bridges.ChartForced.ptChart : {Θ : Type} → Rat → Obelisk.Pt Rat Θ → Rat × Rat :=
+fun {Θ : Type} (k : Rat) (p : Obelisk.Pt Rat Θ) => ObeliskV6.Bridges.ChartForced.Chart k p.r (1 - p.h)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.ChartForced.ptChart
+
+/--
+info: 'ObeliskV6.Bridges.ChartForced.ptChart_pointA' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.ChartForced.ptChart_pointA
+
+/--
+info: ObeliskV6.Bridges.ChartForced.ptChart_pointA {Θ : Type} (k : Rat) (θ : Θ) :
+  ObeliskV6.Bridges.ChartForced.ptChart k (Obelisk.apex θ) = (0, 0)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.ChartForced.ptChart_pointA
+
+/--
+info: 'ObeliskV6.Bridges.ChartForced.swaps_iff_ptSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.ChartForced.swaps_iff_ptSwap
+
+/--
+info: ObeliskV6.Bridges.ChartForced.swaps_iff_ptSwap (Φ : Rat → Rat → Rat × Rat) :
+  ObeliskV6.Bridges.ChartForced.Swaps Φ ↔
+    ∀ (p : Obelisk.Pt Rat Unit),
+      ObeliskV6.Bridges.ChartForced.ptReading Φ (Obelisk.swap p) =
+        ((ObeliskV6.Bridges.ChartForced.ptReading Φ p).snd, (ObeliskV6.Bridges.ChartForced.ptReading Φ p).fst)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.ChartForced.swaps_iff_ptSwap
+
+/--
+info: 'ObeliskV6.Bridges.ChartForced.ptChart_half_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.ChartForced.ptChart_half_remainder
+
+/--
+info: ObeliskV6.Bridges.ChartForced.ptChart_half_remainder {Θ : Type} (p : Obelisk.Pt Rat Θ) (x z : Rat)
+  (hv : ObeliskV6.Bridges.FormBoundary.Reads p x z) :
+  (ObeliskV6.Bridges.ChartForced.ptChart (1 / 2) p).fst = (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).t ∧
+    (ObeliskV6.Bridges.ChartForced.ptChart (1 / 2) p).fst * (ObeliskV6.Bridges.ChartForced.ptChart (1 / 2) p).fst -
+        (ObeliskV6.Bridges.ChartForced.ptChart (1 / 2) p).snd * (ObeliskV6.Bridges.ChartForced.ptChart (1 / 2) p).snd =
+      (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).det
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.ChartForced.ptChart_half_remainder
+
+/--
+info: 'ObeliskV6.Bridges.ChartForced.forced_reads_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.ChartForced.forced_reads_invariants
+
+/--
+info: ObeliskV6.Bridges.ChartForced.forced_reads_invariants {Θ : Type} (Φ : Rat → Rat → Rat × Rat)
+  (hL : ObeliskV6.Bridges.ChartForced.Linear Φ) (hR : ObeliskV6.Bridges.ChartForced.Respects Φ)
+  (hS : ObeliskV6.Bridges.ChartForced.Swaps Φ) (hA : ObeliskV6.Bridges.ChartForced.AxisOmega Φ) :
+  ∃ (k : Rat),
+    0 < k ∧
+      (∀ (p : Obelisk.Pt Rat Θ),
+          ObeliskV6.Bridges.ChartForced.ptReading Φ p = ObeliskV6.Bridges.ChartForced.ptChart k p) ∧
+        ∀ (p : Obelisk.Pt Rat Θ),
+          0 ≤ p.h →
+            p.h < 1 →
+              0 ≤ p.r →
+                (Obelisk.InInterior p ↔
+                    (ObeliskV6.Bridges.ChartForced.ptReading Φ p).snd <
+                      (ObeliskV6.Bridges.ChartForced.ptReading Φ p).fst) ∧
+                  (Obelisk.OnLateralInterface p ↔
+                    (ObeliskV6.Bridges.ChartForced.ptReading Φ p).snd =
+                      (ObeliskV6.Bridges.ChartForced.ptReading Φ p).fst)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.ChartForced.forced_reads_invariants

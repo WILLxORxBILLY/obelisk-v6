@@ -1,4 +1,7 @@
 import Mathlib
+import ObeliskV6.Bridges.Information.OneBit
+import ObeliskV6.Bridges.Information.SeedClifford
+import ObeliskV6.Forms.ResponseSufficiency
 
 /-!
 # One bit of collision entropy forces the compression `½P`, and with both outcomes the
@@ -197,5 +200,138 @@ theorem compress_zero_of_anticomm {R : Type*} [Ring R] {Pp Pm V : R} (hsum : Pp 
     abel
   apply two
   rw [← e, h]; simp
+
+/-! ## Join to `Bridges.Information.OneBit`, `SeedClifford` and `Forms.ResponseSufficiency` -/
+
+/-- The matrix one-bit equality sits at the exact rational collision threshold
+`OneBit.sharp.C = 1 / 2` where the discrete majority theorem breaks. -/
+theorem one_bit_at_sharp_threshold (hP : P * P = P) (hQ : Q * Q = Q)
+    (hPs : Pᵀ = P) (hQs : Qᵀ = Q) :
+    (luders Q P * luders Q P).trace =
+        ((ObeliskV6.Bridges.Information.OneBit.sharp.C : ℚ) : ℝ) * P.trace ↔
+      P * Q * P = (1 / 2 : ℝ) • P := by
+  have hc : ((ObeliskV6.Bridges.Information.OneBit.sharp.C : ℚ) : ℝ) = 1 / 2 := by
+    rw [ObeliskV6.Bridges.Information.OneBit.one_bit_sharp.2.1]
+    norm_num
+  rw [hc]
+  exact (one_bit_iff hP hQ hPs hQs).2
+
+/-- Finite-dimensional matrix corners satisfy `SeedClifford`'s finiteness condition:
+`Q x Q = x`, `Q y Q = y`, and `y x = Q` imply `x y = Q`. -/
+theorem corner_mul_comm {Q x y : Matrix d d ℝ} (hQ : Q * Q = Q)
+    (hx : Q * x * Q = x) (hy : Q * y * Q = y) (hyx : y * x = Q) : x * y = Q := by
+  have hQ1 : (1 - Q) * (1 - Q) = 1 - Q := by
+    rw [sub_mul, mul_sub, mul_sub, hQ]; simp
+  have c1 : (1 - Q) * Q = 0 := by rw [sub_mul, hQ, one_mul, sub_self]
+  have c2 : Q * (1 - Q) = 0 := by rw [mul_sub, hQ, mul_one, sub_self]
+  have qx : (1 - Q) * x = 0 := by
+    rw [← hx, ← Matrix.mul_assoc, ← Matrix.mul_assoc, c1, Matrix.zero_mul, Matrix.zero_mul]
+  have qy : (1 - Q) * y = 0 := by
+    rw [← hy, ← Matrix.mul_assoc, ← Matrix.mul_assoc, c1, Matrix.zero_mul, Matrix.zero_mul]
+  have yq : y * (1 - Q) = 0 := by
+    rw [← hy, Matrix.mul_assoc, c2, Matrix.mul_zero]
+  have xq : x * (1 - Q) = 0 := by
+    rw [← hx, Matrix.mul_assoc, c2, Matrix.mul_zero]
+  have left1 : (1 - Q + y) * (1 - Q + x) = 1 := by
+    rw [Matrix.add_mul, Matrix.mul_add, Matrix.mul_add, hQ1, qx, yq, hyx]
+    abel
+  have hdet : IsUnit (1 - Q + y).det :=
+    isUnit_iff_ne_zero.mpr fun h0 => by
+      have hd : (1 - Q + y).det * (1 - Q + x).det = 1 := by
+        rw [← Matrix.det_mul, left1, Matrix.det_one]
+      rw [h0, zero_mul] at hd
+      norm_num at hd
+  have right1 : (1 - Q + x) * (1 - Q + y) = 1 := by
+    have hinv : 1 - Q + x = (1 - Q + y)⁻¹ := by
+      calc 1 - Q + x = (1 - Q + y)⁻¹ * ((1 - Q + y) * (1 - Q + x)) :=
+            (Matrix.nonsing_inv_mul_cancel_left _ _ hdet).symm
+        _ = (1 - Q + y)⁻¹ := by rw [left1, Matrix.mul_one]
+    rw [hinv, Matrix.nonsing_inv_mul _ hdet]
+  rw [Matrix.add_mul, Matrix.mul_add, Matrix.mul_add, hQ1, qy, xq] at right1
+  calc x * y = (1 - Q + 0 + (0 + x * y)) - (1 - Q) := by abel
+    _ = 1 - (1 - Q) := by rw [right1]
+    _ = Q := by abel
+
+private theorem involution_of_proj {d₀ : Type} [Fintype d₀] [DecidableEq d₀]
+    {R₀ : Matrix d₀ d₀ ℝ} (hR : R₀ * R₀ = R₀) :
+    ((2 : ℝ) • R₀ - 1) * ((2 : ℝ) • R₀ - 1) = 1 := by
+  rw [two_smul]
+  calc (R₀ + R₀ - 1) * (R₀ + R₀ - 1)
+      = 4 * (R₀ * R₀) - 4 * R₀ + 1 := by noncomm_ring
+    _ = 4 * R₀ - 4 * R₀ + 1 := by rw [hR]
+    _ = 1 := by noncomm_ring
+
+/-- **One bit on both sectors gives the round quadratic law** `(x U + z V)² = (x² + z²) I`,
+joining `one_bit_forces_anticomm` to `Forms.ResponseSufficiency.quadratic_law`. -/
+theorem one_bit_quadratic_cone {d₀ : Type} [Fintype d₀] [DecidableEq d₀]
+    {Pp Pm Q₀ : Matrix d₀ d₀ ℝ} (hsum : Pp + Pm = 1)
+    (hp : Pp * Pp = Pp) (hm : Pm * Pm = Pm) (hps : Ppᵀ = Pp) (hms : Pmᵀ = Pm)
+    (hQ : Q₀ * Q₀ = Q₀) (hQs : Q₀ᵀ = Q₀)
+    (bp : (luders Q₀ Pp * luders Q₀ Pp).trace = (1 / 2 : ℝ) * Pp.trace)
+    (bm : (luders Q₀ Pm * luders Q₀ Pm).trace = (1 / 2 : ℝ) * Pm.trace)
+    (x z : ℝ) :
+    (x • (Pp - Pm) + z • ((2 : ℝ) • Q₀ - 1)) * (x • (Pp - Pm) + z • ((2 : ℝ) • Q₀ - 1)) =
+      (x ^ 2 + z ^ 2) • (1 : Matrix d₀ d₀ ℝ) := by
+  set U := Pp - Pm
+  set V := (2 : ℝ) • Q₀ - 1
+  have hac : U * V + V * U = 0 := one_bit_forces_anticomm hsum hp hm hps hms hQ hQs bp bm
+  have hPm : Pm = 1 - Pp := eq_sub_of_add_eq' hsum
+  have hU2 : U * U = 1 := by
+    have hUeq : U = (2 : ℝ) • Pp - 1 := by
+      simp only [U, hPm, two_smul]
+      abel
+    rw [hUeq]
+    exact involution_of_proj hp
+  have hV2 : V * V = 1 := involution_of_proj hQ
+  have hx : x • U = (x • (1 : Matrix d₀ d₀ ℝ)) * U := by simp
+  have hz : z • V = (z • (1 : Matrix d₀ d₀ ℝ)) * V := by simp
+  rw [hx, hz]
+  have hql := ObeliskV6.Forms.ResponseSufficiency.quadratic_law U V
+    (x • (1 : Matrix d₀ d₀ ℝ)) (z • (1 : Matrix d₀ d₀ ℝ)) hU2 hV2
+    (fun y => by simp) (fun y => by simp)
+  rw [hql, hac, Matrix.mul_zero, add_zero]
+  simp [smul_smul, add_smul, sq]
+
+/-- **Seed plus `+` sectors force pairwise anticommutation on real matrices:**
+`n(n − 1)/2 + 1` Lüders one-bit collision-entropy equalities discharge every algebraic and
+corner-finiteness hypothesis of `SeedClifford.one_bit_clifford`. -/
+theorem one_bit_seed_clifford {d₀ : Type} [Fintype d₀] [DecidableEq d₀]
+    (n : Nat) (P : Nat → Matrix d₀ d₀ ℝ)
+    (hP : ∀ i, P i * P i = P i) (hPs : ∀ i, (P i)ᵀ = P i)
+    (plus : ∀ i j, i < j → j < n →
+      (luders (P j) (P i) * luders (P j) (P i)).trace = (1 / 2 : ℝ) * (P i).trace)
+    (seedMinus :
+      (luders (P 1) (1 - P 0) * luders (P 1) (1 - P 0)).trace =
+        (1 / 2 : ℝ) * (1 - P 0).trace)
+    (hn : 2 ≤ n) :
+    ∀ i j, i < j → j < n →
+      ((2 : ℝ) • P i - 1) * ((2 : ℝ) • P j - 1) +
+        ((2 : ℝ) • P j - 1) * ((2 : ℝ) • P i - 1) = 0 := by
+  let Q : Nat → Matrix d₀ d₀ ℝ := fun i => 1 - P i
+  let U : Nat → Matrix d₀ d₀ ℝ := fun i => (2 : ℝ) • P i - 1
+  have hQQ : ∀ i, Q i * Q i = Q i := fun i => by
+    simp only [Q]; rw [sub_mul, mul_sub, mul_sub, hP i]; simp
+  have hQs : ∀ i, (Q i)ᵀ = Q i := fun i => by
+    simp only [Q]; rw [Matrix.transpose_sub, Matrix.transpose_one, hPs i]
+  apply ObeliskV6.Bridges.Information.SeedClifford.one_bit_clifford n U P Q
+  · intro i; simp only [Q]; abel
+  · exact hP
+  · exact hQQ
+  · intro i; simp only [Q]; rw [mul_sub, mul_one, hP i, sub_self]
+  · intro i; simp only [Q]; rw [sub_mul, one_mul, hP i, sub_self]
+  · intro i; simp only [U, Q, two_smul]; abel
+  · intro i
+    exact involution_of_proj (hP i)
+  · intro i x y hx hy hyx
+    exact corner_mul_comm (hQQ i) hx hy hyx
+  · intro x y hxy
+    have h2 : (2 : ℝ) • x = (2 : ℝ) • y := by simpa [two_smul] using hxy
+    exact smul_right_injective (Matrix d₀ d₀ ℝ) (by norm_num : (2 : ℝ) ≠ 0) h2
+  · intro i j hij hjn
+    exact (compress_zero_iff (hP i)).mp
+      ((one_bit_iff (hP i) (hP j) (hPs i) (hPs j)).2.mp (plus i j hij hjn))
+  · exact (compress_zero_iff (hQQ 0)).mp
+      ((one_bit_iff (hQQ 0) (hP 1) (hQs 0) (hPs 1)).2.mp seedMinus)
+  · exact hn
 
 end ObeliskV6.Analysis.Information.OneBitClifford

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7420 theorems, 4145 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7450 theorems, 4174 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3053 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 573 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1558 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3071 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 577 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1566 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -39668,7 +39668,7 @@ Definitions locked: `ω`, `memQ`, `isSub`, `isAb`, `full`, `inv`, `betaNum`, `ε
 
 ### ObeliskV6.Bridges.ChartForced
 `core/ObeliskV6/Bridges/ChartForced.lean`
-Definitions locked: `Respects`, `Rescales`, `Swaps`, `AxisOmega`, `Linear`, `Chart`, `boosted`, `curved`.
+Definitions locked: `Respects`, `Rescales`, `Swaps`, `AxisOmega`, `Linear`, `Chart`, `boosted`, `curved`, `ptReading`, `ptChart`.
 - `ObeliskV6.Bridges.ChartForced.chart_forced` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -39713,6 +39713,52 @@ Definitions locked: `Respects`, `Rescales`, `Swaps`, `AxisOmega`, `Linear`, `Cha
               ∀ (k : Rat),
                 ObeliskV6.Bridges.ChartForced.curved 1 2 = ObeliskV6.Bridges.ChartForced.Chart k 1 2 →
                   ObeliskV6.Bridges.ChartForced.curved 1 4 ≠ ObeliskV6.Bridges.ChartForced.Chart k 1 4
+  ```
+- `ObeliskV6.Bridges.ChartForced.ptChart_pointA` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChartForced.ptChart_pointA {Θ : Type} (k : Rat) (θ : Θ) :
+    ObeliskV6.Bridges.ChartForced.ptChart k (Obelisk.apex θ) = (0, 0)
+  ```
+- `ObeliskV6.Bridges.ChartForced.swaps_iff_ptSwap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChartForced.swaps_iff_ptSwap (Φ : Rat → Rat → Rat × Rat) :
+    ObeliskV6.Bridges.ChartForced.Swaps Φ ↔
+      ∀ (p : Obelisk.Pt Rat Unit),
+        ObeliskV6.Bridges.ChartForced.ptReading Φ (Obelisk.swap p) =
+          ((ObeliskV6.Bridges.ChartForced.ptReading Φ p).snd, (ObeliskV6.Bridges.ChartForced.ptReading Φ p).fst)
+  ```
+- `ObeliskV6.Bridges.ChartForced.ptChart_half_remainder` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChartForced.ptChart_half_remainder {Θ : Type} (p : Obelisk.Pt Rat Θ) (x z : Rat)
+    (hv : ObeliskV6.Bridges.FormBoundary.Reads p x z) :
+    (ObeliskV6.Bridges.ChartForced.ptChart (1 / 2) p).fst = (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).t ∧
+      (ObeliskV6.Bridges.ChartForced.ptChart (1 / 2) p).fst * (ObeliskV6.Bridges.ChartForced.ptChart (1 / 2) p).fst -
+          (ObeliskV6.Bridges.ChartForced.ptChart (1 / 2) p).snd * (ObeliskV6.Bridges.ChartForced.ptChart (1 / 2) p).snd =
+        (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).det
+  ```
+- `ObeliskV6.Bridges.ChartForced.forced_reads_invariants` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChartForced.forced_reads_invariants {Θ : Type} (Φ : Rat → Rat → Rat × Rat)
+    (hL : ObeliskV6.Bridges.ChartForced.Linear Φ) (hR : ObeliskV6.Bridges.ChartForced.Respects Φ)
+    (hS : ObeliskV6.Bridges.ChartForced.Swaps Φ) (hA : ObeliskV6.Bridges.ChartForced.AxisOmega Φ) :
+    ∃ (k : Rat),
+      0 < k ∧
+        (∀ (p : Obelisk.Pt Rat Θ),
+            ObeliskV6.Bridges.ChartForced.ptReading Φ p = ObeliskV6.Bridges.ChartForced.ptChart k p) ∧
+          ∀ (p : Obelisk.Pt Rat Θ),
+            0 ≤ p.h →
+              p.h < 1 →
+                0 ≤ p.r →
+                  (Obelisk.InInterior p ↔
+                      (ObeliskV6.Bridges.ChartForced.ptReading Φ p).snd <
+                        (ObeliskV6.Bridges.ChartForced.ptReading Φ p).fst) ∧
+                    (Obelisk.OnLateralInterface p ↔
+                      (ObeliskV6.Bridges.ChartForced.ptReading Φ p).snd =
+                        (ObeliskV6.Bridges.ChartForced.ptReading Φ p).fst)
   ```
 
 ### ObeliskV6.Bridges.SignedCycleHolonomy
@@ -46819,6 +46865,164 @@ Definitions locked: `flux`, `cob`.
         ∀ (a b c : ObeliskV6.Bridges.MirrorExtension.D),
           ∃ (n : Int),
             (↑(ObeliskV6.Bridges.MirrorFlux.flux a b c) : Rat) / 2 - ObeliskV6.Bridges.MirrorFlux.cob B a b c = (↑n : Rat)
+  ```
+
+### ObeliskV6.Bridges.AdaptiveMajorana
+`core/ObeliskV6/Bridges/AdaptiveMajorana.lean`
+Definitions locked: `TwoCellRow`, `setpoint`, `Carrier4`, `Boundary4`, `ofMSt`, `embed4`, `retract4`, `addC`, `scaleC`, `mulLeftMono`, `mulRightMono`, `projConj`, `braidConj`, `pauliZConj`, `pauliXConj`, `byproductConj`, `Action4`, `outSign`, `boundaryStep4`, `carrierStep4`, `boundaryObserve4`, `carrierObserve4`, `majoranaRep`, `teleportP1ToP2`.
+- `ObeliskV6.Bridges.AdaptiveMajorana.twoCellRow_nonempty` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.twoCellRow_nonempty :
+    ∃ (row : ObeliskV6.Bridges.AdaptiveMajorana.TwoCellRow Unit), ∀ (i : Fin 4), Obelisk.InCone (row.setpoint i)
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.p1_factors_give_A4` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.p1_factors_give_A4 (L : Fin 16) :
+    ObeliskPairing.Majorana.Majorana.gprod 4
+        (ObeliskPairing.Majorana.Majorana.pairF 0
+          (ObeliskV6.Bridges.PairingGram.partner ObeliskV6.Bridges.PairingGram.p₁ 0) 1)
+        (ObeliskPairing.Majorana.Majorana.pairF 2
+          (ObeliskV6.Bridges.PairingGram.partner ObeliskV6.Bridges.PairingGram.p₁ 2) 1)
+        (↑L : Nat) =
+      ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.A4 (↑L : Nat)
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.p2_factors_give_C4` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.p2_factors_give_C4 (L : Fin 16) :
+    ObeliskPairing.Majorana.Majorana.gprod 4
+        (ObeliskPairing.Majorana.Majorana.pairF 0
+          (ObeliskV6.Bridges.PairingGram.partner ObeliskV6.Bridges.PairingGram.p₂ 0) 1)
+        (ObeliskPairing.Majorana.Majorana.pairF 1
+          (ObeliskV6.Bridges.PairingGram.partner ObeliskV6.Bridges.PairingGram.p₂ 1) 1)
+        (↑L : Nat) =
+      ObeliskPairing.Majorana.Majorana.coefC ObeliskPairing.Majorana.Majorana.C4 (↑L : Nat)
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.ising_loops_eq_majorana_overlap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.ising_loops_eq_majorana_overlap :
+    have D := (↑(ObeliskV6.Fusion.Ising.dsq ObeliskV6.Fusion.Ising.L.N) : Rat);
+    D = 2 ∧
+      D ^ ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₁ ObeliskV6.Bridges.PairingGram.p₂ /
+            D ^
+              ((ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₁ ObeliskV6.Bridges.PairingGram.p₁ +
+                  ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₂ ObeliskV6.Bridges.PairingGram.p₂) /
+                2) =
+          (↑(ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4
+                    ObeliskPairing.Majorana.Majorana.C4).fst :
+              Rat) /
+            (↑(ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4
+                    ObeliskPairing.Majorana.Majorana.A4).fst :
+              Rat) ∧
+        (↑(ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4
+                      ObeliskPairing.Majorana.Majorana.C4).fst :
+                Rat) /
+              (↑(ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4
+                      ObeliskPairing.Majorana.Majorana.A4).fst :
+                Rat) =
+            1 / 2 ∧
+          2 *
+                (D ^
+                    ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₁
+                      ObeliskV6.Bridges.PairingGram.p₂ /
+                  D ^
+                    ((ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₁
+                          ObeliskV6.Bridges.PairingGram.p₁ +
+                        ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₂
+                          ObeliskV6.Bridges.PairingGram.p₂) /
+                      2)) -
+              1 =
+            0
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.embed4_A4_C4` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.embed4_A4_C4 :
+    ObeliskV6.Bridges.AdaptiveMajorana.embed4 (1, 0, 1) =
+        ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ObeliskPairing.Majorana.Majorana.A4 ∧
+      ObeliskV6.Bridges.AdaptiveMajorana.embed4 (1, 1, 0) =
+        ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ObeliskPairing.Majorana.Majorana.C4
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.retract4_ofMSt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.retract4_ofMSt (ψ : ObeliskPairing.Majorana.Majorana.MSt) :
+    ObeliskV6.Bridges.AdaptiveMajorana.retract4 (ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ψ) =
+      ((ObeliskPairing.Majorana.Majorana.readC 4 ψ 0).fst, (ObeliskPairing.Majorana.Majorana.pairVal 4 1 ψ 6).fst,
+        (ObeliskPairing.Majorana.Majorana.pairVal 4 1 ψ 3).fst)
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.retract4_embed4` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.retract4_embed4 (b : ObeliskV6.Bridges.AdaptiveMajorana.Boundary4) :
+    ObeliskV6.Bridges.AdaptiveMajorana.retract4 (ObeliskV6.Bridges.AdaptiveMajorana.embed4 b) = b
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.embed4_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.embed4_step (act : ObeliskV6.Bridges.AdaptiveMajorana.Action4) (o : Bool)
+    (b : ObeliskV6.Bridges.AdaptiveMajorana.Boundary4) :
+    ObeliskV6.Bridges.AdaptiveMajorana.carrierStep4 act o (ObeliskV6.Bridges.AdaptiveMajorana.embed4 b) =
+      ObeliskV6.Bridges.AdaptiveMajorana.embed4 (ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4 act o b)
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.retract4_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.retract4_step (act : ObeliskV6.Bridges.AdaptiveMajorana.Action4) (o : Bool)
+    (ψ : ObeliskV6.Bridges.AdaptiveMajorana.Carrier4) :
+    ObeliskV6.Bridges.AdaptiveMajorana.retract4 (ObeliskV6.Bridges.AdaptiveMajorana.carrierStep4 act o ψ) =
+      ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4 act o (ObeliskV6.Bridges.AdaptiveMajorana.retract4 ψ)
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.boundaryObserve4_separates` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.boundaryObserve4_separates
+    (left right : ObeliskV6.Bridges.AdaptiveMajorana.Boundary4)
+    (h :
+      ∀ (e : Fin 3),
+        ObeliskV6.Bridges.AdaptiveMajorana.boundaryObserve4 e left =
+          ObeliskV6.Bridges.AdaptiveMajorana.boundaryObserve4 e right) :
+    left = right
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.majorana_adaptive_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.majorana_adaptive_law {n : Nat}
+    (protocol : ObeliskV6.Forms.AdaptiveProtocol.Protocol ObeliskV6.Bridges.AdaptiveMajorana.Action4 Bool (Fin 3) n)
+    (record : List Bool) (ψ : ObeliskV6.Bridges.AdaptiveMajorana.Carrier4) :
+    ObeliskV6.Bridges.AdaptiveMajorana.majoranaRep.carrierLaw protocol record ψ =
+      ObeliskV6.Bridges.AdaptiveMajorana.majoranaRep.boundaryLaw protocol record
+        (ObeliskV6.Bridges.AdaptiveMajorana.retract4 ψ)
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.majorana_samePredictions_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.majorana_samePredictions_iff (ψ φ : ObeliskV6.Bridges.AdaptiveMajorana.Carrier4) :
+    ObeliskV6.Bridges.AdaptiveMajorana.majoranaRep.SamePredictions ψ φ ↔
+      ObeliskV6.Bridges.AdaptiveMajorana.retract4 ψ = ObeliskV6.Bridges.AdaptiveMajorana.retract4 φ
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.braidSwap_A4_eq_two_C4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.braidSwap_A4_eq_two_C4 (o : Bool) :
+    ObeliskV6.Bridges.AdaptiveMajorana.carrierStep4 ObeliskV6.Bridges.AdaptiveMajorana.Action4.braidSwap o
+        (ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ObeliskPairing.Majorana.Majorana.A4) =
+      ObeliskV6.Bridges.AdaptiveMajorana.scaleC 2
+        (ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ObeliskPairing.Majorana.Majorana.C4)
+  ```
+- `ObeliskV6.Bridges.AdaptiveMajorana.adaptive_p1_to_p2_terminal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.AdaptiveMajorana.adaptive_p1_to_p2_terminal (e : Fin 3) (o o' : Bool) :
+    ObeliskV6.Forms.AdaptiveProtocol.terminalState ObeliskV6.Bridges.AdaptiveMajorana.majoranaRep.carrierStep
+        (ObeliskV6.Bridges.AdaptiveMajorana.teleportP1ToP2 e) [o, o']
+        (ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ObeliskPairing.Majorana.Majorana.A4) =
+      some
+        (ObeliskV6.Bridges.AdaptiveMajorana.scaleC 2
+          (ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ObeliskPairing.Majorana.Majorana.C4))
   ```
 
 ## Analysis
@@ -55921,6 +56125,28 @@ Definitions locked: `gateU`, `gateV`.
           (3 * (y ^ 2 + (1 - y) ^ 2) - 1) / 2 = (1 + 1 / (3 * t ^ 2)) / 4 ∧
             1 / ((1 + 3 * t ^ 2) / 4) + 1 / ((1 + 1 / (3 * t ^ 2)) / 4) = 4
   ```
+- `ObeliskV6.Analysis.Memory.CommonMemory.gateV_mul_gateU_turn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.gateV_mul_gateU_turn (a b x z : ℚ) :
+    (ObeliskV6.Analysis.Memory.CommonMemory.gateV (↑b : ℝ) * ObeliskV6.Analysis.Memory.CommonMemory.gateU (↑a : ℝ)).mulVec
+        ![1, (↑x : ℝ), (↑z : ℝ)] =
+      ![1, (↑(Obelisk.Readings.Dynamics.MemoryCost.turn (a * b) (x, z)).1 : ℝ),
+        (↑(Obelisk.Readings.Dynamics.MemoryCost.turn (a * b) (x, z)).2 : ℝ)]
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemory.common_equal_implies_turnModel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemory.common_equal_implies_turnModel (r : ℚ) (hr : 0 < r)
+    (W U V : Matrix (Fin 3) (Fin 3) ℝ) (hW : W.det ≠ 0)
+    (hU : W * U = ObeliskV6.Analysis.Memory.CommonMemory.gateU (↑r : ℝ) * W)
+    (hV : W * V = ObeliskV6.Analysis.Memory.CommonMemory.gateV (↑r : ℝ) * W) (hU0 : ∀ (i j : Fin 3), 0 ≤ U i j)
+    (hV0 : ∀ (i j : Fin 3), 0 ≤ V i j) (hU1 : ∀ (j : Fin 3), U 0 j + U 1 j + U 2 j = 1)
+    (hV1 : ∀ (j : Fin 3), V 0 j + V 1 j + V 2 j = 1) :
+    2 * (r * r) ≤ 1 ∧
+      ∃ (x : ℕ → ℚ) (z : ℕ → ℚ) (P : Obelisk.Readings.Dynamics.ChanceTable),
+        Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (r * r) (1 / 2) x z P
+  ```
 
 ### ObeliskV6.Analysis.Games.PortRecords
 `ObeliskV6/Analysis/Games/PortRecords.lean`
@@ -56297,6 +56523,57 @@ Definitions locked: `luders`.
   ObeliskV6.Analysis.Information.OneBitClifford.compress_zero_of_anticomm.{u_2} {R : Type u_2} [Ring R] {Pp Pm V : R}
     (hsum : Pp + Pm = 1) (hp : Pp * Pp = Pp) (hpm : Pp * Pm = 0) (hmp : Pm * Pp = 0)
     (h : (Pp - Pm) * V + V * (Pp - Pm) = 0) (two : ∀ (x : R), x + x = 0 → x = 0) : Pp * V * Pp = 0
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.one_bit_at_sharp_threshold` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.one_bit_at_sharp_threshold.{u_1} {d : Type u_1} [Fintype d]
+    [DecidableEq d] {P Q : Matrix d d ℝ} (hP : P * P = P) (hQ : Q * Q = Q) (hPs : P.transpose = P)
+    (hQs : Q.transpose = Q) :
+    (ObeliskV6.Analysis.Information.OneBitClifford.luders Q P *
+            ObeliskV6.Analysis.Information.OneBitClifford.luders Q P).trace =
+        (↑ObeliskV6.Bridges.Information.OneBit.sharp.C : ℝ) * P.trace ↔
+      P * Q * P = (1 / 2) • P
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.corner_mul_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.corner_mul_comm.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {Q x y : Matrix d d ℝ} (hQ : Q * Q = Q) (hx : Q * x * Q = x) (hy : Q * y * Q = y) (hyx : y * x = Q) : x * y = Q
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.one_bit_quadratic_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.one_bit_quadratic_cone {d₀ : Type} [Fintype d₀] [DecidableEq d₀]
+    {Pp Pm Q₀ : Matrix d₀ d₀ ℝ} (hsum : Pp + Pm = 1) (hp : Pp * Pp = Pp) (hm : Pm * Pm = Pm) (hps : Pp.transpose = Pp)
+    (hms : Pm.transpose = Pm) (hQ : Q₀ * Q₀ = Q₀) (hQs : Q₀.transpose = Q₀)
+    (bp :
+      (ObeliskV6.Analysis.Information.OneBitClifford.luders Q₀ Pp *
+            ObeliskV6.Analysis.Information.OneBitClifford.luders Q₀ Pp).trace =
+        1 / 2 * Pp.trace)
+    (bm :
+      (ObeliskV6.Analysis.Information.OneBitClifford.luders Q₀ Pm *
+            ObeliskV6.Analysis.Information.OneBitClifford.luders Q₀ Pm).trace =
+        1 / 2 * Pm.trace)
+    (x z : ℝ) : (x • (Pp - Pm) + z • (2 • Q₀ - 1)) * (x • (Pp - Pm) + z • (2 • Q₀ - 1)) = (x ^ 2 + z ^ 2) • 1
+  ```
+- `ObeliskV6.Analysis.Information.OneBitClifford.one_bit_seed_clifford` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.OneBitClifford.one_bit_seed_clifford {d₀ : Type} [Fintype d₀] [DecidableEq d₀] (n : ℕ)
+    (P : ℕ → Matrix d₀ d₀ ℝ) (hP : ∀ (i : ℕ), P i * P i = P i) (hPs : ∀ (i : ℕ), (P i).transpose = P i)
+    (plus :
+      ∀ (i j : ℕ),
+        i < j →
+          j < n →
+            (ObeliskV6.Analysis.Information.OneBitClifford.luders (P j) (P i) *
+                  ObeliskV6.Analysis.Information.OneBitClifford.luders (P j) (P i)).trace =
+              1 / 2 * (P i).trace)
+    (seedMinus :
+      (ObeliskV6.Analysis.Information.OneBitClifford.luders (P 1) (1 - P 0) *
+            ObeliskV6.Analysis.Information.OneBitClifford.luders (P 1) (1 - P 0)).trace =
+        1 / 2 * (1 - P 0).trace)
+    (hn : 2 ≤ n) (i j : ℕ) : i < j → j < n → (2 • P i - 1) * (2 • P j - 1) + (2 • P j - 1) * (2 • P i - 1) = 0
   ```
 
 ### ObeliskV6.Analysis.Games.ParityWynerTangent
@@ -61242,7 +61519,7 @@ Definitions locked: `excess`, `pull`.
 
 ### ObeliskV6.Analysis.Information.MemoryIndex
 `ObeliskV6/Analysis/Information/MemoryIndex.lean`
-Definitions locked: `memIndex`.
+Definitions locked: `memIndex`, `toRealM2`.
 - `ObeliskV6.Analysis.Information.MemoryIndex.memIndex_eq` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -61257,6 +61534,30 @@ Definitions locked: `memIndex`.
     (hb1 : b ≤ 1) (hl : 0 ≤ l) (hl1 : l ≤ 1 / 2) :
     ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel a b l ↔
       ObeliskV6.Analysis.Information.MemoryIndex.memIndex !![a, 0; 0, -a] !![0, b; b, 0] ≤ 1
+  ```
+- `ObeliskV6.Analysis.Information.MemoryIndex.memIndex_eq_inv_cast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryIndex.memIndex_eq_inv_cast (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 ℚ) :
+    ObeliskV6.Analysis.Information.MemoryIndex.memIndex (ObeliskV6.Analysis.Information.MemoryIndex.toRealM2 A)
+        (ObeliskV6.Analysis.Information.MemoryIndex.toRealM2 B) =
+      (↑(ObeliskV6.Bridges.Information.MemoryInvariant.inv A B) : ℝ)
+  ```
+- `ObeliskV6.Analysis.Information.MemoryIndex.three_or_four_iff_memoryInvariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryIndex.three_or_four_iff_memoryInvariant (a b : ℚ) (l : ℝ) (ha : 0 < a)
+    (ha1 : a ≤ 1) (hb : 0 < b) (hb1 : b ≤ 1) (hl : 0 < l) (hl1 : l ≤ 1 / 2) :
+    (ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel (↑a : ℝ) (↑b : ℝ) l ↔
+        ObeliskV6.Bridges.Information.MemoryInvariant.inv { a := a, b := 0, c := 0, d := -a }
+            { a := 0, b := b, c := b, d := 0 } ≤
+          ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.Information.MemoryInvariant.t23
+            ObeliskV6.Bridges.Information.MemoryInvariant.t13) ∧
+      (1 <
+          ObeliskV6.Bridges.Information.MemoryInvariant.inv { a := a, b := 0, c := 0, d := -a }
+            { a := 0, b := b, c := b, d := 0 } →
+        ¬ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel (↑a : ℝ) (↑b : ℝ) l ∧
+          ObeliskV6.Analysis.Memory.CommonMemoryFour.FourModel (↑a : ℝ) (↑b : ℝ) l)
   ```
 
 ### ObeliskV6.Analysis.Memory.ExteriorBankProof
@@ -63949,4 +64250,57 @@ Definitions locked: `threshold`.
   ```lean
   ObeliskV6.Analysis.Memory.CentredPair.threshold_vertex (θ : ℝ) (_hθ0 : 0 ≤ θ) (hθ : θ ≤ Real.pi / 3) :
     ObeliskV6.Analysis.Memory.CentredPair.threshold θ = 1 / (2 * Real.cos (Real.pi / 3 - θ / 2))
+  ```
+
+### ObeliskV6.Analysis.Substrate.OperationalChart
+`ObeliskV6/Analysis/Substrate/OperationalChart.lean`
+Definitions locked: `realChart`, `castPt`.
+- `Obelisk.Substrate.ptChart_cast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.ptChart_cast {Θ : Type} (k : ℚ) (p : Obelisk.Pt ℚ Θ) :
+    ((↑(ObeliskV6.Bridges.ChartForced.ptChart k p).1 : ℝ), (↑(ObeliskV6.Bridges.ChartForced.ptChart k p).2 : ℝ)) =
+      Obelisk.Substrate.realChart (↑k : ℝ) (Obelisk.Substrate.castPt p)
+  ```
+- `Obelisk.Substrate.realChart_residual` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.realChart_residual.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (J : Obelisk.Substrate.QuadraticLaw E) {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ) (k : ℝ)
+    (p : Obelisk.Pt ℝ Θ) :
+    (Obelisk.Substrate.realChart k p).1 = k * (J.trace : E → ℝ) (Obelisk.Substrate.meridianField J μ p) ∧
+      (Obelisk.Substrate.realChart k p).1 ^ 2 - (Obelisk.Substrate.realChart k p).2 ^ 2 =
+        k ^ 2 * J.norm (Obelisk.Substrate.meridianField J μ p)
+  ```
+- `Obelisk.Substrate.prepare_meridianSlice` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.prepare_meridianSlice.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)) (c : V)
+    (he : J.e = (Obelisk.Substrate.Operational.prepare : V → ℝ × V) c) (htrace : J.trace = LinearMap.fst ℝ ℝ V) {Θ : Type}
+    (μ : Obelisk.Substrate.MeridianDirections J Θ) (r : ℝ) (θ : Θ) :
+    (Obelisk.Substrate.Operational.prepare : V → ℝ × V) (c + r • (μ.dir θ).2) =
+      Obelisk.Substrate.meridianField J μ { r := r, θ := θ, h := 0 }
+  ```
+- `Obelisk.Substrate.operational_meridian_geometry` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.operational_meridian_geometry.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V] (D : Obelisk.Substrate.Operational.AffineReciprocalModel V) :
+    ∃ (c : V) (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
+      c ∈ D.state ∧
+        J.e = (Obelisk.Substrate.Operational.prepare : V → ℝ × V) c ∧
+          J.trace = LinearMap.fst ℝ ℝ V ∧
+            Obelisk.Substrate.FormallyReal J ∧
+              ∀ {Θ : Type} (μ : Obelisk.Substrate.MeridianDirections J Θ),
+                (∀ (r : ℝ) (θ : Θ),
+                    (c + r • (μ.dir θ).2 ∈ D.state ↔ r ^ 2 ≤ 1) ∧
+                      (c + r • (μ.dir θ).2 ∈ Set.extremePoints ℝ D.state ↔ r ^ 2 = 1)) ∧
+                  (∀ (p : Obelisk.Pt ℝ Θ),
+                      0 ≤ p.h →
+                        0 ≤ p.r → (Obelisk.InCone p ↔ Obelisk.Substrate.meridianField J μ p ∈ D.preparationCone)) ∧
+                    ∀ (p : Obelisk.Pt ℝ Θ),
+                      Obelisk.OnLateralInterface p →
+                        Obelisk.Substrate.meridianField J μ p ∈ D.preparationCone ∧
+                          (Obelisk.Substrate.realChart 1 p).1 ^ 2 - (Obelisk.Substrate.realChart 1 p).2 ^ 2 = 0
   ```

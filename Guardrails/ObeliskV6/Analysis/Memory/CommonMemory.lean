@@ -191,3 +191,41 @@ info: ObeliskV6.Analysis.Memory.CommonMemory.boundary_attained (t : ℝ) (h1 : 1
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.Memory.CommonMemory.boundary_attained
+
+/--
+info: 'ObeliskV6.Analysis.Memory.CommonMemory.gateV_mul_gateU_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Memory.CommonMemory.gateV_mul_gateU_turn
+
+/--
+info: ObeliskV6.Analysis.Memory.CommonMemory.gateV_mul_gateU_turn (a b x z : ℚ) :
+  (ObeliskV6.Analysis.Memory.CommonMemory.gateV (↑b : ℝ) * ObeliskV6.Analysis.Memory.CommonMemory.gateU (↑a : ℝ)).mulVec
+      ![1, (↑x : ℝ), (↑z : ℝ)] =
+    ![1, (↑(Obelisk.Readings.Dynamics.MemoryCost.turn (a * b) (x, z)).1 : ℝ),
+      (↑(Obelisk.Readings.Dynamics.MemoryCost.turn (a * b) (x, z)).2 : ℝ)]
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Memory.CommonMemory.gateV_mul_gateU_turn
+
+/--
+info: 'ObeliskV6.Analysis.Memory.CommonMemory.common_equal_implies_turnModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Memory.CommonMemory.common_equal_implies_turnModel
+
+/--
+info: ObeliskV6.Analysis.Memory.CommonMemory.common_equal_implies_turnModel (r : ℚ) (hr : 0 < r)
+  (W U V : Matrix (Fin 3) (Fin 3) ℝ) (hW : W.det ≠ 0)
+  (hU : W * U = ObeliskV6.Analysis.Memory.CommonMemory.gateU (↑r : ℝ) * W)
+  (hV : W * V = ObeliskV6.Analysis.Memory.CommonMemory.gateV (↑r : ℝ) * W) (hU0 : ∀ (i j : Fin 3), 0 ≤ U i j)
+  (hV0 : ∀ (i j : Fin 3), 0 ≤ V i j) (hU1 : ∀ (j : Fin 3), U 0 j + U 1 j + U 2 j = 1)
+  (hV1 : ∀ (j : Fin 3), V 0 j + V 1 j + V 2 j = 1) :
+  2 * (r * r) ≤ 1 ∧
+    ∃ (x : ℕ → ℚ) (z : ℕ → ℚ) (P : Obelisk.Readings.Dynamics.ChanceTable),
+      Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (r * r) (1 / 2) x z P
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Memory.CommonMemory.common_equal_implies_turnModel

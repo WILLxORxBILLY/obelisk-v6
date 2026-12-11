@@ -1,4 +1,6 @@
 import ObeliskV6.Analysis.Memory.CommonMemorySuff
+import ObeliskV6.Analysis.Memory.CommonMemoryFour
+import ObeliskV6.Bridges.Information.MemoryInvariant
 
 /-!
 # Three classical states exactly when the memory invariant is at most one
@@ -63,6 +65,76 @@ theorem three_states_iff (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (hb : 0 < b)
   have pb : 0 < b ^ 2 := by positivity
   rw [div_le_one (by positivity), div_add_div _ _ pa.ne' pb.ne', le_div_iff₀ (by positivity)]
   constructor <;> intro h <;> nlinarith
+
+/-! ## Join to `Bridges.Information.MemoryInvariant` and `CommonMemoryFour` -/
+
+/-- Cast a rational `2 × 2` matrix `Forms.HarmonicQuadruple.M2 ℚ` to `Matrix (Fin 2) (Fin 2) ℝ`. -/
+def toRealM2 (M : ObeliskV6.Forms.HarmonicQuadruple.M2 ℚ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![(M.a : ℝ), (M.b : ℝ); (M.c : ℝ), (M.d : ℝ)]
+
+/-- `memIndex` on cast rational matrices agrees identically with `MemoryInvariant.inv`. -/
+theorem memIndex_eq_inv_cast (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 ℚ) :
+    memIndex (toRealM2 A) (toRealM2 B) =
+      ((ObeliskV6.Bridges.Information.MemoryInvariant.inv A B : ℚ) : ℝ) := by
+  have hcomm : toRealM2 A * toRealM2 B - toRealM2 B * toRealM2 A =
+      toRealM2 (ObeliskV6.Bridges.Information.MemoryInvariant.comm A B) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [toRealM2, ObeliskV6.Bridges.Information.MemoryInvariant.comm,
+        ObeliskV6.Bridges.Information.MemoryInvariant.sub,
+        ObeliskV6.Forms.HarmonicQuadruple.M2.mul]
+  have hsub : toRealM2 B - toRealM2 A =
+      toRealM2 (ObeliskV6.Bridges.Information.MemoryInvariant.sub B A) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+      simp [toRealM2, ObeliskV6.Bridges.Information.MemoryInvariant.sub]
+  unfold memIndex ObeliskV6.Bridges.Information.MemoryInvariant.inv
+  rw [hcomm, hsub]
+  set C := ObeliskV6.Bridges.Information.MemoryInvariant.comm A B
+  set D := ObeliskV6.Bridges.Information.MemoryInvariant.sub B A
+  have htr : (toRealM2 C * toRealM2 C).trace =
+      ((ObeliskV6.Bridges.Information.MemoryInvariant.trace (C.mul C) : ℚ) : ℝ) := by
+    simp [toRealM2, ObeliskV6.Bridges.Information.MemoryInvariant.trace,
+      ObeliskV6.Forms.HarmonicQuadruple.M2.mul, Matrix.trace_fin_two]
+  have hdet : (toRealM2 D).det = ((ObeliskV6.Forms.HarmonicQuadruple.det D : ℚ) : ℝ) := by
+    simp [toRealM2, ObeliskV6.Forms.HarmonicQuadruple.det, Matrix.det_fin_two_of]
+  rw [htr, hdet]
+  push_cast
+  rfl
+
+/-- **Three versus four states read by `Bridges.Information.MemoryInvariant.inv`:**
+for rational damping strengths `0 < a, b ≤ 1` and `0 < l ≤ 1 / 2`, three classical states carry
+both gates if and only if `MemoryInvariant.inv` does not exceed the `S₃` transposition optimum
+`inv t23 t13 = 1`; above `1`, three states fail and four states (`FourModel`) suffice. -/
+theorem three_or_four_iff_memoryInvariant (a b : ℚ) (l : ℝ)
+    (ha : 0 < a) (ha1 : a ≤ 1) (hb : 0 < b) (hb1 : b ≤ 1)
+    (hl : 0 < l) (hl1 : l ≤ 1 / 2) :
+    (CommonModel (a : ℝ) (b : ℝ) l ↔
+      ObeliskV6.Bridges.Information.MemoryInvariant.inv ⟨a, 0, 0, -a⟩ ⟨0, b, b, 0⟩ ≤
+        ObeliskV6.Bridges.Information.MemoryInvariant.inv
+          ObeliskV6.Bridges.Information.MemoryInvariant.t23
+          ObeliskV6.Bridges.Information.MemoryInvariant.t13) ∧
+    (1 < ObeliskV6.Bridges.Information.MemoryInvariant.inv ⟨a, 0, 0, -a⟩ ⟨0, b, b, 0⟩ →
+      ¬ CommonModel (a : ℝ) (b : ℝ) l ∧
+        ObeliskV6.Analysis.Memory.CommonMemoryFour.FourModel (a : ℝ) (b : ℝ) l) := by
+  have haR : (0 : ℝ) < (a : ℝ) := Rat.cast_pos.mpr ha
+  have ha1R : (a : ℝ) ≤ 1 := by exact_mod_cast ha1
+  have hbR : (0 : ℝ) < (b : ℝ) := Rat.cast_pos.mpr hb
+  have hb1R : (b : ℝ) ≤ 1 := by exact_mod_cast hb1
+  have hcast := memIndex_eq_inv_cast ⟨a, 0, 0, -a⟩ ⟨0, b, b, 0⟩
+  simp only [toRealM2, Rat.cast_zero, Rat.cast_neg] at hcast
+  have ht : ObeliskV6.Bridges.Information.MemoryInvariant.inv
+      ObeliskV6.Bridges.Information.MemoryInvariant.t23
+      ObeliskV6.Bridges.Information.MemoryInvariant.t13 = 1 :=
+    ObeliskV6.Bridges.Information.MemoryInvariant.transpositions_inv.2
+  have hiff : CommonModel (a : ℝ) (b : ℝ) l ↔
+      ObeliskV6.Bridges.Information.MemoryInvariant.inv ⟨a, 0, 0, -a⟩ ⟨0, b, b, 0⟩ ≤ 1 := by
+    rw [three_states_iff (a : ℝ) (b : ℝ) l haR ha1R hbR hb1R hl.le hl1, hcast]
+    exact_mod_cast Iff.rfl
+  refine ⟨by rw [ht]; exact hiff, fun hgt => ?_⟩
+  refine ⟨fun hC => not_lt_of_ge (hiff.mp hC) hgt, ?_⟩
+  exact ObeliskV6.Analysis.Memory.CommonMemoryFour.four_memory_suff
+    (a : ℝ) (b : ℝ) l haR.le ha1R hbR.le hb1R hl.le (hl1.trans (by norm_num))
 
 end
 

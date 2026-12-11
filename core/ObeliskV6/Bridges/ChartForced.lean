@@ -1,3 +1,6 @@
+import Obelisk.SwapFields
+import ObeliskV6.Bridges.FormBoundary
+
 /-!
 # The chart is forced, by the predicates, the swap, mixtures and the comparison with `ω`
 
@@ -181,5 +184,69 @@ theorem curved_witness :
   · intro k hk h2
     simp only [curved, Chart, Prod.mk.injEq] at hk h2
     grind
+
+/-! ## 3. The forced chart on `Obelisk/Primitives.lean` and `FormBoundary` -/
+
+/-- A meridian reading `Φ` evaluated on a point `p = (r, θ, h)` of the invariants, at radius
+`p.r` and depth `1 - p.h` below `A`. -/
+def ptReading {Θ : Type} (Φ : Rat → Rat → Rat × Rat) (p : Obelisk.Pt Rat Θ) : Rat × Rat :=
+  Φ p.r (1 - p.h)
+
+/-- The forced chart `Chart k` on points `p : Obelisk.Pt Rat Θ`. -/
+def ptChart {Θ : Type} (k : Rat) (p : Obelisk.Pt Rat Θ) : Rat × Rat :=
+  Chart k p.r (1 - p.h)
+
+/-- At the point `A` (`r = 0`, `h = 1`), `ptChart k` vanishes. -/
+theorem ptChart_pointA {Θ : Type} (k : Rat) (θ : Θ) :
+    ptChart k (Obelisk.apex θ) = (0, 0) := by
+  simp only [ptChart, Chart, Obelisk.apex, Prod.mk.injEq]
+  constructor <;> grind
+
+/-- `Obelisk.swap` on points induces `Swaps` on `ptReading Φ`: `Swaps Φ` holds if and only if
+`ptReading Φ` exchanges its two components under `Obelisk.swap`. -/
+theorem swaps_iff_ptSwap (Φ : Rat → Rat → Rat × Rat) :
+    Swaps Φ ↔ ∀ p : Obelisk.Pt Rat Unit,
+      ptReading Φ (Obelisk.swap p) = ((ptReading Φ p).2, (ptReading Φ p).1) := by
+  constructor
+  · intro hS p
+    simp only [ptReading, Obelisk.swap]
+    have hd : 1 - (1 - p.r) = p.r := by grind
+    rw [hd]
+    exact hS p.r (1 - p.h)
+  · intro hp r d
+    have h := hp ⟨r, (), 1 - d⟩
+    simp only [ptReading, Obelisk.swap] at h
+    have hd1 : 1 - (1 - d) = d := by grind
+    have hr1 : 1 - (1 - r) = r := by grind
+    rw [hd1, hr1] at h
+    exact h
+
+/-- At scale `k = 1 / 2`, `ptChart` gives the trace and determinant of `FormBoundary.remainderAt`. -/
+theorem ptChart_half_remainder {Θ : Type} (p : Obelisk.Pt Rat Θ) (x z : Rat)
+    (hv : ObeliskV6.Bridges.FormBoundary.Reads p x z) :
+    (ptChart (1 / 2) p).1 = (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).t ∧
+      (ptChart (1 / 2) p).1 * (ptChart (1 / 2) p).1 -
+          (ptChart (1 / 2) p).2 * (ptChart (1 / 2) p).2 =
+        (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).det := by
+  have hd := ObeliskV6.Bridges.FormBoundary.det_at p x z hv
+  have ht : (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).t = (1 - p.h) / 2 := rfl
+  simp only [ptChart, Chart, ht]
+  constructor <;> grind
+
+/-- Every reading forced by `chart_forced` coincides with `ptChart k` for some `k > 0` and reads
+`Obelisk.InInterior` and `Obelisk.OnLateralInterface` directly on `Obelisk.Pt Rat Θ`. -/
+theorem forced_reads_invariants {Θ : Type} (Φ : Rat → Rat → Rat × Rat)
+    (hL : Linear Φ) (hR : Respects Φ) (hS : Swaps Φ) (hA : AxisOmega Φ) :
+    ∃ k, 0 < k ∧ (∀ p : Obelisk.Pt Rat Θ, ptReading Φ p = ptChart k p) ∧
+      ∀ p : Obelisk.Pt Rat Θ, 0 ≤ p.h → p.h < 1 → 0 ≤ p.r →
+        (Obelisk.InInterior p ↔ (ptReading Φ p).2 < (ptReading Φ p).1) ∧
+          (Obelisk.OnLateralInterface p ↔ (ptReading Φ p).2 = (ptReading Φ p).1) := by
+  obtain ⟨k, hk, hΦ⟩ := chart_forced Φ hL hR hS hA
+  refine ⟨k, hk, fun p => hΦ p.r (1 - p.h), fun p hh0 hh1 hr0 => ?_⟩
+  have hd : 0 < 1 - p.h := by grind
+  obtain ⟨h1, h2⟩ := hR p.r (1 - p.h) hr0 hd
+  simp only [Obelisk.InInterior, Obelisk.OnLateralInterface, ptReading]
+  exact ⟨⟨fun ⟨_, _, _, h⟩ => h1.mp h, fun h => ⟨hh0, hh1, hr0, h1.mpr h⟩⟩,
+    ⟨fun ⟨_, _, h⟩ => h2.mp h, fun h => ⟨hh0, hh1, h2.mpr h⟩⟩⟩
 
 end ObeliskV6.Bridges.ChartForced

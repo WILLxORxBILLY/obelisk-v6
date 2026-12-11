@@ -1,4 +1,6 @@
 import Mathlib
+import Obelisk.Readings.Dynamics.MemoryCost
+import ObeliskV6.Bridges.Information.MemoryInvariant
 
 /-!
 # The sharp three-state boundary for two gates: `a⁻² + b⁻² ≥ 4`
@@ -488,5 +490,53 @@ theorem boundary_attained (t : ℝ) (h1 : 1 / 3 ≤ t) (h2 : t ≤ 1) :
   · simp only [x]; ring
   · simp only [y]; field_simp; ring
   · field_simp; ring
+
+/-! ## 7. Join to `Readings.Dynamics.MemoryCost` -/
+
+/-- The composite gate `gateV b * gateU a` acts on affine mean coordinates `(1, x, z)` as the
+noisy quarter-turn `MemoryCost.turn (a * b)` of strength `a b`. -/
+theorem gateV_mul_gateU_turn (a b x z : ℚ) :
+    (gateV (b : ℝ) * gateU (a : ℝ)).mulVec ![1, (x : ℝ), (z : ℝ)] =
+      ![1, ((Obelisk.Readings.Dynamics.MemoryCost.turn (a * b) (x, z)).1 : ℝ),
+        ((Obelisk.Readings.Dynamics.MemoryCost.turn (a * b) (x, z)).2 : ℝ)] := by
+  ext i
+  fin_cases i
+  · simp [gateU, gateV, Matrix.mulVec, dotProduct, Matrix.mul_apply, Fin.sum_univ_three]
+  · simp only [gateU, gateV, Obelisk.Readings.Dynamics.MemoryCost.turn, Matrix.mulVec, dotProduct,
+      Matrix.mul_apply, Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
+    push_cast
+    ring
+  · simp only [gateU, gateV, Obelisk.Readings.Dynamics.MemoryCost.turn, Matrix.mulVec, dotProduct,
+      Matrix.mul_apply, Fin.sum_univ_three, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
+      Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val']
+    push_cast
+    ring
+
+/-- Any common three-state model at equal rational strength `r > 0` forces `2 r² ≤ 1` and
+therefore inhabits a rational three-state `MemoryCost.TurnModel` for the composite turn of
+strength `r²` at diamond contrast `1 / 2`. -/
+theorem common_equal_implies_turnModel (r : ℚ) (hr : 0 < r)
+    (W U V : Matrix (Fin 3) (Fin 3) ℝ)
+    (hW : W.det ≠ 0) (hU : W * U = gateU (r : ℝ) * W) (hV : W * V = gateV (r : ℝ) * W)
+    (hU0 : ∀ i j, 0 ≤ U i j) (hV0 : ∀ i j, 0 ≤ V i j)
+    (hU1 : ∀ j, U 0 j + U 1 j + U 2 j = 1) (hV1 : ∀ j, V 0 j + V 1 j + V 2 j = 1) :
+    2 * (r * r) ≤ 1 ∧
+      ∃ x z P, Obelisk.Readings.Dynamics.MemoryCost.TurnModel 3 (r * r) (1 / 2) x z P := by
+  have hrR : (0 : ℝ) < (r : ℝ) := Rat.cast_pos.mpr hr
+  have hb := common_memory_bound (r : ℝ) (r : ℝ) hrR hrR W U V hW hU hV hU0 hV0 hU1 hV1
+  have hr2 : (0 : ℝ) < (r : ℝ) ^ 2 := sq_pos_of_pos hrR
+  have h2R : 2 * ((r : ℝ) * (r : ℝ)) ≤ 1 := by
+    have h4 : 4 * (r : ℝ) ^ 2 ≤ (1 / (r : ℝ) ^ 2 + 1 / (r : ℝ) ^ 2) * (r : ℝ) ^ 2 :=
+      mul_le_mul_of_nonneg_right hb hr2.le
+    have hsimp : (1 / (r : ℝ) ^ 2 + 1 / (r : ℝ) ^ 2) * (r : ℝ) ^ 2 = 2 := by
+      field_simp [hr2.ne']
+      ring
+    rw [hsimp] at h4
+    nlinarith
+  have h2Q : 2 * (r * r) ≤ 1 := by exact_mod_cast h2R
+  have hrr0 : (0 : ℚ) ≤ r * r := mul_nonneg hr.le hr.le
+  have h3Q : 3 * ((r * r) * (r * r)) ≤ 1 := by nlinarith
+  exact ⟨h2Q, (Obelisk.Readings.Dynamics.MemoryCost.three_states_iff (r * r) hrr0).mpr h3Q⟩
 
 end ObeliskV6.Analysis.Memory.CommonMemory

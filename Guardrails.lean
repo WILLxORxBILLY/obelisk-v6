@@ -253,6 +253,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.Metric
 import Guardrails.ObeliskV6.Analysis.Substrate.Necessity
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalAffine
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalAffineModel
+import Guardrails.ObeliskV6.Analysis.Substrate.OperationalChart
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalInterior
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalModel
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalPairing
@@ -281,6 +282,7 @@ import Guardrails.ObeliskV6.Analysis.TransportRobustness
 import Guardrails.ObeliskV6.Analysis.Tunnelling
 import Guardrails.ObeliskV6.Analysis.TunnellingHolonomy
 import Guardrails.ObeliskV6.Bridges.AbelianStokes
+import Guardrails.ObeliskV6.Bridges.AdaptiveMajorana
 import Guardrails.ObeliskV6.Bridges.BoundaryCharacters
 import Guardrails.ObeliskV6.Bridges.BoundaryTwoCategory
 import Guardrails.ObeliskV6.Bridges.BranchCharacters
