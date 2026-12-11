@@ -358,3 +358,4 @@ import ObeliskV6.Fusion.CrossingPowers
 import ObeliskV6.Analysis.Information.MemoryContact
 import ObeliskV6.Bridges.LosslessHolonomy
 import ObeliskV6.Bridges.HilbertCross
+import ObeliskV6.Bridges.ShadowReturn

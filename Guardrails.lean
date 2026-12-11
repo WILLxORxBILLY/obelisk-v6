@@ -374,6 +374,7 @@ import Guardrails.ObeliskV6.Bridges.RelationalCoordinate
 import Guardrails.ObeliskV6.Bridges.SeamClasses
 import Guardrails.ObeliskV6.Bridges.SelfDualHolonomy
 import Guardrails.ObeliskV6.Bridges.ShadowLemma
+import Guardrails.ObeliskV6.Bridges.ShadowReturn
 import Guardrails.ObeliskV6.Bridges.SharedPortMemory
 import Guardrails.ObeliskV6.Bridges.SharedPortShadow
 import Guardrails.ObeliskV6.Bridges.SignedCycleHolonomy

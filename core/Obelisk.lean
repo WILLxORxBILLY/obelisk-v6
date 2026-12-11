@@ -343,3 +343,4 @@ import ObeliskV6.Bridges.BoundaryCharacters
 import ObeliskV6.Fusion.CrossingPowers
 import ObeliskV6.Bridges.LosslessHolonomy
 import ObeliskV6.Bridges.HilbertCross
+import ObeliskV6.Bridges.ShadowReturn
