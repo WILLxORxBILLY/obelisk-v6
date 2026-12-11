@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7057 theorems, 4009 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7091 theorems, 4026 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2856 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2890 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -44809,6 +44809,251 @@ Definitions locked: `toQ`, `ofBlade`, `ratMat`.
           (ObeliskV6.Bridges.BoundaryCharacters.ab
             (ObeliskV6.Bridges.QuaternionFourClass.ι (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, a1, a2)))) =
         (p && a2 ^^ q && a1)
+  ```
+
+### ObeliskV6.Bridges.LadderN
+`core/ObeliskV6/Bridges/LadderN.lean`
+Definitions locked: `V`, `tail`, `vadd`, `vzero`, `par`, `dotB`, `omB`, `e`, `SW`, `swMul`, `iota`, `omI`, `d3`, `sq1N`, `c1N`, `cob5`, `pick`.
+- `ObeliskV6.Bridges.LadderN.tail_vadd` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.tail_vadd {n : Nat} (a b : ObeliskV6.Bridges.LadderN.V (n + 1)) :
+    ObeliskV6.Bridges.LadderN.tail (ObeliskV6.Bridges.LadderN.vadd a b) =
+      ObeliskV6.Bridges.LadderN.vadd (ObeliskV6.Bridges.LadderN.tail a) (ObeliskV6.Bridges.LadderN.tail b)
+  ```
+- `ObeliskV6.Bridges.LadderN.tail_zero` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.tail_zero (n : Nat) :
+    ObeliskV6.Bridges.LadderN.tail (ObeliskV6.Bridges.LadderN.vzero (n + 1)) = ObeliskV6.Bridges.LadderN.vzero n
+  ```
+- `ObeliskV6.Bridges.LadderN.par_add` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.par_add (n : Nat) (a b : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.par n (ObeliskV6.Bridges.LadderN.vadd a b) =
+      (ObeliskV6.Bridges.LadderN.par n a ^^ ObeliskV6.Bridges.LadderN.par n b)
+  ```
+- `ObeliskV6.Bridges.LadderN.par_zero` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.par_zero (n : Nat) :
+    ObeliskV6.Bridges.LadderN.par n (ObeliskV6.Bridges.LadderN.vzero n) = false
+  ```
+- `ObeliskV6.Bridges.LadderN.omB_add_left` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.omB_add_left (n : Nat) (a b c : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.omB n (ObeliskV6.Bridges.LadderN.vadd a b) c =
+      (ObeliskV6.Bridges.LadderN.omB n a c ^^ ObeliskV6.Bridges.LadderN.omB n b c)
+  ```
+- `ObeliskV6.Bridges.LadderN.omB_add_right` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.omB_add_right (n : Nat) (a b c : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.omB n a (ObeliskV6.Bridges.LadderN.vadd b c) =
+      (ObeliskV6.Bridges.LadderN.omB n a b ^^ ObeliskV6.Bridges.LadderN.omB n a c)
+  ```
+- `ObeliskV6.Bridges.LadderN.omB_zero_left` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.omB_zero_left (n : Nat) (b : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.omB n (ObeliskV6.Bridges.LadderN.vzero n) b = false
+  ```
+- `ObeliskV6.Bridges.LadderN.omB_zero_right` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.omB_zero_right (n : Nat) (a : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.omB n a (ObeliskV6.Bridges.LadderN.vzero n) = false
+  ```
+- `ObeliskV6.Bridges.LadderN.omB_cocycle` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.omB_cocycle (n : Nat) (a b c : ObeliskV6.Bridges.LadderN.V n) :
+    (ObeliskV6.Bridges.LadderN.omB n b c ^^ ObeliskV6.Bridges.LadderN.omB n (ObeliskV6.Bridges.LadderN.vadd a b) c ^^
+          ObeliskV6.Bridges.LadderN.omB n a (ObeliskV6.Bridges.LadderN.vadd b c) ^^
+        ObeliskV6.Bridges.LadderN.omB n a b) =
+      false
+  ```
+- `ObeliskV6.Bridges.LadderN.comm_form` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.comm_form (n : Nat) (a b : ObeliskV6.Bridges.LadderN.V n) :
+    (ObeliskV6.Bridges.LadderN.omB n a b ^^ ObeliskV6.Bridges.LadderN.omB n b a) =
+      (ObeliskV6.Bridges.LadderN.par n a && ObeliskV6.Bridges.LadderN.par n b ^^ ObeliskV6.Bridges.LadderN.dotB n a b)
+  ```
+- `ObeliskV6.Bridges.LadderN.tail_e0` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.tail_e0 (n : Nat) :
+    ObeliskV6.Bridges.LadderN.tail (ObeliskV6.Bridges.LadderN.e 0) = ObeliskV6.Bridges.LadderN.vzero n
+  ```
+- `ObeliskV6.Bridges.LadderN.tail_es` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.tail_es {n : Nat} (j : Fin n) :
+    ObeliskV6.Bridges.LadderN.tail (ObeliskV6.Bridges.LadderN.e j.succ) = ObeliskV6.Bridges.LadderN.e j
+  ```
+- `ObeliskV6.Bridges.LadderN.par_e` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.par_e (n : Nat) (i : Fin n) :
+    ObeliskV6.Bridges.LadderN.par n (ObeliskV6.Bridges.LadderN.e i) = true
+  ```
+- `ObeliskV6.Bridges.LadderN.dot_zero_left` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.dot_zero_left (n : Nat) (b : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.dotB n (ObeliskV6.Bridges.LadderN.vzero n) b = false
+  ```
+- `ObeliskV6.Bridges.LadderN.dot_zero_right` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.dot_zero_right (n : Nat) (a : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.dotB n a (ObeliskV6.Bridges.LadderN.vzero n) = false
+  ```
+- `ObeliskV6.Bridges.LadderN.dot_e` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.dot_e (n : Nat) (i j : Fin n) :
+    ObeliskV6.Bridges.LadderN.dotB n (ObeliskV6.Bridges.LadderN.e i) (ObeliskV6.Bridges.LadderN.e j) = decide (i = j)
+  ```
+- `ObeliskV6.Bridges.LadderN.omB_e_self` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.omB_e_self (n : Nat) (i : Fin n) :
+    ObeliskV6.Bridges.LadderN.omB n (ObeliskV6.Bridges.LadderN.e i) (ObeliskV6.Bridges.LadderN.e i) = false
+  ```
+- `ObeliskV6.Bridges.LadderN.vadd_assoc` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.vadd_assoc {n : Nat} (a b c : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.vadd (ObeliskV6.Bridges.LadderN.vadd a b) c =
+      ObeliskV6.Bridges.LadderN.vadd a (ObeliskV6.Bridges.LadderN.vadd b c)
+  ```
+- `ObeliskV6.Bridges.LadderN.swMul_assoc` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.swMul_assoc {n : Nat} (x y z : ObeliskV6.Bridges.LadderN.SW n) :
+    ObeliskV6.Bridges.LadderN.swMul (ObeliskV6.Bridges.LadderN.swMul x y) z =
+      ObeliskV6.Bridges.LadderN.swMul x (ObeliskV6.Bridges.LadderN.swMul y z)
+  ```
+- `ObeliskV6.Bridges.LadderN.vadd_self` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.vadd_self {n : Nat} (a : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.vadd a a = ObeliskV6.Bridges.LadderN.vzero n
+  ```
+- `ObeliskV6.Bridges.LadderN.gen_sq` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.gen_sq {n : Nat} (i : Fin n) :
+    ObeliskV6.Bridges.LadderN.swMul (false, ObeliskV6.Bridges.LadderN.e i) (false, ObeliskV6.Bridges.LadderN.e i) =
+      (false, ObeliskV6.Bridges.LadderN.vzero n)
+  ```
+- `ObeliskV6.Bridges.LadderN.vadd_comm` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.vadd_comm {n : Nat} (a b : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.vadd a b = ObeliskV6.Bridges.LadderN.vadd b a
+  ```
+- `ObeliskV6.Bridges.LadderN.gen_anti` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.gen_anti {n : Nat} (i j : Fin n) (h : i ≠ j) :
+    ObeliskV6.Bridges.LadderN.swMul (false, ObeliskV6.Bridges.LadderN.e i) (false, ObeliskV6.Bridges.LadderN.e j) =
+      (!(ObeliskV6.Bridges.LadderN.swMul (false, ObeliskV6.Bridges.LadderN.e j)
+              (false, ObeliskV6.Bridges.LadderN.e i)).fst,
+        (ObeliskV6.Bridges.LadderN.swMul (false, ObeliskV6.Bridges.LadderN.e j)
+            (false, ObeliskV6.Bridges.LadderN.e i)).snd)
+  ```
+- `ObeliskV6.Bridges.LadderN.iota_add` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.iota_add (n : Nat) (a b : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderN.iota n (ObeliskV6.Cocycles.Z2xZ2.add a b) =
+      ObeliskV6.Bridges.LadderN.vadd (ObeliskV6.Bridges.LadderN.iota n a) (ObeliskV6.Bridges.LadderN.iota n b)
+  ```
+- `ObeliskV6.Bridges.LadderN.tail_tail_iota` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.tail_tail_iota (n : Nat) (a : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderN.tail (ObeliskV6.Bridges.LadderN.tail (ObeliskV6.Bridges.LadderN.iota n a)) =
+      ObeliskV6.Bridges.LadderN.vzero n
+  ```
+- `ObeliskV6.Bridges.LadderN.par_tail_iota` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.par_tail_iota (n : Nat) (a : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderN.par (n + 1) (ObeliskV6.Bridges.LadderN.tail (ObeliskV6.Bridges.LadderN.iota n a)) = a.fst
+  ```
+- `ObeliskV6.Bridges.LadderN.omI_iota` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.omI_iota (n : Nat) (a b : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderN.omI (n + 2) (ObeliskV6.Bridges.LadderN.iota n a) (ObeliskV6.Bridges.LadderN.iota n b) =
+      ObeliskV6.Bridges.LadderFive.om a b
+  ```
+- `ObeliskV6.Bridges.LadderN.c1_iota` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.c1_iota (n : Nat) (a b c d e' : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderN.c1N (n + 2) (ObeliskV6.Bridges.LadderN.iota n a) (ObeliskV6.Bridges.LadderN.iota n b)
+        (ObeliskV6.Bridges.LadderN.iota n c) (ObeliskV6.Bridges.LadderN.iota n d) (ObeliskV6.Bridges.LadderN.iota n e') =
+      ObeliskV6.Bridges.LadderFive.c1 a b c d e'
+  ```
+- `ObeliskV6.Bridges.LadderN.omega_not_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.omega_not_coboundary (n : Nat) :
+    ¬∃ (β : ObeliskV6.Bridges.LadderN.V (n + 2) → Rat),
+        ∀ (a b : ObeliskV6.Bridges.LadderN.V (n + 2)),
+          ∃ (m : Int),
+            (↑(ObeliskV6.Bridges.LadderN.omI (n + 2) a b) : Rat) / 2 -
+                (β a + β b - β (ObeliskV6.Bridges.LadderN.vadd a b)) =
+              (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.LadderN.c1_not_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.c1_not_coboundary (n : Nat) :
+    ¬∃ (β :
+        ObeliskV6.Bridges.LadderN.V (n + 2) →
+          ObeliskV6.Bridges.LadderN.V (n + 2) →
+            ObeliskV6.Bridges.LadderN.V (n + 2) → ObeliskV6.Bridges.LadderN.V (n + 2) → Rat),
+        ∀ (a b c d e' : ObeliskV6.Bridges.LadderN.V (n + 2)),
+          ∃ (m : Int),
+            (↑(ObeliskV6.Bridges.LadderN.c1N (n + 2) a b c d e') : Rat) / 2 -
+                ObeliskV6.Bridges.LadderN.cob5 β a b c d e' =
+              (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.LadderN.vadd_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.vadd_zero {n : Nat} (a : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.vadd a (ObeliskV6.Bridges.LadderN.vzero n) = a
+  ```
+- `ObeliskV6.Bridges.LadderN.zero_vadd` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.zero_vadd {n : Nat} (a : ObeliskV6.Bridges.LadderN.V n) :
+    ObeliskV6.Bridges.LadderN.vadd (ObeliskV6.Bridges.LadderN.vzero n) a = a
+  ```
+- `ObeliskV6.Bridges.LadderN.sq1_cyclic` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.sq1_cyclic (n : Nat) (a : ObeliskV6.Bridges.LadderN.V n) (x y z : Bool) :
+    ObeliskV6.Bridges.LadderN.sq1N n (ObeliskV6.Bridges.LadderN.pick a x) (ObeliskV6.Bridges.LadderN.pick a y)
+        (ObeliskV6.Bridges.LadderN.pick a z) =
+      0
+  ```
+- `ObeliskV6.Bridges.LadderN.c1_cyclic` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderN.c1_cyclic (n : Nat) (a : ObeliskV6.Bridges.LadderN.V n) (x y z w u : Bool) :
+    ObeliskV6.Bridges.LadderN.c1N n (ObeliskV6.Bridges.LadderN.pick a x) (ObeliskV6.Bridges.LadderN.pick a y)
+        (ObeliskV6.Bridges.LadderN.pick a z) (ObeliskV6.Bridges.LadderN.pick a w) (ObeliskV6.Bridges.LadderN.pick a u) =
+      0
   ```
 
 ## Analysis
