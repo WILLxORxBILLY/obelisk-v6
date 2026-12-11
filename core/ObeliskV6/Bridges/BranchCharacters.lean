@@ -86,9 +86,13 @@ theorem hom_determined (φ : E → Nat) (hφ : IsHom φ) : ∀ g : E, φ g = ext
   have v15 : φ 15 = (φ 3 + φ 12) % 8 := by
     have := m 3 12; rwa [show emul 3 12 = 15 by decide] at this
   have l1 := lt 1; have l4 := lt 4
-  have cases : ∀ g : E, g = 0 ∨ g = 1 ∨ g = 2 ∨ g = 3 ∨ g = 4 ∨ g = 5 ∨ g = 6 ∨ g = 7 ∨ g = 8 ∨ g = 9 ∨ g = 10 ∨ g = 11 ∨ g = 12 ∨ g = 13 ∨ g = 14 ∨ g = 15 := by decide
+  have cases : ∀ g : E,
+      g = 0 ∨ g = 1 ∨ g = 2 ∨ g = 3 ∨ g = 4 ∨ g = 5 ∨ g = 6 ∨ g = 7 ∨
+      g = 8 ∨ g = 9 ∨ g = 10 ∨ g = 11 ∨ g = 12 ∨ g = 13 ∨ g = 14 ∨ g = 15 := by
+    decide
   intro g
-  rcases cases g with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  rcases cases g with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+    rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · show φ 0 = (φ 1 * 0 + φ 4 * 0) % 8
     omega
   · show φ 1 = (φ 1 * 1 + φ 4 * 0) % 8
