@@ -208,6 +208,7 @@ import Guardrails.ObeliskV6.Analysis.Memory.ExteriorCheck
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorCover
 import Guardrails.ObeliskV6.Analysis.Memory.GramHalf
 import Guardrails.ObeliskV6.Analysis.Memory.HadamardStates
+import Guardrails.ObeliskV6.Analysis.Memory.HadamardToric
 import Guardrails.ObeliskV6.Analysis.Memory.MemoryKinds
 import Guardrails.ObeliskV6.Analysis.Memory.OptimalConstruction
 import Guardrails.ObeliskV6.Analysis.Memory.OptimalWitness

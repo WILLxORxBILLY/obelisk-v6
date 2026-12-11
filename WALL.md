@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6333 theorems, 3608 definitions locked, 34 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6340 theorems, 3612 definitions locked, 34 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2270 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1383 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1390 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -53770,4 +53770,90 @@ Definitions locked: `patch`, `chain1`, `chain2`.
     (hε2 : ε ≤ 4858763021242056e-18) (hpeak : ObeliskV6.Analysis.Memory.BoundaryMemory.dist a' b' (1 / 2) = ε)
     (hcen : ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope ε a') :
     ObeliskV6.Analysis.Memory.BoundaryMemory.DesignOptimum
+  ```
+
+### ObeliskV6.Analysis.Memory.HadamardToric
+`ObeliskV6/Analysis/Memory/HadamardToric.lean`
+Definitions locked: `anyon`, `pairBit`, `braid`, `trivialWith`.
+- `ObeliskV6.Analysis.Memory.HadamardToric.holds_structure` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardToric.holds_structure {n : ℕ} (hn : 0 < n) {V : Fin (n + 1) → Fin n → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) :
+    (∀ (j : Fin (n + 1)) (k : Fin n), V j k = 1 ∨ V j k = -1) ∧
+      (∀ (j m : Fin (n + 1)), j ≠ m → ∑ k : Fin n, V m k * V j k = -1) ∧
+        ∀ (i : Fin n) (s : ℝ) (w : Fin (n + 1) → ℝ),
+          ∑ j : Fin (n + 1), w j = 1 →
+            (∀ (m : Fin n), ∑ j : Fin (n + 1), w j * V j m = if m = i then s else 0) →
+              ∀ (j : Fin (n + 1)), w j = (1 + s * V j i) / ((↑n : ℝ) + 1)
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardToric.braid_none` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardToric.braid_none (k : Fin 3) :
+    ObeliskV6.Analysis.Memory.HadamardToric.braid (ObeliskV6.Analysis.Memory.HadamardToric.anyon none)
+        (ObeliskV6.Analysis.Memory.HadamardToric.anyon (some k)) =
+      1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardToric.braid_some` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardToric.braid_some (a k : Fin 3) :
+    ObeliskV6.Analysis.Memory.HadamardToric.braid (ObeliskV6.Analysis.Memory.HadamardToric.anyon (some a))
+        (ObeliskV6.Analysis.Memory.HadamardToric.anyon (some k)) =
+      if k = a then 1 else -1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardToric.anyon_fourStates` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardToric.anyon_fourStates :
+    ObeliskV6.Analysis.Memory.HadamardToric.anyon none =
+        (ObeliskV6.Bridges.FourStates.neitherS.1.toNat, ObeliskV6.Bridges.FourStates.neitherS.2.toNat) ∧
+      ObeliskV6.Analysis.Memory.HadamardToric.anyon (some 0) =
+          (ObeliskV6.Bridges.FourStates.isS.1.toNat, ObeliskV6.Bridges.FourStates.isS.2.toNat) ∧
+        ObeliskV6.Analysis.Memory.HadamardToric.anyon (some 1) =
+            (ObeliskV6.Bridges.FourStates.isNotS.1.toNat, ObeliskV6.Bridges.FourStates.isNotS.2.toNat) ∧
+          ObeliskV6.Analysis.Memory.HadamardToric.anyon (some 2) =
+            (ObeliskV6.Bridges.FourStates.bothS.1.toNat, ObeliskV6.Bridges.FourStates.bothS.2.toNat)
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardToric.lagrangian_supports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardToric.lagrangian_supports :
+    ObeliskV6.Analysis.Memory.HadamardToric.trivialWith (ObeliskV6.Analysis.Memory.HadamardToric.anyon (some 0)) ∈
+        ObeliskV6.Forms.Hyperbolic.lagrangians 2 ∧
+      ObeliskV6.Analysis.Memory.HadamardToric.trivialWith (ObeliskV6.Analysis.Memory.HadamardToric.anyon (some 1)) ∈
+          ObeliskV6.Forms.Hyperbolic.lagrangians 2 ∧
+        ObeliskV6.Analysis.Memory.HadamardToric.trivialWith (ObeliskV6.Analysis.Memory.HadamardToric.anyon (some 2)) ∉
+          ObeliskV6.Forms.Hyperbolic.lagrangians 2
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardToric.one_plus` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardToric.one_plus (t : Fin 3 → ℝ) (ht : ∀ (k : Fin 3), t k = 1 ∨ t k = -1)
+    (hs : ∑ k : Fin 3, t k = -1) : ∃ (p : Fin 3), ∀ (k : Fin 3), t k = if k = p then 1 else -1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardToric.minimal_model_is_toric` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardToric.minimal_model_is_toric {V : Fin 4 → Fin 3 → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) :
+    ∃ (ℓ : Fin 4 → Option (Fin 3)),
+      Function.Bijective ℓ ∧
+        ℓ 0 = none ∧
+          (∀ (j : Fin 4) (k : Fin 3),
+              V j k * V 0 k =
+                ObeliskV6.Analysis.Memory.HadamardToric.braid (ObeliskV6.Analysis.Memory.HadamardToric.anyon (ℓ j))
+                  (ObeliskV6.Analysis.Memory.HadamardToric.anyon (some k))) ∧
+            ∀ (k : Fin 3) (s : ℝ) (w : Fin 4 → ℝ),
+              ∑ j : Fin 4, w j = 1 →
+                (∀ (m : Fin 3), ∑ j : Fin 4, w j * V j m = if m = k then s else 0) →
+                  ∀ (j : Fin 4),
+                    w j =
+                      (1 +
+                          s * V 0 k *
+                            ObeliskV6.Analysis.Memory.HadamardToric.braid
+                              (ObeliskV6.Analysis.Memory.HadamardToric.anyon (ℓ j))
+                              (ObeliskV6.Analysis.Memory.HadamardToric.anyon (some k))) /
+                        4
   ```
