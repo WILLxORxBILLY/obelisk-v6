@@ -24,6 +24,12 @@ Proved:
   `ω = e^{2iψ}` this is `a²cos²(φ/2 − ψ) = cos²(φ/2)` (`threshold_cos`): at winding one,
   `φ = 2π/k`, `ψ = π/m`, it is `a = cos(π/k)/cos(π/k − π/m)`, the bisector threshold of
   `MemoryPolygon.polygon_invariant_bisector`.
+* `mirror_step`, `mirror_of_one`: in bisector contact **the mirror propagates**: if one vertex pair
+  `j₀ ↔ c + 1 − j₀` is mirrored, `v (c + 1 − j₀) = η·v̄_{j₀}`, every pair is (edge `i` and the
+  mirror of edge `c − i` share the points `vᵢ`, `aη·vᵢ`, so they are one line, and that line pins
+  `vᵢ₊₁ = η·v̄_{c−i}`). So `bisector_regular_of_one`: one mirrored pair is enough for rigidity;
+  when the pairing fixes a vertex (`2j₀ = c + 1`, always for odd `k`) the condition is that this
+  vertex lies on the bisector.
 * `bisector_index`: then `𝓘·(1 + Re(ρω̄)) = 2(1 + Re ρ)(1 + Re ω)`, the memory invariant of
   `MemoryPolygon.index_bisector`.
 
@@ -176,6 +182,98 @@ theorem bisector_index [NeZero k] (h : BisectorContact v p c a (η ^ 2)) (hm : M
         2 * (1 + ρ.re) * (1 + (η ^ 2).re) := by
   obtain ⟨ρ, hs, hk, -, hth⟩ := bisector_regular h hm ha hη hηi ccw
   exact ⟨ρ, hs, hk, by rw [← hth]; ring⟩
+
+/-- **The mirror propagates along the polygon.** In bisector contact, if the mirror relation holds
+at vertex `i` (`v (c + 1 − i) = η·v̄ᵢ`), it holds at vertex `i + 1`. Edge `i` and the mirror image
+of edge `c − i` both pass through `vᵢ` and `aη·vᵢ`, so they coincide (`pin`); that line then
+carries both `vᵢ₊₁` and `η·v̄_{c−i}` together with their `aη̄`-multiples, which pins them equal. -/
+theorem mirror_step (h : BisectorContact v p c a (η ^ 2)) (ha : a ≠ 0) (hη : normSq η = 1)
+    (hηi : η.im ≠ 0) (hv : ∀ j, v j ≠ 0) (i : ZMod k)
+    (hi : v (c + 1 - i) = η * conj (v i)) : v (c + 1 - (i + 1)) = η * conj (v (i + 1)) := by
+  have hηη : η * conj η = 1 := by rw [mul_conj, hη, ofReal_one]
+  have hηη' : conj η * η = 1 := by rw [mul_comm, hηη]
+  have hb1 : ((a : ℂ) * η).im ≠ 0 := by
+    simp only [mul_im, ofReal_re, ofReal_im, zero_mul, add_zero]; exact mul_ne_zero ha hηi
+  have hb2 : ((a : ℂ) * conj η).im ≠ 0 := by
+    simp only [mul_im, ofReal_re, ofReal_im, conj_im, zero_mul, add_zero]
+    exact mul_ne_zero ha (neg_ne_zero.mpr hηi)
+  have hre : ∀ z : ℂ, (conj z).re = z.re := fun z => conj_re z
+  set p' := p (c - i)
+  -- step 1: edge `i` through `vᵢ` and `aη·vᵢ`
+  have e1 : (conj (p i) * v i).re = 1 := h.inc0 i
+  have e2 : ((a : ℂ) * η * (conj (p i) * v i)).re = 1 := by
+    have := h.contB i
+    rw [hi, map_mul, conj_conj] at this
+    rw [← this]; congr 1
+    linear_combination (-(a : ℂ) * η * conj (p i) * v i) * hηη
+  -- step 2: the mirror of edge `c − i` through the same two points
+  have f1 : (conj η * p' * v i).re = 1 := by
+    have := h.inc0 (c - i + 0)
+    rw [add_zero] at this
+    have := h.inc1 (c - i)
+    rw [show c - i + 1 = c + 1 - i by ring, hi] at this
+    rw [← hre, ← this]; congr 1; simp only [map_mul, conj_conj]; ring
+  have f2 : ((a : ℂ) * η * (conj η * p' * v i)).re = 1 := by
+    have := h.contA (c - i)
+    rw [show c - (c - i) = i by ring] at this
+    rw [← hre, ← this]; congr 1
+    simp only [map_mul, conj_conj, conj_ofReal]
+    linear_combination ((a : ℂ) * conj p' * conj (v i)) * hηη'
+  -- step 3: the two lines coincide
+  have hpq : conj (p i) = conj η * p' :=
+    mul_right_cancel₀ (hv i) (pin _ _ _ hb1 e1 e2 f1 f2)
+  -- step 4: `vᵢ₊₁` and `u = η·v̄_{c−i}` with their `aη̄`-multiples on edge `i`
+  set u := η * conj (v (c - i))
+  have g1 : (conj (p i) * v (i + 1)).re = 1 := h.inc1 i
+  have g2 : ((a : ℂ) * conj η * (conj (p i) * v (i + 1))).re = 1 := by
+    have := h.contB (c - i)
+    rw [show c + 1 - (c - i) = i + 1 by ring] at this
+    rw [hpq, ← hre, ← this]; congr 1
+    simp only [map_mul, conj_conj, conj_ofReal]
+    ring
+  have g3 : (conj (p i) * u).re = 1 := by
+    have := h.inc0 (c - i)
+    rw [hpq, ← hre, ← this]; congr 1
+    simp only [u, map_mul, conj_conj]
+    linear_combination (conj p' * v (c - i)) * hηη
+  have g4 : ((a : ℂ) * conj η * (conj (p i) * u)).re = 1 := by
+    have := h.contA i
+    rw [← this]; congr 1
+    simp only [u]
+    linear_combination ((a : ℂ) * conj (p i) * conj (v (c - i))) * hηη'
+  have hp0 : conj (p i) ≠ 0 := by
+    intro h0; rw [h0, zero_mul, zero_re] at e1; exact zero_ne_one e1
+  have huv : v (i + 1) = u := mul_left_cancel₀ hp0 (pin _ _ _ hb2 g1 g2 g3 g4)
+  rw [show c + 1 - (i + 1) = c - i by ring, huv]
+  simp only [u, map_mul, conj_conj]
+  linear_combination (-(v (c - i))) * hηη
+
+/-- **Mirror at one vertex gives the mirror everywhere.** -/
+theorem mirror_of_one [NeZero k] (h : BisectorContact v p c a (η ^ 2)) (ha : a ≠ 0)
+    (hη : normSq η = 1) (hηi : η.im ≠ 0) (hv : ∀ j, v j ≠ 0) (j₀ : ZMod k)
+    (h₀ : v (c + 1 - j₀) = η * conj (v j₀)) : Mirror v c η := by
+  have hn : ∀ n : ℕ, v (c + 1 - (j₀ + n)) = η * conj (v (j₀ + n)) := by
+    intro n; induction n with
+    | zero => simpa using h₀
+    | succ n ih =>
+      rw [Nat.cast_succ, ← add_assoc]; exact mirror_step h ha hη hηi hv _ ih
+  intro j
+  have := hn (j - j₀).val
+  rwa [ZMod.natCast_zmod_val, add_sub_cancel] at this
+
+/-- **Contact rigidity at the bisector placement, from one mirrored vertex.** A polygon in bisector
+contact with one vertex pair `j₀ ↔ c + 1 − j₀` mirrored across the bisector (for a vertex fixed by
+the pairing, that vertex lies on the bisector) is an orbit of one rotation `ρ`, `ρ ^ k = 1`,
+`|ρ| = 1`, and `a²(1 + Re(ρω̄)) = 1 + Re ρ`. -/
+theorem bisector_regular_of_one [NeZero k] (h : BisectorContact v p c a (η ^ 2)) (ha : a ≠ 0)
+    (hη : normSq η = 1) (hηi : η.im ≠ 0) (ccw : ∀ i, 0 < (conj (v i) * v (i + 1)).im)
+    (j₀ : ZMod k) (h₀ : v (c + 1 - j₀) = η * conj (v j₀)) :
+    ∃ ρ : ℂ, (∀ i, v (i + 1) = ρ * v i) ∧ ρ ^ k = 1 ∧ normSq ρ = 1 ∧
+      a ^ 2 * (1 + (ρ * conj (η ^ 2)).re) = 1 + ρ.re := by
+  have hv : ∀ i, v i ≠ 0 := by
+    intro i h0; have := ccw i; rw [h0, map_zero, zero_mul, zero_im] at this
+    exact lt_irrefl _ this
+  exact bisector_regular h (mirror_of_one h ha hη hηi hv j₀ h₀) ha hη hηi ccw
 
 end
 
