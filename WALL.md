@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7357 theorems, 4124 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7376 theorems, 4131 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2994 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3013 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 573 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1554 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -46191,6 +46191,207 @@ Definitions locked: `beta3`, `jParity`, `betaY`, `loc`, `splitsBy`, `ans2`, `let
                 (ObeliskV6.Bridges.Games.BoundaryCocycle.loc2 s v ^^ ObeliskV6.Bridges.Games.BoundaryCocycle.loc2 s w ^^
                   ObeliskV6.Bridges.Games.BoundaryCocycle.loc2 s (v ^^^ w))) =
       true
+  ```
+
+### ObeliskV6.Bridges.NappeChoice
+`core/ObeliskV6/Bridges/NappeChoice.lean`
+Definitions locked: `V`, `v0`, `qMinus`, `gMinus`, `crossAt`, `collapse`, `centralInvolutions`.
+- `ObeliskV6.Bridges.NappeChoice.squares` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.squares (v : ObeliskV6.Bridges.NappeChoice.V) :
+    ObeliskV6.Bridges.QuaternionDomainWall.actF (ObeliskV6.Bridges.QuaternionDomainWall.actF v) = v ∧
+      ObeliskV6.Bridges.QuaternionDomainWall.actC (ObeliskV6.Bridges.QuaternionDomainWall.actC v) = v ∧
+        ObeliskV6.Bridges.QuaternionDomainWall.nappe (ObeliskV6.Bridges.QuaternionDomainWall.nappe v) = v
+  ```
+- `ObeliskV6.Bridges.NappeChoice.commutes` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.commutes (v : ObeliskV6.Bridges.NappeChoice.V) :
+    ObeliskV6.Bridges.QuaternionDomainWall.nappe (ObeliskV6.Bridges.QuaternionDomainWall.actF v) =
+        ObeliskV6.Bridges.QuaternionDomainWall.actF (ObeliskV6.Bridges.QuaternionDomainWall.nappe v) ∧
+      ObeliskV6.Bridges.QuaternionDomainWall.nappe (ObeliskV6.Bridges.QuaternionDomainWall.actC v) =
+        ObeliskV6.Bridges.QuaternionDomainWall.actC (ObeliskV6.Bridges.QuaternionDomainWall.nappe v)
+  ```
+- `ObeliskV6.Bridges.NappeChoice.eight_distinct` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.eight_distinct :
+    ObeliskV6.Bridges.NappeChoice.v0 = (1, 1, 1, 1) ∧
+      ObeliskV6.Bridges.QuaternionDomainWall.actF ObeliskV6.Bridges.NappeChoice.v0 = (1, 1, -1, -1) ∧
+        ObeliskV6.Bridges.QuaternionDomainWall.actC ObeliskV6.Bridges.NappeChoice.v0 = (1, -1, 1, -1) ∧
+          ObeliskV6.Bridges.QuaternionDomainWall.actF
+                (ObeliskV6.Bridges.QuaternionDomainWall.actC ObeliskV6.Bridges.NappeChoice.v0) =
+              (1, -1, -1, 1) ∧
+            ObeliskV6.Bridges.QuaternionDomainWall.nappe ObeliskV6.Bridges.NappeChoice.v0 = (-1, -1, -1, -1) ∧
+              ObeliskV6.Bridges.QuaternionDomainWall.nappe
+                    (ObeliskV6.Bridges.QuaternionDomainWall.actF ObeliskV6.Bridges.NappeChoice.v0) =
+                  (-1, -1, 1, 1) ∧
+                ObeliskV6.Bridges.QuaternionDomainWall.nappe
+                      (ObeliskV6.Bridges.QuaternionDomainWall.actC ObeliskV6.Bridges.NappeChoice.v0) =
+                    (-1, 1, -1, 1) ∧
+                  ObeliskV6.Bridges.QuaternionDomainWall.nappe
+                      (ObeliskV6.Bridges.QuaternionDomainWall.actF
+                        (ObeliskV6.Bridges.QuaternionDomainWall.actC ObeliskV6.Bridges.NappeChoice.v0)) =
+                    (-1, 1, 1, -1)
+  ```
+- `ObeliskV6.Bridges.NappeChoice.nappe_is_factor` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.nappe_is_factor (v : ObeliskV6.Bridges.NappeChoice.V) :
+    ObeliskV6.Bridges.QuaternionDomainWall.nappe (ObeliskV6.Bridges.QuaternionDomainWall.nappe v) = v ∧
+      ObeliskV6.Bridges.QuaternionDomainWall.nappe (ObeliskV6.Bridges.QuaternionDomainWall.actF v) =
+          ObeliskV6.Bridges.QuaternionDomainWall.actF (ObeliskV6.Bridges.QuaternionDomainWall.nappe v) ∧
+        ObeliskV6.Bridges.QuaternionDomainWall.nappe (ObeliskV6.Bridges.QuaternionDomainWall.actC v) =
+            ObeliskV6.Bridges.QuaternionDomainWall.actC (ObeliskV6.Bridges.QuaternionDomainWall.nappe v) ∧
+          ObeliskV6.Bridges.QuaternionDomainWall.nappe ObeliskV6.Bridges.NappeChoice.v0 ≠
+              ObeliskV6.Bridges.NappeChoice.v0 ∧
+            ObeliskV6.Bridges.QuaternionDomainWall.nappe ObeliskV6.Bridges.NappeChoice.v0 ≠
+                ObeliskV6.Bridges.QuaternionDomainWall.actF ObeliskV6.Bridges.NappeChoice.v0 ∧
+              ObeliskV6.Bridges.QuaternionDomainWall.nappe ObeliskV6.Bridges.NappeChoice.v0 ≠
+                  ObeliskV6.Bridges.QuaternionDomainWall.actC ObeliskV6.Bridges.NappeChoice.v0 ∧
+                ObeliskV6.Bridges.QuaternionDomainWall.nappe ObeliskV6.Bridges.NappeChoice.v0 ≠
+                  ObeliskV6.Bridges.QuaternionDomainWall.actF
+                    (ObeliskV6.Bridges.QuaternionDomainWall.actC ObeliskV6.Bridges.NappeChoice.v0)
+  ```
+- `ObeliskV6.Bridges.NappeChoice.spin_minus_covers_identity` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.spin_minus_covers_identity :
+    ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.Fhat ObeliskV6.Bridges.ConeSign.Fhat = (-1, 0) ∧
+      ObeliskV6.Bridges.QuaternionDomainWall.nappe ObeliskV6.Bridges.NappeChoice.v0 ≠ ObeliskV6.Bridges.NappeChoice.v0
+  ```
+- `ObeliskV6.Bridges.NappeChoice.aa_iota` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.aa_iota (q : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Bridges.QuaternionFourClass.aa (ObeliskV6.Bridges.QuaternionFourClass.ι q) = 0
+  ```
+- `ObeliskV6.Bridges.NappeChoice.aa_gMinus` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.aa_gMinus :
+    ObeliskV6.Bridges.QuaternionFourClass.aa ObeliskV6.Bridges.NappeChoice.gMinus = 0
+  ```
+- `ObeliskV6.Bridges.NappeChoice.aa_crossAt` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.aa_crossAt {z : ObeliskV6.Bridges.QuaternionFourClass.G}
+    (hz : ObeliskV6.Bridges.QuaternionFourClass.aa z = 0)
+    {c :
+      List
+        (Int ×
+          ObeliskV6.Bridges.QuaternionClass.Q ×
+            ObeliskV6.Bridges.QuaternionClass.Q × ObeliskV6.Bridges.QuaternionClass.Q)}
+    {t :
+      Int ×
+        ObeliskV6.Bridges.QuaternionFourClass.G ×
+          ObeliskV6.Bridges.QuaternionFourClass.G ×
+            ObeliskV6.Bridges.QuaternionFourClass.G × ObeliskV6.Bridges.QuaternionFourClass.G}
+    (ht : t ∈ ObeliskV6.Bridges.NappeChoice.crossAt z c) : ObeliskV6.Bridges.QuaternionFourClass.aa t.snd.snd.snd.snd = 0
+  ```
+- `ObeliskV6.Bridges.NappeChoice.om_of_aa_zero` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.om_of_aa_zero {l : ObeliskV6.Bridges.QuaternionFourClass.G}
+    (hl : ObeliskV6.Bridges.QuaternionFourClass.aa l = 0) (g h k : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.QuaternionFourClass.om g h k l = 0
+  ```
+- `ObeliskV6.Bridges.NappeChoice.int_mul_zero_div` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.int_mul_zero_div (n : Int) : (↑n : Rat) * ((↑0 : Rat) / 2) = 0
+  ```
+- `ObeliskV6.Bridges.NappeChoice.pair4_of_om_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.pair4_of_om_zero
+    {c :
+      List
+        (Int ×
+          ObeliskV6.Bridges.QuaternionFourClass.G ×
+            ObeliskV6.Bridges.QuaternionFourClass.G ×
+              ObeliskV6.Bridges.QuaternionFourClass.G × ObeliskV6.Bridges.QuaternionFourClass.G)}
+    (h :
+      ∀
+        (t :
+          Int ×
+            ObeliskV6.Bridges.QuaternionFourClass.G ×
+              ObeliskV6.Bridges.QuaternionFourClass.G ×
+                ObeliskV6.Bridges.QuaternionFourClass.G × ObeliskV6.Bridges.QuaternionFourClass.G),
+        t ∈ c →
+          ObeliskV6.Bridges.QuaternionFourClass.om t.snd.fst t.snd.snd.fst t.snd.snd.snd.fst t.snd.snd.snd.snd = 0) :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om) c =
+      0
+  ```
+- `ObeliskV6.Bridges.NappeChoice.minus_circle_pairs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.minus_circle_pairs :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+        (ObeliskV6.Bridges.NappeChoice.crossAt ObeliskV6.Bridges.NappeChoice.gMinus
+          ObeliskV6.Bridges.QuaternionClass.cyc) =
+      0
+  ```
+- `ObeliskV6.Bridges.NappeChoice.theories_differ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.theories_differ :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+          (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+          ObeliskV6.Bridges.QuaternionFourClass.C4 =
+        -3 / 2 ∧
+      ObeliskV6.Bridges.QuaternionFourClass.pair4
+          (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+          (ObeliskV6.Bridges.NappeChoice.crossAt ObeliskV6.Bridges.NappeChoice.gMinus
+            ObeliskV6.Bridges.QuaternionClass.cyc) =
+        0
+  ```
+- `ObeliskV6.Bridges.NappeChoice.collapse_hom` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.collapse_hom (g h : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.NappeChoice.collapse (ObeliskV6.Bridges.QuaternionFourClass.gmul g h) =
+      ObeliskV6.Bridges.QuaternionClass.mul (ObeliskV6.Bridges.NappeChoice.collapse g)
+        (ObeliskV6.Bridges.NappeChoice.collapse h)
+  ```
+- `ObeliskV6.Bridges.NappeChoice.collapse_nappe` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.collapse_nappe :
+    ObeliskV6.Bridges.NappeChoice.collapse ObeliskV6.Bridges.QuaternionFourClass.tt = ObeliskV6.Bridges.NappeChoice.qMinus
+  ```
+- `ObeliskV6.Bridges.NappeChoice.collapse_minus` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.collapse_minus :
+    ObeliskV6.Bridges.NappeChoice.collapse ObeliskV6.Bridges.NappeChoice.gMinus = ObeliskV6.Bridges.NappeChoice.qMinus
+  ```
+- `ObeliskV6.Bridges.NappeChoice.collapse_kernel` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.collapse_kernel :
+    ObeliskV6.Bridges.NappeChoice.collapse
+          (ObeliskV6.Bridges.QuaternionFourClass.gmul ObeliskV6.Bridges.QuaternionFourClass.tt
+            ObeliskV6.Bridges.NappeChoice.gMinus) =
+        0 ∧
+      ObeliskV6.Bridges.QuaternionFourClass.gmul ObeliskV6.Bridges.QuaternionFourClass.tt
+          ObeliskV6.Bridges.NappeChoice.gMinus ≠
+        0
+  ```
+- `ObeliskV6.Bridges.NappeChoice.collapse_surjective` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.collapse_surjective (q : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ∃ (g : ObeliskV6.Bridges.QuaternionFourClass.G), ObeliskV6.Bridges.NappeChoice.collapse g = q
+  ```
+- `ObeliskV6.Bridges.NappeChoice.three_central_involutions` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeChoice.three_central_involutions :
+    ObeliskV6.Bridges.NappeChoice.centralInvolutions = [0, 4, 8, 12]
   ```
 
 ## Analysis

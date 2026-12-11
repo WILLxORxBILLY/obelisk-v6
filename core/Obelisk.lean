@@ -360,3 +360,4 @@ import ObeliskV6.Forms.AdaptiveProtocol
 import ObeliskV6.Bridges.ThreeSums
 import ObeliskV6.Bridges.SharesOneField
 import ObeliskV6.Bridges.Games.BoundaryCocycle
+import ObeliskV6.Bridges.NappeChoice
