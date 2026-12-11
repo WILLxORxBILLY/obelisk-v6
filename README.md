@@ -8,16 +8,20 @@ sandwich and aimed at a fusion 2-category.
 - Two fields and the boundary where they meet. That is the whole starting point.
 - Metric-free at its core: the invariants use plus, minus and order. No distance, angle, measure or
   Hamiltonian is put in.
-- The geometry emerges. A conical boundary emerges from the invariants; no shape and no angle is assumed.
-- The boundary is a fusion boundary: the boundary of a SymTFT sandwich, carrying cocycles, Lagrangian
-  subgroups, fusion rules and non-invertible symmetry.
-- The interior is topological. The exterior may have dynamics that emerge.
+- Metric-free coordinates with scale-homogeneous meridians: `Primitives.lean` stipulates the
+  ordered boundary `r = 1 − h` (slope 1 in its own unit); `ScaleGauge.lean` shows any
+  single-meridian radial graph invariant under common dilation about `A` is a ray `φ(d) = m d`.
+- Target sandwich architecture: joining the invariants to SymTFT sandwich data (cocycles,
+  Lagrangian subgroups, fusion rules and non-invertible symmetry) via explicit stated choices in
+  `core/ObeliskV6/Bridges/` and `ObeliskV6/Analysis/Substrate/`.
+- Interior vs exterior reading: the interior is modeled with topological/group-cohomology data
+  and the exterior with dynamical/observability models (`engine/arena/`, `Readings/Dynamics/`).
 - The direction is a model of a fusion 2-category, with 3+1D non-invertible symmetry as the natural
   setting, and a fusion 3-category after it.
 - The work that moves this forward joins the two descriptions of the one boundary: the invariants on one
   side, the sandwich data on the other. `OPEN.md` lists the joins still to be built.
 
-## What is proved (10 December 2026)
+## What is proved (11 December 2026)
 
 The general theory is written out in [`THEORY.md`](THEORY.md): two axiom systems, one main theorem
 and 90 corollaries, each tagged CLASSICAL (known, credited), JOIN (known pieces, new connection),
@@ -27,8 +31,9 @@ THEORY.md gives them (module names are under `ObeliskV6.`):
 - **The cone comes from one quadratic form.** Two anticommuting dualities `X`, `Z`, positivity and
   one comparison with the state `ω` both dualities keep give the remainder `D = ρ − hω`, with
   `4 det D = (1 − h)² − x² − z²`. Every invariant of the locked file is a signature stratum of `D`:
-  the interior is `D` positive definite, the boundary `D` of rank one, the exterior `D` indefinite,
-  the point A `D = 0` (`Bridges.FormBoundary`) [JOIN]. The chart itself is forced by mixing: a reading
+  for `0 ≤ h ≤ 1`, the interior is `D` positive definite, the boundary `D` of rank one, the
+  exterior `det D ≤ 0` below `A` (indefinite strictly outside, with cells additionally requiring
+  normalized positive `ρ`, i.e. `r ≤ 1`), and the point A `D = 0` (`Bridges.FormBoundary`) [JOIN]. The chart itself is forced by mixing: a reading
   compatible with mixtures that respects the predicates, commutes with the swap and reads the axis
   as `ω` is the stated chart up to scale (`Bridges.ChartForced`) [JOIN, C86]. [Main theorem](THEORY.md#3-the-main-theorem)
 - **3+1 and the Lorentz cone.** With `Y = iXZ` the same six biconditionals hold for the Hermitian
@@ -43,44 +48,48 @@ THEORY.md gives them (module names are under `ObeliskV6.`):
   spin factor with a round positive cone (`Analysis.Information.OneBitClifford`, `Bridges.Information.SeedClifford`)
   [JOIN, C38 and C72]. Conversely, a fair and private port raises the Rényi entropy of every integer
   order `α ≥ 2` by exactly one bit for every state of the sector (`Analysis.Information.RenyiFactor`). [C38, C72](THEORY.md#46-information)
-- **Temperature is distance from `ω`, and the state is a boost.** A state of Bloch length `r` is the
-  centre boosted by rapidity `artanh r`; its modular Hamiltonian is the boost generator, and its
-  inverse temperature is its Hilbert distance `log((1 + r)/(1 − r))` from `ω`, equal to `2π` exactly
-  at `r = tanh π` (`Analysis.Information.BoostTemperature`, `Analysis.Information.FormTemperature`) [JOIN, C44].
-- **The area law, one bit per crossing cell.** The entropy of a cut of a Lagrangian state is half the
-  number of crossing words, at most one bit per cell, attained for every number of crossing cells;
-  `S = A/4ℓ_p²` fixes the area of a crossing at `4 log 2` Planck areas (`Analysis.Information.AreaLawN`,
-  `Analysis.Information.CutBits`) [CLASSICAL, C23]. The vacuum is stationary across every cut, and the
-  generalised entropy balance is Jacobson's entanglement equilibrium term for term
-  (`Analysis.Information.EntanglementEquilibrium`) [CITED, T3].
-- **Transport between cells, and curvature as holonomy.** Cells sharing a port are joined by a forced
-  transport; a star is flat, every triangle has holonomy a quarter turn, and a square's holonomy is
-  read by the cross-ratio of its ports. Over `ℚ(i)` the transports are Lorentz transformations of
-  the Hermitian forms (`Bridges.PortTransport`, `Bridges.SelfDualHolonomy`) [JOIN, C67].
+- **Temperature is distance from `ω`, and the state is a boost.** An interior state (`0 ≤ r < 1`) of
+  Bloch length `r` along a unit direction in the real `(x, z)` plane is the centre boosted by
+  rapidity `artanh r`; its modular Hamiltonian is the boost generator, and its inverse temperature
+  is its Hilbert distance `log((1 + r)/(1 − r))` from `ω`, equal to `2π` exactly at `r = tanh π`
+  (`Analysis.Information.BoostTemperature`, `Analysis.Information.FormTemperature`) [JOIN, C44].
+- **The stabiliser cut formula, one bit per crossing cell.** For a Lagrangian state on a cut, the
+  entropy is half the number of independent crossing generators `dim L/(L_A + L_B)`, at most one bit
+  per cell; matching `S = A/4ℓ_p²` sets the unit at `4 log 2` Planck areas by convention
+  (`Analysis.Information.AreaLawN`, `Analysis.Information.CutBits`) [CLASSICAL, C23]. The vacuum is
+  stationary on its support across every cut, and for a declared smooth crossing measure `N(ε)`
+  (note: a differentiable integer count has `δN = 0`) the generalised entropy balance matches
+  Jacobson's equilibrium (`Analysis.Information.EntanglementEquilibrium`) [CITED, T3].
+- **Transport between cells, and curvature as holonomy.** Under the vector-preserving transport choice
+  (`μ = 1`), cells sharing a port are joined by a unique determinant-one map: a star is flat, every
+  triangle has holonomy `H² = −I`, and a square's trace is `−(x + 1/x)` in its cross-ratio `x`.
+  Odd-loop `H² = −I` survives arbitrary nonzero link scales, while star and even-loop flatness depend
+  on link calibration (`Bridges.PortTransport`, `Bridges.TransportScale`, `Bridges.SelfDualHolonomy`) [JOIN, C67].
 - **Tunnelling: the forbidden region is the exterior stratum.** One step of the tight-binding wave
   equation keeps its own form; band, band edge and gap are its definite, degenerate and indefinite
   strata. One transmission law covers all three, and the tunnelling exponent is the growth rate of
   the Hilbert distance from `ω` (`Analysis.Tunnelling`) [JOIN, C74].
 - **A 3+1D twist no abelian probe sees.** On `Q₈ × ℤ/2` the class `(x ∪ x ∪ y ∪ a)/2` is not a
   coboundary, yet is one on every abelian subgroup; under Décoppet's Morita criterion every abelian
-  sub-sandwich is untwisted and the whole is not (`Bridges.QuaternionFourClass`) [JOIN, C76]. In
+  sub-sandwich is untwisted and the whole is not (`Bridges.QuaternionFourClass`) [JOIN + CITED, C76]. In
   2+1 the `Q₈` class is invisible to every abelian boundary and to every anyon twist, and seen only
   by the one boundary that gauges all of `Q₈` (`Bridges.QuaternionSandwich`) [CITED, see C63].
 - **The sandwich data.** The sign of the two dualities is the 2-cocycle of the sandwich, its cup
   product is the 4-cocycle of a fusion 2-category datum (C26) [CITED], the degree-5 class is carried
   only by the pair (C28) [JOIN], and the spin boundary is the interior duality `XZ` (C27) [JOIN].
   [Section 4.5](THEORY.md#45-the-sandwich)
-- **The sharp three-state memory boundary.** A time-homogeneous three-state model carrying the two
-  damped reflections `aS₀`, `bS₁` exists exactly when `a⁻² + b⁻² ≥ 4`, an exact iff
-  (`Analysis.Memory.CommonMemory`, `Analysis.Memory.CommonMemorySuff`) [NEW, C65]. Without gates, three states hold the
-  four preparations exactly up to contrast `2/3`, the BM-001 threshold (`Analysis.Memory.TriangleDiamond`)
-  [JOIN, C64].
+- **The sharp three-state memory boundary.** For `0 < a, b ≤ 1` and preparation contrast
+  `0 ≤ λ ≤ 1/2`, a time-homogeneous three-state model carrying the two damped reflections `aS₀`,
+  `bS₁` exists exactly when `a⁻² + b⁻² ≥ 4`, an exact iff (`Analysis.Memory.CommonMemory`,
+  `Analysis.Memory.CommonMemorySuff`) [NEW, C65]. Without gates, over `ℚ`, three states hold the
+  four preparations exactly up to contrast `2/3`, the BM-001 threshold
+  (`Analysis.Memory.TriangleDiamond`) [JOIN, C64].
 - **The memory invariant is a commutator square.** The two-gate invariant
   `𝓘(A, B) = tr([A, B]²)/(2 det(B − A))` is the commutator square over the separation of the gates;
   on two rank-one idempotents it is their transition probability, and its optimum `𝓘 = 1` forces
   `(AB)³ = I`, the standard representation of `S₃` (`Bridges.Information.MemoryInvariant`) [JOIN, C75]. The
-  best two-gate design is reached only at contrast `½` (`Analysis.Memory.DesignGap`) [NEW, given two
-  certificates, C66]. The witness table with both retentions `3/4` is at distance exactly `λ(8 − √61)/24` from every
+  best two-gate design on the restricted domain `ab ≤ 1/√3`, `0 < λ ≤ ½` is reached only at
+  contrast `½` (`Analysis.Memory.DesignGap`) [NEW, conditional on external certificates, C66]. The witness table with both retentions `3/4` is at distance exactly `λ(8 − √61)/24` from every
   admissible three-state model for contrast `0 < λ ≤ ½`, `(8 − √61)/48` at `λ = ½`; an equal-error model
   attains the lower bound. For other equal retentions only the lower bound is proved
   (`Analysis.Memory.OptimalWitness`, `Analysis.Memory.OptimalConstruction`) [NEW, C77].
@@ -153,8 +162,9 @@ Lean core only, no Mathlib.
     `max(|D|, |v|/m)`. The two-setpoint rule cuts out its unit ball, the two arms have equal norm,
     and the swap of setpoint depths preserves it, at every slope. (v5 PR 69's hand proofs, now in
     Lean.)
-  - `ScaleGauge.lean`: a boundary that no rescaling toward `A` can tell apart from itself is a
-    ray from `A`: the shape of the boundary emerges. No slope and no angle is a property of
+  - `ScaleGauge.lean`: a single-meridian radial graph invariant under common dilation about `A` is
+    a straight ray `φ(d) = φ(1)·d` (meridional homogeneity, not a derivation of a circular 3D cone
+    from two fields alone). No slope and no angle is a property of
     it: in its own unit a boundary of any slope has the locked cells and the locked swap; the whole system is one copy of itself inside the cells with
     `y ≤ c`, for every `0 < c ≤ 1`.
   - `Plaquette.lean`: a reading on cells is zero around every unit square of cells exactly when
@@ -190,7 +200,7 @@ Lean core only, no Mathlib.
     `(perm(J + t) − 2)/2`. It is positive exactly in the interior, zero exactly on the boundary,
     negative exactly outside, and the swap negates it. `M = 0` exactly at `t = x = y = 0`.
   - `Readings/Block.lean` selects the table `[[1 − h, r], [r, 1 − h]]` for a point and defines
-    `bethe = max(ad, bc)` (proof that this is the Bethe permanent: `analysis/bethe`, not imported).
+    `bethe = max(ad, bc)` (proof that this is the Bethe permanent: `ObeliskV6/Analysis/Bethe*.lean`, not imported).
     `2 · det = permAt − 2`; the swap is the column swap (keeps perm and bethe, negates det);
     `bethe = (1 − h)²` inside, `r²` on cells; `perm = 2 · bethe` exactly on the boundary; under
     `contract c` perm, bethe and det scale by `c²`. With the (2, 2) forms, the unit-square
@@ -206,8 +216,8 @@ Lean core only, no Mathlib.
     identities (`MirrorCoupling`, `Ceiling`, `BandIdentity`); the sandwich non-invertibility and
     spectator theorems (`NonInvertibility`, `Spectator`); level sets of the permanent near `J`
     (`PermanentLevel`); walk parity for cube and mirror edges (`EdgeParity`, from v5 branch
-    `codex/edge-parity`); the first returned arrival (`ReturnedArrival`, from the December 2031
-    research folder); weighted Huang matrices on the n-cube (`CliffordCube`, from an uncommitted
+    `codex/edge-parity`); the first returned arrival (`ReturnedArrival`, from the 5–6 December 2026
+    research folder `obelisk-2031-research-2026-12-05`); weighted Huang matrices on the n-cube (`CliffordCube`, from an uncommitted
     Codex worktree `codex/clifford-cone`; no join to the invariants is claimed). v5's vocabulary (`wall`, `sealed`, `45°`) stays in those files as v5's.
   - **New in v6:** the setpoint counterexample in general form (`SetpointPairing`): two admissible
     preparations with the same endpoint record and different pairings, and no label. A concrete
@@ -240,9 +250,8 @@ the data of the sandwich: cocycles that are not coboundaries, Lagrangian subgrou
 groups, the Ising fusion ring, the hexagon equations, and others, each traced to its source. [`lemmas/README.md`](lemmas/README.md) indexes them by lemma number and
 [`lemmas/DEFINITIONS.md`](lemmas/DEFINITIONS.md) quotes a source for each technical term.
 
-**Where the two sides are joined.** The modules under `core/ObeliskV6/Bridges/` and
-`ObeliskV6/Bridges/` (87 on 10 December 2026; 19 of them import both an invariants module and a
-sandwich module) join these layers to the invariants, each by a choice or hypothesis it states, and `ObeliskV6/Analysis/Substrate/` joins them
+**Where the two sides are joined.** The modules under `core/ObeliskV6/Bridges/` (168 modules
+as of `7b6c106`; exact live totals in `WALL.md`) join these layers to the invariants, each by a choice or hypothesis it states, and `ObeliskV6/Analysis/Substrate/` joins them
 to the emergent boundary: the law of the boundary is the operators on the pairing space of the Ising
 line (`PairingSpace`), with the fusion rules and the change of pairing inside it, and the same for
 any line with two fusion channels is under way (`PairingMirrors`). More joins are the main work
@@ -274,16 +283,16 @@ The one layer that may import Mathlib and Physlib.
   "only if" direction and the stability theorem take Narang–Perkins Lemma 4.5 as a named
   hypothesis. Scripts and searches for L-gct-086: [`research/l-gct-086/`](research/l-gct-086/).
 - `FoldBit` and `LogBarrier`: readings in a chosen qubit chart and a chosen barrier.
-- `Information/` (36 modules): entropy and the boundary. The one-bit theorems (`OneBitClifford`,
+- `Information/` (46 modules): entropy and the boundary. The one-bit theorems (`OneBitClifford`,
   `OneBitBarrier`, `RenyiFactor`), the Hilbert distance and the boost temperature (`HilbertDisk`,
   `BoostTemperature`, `FormTemperature`), the area law and one bit per crossing cell (`AreaLawN`,
   `StabiliserReduction`, `CutBits`), the first law and entanglement equilibrium (`FirstLaw`,
   `EntanglementEquilibrium`, `EquilibriumCited`, `FiniteWedge`), the fold as the condensation defect
   (`FoldChannel`), seam cells and Markov cuts (`SeamShannon`, `MarkovCut`), lumpability as an
   entropy equality (`LumpEntropy`).
-- `Memory/` (5 modules): the classical memory of the four preparations. `TriangleDiamond` (three
-  states hold the diamond exactly up to `2/3`), `CommonMemory` and `CommonMemorySuff` (three states
-  carry both gates exactly when `a⁻² + b⁻² ≥ 4`), `BoundaryMemory` and `DesignGap` (the best two-gate
+- `Memory/` (39 modules): the classical memory of the four preparations. `TriangleDiamond` (three
+  states hold the rational diamond exactly up to `2/3`), `CommonMemory` and `CommonMemorySuff`
+  (for `0 ≤ λ ≤ 1/2`, three states carry both gates exactly when `a⁻² + b⁻² ≥ 4`), `BoundaryMemory` and `DesignGap` (the best two-gate
   design, given its computer-assisted certificates in `engine/memory`).
 - `Games/` (17 modules): Kelly betting on shared ports (`PortKelly`, `SharedPortKelly`), the parity
   Wyner value for every `n` (`ParityWyner`, `ParityWynerTangent`), communication bounds
@@ -291,7 +300,7 @@ The one layer that may import Mathlib and Physlib.
 - `Tunnelling`: the tight-binding step's own form, its three strata (band, edge, gap), the
   transmission law across them and the tunnelling exponent as the growth rate of the Hilbert
   distance from `ω`.
-- `Substrate/` (27 modules; among them `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+- `Substrate/` (38 modules; among them `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
   `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
   `PrimitivesBridge`, and the pairing-space modules `PairingSpace`, `PairingClifford`,
   `PairingMirrors`, `Harmonic`): metric-free quadratic emergence over `ℝ`. From a formally real quadratic
@@ -372,7 +381,7 @@ do not say which package a module is in: `ObeliskV6.Forms.BinaryForm` is `core/O
 
 ```
 export PATH=$HOME/.elan/bin:$PATH
-lake exe cache get      # prebuilt Mathlib, used only by the dependency smoke test
+lake exe cache get      # prebuilt Mathlib, used by ObeliskV6/Analysis/ (162 modules) and the smoke test
 (cd core && lake build) # the core package alone: no Mathlib needed
 bash scripts/check.sh   # hash lock, layer order, build of both packages with their guard files, source audit
 ```

@@ -7,12 +7,14 @@ either changes. The first part, `Obelisk`, is about the primitives of
 `core/Obelisk/Primitives.lean`. The parts after it build the sandwich side, the emergent cone
 and the joins between them. `Obelisk` and the layers before `Analysis` are the core
 package (`core/`), which builds with Lean core alone.
-A theorem marked **takes a cited hypothesis** is proved from a fact taken
-from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not proved here.
+Theorems taking external assumptions in their binders are tagged by kind: **cited hypothesis**
+(a literature fact declared as a `Prop`, never an axiom), **external conjecture**, or
+**external certificate** (a computer-assisted bound not checked in the Lean kernel).
+Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7681 theorems, 4318 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7691 theorems, 4322 definitions locked; 42 theorem(s) take a cited hypothesis, 2 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +27,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3186 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 668 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1591 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3189 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 672 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1594 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -24910,7 +24912,7 @@ Definitions locked: `phi`, `RobinsonSet`, `RobinsonHard`.
   ```lean
   ObeliskV6.Forms.GodelBridge.int_robinson (n : Int) : ObeliskV6.Forms.GodelBridge.RobinsonSet (↑n : Rat)
   ```
-- `ObeliskV6.Forms.GodelBridge.robinson_defines_Z` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Forms.GodelBridge.robinson_defines_Z` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Forms.GodelBridge.RobinsonHard`)
 
   ```lean
   ObeliskV6.Forms.GodelBridge.robinson_defines_Z (h : ObeliskV6.Forms.GodelBridge.RobinsonHard) (q : Rat) :
@@ -24964,7 +24966,7 @@ Definitions locked: `Term`, `Formula`, `update`, `eval`, `eval`, `sub`, `two`, `
   ObeliskV6.Forms.FieldLanguage.robinsonF_int (v : Nat → Rat) (n : Int) (h : v 0 = (↑n : Rat)) :
     ObeliskV6.Forms.FieldLanguage.Formula.eval v ObeliskV6.Forms.FieldLanguage.robinsonF
   ```
-- `ObeliskV6.Forms.FieldLanguage.Z_definable` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Forms.FieldLanguage.Z_definable` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Forms.GodelBridge.RobinsonHard`)
 
   ```lean
   ObeliskV6.Forms.FieldLanguage.Z_definable (hR : ObeliskV6.Forms.GodelBridge.RobinsonHard) :
@@ -29371,7 +29373,7 @@ Definitions locked: `C`.
   ```lean
   ObeliskV6.Bridges.Information.FoldDefect.local_action_four : ObeliskV6.Cited.OkadaTachikawa.LocalAction 4
   ```
-- `ObeliskV6.Bridges.Information.FoldDefect.erases_Z_three` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.OkadaTachikawa.Zop`)
+- `ObeliskV6.Bridges.Information.FoldDefect.erases_Z_three` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Bridges.Information.FoldDefect.erases_Z_three (j : Nat) :
@@ -29384,7 +29386,7 @@ Definitions locked: `C`.
           fun (x x_1 : Nat) => 0) =
         true
   ```
-- `ObeliskV6.Bridges.Information.FoldDefect.erases_Z_four` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.OkadaTachikawa.Zop`)
+- `ObeliskV6.Bridges.Information.FoldDefect.erases_Z_four` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Bridges.Information.FoldDefect.erases_Z_four (j : Nat) :
@@ -36286,7 +36288,7 @@ Definitions locked: `piMove`, `piS`, `x`, `d5`, `xx`, `pt`, `BsSupport`, `Bs`, `
   ```lean
   ObeliskV6.Bridges.MirrorTwoCategory.d8X_cocycle : ObeliskV6.Bridges.MirrorTwoCategory.d8X.IsCocycle
   ```
-- `ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectCriterion`, `ObeliskV6.Cited.FusionExtensions.TYGroupData`)
+- `ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYDefectCriterion`)
 
   ```lean
   ObeliskV6.Bridges.MirrorTwoCategory.mirror_ty_defect
@@ -39172,7 +39174,7 @@ Definitions locked: `term`, `wins`, `chshWins`, `enc`, `sg`.
 ### ObeliskV6.Bridges.QuaternionFourClass
 `core/ObeliskV6/Bridges/QuaternionFourClass.lean`
 Definitions locked: `pair4`, `bd4`, `negc3`, `posPart3`, `Closed4`, `SupportedIn`, `half4`, `halfTriv`, `G`, `pq`, `aa`, `gmul`, `om`, `ι`, `tt`, `cross`, `C4`, `univ`, `Mi`, `Mj`, `Mk`, `ek`, `xa3`, `ya3`, `L3`, `crossL`, `Pi`, `Pj`.
-- `ObeliskV6.Bridges.QuaternionFourClass.pair_delta4` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.cob3`)
+- `ObeliskV6.Bridges.QuaternionFourClass.pair_delta4` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Bridges.QuaternionFourClass.pair_delta4 {n : Nat} (mul : Fin n → Fin n → Fin n)
@@ -39206,7 +39208,7 @@ Definitions locked: `pair4`, `bd4`, `negc3`, `posPart3`, `Closed4`, `SupportedIn
     ∃ (M : Int),
       ObeliskV6.Bridges.QuaternionFourClass.pair4 f c - ObeliskV6.Bridges.QuaternionFourClass.pair4 g c = (↑M : Rat)
   ```
-- `ObeliskV6.Bridges.QuaternionFourClass.pair_integral` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.TrivialOn`)
+- `ObeliskV6.Bridges.QuaternionFourClass.pair_integral` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Bridges.QuaternionFourClass.pair_integral {n : Nat} (mul : Fin n → Fin n → Fin n) (A : Fin n → Bool)
@@ -39457,7 +39459,7 @@ Definitions locked: `pair4`, `bd4`, `negc3`, `posPart3`, `Closed4`, `SupportedIn
                 ObeliskV6.Bridges.QuaternionFourClass.gmul a b = ObeliskV6.Bridges.QuaternionFourClass.gmul b a) →
           morita A (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
   ```
-- `ObeliskV6.Bridges.QuaternionFourClass.centres_differ` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.CentreDetectsMorita`, `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`)
+- `ObeliskV6.Bridges.QuaternionFourClass.centres_differ` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`; **takes an external conjecture**: `ObeliskV6.Cited.PointedMorita.CentreDetectsMorita`)
 
   ```lean
   ObeliskV6.Bridges.QuaternionFourClass.centres_differ
@@ -39503,7 +39505,7 @@ Definitions locked: `pair4`, `bd4`, `negc3`, `posPart3`, `Closed4`, `SupportedIn
   ```lean
   ObeliskV6.Bridges.QuaternionFourClass.half_not_int (M : Int) (h : 1 / 2 = (↑M : Rat)) : False
   ```
-- `ObeliskV6.Bridges.QuaternionFourClass.only_blind` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.CocycleQZ`, `ObeliskV6.Cited.PointedMorita.SpannedBy3`, `ObeliskV6.Cited.PointedMorita.TrivialOn`)
+- `ObeliskV6.Bridges.QuaternionFourClass.only_blind` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.SpannedBy3`)
 
   ```lean
   ObeliskV6.Bridges.QuaternionFourClass.only_blind
@@ -39651,7 +39653,7 @@ Definitions locked: `ω`, `memQ`, `isSub`, `isAb`, `full`, `inv`, `betaNum`, `ε
     ObeliskV6.Bridges.QuaternionSandwich.betaNum 0 h g % 2 = 0 ∧
       ObeliskV6.Bridges.QuaternionSandwich.betaNum 4 h g % 2 = 0
   ```
-- `ObeliskV6.Bridges.QuaternionSandwich.central_rigid` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.cgrBeta`)
+- `ObeliskV6.Bridges.QuaternionSandwich.central_rigid` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Bridges.QuaternionSandwich.central_rigid (a : ObeliskV6.Bridges.QuaternionClass.Q) (ha : a = 0 ∨ a = 4)
@@ -41281,7 +41283,7 @@ Definitions locked: `actF`, `actC`, `nappe`, `slantQ`, `islant`, `sp`.
         (ObeliskV6.Bridges.QuaternionBoundaries.emb 0 q) =
       ObeliskV6.Bridges.QuaternionBoundaries.emb 0 (ObeliskV6.Bridges.QuaternionClass.mul p q)
   ```
-- `ObeliskV6.Bridges.QuaternionDomainWall.slant_cob` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.cob3`)
+- `ObeliskV6.Bridges.QuaternionDomainWall.slant_cob` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Bridges.QuaternionDomainWall.slant_cob
@@ -41311,7 +41313,7 @@ Definitions locked: `actF`, `actC`, `nappe`, `slantQ`, `islant`, `sp`.
             ObeliskV6.Bridges.QuaternionClass.Q × ObeliskV6.Bridges.QuaternionClass.Q)) :
     ObeliskV6.Bridges.QuaternionClass.pair3 f c = ObeliskV6.Bridges.QuaternionClass.pair3 g c
   ```
-- `ObeliskV6.Bridges.QuaternionDomainWall.sp_cob` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.cob3`)
+- `ObeliskV6.Bridges.QuaternionDomainWall.sp_cob` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Bridges.QuaternionDomainWall.sp_cob
@@ -41375,7 +41377,7 @@ Definitions locked: `actF`, `actC`, `nappe`, `slantQ`, `islant`, `sp`.
   ObeliskV6.Bridges.QuaternionDomainWall.not_int_of_three_halves (r : Rat) (M N : Int) (hr : r = -3 / 2 + (↑N : Rat))
     (hM : r = (↑M : Rat)) : False
   ```
-- `ObeliskV6.Bridges.QuaternionDomainWall.forced_twist` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.CocycleQZ`, `ObeliskV6.Cited.PointedMorita.SpannedBy3`, `ObeliskV6.Cited.PointedMorita.TrivialOn`)
+- `ObeliskV6.Bridges.QuaternionDomainWall.forced_twist` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.SpannedBy3`)
 
   ```lean
   ObeliskV6.Bridges.QuaternionDomainWall.forced_twist
@@ -41400,7 +41402,7 @@ Definitions locked: `actF`, `actC`, `nappe`, `slantQ`, `islant`, `sp`.
       ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
       f g h k l - ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om g h k l
   ```
-- `ObeliskV6.Bridges.QuaternionDomainWall.forced_zero` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.CocycleQZ`, `ObeliskV6.Cited.PointedMorita.SpannedBy3`, `ObeliskV6.Cited.PointedMorita.TrivialOn`)
+- `ObeliskV6.Bridges.QuaternionDomainWall.forced_zero` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.SpannedBy3`)
 
   ```lean
   ObeliskV6.Bridges.QuaternionDomainWall.forced_zero
@@ -41629,11 +41631,48 @@ Definitions locked: `act`, `refl`.
         (ObeliskV6.Bridges.Information.MemoryInvariant.shift a 0 ObeliskV6.Bridges.Information.MemoryLadder.S1) =
       2 * (a * a)
   ```
-- `ObeliskV6.Bridges.HubThreshold.m4_kappa_zero` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.HubThreshold.hub_sq_le_one` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.HubThreshold.m4_kappa_zero (a s : Rat) (hs : 0 ≤ s) (h : s * s = 2 * (a * a)) :
-    2 * (a * a) ≤ 1 ↔ s ≤ 1
+  ObeliskV6.Bridges.HubThreshold.hub_sq_le_one (s : Rat) (hs : 0 ≤ s) : s * s ≤ 1 ↔ s ≤ 1
+  ```
+- `ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_rat_obstruction` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_rat_obstruction (a s : Rat) (h : s * s = 2 * (a * a)) : a = 0 ∧ s = 0
+  ```
+- `ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_pythagorean` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_pythagorean (a b c : Rat) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (hpy : a * a + b * b = c * c) :
+    have s := 2 * a * b / c;
+    0 ≤ s ∧
+      s * s =
+          ObeliskV6.Bridges.Information.MemoryInvariant.inv
+            (ObeliskV6.Bridges.Information.MemoryInvariant.shift a 0 ObeliskV6.Bridges.Information.MemoryLadder.S0)
+            (ObeliskV6.Bridges.Information.MemoryInvariant.shift b 0 ObeliskV6.Bridges.Information.MemoryLadder.S1) ∧
+        (ObeliskV6.Bridges.Information.MemoryInvariant.inv
+              (ObeliskV6.Bridges.Information.MemoryInvariant.shift a 0 ObeliskV6.Bridges.Information.MemoryLadder.S0)
+              (ObeliskV6.Bridges.Information.MemoryInvariant.shift b 0 ObeliskV6.Bridges.Information.MemoryLadder.S1) ≤
+            1 ↔
+          s ≤ 1)
+  ```
+- `ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_witness :
+    3 / 10 * (3 / 10) + 4 / 10 * (4 / 10) = 5 / 10 * (5 / 10) ∧
+      12 / 25 * (12 / 25) =
+          ObeliskV6.Bridges.Information.MemoryInvariant.inv
+            (ObeliskV6.Bridges.Information.MemoryInvariant.shift (3 / 10) 0 ObeliskV6.Bridges.Information.MemoryLadder.S0)
+            (ObeliskV6.Bridges.Information.MemoryInvariant.shift (4 / 10) 0
+              ObeliskV6.Bridges.Information.MemoryLadder.S1) ∧
+        ObeliskV6.Bridges.Information.MemoryInvariant.inv
+            (ObeliskV6.Bridges.Information.MemoryInvariant.shift (3 / 10) 0 ObeliskV6.Bridges.Information.MemoryLadder.S0)
+            (ObeliskV6.Bridges.Information.MemoryInvariant.shift (4 / 10) 0
+              ObeliskV6.Bridges.Information.MemoryLadder.S1) ≤
+          1
   ```
 - `ObeliskV6.Bridges.HubThreshold.hub_threshold` (axioms: propext, Classical.choice, Quot.sound)
 
@@ -42939,7 +42978,7 @@ Definitions locked: `PointedDatum`, `C`.
             ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.BoundaryTwoCategory.C.mul A
               ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc
   ```
-- `ObeliskV6.Bridges.BoundaryTwoCategory.boundary_two_category` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.CentreDetectsMorita`, `ObeliskV6.Cited.PointedMorita.CocycleQZ`, `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`, `ObeliskV6.Cited.PointedMorita.SpannedBy3`, `ObeliskV6.Cited.PointedMorita.TrivialOn`, `ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols`, `ObeliskV6.Cited.QuaternionEmbedding.WittQ8`)
+- `ObeliskV6.Bridges.BoundaryTwoCategory.boundary_two_category` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`, `ObeliskV6.Cited.PointedMorita.SpannedBy3`, `ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols`, `ObeliskV6.Cited.QuaternionEmbedding.WittQ8`; **takes an external conjecture**: `ObeliskV6.Cited.PointedMorita.CentreDetectsMorita`)
 
   ```lean
   ObeliskV6.Bridges.BoundaryTwoCategory.boundary_two_category (isZero : List (Nat × Nat × Nat × Nat) → Prop)
@@ -43312,7 +43351,7 @@ Definitions locked: `psi`, `Om`, `cand`, `NG`, `nmul`, `ιt`, `xi`, `one4`, `cyc
     ObeliskV6.Bridges.SwapTwist.ιL e (ObeliskV6.Bridges.SwapTwist.mul2 a b) =
       ObeliskV6.Bridges.SwapTwist.nmul (ObeliskV6.Bridges.SwapTwist.ιL e a) (ObeliskV6.Bridges.SwapTwist.ιL e b)
   ```
-- `ObeliskV6.Bridges.SwapTwist.restrict_triv` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.TrivialOn`)
+- `ObeliskV6.Bridges.SwapTwist.restrict_triv` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Bridges.SwapTwist.restrict_triv (e : ObeliskV6.Bridges.SwapTwist.NG) (he : e ≠ 0) (k : Nat)
@@ -43332,7 +43371,7 @@ Definitions locked: `psi`, `Om`, `cand`, `NG`, `nmul`, `ιt`, `xi`, `one4`, `cyc
                 c =
             (↑m : Rat)
   ```
-- `ObeliskV6.Bridges.SwapTwist.odd_sector_three` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.IsSubgroup`, `ObeliskV6.Cited.DijkgraafWitten.ModuleCategories`)
+- `ObeliskV6.Bridges.SwapTwist.odd_sector_three` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.ModuleCategories`)
 
   ```lean
   ObeliskV6.Bridges.SwapTwist.odd_sector_three (hasModule : (ObeliskV6.Bridges.SwapTwist.NG → Bool) → Prop)
@@ -44958,13 +44997,13 @@ Definitions locked: `lor`, `line`, `hc`, `sc`.
 ### ObeliskV6.Bridges.OddSector
 `core/ObeliskV6/Bridges/OddSector.lean`
 Definitions locked: `meet`, `twist`, `swapT`.
-- `ObeliskV6.Bridges.OddSector.conditions_meet` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYGroupData`)
+- `ObeliskV6.Bridges.OddSector.conditions_meet` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Bridges.OddSector.conditions_meet {α : Type} [BEq α] (T : ObeliskV6.Cited.FusionExtensions.TYGroupData α)
     [LawfulBEq α] (h : T.conditions = true) (g : α) (hg : g ∈ T.odds) : ObeliskV6.Bridges.OddSector.meet T g = [T.one]
   ```
-- `ObeliskV6.Bridges.OddSector.meet_obstructs` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYGroupData`)
+- `ObeliskV6.Bridges.OddSector.meet_obstructs` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Bridges.OddSector.meet_obstructs {α : Type} [BEq α] (T : ObeliskV6.Cited.FusionExtensions.TYGroupData α)
@@ -55563,12 +55602,19 @@ Definitions locked: `boostPlus`, `boostMinus`, `Nmat`, `gN`.
 - `ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (nx nz : ℝ) :
-    -Real.log ((1 + r) / 2) • (1 / 2) • (1 + ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) +
-        -Real.log ((1 - r) / 2) • (1 / 2) • (1 - ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) =
-      (-(Real.log ((1 + r) / 2) + Real.log ((1 - r) / 2)) / 2) • 1 -
-        (ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r / 2) •
-          ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz
+  ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) {nx nz : ℝ}
+    (hn : nx ^ 2 + nz ^ 2 = 1) :
+    have Pp := (1 / 2) • (1 + ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz);
+    have Pm := (1 / 2) • (1 - ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz);
+    Pp * Pp = Pp ∧
+      Pm * Pm = Pm ∧
+        Pp * Pm = 0 ∧
+          ((1 + r) / 2) • Pp + ((1 - r) / 2) • Pm =
+              (1 / 2) • (1 + r • ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) ∧
+            -Real.log ((1 + r) / 2) • Pp + -Real.log ((1 - r) / 2) • Pm =
+              (-(Real.log ((1 + r) / 2) + Real.log ((1 - r) / 2)) / 2) • 1 -
+                (ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r / 2) •
+                  ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz
   ```
 
 ### ObeliskV6.Analysis.Information.FiniteWedge
@@ -56070,15 +56116,37 @@ Definitions locked: `E`.
     ObeliskV6.Analysis.Games.IsingBoundary.E Ci W h (b + C.mulVec (W.mulVec σ)) σ =
       -(1 / 2) * b ⬝ᵥ Ci.mulVec b + 1 / 2 * σ ⬝ᵥ (W.transpose * C * W).mulVec σ + h ⬝ᵥ σ
   ```
+- `ObeliskV6.Analysis.Games.IsingBoundary.posDef_coercive` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.IsingBoundary.posDef_coercive.{u_1} {k : Type u_1} [Fintype k] [DecidableEq k]
+    {Ci : Matrix k k ℝ} (hCi : Ci.PosDef) : ∃ (c : ℝ), 0 < c ∧ ∀ (b : k → ℝ), c * b ⬝ᵥ b ≤ b ⬝ᵥ Ci.mulVec b
+  ```
+- `ObeliskV6.Analysis.Games.IsingBoundary.integrable_gaussian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.IsingBoundary.integrable_gaussian.{u_1} {k : Type u_1} [Fintype k] [DecidableEq k]
+    {Ci : Matrix k k ℝ} (hCi : Ci.PosDef) :
+    MeasureTheory.Integrable (fun (b : k → ℝ) => Real.exp (-(1 / 2) * b ⬝ᵥ Ci.mulVec b)) MeasureTheory.volume
+  ```
+- `ObeliskV6.Analysis.Games.IsingBoundary.integral_gaussian_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.IsingBoundary.integral_gaussian_pos.{u_1} {k : Type u_1} [Fintype k] [DecidableEq k]
+    {Ci : Matrix k k ℝ} (hCi : Ci.PosDef) : 0 < ∫ (b : k → ℝ), Real.exp (-(1 / 2) * b ⬝ᵥ Ci.mulVec b)
+  ```
 - `ObeliskV6.Analysis.Games.IsingBoundary.integrate_out` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Analysis.Games.IsingBoundary.integrate_out.{u_1, u_2} {k : Type u_1} {n : Type u_2} [Fintype k] [Fintype n]
-    [DecidableEq k] [DecidableEq n] (C Ci : Matrix k k ℝ) (hCi : Ci.transpose = Ci) (hinv : Ci * C = 1) (W : Matrix k n ℝ)
+    [DecidableEq k] [DecidableEq n] (C Ci : Matrix k k ℝ) (hCi : Ci.PosDef) (hinv : Ci * C = 1) (W : Matrix k n ℝ)
     (h σ : n → ℝ) :
-    ∫ (b : k → ℝ), Real.exp (ObeliskV6.Analysis.Games.IsingBoundary.E Ci W h b σ) =
-      Real.exp (1 / 2 * σ ⬝ᵥ (W.transpose * C * W).mulVec σ + h ⬝ᵥ σ) *
-        ∫ (b : k → ℝ), Real.exp (-(1 / 2) * b ⬝ᵥ Ci.mulVec b)
+    MeasureTheory.Integrable (fun (b : k → ℝ) => Real.exp (ObeliskV6.Analysis.Games.IsingBoundary.E Ci W h b σ))
+        MeasureTheory.volume ∧
+      0 < ∫ (b : k → ℝ), Real.exp (-(1 / 2) * b ⬝ᵥ Ci.mulVec b) ∧
+        ∫ (b : k → ℝ), Real.exp (ObeliskV6.Analysis.Games.IsingBoundary.E Ci W h b σ) =
+          Real.exp (1 / 2 * σ ⬝ᵥ (W.transpose * C * W).mulVec σ + h ⬝ᵥ σ) *
+            ∫ (b : k → ℝ), Real.exp (-(1 / 2) * b ⬝ᵥ Ci.mulVec b)
   ```
 - `ObeliskV6.Analysis.Games.IsingBoundary.diag_invisible` (axioms: propext, Classical.choice, Quot.sound)
 
@@ -56103,11 +56171,17 @@ Definitions locked: `E`.
   ```lean
   ObeliskV6.Analysis.Games.IsingBoundary.every_pairing.{u_2} {n : Type u_2} [Fintype n] [DecidableEq n] (J : Matrix n n ℝ)
     (hJ : J.IsHermitian) :
-    ∃ (C : Matrix n n ℝ),
-      C.PosDef ∧
-        ∃ (c : ℝ),
-          ∀ (σ : n → ℝ),
-            (∀ (i : n), σ i = 1 ∨ σ i = -1) → σ ⬝ᵥ (Matrix.transpose 1 * C * 1).mulVec σ = σ ⬝ᵥ J.mulVec σ + c
+    ∃ (Ci : Matrix n n ℝ),
+      Ci.PosDef ∧
+        ∃ (Z₀ : ℝ),
+          0 < Z₀ ∧
+            ∀ (h σ : n → ℝ),
+              (∀ (i : n), σ i = 1 ∨ σ i = -1) →
+                MeasureTheory.Integrable
+                    (fun (b : n → ℝ) => Real.exp (ObeliskV6.Analysis.Games.IsingBoundary.E Ci 1 h b σ))
+                    MeasureTheory.volume ∧
+                  ∫ (b : n → ℝ), Real.exp (ObeliskV6.Analysis.Games.IsingBoundary.E Ci 1 h b σ) =
+                    Z₀ * Real.exp (1 / 2 * σ ⬝ᵥ J.mulVec σ + h ⬝ᵥ σ)
   ```
 
 ### ObeliskV6.Analysis.Games.SharedPortKelly
@@ -56325,7 +56399,7 @@ Definitions locked: `one_bit_nats`, `eta`, `cutArea`, `pairIdx`, `pairMap`, `pai
 
 ### ObeliskV6.Analysis.Information.EquilibriumCited
 `ObeliskV6/Analysis/Information/EquilibriumCited.lean`
-Definitions locked: `ModularAtTwoPi`, `MaxVacuumEntanglement`.
+Definitions locked: `ModularAtTwoPi`, `MaxVacuumEntanglement`, `PointwiseClausius`.
 
 ### ObeliskV6.Analysis.Information.EntanglementEquilibrium
 `ObeliskV6/Analysis/Information/EntanglementEquilibrium.lean`
@@ -56404,7 +56478,7 @@ Definitions locked: `sgen`.
     HasDerivAt (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen η N p q) 0 0 ↔
       η * δN = -(β * ∑ i : ι, q i * H i)
   ```
-- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_relation` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_relation` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement`, `ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi`)
 
   ```lean
   ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_relation.{u_1} {ι : Type u_1} [Fintype ι]
@@ -56415,7 +56489,7 @@ Definitions locked: `sgen`.
         (ObeliskV6.Analysis.Information.EntanglementEquilibrium.sgen η N p q)) :
     η * δN = -(2 * Real.pi * ∑ i : ι, q i * H i)
   ```
-- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_bits` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_bits` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement`, `ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi`)
 
   ```lean
   ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_bits.{u_1} {ι : Type u_1} [Fintype ι] {p H q : ι → ℝ}
@@ -56432,7 +56506,7 @@ Definitions locked: `sgen`.
   ObeliskV6.Analysis.Information.EntanglementEquilibrium.cutArea_matches (u : ℝ) (k : ℕ) :
     u * (↑(2 * k) : ℝ) / 2 = ObeliskV6.Analysis.Information.CutBits.cutArea u k
   ```
-- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_area` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_area` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement`, `ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi`)
 
   ```lean
   ObeliskV6.Analysis.Information.EntanglementEquilibrium.equilibrium_area.{u_1} {ι : Type u_1} [Fintype ι] {p H q : ι → ℝ}
@@ -57625,7 +57699,7 @@ Definitions locked: `avgP`, `contractU`, `contractV`, `Bext`, `CentralEnvelope`,
   ```lean
   ObeliskV6.Analysis.Memory.DesignGap.c_bounds : 0.57735 ≤ 1 / √3 ∧ 1 / √3 ≤ 0.57736
   ```
-- `ObeliskV6.Analysis.Memory.DesignGap.slice_gap` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Memory.DesignGap.slice_gap` (axioms: propext, Classical.choice, Quot.sound; **takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`, `ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank`)
 
   ```lean
   ObeliskV6.Analysis.Memory.DesignGap.slice_gap (ε a' : ℝ) (hε : 4858763021242055e-18 ≤ ε)
@@ -57634,7 +57708,7 @@ Definitions locked: `avgP`, `contractU`, `contractV`, `Bext`, `CentralEnvelope`,
     (hext : ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank) (a : ℝ) (hlo : 1 / √3 ≤ a) (hhi : a ≤ 1) :
     (a - a') ^ 2 / 50000 ≤ ε - ObeliskV6.Analysis.Memory.BoundaryMemory.dist a (1 / √3 / a) (1 / 2)
   ```
-- `ObeliskV6.Analysis.Memory.DesignGap.design_gap` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Memory.DesignGap.design_gap` (axioms: propext, Classical.choice, Quot.sound; **takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`, `ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank`)
 
   ```lean
   ObeliskV6.Analysis.Memory.DesignGap.design_gap (ε a' : ℝ) (hε : 4858763021242055e-18 ≤ ε)
@@ -57645,7 +57719,7 @@ Definitions locked: `avgP`, `contractU`, `contractV`, `Bext`, `CentralEnvelope`,
     (1 - 2 * l) * ε + l / 25000 * max ((max a (1 / √3) - a') ^ 2) ((min 1 (1 / √3 / b) - a') ^ 2) ≤
       ε - ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l
   ```
-- `ObeliskV6.Analysis.Memory.DesignGap.designOptimum_of_certificates` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Memory.DesignGap.designOptimum_of_certificates` (axioms: propext, Classical.choice, Quot.sound; **takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`, `ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank`)
 
   ```lean
   ObeliskV6.Analysis.Memory.DesignGap.designOptimum_of_certificates (a' b' ε : ℝ) (ha1 : 0.760308581336484998 ≤ a')
@@ -62481,7 +62555,7 @@ Definitions locked: `tgate`, `lawOf`, `tmul`, `Minimiser`, `GateClassification`.
         (ObeliskV6.Analysis.Memory.ReversibleArchitecture.tgate p q ρ w)
         (ObeliskV6.Analysis.Memory.ReversibleArchitecture.tgate p q ρ z)
   ```
-- `ObeliskV6.Analysis.Memory.ReversibleArchitecture.minimisers_reversible` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Memory.ReversibleArchitecture.minimisers_reversible` (axioms: propext, Classical.choice, Quot.sound; **takes an external certificate**: `ObeliskV6.Analysis.Memory.ReversibleArchitecture.GateClassification`)
 
   ```lean
   ObeliskV6.Analysis.Memory.ReversibleArchitecture.minimisers_reversible
@@ -62575,7 +62649,7 @@ Definitions locked: `vert`, `gen`.
   ObeliskV6.Analysis.Memory.SpiralMemory.least_count (k : ℕ) (hk : 3 ≤ k) (γ ω : ℝ) (hγ : 0 < γ) (hω : ω ≠ 0) :
     |ω| * Real.sin (Real.pi / (↑k : ℝ)) ≤ γ * Real.cos (Real.pi / (↑k : ℝ)) ↔ max 3 ⌈Real.pi / Real.arctan (γ / |ω|)⌉₊ ≤ k
   ```
-- `ObeliskV6.Analysis.Memory.SpiralMemory.states_ge_of_sector` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Memory.SpiralMemory.states_ge_of_sector` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.Memory.SpiralCited.GeneratorSector`)
 
   ```lean
   ObeliskV6.Analysis.Memory.SpiralMemory.states_ge_of_sector (k : ℕ) (hk : 3 ≤ k)
@@ -62872,7 +62946,7 @@ Definitions locked: `patch`, `chain1`, `chain2`.
   ```lean
   ObeliskV6.Analysis.Memory.ExteriorBankProof.exteriorBank : ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank
   ```
-- `ObeliskV6.Analysis.Memory.ExteriorBankProof.designOptimum_of_peak_and_central` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.Memory.ExteriorBankProof.designOptimum_of_peak_and_central` (axioms: propext, Classical.choice, Quot.sound; **takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`)
 
   ```lean
   ObeliskV6.Analysis.Memory.ExteriorBankProof.designOptimum_of_peak_and_central (a' b' ε : ℝ)
@@ -63090,11 +63164,12 @@ Definitions locked: `sqP`.
     HasDerivAt (fun (t : ℝ) => -2 * f' t * (f t)⁻¹ ^ 3) (-2 * f2 / f 0 ^ 3) 0 ∧
       ∀ (t : ℝ), HasDerivAt (fun (s : ℝ) => (f s)⁻¹ ^ 2) (-2 * f' t * (f t)⁻¹ ^ 3) t
   ```
-- `ObeliskV6.Analysis.NonlinearEquilibrium.nonlinear_null_equation` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Analysis.NonlinearEquilibrium.nonlinear_null_equation` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.Information.EquilibriumCited.PointwiseClausius`)
 
   ```lean
   ObeliskV6.Analysis.NonlinearEquilibrium.nonlinear_null_equation {f0 f2 A0 A2 η ħ T : ℝ} (hf0 : 0 < f0) (hη : η ≠ 0)
-    (hħ : ħ ≠ 0) (hA0 : A0 = f0⁻¹ ^ 2) (hA2 : A2 = -2 * f2 / f0 ^ 3) (clausius : -η * A2 = 2 * Real.pi / ħ * T * A0) :
+    (hħ : ħ ≠ 0) (hA0 : A0 = f0⁻¹ ^ 2) (hA2 : A2 = -2 * f2 / f0 ^ 3)
+    (clausius : ObeliskV6.Analysis.Information.EquilibriumCited.PointwiseClausius A0 A2 η ħ T) :
     f2 = Real.pi / (ħ * η) * T * f0
   ```
 - `ObeliskV6.Analysis.NonlinearEquilibrium.einstein_null` (axioms: propext, Classical.choice, Quot.sound)
@@ -63107,23 +63182,25 @@ Definitions locked: `sqP`.
 
   ```lean
   ObeliskV6.Analysis.NonlinearEquilibrium.sgen_second_order.{u_1} {ι : Type u_1} [Fintype ι] {p σ : ι → ℝ}
-    (hp : ∀ (i : ι), 0 < p i) (hσ : ∀ (i : ι), 0 ≤ σ i) (η N0 N1 : ℝ) :
+    (hp : ∀ (i : ι), 0 < p i) (hσ : ∀ (i : ι), 0 ≤ σ i) (htot : ∑ i : ι, σ i = ∑ i : ι, p i) (η N0 N1 : ℝ) :
     η * N1 + ObeliskV6.Analysis.Information.Shannon.ent σ - (η * N0 + ObeliskV6.Analysis.Information.Shannon.ent p) =
-      η * (N1 - N0) +
-          (ObeliskV6.Analysis.Information.FirstLaw.energy p σ - ObeliskV6.Analysis.Information.FirstLaw.energy p p) -
-        ObeliskV6.Analysis.Information.Shannon.relEnt σ p
+        η * (N1 - N0) +
+            (ObeliskV6.Analysis.Information.FirstLaw.energy p σ - ObeliskV6.Analysis.Information.FirstLaw.energy p p) -
+          ObeliskV6.Analysis.Information.Shannon.relEnt σ p ∧
+      0 ≤ ObeliskV6.Analysis.Information.Shannon.relEnt σ p
   ```
 - `ObeliskV6.Analysis.NonlinearEquilibrium.sgen_max_iff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
   ObeliskV6.Analysis.NonlinearEquilibrium.sgen_max_iff.{u_1} {ι : Type u_1} [Fintype ι] {p σ : ι → ℝ}
-    (hp : ∀ (i : ι), 0 < p i) (hσ : ∀ (i : ι), 0 ≤ σ i) (η N0 N1 N2 : ℝ)
+    (hp : ∀ (i : ι), 0 < p i) (hσ : ∀ (i : ι), 0 ≤ σ i) (htot : ∑ i : ι, σ i = ∑ i : ι, p i) (η N0 N1 N2 : ℝ)
     (hbal :
       η * (N1 - N0 - N2) +
           (ObeliskV6.Analysis.Information.FirstLaw.energy p σ - ObeliskV6.Analysis.Information.FirstLaw.energy p p) =
         0) :
-    η * N1 + ObeliskV6.Analysis.Information.Shannon.ent σ - (η * N0 + ObeliskV6.Analysis.Information.Shannon.ent p) ≤ 0 ↔
-      η * N2 ≤ ObeliskV6.Analysis.Information.Shannon.relEnt σ p
+    (η * N1 + ObeliskV6.Analysis.Information.Shannon.ent σ - (η * N0 + ObeliskV6.Analysis.Information.Shannon.ent p) ≤ 0 ↔
+        η * N2 ≤ ObeliskV6.Analysis.Information.Shannon.relEnt σ p) ∧
+      0 ≤ ObeliskV6.Analysis.Information.Shannon.relEnt σ p
   ```
 
 ### ObeliskV6.Analysis.Information.MemoryPolygon
@@ -65040,7 +65117,7 @@ Definitions locked: `AffineReciprocalModel`, `originalPure`, `preparedPure`, `ho
 
 ### ObeliskV6.Analysis.Substrate.OperationalWitness
 `ObeliskV6/Analysis/Substrate/OperationalWitness.lean`
-Definitions locked: `segmentEffect`, `segmentModel`.
+Definitions locked: `segmentEffect`, `segmentModel`, `unitDisk`, `diskEffect`, `diskModel`.
 - `Obelisk.Substrate.Operational.segment_pure` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
@@ -65073,6 +65150,36 @@ Definitions locked: `segmentEffect`, `segmentModel`.
   Obelisk.Substrate.Operational.segment_reconstructs :
     ∃ (c : ℝ) (J : Obelisk.Substrate.QuadraticLaw (ℝ × ℝ)),
       c ∈ Obelisk.Substrate.Operational.segmentModel.state ∧ J.e = (Obelisk.Substrate.Operational.prepare : ℝ → ℝ × ℝ) c
+  ```
+- `Obelisk.Substrate.Operational.disk_convex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.disk_convex : Convex ℝ Obelisk.Substrate.Operational.unitDisk
+  ```
+- `Obelisk.Substrate.Operational.disk_extreme_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.disk_extreme_iff {p : ℝ × ℝ} :
+    p ∈ Set.extremePoints ℝ Obelisk.Substrate.Operational.unitDisk ↔ p.1 ^ 2 + p.2 ^ 2 = 1
+  ```
+- `Obelisk.Substrate.Operational.diskEffect_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.diskEffect_apply (p x : ℝ × ℝ) :
+    (Obelisk.Substrate.Operational.diskEffect p : ℝ × ℝ → ℝ) x = (1 + p.1 * x.1 + p.2 * x.2) / 2
+  ```
+- `Obelisk.Substrate.Operational.disk_reconstructs_with_autOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.disk_reconstructs_with_autOne :
+    ∃ (c : ℝ × ℝ) (J : Obelisk.Substrate.QuadraticLaw (ℝ × ℝ × ℝ)),
+      c ∈ Obelisk.Substrate.Operational.diskModel.state ∧
+        J.e = (Obelisk.Substrate.Operational.prepare : ℝ × ℝ → ℝ × ℝ × ℝ) c ∧
+          Obelisk.Substrate.FormallyReal J ∧
+            (∃ (f : (ℝ × ℝ × ℝ) ≃ₗ[ℝ] ℝ × ℝ × ℝ), Obelisk.Substrate.IsAutOne J f ∧ f ≠ 1) ∧
+              (∀ (f g : (ℝ × ℝ × ℝ) ≃ₗ[ℝ] ℝ × ℝ × ℝ),
+                  Obelisk.Substrate.IsAutOne J f → Obelisk.Substrate.IsAutOne J g → f * g = g * f) ∧
+                Module.finrank ℝ (ℝ × ℝ × ℝ) = 3
   ```
 
 ### ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4
