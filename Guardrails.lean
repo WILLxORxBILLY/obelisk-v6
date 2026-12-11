@@ -309,6 +309,7 @@ import Guardrails.ObeliskV6.Bridges.Games.TwoPortGluing
 import Guardrails.ObeliskV6.Bridges.GaugedMirror
 import Guardrails.ObeliskV6.Bridges.HermitianBoundary
 import Guardrails.ObeliskV6.Bridges.HermitianStrata
+import Guardrails.ObeliskV6.Bridges.HilbertCross
 import Guardrails.ObeliskV6.Bridges.HubThreshold
 import Guardrails.ObeliskV6.Bridges.Information.AreaLaw
 import Guardrails.ObeliskV6.Bridges.Information.ChiSquare
