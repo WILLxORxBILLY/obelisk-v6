@@ -72,8 +72,9 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
 * `TwoSetpointAdmissible` in sandwich terms. Candidate: admissibility is a condition
   on the form already named by `FormBoundary.inCone_iff` and `isCell_iff`. Missing:
   whether that condition is a Lagrangian condition. `FormBoundary` does not yet say so.
-* The three sums. Candidate: `Obelisk.sumTo f n = Sums.S n f` over `ℚ`, and
-  `Fusion.sumTo` cast to `ℚ`. Missing: the two equalities.
+* `Bridges.ThreeSums`. `pairs_sumTo_eq`: `Obelisk.sumTo n f = Sums.S n f` over `ℚ`.
+  `fusion_sumTo_cast` and `fusion_sumTo_cast_int`: `Fusion.sumTo`, cast to `ℚ` or `ℤ`, is
+  `Sums.S` of the cast. `convolution_S_eq`: `Convolution.S` is `Sums.S` over any commutative ring.
 
 **Pairs still missing after the five joins.** Each line is a candidate and what is missing.
 * 1–5. The boundary group `Q₈ × ℤ/2` and a magic-square Lagrangian. Missing: a map from

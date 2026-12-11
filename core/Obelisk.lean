@@ -357,3 +357,4 @@ import ObeliskV6.Bridges.DistinctionGroup
 import ObeliskV6.Bridges.DictionaryForced
 import ObeliskV6.Bridges.PortNotions
 import ObeliskV6.Forms.AdaptiveProtocol
+import ObeliskV6.Bridges.ThreeSums

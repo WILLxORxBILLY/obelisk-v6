@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7319 theorems, 4104 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7323 theorems, 4104 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2981 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2985 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 573 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1529 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -46059,6 +46059,32 @@ Definitions locked: `act`, `toClass`, `toComplex`.
     ObeliskV6.Forms.ComplexChange.Port (ObeliskV6.Bridges.PortNotions.toComplex A) (ObeliskV6.Forms.Gauss.GQ.ofRat u)
         (ObeliskV6.Forms.Gauss.GQ.ofRat w) ↔
       ObeliskV6.Forms.SharedPort.Port A u w
+  ```
+
+### ObeliskV6.Bridges.ThreeSums
+`core/ObeliskV6/Bridges/ThreeSums.lean`
+- `ObeliskV6.Bridges.ThreeSums.pairs_sumTo_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ThreeSums.pairs_sumTo_eq (n : Nat) (f : Nat → Rat) : Obelisk.sumTo n f = ObeliskV6.Sums.S n f
+  ```
+- `ObeliskV6.Bridges.ThreeSums.fusion_sumTo_cast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ThreeSums.fusion_sumTo_cast (f : Nat → Nat) (n : Nat) :
+    (↑(ObeliskV6.Fusion.sumTo f n) : Rat) = ObeliskV6.Sums.S n fun (i : Nat) => (↑(f i) : Rat)
+  ```
+- `ObeliskV6.Bridges.ThreeSums.fusion_sumTo_cast_int` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ThreeSums.fusion_sumTo_cast_int (f : Nat → Nat) (n : Nat) :
+    (↑(ObeliskV6.Fusion.sumTo f n) : Int) = ObeliskV6.Sums.S n fun (i : Nat) => (↑(f i) : Int)
+  ```
+- `ObeliskV6.Bridges.ThreeSums.convolution_S_eq` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ThreeSums.convolution_S_eq {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → α) :
+    ObeliskV6.Fusion.Convolution.S n f = ObeliskV6.Sums.S n f
   ```
 
 ## Analysis
