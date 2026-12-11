@@ -2567,6 +2567,22 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
     (`to_mirror`). The mirror defect is the image of the swap sector of `C`.
   **Next:** the extension of `ω` from `Q₈ × ℤ/2` to `Gt` (σ-invariance is the necessary condition);
   the odd sector `Mod(Vect^ξ_N)` and its fusion, with the Décoppet–Yu formula quoted.
+- **The fusion 2-category of the boundary, as one datum** (`Bridges.BoundaryTwoCategory`).
+  `C = 2Vect^ω_{Q₈ × ⟨nappe⟩}`: 16 invertible simples with the group law, associator `ω = β ∪ a`
+  (cocycle, nonzero, abelian-blind), and the two stated identifications as fields (`nappe` and
+  `galois`, `x ↔ [t]`, `y ↔ [2]`). The chain field → `β` → `ω` is in the header; `beta_from_field`
+  cites `QuaternionFieldAnomaly`. `boundary_two_category`, under Faddeev, Witt, Künneth
+  (`SpannedBy3`), Décoppet 5.3.9 and his Rem. 5.3.5: the `Q₈`-extension exists; `C` is not Morita
+  trivial while every abelian sub-2-category is; the centres differ; `ω` is the unique blind twist
+  and is forced by the nappe-wall reduction. `swap_extends`: the swap preserves `ω` and `ω` extends.
+  **Next:** the fusion lane's partition function `Z = 16` against `40` on `S¹ × S³/Q₈`, as an
+  unconditional field once it lands.
+- **The twist extends over the swap** (`Bridges.OmegaExtension`). `Gt = (Q₈ ⋊ ⟨s⟩) × ⟨nappe⟩`
+  (`Gt_split`). An explicit `ℤ/2` 3-cocycle `c̄` on `Q₈ ⋊ ⟨s⟩` (a 4096-bit table) restricts to
+  `x ∪ x ∪ y + δη` on `Q₈` (`cbar_cocycle`, `cbar_restricts`). So `Ω = c̄ ∪ a` is a 4-cocycle on
+  `Gt` (`Omega_cocycle`) restricting to `ω + δ(η ∪ a)` (`Omega_restricts`, `Omega_extends`). The
+  obstruction in `H²(ℤ/2; H³)` vanishes. **Next:** the odd sector `Mod(Vect^ξ_N)` and its fusion,
+  quoting Décoppet–Yu Cor. 5.1.6.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
