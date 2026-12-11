@@ -49,9 +49,11 @@ non-invertible object `D` implementing the mirror.
 **On the three Lagrangians.** `πₛ` vanishes as a cochain on `⟨X⟩` and `⟨Z⟩` and is
 cohomologous to zero on `⟨XZ⟩` (`H⁴(ℤ/2; ℚ/ℤ) = 0`), so each cyclic subgroup is anomaly-free;
 the mirror exchanges `⟨X⟩` and `⟨Z⟩` and fixes `⟨XZ⟩` (`LadderSurface.swap_on_boundaries`).
-Not built here: the Drinfeld centre. `C(D₈, ⟨X⟩, π̃, 0)` is a gauging of `2Vect^{π̃}_{D₈}`, so its
-centre is the `D₈` Dijkgraaf–Witten theory, not the `K` one; which of its gapped boundaries are
-the three Lagrangians is the next join (`OPEN.md`).
+Counted up to conjugacy in `D₈` the three lines are two classes, `{⟨X⟩, ⟨Z⟩}` and `{⟨XZ⟩}`;
+up to conjugacy in `K` they are three (`lines_count`). Not built here: the Drinfeld centre.
+`C(D₈, ⟨X⟩, π̃, 0)` is a gauging of `2Vect^{π̃}_{D₈}`, so its centre is the `D₈` Dijkgraaf–Witten
+theory, not the `K` one; which of its gapped boundaries are the three Lagrangians is the next
+join (`OPEN.md`).
 -/
 namespace ObeliskV6.Bridges.MirrorTwoCategory
 
@@ -301,6 +303,125 @@ theorem even_components :
       (Hset.any fun h1 => Hset.any fun h2 => mul (mul h1 (iota k)) h2 == iota k') ==
         (k.2 == k'.2)) = true ∧
     (allG.map (fun k => k.2)).eraseDups.length = 2 := by
+  decide
+
+/-! ## The three lines of `K`, counted in `D₈` and in `K`
+
+Gapped boundaries of a group-theoretical theory are labelled by subgroups up to conjugacy in the
+group that is gauged. In `D₈` the mirror conjugates `X` to `Z` and every element fixes `XZ`, so
+the three lines `⟨X⟩, ⟨Z⟩, ⟨XZ⟩` of `K` are two classes, `{⟨X⟩, ⟨Z⟩}` and `{⟨XZ⟩}`
+(`lines_count`); in `K`, which is abelian, they are three. The count of three belongs to the `K`
+theory, the count of two to the `D₈` one. -/
+
+/-- The cyclic subgroup `{e, a}` of an involution `a`, as a predicate. -/
+def cyc (a y : D) : Prop := y = one ∨ y = a
+
+/-- Two subgroups are conjugate in `D₈`. -/
+def ConjD (A B : D → Prop) : Prop := ∃ g : D, ∀ y, A y ↔ B (conj g y)
+
+/-- Two subgroups are conjugate by an element of `K`. -/
+def ConjK (A B : D → Prop) : Prop := ∃ k : G, ∀ y, A y ↔ B (conj (iota k) y)
+
+theorem conj_one (g : D) : conj g one = one := by
+  obtain ⟨⟨a, b⟩, t⟩ := g
+  cases a <;> cases b <;> cases t <;> rfl
+
+theorem conj_inj (g y y' : D) (h : conj g y = conj g y') : y = y' := by
+  have back : ∀ z, conj (inv g) (conj g z) = z := by
+    intro z
+    obtain ⟨⟨a, b⟩, t⟩ := g
+    obtain ⟨⟨c, d⟩, u⟩ := z
+    cases a <;> cases b <;> cases t <;> cases c <;> cases d <;> cases u <;> rfl
+  rw [← back y, ← back y', h]
+
+/-- **`XZ` is central in `D₈`**, for every element (the list form is `XZ_central`). -/
+theorem conj_XZ (g : D) : conj g (iota (true, true)) = iota (true, true) := by
+  obtain ⟨⟨a, b⟩, t⟩ := g
+  cases a <;> cases b <;> cases t <;> rfl
+
+/-- For involutions `a`, `b`: `g` conjugates `⟨a⟩` onto `⟨b⟩` exactly when it conjugates `a` to
+`b`. -/
+theorem cyc_conj_iff (g a b : D) (ha : a ≠ one) :
+    (∀ y, cyc a y ↔ cyc b (conj g y)) ↔ conj g a = b := by
+  constructor
+  · intro h
+    rcases (h a).1 (Or.inr rfl) with e | e
+    · exact absurd (conj_inj g a one (by rw [e, conj_one])) ha
+    · exact e
+  · intro e y
+    constructor
+    · rintro (rfl | rfl)
+      · exact Or.inl (conj_one g)
+      · exact Or.inr e
+    · rintro (h | h)
+      · exact Or.inl (conj_inj g y one (by rw [h, conj_one]))
+      · exact Or.inr (conj_inj g y a (by rw [h, e]))
+
+/-- `⟨X⟩` and `⟨Z⟩` are conjugate in `D₈`, by the mirror. -/
+theorem X_conj_Z : ConjD (cyc (iota (true, false))) (cyc (iota (false, true))) :=
+  ⟨mirror, (cyc_conj_iff _ _ _ (by decide)).2 rfl⟩
+
+/-- `⟨XZ⟩` is conjugate in `D₈` only to itself. -/
+theorem XZ_self_conj (A : D) :
+    ConjD (cyc (iota (true, true))) (cyc A) ↔ A = iota (true, true) := by
+  constructor
+  · rintro ⟨g, hg⟩
+    rw [cyc_conj_iff g _ _ (by decide), conj_XZ] at hg
+    exact hg.symm
+  · rintro rfl
+    exact ⟨one, (cyc_conj_iff _ _ _ (by decide)).2 (conj_XZ one)⟩
+
+theorem XZ_not_conj_X : ¬ ConjD (cyc (iota (true, true))) (cyc (iota (true, false))) := by
+  rw [XZ_self_conj]
+  decide
+
+/-- In `K` no two distinct lines are conjugate: an even element conjugates `K` trivially. -/
+theorem conjK_iff (a b : G) (ha : a ≠ zero) :
+    ConjK (cyc (iota a)) (cyc (iota b)) ↔ a = b := by
+  have ha' : iota a ≠ one := fun h => ha (congrArg Prod.fst h)
+  have triv : ∀ k : G, conj (iota k) (iota a) = iota a := by
+    intro k
+    obtain ⟨c, d⟩ := k
+    obtain ⟨p, q⟩ := a
+    cases c <;> cases d <;> cases p <;> cases q <;> rfl
+  constructor
+  · rintro ⟨k, hk⟩
+    rw [cyc_conj_iff _ _ _ ha', triv] at hk
+    exact congrArg Prod.fst hk
+  · rintro rfl
+    exact ⟨zero, (cyc_conj_iff _ _ _ ha').2 (triv zero)⟩
+
+/-- The three lines `X`, `Z`, `XZ` of `K`. -/
+def lines : List G := [(true, false), (false, true), (true, true)]
+
+/-- **The count.** Up to conjugacy in `D₈` the three lines of `K` are exactly two classes:
+each is conjugate to `⟨X⟩` or to `⟨XZ⟩`, and those two are not conjugate. Up to conjugacy in `K`
+they are three distinct classes. -/
+theorem lines_count :
+    (∀ a ∈ lines, ConjD (cyc (iota (true, false))) (cyc (iota a)) ∨
+      ConjD (cyc (iota (true, true))) (cyc (iota a))) ∧
+    ¬ ConjD (cyc (iota (true, true))) (cyc (iota (true, false))) ∧
+    (∀ a ∈ lines, ∀ b ∈ lines, ConjK (cyc (iota a)) (cyc (iota b)) ↔ a = b) := by
+  refine ⟨?_, XZ_not_conj_X, ?_⟩
+  · intro a ha
+    simp only [lines, List.mem_cons, List.not_mem_nil, or_false] at ha
+    rcases ha with rfl | rfl | rfl
+    · exact Or.inl ⟨one, (cyc_conj_iff _ _ _ (by decide)).2 rfl⟩
+    · exact Or.inl X_conj_Z
+    · exact Or.inr ((XZ_self_conj _).2 rfl)
+  · intro a ha b _
+    have nz : ∀ c ∈ lines, c ≠ zero := by decide
+    exact conjK_iff a b (nz a ha)
+
+/-- All of `D₈`: five involutions, in three conjugacy classes. Each is conjugate to `X`, equal to
+`XZ`, or conjugate to the mirror, and the mirror's class `{m, m·XZ}` lies outside `K`. -/
+theorem involution_classes :
+    (allD.filter (fun y => y != one && mul y y == one)).length = 5 ∧
+    (allD.filter (fun y => y != one && mul y y == one)).all (fun y =>
+      allD.any (fun g => conj g y == iota (true, false)) || y == iota (true, true) ||
+      allD.any (fun g => conj g y == mirror)) = true ∧
+    allD.all (fun g => conj g mirror != iota (true, false) &&
+      conj g mirror != iota (true, true)) = true := by
   decide
 
 end ObeliskV6.Bridges.MirrorTwoCategory
