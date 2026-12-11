@@ -219,6 +219,7 @@ import Guardrails.ObeliskV6.Analysis.Memory.CentredPair
 import Guardrails.ObeliskV6.Analysis.Memory.CommonMemory
 import Guardrails.ObeliskV6.Analysis.Memory.CommonMemoryFour
 import Guardrails.ObeliskV6.Analysis.Memory.CommonMemorySuff
+import Guardrails.ObeliskV6.Analysis.Memory.ContractedPolygon
 import Guardrails.ObeliskV6.Analysis.Memory.DesignGap
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorBank1a
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorBank1b
@@ -251,6 +252,7 @@ import Guardrails.ObeliskV6.Analysis.Memory.SpectralInheritance
 import Guardrails.ObeliskV6.Analysis.Memory.SpiralCited
 import Guardrails.ObeliskV6.Analysis.Memory.SpiralMemory
 import Guardrails.ObeliskV6.Analysis.Memory.ToricAnyonMemory
+import Guardrails.ObeliskV6.Analysis.Memory.ToricSquareHadamard
 import Guardrails.ObeliskV6.Analysis.Memory.TriangleDiamond
 import Guardrails.ObeliskV6.Analysis.NonlinearEquilibrium
 import Guardrails.ObeliskV6.Analysis.Projective.CrossRatio
@@ -270,6 +272,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.Form
 import Guardrails.ObeliskV6.Analysis.Substrate.FormalReality
 import Guardrails.ObeliskV6.Analysis.Substrate.Harmonic
 import Guardrails.ObeliskV6.Analysis.Substrate.HarmonicAgree
+import Guardrails.ObeliskV6.Analysis.Substrate.InertValuationSignature
 import Guardrails.ObeliskV6.Analysis.Substrate.Metric
 import Guardrails.ObeliskV6.Analysis.Substrate.Necessity
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalAffine
@@ -311,6 +314,7 @@ import Guardrails.ObeliskV6.Bridges.BranchCharacters
 import Guardrails.ObeliskV6.Bridges.CausalCommutator
 import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.ChannelMemory
+import Guardrails.ObeliskV6.Bridges.CharacterWordMap
 import Guardrails.ObeliskV6.Bridges.ChartForced
 import Guardrails.ObeliskV6.Bridges.ClassicalCrossing
 import Guardrails.ObeliskV6.Bridges.ComparisonTheorem
@@ -379,6 +383,7 @@ import Guardrails.ObeliskV6.Bridges.Information.SeedClifford
 import Guardrails.ObeliskV6.Bridges.Information.SharedSeed
 import Guardrails.ObeliskV6.Bridges.Information.TestLadder
 import Guardrails.ObeliskV6.Bridges.Information.VacuumWords
+import Guardrails.ObeliskV6.Bridges.InformationJoins
 import Guardrails.ObeliskV6.Bridges.IsingExchange
 import Guardrails.ObeliskV6.Bridges.JunctionPair
 import Guardrails.ObeliskV6.Bridges.KleinBackgrounds
@@ -442,6 +447,7 @@ import Guardrails.ObeliskV6.Bridges.QuaternionBoundaries
 import Guardrails.ObeliskV6.Bridges.QuaternionClass
 import Guardrails.ObeliskV6.Bridges.QuaternionDomainWall
 import Guardrails.ObeliskV6.Bridges.QuaternionFieldAnomaly
+import Guardrails.ObeliskV6.Bridges.QuaternionFiveClass
 import Guardrails.ObeliskV6.Bridges.QuaternionFourClass
 import Guardrails.ObeliskV6.Bridges.QuaternionPartitionFunction
 import Guardrails.ObeliskV6.Bridges.QuaternionResolution

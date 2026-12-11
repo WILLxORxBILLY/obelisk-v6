@@ -415,3 +415,6 @@ import ObeliskV6.Bridges.LadderSix
 import ObeliskV6.Bridges.SwapPartition
 import ObeliskV6.Bridges.SwapPartitionCosetsA
 import ObeliskV6.Bridges.SwapPartitionCosetsB
+import ObeliskV6.Bridges.QuaternionFiveClass
+import ObeliskV6.Bridges.CharacterWordMap
+import ObeliskV6.Bridges.InformationJoins

@@ -442,3 +442,9 @@ import ObeliskV6.Bridges.LadderSix
 import ObeliskV6.Bridges.SwapPartition
 import ObeliskV6.Bridges.SwapPartitionCosetsA
 import ObeliskV6.Bridges.SwapPartitionCosetsB
+import ObeliskV6.Analysis.Memory.ContractedPolygon
+import ObeliskV6.Bridges.QuaternionFiveClass
+import ObeliskV6.Bridges.CharacterWordMap
+import ObeliskV6.Bridges.InformationJoins
+import ObeliskV6.Analysis.Memory.ToricSquareHadamard
+import ObeliskV6.Analysis.Substrate.InertValuationSignature

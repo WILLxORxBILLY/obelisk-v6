@@ -88,6 +88,34 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   model `HoldsFull V` of three dualities, distinct anyon columns are orthogonal
   (`∑ j, V j a * V j b = 0 = g(tX, tZ)`) with memory value `2 = 𝓘(tX, tZ)`
   (`holds_columns_match_memory`).
+* `Bridges.CharacterWordMap` (`1–5`, `2–3`, `2–6`, `2–7`, `2–9`, `5–6`, `5–7`). With
+  `charWord g = anyonWord ((ab g).2.1, (ab g).1)` and `diagSquare g = pack ((ab g).2.1, (ab g).1) ((ab g).2.1, (ab g).1)`
+  on `G = Q₈ × ⟨nappe⟩`: `ab g` decides the square class (`+1`, `−1`, `0`) and port existence of
+  `charWord g` (`char_decides_ports`), reads the `SelfDualHolonomy` loop trace on the involution
+  cosets (`holonomy_trace_from_ab`), gives `𝓘 = 2` and the Ising root `d² = 2` of the three-cell
+  Gram determinant on opposite cosets (`char_memory_and_gram`), maps `G` homomorphically onto the
+  Bell bosonic Lagrangian `graphOf idK = [0, 3, 12, 15]` (`diagSquare_hom_to_bell`), separates
+  within-line (`𝓘 = 0`) from intersecting-line (`𝓘 = 2`) magic-square generators
+  (`square_lines_memory`), and matches `[p₁, p₂]`'s loop counts to local product vs Bell
+  magic-square Lagrangians (`square_lagrangians_match_pairings`).
+* `Bridges.InformationJoins` (`1–8`, `2–8`, `3–8`, `6–8`, `7–8`, `8–10`). `twoPointLaw m = m δ₋₁ + (1 − m) δ₊₁`
+  has collision probability `C = m² + (1 − m)²` (`= 1/2` iff `m = 1/2`, `twoPointLaw_collision`).
+  The nappe character bit `dot3 (false, false, true) (ab g)` switches `AreaLaw.purity16` between
+  `16` (`0` bits on `Q₈`) and `8` (`1` bit on the nappe coset, `nappe_bit_selects_area_entropy`);
+  `bitProbe C = ⟨0, 1, 2C − 1⟩` has `sq = 2C − 1` (`0` at `OneBit.sharp`, square `(2m − 1)²` on
+  `twoPointLaw m`, negative with no rational port and diagonal escape for `μ.C < 1/2`,
+  `bitProbe_square_class`); `twoPointLaw (𝓘/4)` hits `1` bit iff `𝓘 = 2` (`memory_quarter_collision`);
+  at `m = overlapSq d`, `C = 1` iff the two-cell Gram vanishes and `C = 1/2` iff `d² = 2`
+  (`gram_overlap_collision`); and toric bosons `e = gX, m = gZ` carry `0` bits on local product
+  boundaries and `1` bit entangled across the cut (`toric_anyon_pair_purity`).
+* `Analysis.Memory.ToricSquareHadamard` (`2–5`, `7–10`, `9–10`). For every `HoldsFull V`,
+  `minimal_model_is_toric` sends the trivial-response supports of `e` and `m` onto `trivialWith e`
+  and `trivialWith m`, whose two-cell product squares are `[0, 1, 2, 3]` and `[0, 4, 8, 12]` in
+  `LagrangianSquare.bosonic` (`hadamard_supports_in_magic_square`); over `ℚ(i)`, `anyonPhase a`
+  (`1` on `qA = 0`, `i` on `qA = 1`) gives `Fusion.Crossing`'s Hopf closure with exact toric spin
+  sign `1 − 2 · toricDatum.qA a` (`crossing_hopf_matches_toric_spin`); and `SelfDualHolonomy`'s
+  matrix `H = mat (app (embed (bosonDuality a · bosonDuality b)))` satisfies
+  `H² = braid(a, b) · Ic` (`holonomy_monodromy_is_toric_braid`).
 * A boundary, not a closed route: the six automorphism graphs of one cell are not all
   bosonic. Exactly two are, the identity and the swap (`ToricSquare.bosonic_vacua`,
   `FoldedWall.isometries`). The other four graphs are Lagrangian and fermionic.
@@ -122,27 +150,9 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   `fusion_sumTo_cast` and `fusion_sumTo_cast_int`: `Fusion.sumTo`, cast to `ℚ` or `ℤ`, is
   `Sums.S` of the cast. `convolution_S_eq`: `Convolution.S` is `Sums.S` over any commutative ring.
 
-**Pairs still missing after the six joins.** Each line is a candidate and what is missing.
-* 1–5. The boundary group `Q₈ × ℤ/2` and a magic-square Lagrangian. Missing: a map from
-  `G` to a Lagrangian of the 16 words.
-* 1–8. A character of `G` and one bit, or the area law. Missing: the bit read off `ab`.
-* 2–3. A boundary character and a square class. Missing: a matrix whose port count is
-  decided by a character of `G`.
-* 2–5. The Hadamard toric model and a magic-square line. Missing: a theorem that names
-  both `HadamardToric.minimal_model_is_toric` and a `SquareCocycle` Lagrangian.
-* 2–6. A boundary character and `𝓘`. Missing: the dualities whose `g` is a character value.
-* 2–7. A minimal model and a crossing or a Gram value. Missing: a shared loop or a shared `d`.
-* 2–8. A boundary character and one bit. Missing: the bit carried by `ab`.
-* 2–9. A boundary character and a holonomy. Missing: the transport whose trace is read by `ab`.
-* 3–8. A square class and one bit or a temperature. Missing: the bit or the temperature
-  stated as a square class.
-* 5–6. A magic-square line and `𝓘`. Missing: the invariant of two operators on one line.
-* 5–7. A Lagrangian of the square and a crossing or a pairing. Missing: a common word.
-* 6–8. `𝓘` and one bit or an area law. Missing: the bit stated as a value of `𝓘`.
-* 7–8. A Gram value and one bit. Missing: the bit at `d² = 2` or `d² = 1`.
-* 7–10. A crossing or a Gram value and a toric anyon. Missing: a common braiding sign.
-* 8–10. One bit and a toric anyon. Missing: the bit carried by `e`, `m` or `f`.
-* 9–10. A holonomy and a toric braiding. Missing: the transport whose matrix is a toric braid.
+**All `45` pairs of the ten work areas are now joined** (`ConeQuaternionMemory`, `MemorySquareClass`,
+`GramHolonomy`, `ToricGenerators`, `ToricAnyonMemory`, `CharacterWordMap`, `InformationJoins`,
+`ToricSquareHadamard`, together with the earlier Phase 1 joins).
 
 ## Between the invariants and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion
@@ -1307,6 +1317,12 @@ side and `1` on the bisector side.
   angle `θ` on one edge or across one vertex has `r ≤ 1 / (2 cos δ)` with
   `δ = max(θ/2, π/3 − θ/2)` (`vertex_bound`, `chord_bound`, `threshold_edge`), matching `a_3(m)` at
   `θ = 2π/m`.
+- Proved (polar-wedge convexity and equal-pair / orthogonal bounds,
+  `Analysis.Memory.ContractedPolygon`): the polar intersection `polarSet A` of any point set is
+  convex and contains `0` (`polarSet_convex`, `zero_mem_polarSet`); a polar wedge bounded by angle
+  `φ < π/2` forces `r ≤ 1 / cos φ` (`equal_pair_edge`, bounded above by `CentredPair.threshold φ` on
+  `[0, π/3]`, `equal_pair_le_threshold`); and orthogonal vectors of norms `a, b > 0` inside a common
+  polar wedge force `1 ≤ 1/(4a²) + 1/(4b²)` (`orthogonal_disj`, `orthogonal_disj_four_le`).
 - next: L2 at the bisector placement (shift 1). Vertex `ℓ`'s two images land on the two edges
   meeting at vertex `c + 1 − ℓ`, and `ℓ ↔ c + 1 − ℓ` is an involution. A at edge `i` and B at edge
   `i + 1` involve the same vertex `v_{c−i}`. With `μ_i = p_{i+1}/p_i` and `λ_j = v_{j+1}/v_j`, each
@@ -1920,7 +1936,7 @@ Next:
 Goal: show that the cells and their joint ports give an observation or representation that a rival
 with the same access to the input cannot match at the same cost; an exact impossibility counts.
 
-Proved (`Analysis.Substrate.QueryBudget`, not yet landed):
+Proved (`Analysis.Substrate.QueryBudget`):
 - `card_le_two_pow`: any yes/no observation model needs `|C| ≤ 2^depth`, so `n` queries for `n`
   bits (`any_lower`).
 - `equality_card_le`, `equality_lower`: the compatibility-only oracle needs `2ⁿ − 1` in the worst
@@ -1939,13 +1955,26 @@ Proved (`Bridges.SetpointRatio`, Lean core):
   folding by `N = uX + vZ` on `u² + v² = 1`): composing depths `(x, y)` gives `(x + y)/(1 + x y)`
   and multiplies `(1 + d)/(1 − d)`.
 
-Next (`research/native-joint-ports/STATE.md` items 4 and 6):
-- the valuation descent for inert primes, with the XOR rule;
-- the coordinate observation against a partner cell of prime ratio `qᵢ`;
-- the semialgebraic no-go.
+Proved (`Analysis.Substrate.InertValuationSignature`):
+- `inert_even_vp`, `two_inert_primes`: at any prime `p` where `d` is a quadratic non-residue mod `p`
+  (`3, 5, 11, 13, 19, 29` for `d = 2`), every nonzero rational norm `u² − d v²` has even `p`-adic
+  valuation.
+- `sigBit_mul_xor`, `cylRatio_compose_xor`: `p`-adic valuation parity XORs under multiplication and
+  under meridian fold composition `(x, y) ↦ (x + y)/(1 + x y)`.
+- `sigVec_familyVal`, `family_isNorm_iff`, `future_compat_iff_eq`, `family_memory_lower`: on the
+  `n`-prime inert family `familyVal p s · t²`, the signature is `s`, `ℚ(√2)` norms are `s = 0`,
+  future compatibility equivalence is `s = s'`, and any sufficient finite memory has `≥ 2ⁿ` states.
+- `partner_reads_coordinate_bit`, `native_41_73_partners`: a fixed partner of ratio `q` inert mod
+  `p_i` and with `IsNorm q p_j` (`j ≠ i`) reads bit `s i` directly (`IsNorm q (familyVal p s · t²) ↔ s i = false`),
+  realised for `(3, 5)` by the native `IsCell` cylinder partners at `h = 1/21` (ratio `41`) and
+  `h = 1/37` (ratio `73`).
+- `even_odd_dense_depths`, `SignFormula.constant_on_subinterval`, `no_semialgebraic_sigBit`: both
+  parity bits are dense in every open depth interval `(d₁, d₂) ⊆ [−1, 1]`, while every finite
+  boolean combination of real polynomial sign conditions is constant on a nonempty subinterval, so
+  no semialgebraic sign predicate equals `sigBit p (cylRatio x)`.
 
-Expected outcome for the rival: a tie. `n` is optimal for every yes/no observation, and classical
-valuation readout reaches it too.
+Outcome against the rival: a tie at `n` queries (`QueryBudget.any_lower` vs `coord_upper`), with
+`2ⁿ − 1` vs `n` separating compatibility-only probing from coordinate probing.
 
 ## Fusion 2-category lane: next (wrap-up, 11 Dec)
 
@@ -3246,9 +3275,8 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   three simple objects, against one for a TY defect and six untwisted. The other extension
   `Ω + σ ∪ a³` exchanges `⟨n⟩` and `⟨−n⟩` and gives three again (`other_extension`). **Open:**
   the identification of this cochain with Décoppet–Yu's `ξ_s` (§5, not read verbatim).
-- **A 4+1D anomaly of `Q₈ × ℤ/8` that no abelian subgroup sees** (work in progress, not yet
-  compiled: `Bridges.QuaternionFiveClass` on branch `sandwich-fix`, state in its `STATE.md`). The
-  claim, written but not kernel-checked: `ω₅ = (x ∪ x ∪ y)/2 ∪ t₈`, with `t₈` the carry of `ℤ/8`, is a
+- **Proved: a 4+1D anomaly of `Q₈ × ℤ/8` that no abelian subgroup sees**
+  (`Bridges.QuaternionFiveClass`). `ω₅ = (x ∪ x ∪ y)/2 ∪ t₈`, with `t₈` the carry of `ℤ/8`, is a
   5-cocycle (`om5_cocycle`, cup of cocycles), nonzero (`om5_nonzero`: the Tor cycle `U × [g] + cyc4 × V` with `∂U = 8 cyc4`, closed
   piece by piece, pairs to `1/2`), and a coboundary on every abelian subset, diagonals included
   (`om5_abelian_blind`: commuting elements have commuting `Q₈` parts). Integrally it is
