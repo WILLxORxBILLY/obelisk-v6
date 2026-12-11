@@ -30,8 +30,10 @@ character).
 
 So, with the field, `β` follows: from `Q₈` (Witt, from the vanishing of the obstruction) and the
 symbols `(2, t)`, `[2]`. With `QuaternionDomainWall.forced_twist`, `ω` on `Q₈ × ⟨nappe⟩` follows
-from `β`. The choices left are naming the nappe as a group factor and the dictionary `x ↔ [t]`,
-`y ↔ [2]`. Exchanging the dictionary is the automorphism `i ↔ j` of `Q₈`.
+from `β`. The choices left are naming the nappe as a group factor (`Bridges.NappeChoice`) and the
+dictionary `x ↔ [t]`, `y ↔ [2]`. Exchanging the dictionary is the automorphism `i ↔ j` of `Q₈`; by
+`Bridges.DictionaryForced`, the forced sign homomorphism on `k[√(−det), √(−1)]` is `y ↔ [−1]`, and
+the name `y ↔ [2]` is that same homomorphism only when `−1 = 2 s²` (which does not occur over `ℚ`).
 -/
 namespace ObeliskV6.Bridges.QuaternionFieldAnomaly
 

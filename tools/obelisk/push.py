@@ -116,7 +116,8 @@ def catch_up():
             git("checkout", "--ours", "--", f)
             git("add", "--", f)
         r = subprocess.run(["git", "-c", "core.editor=true", "rebase", "--continue"], cwd=REPO,
-                           capture_output=True, text=True)
+                           capture_output=True, text=True,
+                           env=dict(os.environ, GIT_EDITOR="true", EDITOR="true"))
     # A file main gained at a place this branch moved (or the other way round) goes to its place.
     subprocess.run([sys.executable, "-m", "tools.obelisk", "port"], cwd=REPO, capture_output=True)
     subprocess.run([sys.executable, "scripts/wall.py"], cwd=REPO, capture_output=True)
@@ -203,9 +204,38 @@ def attempt(argv):
     if dry:
         print(f"push: OK to push {n} commit(s) to main (dry run; nothing pushed)")
         return 0
-    r = subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=REPO)
-    if r.returncode != 0:
-        print("push: git refused the push (main moved again?). Fetch, rebase, rerun the check, retry.")
-        return 2
-    print(f"push: pushed {n} commit(s); main is {head[:7]}")
-    return 0
+    for retry in range(3):
+        r = subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=REPO)
+        if r.returncode == 0:
+            print(f"push: pushed {n} commit(s); main is {head[:7]}")
+            return 0
+        if retry == 2:
+            break
+        git("fetch", "--quiet", "origin", "main")
+        new_main = git("rev-parse", "origin/main")
+        if new_main == main:
+            break
+        main = new_main
+        print(f"push: origin/main moved to {main[:7]} while pushing (retry {retry + 1}/2); catching up")
+        why = catch_up()
+        if why:
+            print("push: REFUSED\n  - " + why)
+            return 2
+        head = git("rev-parse", "HEAD")
+        here = tracked("HEAD")
+        dropped = sorted(p for p in tracked("origin/main") - here - allow
+                         if config.moved_path(p) not in here)
+        if dropped:
+            print("push: REFUSED\n  - files on origin/main missing from HEAD after catch-up: " +
+                  ", ".join(dropped[:10]))
+            return 2
+        stamp = STAMP.read_text().strip() if STAMP.exists() else ""
+        if stamp != head:
+            print(f"push: REFUSED\n  - full check stamp ({stamp[:7] or 'none'}) does not match HEAD ({head[:7]})")
+            return 2
+        n = git("rev-list", "--count", f"{main}..{head}")
+        if head == main:
+            print("push: nothing to push; HEAD is origin/main")
+            return 0
+    print("push: git refused the push (main moved again?). Fetch, rebase, rerun the check, retry.")
+    return 2

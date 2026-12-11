@@ -52,46 +52,85 @@ def _push_waiting(push_lock):
     return True
 
 
+def _first_in_queue(qdir, my_ticket):
+    try:
+        entries = sorted(os.listdir(qdir))
+    except OSError:
+        return True
+    for name in entries:
+        parts = name.rsplit("-", 1)
+        if len(parts) == 2 and parts[1].isdigit() and not _alive(int(parts[1])):
+            try:
+                os.unlink(os.path.join(qdir, name))
+            except OSError:
+                pass
+            continue
+        return name == my_ticket
+    return True
+
+
 @contextlib.contextmanager
 def held(what):
     if os.environ.get("OBELISK_CHECK_LOCK_HELD") == "1":
         yield
         return
     lock = _lock_dir()
-    said = False
-    push_lock = os.path.join(os.path.dirname(lock), "obelisk-push.lock")
-    while True:
-        # A push that is waiting for the build lock goes first: landings and other checks yield
-        # to it, so a queue of landings cannot starve the one step that reaches main.
-        if os.environ.get("OBELISK_PUSHING") != "1" and _push_waiting(push_lock):
-            if not said:
-                print(f"{what}: a push is waiting for the build lock; letting it go first", flush=True)
-                said = True
-            time.sleep(15)
-            continue
-        try:
-            os.mkdir(lock)
-            break
-        except FileExistsError:
-            try:
-                with open(os.path.join(lock, "owner")) as f:
-                    owner = f.read().strip()
-            except OSError:
-                owner = ""
-            pid = owner.split(" ", 1)[0]
-            if pid.isdigit() and not _alive(int(pid)):
-                subprocess.run(["rm", "-rf", lock])
-                continue
-            if not said:
-                print(f"{what}: another Lean build or full check is running ({owner}); waiting for it",
-                      flush=True)
-                said = True
-            time.sleep(15)
-    with open(os.path.join(lock, "owner"), "w") as f:
+    common = os.path.dirname(lock)
+    push_lock = os.path.join(common, "obelisk-push.lock")
+    qdir = os.path.join(common, "obelisk-check.queue")
+    os.makedirs(qdir, exist_ok=True)
+    ticket = f"{time.time_ns():020d}-{os.getpid()}"
+    ticket_path = os.path.join(qdir, ticket)
+    with open(ticket_path, "w") as f:
         f.write(f"{os.getpid()} {os.getcwd()}\n")
-    os.environ["OBELISK_CHECK_LOCK_HELD"] = "1"
+    said = False
+    acquired = False
     try:
-        yield
+        while True:
+            # A push that is waiting for the build lock goes first: landings and other checks yield
+            # to it, so a queue of landings cannot starve the one step that reaches main.
+            if os.environ.get("OBELISK_PUSHING") != "1" and _push_waiting(push_lock):
+                if not said:
+                    print(f"{what}: a push is waiting for the build lock; letting it go first", flush=True)
+                    said = True
+                time.sleep(5)
+                continue
+            if os.environ.get("OBELISK_PUSHING") != "1" and not _first_in_queue(qdir, ticket):
+                if not said:
+                    print(f"{what}: queued in FIFO order behind earlier build-lock waiter(s)", flush=True)
+                    said = True
+                time.sleep(5)
+                continue
+            try:
+                os.mkdir(lock)
+                acquired = True
+                break
+            except FileExistsError:
+                try:
+                    with open(os.path.join(lock, "owner")) as f:
+                        owner = f.read().strip()
+                except OSError:
+                    owner = ""
+                pid = owner.split(" ", 1)[0]
+                if pid.isdigit() and not _alive(int(pid)):
+                    subprocess.run(["rm", "-rf", lock])
+                    continue
+                if not said:
+                    print(f"{what}: another Lean build or full check is running ({owner}); waiting for it",
+                          flush=True)
+                    said = True
+                time.sleep(5)
     finally:
-        os.environ.pop("OBELISK_CHECK_LOCK_HELD", None)
-        subprocess.run(["rm", "-rf", lock])
+        try:
+            os.unlink(ticket_path)
+        except OSError:
+            pass
+    if acquired:
+        with open(os.path.join(lock, "owner"), "w") as f:
+            f.write(f"{os.getpid()} {os.getcwd()}\n")
+        os.environ["OBELISK_CHECK_LOCK_HELD"] = "1"
+        try:
+            yield
+        finally:
+            os.environ.pop("OBELISK_CHECK_LOCK_HELD", None)
+            subprocess.run(["rm", "-rf", lock])

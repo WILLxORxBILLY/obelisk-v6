@@ -11,3 +11,6 @@ blueprint/lean_decls
 __pycache__/
 transcripts/
 .enola/
+.arkenos/
+.optimus/
+.DS_Store

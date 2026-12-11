@@ -57,6 +57,37 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   is `ChannelMemory`'s anticommutator exactly when `4/d² = 𝓘(tX, tZ) = 2`, i.e. `d² = 2`, the
   Ising value. `q8_gram`: for `d > 0` the three-cell Gram vanishes exactly when `4/d²` is `4` or
   `𝓘(tX, tZ)`.
+* `Bridges.MemorySquareClass` (`3–6`). For any two dualities `A, B` with `g(A, B) ≠ 1`, `A + B` is
+  traceless with `(tracelessPart (A + B)).sq = 𝓘(A, B)` (`sum_sq_is_inv`), `[A, B]` has
+  `sq = 𝓘(𝓘 − 4)` (`comm_sq_is_sqc`), and `4 · (tracelessPart (AB)).sq = 𝓘(𝓘 − 4)`
+  (`loop_sq_is_quarter_sqc`). Over `ℚ`, `A + B` has a port iff `IsSquare 𝓘(A, B)` and escapes the
+  diagonal iff `¬ IsSquare 𝓘(A, B)` (`sum_port_iff_inv_square`, `sum_escape_iff_inv_not_square`):
+  at the `S₃` optimum `𝓘 = 1`, `t23 + t13` has a rational port (`s3_sum_has_port`); at the `Q₈`
+  pair `𝓘 = 2`, `tX + tZ` has no rational port and escapes (`q8_mirror_escapes`); strictly inside
+  `0 < 𝓘 < 4`, `AB` keeps no rational line (`elliptic_loop_keeps_no_line`).
+* `Bridges.GramHolonomy` (`7–9`, `3–7`). For traceless involutions `A, B` meeting
+  `AB + BA = 2 (gramC d) I`, `MemoryHolonomy`'s loop `AB` has holonomy trace `2 · gramC d = 4/d² − 2`
+  (`channel_holonomy_trace`); the two-cell Gram degenerates iff that trace is `2`
+  (`two_cell_gram_iff_holonomy_trace`), and for `d > 0` the three-cell Gram degenerates iff that
+  trace is `2` or `0` (`three_cell_gram_iff_holonomy_trace`). Over `ℚ`,
+  `chanX d = ⟨gramC d, 1, 1 − (gramC d)²⟩` realises the channel law with `tZ` for every `d`
+  (`chanX_realizes`): `reflLoop d = tZ · tracelessPart(tZ · chanX d)` has
+  `sq = (2/d²)² (d² − 1)` and a rational port iff `IsSquare (d² − 1)` (`reflLoop_sq_gram_two`,
+  `reflLoop_port_iff`), while `isingProbe d = ⟨0, d, −d · gramC d⟩` has `sq = d² − 2` and a
+  rational port iff `IsSquare (d² − 2)` (`isingProbe_sq_gram_three`, `isingProbe_port_iff`), with
+  both vanishing at the exact Gram roots (`gram_zeros_iff_null_squares`).
+* `Bridges.ToricGenerators` (`4–10`). `anyonWord` sends `gX, gZ, gXZ` to `tX, tZ, tXZ`
+  (`anyonWord_values`), with `(anyonWord a).sq = 1 − 2 · toricDatum.qA a` (`toric_form_from_sq`):
+  bosonic (`qA = 0`) iff exterior (`sq = +1`), fermionic (`qA = 1`) iff interior (`sq = −1`)
+  (`boson_iff_exterior`). On two cells, `pack gX 0`, `pack gZ 0`, `pack 0 gX`, `pack 0 gZ` carry
+  `tX` and `tZ` on each cell, have bosonic spin `beta v v = false`, and XOR-generate all `16`
+  square words (`two_cell_generators`).
+* `Analysis.Memory.ToricAnyonMemory` (`6–10`). For `HadamardToric`'s bosonic anyons
+  `e = anyon (some 0)` (`tX`) and `m = anyon (some 1)` (`tZ`), `braid(e, m) = −1` and
+  `𝓘(tX, tZ) = 1 − braid(e, m) = 2` (`em_braid_and_memory`). In every minimal four-state classical
+  model `HoldsFull V` of three dualities, distinct anyon columns are orthogonal
+  (`∑ j, V j a * V j b = 0 = g(tX, tZ)`) with memory value `2 = 𝓘(tX, tZ)`
+  (`holds_columns_match_memory`).
 * A boundary, not a closed route: the six automorphism graphs of one cell are not all
   bosonic. Exactly two are, the identity and the swap (`ToricSquare.bosonic_vacua`,
   `FoldedWall.isometries`). The other four graphs are Lagrangian and fermionic.
@@ -103,20 +134,12 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
 * 2–7. A minimal model and a crossing or a Gram value. Missing: a shared loop or a shared `d`.
 * 2–8. A boundary character and one bit. Missing: the bit carried by `ab`.
 * 2–9. A boundary character and a holonomy. Missing: the transport whose trace is read by `ab`.
-* 3–6. A square class and `𝓘`. Missing: `sq` of a traceless duality written as a value of `𝓘`.
-* 3–7. A square class and a Gram factor `d² − 2` or `d² − 1`. Missing: the identification
-  of that factor with `sq` of a named matrix.
 * 3–8. A square class and one bit or a temperature. Missing: the bit or the temperature
   stated as a square class.
-* 4–10. A traceless word and the toric form. `SpinBoundary` has the words; `ToricSquare`
-  has the form on two cells. Missing: `tX` or `tZ` named as a generator of that form.
 * 5–6. A magic-square line and `𝓘`. Missing: the invariant of two operators on one line.
 * 5–7. A Lagrangian of the square and a crossing or a pairing. Missing: a common word.
 * 6–8. `𝓘` and one bit or an area law. Missing: the bit stated as a value of `𝓘`.
-* 6–10. `𝓘` of two toric anyons. `HadamardToric` has the braiding table. Missing: `𝓘`
-  of a named pair of anyons.
 * 7–8. A Gram value and one bit. Missing: the bit at `d² = 2` or `d² = 1`.
-* 7–9. A Gram degeneracy and a holonomy. Missing: the loop whose trace is `2c`.
 * 7–10. A crossing or a Gram value and a toric anyon. Missing: a common braiding sign.
 * 8–10. One bit and a toric anyon. Missing: the bit carried by `e`, `m` or `f`.
 * 9–10. A holonomy and a toric braiding. Missing: the transport whose matrix is a toric braid.
@@ -1678,6 +1701,13 @@ Proved:
   to one constant (`potential_unique`). No statement concerns the Lorentz part of a loop. Read as
   geometry (an interpretation): the cones and the Lorentz part of loops are expected to carry the
   conformal class and its curvature, and `Ω` is the conformal factor.
+  * `ObeliskV6/Bridges/ConeFieldTranspose` (Lean core): transposed congruences `g Qᵀ g†` lie in the
+    proper-Lorentz coset of spatial parity (`transpose_eq_lorentz_adj`: `Qᵀ = Yc (adjM Q) Yc†`),
+    form the graded group `GL(2, ℚ(i)) ⋊ ℤ/2` (`joinGraded_mul`), carry the same multiplicative
+    scale `|det g|²` (`scale_conjM`, `scaleGraded_mul`, `joinGraded_det`), and satisfy Weyl's scale
+    integrability verbatim (`graded_joins_integrable`). Fixing `J₋` per cell selects `g Q g†`
+    because `transpose` swaps the `−i` (`pairM`) and `+i` (`dualPair`) halves of `J₋`
+    (`transpose_swaps_halves`).
 - `ObeliskV6/Bridges/NullVacuum` (Lean core): **among quadratic conformal factors, the vacuum null
   equation gives exactly the constant-curvature metrics with the cells' cones.** For a quadratic `f`
   the null second difference is the Hessian on `k` (`second_diff`); a symmetric form vanishing on
@@ -1719,7 +1749,11 @@ Proved:
   ↔ `−8[a,b][b,c][c,a]`; longer loops are not decided by the absence of triangles (squares).
   Controls: constant loop identity (null), and the Wilczek–Zee constant-projector null control and
   `ApexReference` run. Done: the self-dual `SL(2, ℂ)` curvature on the forms with its matrix written
-  out (`Bridges.SelfDualHolonomy`, next item). **Next:** the Plebański constraints as a cited
+  out (`Bridges.SelfDualHolonomy`, next item); link-scale variation (`Bridges.TransportScale`:
+  around a triangle with arbitrary nonzero link scales `(μ, ν, ρ)`, the two exchange scalars have
+  product `−1` (`triangle_scales_cancel`) so `H² = −1` holds for all nonzero link scales
+  (`triangle_sq_mu`), while on a four-cell square `trace2` moves from `5/2` at `μ = 1` to `2` at
+  `μ = 2` (`square_scale_moves`)). **Next:** the Plebański constraints as a cited
   hypothesis; vary the cross-ratio of loops crossing a cut in `EntanglementEquilibrium`.
 - `ObeliskV6/Bridges/SelfDualHolonomy` (Lean core, `ℚ(i)`): **the self-dual curvature on the forms.**
   Each transport of complex ports is linear (`transport_lin`) with determinant `1`
@@ -1895,16 +1929,17 @@ Proved (`Analysis.Substrate.QueryBudget`, not yet landed):
 - `memory_lower`: a memory that answers every future compatibility query correctly has at least
   `2ⁿ` states.
 
-Begun, not landed (`Bridges.SetpointRatio` on branch `claude/native-joint-ports`, with `research/native-joint-ports/STATE.md`): `op` (the operation `J D(p)`), `op_sq` (square
-`(r² − (1 − h)²)/4`), `SameClass`.
+Proved (`Bridges.SetpointRatio`, Lean core):
+- `op_sq`, `setpoint_class`: under `FormBoundary.Reads p x z`, `op p x z = J D(p)` has square
+  `(r² − (1 − h)²)/4`, in the square class of `(r + (1 − h))/(r − (1 − h))` off `Γ₀`.
+- `native_2_7_anticomm`, `cell3_class`, `native_2_3_impossible`: on `r = 1`, depths `7/9` (class `2`)
+  and `27/29` (class `7`) are valid `IsCell` points whose operations anticommute; depth `1/2` has
+  class `3`, and no rational class-`3` matrix anticommutes with the depth-`7/9` operation.
+- `fold_compose`, `ratio_mul` (reading addition: operator multiplication, trace normalisation, and
+  folding by `N = uX + vZ` on `u² + v² = 1`): composing depths `(x, y)` gives `(x + y)/(1 + x y)`
+  and multiplies `(1 + d)/(1 − d)`.
 
-Next: `setpoint_class` in `Bridges.SetpointRatio`, taking `s = (r − (1 − h))/2`: the square is the
-setpoint ratio `(r + 1 − h)/(r − 1 + h)` times `s²` (the scratch lemma `test` there is the
-algebra). After it, the rest of `STATE.md`, in this order:
-- the witness cells at depths `7/9`, `27/29`, `1/2`, and the class-3 exclusion via
-  `QuaternionSplit.split_iff_norm` and `JointPorts.no_norm_2_3`;
-- composition (fold by `N = uX + vZ`, multiply, normalize, unfold; the result is
-  `(x + y)/(1 + xy)`);
+Next (`research/native-joint-ports/STATE.md` items 4 and 6):
 - the valuation descent for inert primes, with the XOR rule;
 - the coordinate observation against a partner cell of prime ratio `qᵢ`;
 - the semialgebraic no-go.
@@ -2129,6 +2164,19 @@ and `CentralRank` are already made.)
   rotation's shadow at the identity, eighth and quarter turn is `twoCell`; the eighth turn is the
   `ℤ/2` character transform's shadow; the eight signed words of `X`, `Z` have permutation shadows and
   traces `2, −2, 0, 0, 0`, the line `m` of `Rep(D₄)`.
+- **Proved in Lean core (`ObeliskV6.Bridges.ShadowFunction`): what holds for every `f(|·|)` shadow
+  and what requires squaring.** For any even positive-off-zero weight `IsShadowFn f` (`f 0 = 0`,
+  `f(−x) = f x`, `f x > 0` for `x ≠ 0`), column normalisation is stochastic (`shadowF_stochastic`),
+  sends any nonzero-diagonal matrix to `idT` (`shadowF_diag`), and makes any return process
+  `idT → shadowF f n M → idT` through a column with two nonzero entries indivisible
+  (`shadowF_no_return`, `shadowF_return_indivisible`; instantiated for interior rotations
+  `interior_rotation_indivisible_any_f`, `Rep(S₃)` `repS3_indivisible_any_f`, and `Rep(D₄)`
+  `tyKlein_indivisible_any_f`). What requires squaring: under `fAbs(x) = |x|`, `Rep(S₃)`'s vector
+  `(1, 1, −2)` no longer lies in the shadow kernel (`repS3_kernel_depends_on_squaring`, row `0`
+  gives `1/12`) and the `(4/5, 3/5)` rotation bias moves from `7/25` to `1/7`
+  (`rot_shadow_bias_depends_on_squaring`); under `fPeak` (`10` at `±4/5`, `x²` elsewhere), the
+  step `(12/13, 5/13) → (4/5, 3/5)` divides under `|·|²` yet fails to divide under `fPeak`
+  (`rot_divides_depends_on_squaring`).
 - **Proved in Lean core (`ObeliskV6.Bridges.ReadingShadow`): which readings see a flow as
   divisible.** Write the generator in the reading as `[[a, b], [c, −a]]` and let `F` be its
   fixed-direction quadratic. Along the flow `p I + q A`, `perm = 1 − 2 q² F(e₀) F(e₁)`
@@ -3050,8 +3098,13 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
     modulo coboundaries, by a three-term 3-chain of `E` bounding 2-cycles on `H` and `J`
     (`branch_obstruction`). The same holds for the other representatives
     (`branch_obstruction_J`, `branch_obstruction_both`).
-  So `ℛ/ℛ_Wilson = ℤ/2`. **Next:** the Bockstein count giving `H³(𝒳, 𝒰; U(1)_b) ≅ ℤ/4² ⊕ ℤ/2²`,
-  with excision cited.
+  So `ℛ/ℛ_Wilson = ℤ/2`. **Why `b` acts as `e ↔ m` (`Bridges.WilsonChoice`):** the mod-2 characters
+  of `E` are `{0, a, b, ab}` (`chars_of_E`); on the commutator 2-cycle `[F | C] + [FC | F]`, both
+  `a ∪ a` and `ab ∪ ab` pair to `1`, so `b` is the unique nontrivial character whose `e ↔ m`
+  symmetry self-lifts to a closed Wilson charge (`b_unique_self_lift`), and also the unique
+  character of `E` nonzero on both ray stabilisers `H` and `J` (`b_unique_on_both_stabilisers`,
+  since `a|_H = 0` and `ab|_J = 0`). **Next:** the Bockstein count giving
+  `H³(𝒳, 𝒰; U(1)_b) ≅ ℤ/4² ⊕ ℤ/2²`, with excision cited.
 - **The response depends on the lift through fermion parity** (`Bridges.LiftVariation`, item 84).
   * On `ℤ/2 × ℤ/4 × ℤ/2`, `t(j + 2λ) + t(j) + λ² = δ(λ⌊j/2⌋)` (`bockstein_identity`), so
     `Ω(a, j + 2λ) − Ω(a, j) = aλ² + δ(…)` (`variation`).
@@ -3538,6 +3591,20 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **Square holonomy trace without link calibration.** Scaling a shared port vector by `μ ≠ 0`
+  (`Bridges.TransportScale.transportMu`) cancels out of the triangle's quarter-turn curvature
+  (`triangle_sq_mu`: `H² = −1` for all nonzero link scales `(μ, ν, ρ)`), but changes the four-cell
+  square's trace: on the rational ports `(1, 0), (0, 1), (1, 1), (1, −1)` (consecutive brackets
+  `1, −1, −2, 1`), scaling the first link gives `trace2 = 5/2` at `μ = 1` and `trace2 = 2` at
+  `μ = 2` (`square_scale_moves`). Four-cell curvature requires either the vector calibration `μ = 1`
+  of `PortTransport` or a link-scale gauge ratio.
+- **Shadow thresholds and kernels without squaring.** Return indivisibility (`idT → shadow → idT`)
+  holds for every even positive-off-zero entrywise weight `IsShadowFn f`
+  (`Bridges.ShadowFunction.shadowF_return_indivisible`), but the `Rep(S₃)` shadow kernel and the
+  interior rotation's step-to-step divisibility threshold genuinely require `|·|²`: under
+  `fAbs(x) = |x|`, `shadowF fAbs 3 repS3Mat` sends `(1, 1, −2)` to `(1/12, 1/12, −1/6) ≠ 0`
+  (`repS3_kernel_depends_on_squaring`), and under `fPeak` (`10` at `±4/5`, `x²` elsewhere) the
+  step `(12/13, 5/13) → (4/5, 3/5)` fails to divide (`rot_divides_depends_on_squaring`).
 - **Two-setpoint admissibility as a Lagrangian condition.** Under
   `FormBoundary.Reads p x z`, `TwoSetpointAdmissible p` is the positivity pair `0 ≤ h ≤ 1 ∧ StateOK x z`
   (`Bridges.TwoSetpointForm.twoSetpointAdmissible_iff`), not `D(p)` admitting a Lagrangian line:

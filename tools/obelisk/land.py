@@ -23,6 +23,7 @@ It stops at the first step that fails and says which. It does not commit or push
 `land: DONE`, commit, then `python3 -m tools.obelisk push` (it runs the full check itself if none
 has passed on the commit).
 """
+import os
 import subprocess
 
 from . import config, gate, guardgen, machinelock, port
@@ -72,6 +73,12 @@ def run(args):
                               f"python3 -m tools.obelisk port)" if old else ""))
         return out
 
+    if (os.environ.get("OBELISK_ALLOW_COLD_BUILD") != "1"
+            and not (config.REPO / ".lake" / "build" / "lib" / "lean" / "Obelisk").is_dir()):
+        return stop("the .lake cache",
+                    ".lake/build/lib/lean/Obelisk is missing (a cold build replays all of Mathlib); "
+                    "clone a warm cache first (`cp -Rpc ~/Developer/obelisk-v6/.lake .lake`) "
+                    "or set OBELISK_ALLOW_COLD_BUILD=1")
     if "--rebase" in flags:
         why = rebase()
         if why:
