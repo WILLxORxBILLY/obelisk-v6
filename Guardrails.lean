@@ -241,6 +241,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.HarmonicAgree
 import Guardrails.ObeliskV6.Analysis.Substrate.Metric
 import Guardrails.ObeliskV6.Analysis.Substrate.Necessity
 import Guardrails.ObeliskV6.Analysis.Substrate.PairingClifford
+import Guardrails.ObeliskV6.Analysis.Substrate.PairingGramJoin
 import Guardrails.ObeliskV6.Analysis.Substrate.PairingHalfTurn
 import Guardrails.ObeliskV6.Analysis.Substrate.PairingInfinite
 import Guardrails.ObeliskV6.Analysis.Substrate.PairingInvariants

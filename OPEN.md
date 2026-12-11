@@ -3680,9 +3680,16 @@ came from are in `research/thinkers-2026-12-10/`.
 - Orientation about the axis: may one be declared (headed or unoriented).
 - Law of time: heat, wave or unitary.
 - Whether the boundary continues past `A`.
-- Whether a pairing is a configuration of cells or a vector of a fusion space. On the first
-  reading, pairing information needs no non-invertible label (`Readings.Counterexamples`,
-  `Readings.SetpointPairing`); on the second, it needs one (`Readings.NonInvertibility`). Nothing is decided.
+- A pairing is both a configuration of cells and a vector of a fusion space, and loop counting
+  is the map between them (`Bridges.PairingGram`): on two cells the two non-crossing pairings
+  are "each cell's own setpoints" and "across the cells", gluing gives `2, 1, 1, 2` loops
+  (`loops_table`), the normalised overlap squared is `1/d²` (`overlapSq_eq`), and the constant
+  of the channel-sign law is `2/d² − 1` (`gramC_eq`), the same `twoChanC` of
+  `PairingClifford` (`Analysis.Substrate.PairingGramJoin`, `twoChan_anticomm_loops`). On three
+  cells the Gram determinant is `d⁵(d − 1)⁴(d + 1)⁴(d² − 2)` (`gram_three_det`). What the two
+  readings still say differently: on the first, pairing information needs no non-invertible
+  label (`Readings.Counterexamples`, `Readings.SetpointPairing`); on the second, it needs one
+  (`Readings.NonInvertibility`).
 - Cone-free mathematics (the acquisition-price programme of v3: two-port law `1 + η²`,
   threshold `2√2`, the small-gap theorem; v2's B1–B12; pairs against triples): in this
   repository or beside it.

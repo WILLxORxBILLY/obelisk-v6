@@ -341,3 +341,4 @@ import ObeliskV6.Bridges.SwapTwist
 import ObeliskV6.Bridges.AbelianStokes
 import ObeliskV6.Bridges.PortStabiliser
 import ObeliskV6.Bridges.PairingGram
+import ObeliskV6.Analysis.Substrate.PairingGramJoin
