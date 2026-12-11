@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7144 theorems, 4060 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7157 theorems, 4070 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2943 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2956 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -45691,6 +45691,132 @@ Definitions locked: `Name`, `toG`, `toPort`, `onIs`, `onBoth`, `dIs`, `dBoth`.
         true ∧
       Obelisk.Distinctions.exchIs (Obelisk.Distinctions.exchBoth p) =
         Obelisk.Distinctions.opp (Obelisk.Distinctions.exchBoth (Obelisk.Distinctions.exchIs p))
+  ```
+
+### ObeliskV6.Bridges.DictionaryForced
+`core/ObeliskV6/Bridges/DictionaryForced.lean`
+Definitions locked: `Biquad`, `mul`, `sgn`, `act`, `Xb`, `Yb`, `xor2`, `dictionary`, `mul2`, `flip2`.
+- `ObeliskV6.Bridges.DictionaryForced.sgn_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.sgn_sq {F : Type} [Lean.Grind.Field F] (ε : Bool) :
+    ObeliskV6.Bridges.DictionaryForced.sgn ε * ObeliskV6.Bridges.DictionaryForced.sgn ε = 1
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.act_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.act_mul {F : Type} [Lean.Grind.Field F] (p q : F) (ε δ : Bool)
+    (x y : ObeliskV6.Bridges.DictionaryForced.Biquad F) :
+    ObeliskV6.Bridges.DictionaryForced.act ε δ (ObeliskV6.Bridges.DictionaryForced.mul p q x y) =
+      ObeliskV6.Bridges.DictionaryForced.mul p q (ObeliskV6.Bridges.DictionaryForced.act ε δ x)
+        (ObeliskV6.Bridges.DictionaryForced.act ε δ y)
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.act_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.act_comp {F : Type} [Lean.Grind.Field F] (ε δ ε' δ' : Bool)
+    (v : ObeliskV6.Bridges.DictionaryForced.Biquad F) :
+    ObeliskV6.Bridges.DictionaryForced.act ε δ (ObeliskV6.Bridges.DictionaryForced.act ε' δ' v) =
+      ObeliskV6.Bridges.DictionaryForced.act (ε ^^ ε') (δ ^^ δ') v
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.neg_one_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.neg_one_ne {F : Type} [Lean.Grind.Field F] (h2 : 2 ≠ 0) : -1 ≠ 1
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.only_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.only_port {F : Type} [Lean.Grind.Field F] (h2 : 2 ≠ 0) (ε δ : Bool)
+    (hb : (ObeliskV6.Bridges.DictionaryForced.act ε δ ObeliskV6.Bridges.DictionaryForced.Xb).b = -1)
+    (hc : (ObeliskV6.Bridges.DictionaryForced.act ε δ ObeliskV6.Bridges.DictionaryForced.Yb).c = 1) : ε = true ∧ δ = false
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.only_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.only_conj {F : Type} [Lean.Grind.Field F] (h2 : 2 ≠ 0) (ε δ : Bool)
+    (hb : (ObeliskV6.Bridges.DictionaryForced.act ε δ ObeliskV6.Bridges.DictionaryForced.Xb).b = 1)
+    (hc : (ObeliskV6.Bridges.DictionaryForced.act ε δ ObeliskV6.Bridges.DictionaryForced.Yb).c = -1) :
+    ε = false ∧ δ = true
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.dictionary_hom` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.dictionary_hom (g h : Bool × Bool) :
+    ObeliskV6.Bridges.DictionaryForced.dictionary (ObeliskV6.Bridges.DictionaryForced.xor2 g h) =
+      ObeliskV6.Bridges.DictionaryForced.xor2 (ObeliskV6.Bridges.DictionaryForced.dictionary g)
+        (ObeliskV6.Bridges.DictionaryForced.dictionary h)
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.dictionary_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.dictionary_forced {F : Type} [Lean.Grind.Field F] (h2 : 2 ≠ 0)
+    (φ : Bool × Bool → Bool × Bool)
+    (hmul :
+      ∀ (g h : Bool × Bool),
+        φ (ObeliskV6.Bridges.DictionaryForced.xor2 g h) = ObeliskV6.Bridges.DictionaryForced.xor2 (φ g) (φ h))
+    (hExB :
+      (ObeliskV6.Bridges.DictionaryForced.act (φ (true, false)).fst (φ (true, false)).snd
+            ObeliskV6.Bridges.DictionaryForced.Xb).b =
+        -1)
+    (hExC :
+      (ObeliskV6.Bridges.DictionaryForced.act (φ (true, false)).fst (φ (true, false)).snd
+            ObeliskV6.Bridges.DictionaryForced.Yb).c =
+        1)
+    (hCB :
+      (ObeliskV6.Bridges.DictionaryForced.act (φ (false, true)).fst (φ (false, true)).snd
+            ObeliskV6.Bridges.DictionaryForced.Xb).b =
+        1)
+    (hCC :
+      (ObeliskV6.Bridges.DictionaryForced.act (φ (false, true)).fst (φ (false, true)).snd
+            ObeliskV6.Bridges.DictionaryForced.Yb).c =
+        -1)
+    (g : Bool × Bool) : φ g = ObeliskV6.Bridges.DictionaryForced.dictionary g
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.dictionary_acts` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.dictionary_acts {F : Type} [Lean.Grind.Field F] :
+    (ObeliskV6.Bridges.DictionaryForced.act (ObeliskV6.Bridges.DictionaryForced.dictionary (true, false)).fst
+            (ObeliskV6.Bridges.DictionaryForced.dictionary (true, false)).snd ObeliskV6.Bridges.DictionaryForced.Xb).b =
+        -1 ∧
+      (ObeliskV6.Bridges.DictionaryForced.act (ObeliskV6.Bridges.DictionaryForced.dictionary (true, false)).fst
+              (ObeliskV6.Bridges.DictionaryForced.dictionary (true, false)).snd ObeliskV6.Bridges.DictionaryForced.Yb).c =
+          1 ∧
+        (ObeliskV6.Bridges.DictionaryForced.act (ObeliskV6.Bridges.DictionaryForced.dictionary (false, true)).fst
+                (ObeliskV6.Bridges.DictionaryForced.dictionary (false, true)).snd
+                ObeliskV6.Bridges.DictionaryForced.Xb).b =
+            1 ∧
+          (ObeliskV6.Bridges.DictionaryForced.act (ObeliskV6.Bridges.DictionaryForced.dictionary (false, true)).fst
+                (ObeliskV6.Bridges.DictionaryForced.dictionary (false, true)).snd
+                ObeliskV6.Bridges.DictionaryForced.Yb).c =
+            -1
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.port_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.port_root {F : Type} [Lean.Grind.Field F] (h2 : 2 ≠ 0) (t x z : F) :
+    ObeliskV6.Bridges.OneForm.Isotropic t x z ↔
+      ObeliskV6.Forms.SquareClass.IsSquare (-ObeliskV6.Bridges.OneForm.det t x z)
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.conj_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.conj_root {F : Type} [Lean.Grind.Field F] (h2 : 2 ≠ 0) :
+    (∃ (u : F), ∃ (w : F), ObeliskV6.Forms.SquareClass.IsPort ObeliskV6.Forms.SquareClass.J u w) ↔
+      ObeliskV6.Forms.SquareClass.IsSquare (-1)
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.same_auto` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.same_auto {F : Type} [Lean.Grind.Field F] (s : F) (h : -1 = 2 * (s * s)) :
+    ObeliskV6.Bridges.DictionaryForced.mul2 (0, s) (0, s) = (-1, 0) ∧
+      ObeliskV6.Bridges.DictionaryForced.flip2 (0, s) = (0, -s)
+  ```
+- `ObeliskV6.Bridges.DictionaryForced.rat_not_same` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DictionaryForced.rat_not_same : ¬∃ (s : Rat), -1 = 2 * (s * s)
   ```
 
 ## Analysis

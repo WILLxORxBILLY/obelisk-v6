@@ -1817,6 +1817,11 @@ Next:
 ## Gödel lane: square classes, the diagonal, one form
 
 **Proved (on main):**
+- `Bridges.DictionaryForced`: when `2 ≠ 0`, a homomorphism from the Klein group of exchange and
+  conjugation into the four sign automorphisms of `k[√p, √q]` that sends exchange to the flip of
+  `√p` and conjugation to the flip of `√q` is that dictionary (`dictionary_forced`). The two roots
+  are the port class and `J`'s class (`port_root`, `conj_root`). `y ↔ [2]` is the same map as
+  `y ↔ [−1]` exactly when `−1 = 2s²` (`same_auto`); over `ℚ` it is not (`rat_not_same`).
 - `Forms.Diagonal`, `DiagonalPairs`, `DiagonalBoundary`, `DiagonalDepth`: Lawvere's diagonal on
   directions (escape iff no port); on agents, the interior fixes exactly the apolar pairs
   (`interior_fixes_agent_iff`) and the boundary fixes none (`boundary_fixes_no_agent`); depths

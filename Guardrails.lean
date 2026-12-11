@@ -285,6 +285,7 @@ import Guardrails.ObeliskV6.Bridges.CycleHolonomy
 import Guardrails.ObeliskV6.Bridges.DefectShadow
 import Guardrails.ObeliskV6.Bridges.DefectShadowAll
 import Guardrails.ObeliskV6.Bridges.DictionaryAnyField
+import Guardrails.ObeliskV6.Bridges.DictionaryForced
 import Guardrails.ObeliskV6.Bridges.DistinctionGroup
 import Guardrails.ObeliskV6.Bridges.DualityOrientation
 import Guardrails.ObeliskV6.Bridges.DualityResponse
