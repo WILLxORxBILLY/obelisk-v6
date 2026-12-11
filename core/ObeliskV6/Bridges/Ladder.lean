@@ -1,6 +1,7 @@
 import ObeliskV6.Cocycles.Ladder
 import ObeliskV6.Bridges.SignedWords
 import ObeliskV6.Forms.CodePair
+import ObeliskV6.Forms.HarmonicQuadruple
 import ObeliskV6.Fusion.Rings
 
 /-!
@@ -8,10 +9,13 @@ import ObeliskV6.Fusion.Rings
 
 Lean core only. Joins `Cocycles.Ladder` (the sign of anticommuting words), `Forms.CodePair` (two
 gapped boundaries of `(ℤ/4)⁴`) and `Fusion.Rings` (the shared fusion rings), along the
-emergent-cone derivation's `n = 2` case: traceless `2 × 2` matrices, the boundary their nonzero
+emergent-boundary derivation's `n = 2` case: traceless `2 × 2` matrices, the boundary their nonzero
 square-zero members, two exterior elements sharing a port exactly when their commutator is on the
-boundary (that case is the session "Emergence: the cone from one quadratic form"; this module
-builds above it and does not restate it).
+boundary.
+
+**The stated choice:** the `ℤ/4` junction words `xLab = [0, 0, 1, 1]` (Enriques, not GTVW) and
+`zLab = [0, 2, 0, 2]` (GTVW, not Enriques) representing the annulus generators between the two
+gapped boundaries of `Forms.CodePair`.
 
 **1. The sign at a larger size.** `junction_is_pauli`: on the junction labels of `CodePair`,
 `x = 0011` (Enriques, not GTVW) and `z = 0202` (GTVW, not Enriques), the form `β` of the bulk is
@@ -21,7 +25,7 @@ the `n = 2` construction.
 **2. The angle.** `cos² = 1/n` for a rank-one form against the identity in every dimension is
 `Bridges.SignedWords.rank_one_angle`. `rung_rings`: a label realises rung `n` when `a ⊗ ā`
 is a sum of exactly `n` distinct invertible labels (then `d_a² = n`, `Fusion.Dimensions`). Ising's
-`N` is rung 2 (45°), `TY(ℤ/3)` rung 3, `Rep(D₄)` and `TY(ℤ/4)` rung 4, `TY(ℤ/5)` rung 5; Fibonacci's
+`N` is rung 2 (`cos² = 1/2`), `TY(ℤ/3)` rung 3, `Rep(D₄)` and `TY(ℤ/4)` rung 4, `TY(ℤ/5)` rung 5; Fibonacci's
 `τ` and `Rep(S₃)`'s `std` realise no rung (`τ ⊗ τ` and `std ⊗ std` contain a non-invertible label).
 
 **3. Three exterior elements.** For traceless `2 × 2` integer matrices:
@@ -73,23 +77,17 @@ theorem rung_rings :
 
 /-! ## 3. Three exterior elements: Jacobi and the Cartan 3-cocycle -/
 
-/-- A `2 × 2` integer matrix `[[a, b], [c, d]]`. -/
-structure M2 where
-  a : Int
-  b : Int
-  c : Int
-  d : Int
-  deriving DecidableEq, Repr
+/-- A `2 × 2` integer matrix `[[a, b], [c, d]]`, unified with `Forms.HarmonicQuadruple.M2 Int`. -/
+abbrev M2 := ObeliskV6.Forms.HarmonicQuadruple.M2 Int
 
-def mul (P Q : M2) : M2 :=
-  ⟨P.a * Q.a + P.b * Q.c, P.a * Q.b + P.b * Q.d, P.c * Q.a + P.d * Q.c, P.c * Q.b + P.d * Q.d⟩
+def mul (P Q : M2) : M2 := ObeliskV6.Forms.HarmonicQuadruple.M2.mul P Q
 
 def sub (P Q : M2) : M2 := ⟨P.a - Q.a, P.b - Q.b, P.c - Q.c, P.d - Q.d⟩
 def plus (P Q : M2) : M2 := ⟨P.a + Q.a, P.b + Q.b, P.c + Q.c, P.d + Q.d⟩
 def br (P Q : M2) : M2 := sub (mul P Q) (mul Q P)
 def tr (P : M2) : Int := P.a + P.d
 def zero2 : M2 := ⟨0, 0, 0, 0⟩
-def one2 : M2 := ⟨1, 0, 0, 1⟩
+def one2 : M2 := ObeliskV6.Forms.HarmonicQuadruple.M2.one
 
 /-- The traceless matrix with coordinates `(x, z, t)`: `[[x, z − t], [z + t, −x]]`. -/
 def tl (x z t : Int) : M2 := ⟨x, z - t, z + t, -x⟩
@@ -99,20 +97,21 @@ theorem jacobi (A B C : M2) :
   obtain ⟨a1, b1, c1, d1⟩ := A
   obtain ⟨a2, b2, c2, d2⟩ := B
   obtain ⟨a3, b3, c3, d3⟩ := C
-  simp only [plus, br, sub, mul, zero2, M2.mk.injEq]
+  simp only [plus, br, sub, mul, ObeliskV6.Forms.HarmonicQuadruple.M2.mul, zero2,
+    ObeliskV6.Forms.HarmonicQuadruple.M2.mk.injEq]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
 
 /-- `ω(A, B, C) = tr(A[B, C]) = 4 det` of the coordinates. -/
 theorem triple_is_det (x1 z1 t1 x2 z2 t2 x3 z3 t3 : Int) :
     tr (mul (tl x1 z1 t1) (br (tl x2 z2 t2) (tl x3 z3 t3))) =
       4 * (x1 * (z2 * t3 - t2 * z3) - z1 * (x2 * t3 - t2 * x3) + t1 * (x2 * z3 - z2 * x3)) := by
-  simp only [tr, mul, br, sub, tl]
+  simp only [tr, mul, ObeliskV6.Forms.HarmonicQuadruple.M2.mul, br, sub, tl]
   grind
 
 /-- Three traceless elements with one common port (upper triangular) have `ω = 0`. -/
 theorem star_triple_zero (a1 b1 a2 b2 a3 b3 : Int) :
     tr (mul ⟨a1, b1, 0, -a1⟩ (br ⟨a2, b2, 0, -a2⟩ ⟨a3, b3, 0, -a3⟩)) = 0 := by
-  simp only [tr, mul, br, sub]
+  simp only [tr, mul, ObeliskV6.Forms.HarmonicQuadruple.M2.mul, br, sub]
   grind
 
 /-- Ports `[1:0], [0:1]` for `A`; `[0:1], [1:1]` for `B`; `[1:1], [1:0]` for `C`. -/

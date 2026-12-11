@@ -1,3 +1,4 @@
+import Obelisk.Readings.Block
 import ObeliskV6.Analysis.BetheN
 
 /-!
@@ -212,6 +213,40 @@ theorem isGreatest_two (B : Matrix (Fin 2) (Fin 2) ℝ) (hB : ∀ i j, 0 < B i j
     rfl
   rw [hS]
   exact bethe_two B hB
+
+/-- The selected `2 × 2` table `[[1 − h, r], [r, 1 − h]]` of `Obelisk.Readings.Block` as a real
+matrix. -/
+def blockMatrix {Θ : Type} (pt : Obelisk.Pt ℝ Θ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![1 - pt.h, pt.r; pt.r, 1 - pt.h]
+
+/-- The matrix permanent of `blockMatrix pt` agrees with `Obelisk.Readings.Block.perm pt`. -/
+theorem permanent_blockMatrix {Θ : Type} (pt : Obelisk.Pt ℝ Θ) :
+    (blockMatrix pt).permanent = Obelisk.Readings.Block.perm pt := by
+  rw [permanent_fin_two, Obelisk.Readings.Block.perm_eq]
+  simp [blockMatrix]
+  ring
+
+/-- **Join to `Obelisk.Readings.Block`:** whenever `0 < r` and `h < 1`, the core-Lean quantity
+`Obelisk.Readings.Block.bethe pt = max((1 − h)², r²)` is the greatest value of the real Bethe
+permanent set `betheSet (blockMatrix pt)`, hence equals `bethe (blockMatrix pt)`. -/
+theorem isGreatest_blockMatrix {Θ : Type} (pt : Obelisk.Pt ℝ Θ) (hr : 0 < pt.r) (hh : pt.h < 1) :
+    IsGreatest (betheSet (blockMatrix pt)) (Obelisk.Readings.Block.bethe pt) ∧
+      bethe (blockMatrix pt) = Obelisk.Readings.Block.bethe pt := by
+  have hpos : ∀ i j, 0 < blockMatrix pt i j := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> simp [blockMatrix] <;> linarith
+  have hmax : max (blockMatrix pt 0 0 * blockMatrix pt 1 1)
+      (blockMatrix pt 0 1 * blockMatrix pt 1 0) = Obelisk.Readings.Block.bethe pt := by
+    rw [Obelisk.Readings.Block.bethe_eq]
+    simp only [blockMatrix, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_fin_one]
+    by_cases hle : (1 - pt.h) ^ 2 ≤ pt.r ^ 2
+    · rw [ite_eq_left_iff.mpr (fun h => absurd hle h), max_eq_right (by nlinarith)]; ring
+    · rw [ite_eq_right_iff.mpr (fun h => absurd h hle), max_eq_left (by nlinarith)]; ring
+  have hg : IsGreatest (betheSet (blockMatrix pt)) (Obelisk.Readings.Block.bethe pt) := by
+    rw [← hmax]
+    exact isGreatest_two (blockMatrix pt) hpos
+  exact ⟨hg, hg.csSup_eq⟩
 
 end TwoByTwo
 

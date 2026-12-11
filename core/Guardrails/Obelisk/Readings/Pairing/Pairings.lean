@@ -1,49 +1,52 @@
 import Obelisk.Readings.Pairing.Pairings
 
-/-! # Guard entries for `Obelisk.Readings.Pairing.Pairings`. See `Guardrails.lean` for the rules. -/
-
 set_option pp.funBinderTypes true
 set_option pp.coercions.types true
 
-/-! ## `Obelisk/Readings/Pairing/Pairings.lean` -/
+/-! ## Obelisk.Readings.Pairing.Pairings — `core/Obelisk/Readings/Pairing/Pairings.lean` -/
 
 /--
-info: def ObeliskPairing.Pairings.Pairings.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+info: @[reducible] def ObeliskPairing.Pairings.Pairings.LocalAlgebra : Type → Type → Type :=
+fun (S Op : Type) => Obelisk.Readings.Locality.LocalAlgebra S Op
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.LocalAlgebra
+
+/--
+info: @[reducible] def ObeliskPairing.Pairings.Pairings.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) => Obelisk.Readings.Locality.nbhd adj X
 -/
 #guard_msgs in
 #print ObeliskPairing.Pairings.Pairings.nbhd
 
 /--
-info: def ObeliskPairing.Pairings.Pairings.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
-  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x (ObeliskPairing.Pairings.Pairings.ball._f adj) x_1
+info: @[reducible] def ObeliskPairing.Pairings.Pairings.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) => Obelisk.Readings.Locality.ball adj
 -/
 #guard_msgs in
 #print ObeliskPairing.Pairings.Pairings.ball
 
 /--
-info: def ObeliskPairing.Pairings.Pairings.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
-fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+info: @[reducible] def ObeliskPairing.Pairings.Pairings.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => Obelisk.Readings.Locality.IsLocal adj T
 -/
 #guard_msgs in
 #print ObeliskPairing.Pairings.Pairings.IsLocal
 
 /--
-info: def ObeliskPairing.Pairings.Pairings.ad : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.Pairings.Pairings.ad : {S Op : Type} →
   ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
 fun {S Op : Type} (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) =>
-  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+  Obelisk.Readings.Locality.ad A H a
 -/
 #guard_msgs in
 #print ObeliskPairing.Pairings.Pairings.ad
 
 /--
-info: def ObeliskPairing.Pairings.Pairings.adPow : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.Pairings.Pairings.adPow : {S Op : Type} →
   ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
-fun {S Op : Type} (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (x : Nat)
-    (x_1 : Op) =>
-  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.Pairings.Pairings.adPow._f A H) x_1
+fun {S Op : Type} (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op) (H : List (Op × (S → Prop))) =>
+  Obelisk.Readings.Locality.adPow A H
 -/
 #guard_msgs in
 #print ObeliskPairing.Pairings.Pairings.adPow
@@ -253,6 +256,19 @@ fun (n x z x' z' : Nat) =>
 -/
 #guard_msgs in
 #print ObeliskPairing.Pairings.Pairings.kap
+
+/--
+info: structure ObeliskPairing.Pairings.Pairings.Op (n : Nat) : Type
+number of parameters: 1
+fields:
+  ObeliskPairing.Pairings.Pairings.Op.coeff : Nat → Nat → Int
+  ObeliskPairing.Pairings.Pairings.Op.inBox : ∀ (x z : Nat), self.coeff x z ≠ 0 → x < 2 ^ n ∧ z < 2 ^ n
+constructor:
+  ObeliskPairing.Pairings.Pairings.Op.mk {n : Nat} (coeff : Nat → Nat → Int)
+    (inBox : ∀ (x z : Nat), coeff x z ≠ 0 → x < 2 ^ n ∧ z < 2 ^ n) : ObeliskPairing.Pairings.Pairings.Op n
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.Op
 
 /--
 info: 'ObeliskPairing.Pairings.Pairings.Op.ext'' depends on axioms: [Quot.sound]
@@ -477,6 +493,33 @@ fun {S T O : Type} (A : ObeliskPairing.Pairings.Pairings.LocalAlgebra S O) (f : 
 -/
 #guard_msgs in
 #print ObeliskPairing.Pairings.Pairings.comap
+
+/--
+info: structure ObeliskPairing.Pairings.Pairings.Ratio : Type
+number of parameters: 0
+fields:
+  ObeliskPairing.Pairings.Pairings.Ratio.p : Nat
+  ObeliskPairing.Pairings.Pairings.Ratio.q : Nat
+  ObeliskPairing.Pairings.Pairings.Ratio.q_pos : 0 < self.q
+  ObeliskPairing.Pairings.Pairings.Ratio.q_le_p : self.q ≤ self.p
+constructor:
+  ObeliskPairing.Pairings.Pairings.Ratio.mk (p q : Nat) (q_pos : 0 < q) (q_le_p : q ≤ p) :
+    ObeliskPairing.Pairings.Pairings.Ratio
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.Ratio
+
+/--
+info: structure ObeliskPairing.Pairings.Pairings.Cell : Type
+number of parameters: 0
+fields:
+  ObeliskPairing.Pairings.Pairings.Cell.x : Nat
+  ObeliskPairing.Pairings.Pairings.Cell.y : Nat
+constructor:
+  ObeliskPairing.Pairings.Pairings.Cell.mk (x y : Nat) : ObeliskPairing.Pairings.Pairings.Cell
+-/
+#guard_msgs in
+#print ObeliskPairing.Pairings.Pairings.Cell
 
 /--
 info: def ObeliskPairing.Pairings.Pairings.Bounded : ObeliskPairing.Pairings.Pairings.Ratio →
@@ -923,75 +966,3 @@ info: ObeliskPairing.Pairings.Pairings.swap_Z0_reaches_partner :
 -/
 #guard_msgs in
 #check ObeliskPairing.Pairings.Pairings.swap_Z0_reaches_partner
-
-/-! ## Obelisk.Readings.Pairing.Pairings — `Obelisk/Readings/Pairing/Pairings.lean` -/
-
-/--
-info: structure ObeliskPairing.Pairings.Pairings.LocalAlgebra (S Op : Type) : Type
-number of parameters: 2
-fields:
-  ObeliskPairing.Pairings.Pairings.LocalAlgebra.zero : Op
-  ObeliskPairing.Pairings.Pairings.LocalAlgebra.add : Op → Op → Op
-  ObeliskPairing.Pairings.Pairings.LocalAlgebra.br : Op → Op → Op
-  ObeliskPairing.Pairings.Pairings.LocalAlgebra.SuppIn : Op → (S → Prop) → Prop
-  ObeliskPairing.Pairings.Pairings.LocalAlgebra.mono : ∀ {a : Op} {X Y : S → Prop},
-      self.SuppIn a X → (∀ (s : S), X s → Y s) → self.SuppIn a Y
-  ObeliskPairing.Pairings.Pairings.LocalAlgebra.zero_supp : ∀ (X : S → Prop), self.SuppIn self.zero X
-  ObeliskPairing.Pairings.Pairings.LocalAlgebra.add_supp : ∀ {a b : Op} {X : S → Prop},
-      self.SuppIn a X → self.SuppIn b X → self.SuppIn (self.add a b) X
-  ObeliskPairing.Pairings.Pairings.LocalAlgebra.br_supp : ∀ {a b : Op} {X Y : S → Prop},
-      self.SuppIn a X → self.SuppIn b Y → self.SuppIn (self.br a b) fun (s : S) => X s ∨ Y s
-  ObeliskPairing.Pairings.Pairings.LocalAlgebra.br_disjoint : ∀ {a b : Op} {X Y : S → Prop},
-      self.SuppIn a X → self.SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → self.br a b = self.zero
-constructor:
-  ObeliskPairing.Pairings.Pairings.LocalAlgebra.mk {S Op : Type} (zero : Op) (add br : Op → Op → Op)
-    (SuppIn : Op → (S → Prop) → Prop)
-    (mono : ∀ {a : Op} {X Y : S → Prop}, SuppIn a X → (∀ (s : S), X s → Y s) → SuppIn a Y)
-    (zero_supp : ∀ (X : S → Prop), SuppIn zero X)
-    (add_supp : ∀ {a b : Op} {X : S → Prop}, SuppIn a X → SuppIn b X → SuppIn (add a b) X)
-    (br_supp : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → SuppIn (br a b) fun (s : S) => X s ∨ Y s)
-    (br_disjoint : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → br a b = zero) :
-    ObeliskPairing.Pairings.Pairings.LocalAlgebra S Op
--/
-#guard_msgs in
-#print ObeliskPairing.Pairings.Pairings.LocalAlgebra
-
-/--
-info: structure ObeliskPairing.Pairings.Pairings.Op (n : Nat) : Type
-number of parameters: 1
-fields:
-  ObeliskPairing.Pairings.Pairings.Op.coeff : Nat → Nat → Int
-  ObeliskPairing.Pairings.Pairings.Op.inBox : ∀ (x z : Nat), self.coeff x z ≠ 0 → x < 2 ^ n ∧ z < 2 ^ n
-constructor:
-  ObeliskPairing.Pairings.Pairings.Op.mk {n : Nat} (coeff : Nat → Nat → Int)
-    (inBox : ∀ (x z : Nat), coeff x z ≠ 0 → x < 2 ^ n ∧ z < 2 ^ n) : ObeliskPairing.Pairings.Pairings.Op n
--/
-#guard_msgs in
-#print ObeliskPairing.Pairings.Pairings.Op
-
-/--
-info: structure ObeliskPairing.Pairings.Pairings.Ratio : Type
-number of parameters: 0
-fields:
-  ObeliskPairing.Pairings.Pairings.Ratio.p : Nat
-  ObeliskPairing.Pairings.Pairings.Ratio.q : Nat
-  ObeliskPairing.Pairings.Pairings.Ratio.q_pos : 0 < self.q
-  ObeliskPairing.Pairings.Pairings.Ratio.q_le_p : self.q ≤ self.p
-constructor:
-  ObeliskPairing.Pairings.Pairings.Ratio.mk (p q : Nat) (q_pos : 0 < q) (q_le_p : q ≤ p) :
-    ObeliskPairing.Pairings.Pairings.Ratio
--/
-#guard_msgs in
-#print ObeliskPairing.Pairings.Pairings.Ratio
-
-/--
-info: structure ObeliskPairing.Pairings.Pairings.Cell : Type
-number of parameters: 0
-fields:
-  ObeliskPairing.Pairings.Pairings.Cell.x : Nat
-  ObeliskPairing.Pairings.Pairings.Cell.y : Nat
-constructor:
-  ObeliskPairing.Pairings.Pairings.Cell.mk (x y : Nat) : ObeliskPairing.Pairings.Pairings.Cell
--/
-#guard_msgs in
-#print ObeliskPairing.Pairings.Pairings.Cell

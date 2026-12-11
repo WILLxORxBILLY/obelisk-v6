@@ -94,3 +94,20 @@ constructor:
 -/
 #guard_msgs in
 #print Obelisk.Ceiling.Sys
+
+/-! ## Obelisk.Readings.Ceiling — `core/Obelisk/Readings/Ceiling.lean` -/
+
+/--
+info: 'Obelisk.Ceiling.intertwined_recovers' depends on axioms: [propext, Classical.choice]
+-/
+#guard_msgs in
+#print axioms Obelisk.Ceiling.intertwined_recovers
+
+/--
+info: Obelisk.Ceiling.intertwined_recovers {S S' U O : Type} (σ : Obelisk.Ceiling.Sys S U O) (τ : Obelisk.Ceiling.Sys S' U O)
+  (T : S → S') (hstep : ∀ (x : S), T (σ.step x) = τ.step (T x)) (hinj : ∀ (u : U), T (σ.inj u) = τ.inj u)
+  (hadd : ∀ (x y : S), T (σ.add x y) = τ.add (T x) (T y)) (hread : ∀ (x : S), τ.read (T x) = σ.read x) (us : List U) :
+  ∃ (decode : { y : S' // ∃ (x : S), T x = y } → O), ∀ (x : S), decode ⟨T x, ⋯⟩ = σ.read (σ.run x us)
+-/
+#guard_msgs in
+#check Obelisk.Ceiling.intertwined_recovers

@@ -1,49 +1,52 @@
 import Obelisk.Readings.Pairing.ValueWindow
 
-/-! # Guard entries for `Obelisk.Readings.Pairing.ValueWindow`. See `Guardrails.lean` for the rules. -/
-
 set_option pp.funBinderTypes true
 set_option pp.coercions.types true
 
-/-! ## `Obelisk/Readings/Pairing/ValueWindow.lean` -/
+/-! ## Obelisk.Readings.Pairing.ValueWindow — `core/Obelisk/Readings/Pairing/ValueWindow.lean` -/
 
 /--
-info: def ObeliskPairing.ValueWindow.Locality.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+info: @[reducible] def ObeliskPairing.ValueWindow.Locality.LocalAlgebra : Type → Type → Type :=
+fun (S Op : Type) => Obelisk.Readings.Locality.LocalAlgebra S Op
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.Locality.LocalAlgebra
+
+/--
+info: @[reducible] def ObeliskPairing.ValueWindow.Locality.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) => Obelisk.Readings.Locality.nbhd adj X
 -/
 #guard_msgs in
 #print ObeliskPairing.ValueWindow.Locality.nbhd
 
 /--
-info: def ObeliskPairing.ValueWindow.Locality.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
-  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x (ObeliskPairing.ValueWindow.Locality.ball._f adj) x_1
+info: @[reducible] def ObeliskPairing.ValueWindow.Locality.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) => Obelisk.Readings.Locality.ball adj
 -/
 #guard_msgs in
 #print ObeliskPairing.ValueWindow.Locality.ball
 
 /--
-info: def ObeliskPairing.ValueWindow.Locality.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
-fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+info: @[reducible] def ObeliskPairing.ValueWindow.Locality.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => Obelisk.Readings.Locality.IsLocal adj T
 -/
 #guard_msgs in
 #print ObeliskPairing.ValueWindow.Locality.IsLocal
 
 /--
-info: def ObeliskPairing.ValueWindow.Locality.ad : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.ValueWindow.Locality.ad : {S Op : Type} →
   ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
 fun {S Op : Type} (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) =>
-  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+  Obelisk.Readings.Locality.ad A H a
 -/
 #guard_msgs in
 #print ObeliskPairing.ValueWindow.Locality.ad
 
 /--
-info: def ObeliskPairing.ValueWindow.Locality.adPow : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.ValueWindow.Locality.adPow : {S Op : Type} →
   ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
-fun {S Op : Type} (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (x : Nat)
-    (x_1 : Op) =>
-  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.ValueWindow.Locality.adPow._f A H) x_1
+fun {S Op : Type} (A : ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op) (H : List (Op × (S → Prop))) =>
+  Obelisk.Readings.Locality.adPow A H
 -/
 #guard_msgs in
 #print ObeliskPairing.ValueWindow.Locality.adPow
@@ -96,6 +99,21 @@ info: ObeliskPairing.ValueWindow.Locality.outside_cone_commutes {S Op : Type}
 -/
 #guard_msgs in
 #check ObeliskPairing.ValueWindow.Locality.outside_cone_commutes
+
+/--
+info: structure ObeliskPairing.ValueWindow.ValueWindow.Ratio : Type
+number of parameters: 0
+fields:
+  ObeliskPairing.ValueWindow.ValueWindow.Ratio.p : Nat
+  ObeliskPairing.ValueWindow.ValueWindow.Ratio.q : Nat
+  ObeliskPairing.ValueWindow.ValueWindow.Ratio.q_pos : 0 < self.q
+  ObeliskPairing.ValueWindow.ValueWindow.Ratio.q_le_p : self.q ≤ self.p
+constructor:
+  ObeliskPairing.ValueWindow.ValueWindow.Ratio.mk (p q : Nat) (q_pos : 0 < q) (q_le_p : q ≤ p) :
+    ObeliskPairing.ValueWindow.ValueWindow.Ratio
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueWindow.ValueWindow.Ratio
 
 /--
 info: def ObeliskPairing.ValueWindow.ValueWindow.Adm : ObeliskPairing.ValueWindow.ValueWindow.Ratio → Nat → Nat → Prop :=
@@ -357,50 +375,3 @@ info: ObeliskPairing.ValueWindow.ValueWindow.nw_1_3 :
 -/
 #guard_msgs in
 #check ObeliskPairing.ValueWindow.ValueWindow.nw_1_3
-
-/-! ## Obelisk.Readings.Pairing.ValueWindow — `Obelisk/Readings/Pairing/ValueWindow.lean` -/
-
-/--
-info: structure ObeliskPairing.ValueWindow.Locality.LocalAlgebra (S Op : Type) : Type
-number of parameters: 2
-fields:
-  ObeliskPairing.ValueWindow.Locality.LocalAlgebra.zero : Op
-  ObeliskPairing.ValueWindow.Locality.LocalAlgebra.add : Op → Op → Op
-  ObeliskPairing.ValueWindow.Locality.LocalAlgebra.br : Op → Op → Op
-  ObeliskPairing.ValueWindow.Locality.LocalAlgebra.SuppIn : Op → (S → Prop) → Prop
-  ObeliskPairing.ValueWindow.Locality.LocalAlgebra.mono : ∀ {a : Op} {X Y : S → Prop},
-      self.SuppIn a X → (∀ (s : S), X s → Y s) → self.SuppIn a Y
-  ObeliskPairing.ValueWindow.Locality.LocalAlgebra.zero_supp : ∀ (X : S → Prop), self.SuppIn self.zero X
-  ObeliskPairing.ValueWindow.Locality.LocalAlgebra.add_supp : ∀ {a b : Op} {X : S → Prop},
-      self.SuppIn a X → self.SuppIn b X → self.SuppIn (self.add a b) X
-  ObeliskPairing.ValueWindow.Locality.LocalAlgebra.br_supp : ∀ {a b : Op} {X Y : S → Prop},
-      self.SuppIn a X → self.SuppIn b Y → self.SuppIn (self.br a b) fun (s : S) => X s ∨ Y s
-  ObeliskPairing.ValueWindow.Locality.LocalAlgebra.br_disjoint : ∀ {a b : Op} {X Y : S → Prop},
-      self.SuppIn a X → self.SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → self.br a b = self.zero
-constructor:
-  ObeliskPairing.ValueWindow.Locality.LocalAlgebra.mk {S Op : Type} (zero : Op) (add br : Op → Op → Op)
-    (SuppIn : Op → (S → Prop) → Prop)
-    (mono : ∀ {a : Op} {X Y : S → Prop}, SuppIn a X → (∀ (s : S), X s → Y s) → SuppIn a Y)
-    (zero_supp : ∀ (X : S → Prop), SuppIn zero X)
-    (add_supp : ∀ {a b : Op} {X : S → Prop}, SuppIn a X → SuppIn b X → SuppIn (add a b) X)
-    (br_supp : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → SuppIn (br a b) fun (s : S) => X s ∨ Y s)
-    (br_disjoint : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → br a b = zero) :
-    ObeliskPairing.ValueWindow.Locality.LocalAlgebra S Op
--/
-#guard_msgs in
-#print ObeliskPairing.ValueWindow.Locality.LocalAlgebra
-
-/--
-info: structure ObeliskPairing.ValueWindow.ValueWindow.Ratio : Type
-number of parameters: 0
-fields:
-  ObeliskPairing.ValueWindow.ValueWindow.Ratio.p : Nat
-  ObeliskPairing.ValueWindow.ValueWindow.Ratio.q : Nat
-  ObeliskPairing.ValueWindow.ValueWindow.Ratio.q_pos : 0 < self.q
-  ObeliskPairing.ValueWindow.ValueWindow.Ratio.q_le_p : self.q ≤ self.p
-constructor:
-  ObeliskPairing.ValueWindow.ValueWindow.Ratio.mk (p q : Nat) (q_pos : 0 < q) (q_le_p : q ≤ p) :
-    ObeliskPairing.ValueWindow.ValueWindow.Ratio
--/
-#guard_msgs in
-#print ObeliskPairing.ValueWindow.ValueWindow.Ratio

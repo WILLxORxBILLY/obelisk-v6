@@ -40,7 +40,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from audit import strip  # drops comments and string contents
 from guardgen import decls, missing  # the declarations of a file; the guard entries one lacks
-from tools.obelisk import config, tomlsub  # the layer table and the library names, as data
+from tools.obelisk import config, tomlsub, unify  # the layer table and the library names, as data
 
 ROOT = config.LAYERED_LIB
 # (layer, core_only), in import order: earlier layers know nothing of later ones.
@@ -433,6 +433,7 @@ def main(repo: pathlib.Path) -> int:
     packages(repo, bad, core_mods, root_mods)
 
     n_arch, n_adecl = archive(repo, bad)
+    unify_line = unify.check_into(repo, bad)
 
     print(f"layers: {PRIM}: {len(pmods)} modules (core-only)")
     print(f"layers: {ROOT}: {len(mods)} modules; order " + " -> ".join(n for n, _ in LAYERS))
@@ -442,6 +443,7 @@ def main(repo: pathlib.Path) -> int:
           f"declarations read from the source")
     print(f"layers: {config.ARCHIVE_DIR}/ ({ARCHIVE}): {n_arch} modules, {n_adecl} public "
           f"declarations; imports only {', '.join(config.ARCHIVE_MAY_IMPORT)} and its own modules")
+    print(f"layers: {unify_line}")
     for b in bad:
         print("  VIOLATION", b)
     print("layers: CLEAN" if not bad else f"layers: {len(bad)} violation(s)")

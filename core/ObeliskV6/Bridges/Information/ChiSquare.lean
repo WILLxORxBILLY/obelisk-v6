@@ -14,8 +14,8 @@ the row and the column read from `p`: `I(p) = ½ χ²(p ‖ r ⊗ c) + O(δ³)` 
 The logarithmic statement is not made here (it needs Mathlib, `ObeliskV6/Analysis/Information/`);
 this module proves the exact identity on the χ² side.
 
-The family `law n ε t a b = 1/n² + ε · t a b` is the uniform law moved by `ε` in the direction of
-an integer table `t` (`ObeliskV6.Tables`).
+**The stated choice:** the uniform reference law `1/n²` (`law n ε t a b = 1/n² + ε · t a b`, the
+uniform law moved by `ε` in the direction of an integer table `t` of `ObeliskV6.Tables`).
 
 Proved:
 * `law_rowM`, `law_colM`: the margins of `law n ε t` are `1/n + ε·(row sum of t)` and
@@ -25,8 +25,8 @@ Proved:
   can move without any change that the margins see.
 * `chiInfo_law_hidden`: for `n > 0` and hidden `t`,
   `chiInfo n (law n ε t) = 2 · n² · ε² · Q n t`, where `Q` is the sum of 2×2 permanents of
-  `ObeliskV6.Tables`. With `Tables.Q_hidden_all` (`2Q = Σ t²`), `Q` restricted to hidden tables
-  *is* the χ² information, up to the fixed factor `n² ε²`. It is not a chosen probe.
+  `ObeliskV6.Tables`. With `Tables.Q_hidden_all` (`2Q = Σ t²`), around the chosen uniform reference
+  `Q` restricted to hidden tables equals the χ² information up to the fixed factor `n² ε²`.
 * `chiInfo_law_hidden_nonneg`, `chiInfo_law_hidden_eq_zero_iff`: the χ² information of the law is
   `≥ 0`, and for `ε ≠ 0` it is zero exactly when `Q n t = 0`.
 * `weighted_margins_break`: with margins that are not uniform the proportionality fails. At

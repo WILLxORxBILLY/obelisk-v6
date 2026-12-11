@@ -1,10 +1,14 @@
+import ObeliskV6.Bridges.Information.CrossRatioOdds
+
 /-!
 # Games — gluing along two ports creates one bit, split between two increments
 
 Lean core only. Rational arithmetic.
 
-A two-port structure is summarised by its relative polarity `S ∈ {±1}` between the two ports, with
-mean `c` (`law c s = (1 + c s)/2`).
+**The stated choice:** representing a two-port structure by its binary relative polarity
+`S ∈ {±1}` between the two ports with mean `c` (`law c s = (1 + c s)/2`), and gluing two
+structures independently at one shared port (`series`) or conditioned on polarity agreement at two
+shared ports (`parallel`).
 
 **Gluing along ports.** Two connected structures glued at `m` shared vertices have cycle rank
 `b₁(X) + b₁(Y) + (m − 1)` (`glue_rank`, the vertex–edge count behind Mayer–Vietoris): gluing along
@@ -263,6 +267,12 @@ theorem one_bit (cx cy : Rat) (h0 : 0 ≤ cx * cy) :
   refine ⟨?_, hq, hP⟩
   rw [hq, hP, Rat.div_def, Rat.div_def, Rat.div_def]
   have : (1 + cx * cy) * (1 + cx * cy)⁻¹ = 1 := Rat.mul_inv_cancel _ hne
+  grind
+
+/-- `dual c = (1 − c)/(1 + c)` is the binary-response odds `CrossRatioOdds.odds (−c)`. -/
+theorem dual_eq_odds_neg (c : Rat) :
+    dual c = ObeliskV6.Bridges.Information.CrossRatioOdds.odds (-c) := by
+  simp only [dual, ObeliskV6.Bridges.Information.CrossRatioOdds.odds]
   grind
 
 end ObeliskV6.Bridges.Games.TwoPortGluing

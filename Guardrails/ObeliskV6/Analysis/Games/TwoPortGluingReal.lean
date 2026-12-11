@@ -63,3 +63,16 @@ info: ObeliskV6.Analysis.Games.TwoPortGluingReal.half_bit :
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.Games.TwoPortGluingReal.half_bit
+
+/--
+info: 'ObeliskV6.Analysis.Games.TwoPortGluingReal.dualR_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Games.TwoPortGluingReal.dualR_rat
+
+/--
+info: ObeliskV6.Analysis.Games.TwoPortGluingReal.dualR_rat (c : ℚ) :
+  ObeliskV6.Analysis.Games.TwoPortGluingReal.dualR (↑c : ℝ) = (↑(ObeliskV6.Bridges.Games.TwoPortGluing.dual c) : ℝ)
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Games.TwoPortGluingReal.dualR_rat

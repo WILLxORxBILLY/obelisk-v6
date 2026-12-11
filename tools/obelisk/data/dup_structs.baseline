@@ -1,0 +1,9 @@
+# Written by `python3 -m tools.obelisk unify --write`. Shrinking baseline: do not raise counts.
+# <structure name><tab><distinct modules defining `structure <name>`>
+Cell	5
+Dir	2
+Op	5
+PointedDatum	2
+Ratio	7
+Sym	2
+TL	2

@@ -1,4 +1,4 @@
-
+import Obelisk.Readings.Locality
 /-! **Carried into v6** from the v5 locality workspace (kept unbuilt on branch `archive/arkenos-locality`). Proofs unchanged; namespaces renamed, agent names and scratch paths removed from comments. Reading: it adds a touching ratio `ρ`, a Hilbert space or a Hamiltonian, none of which the invariants give. The Majorana pairing model gets the locality lemmas of the singlet model. Its "45°" and "60°" are the angles between pairing states (squared overlaps ½ and ¼), not the slope of the boundary. -/
 
 /-!
@@ -30,72 +30,37 @@ namespace ObeliskPairing.Majorana.Majorana
 
 /-! ## 1. Copied from `Locality.lean` and `SupportSpectator.lean` (not imported) -/
 
-structure LocalAlgebra (S : Type) (Op : Type) where
-  zero : Op
-  add : Op → Op → Op
-  br : Op → Op → Op
-  SuppIn : Op → (S → Prop) → Prop
-  mono : ∀ {a : Op} {X Y : S → Prop}, SuppIn a X → (∀ s, X s → Y s) → SuppIn a Y
-  zero_supp : ∀ X : S → Prop, SuppIn zero X
-  add_supp : ∀ {a b : Op} {X : S → Prop}, SuppIn a X → SuppIn b X → SuppIn (add a b) X
-  br_supp : ∀ {a b : Op} {X Y : S → Prop},
-    SuppIn a X → SuppIn b Y → SuppIn (br a b) (fun s => X s ∨ Y s)
-  br_disjoint : ∀ {a b : Op} {X Y : S → Prop},
-    SuppIn a X → SuppIn b Y → (∀ s, ¬ (X s ∧ Y s)) → br a b = zero
+abbrev LocalAlgebra (S : Type) (Op : Type) := Obelisk.Readings.Locality.LocalAlgebra S Op
 
 section Copied
-variable {S Op St : Type}
+variable {S Op : Type}
 
-def nbhd (adj : S → S → Prop) (X : S → Prop) : S → Prop :=
-  fun s => X s ∨ ∃ t, X t ∧ adj t s
+abbrev nbhd (adj : S → S → Prop) (X : S → Prop) : S → Prop :=
+  Obelisk.Readings.Locality.nbhd adj X
 
-def ball (adj : S → S → Prop) : Nat → (S → Prop) → (S → Prop)
-  | 0, X => X
-  | k + 1, X => nbhd adj (ball adj k X)
+abbrev ball (adj : S → S → Prop) : Nat → (S → Prop) → (S → Prop) :=
+  Obelisk.Readings.Locality.ball adj
 
-def IsLocal (adj : S → S → Prop) (T : S → Prop) : Prop :=
-  ∀ s t, T s → T t → s = t ∨ adj s t
+abbrev IsLocal (adj : S → S → Prop) (T : S → Prop) : Prop :=
+  Obelisk.Readings.Locality.IsLocal adj T
 
-def ad (A : LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) : Op :=
-  H.foldr (fun t acc => A.add (A.br t.1 a) acc) A.zero
+abbrev ad (A : LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) : Op :=
+  Obelisk.Readings.Locality.ad A H a
 
-def adPow (A : LocalAlgebra S Op) (H : List (Op × (S → Prop))) : Nat → Op → Op
-  | 0, a => a
-  | k + 1, a => ad A H (adPow A H k a)
+abbrev adPow (A : LocalAlgebra S Op) (H : List (Op × (S → Prop))) : Nat → Op → Op :=
+  Obelisk.Readings.Locality.adPow A H
 
 theorem ad_supp (A : LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
     (hH : ∀ t, t ∈ H → A.SuppIn t.1 t.2 ∧ IsLocal adj t.2)
     (a : Op) (X : S → Prop) (ha : A.SuppIn a X) :
-    A.SuppIn (ad A H a) (nbhd adj X) := by
-  induction H with
-  | nil => exact A.zero_supp _
-  | cons t H ih =>
-    have ht := hH t (by simp)
-    have ih' := ih (fun u hu => hH u (List.mem_cons_of_mem _ hu))
-    show A.SuppIn (A.add (A.br t.1 a) (ad A H a)) (nbhd adj X)
-    refine A.add_supp ?_ ih'
-    by_cases hm : ∃ s, t.2 s ∧ X s
-    · obtain ⟨u, hu, hx⟩ := hm
-      refine A.mono (A.br_supp ht.1 ha) ?_
-      intro s hs
-      cases hs with
-      | inl h =>
-        cases ht.2 u s hu h with
-        | inl e => exact Or.inl (e ▸ hx)
-        | inr e => exact Or.inr ⟨u, hx, e⟩
-      | inr h => exact Or.inl h
-    · have hz : A.br t.1 a = A.zero :=
-        A.br_disjoint ht.1 ha (fun s hs => hm ⟨s, hs⟩)
-      rw [hz]
-      exact A.zero_supp _
+    A.SuppIn (ad A H a) (nbhd adj X) :=
+  Obelisk.Readings.Locality.ad_supp A adj H hH a X ha
 
 theorem adPow_supp (A : LocalAlgebra S Op) (adj : S → S → Prop) (H : List (Op × (S → Prop)))
     (hH : ∀ t, t ∈ H → A.SuppIn t.1 t.2 ∧ IsLocal adj t.2)
     (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (k : Nat) :
-    A.SuppIn (adPow A H k a) (ball adj k X) := by
-  induction k with
-  | zero => exact ha
-  | succ k ih => exact ad_supp A adj H hH _ _ ih
+    A.SuppIn (adPow A H k a) (ball adj k X) :=
+  Obelisk.Readings.Locality.adPow_supp A adj H hH a X ha k
 
 theorem outside_cone_commutes (A : LocalAlgebra S Op) (adj : S → S → Prop)
     (H : List (Op × (S → Prop)))
@@ -103,44 +68,33 @@ theorem outside_cone_commutes (A : LocalAlgebra S Op) (adj : S → S → Prop)
     (a b : Op) (X Y : S → Prop) (ha : A.SuppIn a X) (hb : A.SuppIn b Y) (k : Nat)
     (hfar : ∀ s, ¬ (ball adj k X s ∧ Y s)) :
     A.br (adPow A H k a) b = A.zero :=
-  A.br_disjoint (adPow_supp A adj H hH a X ha k) hb hfar
+  Obelisk.Readings.Locality.outside_cone_commutes A adj H hH a b X Y ha hb k hfar
+
+variable {St : Type}
 
 theorem ball_mono (adj : S → S → Prop) (X : S → Prop) :
-    ∀ {k K : Nat}, k ≤ K → ∀ s, ball adj k X s → ball adj K X s := by
-  intro k K hkK
-  induction hkK with
-  | refl => exact fun _ h => h
-  | step _ ih => exact fun s h => Or.inl (ih s h)
+    ∀ {k K : Nat}, k ≤ K → ∀ s, ball adj k X s → ball adj K X s :=
+  Obelisk.Readings.Locality.ball_mono adj X
 
-/-- **Spectator, support form** (copied statement). -/
 theorem cone_spectator (A : LocalAlgebra S Op) (adj : S → S → Prop)
     (H : List (Op × (S → Prop)))
     (hH : ∀ t, t ∈ H → A.SuppIn t.1 t.2 ∧ IsLocal adj t.2)
     (read : St → Op → Int) (ψ φ : St) (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (K : Nat)
     (hagree : ∀ b, A.SuppIn b (ball adj K X) → read ψ b = read φ b) :
     ∀ k, k ≤ K → read ψ (adPow A H k a) = read φ (adPow A H k a) :=
-  fun k hk => hagree _ (A.mono (adPow_supp A adj H hH a X ha k) (ball_mono adj X hk))
+  Obelisk.Readings.Locality.cone_spectator A adj H hH read ψ φ a X ha K hagree
 
-def transcript (A : LocalAlgebra S Op) (H : List (Op × (S → Prop))) (read : St → Op → Int)
-    (ψ : St) (a : Op) : Nat → List Int
-  | 0 => [read ψ a]
-  | k + 1 => transcript A H read ψ a k ++ [read ψ (adPow A H (k + 1) a)]
+abbrev transcript (A : LocalAlgebra S Op) (H : List (Op × (S → Prop))) (read : St → Op → Int)
+    (ψ : St) (a : Op) : Nat → List Int :=
+  Obelisk.Readings.Locality.transcript A H read ψ a
 
 theorem transcript_eq (A : LocalAlgebra S Op) (adj : S → S → Prop)
     (H : List (Op × (S → Prop)))
     (hH : ∀ t, t ∈ H → A.SuppIn t.1 t.2 ∧ IsLocal adj t.2)
     (read : St → Op → Int) (ψ φ : St) (a : Op) (X : S → Prop) (ha : A.SuppIn a X) (K : Nat)
     (hagree : ∀ b, A.SuppIn b (ball adj K X) → read ψ b = read φ b) :
-    ∀ k, k ≤ K → transcript A H read ψ a k = transcript A H read φ a k := by
-  intro k
-  induction k with
-  | zero =>
-    intro hk
-    exact congrArg (fun x => [x]) (cone_spectator A adj H hH read ψ φ a X ha K hagree 0 hk)
-  | succ k ih =>
-    intro hk
-    simp only [transcript]
-    rw [ih (by omega), cone_spectator A adj H hH read ψ φ a X ha K hagree (k + 1) hk]
+    ∀ k, k ≤ K → transcript A H read ψ a k = transcript A H read φ a k :=
+  Obelisk.Readings.Locality.transcript_eq A adj H hH read ψ φ a X ha K hagree
 
 end Copied
 

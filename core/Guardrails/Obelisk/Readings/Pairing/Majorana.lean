@@ -1,49 +1,52 @@
 import Obelisk.Readings.Pairing.Majorana
 
-/-! # Guard entries for `Obelisk.Readings.Pairing.Majorana`. See `Guardrails.lean` for the rules. -/
-
 set_option pp.funBinderTypes true
 set_option pp.coercions.types true
 
-/-! ## `Obelisk/Readings/Pairing/Majorana.lean` -/
+/-! ## Obelisk.Readings.Pairing.Majorana — `core/Obelisk/Readings/Pairing/Majorana.lean` -/
 
 /--
-info: def ObeliskPairing.Majorana.Majorana.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+info: @[reducible] def ObeliskPairing.Majorana.Majorana.LocalAlgebra : Type → Type → Type :=
+fun (S Op : Type) => Obelisk.Readings.Locality.LocalAlgebra S Op
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.LocalAlgebra
+
+/--
+info: @[reducible] def ObeliskPairing.Majorana.Majorana.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) => Obelisk.Readings.Locality.nbhd adj X
 -/
 #guard_msgs in
 #print ObeliskPairing.Majorana.Majorana.nbhd
 
 /--
-info: def ObeliskPairing.Majorana.Majorana.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
-  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x (ObeliskPairing.Majorana.Majorana.ball._f adj) x_1
+info: @[reducible] def ObeliskPairing.Majorana.Majorana.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) => Obelisk.Readings.Locality.ball adj
 -/
 #guard_msgs in
 #print ObeliskPairing.Majorana.Majorana.ball
 
 /--
-info: def ObeliskPairing.Majorana.Majorana.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
-fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+info: @[reducible] def ObeliskPairing.Majorana.Majorana.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => Obelisk.Readings.Locality.IsLocal adj T
 -/
 #guard_msgs in
 #print ObeliskPairing.Majorana.Majorana.IsLocal
 
 /--
-info: def ObeliskPairing.Majorana.Majorana.ad : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.Majorana.Majorana.ad : {S Op : Type} →
   ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
 fun {S Op : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) =>
-  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+  Obelisk.Readings.Locality.ad A H a
 -/
 #guard_msgs in
 #print ObeliskPairing.Majorana.Majorana.ad
 
 /--
-info: def ObeliskPairing.Majorana.Majorana.adPow : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.Majorana.Majorana.adPow : {S Op : Type} →
   ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
-fun {S Op : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (x : Nat)
-    (x_1 : Op) =>
-  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.Majorana.Majorana.adPow._f A H) x_1
+fun {S Op : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op) (H : List (Op × (S → Prop))) =>
+  Obelisk.Readings.Locality.adPow A H
 -/
 #guard_msgs in
 #print ObeliskPairing.Majorana.Majorana.adPow
@@ -129,12 +132,12 @@ info: ObeliskPairing.Majorana.Majorana.cone_spectator {S Op St : Type}
 #check ObeliskPairing.Majorana.Majorana.cone_spectator
 
 /--
-info: def ObeliskPairing.Majorana.Majorana.transcript : {S Op St : Type} →
+info: @[reducible] def ObeliskPairing.Majorana.Majorana.transcript : {S Op St : Type} →
   ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op →
     List (Op × (S → Prop)) → (St → Op → Int) → St → Op → Nat → List Int :=
 fun {S Op St : Type} (A : ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op) (H : List (Op × (S → Prop)))
-    (read : St → Op → Int) (ψ : St) (a : Op) (x : Nat) =>
-  Nat.brecOn x (ObeliskPairing.Majorana.Majorana.transcript._f A H read ψ a)
+    (read : St → Op → Int) (ψ : St) (a : Op) =>
+  Obelisk.Readings.Locality.transcript A H read ψ a
 -/
 #guard_msgs in
 #print ObeliskPairing.Majorana.Majorana.transcript
@@ -410,6 +413,22 @@ info: ObeliskPairing.Majorana.Majorana.generators_anticommute (i j : Fin 6) :
 #check ObeliskPairing.Majorana.Majorana.generators_anticommute
 
 /--
+info: structure ObeliskPairing.Majorana.Majorana.Op (n : Nat) : Type
+number of parameters: 1
+fields:
+  ObeliskPairing.Majorana.Majorana.Op.coeff : Nat → Int
+  ObeliskPairing.Majorana.Majorana.Op.inBox : ∀ (m : Nat), self.coeff m ≠ 0 → m < 2 ^ n
+  ObeliskPairing.Majorana.Majorana.Op.even : ∀ (m : Nat),
+      self.coeff m ≠ 0 → ObeliskPairing.Majorana.Majorana.par n m = false
+constructor:
+  ObeliskPairing.Majorana.Majorana.Op.mk {n : Nat} (coeff : Nat → Int) (inBox : ∀ (m : Nat), coeff m ≠ 0 → m < 2 ^ n)
+    (even : ∀ (m : Nat), coeff m ≠ 0 → ObeliskPairing.Majorana.Majorana.par n m = false) :
+    ObeliskPairing.Majorana.Majorana.Op n
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.Op
+
+/--
 info: 'ObeliskPairing.Majorana.Majorana.Op.ext'' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
@@ -604,6 +623,19 @@ info: ObeliskPairing.Majorana.Majorana.br_not_trivial :
 -/
 #guard_msgs in
 #check ObeliskPairing.Majorana.Majorana.br_not_trivial
+
+/--
+info: structure ObeliskPairing.Majorana.Majorana.FOp (n : Nat) : Type
+number of parameters: 1
+fields:
+  ObeliskPairing.Majorana.Majorana.FOp.coeff : Nat → Int
+  ObeliskPairing.Majorana.Majorana.FOp.inBox : ∀ (m : Nat), self.coeff m ≠ 0 → m < 2 ^ n
+constructor:
+  ObeliskPairing.Majorana.Majorana.FOp.mk {n : Nat} (coeff : Nat → Int) (inBox : ∀ (m : Nat), coeff m ≠ 0 → m < 2 ^ n) :
+    ObeliskPairing.Majorana.Majorana.FOp n
+-/
+#guard_msgs in
+#print ObeliskPairing.Majorana.Majorana.FOp
 
 /--
 info: def ObeliskPairing.Majorana.Majorana.fZero : (n : Nat) → ObeliskPairing.Majorana.Majorana.FOp n :=
@@ -1654,64 +1686,3 @@ info: ObeliskPairing.Majorana.Majorana.Hcpl_sees_AB :
 -/
 #guard_msgs in
 #check ObeliskPairing.Majorana.Majorana.Hcpl_sees_AB
-
-/-! ## Obelisk.Readings.Pairing.Majorana — `Obelisk/Readings/Pairing/Majorana.lean` -/
-
-/--
-info: structure ObeliskPairing.Majorana.Majorana.LocalAlgebra (S Op : Type) : Type
-number of parameters: 2
-fields:
-  ObeliskPairing.Majorana.Majorana.LocalAlgebra.zero : Op
-  ObeliskPairing.Majorana.Majorana.LocalAlgebra.add : Op → Op → Op
-  ObeliskPairing.Majorana.Majorana.LocalAlgebra.br : Op → Op → Op
-  ObeliskPairing.Majorana.Majorana.LocalAlgebra.SuppIn : Op → (S → Prop) → Prop
-  ObeliskPairing.Majorana.Majorana.LocalAlgebra.mono : ∀ {a : Op} {X Y : S → Prop},
-      self.SuppIn a X → (∀ (s : S), X s → Y s) → self.SuppIn a Y
-  ObeliskPairing.Majorana.Majorana.LocalAlgebra.zero_supp : ∀ (X : S → Prop), self.SuppIn self.zero X
-  ObeliskPairing.Majorana.Majorana.LocalAlgebra.add_supp : ∀ {a b : Op} {X : S → Prop},
-      self.SuppIn a X → self.SuppIn b X → self.SuppIn (self.add a b) X
-  ObeliskPairing.Majorana.Majorana.LocalAlgebra.br_supp : ∀ {a b : Op} {X Y : S → Prop},
-      self.SuppIn a X → self.SuppIn b Y → self.SuppIn (self.br a b) fun (s : S) => X s ∨ Y s
-  ObeliskPairing.Majorana.Majorana.LocalAlgebra.br_disjoint : ∀ {a b : Op} {X Y : S → Prop},
-      self.SuppIn a X → self.SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → self.br a b = self.zero
-constructor:
-  ObeliskPairing.Majorana.Majorana.LocalAlgebra.mk {S Op : Type} (zero : Op) (add br : Op → Op → Op)
-    (SuppIn : Op → (S → Prop) → Prop)
-    (mono : ∀ {a : Op} {X Y : S → Prop}, SuppIn a X → (∀ (s : S), X s → Y s) → SuppIn a Y)
-    (zero_supp : ∀ (X : S → Prop), SuppIn zero X)
-    (add_supp : ∀ {a b : Op} {X : S → Prop}, SuppIn a X → SuppIn b X → SuppIn (add a b) X)
-    (br_supp : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → SuppIn (br a b) fun (s : S) => X s ∨ Y s)
-    (br_disjoint : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → br a b = zero) :
-    ObeliskPairing.Majorana.Majorana.LocalAlgebra S Op
--/
-#guard_msgs in
-#print ObeliskPairing.Majorana.Majorana.LocalAlgebra
-
-/--
-info: structure ObeliskPairing.Majorana.Majorana.Op (n : Nat) : Type
-number of parameters: 1
-fields:
-  ObeliskPairing.Majorana.Majorana.Op.coeff : Nat → Int
-  ObeliskPairing.Majorana.Majorana.Op.inBox : ∀ (m : Nat), self.coeff m ≠ 0 → m < 2 ^ n
-  ObeliskPairing.Majorana.Majorana.Op.even : ∀ (m : Nat),
-      self.coeff m ≠ 0 → ObeliskPairing.Majorana.Majorana.par n m = false
-constructor:
-  ObeliskPairing.Majorana.Majorana.Op.mk {n : Nat} (coeff : Nat → Int) (inBox : ∀ (m : Nat), coeff m ≠ 0 → m < 2 ^ n)
-    (even : ∀ (m : Nat), coeff m ≠ 0 → ObeliskPairing.Majorana.Majorana.par n m = false) :
-    ObeliskPairing.Majorana.Majorana.Op n
--/
-#guard_msgs in
-#print ObeliskPairing.Majorana.Majorana.Op
-
-/--
-info: structure ObeliskPairing.Majorana.Majorana.FOp (n : Nat) : Type
-number of parameters: 1
-fields:
-  ObeliskPairing.Majorana.Majorana.FOp.coeff : Nat → Int
-  ObeliskPairing.Majorana.Majorana.FOp.inBox : ∀ (m : Nat), self.coeff m ≠ 0 → m < 2 ^ n
-constructor:
-  ObeliskPairing.Majorana.Majorana.FOp.mk {n : Nat} (coeff : Nat → Int) (inBox : ∀ (m : Nat), coeff m ≠ 0 → m < 2 ^ n) :
-    ObeliskPairing.Majorana.Majorana.FOp n
--/
-#guard_msgs in
-#print ObeliskPairing.Majorana.Majorana.FOp

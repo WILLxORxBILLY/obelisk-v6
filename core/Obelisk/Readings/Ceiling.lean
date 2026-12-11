@@ -1,4 +1,6 @@
 
+import Obelisk.Recovery
+
 /-! **Carried into v6** from obelisk-v5 `Obelisk/Bridges/Ceiling.lean` (main `cfbdb4f`). Proofs unchanged; only imports changed, and names that v6 had already defined are taken from v6. Generic intertwined readings: a ceiling on what one reading can return about another. -/
 /-!
 # Ceiling statements in Lean core (no Mathlib)
@@ -78,5 +80,19 @@ theorem two_node_chain_pos (a0 a1 lam : Rat) (h0 : 0 < a0) (h1 : 0 < a1) (hl : 0
   · exact Rat.mul_pos h0 hD
   · exact Rat.mul_pos h1 hD
   · exact Rat.mul_pos (Rat.mul_pos hl h0) h1
+
+/-- Any intertwined quotient `T : S → S'` recovers the driven reading `x ↦ σ.read (σ.run x us)`
+in the sense of `Obelisk.recovery_iff_constant_on_fibres`. -/
+theorem intertwined_recovers {S S' U O : Type} (σ : Sys S U O) (τ : Sys S' U O) (T : S → S')
+    (hstep : ∀ x, T (σ.step x) = τ.step (T x))
+    (hinj : ∀ u, T (σ.inj u) = τ.inj u)
+    (hadd : ∀ x y, T (σ.add x y) = τ.add (T x) (T y))
+    (hread : ∀ x, τ.read (T x) = σ.read x) (us : List U) :
+    ∃ decode : {y // ∃ x, T x = y} → O,
+      ∀ x, decode ⟨T x, x, rfl⟩ = σ.read (σ.run x us) := by
+  rw [Obelisk.recovery_iff_constant_on_fibres]
+  intro x x' hTx
+  rw [← intertwined_readings σ τ T hstep hinj hadd hread us x,
+      ← intertwined_readings σ τ T hstep hinj hadd hread us x', hTx]
 
 end Obelisk.Ceiling

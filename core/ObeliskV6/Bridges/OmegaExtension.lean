@@ -11,7 +11,8 @@ all of `Gt`. So `2Vect^Ω_{Gt}` is a `ℤ/2`-graded extension of `C = 2Vect^ω_{
 (`Gt_split`). The nappe character `a` extends to `Gt`. It is enough to extend `β = x ∪ x ∪ y` from
 `Q₈` to `Γ`.
 
-**The extension.** `c̄` is an explicit `ℤ/2` 3-cochain on `Γ`, stored as a 4096-bit table.
+**The stated choice:** `c̄` is one chosen `ℤ/2` 3-cochain on `Γ` extending `β = x ∪ x ∪ y` from
+`Q₈` (stored as a 4096-bit table; extensions differ by classes pulled back from `ℤ/2`).
 * `cbar_cocycle`: it is a cocycle mod 2.
 * `cbar_restricts`: on `Q₈`, `c̄ = x ∪ x ∪ y + δη` mod 2, with `η` explicit. So `c̄/2` extends `β`.
 * `Omega = c̄ ∪ a` on `Gt`.

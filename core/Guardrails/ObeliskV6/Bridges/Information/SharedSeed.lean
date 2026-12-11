@@ -80,3 +80,18 @@ info: ObeliskV6.Bridges.Information.SharedSeed.joint_states :
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.Information.SharedSeed.joint_states
+
+/--
+info: 'ObeliskV6.Bridges.Information.SharedSeed.unseeded_two_states_fail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.SharedSeed.unseeded_two_states_fail
+
+/--
+info: ObeliskV6.Bridges.Information.SharedSeed.unseeded_two_states_fail (r : Rat) (x z : Nat → Rat) (P : Nat → Nat → Rat) :
+  ¬Obelisk.Readings.Dynamics.MemoryCost.TurnModel 2 r (1 / 2) x z P
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.SharedSeed.unseeded_two_states_fail

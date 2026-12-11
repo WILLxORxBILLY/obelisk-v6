@@ -321,3 +321,16 @@ info: ObeliskV6.Bridges.Games.TwoPortGluing.one_bit (cx cy : Rat) (h0 : 0 ≤ cx
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.Games.TwoPortGluing.one_bit
+
+/--
+info: 'ObeliskV6.Bridges.Games.TwoPortGluing.dual_eq_odds_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Games.TwoPortGluing.dual_eq_odds_neg
+
+/--
+info: ObeliskV6.Bridges.Games.TwoPortGluing.dual_eq_odds_neg (c : Rat) :
+  ObeliskV6.Bridges.Games.TwoPortGluing.dual c = ObeliskV6.Bridges.Information.CrossRatioOdds.odds (-c)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Games.TwoPortGluing.dual_eq_odds_neg

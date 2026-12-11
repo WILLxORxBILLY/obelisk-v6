@@ -8,6 +8,10 @@ Lean core only. The two-cell words `W v` (`ObeliskV6.Bridges.ManyCells`, `v ∈ 
 `a₁ a₂ b₁ b₂`) multiply by `W v · W w = (−1)^{β(v, w)} W (v + w)` (`ManyCells.kron_rule`) with
 `β(v, w) = b₁(v) a₁(w) + b₂(v) a₂(w)` (`signN`).
 
+**The stated choice:** the ordered Pauli word cochain `β = ManyCells.signN` representing the sign
+extension `[β] ∈ H²((ℤ/2)⁴, ℤ/2)`; section 3 proves the six-boundary pairing `⟨[β], z⟩ = −1` is
+independent of re-signing the words by any `ε : V → ℤ/2` (`gauge_invariant`).
+
 **1. The word cocycle.** `beta_cocycle`: `β` is a 2-cocycle on `V` with values in `ℤ/2`; its
 antisymmetrisation is the symplectic form (`beta_antisym`) and its diagonal is the topological spin
 `q` (`beta_diag`). So `[β]` is the class of the sign extension of `V` (the real two-cell words), and

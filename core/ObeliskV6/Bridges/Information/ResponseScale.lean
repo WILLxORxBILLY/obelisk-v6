@@ -1,9 +1,15 @@
+import ObeliskV6.Bridges.DualityResponse
+import ObeliskV6.Forms.HarmonicQuadruple
+
 /-!
 # The interior generator fixes its response up to orientation; the scale lives in the generator
 
 Lean core only. Rationals. On the generator equation of `Bridges.DualityResponse`
 (`invariance_iff`: the graph `H = κF` is preserved by `A = [[a, b], [c, −a]]` exactly when
 `bκ² + 2aκ − c = 0`), in the `2 × 2` case with the complex structure `J = [[0, −1], [1, 0]]`.
+
+**The stated choice:** restricting the response `κ` to the real `2 × 2` plane
+`κ = αI + λJ = [[α, −λ], [λ, α]]` (`Forms.HarmonicQuadruple.M2 Rat`) spanned by `1` and `J`.
 
 A response in the plane of `1` and `J` is `κ = αI + λJ = [[α, −λ], [λ, α]]`. Proved:
 * `response_iff`: `κ` satisfies the generator equation exactly when `λ(bα + a) = 0` and
@@ -71,5 +77,33 @@ theorem scale_invariant (a b c α l t : Rat) (ht : t ≠ 0) :
   · rintro ⟨h1, h2⟩
     exact ⟨(Rat.mul_eq_zero.mp h1).resolve_left ht, (Rat.mul_eq_zero.mp h2).resolve_left ht⟩
   · rintro ⟨h1, h2⟩; rw [h1, h2]; exact ⟨by grind, by grind⟩
+
+/-- The response `κ = αI + lJ` as a `Forms.HarmonicQuadruple.M2 Rat` matrix. -/
+def planeMat (α l : Rat) : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat := ⟨α, -l, l, α⟩
+
+/-- On the scalar axis `l = 0`, `eqDiag` and `eqOff` reduce to `DualityResponse.invariance_iff`. -/
+theorem scalar_invariance_iff (a b c α : Rat) :
+    (eqDiag a b c α 0 = 0 ∧ eqOff a b α 0 = 0) ↔ c - a * α = α * (a + b * α) := by
+  rw [ObeliskV6.Bridges.DualityResponse.invariance_iff]
+  unfold eqDiag eqOff
+  constructor
+  · rintro ⟨h1, _⟩; grind
+  · intro h; exact ⟨by grind, by grind⟩
+
+/-- In `Forms.HarmonicQuadruple.M2 Rat`, `b κ² + 2a κ − c I = 0` for `κ = planeMat α l` holds
+exactly when `eqDiag a b c α l = 0 ∧ eqOff a b α l = 0`. -/
+theorem planeMat_eq_iff (a b c α l : Rat) :
+    (let κ := planeMat α l
+     let κ2 := κ.mul κ
+     (⟨b * κ2.a + 2 * a * κ.a - c, b * κ2.b + 2 * a * κ.b,
+       b * κ2.c + 2 * a * κ.c, b * κ2.d + 2 * a * κ.d - c⟩ :
+        ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) = ⟨0, 0, 0, 0⟩) ↔
+    (eqDiag a b c α l = 0 ∧ eqOff a b α l = 0) := by
+  dsimp only [planeMat, ObeliskV6.Forms.HarmonicQuadruple.M2.mul]
+  rw [ObeliskV6.Forms.HarmonicQuadruple.M2.mk.injEq]
+  unfold eqDiag eqOff
+  constructor
+  · rintro ⟨h1, h2, h3, h4⟩; exact ⟨by grind, by grind⟩
+  · rintro ⟨h1, h2⟩; refine ⟨by grind, by grind, by grind, by grind⟩
 
 end ObeliskV6.Bridges.Information.ResponseScale

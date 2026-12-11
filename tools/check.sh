@@ -59,6 +59,7 @@ bash scripts/check_primitives.sh
 python3 -m tools.obelisk packages
 python3 -m tools.obelisk closed --check
 python3 -m tools.obelisk names --check
+python3 -m tools.obelisk vocab --check
 python3 -m tools.obelisk lowest || true
 python3 engine/arena/check_certs.py
 python3 engine/dynamics/check.py

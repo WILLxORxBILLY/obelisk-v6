@@ -122,6 +122,11 @@ PACKAGES = [
 PROSE = ["README.md", "AGENTS.md", "OPEN.md", "SCAFFOLD.md", "lemmas/*.md"]
 VOCABULARY_FILE = "ontology/vocabulary.toml"
 PATHS_BASELINE = "tools/obelisk/data/paths.baseline"
+ISLANDS_BASELINE = "tools/obelisk/data/islands.baseline"
+BRIDGES_CHOICE_BASELINE = "tools/obelisk/data/bridges_choice.baseline"
+BRIDGES_GROUNDING_BASELINE = "tools/obelisk/data/bridges_grounding.baseline"
+DUP_STRUCTS_BASELINE = "tools/obelisk/data/dup_structs.baseline"
+VOCAB_BASELINE = "tools/obelisk/data/vocab.baseline"
 
 
 def layer_names():

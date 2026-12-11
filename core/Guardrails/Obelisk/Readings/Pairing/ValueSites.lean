@@ -1,49 +1,53 @@
 import Obelisk.Readings.Pairing.ValueSites
 
-/-! # Guard entries for `Obelisk.Readings.Pairing.ValueSites`. See `Guardrails.lean` for the rules. -/
-
 set_option pp.funBinderTypes true
 set_option pp.coercions.types true
 
-/-! ## `Obelisk/Readings/Pairing/ValueSites.lean` -/
+/-! ## Obelisk.Readings.Pairing.ValueSites — `core/Obelisk/Readings/Pairing/ValueSites.lean` -/
 
 /--
-info: def ObeliskPairing.ValueSites.ValueSites.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+info: @[reducible] def ObeliskPairing.ValueSites.ValueSites.LocalAlgebra : Type → Type → Type :=
+fun (S Op : Type) => Obelisk.Readings.Locality.LocalAlgebra S Op
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.LocalAlgebra
+
+/--
+info: @[reducible] def ObeliskPairing.ValueSites.ValueSites.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) => Obelisk.Readings.Locality.nbhd adj X
 -/
 #guard_msgs in
 #print ObeliskPairing.ValueSites.ValueSites.nbhd
 
 /--
-info: def ObeliskPairing.ValueSites.ValueSites.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
-  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x (ObeliskPairing.ValueSites.ValueSites.ball._f adj) x_1
+info: @[reducible] def ObeliskPairing.ValueSites.ValueSites.ball : {S : Type} →
+  (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) => Obelisk.Readings.Locality.ball adj
 -/
 #guard_msgs in
 #print ObeliskPairing.ValueSites.ValueSites.ball
 
 /--
-info: def ObeliskPairing.ValueSites.ValueSites.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
-fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+info: @[reducible] def ObeliskPairing.ValueSites.ValueSites.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => Obelisk.Readings.Locality.IsLocal adj T
 -/
 #guard_msgs in
 #print ObeliskPairing.ValueSites.ValueSites.IsLocal
 
 /--
-info: def ObeliskPairing.ValueSites.ValueSites.ad : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.ValueSites.ValueSites.ad : {S Op : Type} →
   ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
 fun {S Op : Type} (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (a : Op) =>
-  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+  Obelisk.Readings.Locality.ad A H a
 -/
 #guard_msgs in
 #print ObeliskPairing.ValueSites.ValueSites.ad
 
 /--
-info: def ObeliskPairing.ValueSites.ValueSites.adPow : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.ValueSites.ValueSites.adPow : {S Op : Type} →
   ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
-fun {S Op : Type} (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op) (H : List (Op × (S → Prop))) (x : Nat)
-    (x_1 : Op) =>
-  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.ValueSites.ValueSites.adPow._f A H) x_1
+fun {S Op : Type} (A : ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op) (H : List (Op × (S → Prop))) =>
+  Obelisk.Readings.Locality.adPow A H
 -/
 #guard_msgs in
 #print ObeliskPairing.ValueSites.ValueSites.adPow
@@ -96,6 +100,21 @@ info: ObeliskPairing.ValueSites.ValueSites.outside_cone_commutes {S Op : Type}
 -/
 #guard_msgs in
 #check ObeliskPairing.ValueSites.ValueSites.outside_cone_commutes
+
+/--
+info: structure ObeliskPairing.ValueSites.ValueSites.Ratio : Type
+number of parameters: 0
+fields:
+  ObeliskPairing.ValueSites.ValueSites.Ratio.p : Nat
+  ObeliskPairing.ValueSites.ValueSites.Ratio.q : Nat
+  ObeliskPairing.ValueSites.ValueSites.Ratio.q_pos : 0 < self.q
+  ObeliskPairing.ValueSites.ValueSites.Ratio.q_le_p : self.q ≤ self.p
+constructor:
+  ObeliskPairing.ValueSites.ValueSites.Ratio.mk (p q : Nat) (q_pos : 0 < q) (q_le_p : q ≤ p) :
+    ObeliskPairing.ValueSites.ValueSites.Ratio
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.Ratio
 
 /--
 info: def ObeliskPairing.ValueSites.ValueSites.Adm : ObeliskPairing.ValueSites.ValueSites.Ratio → Nat → Nat → Prop :=
@@ -628,6 +647,33 @@ fun (c a b : Nat) (v : ObeliskPairing.ValueSites.ValueSites.Vec) (σ : ObeliskPa
 #print ObeliskPairing.ValueSites.ValueSites.munit
 
 /--
+info: inductive ObeliskPairing.ValueSites.ValueSites.Gen : (ObeliskPairing.ValueSites.ValueSites.Site → Prop) →
+  ObeliskPairing.ValueSites.ValueSites.VOp → Prop
+number of parameters: 1
+constructors:
+ObeliskPairing.ValueSites.ValueSites.Gen.zero : ∀ {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop},
+  ObeliskPairing.ValueSites.ValueSites.Gen X ObeliskPairing.ValueSites.ValueSites.oZero
+ObeliskPairing.ValueSites.ValueSites.Gen.unit : ∀ {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop} (c a b : Nat),
+  X (c, a) → X (c, b) → ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.munit c a b)
+ObeliskPairing.ValueSites.ValueSites.Gen.add : ∀ {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+  {f g : ObeliskPairing.ValueSites.ValueSites.VOp},
+  ObeliskPairing.ValueSites.ValueSites.Gen X f →
+    ObeliskPairing.ValueSites.ValueSites.Gen X g →
+      ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.oAdd f g)
+ObeliskPairing.ValueSites.ValueSites.Gen.neg : ∀ {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+  {f : ObeliskPairing.ValueSites.ValueSites.VOp},
+  ObeliskPairing.ValueSites.ValueSites.Gen X f →
+    ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.oNeg f)
+ObeliskPairing.ValueSites.ValueSites.Gen.comp : ∀ {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
+  {f g : ObeliskPairing.ValueSites.ValueSites.VOp},
+  ObeliskPairing.ValueSites.ValueSites.Gen X f →
+    ObeliskPairing.ValueSites.ValueSites.Gen X g →
+      ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.oComp f g)
+-/
+#guard_msgs in
+#print ObeliskPairing.ValueSites.ValueSites.Gen
+
+/--
 info: def ObeliskPairing.ValueSites.ValueSites.Additive : ObeliskPairing.ValueSites.ValueSites.VOp → Prop :=
 fun (f : ObeliskPairing.ValueSites.ValueSites.VOp) =>
   f ObeliskPairing.ValueSites.ValueSites.vzero = ObeliskPairing.ValueSites.ValueSites.vzero ∧
@@ -1035,77 +1081,3 @@ info: ObeliskPairing.ValueSites.ValueSites.ad_port_nonzero :
 -/
 #guard_msgs in
 #check ObeliskPairing.ValueSites.ValueSites.ad_port_nonzero
-
-/-! ## Obelisk.Readings.Pairing.ValueSites — `Obelisk/Readings/Pairing/ValueSites.lean` -/
-
-/--
-info: structure ObeliskPairing.ValueSites.ValueSites.LocalAlgebra (S Op : Type) : Type
-number of parameters: 2
-fields:
-  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra.zero : Op
-  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra.add : Op → Op → Op
-  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra.br : Op → Op → Op
-  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra.SuppIn : Op → (S → Prop) → Prop
-  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra.mono : ∀ {a : Op} {X Y : S → Prop},
-      self.SuppIn a X → (∀ (s : S), X s → Y s) → self.SuppIn a Y
-  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra.zero_supp : ∀ (X : S → Prop), self.SuppIn self.zero X
-  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra.add_supp : ∀ {a b : Op} {X : S → Prop},
-      self.SuppIn a X → self.SuppIn b X → self.SuppIn (self.add a b) X
-  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra.br_supp : ∀ {a b : Op} {X Y : S → Prop},
-      self.SuppIn a X → self.SuppIn b Y → self.SuppIn (self.br a b) fun (s : S) => X s ∨ Y s
-  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra.br_disjoint : ∀ {a b : Op} {X Y : S → Prop},
-      self.SuppIn a X → self.SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → self.br a b = self.zero
-constructor:
-  ObeliskPairing.ValueSites.ValueSites.LocalAlgebra.mk {S Op : Type} (zero : Op) (add br : Op → Op → Op)
-    (SuppIn : Op → (S → Prop) → Prop)
-    (mono : ∀ {a : Op} {X Y : S → Prop}, SuppIn a X → (∀ (s : S), X s → Y s) → SuppIn a Y)
-    (zero_supp : ∀ (X : S → Prop), SuppIn zero X)
-    (add_supp : ∀ {a b : Op} {X : S → Prop}, SuppIn a X → SuppIn b X → SuppIn (add a b) X)
-    (br_supp : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → SuppIn (br a b) fun (s : S) => X s ∨ Y s)
-    (br_disjoint : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → br a b = zero) :
-    ObeliskPairing.ValueSites.ValueSites.LocalAlgebra S Op
--/
-#guard_msgs in
-#print ObeliskPairing.ValueSites.ValueSites.LocalAlgebra
-
-/--
-info: structure ObeliskPairing.ValueSites.ValueSites.Ratio : Type
-number of parameters: 0
-fields:
-  ObeliskPairing.ValueSites.ValueSites.Ratio.p : Nat
-  ObeliskPairing.ValueSites.ValueSites.Ratio.q : Nat
-  ObeliskPairing.ValueSites.ValueSites.Ratio.q_pos : 0 < self.q
-  ObeliskPairing.ValueSites.ValueSites.Ratio.q_le_p : self.q ≤ self.p
-constructor:
-  ObeliskPairing.ValueSites.ValueSites.Ratio.mk (p q : Nat) (q_pos : 0 < q) (q_le_p : q ≤ p) :
-    ObeliskPairing.ValueSites.ValueSites.Ratio
--/
-#guard_msgs in
-#print ObeliskPairing.ValueSites.ValueSites.Ratio
-
-/--
-info: inductive ObeliskPairing.ValueSites.ValueSites.Gen : (ObeliskPairing.ValueSites.ValueSites.Site → Prop) →
-  ObeliskPairing.ValueSites.ValueSites.VOp → Prop
-number of parameters: 1
-constructors:
-ObeliskPairing.ValueSites.ValueSites.Gen.zero : ∀ {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop},
-  ObeliskPairing.ValueSites.ValueSites.Gen X ObeliskPairing.ValueSites.ValueSites.oZero
-ObeliskPairing.ValueSites.ValueSites.Gen.unit : ∀ {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop} (c a b : Nat),
-  X (c, a) → X (c, b) → ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.munit c a b)
-ObeliskPairing.ValueSites.ValueSites.Gen.add : ∀ {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
-  {f g : ObeliskPairing.ValueSites.ValueSites.VOp},
-  ObeliskPairing.ValueSites.ValueSites.Gen X f →
-    ObeliskPairing.ValueSites.ValueSites.Gen X g →
-      ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.oAdd f g)
-ObeliskPairing.ValueSites.ValueSites.Gen.neg : ∀ {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
-  {f : ObeliskPairing.ValueSites.ValueSites.VOp},
-  ObeliskPairing.ValueSites.ValueSites.Gen X f →
-    ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.oNeg f)
-ObeliskPairing.ValueSites.ValueSites.Gen.comp : ∀ {X : ObeliskPairing.ValueSites.ValueSites.Site → Prop}
-  {f g : ObeliskPairing.ValueSites.ValueSites.VOp},
-  ObeliskPairing.ValueSites.ValueSites.Gen X f →
-    ObeliskPairing.ValueSites.ValueSites.Gen X g →
-      ObeliskPairing.ValueSites.ValueSites.Gen X (ObeliskPairing.ValueSites.ValueSites.oComp f g)
--/
-#guard_msgs in
-#print ObeliskPairing.ValueSites.ValueSites.Gen

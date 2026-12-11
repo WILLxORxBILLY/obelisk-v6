@@ -177,3 +177,18 @@ info: ObeliskV6.Bridges.SeamClasses.realisation {V : Nat} (θ : Fin V × Fin V �
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.SeamClasses.realisation
+
+/--
+info: 'ObeliskV6.Bridges.SeamClasses.delta_prefix_eq_seam' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.SeamClasses.delta_prefix_eq_seam
+
+/--
+info: ObeliskV6.Bridges.SeamClasses.delta_prefix_eq_seam {V : Nat} (X : Nat → Bool) (i : Nat) (hi : i < V) (hi1 : i + 1 < V) :
+  ObeliskV6.Bridges.SeamClasses.δ (fun (v : Fin V) => ObeliskV6.Bridges.KramersWannierSeams.Z X (↑v : Nat))
+      (⟨i, hi⟩, ⟨i + 1, hi1⟩) =
+    X i
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.SeamClasses.delta_prefix_eq_seam

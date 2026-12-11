@@ -1,4 +1,5 @@
 import Mathlib
+import ObeliskV6.Bridges.Games.TwoPortGluing
 
 /-!
 # Games — the balanced point of two-port gluing is `√2 − 1`, the self-dual point of the duality
@@ -55,5 +56,10 @@ theorem half_bit : Real.logb 2 (1 + (Real.sqrt 2 - 1)) = 1 / 2 ∧
   refine ⟨by rw [hs, hl], ?_⟩
   rw [hs, Real.logb_div (by norm_num) (by positivity), Real.logb_self_eq_one (by norm_num), hl]
   norm_num
+
+/-- On rational correlations, `dualR` agrees with `Bridges.Games.TwoPortGluing.dual`. -/
+theorem dualR_rat (c : ℚ) :
+    dualR (c : ℝ) = ((ObeliskV6.Bridges.Games.TwoPortGluing.dual c : ℚ) : ℝ) := by
+  simp [dualR, ObeliskV6.Bridges.Games.TwoPortGluing.dual]
 
 end ObeliskV6.Analysis.Games.TwoPortGluingReal

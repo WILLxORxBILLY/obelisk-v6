@@ -1,11 +1,9 @@
 import ObeliskV6.Bridges.Ladder
 
-/-! # Guard entries for `ObeliskV6.Bridges.Ladder`. See `Guardrails.lean` for the rules. -/
-
 set_option pp.funBinderTypes true
 set_option pp.coercions.types true
 
-/-! ## ObeliskV6.Bridges.Ladder — `ObeliskV6/Bridges/Ladder.lean` -/
+/-! ## ObeliskV6.Bridges.Ladder — `core/ObeliskV6/Bridges/Ladder.lean` -/
 
 /--
 info: def ObeliskV6.Bridges.Ladder.xLab : ObeliskV6.Forms.CodePair.W :=
@@ -79,15 +77,8 @@ info: ObeliskV6.Bridges.Ladder.rung_rings :
 #check ObeliskV6.Bridges.Ladder.rung_rings
 
 /--
-info: structure ObeliskV6.Bridges.Ladder.M2 : Type
-number of parameters: 0
-fields:
-  ObeliskV6.Bridges.Ladder.M2.a : Int
-  ObeliskV6.Bridges.Ladder.M2.b : Int
-  ObeliskV6.Bridges.Ladder.M2.c : Int
-  ObeliskV6.Bridges.Ladder.M2.d : Int
-constructor:
-  ObeliskV6.Bridges.Ladder.M2.mk (a b c d : Int) : ObeliskV6.Bridges.Ladder.M2
+info: @[reducible] def ObeliskV6.Bridges.Ladder.M2 : Type :=
+ObeliskV6.Forms.HarmonicQuadruple.M2 Int
 -/
 #guard_msgs in
 #print ObeliskV6.Bridges.Ladder.M2
@@ -95,8 +86,7 @@ constructor:
 /--
 info: def ObeliskV6.Bridges.Ladder.mul : ObeliskV6.Bridges.Ladder.M2 →
   ObeliskV6.Bridges.Ladder.M2 → ObeliskV6.Bridges.Ladder.M2 :=
-fun (P Q : ObeliskV6.Bridges.Ladder.M2) =>
-  { a := P.a * Q.a + P.b * Q.c, b := P.a * Q.b + P.b * Q.d, c := P.c * Q.a + P.d * Q.c, d := P.c * Q.b + P.d * Q.d }
+fun (P Q : ObeliskV6.Bridges.Ladder.M2) => ObeliskV6.Forms.HarmonicQuadruple.M2.mul P Q
 -/
 #guard_msgs in
 #print ObeliskV6.Bridges.Ladder.mul
@@ -142,7 +132,7 @@ info: def ObeliskV6.Bridges.Ladder.zero2 : ObeliskV6.Bridges.Ladder.M2 :=
 
 /--
 info: def ObeliskV6.Bridges.Ladder.one2 : ObeliskV6.Bridges.Ladder.M2 :=
-{ a := 1, b := 0, c := 0, d := 1 }
+ObeliskV6.Forms.HarmonicQuadruple.M2.one
 -/
 #guard_msgs in
 #print ObeliskV6.Bridges.Ladder.one2

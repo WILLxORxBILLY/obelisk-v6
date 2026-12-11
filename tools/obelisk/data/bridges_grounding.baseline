@@ -1,0 +1,35 @@
+# Written by `python3 -m tools.obelisk unify --write`. Shrinking baseline: do not add rows.
+# Legacy Bridges modules reaching neither Obelisk.* nor >=2 sandwich layers.
+ObeliskV6.Bridges.BranchCharacters
+ObeliskV6.Bridges.ChannelMemory
+ObeliskV6.Bridges.CrossedJunction
+ObeliskV6.Bridges.FourStates
+ObeliskV6.Bridges.HubThreshold
+ObeliskV6.Bridges.Information.MemoryInvariant
+ObeliskV6.Bridges.Information.MemoryLadder
+ObeliskV6.Bridges.Information.OneBit
+ObeliskV6.Bridges.Information.OneBitHarmonic
+ObeliskV6.Bridges.Information.SeedClifford
+ObeliskV6.Bridges.Information.TestLadder
+ObeliskV6.Bridges.KleinBackgrounds
+ObeliskV6.Bridges.KummerAnomaly
+ObeliskV6.Bridges.LiftVariation
+ObeliskV6.Bridges.Majority
+ObeliskV6.Bridges.PairingCapLoops
+ObeliskV6.Bridges.PairingCapSurgery
+ObeliskV6.Bridges.PairingGram
+ObeliskV6.Bridges.PairingLoopSemantics
+ObeliskV6.Bridges.PlanarCode
+ObeliskV6.Bridges.QuaternionBoundaries
+ObeliskV6.Bridges.QuaternionClass
+ObeliskV6.Bridges.QuaternionDomainWall
+ObeliskV6.Bridges.QuaternionFieldAnomaly
+ObeliskV6.Bridges.QuaternionFourClass
+ObeliskV6.Bridges.QuaternionPartitionFunction
+ObeliskV6.Bridges.QuaternionSETBoundaries
+ObeliskV6.Bridges.QuaternionSandwich
+ObeliskV6.Bridges.QuaternionShaThree
+ObeliskV6.Bridges.QuaternionStateSpace
+ObeliskV6.Bridges.SymmetryDictionary
+ObeliskV6.Bridges.WilsonChoice
+ObeliskV6.Bridges.WilsonLift

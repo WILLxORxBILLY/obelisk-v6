@@ -1,51 +1,56 @@
 import Obelisk.Readings.Pairing.PauliInstance
 
-/-! # Guard entries for `Obelisk.Readings.Pairing.PauliInstance`. See `Guardrails.lean` for the rules. -/
-
 set_option pp.funBinderTypes true
 set_option pp.coercions.types true
 
-/-! ## `Obelisk/Readings/Pairing/PauliInstance.lean` -/
+/-! ## Obelisk.Readings.Pairing.PauliInstance — `core/Obelisk/Readings/Pairing/PauliInstance.lean` -/
 
 /--
-info: def ObeliskPairing.PauliInstance.LocalityInstance.nbhd : {S : Type} → (S → S → Prop) → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+info: @[reducible] def ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra : Type → Type → Type :=
+fun (S Op : Type) => Obelisk.Readings.Locality.LocalAlgebra S Op
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra
+
+/--
+info: @[reducible] def ObeliskPairing.PauliInstance.LocalityInstance.nbhd : {S : Type} →
+  (S → S → Prop) → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) => Obelisk.Readings.Locality.nbhd adj X
 -/
 #guard_msgs in
 #print ObeliskPairing.PauliInstance.LocalityInstance.nbhd
 
 /--
-info: def ObeliskPairing.PauliInstance.LocalityInstance.ball : {S : Type} → (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
-  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x
-    (ObeliskPairing.PauliInstance.LocalityInstance.ball._f adj) x_1
+info: @[reducible] def ObeliskPairing.PauliInstance.LocalityInstance.ball : {S : Type} →
+  (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
+fun {S : Type} (adj : S → S → Prop) => Obelisk.Readings.Locality.ball adj
 -/
 #guard_msgs in
 #print ObeliskPairing.PauliInstance.LocalityInstance.ball
 
 /--
-info: def ObeliskPairing.PauliInstance.LocalityInstance.IsLocal : {S : Type} → (S → S → Prop) → (S → Prop) → Prop :=
-fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+info: @[reducible] def ObeliskPairing.PauliInstance.LocalityInstance.IsLocal : {S : Type} →
+  (S → S → Prop) → (S → Prop) → Prop :=
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => Obelisk.Readings.Locality.IsLocal adj T
 -/
 #guard_msgs in
 #print ObeliskPairing.PauliInstance.LocalityInstance.IsLocal
 
 /--
-info: def ObeliskPairing.PauliInstance.LocalityInstance.ad : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.PauliInstance.LocalityInstance.ad : {S Op : Type} →
   ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
 fun {S Op : Type} (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op) (H : List (Op × (S → Prop)))
     (a : Op) =>
-  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+  Obelisk.Readings.Locality.ad A H a
 -/
 #guard_msgs in
 #print ObeliskPairing.PauliInstance.LocalityInstance.ad
 
 /--
-info: def ObeliskPairing.PauliInstance.LocalityInstance.adPow : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.PauliInstance.LocalityInstance.adPow : {S Op : Type} →
   ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op → List (Op × (S → Prop)) → Nat → Op → Op :=
-fun {S Op : Type} (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op) (H : List (Op × (S → Prop)))
-    (x : Nat) (x_1 : Op) =>
-  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x (ObeliskPairing.PauliInstance.LocalityInstance.adPow._f A H) x_1
+fun {S Op : Type} (A : ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op) (H : List (Op × (S → Prop))) =>
+  Obelisk.Readings.Locality.adPow A H
 -/
 #guard_msgs in
 #print ObeliskPairing.PauliInstance.LocalityInstance.adPow
@@ -273,6 +278,19 @@ fun (n x z x' z' : Nat) =>
 -/
 #guard_msgs in
 #print ObeliskPairing.PauliInstance.LocalityInstance.kap
+
+/--
+info: structure ObeliskPairing.PauliInstance.LocalityInstance.Op (n : Nat) : Type
+number of parameters: 1
+fields:
+  ObeliskPairing.PauliInstance.LocalityInstance.Op.coeff : Nat → Nat → Int
+  ObeliskPairing.PauliInstance.LocalityInstance.Op.inBox : ∀ (x z : Nat), self.coeff x z ≠ 0 → x < 2 ^ n ∧ z < 2 ^ n
+constructor:
+  ObeliskPairing.PauliInstance.LocalityInstance.Op.mk {n : Nat} (coeff : Nat → Nat → Int)
+    (inBox : ∀ (x z : Nat), coeff x z ≠ 0 → x < 2 ^ n ∧ z < 2 ^ n) : ObeliskPairing.PauliInstance.LocalityInstance.Op n
+-/
+#guard_msgs in
+#print ObeliskPairing.PauliInstance.LocalityInstance.Op
 
 /--
 info: 'ObeliskPairing.PauliInstance.LocalityInstance.Op.ext'' depends on axioms: [Quot.sound]
@@ -975,48 +993,3 @@ info: ObeliskPairing.PauliInstance.LocalityInstance.chain_crosses_at_m_plus_one 
 -/
 #guard_msgs in
 #check ObeliskPairing.PauliInstance.LocalityInstance.chain_crosses_at_m_plus_one
-
-/-! ## Obelisk.Readings.Pairing.PauliInstance — `Obelisk/Readings/Pairing/PauliInstance.lean` -/
-
-/--
-info: structure ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra (S Op : Type) : Type
-number of parameters: 2
-fields:
-  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra.zero : Op
-  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra.add : Op → Op → Op
-  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra.br : Op → Op → Op
-  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra.SuppIn : Op → (S → Prop) → Prop
-  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra.mono : ∀ {a : Op} {X Y : S → Prop},
-      self.SuppIn a X → (∀ (s : S), X s → Y s) → self.SuppIn a Y
-  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra.zero_supp : ∀ (X : S → Prop), self.SuppIn self.zero X
-  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra.add_supp : ∀ {a b : Op} {X : S → Prop},
-      self.SuppIn a X → self.SuppIn b X → self.SuppIn (self.add a b) X
-  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra.br_supp : ∀ {a b : Op} {X Y : S → Prop},
-      self.SuppIn a X → self.SuppIn b Y → self.SuppIn (self.br a b) fun (s : S) => X s ∨ Y s
-  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra.br_disjoint : ∀ {a b : Op} {X Y : S → Prop},
-      self.SuppIn a X → self.SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → self.br a b = self.zero
-constructor:
-  ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra.mk {S Op : Type} (zero : Op) (add br : Op → Op → Op)
-    (SuppIn : Op → (S → Prop) → Prop)
-    (mono : ∀ {a : Op} {X Y : S → Prop}, SuppIn a X → (∀ (s : S), X s → Y s) → SuppIn a Y)
-    (zero_supp : ∀ (X : S → Prop), SuppIn zero X)
-    (add_supp : ∀ {a b : Op} {X : S → Prop}, SuppIn a X → SuppIn b X → SuppIn (add a b) X)
-    (br_supp : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → SuppIn (br a b) fun (s : S) => X s ∨ Y s)
-    (br_disjoint : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → br a b = zero) :
-    ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra S Op
--/
-#guard_msgs in
-#print ObeliskPairing.PauliInstance.LocalityInstance.LocalAlgebra
-
-/--
-info: structure ObeliskPairing.PauliInstance.LocalityInstance.Op (n : Nat) : Type
-number of parameters: 1
-fields:
-  ObeliskPairing.PauliInstance.LocalityInstance.Op.coeff : Nat → Nat → Int
-  ObeliskPairing.PauliInstance.LocalityInstance.Op.inBox : ∀ (x z : Nat), self.coeff x z ≠ 0 → x < 2 ^ n ∧ z < 2 ^ n
-constructor:
-  ObeliskPairing.PauliInstance.LocalityInstance.Op.mk {n : Nat} (coeff : Nat → Nat → Int)
-    (inBox : ∀ (x z : Nat), coeff x z ≠ 0 → x < 2 ^ n ∧ z < 2 ^ n) : ObeliskPairing.PauliInstance.LocalityInstance.Op n
--/
-#guard_msgs in
-#print ObeliskPairing.PauliInstance.LocalityInstance.Op

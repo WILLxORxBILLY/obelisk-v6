@@ -83,7 +83,8 @@ Before a transport, observability, memory or holonomy statement about the grid `
   place and names that command.
 - To land a Lean file: `python3 -m tools.obelisk land <Module> --rebase`. It rebases on `origin/main`,
   adds the root import, builds, writes the guard entries and `WALL.md`, and runs the fast gate. Then
-  commit, then `python3 -m tools.obelisk push`.
+  commit, then `python3 -m tools.obelisk push`. `python3 -m tools.obelisk where <Module>` prints the
+  folder a module belongs in.
 - `push` lands on `main` only a commit on which the full check (`bash scripts/check.sh`, ending
   `check: ALL PASSED`) has passed. If none has passed on that commit, or `main` has moved, `push`
   rebases and runs the full check itself under its lock, so a landing needs no separate check

@@ -1,56 +1,58 @@
 import Obelisk.Readings.Pairing.LocalityCounterexamples
 
-/-! # Guard entries for `Obelisk.Readings.Pairing.LocalityCounterexamples`. See `Guardrails.lean` for the rules. -/
-
 set_option pp.funBinderTypes true
 set_option pp.coercions.types true
 
-/-! ## `Obelisk/Readings/Pairing/LocalityCounterexamples.lean` -/
+/-! ## Obelisk.Readings.Pairing.LocalityCounterexamples — `core/Obelisk/Readings/Pairing/LocalityCounterexamples.lean` -/
 
 /--
-info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.nbhd : {S : Type} →
+info: @[reducible] def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra : Type → Type → Type :=
+fun (S Op : Type) => Obelisk.Readings.Locality.LocalAlgebra S Op
+-/
+#guard_msgs in
+#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra
+
+/--
+info: @[reducible] def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.nbhd : {S : Type} →
   (S → S → Prop) → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (X : S → Prop) (s : S) => X s ∨ ∃ (t : S), X t ∧ adj t s
+fun {S : Type} (adj : S → S → Prop) (X : S → Prop) => Obelisk.Readings.Locality.nbhd adj X
 -/
 #guard_msgs in
 #print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.nbhd
 
 /--
-info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball : {S : Type} →
+info: @[reducible] def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball : {S : Type} →
   (S → S → Prop) → Nat → (S → Prop) → S → Prop :=
-fun {S : Type} (adj : S → S → Prop) (x : Nat) (x_1 : S → Prop) =>
-  Nat.brecOn (motive := fun (x : Nat) => (S → Prop) → S → Prop) x
-    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball._f adj) x_1
+fun {S : Type} (adj : S → S → Prop) => Obelisk.Readings.Locality.ball adj
 -/
 #guard_msgs in
 #print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ball
 
 /--
-info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal : {S : Type} →
+info: @[reducible] def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal : {S : Type} →
   (S → S → Prop) → (S → Prop) → Prop :=
-fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => ∀ (s t : S), T s → T t → s = t ∨ adj s t
+fun {S : Type} (adj : S → S → Prop) (T : S → Prop) => Obelisk.Readings.Locality.IsLocal adj T
 -/
 #guard_msgs in
 #print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.IsLocal
 
 /--
-info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad : {S Op : Type} →
   ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op → List (Op × (S → Prop)) → Op → Op :=
 fun {S Op : Type} (A : ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op)
     (H : List (Op × (S → Prop))) (a : Op) =>
-  List.foldr (fun (t : Op × (S → Prop)) (acc : Op) => A.add (A.br t.fst a) acc) A.zero H
+  Obelisk.Readings.Locality.ad A H a
 -/
 #guard_msgs in
 #print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.ad
 
 /--
-info: def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow : {S Op : Type} →
+info: @[reducible] def ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow : {S Op : Type} →
   ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op →
     List (Op × (S → Prop)) → Nat → Op → Op :=
 fun {S Op : Type} (A : ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op)
-    (H : List (Op × (S → Prop))) (x : Nat) (x_1 : Op) =>
-  Nat.brecOn (motive := fun (x : Nat) => Op → Op) x
-    (ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow._f A H) x_1
+    (H : List (Op × (S → Prop))) =>
+  Obelisk.Readings.Locality.adPow A H
 -/
 #guard_msgs in
 #print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.adPow
@@ -322,36 +324,3 @@ info: ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.triple_not_
 -/
 #guard_msgs in
 #check ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.triple_not_local
-
-/-! ## Obelisk.Readings.Pairing.LocalityCounterexamples — `Obelisk/Readings/Pairing/LocalityCounterexamples.lean` -/
-
-/--
-info: structure ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra (S Op : Type) : Type
-number of parameters: 2
-fields:
-  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra.zero : Op
-  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra.add : Op → Op → Op
-  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra.br : Op → Op → Op
-  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra.SuppIn : Op → (S → Prop) → Prop
-  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra.mono : ∀ {a : Op} {X Y : S → Prop},
-      self.SuppIn a X → (∀ (s : S), X s → Y s) → self.SuppIn a Y
-  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra.zero_supp : ∀ (X : S → Prop),
-      self.SuppIn self.zero X
-  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra.add_supp : ∀ {a b : Op} {X : S → Prop},
-      self.SuppIn a X → self.SuppIn b X → self.SuppIn (self.add a b) X
-  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra.br_supp : ∀ {a b : Op} {X Y : S → Prop},
-      self.SuppIn a X → self.SuppIn b Y → self.SuppIn (self.br a b) fun (s : S) => X s ∨ Y s
-  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra.br_disjoint : ∀ {a b : Op}
-      {X Y : S → Prop}, self.SuppIn a X → self.SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → self.br a b = self.zero
-constructor:
-  ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra.mk {S Op : Type} (zero : Op)
-    (add br : Op → Op → Op) (SuppIn : Op → (S → Prop) → Prop)
-    (mono : ∀ {a : Op} {X Y : S → Prop}, SuppIn a X → (∀ (s : S), X s → Y s) → SuppIn a Y)
-    (zero_supp : ∀ (X : S → Prop), SuppIn zero X)
-    (add_supp : ∀ {a b : Op} {X : S → Prop}, SuppIn a X → SuppIn b X → SuppIn (add a b) X)
-    (br_supp : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → SuppIn (br a b) fun (s : S) => X s ∨ Y s)
-    (br_disjoint : ∀ {a b : Op} {X Y : S → Prop}, SuppIn a X → SuppIn b Y → (∀ (s : S), ¬(X s ∧ Y s)) → br a b = zero) :
-    ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra S Op
--/
-#guard_msgs in
-#print ObeliskPairing.LocalityCounterexamples.LocalityCounterexamples.LocalAlgebra

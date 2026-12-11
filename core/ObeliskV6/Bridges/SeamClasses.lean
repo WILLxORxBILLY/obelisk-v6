@@ -1,7 +1,13 @@
+import ObeliskV6.Bridges.KramersWannierSeams
+
 /-!
 # Join: Kramers seams on a relational graph, and the binary holonomy that transgression supplies
 
-Lean core only, for any finite graph: vertices `Fin V`, and an edge list of endpoint pairs. Each
+Lean core only, for any finite graph: vertices `Fin V`, and an edge list of endpoint pairs.
+
+**The stated choice:** representing each half-edge by a Kramers pair of Majoranas with two binary
+edge signs `(z₀, z₁) ∈ ℤ/2 × ℤ/2`, exchanged by time reversal `T` and shifted simultaneously by
+local vertex gradings `z_i ↦ z_i + δg`. Each
 half-edge carries a Kramers pair of Majoranas. Each edge `e` carries two seam signs: `z₀(e)` for
 the pair `S_{e,0} = iγ_{v,e,0}γ_{w,e,0}`, and `z₁(e)` for `S_{e,1}`. Time reversal exchanges them:
 `T S_{e,0} T⁻¹ = S_{e,1}`. The local grading `P_v` at a vertex flips both signs on every incident
@@ -146,5 +152,13 @@ theorem odd_parity_obstructs (E : List (Fin V × Fin V)) (heven : ∀ v, deg E v
 theorem realisation (θ : Fin V × Fin V → Bool) :
     ∀ e, d ⟨θ, θ⟩ e = false ∧ (⟨θ, θ⟩ : Label V).z₀ e = θ e := by
   intro e; simp [d]
+
+/-- **Join to `Bridges.KramersWannierSeams`:** on adjacent vertices `(i, i + 1)` of a finite chain,
+the vertex coboundary `δ` applied to the prefix potential `KramersWannierSeams.Z X` recovers `X i`. -/
+theorem delta_prefix_eq_seam (X : Nat → Bool) (i : Nat) (hi : i < V) (hi1 : i + 1 < V) :
+    δ (fun v : Fin V => ObeliskV6.Bridges.KramersWannierSeams.Z X v.val) (⟨i, hi⟩, ⟨i + 1, hi1⟩) =
+      X i := by
+  simp only [δ]
+  exact (ObeliskV6.Bridges.KramersWannierSeams.seam_is_coboundary X i).symm
 
 end ObeliskV6.Bridges.SeamClasses

@@ -1,3 +1,4 @@
+import Obelisk.EndpointGains
 import ObeliskV6.Forms.PortCrossRatio
 
 /-!
@@ -6,6 +7,9 @@ import ObeliskV6.Forms.PortCrossRatio
 Lean core only. Rationals. A join of `Forms.PortCrossRatio` (two exterior elements `A = (P, Q)`,
 `B = (R, S)` given by their ports; `crossRatio P Q R S = [P,R][Q,S]/([P,S][Q,R])`) to the binary
 responses of information.
+
+**The stated choice:** along the axis of `X` (ports `both = [1:1]`, `neither = [−1:1]`), an axis
+coordinate `m` is read as the binary response `((1 + m)/2, (1 − m)/2)` with odds `(1 + m)/(1 − m)`.
 
 Proved:
 * `crossRatio_mul`: **along a fixed axis the cross-ratio multiplies.** With the pair `(a, b)`
@@ -60,5 +64,23 @@ theorem crossRatio_axis_degenerate (m : Rat) :
     crossRatio (pt 1) (pt (-1)) (pt m) (pt 1) = 0 ∧
       bracket (pt 1) (pt 1) * bracket (pt (-1)) (pt m) = 0 := by
   simp only [crossRatio, bracket, pt]; grind
+
+/-- `Forms.PortCrossRatio.crossRatio` is `Obelisk.endpointRatio` evaluated on the four brackets. -/
+theorem crossRatio_eq_endpointRatio (P Q R S : Rat × Rat) :
+    crossRatio P Q R S =
+      Obelisk.endpointRatio (bracket P R) (bracket P S) (bracket Q R) (bracket Q S) :=
+  rfl
+
+/-- Unknown nonzero direction scales cancel in `crossRatio` (`Obelisk.product_weight_cancels`). -/
+theorem crossRatio_scale_cancels (u v x y : Rat) (P Q R S : Rat × Rat)
+    (hu : u ≠ 0) (hv : v ≠ 0) (hx : x ≠ 0) (hy : y ≠ 0) :
+    crossRatio (u * P.1, u * P.2) (v * Q.1, v * Q.2) (x * R.1, x * R.2) (y * S.1, y * S.2) =
+      crossRatio P Q R S := by
+  have hbr : ∀ (c d : Rat) (A B : Rat × Rat),
+      bracket (c * A.1, c * A.2) (d * B.1, d * B.2) = c * bracket A B * d := by
+    intro c d A B; simp only [bracket]; grind
+  rw [crossRatio_eq_endpointRatio, crossRatio_eq_endpointRatio,
+    hbr u x P R, hbr u y P S, hbr v x Q R, hbr v y Q S]
+  exact Obelisk.product_weight_cancels u v x y _ _ _ _ hu hv hx hy
 
 end ObeliskV6.Bridges.Information.CrossRatioOdds

@@ -1,4 +1,5 @@
 import Mathlib
+import ObeliskV6.Analysis.Memory.CommonMemorySuff
 
 /-!
 # The common-three-state simulator of the four preparations under two gates
@@ -208,6 +209,94 @@ theorem optimum_needs_half (h : DesignOptimum) :
   have : (1 - 2 * l) * ε ≤ 0 := by linarith
   have hl2 := hD.2.2.2.2.2.2
   nlinarith
+
+
+/-- **Join to `CommonMemory` / `CommonMemorySuff`:** every exact three-state semigroup model
+`CommonMemorySuff.CommonModel a b l` yields an admissible `BoundaryMemory.Model` (via transposed
+row-stochastic gates and readout means `(W₁, W₂)`) with `err a b l M = 0`, so `dist a b l = 0`. -/
+theorem dist_eq_zero_of_commonModel (a b l : ℝ)
+    (hC : ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel a b l) :
+    (∃ M : Model, Admissible M ∧ err a b l M = 0) ∧ dist a b l = 0 := by
+  obtain ⟨W, U, V, -, hU, hV, hU0, hV0, hU1, hV1, hW, hprep⟩ := hC
+  have hprep_i : ∀ i : Fin 4, ∃ w : Fin 3 → ℝ, (∀ j, 0 ≤ w j) ∧ w 0 + w 1 + w 2 = 1 ∧
+      w 0 * W 1 0 + w 1 * W 1 1 + w 2 * W 1 2 = l * u i 0 ∧
+      w 0 * W 2 0 + w 1 * W 2 1 + w 2 * W 2 2 = l * u i 1 := by
+    intro i
+    apply hprep
+    fin_cases i <;> simp [u]
+  choose P hP0 hP1 hPx hPz using hprep_i
+  let M : Model :=
+    { P := P
+      U := fun j k => U k j
+      V := fun j k => V k j
+      Q := fun k c => if c = 0 then W 1 k else W 2 k }
+  have hAdm : Admissible M := by
+    refine ⟨⟨fun i j => hP0 i j, fun i => ?_⟩, ⟨fun j k => hU0 k j, fun j => ?_⟩,
+      ⟨fun j k => hV0 k j, fun j => ?_⟩, fun k c => ?_⟩
+    · simpa [Fin.sum_univ_three] using hP1 i
+    · simpa [M, Fin.sum_univ_three] using hU1 j
+    · simpa [M, Fin.sum_univ_three] using hV1 j
+    · fin_cases c <;> simp only [M, ↓reduceIte, Fin.one_eq_zero_iff, OfNat.ofNat_ne_zero]
+      · exact abs_le.mp (hW k).2.1
+      · exact abs_le.mp (hW k).2.2
+  have hUrow : ∀ i j, W i 0 * U 0 j + W i 1 * U 1 j + W i 2 * U 2 j =
+      (ObeliskV6.Analysis.Memory.CommonMemory.gateU a * W) i j := by
+    intro i j
+    have := congr_fun (congr_fun hU i) j
+    simpa [Matrix.mul_apply, Fin.sum_univ_three] using this
+  have hVrow : ∀ i j, W i 0 * V 0 j + W i 1 * V 1 j + W i 2 * V 2 j =
+      (ObeliskV6.Analysis.Memory.CommonMemory.gateV b * W) i j := by
+    intro i j
+    have := congr_fun (congr_fun hV i) j
+    simpa [Matrix.mul_apply, Fin.sum_univ_three] using this
+  have hpred : ∀ i g c, pred M i g c = target a b l i g c := by
+    intro i g c
+    simp only [pred, target]
+    congr 1; congr 1
+    have hpx := hPx i
+    have hpz := hPz i
+    fin_cases g <;> fin_cases c
+    · simp [M, gate, Ltarget, Fin.sum_univ_three, Fin.sum_univ_two]
+      linarith
+    · simp [M, gate, Ltarget, Fin.sum_univ_three, Fin.sum_univ_two]
+      linarith
+    · simp [M, gate, Ltarget, Fin.sum_univ_three, Fin.sum_univ_two]
+      have h0 := hUrow 1 0; have h1 := hUrow 1 1; have h2 := hUrow 1 2
+      simp [ObeliskV6.Analysis.Memory.CommonMemory.gateU, Matrix.mul_apply,
+        Fin.sum_univ_three] at h0 h1 h2
+      linear_combination P i 0 * h0 + P i 1 * h1 + P i 2 * h2 + a * hpx
+    · simp [M, gate, Ltarget, Fin.sum_univ_three, Fin.sum_univ_two]
+      have h0 := hUrow 2 0; have h1 := hUrow 2 1; have h2 := hUrow 2 2
+      simp [ObeliskV6.Analysis.Memory.CommonMemory.gateU, Matrix.mul_apply,
+        Fin.sum_univ_three] at h0 h1 h2
+      linear_combination P i 0 * h0 + P i 1 * h1 + P i 2 * h2 - a * hpz
+    · simp [M, gate, Ltarget, Fin.sum_univ_three, Fin.sum_univ_two]
+      have h0 := hVrow 1 0; have h1 := hVrow 1 1; have h2 := hVrow 1 2
+      simp [ObeliskV6.Analysis.Memory.CommonMemory.gateV, Matrix.mul_apply,
+        Fin.sum_univ_three] at h0 h1 h2
+      linear_combination P i 0 * h0 + P i 1 * h1 + P i 2 * h2 + b * hpz
+    · simp [M, gate, Ltarget, Fin.sum_univ_three, Fin.sum_univ_two]
+      have h0 := hVrow 2 0; have h1 := hVrow 2 1; have h2 := hVrow 2 2
+      simp [ObeliskV6.Analysis.Memory.CommonMemory.gateV, Matrix.mul_apply,
+        Fin.sum_univ_three] at h0 h1 h2
+      linear_combination P i 0 * h0 + P i 1 * h1 + P i 2 * h2 + b * hpx
+  have herr : err a b l M = 0 := by
+    apply le_antisymm _ (err_nonneg a b l M)
+    unfold err
+    apply Finset.sup'_le
+    intro z _
+    rw [hpred, sub_self, abs_zero]
+  have hdist : dist a b l = 0 :=
+    le_antisymm (herr ▸ dist_le a b l M hAdm) (dist_nonneg a b l)
+  exact ⟨⟨M, hAdm, herr⟩, hdist⟩
+
+/-- On the three-state region `a⁻² + b⁻² ≥ 4` (`0 < a, b ≤ 1`, `0 ≤ l ≤ 1/2`), the minimax design
+distance `dist a b l` vanishes. -/
+theorem dist_eq_zero_of_common_memory (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1)
+    (hb : 0 < b) (hb1 : b ≤ 1) (hl : 0 ≤ l) (hl1 : l ≤ 1 / 2)
+    (h4 : 4 ≤ 1 / a ^ 2 + 1 / b ^ 2) : dist a b l = 0 :=
+  (dist_eq_zero_of_commonModel a b l
+    (ObeliskV6.Analysis.Memory.CommonMemorySuff.common_memory_suff a b l ha ha1 hb hb1 hl hl1 h4)).2
 
 end
 

@@ -198,3 +198,40 @@ info: ObeliskV6.Analysis.Bethe.perm_eq_two_pow_mul_bethe.{u_1} {ι : Type u_1} [
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.Bethe.perm_eq_two_pow_mul_bethe
+
+/-! ## ObeliskV6.Analysis.BetheBlock — `ObeliskV6/Analysis/BetheBlock.lean` -/
+
+/--
+info: def ObeliskV6.Analysis.Bethe.blockMatrix : {Θ : Type} → Obelisk.Pt ℝ Θ → Matrix (Fin 2) (Fin 2) ℝ :=
+fun {Θ : Type} (pt : Obelisk.Pt ℝ Θ) => !![1 - pt.h, pt.r; pt.r, 1 - pt.h]
+-/
+#guard_msgs in
+#print ObeliskV6.Analysis.Bethe.blockMatrix
+
+/--
+info: 'ObeliskV6.Analysis.Bethe.permanent_blockMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Bethe.permanent_blockMatrix
+
+/--
+info: ObeliskV6.Analysis.Bethe.permanent_blockMatrix {Θ : Type} (pt : Obelisk.Pt ℝ Θ) :
+  (ObeliskV6.Analysis.Bethe.blockMatrix pt).permanent = Obelisk.Readings.Block.perm pt
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Bethe.permanent_blockMatrix
+
+/--
+info: 'ObeliskV6.Analysis.Bethe.isGreatest_blockMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Bethe.isGreatest_blockMatrix
+
+/--
+info: ObeliskV6.Analysis.Bethe.isGreatest_blockMatrix {Θ : Type} (pt : Obelisk.Pt ℝ Θ) (hr : 0 < pt.r) (hh : pt.h < 1) :
+  IsGreatest (ObeliskV6.Analysis.Bethe.betheSet (ObeliskV6.Analysis.Bethe.blockMatrix pt))
+      (Obelisk.Readings.Block.bethe pt) ∧
+    ObeliskV6.Analysis.Bethe.bethe (ObeliskV6.Analysis.Bethe.blockMatrix pt) = Obelisk.Readings.Block.bethe pt
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Bethe.isGreatest_blockMatrix

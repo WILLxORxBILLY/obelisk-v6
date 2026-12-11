@@ -1,8 +1,13 @@
+import Obelisk.Readings.Dynamics.MemoryCost
+
 /-!
 # A shared random bit and one message bit simulate the four-preparation table; four joint states
 # cross the cut
 
 Lean core only. Rationals.
+
+**The stated choice:** allowing sender and receiver one pre-shared uniform random bit `k` in
+addition to the one-bit message `m` (so four joint states `(k, m)` cross the cut).
 
 The four preparations `+X, −X, +Z, −Z` of the planar directions at full contrast and the two binary
 probes `X`, `Z`: a preparation in the probed direction answers its sign for sure; a preparation in
@@ -50,5 +55,13 @@ theorem joint_states : (∀ x : Bool × Bool, x ∈ crossing) ∧ crossing.lengt
   refine ⟨fun x => ?_, rfl⟩
   obtain ⟨a, b⟩ := x
   cases a <;> cases b <;> decide
+
+/-- Without a shared seed, two classical states cannot hold the four preparations at nonzero
+contrast (`Readings.Dynamics.MemoryCost.two_states_fail`), whereas `protocol_exact` and
+`joint_states` simulate the full-contrast table using four joint `(seed, message)` states. -/
+theorem unseeded_two_states_fail (r : Rat) (x z : Nat → Rat)
+    (P : Nat → Nat → Rat) :
+    ¬ Obelisk.Readings.Dynamics.MemoryCost.TurnModel 2 r (1 / 2) x z P :=
+  Obelisk.Readings.Dynamics.MemoryCost.two_states_fail r (1 / 2) (by grind) x z P
 
 end ObeliskV6.Bridges.Information.SharedSeed

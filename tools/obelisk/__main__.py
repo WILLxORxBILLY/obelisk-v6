@@ -8,7 +8,8 @@
   guardgen <Module> [...]          write guard entries into each module's own guard file
   packages                         toolchain files, option blocks and shared revisions of the packages
   paths --check | --write          tracked paths that documents and scripts name
-  vocab [--verbose]                count retired words in the prose (warning only)
+  unify [--check | --write]        spine connectivity, Bridges choice headers, canonical structures
+  vocab [--check | --write | --verbose]   retired words across prose and Lean module headers
   lowest                           modules in the Mathlib layer that reach no Mathlib (report only)
   closed [<words>] [--json]        the closed routes in OPEN.md; with words, those that hold them all
   closed --check                   fail if a closed route lacks its bold title
@@ -21,7 +22,7 @@
 """
 import os, sys
 
-from . import certs, closed, config, depgraph, gate, guardgen, land, lowest, names, packages, paths, port, push, sat, vocab, where
+from . import certs, closed, config, depgraph, gate, guardgen, land, lowest, names, packages, paths, port, push, sat, unify, vocab, where
 
 
 def main(argv):
@@ -37,7 +38,8 @@ def main(argv):
         "guardgen": lambda: guardgen.run(rest) if rest else 2,
         "packages": packages.check,
         "paths": lambda: paths.run(rest),
-        "vocab": lambda: vocab.run(verbose="--verbose" in rest),
+        "unify": lambda: unify.run(rest),
+        "vocab": lambda: vocab.run(rest),
         "lowest": lambda: lowest.run(rest),
         "closed": lambda: closed.run(rest),
         "names": lambda: names.run(rest),

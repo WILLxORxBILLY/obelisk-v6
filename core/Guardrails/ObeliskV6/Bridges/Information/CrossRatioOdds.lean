@@ -90,3 +90,41 @@ info: ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_axis_degenerate (m
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_axis_degenerate
+
+/-! ## ObeliskV6.Bridges.Information.CrossRatioOdds — `core/ObeliskV6/Bridges/Information/CrossRatioOdds.lean` -/
+
+/--
+info: 'ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_eq_endpointRatio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_eq_endpointRatio
+
+/--
+info: ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_eq_endpointRatio (P Q R S : Rat × Rat) :
+  ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S =
+    Obelisk.endpointRatio (ObeliskV6.Forms.HarmonicQuadruple.bracket P R)
+      (ObeliskV6.Forms.HarmonicQuadruple.bracket P S) (ObeliskV6.Forms.HarmonicQuadruple.bracket Q R)
+      (ObeliskV6.Forms.HarmonicQuadruple.bracket Q S)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_eq_endpointRatio
+
+/--
+info: 'ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_scale_cancels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_scale_cancels
+
+/--
+info: ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_scale_cancels (u v x y : Rat) (P Q R S : Rat × Rat) (hu : u ≠ 0)
+  (hv : v ≠ 0) (hx : x ≠ 0) (hy : y ≠ 0) :
+  ObeliskV6.Forms.PortCrossRatio.crossRatio (u * P.fst, u * P.snd) (v * Q.fst, v * Q.snd) (x * R.fst, x * R.snd)
+      (y * S.fst, y * S.snd) =
+    ObeliskV6.Forms.PortCrossRatio.crossRatio P Q R S
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.CrossRatioOdds.crossRatio_scale_cancels

@@ -28,16 +28,16 @@ permutation of the `2k` cells; it is the selected vacuum cell pair by cell pair,
 vacuum of all `2k` cells (`VacuumWords`: at three cells the only symmetric Lagrangian is a
 product).
 
-**What is not forced: the area of one cell.** With no metric put in, the area of a cut is a count
-of the faces it crosses, weighted by `Ω²`. Here `Ω` is the conformal factor, fixed by the cone
-field up to one overall constant (`Bridges.ConeField.potential_unique`). That
-constant is the unit of area. `cutArea u k = u·k` is that reading; `eta_mul_cutArea`: at
+**What is not forced: the area of one cell.** Reading (prose, not in Lean): with no metric put in,
+the area of a cut is a count of the faces it crosses, weighted by `Ω²`, where `Ω` is the conformal
+factor fixed up to one overall constant (`Bridges.ConeField.potential_unique`). That
+constant is the unit of area. `cutArea u k = u·k` is that declared reading; `eta_mul_cutArea`: at
 saturation `η·A = k log 2`, the entropy; `cutArea_rescale`: `A` scales by `c²`. `eta_def`: with `u > 0` the area of one crossing cell,
 `η = log 2 / u` per unit area at saturation. `eta_rescale`: rescaling the free constant by `c`
 multiplies `u` by `c²` and divides `η` by `c²`. Every positive `η` is reached
 (`eta_onto`), so no invariant fixes it.
 
-**Reading against `S = A/4ℓ_p²`.** In Jacobson's route the `¼` is automatic, not a prediction:
+**Reading against `S = A/4ℓ_p²` (prose, not in Lean).** In Jacobson's route the `¼` is automatic, not a prediction:
 `¼ = 2π/8π`, and `G` is defined by `η = 1/(4Għ)`. What matching `S = A/4ℓ_p²` gives here is the
 area of one crossing. One crossing cell (one bit) occupies `u = 4 log 2` Planck areas (`quarter_iff`),
 Bekenstein's area per bit; one crossing word (half a bit) occupies `2 log 2`. This is a consequence

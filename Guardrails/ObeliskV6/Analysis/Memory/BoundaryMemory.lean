@@ -320,3 +320,38 @@ info: ObeliskV6.Analysis.Memory.BoundaryMemory.optimum_needs_half
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.Memory.BoundaryMemory.optimum_needs_half
+
+/--
+info: 'ObeliskV6.Analysis.Memory.BoundaryMemory.dist_eq_zero_of_commonModel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Memory.BoundaryMemory.dist_eq_zero_of_commonModel
+
+/--
+info: ObeliskV6.Analysis.Memory.BoundaryMemory.dist_eq_zero_of_commonModel (a b l : ℝ)
+  (hC : ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel a b l) :
+  (∃ (M : ObeliskV6.Analysis.Memory.BoundaryMemory.Model),
+      ObeliskV6.Analysis.Memory.BoundaryMemory.Admissible M ∧
+        ObeliskV6.Analysis.Memory.BoundaryMemory.err a b l M = 0) ∧
+    ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l = 0
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Memory.BoundaryMemory.dist_eq_zero_of_commonModel
+
+/--
+info: 'ObeliskV6.Analysis.Memory.BoundaryMemory.dist_eq_zero_of_common_memory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Memory.BoundaryMemory.dist_eq_zero_of_common_memory
+
+/--
+info: ObeliskV6.Analysis.Memory.BoundaryMemory.dist_eq_zero_of_common_memory (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1)
+  (hb : 0 < b) (hb1 : b ≤ 1) (hl : 0 ≤ l) (hl1 : l ≤ 1 / 2) (h4 : 4 ≤ 1 / a ^ 2 + 1 / b ^ 2) :
+  ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l = 0
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Memory.BoundaryMemory.dist_eq_zero_of_common_memory
