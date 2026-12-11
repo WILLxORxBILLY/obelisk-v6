@@ -26,7 +26,9 @@ element" holds exactly when every nonnegative rational is a square; `rat_disagre
 `A = [[0, 3], [1, 0]]`, which has `A² = 3 > 0` and no rational port; `rat_S2_fails`: (S2) fails at
 `3`. So over `ℚ` the order is an extra datum and the squares are strictly finer; over a field
 obeying (S1)–(S3) (`ℝ`, the real algebraic numbers, the constructible reals) the order **is** the
-squares and adds nothing.
+squares and adds nothing to the port layer. (It does not make the first-order theory decidable: the
+constructible reals obey (S1)–(S3) and have an undecidable theory, Mazur–Rubin–Shlapentokh 2024;
+decidability of `ℝ` comes from real closure, Tarski.)
 
 So the invariants' "ordered commutative ring" can be replaced by "a field and three rules about its
 squares", with the same port structure, light cone (`J`) and diagonal. That a field whose squares

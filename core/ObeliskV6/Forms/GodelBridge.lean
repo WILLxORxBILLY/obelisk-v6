@@ -2,7 +2,7 @@ import ObeliskV6.Forms.SquareOrder
 import ObeliskV6.Forms.Incompleteness
 
 /-!
-# Forms — the bridge to Gödel: where the square classes outrun the sign, arithmetic appears
+# Forms — the bridge to Gödel: the Lawvere obstruction, square classes, and Robinson's form
 
 Lean core only. `ObeliskV6.Forms.Incompleteness` is the diagonal at the level of Lawvere: a change
 defeats every self-description exactly when the field has a non-square. That alone is **not**
@@ -44,9 +44,17 @@ incomplete. Over a real closed field the same language has a complete decidable 
 Poonen, Amer. J. Math. 131 (2009) 675–682 (∀∃); Koenigsmann, Ann. of Math. 183 (2016) 73–93 (∀).
 The formal syntax and provability predicate are not built here (core Lean); they are the next step.
 
-**Reading.** The Lawvere obstruction lives wherever a square root is missing; Gödel's lives where
-the square classes are more than the signs. Over `ℝ` there are two classes and no incompleteness;
-over `ℚ` there are infinitely many, and one quadratic form turns them into the integers.
+**Reading, and its limit.** The Lawvere obstruction lives wherever a square root is missing. Over
+`ℚ` Robinson's form turns the abundance of square classes (the Hilbert symbols at every prime,
+through Hasse–Minkowski) into the integers, and that is where Gödel enters. The number of square
+classes is **not** the dividing line: what makes `ℝ` decidable is real closure (roots of odd degree
+as well as square roots), not having two square classes. Fields with exactly two square classes,
+the signs, can be undecidable: the theory of Euclidean fields (exactly the fields of
+`SquareOrder`'s rules) is undecidable (M. Ziegler, *Einige unentscheidbare Körpertheorien*,
+Enseign. Math. 28 (1982) 269–280), and so is the field of constructible reals, the smallest
+Euclidean field (Mazur–Rubin–Shlapentokh, *Defining ℤ using unit groups*, Acta Arith. (2024),
+arXiv:2303.02521, answering Tarski's 1948 question). Conversely `ℚ_p` (four or eight classes) and
+pseudofinite fields are decidable (Ax–Kochen, Ershov, Ax).
 -/
 namespace ObeliskV6.Forms.GodelBridge
 
