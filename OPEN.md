@@ -1910,7 +1910,7 @@ Next:
   sum library in core.
 - The abelian-blind product formula Ш^n_τ(K × (ℤ/2)^k) ≅ Ш^n_τ(K) ⊕ ⨁ Ш₂^{n+1−d}(K)^{c_d}
   (exact computation, NOVELTY.md); the lower bound for Ш³(Q₈ × ℤ/2) is in
-  `Bridges.QuaternionShaThree`, the upper bound only computed.
+  `Bridges.QuaternionShaThree`, the upper bound in `Bridges.QuaternionShaExact`.
 - The pair-port decision procedure via Hasse–Minkowski (cited) to complete the decidability ladder
   above `PortDecide`.
 - Restating `Primitives.lean` over a field with square classes: needs Will's sign-off; `OneForm`
@@ -1977,9 +1977,12 @@ compared there).
 - next: prove `ComparisonH4` (Brown I.7) in the core package: build `ψ : B → P` from `σ` and the
   homotopy `id ≃ φψ` from the bar contraction, both equivariant, through degree 4; the chain
   formalism of `Cited.Comparison` (`evalP`, `evalB`, `dB_sB`) is already in place.
-- next: the exact Ш³ of Q₈ × ℤ/2. H³(G; ℚ/ℤ) = H⁴(G; ℤ) = ℤ/8 ⊕ (ℤ/2)³ (computed); the ℤ/8 (the Q₈
-  Euler class) is seen by ⟨i⟩; `QuaternionShaThree` gives Ш³ ⊇ (ℤ/2)³. Compute the restrictions to
-  ⟨i⟩ × ℤ/2, ⟨j⟩ × ℤ/2, ⟨k⟩ × ℤ/2 through a chain map from the resolution to the bar complex.
+- proved (`Bridges.QuaternionShaExact`, under `Cited.ComparisonThree`, Brown's comparison theorem in
+  degree 3): Ш³(Q₈ × ℤ/2) = (ℤ/2)³ exactly. On the resolution of `QuaternionResolution`,
+  H³(P; ℚ/ℤ) = (ℤ/2)³ ⊕ ℤ/8 is hit by [aaa]/2, [xaa]/2, [yaa]/2 and U, the Q₈ Euler class (a table of
+  eighths, pullback ⅛e₅), with [xxy]/2 = 4U. `sha_three_exact`: a 3-cocycle is a coboundary on every
+  abelian subgroup iff on ⟨i⟩ × ℤ/2 alone iff it is e₁[xxy]/2 + e₂[xaa]/2 + e₃[yaa]/2; U pairs to 3/4
+  with Σ[i|iᵖ|i] and [aaa]/2 to 1/2 with [a|a|a] + [a|1|a].
 - next: the swap makes Ω visible to abelian probes containing an odd element (research script
   `swap_partition.py`: the even order-4 classes 6 → 0); the full kernel of H⁴(Gt) → H⁴(G₊) is not
   computed, so Z = 19 is proved only on the explicit span.
