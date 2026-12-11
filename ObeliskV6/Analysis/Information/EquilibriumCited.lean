@@ -22,10 +22,26 @@ keeps and what it drops.
   `Δ_W` is the modular operator for `(R(W), Ω)` and `U_W(t)` is the unitary representation of the
   boosts which preserve `W`."
   *Scope.* The algebraic form of Bisognano–Wichmann (J. J. Bisognano and E. H. Wichmann, J. Math.
-  Phys. 16 (1975) 985–1007; 17 (1976) 303–321, the Wightman-field original). The modular group at
-  parameter `t` is the boost at rapidity `2πt`; the vacuum is KMS at inverse temperature `1` for
-  the modular group, hence at inverse temperature `2π` against the boost generator at unit
-  rapidity. That last step is the reading `ModularAtTwoPi` renders.
+  Phys. 16 (1975) 985–1007; 17 (1976) 303–321, the Wightman-field original, not opened here). What
+  is quoted is the identification of the modular unitaries with the boosts rescaled by `2π`. The
+  step from that identification to a Gibbs law at `2π` goes through the KMS property of the modular
+  group, whose sign depends on the convention for `Δ^{it}`; that step is not quoted from this paper.
+  The thermal sentence recorded is Jacobson's eq. (14) below.
+
+* **Brunetti–Guido–Longo, the positive-energy equivalence.** R. Brunetti, D. Guido and R. Longo,
+  "Modular localization and Wigner particles", arXiv:math-ph/0203021 (v2). Section 2: "`Λ_{W₁}` is
+  chosen as the (rescaled) boosts preserving `W₁`", the same matrix with entries `cosh(2πt)` and
+  `−sinh(2πt)`; "let `H_W` be the self-adjoint generator of `U(Λ_W(t))` and define `Δ_W := exp(H_W)`".
+  Theorem 3.2: "Let `K` be a standard space in the Hilbert space `H` and `U(a) = e^{iaH}` a
+  one-parameter group of unitaries on `H` satisfying `Δ^{it} U(a) Δ^{−it} = U(e^{∓2πt} a)` (3.1),
+  `J U(a) J = U(−a)` (3.2), where `J` and `Δ` are the modular conjugation and operator associated
+  with `K`. The following are equivalent: (i) `U(a)K ⊂ K` for `a ≥ 0`; (ii) `±H` is positive."
+  Theorem 3.4: "Let `U` be a (anti-)unitary representation of `P₊`, `W₁ ⊂ W₂` wedges. Then
+  `K_{W₁} ⊂ K_{W₂}` iff `U` is a positive energy representation."
+  *Scope.* One-particle (standard subspace) statements; the `2π` enters as the hypothesis (3.1), and
+  the conclusion is positivity ⇔ inclusion. Nothing in `ModularAtTwoPi` is stated from them; they
+  are recorded because they fix the inclusion once the period is granted, and fix nothing about
+  the period itself.
 
 * **Jacobson, entanglement equilibrium.** T. Jacobson, "Entanglement equilibrium and the Einstein
   equation", Phys. Rev. Lett. 116 (2016) 201101, arXiv:1505.04753 (v4). The hypothesis (MVEH):

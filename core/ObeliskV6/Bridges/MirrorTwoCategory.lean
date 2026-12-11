@@ -213,6 +213,21 @@ theorem pt_on_X :
       [one, iota Z].all fun d => pt a b c d == 0) = true := by
   decide
 
+/-- **`π̃` vanishes as a cochain on `⟨XZ⟩`**: the character `x` is `0` on `XZ`, so `ψ = 0`
+trivialises it there, and no 4-class is left on the line the swap fixes. -/
+theorem pt_on_XZ :
+    [one, iota (true, true)].all (fun a => [one, iota (true, true)].all fun b =>
+      [one, iota (true, true)].all fun c => [one, iota (true, true)].all fun d =>
+        pt a b c d == 0) = true := by
+  decide
+
+/-- **`⟨XZ⟩` is normal in `D₈`**: every element conjugates `XZ` to itself, while every odd
+element conjugates `X` to `Z` (`conj_odd`). So up to conjugacy in `D₈` the three lines of `K` are
+two classes, `{⟨X⟩, ⟨Z⟩}` and `{⟨XZ⟩}`. -/
+theorem XZ_central : allD.all (fun g =>
+    mul (mul g (iota (true, true))) (inv g) == iota (true, true)) = true := by
+  decide
+
 /-! ## The non-invertible mirror: gauging `⟨X⟩` in `D₈` -/
 
 def conj (g y : D) : D := mul (mul g y) (inv g)
