@@ -2188,6 +2188,19 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   `P`, commutes with `T` and has `U² = P`, `Uⁿ = P^⌊n/2⌋ U^(n mod 2)`. **Every** unitary with those
   properties squares to `P` (`transfer_sq_forced`). **Next:** the no-go for an abelian compensator
   on `ℂ² ⊗ K` for any multiplicity space `K` (the commutant argument).
+- **A closed gate field for the transfer: two central squares and eight dimensions**
+  (`Analysis.Junction.GateCochain`, branch-gaps item 88, FB 45). Asking the transfer `U` of
+  `Junction.Compensator` to be the product of an electric and a magnetic gate that commute and are
+  exchanged by time reversal (an abelian lift of `⟨e, m⟩`): the central kernel has rank at least 2
+  (`central_kernel_rank_two`; with one central parity the square of `f` vanishes,
+  `one_parity_not_enough`), and `ℤ/4 ⊕ ℤ/4` attains it (`two_squares_attain`). On the Fock space
+  `ℂ⁴` no such factorisation exists (`no_factorization_on_fock`: on the line `−1` of `U`, the two
+  gates have eigenvalues `λ` and `λ̄`, and `|λ|² ≠ −1`). On `ℂ⁴ ⊗ ℂ²`, with one two-state
+  reference, `E₀ = 1 ⊗ Q₊ + U ⊗ Q₋` and `M₀ = U ⊗ Q₊ + 1 ⊗ Q₋` commute, multiply to `U ⊗ 1`, are
+  exchanged by time reversal, have central squares whose product is `P ⊗ 1` and which keep
+  `P_A` and `P_B`, and `ℤ/4 ⊕ ℤ/4` acts faithfully (`gates_faithful`). **Next:** eight as the
+  minimum for any space carrying both parity sectors with these relations; the cochain statement
+  (the closed field `d(m̂ τ̂)` and the criterion `Sq¹ν ∈ b ⌣ H³` for a binary response to lift).
   **Next:** the Pin⁺ 3-manifold with `w₁ = α` whose fundamental class is the twisted cycle; cite
   `H⁴(Q₈; ℤ) ≅ ℤ/8`; the order-4 class `ξ` with `2ξ` this class; the `3+1`-dimensional analogue in
   `H⁴(G; U(1))` as a fusion 2-category datum.
