@@ -4,7 +4,13 @@ import ObeliskV6.Bridges.PortTransport
 # Bridges — the game and the holonomy turn the same way on a triangle
 
 Lean core only. Join of the games triple number (C55) and the cell transport (C67). A transport squared is minus the product of the two agents' reflections (`transport_sq`: T² = −R_bc R_ab), so tr(R_X R_Y) = −2 for agents sharing a port gives both the triple number −8 and the quarter turn. The triangle holonomy is a combination of its three agents (`triangle_span`: 2H = 2R_ab + R_bc + R_ca), and `triangle_sense`: ω · [a, H a] = −8([a,b][c,a])², so the definite form v ↦ [v, Hv] has the sign of −ω: the rock–paper–scissors direction of the game is the rotation direction of the holonomy. The game is zero on chordless cycles of length ≥ 4, where the transport is a quarter turn (odd) or a boost by the alternating bracket product (even), `CycleHolonomy`.
--/
+
+**Relation to what is proved.** `PortTransport.star_triangle_games` already pairs the two facts
+side by side (a star is flat with triple number `0`; a triangle has `H² = −1` with triple number
+`−8[a,b][b,c][c,a]`). This module joins them: the two constants have one source
+(`transport_sq`), the holonomy is a combination of the three agents (`triangle_span`), and the
+sign of the triple number is the sense of the quarter turn (`triangle_sense`). Longer cycles:
+`CycleHolonomy`. -/
 namespace ObeliskV6.Bridges.TriangleSense
 open Obelisk.ExteriorField Obelisk.Games ObeliskV6.Bridges.PortTransport
 

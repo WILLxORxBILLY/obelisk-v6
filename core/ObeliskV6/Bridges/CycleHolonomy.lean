@@ -4,7 +4,21 @@ import ObeliskV6.Bridges.PortTransport
 # Bridges — the holonomy of transport around any cycle of cells
 
 Lean core only. Join: the cell transport of `ObeliskV6.Bridges.PortTransport` around a closed walk of k cells, ports `P 0, …, P k`. Odd k: the holonomy swaps the two ports of the first cell and squares to −1 (a quarter turn, whatever the ports). Even k: it keeps both ports, scaling them by c and 1/c, with c the alternating product of consecutive brackets μ = ∏ [p_i, p_{i+1}]^{(−1)^i}; so tr H = ±(μ + 1/μ), and the cycle is flat (H = ±1) exactly when μ = ±1, the Coxeter frieze closure (k = 4: `square_trace`, `square_flat`). The alternating product is the face weight of bipartite dimer models (Goncharov–Kenyon) and μ = −1 is frieze closure (Conway–Coxeter 1973; Morier-Genoud–Ovsienko–Tabachnikov 2012); the parity-plus-one-invariant description of corner-parabolic holonomy was not found. Exact certificate: 3000 random rational cycles, k = 3 … 9.
--/
+
+**How this extends what is already proved.** `PortTransport` has the trichotomy for three shapes:
+a star is flat (`star_flat`), a triangle is a quarter turn (`triangle_sq`, `triangle_flips`), a
+square has `tr H = −(x + 1/x)` and is flat exactly at the harmonic quadruple (`square_trace`,
+`square_flat_iff`). Here `holN` is the composite of any number of corners, and
+`triangle_is_cycle`, `square_is_cycle` identify `PortTransport`'s triangle and square holonomies as
+its three- and four-corner cases; `odd_cycle` and `even_cycle` give every length: the triangle's
+quarter turn is the odd case, the square's trace the even case with one invariant per even cycle
+(the alternating bracket product; for `k = 4` it is `−1/x`, `square_trace`). A star is not a
+cycle of distinct cells and stays `star_flat`. `SignedCycle` reaches the same quarter turn from
+the other side: saturating a signed cycle of `n` ports gives the angle `π/n` and closes with `−1`
+(`SignedCycleHolonomy.cycle_closes_triangle`, `cycle_closes_square`, `dualities_flat_square`); there
+the cycle is of ports read in sequence and the angle comes from saturation, here it is of cells
+and the transport keeps the bracket; the two meet at `n = 3, 4`, where the saturated cycle's `−1`
+is the odd quarter turn squared and the harmonic flat square. What is new here is every `k`. -/
 namespace ObeliskV6.Bridges.CycleHolonomy
 open Obelisk.ExteriorField ObeliskV6.Bridges.PortTransport
 
@@ -129,6 +143,23 @@ theorem even_cycle (P : Nat → Port α) (hP : ∀ i, bracket (P i) (P (i + 1)) 
   have hinv : bracket (P 0) (P 1) * (bracket (P 0) (P 1))⁻¹ = 1 :=
     Lean.Grind.Field.mul_inv_cancel (hP 0)
   grind
+
+/-! ## The existing cases are the first members -/
+
+/-- Three ports read cyclically. -/
+def cyc3 (a b c : Port α) (i : Nat) : Port α := if i % 3 = 0 then a else if i % 3 = 1 then b else c
+
+/-- Four ports read cyclically. -/
+def cyc4 (a b c d : Port α) (i : Nat) : Port α :=
+  if i % 4 = 0 then a else if i % 4 = 1 then b else if i % 4 = 2 then c else d
+
+/-- **`PortTransport`'s triangle holonomy is the three-corner case.** -/
+theorem triangle_is_cycle (a b c v : Port α) : holN (cyc3 a b c) 3 v = triangleHol a b c v := by
+  simp [holN, triangleHol, cyc3]
+
+/-- **`PortTransport`'s square holonomy is the four-corner case.** -/
+theorem square_is_cycle (a b c d v : Port α) : holN (cyc4 a b c d) 4 v = squareHol a b c d v := by
+  simp [holN, squareHol, cyc4]
 
 end ObeliskV6.Bridges.CycleHolonomy
 
