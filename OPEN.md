@@ -6,6 +6,21 @@ Obelisk is a metric-free model of the boundary between two fields, built as the 
 the invariants, the emergent boundary and the sandwich data. Each item names the module whose header
 says the same.
 
+## Unification: joins between the ten work areas
+
+Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pairs.
+
+* `Bridges.ConeBoundaryGroup`. The cone's extension (`emul (beta (true, true))`) is sent to the
+  nappe-zero factor of the boundary group `Q₈ × ℤ/2` by `toQ`, `(s, a) ↦ (−1)^s i^{a₂} j^{a₁}`.
+  `toQ_hom` and `cone_q8_hom` are the homomorphism, `toQ_injective` and `q8_factor` the bijection
+  onto `{g | aa g = 0}`, `cone_lift_reads` and `lift_compatible` the same map read off
+  `coneLift`. `reflections_are_words`: the lifts of `X`, `Z`, `XZ` are `i`, `j`, `k`, and the
+  word matrices are the traceless elements `tX`, `tZ`, `tXZ`. `characters_on_reflections`: the
+  abelianization of those lifts is `(1,0,0)`, `(0,1,0)`, `(1,1,0)`, and the squares of the three
+  words are `+1`, `+1`, `−1`. `q8_invariant_characters`: the four characters that ignore the nappe,
+  on a cone element `(s, a)`, are the bits `p a₂ + q a₁`.
+  Next: the port-count of a matrix and the square class of its traceless part.
+
 ## Between the invariants and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion
   ring) with an object of `Obelisk/` without a declared choice. There are 87 Bridges modules, under

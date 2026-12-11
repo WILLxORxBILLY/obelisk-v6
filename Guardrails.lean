@@ -275,6 +275,7 @@ import Guardrails.ObeliskV6.Bridges.CausalCommutator
 import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.ChartForced
 import Guardrails.ObeliskV6.Bridges.ClassicalCrossing
+import Guardrails.ObeliskV6.Bridges.ConeBoundaryGroup
 import Guardrails.ObeliskV6.Bridges.ConeField
 import Guardrails.ObeliskV6.Bridges.ConeSign
 import Guardrails.ObeliskV6.Bridges.CrossedJunction

@@ -345,3 +345,4 @@ import ObeliskV6.Bridges.LosslessHolonomy
 import ObeliskV6.Bridges.HilbertCross
 import ObeliskV6.Bridges.ShadowReturn
 import ObeliskV6.Bridges.OddSector
+import ObeliskV6.Bridges.ConeBoundaryGroup

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7045 theorems, 4006 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7057 theorems, 4009 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2844 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2856 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -44670,6 +44670,145 @@ Definitions locked: `meet`, `twist`, `swapT`.
         ObeliskV6.Bridges.OddSector.meet ObeliskV6.Bridges.MirrorTwoCategory.d8X
             ObeliskV6.Bridges.MirrorExtension.mirror =
           [ObeliskV6.Bridges.MirrorExtension.one]
+  ```
+
+### ObeliskV6.Bridges.ConeBoundaryGroup
+`core/ObeliskV6/Bridges/ConeBoundaryGroup.lean`
+Definitions locked: `toQ`, `ofBlade`, `ratMat`.
+- `ObeliskV6.Bridges.ConeBoundaryGroup.toQ_hom` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.toQ_hom (s a1 a2 t b1 b2 : Bool) :
+    ObeliskV6.Bridges.QuaternionClass.mul (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, a1, a2))
+        (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, b1, b2)) =
+      ObeliskV6.Bridges.ConeBoundaryGroup.toQ
+        (ObeliskV6.Bridges.RefinementTable.emul (ObeliskV6.Bridges.RefinementTable.beta (true, true)) (s, a1, a2)
+          (t, b1, b2))
+  ```
+- `ObeliskV6.Bridges.ConeBoundaryGroup.toQ_injective` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.toQ_injective (s a1 a2 t b1 b2 : Bool) :
+    ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, a1, a2) = ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, b1, b2) ↔
+      s = t ∧ a1 = b1 ∧ a2 = b2
+  ```
+- `ObeliskV6.Bridges.ConeBoundaryGroup.q8_factor` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.q8_factor (g : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.QuaternionFourClass.aa g = 0 ↔
+      ∃ (s : Bool),
+        ∃ (a1 : Bool),
+          ∃ (a2 : Bool), ObeliskV6.Bridges.QuaternionFourClass.ι (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, a1, a2)) = g
+  ```
+- `ObeliskV6.Bridges.ConeBoundaryGroup.cone_q8_hom` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.cone_q8_hom (s a1 a2 t b1 b2 : Bool) :
+    ObeliskV6.Bridges.QuaternionFourClass.gmul
+        (ObeliskV6.Bridges.QuaternionFourClass.ι (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, a1, a2)))
+        (ObeliskV6.Bridges.QuaternionFourClass.ι (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, b1, b2))) =
+      ObeliskV6.Bridges.QuaternionFourClass.ι
+        (ObeliskV6.Bridges.ConeBoundaryGroup.toQ
+          (ObeliskV6.Bridges.RefinementTable.emul (ObeliskV6.Bridges.RefinementTable.beta (true, true)) (s, a1, a2)
+            (t, b1, b2)))
+  ```
+- `ObeliskV6.Bridges.ConeBoundaryGroup.cone_lift_reads` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.cone_lift_reads (s a1 a2 : Bool) :
+    ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade (ObeliskV6.Bridges.RefinementTable.coneLift (s, a1, a2)) =
+      ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, a1, a2)
+  ```
+- `ObeliskV6.Bridges.ConeBoundaryGroup.lift_compatible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.lift_compatible (s a1 a2 t b1 b2 : Bool) :
+    ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade
+        (ObeliskV6.Bridges.RefinementTable.coneLift
+          (ObeliskV6.Bridges.RefinementTable.emul (ObeliskV6.Bridges.RefinementTable.beta (true, true)) (s, a1, a2)
+            (t, b1, b2))) =
+      ObeliskV6.Bridges.QuaternionClass.mul
+        (ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade (ObeliskV6.Bridges.RefinementTable.coneLift (s, a1, a2)))
+        (ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade (ObeliskV6.Bridges.RefinementTable.coneLift (t, b1, b2)))
+  ```
+- `ObeliskV6.Bridges.ConeBoundaryGroup.word_matrix_X` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.word_matrix_X :
+    ObeliskV6.Bridges.ConeBoundaryGroup.ratMat
+        (ObeliskV6.Bridges.SignedWords.W ObeliskV6.Bridges.RefinementTable.gX).matrix =
+      ObeliskV6.Bridges.SpinBoundary.tX.matrix
+  ```
+- `ObeliskV6.Bridges.ConeBoundaryGroup.word_matrix_Z` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.word_matrix_Z :
+    ObeliskV6.Bridges.ConeBoundaryGroup.ratMat
+        (ObeliskV6.Bridges.SignedWords.W ObeliskV6.Bridges.RefinementTable.gZ).matrix =
+      ObeliskV6.Bridges.SpinBoundary.tZ.matrix
+  ```
+- `ObeliskV6.Bridges.ConeBoundaryGroup.word_matrix_XZ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.word_matrix_XZ :
+    ObeliskV6.Bridges.ConeBoundaryGroup.ratMat
+        (ObeliskV6.Bridges.SignedWords.W ObeliskV6.Bridges.RefinementTable.gXZ).matrix =
+      ObeliskV6.Bridges.SpinBoundary.tXZ.matrix
+  ```
+- `ObeliskV6.Bridges.ConeBoundaryGroup.reflections_are_words` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.reflections_are_words :
+    ObeliskV6.Bridges.QuaternionFourClass.ι
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, ObeliskV6.Bridges.RefinementTable.gX)) =
+        1 ∧
+      ObeliskV6.Bridges.ConeBoundaryGroup.ratMat
+            (ObeliskV6.Bridges.SignedWords.W ObeliskV6.Bridges.RefinementTable.gX).matrix =
+          ObeliskV6.Bridges.SpinBoundary.tX.matrix ∧
+        ObeliskV6.Bridges.QuaternionFourClass.ι
+              (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, ObeliskV6.Bridges.RefinementTable.gZ)) =
+            2 ∧
+          ObeliskV6.Bridges.ConeBoundaryGroup.ratMat
+                (ObeliskV6.Bridges.SignedWords.W ObeliskV6.Bridges.RefinementTable.gZ).matrix =
+              ObeliskV6.Bridges.SpinBoundary.tZ.matrix ∧
+            ObeliskV6.Bridges.QuaternionFourClass.ι
+                  (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, ObeliskV6.Bridges.RefinementTable.gXZ)) =
+                3 ∧
+              ObeliskV6.Bridges.ConeBoundaryGroup.ratMat
+                  (ObeliskV6.Bridges.SignedWords.W ObeliskV6.Bridges.RefinementTable.gXZ).matrix =
+                ObeliskV6.Bridges.SpinBoundary.tXZ.matrix
+  ```
+- `ObeliskV6.Bridges.ConeBoundaryGroup.characters_on_reflections` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.characters_on_reflections :
+    ObeliskV6.Bridges.BoundaryCharacters.ab
+          (ObeliskV6.Bridges.QuaternionFourClass.ι
+            (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, ObeliskV6.Bridges.RefinementTable.gX))) =
+        (true, false, false) ∧
+      ObeliskV6.Bridges.SpinBoundary.tX.sq = 1 ∧
+        ObeliskV6.Bridges.BoundaryCharacters.ab
+              (ObeliskV6.Bridges.QuaternionFourClass.ι
+                (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, ObeliskV6.Bridges.RefinementTable.gZ))) =
+            (false, true, false) ∧
+          ObeliskV6.Bridges.SpinBoundary.tZ.sq = 1 ∧
+            ObeliskV6.Bridges.BoundaryCharacters.ab
+                  (ObeliskV6.Bridges.QuaternionFourClass.ι
+                    (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, ObeliskV6.Bridges.RefinementTable.gXZ))) =
+                (true, true, false) ∧
+              ObeliskV6.Bridges.SpinBoundary.tXZ.sq = -1
+  ```
+- `ObeliskV6.Bridges.ConeBoundaryGroup.q8_invariant_characters` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeBoundaryGroup.q8_invariant_characters (p q s a1 a2 : Bool) :
+    (ObeliskV6.Bridges.BoundaryCharacters.IsChar fun (g : ObeliskV6.Bridges.QuaternionFourClass.G) =>
+        ObeliskV6.Bridges.BoundaryCharacters.dot3 (p, q, false) (ObeliskV6.Bridges.BoundaryCharacters.ab g)) ∧
+      ObeliskV6.Bridges.BoundaryCharacters.dot3 (p, q, false)
+          (ObeliskV6.Bridges.BoundaryCharacters.ab
+            (ObeliskV6.Bridges.QuaternionFourClass.ι (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, a1, a2)))) =
+        (p && a2 ^^ q && a1)
   ```
 
 ## Analysis
