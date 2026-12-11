@@ -246,6 +246,13 @@ import Guardrails.ObeliskV6.Analysis.Substrate.Harmonic
 import Guardrails.ObeliskV6.Analysis.Substrate.HarmonicAgree
 import Guardrails.ObeliskV6.Analysis.Substrate.Metric
 import Guardrails.ObeliskV6.Analysis.Substrate.Necessity
+import Guardrails.ObeliskV6.Analysis.Substrate.OperationalAffine
+import Guardrails.ObeliskV6.Analysis.Substrate.OperationalAffineModel
+import Guardrails.ObeliskV6.Analysis.Substrate.OperationalInterior
+import Guardrails.ObeliskV6.Analysis.Substrate.OperationalModel
+import Guardrails.ObeliskV6.Analysis.Substrate.OperationalPairing
+import Guardrails.ObeliskV6.Analysis.Substrate.OperationalReconstruction
+import Guardrails.ObeliskV6.Analysis.Substrate.OperationalWitness
 import Guardrails.ObeliskV6.Analysis.Substrate.PairingClifford
 import Guardrails.ObeliskV6.Analysis.Substrate.PairingGramJoin
 import Guardrails.ObeliskV6.Analysis.Substrate.PairingHalfTurn
@@ -258,6 +265,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.Polarity
 import Guardrails.ObeliskV6.Analysis.Substrate.PrimitivesBridge
 import Guardrails.ObeliskV6.Analysis.Substrate.Quadratic
 import Guardrails.ObeliskV6.Analysis.Substrate.QueryBudget
+import Guardrails.ObeliskV6.Analysis.Substrate.ReciprocalQuadratic
 import Guardrails.ObeliskV6.Analysis.Substrate.RevolutionVolumes
 import Guardrails.ObeliskV6.Analysis.Substrate.Setpoints
 import Guardrails.ObeliskV6.Analysis.Substrate.Spectral
@@ -441,6 +449,7 @@ import Guardrails.ObeliskV6.Cocycles.SpinRing
 import Guardrails.ObeliskV6.Cocycles.SymmetricZ2
 import Guardrails.ObeliskV6.Cocycles.Z2xZ2
 import Guardrails.ObeliskV6.Cocycles.Z3
+import Guardrails.ObeliskV6.Forms.AdaptiveProtocol
 import Guardrails.ObeliskV6.Forms.Bilinear
 import Guardrails.ObeliskV6.Forms.BinaryForm
 import Guardrails.ObeliskV6.Forms.BoundaryResponse
