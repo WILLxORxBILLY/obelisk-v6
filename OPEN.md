@@ -1780,6 +1780,31 @@ flat connections, removes the 24 with image Q₈).
   `swap_partition.py`: the even order-4 classes 6 → 0); the full kernel of H⁴(Gt) → H⁴(G₊) is not
   computed, so Z = 19 is proved only on the explicit span.
 
+## Referee corrections pending
+
+Module headers or commit messages that claim more than the Lean proves. Each is a doc-comment fix;
+the theorems stand. (The corrections to `ExteriorCover`, `BranchCharacters`, `TunnellingHolonomy`
+and `CentralRank` are already made.)
+- `TwoPortGluing`: "gluing along two ports creates exactly one bit" holds by definition (`opRatio`
+  and `specRatio` are defined, not derived), and `dual_selfdual_iff`, `balanced_iff` are empty over
+  ℚ. Say "gluing at `m` vertices adds `m − 1` cycles"; state the iffs over ℝ with `c = √2 − 1`, or
+  drop them.
+- `PortTransport` header: a loop of cells is flat iff the triple number vanishes for three cells
+  only; longer loops carry curvature (`square_trace`, `square_flat_iff`).
+- `QuaternionClass` header: uniqueness, "no untwisted class" and "the cycle is the fundamental class
+  of `S³/Q₈`" are computed outside Lean; mark them so.
+- `PortRecords`: "for every fixed run", not "adaptive settings"; "only channel" is the hypothesis of
+  `port_choice`, not its conclusion.
+- `SignedCycle`: credit Fritz 2010 (temporal CHSH) and Budroni–Emary 2014 (Leggett–Garg `3/2`) for
+  the sequential reading.
+- `EntanglementEquilibrium`: `N` is a continuous variation; `MaxVacuumEntanglement` is equivalent
+  to the conclusion through `equilibrium_iff`.
+- `RenyiFactor`: the entropy statement is for integer orders `α ≥ 2`.
+- `SuperBimodule`: Lean proves at least four marks; "eight is the least" is prose.
+- `Incompleteness`, `GodelBridge`: not an incompleteness theorem; Robinson's converse is cited.
+- `QuaternionFourClass`: "not Morita equivalent to `2Vect_G`"; `centres_differ` is under
+  Décoppet's conjecture.
+
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule
