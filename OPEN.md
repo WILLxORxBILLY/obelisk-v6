@@ -2174,6 +2174,20 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   nonzero and invisible to every abelian subgroup; with the twist by `α` exactly one is, and it is
   this class. On the boundary: every abelian subgroup of the symmetry can be gauged and the whole
   group cannot, and only a non-commuting configuration detects the anomaly.
+- **The junction between the two boundaries carries the compensator, and Kramers forces `U² = P`**
+  (`Analysis.Junction.Compensator`, branch-gaps item 87, FB 44). On the four-junction return space
+  `Hom(I_e, D̄ D D̄ D)` (dimension 2), the two endpoint absorptions anticommute
+  (`absorb_anticomm`), and no rescaling removes the sign (`absorb_rephase`). The two boundary charge
+  groups together are blind to the channel (`both_boundaries_blind`). The 45° rotation
+  `Q = (1 + XZ)/√2` has `Q² = f`, `H Q H = −Q f` (the compensating law `q ↦ q f`), and `X Q X = Q⁻¹`
+  (dihedral of order 8). `X Q = H`, and `±H` is the only exchange-invariant symmetric involution
+  with channel value 1 (`invariant_detector_unique`). One q-type endpoint cannot carry `T² = P`
+  (`single_qtype_obstruction`), and one Majorana Kramers pair reverses its own parity
+  (`kramers_pair_reverses_parity`). On two complementary pairs (`ℂ⁴`, Jordan–Wigner),
+  `T² = P` (`T_sq`), and the transfer `U = B₁(P₊ − iP₋)` reverses both relative parities, keeps
+  `P`, commutes with `T` and has `U² = P`, `Uⁿ = P^⌊n/2⌋ U^(n mod 2)`. **Every** unitary with those
+  properties squares to `P` (`transfer_sq_forced`). **Next:** the no-go for an abelian compensator
+  on `ℂ² ⊗ K` for any multiplicity space `K` (the commutant argument).
   **Next:** the Pin⁺ 3-manifold with `w₁ = α` whose fundamental class is the twisted cycle; cite
   `H⁴(Q₈; ℤ) ≅ ℤ/8`; the order-4 class `ξ` with `2ξ` this class; the `3+1`-dimensional analogue in
   `H⁴(G; U(1))` as a fusion 2-category datum.
