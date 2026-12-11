@@ -1119,7 +1119,29 @@ every `k ≤ m`. Numerical: every local maximisation found (`m = 4, 5, 6, 8, 10,
 Three-state necessity at every angle reduces to a finite statement: CommonMemory's reduction gives
 `P, Q` in the regular triangle with `Gram(P, Q) − Gram(ae₁, be₂)` positive semidefinite, and this
 condition reproduces `a_3(m)` wherever it was tested. Geometric reading: `𝓘 = 4·dist(0, line(ae₁,
-be₂))²`. Next: prove that reduction is sharp, then `k ≥ 4`.
+be₂))²`.
+Necessity splits into two lemmas. Every numerical optimum is regular and contact-saturated: each
+reflection sends vertex `j` onto edge `c − j` (and `c′ − j`), with shift `c′ − c = 0` on the index
+side and `1` on the bisector side.
+- Proved (L2 at the index placement,
+  `Analysis.Information.MemoryContact.index_contact_regular`): if both damped reflections
+  `v ↦ a·v̄` and `v ↦ a·ω·v̄` send vertex `c − i` onto edge `i` for every `i` (`IndexContact`, the
+  edges given by polar points), the polygon is an orbit of one rotation `ρ`, `ρ^k = 1`, and
+  `𝓘 = 2a²(1 + Re ω) = 2 + 2·Re ρ = 4cos²(πn/k)`. Steps: `pin`, `normSq_pin`, `incidence_rel`,
+  `radius_step`, `radii_equal`. The polar of an invariant polygon is invariant
+  (`MemoryPolar.polar_invariant`).
+- next: L2 at the bisector placement (shift 1). Vertex `ℓ`'s two images land on the two edges
+  meeting at vertex `c + 1 − ℓ`, and `ℓ ↔ c + 1 − ℓ` is an involution. A at edge `i` and B at edge
+  `i + 1` involve the same vertex `v_{c−i}`. With `μ_i = p_{i+1}/p_i` and `λ_j = v_{j+1}/v_j`, each
+  product `p_i v_{c−i}` is pinned by `μ_i` (`Re = 1/a`, `Re(ω̄ μ_i ·) = 1/a`), and incidence pins
+  `p̄_i v_i` by `λ_i` (`Re = 1`, `Re(λ_i ·) = 1`). This gives a recurrence among `μ_i`, `μ_{i+1}`,
+  `λ_{c−i−1}`. Show the ratios are constant; the target is `a = cos(π/k)/cos(π/k − π/m)`.
+- next: L1, saturation. Show some extremal invariant `k`-gon is fully contact-saturated in an
+  order-reversing pairing, and decide which shift it takes (`m ≤ 2k`: index; `m > 2k`: bisector).
+  The quadratic-form lane's `k = 3` saturation (pencil minimum `q(D)·q(L_A + sD) − det G =
+  (s·q(D) + p)²`, tangent cancellation) is the model.
+- next: the quantum–classical gap. One qubit realises every pair; state the classical count as a
+  function of `𝓘` and the angle, and read the gap as nonnegative rank against rank (BM-002/003).
 
 Proved:
 - `ObeliskV6/Bridges/Information/ChiSquare` (core, ℚ): **the hidden part of the endpoint table is
