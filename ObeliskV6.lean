@@ -337,3 +337,4 @@ import ObeliskV6.Bridges.OmegaExtension
 import ObeliskV6.Bridges.BoundaryTwoCategory
 import ObeliskV6.Bridges.QuaternionStateSpace
 import ObeliskV6.Bridges.SwapFusion
+import ObeliskV6.Bridges.SwapTwist

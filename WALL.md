@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6726 theorems, 3846 definitions locked, 41 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6741 theorems, 3860 definitions locked, 43 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2599 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2614 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1447 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -42468,6 +42468,202 @@ Definitions locked: `evens`, `coset`, `NG`, `nmul`, `ιN`, `memN`, `subN`.
     (m : Fin 16) :
     ObeliskV6.Cited.DijkgraafWitten.IsSubgroup ⋯ ObeliskV6.Bridges.SwapFusion.nmul (ObeliskV6.Bridges.SwapFusion.memN m) →
       hasModule (ObeliskV6.Bridges.SwapFusion.memN m)
+  ```
+
+### ObeliskV6.Bridges.SwapTwist
+`core/ObeliskV6/Bridges/SwapTwist.lean`
+Definitions locked: `psi`, `Om`, `cand`, `NG`, `nmul`, `ιt`, `xi`, `one4`, `cycN`, `sub2`, `ιL`, `mul2`, `one2`, `cyc2`.
+- `ObeliskV6.Bridges.SwapTwist.ιt_hom` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.ιt_hom :
+    (∀ (a b : ObeliskV6.Bridges.SwapTwist.NG),
+        ObeliskV6.Bridges.SwapTwist.ιt (ObeliskV6.Bridges.SwapTwist.nmul a b) =
+          ObeliskV6.Bridges.SwapExtension.tmul (ObeliskV6.Bridges.SwapTwist.ιt a) (ObeliskV6.Bridges.SwapTwist.ιt b)) ∧
+      ∀ (a : ObeliskV6.Bridges.SwapTwist.NG),
+        ObeliskV6.Bridges.SwapExtension.tmul ObeliskV6.Bridges.SwapExtension.s (ObeliskV6.Bridges.SwapTwist.ιt a) =
+          ObeliskV6.Bridges.SwapExtension.tmul (ObeliskV6.Bridges.SwapTwist.ιt a) ObeliskV6.Bridges.SwapExtension.s
+  ```
+- `ObeliskV6.Bridges.SwapTwist.xi_cocycle` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.xi_cocycle (k : Fin 2) (a b c d : ObeliskV6.Bridges.SwapTwist.NG) :
+    (ObeliskV6.Bridges.SwapTwist.xi (↑k : Nat) b c d +
+                ObeliskV6.Bridges.SwapTwist.xi (↑k : Nat) (ObeliskV6.Bridges.SwapTwist.nmul a b) c d +
+              ObeliskV6.Bridges.SwapTwist.xi (↑k : Nat) a (ObeliskV6.Bridges.SwapTwist.nmul b c) d +
+            ObeliskV6.Bridges.SwapTwist.xi (↑k : Nat) a b (ObeliskV6.Bridges.SwapTwist.nmul c d) +
+          ObeliskV6.Bridges.SwapTwist.xi (↑k : Nat) a b c) %
+        2 =
+      0
+  ```
+- `ObeliskV6.Bridges.SwapTwist.cycN_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.cycN_closed :
+    (ObeliskV6.Bridges.QuaternionClass.bd ObeliskV6.Bridges.SwapTwist.nmul ObeliskV6.Bridges.SwapTwist.one4
+          ObeliskV6.Bridges.SwapTwist.cycN).Perm
+      (ObeliskV6.Bridges.QuaternionClass.posPart
+          (ObeliskV6.Bridges.QuaternionClass.bd ObeliskV6.Bridges.SwapTwist.nmul ObeliskV6.Bridges.SwapTwist.one4
+            ObeliskV6.Bridges.SwapTwist.cycN) ++
+        List.map ObeliskV6.Bridges.QuaternionClass.negc
+          (ObeliskV6.Bridges.QuaternionClass.posPart
+            (ObeliskV6.Bridges.QuaternionClass.bd ObeliskV6.Bridges.SwapTwist.nmul ObeliskV6.Bridges.SwapTwist.one4
+              ObeliskV6.Bridges.SwapTwist.cycN)))
+  ```
+- `ObeliskV6.Bridges.SwapTwist.cycN_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.cycN_pairing :
+    ObeliskV6.Bridges.QuaternionClass.pair3 (ObeliskV6.Bridges.QuaternionClass.half (ObeliskV6.Bridges.SwapTwist.xi 0))
+        ObeliskV6.Bridges.SwapTwist.cycN =
+      1 / 2
+  ```
+- `ObeliskV6.Bridges.SwapTwist.half_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.half_ne (M : Int) : 1 / 2 ≠ (↑M : Rat)
+  ```
+- `ObeliskV6.Bridges.SwapTwist.xi_nonzero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.xi_nonzero :
+    ¬∃ (η : ObeliskV6.Bridges.SwapTwist.NG → ObeliskV6.Bridges.SwapTwist.NG → Rat),
+        ∀ (a b c : ObeliskV6.Bridges.SwapTwist.NG),
+          ∃ (m : Int),
+            ObeliskV6.Bridges.QuaternionClass.half (ObeliskV6.Bridges.SwapTwist.xi 0) a b c -
+                ObeliskV6.Bridges.QuaternionClass.δ2 ObeliskV6.Bridges.SwapTwist.nmul ObeliskV6.Bridges.SwapTwist.one4 η a
+                  b c =
+              (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.SwapTwist.xi_vanishes` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.xi_vanishes (a b c : ObeliskV6.Bridges.SwapTwist.NG) :
+    (ObeliskV6.Bridges.SwapTwist.sub2 1 a && ObeliskV6.Bridges.SwapTwist.sub2 1 b &&
+            ObeliskV6.Bridges.SwapTwist.sub2 1 c) =
+          true ∨
+        (ObeliskV6.Bridges.SwapTwist.sub2 2 a && ObeliskV6.Bridges.SwapTwist.sub2 2 b &&
+            ObeliskV6.Bridges.SwapTwist.sub2 2 c) =
+          true →
+      ObeliskV6.Bridges.SwapTwist.xi 0 a b c = 0
+  ```
+- `ObeliskV6.Bridges.SwapTwist.cyc2_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.cyc2_closed :
+    (ObeliskV6.Bridges.QuaternionClass.bd ObeliskV6.Bridges.SwapTwist.mul2 ObeliskV6.Bridges.SwapTwist.one2
+          ObeliskV6.Bridges.SwapTwist.cyc2).Perm
+      (ObeliskV6.Bridges.QuaternionClass.posPart
+          (ObeliskV6.Bridges.QuaternionClass.bd ObeliskV6.Bridges.SwapTwist.mul2 ObeliskV6.Bridges.SwapTwist.one2
+            ObeliskV6.Bridges.SwapTwist.cyc2) ++
+        List.map ObeliskV6.Bridges.QuaternionClass.negc
+          (ObeliskV6.Bridges.QuaternionClass.posPart
+            (ObeliskV6.Bridges.QuaternionClass.bd ObeliskV6.Bridges.SwapTwist.mul2 ObeliskV6.Bridges.SwapTwist.one2
+              ObeliskV6.Bridges.SwapTwist.cyc2)))
+  ```
+- `ObeliskV6.Bridges.SwapTwist.cyc2_pairing_mn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.cyc2_pairing_mn :
+    ObeliskV6.Bridges.QuaternionClass.pair3
+        (ObeliskV6.Bridges.QuaternionClass.half fun (a b c : Fin 2) =>
+          ObeliskV6.Bridges.SwapTwist.xi 0 (ObeliskV6.Bridges.SwapTwist.ιL 3 a) (ObeliskV6.Bridges.SwapTwist.ιL 3 b)
+            (ObeliskV6.Bridges.SwapTwist.ιL 3 c))
+        ObeliskV6.Bridges.SwapTwist.cyc2 =
+      1 / 2
+  ```
+- `ObeliskV6.Bridges.SwapTwist.xi_nonzero_on` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.xi_nonzero_on :
+    ¬∃ (η : Fin 2 → Fin 2 → Rat),
+        ∀ (a b c : Fin 2),
+          ∃ (m : Int),
+            ObeliskV6.Bridges.QuaternionClass.half
+                  (fun (a b c : Fin 2) =>
+                    ObeliskV6.Bridges.SwapTwist.xi 0 (ObeliskV6.Bridges.SwapTwist.ιL 3 a)
+                      (ObeliskV6.Bridges.SwapTwist.ιL 3 b) (ObeliskV6.Bridges.SwapTwist.ιL 3 c))
+                  a b c -
+                ObeliskV6.Bridges.QuaternionClass.δ2 ObeliskV6.Bridges.SwapTwist.mul2 ObeliskV6.Bridges.SwapTwist.one2 η a
+                  b c =
+              (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.SwapTwist.ιL_hom` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.ιL_hom (e : ObeliskV6.Bridges.SwapTwist.NG) (he : e ≠ 0) (a b : Fin 2) :
+    ObeliskV6.Bridges.SwapTwist.ιL e (ObeliskV6.Bridges.SwapTwist.mul2 a b) =
+      ObeliskV6.Bridges.SwapTwist.nmul (ObeliskV6.Bridges.SwapTwist.ιL e a) (ObeliskV6.Bridges.SwapTwist.ιL e b)
+  ```
+- `ObeliskV6.Bridges.SwapTwist.restrict_triv` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.TrivialOn`)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.restrict_triv (e : ObeliskV6.Bridges.SwapTwist.NG) (he : e ≠ 0) (k : Nat)
+    (h :
+      ObeliskV6.Cited.DijkgraafWitten.TrivialOn ObeliskV6.Bridges.SwapTwist.nmul
+        (fun (a b c : Fin 4) => (↑(ObeliskV6.Bridges.SwapTwist.xi k a b c) : Rat) / 2)
+        (ObeliskV6.Bridges.SwapTwist.sub2 e)) :
+    ∃ (η : Fin 2 → Fin 2 → Rat),
+      ∀ (a b c : Fin 2),
+        ∃ (m : Int),
+          ObeliskV6.Bridges.QuaternionClass.half
+                (fun (a b c : Fin 2) =>
+                  ObeliskV6.Bridges.SwapTwist.xi k (ObeliskV6.Bridges.SwapTwist.ιL e a)
+                    (ObeliskV6.Bridges.SwapTwist.ιL e b) (ObeliskV6.Bridges.SwapTwist.ιL e c))
+                a b c -
+              ObeliskV6.Bridges.QuaternionClass.δ2 ObeliskV6.Bridges.SwapTwist.mul2 ObeliskV6.Bridges.SwapTwist.one2 η a b
+                c =
+            (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.SwapTwist.odd_sector_three` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.IsSubgroup`, `ObeliskV6.Cited.DijkgraafWitten.ModuleCategories`)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.odd_sector_three (hasModule : (ObeliskV6.Bridges.SwapTwist.NG → Bool) → Prop)
+    (hO :
+      ObeliskV6.Cited.DijkgraafWitten.ModuleCategories ⋯ ObeliskV6.Bridges.SwapTwist.nmul
+        (fun (a b c : Fin 4) => (↑(ObeliskV6.Bridges.SwapTwist.xi 0 a b c) : Rat) / 2) hasModule)
+    (hsub :
+      ∀ (e : ObeliskV6.Bridges.SwapTwist.NG),
+        ObeliskV6.Cited.DijkgraafWitten.IsSubgroup ⋯ ObeliskV6.Bridges.SwapTwist.nmul
+          (ObeliskV6.Bridges.SwapTwist.sub2 e)) :
+    hasModule (ObeliskV6.Bridges.SwapTwist.sub2 0) ∧
+      hasModule (ObeliskV6.Bridges.SwapTwist.sub2 1) ∧
+        hasModule (ObeliskV6.Bridges.SwapTwist.sub2 2) ∧ ¬hasModule (ObeliskV6.Bridges.SwapTwist.sub2 3)
+  ```
+- `ObeliskV6.Bridges.SwapTwist.cyc2_pairing_n` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.cyc2_pairing_n :
+    ObeliskV6.Bridges.QuaternionClass.pair3
+        (ObeliskV6.Bridges.QuaternionClass.half fun (a b c : Fin 2) =>
+          ObeliskV6.Bridges.SwapTwist.xi 1 (ObeliskV6.Bridges.SwapTwist.ιL 2 a) (ObeliskV6.Bridges.SwapTwist.ιL 2 b)
+            (ObeliskV6.Bridges.SwapTwist.ιL 2 c))
+        ObeliskV6.Bridges.SwapTwist.cyc2 =
+      1 / 2
+  ```
+- `ObeliskV6.Bridges.SwapTwist.other_extension` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapTwist.other_extension :
+    (∀ (a b c : ObeliskV6.Bridges.SwapTwist.NG),
+        (ObeliskV6.Bridges.SwapTwist.sub2 1 a && ObeliskV6.Bridges.SwapTwist.sub2 1 b &&
+                ObeliskV6.Bridges.SwapTwist.sub2 1 c) =
+              true ∨
+            (ObeliskV6.Bridges.SwapTwist.sub2 3 a && ObeliskV6.Bridges.SwapTwist.sub2 3 b &&
+                ObeliskV6.Bridges.SwapTwist.sub2 3 c) =
+              true →
+          ObeliskV6.Bridges.SwapTwist.xi 1 a b c = 0) ∧
+      ¬∃ (η : Fin 2 → Fin 2 → Rat),
+          ∀ (a b c : Fin 2),
+            ∃ (m : Int),
+              ObeliskV6.Bridges.QuaternionClass.half
+                    (fun (a b c : Fin 2) =>
+                      ObeliskV6.Bridges.SwapTwist.xi 1 (ObeliskV6.Bridges.SwapTwist.ιL 2 a)
+                        (ObeliskV6.Bridges.SwapTwist.ιL 2 b) (ObeliskV6.Bridges.SwapTwist.ιL 2 c))
+                    a b c -
+                  ObeliskV6.Bridges.QuaternionClass.δ2 ObeliskV6.Bridges.SwapTwist.mul2 ObeliskV6.Bridges.SwapTwist.one2 η
+                    a b c =
+                (↑m : Rat)
   ```
 
 ## Analysis
