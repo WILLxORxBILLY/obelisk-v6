@@ -345,3 +345,4 @@ import ObeliskV6.Analysis.Substrate.PairingGramJoin
 import ObeliskV6.Bridges.Information.FoldedWall
 import ObeliskV6.Bridges.RefinementTable
 import ObeliskV6.Forms.Generator
+import ObeliskV6.Bridges.ShadowLemma
