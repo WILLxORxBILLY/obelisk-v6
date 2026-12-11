@@ -329,3 +329,4 @@ import ObeliskV6.Bridges.Information.PortCost
 import ObeliskV6.Analysis.Memory.PortCostWindow
 import ObeliskV6.Bridges.OneForm
 import ObeliskV6.Bridges.QuaternionShaThree
+import ObeliskV6.Bridges.QuaternionFieldAnomaly

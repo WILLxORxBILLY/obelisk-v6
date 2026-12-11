@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6669 theorems, 3787 definitions locked, 39 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6674 theorems, 3790 definitions locked, 39 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2546 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2551 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1443 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -41793,6 +41793,62 @@ Definitions locked: `G`, `gm`, `X`, `Y`, `A`, `cup3`, `cxxy`, `cxaa`, `cyaa`, `o
                     ObeliskV6.Bridges.QuaternionClass.δ2 ObeliskV6.Bridges.QuaternionShaThree.gm
                       ObeliskV6.Bridges.QuaternionShaThree.one η g h k =
                   (↑m : Rat)
+  ```
+
+### ObeliskV6.Bridges.QuaternionFieldAnomaly
+`core/ObeliskV6/Bridges/QuaternionFieldAnomaly.lean`
+Definitions locked: `s`, `sym`, `sy`.
+- `ObeliskV6.Bridges.QuaternionFieldAnomaly.w2_dies` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldAnomaly.w2_dies (g h : ObeliskV6.Bridges.QuaternionClass.Q) :
+    (ObeliskV6.Bridges.QuaternionClass.x g * ObeliskV6.Bridges.QuaternionClass.x h +
+                  ObeliskV6.Bridges.QuaternionClass.x g * ObeliskV6.Bridges.QuaternionClass.y h +
+                ObeliskV6.Bridges.QuaternionClass.y g * ObeliskV6.Bridges.QuaternionClass.y h +
+              ObeliskV6.Bridges.QuaternionFieldAnomaly.s h +
+            ObeliskV6.Bridges.QuaternionFieldAnomaly.s (ObeliskV6.Bridges.QuaternionClass.mul g h) +
+          ObeliskV6.Bridges.QuaternionFieldAnomaly.s g) %
+        2 =
+      0
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldAnomaly.beta_symbols` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldAnomaly.beta_symbols (g h k : ObeliskV6.Bridges.QuaternionClass.Q) :
+    (ObeliskV6.Bridges.QuaternionClass.c3 g h k + ObeliskV6.Bridges.QuaternionFieldAnomaly.sym g h k +
+                ObeliskV6.Bridges.QuaternionFieldAnomaly.sy h k +
+              ObeliskV6.Bridges.QuaternionFieldAnomaly.sy (ObeliskV6.Bridges.QuaternionClass.mul g h) k +
+            ObeliskV6.Bridges.QuaternionFieldAnomaly.sy g (ObeliskV6.Bridges.QuaternionClass.mul h k) +
+          ObeliskV6.Bridges.QuaternionFieldAnomaly.sy g h) %
+        2 =
+      0
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldAnomaly.constant_split` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldAnomaly.constant_split :
+    ObeliskV6.Cited.QuaternionEmbedding.classSign [(1, 0, 1, 0)] = 1
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldAnomaly.sym_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldAnomaly.sym_pairing :
+    ObeliskV6.Bridges.QuaternionClass.pair3
+        (ObeliskV6.Bridges.QuaternionClass.half ObeliskV6.Bridges.QuaternionFieldAnomaly.sym)
+        ObeliskV6.Bridges.QuaternionClass.cyc =
+      -3 / 2
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldAnomaly.symbol_class_nonzero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldAnomaly.symbol_class_nonzero :
+    ¬∃ (η : ObeliskV6.Bridges.QuaternionClass.Q → ObeliskV6.Bridges.QuaternionClass.Q → Rat),
+        ∀ (g h k : ObeliskV6.Bridges.QuaternionClass.Q),
+          ∃ (m : Int),
+            ObeliskV6.Bridges.QuaternionClass.half ObeliskV6.Bridges.QuaternionFieldAnomaly.sym g h k -
+                ObeliskV6.Bridges.QuaternionClass.δ2 ObeliskV6.Bridges.QuaternionClass.mul
+                  ObeliskV6.Bridges.QuaternionClass.one η g h k =
+              (↑m : Rat)
   ```
 
 ## Analysis
