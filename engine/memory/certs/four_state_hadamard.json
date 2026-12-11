@@ -1,0 +1,64 @@
+{
+ "four_state": {
+  "a": "3/4",
+  "b": "3/4",
+  "closure_entries": 56,
+  "cone_lhs": "32/9",
+  "det_P": "-1/4",
+  "four_state_realized": true,
+  "l": "1/2",
+  "length3_closure_verified": 8,
+  "off_cone_three_state_possible": false,
+  "rank_WP": 3,
+  "short_words": [
+   "empty",
+   "A",
+   "B",
+   "AA",
+   "AB",
+   "BA",
+   "BB"
+  ]
+ },
+ "hadamard_rounding": {
+  "null_control_lambda_zero": {
+   "holds_at": true,
+   "lambda": "0",
+   "m": 4,
+   "rounded_is_hadamard": false
+  },
+  "orders": {
+   "12": {
+    "holds_at_threshold": true,
+    "lambda_threshold": "143/144",
+    "n": 11,
+    "rounded_is_hadamard": true
+   },
+   "2": {
+    "holds_at_threshold": true,
+    "lambda_threshold": "3/4",
+    "n": 1,
+    "rounded_is_hadamard": true
+   },
+   "4": {
+    "holds_at_threshold": true,
+    "lambda_threshold": "15/16",
+    "n": 3,
+    "rounded_is_hadamard": true
+   },
+   "8": {
+    "holds_at_threshold": true,
+    "lambda_threshold": "63/64",
+    "n": 7,
+    "rounded_is_hadamard": true
+   }
+  },
+  "sub_threshold_rival": {
+   "holds_at": true,
+   "lambda": "1/4",
+   "m": 4,
+   "rounded_is_hadamard": false,
+   "threshold": "15/16"
+  }
+ }
+}

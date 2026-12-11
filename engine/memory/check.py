@@ -187,6 +187,22 @@ def triangle_checks():
     return sizes
 
 
+def four_state_hadamard_checks():
+    sys.path.insert(0, str(HERE))
+    from four_state_hadamard import run as run_fsh
+    stored = json.loads((HERE / "certs" / "four_state_hadamard.json").read_text())
+    fresh = json.loads(json.dumps(run_fsh(), sort_keys=True))
+    assert fresh == stored
+    assert fresh["four_state"]["closure_entries"] == 56
+    assert fresh["four_state"]["four_state_realized"] is True
+    assert fresh["four_state"]["off_cone_three_state_possible"] is False
+    for m in ("2", "4", "8", "12"):
+        assert fresh["hadamard_rounding"]["orders"][m]["rounded_is_hadamard"] is True
+    assert fresh["hadamard_rounding"]["sub_threshold_rival"]["rounded_is_hadamard"] is False
+    assert fresh["hadamard_rounding"]["null_control_lambda_zero"]["rounded_is_hadamard"] is False
+    return fresh
+
+
 def main():
     r9 = replay("bm009")
     assert r9["status"].startswith("PASS")
@@ -197,8 +213,10 @@ def main():
     assert objective_checks()
     d = design_checks("bm010")
     t = triangle_checks()
+    fsh = four_state_hadamard_checks()
     print(f"engine/memory: OK (BM-009 and BM-010 replayed; objective, scaling, design-gap margin "
-          f"{d['margin_float']:.3e}, balanced rival; triangle certificates {t})")
+          f"{d['margin_float']:.3e}, balanced rival; triangle certificates {t}; "
+          f"four-state closure {fsh['four_state']['closure_entries']} & Hadamard m=2,4,8,12)")
 
 
 if __name__ == "__main__":

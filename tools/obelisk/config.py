@@ -126,6 +126,7 @@ ISLANDS_BASELINE = "tools/obelisk/data/islands.baseline"
 BRIDGES_CHOICE_BASELINE = "tools/obelisk/data/bridges_choice.baseline"
 BRIDGES_GROUNDING_BASELINE = "tools/obelisk/data/bridges_grounding.baseline"
 DUP_STRUCTS_BASELINE = "tools/obelisk/data/dup_structs.baseline"
+DUP_HELPERS_BASELINE = "tools/obelisk/data/dup_helpers.baseline"
 VOCAB_BASELINE = "tools/obelisk/data/vocab.baseline"
 OPEN_PROP_BRIDGES_BASELINE = "tools/obelisk/data/open_prop_bridges.baseline"
 

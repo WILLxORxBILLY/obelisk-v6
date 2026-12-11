@@ -1,0 +1,77 @@
+{
+ "gram_ising": {
+  "1": {
+   "catalan": 1,
+   "rank": 1
+  },
+  "2": {
+   "catalan": 2,
+   "rank": 2
+  },
+  "3": {
+   "catalan": 5,
+   "rank": 4
+  },
+  "4": {
+   "catalan": 14,
+   "rank": 8
+  },
+  "5": {
+   "catalan": 42,
+   "rank": 16
+  }
+ },
+ "jw3_in_ker_G3": true,
+ "majorana_even8": {
+  "Q_expectation_minus": "-1",
+  "Q_expectation_plus": "1",
+  "identity_ops": 1,
+  "null_control_Q_zero_expectation": "0",
+  "pair_parities_vanish": true,
+  "pair_parity_ops": 28,
+  "quartic_ops": 35,
+  "total_basis_rank": 64
+ },
+ "rival_controls": {
+  "d_1": {
+   "rank": 1
+  },
+  "d_2": {
+   "positive_definite": true,
+   "rank": 14
+  }
+ },
+ "three_halves_witness": {
+  "G2_pivots": [
+   "9/4",
+   "5/4"
+  ],
+  "G3_pivots": [
+   "27/8",
+   "15/8",
+   "15/8",
+   "25/24",
+   "3/8"
+  ],
+  "G4_has_negative_pivot": true,
+  "G4_min_pivot": "-11/16",
+  "d": "3/2",
+  "witness_value": "-2475/16",
+  "witness_vector": [
+   108,
+   -72,
+   -50,
+   60,
+   -40,
+   -72,
+   48,
+   60,
+   -40,
+   -90,
+   60,
+   60,
+   -50,
+   15
+  ]
+ }
+}

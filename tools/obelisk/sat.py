@@ -4,6 +4,7 @@
   python3 -m tools.obelisk sat --check                fail (exit 2) if `impossible > 0`
   python3 -m tools.obelisk sat --bridges [--check]    fast core-only Bridges pass + witness ratchet
   python3 -m tools.obelisk sat --bridges --write      write shrinking `open_prop_bridges.baseline`
+  python3 -m tools.obelisk sat --bridges-witness      advisory static scan of Bridges/*.lean for Rat/Int constraint hypotheses vs witnesses
 
 For each theorem, Lean looks for a kernel-checked proof (`Meta.check`) that some instantiation
 meets the hypotheses (`met`), or a bounded `decide` / 2,500-heartbeat `grind` proof that none does
@@ -20,6 +21,7 @@ import collections, re, subprocess, sys
 
 from . import config
 from .guardgen import PROVED, decls
+from .source import strip
 
 SUMMARY = re.compile(
     r"^sat(?:-bridges)?:\s+met=(\d+)\s+impossible=(\d+)\s+open-prop=(\d+)\s+open-data=(\d+)\s+theorems=(\d+)",
@@ -161,7 +163,92 @@ def _run_bridges(check=False, write=False):
     return 0
 
 
+_THM_RE = re.compile(r"(?:^|\n)\s*(?:@\[[^\]]*\]\s*)*(?:protected\s+)?theorem\s+([A-Za-z0-9_']+)(.*?):=", re.S)
+_STATIC_WITNESS_RE = re.compile(r"(?:witness|exists|attains|nonempty|realizes|value_at|ground)", re.I)
+_VACUOUS_RE = re.compile(r"\b(?:vacuous|empty|CHSHDefect)\b", re.I)
+_RAT_INT_RE = re.compile(r"\b(?:Rat|Int|ℚ|ℤ)\b")
+_EXAMPLE_RE = re.compile(r"(?:^|\n)\s*example\b")
+
+
+def _split_signature(sig):
+    depth = 0
+    for i, ch in enumerate(sig):
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+        elif ch == ":" and depth == 0:
+            return sig[:i], sig[i + 1:]
+    return None
+
+
+def _top_level_paren_groups(s):
+    groups = []
+    depth = 0
+    start = -1
+    for i, ch in enumerate(s):
+        if ch == "(":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == ")":
+            if depth > 0:
+                depth -= 1
+                if depth == 0 and start >= 0:
+                    groups.append(s[start + 1:i])
+                    start = -1
+    return groups
+
+
+def _run_bridges_witness(repo=None):
+    """Advisory static scan of Bridges/*.lean for Rat/Int constraint hypotheses without witnesses."""
+    repo = config.REPO if repo is None else repo
+    bridges_dir = repo / config.CORE_DIR / config.LAYERED_LIB / "Bridges"
+    files = sorted(bridges_dir.rglob("*.lean")) if bridges_dir.is_dir() else []
+    covered, unverified = [], []
+    for f in files:
+        raw = f.read_text(encoding="utf-8")
+        cleaned = strip(raw)
+        thms = []
+        for name, sig in _THM_RE.findall(cleaned):
+            parts = _split_signature(sig)
+            if not parts or not _RAT_INT_RE.search(parts[0]):
+                continue
+            for grp in _top_level_paren_groups(parts[0]):
+                if ":" in grp:
+                    _, prop = grp.split(":", 1)
+                    if re.search(r"[=<>≤≥]", prop) and re.search(r"[*^]", prop):
+                        thms.append(name)
+                        break
+        if not thms:
+            continue
+        mod = config.module_of(f.relative_to(repo).as_posix())
+        has_wit = bool(_EXAMPLE_RE.search(cleaned)) or any(
+            _STATIC_WITNESS_RE.search(n) or (
+                (p := _split_signature(s)) is not None and not p[0].strip()
+                and re.search(r"[=<>≤≥]", p[1]) and re.search(r"\d", p[1])
+            )
+            for n, s in _THM_RE.findall(cleaned)
+        )
+        has_vac = bool(_VACUOUS_RE.search(raw))
+        if has_wit or has_vac:
+            reasons = [r for ok, r in ((has_wit, "witness/ground"), (has_vac, "vacuous/empty")) if ok]
+            covered.append((mod, thms, "+".join(reasons)))
+        else:
+            unverified.append((mod, thms))
+    print(f"bridges-witness (advisory): scanned {len(files)} Bridges modules; "
+          f"{len(covered) + len(unverified)} with Rat/Int constraint hypotheses "
+          f"({len(covered)} covered, {len(unverified)} unverified)")
+    for mod, thms, reason in covered:
+        print(f"  COVERED {mod} [{reason}]: {', '.join(thms)}")
+    for mod, thms in unverified:
+        print(f"  UNVERIFIED {mod}: {', '.join(thms)}")
+    return 0
+
+
 def run(args=()):
+    if "--bridges-witness" in args:
+        return _run_bridges_witness()
     if "--bridges" in args:
         return _run_bridges(check="--check" in args, write="--write" in args)
     check = "--check" in args
