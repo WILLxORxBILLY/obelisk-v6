@@ -2526,6 +2526,14 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   * The transgressed family `z₀ = z₁ = θ` has `d = 0` (`realisation`).
   **Next:** the transgression `z_Φ = Φ*ε₃ / [Σ, ∂Σ]` with fibre integration cited, and the
   Stokes identity for the gate field.
+- **The Kummer carry of the field is the anomaly no abelian probe sees** (`Bridges.KummerAnomaly`,
+  item 115, with the Gödel lane). On `E = Gal(𝔽₁₁⁴(t^{1/4})/𝔽₁₁(t)) = ℤ/4 ⋊ ℤ/4`, the carry
+  `W = ((−1)^b Ĩ(h) − Ĩ(gh) + Ĩ(g))/4` of the twisted Kummer character satisfies `W ≡ ν (mod 2)` at
+  every pair (`carry_is_nu`). So `(α ∪ W)/2 = (α ∪ ν)/2` modulo `ℤ` (`kummer_anomaly`), and the class
+  is nonzero in `H³(E; ℚ/ℤ_α)` and a coboundary on every abelian subset
+  (`kummer_not_coboundary`, `kummer_abelian_blind`). The quaternion algebra `(2, t)` in
+  `Br[2] = H²` and the anomaly share the carry `W`, one twisted Bockstein apart.
+  **Next:** import `Forms.CyclotomicCarry` and identify its `E` and carry with these.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
