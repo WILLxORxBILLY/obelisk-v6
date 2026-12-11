@@ -1,0 +1,4 @@
+[[4,2,2]]: 4489 Pauli-space pairs; full-algebra minima [(2, 4), (4, 2)]
+[[4,2,2]]: all 67 logical spaces; (2,2) feasible for 46
+qutrit: 64 exact Weyl Gram entries and 64 decoded logical matrix units
+diamond: three identical pair decompositions; four singleton partial transposes checked
