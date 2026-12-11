@@ -366,3 +366,4 @@ import ObeliskV6.Analysis.Projective.SharedPort
 import ObeliskV6.Bridges.OddSector
 import ObeliskV6.Bridges.ConeBoundaryGroup
 import ObeliskV6.Bridges.LadderN
+import ObeliskV6.Bridges.PortSquareClass

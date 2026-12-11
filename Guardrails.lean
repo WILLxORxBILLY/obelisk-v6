@@ -362,6 +362,7 @@ import Guardrails.ObeliskV6.Bridges.OneFormSandwich
 import Guardrails.ObeliskV6.Bridges.PairingGram
 import Guardrails.ObeliskV6.Bridges.PermanentBridge
 import Guardrails.ObeliskV6.Bridges.PlanarCode
+import Guardrails.ObeliskV6.Bridges.PortSquareClass
 import Guardrails.ObeliskV6.Bridges.PortStabiliser
 import Guardrails.ObeliskV6.Bridges.PortTransport
 import Guardrails.ObeliskV6.Bridges.QuaternionBoundaries

@@ -20,6 +20,14 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   words are `+1`, `+1`, `−1`. `q8_invariant_characters`: the four characters that ignore the nappe,
   on a cone element `(s, a)`, are the bits `p a₂ + q a₁`.
   Next: the port-count of a matrix and the square class of its traceless part.
+* `Bridges.PortSquareClass`. The traceless part of a `2 × 2` matrix is
+  `[[(a − d)/2, b], [c, −(a − d)/2]]`, and its square is `(tr² − 4 det)/4`
+  (`sq_disc`). `keeps_iff_isPort`: the matrix keeps a nonzero line exactly when
+  that vector is a port of the traceless part. `no_kept_line`, `one_kept_line`,
+  `two_kept_lines`: a non-scalar matrix keeps no line, one line, or two lines
+  according as that square is not a square, zero, or a nonzero square.
+  `rat_hasPort`: over `ℚ` the existence is `PortDecide.hasPort`.
+  Next: the memory invariant of two channel signs, as a function of the quantum dimension.
 
 ## Between the invariants and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion

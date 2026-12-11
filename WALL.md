@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7091 theorems, 4026 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7097 theorems, 4028 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2890 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2896 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -45054,6 +45054,72 @@ Definitions locked: `V`, `tail`, `vadd`, `vzero`, `par`, `dotB`, `omB`, `e`, `SW
     ObeliskV6.Bridges.LadderN.c1N n (ObeliskV6.Bridges.LadderN.pick a x) (ObeliskV6.Bridges.LadderN.pick a y)
         (ObeliskV6.Bridges.LadderN.pick a z) (ObeliskV6.Bridges.LadderN.pick a w) (ObeliskV6.Bridges.LadderN.pick a u) =
       0
+  ```
+
+### ObeliskV6.Bridges.PortSquareClass
+`core/ObeliskV6/Bridges/PortSquareClass.lean`
+Definitions locked: `tracelessPart`, `Vanishes`.
+- `ObeliskV6.Bridges.PortSquareClass.keeps_iff_isPort` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortSquareClass.keeps_iff_isPort {α : Type} [Lean.Grind.Field α]
+    (M : ObeliskV6.Forms.HarmonicQuadruple.M2 α) (p : Obelisk.ExteriorField.Port α) (h2 : 2 ≠ 0)
+    (hp : p.u ≠ 0 ∨ p.v ≠ 0) :
+    ObeliskV6.Bridges.PortStabiliser.Keeps M p ↔
+      ObeliskV6.Forms.SquareClass.IsPort (ObeliskV6.Bridges.PortSquareClass.tracelessPart M) p.u p.v
+  ```
+- `ObeliskV6.Bridges.PortSquareClass.sq_disc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortSquareClass.sq_disc {α : Type} [Lean.Grind.Field α] (M : ObeliskV6.Forms.HarmonicQuadruple.M2 α)
+    (h2 : 2 ≠ 0) :
+    (ObeliskV6.Bridges.PortSquareClass.tracelessPart M).sq * 4 = (M.a + M.d) * (M.a + M.d) - 4 * (M.a * M.d - M.b * M.c)
+  ```
+- `ObeliskV6.Bridges.PortSquareClass.no_kept_line` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortSquareClass.no_kept_line {α : Type} [Lean.Grind.Field α]
+    (M : ObeliskV6.Forms.HarmonicQuadruple.M2 α) (h2 : 2 ≠ 0)
+    (hs : ¬ObeliskV6.Forms.SquareClass.IsSquare (ObeliskV6.Bridges.PortSquareClass.tracelessPart M).sq)
+    (p : Obelisk.ExteriorField.Port α) (hp : p.u ≠ 0 ∨ p.v ≠ 0) : ¬ObeliskV6.Bridges.PortStabiliser.Keeps M p
+  ```
+- `ObeliskV6.Bridges.PortSquareClass.one_kept_line` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortSquareClass.one_kept_line {α : Type} [Lean.Grind.Field α]
+    (M : ObeliskV6.Forms.HarmonicQuadruple.M2 α) (h2 : 2 ≠ 0)
+    (hz : (ObeliskV6.Bridges.PortSquareClass.tracelessPart M).sq = 0)
+    (hn : ¬ObeliskV6.Bridges.PortSquareClass.Vanishes (ObeliskV6.Bridges.PortSquareClass.tracelessPart M)) :
+    ∃ (p : Obelisk.ExteriorField.Port α),
+      (p.u ≠ 0 ∨ p.v ≠ 0) ∧
+        ObeliskV6.Bridges.PortStabiliser.Keeps M p ∧
+          ∀ (q : Obelisk.ExteriorField.Port α),
+            q.u ≠ 0 ∨ q.v ≠ 0 → ObeliskV6.Bridges.PortStabiliser.Keeps M q → Obelisk.ExteriorField.bracket p q = 0
+  ```
+- `ObeliskV6.Bridges.PortSquareClass.two_kept_lines` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortSquareClass.two_kept_lines {α : Type} [Lean.Grind.Field α]
+    (M : ObeliskV6.Forms.HarmonicQuadruple.M2 α) (h2 : 2 ≠ 0) (s : α)
+    (hs : (ObeliskV6.Bridges.PortSquareClass.tracelessPart M).sq = s * s) (hs0 : s ≠ 0) :
+    ∃ (p : Obelisk.ExteriorField.Port α),
+      ∃ (q : Obelisk.ExteriorField.Port α),
+        (p.u ≠ 0 ∨ p.v ≠ 0) ∧
+          (q.u ≠ 0 ∨ q.v ≠ 0) ∧
+            ObeliskV6.Bridges.PortStabiliser.Keeps M p ∧
+              ObeliskV6.Bridges.PortStabiliser.Keeps M q ∧
+                Obelisk.ExteriorField.bracket p q ≠ 0 ∧
+                  ∀ (r : Obelisk.ExteriorField.Port α),
+                    r.u ≠ 0 ∨ r.v ≠ 0 →
+                      ObeliskV6.Bridges.PortStabiliser.Keeps M r →
+                        Obelisk.ExteriorField.bracket p r = 0 ∨ Obelisk.ExteriorField.bracket q r = 0
+  ```
+- `ObeliskV6.Bridges.PortSquareClass.rat_hasPort` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortSquareClass.rat_hasPort (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Forms.PortDecide.hasPort (ObeliskV6.Bridges.PortSquareClass.tracelessPart M) = true ↔
+      ∃ (p : Obelisk.ExteriorField.Port Rat), (p.u ≠ 0 ∨ p.v ≠ 0) ∧ ObeliskV6.Bridges.PortStabiliser.Keeps M p
   ```
 
 ## Analysis
