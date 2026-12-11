@@ -2249,6 +2249,44 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   **Next:** cite the vanishing of the Schur multipliers, which gives the 6 against 5 gapped
   boundaries and the inequivalence of the two centres; the S-matrix; the same for the twisted
   class on `ℤ/4 ⋊ ℤ/4`.
+- **One bit escapes the Wilson charges** (`Bridges.WilsonLift`, branch-gaps item 85).
+  `E ×_K G_f` (order 32) splits as `E × ℤ/2` (`fibre_split`). In the toric-code charge module
+  `𝒲 = {1, e, m, f}`, with conjugation exchanging `e` and `m`:
+  * conjugation `b` lifts (`b_lifts`, since `b ∪ b = δs`), and exchange `a` does not
+    (`a_no_lift`, by a two-term 2-cycle);
+  * the markings `ε₁ = ∂(0, r_J b)` and `ε₂ = ∂(r_H b, r_J b)` lift: `b ∪ r ∪ b` is an explicit
+    coboundary on `J` and on `H` (`lift_one`, `lift_two`);
+  * the branch-circle sign `ε₃ = ℓ∂(r_H, 0)` does not: `(b r_H, 0)` is not a restriction from `E`
+    modulo coboundaries, by a three-term 3-chain of `E` bounding 2-cycles on `H` and `J`
+    (`branch_obstruction`). The same holds for the other representatives
+    (`branch_obstruction_J`, `branch_obstruction_both`).
+  So `ℛ/ℛ_Wilson = ℤ/2`. **Next:** the Bockstein count giving `H³(𝒳, 𝒰; U(1)_b) ≅ ℤ/4² ⊕ ℤ/2²`,
+  with excision cited.
+- **The response depends on the lift through fermion parity** (`Bridges.LiftVariation`, item 84).
+  * On `ℤ/2 × ℤ/4 × ℤ/2`, `t(j + 2λ) + t(j) + λ² = δ(λ⌊j/2⌋)` (`bockstein_identity`), so
+    `Ω(a, j + 2λ) − Ω(a, j) = aλ² + δ(…)` (`variation`).
+  * On `E`, the Pin⁺ class `a² + ab = δ(r + ab)` (`pin_class_trivial`), and the response is
+    lift-independent for every character `λ` (`lift_invariant_E`).
+  * On `G_eff = ℤ/2 × ℤ/4`, `a³` pairs to `1` with the `RP³` cycle (`a_cubed_detected`), so
+    `j ↦ j + 2a` changes the response (`lift_changes_response`).
+- **Two Klein bottles that the full group cannot tell apart** (`Bridges.KleinBackgrounds`, item 86).
+  * `K_H = [R|C] + [RC|R]` and `K_J = [R|FC] + [F³C|R]` are integral twisted 2-cycles.
+  * `N = −[F|F|C] + [F|F|FC] + [F|F²C|F²]` has `∂N = K_H − K_J` (`N_boundary`).
+  * Every `U(1)_b` 2-cocycle of `E` gives them the same amplitude (`full_group_blind`), while
+    `b ∪ r` reads `1` on each (`relative_sign`).
+  * `w₂ = b² = 0`, so the bordism is Pin⁺. **Next:** cite the Serre spectral-sequence injection
+    (`H^{1,2,3}(BSpin; 𝔽₂) = 0`) for the universal Pin⁺ no-go; the exported fermionic charge `L₃`.
+- **`ΘMΘ⁻¹M⁻¹ = U⁻¹` in the junction group** (`Bridges.CrossedJunction`, item 91).
+  * `G = (ℤ/4² ⋊ ℤ/4)/⟨(−2f̂, 2)⟩` has order 32, with `t² = P = f̂²`
+    (`G_group`, `t_sq`, `U_sq`).
+  * `t m̂ t⁻¹ m̂⁻¹ = f̂⁻¹` (`commutator`), and `t ê t⁻¹ = m̂⁻¹` (`conj_gates`).
+  * `G/⟨f̂⟩ ≅ ℤ/4 × ℤ/2` (`quotient_abelian`, `pi1_orders`).
+  * The curvatures `±f̂` and `ê − m̂` both square to `P` (`curvature_reversing`,
+    `curvature_preserving`).
+  * The genus-one bundle: `χ ∘ φ_* = −χ` (`chi_reversed`), `C F^k C⁻¹ = F^{−k}`
+    (`mapping_torus`), and its boundary Klein bottles are `K_H`, `K_J` (`boundary_klein`).
+  **Next:** the 32-dimensional operator model (the turns give no matrices, and the fusion-qubit
+  part of `Θ` must square to `+1`); a cellular model of the bundle for `p_!𝔬₄ = sℓ`.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
