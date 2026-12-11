@@ -333,3 +333,4 @@ import ObeliskV6.Bridges.PortStabiliser
 import ObeliskV6.Bridges.PairingGram
 import ObeliskV6.Bridges.Information.FoldedWall
 import ObeliskV6.Bridges.RefinementTable
+import ObeliskV6.Forms.Generator
