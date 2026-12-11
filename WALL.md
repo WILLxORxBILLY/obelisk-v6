@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7097 theorems, 4028 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7102 theorems, 4028 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2896 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2901 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -45120,6 +45120,57 @@ Definitions locked: `tracelessPart`, `Vanishes`.
   ObeliskV6.Bridges.PortSquareClass.rat_hasPort (M : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
     ObeliskV6.Forms.PortDecide.hasPort (ObeliskV6.Bridges.PortSquareClass.tracelessPart M) = true ↔
       ∃ (p : Obelisk.ExteriorField.Port Rat), (p.u ≠ 0 ∨ p.v ≠ 0) ∧ ObeliskV6.Bridges.PortStabiliser.Keeps M p
+  ```
+
+### ObeliskV6.Bridges.ChannelMemory
+`core/ObeliskV6/Bridges/ChannelMemory.lean`
+- `ObeliskV6.Bridges.ChannelMemory.trace_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChannelMemory.trace_comm (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.trace (A.mul B) =
+      ObeliskV6.Bridges.Information.MemoryInvariant.trace (B.mul A)
+  ```
+- `ObeliskV6.Bridges.ChannelMemory.anticomm_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChannelMemory.anticomm_trace (X Z : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (c : Rat)
+    (h :
+      ObeliskV6.Bridges.Information.MemoryInvariant.add (X.mul Z) (Z.mul X) =
+        { a := 2 * c, b := 0, c := 0, d := 2 * c }) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.g X Z = c
+  ```
+- `ObeliskV6.Bridges.ChannelMemory.channel_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChannelMemory.channel_memory (d : Rat) (hd : d ≠ 0) (X Z : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (hX : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality X)
+    (hZ : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality Z)
+    (hanti :
+      ObeliskV6.Bridges.Information.MemoryInvariant.add (X.mul Z) (Z.mul X) =
+        { a := 2 * ObeliskV6.Bridges.PairingGram.gramC d, b := 0, c := 0,
+          d := 2 * ObeliskV6.Bridges.PairingGram.gramC d })
+    (hg : ObeliskV6.Bridges.Information.MemoryInvariant.g X Z ≠ 1) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.g X Z = ObeliskV6.Bridges.PairingGram.gramC d ∧
+      ObeliskV6.Bridges.Information.MemoryInvariant.inv X Z = 4 / d ^ 2
+  ```
+- `ObeliskV6.Bridges.ChannelMemory.two_cell_value` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChannelMemory.two_cell_value (d : Rat) (hd : d ≠ 0) :
+    ObeliskV6.Bridges.PairingGram.det
+          (ObeliskV6.Bridges.PairingGram.gram d [ObeliskV6.Bridges.PairingGram.p₁, ObeliskV6.Bridges.PairingGram.p₂]) =
+        0 ↔
+      4 / d ^ 2 = 4
+  ```
+- `ObeliskV6.Bridges.ChannelMemory.three_cell_value` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChannelMemory.three_cell_value (d : Rat) (hd : 0 < d) :
+    ObeliskV6.Bridges.PairingGram.det
+          (ObeliskV6.Bridges.PairingGram.gram d (ObeliskV6.Bridges.PairingGram.ncPairings 6)) =
+        0 ↔
+      4 / d ^ 2 = 4 ∨ 4 / d ^ 2 = 2
   ```
 
 ## Analysis

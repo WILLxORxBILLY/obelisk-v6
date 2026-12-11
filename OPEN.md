@@ -28,6 +28,14 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   according as that square is not a square, zero, or a nonzero square.
   `rat_hasPort`: over `ℚ` the existence is `PortDecide.hasPort`.
   Next: the memory invariant of two channel signs, as a function of the quantum dimension.
+* `Bridges.ChannelMemory`. If two dualities anticommute by `XZ + ZX = 2c I` with
+  `c = 2/d² − 1` the loop-counting constant, then `g = c` (`anticomm_trace`) and
+  `𝓘 = 4/d²` whenever `g ≠ 1` (`channel_memory`). `two_cell_value`: the two-cell Gram
+  determinant vanishes exactly when `4/d² = 4`, i.e. `d² = 1`, where `g = 1` and `𝓘` is
+  not defined. `three_cell_value`: for `d > 0` the three-cell Gram vanishes exactly when
+  `4/d²` is `4` or `2`. The value `2` is the input of `PortCost.cost_four` (a loop of
+  order `4`); that order is not restated here.
+  Next: the magic square's spin as the orthogonal sum of two toric-code forms.
 
 ## Between the invariants and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion

@@ -273,6 +273,7 @@ import Guardrails.ObeliskV6.Bridges.BoundaryTwoCategory
 import Guardrails.ObeliskV6.Bridges.BranchCharacters
 import Guardrails.ObeliskV6.Bridges.CausalCommutator
 import Guardrails.ObeliskV6.Bridges.CellKernel
+import Guardrails.ObeliskV6.Bridges.ChannelMemory
 import Guardrails.ObeliskV6.Bridges.ChartForced
 import Guardrails.ObeliskV6.Bridges.ClassicalCrossing
 import Guardrails.ObeliskV6.Bridges.ConeBoundaryGroup
