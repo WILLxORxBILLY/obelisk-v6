@@ -299,6 +299,7 @@ import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.ChannelMemory
 import Guardrails.ObeliskV6.Bridges.ChartForced
 import Guardrails.ObeliskV6.Bridges.ClassicalCrossing
+import Guardrails.ObeliskV6.Bridges.ComparisonTheorem
 import Guardrails.ObeliskV6.Bridges.ConeBoundaryGroup
 import Guardrails.ObeliskV6.Bridges.ConeField
 import Guardrails.ObeliskV6.Bridges.ConeFieldTranspose
@@ -462,7 +463,6 @@ import Guardrails.ObeliskV6.Bridges.WindingCondensate
 import Guardrails.ObeliskV6.Bridges.WindingReversal
 import Guardrails.ObeliskV6.Cited.CausalFermion
 import Guardrails.ObeliskV6.Cited.Comparison
-import Guardrails.ObeliskV6.Cited.ComparisonThree
 import Guardrails.ObeliskV6.Cited.DijkgraafWitten
 import Guardrails.ObeliskV6.Cited.ENO
 import Guardrails.ObeliskV6.Cited.EnergySign

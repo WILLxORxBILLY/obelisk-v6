@@ -15,6 +15,54 @@ Fin 16
 #print ObeliskV6.Bridges.QuaternionShaExact.G
 
 /--
+info: def ObeliskV6.Bridges.QuaternionShaExact.f3 : (ObeliskV6.Bridges.QuaternionShaExact.G →
+    ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat) →
+  List ObeliskV6.Bridges.QuaternionShaExact.G → Rat :=
+fun
+    (f :
+      ObeliskV6.Bridges.QuaternionShaExact.G →
+        ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat)
+    (x : List ObeliskV6.Bridges.QuaternionShaExact.G) =>
+  match x with
+  | [a, b, c] => f a b c
+  | x => 0
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.QuaternionShaExact.f3
+
+/--
+info: def ObeliskV6.Bridges.QuaternionShaExact.ev3 : (ObeliskV6.Bridges.QuaternionShaExact.G →
+    ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat) →
+  ObeliskV6.Cited.Comparison.BChain 16 → Rat :=
+fun
+    (f :
+      ObeliskV6.Bridges.QuaternionShaExact.G →
+        ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat)
+    (x : ObeliskV6.Cited.Comparison.BChain 16) =>
+  ObeliskV6.Cited.Comparison.evalB (fun (x : Fin 16) (t : List (Fin 16)) => ObeliskV6.Bridges.QuaternionShaExact.f3 f t)
+    x
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.QuaternionShaExact.ev3
+
+/--
+info: def ObeliskV6.Bridges.QuaternionShaExact.cob2 : (ObeliskV6.Bridges.QuaternionShaExact.G →
+    ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G) →
+  (ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat) →
+    ObeliskV6.Bridges.QuaternionShaExact.G →
+      ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat :=
+fun
+    (mul :
+      ObeliskV6.Bridges.QuaternionShaExact.G →
+        ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G)
+    (η : ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat)
+    (g h k : ObeliskV6.Bridges.QuaternionShaExact.G) =>
+  η h k - η (mul g h) k + η g (mul h k) - η g h
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.QuaternionShaExact.cob2
+
+/--
 info: 'ObeliskV6.Bridges.QuaternionShaExact.gm_eq' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
@@ -478,11 +526,11 @@ info: ObeliskV6.Bridges.QuaternionShaExact.f3_lin (a b c d e : Rat)
     ObeliskV6.Bridges.QuaternionShaExact.G →
       ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat)
   (t : List ObeliskV6.Bridges.QuaternionShaExact.G) :
-  ObeliskV6.Cited.ComparisonThree.f3 (ObeliskV6.Bridges.QuaternionShaExact.lin a b c d e X₁ X₂ X₃ X₄ X₅) t =
-    a * ObeliskV6.Cited.ComparisonThree.f3 X₁ t + b * ObeliskV6.Cited.ComparisonThree.f3 X₂ t +
-          c * ObeliskV6.Cited.ComparisonThree.f3 X₃ t +
-        d * ObeliskV6.Cited.ComparisonThree.f3 X₄ t +
-      e * ObeliskV6.Cited.ComparisonThree.f3 X₅ t
+  ObeliskV6.Bridges.QuaternionShaExact.f3 (ObeliskV6.Bridges.QuaternionShaExact.lin a b c d e X₁ X₂ X₃ X₄ X₅) t =
+    a * ObeliskV6.Bridges.QuaternionShaExact.f3 X₁ t + b * ObeliskV6.Bridges.QuaternionShaExact.f3 X₂ t +
+          c * ObeliskV6.Bridges.QuaternionShaExact.f3 X₃ t +
+        d * ObeliskV6.Bridges.QuaternionShaExact.f3 X₄ t +
+      e * ObeliskV6.Bridges.QuaternionShaExact.f3 X₅ t
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.QuaternionShaExact.f3_lin
@@ -499,11 +547,11 @@ info: ObeliskV6.Bridges.QuaternionShaExact.ev3_lin (a b c d e : Rat)
     ObeliskV6.Bridges.QuaternionShaExact.G →
       ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat)
   (x : ObeliskV6.Cited.Comparison.BChain 16) :
-  ObeliskV6.Cited.ComparisonThree.ev3 (ObeliskV6.Bridges.QuaternionShaExact.lin a b c d e X₁ X₂ X₃ X₄ X₅) x =
-    a * ObeliskV6.Cited.ComparisonThree.ev3 X₁ x + b * ObeliskV6.Cited.ComparisonThree.ev3 X₂ x +
-          c * ObeliskV6.Cited.ComparisonThree.ev3 X₃ x +
-        d * ObeliskV6.Cited.ComparisonThree.ev3 X₄ x +
-      e * ObeliskV6.Cited.ComparisonThree.ev3 X₅ x
+  ObeliskV6.Bridges.QuaternionShaExact.ev3 (ObeliskV6.Bridges.QuaternionShaExact.lin a b c d e X₁ X₂ X₃ X₄ X₅) x =
+    a * ObeliskV6.Bridges.QuaternionShaExact.ev3 X₁ x + b * ObeliskV6.Bridges.QuaternionShaExact.ev3 X₂ x +
+          c * ObeliskV6.Bridges.QuaternionShaExact.ev3 X₃ x +
+        d * ObeliskV6.Bridges.QuaternionShaExact.ev3 X₄ x +
+      e * ObeliskV6.Bridges.QuaternionShaExact.ev3 X₅ x
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.QuaternionShaExact.ev3_lin
@@ -520,8 +568,9 @@ info: ObeliskV6.Bridges.QuaternionShaExact.f3_sub
     ObeliskV6.Bridges.QuaternionShaExact.G →
       ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat)
   (t : List ObeliskV6.Bridges.QuaternionShaExact.G) :
-  ObeliskV6.Cited.ComparisonThree.f3 (fun (g h k : Fin 16) => f g h k - F g h k) t =
-    ObeliskV6.Cited.ComparisonThree.f3 f t - ObeliskV6.Cited.ComparisonThree.f3 F t
+  ObeliskV6.Bridges.QuaternionShaExact.f3 (fun (g h k : ObeliskV6.Bridges.QuaternionShaExact.G) => f g h k - F g h k)
+      t =
+    ObeliskV6.Bridges.QuaternionShaExact.f3 f t - ObeliskV6.Bridges.QuaternionShaExact.f3 F t
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.QuaternionShaExact.f3_sub
@@ -538,8 +587,9 @@ info: ObeliskV6.Bridges.QuaternionShaExact.ev3_sub
     ObeliskV6.Bridges.QuaternionShaExact.G →
       ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat)
   (x : ObeliskV6.Cited.Comparison.BChain 16) :
-  ObeliskV6.Cited.ComparisonThree.ev3 (fun (g h k : Fin 16) => f g h k - F g h k) x =
-    ObeliskV6.Cited.ComparisonThree.ev3 f x - ObeliskV6.Cited.ComparisonThree.ev3 F x
+  ObeliskV6.Bridges.QuaternionShaExact.ev3 (fun (g h k : ObeliskV6.Bridges.QuaternionShaExact.G) => f g h k - F g h k)
+      x =
+    ObeliskV6.Bridges.QuaternionShaExact.ev3 f x - ObeliskV6.Bridges.QuaternionShaExact.ev3 F x
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.QuaternionShaExact.ev3_sub
@@ -553,22 +603,22 @@ info: 'ObeliskV6.Bridges.QuaternionShaExact.pullbacks' depends on axioms: [prope
 /--
 info: ObeliskV6.Bridges.QuaternionShaExact.pullbacks (j : Nat) :
   j < 6 →
-    ObeliskV6.Cited.ComparisonThree.ev3
+    ObeliskV6.Bridges.QuaternionShaExact.ev3
           (ObeliskV6.Bridges.QuaternionClass.half ObeliskV6.Bridges.QuaternionShaThree.cxxy)
           (ObeliskV6.Bridges.QuaternionResolution.Φ 3 j) =
         [0, 0, 0, 0, 0, 1 / 2].getD j 0 ∧
-      ObeliskV6.Cited.ComparisonThree.ev3
+      ObeliskV6.Bridges.QuaternionShaExact.ev3
             (ObeliskV6.Bridges.QuaternionClass.half ObeliskV6.Bridges.QuaternionShaThree.cxaa)
             (ObeliskV6.Bridges.QuaternionResolution.Φ 3 j) =
           [0, 1 / 2, 0, 0, 0, 0].getD j 0 ∧
-        ObeliskV6.Cited.ComparisonThree.ev3
+        ObeliskV6.Bridges.QuaternionShaExact.ev3
               (ObeliskV6.Bridges.QuaternionClass.half ObeliskV6.Bridges.QuaternionShaThree.cyaa)
               (ObeliskV6.Bridges.QuaternionResolution.Φ 3 j) =
             [0, 0, 1 / 2, 0, 0, 0].getD j 0 ∧
-          ObeliskV6.Cited.ComparisonThree.ev3 ObeliskV6.Bridges.QuaternionShaExact.U
+          ObeliskV6.Bridges.QuaternionShaExact.ev3 ObeliskV6.Bridges.QuaternionShaExact.U
                 (ObeliskV6.Bridges.QuaternionResolution.Φ 3 j) =
               [0, 0, 0, 0, 0, 1 / 8].getD j 0 ∧
-            ObeliskV6.Cited.ComparisonThree.ev3
+            ObeliskV6.Bridges.QuaternionShaExact.ev3
                 (ObeliskV6.Bridges.QuaternionClass.half ObeliskV6.Bridges.QuaternionShaExact.caaa)
                 (ObeliskV6.Bridges.QuaternionResolution.Φ 3 j) =
               [1 / 2, 0, 0, 0, 0, 0].getD j 0
@@ -590,7 +640,8 @@ info: ObeliskV6.Bridges.QuaternionShaExact.ev3_dB_int
   (hf : ObeliskV6.Bridges.QuaternionShaExact.Coc ObeliskV6.Bridges.QuaternionFourClass.gmul f)
   (x : ObeliskV6.Cited.Comparison.BChain 16) (hx : ∀ (t : Int × Fin 16 × List (Fin 16)), t ∈ x → t.snd.snd.length = 4) :
   ∃ (m : Int),
-    ObeliskV6.Cited.ComparisonThree.ev3 f (ObeliskV6.Cited.Comparison.dB ObeliskV6.Bridges.QuaternionFourClass.gmul x) =
+    ObeliskV6.Bridges.QuaternionShaExact.ev3 f
+        (ObeliskV6.Cited.Comparison.dB ObeliskV6.Bridges.QuaternionFourClass.gmul x) =
       (↑m : Rat)
 -/
 #guard_msgs in
@@ -612,12 +663,41 @@ info: ObeliskV6.Bridges.QuaternionShaExact.pull_int
   ∃ (m : Int),
     ObeliskV6.Cited.Comparison.evalP
         (fun (x : Fin 16) (i : Nat) =>
-          ObeliskV6.Cited.ComparisonThree.ev3 f (ObeliskV6.Bridges.QuaternionResolution.Φ 3 i))
+          ObeliskV6.Bridges.QuaternionShaExact.ev3 f (ObeliskV6.Bridges.QuaternionResolution.Φ 3 i))
         (ObeliskV6.Bridges.QuaternionResolution.D 3 j) =
       (↑m : Rat)
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.QuaternionShaExact.pull_int
+
+/--
+info: 'ObeliskV6.Bridges.QuaternionShaExact.comparison_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.QuaternionShaExact.comparison_three
+
+/--
+info: ObeliskV6.Bridges.QuaternionShaExact.comparison_three
+  (f :
+    ObeliskV6.Bridges.QuaternionShaExact.G →
+      ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat)
+  (hf : ObeliskV6.Bridges.QuaternionShaExact.Coc ObeliskV6.Bridges.QuaternionFourClass.gmul f) (η : Nat → Rat)
+  (hη :
+    ∀ (j : Nat),
+      j < ObeliskV6.Bridges.QuaternionResolution.r 3 →
+        ∃ (m : Int),
+          ObeliskV6.Bridges.QuaternionShaExact.ev3 f (ObeliskV6.Bridges.QuaternionResolution.Φ 3 j) -
+              ObeliskV6.Cited.Comparison.evalP (fun (x : Fin 16) (i : Nat) => η i)
+                (ObeliskV6.Bridges.QuaternionResolution.D 2 j) =
+            (↑m : Rat)) :
+  ∃ (β : ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat),
+    ∀ (a b c : ObeliskV6.Bridges.QuaternionShaExact.G),
+      ∃ (m : Int),
+        f a b c - ObeliskV6.Bridges.QuaternionShaExact.cob2 ObeliskV6.Bridges.QuaternionFourClass.gmul β a b c =
+          (↑m : Rat)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.QuaternionShaExact.comparison_three
 
 /--
 info: 'ObeliskV6.Bridges.QuaternionShaExact.residue2' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -900,7 +980,7 @@ info: ObeliskV6.Bridges.QuaternionShaExact.δ2_one
   (g h k : ObeliskV6.Bridges.QuaternionShaExact.G) :
   ObeliskV6.Bridges.QuaternionClass.δ2 ObeliskV6.Bridges.QuaternionShaThree.gm ObeliskV6.Bridges.QuaternionShaThree.one
       η g h k =
-    ObeliskV6.Cited.ComparisonThree.cob2 ObeliskV6.Bridges.QuaternionFourClass.gmul η g h k
+    ObeliskV6.Bridges.QuaternionShaExact.cob2 ObeliskV6.Bridges.QuaternionFourClass.gmul η g h k
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.QuaternionShaExact.δ2_one
@@ -939,7 +1019,6 @@ info: 'ObeliskV6.Bridges.QuaternionShaExact.trivial_on_i' depends on axioms: [pr
 
 /--
 info: ObeliskV6.Bridges.QuaternionShaExact.trivial_on_i
-  (hC : ObeliskV6.Cited.ComparisonThree.ComparisonH3 ObeliskV6.Bridges.QuaternionFourClass.gmul 0)
   (f :
     ObeliskV6.Bridges.QuaternionShaExact.G →
       ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat)
@@ -1022,7 +1101,6 @@ info: 'ObeliskV6.Bridges.QuaternionShaExact.sha_three_exact' depends on axioms: 
 
 /--
 info: ObeliskV6.Bridges.QuaternionShaExact.sha_three_exact
-  (hC : ObeliskV6.Cited.ComparisonThree.ComparisonH3 ObeliskV6.Bridges.QuaternionFourClass.gmul 0)
   (f :
     ObeliskV6.Bridges.QuaternionShaExact.G →
       ObeliskV6.Bridges.QuaternionShaExact.G → ObeliskV6.Bridges.QuaternionShaExact.G → Rat)

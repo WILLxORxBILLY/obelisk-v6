@@ -1974,15 +1974,19 @@ compared there).
   `H⁴(ℚ/ℤ)` is `ℤ/2` on three coordinates, hit by `ω, xa3/2, ya3/2`. `only_blind`, `forced_twist`,
   `forced_zero` and `boundary_two_category` are restated there with `ComparisonH4` in place of
   Künneth. Data: `research/abelian-blind-twist/comparison/certificate.py`.
-- next: prove `ComparisonH4` (Brown I.7) in the core package: build `ψ : B → P` from `σ` and the
-  homotopy `id ≃ φψ` from the bar contraction, both equivariant, through degree 4; the chain
-  formalism of `Cited.Comparison` (`evalP`, `evalB`, `dB_sB`) is already in place.
-- proved (`Bridges.QuaternionShaExact`, under `Cited.ComparisonThree`, Brown's comparison theorem in
-  degree 3): Ш³(Q₈ × ℤ/2) = (ℤ/2)³ exactly. On the resolution of `QuaternionResolution`,
-  H³(P; ℚ/ℤ) = (ℤ/2)³ ⊕ ℤ/8 is hit by [aaa]/2, [xaa]/2, [yaa]/2 and U, the Q₈ Euler class (a table of
-  eighths, pullback ⅛e₅), with [xxy]/2 = 4U. `sha_three_exact`: a 3-cocycle is a coboundary on every
-  abelian subgroup iff on ⟨i⟩ × ℤ/2 alone iff it is e₁[xxy]/2 + e₂[xaa]/2 + e₃[yaa]/2; U pairs to 3/4
-  with Σ[i|iᵖ|i] and [aaa]/2 to 1/2 with [a|a|a] + [a|1|a].
+- done: `Bridges.ComparisonTheorem.comparisonH4` proves `Cited.Comparison.ComparisonH4` for every
+  finite group (Brown I.7 in degree 4, coefficients ℚ/ℤ): `∂∂ = 0` on the bar resolution from the bar
+  contraction; `ψ[u] = σψ∂[u]` a chain map through degree 4; `h[u] = s([u] − φψ[u] − h∂[u])` with
+  `∂h + h∂ = id − φψ` through degree 4; then `f = δβ` mod ℤ with `β[u] = η(ψ[u]) + f(h[u])`.
+  `spanned_by_three`, `only_blind`, `forced_twist`, `forced_zero` and `boundary_two_category` are
+  restated there with no comparison hypothesis.
+- proved (`Bridges.QuaternionShaExact`, no hypothesis): Ш³(Q₈ × ℤ/2) = (ℤ/2)³ exactly. The
+  degree-3 comparison is proved there from `ComparisonTheorem`'s ψ and h (`comparison_three`). On the
+  resolution of `QuaternionResolution`, H³(P; ℚ/ℤ) = (ℤ/2)³ ⊕ ℤ/8 is hit by [aaa]/2, [xaa]/2,
+  [yaa]/2 and U, the Q₈ Euler class (a table of eighths, pullback ⅛e₅), with [xxy]/2 = 4U.
+  `sha_three_exact`: a 3-cocycle is a coboundary on every abelian subgroup iff on ⟨i⟩ × ℤ/2 alone iff
+  it is e₁[xxy]/2 + e₂[xaa]/2 + e₃[yaa]/2; U pairs to 3/4 with Σ[i|iᵖ|i] and [aaa]/2 to 1/2 with
+  [a|a|a] + [a|1|a].
 - next: the swap makes Ω visible to abelian probes containing an odd element (research script
   `swap_partition.py`: the even order-4 classes 6 → 0); the full kernel of H⁴(Gt) → H⁴(G₊) is not
   computed, so Z = 19 is proved only on the explicit span.

@@ -1,14 +1,15 @@
-import ObeliskV6.Bridges.QuaternionResolution
+import ObeliskV6.Bridges.ComparisonTheorem
 import ObeliskV6.Bridges.QuaternionShaThree
-import ObeliskV6.Cited.ComparisonThree
 
 /-!
 # Join: the exact `Ш³` of `Q₈ × ℤ/2` is `(ℤ/2)³`
 
 Lean core only. Joins `Bridges.QuaternionShaThree` (the three abelian-blind classes `[x x y]/2`,
 `[x a a]/2`, `[y a a]/2`, a lower bound) to `Bridges.QuaternionResolution` (the free resolution `P`
-of `ℤ` over `ℤ[Q₈ × ℤ/2]` and the chain map `φ : P → B`) and `Cited.ComparisonThree` (Brown: the
-cohomology does not depend on the resolution, degree `3`).
+of `ℤ` over `ℤ[Q₈ × ℤ/2]` and the chain map `φ : P → B`) and `Bridges.ComparisonTheorem` (`ψ : B → P`
+and the homotopy `h : id ≃ φψ`, Brown I.7). The comparison theorem in degree `3` for this `P`
+(`comparison_three`) is proved here from them as `comparisonH4` is in degree `4`:
+`f = δβ` mod `ℤ` with `β[u] = η(ψ[u]) + f(h[u])`.
 
 **The stated choice** of this join: the resolution `P` of `QuaternionResolution` (ranks
 `1, 3, 5, 6, 7` in degrees `0` to `4`) and its chain map `φ`. On `P`, `δ : C² → C³` reads
@@ -38,22 +39,36 @@ theorem; pairing with `zi` and `za` gives `p mod 4 = 0` and `m = 0`.
 
 So (`sha_three_exact`) a cocycle is a coboundary on every abelian subgroup iff it is one on
 `⟨i⟩ × ℤ/2` iff it is one of the eight classes of `QuaternionShaThree`, which `independent`
-shows are distinct: `Ш³(Q₈ × ℤ/2) = (ℤ/2)³`, under `ComparisonH3`.
+shows are distinct: `Ш³(Q₈ × ℤ/2) = (ℤ/2)³`, with no hypothesis.
 -/
 namespace ObeliskV6.Bridges.QuaternionShaExact
 
 open ObeliskV6.Cited.PointedMorita (cob3)
 open ObeliskV6.Cited.Comparison
-open ObeliskV6.Cited.ComparisonThree
 open ObeliskV6.Bridges.QuaternionClass (δ2 pair3 pair2 bd half posPart negc pair_delta pair2_perm
   pair2_cancel)
 open ObeliskV6.Bridges.QuaternionShaThree (gm cxxy cxaa cyaa comb si)
 open ObeliskV6.Bridges.QuaternionResolution (r D Dtab S Φ D_index S_index aug_zero dd_zero
   contract_zero contract_succ Φ_chain gmul_one gmul_inv evalB_nil evalB_cons evalB_append
   evalB_phiP)
+open ObeliskV6.Bridges.ComparisonTheorem (Psi Hom Hprev evalB_Zof Psi_chain Psi_index Hom_chain
+  Hom_length evalP_int evalP_sub evalB_hB evalP_psiB evalB_add)
 open ObeliskV6.Bridges.QuaternionFourClass (gmul gmul_assoc pq pq_hom)
 
 abbrev G := Fin 16
+
+/-- A 3-cochain read on a symbol `[g₁|g₂|g₃]`, `0` on symbols of other lengths. -/
+def f3 (f : G → G → G → Rat) : List G → Rat
+  | [a, b, c] => f a b c
+  | _ => 0
+
+/-- A 3-cochain with trivial coefficients, evaluated on a bar chain. -/
+def ev3 (f : G → G → G → Rat) (x : BChain 16) : Rat :=
+  evalB (fun _ t => f3 f t) x
+
+/-- The coboundary of a 2-cochain with trivial coefficients. -/
+def cob2 (mul : G → G → G) (η : G → G → Rat) (g h k : G) : Rat :=
+  η h k - η (mul g h) k + η g (mul h k) - η g h
 
 theorem gm_eq : gm = gmul := by
   have h : ∀ g h : G, gm g h = gmul g h := by decide
@@ -241,6 +256,63 @@ theorem pull_int (f : G → G → G → Rat) (hf : Coc gmul f) (j : Nat) (hj : j
     (fun t ht => QuaternionResolution.phiOf_length gmul 0 D 4 j t ht)
   exact ⟨m, ((Φ_chain 3 j hj _).trans (evalB_phiP _ _ _ _)).symm.trans hm⟩
 
+/-- **The comparison theorem in degree `3` for `P`** (Brown I.7, as `ComparisonTheorem.comparisonH4`
+one degree lower): a bar 3-cocycle mod `ℤ` whose pullback to `P` is a coboundary mod `ℤ` is a
+coboundary mod `ℤ`, with `β[u] = η(ψ[u]) + f(h[u])`. -/
+theorem comparison_three (f : G → G → G → Rat) (hf : Coc gmul f) (η : Nat → Rat)
+    (hη : ∀ j, j < r 3 → ∃ m : Int, ev3 f (Φ 3 j) - evalP (fun _ i => η i) (D 2 j) = m) :
+    ∃ β : G → G → Rat, ∀ a b c : G, ∃ m : Int, f a b c - cob2 gmul β a b c = m := by
+  have hl : ∀ a : G, gmul 0 a = a := fun a => (gmul_one a).1
+  have hr : ∀ a : G, gmul a 0 = a := fun a => (gmul_one a).2
+  have hcs : ∀ k (g : G) j, k < 3 → j < r (k + 1) →
+      EqP (dP gmul D (k + 1) (S (k + 1) g j) ++ sigP S k (dP gmul D k [(1, g, j)])) [(1, g, j)] :=
+    fun k g j hk hj => contract_succ k g j hk hj
+  have hΦlen : ∀ k j, j < r k → ∀ t ∈ Φ k j, t.2.2.length = k :=
+    fun k j _ t ht => QuaternionResolution.phiOf_length gmul 0 D k j t ht
+  have hΦ : ∀ k j, k < 4 → j < r (k + 1) → EqB (dB gmul (Φ (k + 1) j)) (phiP gmul (Φ k) (D k j)) :=
+    fun k j _ hj => Φ_chain k j hj
+  refine ⟨fun a b => evalP (fun _ i => η i) (Psi gmul 0 S 2 [a, b]) +
+    ev3 f (Hom gmul 0 Φ S 2 [a, b]), ?_⟩
+  intro a b c
+  have hC := Hom_chain gmul 0 gmul_assoc hl hr r D S Φ QuaternionResolution.r_zero S_index
+    contract_zero hcs (fun _ => rfl) hΦlen hΦ 3 (by omega) [a, b, c] rfl (fun _ w => f3 f w)
+  rw [evalB_Zof] at hC
+  simp only [Hprev] at hC
+  obtain ⟨m1, hm1⟩ := ev3_dB_int f hf (Hom gmul 0 Φ S 3 [a, b, c])
+    (Hom_length gmul 0 r S Φ QuaternionResolution.r_zero S_index hΦlen 3 _ rfl)
+  have hphi : evalB (fun _ w => f3 f w) (phiP gmul (Φ 3) (Psi gmul 0 S 3 [a, b, c])) =
+      evalP (fun _ i => ev3 f (Φ 3 i)) (Psi gmul 0 S 3 [a, b, c]) := by
+    rw [evalB_phiP]; rfl
+  obtain ⟨m2, hm2⟩ := evalP_int (fun _ i => ev3 f (Φ 3 i) - evalP (fun _ i' => η i') (D 2 i))
+    (Psi gmul 0 S 3 [a, b, c])
+    (fun t ht => hη t.2.2 (Psi_index gmul 0 r S QuaternionResolution.r_zero S_index 3 _ t ht))
+  rw [evalP_sub] at hm2
+  have hdη : evalP (fun _ i => evalP (fun _ i' => η i') (D 2 i)) (Psi gmul 0 S 3 [a, b, c]) =
+      evalB (fun _ v => evalP (fun _ i => η i) (Psi gmul 0 S 2 v)) (dB gmul [(1, 0, [a, b, c])]) := by
+    have h := QuaternionResolution.evalP_dP gmul D 2 (fun _ i => η i) (Psi gmul 0 S 3 [a, b, c])
+    rw [← h, Psi_chain gmul 0 gmul_assoc hl hr r D S QuaternionResolution.r_zero S_index
+      contract_zero hcs 2 (by omega) _ rfl, evalP_psiB]
+  have hh : evalB (fun _ w => f3 f w) (ComparisonTheorem.hB gmul (Hom gmul 0 Φ S 2)
+      (dB gmul [(1, 0, [a, b, c])])) =
+      evalB (fun _ v => ev3 f (Hom gmul 0 Φ S 2 v)) (dB gmul [(1, 0, [a, b, c])]) := by
+    rw [evalB_hB]; rfl
+  have hβ := evalB_add (fun _ v => evalP (fun _ i => η i) (Psi gmul 0 S 2 v))
+    (fun _ v => ev3 f (Hom gmul 0 Φ S 2 v)) (dB gmul [(1, 0, [a, b, c])])
+  have hcob : ∀ β : List G → Rat, evalB (fun _ v => β v) (dB gmul [(1, 0, [a, b, c])]) =
+      cob2 gmul (fun a b => β [a, b]) a b c := by
+    intro β
+    simp only [dB, bdTail, List.flatMap_cons, List.flatMap_nil, List.map_cons, List.map_nil,
+      List.append_nil, evalB_cons, evalB_nil, cob2, hl]
+    push_cast; grind
+  rw [← hcob (fun v => evalP (fun _ i => η i) (Psi gmul 0 S 2 v) + ev3 f (Hom gmul 0 Φ S 2 v))]
+  refine ⟨m1 + m2, ?_⟩
+  rw [hphi, hh] at hC
+  rw [hdη] at hm2
+  rw [hβ]
+  simp only [ev3, f3] at hC hm1 hm2 ⊢
+  push_cast
+  grind
+
 theorem residue2 (N : Int) (A : Rat) (hA : 2 * A = N) :
     ∃ m : Int, A - ((N % 2).toNat : Rat) / 2 = m := by
   have h2 : N = 2 * (N / 2) + ((N % 2).toNat : Int) := by omega
@@ -346,9 +418,8 @@ theorem nat_half (n : Nat) (hn : n < 2) (M : Int) (h : (n : Rat) * (1 / 2) = M) 
   omega
 
 /-- **A `ℚ/ℤ` 3-cocycle of `Q₈ × ℤ/2` that is a coboundary on `⟨i⟩ × ℤ/2` is one of the eight
-classes `e₁[xxy]/2 + e₂[xaa]/2 + e₃[yaa]/2`**, up to a coboundary, under the comparison
-theorem. -/
-theorem trivial_on_i (hC : ComparisonH3 gmul 0) (f : G → G → G → Rat) (hf : Coc gm f)
+classes `e₁[xxy]/2 + e₂[xaa]/2 + e₃[yaa]/2`**, up to a coboundary. -/
+theorem trivial_on_i (f : G → G → G → Rat) (hf : Coc gm f)
     (hi : ∃ η : G → G → Rat, ∀ g h k : G, si g = true → si h = true → si k = true →
       ∃ m : Int, f g h k - δ2 gm QuaternionShaThree.one η g h k = m) :
     ∃ e₁ e₂ e₃ : Fin 2, ∃ η : G → G → Rat, ∀ g h k : G, ∃ m : Int,
@@ -377,11 +448,8 @@ theorem trivial_on_i (hC : ComparisonH3 gmul 0) (f : G → G → G → Rat) (hf 
       - (e₂ : Rat) * ev3 (half cxaa) (Φ 3 j) - (e₃ : Rat) * ev3 (half cyaa) (Φ 3 j)
       - ((p % 4 : Nat) : Rat) * ev3 U (Φ 3 j) - (m : Rat) * ev3 (half caaa) (Φ 3 j) := fun j => by
     rw [← hF, ev3_sub, C, ev3_lin]; grind
-  obtain ⟨η', hη'⟩ := hC r D S Φ gmul_assoc gmul_one gmul_inv QuaternionResolution.r_zero D_index
-    aug_zero dd_zero S_index contract_zero (fun k g j hk hj => contract_succ k g j (by omega) hj)
-    (fun _ => rfl) (fun k j _ t ht => QuaternionResolution.phiOf_length gmul 0 D k j t ht)
-    (fun k j _ hj => Φ_chain k j hj) F hcoc ⟨fun i => if i = 1 then ev3 F (Φ 3 3) / 2
-      else if i = 2 then ev3 F (Φ 3 4) / 2 else 0, by
+  obtain ⟨η', hη'⟩ := comparison_three F hcoc (fun i => if i = 1 then ev3 F (Φ 3 3) / 2
+      else if i = 2 then ev3 F (Φ 3 4) / 2 else 0) (by
     intro j hj
     have hr : r 3 = 6 := rfl
     rw [hr] at hj
@@ -424,7 +492,7 @@ theorem trivial_on_i (hC : ComparisonH3 gmul 0) (f : G → G → G → Rat) (hf 
         rw [show (p : Rat) = ((4 * (p / 4) + p % 4 : Nat) : Rat) by rw [← this]]
         push_cast; grind
       simp [D, Dtab, evalP, hα, q1, q2, q3, q4, q5]
-      grind⟩
+      grind)
   -- the pairing step: `C` is a coboundary on `⟨i⟩ × ℤ/2`
   obtain ⟨ηf, hηf⟩ := hi
   have hF' : ∀ g h k : G, ∃ m : Int,
@@ -467,11 +535,11 @@ theorem δ2_add (η₁ η₂ : G → G → Rat) (a b c : Rat) (η₃ η₄ : G �
         + c * δ2 gm QuaternionShaThree.one η₄ g h k := by
   simp only [δ2, QuaternionShaThree.one]; grind
 
-/-- **`Ш³(Q₈ × ℤ/2) = (ℤ/2)³`**, under the comparison theorem: for a `ℚ/ℤ` 3-cocycle `f`, these
+/-- **`Ш³(Q₈ × ℤ/2) = (ℤ/2)³`**: for a `ℚ/ℤ` 3-cocycle `f`, these
 are equivalent: `f` is a coboundary on every abelian subset; `f` is a coboundary on `⟨i⟩ × ℤ/2`;
 `f` is, up to a coboundary, `e₁[xxy]/2 + e₂[xaa]/2 + e₃[yaa]/2` for bits `e₁, e₂, e₃`. The eight
 classes are distinct by `QuaternionShaThree.independent`. -/
-theorem sha_three_exact (hC : ComparisonH3 gmul 0) (f : G → G → G → Rat) (hf : Coc gm f) :
+theorem sha_three_exact (f : G → G → G → Rat) (hf : Coc gm f) :
     ((∀ S : G → Bool, (∀ a b, S a = true → S b = true → gm a b = gm b a) →
       ∃ η : G → G → Rat, ∀ g h k : G, S g = true → S h = true → S k = true →
         ∃ m : Int, f g h k - δ2 gm QuaternionShaThree.one η g h k = m) →
@@ -486,7 +554,7 @@ theorem sha_three_exact (hC : ComparisonH3 gmul 0) (f : G → G → G → Rat) (
       ∀ S : G → Bool, (∀ a b, S a = true → S b = true → gm a b = gm b a) →
       ∃ η : G → G → Rat, ∀ g h k : G, S g = true → S h = true → S k = true →
         ∃ m : Int, f g h k - δ2 gm QuaternionShaThree.one η g h k = m) := by
-  refine ⟨fun h => h si si_abelian, trivial_on_i hC f hf, ?_⟩
+  refine ⟨fun h => h si si_abelian, trivial_on_i f hf, ?_⟩
   rintro ⟨e₁, e₂, e₃, η, hη⟩ S hS
   obtain ⟨η₁, h₁⟩ := QuaternionShaThree.blind_xxy S hS
   obtain ⟨η₂, h₂⟩ := QuaternionShaThree.blind_xaa S hS
