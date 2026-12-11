@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6346 theorems, 3613 definitions locked, 34 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6360 theorems, 3623 definitions locked, 34 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2270 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2284 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1396 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -24418,6 +24418,144 @@ Definitions locked: `Mat`, `tr`, `det`, `pow`, `U`, `IsScalar`, `Fixes`, `MovesA
   ```lean
   ObeliskV6.Forms.DiagonalDepth.not_depth_five (g : ObeliskV6.Forms.DiagonalDepth.Mat)
     (hdet : ObeliskV6.Forms.DiagonalDepth.det g ≠ 0) : ¬ObeliskV6.Forms.DiagonalDepth.Depth g 5
+  ```
+
+### ObeliskV6.Forms.ContrastComposition
+`core/ObeliskV6/Forms/ContrastComposition.lean`
+Definitions locked: `N3`, `mul3`, `contrast`, `contrast0`, `blk`, `phi`, `ymat`, `ZeroRows`, `RowSum`, `inv0`.
+- `ObeliskV6.Forms.ContrastComposition.contrast_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.contrast_one {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (F Q : ObeliskV6.Forms.ContrastComposition.N3 K) (hF : ObeliskV6.Forms.ContrastComposition.ZeroRows F) :
+    ObeliskV6.Forms.ContrastComposition.contrast0 F Q =
+      ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.ContrastComposition.phi F)
+        (ObeliskV6.Forms.ContrastComposition.ymat Q)
+  ```
+- `ObeliskV6.Forms.ContrastComposition.contrast_factor` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.contrast_factor {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (F T Q : ObeliskV6.Forms.ContrastComposition.N3 K) (s : K) (hF : ObeliskV6.Forms.ContrastComposition.ZeroRows F)
+    (hT : ObeliskV6.Forms.ContrastComposition.RowSum T s) :
+    ObeliskV6.Forms.ContrastComposition.contrast F T Q =
+      ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.ContrastComposition.phi F)
+        (ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.ContrastComposition.blk T)
+          (ObeliskV6.Forms.ContrastComposition.ymat Q))
+  ```
+- `ObeliskV6.Forms.ContrastComposition.rowSum_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.rowSum_mul {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (U V : ObeliskV6.Forms.ContrastComposition.N3 K) (s t : K) (hU : ObeliskV6.Forms.ContrastComposition.RowSum U s)
+    (hV : ObeliskV6.Forms.ContrastComposition.RowSum V t) :
+    ObeliskV6.Forms.ContrastComposition.RowSum (ObeliskV6.Forms.ContrastComposition.mul3 U V) (s * t)
+  ```
+- `ObeliskV6.Forms.ContrastComposition.blk_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.blk_mul {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (U V : ObeliskV6.Forms.ContrastComposition.N3 K) (s t : K) (hU : ObeliskV6.Forms.ContrastComposition.RowSum U s)
+    (hV : ObeliskV6.Forms.ContrastComposition.RowSum V t) :
+    ObeliskV6.Forms.ContrastComposition.blk (ObeliskV6.Forms.ContrastComposition.mul3 U V) =
+      ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.ContrastComposition.blk U)
+        (ObeliskV6.Forms.ContrastComposition.blk V)
+  ```
+- `ObeliskV6.Forms.ContrastComposition.mul_assoc'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.mul_assoc' {K : Type} [Lean.Grind.Field K]
+    (A B C : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.PencilInvariant.mul A B) C =
+      ObeliskV6.Forms.PencilInvariant.mul A (ObeliskV6.Forms.PencilInvariant.mul B C)
+  ```
+- `ObeliskV6.Forms.ContrastComposition.adj_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.adj_mul {K : Type} [Lean.Grind.Field K]
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.adj (ObeliskV6.Forms.PencilInvariant.mul A B) =
+      ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.PencilInvariant.adj B) (ObeliskV6.Forms.PencilInvariant.adj A)
+  ```
+- `ObeliskV6.Forms.ContrastComposition.mul_adj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.mul_adj {K : Type} [Lean.Grind.Field K] (A : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.mul A (ObeliskV6.Forms.PencilInvariant.adj A) =
+      ObeliskV6.Forms.PencilInvariant.smul (ObeliskV6.Forms.PencilInvariant.det A) ObeliskV6.Forms.PencilInvariant.one
+  ```
+- `ObeliskV6.Forms.ContrastComposition.adj_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.adj_mul_self {K : Type} [Lean.Grind.Field K]
+    (A : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.PencilInvariant.adj A) A =
+      ObeliskV6.Forms.PencilInvariant.smul (ObeliskV6.Forms.PencilInvariant.det A) ObeliskV6.Forms.PencilInvariant.one
+  ```
+- `ObeliskV6.Forms.ContrastComposition.mul_smul_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.mul_smul_one {K : Type} [Lean.Grind.Field K] (k : K)
+    (A : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.PencilInvariant.smul k ObeliskV6.Forms.PencilInvariant.one) A =
+      ObeliskV6.Forms.PencilInvariant.smul k A
+  ```
+- `ObeliskV6.Forms.ContrastComposition.mul_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.mul_smul {K : Type} [Lean.Grind.Field K] (k : K)
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.mul A (ObeliskV6.Forms.PencilInvariant.smul k B) =
+      ObeliskV6.Forms.PencilInvariant.smul k (ObeliskV6.Forms.PencilInvariant.mul A B)
+  ```
+- `ObeliskV6.Forms.ContrastComposition.smul_smul'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.smul_smul' {K : Type} [Lean.Grind.Field K] (k l : K)
+    (A : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.smul k (ObeliskV6.Forms.PencilInvariant.smul l A) =
+      ObeliskV6.Forms.PencilInvariant.smul (k * l) A
+  ```
+- `ObeliskV6.Forms.ContrastComposition.sandwich` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.sandwich {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (P X W Y : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.mul
+        (ObeliskV6.Forms.PencilInvariant.mul
+          (ObeliskV6.Forms.PencilInvariant.mul P (ObeliskV6.Forms.PencilInvariant.mul X Y))
+          (ObeliskV6.Forms.PencilInvariant.adj (ObeliskV6.Forms.PencilInvariant.mul P Y)))
+        (ObeliskV6.Forms.PencilInvariant.mul P (ObeliskV6.Forms.PencilInvariant.mul W Y)) =
+      ObeliskV6.Forms.PencilInvariant.smul (ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.PencilInvariant.mul P Y))
+        (ObeliskV6.Forms.PencilInvariant.mul P
+          (ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.PencilInvariant.mul X W) Y))
+  ```
+- `ObeliskV6.Forms.ContrastComposition.composition` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.composition {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (F U V Q : ObeliskV6.Forms.ContrastComposition.N3 K) (s t : K) (hF : ObeliskV6.Forms.ContrastComposition.ZeroRows F)
+    (hU : ObeliskV6.Forms.ContrastComposition.RowSum U s) (hV : ObeliskV6.Forms.ContrastComposition.RowSum V t) :
+    ObeliskV6.Forms.PencilInvariant.smul
+        (ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.ContrastComposition.contrast0 F Q))
+        (ObeliskV6.Forms.ContrastComposition.contrast F (ObeliskV6.Forms.ContrastComposition.mul3 U V) Q) =
+      ObeliskV6.Forms.PencilInvariant.mul
+        (ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.ContrastComposition.contrast F U Q)
+          (ObeliskV6.Forms.PencilInvariant.adj (ObeliskV6.Forms.ContrastComposition.contrast0 F Q)))
+        (ObeliskV6.Forms.ContrastComposition.contrast F V Q)
+  ```
+- `ObeliskV6.Forms.ContrastComposition.composition_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.ContrastComposition.composition_inv {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (F U V Q : ObeliskV6.Forms.ContrastComposition.N3 K) (s t : K) (hF : ObeliskV6.Forms.ContrastComposition.ZeroRows F)
+    (hU : ObeliskV6.Forms.ContrastComposition.RowSum U s) (hV : ObeliskV6.Forms.ContrastComposition.RowSum V t)
+    (h0 : ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.ContrastComposition.contrast0 F Q) ≠ 0) :
+    ObeliskV6.Forms.ContrastComposition.contrast F (ObeliskV6.Forms.ContrastComposition.mul3 U V) Q =
+      ObeliskV6.Forms.PencilInvariant.mul
+        (ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.ContrastComposition.contrast F U Q)
+          (ObeliskV6.Forms.ContrastComposition.inv0 (ObeliskV6.Forms.ContrastComposition.contrast0 F Q)))
+        (ObeliskV6.Forms.ContrastComposition.contrast F V Q)
   ```
 
 ## Fusion

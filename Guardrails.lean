@@ -385,6 +385,7 @@ import Guardrails.ObeliskV6.Forms.BinaryForm
 import Guardrails.ObeliskV6.Forms.BoundaryResponse
 import Guardrails.ObeliskV6.Forms.CodePair
 import Guardrails.ObeliskV6.Forms.ComplexChange
+import Guardrails.ObeliskV6.Forms.ContrastComposition
 import Guardrails.ObeliskV6.Forms.Diagonal
 import Guardrails.ObeliskV6.Forms.DiagonalBoundary
 import Guardrails.ObeliskV6.Forms.DiagonalDepth

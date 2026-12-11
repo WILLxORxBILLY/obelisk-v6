@@ -484,6 +484,14 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   $\mathcal I(A, B) = \operatorname{tr}([A,B]^2)/(2\det(B - A))$ is invariant under simultaneous similarity, transposition and the choice of gates on the pencil, and scales by $l^2$ under lazification. For rank-one endpoint defects $\mathcal I = \operatorname{tr}(R_0R_1)$. For the reversible three-state path $\mathcal I = s^2$; $\mathcal I \le 1$ is not universal ($81/25$); the reconstructed zero-holding family has $\mathcal I = 1$.
 \end{theorem}
 
+\begin{theorem}[Two-step contrasts from one-step contrasts]
+  \label{thm:em-contrast-composition}
+  \lean{ObeliskV6.Forms.ContrastComposition.contrast_one, ObeliskV6.Forms.ContrastComposition.contrast_factor, ObeliskV6.Forms.ContrastComposition.blk_mul, ObeliskV6.Forms.ContrastComposition.composition, ObeliskV6.Forms.ContrastComposition.composition_inv}
+  \leanok
+  \uses{thm:em-pencil}
+  For a three-state model whose preparation differences sum to zero and whose gates have rows of one common sum, $\det C_0 \cdot C_{UV} = C_U \operatorname{adj}(C_0) C_V$; hence $C_{UV} = C_U C_0^{-1} C_V$ when $C_0$ is invertible.
+\end{theorem}
+
 \begin{theorem}[The path trace identity]
   \label{thm:em-path-trace}
   \lean{ObeliskV6.Forms.PathTrace.path_trace, ObeliskV6.Forms.PathTrace.kappa_eq, ObeliskV6.Forms.PathTrace.stationary_kappa, ObeliskV6.Forms.PathTrace.scalar_form, ObeliskV6.Forms.PathTrace.ceiling, ObeliskV6.Forms.PathTrace.witnesses, ObeliskV6.Forms.PathTrace.no_common_row}

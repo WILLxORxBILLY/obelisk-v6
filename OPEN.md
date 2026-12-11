@@ -363,6 +363,14 @@ says the same.
   has `𝓘 = 1` (`Forms.PencilInvariant`). **Next:** the full constructive recognition; that the global
   minimisers near composition onset lie in the family is BM-014's certificate result, cited.
 
+- **Two-step contrasts are fixed by one-step contrasts (BM-013, branch-gaps item 103).** For any
+  three-state model, with preparation differences summing to zero and gate rows of one common sum,
+  `det C₀ · C_{UV} = C_U adj(C₀) C_V`, so `C_{UV} = C_U C₀⁻¹ C_V` when `C₀` is invertible
+  (`Forms.ContrastComposition.composition`, `composition_inv`): every contrast factors as `Φ B_T Y`
+  through the gate's action on zero-sum rows (`contrast_factor`) and those actions multiply
+  (`blk_mul`). No stationarity or reversibility is used. **Next:** `d₅ > d₃` on `[a_c, 0.754]` and the
+  activation weight `μ_c = d₃/e₂`.
+
 - **The path trace identity (BM-015).** For two gates with a common hub of escape `s`,
   `½ tr [U, V]² = s²δ + κ(κ + sT)` with `κ` the return asymmetry, over any commutative ring; so
   `𝓘 = s² + κ(κ + sT)/δ`, equal to `s²` exactly when `κ = 0` or `κ = −sT`; common stationarity gives
