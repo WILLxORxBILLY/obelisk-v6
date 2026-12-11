@@ -2888,7 +2888,13 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   conjugacy in `K` they are three (`lines_count`; `X_conj_Z`, `XZ_self_conj`, `conjK_iff`); `D₈`
   has five involutions in three classes, the third `{m, m·XZ}` outside `K`
   (`involution_classes`). The count of three is the `K` theory's, the count of two the `D₈`
-  theory's. **Next:** the step from subgroup classes to gapped boundaries, which needs the
+  theory's. **Proved** (`Bridges.MirrorGappedBoundaries`): `D₈` has ten subgroups in eight
+  conjugacy classes (`subgroups_complete`, `conjugacy_classes`); `π̃` is trivialised over `ℚ/ℤ` by an
+  explicit 3-cochain on eight of them, `{e}`, the five of order two, `C₄` and `⟨XZ, m⟩`
+  (`trivialised_Q`), and obstructed exactly on `K` and `D₈` (`K_obstructed`, `D8_obstructed`); on
+  every anomaly-free subgroup every flux slant on its centraliser there is a coboundary
+  (`boundary_fluxes_vanish`), so the detection of `MirrorFluxSectors` is bulk-only.
+  **Next:** the step from subgroup classes to gapped boundaries, which needs the
   classification of boundaries of the `D₈` theory by `(H, ψ)` up to conjugacy as a `Cited`
   hypothesis; then the choices of `ψ` on each line (`H³(ℤ/2; ℚ/ℤ) = ℤ/2`, so possibly two on
   each).
