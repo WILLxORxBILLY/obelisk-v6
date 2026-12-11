@@ -297,3 +297,4 @@ import ObeliskV6.Bridges.Information.MemoryLadder
 import ObeliskV6.Analysis.Information.MemoryIndex
 import ObeliskV6.Analysis.Memory.ExteriorBankProof
 import ObeliskV6.Analysis.Memory.HadamardToric
+import ObeliskV6.Analysis.Memory.HadamardSylvester

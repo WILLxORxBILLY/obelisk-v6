@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6340 theorems, 3612 definitions locked, 34 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6346 theorems, 3613 definitions locked, 34 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2270 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1390 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1396 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -53856,4 +53856,59 @@ Definitions locked: `anyon`, `pairBit`, `braid`, `trivialWith`.
                               (ObeliskV6.Analysis.Memory.HadamardToric.anyon (ℓ j))
                               (ObeliskV6.Analysis.Memory.HadamardToric.anyon (some k))) /
                         4
+  ```
+
+### ObeliskV6.Analysis.Memory.HadamardSylvester
+`ObeliskV6/Analysis/Memory/HadamardSylvester.lean`
+Definitions locked: `chi`.
+- `ObeliskV6.Analysis.Memory.HadamardSylvester.sq_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSylvester.sq_one {h : Fin 8 → Fin 8 → ℝ}
+    (hpm : ∀ (i c : Fin 8), h i c = 1 ∨ h i c = -1) (i c : Fin 8) : h i c * h i c = 1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSylvester.row_inj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSylvester.row_inj {h : Fin 8 → Fin 8 → ℝ}
+    (hpm : ∀ (i c : Fin 8), h i c = 1 ∨ h i c = -1) (hrow : ∀ (i j : Fin 8), i ≠ j → ∑ c : Fin 8, h i c * h j c = 0)
+    {i j : Fin 8} (e : ∀ (c : Fin 8), h i c = h j c) : i = j
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSylvester.triple` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSylvester.triple {h : Fin 8 → Fin 8 → ℝ}
+    (hpm : ∀ (i c : Fin 8), h i c = 1 ∨ h i c = -1) (h0 : ∀ (c : Fin 8), h 0 c = 1)
+    (hrow : ∀ (i j : Fin 8), i ≠ j → ∑ c : Fin 8, h i c * h j c = 0) {i j m : Fin 8} (hi : i ≠ 0) (hj : j ≠ 0)
+    (hm : m ≠ 0) (hij : i ≠ j) (him : i ≠ m) (hjm : j ≠ m) :
+    ∑ c : Fin 8, h i c * h j c * h m c = -8 ∨
+      ∑ c : Fin 8, h i c * h j c * h m c = 0 ∨ ∑ c : Fin 8, h i c * h j c * h m c = 8
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSylvester.parseval` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSylvester.parseval {h : Fin 8 → Fin 8 → ℝ}
+    (hpm : ∀ (i c : Fin 8), h i c = 1 ∨ h i c = -1) (hcol : ∀ (c d : Fin 8), c ≠ d → ∑ i : Fin 8, h i c * h i d = 0)
+    (r : Fin 8 → ℝ) (hr : ∀ (c : Fin 8), r c * r c = 1) : ∑ m : Fin 8, (∑ c : Fin 8, r c * h m c) ^ 2 = 64
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSylvester.rows_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSylvester.rows_closed {h : Fin 8 → Fin 8 → ℝ}
+    (hpm : ∀ (i c : Fin 8), h i c = 1 ∨ h i c = -1) (h0 : ∀ (c : Fin 8), h 0 c = 1) (hc0 : ∀ (i : Fin 8), h i 0 = 1)
+    (hrow : ∀ (i j : Fin 8), i ≠ j → ∑ c : Fin 8, h i c * h j c = 0)
+    (hcol : ∀ (c d : Fin 8), c ≠ d → ∑ i : Fin 8, h i c * h i d = 0) (i j : Fin 8) :
+    ∃ (m : Fin 8), ∀ (c : Fin 8), h m c = h i c * h j c
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSylvester.minimal_model_seven` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSylvester.minimal_model_seven {V : Fin 8 → Fin 7 → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) :
+    ∃ (e : Fin 8 ≃ Bool × Bool × Bool) (σ : Fin 7 → Bool × Bool × Bool),
+      Function.Injective σ ∧
+        (∀ (k : Fin 7), σ k ≠ (false, false, false)) ∧
+          (e : Fin 8 → Bool × Bool × Bool) 0 = (false, false, false) ∧
+            ∀ (j : Fin 8) (k : Fin 7),
+              V j k * V 0 k = ObeliskV6.Analysis.Memory.HadamardSylvester.chi ((e : Fin 8 → Bool × Bool × Bool) j) (σ k)
   ```
