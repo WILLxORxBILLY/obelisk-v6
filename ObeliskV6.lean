@@ -439,3 +439,6 @@ import ObeliskV6.Bridges.QuaternionResolution
 import ObeliskV6.Bridges.ComparisonTheorem
 import ObeliskV6.Bridges.QuaternionShaExact
 import ObeliskV6.Bridges.LadderSix
+import ObeliskV6.Bridges.SwapPartition
+import ObeliskV6.Bridges.SwapPartitionCosetsA
+import ObeliskV6.Bridges.SwapPartitionCosetsB
