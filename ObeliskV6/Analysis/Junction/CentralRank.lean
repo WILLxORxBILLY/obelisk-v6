@@ -30,8 +30,8 @@ additive. One pair `f* = {1,2}` (here `{0,1}`) carries the physical transfer: `q
   kernel `{0, 𝟙}`: it is injective on `V_N`, and `K` has rank at least `N − 2`.
 * `square_map_attained`: on `L_N = {x ∈ (ℤ/4)^N : Σ xᵢ = 0}`, if `2x` is a multiple of `𝟙` then
   `x mod 2` is constant, i.e. `0` or `𝟙`. When `4 ∣ N`, `𝟙 ∈ L_N` (`one_mem_L`), and the square map
-  of `L_N/⟨𝟙⟩ → V_N` is injective: the bound `N − 2` is attained. For other even `N` it is open
-  whether `N − 2` is attained.
+  of `L_N/⟨𝟙⟩ → V_N` is injective: the bound `N − 2` is attained when `4 ∣ N`, and only then is it
+  proved attained here; for `N ≡ 2 mod 4` it is open whether `N − 2` is attained.
 
 ## 2. A q-type seam needs its marking
 

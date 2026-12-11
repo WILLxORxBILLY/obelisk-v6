@@ -20,7 +20,7 @@ sandwich and aimed at a fusion 2-category.
 ## What is proved (10 December 2026)
 
 The general theory is written out in [`THEORY.md`](THEORY.md): two axiom systems, one main theorem
-and 77 corollaries, each tagged CLASSICAL (known, credited), JOIN (known pieces, new connection),
+and 90 corollaries, each tagged CLASSICAL (known, credited), JOIN (known pieces, new connection),
 NEW (no source found) or CITED (rests on a cited hypothesis). The headline results, with the tag
 THEORY.md gives them (module names are under `ObeliskV6.`):
 
@@ -30,7 +30,7 @@ THEORY.md gives them (module names are under `ObeliskV6.`):
   the interior is `D` positive definite, the boundary `D` of rank one, the exterior `D` indefinite,
   the point A `D = 0` (`Bridges.FormBoundary`) [JOIN]. The chart itself is forced by mixing: a reading
   compatible with mixtures that respects the predicates, commutes with the swap and reads the axis
-  as `ω` is the stated chart up to scale (`Bridges.ChartForced`). [Main theorem](THEORY.md#3-the-main-theorem)
+  as `ω` is the stated chart up to scale (`Bridges.ChartForced`) [JOIN, C86]. [Main theorem](THEORY.md#3-the-main-theorem)
 - **3+1 and the Lorentz cone.** With `Y = iXZ` the same six biconditionals hold for the Hermitian
   remainder: the strata are the causal classes of Minkowski space and the boundary is the future
   light cone, a cone over a sphere (`Bridges.HermitianStrata`, `Bridges.HermitianBoundary`) [JOIN;
@@ -84,12 +84,25 @@ THEORY.md gives them (module names are under `ObeliskV6.`):
   admissible three-state model for contrast `0 < λ ≤ ½`, `(8 − √61)/48` at `λ = ½`; an equal-error model
   attains the lower bound. For other equal retentions only the lower bound is proved
   (`Analysis.Memory.OptimalWitness`, `Analysis.Memory.OptimalConstruction`) [NEW, C77].
+- **Full contrast costs a Hadamard matrix.** `n + 1` classical states hold the `2n` full-contrast
+  preparations of `n` anticommuting dualities exactly when a Hadamard matrix of order `n + 1` exists,
+  and the model is forced; at `n = 3` its table is the toric code's braiding table, at `n = 7` the
+  character table of `(ℤ/2)³` (`Analysis.Memory.HadamardStates`, `Analysis.Memory.HadamardToric`,
+  `Analysis.Memory.HadamardSylvester`) [JOIN, C78].
+- **The `k`-gon rule.** Two damped reflections at angle `π/m` are carried by an invariant regular
+  `k`-gon whenever `𝓘 ≤ 4cos²(π/k)`, and this placement is the better one exactly in the window
+  `k ≤ m ≤ 2k`; only sufficiency is proved (`Analysis.Information.MemoryPolygon`,
+  `Analysis.Memory.PortCostWindow`) [JOIN, C80].
 - **The parity Wyner value, for every `n`.** Wyner's common information of the noisy parity
   relation on `n` agents has a closed form for every `n` and every noise level, `n − 1` bits at the
   sharp relation (`Analysis.Games.ParityWyner`) [NEW, C68].
 - **The signed cycle as a game.** Frustration is the classical defect, saturation the value, and
   CHSH is the negative square; the negative cycle, Mermin's game and the magic square share one
   obstruction (`Forms.SignedCycle`, `Bridges.Games.CycleGame`) [CLASSICAL, C59].
+- **The magic square is the six gapped boundaries.** The six lines of the Mermin–Peres square are
+  exactly the six bosonic Lagrangian subgroups of two cells, every boson lies on two of them, and
+  the six boundary signs multiply to `−1`, the classical defect (`Bridges.Games.LagrangianSquare`)
+  [JOIN, C61].
 - **Divisibility is read by the cross-ratio.** A reading sees the flow of a change of directions as
   divisible when the ports separate its two directions, and as indivisible through a rational
   collapse when both lie on one side (`Bridges.ReadingShadow`, `Bridges.ReadingDivides`) [NEW, C47].

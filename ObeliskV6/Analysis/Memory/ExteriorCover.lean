@@ -19,9 +19,9 @@ module proves the reduction that makes such a bank a finite check.
 * `exteriorBank_of_bank`: `ExteriorBank` holds as soon as finitely many admissible models with
   corner-checked rectangles have boundary intervals covering `[1/√3, 0.754] ∪ [0.766, 1]`.
 
-What stays computer-assisted: the bank itself (BM-006's 576 exact rational models and their
-rectangles, of which a chain of 2774 interval steps covers both ranges). The BM-010 package records
-only their indices; the models are in the BM-006 package, which is not in this repository.
+The bank itself is in this repository and checked in the kernel: `ExteriorBankProof.exteriorBank`
+proves `ExteriorBank` from BM-006's 575 exact rational models and its endpoint patch model
+(`ExteriorBank1a`–`2d`, checked by `ExteriorCheck.checkEntry` with `decide +kernel`).
 -/
 
 namespace ObeliskV6.Analysis.Memory.ExteriorCover

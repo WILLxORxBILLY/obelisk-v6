@@ -18,7 +18,8 @@ generators `ξ, γ_C` of order 4 and `ζ, γ_R` of order 2.
 * `hom_determined`: a character is determined by its values on `F` and `C`.
 
 **`i_!` and its kernel.** The topological inputs (cited from FB 38's Thom–Gysin computation, not
-formalized here) are `i_! λ_F = 0` and `i_! λ_C = Λ = 2ξ + γ_C`. Then:
+formalized here) are `i_! λ_F = 0` and `i_! λ_C = Λ = 2ξ + γ_C`. They are built into the definition
+of `gysin`, so what follows is proved from those inputs, not derived from the topology:
 * `gysin`: `i_!(α λ_F + k λ_C) = k Λ` has kernel `{(α, 0)} = ⟨λ_F⟩ ≅ ℤ/2` and image
   `⟨Λ⟩ ≅ ℤ/4`. The sequence `0 → ℤ/2 → ℤ/2 ⊕ ℤ/4 → ℤ/4 → 0` is exact.
 * So exactly one closed relative sign, `λ_F`, is killed by lifting the symmetry, and the

@@ -189,6 +189,18 @@ In metric-plane geometry (Bachmann 1959; Struve–Struve 2010) the absolute come
 but the hyperbolic case is chosen by an axiom; here positivity selects it. The new part is the dictionary that turns each locked invariant into a
 signature stratum; the prior-art check found no source for it.
 
+One form, over any field. Over a field with $2 \ne 0$, a symmetric form $tI + xX + zZ$ is isotropic
+exactly when $-\det$ is a square. Over $\mathbb{Q}$ the locked interior, interface and exterior are
+$\det > 0$, $\det = 0$ and $\det \le 0$ for the meridian remainder, and a cell is an exterior site
+whose two components lie in $[0, \tfrac12]$. The form does not see the nappe ($-M$ has the same
+determinant and isotropic directions) or the unit ($kM$, $k \ne 0$, has the same isotropic
+directions), and over $\mathbb{Q}$ it does not see the order, which is a separate datum. So what the
+form leaves to be stated is a nappe bit, a unit and, over $\mathbb{Q}$, the order.
+`ObeliskV6.Bridges.OneForm.isotropic_iff`, `ObeliskV6.Bridges.OneForm.rat_interior_iff`,
+`ObeliskV6.Bridges.OneForm.rat_interface_iff`, `ObeliskV6.Bridges.OneForm.rat_exterior_iff`,
+`ObeliskV6.Bridges.OneForm.rat_isCell_iff`, `ObeliskV6.Bridges.OneForm.nappe_invisible`,
+`ObeliskV6.Bridges.OneForm.scale_invisible`, `ObeliskV6.Bridges.OneForm.rat_sample_cell`. **JOIN**.
+
 ---
 
 ## 4. Corollaries
@@ -277,6 +289,22 @@ commutator singular, and sharing two makes it square to zero.
 `ObeliskV6.Forms.TracelessThree.boundary_not_nilpotent`, `ObeliskV6.Forms.TracelessThree.share_two_square_zero`.
 **CLASSICAL** (Cayley–Hamilton and the discriminant; elementary).
 
+**C86. The chart is forced.** On one meridian, read a point at radius $r$ and depth $d = 1 - h$ as
+the magnitudes $(t, m)$ of $D = tI + v\cdot(X, Z)$, with $m = |v|$. Suppose the reading is linear
+in $(r, d)$ (compatible with mixtures, which already contains rescaling toward A), sends interior
+$r < d$ and boundary $r = d$ to $m < t$ and $m = t$, commutes with the swap
+$(r, d) \mapsto (d, r)$, $(t, m) \mapsto (m, t)$, and reads the axis $r = 0$ as a multiple of
+$\omega$. Then it is $(t, m) = k(d, r)$ with $k > 0$: the stated chart up to a positive scale.
+Linearity and the comparison with $\omega$ are both needed. Without the comparison with $\omega$ the boosts
+$(ar + bd,\; br + ad)$, $0 \le a < b$, qualify. Without mixtures $(d^2, r^2)/(r + d)$ rescales toward
+A, commutes with the swap, reads the axis as $\omega$ and respects the predicates, yet is not the
+chart. The direction of $v$ on each meridian ($O(2)$) is not part of the theorem. This settles T7
+in corrected form.
+`ObeliskV6.Bridges.ChartForced.chart_forced`, `ObeliskV6.Bridges.ChartForced.chart_works`,
+`ObeliskV6.Bridges.ChartForced.boost_witness`, `ObeliskV6.Bridges.ChartForced.curved_witness`.
+**JOIN** (linear maps preserving a cone are its automorphisms; the operational selection by four
+conditions and the two witnesses are the addition).
+
 ### 4.2 Three and one
 
 **C11. The Pauli algebra and Hermitian forms.** Over $\mathbb{Q}(i)$, $X, Y, Z$ square to $I$,
@@ -325,6 +353,63 @@ directions, so $\{d, Ad\}$ is fixed.
 `ObeliskV6.Forms.DiagonalPairs.pair_not_escape`, `ObeliskV6.Forms.DiagonalPairs.J_directions_not_agents`,
 `ObeliskV6.Forms.DiagonalPairs.wedge_app`, `ObeliskV6.Forms.DiagonalPairs.swap_iff_trMul`,
 `ObeliskV6.Forms.DiagonalPairs.J_fixes_agent_iff`, `ObeliskV6.Forms.DiagonalPairs.J_fixes_Z_agent`.
+Passing from directions to agents exchanges the roles: a nonzero boundary element leaves no agent in
+place, while under $J$ each direction has exactly one partner, $Jd$. A rational change that is not a
+multiple of the identity returns every direction after $n$ steps exactly when $U_n(t, \delta) = 0$
+(Cayley–Hamilton iterated); depths 2, 3, 4 and 6 occur and 5 does not. Over any field with
+$2 \ne 0$, some element defeats every self-description exactly when some element has no square root.
+Adjoining $i$ gives $J$ a port but leaves $\begin{pmatrix}0 & i\\ 1 & 0\end{pmatrix}$ defeating every
+self-description over $\mathbb{Q}(i)$.
+`ObeliskV6.Forms.DiagonalBoundary.roles_exchange`, `ObeliskV6.Forms.DiagonalBoundary.boundary_fixes_no_agent`,
+`ObeliskV6.Forms.DiagonalBoundary.J_partner_unique`, `ObeliskV6.Forms.DiagonalDepth.pow_scalar_iff`,
+`ObeliskV6.Forms.DiagonalDepth.depth_six`, `ObeliskV6.Forms.DiagonalDepth.not_depth_five`,
+`ObeliskV6.Forms.Incompleteness.obstruction_iff_missing_root`,
+`ObeliskV6.Forms.Incompleteness.gauss_still_incomplete`. These keep C62's **CLASSICAL**
+(crystallographic restriction for $PGL_2(\mathbb{Q})$; Beauville 2010). That 1, 2, 3, 4 and 6 are
+all the finite orders is cited, not proved.
+
+**C87. The port layer needs squares, not order.** Over any field with $2 \ne 0$, a traceless $A$ has
+a port exactly when $A^2$ is a square, since $(cu - aw)^2 = A^2 w^2 + c\,\mathrm{fixPoly}(u, w)$; $J$
+has a port exactly when $-1$ is a square; and $A$ defeats every self-description exactly when $A^2$
+is not a square. Under three rules (a sum of squares is a square, $x$ or $-x$ is a square, $-1$ is
+not a square) "$y - x$ is a square" is an order, and in it a port exists exactly when $0 \le A^2$ and
+the diagonal is defeated exactly when $A^2 < 0$. Over $\mathbb{Q}$ the squares are strictly finer
+than the sign: $\begin{pmatrix}0 & 3\\ 1 & 0\end{pmatrix}$ has $A^2 = 3 > 0$ and no rational port. A
+certified algorithm decides ports over $\mathbb{Q}$. This is the port layer only; cells and
+setpoints are not restated over a field.
+`ObeliskV6.Forms.SquareClass.port_iff_square`, `ObeliskV6.Forms.SquareClass.J_port_iff`,
+`ObeliskV6.Forms.SquareClass.escape_iff_not_square`, `ObeliskV6.Forms.SquareOrder.port_iff_nonneg`,
+`ObeliskV6.Forms.SquareOrder.escape_iff_neg`, `ObeliskV6.Forms.SquareOrder.rat_agree_iff`,
+`ObeliskV6.Forms.SquareOrder.rat_disagree`, `ObeliskV6.Forms.PortDecide.hasPort_iff`.
+**CLASSICAL** (discriminants; Euclidean fields, Artin–Schreier 1927).
+
+**C88. $\mathbb{Z}$ is definable in $\mathbb{Q}$.** In the first-order language of fields over
+$\mathbb{Q}$, "has a port" and "is a square" are formulas, and so is Julia Robinson's formula. Every
+integer satisfies it (proved by induction), and with Robinson's converse (cited) its solutions in
+$\mathbb{Q}$ are exactly $\mathbb{Z}$. Alongside: Lawvere's fixed-point theorem; under the square
+rules there are exactly two square classes, the signs; and in $\mathbb{Q}$ the numbers 1, 2, 3, 6
+lie in four different square classes. Nothing about provability is proved: there is no derivation
+system, no coding of formulas by numbers and no provability predicate, and the interpretation of
+Robinson's $Q$, essential undecidability and Gödel–Rosser are not formalised.
+`ObeliskV6.Forms.GodelBridge.lawvere`, `ObeliskV6.Forms.GodelBridge.two_classes`,
+`ObeliskV6.Forms.GodelBridge.rat_classes`, `ObeliskV6.Forms.GodelBridge.int_robinson`,
+`ObeliskV6.Forms.GodelBridge.robinson_defines_Z`, `ObeliskV6.Forms.FieldLanguage.eval_portF`,
+`ObeliskV6.Forms.FieldLanguage.eval_robinsonF`, `ObeliskV6.Forms.FieldLanguage.Z_definable`;
+`ObeliskV6.Forms.GodelBridge.RobinsonHard`. **CITED** (J. Robinson, J. Symbolic Logic 14 (1949);
+Lawvere's theorem and the square classes are classical).
+
+**C89. A pair of operations is a quaternion class.** Over a field with $2 \ne 0$, every traceless $A$
+with $A^2 = d \ne 0$ is conjugate to $A_d = \begin{pmatrix}0 & d\\ 1 & 0\end{pmatrix}$, and an
+operation $B$ with $B^2 = e$ and $AB = -BA$ exists exactly when $e = u^2 - dv^2$: the quaternion
+algebra $(d, e)$ splits. Over $\mathbb{Q}$, 2, 3 and 7 are positive non-squares (no port for any one
+operation), yet the pair $(2, 7)$ is realised and $(2, 3)$ is not, so a pair is not fixed by the
+square classes of its parts. The harmonic frame satisfies the $D_8$ relations, and involutions with
+$0, 1, \infty$ named recover $+$ and $\times$ (von Staudt).
+`ObeliskV6.Forms.QuaternionSplit.conj_normal`, `ObeliskV6.Forms.QuaternionSplit.split_iff_norm`,
+`ObeliskV6.Forms.JointPorts.joint_iff_norm`, `ObeliskV6.Forms.JointPorts.pair_differs`,
+`ObeliskV6.Forms.JointPorts.harmonic_D8`, `ObeliskV6.Forms.JointPorts.add_from_involutions`,
+`ObeliskV6.Forms.JointPorts.mul_from_involutions`. **CLASSICAL** (the Hilbert symbol; Lam,
+*Introduction to Quadratic Forms over Fields*, ch. III; von Staudt).
 
 ### 4.3 The light cone from duality
 
@@ -389,6 +474,17 @@ Lagrangian.
 `ObeliskV6.Bridges.ManyCells.one_cell_hyperbolic`. **JOIN** (stabiliser counting is classical; the
 connection is to the sandwich's Lagrangian subgroups).
 *Referee's note:* "maximal" and the one-cell spin Lagrangian also need `ObeliskV6.Bridges.ManyCells.no_isotropic_eight`, `ObeliskV6.Bridges.ManyCells.isotropic_extends`, `ObeliskV6.Bridges.ManyCells.one_cell` and both halves of `ObeliskV6.Bridges.Exchange.boundary_is_spin_lagrangian`.
+The boundary data in rank two is the port problem. On a plane over a field with $2 \ne 0$ and a
+nondegenerate quadratic form $q = Au^2 + 2Buv + Cv^2$, a line is Lagrangian exactly when it is
+isotropic, and a Lagrangian line exists exactly when $B^2 - AC = -\det$ is a square: the same square
+class that decides the cone's strata. Finite instances over $\mathbb{F}_3$ and $\mathbb{F}_5$: $uv$
+over $\mathbb{F}_5$ has two Lagrangian lines, $u^2 + v^2$ has none over $\mathbb{F}_3$ and two over
+$\mathbb{F}_5$. Odd characteristic only: the $\mathbb{Z}/2$ toric code needs the quadratic refinement
+and is outside. This keeps C19's **JOIN** (Drinfeld–Gelaki–Nikshych–Ostrik 2010;
+Davydov–Müger–Nikshych–Ostrik 2013).
+`ObeliskV6.Forms.LagrangianPorts.lagrangian_iff_isotropic`, `ObeliskV6.Forms.LagrangianPorts.lagrangian_iff_square`,
+`ObeliskV6.Forms.LagrangianPorts.toric5`, `ObeliskV6.Forms.LagrangianPorts.aniso3`,
+`ObeliskV6.Forms.LagrangianPorts.iso5`.
 
 **C20. Joint fixed directions.** Each Lagrangian and each choice of signs has exactly one joint
 fixed direction. It is a product for the 9 product subgroups and entangled for the other 6.
@@ -503,6 +599,25 @@ boundary carries. Every $\beta_a$ has a trivialisation with $\varepsilon_a(a) = 
 integer at $a = \pm 1$, so no anyon twist changes.
 `ObeliskV6.Bridges.QuaternionSandwich.trivialOn_iff`, `ObeliskV6.Bridges.QuaternionSandwich.boundaries`,
 `ObeliskV6.Bridges.QuaternionSandwich.beta_trivial`, `ObeliskV6.Bridges.QuaternionSandwich.central_rigid`.
+The anomaly is the field's quaternion symbol. On $\mathrm{Gal}(L/\mathbb{F}_{11}(t)) = Q_8$ with
+$x \leftrightarrow [t]$, $y \leftrightarrow [2]$ (a stated choice), the obstruction $x^2 + xy + y^2$
+is a coboundary mod 2, so $x \smile x \smile y = (x \smile y + y \smile y) \smile y$ up to a
+coboundary: $\beta = ((2,t) + (2,2)) \smile [2]$. On
+$E = \mathrm{Gal}(\mathbb{F}_{11^4}(t^{1/4})/\mathbb{F}_{11}(t))$ the twisted Kummer carry $W$ of the
+fourth root of $t$ is $\nu$ mod 2 at every pair, so $(\alpha \smile W)/2$ is the twisted class:
+nonzero, and a coboundary on every abelian subset. The Galois realisation of $E$ is stated, not
+formalised. This addition is a **JOIN**: the field readings are new connections, and C63's NEW for
+the twisted class does not pass to them.
+`ObeliskV6.Bridges.QuaternionFieldAnomaly.w2_dies`, `ObeliskV6.Bridges.QuaternionFieldAnomaly.beta_symbols`,
+`ObeliskV6.Bridges.QuaternionFieldAnomaly.symbol_class_nonzero`, `ObeliskV6.Bridges.KummerAnomaly.carry_is_nu`,
+`ObeliskV6.Bridges.KummerAnomaly.kummer_not_coboundary`, `ObeliskV6.Bridges.KummerAnomaly.kummer_abelian_blind`.
+On $Q_8 \times \mathbb{Z}/2$ in degree 3, the halves of $[xxy]$, $[xaa]$, $[yaa]$ are independent and
+nonzero (integral cycles of 4, 15 and 18 terms), and each is a coboundary on every abelian subset, so
+the abelian-blind part of $H^3(Q_8 \times \mathbb{Z}/2; \mathbb{Q}/\mathbb{Z})$ contains
+$(\mathbb{Z}/2)^3$; that it equals $(\mathbb{Z}/2)^3$ is Künneth, outside Lean. This addition is
+**CLASSICAL** (a routine Künneth computation; the cycles are explicit witnesses).
+`ObeliskV6.Bridges.QuaternionShaThree.independent`, `ObeliskV6.Bridges.QuaternionShaThree.blind_xxy`,
+`ObeliskV6.Bridges.QuaternionShaThree.blind_xaa`, `ObeliskV6.Bridges.QuaternionShaThree.blind_yaa`.
 
 **C76. A 3+1D twist that no abelian subgroup sees.** On $G = Q_8 \times \mathbb{Z}/2$, with $a$ the
 projection to $\mathbb{Z}/2$, the class $\omega = [x \smile x \smile y \smile a]/2 \in H^4(G; \mathbb{Q}/\mathbb{Z})$
@@ -515,13 +630,75 @@ with $H^4(G; U(1)) \cong (\mathbb{Z}/2)^3$ (Künneth, not formalised), $\omega$ 
 killed by every abelian subgroup: $Ш^4(G) = \mathbb{Z}/2$. Under Décoppet's criterion
 (`Cited.PointedMorita`), $\mathbf{2Vect}^\omega_G$ is not Morita equivalent to $\mathbf{2Vect}_G$, while for
 every abelian $A$, $\mathbf{2Vect}^{\omega|A}_A$ is Morita equivalent to $\mathbf{2Vect}_A$: every abelian
-sub-sandwich is untwisted, the whole is not. That the two Drinfeld centres differ is Décoppet's
-conjecture (Rem. 5.3.5), not claimed.
+sub-sandwich is untwisted, the whole is not. That the two Drinfeld centres differ follows only under
+Décoppet's conjecture (Rem. 5.3.5), below.
 `ObeliskV6.Bridges.QuaternionFourClass.not_coboundary`, `…abelian_blind`, `…pairing_matrix`,
 `…control_detected`, `…invisible_twist`; `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`.
 **JOIN** (Ш^n is Moravec's, arXiv:2512.17068; the Morita criterion is Décoppet's, arXiv:2211.04917,
 proof of Prop. 5.3.9; the class is C63's crossed with $a$; an explicit order-16 degree-4 witness was
 not found).
+Under Künneth ($H^4(G; U(1)) \cong (\mathbb{Z}/2)^3$ spanned by $\omega$, $[x \smile a^3]/2$,
+$[y \smile a^3]/2$, whose independence `pairing_matrix` proves), a class trivial on
+$\langle i\rangle \times \mathbb{Z}/2$ and $\langle j\rangle \times \mathbb{Z}/2$ is $0$ or $\omega$
+up to a coboundary. This addition is **CITED** (it assumes Künneth).
+`ObeliskV6.Bridges.QuaternionFourClass.only_blind`; `ObeliskV6.Cited.PointedMorita.SpannedBy3`.
+Under Décoppet's conjecture (Rem. 5.3.5), taken as the hypothesis `CentreDetectsMorita`, the Drinfeld
+centres of $\mathbf{2Vect}^\omega_G$ and $\mathbf{2Vect}_G$ differ. This addition is **CITED**, and
+it rests on a conjecture.
+`ObeliskV6.Bridges.QuaternionFourClass.centres_differ`; `ObeliskV6.Cited.PointedMorita.CentreDetectsMorita`.
+The twist is forced by the boundary anomaly. Take the nappe (the scalar $-1$, central) as the
+$\mathbb{Z}/2$ factor, a stated choice. Then, under Künneth, an abelian-blind class whose slant along
+the nappe pairs to a non-integer with the fundamental class of $S^3/Q_8$ is $\omega$, and one pairing
+to an integer is $0$. This addition is **CITED** (Künneth and the stated choice of the nappe).
+`ObeliskV6.Bridges.QuaternionDomainWall.forced_twist`, `ObeliskV6.Bridges.QuaternionDomainWall.forced_zero`,
+`ObeliskV6.Bridges.QuaternionDomainWall.nappe_central`.
+The field gives $Q_8$. Over $\mathbb{F}_{11}(t)$ the obstruction $(2,t) + (2,2) + (t,t)$ has square
+residues at $0$ and $\infty$, so under Faddeev's sequence and Witt's criterion
+$\mathbb{F}_{11}(\sqrt2, \sqrt t)$ lies in a $Q_8$-extension, while $(2,t)$ alone is not split. This
+addition, which also bears on T4's first non-abelian datum, is **CITED** (Faddeev; Witt, cited
+faithfully).
+`ObeliskV6.Bridges.QuaternionDomainWall.field_gives_Q8`, `ObeliskV6.Bridges.QuaternionDomainWall.symbol_2t_nonzero`;
+`ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols`, `ObeliskV6.Cited.QuaternionEmbedding.WittQ8`.
+Boundary pairings. The boundaries of subgroup type $(Q_8, 0)$ and $(Q_8, \beta)$ agree on every
+abelian probe. The pairing formula on $S^3/Q_8$, a sum over the 28 homomorphisms $Q_8 \to Q_8$ with
+$\sum\beta = -20$, gives $56$ against $-40$ untwisted and $8$ against $8$ with $\omega$, since the
+slant of $\omega$ along $t$ is $\beta$ on all four $Q_8$-type subgroups. With toric-code data
+fractionalised by $\eta \in H^2(Q_8; \mathbb{Z}/2)$, every $\eta$ is invisible on $\langle i\rangle$,
+$\langle j\rangle$, $\langle k\rangle$; the formula gives $224$ against $32$ untwisted on $S^3/Q_8$,
+and $18944$ against $512$ on $S^3/Q_8 \# S^3/Q_8$. These are exact values of a stated formula: that
+they are boundary pairings, and that $t$ moves a boundary by the slant, are readings, not theorems.
+This addition is a **JOIN**.
+`ObeliskV6.Bridges.QuaternionBoundaries.untwisted_pairings`,
+`ObeliskV6.Bridges.QuaternionBoundaries.twisted_pairings`, `ObeliskV6.Bridges.QuaternionBoundaries.slant_om`,
+`ObeliskV6.Bridges.QuaternionSETBoundaries.eta_blind`, `ObeliskV6.Bridges.QuaternionSETBoundaries.pairing_S3Q8`,
+`ObeliskV6.Bridges.QuaternionSETBoundaries.pairing_connected_sum`.
+
+**C84. One bit escapes the Wilson charges.** On $E = \mathbb{Z}/4 \rtimes \mathbb{Z}/4$ (C63's group),
+with stabilisers $H = \langle F^2, C\rangle$ and $J = \langle F^2, FC\rangle$ of the two kinds of
+normal ray, two of the three relative markings lift to closed Wilson-charge cochains. The
+branch-circle sign does not: $(b \smile r_H, 0)$ is not the restriction of a 2-cocycle of $E$ modulo
+coboundaries on $H$ and $J$, by a three-term 3-chain, and the same holds for its other
+representatives. Changing the fourth-order lift changes the branch response by a $\lambda^2$; that
+is a coboundary on $E$, since the $\mathrm{Pin}^+$ class $a^2 + ab$ is $\delta(r + ab)$, but not on
+$G_{\mathrm{eff}} = \mathbb{Z}/2 \times \mathbb{Z}/4$, where $a^3$ pairs to 1 with the
+$\mathbb{RP}^3$ cycle. Two Klein-bottle backgrounds are joined by an integral 3-chain over $BE$;
+every rational 2-cochain with integral twisted coboundary pairs equally with both, while
+$b \smile r$ reads 1 on each. $\mathrm{Hom}(E, U(1)) \cong \mathbb{Z}/2 \oplus \mathbb{Z}/4$, and,
+given the Thom–Gysin inputs $i_!\lambda_F = 0$ and $i_!\lambda_C = \Lambda$ (built into the map
+`gysin`), exactly $\lambda_F$ is killed and $\Lambda$ has order 4.
+`ObeliskV6.Bridges.WilsonLift.b_lifts`, `ObeliskV6.Bridges.WilsonLift.a_no_lift`,
+`ObeliskV6.Bridges.WilsonLift.lift_one`, `ObeliskV6.Bridges.WilsonLift.lift_two`,
+`ObeliskV6.Bridges.WilsonLift.branch_obstruction`, `ObeliskV6.Bridges.WilsonLift.branch_obstruction_both`,
+`ObeliskV6.Bridges.LiftVariation.variation`, `ObeliskV6.Bridges.LiftVariation.pin_class_trivial`,
+`ObeliskV6.Bridges.LiftVariation.lift_invariant_E`, `ObeliskV6.Bridges.LiftVariation.a_cubed_detected`,
+`ObeliskV6.Bridges.LiftVariation.lift_changes_response`, `ObeliskV6.Bridges.KleinBackgrounds.N_boundary`,
+`ObeliskV6.Bridges.KleinBackgrounds.full_group_blind`, `ObeliskV6.Bridges.KleinBackgrounds.relative_sign`,
+`ObeliskV6.Bridges.BranchCharacters.chars_classified`, `ObeliskV6.Bridges.BranchCharacters.gysin_kernel`.
+**NEW** (explicit examples, by the classical method of bar chains and pairings, on C63's group; no
+source names this obstruction or its detectors). Stated, not proved: excision and the Thom–Gysin
+identifications, the Wu-formula form $(-1)^{\int w_2\lambda}$, the mapping-torus realisation of the
+chain, the $\mathrm{Pin}^+$ no-go, and the readings $Z = -1$ and $Z = i$ on mapping tori and
+$\int \mathfrak{o}_4 = 1$.
 
 **C29. Non-invertible objects over the degree-5 datum.** One level down, $\omega$'s commutator sign
 is the bicharacter of $\mathrm{TY}(\mathbb{Z}/2^2, \chi_\omega, \pm\tfrac12)$. One level up, as a
@@ -578,6 +755,51 @@ $x \mapsto X$, $z \mapsto Z$ (a choice, consistent modulo the boundaries' inters
 contains $2x$) makes the four distinctions the ports of the two realised labels.
 `ObeliskV6.Bridges.JunctionPair.junction_phase`, `ObeliskV6.Bridges.JunctionPair.junction_ports`. **JOIN**.
 
+**C83. The junction between the two boundaries.** Model the simple junction between the electric and
+magnetic boundaries of the toric code (Kitaev–Kong 2012; the q-type junction of Aasen–Lake–Walker
+2019) on its two-dimensional return space. The two endpoint absorptions anticommute, and no
+rescaling removes the sign. The compensator $Q = (1 + XZ)/\sqrt2$ squares to the fermion label, and
+the exchange sends $q$ to $qf$ ($HQH = -QJ_0$). $\pm H$ is the only exchange-invariant detector with
+channel value 1. On two Majorana Kramers pairs with time reversal $T^2 = P$, every unitary $V$ that
+commutes with $P$ and $T$ and anticommutes with $P_A$ has $V^2 = P$. No commuting electric and
+magnetic gates factor this transfer on the four-dimensional Fock space; with one two-state
+reference on eight dimensions they do: $E_0M_0 = U \otimes 1$ and $E_0^2M_0^2 = P \otimes 1$. An
+abelian lift of $\langle e, m\rangle$ needs a central kernel of rank at least 2, and
+$\mathbb{Z}/4 \oplus \mathbb{Z}/4$ attains it; under covariance with $N$ Majoranas the rank is at
+least $N - 2$, attained when $4 \mid N$ (for other even $N$ open). On a q-type seam, one grading
+swaps the sewing markings and turns the controlled compensator into a projection. No even or
+conjugate-linear automorphism of $\mathrm{Cl}_1$ squares to parity, while the super
+anti-automorphisms $\gamma \mapsto \pm i\gamma$ do, and $Q_8$ stabilisers of q-type marks are
+central, so every orbit has at least four marks. The order-32 junction group has $t^2 = P$ and
+$\Theta\mathsf{M}\Theta^{-1}\mathsf{M}^{-1} = \mathsf{U}^{-1}$.
+`Obelisk.Junction.absorb_anticomm`, `Obelisk.Junction.Q_sq`, `Obelisk.Junction.H_Q_H`,
+`Obelisk.Junction.invariant_detector_unique`, `Obelisk.Junction.T_sq`,
+`Obelisk.Junction.transfer_sq_forced`, `Obelisk.Junction.no_factorization_on_fock`,
+`Obelisk.Junction.E0_mul_M0`, `Obelisk.Junction.squares_mul`,
+`Obelisk.Junction.central_kernel_rank_two`, `Obelisk.Junction.two_squares_attain`,
+`Obelisk.Junction.square_map_injective`, `Obelisk.Junction.controlled_compensator_projects`,
+`Obelisk.Junction.Seam.no_square_root_of_parity`, `Obelisk.Junction.Seam.superAnti_sq`,
+`Obelisk.Junction.Seam.stabilizer_central`, `Obelisk.Junction.Seam.four_marks`,
+`Obelisk.Junction.Seam.quaternion_relations`, `ObeliskV6.Bridges.CrossedJunction.t_sq`,
+`ObeliskV6.Bridges.CrossedJunction.commutator`. **JOIN** (the junction operators are a model taken
+from Kitaev–Kong and Aasen–Lake–Walker, not derived from the categories; Majorana Kramers pairs with
+$T^2 = (-1)^F$ are classical; the forced square, the rank bounds and the junction group are this
+development's). Not in Lean: that eight dimensions are the least (Lean proves at least four marks,
+and two states per mark is the model's $\mathbb{C}^{1|1}$), the rank $N - 2$ for even $N$ not
+divisible by 4, and the graded Picard group.
+
+**C85. Kramers seams on a graph.** On any finite graph whose half-edges carry Kramers pairs, the edge
+parity $d = z_0 + z_1$ is invariant under $z \mapsto z + \delta g$, time reversal acts by
+$([z_0], d) \mapsto ([z_0 + d], d)$, and a compensated reversal $P_gT$ with $\delta g = d$ fixes every
+label. On a graph with every vertex of even degree, odd total parity obstructs any such compensation
+(the handshake lemma). The transgressed family $z_0 = z_1 = \theta$ has $d = 0$ and seam holonomy
+$\sum_{e \in \gamma} \theta_e$.
+`ObeliskV6.Bridges.SeamClasses.d_invariant`, `ObeliskV6.Bridges.SeamClasses.T_action`,
+`ObeliskV6.Bridges.SeamClasses.compensated_fixes`, `ObeliskV6.Bridges.SeamClasses.eulerian_even`,
+`ObeliskV6.Bridges.SeamClasses.odd_parity_obstructs`, `ObeliskV6.Bridges.SeamClasses.realisation`.
+**CLASSICAL** ($\mathbb{Z}/2$ gauge theory on a graph; the handshake lemma). The classification of
+seams by $H^1 \oplus C^1$ and "$T$-invariant exactly when $[d] = 0$" are stated, not Lean theorems.
+
 **C36. Gapped boundaries as codes.** GTVW and an Enriques code are self-dual spin boundaries that
 meet in 8 words with anticommuting junction labels. On the planar code, the swap with Hadamard is
 electric–magnetic duality.
@@ -628,9 +850,24 @@ has $PVP = 0$ but $UV + VU = \mathrm{diag}(0,0,2)$.
 `ObeliskV6.Bridges.Information.SeedClifford.square_law`,
 `ObeliskV6.Bridges.Information.SeedClifford.untested_sector_witness`. **JOIN** (isoclinic families
 are Clifford representations: Wong 1961, Wolf 1963; Jordan–von Neumann–Wigner for the spin factor;
-the count $n(n-1)/2 + 1$ and the finite-corner spreading step were not found). With C38's appended
-OneBitClifford sentence, the entropy-to-compression step is proved for the maximally mixed state of
-each sector; for general faithful states it is open (T1).
+the count $n(n-1)/2 + 1$ and the finite-corner spreading step were not found).
+The entropy-to-compression step holds on any faithful state of a sector: for $\rho = B^\top B$,
+$\mathrm{tr}\,N(\rho)^2 = \tfrac12\mathrm{tr}\,\rho^2 + \tfrac12\mathrm{tr}(BVB^\top)^2$, so at most one
+bit of collision entropy is gained on every state, and exactly one bit on a state whose support
+contains the sector is exactly $PVP = 0$. With the theorem above, one bit of collision entropy on
+faithful states of the sectors forces the Clifford relations; that composition is argued, not one
+Lean theorem, and the von Neumann form is open (T1). Near one bit, the collision deficit on the
+maximally mixed sector state is $\tfrac12\mathrm{tr}(PVP)^2$, and deficits small enough on both
+sectors force $V$'s outcomes to split the space exactly in half. The loop-trace certificate of two
+further ports is a quarter of the variance of their anticommutator, zero exactly when the pair is
+round.
+`ObeliskV6.Analysis.Information.FaithfulOneBit.collision_split_V`,
+`ObeliskV6.Analysis.Information.FaithfulOneBit.collision_ge`,
+`ObeliskV6.Analysis.Information.FaithfulOneBit.one_bit_faithful`,
+`ObeliskV6.Analysis.Information.ApproxBalance.deficit_eq`,
+`ObeliskV6.Analysis.Information.ApproxBalance.exact_balance`,
+`ObeliskV6.Analysis.Information.LoopTrace.nu_eq_var`, `ObeliskV6.Analysis.Information.LoopTrace.nu_zero_iff`.
+These keep C72's **JOIN**.
 The other direction holds for every state on the sector: if the port is fair and private there
 ($PQP = \tfrac12 P$), then $\mathrm{tr}\,N(\rho)^\alpha = 2^{1-\alpha}\,\mathrm{tr}\,\rho^\alpha$ for every
 integer $\alpha \ge 1$, so the Rényi entropy of every integer order $\alpha \ge 2$ rises by exactly one bit,
@@ -716,6 +953,22 @@ less than $2\log 2$.
 $N$-period law is Abelès's and Griffiths–Steinke's; the decay rate $2\kappa$ is classical; the join is
 the stratum of the step's own form and the reading of the boost parameter as the Hilbert distance
 from $\omega$).
+For any holonomy $P$ between the leads, $1/T = (1 + \cosh d)/2$, with $d$ the hyperbolic distance $P$
+moves the lead's form. $T = 1$ exactly when $P$ commutes with the lead's form, exactly when the
+chain's form is a multiple of the lead's, which puts a resonant $P \ne \pm1$ in the interior. The
+interior is not enough: at $E \ne 0$ an elliptic holonomy with another centre has $T < 1$ (at
+$E = 0$ the quarter-turn link is resonant). For $N$ equal links, $R/T$ is
+$U_{N-1}(\mathrm{tr}\,H/2)^2$ times that of one. A triangle of cells has $\mathrm{tr}\,H = 0$, and two
+in series transmit fully. A square lies in the exterior unless it is harmonic, and a chain of squares
+with cross-ratio $x > 0$ tunnels at $2|\log x|$ per loop.
+`ObeliskV6.Analysis.TunnellingHolonomy.transmission_general`, `ObeliskV6.Analysis.TunnellingHolonomy.inv_trans_cosh`,
+`ObeliskV6.Analysis.TunnellingHolonomy.resonance_iff`, `ObeliskV6.Analysis.TunnellingHolonomy.resonance_interior`,
+`ObeliskV6.Analysis.TunnellingHolonomy.elliptic_not_resonant`, `ObeliskV6.Analysis.TunnellingHolonomy.chain_law`,
+`ObeliskV6.Analysis.TunnellingHolonomy.chain_gap`, `ObeliskV6.Analysis.TunnellingHolonomy.triangle_trace`,
+`ObeliskV6.Analysis.TunnellingHolonomy.triangle_pair_transmits`, `ObeliskV6.Analysis.TunnellingHolonomy.square_stratum`,
+`ObeliskV6.Analysis.TunnellingHolonomy.square_rapidity`. This keeps C74's **JOIN** ($T = 1$ as a pure
+phase in the lead basis: Monzón–Sánchez-Soto; resonant tunnelling: Tsu–Esaki 1973; the join is the
+proportionality of forms and the square's rate).
 
 **C45. The fold is the condensation defect.** $C = 1 + \eta$ squares to $2C$. Its action on
 operators factors through the fold $E(x) = \tfrac12(x + \eta x\eta)$, which with $\eta = Z$ is the
@@ -799,6 +1052,52 @@ $2/3$ and four above. The four rational certificates are a case split covering e
 a triangle in the response square, as in classical-trit dimension witnesses; the threshold $2/3$ for
 the diamond was not found).
 
+**C78. Full contrast costs a Hadamard matrix.** Let $n$ mutually anticommuting dualities be prepared
+at $\pm e_i$ (full contrast) and read by $n$ probes. A classical model with $n + 1$ states holds all
+$2n$ preparations exactly when a Hadamard matrix of order $n + 1$ exists; the states are the rows of
+$H$, each signed by its first entry, with the first column dropped. Such a model is forced: every
+response is $\pm1$, two states have responses with dot product $-1$, and every preparation is the
+mixture $w_j = (1 + sV_{ji})/(n + 1)$. So for even $n \ge 2$, $n + 1$ states never suffice; $n = 2$
+is C64's failure at contrast 1. For $n = 3$ the forced table, oriented by the first state, is the
+toric code's mutual-braiding table: its states are the anyons $1, e, m, f$, its dualities the three
+nontrivial anyons, and the preparation $\varepsilon_k e_k$ is the uniform mixture of the anyons
+braiding trivially with $k$. For $k = e$ and $k = m$ those form the two Lagrangian subgroups; for
+$k = f$ they form $\{1, f\}$, which is not Lagrangian. For $n = 7$ the forced table is the character
+table of $(\mathbb{Z}/2)^3$. For odd $n \ge 3$ the statement is open exactly as far as the Hadamard
+conjecture is.
+`ObeliskV6.Analysis.Memory.HadamardStates.states_iff_hadamard`,
+`ObeliskV6.Analysis.Memory.HadamardStates.even_needs_more`,
+`ObeliskV6.Analysis.Memory.HadamardToric.holds_structure`,
+`ObeliskV6.Analysis.Memory.HadamardToric.minimal_model_is_toric`,
+`ObeliskV6.Analysis.Memory.HadamardToric.lagrangian_supports`,
+`ObeliskV6.Analysis.Memory.HadamardSylvester.rows_closed`,
+`ObeliskV6.Analysis.Memory.HadamardSylvester.minimal_model_seven`. **JOIN** (regular simplices on the
+cube's vertices are Hadamard matrices: Schoenberg; Hudelson–Klee–Larman 1996; the order-8 matrix is
+unique up to equivalence, Sylvester; that the cube simplex containing $\pm e_i$ is forced to be one,
+and the link to memory cost, were not found).
+
+**C79. Rotations cost their order.** If one stochastic table carries a rotation by $\theta$ on the
+means of a classical model, with $\cos k\theta \ne 1$ for $0 < k < m$ and some mean nonzero, the
+model has at least $m$ states: a state of largest norm can go only to states of that norm. Hence one
+model carrying the reflections across axes at angle $\pi/m$ needs exactly $m$ states, and the regular
+$m$-gon attains this, while either reflection alone is carried by three states. This is the undamped
+case: the tables carry means, not preparations at a contrast. In continuous time, the regular
+$k$-gon's cycle generator carries the spiral $v \mapsto -\gamma v + \omega v^\perp$ exactly when
+$|\omega|/\gamma \le \cot(\pi/k)$, so $k = \max\{3, \lceil \pi/\arctan(\gamma/|\omega|)\rceil\}$
+states suffice. A $k$-state generator having $-\gamma + i\omega$ as an eigenvalue needs that many,
+under the cited sector inequality $|b| \le a\cot(\pi/k)$ for $k$-state generators. That a model
+reproducing the spiral must have $-\gamma + i\omega$ as a generator eigenvalue is not built.
+`ObeliskV6.Analysis.Memory.ReflectionMemory.states_ge`,
+`ObeliskV6.Analysis.Memory.ReflectionMemory.two_reflections_exact`,
+`ObeliskV6.Analysis.Memory.ReflectionMemory.one_reflection_three`,
+`ObeliskV6.Analysis.Memory.SpiralMemory.polygon_carries`,
+`ObeliskV6.Analysis.Memory.SpiralMemory.rates_nonneg_iff`,
+`ObeliskV6.Analysis.Memory.SpiralMemory.least_count`,
+`ObeliskV6.Analysis.Memory.SpiralMemory.states_ge_of_sector`;
+`ObeliskV6.Analysis.Memory.SpiralCited.GeneratorSector`. **CLASSICAL** for the reflections and the
+polygon; the spiral's lower bound is **CITED** (Davies 2010, proof of Thm 9, after Dmitriev–Dynkin
+and Karpelevič).
+
 **C65. Two gates on three states.** Nonnegative row-stochastic $3 \times 3$ matrices $U, V$ with
 $\mathrm{tr}\,U = \mathrm{tr}\,V = \mathrm{tr}\,UV = 1$ and $\mathcal{A} = (\mathrm{tr}\,U^2 - 1)/2 > 0$,
 $\mathcal{B} = (\mathrm{tr}\,V^2 - 1)/2 > 0$ have $1/\mathcal{A} + 1/\mathcal{B} \ge 4$, with no common
@@ -817,6 +1116,29 @@ nonnegative.
 `ObeliskV6.Analysis.Memory.CommonMemorySuff.common_memory_iff`. **NEW** (one matrix's spectrum is
 Karpelevič and Dmitriev–Dynkin; a joint bound for two matrices tied by $\mathrm{tr}\,UV$ was not
 found).
+Read by the memory invariant (C75), $\mathcal{I}(aS_0, bS_1) = 4/(a^{-2} + b^{-2})$, so for
+$0 < a, b \le 1$ and $\lambda \le \tfrac12$ a common three-state model exists exactly when
+$\mathcal{I} \le 1$. The count is not a function of the holonomy
+or of $q$: $(a, b) = (3/4, 3/4)$ and $(1, 9/16)$ have the same $AB$ and the same $q = -81/64$, yet
+$\mathcal{I} = 9/8$ and $324/337$ fall on opposite sides of 1. Every word in $A = a\,\mathrm{diag}(1,-1)$
+and $B = b\begin{pmatrix}0&1\\1&0\end{pmatrix}$ is $a^ib^j$ times a symmetry of the square, and $AB$ is
+the quarter-turn of strength $ab$, so the composite passes alone on three states exactly when
+$ab \le 1/\sqrt3$ (C50). Yet by the sharp boundary the pair needs four states wherever
+$a^{-2} + b^{-2} < 4$: on the whole curve $ab = 1/\sqrt3$ with $a, b < 1$, and on the whole square
+$3/4 \le a, b \le 1$. "Passes alone" covers the quarter-turn at $ab \le 1/\sqrt3$ only. The pair
+result is now one line from `common_memory_iff`. These keep C65's **NEW**.
+`ObeliskV6.Analysis.Information.MemoryIndex.three_states_iff`,
+`ObeliskV6.Bridges.Information.MemoryLadder.bm004_boundary`,
+`ObeliskV6.Bridges.Information.MemoryLadder.same_holonomy`,
+`ObeliskV6.Analysis.Memory.PairNeedsFour.word_type`, `ObeliskV6.Analysis.Memory.PairNeedsFour.AB_turn`,
+`ObeliskV6.Analysis.Memory.PairNeedsFour.pair_needs_four`,
+`ObeliskV6.Analysis.Memory.PairNeedsFour.boundary_needs_four`,
+`ObeliskV6.Analysis.Memory.PairNeedsFour.region_needs_four`.
+The two-step tables of a three-state model are fixed by its one-step contrasts:
+$C_{UV} = C_U C_0^{-1} C_V$ when $\det C_0 \ne 0$, and $\det C_0 \cdot C_{UV} = C_U\,\mathrm{adj}\,C_0\,C_V$
+always. This
+addition is **CLASSICAL** (realization theory: the Hankel or observable-operator factorisation).
+`ObeliskV6.Forms.ContrastComposition.composition_inv`, `ObeliskV6.Forms.ContrastComposition.composition`.
 
 **C77. The exact distance of the witness table.** Take the four preparations at contrast $\lambda$,
 the gates $sS_0$, $sS_1$ with equal retention $s$, and the probes $X$, $Z$. Over every admissible
@@ -854,6 +1176,24 @@ models are checked in the kernel (`ObeliskV6.Analysis.Memory.ExteriorBankProof.e
 gap and the optimum follow from the central envelope and the peak value
 (`ObeliskV6.Analysis.Memory.ExteriorBankProof.designOptimum_of_peak_and_central`). Those two
 certificates are not kernel-checked, so C66 stays NEW conditional on them.
+Given the classification of the minimisers on $ab = 1/\sqrt3$ at $\lambda = \tfrac12$ for
+$377/500 \le a \le 383/500$ (the named certificate
+`GateClassification`, computed outside Lean), every minimiser's two gates share a strictly positive
+stationary law, satisfy detailed balance for it, and do not commute: the optimal memory is reversible
+but not commuting. Lean's own part, detailed balance of the gate form, is short algebra. This
+addition is **NEW**, conditional on that certificate.
+`ObeliskV6.Analysis.Memory.ReversibleArchitecture.minimisers_reversible`,
+`ObeliskV6.Analysis.Memory.ReversibleArchitecture.tgate_detailed_balance`;
+`ObeliskV6.Analysis.Memory.ReversibleArchitecture.GateClassification`.
+Exchanging preparations and probes is a symmetry of the models: with $\Pi = \mathrm{diag}\,\pi$, the
+time reversal $T^* = \Pi^{-1}T^\top\Pi$, $W^* = Q^\top\Pi/\lambda$ and $Q^* = \lambda\Pi^{-1}W^\top$ give
+an admissible model on the same states, whose table on every word is the transpose of the original's
+on the reversed word. That the least distance is unchanged by the swap is not proved. This addition
+is **CLASSICAL** (time reversal of a stationary chain; Kemeny–Snell).
+`ObeliskV6.Analysis.Memory.PrepReadoutDuality.dual_word`,
+`ObeliskV6.Analysis.Memory.PrepReadoutDuality.dualT_stochastic`,
+`ObeliskV6.Analysis.Memory.PrepReadoutDuality.dualW_admissible`,
+`ObeliskV6.Analysis.Memory.PrepReadoutDuality.dualQ_admissible`.
 
 **C75. The memory invariant is a transition probability.** For every pair of $2 \times 2$ matrices,
 $[A,B]^2 = qI$, and the classical-memory invariant of two gates
@@ -862,9 +1202,15 @@ over the separation of the gates; it scales as $\lambda^2$ under a common affine
 dualities with $g = \mathrm{tr}(AB)/2$, $\mathcal{I} = 2(1 + g) = -\det(A + B)$, $q = \mathcal{I}(\mathcal{I} - 4)$,
 $\mathcal{I}(A,B) + \mathcal{I}(A,-B) = 4$, and $q \le 0$ exactly when $0 \le \mathcal{I} \le 4$, so the causal
 action $\tfrac12\max(q,0)$ is $\tfrac12\max(\mathcal{I}(\mathcal{I}-4), 0)$. On two rank-one idempotents
-$\mathcal{I}(P,Q) = \mathrm{tr}(PQ)$, the cross-ratio of their images and kernels, which is the
-transition probability $|\langle p|q\rangle|^2$ for symmetric projectors, and $q = -\mathrm{tr}(PQ)(1 -
-\mathrm{tr}(PQ))$. The memory optimum $\mathcal{I} = 1$ forces $(AB)^3 = I$, realised by the
+$\mathcal{I}(P,Q) = \mathrm{tr}(PQ)$ and $q = -\mathrm{tr}(PQ)(1 - \mathrm{tr}(PQ))$. With images $u, v$
+and kernels $k, l$, $\mathrm{tr}(PQ)$ is the cross-ratio $[k,v][l,u]/([k,u][l,v])$. For projectors
+self-adjoint for a symmetric form $G$ it is the Born overlap
+$(u^\top Gv)^2/((u^\top Gu)(v^\top Gv))$, at most 1 for $G$ positive definite, since
+$(u^\top Gu)(v^\top Gv) - (u^\top Gv)^2 = \det G\,[u,v]^2$; for symmetric projectors ($G = I$) it is
+the transition probability $|\langle p|q\rangle|^2$. BM-012's gates are self-adjoint for the variance
+form of $\pi$, not symmetric, and there $\mathcal{I} = 2 \cdot 2 \cdot \tfrac14$: the product of the two
+defect traces and a transition probability. On undamped dualities, $\mathcal{I} = 2, 3$ force
+$(AB)^2 = -I$ and $(AB)^3 = -I$. The memory optimum $\mathcal{I} = 1$ forces $(AB)^3 = I$, realised by the
 transpositions $(2\,3)$, $(1\,3)$ of three states: the standard representation of $S_3$. $\mathcal{I}$ is
 not the causal action itself: a commuting pair has $\mathcal{I} = q = 0$ (closed route, OPEN.md).
 `ObeliskV6.Bridges.Information.MemoryInvariant.comm_sq`, `ObeliskV6.Bridges.Information.MemoryInvariant.sqc_eq`,
@@ -874,9 +1220,117 @@ not the causal action itself: a commuting pair has $\mathcal{I} = q = 0$ (closed
 `ObeliskV6.Bridges.Information.MemoryInvariant.proj_inv`,
 `ObeliskV6.Bridges.Information.MemoryInvariant.proj_sqc`,
 `ObeliskV6.Bridges.Information.MemoryInvariant.duality_order_three`,
-`ObeliskV6.Bridges.Information.MemoryInvariant.transpositions_order_three`. **JOIN** (each identity is
+`ObeliskV6.Bridges.Information.MemoryInvariant.transpositions_order_three`,
+`ObeliskV6.Bridges.Information.MemoryInvariant.trace_along`,
+`ObeliskV6.Bridges.Information.MemoryInvariant.inv_along`,
+`ObeliskV6.Bridges.Information.MemoryInvariant.trace_gproj`,
+`ObeliskV6.Bridges.Information.MemoryInvariant.inv_gproj`,
+`ObeliskV6.Bridges.Information.MemoryInvariant.gram_gap`,
+`ObeliskV6.Bridges.Information.MemoryInvariant.path_gates`,
+`ObeliskV6.Bridges.Information.MemoryLadder.duality_order_four`,
+`ObeliskV6.Bridges.Information.MemoryLadder.duality_order_six`. **JOIN** (each identity is
 Cayley–Hamilton or the cross-ratio; the join is BM-012's memory invariant read as the transition
 probability and as the other side of the causal action's commutator square).
+$\mathcal{I}$ is invariant under simultaneous similarity, transposition and the pencil, scales by
+$l^2$ under lazification, and is a statistic of the measured contrasts; on endpoint defects of rank
+one it is $\mathrm{tr}(R_0R_1)$. Every member of the reconstructed path family with zero holding at the
+hub has $\mathcal{I} = 1$; that this family is BM-014's global minimiser is cited from
+computer-assisted certificates, and $\mathcal{I} \le 1$ is special to the path class: two positive
+symmetric stochastic matrices with the uniform law have $\mathcal{I} = 81/25$. For two gates with a
+common hub of escape $s$, $\mathcal{I} = s^2 + \kappa(\kappa + sT)/\delta$ with $\kappa$ the return
+asymmetry, equal to $s^2$ exactly when $\kappa = 0$ or $\kappa = -sT$; the witnesses are specific
+rationals. As a threshold, a hub pair with $s \le 1$ and $\delta < 0$ has
+$\mathcal{I} \le 1 + T^2/(4|\delta|)$, and $\mathcal{I} \le 1$ whenever $\kappa(\kappa + sT) \ge 0$.
+These keep C75's **JOIN** (trace identities: Humphries–Krattenthaler).
+`ObeliskV6.Forms.PencilInvariant.inv_free`, `ObeliskV6.Forms.PencilInvariant.inv_conj`,
+`ObeliskV6.Forms.PencilInvariant.inv_tp`, `ObeliskV6.Forms.PencilInvariant.inv_pencil`,
+`ObeliskV6.Forms.PencilInvariant.inv_lazy`, `ObeliskV6.Forms.PencilInvariant.inv_overlap`,
+`ObeliskV6.Forms.PencilInvariant.family_invariant_one`, `ObeliskV6.Forms.PencilInvariant.not_universal`,
+`ObeliskV6.Forms.PathTrace.path_trace`, `ObeliskV6.Forms.PathTrace.scalar_form`,
+`ObeliskV6.Forms.PathTrace.witnesses`, `ObeliskV6.Bridges.HubThreshold.hub_threshold`.
+
+**C80. Regular polygons carried by two damped reflections.** Let $A = aS_0$ and $B = aS_{\pi/m}$, so
+$\mathcal{I} = 2a^2(1 + \cos(2\pi/m))$. For $3 \le k \le m$, the regular $k$-gon placed at angle
+$\pi/(2m) - \pi/(2k)$ is mapped into itself by both gates whenever $a\cos(\pi/m) \le \cos(\pi/k)$, that
+is, whenever $\mathcal{I} \le 4\cos^2(\pi/k)$. The $k$-gon with a vertex on the bisector of the two
+axes is mapped into itself whenever $a\cos(\pi/k - \pi/m) \le \cos(\pi/k)$. The first placement is
+the better one in the window $k \le m \le 2k$, the second for $m \ge 2k$. So
+$\mathcal{I} \le 4\cos^2(\pi/k)$ is a sufficient condition for $k$ states everywhere, and the better of
+the two placements only inside the window. At $m = 7$, three states carry the pair up to
+$\mathcal{I} \approx 1.189$. A polygon is invariant exactly when its polar is. Only sufficiency is
+proved: necessity above $k = 3$ is open (the numerical optima for $m = 4, 5, 6, 8, 10, 12$ match),
+and that an invariant $k$-gon in the response square gives a $k$-state stochastic model holding the
+diamond is a reading, not a Lean statement.
+`ObeliskV6.Analysis.Information.MemoryPolygon.polygon_invariant`,
+`ObeliskV6.Analysis.Information.MemoryPolygon.polygon_invariant_bisector`,
+`ObeliskV6.Analysis.Information.MemoryPolygon.index_at_threshold`,
+`ObeliskV6.Analysis.Memory.PortCostWindow.window_rule`, `ObeliskV6.Analysis.Memory.PortCostWindow.better_rule`,
+`ObeliskV6.Analysis.Memory.PortCostWindow.index_wins`, `ObeliskV6.Analysis.Memory.PortCostWindow.bisector_wins`,
+`ObeliskV6.Analysis.Information.MemoryPolar.polar_invariant`. **JOIN** (invariant polygons for
+stochastic spectra: Verbeken et al. 2026, the Karpelevič theorem via invariant polygons; polytope
+extremal norms: Guglielmi–Wirth–Zennaro 2005, Guglielmi–Protasov 2013; the $k$-gon threshold for two
+damped reflections and its window were not found; $4\cos^2(\pi/k)$ is the $A_{k-1}$ Jones index only
+as a number; that a polygon is invariant exactly when its polar is, is classical).
+
+**C81. Two ports priced by one invariant.** Each port alone, an involution, keeps one bit:
+$A(Av) = v$. For two exterior involutions with $g = \mathrm{tr}(AB)/2 \ne 1$, sharing exactly one port
+is $\mathcal{I} = 0$ with $[A, B] \ne 0$; there the loop is parabolic and the joint memory is
+unbounded from every start off the shared port (C82). At $\mathcal{I} = 1, 2, 3$ the loop has order
+3, 4, 6, and the $2m$ vectors $(AB)^jv$, $(AB)^jAv$ contain $v$ and are closed under both ports. Over
+$\mathbb{R}$, undamped reflections at angle $\pi/m$ have $\mathcal{I} = 4\cos^2(\pi/m)$ and the same
+$2m$-vector bound for every $m$. With damping, $\mathcal{I} \le 4\cos^2(\pi/k)$ lets an invariant
+regular $k$-gon carry both gates (C80). The $2m$ is an upper bound, not shown minimal; for some starts
+the orbit is smaller.
+`ObeliskV6.Bridges.Information.PortCost.shares_one_iff_inv`, `ObeliskV6.Bridges.Information.PortCost.port_alone_two`,
+`ObeliskV6.Bridges.Information.PortCost.cost_three`, `ObeliskV6.Bridges.Information.PortCost.cost_four`,
+`ObeliskV6.Bridges.Information.PortCost.cost_six`, `ObeliskV6.Bridges.Information.PortCost.port_cost`,
+`ObeliskV6.Analysis.Memory.PortCostWindow.deterministic_cost`,
+`ObeliskV6.Analysis.Memory.PortCostWindow.port_cost_two_backends`. **JOIN** (dihedral groups of two
+involutions and the trace classification of $SL(2)$ are classical; the join is that one invariant
+reads the cost across the deterministic and stochastic memories).
+
+**C82. Composition of forgetting.** The least memory a component needs for its interface is its
+quotient by interchange: states that every action word leads to the same outputs and permissions.
+That quotient is a valid replacement in every environment that uses only the interface. Local
+replacements compose on any network with a delay on every cycle, and without the delay they fail. An
+extension breaks the old memory exactly when the old classes fail to be closed under the new actions
+or constant on the new observations, and this is decided on the component alone, with a shortest
+replay. For invertible actions with ports $A$, $B$ generating $\Gamma$,
+$|\Gamma| \le |A|\,|B|\,|N|$, where $N$ is the normal closure of the loops $aba^{-1}b^{-1}$; commuting
+ports cost nothing beyond $|A|\,|B|$. The bound is attained by the Heisenberg group mod 3: 3, 3, 27
+(in its regular action; on another action the orbit can be smaller). For two involutions of the
+plane, sharing exactly one port makes the joint memory unbounded from every start off the shared
+port and trivial on it. A star of cells needs no memory; a triangle needs four vectors and two lines.
+These are T-L's Theorems 1, 2, 3 and 3′.
+`Obelisk.Readings.Dynamics.Interface.compose_valid`, `Obelisk.Readings.Dynamics.Interface.network_valid`,
+`Obelisk.Readings.Dynamics.Interface.instant_loop_unsound`, `Obelisk.Readings.Dynamics.Interface.extension_iff`,
+`Obelisk.Readings.Dynamics.Interface.shortest_replay`, `Obelisk.Readings.Dynamics.Interface.quotient_valid`,
+`ObeliskV6.Analysis.Memory.PortHolonomy.card_le_holonomy`, `ObeliskV6.Analysis.Memory.PortHolonomy.card_le_flat`,
+`ObeliskV6.Analysis.Memory.PortHolonomy.heisenberg_sharp`,
+`ObeliskV6.Bridges.SharedPortMemory.share_one_unbounded`, `ObeliskV6.Bridges.SharedPortMemory.on_port_still`,
+`ObeliskV6.Bridges.SharedPortMemory.orbit_closed`, `ObeliskV6.Bridges.SharedPortMemory.star_memoryless`,
+`ObeliskV6.Bridges.SharedPortMemory.triangle_four`, `ObeliskV6.Bridges.SharedPortMemory.triangle_lines`.
+**CLASSICAL** (Myhill–Nerode; Moore; congruence of bisimulation, Park, Milner; compositional
+minimisation, Graf–Steffen 1990; assume–guarantee with delays, Misra–Chandy 1981, Abadi–Lamport 1995;
+dihedral groups and the $SL(2)$ trichotomy; Shemesh 1984). The per-port accounting is the framing the
+modules add; as a theorem it is one line of group theory.
+
+**C90. Triangle capacity and the saturation face.** Take two traceless gates $L_A$, $L_B$ at the pencil
+saturation $\mathcal{I} = 1$, with Gram matrix $G \succeq (2/5)I$. If $q(L_A), q(L_B) \le 1$ and the
+capacity $\Xi = A^*B^* \le 1$, the gates have a native three-state realisation: the intrinsic triangle
+$w$, $-w/2 \pm (\sqrt3/2)v$, with the stochastic path $T(c_g)$, $c_g = \tfrac12 + k_g/\sqrt3$, acting
+on its vertices as $L_g$. $\Xi$ does not depend on the normalisation or on the sign of $\sqrt h$. A
+sheared pair keeps $G = \tfrac12 I$, $\mathcal{I} = 1$ and the spectra, yet has $A^* = (1 + 2\sqrt3)/4$
+and $\Xi > 1$: the capacity carries what $G$, $\mathcal{I}$ and the spectra do not. On a common face
+with opposite tangent signs, $\mathcal{I} = 1$ forces zero leakage on both gates.
+`ObeliskV6.Forms.TriangleCapacity.vertex_action`, `ObeliskV6.Forms.TriangleCapacity.barycentric`,
+`ObeliskV6.Forms.TriangleCapacity.scale_invariant`, `ObeliskV6.Forms.TriangleCapacity.sheared_same`,
+`ObeliskV6.Forms.TriangleCapacity.sheared_capacity`, `ObeliskV6.Forms.TriangleCapacity.orientation_range`,
+`ObeliskV6.Forms.SaturationFace.saturation`. **NEW**, conditional: only sufficiency is proved.
+Necessity (every native triangle is a scaled copy of the intrinsic one) rests on BM-016's common-face
+theorem, and its saturation step is proved only given BM-008's common face and BM-011's opposite
+tangent signs; none of the three is formalised. (Positive realisation in general: Benvenuti–Farina
+2004, Monras–Winter 2016; nothing was found for this triangle.)
 
 **C51. Closure and lumpability.** A reading closes exactly when its obstruction $P\Phi(1-P)$
 vanishes. For a pooling this is Kemeny–Snell lumpability. A merge lumpable for every action is
@@ -980,6 +1434,20 @@ positivity step.
 `ObeliskV6.Bridges.Games.CycleGame.triangle_value`, `ObeliskV6.Bridges.Games.CycleGame.chsh_is_square`,
 `ObeliskV6.Bridges.Games.CycleGame.cycle_frustrated`, `ObeliskV6.Bridges.Games.CycleGame.mermin_frustrated`,
 `ObeliskV6.Bridges.Games.CycleGame.square_frustrated`.
+At saturation the tested pairs of the square sit at $\pm\cos(\pi/4)$, and going round the saturated
+triangle or square returns $-1$: saturation is a discrete rotation by $\pi/3$ or $\pi/4$. The two
+dualities' ports make the flat square of cells (C67). Three rank-one qubit directions with pairwise
+overlaps $\tfrac12$ have Bargmann product of phase exactly $\pm\pi/4$ (vectors in $\mathbb{Q}(i)^2$).
+One threshold certifies both opposite pairs: with $D = 2\sqrt2 - S$ the square's score deficit on a
+real state $\rho = B^\top B$ and $|r| \le 1$, $r_{02}^2 \le 2\sqrt2\,D$ and $r_{13}^2 \le 2\sqrt2\,D$, so
+each unread opposite readout is within $2\sqrt2\,D$ of one bit of von Neumann entropy. This is $n = 4$
+only; general even $n$ is open. These keep C59's **CLASSICAL** (the Bargmann invariant of mutually
+unbiased qubit states; SOS robustness for CHSH: McKague–Yang–Scarani 2012, Bamps–Pironio 2015;
+$h(p) \ge 4p(1-p)$: Topsøe 2001).
+`ObeliskV6.Bridges.SignedCycleHolonomy.square_tested`, `ObeliskV6.Bridges.SignedCycleHolonomy.cycle_closes_square`,
+`ObeliskV6.Bridges.SignedCycleHolonomy.cycle_closes_triangle`,
+`ObeliskV6.Bridges.SignedCycleHolonomy.dualities_flat_square`, `ObeliskV6.Bridges.SignedCycleHolonomy.fair_triangle`,
+`ObeliskV6.Analysis.Information.CycleBit.pair_certified`, `ObeliskV6.Analysis.Information.CycleBit.bit_certified`.
 
 **C73. Sparse data and the untested pair.** Certify two port relations, $c_{12} = a$ and
 $c_{23} = b$. The unit-diagonal Gram matrix has $\det G = (1-a^2)(1-b^2) - (c - ab)^2$, so the
@@ -996,6 +1464,15 @@ $U_1U_3 + U_3U_1 = 2\, I \otimes Z$ is not a scalar.
 the classical value is $3/4$. They span a real Lagrangian of three cells.
 `ObeliskV6.Bridges.Games.GHZ.no_classical`, `ObeliskV6.Bridges.Games.GHZ.quantum_certain`,
 `ObeliskV6.Bridges.Games.GHZ.ghz_isotropic`. **CLASSICAL** (Mermin 1990).
+Of the 30 bosonic Lagrangians of three cells, the stabiliser-testing game has a perfect classical
+strategy exactly on the 20 that are not entangled across all three cells (they condense a
+single-cell boson); on the other 10, Mermin's among them, the classical value is $6/7$. Lean checks
+that the 30 are bosonic Lagrangians and distinct, not that the list is complete; completeness is the
+classical count $2 \cdot 3 \cdot 5 = 30$ of generators of the quadric $Q^+(5,2)$. This addition is a
+**JOIN** (the game is DiVincenzo–Peres stabiliser testing, recast by Zhao et al. 2025; the 20/10 split
+by gapped boundary and the value $6/7$ are the addition).
+`ObeliskV6.Bridges.Games.ThreeCellBoundaries.valid`, `ObeliskV6.Bridges.Games.ThreeCellBoundaries.defect_iff_entangled`,
+`ObeliskV6.Bridges.Games.ThreeCellBoundaries.counts`, `ObeliskV6.Bridges.Games.ThreeCellBoundaries.mermin_boundary`.
 
 **C61. The magic square and its corner.** The Mermin–Peres square lives in the real slice with
 $J \otimes J$ at its corner. With $XZ$ and $ZX$ in the third row, only $J \otimes J$ among the
@@ -1004,13 +1481,21 @@ symmetric one-cell readings (`corner_not_local`). So in this square each party r
 rebits, the one two-rebit observable that real local tomography of those two rebits misses.
 `ObeliskV6.Bridges.Games.MagicSquare.corner_forced`, `ObeliskV6.Bridges.Games.MagicSquare.corner_not_local`.
 **JOIN** (the link to local tomography, prior-art no. 2; the square itself is classical).
+The square's six lines are exactly the six bosonic Lagrangian subgroups (gapped boundaries) of two
+cells, of the 15; six is exhaustive in Lean. Every boson lies on exactly two of them, no fermion on
+any, and the six boundary signs multiply to $-1$, the classical defect. This keeps C61's **JOIN**
+(the six lines are the six generators of the hyperbolic quadric $Q^+(3,2)$: Saniga–Lévay, Holweck;
+that $D(\mathbb{Z}_2 \times \mathbb{Z}_2)$ has six bosonic gapped boundaries is classical; the reading
+of the classical defect as the product of the boundary signs is the join).
+`ObeliskV6.Bridges.Games.LagrangianSquare.bosonic_are_lines`, `ObeliskV6.Bridges.Games.LagrangianSquare.bosons_twice`,
+`ObeliskV6.Bridges.Games.LagrangianSquare.sign_product`.
 
 **C67. Transport between cells and its holonomy.** Two cells $\{x,s\}$, $\{y,s\}$ sharing the port
 $s$ are joined by the unique map that keeps the vector $s$, sends $x$ to a multiple of $y$ and keeps
 the bracket. A star of three cells is flat. Around any triangle of cells the holonomy has $H^2 = -1$
 and $H \ne \pm 1$, whatever the ports: a quarter turn. Around a square,
-$\mathrm{tr}\,H = -(x + 1/x)$ with $x$ the cross-ratio $[a,b][c,d]/([a,d][b,c])$, and $H = -1$ at the
-harmonic quadruple. For three cells the flat case is the star, where the games triple number
+$\mathrm{tr}\,H = -(x + 1/x)$ with $x$ the cross-ratio $[a,b][c,d]/([a,d][b,c])$, and $H = -1$ exactly
+at the harmonic quadruple (`ObeliskV6.Bridges.PortTransport.square_flat_iff`). For three cells the flat case is the star, where the games triple number
 vanishes (C55, C56). Loops of four or more cells carry a cross-ratio the games cocycle does not see:
 a four-cycle of ports has no triangle, so its game is a gradient, yet its square of cells is curved
 for generic ports.
@@ -1029,6 +1514,21 @@ square acts as the identity.
 `ObeliskV6.Bridges.SelfDualHolonomy.lorentz_outer`, `ObeliskV6.Bridges.SelfDualHolonomy.triangle_on_forms`,
 `ObeliskV6.Bridges.SelfDualHolonomy.triangle_moves_null_ray`,
 `ObeliskV6.Bridges.SelfDualHolonomy.square_flat_on_forms`. **JOIN** ($SL(2,\mathbb{C}) \to SO^+(1,3)$ on Hermitian forms is classical; the join is that the transport between cells is that action).
+Around any cycle of cells the holonomy is decided by parity, provided consecutive brackets are
+nonzero. An odd cycle swaps the first cell's two ports with scalars of product $-1$: a quarter turn,
+whatever the ports. An even cycle scales them by $c$ and $1/c$, with $c$ the alternating product of
+consecutive bracket ratios, so it is flat exactly when $c = \pm1$ (a consequence, frieze closure). The
+triangle and the square are the three- and four-corner cases. On a triangle the transport is a square
+root of minus the product of two agents' reflections, $T^2 = -R_{bc}R_{ab}$, and
+$2H = 2R_{ab} + R_{bc} + R_{ca}$, with $\omega \cdot [a, Ha] = -8([a,b][c,a])^2$: the game's triple
+number and the quarter turn have one source and turn the same way. These keep C67's **JOIN**
+(monodromy of twisted polygons in $\mathbb{P}^1$ and frieze closure: Conway–Coxeter 1973;
+Morier-Genoud–Ovsienko–Tabachnikov 2012; Arnold–Fuchs–Izmestiev–Tabachnikov 2020; the alternating
+product is the Goncharov–Kenyon face weight).
+`ObeliskV6.Bridges.CycleHolonomy.odd_cycle`, `ObeliskV6.Bridges.CycleHolonomy.even_cycle`,
+`ObeliskV6.Bridges.CycleHolonomy.triangle_is_cycle`, `ObeliskV6.Bridges.CycleHolonomy.square_is_cycle`,
+`ObeliskV6.Bridges.TriangleSense.transport_sq`, `ObeliskV6.Bridges.TriangleSense.triangle_span`,
+`ObeliskV6.Bridges.TriangleSense.triangle_sense`.
 
 **C68. The common information of the parity relation.** Let $n$ agents answer $S \in \{\pm1\}^n$ with
 the noisy parity law $P_\lambda(s) = 2^{-n}(1 + \lambda \prod_i s_i)$. Write
@@ -1091,13 +1591,13 @@ the Lean is over $\mathbb{Q}$, where it does not exist.
 
 | Tag | Number | Corollaries |
 |---|---|---|
-| CLASSICAL | 40 | C1–C13, C15, C18, C20, C21, C23, C24, C25, C32, C34, C36, C39, C40, C41, C42, C43, C45, C46, C51, C56, C57, C59, C60, C62, C69, C70, C71, C73 |
-| NEW | 10 | C22, C47, C49, C52, C53, C63, C65, C66, C68, C77 |
-| JOIN | 22 | C14, C16, C19, C27, C28, C30, C31, C35, C38, C44, C48, C50, C54, C55, C58, C61, C64, C67, C72, C74, C75, C76 |
-| CITED | 5 | C17, C26, C29, C33, C37 |
+| CLASSICAL | 45 | C1–C13, C15, C18, C20, C21, C23, C24, C25, C32, C34, C36, C39, C40, C41, C42, C43, C45, C46, C51, C56, C57, C59, C60, C62, C69, C70, C71, C73, C79, C82, C85, C87, C89 |
+| NEW | 12 | C22, C47, C49, C52, C53, C63, C65, C66, C68, C77, C84, C90 |
+| JOIN | 27 | C14, C16, C19, C27, C28, C30, C31, C35, C38, C44, C48, C50, C54, C55, C58, C61, C64, C67, C72, C74, C75, C76, C78, C80, C81, C83, C86 |
+| CITED | 6 | C17, C26, C29, C33, C37, C88 |
 
-77 corollaries in all. C62–C77 were added after the first version and sit in their sections, not in
-number order. C66 is NEW only given its two remaining certificates. The main theorem itself is a JOIN.
+90 corollaries in all. C62–C90 were added after the first version and sit in their sections, not in
+number order. C66 is NEW only given its two remaining certificates. C90 is NEW only in its sufficient direction; its necessity rests on certificates not formalised. The main theorem itself is a JOIN.
 
 ---
 
@@ -1198,6 +1698,16 @@ gap as the conformal scale left free in C16.
   (Jacobson 2016). Still open: the step from the balance on every cut to
   $G_{ab} = 8\pi G\, T_{ab}$ (Jacobson's, cited), and the source of the $2\pi$ state in the cells
   ((a)–(b) above).
+  Beyond the linear step: given the declared area law $A \propto f^{-2}$ for the conformally flat
+  metric $\eta/f^2$ and Jacobson's pointwise Clausius relation (cited), equilibrium on a stationary cut
+  gives $f'' = 4\pi G\,T_{kk} f$, the null–null equation for $\eta/f^2$, with nothing linearised. The
+  Ricci formula $R_{kk} = 2(k\cdot\partial)^2 f/f$ is used, not proved. The generalised entropy is
+  exact at second order, $S_{\rm gen}(\sigma) - S_{\rm gen}(p) = \eta\,\Delta N + \Delta\langle K\rangle
+  - D(\sigma\|p)$ (`ObeliskV6.Analysis.NonlinearEquilibrium.area_second_variation`,
+  `ObeliskV6.Analysis.NonlinearEquilibrium.nonlinear_null_equation`,
+  `ObeliskV6.Analysis.NonlinearEquilibrium.einstein_null`,
+  `ObeliskV6.Analysis.NonlinearEquilibrium.sgen_second_order`,
+  `ObeliskV6.Analysis.NonlinearEquilibrium.sgen_max_iff`). **CITED** (Jacobson 1995, 2016).
 
 ### T4. Beyond the pointed datum: the non-pointed fusion 2- and 3-category
 
@@ -1242,7 +1752,9 @@ $\mathrm{Ising} \times \overline{\mathrm{Ising}}$. This is the one stated gap in
 quoted as a `Cited` hypothesis and joined.
 
 **A first non-abelian datum.** The $Q_8$ class and the twisted $\mathbb{Z}/4 \rtimes \mathbb{Z}/4$
-class of C63 are anomalies that only a non-commuting configuration detects.
+class of C63 are anomalies that only a non-commuting configuration detects. Under Faddeev and Witt the field
+$\mathbb{F}_{11}(t)$ has a $Q_8$-extension containing $\mathbb{F}_{11}(\sqrt2, \sqrt t)$
+(`ObeliskV6.Bridges.QuaternionDomainWall.field_gives_Q8`, **CITED**, C76).
 
 ### T5. System O in Lean
 
@@ -1269,9 +1781,9 @@ directions, C8 and `ObeliskV6.Forms.PortCrossRatio.share_iff_member`). So no hom
 exchanges the two fields. With the swap's relation (C53), this is the topological form of
 "invertible above, a relation below".
 
-### T7. The chart is forced
+### T7. The chart is forced: done (C86)
 
-**Statement.** Take any map from points of the invariants to remainders that does three things:
+**Statement, as first posed.** Take any map from points of the invariants to remainders that does three things:
 - it sends the six predicates of the locked file to the six signature conditions;
 - it commutes with rescaling toward A;
 - it intertwines the swap of the two fields.
@@ -1279,10 +1791,11 @@ exchanges the two fields. With the swap's relation (C53), this is the topologica
 Then it is the stated reading $(x, z)$ up to $O(2)$ and a positive scale. This removes P4's chart
 from the list of choices and leaves only the comparison with $\omega$. The 3+1 analogue is C16.
 
-`ObeliskV6.Bridges.ChartForced.chart_forced` corrects the statement: a reading that is compatible
-with mixtures, respects the predicates, commutes with the swap and reads the axis as $\omega$ is the
-stated chart up to a positive scale. Without $\omega$ the boosts qualify, and without mixtures the
-curved reading $(d^2, r^2)/(r + d)$ does, so the three conditions above do not force it alone.
+Done in corrected form as C86 (`ObeliskV6.Bridges.ChartForced.chart_forced`): a reading that is
+compatible with mixtures, respects the predicates, commutes with the swap and reads the axis as
+$\omega$ is the stated chart up to a positive scale. Without $\omega$ the boosts qualify, and without
+mixtures the curved reading $(d^2, r^2)/(r + d)$ does, so the three conditions above do not force it
+alone. The $O(2)$ freedom of direction on each meridian is not part of C86.
 
 ### T8. The causal-fermion join
 
@@ -1306,10 +1819,15 @@ parabolic and the memory from any start off the shared port is unbounded ($2L+1$
 length $\le L$); none shared, $2\,\mathrm{ord}(AB)$ when finite. Around a star of cells nothing is
 remembered, around a triangle 2 bits on port vectors and 1 on lines (C67). For deterministic contracts
 classical stochastic and quantum memories both need the full index, while signed linear memory can be
-smaller (6 against 5 for the approval workflow). Status: proofs on paper and exact checks
-(kept outside this repository); the Lean targets are Theorem 1 and 2 from
-`Observed.Descends` and `Closure.closes_word`, Theorem 3′'s parabolic case from `Forms.SharedPort`,
-and Theorem 4's classical half.
+smaller (6 against 5 for the approval workflow). Status: Theorems 1, 2, 3 and 3′ are in Lean (C82).
+For a deterministic contract with $n$ classes, a classical stochastic memory needs $n$ states and a
+quantum memory dimension $n$, since certain separation forces disjoint or orthogonal supports; only a
+signed linear memory can go lower, and the approval workflow, with index 6 and Hankel rank 5, is one
+example.
+`ObeliskV6.Analysis.Memory.MemoryKinds.classical_ge`, `ObeliskV6.Analysis.Memory.MemoryKinds.quantum_ge`,
+`ObeliskV6.Analysis.Memory.MemoryKinds.approval_index`,
+`ObeliskV6.Analysis.Memory.MemoryKinds.hankel_rank_five`. **CLASSICAL** (Holevo 1973; Schützenberger
+1961; Carlyle–Paz 1971; Fliess 1974).
 
 ---
 

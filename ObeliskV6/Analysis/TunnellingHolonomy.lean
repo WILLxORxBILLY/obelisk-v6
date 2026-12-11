@@ -25,7 +25,8 @@ point of the disc of forms, and `R/T = sinh²(d/2)` (`inv_trans_cosh`). It is `T
 when `PL = LP`, exactly when `Q_P = p₂₁ Q_L`: the holonomy fixes the lead's point of the disc. Then
 `det Q_P = p₂₁² s² ≥ 0` (`resonance_interior`): a resonant holonomy other than `±1` is elliptic, in
 the interior stratum, with the lead's centre. The interior is necessary, not sufficient
-(`elliptic_not_resonant`: an elliptic holonomy with another centre has `T < 1`).
+(`elliptic_not_resonant`: the rotation `!![0, −1; 1, 0]`, elliptic with another centre, has
+`X = 4c²`, so `T < 1` at every energy `E = 2c ≠ 0`; at `E = 0` it is resonant).
 
 **3. A chain of `N` equal links** (`chain_law`). `X` depends only on the traceless part of `P`, and
 `H^N = u_N H − u_{N−1}` (`pow_cheb`, Cayley–Hamilton), `u_N = U_{N−1}(tr H/2)`; so
