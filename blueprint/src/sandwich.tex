@@ -217,3 +217,11 @@ This chapter puts in order the sandwich-side mathematics built on the boundary b
   \uses{thm:sw-comparison-q8}
   On $G_t = (Q_8 \times \mathbb{Z}/2) \rtimes \langle s\rangle$, the closed-manifold partition sum on $(S^3/Q_8 \# S^3/Q_8) \times S^1$ drops from $52$ untwisted to $19$ across all eight extensions of $\omega$, with $37$ unobstructed and $17$ obstructed subgroups among all $54$. On $Q_8 \times \mathbb{Z}/8$, $\omega_5$ pairs to $1/2$ on the $\mathrm{Tor}_1$ $5$-cycle while vanishing on every abelian subgroup. Every finite surface, defect, quandle, series--parallel Kramers--Wannier, and shared-seed join labelling in the audit is uniquely forced up to its stated finite symmetry.
 \end{theorem}
+
+\begin{theorem}[All-size Ising pairing, $D_8$ gapped boundaries, $\mathbb{F}_{11}(t)$ dictionary, and $2^n - 2$ ladder]
+  \label{thm:sw-ising-mirror-ladder}
+  \lean{ObeliskV6.Bridges.PairingIsingGram.pairingGram_eq_loop_power, ObeliskV6.Bridges.PairingIsingRank.gramEquivalent_iff_realize_eq, ObeliskV6.Bridges.PairingPlanarCompleteness.kernel_iff_planar_ideal, ObeliskV6.Bridges.PairingIsingBraid.local_f3_zero, ObeliskV6.Bridges.PairingSelection.four_cell_psd_selects_ising, ObeliskV6.Bridges.PairingAdaptiveProtocol.formalSum_samePredictions_iff_realize_eq, Obelisk.Substrate.PairingIsingReal.intervalGram_posDef, ObeliskV6.Bridges.MirrorGappedBoundaries.subgroups_complete, ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirror_flux_majorana_witness, ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_dictionary_coincides, ObeliskV6.Analysis.LadderExponentTwo.ladder_unique_q, ObeliskV6.Analysis.LadderQuillen.ladder_unique_proved, ObeliskV6.Analysis.LadderSqOne.ladder_exists_proved}
+  \leanok
+  \uses{thm:sw-swap-and-forced}
+  Across every endpoint count $2m$, the Ising pairing realization has Gram rank $2^{m-1}$, planar completeness modulo $f_3$, four-cell selection $1 < d < \varphi$ excluding $d = 3/2$, positive-definite real $\sqrt{2}$ interval Grams, and an all-size adaptive operational representation. On $(D_8, \tilde\pi)$, all $14$ minimal $(H,\psi)$ gapped boundaries join to Majorana transport and Klein flux probes, $2\cdot 4^2 \equiv -1 \pmod{11}$ fires `same_auto` on $\mathbb{F}_{11}(t)$, and the $2^n - 2$ ladder tower closes unconditionally via Bockstein, Quillen, and $\mathrm{Sq}^1$.
+\end{theorem}

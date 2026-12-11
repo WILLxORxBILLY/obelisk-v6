@@ -948,6 +948,36 @@ signature bit.
 bounds are classical; joining cell setpoint ratios and fold composition to inert-prime XOR signatures
 is this development's).
 
+**C97. All-size Ising pairing Gram, planar completeness, selection, and adaptive protocol.** Across
+every endpoint count $2m$, the Boolean-path realization of noncrossing pairings has Gram matrix
+$\delta^{\mathrm{loops}(p,q)}$ ($\delta^2 = 2$) of exact rank $2^{m-1}$, radical equal to kernel,
+and planar completeness modulo the $3$-strand Jones–Wenzl projector $f_3$. At four cells,
+positivity selects the Ising value $1 < d < \varphi$ and excludes $d = 3/2$ via an explicit negative
+vector. Real $\sqrt{2}$ interval Grams are positive definite, and `AdaptiveProtocol.Representation`
+extends to all $2m$ endpoints.
+`ObeliskV6.Bridges.PairingIsingGram.pairingGram_eq_loop_power`,
+`ObeliskV6.Bridges.PairingIsingRank.gramEquivalent_iff_realize_eq`,
+`ObeliskV6.Bridges.PairingPlanarCompleteness.kernel_iff_planar_ideal`,
+`ObeliskV6.Bridges.PairingIsingBraid.local_f3_zero`,
+`ObeliskV6.Bridges.PairingSelection.four_cell_psd_selects_ising`,
+`ObeliskV6.Bridges.PairingAdaptiveProtocol.formalSum_samePredictions_iff_realize_eq`,
+`Obelisk.Substrate.PairingIsingReal.intervalGram_posDef`.
+**NEW** (planar completeness modulo $f_3$ for the $A_3$ path model, four-cell selection against $d = 3/2$,
+and the adaptive operational representation join).
+
+**C98. Minimal $(D_8, \tilde\pi)$ gapped boundaries, mirror-flux Majorana join, $\mathbb{F}_{11}(t)$ dictionary, and $2^n - 2$ ladder tower.** On $(D_8, \tilde\pi)$ there are $14$ minimal $(H, \psi)$ gapped
+boundaries, joined directly to two-cell Majorana transport and Klein flux probes. Over
+$\mathbb{F}_{11}(t)$, $2 \cdot 4^2 \equiv -1 \pmod{11}$ fires `same_auto` while $\mathbb{Q}$ fails.
+At every rank $n$, the $2^n - 2$ ladder cocycle existence and uniqueness are proved unconditionally
+from the Bockstein/Quillen/$\mathrm{Sq}^1$ tower (`LadderExponentTwo`, `LadderQuillen`, `LadderSqOne`).
+`ObeliskV6.Bridges.MirrorGappedBoundaries.subgroups_complete`,
+`ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirror_flux_majorana_witness`,
+`ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_dictionary_coincides`,
+`ObeliskV6.Analysis.LadderExponentTwo.ladder_unique_q`,
+`ObeliskV6.Analysis.LadderQuillen.ladder_unique_proved`,
+`ObeliskV6.Analysis.LadderSqOne.ladder_exists_proved`.
+**JOIN**.
+
 ### 4.6 Information
 
 **C38. The one-bit theorem.** Take a symmetric response law whose collision probability exceeds
@@ -1124,6 +1154,37 @@ used as a hypothesis).
 cutting a chain to memory $m$ is the sum of the cells of span greater than $m$.
 `ObeliskV6.Analysis.Information.SeamShannon.cell_eq_cmi`,
 `ObeliskV6.Analysis.Information.MarkovCut.relEnt_markov_eq_cells`. **CLASSICAL**.
+
+**C99. Real-matrix von Neumann one-bit criterion and all-size Pauli stabilizer reduction.** Over real
+matrices, Lüders update at $\eta = \tfrac12$ achieves one bit of von Neumann entropy on faithful
+sector states iff the compression vanishes (`vonNeumann_one_bit_faithful_iff`). For every qubit count
+$n$, signed Pauli stabilizer representations satisfy the trace identities and reduced-projector
+dimension formula `lagrangian_cut_entropy_bits` (final spectral entropy `S(tr_B ρ)` identification
+remains open).
+`ObeliskV6.Analysis.Information.VonNeumannOneBit.vonNeumann_one_bit`,
+`ObeliskV6.Analysis.Information.VonNeumannOneBit.vonNeumann_one_bit_faithful_iff`,
+`ObeliskV6.Analysis.Information.PauliAreaLawN.lagrangian_cut_entropy_bits`.
+**NEW**.
+
+**C100. Operational matrix representation, Clifford forgetting SVD, and causal cut coherence.** From
+balanced operational data, the affine reciprocal model builds the state body and matrix carrier
+(`OperationalMatrixRepresentation`). For CPTP maps on Clifford carriers, diagonal Clifford transfers
+correspond to a positive sign-cube law (`CliffordChoiSignLaw`), first-order forgetting obeys the
+trace-norm / SVD bound (`CliffordForgettingSVD`), and retention of anticommuting generators forces a
+dimension lower bound (`CliffordMemoryBound`, `CliffordForgettingDefect`); note that diagonal sign laws
+alone do not determine full channel composition (`U_±` counterexample). Eight endpoints separate
+into $29 + 35 = 64$ joint records, cut-coherence algebras satisfy $\dim \ge \sum \dim$ over blocks,
+finite-history summaries telescope trace distance, and exact finite causal-boundary rigidity
+certificates (`research/causal-boundary-rigidity/`) exclude carrier-dimension gaps through four
+physical qubits and certify the Petersen obstruction.
+`Obelisk.Substrate.Operational.AffineReciprocalModel.capstone_prepare_mem_cone`,
+`Obelisk.Substrate.CliffordSign.rawChoi_eq_amplify`,
+`Obelisk.Substrate.CliffordSign.forgetting_defect_traceNorm`,
+`Obelisk.Substrate.CliffordSign.quantum_memory_bound_opNorm`,
+`ObeliskV6.Analysis.Information.QuantumMemoryCutCoherence.physical_memory_dim_ge_sum_blocks`,
+`ObeliskV6.Analysis.Information.HistoryTelescoping.same_summary_trace_dist_le`.
+**NEW** (SVD forgetting bound, eight-endpoint $29 + 35 = 64$ record, cut-coherence lower bound, and
+finite causal-boundary certificates).
 
 ### 4.7 Dynamics
 
@@ -1561,6 +1622,28 @@ model holds all $9$, pinning $k(9) = 11$.
 are classical; the exact residue-class formula for full-contrast duality memory and the rational
 $11$-state realisation proving $k(9) = 11$ were not found in the literature).
 
+**C101. Complex tunnelling holonomy, $3+1$ Hermitian $\mathbb{H}^3$ isometry, and $U(4)$ Halmos dilation.**
+Self-dual complex transport keeps $Z_c$ lossless (`TunnellingComplex`), the pull-barrier $D_{\max}$
+matches the Hilbert rapidity formula (`TunnellingHilbert`), and $3+1$ Hermitian forms realize
+$\mathbb{H}^3$ isometries, loxodromic screw motions, and a $2$-channel $U(4)$ Halmos dilation with
+flux balance (`HermitianHilbert`).
+`ObeliskV6.Analysis.TunnellingComplex.selfDual_keeps_Zc_lossless`,
+`ObeliskV6.Analysis.TunnellingHilbert.pullBarrier_hilbert`,
+`ObeliskV6.Analysis.HermitianHilbert.HForm.halmosDilation_unitary`,
+`ObeliskV6.Analysis.HermitianHilbert.HForm.halmosDilation_flux_balance`.
+**JOIN**.
+
+**C102. Memory ladder bisector/extremal bounds and Krylov PBH through $n = 6$.** On the memory
+ladder, bisector placement, shift equivalence, and extremal stochasticity are formalized
+(`MemoryBisector`, `MemoryShift`, `MemoryExtremal`), and on `Cone3D(n)` both $n = 5$ and $n = 6$
+satisfy disjoint sheet spectra and zero blind space over time (`KrylovPBHFive`, `KrylovPBHSix`).
+`ObeliskV6.Analysis.Information.MemoryBisector.bisector_index`,
+`ObeliskV6.Analysis.Information.MemoryShift.thresholds_eq_iff`,
+`ObeliskV6.Analysis.Information.MemoryExtremal.carries_iff`,
+`ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_five`,
+`ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_six`.
+**NEW**.
+
 **C51. Closure and lumpability.** A reading closes exactly when its obstruction $P\Phi(1-P)$
 vanishes. For a pooling this is Kemeny–Snell lumpability. A merge lumpable for every action is
 exact under every policy that reads only the merge.
@@ -1899,10 +1982,10 @@ sense, the round boundary is special to $n = 2$ (and to $n = 2$ over $\mathbb{C}
 general-$n$ boundary is round exactly on the spin-factor slices of T1.
 
 **(b) Any number of cells.** Already for every $n$ on main: the symplectic form, its
-nondegeneracy, and the area law. Targets:
+nondegeneracy, and the signed Pauli stabilizer reduction (`ObeliskV6.Analysis.Information.PauliAreaLawN.lagrangian_cut_entropy_bits`).
+Remaining target: bridge `lagrangian_cut_entropy_bits` to the von Neumann entropy $S(\operatorname{tr}_B\rho) = (|A| - \dim L_A)\log 2$ for normalized PSD $\rho$ with actual partial trace.
 - *Word facts.* For every $n$, nontrivial words are traceless, and the partial trace of a word is
-  $2^{|B|}$ times its restriction if it lives on $A$, else $0$. This removes the two hypotheses of
-  `ObeliskV6.Analysis.Information.StabiliserReduction`, which are checked at 2 and 3 cells.
+  $2^{|B|}$ times its restriction if it lives on $A$, else $0$ (proved in `PauliAreaLawN`; legacy `StabiliserReduction` checked at 2 and 3 cells).
 - *Count.* There are $\prod_{i=1}^n (2^i + 1)$ Lagrangian subgroups on $n$ cells, with the bosonic
   and fermionic split given by $q$.
 - *The vacuum at $n$ cells.* Determine the Lagrangians kept by every permutation of cells and by the
@@ -2013,12 +2096,13 @@ $\mathbb{F}_{11}(t)$ has a $Q_8$-extension containing $\mathbb{F}_{11}(\sqrt2, \
 ball, and pure boundary), witnessed by both the 1D segment and the 2D rebit disk with nontrivial
 abelian $\mathrm{Aut}_1$ (`ObeliskV6.Analysis.Substrate.OperationalWitness`).
 
-**Remaining operator-level statement.** For self-adjoint $U, V$ with $U^2 = V^2 = I$, the following
-are equivalent:
+**Remaining operator-level statement.** For self-adjoint $U, V$ with $U^2 = V^2 = I$, prove the
+general finite-dimensional normal form $\forall U, V,\ UV = -VU \implies (U, V) \simeq (Z \otimes I_m, X \otimes I_m)$
+and characterize the full commutant of an arbitrary such pair (`SystemOMultiplicity` currently establishes
+equal eigenspace traces, higher-dimensional counterexamples, scalar commutant on block-Pauli pairs, and
+$2$-dimensional orthogonal conjugacy; the general decomposition remains open). Also complete the equivalence:
 - O2 (equal next-$V$ probabilities for every state compatible with each $U$-outcome);
 - $UV + VU = 2\kappa I$.
-And at $\kappa = 0$ ($UV = -VU$) in finite dimensions, $(U, V) \simeq (Z \otimes I_m, X \otimes I_m)$
-for some multiplicity $m \ge 1$ (uniqueness of $(Z, X)$ requires irreducibility or $\dim = 2$).
 
 **Extension to many ports.** For ports $U_i$ with $U_iU_j + U_jU_i = 2G_{ij}I$, the Gram matrix
 $G$ has the following properties:

@@ -4185,3 +4185,20 @@ came from are in `research/thinkers-2026-12-10/`.
   measure: geometry, or totals?
 - Boundary roughness; an interior that is topological and an exterior with emergent dynamics: no
   statement here.
+
+## Post-drain reconciliation (11 Dec 2026)
+
+**Landed on `main` since the unified audit (guarded and checked under standard axioms):**
+- **All-size Ising pairing & operational joins:** `PairingIsingGram`, `PairingIsingRank`, `PairingPlanarCompleteness`, `PairingIsingBraid`, `PairingSelection` ($1 < d < \varphi$ vs $d = 3/2$), `PairingIsingRealJoin`, `PairingAdaptiveProtocol`.
+- **Gapped boundaries, dictionary & ladder tower:** `MirrorGappedBoundaries`, `MirrorBoundaryCount`, `MirrorFluxMajoranaJoin`, `QuaternionFieldDictionaryJoin` ($\mathbb{F}_{11}(t)$), `LadderExponentTwo`, `LadderQuillen`, `LadderSqOne` ($2^n - 2$ cocycle existence and uniqueness).
+- **Information, Clifford forgetting & multi-region records:** `VonNeumannOneBit`, `PauliAreaLawN`, `OperationalMatrixRepresentation`, `CliffordChoiSignLaw`, `CliffordForgettingSVD`, `CliffordMemoryBound`, `CliffordForgettingDefect`, `EightEndpointJointRecord` ($29 + 35 = 64$), `QuantumMemoryCutCoherence`, `HistoryTelescoping`, plus `research/causal-boundary-rigidity/` (4-qubit carrier bounds, qutrit separation, Petersen obstruction).
+- **Tunnelling, memory ladder & Krylov PBH:** `TunnellingComplex`, `TunnellingHilbert`, `HermitianHilbert` ($\mathbb{H}^3$ isometry, loxodromic screw, $U(4)$ Halmos dilation), `MemoryBisector`, `MemoryShift`, `MemoryExtremal`, `KrylovPBHFive`, `KrylovPBHSix`.
+- **Tooling & engines:** `scripts/wall.py` structural hypothesis/certificate tracking (including inline `BM010PeakValue` and `--audit-external`), `SatBridges`, `dup_helpers.baseline`, `joins --full-coverage`, `gapped_boundaries.py`, `ising_pairing_gram.py`, `four_state_hadamard.py`, `clifford_retention.py`, and `tunnelling_controls.py`.
+
+**Open audit & compositional targets (handed to MacBook Claude Cloud & Codex):**
+1. **General System O normal form:** prove $\forall U, V,\ UV = -VU \implies (U, V) \simeq (Z \otimes I_m, X \otimes I_m)$ and full commutant beyond `SystemOMultiplicity`.
+2. **All-size Pauli spectral entropy:** connect `PauliAreaLawN.lagrangian_cut_entropy_bits` to $S(\operatorname{tr}_B\rho) = (|A| - \dim L_A)\log 2$ with actual partial trace.
+3. **Clifford composition `§§6–7`:** `CliffordChoiEntropy` and `CliffordApproxMemoryBound` scoped explicitly to the constructed multiplier channel $\Lambda_\mu$ (retaining the $U_\pm = (I \pm \Gamma_1\Gamma_2)/\sqrt{2}$ composition counterexample) and full transfer operator.
+4. **Clifford-to-$Q_8$ multiplicity & braiding:** retain the multiplicity-$4$ factor $(\rho \otimes \rho) \otimes I_4$ on the 16D doubled cube and separate character matching from braided topological spin.
+5. **Calibrated holonomy memory quotient:** join infinite orbits to observable distinguishability and enforce $t_i/t_j = \pm 1$ across odd generators $R(t_i)$.
+6. **All-rank Ladder Dickson (`LadderDickson.lean`)** & **Ising horizontal gluing (`PairingHorizontalGluing.lean`)**, plus the **observable-algebra lattice (`CliffordWordAlgebra` → `WiringInformation`)** and **21-module Compositional Descent Track**.

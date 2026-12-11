@@ -73733,7 +73733,7 @@ Definitions locked: `avgP`, `contractU`, `contractV`, `Bext`, `CentralEnvelope`,
     (1 - 2 * l) * ε + l / 25000 * max ((max a (1 / √3) - a') ^ 2) ((min 1 (1 / √3 / b) - a') ^ 2) ≤
       ε - ObeliskV6.Analysis.Memory.BoundaryMemory.dist a b l
   ```
-- `ObeliskV6.Analysis.Memory.DesignGap.designOptimum_of_certificates` (axioms: propext, Classical.choice, Quot.sound; **takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`, `ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank`)
+- `ObeliskV6.Analysis.Memory.DesignGap.designOptimum_of_certificates` (axioms: propext, Classical.choice, Quot.sound; **takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.BM010PeakValue (inline hpeak)`, `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`, `ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank`)
 
   ```lean
   ObeliskV6.Analysis.Memory.DesignGap.designOptimum_of_certificates (a' b' ε : ℝ) (ha1 : 0.760308581336484998 ≤ a')
@@ -78986,7 +78986,7 @@ Definitions locked: `patch`, `chain1`, `chain2`.
   ```lean
   ObeliskV6.Analysis.Memory.ExteriorBankProof.exteriorBank : ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank
   ```
-- `ObeliskV6.Analysis.Memory.ExteriorBankProof.designOptimum_of_peak_and_central` (axioms: propext, Classical.choice, Quot.sound; **takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`)
+- `ObeliskV6.Analysis.Memory.ExteriorBankProof.designOptimum_of_peak_and_central` (axioms: propext, Classical.choice, Quot.sound; **takes an external certificate**: `ObeliskV6.Analysis.Memory.DesignGap.BM010PeakValue (inline hpeak)`, `ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope`)
 
   ```lean
   ObeliskV6.Analysis.Memory.ExteriorBankProof.designOptimum_of_peak_and_central (a' b' ε : ℝ)

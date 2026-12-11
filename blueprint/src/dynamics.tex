@@ -417,3 +417,11 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
   \uses{thm:dy-reflection-memory}
   For $k \ge 3$, separated unit-circle vertex caps force $a \cos(\max(\pi/m, \pi/k - \pi/m)) \le \cos(\pi/k)$ at step $2\pi/m$, and any unit-circle $k$-gon containing a radius-$a$ regular $m$-gon satisfies $a \cos(\pi/m) \le \cos(\pi/k)$. At nine full-contrast dualities, $10$ states fail and an explicit rational $11$-state model succeeds ($k(9) = 11$). Delayed Moore simulations compose without forming product spaces, deterministic contracts admit no classical stochastic compression, and the $6$-state approval contract has infinite Hankel rank at most $5$.
 \end{theorem}
+
+\begin{theorem}[Complex tunnelling $\mathbb{H}^3$ / $U(4)$ Halmos dilation, memory bisector/extremal, and Krylov PBH through $n = 6$]
+  \label{thm:dy-tunnelling-memory-krylov6}
+  \lean{ObeliskV6.Analysis.TunnellingComplex.selfDual_keeps_Zc_lossless, ObeliskV6.Analysis.TunnellingHilbert.pullBarrier_hilbert, ObeliskV6.Analysis.HermitianHilbert.HForm.halmosDilation_unitary, ObeliskV6.Analysis.HermitianHilbert.HForm.halmosDilation_flux_balance, ObeliskV6.Analysis.Information.MemoryBisector.bisector_index, ObeliskV6.Analysis.Information.MemoryShift.thresholds_eq_iff, ObeliskV6.Analysis.Information.MemoryExtremal.carries_iff, ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_five, ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_six}
+  \leanok
+  \uses{thm:dy-kgon-hadamard-comp}
+  Self-dual complex transport preserves $Z_c$, pull-barrier $D_{\max}$ equals the Hilbert rapidity, and $3+1$ Hermitian forms realize $\mathbb{H}^3$ isometries, loxodromic screw motion, and $2$-channel $U(4)$ Halmos dilation. Memory bisector, shift, and extremal bounds are proved, and `Cone3D(n)` has zero blind space over time at $n = 5$ and $n = 6$.
+\end{theorem}
