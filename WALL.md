@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7036 theorems, 4003 definitions locked, 43 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7045 theorems, 4006 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2835 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2844 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -44167,6 +44167,134 @@ Definitions locked: `Keeps`, `trM`, `adjM`.
     x.im = 0 ∨ x.normSq = 1
   ```
 
+### ObeliskV6.Bridges.ShadowReturn
+`core/ObeliskV6/Bridges/ShadowReturn.lean`
+- `ObeliskV6.Bridges.ShadowReturn.sum_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.sum_nonneg (n : Nat) (f : Nat → Rat) (h : ∀ (i : Nat), i < n → 0 ≤ f i) :
+    0 ≤ Obelisk.sumTo n f
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.term_le_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.term_le_sum (n : Nat) (f : Nat → Rat) (h : ∀ (i : Nat), i < n → 0 ≤ f i) (j : Nat)
+    (hj : j < n) : f j ≤ Obelisk.sumTo n f
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.sum_eq_zero_term` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.sum_eq_zero_term (n : Nat) (f : Nat → Rat) (h : ∀ (i : Nat), i < n → 0 ≤ f i)
+    (hs : Obelisk.sumTo n f = 0) (j : Nat) (hj : j < n) : f j = 0
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.sum_le_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.sum_le_sum (n : Nat) (f g : Nat → Rat) (h : ∀ (i : Nat), i < n → f i ≤ g i) :
+    Obelisk.sumTo n f ≤ Obelisk.sumTo n g
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.exists_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.exists_pos (n : Nat) (A : Obelisk.Readings.Dynamics.ChanceTable)
+    (hA : Obelisk.Readings.Dynamics.Stochastic n A) (k : Nat) (hk : k < n) : ∃ (j : Nat), j < n ∧ 0 < A j k
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.entry_le_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.entry_le_one (n : Nat) (A : Obelisk.Readings.Dynamics.ChanceTable)
+    (hA : Obelisk.Readings.Dynamics.Stochastic n A) (i j : Nat) (hi : i < n) (hj : j < n) : A i j ≤ 1
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.pigeon` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.pigeon (n : Nat) (m : Nat → Nat) (a : Nat) (ha : a < n)
+    (hrange : ∀ (k : Nat), k < n → m k < n ∧ m k ≠ a) (hinj : ∀ (k k' : Nat), k < n → k' < n → m k = m k' → k = k') :
+    False
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.return_support` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.return_support (n : Nat) (G K : Obelisk.Readings.Dynamics.ChanceTable)
+    (hG : Obelisk.Readings.Dynamics.Stochastic n G) (hK : Obelisk.Readings.Dynamics.Stochastic n K)
+    (hJ : Obelisk.Readings.Dynamics.Joins n K G Obelisk.Readings.Dynamics.idT) (j k : Nat) (hj : j < n) (hk : k < n)
+    (hp : 0 < G j k) (i : Nat) : i < n → K i j = if i = k then 1 else 0
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.return_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.return_injective (n : Nat) (G K : Obelisk.Readings.Dynamics.ChanceTable)
+    (hG : Obelisk.Readings.Dynamics.Stochastic n G) (hK : Obelisk.Readings.Dynamics.Stochastic n K)
+    (hJ : Obelisk.Readings.Dynamics.Joins n K G Obelisk.Readings.Dynamics.idT) (j k k' : Nat) (hj : j < n) (hk : k < n)
+    (hk' : k' < n) (hp : 0 < G j k) (hp' : 0 < G j k') : k = k'
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.return_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.return_unique (n : Nat) (G K : Obelisk.Readings.Dynamics.ChanceTable)
+    (hG : Obelisk.Readings.Dynamics.Stochastic n G) (hK : Obelisk.Readings.Dynamics.Stochastic n K)
+    (hJ : Obelisk.Readings.Dynamics.Joins n K G Obelisk.Readings.Dynamics.idT) (k : Nat) (hk : k < n) (j j' : Nat)
+    (hj : j < n) (hj' : j' < n) (hp : 0 < G j k) (hp' : 0 < G j' k) : j = j'
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.return_column` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.return_column (n : Nat) (G K : Obelisk.Readings.Dynamics.ChanceTable)
+    (hG : Obelisk.Readings.Dynamics.Stochastic n G) (hK : Obelisk.Readings.Dynamics.Stochastic n K)
+    (hJ : Obelisk.Readings.Dynamics.Joins n K G Obelisk.Readings.Dynamics.idT) (k : Nat) (hk : k < n) :
+    ∃ (j : Nat), j < n ∧ G j k = 1 ∧ ∀ (j' : Nat), j' < n → j' ≠ j → G j' k = 0
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.no_return` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.no_return (n : Nat) (G : Obelisk.Readings.Dynamics.ChanceTable)
+    (hG : Obelisk.Readings.Dynamics.Stochastic n G) (j k : Nat) (hj : j < n) (hk : k < n) (h0 : 0 < G j k)
+    (h1 : G j k < 1) : ¬Obelisk.Readings.Dynamics.DividesFrom n G Obelisk.Readings.Dynamics.idT
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.return_indivisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.return_indivisible {τ : Type} [LE τ] (n : Nat)
+    (Γ : τ → Obelisk.Readings.Dynamics.ChanceTable) (s t : τ) (hst : s ≤ t)
+    (hG : Obelisk.Readings.Dynamics.Stochastic n (Γ s))
+    (hret : Obelisk.Readings.Dynamics.TEq n (Γ t) Obelisk.Readings.Dynamics.idT) (j k : Nat) (hj : j < n) (hk : k < n)
+    (h0 : 0 < Γ s j k) (h1 : Γ s j k < 1) : Obelisk.Readings.Dynamics.Indivisible n Γ
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.flow_return_only_permutation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.flow_return_only_permutation (G : Obelisk.Readings.Dynamics.ChanceTable)
+    (hG : Obelisk.Readings.Dynamics.Stochastic 2 G)
+    (h : Obelisk.Readings.Dynamics.DividesFrom 2 G Obelisk.Readings.Dynamics.idT) :
+    G 0 0 = 1 ∧ G 0 1 = 0 ∨ G 0 0 = 0 ∧ G 0 1 = 1
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.repS3_no_return` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.repS3_no_return :
+    ¬Obelisk.Readings.Dynamics.DividesFrom 3
+        (ObeliskV6.Bridges.FusionShadow.shadow 3 ObeliskV6.Bridges.FusionShadow.repS3Chi) Obelisk.Readings.Dynamics.idT
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.tyKlein_no_return` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.tyKlein_no_return :
+    ¬Obelisk.Readings.Dynamics.DividesFrom 5
+        (ObeliskV6.Bridges.FusionShadow.shadow 5 ObeliskV6.Bridges.FusionShadow.tyKleinChi) Obelisk.Readings.Dynamics.idT
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.defect_no_return_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.defect_no_return_three :
+    ¬Obelisk.Readings.Dynamics.DividesFrom 8 (ObeliskV6.Bridges.DefectShadow.shadow 3) Obelisk.Readings.Dynamics.idT
+  ```
+- `ObeliskV6.Bridges.ShadowReturn.defect_no_return_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ShadowReturn.defect_no_return_four :
+    ¬Obelisk.Readings.Dynamics.DividesFrom 16 (ObeliskV6.Bridges.DefectShadow.shadow 4) Obelisk.Readings.Dynamics.idT
+  ```
+
 ### ObeliskV6.Bridges.HilbertCross
 `core/ObeliskV6/Bridges/HilbertCross.lean`
 Definitions locked: `lor`, `line`, `hc`, `sc`.
@@ -44471,132 +44599,77 @@ Definitions locked: `lor`, `line`, `hc`, `sc`.
     (1 + (x * x - 1) / (x * x + 1)) / (1 - (x * x - 1) / (x * x + 1)) = x * x
   ```
 
-### ObeliskV6.Bridges.ShadowReturn
-`core/ObeliskV6/Bridges/ShadowReturn.lean`
-- `ObeliskV6.Bridges.ShadowReturn.sum_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+### ObeliskV6.Bridges.OddSector
+`core/ObeliskV6/Bridges/OddSector.lean`
+Definitions locked: `meet`, `twist`, `swapT`.
+- `ObeliskV6.Bridges.OddSector.conditions_meet` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYGroupData`)
 
   ```lean
-  ObeliskV6.Bridges.ShadowReturn.sum_nonneg (n : Nat) (f : Nat → Rat) (h : ∀ (i : Nat), i < n → 0 ≤ f i) :
-    0 ≤ Obelisk.sumTo n f
+  ObeliskV6.Bridges.OddSector.conditions_meet {α : Type} [BEq α] (T : ObeliskV6.Cited.FusionExtensions.TYGroupData α)
+    [LawfulBEq α] (h : T.conditions = true) (g : α) (hg : g ∈ T.odds) : ObeliskV6.Bridges.OddSector.meet T g = [T.one]
   ```
-- `ObeliskV6.Bridges.ShadowReturn.term_le_sum` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.OddSector.meet_obstructs` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.FusionExtensions.TYGroupData`)
 
   ```lean
-  ObeliskV6.Bridges.ShadowReturn.term_le_sum (n : Nat) (f : Nat → Rat) (h : ∀ (i : Nat), i < n → 0 ≤ f i) (j : Nat)
-    (hj : j < n) : f j ≤ Obelisk.sumTo n f
+  ObeliskV6.Bridges.OddSector.meet_obstructs {α : Type} [BEq α] (T : ObeliskV6.Cited.FusionExtensions.TYGroupData α)
+    [LawfulBEq α] (g : α) (hg : g ∈ T.odds) (hm : ObeliskV6.Bridges.OddSector.meet T g ≠ [T.one]) : T.conditions = false
   ```
-- `ObeliskV6.Bridges.ShadowReturn.sum_eq_zero_term` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.OddSector.mirror_meet` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.ShadowReturn.sum_eq_zero_term (n : Nat) (f : Nat → Rat) (h : ∀ (i : Nat), i < n → 0 ≤ f i)
-    (hs : Obelisk.sumTo n f = 0) (j : Nat) (hj : j < n) : f j = 0
+  ObeliskV6.Bridges.OddSector.mirror_meet (g : ObeliskV6.Bridges.MirrorExtension.D)
+    (hg : g ∈ ObeliskV6.Bridges.MirrorTwoCategory.d8X.odds) :
+    ObeliskV6.Bridges.OddSector.meet ObeliskV6.Bridges.MirrorTwoCategory.d8X g =
+      [ObeliskV6.Bridges.MirrorTwoCategory.d8X.one]
   ```
-- `ObeliskV6.Bridges.ShadowReturn.sum_le_sum` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.OddSector.s_odd` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.ShadowReturn.sum_le_sum (n : Nat) (f g : Nat → Rat) (h : ∀ (i : Nat), i < n → f i ≤ g i) :
-    Obelisk.sumTo n f ≤ Obelisk.sumTo n g
+  ObeliskV6.Bridges.OddSector.s_odd : ObeliskV6.Bridges.SwapExtension.s ∈ ObeliskV6.Bridges.OddSector.swapT.odds
   ```
-- `ObeliskV6.Bridges.ShadowReturn.exists_pos` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.OddSector.swap_meet` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.ShadowReturn.exists_pos (n : Nat) (A : Obelisk.Readings.Dynamics.ChanceTable)
-    (hA : Obelisk.Readings.Dynamics.Stochastic n A) (k : Nat) (hk : k < n) : ∃ (j : Nat), j < n ∧ 0 < A j k
+  ObeliskV6.Bridges.OddSector.swap_meet :
+    List.map (fun (x : ObeliskV6.Bridges.SwapExtension.Gt) => (↑x : Nat))
+        (ObeliskV6.Bridges.OddSector.meet ObeliskV6.Bridges.OddSector.swapT ObeliskV6.Bridges.SwapExtension.s) =
+      [0, 4, 8, 12]
   ```
-- `ObeliskV6.Bridges.ShadowReturn.entry_le_one` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.OddSector.swap_meet_four` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.ShadowReturn.entry_le_one (n : Nat) (A : Obelisk.Readings.Dynamics.ChanceTable)
-    (hA : Obelisk.Readings.Dynamics.Stochastic n A) (i j : Nat) (hi : i < n) (hj : j < n) : A i j ≤ 1
+  ObeliskV6.Bridges.OddSector.swap_meet_four :
+    (ObeliskV6.Bridges.OddSector.swapT.odds.all fun (g : ObeliskV6.Bridges.SwapExtension.Gt) =>
+        (ObeliskV6.Bridges.OddSector.meet ObeliskV6.Bridges.OddSector.swapT g).length == 4) =
+      true
   ```
-- `ObeliskV6.Bridges.ShadowReturn.pigeon` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.OddSector.swap_not_ty` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.ShadowReturn.pigeon (n : Nat) (m : Nat → Nat) (a : Nat) (ha : a < n)
-    (hrange : ∀ (k : Nat), k < n → m k < n ∧ m k ≠ a) (hinj : ∀ (k k' : Nat), k < n → k' < n → m k = m k' → k = k') :
-    False
+  ObeliskV6.Bridges.OddSector.swap_not_ty : ObeliskV6.Bridges.OddSector.swapT.conditions = false
   ```
-- `ObeliskV6.Bridges.ShadowReturn.return_support` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.OddSector.swap_twist` (axioms: propext, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.ShadowReturn.return_support (n : Nat) (G K : Obelisk.Readings.Dynamics.ChanceTable)
-    (hG : Obelisk.Readings.Dynamics.Stochastic n G) (hK : Obelisk.Readings.Dynamics.Stochastic n K)
-    (hJ : Obelisk.Readings.Dynamics.Joins n K G Obelisk.Readings.Dynamics.idT) (j k : Nat) (hj : j < n) (hk : k < n)
-    (hp : 0 < G j k) (i : Nat) : i < n → K i j = if i = k then 1 else 0
+  ObeliskV6.Bridges.OddSector.swap_twist (k : Fin 2) (a b c : ObeliskV6.Bridges.SwapTwist.NG) :
+    ObeliskV6.Bridges.SwapTwist.xi (↑k : Nat) a b c =
+      ObeliskV6.Bridges.OddSector.twist ObeliskV6.Bridges.OddSector.swapT (ObeliskV6.Bridges.SwapTwist.Om (↑k : Nat))
+          ObeliskV6.Bridges.SwapTwist.psi ObeliskV6.Bridges.SwapExtension.s (ObeliskV6.Bridges.SwapTwist.ιt a)
+          (ObeliskV6.Bridges.SwapTwist.ιt b) (ObeliskV6.Bridges.SwapTwist.ιt c) %
+        2
   ```
-- `ObeliskV6.Bridges.ShadowReturn.return_injective` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.OddSector.meet_to_mirror` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.ShadowReturn.return_injective (n : Nat) (G K : Obelisk.Readings.Dynamics.ChanceTable)
-    (hG : Obelisk.Readings.Dynamics.Stochastic n G) (hK : Obelisk.Readings.Dynamics.Stochastic n K)
-    (hJ : Obelisk.Readings.Dynamics.Joins n K G Obelisk.Readings.Dynamics.idT) (j k k' : Nat) (hj : j < n) (hk : k < n)
-    (hk' : k' < n) (hp : 0 < G j k) (hp' : 0 < G j k') : k = k'
-  ```
-- `ObeliskV6.Bridges.ShadowReturn.return_unique` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Bridges.ShadowReturn.return_unique (n : Nat) (G K : Obelisk.Readings.Dynamics.ChanceTable)
-    (hG : Obelisk.Readings.Dynamics.Stochastic n G) (hK : Obelisk.Readings.Dynamics.Stochastic n K)
-    (hJ : Obelisk.Readings.Dynamics.Joins n K G Obelisk.Readings.Dynamics.idT) (k : Nat) (hk : k < n) (j j' : Nat)
-    (hj : j < n) (hj' : j' < n) (hp : 0 < G j k) (hp' : 0 < G j' k) : j = j'
-  ```
-- `ObeliskV6.Bridges.ShadowReturn.return_column` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Bridges.ShadowReturn.return_column (n : Nat) (G K : Obelisk.Readings.Dynamics.ChanceTable)
-    (hG : Obelisk.Readings.Dynamics.Stochastic n G) (hK : Obelisk.Readings.Dynamics.Stochastic n K)
-    (hJ : Obelisk.Readings.Dynamics.Joins n K G Obelisk.Readings.Dynamics.idT) (k : Nat) (hk : k < n) :
-    ∃ (j : Nat), j < n ∧ G j k = 1 ∧ ∀ (j' : Nat), j' < n → j' ≠ j → G j' k = 0
-  ```
-- `ObeliskV6.Bridges.ShadowReturn.no_return` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Bridges.ShadowReturn.no_return (n : Nat) (G : Obelisk.Readings.Dynamics.ChanceTable)
-    (hG : Obelisk.Readings.Dynamics.Stochastic n G) (j k : Nat) (hj : j < n) (hk : k < n) (h0 : 0 < G j k)
-    (h1 : G j k < 1) : ¬Obelisk.Readings.Dynamics.DividesFrom n G Obelisk.Readings.Dynamics.idT
-  ```
-- `ObeliskV6.Bridges.ShadowReturn.return_indivisible` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Bridges.ShadowReturn.return_indivisible {τ : Type} [LE τ] (n : Nat)
-    (Γ : τ → Obelisk.Readings.Dynamics.ChanceTable) (s t : τ) (hst : s ≤ t)
-    (hG : Obelisk.Readings.Dynamics.Stochastic n (Γ s))
-    (hret : Obelisk.Readings.Dynamics.TEq n (Γ t) Obelisk.Readings.Dynamics.idT) (j k : Nat) (hj : j < n) (hk : k < n)
-    (h0 : 0 < Γ s j k) (h1 : Γ s j k < 1) : Obelisk.Readings.Dynamics.Indivisible n Γ
-  ```
-- `ObeliskV6.Bridges.ShadowReturn.flow_return_only_permutation` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Bridges.ShadowReturn.flow_return_only_permutation (G : Obelisk.Readings.Dynamics.ChanceTable)
-    (hG : Obelisk.Readings.Dynamics.Stochastic 2 G)
-    (h : Obelisk.Readings.Dynamics.DividesFrom 2 G Obelisk.Readings.Dynamics.idT) :
-    G 0 0 = 1 ∧ G 0 1 = 0 ∨ G 0 0 = 0 ∧ G 0 1 = 1
-  ```
-- `ObeliskV6.Bridges.ShadowReturn.repS3_no_return` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Bridges.ShadowReturn.repS3_no_return :
-    ¬Obelisk.Readings.Dynamics.DividesFrom 3
-        (ObeliskV6.Bridges.FusionShadow.shadow 3 ObeliskV6.Bridges.FusionShadow.repS3Chi) Obelisk.Readings.Dynamics.idT
-  ```
-- `ObeliskV6.Bridges.ShadowReturn.tyKlein_no_return` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Bridges.ShadowReturn.tyKlein_no_return :
-    ¬Obelisk.Readings.Dynamics.DividesFrom 5
-        (ObeliskV6.Bridges.FusionShadow.shadow 5 ObeliskV6.Bridges.FusionShadow.tyKleinChi) Obelisk.Readings.Dynamics.idT
-  ```
-- `ObeliskV6.Bridges.ShadowReturn.defect_no_return_three` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Bridges.ShadowReturn.defect_no_return_three :
-    ¬Obelisk.Readings.Dynamics.DividesFrom 8 (ObeliskV6.Bridges.DefectShadow.shadow 3) Obelisk.Readings.Dynamics.idT
-  ```
-- `ObeliskV6.Bridges.ShadowReturn.defect_no_return_four` (axioms: propext, Classical.choice, Quot.sound)
-
-  ```lean
-  ObeliskV6.Bridges.ShadowReturn.defect_no_return_four :
-    ¬Obelisk.Readings.Dynamics.DividesFrom 16 (ObeliskV6.Bridges.DefectShadow.shadow 4) Obelisk.Readings.Dynamics.idT
+  ObeliskV6.Bridges.OddSector.meet_to_mirror :
+    ((ObeliskV6.Bridges.OddSector.meet ObeliskV6.Bridges.OddSector.swapT ObeliskV6.Bridges.SwapExtension.s).all
+          fun (u : ObeliskV6.Bridges.SwapExtension.Gt) =>
+          ObeliskV6.Bridges.SwapExtension.toD u == ObeliskV6.Bridges.MirrorExtension.one) =
+        true ∧
+      ObeliskV6.Bridges.SwapExtension.toD ObeliskV6.Bridges.SwapExtension.s = ObeliskV6.Bridges.MirrorExtension.mirror ∧
+        ObeliskV6.Bridges.OddSector.meet ObeliskV6.Bridges.MirrorTwoCategory.d8X
+            ObeliskV6.Bridges.MirrorExtension.mirror =
+          [ObeliskV6.Bridges.MirrorExtension.one]
   ```
 
 ## Analysis

@@ -364,3 +364,4 @@ import ObeliskV6.Analysis.Projective.CrossRatio
 import ObeliskV6.Analysis.Projective.Incidence
 import ObeliskV6.Analysis.Projective.SharedPort
 import ObeliskV6.Bridges.HilbertCross
+import ObeliskV6.Bridges.OddSector

@@ -353,6 +353,7 @@ import Guardrails.ObeliskV6.Bridges.MirrorTwoCategory
 import Guardrails.ObeliskV6.Bridges.ModularCover
 import Guardrails.ObeliskV6.Bridges.NullEnergy
 import Guardrails.ObeliskV6.Bridges.NullVacuum
+import Guardrails.ObeliskV6.Bridges.OddSector
 import Guardrails.ObeliskV6.Bridges.OmegaExtension
 import Guardrails.ObeliskV6.Bridges.OneForm
 import Guardrails.ObeliskV6.Bridges.OneFormSandwich
