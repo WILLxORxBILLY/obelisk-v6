@@ -384,3 +384,5 @@ import ObeliskV6.Analysis.Substrate.ReciprocalQuadratic
 import ObeliskV6.Analysis.Substrate.OperationalModel
 import ObeliskV6.Analysis.Substrate.OperationalAffineModel
 import ObeliskV6.Analysis.Substrate.OperationalWitness
+import ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4
+import ObeliskV6.Analysis.Memory.HadamardStatesExact

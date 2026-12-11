@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7295 theorems, 4098 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7314 theorems, 4101 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2981 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 573 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1524 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -62795,4 +62795,148 @@ Definitions locked: `segmentEffect`, `segmentModel`.
   Obelisk.Substrate.Operational.segment_reconstructs :
     ∃ (c : ℝ) (J : Obelisk.Substrate.QuadraticLaw (ℝ × ℝ)),
       c ∈ Obelisk.Substrate.Operational.segmentModel.state ∧ J.e = (Obelisk.Substrate.Operational.prepare : ℝ → ℝ × ℝ) c
+  ```
+
+### ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4
+`ObeliskV6/Analysis/Memory/HadamardStatesZeroMod4.lean`
+Definitions locked: `addAxis`, `pairUp`, `w4`.
+- `ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.sum_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.sum_two {k : ℕ} (f : Fin (k + 2) → ℝ) :
+    ∑ j : Fin (k + 2), f j = ∑ j : Fin k, f j.castSucc.castSucc + f (Fin.last k).castSucc + f (Fin.last (k + 1))
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.holds_addAxis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.holds_addAxis {n k : ℕ} {V : Fin k → Fin n → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) :
+    ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull (ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.addAxis V)
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.holds_of_hadamard_addAxis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.holds_of_hadamard_addAxis {r : ℕ}
+    {H : Matrix (Fin (r + 1)) (Fin (r + 1)) ℝ} (hH : ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H) :
+    ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull
+      (ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.addAxis fun (j : Fin (r + 1)) (k : Fin r) => H j 0 * H j k.succ)
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.even_needs_more'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.even_needs_more' {n : ℕ} (he : Even n) (h2 : 2 ≤ n)
+    (V : Fin (n + 1) → Fin n → ℝ) : ¬ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.zero_mod_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.zero_mod_four (t : ℕ) (ht : 1 ≤ t)
+    (H : Matrix (Fin (4 * t)) (Fin (4 * t)) ℝ) (hH : ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H) :
+    (∃ (V : Fin (4 * t + 2) → Fin (4 * t) → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) ∧
+      ∀ (V : Fin (4 * t + 1) → Fin (4 * t) → ℝ), ¬ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.sum_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.sum_four {k : ℕ} (f : Fin (k + 4) → ℝ) :
+    ∑ j : Fin (k + 4), f j =
+      ∑ j : Fin k, f j.castSucc.castSucc.castSucc.castSucc + f (Fin.last k).castSucc.castSucc.castSucc +
+            f (Fin.last (k + 1)).castSucc.castSucc +
+          f (Fin.last (k + 2)).castSucc +
+        f (Fin.last (k + 3))
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.holds_pairUp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.holds_pairUp {n k : ℕ} {V : Fin (k + 1) → Fin n → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) :
+    ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull (ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.pairUp V)
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.holds_of_hadamard_pairUp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.holds_of_hadamard_pairUp {m : ℕ}
+    {H : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hH : ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H) :
+    ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull
+      (ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.pairUp fun (j : Fin (m + 1)) (k : Fin m) => H j 0 * H j k.succ)
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.no_hadamard_two_mod_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.no_hadamard_two_mod_four (r : ℕ) (hr : 1 ≤ r)
+    (H : Matrix (Fin (4 * r + 2)) (Fin (4 * r + 2)) ℝ) : ¬ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.one_mod_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4.one_mod_four (t : ℕ) (ht : 1 ≤ t)
+    (H : Matrix (Fin (4 * t)) (Fin (4 * t)) ℝ) (hH : ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H) :
+    (∃ (V : Fin (4 * t + 3) → Fin (4 * t + 1) → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) ∧
+      ∀ (V : Fin (4 * t + 2) → Fin (4 * t + 1) → ℝ), ¬ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V
+  ```
+
+### ObeliskV6.Analysis.Memory.HadamardStatesExact
+`ObeliskV6/Analysis/Memory/HadamardStatesExact.lean`
+- `ObeliskV6.Analysis.Memory.HadamardStatesExact.holds_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesExact.holds_succ {n k : ℕ} (hn : 1 ≤ n) {V : Fin k → Fin n → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) :
+    ∃ (V' : Fin (k + 1) → Fin n → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V'
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesExact.holds_mono` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesExact.holds_mono {n k k' : ℕ} (hn : 1 ≤ n) (hk : k ≤ k') {V : Fin k → Fin n → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) :
+    ∃ (V' : Fin k' → Fin n → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V'
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesExact.holds_dropLast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesExact.holds_dropLast {n k : ℕ} {V : Fin k → Fin (n + 1) → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) :
+    ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull fun (j : Fin k) (m : Fin n) => V j m.castSucc
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesExact.not_holds_of_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesExact.not_holds_of_le {n k : ℕ} (hn : 1 ≤ n) (hk : k ≤ n)
+    (V : Fin k → Fin n → ℝ) : ¬ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesExact.holds_iff_of_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesExact.holds_iff_of_two {n : ℕ} (hn : 1 ≤ n)
+    (hup : ∃ (V : Fin (n + 2) → Fin n → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V)
+    (hlow : ∀ (V : Fin (n + 1) → Fin n → ℝ), ¬ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) (k : ℕ) :
+    (∃ (V : Fin k → Fin n → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) ↔ n + 2 ≤ k
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesExact.holds_iff_of_hadamard` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesExact.holds_iff_of_hadamard {n : ℕ} (hn : 1 ≤ n)
+    (H : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) (hH : ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H) (k : ℕ) :
+    (∃ (V : Fin k → Fin n → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) ↔ n + 1 ≤ k
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesExact.exact_zero_mod_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesExact.exact_zero_mod_four (t : ℕ) (ht : 1 ≤ t)
+    (H : Matrix (Fin (4 * t)) (Fin (4 * t)) ℝ) (hH : ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H) (k : ℕ) :
+    (∃ (V : Fin k → Fin (4 * t) → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) ↔ 4 * t + 2 ≤ k
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesExact.exact_one_mod_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesExact.exact_one_mod_four (t : ℕ) (ht : 1 ≤ t)
+    (H : Matrix (Fin (4 * t)) (Fin (4 * t)) ℝ) (hH : ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H) (k : ℕ) :
+    (∃ (V : Fin k → Fin (4 * t + 1) → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) ↔ 4 * t + 3 ≤ k
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesExact.exact_two_mod_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesExact.exact_two_mod_four (t : ℕ)
+    (H : Matrix (Fin (4 * t + 4)) (Fin (4 * t + 4)) ℝ) (hH : ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H)
+    (k : ℕ) : (∃ (V : Fin k → Fin (4 * t + 2) → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) ↔ 4 * t + 4 ≤ k
   ```
