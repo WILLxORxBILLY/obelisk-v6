@@ -397,6 +397,17 @@ says the same.
   `𝓘 = 1` forces zero off-face mass (path support, zero hub holding). **Next:** the common face and
   opposite tangents (BM-008's quantitative common-face theorem, the Rayleigh exclusion), which make the
   triangle criterion an exact equivalence; the memory lane's `k`-gon saturation lemma.
+  The three inputs are now proved in their own coordinates (`Forms.CommonFace`, core Lean, no
+  imports): `Coord.quot_trace`, `Coord.quot_mul`, `Coord.quot_swap`, `Coord.offface_mass`,
+  `Coord.normal_is_leak` (normal coordinate `= −1/2 + ℓ/2`), `Coord.on_face`; `Face.common_face`
+  (BM-008's quantitative common-face theorem, with `Face.psd_form`, `Face.diag_nn`);
+  `Tangent.opposite_tangents` and `Tangent.floor_bound` (the same-sign exclusion at `g = 2/5`).
+  **Next:** the coordinate dictionary. Write a gate's quotient `L_U` (basis: classes of `e₁, e₂`) in
+  the orthonormal basis of sum-zero vectors, show the Euclidean coefficient vector `x` of
+  `Face.common_face` and the tangent/skew of `Tangent` are its coordinates, and prove
+  `Gram_q = SᵀS − zzᵀ` so that `G ⪰ gI` gives `SᵀS ⪰ gI`. Then instantiate
+  `SaturationFace.saturation` with these three and restate `TriangleCapacity` as an iff with no
+  extra hypotheses; that also supplies the memory lane's `k = 3` base case.
 
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
