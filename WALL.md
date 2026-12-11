@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6761 theorems, 3867 definitions locked, 43 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6766 theorems, 3868 definitions locked, 43 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2614 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1467 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1472 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -52654,6 +52654,43 @@ Definitions locked: `sqW`, `leftMinor`, `sqU`, `sqV`, `FourModel`, `diaX`, `diaZ
   ObeliskV6.Analysis.Memory.CommonMemoryFour.full_strength_needs_four (l : ℝ) (hl : 0 < l) (hl1 : l ≤ 1 / 2) :
     ¬ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel 1 1 l ∧
       ObeliskV6.Analysis.Memory.CommonMemoryFour.FourModel 1 1 l
+  ```
+
+### ObeliskV6.Analysis.Memory.CentredPair
+`ObeliskV6/Analysis/Memory/CentredPair.lean`
+Definitions locked: `threshold`.
+- `ObeliskV6.Analysis.Memory.CentredPair.radial_factor` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CentredPair.radial_factor (α φ δ : ℝ) (hφ0 : 0 ≤ φ) (hφα : φ ≤ α) (hα : α ≤ Real.pi / 2)
+    (hφ3 : φ ≤ Real.pi / 3) (_hδ0 : 0 ≤ δ) (hδ2 : δ ≤ 1 / 2) (hδα : δ ≤ Real.cos α) (hgap : α - φ < Real.pi / 2) :
+    δ / Real.cos (α - φ) ≤ 1 / (2 * Real.cos (Real.pi / 3 - φ))
+  ```
+- `ObeliskV6.Analysis.Memory.CentredPair.vertex_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CentredPair.vertex_bound (r θ φ ψ : ℝ) (hr : 0 ≤ r) (hφ0 : 0 ≤ φ) (hψ0 : 0 ≤ ψ)
+    (hφ3 : φ ≤ Real.pi / 3) (hψ3 : ψ ≤ Real.pi / 3) (hadd : φ + ψ = θ) (_hθ2 : θ / 2 ≤ Real.pi / 3)
+    (hφb : r * Real.cos (Real.pi / 3 - φ) ≤ 1 / 2) (hψb : r * Real.cos (Real.pi / 3 - ψ) ≤ 1 / 2) :
+    r * Real.cos (Real.pi / 3 - θ / 2) ≤ 1 / 2
+  ```
+- `ObeliskV6.Analysis.Memory.CentredPair.chord_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CentredPair.chord_bound (r θ δ : ℝ) (hδ : δ ≤ 1 / 2) (hfoot : δ = r * Real.cos (θ / 2)) :
+    r * Real.cos (θ / 2) ≤ 1 / 2
+  ```
+- `ObeliskV6.Analysis.Memory.CentredPair.threshold_edge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CentredPair.threshold_edge (θ : ℝ) (hθ : Real.pi / 3 ≤ θ) (_hθ2 : θ ≤ 2 * Real.pi / 3) :
+    ObeliskV6.Analysis.Memory.CentredPair.threshold θ = 1 / (2 * Real.cos (θ / 2))
+  ```
+- `ObeliskV6.Analysis.Memory.CentredPair.threshold_vertex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CentredPair.threshold_vertex (θ : ℝ) (_hθ0 : 0 ≤ θ) (hθ : θ ≤ Real.pi / 3) :
+    ObeliskV6.Analysis.Memory.CentredPair.threshold θ = 1 / (2 * Real.cos (Real.pi / 3 - θ / 2))
   ```
 
 ### ObeliskV6.Analysis.Information.RenyiFactor
