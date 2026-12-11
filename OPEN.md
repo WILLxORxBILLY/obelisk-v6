@@ -2201,6 +2201,23 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   `P_A` and `P_B`, and `ℤ/4 ⊕ ℤ/4` acts faithfully (`gates_faithful`). **Next:** eight as the
   minimum for any space carrying both parity sectors with these relations; the cochain statement
   (the closed field `d(m̂ τ̂)` and the criterion `Sq¹ν ∈ b ⌣ H³` for a binary response to lift).
+- **Covariance forces central rank; q-type seams need their marking**
+  (`Analysis.Junction.CentralRank`, branch-gaps item 89, FB 46). With `N = n + 2` Majoranas and
+  `n` even: every subspace of `𝔽₂^N` containing `𝟙`, invariant under the permutations keeping the
+  marked pair `{0,1}`, and meeting `V_N` nontrivially, contains the pair
+  (`invariant_contains_pair`). So a lift whose square map kills `𝟙`, has an invariant kernel and
+  does not kill the marked pair is injective on `V_N` (`square_map_injective`): rank at least
+  `N − 2`. Full permutation covariance with a fixed nonzero square is impossible
+  (`full_covariance_fails`). For `4 ∣ N` the bound is attained on `L_N/⟨𝟙⟩`
+  (`square_map_attained`, `one_mem_L`); for `N ≡ 2 (mod 4)` it is open. Seams, in any
+  `ℚ`-algebra: a single grading carries the sewn sector `Π₊` to `Π₋`
+  (`parity_flips_marking`), vanishes between sewn states (`sewn_parity_vanishes`), and the
+  controlled compensator becomes the projection `Q₊Π₊` there (`controlled_compensator_projects`).
+  On the even sector of the four-Majorana space, `S₀ = iγ₁γ₃` and `S₁ = −iγ₂γ₄` have
+  `S₀S₁ = P`, are exchanged by `T`, `U P₊ = S₀ P₊`, and `S₀` is the harmonic recoupling of the
+  anticommuting pair `(S₀ ± P_A)/√2` (`harmonic_is_S0`). **Next:** the gauge law of markings on a
+  graph (`z ↦ z + δg`, holonomies invariant, `|E| = (|V| − c) + b₁`) joined to
+  `Bridges.ToricAction`.
   **Next:** the Pin⁺ 3-manifold with `w₁ = α` whose fundamental class is the twisted cycle; cite
   `H⁴(Q₈; ℤ) ≅ ℤ/8`; the order-4 class `ξ` with `2ξ` this class; the `3+1`-dimensional analogue in
   `H⁴(G; U(1))` as a fusion 2-category datum.
