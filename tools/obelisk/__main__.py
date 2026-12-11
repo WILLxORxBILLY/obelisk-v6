@@ -17,10 +17,11 @@
   certs                            list cert.toml files (stub)
   port [--dry-run]                 move files at places that moved into core/ (git mv), add missing root imports
   depgraph [--out <dir>] [--force]   the declaration dependency graph, read from the checked build
+  sat                              for each proved theorem, ask Lean whether its hypotheses can be met
 """
 import os, sys
 
-from . import certs, closed, config, depgraph, gate, guardgen, land, lowest, names, packages, paths, port, push, vocab, where
+from . import certs, closed, config, depgraph, gate, guardgen, land, lowest, names, packages, paths, port, push, sat, vocab, where
 
 
 def main(argv):
@@ -44,6 +45,7 @@ def main(argv):
         "port": lambda: port.run(rest),
         "push": lambda: push.run(rest),
         "depgraph": lambda: depgraph.run(rest),
+        "sat": lambda: sat.run(rest),
     }
     if cmd not in table:
         print(f"unknown command '{cmd}'\n{__doc__}")

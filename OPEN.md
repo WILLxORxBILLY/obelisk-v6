@@ -1061,7 +1061,9 @@ Proved (`Obelisk/Readings/Games/`, core only):
   derivation's commutator is the whole excess over the classical `4`. **Tsirelson for the real
   slice**: `S² ≤ 8` for every four rational unit settings on the real Bell state (`tsirelson_bell`).
   The equality `S² = 8` has no rational instance (`CHSHDefect.rat_sq_ne_eight`,
-  `optimum_hyp_empty`), so `optimum_anticommute` proves nothing about anticommutation. With Bob's
+  `optimum_hyp_empty`), so `optimum_anticommute` is vacuously true over `ℚ` and proves nothing
+  about anticommutation (its hypothesis requires infinite descent, so `tools.obelisk sat` leaves it
+  in `open-prop`). With Bob's
   vectors of square `2`, expression `±8` does force both dots to vanish (`optimum_unnormalised`,
   `optimum_at_eight`), and the derivation's settings attain `8` (`derivation_attains`). `bob_half`
   is the direct ratio for the vectors `(0, 1)` and `(1, 1)`. At the
@@ -1916,7 +1918,12 @@ S³/Q₈ # S³/Q₈ separates), `QuaternionDomainWall` (`forced_twist`, `forced_
 nappe-wall reduction β), `QuaternionFieldAnomaly` (β = ((2,t) + (2,2)) ∪ [2] over 𝔽₁₁(t)),
 `QuaternionPartitionFunction` (Z(S¹ × S³/Q₈) = 16 with ω against 40 untwisted:
 `twisted_ne_untwisted`), `QuaternionStateSpace` (`kept_iff_abelian`: ω keeps exactly the 16 abelian
-flat connections, removes the 24 with image Q₈).
+flat connections, removes the 24 with image Q₈), `NappeChoice` (`nappe_is_factor`,
+`spin_minus_covers_identity`, `theories_differ`, `collapse_hom`: on `(m₁, m₂, δ₁, δ₂)` the linear
+group is `⟨F, c⟩ × ⟨nappe⟩`, spin `−1` covers the identity while the nappe moves `(1,1,1,1)`, and
+identifying the nappe `t` with `Q₈`'s `−1` collapses `ω`'s pairing on `(S³/Q₈) × S¹` from `−3/2` to
+`0` under the quotient `Q₈ × ℤ/2 → Q₈`; other central extensions such as `Q₈ ∘ C₄` are not
+compared there).
 
 - next: land `Bridges.SwapPartition` (branch `claude/fusion-wrapup-final`, unlanded): Z(S¹ × S³/Q₈)
   for the swap-extended Gt is 52 untwisted, 19 with Ω, 19 on Ω + span{σσσa, σaaa, σc̄}. Heavy
