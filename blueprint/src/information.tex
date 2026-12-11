@@ -362,3 +362,11 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \leanok
   For Hermitian involutions $A, B$, $F = L_A L_B$ with $L = (1 - iA)/\sqrt2$ and $C = (AB + BA)/2$: $\nu = (1 + \operatorname{Re}\tau(F^2))/2 - (\operatorname{Re}\tau F)^2 = \tfrac14(\tau(C^2) - \tau(C)^2)$, which vanishes exactly when $C$ is scalar; the commutator $(AB)^2$ is unchanged by $B \mapsto -B$, which flips $C$.
 \end{theorem}
+
+\begin{theorem}[One threshold on the square cycle's score certifies both opposite pairs]
+  \label{thm:inf-cycle-bit}
+  \lean{ObeliskV6.Analysis.Information.CycleBit.anticomm_cs, ObeliskV6.Analysis.Information.CycleBit.sqrt_pair_le, ObeliskV6.Analysis.Information.CycleBit.score_le_02, ObeliskV6.Analysis.Information.CycleBit.score_le_13, ObeliskV6.Analysis.Information.CycleBit.sq_le_of_score, ObeliskV6.Analysis.Information.CycleBit.pair_certified, ObeliskV6.Analysis.Information.CycleBit.bit_certified}
+  \leanok
+  \uses{thm:inf-unread}
+  For four real symmetric involutions and a state, with signed score $S$ and deficit $D = 2\sqrt2 - S$: each opposite pair has $r^2 \le 2\sqrt2\,D$, and its unread readout is within $2\sqrt2\,D$ of one bit of von Neumann entropy.
+\end{theorem}

@@ -1376,6 +1376,13 @@ Proved:
   Closed forms only: centred `cos L = √(1 − Δ²)`, `Δ²/4 ≤ ε ≤ Δ²/2`, `ε = (1 − √(1 − D²/16))/2`, and
   one deterministic extreme `cos L = √(1 − Δ)`. Not proved here: that `ε = (1 − cos L)/2` is the
   optimal recovery over all channels, and its attainment by polar decoding.
+- **One score threshold certifies both opposite pairs** (`Analysis.Information.CycleBit`, branch-gaps
+  item 94 at `n = 4`). For the square cycle with score deficit `D = 2√2 − S`, grouping the score at
+  two ports and applying Cauchy–Schwarz to anticommutators gives `S ≤ √(2 + 2r) + √(2 − 2r)` for each
+  opposite pair. With `√(1 + r) + √(1 − r) ≤ 2 − r²/4` this gives `r₀₂² ≤ 2√2 D` and `r₁₃² ≤ 2√2 D`
+  from one deficit, with no union factor. With `UnreadEntropy.vn_deficit_le`, each pair's unread
+  readout is within `2√2 D = nD/(2 cos(π/n))` of one bit. Still open: general even `n` and the
+  Gibbs noise rates.
 - **What this gives of a Jacobson-type step, and what is missing.** In hand: entropy proportional to
   area, exactly and on every number of cells (half the crossing words); the first law `δS = δ⟨K⟩`
   with `K` the modular Hamiltonian; a light cone from the interior generator
