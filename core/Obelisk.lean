@@ -380,3 +380,4 @@ import ObeliskV6.Bridges.SetpointRatio
 import ObeliskV6.Bridges.MirrorGappedBoundaries
 import ObeliskV6.Cited.Comparison
 import ObeliskV6.Bridges.QuaternionResolution
+import ObeliskV6.Bridges.ComparisonTheorem

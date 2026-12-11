@@ -299,6 +299,7 @@ import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.ChannelMemory
 import Guardrails.ObeliskV6.Bridges.ChartForced
 import Guardrails.ObeliskV6.Bridges.ClassicalCrossing
+import Guardrails.ObeliskV6.Bridges.ComparisonTheorem
 import Guardrails.ObeliskV6.Bridges.ConeBoundaryGroup
 import Guardrails.ObeliskV6.Bridges.ConeField
 import Guardrails.ObeliskV6.Bridges.ConeFieldTranspose

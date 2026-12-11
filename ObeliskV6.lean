@@ -421,3 +421,4 @@ import ObeliskV6.Analysis.Substrate.OperationalMatrixRepresentation
 import ObeliskV6.Bridges.MirrorGappedBoundaries
 import ObeliskV6.Cited.Comparison
 import ObeliskV6.Bridges.QuaternionResolution
+import ObeliskV6.Bridges.ComparisonTheorem

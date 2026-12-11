@@ -1974,9 +1974,12 @@ compared there).
   `H⁴(ℚ/ℤ)` is `ℤ/2` on three coordinates, hit by `ω, xa3/2, ya3/2`. `only_blind`, `forced_twist`,
   `forced_zero` and `boundary_two_category` are restated there with `ComparisonH4` in place of
   Künneth. Data: `research/abelian-blind-twist/comparison/certificate.py`.
-- next: prove `ComparisonH4` (Brown I.7) in the core package: build `ψ : B → P` from `σ` and the
-  homotopy `id ≃ φψ` from the bar contraction, both equivariant, through degree 4; the chain
-  formalism of `Cited.Comparison` (`evalP`, `evalB`, `dB_sB`) is already in place.
+- done: `Bridges.ComparisonTheorem.comparisonH4` proves `Cited.Comparison.ComparisonH4` for every
+  finite group (Brown I.7 in degree 4, coefficients ℚ/ℤ): `∂∂ = 0` on the bar resolution from the bar
+  contraction; `ψ[u] = σψ∂[u]` a chain map through degree 4; `h[u] = s([u] − φψ[u] − h∂[u])` with
+  `∂h + h∂ = id − φψ` through degree 4; then `f = δβ` mod ℤ with `β[u] = η(ψ[u]) + f(h[u])`.
+  `spanned_by_three`, `only_blind`, `forced_twist`, `forced_zero` and `boundary_two_category` are
+  restated there with no comparison hypothesis.
 - next: the exact Ш³ of Q₈ × ℤ/2. H³(G; ℚ/ℤ) = H⁴(G; ℤ) = ℤ/8 ⊕ (ℤ/2)³ (computed); the ℤ/8 (the Q₈
   Euler class) is seen by ⟨i⟩; `QuaternionShaThree` gives Ш³ ⊇ (ℤ/2)³. Compute the restrictions to
   ⟨i⟩ × ℤ/2, ⟨j⟩ × ℤ/2, ⟨k⟩ × ℤ/2 through a chain map from the resolution to the bar complex.
