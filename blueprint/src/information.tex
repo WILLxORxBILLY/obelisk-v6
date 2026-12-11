@@ -331,3 +331,27 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \uses{thm:inf-one-bit-clifford}
   If $PQP = \tfrac12 P$ and $\rho$ is supported on $P$, then $(Q\rho Q)^{k+1} = 2^{-k} Q\rho^{k+1}Q$ and $\operatorname{tr} N(\rho)^\alpha = 2^{1-\alpha}\operatorname{tr}\rho^\alpha$ for every integer $\alpha \ge 1$, so every integer-order Rényi entropy rises by exactly $\log 2$ and the Tsallis entropy changes affinely.
 \end{theorem}
+
+\begin{theorem}[Approximate one bit forces exact balance]
+  \label{thm:inf-approx-balance}
+  \lean{ObeliskV6.Analysis.Information.ApproxBalance.deficit_eq, ObeliskV6.Analysis.Information.ApproxBalance.compression_eq, ObeliskV6.Analysis.Information.ApproxBalance.frob_cs, ObeliskV6.Analysis.Information.ApproxBalance.dev_sq_le, ObeliskV6.Analysis.Information.ApproxBalance.balance_dev, ObeliskV6.Analysis.Information.ApproxBalance.exact_balance}
+  \leanok
+  \uses{thm:inf-one-bit-clifford}
+  The collision deficit of a sector is $\delta(P) = 2\operatorname{tr}(PQP - \tfrac12 P)^2 = \tfrac12\operatorname{tr}(PVP)^2$; $(\operatorname{tr}(PQ) - \tfrac12\operatorname{tr}P)^2 \le \operatorname{tr}P\cdot\delta(P)/2$; and if $\sqrt{\operatorname{tr}P_+\delta_+/2} + \sqrt{\operatorname{tr}P_-\delta_-/2} < \tfrac12$ then $2\operatorname{tr}Q = d$.
+\end{theorem}
+
+\begin{theorem}[Entropy deficits of an unread binary output]
+  \label{thm:inf-unread}
+  \lean{ObeliskV6.Analysis.Information.UnreadEntropy.hasDerivAt_F, ObeliskV6.Analysis.Information.UnreadEntropy.hasDerivAt_G, ObeliskV6.Analysis.Information.UnreadEntropy.G_concave, ObeliskV6.Analysis.Information.UnreadEntropy.G_chord, ObeliskV6.Analysis.Information.UnreadEntropy.F_nonneg, ObeliskV6.Analysis.Information.UnreadEntropy.vn_deficit_le, ObeliskV6.Analysis.Information.UnreadEntropy.min_deficit_eq, ObeliskV6.Analysis.Information.UnreadEntropy.collision_deficit_eq}
+  \leanok
+  \uses{thm:inf-shannon}
+  For eigenvalues $(1 \pm r)/2$, $|r| \le 1$: $1 - S_1 \le r^2$, $1 - S_\infty = \log_2(1 + |r|)$, $1 - S_2 = \log_2(1 + r^2)$, in bits.
+\end{theorem}
+
+\begin{theorem}[Closed forms of the leaking-recovery error]
+  \label{thm:inf-leak-recovery}
+  \lean{ObeliskV6.Analysis.Information.LeakRecovery.centred_angle, ObeliskV6.Analysis.Information.LeakRecovery.centred_error, ObeliskV6.Analysis.Information.LeakRecovery.centred_bounds, ObeliskV6.Analysis.Information.LeakRecovery.defect_error, ObeliskV6.Analysis.Information.LeakRecovery.deterministic_angle}
+  \leanok
+  \uses{thm:inf-hidden}
+  With $L = (\arccos m - \arccos M)/2$: for a centred range $L = \arcsin\Delta$, $\cos L = \sqrt{1-\Delta^2}$ and $\Delta^2/4 \le (1 - \cos L)/2 \le \Delta^2/2$; with one deterministic extreme, $\cos L = \sqrt{1-\Delta}$. That $(1-\cos L)/2$ is the optimal recovery error is not proved here.
+\end{theorem}

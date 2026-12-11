@@ -1305,6 +1305,20 @@ Proved:
   integer moments of `N(ρ)` are those of `½I₂ ⊗ ρ`, so the von Neumann gain is one bit and the rank
   doubles; that moments determine the spectrum is stated, not formalised. Still open: non-integer
   orders, the faithful converse in von Neumann form, and the `1 − 1/r` witness.
+- **Approximate one bit forces exact balance** (`Analysis.Information.ApproxBalance`, branch-gaps
+  item 76, collision form). The collision deficit of a sector is exactly half the squared
+  Frobenius norm of the compression, `δ(P) = ½ tr (PVP)²`, with no commutation assumed.
+  Cauchy–Schwarz gives `(tr(PQ) − ½ tr P)² ≤ tr P · δ(P)/2`. Since `tr Q` and the dimension are whole
+  numbers, `√(tr P₊ δ₊/2) + √(tr P₋ δ₋/2) < ½` forces `2 tr Q = d`. Still open: the von Neumann
+  form through pinching and joint convexity, and the four-cycle score version.
+- **Unread outputs** (`Analysis.Information.UnreadEntropy`, STOCH-010-R4 C.14). For eigenvalues
+  `(1 ± r)/2`: `1 − S₁ ≤ r²` (`vn_deficit_le`, proved by showing `F = h((1+r)/2) − (1 − r²)log 2`
+  rises and then falls between its zeros at `0` and `1`), `1 − S_∞ = log₂(1 + |r|)` and
+  `1 − S₂ = log₂(1 + r²)`. With the transport lane's path error this bounds a path's entropy deficit.
+- **Recovery when the response leaks** (`Analysis.Information.LeakRecovery`, branch-gaps item 66).
+  Closed forms only: centred `cos L = √(1 − Δ²)`, `Δ²/4 ≤ ε ≤ Δ²/2`, `ε = (1 − √(1 − D²/16))/2`, and
+  one deterministic extreme `cos L = √(1 − Δ)`. Not proved here: that `ε = (1 − cos L)/2` is the
+  optimal recovery over all channels, and its attainment by polar decoding.
 - **What this gives of a Jacobson-type step, and what is missing.** In hand: entropy proportional to
   area, exactly and on every number of cells (half the crossing words); the first law `δS = δ⟨K⟩`
   with `K` the modular Hamiltonian; a light cone from the interior generator
