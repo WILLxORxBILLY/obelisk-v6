@@ -172,6 +172,7 @@ import Guardrails.ObeliskV6.Analysis.Information.Conditional
 import Guardrails.ObeliskV6.Analysis.Information.CrossRatioInfo
 import Guardrails.ObeliskV6.Analysis.Information.CutBits
 import Guardrails.ObeliskV6.Analysis.Information.CycleBit
+import Guardrails.ObeliskV6.Analysis.Information.EightEndpointJointRecord
 import Guardrails.ObeliskV6.Analysis.Information.EntanglementEquilibrium
 import Guardrails.ObeliskV6.Analysis.Information.EntropicOrder
 import Guardrails.ObeliskV6.Analysis.Information.EquilibriumCited
@@ -185,6 +186,7 @@ import Guardrails.ObeliskV6.Analysis.Information.FormTemperature
 import Guardrails.ObeliskV6.Analysis.Information.HiddenVariation
 import Guardrails.ObeliskV6.Analysis.Information.HilbertDisk
 import Guardrails.ObeliskV6.Analysis.Information.HilbertTriangle
+import Guardrails.ObeliskV6.Analysis.Information.HistoryTelescoping
 import Guardrails.ObeliskV6.Analysis.Information.LeakRecovery
 import Guardrails.ObeliskV6.Analysis.Information.LiftChain
 import Guardrails.ObeliskV6.Analysis.Information.LoopTrace
@@ -201,6 +203,7 @@ import Guardrails.ObeliskV6.Analysis.Information.OneBitClifford
 import Guardrails.ObeliskV6.Analysis.Information.OneBitRefine
 import Guardrails.ObeliskV6.Analysis.Information.PathChain
 import Guardrails.ObeliskV6.Analysis.Information.PauliAreaLawN
+import Guardrails.ObeliskV6.Analysis.Information.QuantumMemoryCutCoherence
 import Guardrails.ObeliskV6.Analysis.Information.RenyiFactor
 import Guardrails.ObeliskV6.Analysis.Information.ScaleAndArea
 import Guardrails.ObeliskV6.Analysis.Information.SeamCut
@@ -473,6 +476,7 @@ import Guardrails.ObeliskV6.Bridges.PairingPathInsertion
 import Guardrails.ObeliskV6.Bridges.PairingPlanarCompleteness
 import Guardrails.ObeliskV6.Bridges.PairingPlanarIdeal
 import Guardrails.ObeliskV6.Bridges.PairingPlanarUniversal
+import Guardrails.ObeliskV6.Bridges.PairingSelection
 import Guardrails.ObeliskV6.Bridges.PairingTemperleyLieb
 import Guardrails.ObeliskV6.Bridges.PermanentBridge
 import Guardrails.ObeliskV6.Bridges.PlanarCode

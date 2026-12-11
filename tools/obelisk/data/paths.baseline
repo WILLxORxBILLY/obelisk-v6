@@ -121,6 +121,8 @@ Guardrails/ObeliskV6/Analysis/Information/CutBits.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/CutBits.lean	ObeliskV6/Analysis/Information/CutBits.lean
 Guardrails/ObeliskV6/Analysis/Information/CycleBit.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/CycleBit.lean	ObeliskV6/Analysis/Information/CycleBit.lean
+Guardrails/ObeliskV6/Analysis/Information/EightEndpointJointRecord.lean	Guardrails.lean
+Guardrails/ObeliskV6/Analysis/Information/EightEndpointJointRecord.lean	ObeliskV6/Analysis/Information/EightEndpointJointRecord.lean
 Guardrails/ObeliskV6/Analysis/Information/EntanglementEquilibrium.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/EntanglementEquilibrium.lean	ObeliskV6/Analysis/Information/EntanglementEquilibrium.lean
 Guardrails/ObeliskV6/Analysis/Information/EntropicOrder.lean	Guardrails.lean
@@ -147,6 +149,8 @@ Guardrails/ObeliskV6/Analysis/Information/HilbertDisk.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/HilbertDisk.lean	ObeliskV6/Analysis/Information/HilbertDisk.lean
 Guardrails/ObeliskV6/Analysis/Information/HilbertTriangle.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/HilbertTriangle.lean	ObeliskV6/Analysis/Information/HilbertTriangle.lean
+Guardrails/ObeliskV6/Analysis/Information/HistoryTelescoping.lean	Guardrails.lean
+Guardrails/ObeliskV6/Analysis/Information/HistoryTelescoping.lean	ObeliskV6/Analysis/Information/HistoryTelescoping.lean
 Guardrails/ObeliskV6/Analysis/Information/LeakRecovery.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/LeakRecovery.lean	ObeliskV6/Analysis/Information/LeakRecovery.lean
 Guardrails/ObeliskV6/Analysis/Information/LiftChain.lean	Guardrails.lean
@@ -179,6 +183,8 @@ Guardrails/ObeliskV6/Analysis/Information/PathChain.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/PathChain.lean	ObeliskV6/Analysis/Information/PathChain.lean
 Guardrails/ObeliskV6/Analysis/Information/PauliAreaLawN.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/PauliAreaLawN.lean	ObeliskV6/Analysis/Information/PauliAreaLawN.lean
+Guardrails/ObeliskV6/Analysis/Information/QuantumMemoryCutCoherence.lean	Guardrails.lean
+Guardrails/ObeliskV6/Analysis/Information/QuantumMemoryCutCoherence.lean	ObeliskV6/Analysis/Information/QuantumMemoryCutCoherence.lean
 Guardrails/ObeliskV6/Analysis/Information/RenyiFactor.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/Information/RenyiFactor.lean	ObeliskV6/Analysis/Information/RenyiFactor.lean
 Guardrails/ObeliskV6/Analysis/Information/ScaleAndArea.lean	Guardrails.lean
@@ -922,6 +928,8 @@ core/Guardrails/Obelisk/ScaleGauge.lean	Guardrails.lean
 core/Guardrails/Obelisk/SharedPorts.lean	Guardrails.lean
 core/Guardrails/Obelisk/SlopeFamily.lean	Guardrails.lean
 core/Guardrails/Obelisk/SlopeOne.lean	Guardrails.lean
+core/Guardrails/Obelisk/SquareFoundation.lean	Guardrails.lean
+core/Guardrails/Obelisk/SquareFoundation.lean	core/Obelisk/SquareFoundation.lean
 core/Guardrails/Obelisk/SwapFields.lean	Guardrails.lean
 core/Guardrails/Obelisk/Symmetry.lean	Guardrails.lean
 core/Guardrails/Obelisk/ThreeOrders.lean	Guardrails.lean
@@ -1206,6 +1214,8 @@ core/Guardrails/ObeliskV6/Bridges/PairingPlanarIdeal.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/PairingPlanarIdeal.lean	core/ObeliskV6/Bridges/PairingPlanarIdeal.lean
 core/Guardrails/ObeliskV6/Bridges/PairingPlanarUniversal.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/PairingPlanarUniversal.lean	core/ObeliskV6/Bridges/PairingPlanarUniversal.lean
+core/Guardrails/ObeliskV6/Bridges/PairingSelection.lean	Guardrails.lean
+core/Guardrails/ObeliskV6/Bridges/PairingSelection.lean	core/ObeliskV6/Bridges/PairingSelection.lean
 core/Guardrails/ObeliskV6/Bridges/PairingTemperleyLieb.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/PairingTemperleyLieb.lean	core/ObeliskV6/Bridges/PairingTemperleyLieb.lean
 core/Guardrails/ObeliskV6/Bridges/PermanentBridge.lean	Guardrails.lean
@@ -1280,6 +1290,8 @@ core/Guardrails/ObeliskV6/Bridges/SpinFactor.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/SpinFactor.lean	core/ObeliskV6/Bridges/SpinFactor.lean
 core/Guardrails/ObeliskV6/Bridges/SpinorTwoForms.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/SpinorTwoForms.lean	core/ObeliskV6/Bridges/SpinorTwoForms.lean
+core/Guardrails/ObeliskV6/Bridges/SquareFoundationJoin.lean	Guardrails.lean
+core/Guardrails/ObeliskV6/Bridges/SquareFoundationJoin.lean	core/ObeliskV6/Bridges/SquareFoundationJoin.lean
 core/Guardrails/ObeliskV6/Bridges/StarConformal.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/StarConformal.lean	core/ObeliskV6/Bridges/StarConformal.lean
 core/Guardrails/ObeliskV6/Bridges/SwapExtension.lean	Guardrails.lean
