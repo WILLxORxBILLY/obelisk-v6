@@ -142,6 +142,7 @@ import Obelisk.Readings.Pairing.PairingIsingCyclotomic
 import Obelisk.Readings.Pairing.PairingIsingPathCupCoordinates
 import Obelisk.SquareFoundation
 import Obelisk.Readings.Dynamics.InterfaceComposition
+import Obelisk.GainHolonomy
 -- The core-only layers of ObeliskV6: with them, `import Obelisk` gives the whole core package.
 import ObeliskV6.Sums
 import ObeliskV6.Cocycles.Loop
@@ -453,3 +454,5 @@ import ObeliskV6.Bridges.MirrorConeDefect
 import ObeliskV6.Bridges.ToricLabellingForced
 import ObeliskV6.Bridges.MirrorLabellingForced
 import ObeliskV6.Bridges.RemainingAuditForced
+import ObeliskV6.Bridges.KramersWannierSeamsN
+import ObeliskV6.Bridges.RelationalCoordinateN

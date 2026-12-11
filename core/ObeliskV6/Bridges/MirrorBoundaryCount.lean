@@ -1,4 +1,5 @@
 import ObeliskV6.Bridges.MirrorGappedBoundaries
+import ObeliskV6.Bridges.SwapGappedBoundaries
 
 /-!
 # The minimal gapped boundaries of the mirror theory: fourteen
@@ -23,6 +24,9 @@ the 3-cochain `Ω_g` of conjugation, and change of `ψ` by a coboundary). Cochai
 * `separated`: the fourteen in `classReps` are pairwise inequivalent. Witness: the loop sum
   `Σ_k χ(h, h^k, h)`, which every coboundary annihilates (`ev_loop_cob`), is not an integer.
 * `omega_relation`: `Om8` satisfies `dΩ_g = π − Ad*_g π` mod 1 for every `g`.
+* `by_class`: over the six conjugacy classes of anomaly-free subgroups
+  (`SwapGappedBoundaries.six_classes`, representatives `1, 3, 9, 17, 105, 153`), the 23
+  trivialisations fall `1, 4, 2, 4, 4, 8` and the fourteen boundaries `1, 1, 2, 2, 2, 6`.
 * `boundary_count`: under the cited classification (`MinimalBoundaryClassification`), the minimal
   gapped boundaries form a set of exactly **14**. By subgroup class: `{e}` 1; `⟨X⟩ ~ ⟨Z⟩` 1 (the two
   choices of `ψ` are exchanged by conjugation by `X`, through `Ω_X`); `⟨XZ⟩` 2; `⟨m⟩ ~ ⟨XZ·m⟩` 2;
@@ -941,6 +945,17 @@ theorem data_checks :
     reps.all (fun p => classReps.contains p || glue.any fun r => r.1 == p) = true ∧
     glue.all (fun r => classReps.contains r.2.1 && reps.contains r.1 && reps.contains r.2.1) = true ∧
     classReps.all reps.contains = true := by decide
+
+/-- **From subgroup classes to boundaries.** Over the six classes of `six_classes`, the 23
+trivialisations number `1, 4, 2, 4, 4, 8` (the `H³`-torsor on each support of the class) and the
+fourteen class representatives `1, 1, 2, 2, 2, 6`. -/
+theorem by_class :
+    (freeMasks.map MirrorGappedBoundaries.rep).eraseDups = [1, 3, 9, 17, 105, 153] ∧
+    [1, 3, 9, 17, 105, 153].map (fun c => (reps.filter fun p =>
+      MirrorGappedBoundaries.rep p.1 == c).length) = [1, 4, 2, 4, 4, 8] ∧
+    [1, 3, 9, 17, 105, 153].map (fun c => (classReps.filter fun p =>
+      MirrorGappedBoundaries.rep p.1 == c).length) = [1, 1, 2, 2, 2, 6] :=
+  ⟨SwapGappedBoundaries.six_classes, by decide +kernel, by decide +kernel⟩
 
 /-- **Fourteen minimal gapped boundaries.** Under the cited classification, the minimal gapped
 boundaries of the `D₈` theory with `π̃` form a set of exactly fourteen elements: the images of

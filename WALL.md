@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 10126 theorems, 5409 definitions locked; 70 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 10473 theorems, 5475 definitions locked; 76 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,11 +25,11 @@ one result is often many entries.
 
 | Part | Theorems |
 |---|---:|
-| The primitives and theorems about them (`core/Obelisk/`) | 301 |
+| The primitives and theorems about them (`core/Obelisk/`) | 318 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2320 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4273 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4313 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1962 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2252 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -22199,6 +22199,118 @@ Definitions locked: `MooreComp`, `MooreSim`, `runNetwork`, `runTwoPorts`, `h3Enc
                         (Obelisk.Readings.Dynamics.InterfaceComposition.approvalRun s w))
                   (List.range 6)).sum =
               0
+  ```
+
+### Obelisk.GainHolonomy
+`core/Obelisk/GainHolonomy.lean`
+Definitions locked: `prodN`, `sumI`, `hol`, `gain`, `IsCycle`, `cross`, `tab`.
+- `Obelisk.GainHolonomy.prodN_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.prodN_mul (n : Nat) (f g : Nat → Rat) :
+    (Obelisk.GainHolonomy.prodN n fun (i : Nat) => f i * g i) =
+      Obelisk.GainHolonomy.prodN n f * Obelisk.GainHolonomy.prodN n g
+  ```
+- `Obelisk.GainHolonomy.prodN_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.prodN_congr (n : Nat) (f g : Nat → Rat) (h : ∀ (i : Nat), i < n → f i = g i) :
+    Obelisk.GainHolonomy.prodN n f = Obelisk.GainHolonomy.prodN n g
+  ```
+- `Obelisk.GainHolonomy.prodN_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.prodN_one (n : Nat) : (Obelisk.GainHolonomy.prodN n fun (x : Nat) => 1) = 1
+  ```
+- `Obelisk.GainHolonomy.prodN_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.prodN_comm (m n : Nat) (f : Nat → Nat → Rat) :
+    (Obelisk.GainHolonomy.prodN m fun (i : Nat) => Obelisk.GainHolonomy.prodN n fun (j : Nat) => f i j) =
+      Obelisk.GainHolonomy.prodN n fun (j : Nat) => Obelisk.GainHolonomy.prodN m fun (i : Nat) => f i j
+  ```
+- `Obelisk.GainHolonomy.prodN_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.prodN_ne_zero (n : Nat) (f : Nat → Rat) (h : ∀ (i : Nat), i < n → f i ≠ 0) :
+    Obelisk.GainHolonomy.prodN n f ≠ 0
+  ```
+- `Obelisk.GainHolonomy.prodN_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.prodN_single (n i0 : Nat) (f : Nat → Rat) (hi0 : i0 < n) (h : ∀ (i : Nat), i ≠ i0 → f i = 1) :
+    Obelisk.GainHolonomy.prodN n f = f i0
+  ```
+- `Obelisk.GainHolonomy.pow_mul_nat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.pow_mul_nat (a b : Rat) (k : Nat) : (a * b) ^ k = a ^ k * b ^ k
+  ```
+- `Obelisk.GainHolonomy.mul_zpow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.mul_zpow (a b : Rat) (k : Int) : (a * b) ^ k = a ^ k * b ^ k
+  ```
+- `Obelisk.GainHolonomy.one_zpow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.one_zpow (k : Int) : 1 ^ k = 1
+  ```
+- `Obelisk.GainHolonomy.zpow_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.zpow_ne_zero (a : Rat) (ha : a ≠ 0) (k : Int) : a ^ k ≠ 0
+  ```
+- `Obelisk.GainHolonomy.prodN_zpow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.prodN_zpow (n : Nat) (a : Rat) (ha : a ≠ 0) (c : Nat → Int) :
+    (Obelisk.GainHolonomy.prodN n fun (j : Nat) => a ^ c j) = a ^ Obelisk.GainHolonomy.sumI n c
+  ```
+- `Obelisk.GainHolonomy.two_zpow_eq_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.two_zpow_eq_one (r : Int) (h : 2 ^ r = 1) : r = 0
+  ```
+- `Obelisk.GainHolonomy.hol_gain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.hol_gain (m n : Nat) (c : Nat → Nat → Int) (p : Nat → Nat → Rat) (u x : Nat → Rat)
+    (hu : ∀ (i : Nat), u i ≠ 0) (hx : ∀ (j : Nat), x j ≠ 0) :
+    Obelisk.GainHolonomy.hol m n c (Obelisk.GainHolonomy.gain u x p) =
+      (Obelisk.GainHolonomy.hol m n c p *
+          Obelisk.GainHolonomy.prodN m fun (i : Nat) => u i ^ Obelisk.GainHolonomy.sumI n (c i)) *
+        Obelisk.GainHolonomy.prodN n fun (j : Nat) => x j ^ Obelisk.GainHolonomy.sumI m fun (i : Nat) => c i j
+  ```
+- `Obelisk.GainHolonomy.gain_invariant_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.gain_invariant_iff (m n : Nat) (c : Nat → Nat → Int) (p : Nat → Nat → Rat)
+    (hp : ∀ (i j : Nat), p i j ≠ 0) :
+    (∀ (u x : Nat → Rat),
+        (∀ (i : Nat), u i ≠ 0) →
+          (∀ (j : Nat), x j ≠ 0) →
+            Obelisk.GainHolonomy.hol m n c (Obelisk.GainHolonomy.gain u x p) = Obelisk.GainHolonomy.hol m n c p) ↔
+      Obelisk.GainHolonomy.IsCycle m n c
+  ```
+- `Obelisk.GainHolonomy.cross_is_cycle` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.cross_is_cycle : Obelisk.GainHolonomy.IsCycle 2 2 Obelisk.GainHolonomy.cross
+  ```
+- `Obelisk.GainHolonomy.endpoint_is_hol` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.endpoint_is_hol (a b c d : Rat) :
+    Obelisk.endpointRatio a b c d =
+      Obelisk.GainHolonomy.hol 2 2 Obelisk.GainHolonomy.cross (Obelisk.GainHolonomy.tab a b c d)
+  ```
+- `Obelisk.GainHolonomy.product_weight_cancels_recovered` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.GainHolonomy.product_weight_cancels_recovered (u v x y a b c d : Rat) (hu : u ≠ 0) (hv : v ≠ 0) (hx : x ≠ 0)
+    (hy : y ≠ 0) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0) :
+    Obelisk.endpointRatio (u * a * x) (u * b * y) (v * c * x) (v * d * y) = Obelisk.endpointRatio a b c d
   ```
 
 ## Sums
@@ -62471,6 +62583,25 @@ Definitions locked: `T3`, `T4`, `el`, `el3`, `el4`, `cob3Q`, `Trivialises`, `Coh
     (hB : ObeliskV6.Bridges.MirrorBoundaryCount.MinimalBoundaryClassification Bd) :
     ∃ (l : List Bd), l.length = 14 ∧ l.Nodup ∧ ∀ (b : Bd), b ∈ l
   ```
+- `ObeliskV6.Bridges.MirrorBoundaryCount.by_class` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorBoundaryCount.by_class :
+    (List.map ObeliskV6.Bridges.MirrorGappedBoundaries.rep ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks).eraseDups =
+        [1, 3, 9, 17, 105, 153] ∧
+      List.map
+            (fun (c : Nat) =>
+              (List.filter (fun (p : Nat × List Nat) => ObeliskV6.Bridges.MirrorGappedBoundaries.rep p.fst == c)
+                  ObeliskV6.Bridges.MirrorBoundaryCount.reps).length)
+            [1, 3, 9, 17, 105, 153] =
+          [1, 4, 2, 4, 4, 8] ∧
+        List.map
+            (fun (c : Nat) =>
+              (List.filter (fun (p : Nat × List Nat) => ObeliskV6.Bridges.MirrorGappedBoundaries.rep p.fst == c)
+                  ObeliskV6.Bridges.MirrorBoundaryCount.classReps).length)
+            [1, 3, 9, 17, 105, 153] =
+          [1, 1, 2, 2, 2, 6]
+  ```
 
 ### ObeliskV6.Bridges.MirrorConeDefect
 `core/ObeliskV6/Bridges/MirrorConeDefect.lean`
@@ -63037,6 +63168,303 @@ Definitions locked: `d8BitFn`, `isValidXChar`, `lineSatisfiesTY`, `maxAbelian3`,
         (List.map (fun (s : List Nat × Bool × Bool) => s.fst)
               ObeliskV6.Bridges.Information.VacuumWords.invStates).eraseDups =
           [[0, 6, 9, 15], [0, 3, 12, 15]]
+  ```
+
+### ObeliskV6.Bridges.KramersWannierSeamsN
+`core/ObeliskV6/Bridges/KramersWannierSeamsN.lean`
+Definitions locked: `sumN`, `wall`, `expo`, `wallSign`, `sumZ`.
+- `ObeliskV6.Bridges.KramersWannierSeamsN.sumN_succ` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.sumN_succ (N : Nat) (f : Nat → Nat) :
+    ObeliskV6.Bridges.KramersWannierSeamsN.sumN (N + 1) f = ObeliskV6.Bridges.KramersWannierSeamsN.sumN N f + f N
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.sumN_congr` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.sumN_congr (N : Nat) (g h : Nat → Nat) (hgh : ∀ (i : Nat), i < N → g i = h i) :
+    ObeliskV6.Bridges.KramersWannierSeamsN.sumN N g = ObeliskV6.Bridges.KramersWannierSeamsN.sumN N h
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.sumN_swap` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.sumN_swap (N j : Nat) (g h : Nat → Nat) (hj : j < N)
+    (hgh : ∀ (i : Nat), i ≠ j → g i = h i) :
+    ObeliskV6.Bridges.KramersWannierSeamsN.sumN N g + h j = ObeliskV6.Bridges.KramersWannierSeamsN.sumN N h + g j
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.bit_le_one` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.bit_le_one (s j : Nat) : ObeliskV6.Fusion.KramersWannier.bit s j ≤ 1
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.bit_flip_ne` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.bit_flip_ne (s j i : Nat) (h : i ≠ j) :
+    ObeliskV6.Fusion.KramersWannier.bit (s ^^^ 2 ^ j) i = ObeliskV6.Fusion.KramersWannier.bit s i
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.bit_flip_eq` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.bit_flip_eq (s j : Nat) :
+    ObeliskV6.Fusion.KramersWannier.bit (s ^^^ 2 ^ j) j = 1 - ObeliskV6.Fusion.KramersWannier.bit s j
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.D_eq` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.D_eq (N s' s : Nat) :
+    ObeliskV6.Fusion.KramersWannier.D N s' s =
+      if ObeliskV6.Bridges.KramersWannierSeamsN.expo N s' s % 2 = 0 then 1 else -1
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.expo_flip` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.expo_flip (N s' s j : Nat) (hj : j < N) :
+    ObeliskV6.Bridges.KramersWannierSeamsN.expo N (s' ^^^ 2 ^ j) s % 2 =
+      (ObeliskV6.Bridges.KramersWannierSeamsN.expo N s' s + ObeliskV6.Bridges.KramersWannierSeamsN.wall N s j) % 2
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.D_flip` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.D_flip (N s' s j : Nat) (hj : j < N) :
+    ObeliskV6.Fusion.KramersWannier.D N (s' ^^^ 2 ^ j) s =
+      ObeliskV6.Fusion.KramersWannier.D N s' s * ObeliskV6.Bridges.KramersWannierSeamsN.wallSign N s j
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.foldl_int_shift` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.foldl_int_shift (f : Nat → Int) (L : List Nat) (a : Int) :
+    List.foldl (fun (acc : Int) (j : Nat) => acc + f j) a L = a + List.foldl (fun (acc : Int) (j : Nat) => acc + f j) 0 L
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.sumZ_single` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.sumZ_single (M t0 : Nat) (f : Nat → Int) (hf : ∀ (t : Nat), t ≠ t0 → f t = 0)
+    (ht : t0 < M) : ObeliskV6.Bridges.KramersWannierSeamsN.sumZ M f = f t0
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.mul_eq_sumZ` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.mul_eq_sumZ (M : Nat) (A B : Nat → Nat → Int) (i k : Nat) :
+    ObeliskV6.Fusion.KramersWannier.mul M A B i k =
+      ObeliskV6.Bridges.KramersWannierSeamsN.sumZ M fun (j : Nat) => A i j * B j k
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.xor_flip_iff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.xor_flip_iff (s' t j : Nat) : s' = t ^^^ 2 ^ j ↔ t = s' ^^^ 2 ^ j
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.Xop_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.Xop_mul (N j s' s : Nat) (hj : j < N) (hs' : s' < 2 ^ N) :
+    ObeliskV6.Fusion.KramersWannier.mul (2 ^ N) (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+        (ObeliskV6.Fusion.KramersWannier.D N) s' s =
+      ObeliskV6.Fusion.KramersWannier.D N s' s * ObeliskV6.Bridges.KramersWannierSeamsN.wallSign N s j
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.mul_ZZop` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.mul_ZZop (N j s' s : Nat) (hs : s < 2 ^ N) :
+    ObeliskV6.Fusion.KramersWannier.mul (2 ^ N) (ObeliskV6.Fusion.KramersWannier.D N)
+        (ObeliskV6.Bridges.KramersWannierSeams.ZZop N j) s' s =
+      ObeliskV6.Fusion.KramersWannier.D N s' s * ObeliskV6.Bridges.KramersWannierSeamsN.wallSign N s j
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.intertwine` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.intertwine (N j : Nat) (hj : j < N) :
+    ObeliskV6.Fusion.KramersWannier.allEq (2 ^ N)
+        (ObeliskV6.Fusion.KramersWannier.mul (2 ^ N) (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+          (ObeliskV6.Fusion.KramersWannier.D N))
+        (ObeliskV6.Fusion.KramersWannier.mul (2 ^ N) (ObeliskV6.Fusion.KramersWannier.D N)
+          (ObeliskV6.Bridges.KramersWannierSeams.ZZop N j)) =
+      true
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.intertwine_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.intertwine_all (N : Nat) :
+    ((List.range N).all fun (j : Nat) =>
+        ObeliskV6.Fusion.KramersWannier.allEq (2 ^ N)
+          (ObeliskV6.Fusion.KramersWannier.mul (2 ^ N) (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+            (ObeliskV6.Fusion.KramersWannier.D N))
+          (ObeliskV6.Fusion.KramersWannier.mul (2 ^ N) (ObeliskV6.Fusion.KramersWannier.D N)
+            (ObeliskV6.Bridges.KramersWannierSeams.ZZop N j))) =
+      true
+  ```
+- `ObeliskV6.Bridges.KramersWannierSeamsN.three_four_recovered` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KramersWannierSeamsN.three_four_recovered :
+    ((List.range 3).all fun (j : Nat) =>
+          ObeliskV6.Fusion.KramersWannier.allEq 8
+            (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+              (ObeliskV6.Fusion.KramersWannier.D 3))
+            (ObeliskV6.Fusion.KramersWannier.mul 8 (ObeliskV6.Fusion.KramersWannier.D 3)
+              (ObeliskV6.Bridges.KramersWannierSeams.ZZop 3 j))) =
+        true ∧
+      ((List.range 4).all fun (j : Nat) =>
+          ObeliskV6.Fusion.KramersWannier.allEq 16
+            (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Bridges.KramersWannierSeams.Xop j)
+              (ObeliskV6.Fusion.KramersWannier.D 4))
+            (ObeliskV6.Fusion.KramersWannier.mul 16 (ObeliskV6.Fusion.KramersWannier.D 4)
+              (ObeliskV6.Bridges.KramersWannierSeams.ZZop 4 j))) =
+        true
+  ```
+
+### ObeliskV6.Bridges.RelationalCoordinateN
+`core/ObeliskV6/Bridges/RelationalCoordinateN.lean`
+Definitions locked: `words`, `yc`, `cnt`, `ev`, `od`, `rel`.
+- `ObeliskV6.Bridges.RelationalCoordinateN.cnt_append` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.cnt_append (p : List Nat → Bool) (L M : List (List Nat)) :
+    ObeliskV6.Bridges.RelationalCoordinateN.cnt p (L ++ M) =
+      ObeliskV6.Bridges.RelationalCoordinateN.cnt p L + ObeliskV6.Bridges.RelationalCoordinateN.cnt p M
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.cnt_map_cons` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.cnt_map_cons (p : List Nat → Bool) (a : Nat) (L : List (List Nat)) :
+    ObeliskV6.Bridges.RelationalCoordinateN.cnt p (List.map (fun (w : List Nat) => a :: w) L) =
+      ObeliskV6.Bridges.RelationalCoordinateN.cnt (fun (w : List Nat) => p (a :: w)) L
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.words_succ` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.words_succ (n : Nat) :
+    ObeliskV6.Bridges.RelationalCoordinateN.words (n + 1) =
+      List.map (fun (w : List Nat) => 0 :: w) (ObeliskV6.Bridges.RelationalCoordinateN.words n) ++
+            List.map (fun (w : List Nat) => 1 :: w) (ObeliskV6.Bridges.RelationalCoordinateN.words n) ++
+          List.map (fun (w : List Nat) => 2 :: w) (ObeliskV6.Bridges.RelationalCoordinateN.words n) ++
+        List.map (fun (w : List Nat) => 3 :: w) (ObeliskV6.Bridges.RelationalCoordinateN.words n)
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.cnt_succ` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.cnt_succ (p : List Nat → Bool) (n : Nat) :
+    ObeliskV6.Bridges.RelationalCoordinateN.cnt p (ObeliskV6.Bridges.RelationalCoordinateN.words (n + 1)) =
+      ObeliskV6.Bridges.RelationalCoordinateN.cnt (fun (w : List Nat) => p (0 :: w))
+              (ObeliskV6.Bridges.RelationalCoordinateN.words n) +
+            ObeliskV6.Bridges.RelationalCoordinateN.cnt (fun (w : List Nat) => p (1 :: w))
+              (ObeliskV6.Bridges.RelationalCoordinateN.words n) +
+          ObeliskV6.Bridges.RelationalCoordinateN.cnt (fun (w : List Nat) => p (2 :: w))
+            (ObeliskV6.Bridges.RelationalCoordinateN.words n) +
+        ObeliskV6.Bridges.RelationalCoordinateN.cnt (fun (w : List Nat) => p (3 :: w))
+          (ObeliskV6.Bridges.RelationalCoordinateN.words n)
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.words_length` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.words_length (n : Nat) :
+    (ObeliskV6.Bridges.RelationalCoordinateN.words n).length = 4 ^ n
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.yc_cons` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.yc_cons (a : Nat) (w : List Nat) :
+    ObeliskV6.Bridges.RelationalCoordinateN.yc (a :: w) =
+      ObeliskV6.Bridges.RelationalCoordinateN.yc w + if a = 3 then 1 else 0
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.local_count` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.local_count (n : Nat) :
+    ObeliskV6.Bridges.RelationalCoordinateN.cnt (fun (w : List Nat) => ObeliskV6.Bridges.RelationalCoordinateN.yc w == 0)
+        (ObeliskV6.Bridges.RelationalCoordinateN.words n) =
+      3 ^ n
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.cnt_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.cnt_split (n : Nat) :
+    ObeliskV6.Bridges.RelationalCoordinateN.ev n + ObeliskV6.Bridges.RelationalCoordinateN.od n = 4 ^ n
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.ev_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.ev_succ (n : Nat) :
+    ObeliskV6.Bridges.RelationalCoordinateN.ev (n + 1) =
+      3 * ObeliskV6.Bridges.RelationalCoordinateN.ev n + ObeliskV6.Bridges.RelationalCoordinateN.od n
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.od_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.od_succ (n : Nat) :
+    ObeliskV6.Bridges.RelationalCoordinateN.od (n + 1) =
+      3 * ObeliskV6.Bridges.RelationalCoordinateN.od n + ObeliskV6.Bridges.RelationalCoordinateN.ev n
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.even_odd_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.even_odd_sum (n : Nat) :
+    ObeliskV6.Bridges.RelationalCoordinateN.ev n + ObeliskV6.Bridges.RelationalCoordinateN.od n = 4 ^ n
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.even_odd_diff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.even_odd_diff (n : Nat) :
+    ObeliskV6.Bridges.RelationalCoordinateN.ev n = ObeliskV6.Bridges.RelationalCoordinateN.od n + 2 ^ n
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.even_count` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.even_count (n : Nat) :
+    2 * ObeliskV6.Bridges.RelationalCoordinateN.ev n = 4 ^ n + 2 ^ n
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.even_count_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.even_count_pos (n : Nat) :
+    ObeliskV6.Bridges.RelationalCoordinateN.ev (n + 1) = 2 ^ n * (2 ^ (n + 1) + 1)
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.cnt_mono` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.cnt_mono (p q : List Nat → Bool)
+    (hpq : ∀ (w : List Nat), p w = true → q w = true) (L : List (List Nat)) :
+    ObeliskV6.Bridges.RelationalCoordinateN.cnt p L ≤ ObeliskV6.Bridges.RelationalCoordinateN.cnt q L
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.local_le_even` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.local_le_even (n : Nat) : 3 ^ n ≤ ObeliskV6.Bridges.RelationalCoordinateN.ev n
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.relational_count` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.relational_count (n : Nat) :
+    2 * ObeliskV6.Bridges.RelationalCoordinateN.rel n + 2 * 3 ^ n = 4 ^ n + 2 ^ n
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.two_cells_agree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.two_cells_agree :
+    ObeliskV6.Bridges.RelationalCoordinateN.cnt (fun (w : List Nat) => ObeliskV6.Bridges.RelationalCoordinateN.yc w == 0)
+          (ObeliskV6.Bridges.RelationalCoordinateN.words 2) =
+        (List.filter (fun (s : Nat × Nat) => decide (ObeliskV6.Bridges.RelationalCoordinate.yCount s = 0))
+            ObeliskV6.Bridges.RelationalCoordinate.strings2).length ∧
+      ObeliskV6.Bridges.RelationalCoordinateN.ev 2 =
+          (List.filter (fun (s : Nat × Nat) => decide (ObeliskV6.Bridges.RelationalCoordinate.yCount s % 2 = 0))
+              ObeliskV6.Bridges.RelationalCoordinate.strings2).length ∧
+        ObeliskV6.Bridges.RelationalCoordinateN.rel 2 = 1
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.one_cell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.one_cell : ObeliskV6.Bridges.RelationalCoordinateN.rel 1 = 0
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.three_cells` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.three_cells : ObeliskV6.Bridges.RelationalCoordinateN.rel 3 = 9
+  ```
+- `ObeliskV6.Bridges.RelationalCoordinateN.relational_grows` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RelationalCoordinateN.relational_grows (n : Nat) :
+    n + 1 ≤ ObeliskV6.Bridges.RelationalCoordinateN.rel (n + 2)
   ```
 
 ## Analysis
@@ -90395,4 +90823,3731 @@ Definitions locked: `kgonCornerUpper`, `InVertexCap`.
     a * Real.cos (Real.pi / (↑m : ℝ)) ≤ Real.cos (Real.pi / (↑k : ℝ)) ∧
       (k ≤ m →
         a * Real.cos (max (Real.pi / (↑m : ℝ)) (Real.pi / (↑k : ℝ) - Real.pi / (↑m : ℝ))) ≤ Real.cos (Real.pi / (↑k : ℝ)))
+  ```
+
+### ObeliskV6.Analysis.LadderExponentTwo
+`ObeliskV6/Analysis/LadderExponentTwo.lean`
+Definitions locked: `face`, `hd`, `stair`, `prism`, `Local`, `Invariant`, `diffs`, `homog`, `psum`, `inhom`, `dG`, `dropFirst`, `zeroFirst`, `killFirst`, `e0`, `HInvariant`, `tr`.
+- `ObeliskV6.Analysis.LadderExponentTwo.face_stair_lt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.face_stair_lt.{u_1} {G : Type u_1} (f : G → G) {i j : ℕ} (h : i ≤ j) (g : ℕ → G) :
+    ObeliskV6.Analysis.LadderExponentTwo.face i (ObeliskV6.Analysis.LadderExponentTwo.stair f (j + 1) g) =
+      ObeliskV6.Analysis.LadderExponentTwo.stair f j (ObeliskV6.Analysis.LadderExponentTwo.face i g)
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.face_stair_gt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.face_stair_gt.{u_1} {G : Type u_1} (f : G → G) {i j : ℕ} (h : j < i) (g : ℕ → G) :
+    ObeliskV6.Analysis.LadderExponentTwo.face (i + 1) (ObeliskV6.Analysis.LadderExponentTwo.stair f j g) =
+      ObeliskV6.Analysis.LadderExponentTwo.stair f j (ObeliskV6.Analysis.LadderExponentTwo.face i g)
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.face_stair_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.face_stair_succ.{u_1} {G : Type u_1} (f : G → G) (j : ℕ) (g : ℕ → G) :
+    ObeliskV6.Analysis.LadderExponentTwo.face (j + 1) (ObeliskV6.Analysis.LadderExponentTwo.stair f (j + 1) g) =
+      ObeliskV6.Analysis.LadderExponentTwo.face (j + 1) (ObeliskV6.Analysis.LadderExponentTwo.stair f j g)
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.face_zero_stair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.face_zero_stair.{u_1} {G : Type u_1} (f : G → G) (g : ℕ → G) :
+    ObeliskV6.Analysis.LadderExponentTwo.face 0 (ObeliskV6.Analysis.LadderExponentTwo.stair f 0 g) = g
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.neg_one_pow_mul_pow` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.neg_one_pow_mul_pow.{u_2} {A : Type u_2} [CommRing A] (j : ℕ) (x : A) :
+    (-1) ^ j * ((-1) ^ j * x) = x
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.neg_one_pow_mul_pow_succ` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.neg_one_pow_mul_pow_succ.{u_2} {A : Type u_2} [CommRing A] (j : ℕ) (x : A) :
+    (-1) ^ j * ((-1) ^ (j + 1) * x) = -x
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.sum_range_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.sum_range_split.{u_2} {A : Type u_2} [CommRing A] (a : ℕ → A) {j n : ℕ}
+    (h : j + 2 ≤ n) :
+    ∑ i ∈ Finset.range n, a i = ∑ i ∈ Finset.range j, a i + a j + a (j + 1) + ∑ i ∈ Finset.Ico (j + 2) n, a i
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.homotopy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.homotopy.{u_1, u_2} {G : Type u_1} {A : Type u_2} [CommRing A] (f : G → G) (q : ℕ)
+    (F : (ℕ → G) → A) (g : ℕ → G) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd q (ObeliskV6.Analysis.LadderExponentTwo.prism f q F) g +
+        ObeliskV6.Analysis.LadderExponentTwo.prism f (q + 1) (ObeliskV6.Analysis.LadderExponentTwo.hd (q + 1) F) g =
+      F g - F (ObeliskV6.Analysis.LadderExponentTwo.face (q + 2) (ObeliskV6.Analysis.LadderExponentTwo.stair f (q + 1) g))
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.local_prism` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.local_prism.{u_1, u_2} {G : Type u_1} {A : Type u_2} [CommRing A] (f : G → G)
+    {q : ℕ} {F : (ℕ → G) → A} (hF : ObeliskV6.Analysis.LadderExponentTwo.Local (q + 1) F) :
+    ObeliskV6.Analysis.LadderExponentTwo.Local q (ObeliskV6.Analysis.LadderExponentTwo.prism f q F)
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.local_homog` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.local_homog.{u_1, u_2} {G : Type u_1} [AddCommGroup G] {A : Type u_2} {d : ℕ}
+    (b : (Fin d → G) → A) : ObeliskV6.Analysis.LadderExponentTwo.Local d (ObeliskV6.Analysis.LadderExponentTwo.homog b)
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.invariant_homog` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.invariant_homog.{u_1, u_2} {G : Type u_1} [AddCommGroup G] {A : Type u_2} {d : ℕ}
+    (b : (Fin d → G) → A) : ObeliskV6.Analysis.LadderExponentTwo.Invariant (ObeliskV6.Analysis.LadderExponentTwo.homog b)
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.diffs_psum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.diffs_psum.{u_1} {G : Type u_1} [AddCommGroup G] {d : ℕ} (x : Fin d → G) :
+    ObeliskV6.Analysis.LadderExponentTwo.diffs d (ObeliskV6.Analysis.LadderExponentTwo.psum x) = x
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.psum_diffs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.psum_diffs.{u_1} {G : Type u_1} [AddCommGroup G] {d : ℕ} (g : ℕ → G) (k : ℕ) :
+    ObeliskV6.Analysis.LadderExponentTwo.psum (ObeliskV6.Analysis.LadderExponentTwo.diffs d g) k = g (min k d) - g 0
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.homog_inhom` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.homog_inhom.{u_1, u_2} {G : Type u_1} [AddCommGroup G] {A : Type u_2} {d : ℕ}
+    {B : (ℕ → G) → A} (hl : ObeliskV6.Analysis.LadderExponentTwo.Local d B)
+    (hi : ObeliskV6.Analysis.LadderExponentTwo.Invariant B) (g : ℕ → G) :
+    ObeliskV6.Analysis.LadderExponentTwo.homog (ObeliskV6.Analysis.LadderExponentTwo.inhom d B) g = B g
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.diffs_face_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.diffs_face_zero.{u_1} {G : Type u_1} [AddCommGroup G] {d : ℕ} (g : ℕ → G) :
+    ObeliskV6.Analysis.LadderExponentTwo.diffs d (ObeliskV6.Analysis.LadderExponentTwo.face 0 g) = fun (i : Fin d) =>
+      ObeliskV6.Analysis.LadderExponentTwo.diffs (d + 1) g i.succ
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.diffs_face_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.diffs_face_succ.{u_1} {G : Type u_1} [AddCommGroup G] {d : ℕ} (g : ℕ → G)
+    (j : Fin (d + 1)) :
+    ObeliskV6.Analysis.LadderExponentTwo.diffs d (ObeliskV6.Analysis.LadderExponentTwo.face ((↑j : ℕ) + 1) g) =
+      j.contractNth (fun (x1 x2 : G) => x1 + x2) (ObeliskV6.Analysis.LadderExponentTwo.diffs (d + 1) g)
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.homog_dG` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.homog_dG.{u_1, u_2} {G : Type u_1} [AddCommGroup G] {A : Type u_2} [CommRing A]
+    {d : ℕ} (b : (Fin d → G) → A) (g : ℕ → G) :
+    ObeliskV6.Analysis.LadderExponentTwo.homog (ObeliskV6.Analysis.LadderExponentTwo.dG b) g =
+      ObeliskV6.Analysis.LadderExponentTwo.hd d (ObeliskV6.Analysis.LadderExponentTwo.homog b) g
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.face_add` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.face_add.{u_1} {G : Type u_1} [AddCommGroup G] (t : G) (i : ℕ) (g : ℕ → G) :
+    (ObeliskV6.Analysis.LadderExponentTwo.face i fun (k : ℕ) => t + g k) = fun (k : ℕ) =>
+      t + ObeliskV6.Analysis.LadderExponentTwo.face i g k
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.killFirst_apply_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.killFirst_apply_zero {m : ℕ} (s : ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+          ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+        s 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.killFirst_apply_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.killFirst_apply_succ {m : ℕ} (s : ObeliskV6.Analysis.LadderBound.V (m + 1))
+    (i : Fin m) :
+    (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+          ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+        s i.succ =
+      s i.succ
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.killFirst_killFirst` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.killFirst_killFirst {m : ℕ} (s : ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+          ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+        ((ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+            ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+          s) =
+      (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+          ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+        s
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.killFirst_e0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.killFirst_e0 {m : ℕ} :
+    (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+          ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+        ObeliskV6.Analysis.LadderExponentTwo.e0 =
+      0
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.e0_add_e0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.e0_add_e0 {m : ℕ} :
+    ObeliskV6.Analysis.LadderExponentTwo.e0 + ObeliskV6.Analysis.LadderExponentTwo.e0 = 0
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.split_elem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.split_elem {m : ℕ} (s : ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    s =
+        (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+            ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+          s ∨
+      s =
+        ObeliskV6.Analysis.LadderExponentTwo.e0 +
+          (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+              ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+            s
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.invariant_tr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.invariant_tr {m : ℕ} {B : (ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) → ℤ}
+    (hB : ObeliskV6.Analysis.LadderExponentTwo.HInvariant B) :
+    ObeliskV6.Analysis.LadderExponentTwo.Invariant (ObeliskV6.Analysis.LadderExponentTwo.tr B)
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.tr_of_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.tr_of_invariant {m : ℕ} {F : (ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) → ℤ}
+    (hF : ObeliskV6.Analysis.LadderExponentTwo.Invariant F) (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    ObeliskV6.Analysis.LadderExponentTwo.tr F g = 2 * F g
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.local_tr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.local_tr {m q : ℕ} {B : (ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) → ℤ}
+    (hB : ObeliskV6.Analysis.LadderExponentTwo.Local q B) :
+    ObeliskV6.Analysis.LadderExponentTwo.Local q (ObeliskV6.Analysis.LadderExponentTwo.tr B)
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.hd_tr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.hd_tr {m : ℕ} (q : ℕ) (B : (ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) → ℤ)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd q (ObeliskV6.Analysis.LadderExponentTwo.tr B) g =
+      ObeliskV6.Analysis.LadderExponentTwo.tr (ObeliskV6.Analysis.LadderExponentTwo.hd q B) g
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.stair_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.stair_add {m : ℕ} {h : ObeliskV6.Analysis.LadderBound.V (m + 1)}
+    (hh :
+      (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+            ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+          h =
+        h)
+    (j : ℕ) (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    (ObeliskV6.Analysis.LadderExponentTwo.stair
+        (⇑ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+          ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+        j fun (k : ℕ) => h + g k) =
+      fun (k : ℕ) =>
+      h +
+        ObeliskV6.Analysis.LadderExponentTwo.stair
+          (⇑ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+            ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+          j g k
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.hInvariant_prism` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.hInvariant_prism {m q : ℕ} {F : (ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) → ℤ}
+    (hF : ObeliskV6.Analysis.LadderExponentTwo.Invariant F) :
+    ObeliskV6.Analysis.LadderExponentTwo.HInvariant
+      (ObeliskV6.Analysis.LadderExponentTwo.prism
+        (⇑ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+          ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+        q F)
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.dZ_pull` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.dZ_pull {m n d : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m →+ ObeliskV6.Analysis.LadderBound.V n)
+    (z : (Fin d → ObeliskV6.Analysis.LadderBound.V n) → ℤ) (g : Fin (d + 1) → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderBound.dZ
+        (fun (x : Fin d → ObeliskV6.Analysis.LadderBound.V m) =>
+          z ((⇑φ : ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V n) ∘ x))
+        g =
+      ObeliskV6.Analysis.LadderBound.dZ z
+        ((⇑φ : ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V n) ∘ g)
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.dZ_eq_dG` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.dZ_eq_dG {n d : ℕ} (b : (Fin d → ObeliskV6.Analysis.LadderBound.V n) → ℤ) :
+    ObeliskV6.Analysis.LadderBound.dZ b = ObeliskV6.Analysis.LadderExponentTwo.dG b
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.exists_two_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.exists_two_mul (m q : ℕ)
+    (z : (Fin (q + 1) → ObeliskV6.Analysis.LadderBound.V m) → ℤ)
+    (hz : ObeliskV6.Analysis.LadderBoundDischarge.CocycleZ z) :
+    ∃ (c : (Fin q → ObeliskV6.Analysis.LadderBound.V m) → ℤ),
+      ∀ (x : Fin (q + 1) → ObeliskV6.Analysis.LadderBound.V m), 2 * z x = ObeliskV6.Analysis.LadderBound.dZ c x
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.integralExponentTwo` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.integralExponentTwo : ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.bocksteinExponentTwo` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.bocksteinExponentTwo : ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.ladder_bound_q` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.ladder_bound_q {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ}
+    {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+    2 ^ n - 2 ≤ d + 1
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.ladder_reading_q` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.ladder_reading_q {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+    {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+    Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.ladder_unique_q` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.ladder_unique_q {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+    {f f' : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f)
+    (hf' : ObeliskV6.Analysis.LadderBound.CocycleQ f') (hvan' : ObeliskV6.Analysis.LadderBound.VanishesOnProper f')
+    (hnz' : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f') : ObeliskV6.Analysis.LadderBound.CoboundaryQ (f - f')
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.ladder_exists_q` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`, `ObeliskV6.Analysis.LadderBound.SqOneImage`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.ladder_exists_q {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) (hS : ObeliskV6.Analysis.LadderBound.SqOneImage Θ) {n d : ℕ}
+    (hn : 2 ≤ n) (hd : d + 1 = 2 ^ n - 2) :
+    ∃ (f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)),
+      ObeliskV6.Analysis.LadderBound.CocycleQ f ∧
+        ObeliskV6.Analysis.LadderBound.VanishesOnProper f ∧
+          ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f ∧
+            Θ n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) = ObeliskV6.Analysis.LadderBound.L n
+  ```
+- `ObeliskV6.Analysis.LadderExponentTwo.ladder_three_q` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.QuillenPolynomial`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderExponentTwo.ladder_three_q {Θ : ObeliskV6.Analysis.LadderBound.Reading}
+    (hQ : ObeliskV6.Analysis.LadderBound.QuillenPolynomial Θ) {d : ℕ}
+    {f : ObeliskV6.Analysis.LadderBound.QCochain 3 (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+    6 ≤ d + 1 ∧
+      (d + 1 = 6 →
+        Θ 3 (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) =
+          (ObeliskV6.Analysis.LadderBound.Sq1 3 : ObeliskV6.Analysis.LadderBound.R 3 → ObeliskV6.Analysis.LadderBound.R 3)
+            ObeliskV6.Analysis.LadderBound.y3)
+  ```
+
+### ObeliskV6.Analysis.LadderQuillen
+`ObeliskV6/Analysis/LadderQuillen.lean`
+Definitions locked: `K`, `shift`, `cup1`, `Cocycle`, `Exact`, `pullH`, `x0`, `HInv`, `tr2`, `chi`, `xpow`, `phi`, `phiHom`, `ev`, `lin`, `theta`.
+- `ObeliskV6.Analysis.LadderQuillen.two_zmod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.two_zmod : 2 = 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.neg_one_zmod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.neg_one_zmod : -1 = 1
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hd_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hd_two {m : ℕ} (k : ℕ) (F : ObeliskV6.Analysis.LadderQuillen.K m)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd k F g =
+      ∑ i ∈ Finset.range (k + 2), F (ObeliskV6.Analysis.LadderExponentTwo.face i g)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.face_zero_eq` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.face_zero_eq {m : ℕ} (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderExponentTwo.face 0 g = ObeliskV6.Analysis.LadderQuillen.shift 1 g
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.shift_face_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.shift_face_succ {m : ℕ} (i : ℕ) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderQuillen.shift 1 (ObeliskV6.Analysis.LadderExponentTwo.face (i + 1) g) =
+      ObeliskV6.Analysis.LadderExponentTwo.face i (ObeliskV6.Analysis.LadderQuillen.shift 1 g)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cup1_face_succ_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cup1_face_succ_succ {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+    (F : ObeliskV6.Analysis.LadderQuillen.K m) (i : ℕ) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderQuillen.cup1 f F (ObeliskV6.Analysis.LadderExponentTwo.face (i + 1 + 1) g) =
+      f (g 1 - g 0) * F (ObeliskV6.Analysis.LadderExponentTwo.face (i + 1) (ObeliskV6.Analysis.LadderQuillen.shift 1 g))
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cup1_face_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cup1_face_one {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+    (F : ObeliskV6.Analysis.LadderQuillen.K m) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderQuillen.cup1 f F (ObeliskV6.Analysis.LadderExponentTwo.face 1 g) =
+      f (g 2 - g 0) * F (ObeliskV6.Analysis.LadderQuillen.shift 2 g)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cup1_face_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cup1_face_zero {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+    (F : ObeliskV6.Analysis.LadderQuillen.K m) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderQuillen.cup1 f F (ObeliskV6.Analysis.LadderExponentTwo.face 0 g) =
+      f (g 2 - g 1) * F (ObeliskV6.Analysis.LadderQuillen.shift 2 g)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hd_cup1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hd_cup1 {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+    (F : ObeliskV6.Analysis.LadderQuillen.K m) (k : ℕ) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd (k + 1) (ObeliskV6.Analysis.LadderQuillen.cup1 f F) g =
+      (f (g 1 - g 0) + f (g 2 - g 0) + f (g 2 - g 1)) * F (ObeliskV6.Analysis.LadderQuillen.shift 2 g) +
+        f (g 1 - g 0) * ObeliskV6.Analysis.LadderExponentTwo.hd k F (ObeliskV6.Analysis.LadderQuillen.shift 1 g)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hd_cup1_hom` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hd_cup1_hom {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m →+ ZMod 2)
+    (F : ObeliskV6.Analysis.LadderQuillen.K m) (k : ℕ) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd (k + 1)
+        (ObeliskV6.Analysis.LadderQuillen.cup1 (⇑f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) F) g =
+      (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) (g 1 - g 0) *
+        ObeliskV6.Analysis.LadderExponentTwo.hd k F (ObeliskV6.Analysis.LadderQuillen.shift 1 g)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.local_cup1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.local_cup1 {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) {k : ℕ}
+    {F : ObeliskV6.Analysis.LadderQuillen.K m} (hF : ObeliskV6.Analysis.LadderExponentTwo.Local k F) :
+    ObeliskV6.Analysis.LadderExponentTwo.Local (k + 1) (ObeliskV6.Analysis.LadderQuillen.cup1 f F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.invariant_cup1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.invariant_cup1 {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+    {F : ObeliskV6.Analysis.LadderQuillen.K m} (hF : ObeliskV6.Analysis.LadderExponentTwo.Invariant F) :
+    ObeliskV6.Analysis.LadderExponentTwo.Invariant (ObeliskV6.Analysis.LadderQuillen.cup1 f F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cocycle_cup1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cocycle_cup1 {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m →+ ZMod 2) {k : ℕ}
+    {F : ObeliskV6.Analysis.LadderQuillen.K m} (hF : ObeliskV6.Analysis.LadderQuillen.Cocycle k F) :
+    ObeliskV6.Analysis.LadderQuillen.Cocycle (k + 1)
+      (ObeliskV6.Analysis.LadderQuillen.cup1 (⇑f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hd_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hd_add {m : ℕ} (k : ℕ) (F F' : ObeliskV6.Analysis.LadderQuillen.K m)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd k (F + F') g =
+      ObeliskV6.Analysis.LadderExponentTwo.hd k F g + ObeliskV6.Analysis.LadderExponentTwo.hd k F' g
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cup1_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cup1_add {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+    (F F' : ObeliskV6.Analysis.LadderQuillen.K m) :
+    ObeliskV6.Analysis.LadderQuillen.cup1 f (F + F') =
+      ObeliskV6.Analysis.LadderQuillen.cup1 f F + ObeliskV6.Analysis.LadderQuillen.cup1 f F'
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cup1_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cup1_zero {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) :
+    ObeliskV6.Analysis.LadderQuillen.cup1 f 0 = 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.swap {m : ℕ} (a b : ObeliskV6.Analysis.LadderBound.V m →+ ZMod 2) {k : ℕ}
+    {F : ObeliskV6.Analysis.LadderQuillen.K m} (hF : ObeliskV6.Analysis.LadderQuillen.Cocycle k F)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderQuillen.cup1 (⇑a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+          (ObeliskV6.Analysis.LadderQuillen.cup1 (⇑b : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) F) g +
+        ObeliskV6.Analysis.LadderQuillen.cup1 (⇑b : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+          (ObeliskV6.Analysis.LadderQuillen.cup1 (⇑a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) F) g =
+      ObeliskV6.Analysis.LadderExponentTwo.hd (k + 1)
+        (ObeliskV6.Analysis.LadderQuillen.cup1
+          (fun (v : ObeliskV6.Analysis.LadderBound.V m) =>
+            (a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) v * (b : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) v)
+          F)
+        g
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.local_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.local_add {m k : ℕ} {F F' : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ObeliskV6.Analysis.LadderExponentTwo.Local k F) (h' : ObeliskV6.Analysis.LadderExponentTwo.Local k F') :
+    ObeliskV6.Analysis.LadderExponentTwo.Local k (F + F')
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.invariant_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.invariant_add {m : ℕ} {F F' : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ObeliskV6.Analysis.LadderExponentTwo.Invariant F) (h' : ObeliskV6.Analysis.LadderExponentTwo.Invariant F') :
+    ObeliskV6.Analysis.LadderExponentTwo.Invariant (F + F')
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_add {m k : ℕ} {F F' : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ObeliskV6.Analysis.LadderQuillen.Exact k F) (h' : ObeliskV6.Analysis.LadderQuillen.Exact k F') :
+    ObeliskV6.Analysis.LadderQuillen.Exact k (F + F')
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_zero {m : ℕ} (k : ℕ) : ObeliskV6.Analysis.LadderQuillen.Exact k 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_congr {m k : ℕ} {F F' : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ObeliskV6.Analysis.LadderQuillen.Exact k F) (e : ∀ (g : ℕ → ObeliskV6.Analysis.LadderBound.V m), F g = F' g) :
+    ObeliskV6.Analysis.LadderQuillen.Exact k F'
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_cup1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_cup1 {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m →+ ZMod 2) {k : ℕ}
+    {F : ObeliskV6.Analysis.LadderQuillen.K m} (h : ObeliskV6.Analysis.LadderQuillen.Exact k F) :
+    ObeliskV6.Analysis.LadderQuillen.Exact (k + 1)
+      (ObeliskV6.Analysis.LadderQuillen.cup1 (⇑f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.add_self_K` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.add_self_K {m : ℕ} (F : ObeliskV6.Analysis.LadderQuillen.K m) : F + F = 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.face_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.face_comp {m m' : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m) (i : ℕ)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m') :
+    (ObeliskV6.Analysis.LadderExponentTwo.face i fun (k : ℕ) =>
+        (φ : ObeliskV6.Analysis.LadderBound.V m' → ObeliskV6.Analysis.LadderBound.V m) (g k)) =
+      fun (k : ℕ) =>
+      (φ : ObeliskV6.Analysis.LadderBound.V m' → ObeliskV6.Analysis.LadderBound.V m)
+        (ObeliskV6.Analysis.LadderExponentTwo.face i g k)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hd_pullH` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hd_pullH {m m' : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m) (k : ℕ)
+    (F : ObeliskV6.Analysis.LadderQuillen.K m) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m') :
+    ObeliskV6.Analysis.LadderExponentTwo.hd k (ObeliskV6.Analysis.LadderQuillen.pullH φ F) g =
+      ObeliskV6.Analysis.LadderExponentTwo.hd k F fun (j : ℕ) =>
+        (φ : ObeliskV6.Analysis.LadderBound.V m' → ObeliskV6.Analysis.LadderBound.V m) (g j)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.local_pullH` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.local_pullH {m m' : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m) {k : ℕ}
+    {F : ObeliskV6.Analysis.LadderQuillen.K m} (h : ObeliskV6.Analysis.LadderExponentTwo.Local k F) :
+    ObeliskV6.Analysis.LadderExponentTwo.Local k (ObeliskV6.Analysis.LadderQuillen.pullH φ F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.invariant_pullH` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.invariant_pullH {m m' : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m)
+    {F : ObeliskV6.Analysis.LadderQuillen.K m} (h : ObeliskV6.Analysis.LadderExponentTwo.Invariant F) :
+    ObeliskV6.Analysis.LadderExponentTwo.Invariant (ObeliskV6.Analysis.LadderQuillen.pullH φ F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cocycle_pullH` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cocycle_pullH {m m' : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m) {k : ℕ}
+    {F : ObeliskV6.Analysis.LadderQuillen.K m} (h : ObeliskV6.Analysis.LadderQuillen.Cocycle k F) :
+    ObeliskV6.Analysis.LadderQuillen.Cocycle k (ObeliskV6.Analysis.LadderQuillen.pullH φ F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_pullH` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_pullH {m m' : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m) {k : ℕ}
+    {F : ObeliskV6.Analysis.LadderQuillen.K m} (h : ObeliskV6.Analysis.LadderQuillen.Exact k F) :
+    ObeliskV6.Analysis.LadderQuillen.Exact k (ObeliskV6.Analysis.LadderQuillen.pullH φ F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.pullH_cup1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.pullH_cup1 {m m' : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m)
+    (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) (F : ObeliskV6.Analysis.LadderQuillen.K m) :
+    ObeliskV6.Analysis.LadderQuillen.pullH φ (ObeliskV6.Analysis.LadderQuillen.cup1 f F) =
+      ObeliskV6.Analysis.LadderQuillen.cup1
+        (fun (v : ObeliskV6.Analysis.LadderBound.V m') =>
+          f ((φ : ObeliskV6.Analysis.LadderBound.V m' → ObeliskV6.Analysis.LadderBound.V m) v))
+        (ObeliskV6.Analysis.LadderQuillen.pullH φ F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.pullH_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.pullH_add {m m' : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m)
+    (F F' : ObeliskV6.Analysis.LadderQuillen.K m) :
+    ObeliskV6.Analysis.LadderQuillen.pullH φ (F + F') =
+      ObeliskV6.Analysis.LadderQuillen.pullH φ F + ObeliskV6.Analysis.LadderQuillen.pullH φ F'
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.const_of_local_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.const_of_local_zero {m : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K m}
+    (hl : ObeliskV6.Analysis.LadderExponentTwo.Local 0 F) (hi : ObeliskV6.Analysis.LadderExponentTwo.Invariant F)
+    (g g' : ℕ → ObeliskV6.Analysis.LadderBound.V m) : F g = F g'
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.local_face_stair` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.local_face_stair.{u_1, u_2} {G : Type u_1} [AddCommGroup G] {A : Type u_2} [CommRing A]
+    (f : G → G) {q : ℕ} {F : (ℕ → G) → A} (hF : ObeliskV6.Analysis.LadderExponentTwo.Local (q + 1) F) (g : ℕ → G) :
+    F (ObeliskV6.Analysis.LadderExponentTwo.face (q + 2) (ObeliskV6.Analysis.LadderExponentTwo.stair f (q + 1) g)) =
+      F fun (k : ℕ) => f (g k)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hInv_of_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hInv_of_invariant {m : ℕ} {B : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (h : ObeliskV6.Analysis.LadderExponentTwo.Invariant B) : ObeliskV6.Analysis.LadderQuillen.HInv B
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.apply_zero_of_killFirst` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.apply_zero_of_killFirst {m : ℕ} {h : ObeliskV6.Analysis.LadderBound.V (m + 1)}
+    (hh :
+      (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+            ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+          h =
+        h) :
+    h 0 = 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hInv_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hInv_add {m : ℕ} {B B' : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (h : ObeliskV6.Analysis.LadderQuillen.HInv B) (h' : ObeliskV6.Analysis.LadderQuillen.HInv B') :
+    ObeliskV6.Analysis.LadderQuillen.HInv (B + B')
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.invariant_tr2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.invariant_tr2 {m : ℕ} {B : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hB : ObeliskV6.Analysis.LadderQuillen.HInv B) :
+    ObeliskV6.Analysis.LadderExponentTwo.Invariant (ObeliskV6.Analysis.LadderQuillen.tr2 B)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.tr2_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.tr2_invariant {m : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hF : ObeliskV6.Analysis.LadderExponentTwo.Invariant F) (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    ObeliskV6.Analysis.LadderQuillen.tr2 F g = 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.local_tr2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.local_tr2 {m q : ℕ} {B : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hB : ObeliskV6.Analysis.LadderExponentTwo.Local q B) :
+    ObeliskV6.Analysis.LadderExponentTwo.Local q (ObeliskV6.Analysis.LadderQuillen.tr2 B)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hd_tr2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hd_tr2 {m : ℕ} (q : ℕ) (B : ObeliskV6.Analysis.LadderQuillen.K (m + 1))
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd q (ObeliskV6.Analysis.LadderQuillen.tr2 B) g =
+      ObeliskV6.Analysis.LadderQuillen.tr2 (ObeliskV6.Analysis.LadderExponentTwo.hd q B) g
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.invariant_of_tr2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.invariant_of_tr2 {m : ℕ} {B : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hB : ObeliskV6.Analysis.LadderQuillen.HInv B)
+    (h0 : ∀ (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)), ObeliskV6.Analysis.LadderQuillen.tr2 B g = 0) :
+    ObeliskV6.Analysis.LadderExponentTwo.Invariant B
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hInv_chi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hInv_chi {m : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hF : ObeliskV6.Analysis.LadderExponentTwo.Invariant F) :
+    ObeliskV6.Analysis.LadderQuillen.HInv (ObeliskV6.Analysis.LadderQuillen.chi F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.local_chi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.local_chi {m k : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hF : ObeliskV6.Analysis.LadderExponentTwo.Local k F) :
+    ObeliskV6.Analysis.LadderExponentTwo.Local k (ObeliskV6.Analysis.LadderQuillen.chi F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.tr2_chi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.tr2_chi {m : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hF : ObeliskV6.Analysis.LadderExponentTwo.Invariant F) (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    ObeliskV6.Analysis.LadderQuillen.tr2 (ObeliskV6.Analysis.LadderQuillen.chi F) g = F g
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hd_chi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hd_chi {m k : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hF : ObeliskV6.Analysis.LadderQuillen.Cocycle k F) (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd k (ObeliskV6.Analysis.LadderQuillen.chi F) g =
+      ObeliskV6.Analysis.LadderQuillen.cup1
+        (⇑ObeliskV6.Analysis.LadderQuillen.x0 : ObeliskV6.Analysis.LadderBound.V (m + 1) → ZMod 2) F g
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.stair_addH` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.stair_addH {m : ℕ} {h : ObeliskV6.Analysis.LadderBound.V (m + 1)}
+    (hh :
+      (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+            ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+          h =
+        h)
+    (j : ℕ) (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    (ObeliskV6.Analysis.LadderExponentTwo.stair
+        (⇑ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+          ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+        j fun (k : ℕ) => h + g k) =
+      fun (k : ℕ) =>
+      h +
+        ObeliskV6.Analysis.LadderExponentTwo.stair
+          (⇑ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+            ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+          j g k
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hInv_prism` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hInv_prism {m q : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hF : ObeliskV6.Analysis.LadderQuillen.HInv F) :
+    ObeliskV6.Analysis.LadderQuillen.HInv
+      (ObeliskV6.Analysis.LadderExponentTwo.prism
+        (⇑ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+          ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+        q F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.invariant_pull_killFirst` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.invariant_pull_killFirst {m : ℕ} {B : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hB : ObeliskV6.Analysis.LadderQuillen.HInv B) :
+    ObeliskV6.Analysis.LadderExponentTwo.Invariant fun (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) =>
+      B fun (k : ℕ) =>
+        (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+            ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+          (g k)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.prism_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.prism_cocycle {m q : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hl : ObeliskV6.Analysis.LadderExponentTwo.Local (q + 1) F) (hc : ObeliskV6.Analysis.LadderQuillen.Cocycle (q + 1) F)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd q
+        (ObeliskV6.Analysis.LadderExponentTwo.prism
+          (⇑ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+            ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+          q F)
+        g =
+      F g +
+        F fun (k : ℕ) =>
+          (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+              ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+            (g k)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_of_cup1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_of_cup1 {m k : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hl : ObeliskV6.Analysis.LadderExponentTwo.Local k F) (hi : ObeliskV6.Analysis.LadderExponentTwo.Invariant F)
+    (hc : ObeliskV6.Analysis.LadderQuillen.Cocycle k F)
+    (h :
+      ObeliskV6.Analysis.LadderQuillen.Exact (k + 1)
+        (ObeliskV6.Analysis.LadderQuillen.cup1
+          (⇑ObeliskV6.Analysis.LadderQuillen.x0 : ObeliskV6.Analysis.LadderBound.V (m + 1) → ZMod 2) F)) :
+    ObeliskV6.Analysis.LadderQuillen.Exact k F
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exists_cup1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exists_cup1 {m k : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (hl : ObeliskV6.Analysis.LadderExponentTwo.Local (k + 1) F) (hi : ObeliskV6.Analysis.LadderExponentTwo.Invariant F)
+    (hc : ObeliskV6.Analysis.LadderQuillen.Cocycle (k + 1) F)
+    (h :
+      ObeliskV6.Analysis.LadderQuillen.Exact (k + 1) fun (g : ℕ → ObeliskV6.Analysis.LadderBound.V (m + 1)) =>
+        F fun (j : ℕ) =>
+          (ObeliskV6.Analysis.LadderExponentTwo.killFirst :
+              ObeliskV6.Analysis.LadderBound.V (m + 1) → ObeliskV6.Analysis.LadderBound.V (m + 1))
+            (g j)) :
+    ∃ (F' : ObeliskV6.Analysis.LadderQuillen.K (m + 1)),
+      ObeliskV6.Analysis.LadderExponentTwo.Local k F' ∧
+        ObeliskV6.Analysis.LadderExponentTwo.Invariant F' ∧
+          ObeliskV6.Analysis.LadderQuillen.Cocycle k F' ∧
+            ObeliskV6.Analysis.LadderQuillen.Exact (k + 1)
+              (F +
+                ObeliskV6.Analysis.LadderQuillen.cup1
+                  (⇑ObeliskV6.Analysis.LadderQuillen.x0 : ObeliskV6.Analysis.LadderBound.V (m + 1) → ZMod 2) F')
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.xpow_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.xpow_zero {m : ℕ} (F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)) :
+    ObeliskV6.Analysis.LadderQuillen.xpow 0 F = F
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.xpow_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.xpow_succ {m : ℕ} (j : ℕ) (F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)) :
+    ObeliskV6.Analysis.LadderQuillen.xpow (j + 1) F =
+      ObeliskV6.Analysis.LadderQuillen.cup1
+        (⇑ObeliskV6.Analysis.LadderQuillen.x0 : ObeliskV6.Analysis.LadderBound.V (m + 1) → ZMod 2)
+        (ObeliskV6.Analysis.LadderQuillen.xpow j F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.xpow_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.xpow_add {m : ℕ} (j : ℕ) (F F' : ObeliskV6.Analysis.LadderQuillen.K (m + 1)) :
+    ObeliskV6.Analysis.LadderQuillen.xpow j (F + F') =
+      ObeliskV6.Analysis.LadderQuillen.xpow j F + ObeliskV6.Analysis.LadderQuillen.xpow j F'
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.xpow_zero_fun` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.xpow_zero_fun {m : ℕ} (j : ℕ) : ObeliskV6.Analysis.LadderQuillen.xpow j 0 = 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.local_xpow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.local_xpow {m d : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (h : ObeliskV6.Analysis.LadderExponentTwo.Local d F) (j : ℕ) :
+    ObeliskV6.Analysis.LadderExponentTwo.Local (d + j) (ObeliskV6.Analysis.LadderQuillen.xpow j F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.invariant_xpow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.invariant_xpow {m : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (h : ObeliskV6.Analysis.LadderExponentTwo.Invariant F) (j : ℕ) :
+    ObeliskV6.Analysis.LadderExponentTwo.Invariant (ObeliskV6.Analysis.LadderQuillen.xpow j F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cocycle_xpow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cocycle_xpow {m d : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (h : ObeliskV6.Analysis.LadderQuillen.Cocycle d F) (j : ℕ) :
+    ObeliskV6.Analysis.LadderQuillen.Cocycle (d + j) (ObeliskV6.Analysis.LadderQuillen.xpow j F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_xpow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_xpow {m d : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)}
+    (h : ObeliskV6.Analysis.LadderQuillen.Exact d F) (j : ℕ) :
+    ObeliskV6.Analysis.LadderQuillen.Exact (d + j) (ObeliskV6.Analysis.LadderQuillen.xpow j F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.xpow_restrict` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.xpow_restrict {m : ℕ} (j : ℕ) (F : ObeliskV6.Analysis.LadderQuillen.K (m + 1))
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    (ObeliskV6.Analysis.LadderQuillen.xpow (j + 1) F fun (k : ℕ) =>
+        (ObeliskV6.Analysis.LadderExponentTwo.zeroFirst :
+            ObeliskV6.Analysis.LadderBound.V m → ObeliskV6.Analysis.LadderBound.V (m + 1))
+          (g k)) =
+      0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cup1_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cup1_sum.{u_1} {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) {ι : Type u_1}
+    (s : Finset ι) (F : ι → ObeliskV6.Analysis.LadderQuillen.K m) :
+    ObeliskV6.Analysis.LadderQuillen.cup1 f (∑ j ∈ s, F j) = ∑ j ∈ s, ObeliskV6.Analysis.LadderQuillen.cup1 f (F j)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.local_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.local_sum.{u_1} {m k : ℕ} {ι : Type u_1} (s : Finset ι)
+    {F : ι → ObeliskV6.Analysis.LadderQuillen.K m} (h : ∀ j ∈ s, ObeliskV6.Analysis.LadderExponentTwo.Local k (F j)) :
+    ObeliskV6.Analysis.LadderExponentTwo.Local k (∑ j ∈ s, F j)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.invariant_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.invariant_sum.{u_1} {m : ℕ} {ι : Type u_1} (s : Finset ι)
+    {F : ι → ObeliskV6.Analysis.LadderQuillen.K m} (h : ∀ j ∈ s, ObeliskV6.Analysis.LadderExponentTwo.Invariant (F j)) :
+    ObeliskV6.Analysis.LadderExponentTwo.Invariant (∑ j ∈ s, F j)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cocycle_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cocycle_add {m k : ℕ} {F F' : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ObeliskV6.Analysis.LadderQuillen.Cocycle k F) (h' : ObeliskV6.Analysis.LadderQuillen.Cocycle k F') :
+    ObeliskV6.Analysis.LadderQuillen.Cocycle k (F + F')
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cocycle_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cocycle_zero {m : ℕ} (k : ℕ) : ObeliskV6.Analysis.LadderQuillen.Cocycle k 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cocycle_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cocycle_sum.{u_1} {m k : ℕ} {ι : Type u_1} (s : Finset ι)
+    {F : ι → ObeliskV6.Analysis.LadderQuillen.K m} (h : ∀ j ∈ s, ObeliskV6.Analysis.LadderQuillen.Cocycle k (F j)) :
+    ObeliskV6.Analysis.LadderQuillen.Cocycle k (∑ j ∈ s, F j)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_sum.{u_1} {m k : ℕ} {ι : Type u_1} (s : Finset ι)
+    {F : ι → ObeliskV6.Analysis.LadderQuillen.K m} (h : ∀ j ∈ s, ObeliskV6.Analysis.LadderQuillen.Exact k (F j)) :
+    ObeliskV6.Analysis.LadderQuillen.Exact k (∑ j ∈ s, F j)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.pullH_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.pullH_zero {m m' : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderQuillen.pullH φ 0 = 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_succ {m : ℕ} (k : ℕ) (P : ObeliskV6.Analysis.LadderBound.R (m + 1)) :
+    ObeliskV6.Analysis.LadderQuillen.phi (m + 1) k P =
+      ∑ j ∈ Finset.range (k + 1),
+        ObeliskV6.Analysis.LadderQuillen.xpow j
+          (ObeliskV6.Analysis.LadderQuillen.pullH ObeliskV6.Analysis.LadderExponentTwo.dropFirst
+            (ObeliskV6.Analysis.LadderQuillen.phi m (k - j)
+              ((((MvPolynomial.finSuccEquiv (ZMod 2) m :
+                        MvPolynomial (Fin (m + 1)) (ZMod 2) → Polynomial (MvPolynomial (Fin m) (ZMod 2)))
+                      P).coeff :
+                  ℕ → MvPolynomial (Fin m) (ZMod 2))
+                j)))
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_good` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_good (m k : ℕ) (P : ObeliskV6.Analysis.LadderBound.R m) :
+    ObeliskV6.Analysis.LadderExponentTwo.Local k (ObeliskV6.Analysis.LadderQuillen.phi m k P) ∧
+      ObeliskV6.Analysis.LadderExponentTwo.Invariant (ObeliskV6.Analysis.LadderQuillen.phi m k P) ∧
+        ObeliskV6.Analysis.LadderQuillen.Cocycle k (ObeliskV6.Analysis.LadderQuillen.phi m k P)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_add (m k : ℕ) (P Q : ObeliskV6.Analysis.LadderBound.R m) :
+    ObeliskV6.Analysis.LadderQuillen.phi m k (P + Q) =
+      ObeliskV6.Analysis.LadderQuillen.phi m k P + ObeliskV6.Analysis.LadderQuillen.phi m k Q
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_zero (m k : ℕ) : ObeliskV6.Analysis.LadderQuillen.phi m k 0 = 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_smul (m k : ℕ) (c : ZMod 2) (P : ObeliskV6.Analysis.LadderBound.R m) :
+    ObeliskV6.Analysis.LadderQuillen.phi m k (c • P) = c • ObeliskV6.Analysis.LadderQuillen.phi m k P
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_deg_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_deg_zero (m : ℕ) (P : ObeliskV6.Analysis.LadderBound.R m)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderQuillen.phi m 0 P g = (MvPolynomial.constantCoeff : MvPolynomial (Fin m) (ZMod 2) → ZMod 2) P
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.finSuccEquiv_C'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.finSuccEquiv_C' {m : ℕ} (c : ZMod 2) :
+    (MvPolynomial.finSuccEquiv (ZMod 2) m :
+          MvPolynomial (Fin (m + 1)) (ZMod 2) → Polynomial (MvPolynomial (Fin m) (ZMod 2)))
+        ((MvPolynomial.C : ZMod 2 → MvPolynomial (Fin (m + 1)) (ZMod 2)) c) =
+      (Polynomial.C : MvPolynomial (Fin m) (ZMod 2) → Polynomial (MvPolynomial (Fin m) (ZMod 2)))
+        ((MvPolynomial.C : ZMod 2 → MvPolynomial (Fin m) (ZMod 2)) c)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_C` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_C (m k : ℕ) (c : ZMod 2) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderQuillen.phi m k ((MvPolynomial.C : ZMod 2 → MvPolynomial (Fin m) (ZMod 2)) c) g =
+      if k = 0 then c else 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_restrict` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_restrict {m : ℕ} (k : ℕ) (P : ObeliskV6.Analysis.LadderBound.R (m + 1)) :
+    ObeliskV6.Analysis.LadderQuillen.pullH ObeliskV6.Analysis.LadderExponentTwo.zeroFirst
+        (ObeliskV6.Analysis.LadderQuillen.phi (m + 1) k P) =
+      ObeliskV6.Analysis.LadderQuillen.phi m k
+        ((((MvPolynomial.finSuccEquiv (ZMod 2) m :
+                  MvPolynomial (Fin (m + 1)) (ZMod 2) → Polynomial (MvPolynomial (Fin m) (ZMod 2)))
+                P).coeff :
+            ℕ → MvPolynomial (Fin m) (ZMod 2))
+          0)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_X0_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_X0_mul {m : ℕ} (k : ℕ) (P : ObeliskV6.Analysis.LadderBound.R (m + 1)) :
+    ObeliskV6.Analysis.LadderQuillen.phi (m + 1) (k + 1) (MvPolynomial.X 0 * P) =
+      ObeliskV6.Analysis.LadderQuillen.cup1
+        (⇑ObeliskV6.Analysis.LadderQuillen.x0 : ObeliskV6.Analysis.LadderBound.V (m + 1) → ZMod 2)
+        (ObeliskV6.Analysis.LadderQuillen.phi (m + 1) k P)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.finSuccEquiv_rename_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.finSuccEquiv_rename_succ {m : ℕ} (Q : ObeliskV6.Analysis.LadderBound.R m) :
+    (MvPolynomial.finSuccEquiv (ZMod 2) m :
+          MvPolynomial (Fin (m + 1)) (ZMod 2) → Polynomial (MvPolynomial (Fin m) (ZMod 2)))
+        ((MvPolynomial.rename Fin.succ : MvPolynomial (Fin m) (ZMod 2) → MvPolynomial (Fin (m + 1)) (ZMod 2)) Q) =
+      (Polynomial.C : ObeliskV6.Analysis.LadderBound.R m → Polynomial (ObeliskV6.Analysis.LadderBound.R m)) Q
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_rename` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_rename {m : ℕ} (k : ℕ) (Q : ObeliskV6.Analysis.LadderBound.R m) :
+    ObeliskV6.Analysis.LadderQuillen.phi (m + 1) k
+        ((MvPolynomial.rename Fin.succ : MvPolynomial (Fin m) (ZMod 2) → MvPolynomial (Fin (m + 1)) (ZMod 2)) Q) =
+      ObeliskV6.Analysis.LadderQuillen.pullH ObeliskV6.Analysis.LadderExponentTwo.dropFirst
+        (ObeliskV6.Analysis.LadderQuillen.phi m k Q)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.isHomogeneous_of_X_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.isHomogeneous_of_X_mul {n : ℕ} {i : Fin n} {P : ObeliskV6.Analysis.LadderBound.R n}
+    {k : ℕ} (h : (MvPolynomial.X i * P).IsHomogeneous (k + 1)) : MvPolynomial.IsHomogeneous P k
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.eq_C_of_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.eq_C_of_zero {P : ObeliskV6.Analysis.LadderBound.R 0} :
+    P =
+      (MvPolynomial.C : ZMod 2 → MvPolynomial (Fin 0) (ZMod 2))
+        ((MvPolynomial.constantCoeff : MvPolynomial (Fin 0) (ZMod 2) → ZMod 2) P)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_inj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_inj (m k : ℕ) (P : ObeliskV6.Analysis.LadderBound.R m) :
+    MvPolynomial.IsHomogeneous P k →
+      ObeliskV6.Analysis.LadderQuillen.Exact k (ObeliskV6.Analysis.LadderQuillen.phi m k P) → P = 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_onto` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_onto (m k : ℕ) (F : ObeliskV6.Analysis.LadderQuillen.K m) :
+    ObeliskV6.Analysis.LadderExponentTwo.Local k F →
+      ObeliskV6.Analysis.LadderExponentTwo.Invariant F →
+        ObeliskV6.Analysis.LadderQuillen.Cocycle k F →
+          ∃ (P : ObeliskV6.Analysis.LadderBound.R m),
+            MvPolynomial.IsHomogeneous P k ∧
+              ObeliskV6.Analysis.LadderQuillen.Exact k (F + ObeliskV6.Analysis.LadderQuillen.phi m k P)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_of_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_of_eq {m k : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ∀ (g : ℕ → ObeliskV6.Analysis.LadderBound.V m), F g = 0) : ObeliskV6.Analysis.LadderQuillen.Exact k F
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.swap_xpow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.swap_xpow {m : ℕ} (a : ObeliskV6.Analysis.LadderBound.V (m + 1) →+ ZMod 2) {d : ℕ}
+    {F : ObeliskV6.Analysis.LadderQuillen.K (m + 1)} (hl : ObeliskV6.Analysis.LadderExponentTwo.Local d F)
+    (hi : ObeliskV6.Analysis.LadderExponentTwo.Invariant F) (hc : ObeliskV6.Analysis.LadderQuillen.Cocycle d F) (l : ℕ) :
+    ObeliskV6.Analysis.LadderQuillen.Exact (d + l + 1)
+      (ObeliskV6.Analysis.LadderQuillen.xpow l
+          (ObeliskV6.Analysis.LadderQuillen.cup1 (⇑a : ObeliskV6.Analysis.LadderBound.V (m + 1) → ZMod 2) F) +
+        ObeliskV6.Analysis.LadderQuillen.cup1 (⇑a : ObeliskV6.Analysis.LadderBound.V (m + 1) → ZMod 2)
+          (ObeliskV6.Analysis.LadderQuillen.xpow l F))
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_deg_zero_X_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_deg_zero_X_mul {m : ℕ} (i : Fin m) (P : ObeliskV6.Analysis.LadderBound.R m)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) : ObeliskV6.Analysis.LadderQuillen.phi m 0 (MvPolynomial.X i * P) g = 0
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cup1_coord` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cup1_coord (m : ℕ) (i : Fin m) (k : ℕ) (P : ObeliskV6.Analysis.LadderBound.R m) :
+    ObeliskV6.Analysis.LadderQuillen.Exact (k + 1)
+      (ObeliskV6.Analysis.LadderQuillen.cup1
+          (⇑(ObeliskV6.Analysis.LadderQuillen.ev i) : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+          (ObeliskV6.Analysis.LadderQuillen.phi m k P) +
+        ObeliskV6.Analysis.LadderQuillen.phi m (k + 1) (MvPolynomial.X i * P))
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.hom_expand` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.hom_expand {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m →+ ZMod 2)
+    (v : ObeliskV6.Analysis.LadderBound.V m) :
+    (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) v =
+      ∑ i : Fin m,
+        (f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) (Pi.single i 1) *
+          (ObeliskV6.Analysis.LadderQuillen.ev i : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) v
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_smul {m k : ℕ} (c : ZMod 2) {F : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ObeliskV6.Analysis.LadderQuillen.Exact k F) : ObeliskV6.Analysis.LadderQuillen.Exact k (c • F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cup1_lin` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cup1_lin {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m →+ ZMod 2) (k : ℕ)
+    (P : ObeliskV6.Analysis.LadderBound.R m) :
+    ObeliskV6.Analysis.LadderQuillen.Exact (k + 1)
+      (ObeliskV6.Analysis.LadderQuillen.cup1 (⇑f : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+          (ObeliskV6.Analysis.LadderQuillen.phi m k P) +
+        ObeliskV6.Analysis.LadderQuillen.phi m (k + 1) (ObeliskV6.Analysis.LadderQuillen.lin f * P))
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.pullPoly_X` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.pullPoly_X {m' m : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m) (i : Fin m) :
+    (ObeliskV6.Analysis.LadderBound.pullPoly φ : ObeliskV6.Analysis.LadderBound.R m → ObeliskV6.Analysis.LadderBound.R m')
+        (MvPolynomial.X i) =
+      ObeliskV6.Analysis.LadderQuillen.lin ((ObeliskV6.Analysis.LadderQuillen.ev i).comp φ)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.pullPoly_C` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.pullPoly_C {m' m : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m) (c : ZMod 2) :
+    (ObeliskV6.Analysis.LadderBound.pullPoly φ : ObeliskV6.Analysis.LadderBound.R m → ObeliskV6.Analysis.LadderBound.R m')
+        ((MvPolynomial.C : ZMod 2 → MvPolynomial (Fin m) (ZMod 2)) c) =
+      (MvPolynomial.C : ZMod 2 → MvPolynomial (Fin m') (ZMod 2)) c
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_trans` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_trans {m k : ℕ} {F G H : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ObeliskV6.Analysis.LadderQuillen.Exact k (F + G)) (h' : ObeliskV6.Analysis.LadderQuillen.Exact k (G + H)) :
+    ObeliskV6.Analysis.LadderQuillen.Exact k (F + H)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_comm {m k : ℕ} {F G : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ObeliskV6.Analysis.LadderQuillen.Exact k (F + G)) : ObeliskV6.Analysis.LadderQuillen.Exact k (G + F)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.phi_natural` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.phi_natural {m' m : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m)
+    (P : ObeliskV6.Analysis.LadderBound.R m) (k : ℕ) :
+    ObeliskV6.Analysis.LadderQuillen.Exact k
+      (ObeliskV6.Analysis.LadderQuillen.pullH φ (ObeliskV6.Analysis.LadderQuillen.phi m k P) +
+        ObeliskV6.Analysis.LadderQuillen.phi m' k
+          ((ObeliskV6.Analysis.LadderBound.pullPoly φ :
+              ObeliskV6.Analysis.LadderBound.R m → ObeliskV6.Analysis.LadderBound.R m')
+            P))
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.lin_isHomogeneous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.lin_isHomogeneous {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m →+ ZMod 2) :
+    MvPolynomial.IsHomogeneous (ObeliskV6.Analysis.LadderQuillen.lin f) 1
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.pullPoly_isHomogeneous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.pullPoly_isHomogeneous {m' m : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m)
+    {P : ObeliskV6.Analysis.LadderBound.R m} {k : ℕ} (h : MvPolynomial.IsHomogeneous P k) :
+    MvPolynomial.IsHomogeneous
+      ((ObeliskV6.Analysis.LadderBound.pullPoly φ :
+          ObeliskV6.Analysis.LadderBound.R m → ObeliskV6.Analysis.LadderBound.R m')
+        P)
+      k
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.dG_eq_dB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.dG_eq_dB {m d : ℕ} (b : ObeliskV6.Analysis.LadderBound.BCochain m d) :
+    ObeliskV6.Analysis.LadderExponentTwo.dG b = ObeliskV6.Analysis.LadderBound.dB b
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cocycle_homog` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cocycle_homog {m k : ℕ} {c : ObeliskV6.Analysis.LadderBound.BCochain m k}
+    (hc : ObeliskV6.Analysis.LadderBound.CocycleB c) :
+    ObeliskV6.Analysis.LadderQuillen.Cocycle k (ObeliskV6.Analysis.LadderExponentTwo.homog c)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.exact_homog_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.exact_homog_iff {m k : ℕ} (c : ObeliskV6.Analysis.LadderBound.BCochain m (k + 1)) :
+    ObeliskV6.Analysis.LadderQuillen.Exact (k + 1) (ObeliskV6.Analysis.LadderExponentTwo.homog c) ↔
+      ObeliskV6.Analysis.LadderBound.CoboundaryB c
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.homog_pullB` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.homog_pullB {m' m k : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m)
+    (c : ObeliskV6.Analysis.LadderBound.BCochain m k) :
+    ObeliskV6.Analysis.LadderExponentTwo.homog (ObeliskV6.Analysis.LadderBound.pullB φ c) =
+      ObeliskV6.Analysis.LadderQuillen.pullH φ (ObeliskV6.Analysis.LadderExponentTwo.homog c)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cocycleB_pull` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cocycleB_pull {m' m k : ℕ}
+    (φ : ObeliskV6.Analysis.LadderBound.V m' →+ ObeliskV6.Analysis.LadderBound.V m)
+    {c : ObeliskV6.Analysis.LadderBound.BCochain m k} (hc : ObeliskV6.Analysis.LadderBound.CocycleB c) :
+    ObeliskV6.Analysis.LadderBound.CocycleB (ObeliskV6.Analysis.LadderBound.pullB φ c)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.cocycleB_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.cocycleB_add {m k : ℕ} {c c' : ObeliskV6.Analysis.LadderBound.BCochain m k}
+    (hc : ObeliskV6.Analysis.LadderBound.CocycleB c) (hc' : ObeliskV6.Analysis.LadderBound.CocycleB c') :
+    ObeliskV6.Analysis.LadderBound.CocycleB (c + c')
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.theta_spec` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.theta_spec {m k : ℕ} {c : ObeliskV6.Analysis.LadderBound.BCochain m k}
+    (hc : ObeliskV6.Analysis.LadderBound.CocycleB c) :
+    MvPolynomial.IsHomogeneous (ObeliskV6.Analysis.LadderQuillen.theta m k c) k ∧
+      ObeliskV6.Analysis.LadderQuillen.Exact k
+        (ObeliskV6.Analysis.LadderExponentTwo.homog c +
+          ObeliskV6.Analysis.LadderQuillen.phi m k (ObeliskV6.Analysis.LadderQuillen.theta m k c))
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.eq_of_exact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.eq_of_exact {m k : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K m}
+    {P P' : ObeliskV6.Analysis.LadderBound.R m} (hP : MvPolynomial.IsHomogeneous P k)
+    (hP' : MvPolynomial.IsHomogeneous P' k)
+    (h : ObeliskV6.Analysis.LadderQuillen.Exact k (F + ObeliskV6.Analysis.LadderQuillen.phi m k P))
+    (h' : ObeliskV6.Analysis.LadderQuillen.Exact k (F + ObeliskV6.Analysis.LadderQuillen.phi m k P')) : P = P'
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.quillenPolynomial` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.quillenPolynomial :
+    ObeliskV6.Analysis.LadderBound.QuillenPolynomial ObeliskV6.Analysis.LadderQuillen.theta
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.ladder_bound_proved` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.ladder_bound_proved {n d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)}
+    (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f)
+    (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) : 2 ^ n - 2 ≤ d + 1
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.ladder_reading_proved` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.ladder_reading_proved {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+    {f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+    ObeliskV6.Analysis.LadderQuillen.theta n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) =
+      ObeliskV6.Analysis.LadderBound.L n
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.ladder_unique_proved` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.ladder_unique_proved {n d : ℕ} (hd : d + 1 = 2 ^ n - 2)
+    {f f' : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)} (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f)
+    (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f) (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f)
+    (hf' : ObeliskV6.Analysis.LadderBound.CocycleQ f') (hvan' : ObeliskV6.Analysis.LadderBound.VanishesOnProper f')
+    (hnz' : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f') : ObeliskV6.Analysis.LadderBound.CoboundaryQ (f - f')
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.ladder_three_proved` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.ladder_three_proved {d : ℕ} {f : ObeliskV6.Analysis.LadderBound.QCochain 3 (d + 1)}
+    (hf : ObeliskV6.Analysis.LadderBound.CocycleQ f) (hvan : ObeliskV6.Analysis.LadderBound.VanishesOnProper f)
+    (hnz : ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f) :
+    6 ≤ d + 1 ∧
+      (d + 1 = 6 →
+        ObeliskV6.Analysis.LadderQuillen.theta 3 (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) =
+          (ObeliskV6.Analysis.LadderBound.Sq1 3 : ObeliskV6.Analysis.LadderBound.R 3 → ObeliskV6.Analysis.LadderBound.R 3)
+            ObeliskV6.Analysis.LadderBound.y3)
+  ```
+- `ObeliskV6.Analysis.LadderQuillen.ladder_exists_of_sqOne` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Analysis.LadderBound.SqOneImage`)
+
+  ```lean
+  ObeliskV6.Analysis.LadderQuillen.ladder_exists_of_sqOne
+    (hS : ObeliskV6.Analysis.LadderBound.SqOneImage ObeliskV6.Analysis.LadderQuillen.theta) {n d : ℕ} (hn : 2 ≤ n)
+    (hd : d + 1 = 2 ^ n - 2) :
+    ∃ (f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)),
+      ObeliskV6.Analysis.LadderBound.CocycleQ f ∧
+        ObeliskV6.Analysis.LadderBound.VanishesOnProper f ∧
+          ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f ∧
+            ObeliskV6.Analysis.LadderQuillen.theta n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) =
+              ObeliskV6.Analysis.LadderBound.L n
+  ```
+
+### ObeliskV6.Analysis.LadderSqOne
+`ObeliskV6/Analysis/LadderSqOne.lean`
+Definitions locked: `KZ`, `lift`, `bockH`, `cupZ`.
+- `ObeliskV6.Analysis.LadderSqOne.cast_lift` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.cast_lift {m : ℕ} (F : ObeliskV6.Analysis.LadderQuillen.K m)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) : (↑(ObeliskV6.Analysis.LadderSqOne.lift F g) : ZMod 2) = F g
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.hd_cast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.hd_cast {m : ℕ} (k : ℕ) (F : ObeliskV6.Analysis.LadderSqOne.KZ m)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    (↑(ObeliskV6.Analysis.LadderExponentTwo.hd k F g) : ZMod 2) =
+      ObeliskV6.Analysis.LadderExponentTwo.hd k (fun (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) => (↑(F g) : ZMod 2)) g
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.two_dvd_hd_lift` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.two_dvd_hd_lift {m k : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K m}
+    (hF : ObeliskV6.Analysis.LadderQuillen.Cocycle k F) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    2 ∣ ObeliskV6.Analysis.LadderExponentTwo.hd k (ObeliskV6.Analysis.LadderSqOne.lift F) g
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.val_mul_zmod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.val_mul_zmod (x y : ZMod 2) : (↑(x * y).val : ℤ) = (↑x.val : ℤ) * (↑y.val : ℤ)
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.val_add_zmod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.val_add_zmod (x y : ZMod 2) :
+    (↑(x + y).val : ℤ) = (↑x.val : ℤ) + (↑y.val : ℤ) - 2 * ((↑x.val : ℤ) * (↑y.val : ℤ))
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.cupZ_face_succ_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.cupZ_face_succ_succ {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ℤ)
+    (F : ObeliskV6.Analysis.LadderSqOne.KZ m) (i : ℕ) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderSqOne.cupZ f F (ObeliskV6.Analysis.LadderExponentTwo.face (i + 1 + 1) g) =
+      f (g 1 - g 0) * F (ObeliskV6.Analysis.LadderExponentTwo.face (i + 1) (ObeliskV6.Analysis.LadderQuillen.shift 1 g))
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.cupZ_face_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.cupZ_face_one {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ℤ)
+    (F : ObeliskV6.Analysis.LadderSqOne.KZ m) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderSqOne.cupZ f F (ObeliskV6.Analysis.LadderExponentTwo.face 1 g) =
+      f (g 2 - g 0) * F (ObeliskV6.Analysis.LadderQuillen.shift 2 g)
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.cupZ_face_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.cupZ_face_zero {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ℤ)
+    (F : ObeliskV6.Analysis.LadderSqOne.KZ m) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderSqOne.cupZ f F (ObeliskV6.Analysis.LadderExponentTwo.face 0 g) =
+      f (g 2 - g 1) * F (ObeliskV6.Analysis.LadderQuillen.shift 2 g)
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.hd_cupZ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.hd_cupZ {m : ℕ} (f : ObeliskV6.Analysis.LadderBound.V m → ℤ)
+    (F : ObeliskV6.Analysis.LadderSqOne.KZ m) (k : ℕ) (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd (k + 1) (ObeliskV6.Analysis.LadderSqOne.cupZ f F) g =
+      (f (g 1 - g 0) + f (g 2 - g 1) - f (g 2 - g 0)) * F (ObeliskV6.Analysis.LadderQuillen.shift 2 g) -
+        f (g 1 - g 0) * ObeliskV6.Analysis.LadderExponentTwo.hd k F (ObeliskV6.Analysis.LadderQuillen.shift 1 g)
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.lift_cup1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.lift_cup1 {m : ℕ} (a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+    (F : ObeliskV6.Analysis.LadderQuillen.K m) :
+    ObeliskV6.Analysis.LadderSqOne.lift (ObeliskV6.Analysis.LadderQuillen.cup1 a F) =
+      ObeliskV6.Analysis.LadderSqOne.cupZ (fun (v : ObeliskV6.Analysis.LadderBound.V m) => (↑(a v).val : ℤ))
+        (ObeliskV6.Analysis.LadderSqOne.lift F)
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.bit_hom` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.bit_hom {m : ℕ} (a : ObeliskV6.Analysis.LadderBound.V m →+ ZMod 2)
+    (v w : ObeliskV6.Analysis.LadderBound.V m) :
+    (↑((a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) v).val : ℤ) +
+          (↑((a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) w).val : ℤ) -
+        (↑((a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) (v + w)).val : ℤ) =
+      2 *
+        ((↑((a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) v).val : ℤ) *
+          (↑((a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) w).val : ℤ))
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.bockH_cup1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.bockH_cup1 {m : ℕ} (a : ObeliskV6.Analysis.LadderBound.V m →+ ZMod 2) {k : ℕ}
+    {F : ObeliskV6.Analysis.LadderQuillen.K m} (hF : ObeliskV6.Analysis.LadderQuillen.Cocycle k F)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderSqOne.bockH (k + 1)
+        (ObeliskV6.Analysis.LadderQuillen.cup1 (⇑a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) F) g =
+      ObeliskV6.Analysis.LadderQuillen.cup1 (⇑a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+          (ObeliskV6.Analysis.LadderQuillen.cup1 (⇑a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2) F) g +
+        ObeliskV6.Analysis.LadderQuillen.cup1 (⇑a : ObeliskV6.Analysis.LadderBound.V m → ZMod 2)
+          (ObeliskV6.Analysis.LadderSqOne.bockH k F) g
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.hd_lin` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.hd_lin {m : ℕ} (k : ℕ) (A B C : ObeliskV6.Analysis.LadderSqOne.KZ m)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd k (fun (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) => A g + B g - 2 * C g)
+        g =
+      ObeliskV6.Analysis.LadderExponentTwo.hd k A g + ObeliskV6.Analysis.LadderExponentTwo.hd k B g -
+        2 * ObeliskV6.Analysis.LadderExponentTwo.hd k C g
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.local_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.local_mul {m k : ℕ} {F F' : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ObeliskV6.Analysis.LadderExponentTwo.Local k F) (h' : ObeliskV6.Analysis.LadderExponentTwo.Local k F') :
+    ObeliskV6.Analysis.LadderExponentTwo.Local k fun (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) => F g * F' g
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.invariant_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.invariant_mul {m : ℕ} {F F' : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ObeliskV6.Analysis.LadderExponentTwo.Invariant F) (h' : ObeliskV6.Analysis.LadderExponentTwo.Invariant F') :
+    ObeliskV6.Analysis.LadderExponentTwo.Invariant fun (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) => F g * F' g
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.bockH_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.bockH_add {m k : ℕ} {F F' : ObeliskV6.Analysis.LadderQuillen.K m}
+    (hl : ObeliskV6.Analysis.LadderExponentTwo.Local k F) (hi : ObeliskV6.Analysis.LadderExponentTwo.Invariant F)
+    (hc : ObeliskV6.Analysis.LadderQuillen.Cocycle k F) (hl' : ObeliskV6.Analysis.LadderExponentTwo.Local k F')
+    (hi' : ObeliskV6.Analysis.LadderExponentTwo.Invariant F') (hc' : ObeliskV6.Analysis.LadderQuillen.Cocycle k F') :
+    ObeliskV6.Analysis.LadderQuillen.Exact (k + 1)
+      (ObeliskV6.Analysis.LadderSqOne.bockH k (F + F') + ObeliskV6.Analysis.LadderSqOne.bockH k F +
+        ObeliskV6.Analysis.LadderSqOne.bockH k F')
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.local_hd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.local_hd.{u_1} {m k : ℕ} {A : Type u_1} [CommRing A]
+    {E : (ℕ → ObeliskV6.Analysis.LadderBound.V m) → A} (h : ObeliskV6.Analysis.LadderExponentTwo.Local k E) :
+    ObeliskV6.Analysis.LadderExponentTwo.Local (k + 1) (ObeliskV6.Analysis.LadderExponentTwo.hd k E)
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.invariant_hd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.invariant_hd.{u_1} {m k : ℕ} {A : Type u_1} [CommRing A]
+    {E : (ℕ → ObeliskV6.Analysis.LadderBound.V m) → A} (h : ObeliskV6.Analysis.LadderExponentTwo.Invariant E) :
+    ObeliskV6.Analysis.LadderExponentTwo.Invariant (ObeliskV6.Analysis.LadderExponentTwo.hd k E)
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.hd_hd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.hd_hd {m k : ℕ} {E : ObeliskV6.Analysis.LadderSqOne.KZ m}
+    (hl : ObeliskV6.Analysis.LadderExponentTwo.Local k E) (hi : ObeliskV6.Analysis.LadderExponentTwo.Invariant E)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) :
+    ObeliskV6.Analysis.LadderExponentTwo.hd (k + 1) (ObeliskV6.Analysis.LadderExponentTwo.hd k E) g = 0
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.bockH_exact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.bockH_exact {m k : ℕ} {F : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ObeliskV6.Analysis.LadderQuillen.Exact (k + 1) F) :
+    ObeliskV6.Analysis.LadderQuillen.Exact (k + 2) (ObeliskV6.Analysis.LadderSqOne.bockH (k + 1) F)
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.bockH_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.bockH_zero {m : ℕ} (k : ℕ) : ObeliskV6.Analysis.LadderSqOne.bockH k 0 = 0
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.bockH_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.bockH_congr {m k : ℕ} {F F' : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ∀ (g : ℕ → ObeliskV6.Analysis.LadderBound.V m), F g = F' g) :
+    ObeliskV6.Analysis.LadderSqOne.bockH k F = ObeliskV6.Analysis.LadderSqOne.bockH k F'
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.bockH_resp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.bockH_resp {m k : ℕ} {F G : ObeliskV6.Analysis.LadderQuillen.K m}
+    (hl : ObeliskV6.Analysis.LadderExponentTwo.Local (k + 1) F) (hi : ObeliskV6.Analysis.LadderExponentTwo.Invariant F)
+    (hc : ObeliskV6.Analysis.LadderQuillen.Cocycle (k + 1) F) (hl' : ObeliskV6.Analysis.LadderExponentTwo.Local (k + 1) G)
+    (hi' : ObeliskV6.Analysis.LadderExponentTwo.Invariant G) (hc' : ObeliskV6.Analysis.LadderQuillen.Cocycle (k + 1) G)
+    (h : ObeliskV6.Analysis.LadderQuillen.Exact (k + 1) (F + G)) :
+    ObeliskV6.Analysis.LadderQuillen.Exact (k + 2)
+      (ObeliskV6.Analysis.LadderSqOne.bockH (k + 1) F + ObeliskV6.Analysis.LadderSqOne.bockH (k + 1) G)
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.constantCoeff_Sq1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.constantCoeff_Sq1 {m : ℕ} (p : ObeliskV6.Analysis.LadderBound.R m) :
+    (MvPolynomial.constantCoeff : MvPolynomial (Fin m) (ZMod 2) → ZMod 2)
+        ((ObeliskV6.Analysis.LadderBound.Sq1 m : ObeliskV6.Analysis.LadderBound.R m → ObeliskV6.Analysis.LadderBound.R m)
+          p) =
+      0
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.bockH_const` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.bockH_const {m : ℕ} (k : ℕ) {F : ObeliskV6.Analysis.LadderQuillen.K m}
+    (h : ∀ (g : ℕ → ObeliskV6.Analysis.LadderBound.V m), F g = if k = 0 then F fun (x : ℕ) => 0 else 0)
+    (g : ℕ → ObeliskV6.Analysis.LadderBound.V m) : ObeliskV6.Analysis.LadderSqOne.bockH k F g = 0
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.bockH_phi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.bockH_phi {m : ℕ} (P : ObeliskV6.Analysis.LadderBound.R m) (k : ℕ) :
+    ObeliskV6.Analysis.LadderQuillen.Exact (k + 1)
+      (ObeliskV6.Analysis.LadderSqOne.bockH k (ObeliskV6.Analysis.LadderQuillen.phi m k P) +
+        ObeliskV6.Analysis.LadderQuillen.phi m (k + 1)
+          ((ObeliskV6.Analysis.LadderBound.Sq1 m :
+              ObeliskV6.Analysis.LadderBound.R m → ObeliskV6.Analysis.LadderBound.R m)
+            P))
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.homog_inhom_phi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.homog_inhom_phi {m k : ℕ} (P : ObeliskV6.Analysis.LadderBound.R m) :
+    ObeliskV6.Analysis.LadderExponentTwo.homog
+        (ObeliskV6.Analysis.LadderExponentTwo.inhom k (ObeliskV6.Analysis.LadderQuillen.phi m k P)) =
+      ObeliskV6.Analysis.LadderQuillen.phi m k P
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.cocycleB_inhom` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.cocycleB_inhom {m k : ℕ} (P : ObeliskV6.Analysis.LadderBound.R m) :
+    ObeliskV6.Analysis.LadderBound.CocycleB
+      (ObeliskV6.Analysis.LadderExponentTwo.inhom k (ObeliskV6.Analysis.LadderQuillen.phi m k P))
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.theta_inhom` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.theta_inhom {m k : ℕ} {P : ObeliskV6.Analysis.LadderBound.R m}
+    (hP : MvPolynomial.IsHomogeneous P k) :
+    ObeliskV6.Analysis.LadderQuillen.theta m k
+        (ObeliskV6.Analysis.LadderExponentTwo.inhom k (ObeliskV6.Analysis.LadderQuillen.phi m k P)) =
+      P
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.sqOneImage` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.sqOneImage :
+    ObeliskV6.Analysis.LadderBound.SqOneImage ObeliskV6.Analysis.LadderQuillen.theta
+  ```
+- `ObeliskV6.Analysis.LadderSqOne.ladder_exists_proved` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.LadderSqOne.ladder_exists_proved {n d : ℕ} (hn : 2 ≤ n) (hd : d + 1 = 2 ^ n - 2) :
+    ∃ (f : ObeliskV6.Analysis.LadderBound.QCochain n (d + 1)),
+      ObeliskV6.Analysis.LadderBound.CocycleQ f ∧
+        ObeliskV6.Analysis.LadderBound.VanishesOnProper f ∧
+          ¬ObeliskV6.Analysis.LadderBound.CoboundaryQ f ∧
+            ObeliskV6.Analysis.LadderQuillen.theta n (d + 2) (ObeliskV6.Analysis.LadderBound.bock f) =
+              ObeliskV6.Analysis.LadderBound.L n
+  ```
+
+### ObeliskV6.Analysis.KrylovPBHFive
+`ObeliskV6/Analysis/KrylovPBHFive.lean`
+Definitions locked: `sheetLEFiveEqs`, `sheetLITFiveEqs`.
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_0_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_0_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 0 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_1_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_1_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 1 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_1_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_1_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 1 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_2_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_2_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 2 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_2_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_2_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 2 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_2_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_2_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 2 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_3_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_3_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 3 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_3_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_3_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 3 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_3_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_3_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 3 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_3_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_3_3 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 3 3 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_4_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_4_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 4 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_4_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_4_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 4 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_4_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_4_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 4 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_4_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_4_3 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 4 3 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_4_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_cell_4_4 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLEFiveEqs lam x) :
+    lam *
+          (17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                                2677441583261970 * lam ^ 10 +
+                              17561389182927240 * lam ^ 9 +
+                            83787731424946710 * lam ^ 8 +
+                          294593010997149011 * lam ^ 7 +
+                        764377435780053732 * lam ^ 6 +
+                      1450239782938212696 * lam ^ 5 +
+                    1969549732178820301 * lam ^ 4 +
+                  1843215481945482896 * lam ^ 3 +
+                1112891500828295360 * lam ^ 2 +
+              383010401555323904 * lam +
+            55700514479554560) *
+        x 4 4 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_five_eigenvalue` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_five_eigenvalue (lam : ℂ) (hlam : lam ≠ 0)
+    (h :
+      Obelisk.Readings.ConeJointPBH.HasSheetEig ObeliskV6.Analysis.KrylovPBH.ratHomComplex 5 lam
+        (Obelisk.Readings.ConeReductions.sheetLEKernel 5)) :
+    17722081125 * lam ^ 14 + 902194580700 * lam ^ 13 + 20826877216950 * lam ^ 12 + 288589323979845 * lam ^ 11 +
+                            2677441583261970 * lam ^ 10 +
+                          17561389182927240 * lam ^ 9 +
+                        83787731424946710 * lam ^ 8 +
+                      294593010997149011 * lam ^ 7 +
+                    764377435780053732 * lam ^ 6 +
+                  1450239782938212696 * lam ^ 5 +
+                1969549732178820301 * lam ^ 4 +
+              1843215481945482896 * lam ^ 3 +
+            1112891500828295360 * lam ^ 2 +
+          383010401555323904 * lam +
+        55700514479554560 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_0_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_0_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 0 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_1_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_1_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 1 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_1_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_1_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 1 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_2_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_2_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 2 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_2_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_2_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 2 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_2_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_2_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 2 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_3_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_3_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 3 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_3_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_3_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 3 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_3_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_3_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 3 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_3_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_3_3 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 3 3 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_4_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_4_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 4 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_4_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_4_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 4 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_4_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_4_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 4 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_4_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_4_3 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 4 3 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_4_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_cell_4_4 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITFiveEqs lam x) :
+    lam *
+          (496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 +
+                                72075117770 * lam ^ 10 +
+                              467983557240 * lam ^ 9 +
+                            2210331370360 * lam ^ 8 +
+                          7694029003679 * lam ^ 7 +
+                        19770298302558 * lam ^ 6 +
+                      37165021137724 * lam ^ 5 +
+                    50048195548269 * lam ^ 4 +
+                  46493854501824 * lam ^ 3 +
+                27900299052480 * lam ^ 2 +
+              9549217038336 * lam +
+            1376988119040) *
+        x 4 4 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_eigenvalue` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_five_eigenvalue (lam : ℂ) (hlam : lam ≠ 0)
+    (h :
+      Obelisk.Readings.ConeJointPBH.HasSheetEig ObeliskV6.Analysis.KrylovPBH.ratHomComplex 5 lam
+        (Obelisk.Readings.ConeReductions.sheetLITKernel 5)) :
+    496125 * lam ^ 14 + 25017300 * lam ^ 13 + 571930800 * lam ^ 12 + 7846984995 * lam ^ 11 + 72075117770 * lam ^ 10 +
+                          467983557240 * lam ^ 9 +
+                        2210331370360 * lam ^ 8 +
+                      7694029003679 * lam ^ 7 +
+                    19770298302558 * lam ^ 6 +
+                  37165021137724 * lam ^ 5 +
+                50048195548269 * lam ^ 4 +
+              46493854501824 * lam ^ 3 +
+            27900299052480 * lam ^ 2 +
+          9549217038336 * lam +
+        1376988119040 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetsDisjoint_five` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetsDisjoint_five : ObeliskV6.Analysis.KrylovPBH.SheetsDisjoint 5
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_five` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_five (v : Obelisk.Readings.ProductChannel.Vec)
+    (hblind :
+      ∀ (k m : ℕ),
+        m < 5 →
+          Obelisk.Readings.ProductChannel.finePooled 5
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true 5) k v) m =
+            0)
+    (s : Obelisk.Readings.ProductChannel.Side) (i j : ℕ) : Obelisk.Readings.ProductChannel.validSite 5 s i j → v s i j = 0
+  ```
+
+### ObeliskV6.Analysis.KrylovPBHSix
+`ObeliskV6/Analysis/KrylovPBHSix.lean`
+Definitions locked: `sheetLESixEqs`, `sheetLITSixEqs`.
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_0_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_0_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 0 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_1_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_1_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 1 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_1_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_1_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 1 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_2_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_2_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 2 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_2_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_2_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 2 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_2_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_2_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 2 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_3_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_3_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 3 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_3_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_3_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 3 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_3_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_3_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 3 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_3_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_3_3 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 3 3 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_4_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_4_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 4 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_4_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_4_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 4 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_4_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_4_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 4 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_4_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_4_3 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 4 3 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_4_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_4_4 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 4 4 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 5 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 5 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 5 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_3 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 5 3 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_4 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 5 4 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_cell_5_5 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLESixEqs lam x) :
+    lam *
+          (951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                              50450382726286282740 * lam ^ 17 +
+                                            745163217102347962380 * lam ^ 16 +
+                                          8135919966243846116655 * lam ^ 15 +
+                                        68069922071597738743815 * lam ^ 14 +
+                                      446410678022710647876882 * lam ^ 13 +
+                                    2327796426667004613695466 * lam ^ 12 +
+                                  9732623524766303603314824 * lam ^ 11 +
+                                32751729968736350398119804 * lam ^ 10 +
+                              88687882540591224406819380 * lam ^ 9 +
+                            192459889178349939279796041 * lam ^ 8 +
+                          331942770060134387946047679 * lam ^ 7 +
+                        449019813034009171875904119 * lam ^ 6 +
+                      467026545739086294446022569 * lam ^ 5 +
+                    362761641515436664161177768 * lam ^ 4 +
+                  201379054310931454810441280 * lam ^ 3 +
+                74465705985605263187547648 * lam ^ 2 +
+              16151017258499831287193600 * lam +
+            1519338473211674994278400) *
+        x 5 5 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLE_six_eigenvalue` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLE_six_eigenvalue (lam : ℂ) (hlam : lam ≠ 0)
+    (h :
+      Obelisk.Readings.ConeJointPBH.HasSheetEig ObeliskV6.Analysis.KrylovPBH.ratHomComplex 6 lam
+        (Obelisk.Readings.ConeReductions.sheetLEKernel 6)) :
+    951386295754125 * lam ^ 20 + 69565420859613525 * lam ^ 19 + 2377263587148172800 * lam ^ 18 +
+                                          50450382726286282740 * lam ^ 17 +
+                                        745163217102347962380 * lam ^ 16 +
+                                      8135919966243846116655 * lam ^ 15 +
+                                    68069922071597738743815 * lam ^ 14 +
+                                  446410678022710647876882 * lam ^ 13 +
+                                2327796426667004613695466 * lam ^ 12 +
+                              9732623524766303603314824 * lam ^ 11 +
+                            32751729968736350398119804 * lam ^ 10 +
+                          88687882540591224406819380 * lam ^ 9 +
+                        192459889178349939279796041 * lam ^ 8 +
+                      331942770060134387946047679 * lam ^ 7 +
+                    449019813034009171875904119 * lam ^ 6 +
+                  467026545739086294446022569 * lam ^ 5 +
+                362761641515436664161177768 * lam ^ 4 +
+              201379054310931454810441280 * lam ^ 3 +
+            74465705985605263187547648 * lam ^ 2 +
+          16151017258499831287193600 * lam +
+        1519338473211674994278400 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_0_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_0_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 0 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_1_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_1_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 1 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_1_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_1_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 1 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_2_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_2_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 2 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_2_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_2_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 2 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_2_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_2_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 2 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_3_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_3_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 3 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_3_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_3_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 3 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_3_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_3_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 3 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_3_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_3_3 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 3 3 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_4_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_4_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 4 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_4_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_4_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 4 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_4_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_4_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 4 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_4_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_4_3 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 4 3 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_4_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_4_4 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 4 4 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_0 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 5 0 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_1 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 5 1 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_2 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 5 2 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_3 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 5 3 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_4 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 5 4 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_cell_5_5 (lam : ℂ) (x : ℕ → ℕ → ℂ)
+    (h : ObeliskV6.Analysis.KrylovPBH.sheetLITSixEqs lam x) :
+    lam *
+          (343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                            271380204633720 * lam ^ 16 +
+                                          2970143820811335 * lam ^ 15 +
+                                        24915770097703555 * lam ^ 14 +
+                                      163878968768554722 * lam ^ 13 +
+                                    857326530375813874 * lam ^ 12 +
+                                  3597610772911242872 * lam ^ 11 +
+                                12156435627162187372 * lam ^ 10 +
+                              33072894203874544712 * lam ^ 9 +
+                            72158416826359630233 * lam ^ 8 +
+                          125233667696592602819 * lam ^ 7 +
+                        170645252729787225723 * lam ^ 6 +
+                      179023215075842501793 * lam ^ 5 +
+                    140483466474044547288 * lam ^ 4 +
+                  78937672511911838400 * lam ^ 3 +
+                29607110157084221952 * lam ^ 2 +
+              6523908962411888640 * lam +
+            622743098112737280) *
+        x 5 5 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_eigenvalue` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetLIT_six_eigenvalue (lam : ℂ) (hlam : lam ≠ 0)
+    (h :
+      Obelisk.Readings.ConeJointPBH.HasSheetEig ObeliskV6.Analysis.KrylovPBH.ratHomComplex 6 lam
+        (Obelisk.Readings.ConeReductions.sheetLITKernel 6)) :
+    343814625 * lam ^ 20 + 25182213525 * lam ^ 19 + 862140358800 * lam ^ 18 + 18333185914260 * lam ^ 17 +
+                                        271380204633720 * lam ^ 16 +
+                                      2970143820811335 * lam ^ 15 +
+                                    24915770097703555 * lam ^ 14 +
+                                  163878968768554722 * lam ^ 13 +
+                                857326530375813874 * lam ^ 12 +
+                              3597610772911242872 * lam ^ 11 +
+                            12156435627162187372 * lam ^ 10 +
+                          33072894203874544712 * lam ^ 9 +
+                        72158416826359630233 * lam ^ 8 +
+                      125233667696592602819 * lam ^ 7 +
+                    170645252729787225723 * lam ^ 6 +
+                  179023215075842501793 * lam ^ 5 +
+                140483466474044547288 * lam ^ 4 +
+              78937672511911838400 * lam ^ 3 +
+            29607110157084221952 * lam ^ 2 +
+          6523908962411888640 * lam +
+        622743098112737280 =
+      0
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.sheetsDisjoint_six` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.sheetsDisjoint_six : ObeliskV6.Analysis.KrylovPBH.SheetsDisjoint 6
+  ```
+- `ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_six` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.KrylovPBH.cone_blind_over_time_eq_zero_six (v : Obelisk.Readings.ProductChannel.Vec)
+    (hblind :
+      ∀ (k m : ℕ),
+        m < 6 →
+          Obelisk.Readings.ProductChannel.finePooled 6
+              (Obelisk.Readings.ProductChannel.iterOp (Obelisk.Readings.ProductChannel.L0 true 6) k v) m =
+            0)
+    (s : Obelisk.Readings.ProductChannel.Side) (i j : ℕ) : Obelisk.Readings.ProductChannel.validSite 6 s i j → v s i j = 0
+  ```
+
+### ObeliskV6.Analysis.Information.MemoryBisector
+`ObeliskV6/Analysis/Information/MemoryBisector.lean`
+Definitions locked: `BisectorContact`, `Mirror`.
+- `ObeliskV6.Analysis.Information.MemoryBisector.pin` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisector.pin (β w w' : ℂ) (hβ : β.im ≠ 0) (h1 : w.re = 1) (h2 : (β * w).re = 1)
+    (h1' : w'.re = 1) (h2' : (β * w').re = 1) : w = w'
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisector.threshold_alg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisector.threshold_alg (a : ℝ) (ρ η N : ℂ) (hρ : (Complex.normSq : ℂ → ℝ) ρ = 1)
+    (hη : (Complex.normSq : ℂ → ℝ) η = 1) (hρi : ρ.im ≠ 0) (h1 : N.re = 1) (h2 : (ρ * N).re = 1)
+    (h3 : ((↑a : ℂ) * η * N).re = 1) : a ^ 2 * (1 + (ρ * (starRingEnd ℂ : ℂ → ℂ) (η ^ 2)).re) = 1 + ρ.re
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisector.contB_mirror` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisector.contB_mirror {k : ℕ} {v p : ZMod k → ℂ} {c : ZMod k} {a : ℝ} {η : ℂ}
+    (h : ObeliskV6.Analysis.Information.MemoryBisector.BisectorContact v p c a (η ^ 2))
+    (hm : ObeliskV6.Analysis.Information.MemoryBisector.Mirror v c η) (hη : (Complex.normSq : ℂ → ℝ) η = 1) (i : ZMod k) :
+    ((↑a : ℂ) * η * ((starRingEnd ℂ : ℂ → ℂ) (p i) * v i)).re = 1
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisector.contA_mirror` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisector.contA_mirror {k : ℕ} {v p : ZMod k → ℂ} {c : ZMod k} {a : ℝ} {η : ℂ}
+    (h : ObeliskV6.Analysis.Information.MemoryBisector.BisectorContact v p c a (η ^ 2))
+    (hm : ObeliskV6.Analysis.Information.MemoryBisector.Mirror v c η) (i : ZMod k) :
+    ((↑a : ℂ) * (starRingEnd ℂ : ℂ → ℂ) η * ((starRingEnd ℂ : ℂ → ℂ) (p i) * v (i + 1))).re = 1
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisector.bisector_regular` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisector.bisector_regular {k : ℕ} {v p : ZMod k → ℂ} {c : ZMod k} {a : ℝ} {η : ℂ}
+    [NeZero k] (h : ObeliskV6.Analysis.Information.MemoryBisector.BisectorContact v p c a (η ^ 2))
+    (hm : ObeliskV6.Analysis.Information.MemoryBisector.Mirror v c η) (ha : a ≠ 0) (hη : (Complex.normSq : ℂ → ℝ) η = 1)
+    (hηi : η.im ≠ 0) (ccw : ∀ (i : ZMod k), 0 < ((starRingEnd ℂ : ℂ → ℂ) (v i) * v (i + 1)).im) :
+    ∃ (ρ : ℂ),
+      (∀ (i : ZMod k), v (i + 1) = ρ * v i) ∧
+        ρ ^ k = 1 ∧ (Complex.normSq : ℂ → ℝ) ρ = 1 ∧ a ^ 2 * (1 + (ρ * (starRingEnd ℂ : ℂ → ℂ) (η ^ 2)).re) = 1 + ρ.re
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisector.bisector_index` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisector.bisector_index {k : ℕ} {v p : ZMod k → ℂ} {c : ZMod k} {a : ℝ} {η : ℂ}
+    [NeZero k] (h : ObeliskV6.Analysis.Information.MemoryBisector.BisectorContact v p c a (η ^ 2))
+    (hm : ObeliskV6.Analysis.Information.MemoryBisector.Mirror v c η) (ha : a ≠ 0) (hη : (Complex.normSq : ℂ → ℝ) η = 1)
+    (hηi : η.im ≠ 0) (ccw : ∀ (i : ZMod k), 0 < ((starRingEnd ℂ : ℂ → ℂ) (v i) * v (i + 1)).im) :
+    ∃ (ρ : ℂ),
+      (∀ (i : ZMod k), v (i + 1) = ρ * v i) ∧
+        ρ ^ k = 1 ∧
+          2 * a ^ 2 * (1 + (η ^ 2).re) * (1 + (ρ * (starRingEnd ℂ : ℂ → ℂ) (η ^ 2)).re) =
+            2 * (1 + ρ.re) * (1 + (η ^ 2).re)
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisector.mirror_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisector.mirror_step {k : ℕ} {v p : ZMod k → ℂ} {c : ZMod k} {a : ℝ} {η : ℂ}
+    (h : ObeliskV6.Analysis.Information.MemoryBisector.BisectorContact v p c a (η ^ 2)) (ha : a ≠ 0)
+    (hη : (Complex.normSq : ℂ → ℝ) η = 1) (hηi : η.im ≠ 0) (hv : ∀ (j : ZMod k), v j ≠ 0) (i : ZMod k)
+    (hi : v (c + 1 - i) = η * (starRingEnd ℂ : ℂ → ℂ) (v i)) :
+    v (c + 1 - (i + 1)) = η * (starRingEnd ℂ : ℂ → ℂ) (v (i + 1))
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisector.mirror_of_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisector.mirror_of_one {k : ℕ} {v p : ZMod k → ℂ} {c : ZMod k} {a : ℝ} {η : ℂ}
+    [NeZero k] (h : ObeliskV6.Analysis.Information.MemoryBisector.BisectorContact v p c a (η ^ 2)) (ha : a ≠ 0)
+    (hη : (Complex.normSq : ℂ → ℝ) η = 1) (hηi : η.im ≠ 0) (hv : ∀ (j : ZMod k), v j ≠ 0) (j₀ : ZMod k)
+    (h₀ : v (c + 1 - j₀) = η * (starRingEnd ℂ : ℂ → ℂ) (v j₀)) :
+    ObeliskV6.Analysis.Information.MemoryBisector.Mirror v c η
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisector.bisector_regular_of_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisector.bisector_regular_of_one {k : ℕ} {v p : ZMod k → ℂ} {c : ZMod k} {a : ℝ}
+    {η : ℂ} [NeZero k] (h : ObeliskV6.Analysis.Information.MemoryBisector.BisectorContact v p c a (η ^ 2)) (ha : a ≠ 0)
+    (hη : (Complex.normSq : ℂ → ℝ) η = 1) (hηi : η.im ≠ 0)
+    (ccw : ∀ (i : ZMod k), 0 < ((starRingEnd ℂ : ℂ → ℂ) (v i) * v (i + 1)).im) (j₀ : ZMod k)
+    (h₀ : v (c + 1 - j₀) = η * (starRingEnd ℂ : ℂ → ℂ) (v j₀)) :
+    ∃ (ρ : ℂ),
+      (∀ (i : ZMod k), v (i + 1) = ρ * v i) ∧
+        ρ ^ k = 1 ∧ (Complex.normSq : ℂ → ℝ) ρ = 1 ∧ a ^ 2 * (1 + (ρ * (starRingEnd ℂ : ℂ → ℂ) (η ^ 2)).re) = 1 + ρ.re
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisector.threshold_cos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisector.threshold_cos (a φ ψ : ℝ) :
+    a ^ 2 * (1 + Real.cos (φ - 2 * ψ)) = 1 + Real.cos φ ↔ a ^ 2 * Real.cos (φ / 2 - ψ) ^ 2 = Real.cos (φ / 2) ^ 2
+  ```
+
+### ObeliskV6.Analysis.Information.MemoryShift
+`ObeliskV6/Analysis/Information/MemoryShift.lean`
+- `ObeliskV6.Analysis.Information.MemoryShift.angles_mem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryShift.angles_mem (k m : ℝ) (hk : 3 ≤ k) (hkm : k ≤ m) :
+    Real.pi / k - Real.pi / m ∈ Set.Icc 0 Real.pi ∧ Real.pi / m ∈ Set.Icc 0 Real.pi
+  ```
+- `ObeliskV6.Analysis.Information.MemoryShift.cos_le_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryShift.cos_le_iff (k m : ℝ) (hk : 3 ≤ k) (hkm : k ≤ m) :
+    Real.cos (Real.pi / k - Real.pi / m) ≤ Real.cos (Real.pi / m) ↔ 2 * k ≤ m
+  ```
+- `ObeliskV6.Analysis.Information.MemoryShift.bisector_ge_index_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryShift.bisector_ge_index_iff (k m : ℝ) (hk : 3 ≤ k) (hkm : k ≤ m) :
+    Real.cos (Real.pi / k) / Real.cos (Real.pi / m) ≤ Real.cos (Real.pi / k) / Real.cos (Real.pi / k - Real.pi / m) ↔
+      2 * k ≤ m
+  ```
+- `ObeliskV6.Analysis.Information.MemoryShift.thresholds_eq_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryShift.thresholds_eq_iff (k m : ℝ) (hk : 3 ≤ k) (hkm : k ≤ m) :
+    Real.cos (Real.pi / k - Real.pi / m) = Real.cos (Real.pi / m) ↔ m = 2 * k
+  ```
+
+### ObeliskV6.Analysis.Information.MemoryExtremal
+`ObeliskV6/Analysis/Information/MemoryExtremal.lean`
+Definitions locked: `Stoch`, `Carries`, `Z`, `C`, `E`.
+- `ObeliskV6.Analysis.Information.MemoryExtremal.isClosed_stoch` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.isClosed_stoch.{u_1} {k : ℕ} (ι : Type u_1) [Finite ι] :
+    IsClosed {P : ι → Fin k → ℝ | ObeliskV6.Analysis.Information.MemoryExtremal.Stoch P}
+  ```
+- `ObeliskV6.Analysis.Information.MemoryExtremal.isCompact_stoch` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.isCompact_stoch.{u_1} {k : ℕ} (ι : Type u_1) [Finite ι] :
+    IsCompact {P : ι → Fin k → ℝ | ObeliskV6.Analysis.Information.MemoryExtremal.Stoch P}
+  ```
+- `ObeliskV6.Analysis.Information.MemoryExtremal.isClosed_E` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.isClosed_E {k n : ℕ} (d : Fin n → ℂ) (S T : ℂ → ℂ) (hS : Continuous S)
+    (hT : Continuous T) : IsClosed (ObeliskV6.Analysis.Information.MemoryExtremal.E d S T)
+  ```
+- `ObeliskV6.Analysis.Information.MemoryExtremal.carries_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.carries_iff {k n : ℕ} (K : Set ℂ) (d : Fin n → ℂ) (S T : ℂ → ℂ) (a : ℝ) :
+    ObeliskV6.Analysis.Information.MemoryExtremal.Carries K d S T a ↔
+      ∃ z ∈ ObeliskV6.Analysis.Information.MemoryExtremal.C K,
+        (a, z) ∈ ObeliskV6.Analysis.Information.MemoryExtremal.E d S T
+  ```
+- `ObeliskV6.Analysis.Information.MemoryExtremal.isClosed_carries` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.isClosed_carries {k n : ℕ} (K : Set ℂ) (hK : IsCompact K) (d : Fin n → ℂ)
+    (S T : ℂ → ℂ) (hS : Continuous S) (hT : Continuous T) :
+    IsClosed {a : ℝ | ObeliskV6.Analysis.Information.MemoryExtremal.Carries K d S T a}
+  ```
+- `ObeliskV6.Analysis.Information.MemoryExtremal.carries_le_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.carries_le_one {k n : ℕ} (K : Set ℂ) (d : Fin n → ℂ) (S T : ℂ → ℂ)
+    (hS : ∀ (z : ℂ), ‖S z‖ = ‖z‖) (i₀ : Fin n) (hd : d i₀ ≠ 0) (a : ℝ) (ha : 0 ≤ a)
+    (h : ObeliskV6.Analysis.Information.MemoryExtremal.Carries K d S T a) : a ≤ 1
+  ```
+- `ObeliskV6.Analysis.Information.MemoryExtremal.exists_extremal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.exists_extremal {k n : ℕ} (K : Set ℂ) (hK : IsCompact K) (d : Fin n → ℂ)
+    (S T : ℂ → ℂ) (hS : Continuous S) (hT : Continuous T) (hSn : ∀ (z : ℂ), ‖S z‖ = ‖z‖) (i₀ : Fin n) (hd : d i₀ ≠ 0)
+    (a₀ : ℝ) (ha₀ : 0 ≤ a₀) (h₀ : ObeliskV6.Analysis.Information.MemoryExtremal.Carries K d S T a₀) :
+    ∃ (a : ℝ),
+      0 ≤ a ∧
+        a ≤ 1 ∧
+          ObeliskV6.Analysis.Information.MemoryExtremal.Carries K d S T a ∧
+            ∀ (b : ℝ), 0 ≤ b → ObeliskV6.Analysis.Information.MemoryExtremal.Carries K d S T b → b ≤ a
+  ```
+- `ObeliskV6.Analysis.Information.MemoryExtremal.memory_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.memory_pair {k n : ℕ} (K : Set ℂ) (hK : IsCompact K) (d : Fin n → ℂ)
+    (ω : ℂ) (i₀ : Fin n) (hd : d i₀ ≠ 0) (a₀ : ℝ) (ha₀ : 0 ≤ a₀)
+    (h₀ :
+      ObeliskV6.Analysis.Information.MemoryExtremal.Carries K d (fun (v : ℂ) => (starRingEnd ℂ : ℂ → ℂ) v)
+        (fun (v : ℂ) => ω * (starRingEnd ℂ : ℂ → ℂ) v) a₀) :
+    ∃ (a : ℝ),
+      0 ≤ a ∧
+        a ≤ 1 ∧
+          ObeliskV6.Analysis.Information.MemoryExtremal.Carries K d (fun (v : ℂ) => (starRingEnd ℂ : ℂ → ℂ) v)
+              (fun (v : ℂ) => ω * (starRingEnd ℂ : ℂ → ℂ) v) a ∧
+            ∀ (b : ℝ),
+              0 ≤ b →
+                ObeliskV6.Analysis.Information.MemoryExtremal.Carries K d (fun (v : ℂ) => (starRingEnd ℂ : ℂ → ℂ) v)
+                    (fun (v : ℂ) => ω * (starRingEnd ℂ : ℂ → ℂ) v) b →
+                  b ≤ a
+  ```
+- `ObeliskV6.Analysis.Information.MemoryExtremal.stoch_mix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.stoch_mix.{u_1} {k : ℕ} {ι : Type u_1} (P R : ι → Fin k → ℝ)
+    (hP : ObeliskV6.Analysis.Information.MemoryExtremal.Stoch P)
+    (hR : ObeliskV6.Analysis.Information.MemoryExtremal.Stoch R) (t : ι → ℝ) (ht0 : ∀ (j : ι), 0 ≤ t j)
+    (ht1 : ∀ (j : ι), t j ≤ 1) :
+    ObeliskV6.Analysis.Information.MemoryExtremal.Stoch fun (j : ι) (l : Fin k) => t j * P j l + (1 - t j) * R j l
+  ```
+- `ObeliskV6.Analysis.Information.MemoryExtremal.push_up` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.push_up {k n : ℕ} (K : Set ℂ) (d : Fin n → ℂ) (S T : ℂ → ℂ) (a lam : ℝ)
+    (hl0 : 0 < lam) (v : Fin k → ℂ) (hv : ∀ (j : Fin k), v j ∈ K)
+    (hd :
+      ∃ (W : Fin n → Fin k → ℝ),
+        ObeliskV6.Analysis.Information.MemoryExtremal.Stoch W ∧ ∀ (i : Fin n), d i = ∑ j : Fin k, (↑(W i j) : ℂ) * v j)
+    (P Q : Fin k → Fin k → ℝ) (hP : ObeliskV6.Analysis.Information.MemoryExtremal.Stoch P)
+    (hQ : ObeliskV6.Analysis.Information.MemoryExtremal.Stoch Q)
+    (hA : ∀ (j : Fin k), (↑a : ℂ) * S (v j) = (↑lam : ℂ) * ∑ l : Fin k, (↑(P j l) : ℂ) * v l)
+    (hB : ∀ (j : Fin k), (↑a : ℂ) * T (v j) = (↑lam : ℂ) * ∑ l : Fin k, (↑(Q j l) : ℂ) * v l) :
+    ObeliskV6.Analysis.Information.MemoryExtremal.Carries K d S T (a / lam)
+  ```
+- `ObeliskV6.Analysis.Information.MemoryExtremal.shrink_row` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.shrink_row {k : ℕ} (v : Fin k → ℂ) (w0 : Fin k → ℝ)
+    (h0 : ∑ l : Fin k, (↑(w0 l) : ℂ) * v l = 0) (Prow : Fin k → ℝ) (μ lam : ℝ) (hl : 0 < lam) :
+    (↑μ : ℂ) * ∑ l : Fin k, (↑(Prow l) : ℂ) * v l =
+      (↑lam : ℂ) * ∑ l : Fin k, (↑(μ / lam * Prow l + (1 - μ / lam) * w0 l) : ℂ) * v l
+  ```
+- `ObeliskV6.Analysis.Information.MemoryExtremal.extremal_contact` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryExtremal.extremal_contact {k n : ℕ} (K : Set ℂ) (d : Fin n → ℂ) (S T : ℂ → ℂ)
+    (a : ℝ) (ha : 0 < a)
+    (hmax : ∀ (b : ℝ), 0 ≤ b → ObeliskV6.Analysis.Information.MemoryExtremal.Carries K d S T b → b ≤ a) (v : Fin k → ℂ)
+    (hv : ∀ (j : Fin k), v j ∈ K)
+    (hd :
+      ∃ (W : Fin n → Fin k → ℝ),
+        ObeliskV6.Analysis.Information.MemoryExtremal.Stoch W ∧ ∀ (i : Fin n), d i = ∑ j : Fin k, (↑(W i j) : ℂ) * v j)
+    (w0 : Fin k → ℝ) (hw0 : (∀ (l : Fin k), 0 ≤ w0 l) ∧ ∑ l : Fin k, w0 l = 1) (h0 : ∑ l : Fin k, (↑(w0 l) : ℂ) * v l = 0)
+    (lam : ℝ) (hl0 : 0 < lam) (hl1 : lam < 1) :
+    ¬∃ (μA : Fin k → ℝ) (μB : Fin k → ℝ) (P : Fin k → Fin k → ℝ) (Q : Fin k → Fin k → ℝ),
+        (∀ (j : Fin k), 0 ≤ μA j ∧ μA j ≤ lam) ∧
+          (∀ (j : Fin k), 0 ≤ μB j ∧ μB j ≤ lam) ∧
+            ObeliskV6.Analysis.Information.MemoryExtremal.Stoch P ∧
+              ObeliskV6.Analysis.Information.MemoryExtremal.Stoch Q ∧
+                (∀ (j : Fin k), (↑a : ℂ) * S (v j) = (↑(μA j) : ℂ) * ∑ l : Fin k, (↑(P j l) : ℂ) * v l) ∧
+                  ∀ (j : Fin k), (↑a : ℂ) * T (v j) = (↑(μB j) : ℂ) * ∑ l : Fin k, (↑(Q j l) : ℂ) * v l
   ```

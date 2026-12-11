@@ -1871,3 +1871,29 @@ info: ObeliskV6.Bridges.MirrorBoundaryCount.boundary_count (Bd : Type)
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.MirrorBoundaryCount.boundary_count
+
+/--
+info: 'ObeliskV6.Bridges.MirrorBoundaryCount.by_class' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorBoundaryCount.by_class
+
+/--
+info: ObeliskV6.Bridges.MirrorBoundaryCount.by_class :
+  (List.map ObeliskV6.Bridges.MirrorGappedBoundaries.rep ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks).eraseDups =
+      [1, 3, 9, 17, 105, 153] ∧
+    List.map
+          (fun (c : Nat) =>
+            (List.filter (fun (p : Nat × List Nat) => ObeliskV6.Bridges.MirrorGappedBoundaries.rep p.fst == c)
+                ObeliskV6.Bridges.MirrorBoundaryCount.reps).length)
+          [1, 3, 9, 17, 105, 153] =
+        [1, 4, 2, 4, 4, 8] ∧
+      List.map
+          (fun (c : Nat) =>
+            (List.filter (fun (p : Nat × List Nat) => ObeliskV6.Bridges.MirrorGappedBoundaries.rep p.fst == c)
+                ObeliskV6.Bridges.MirrorBoundaryCount.classReps).length)
+          [1, 3, 9, 17, 105, 153] =
+        [1, 1, 2, 2, 2, 6]
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorBoundaryCount.by_class
