@@ -352,6 +352,7 @@ import Guardrails.ObeliskV6.Bridges.QuaternionPartitionFunction
 import Guardrails.ObeliskV6.Bridges.QuaternionSETBoundaries
 import Guardrails.ObeliskV6.Bridges.QuaternionSandwich
 import Guardrails.ObeliskV6.Bridges.QuaternionShaThree
+import Guardrails.ObeliskV6.Bridges.QuaternionStateSpace
 import Guardrails.ObeliskV6.Bridges.ReadingDivides
 import Guardrails.ObeliskV6.Bridges.ReadingShadow
 import Guardrails.ObeliskV6.Bridges.RelationalCoordinate

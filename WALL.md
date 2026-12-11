@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6715 theorems, 3836 definitions locked, 40 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6718 theorems, 3839 definitions locked, 40 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2588 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2591 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1447 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -42322,6 +42322,58 @@ Definitions locked: `PointedDatum`, `C`.
         ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
           ObeliskV6.Bridges.QuaternionFourClass.univ
           (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.OmegaMinus)
+  ```
+
+### ObeliskV6.Bridges.QuaternionStateSpace
+`core/ObeliskV6/Bridges/QuaternionStateSpace.lean`
+Definitions locked: `cent`, `phaseSum`, `abelianImage`.
+- `ObeliskV6.Bridges.QuaternionStateSpace.kept_iff_abelian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionStateSpace.kept_iff_abelian :
+    (ObeliskV6.Bridges.QuaternionPartitionFunction.homsG.all
+        fun (p : ObeliskV6.Bridges.QuaternionFourClass.G × ObeliskV6.Bridges.QuaternionFourClass.G) =>
+        ObeliskV6.Bridges.QuaternionStateSpace.phaseSum ObeliskV6.Bridges.QuaternionFourClass.om p ==
+          if ObeliskV6.Bridges.QuaternionStateSpace.abelianImage p = true then
+            (↑(ObeliskV6.Bridges.QuaternionStateSpace.cent p).length : Int)
+          else 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.QuaternionStateSpace.untwisted_all_kept` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionStateSpace.untwisted_all_kept :
+    (ObeliskV6.Bridges.QuaternionPartitionFunction.homsG.all
+        fun (p : ObeliskV6.Bridges.QuaternionFourClass.G × ObeliskV6.Bridges.QuaternionFourClass.G) =>
+        ObeliskV6.Bridges.QuaternionStateSpace.phaseSum
+            (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.QuaternionFourClass.G) => 0) p ==
+          (↑(ObeliskV6.Bridges.QuaternionStateSpace.cent p).length : Int)) =
+      true
+  ```
+- `ObeliskV6.Bridges.QuaternionStateSpace.nonabelian_count` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionStateSpace.nonabelian_count :
+    (List.filter
+            (fun (p : ObeliskV6.Bridges.QuaternionFourClass.G × ObeliskV6.Bridges.QuaternionFourClass.G) =>
+              !ObeliskV6.Bridges.QuaternionStateSpace.abelianImage p)
+            ObeliskV6.Bridges.QuaternionPartitionFunction.homsG).length =
+        96 ∧
+      ((List.filter
+                (fun (p : ObeliskV6.Bridges.QuaternionFourClass.G × ObeliskV6.Bridges.QuaternionFourClass.G) =>
+                  !ObeliskV6.Bridges.QuaternionStateSpace.abelianImage p)
+                ObeliskV6.Bridges.QuaternionPartitionFunction.homsG).all
+            fun (p : ObeliskV6.Bridges.QuaternionFourClass.G × ObeliskV6.Bridges.QuaternionFourClass.G) =>
+            (ObeliskV6.Bridges.QuaternionStateSpace.cent p).length == 4) =
+          true ∧
+        (List.filter ObeliskV6.Bridges.QuaternionStateSpace.abelianImage
+                ObeliskV6.Bridges.QuaternionPartitionFunction.homsG).length =
+            16 ∧
+          ((List.filter ObeliskV6.Bridges.QuaternionStateSpace.abelianImage
+                  ObeliskV6.Bridges.QuaternionPartitionFunction.homsG).all
+              fun (p : ObeliskV6.Bridges.QuaternionFourClass.G × ObeliskV6.Bridges.QuaternionFourClass.G) =>
+              (ObeliskV6.Bridges.QuaternionStateSpace.cent p).length == 16) =
+            true
   ```
 
 ## Analysis
