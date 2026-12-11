@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5590 theorems, 3216 definitions locked, 32 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5597 theorems, 3219 definitions locked, 32 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2099 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 834 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 841 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -47501,4 +47501,54 @@ Definitions locked: `anti`, `SA`, `L1`, `L2`, `S3`.
     (s4 : B₁.transpose = B₁) (h1 : A₀ * A₀ = 1) (h2 : B₀ * B₀ = 1) (h3 : A₁ * A₁ = 1) (h4 : B₁ * B₁ = 1)
     (hopt : √2 * ((↑(Fintype.card ι) : ℝ)⁻¹ • 1 * ObeliskV6.Analysis.Games.Rigidity.SA A₀ B₀ A₁ B₁).trace = 8) :
     A₀ * A₁ + A₁ * A₀ = 0 ∧ √2 • B₀ = A₀ + A₁ ∧ √2 • B₁ = A₁ - A₀
+  ```
+
+### ObeliskV6.Analysis.Memory.HadamardStates
+`ObeliskV6/Analysis/Memory/HadamardStates.lean`
+Definitions locked: `HoldsFull`, `IsHadamard`, `resp`.
+- `ObeliskV6.Analysis.Memory.HadamardStates.transpose_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStates.transpose_mul_self {m : ℕ} {H : Matrix (Fin m) (Fin m) ℝ}
+    (hH : ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H) : H.transpose * H = (↑m : ℝ) • 1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStates.holds_of_hadamard` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStates.holds_of_hadamard {n : ℕ} {H : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
+    (hH : ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H) :
+    ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull fun (j : Fin (n + 1)) (k : Fin n) => H j 0 * H j k.succ
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStates.resp_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStates.resp_apply {n k : ℕ} (V : Fin k → Fin n → ℝ) (w : Fin k → ℝ) :
+    (ObeliskV6.Analysis.Memory.HadamardStates.resp V : (Fin k → ℝ) → (Fin n → ℝ) × ℝ) w =
+      (fun (m : Fin n) => ∑ j : Fin k, w j * V j m, ∑ j : Fin k, w j)
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStates.hadamard_of_holds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStates.hadamard_of_holds {n : ℕ} {V : Fin (n + 1) → Fin n → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) :
+    ∃ (H : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ), ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStates.states_iff_hadamard` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStates.states_iff_hadamard (n : ℕ) :
+    (∃ (V : Fin (n + 1) → Fin n → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) ↔
+      ∃ (H : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ), ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStates.no_hadamard_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStates.no_hadamard_odd (r : ℕ) (hr : 1 ≤ r)
+    (H : Matrix (Fin (2 * r + 1)) (Fin (2 * r + 1)) ℝ) : ¬ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStates.even_needs_more` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStates.even_needs_more (r : ℕ) (hr : 1 ≤ r) (V : Fin (2 * r + 1) → Fin (2 * r) → ℝ) :
+    ¬ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V
   ```
