@@ -16,17 +16,18 @@ is `K = P_{N_T} ⋯ P_{N₁}` and its probability operator `K†K = P_{N₁} ⋯
 * `blind`: so for every state `φ` (a linear functional), the probability of the whole record is
   `∏_t (1 + c_t)/2 · φ(P_{N₁})`. Two preparations that agree on the first reading (for example,
   both inside a known port sector, `φ(P_{N₁}) = 1`) give every record, of every length, the same
-  probability: the permitted records are blind to the protected state. Settings chosen from earlier
-  records change only which list is read, so the blindness holds for adaptive settings too.
+  probability: the permitted records are blind to the protected state. This is proved here for
+  every fixed run of settings `N₁, …, N_T` (adaptive decision trees are treated separately via
+  `Forms.AdaptiveProtocol`).
 
 **A decoder is not a port of the same cone.** On two cells, `U = Z ⊗ I` and the decoder `D = I ⊗ Z`
 commute; `decoder_section`: `tI + xU + yD ⪰ 0 ⟺ t ≥ |x| + |y|`, a square, not a disc: admitting the
 decoder makes the positivity section non-round.
 
-**The choice of port is free.** `port_choice`: if a private state `M` chooses the port `J` and the
-response `B` depends on `M` only through `J` (`P(m, j, b) = Q(m, j) K(j, b)`), then
-`I(M; J, B) = I(M; J)`: the response adds nothing about `M` beyond the choice (for each value of an
-environment `E`, so also conditionally on `E`).
+**The choice of port is free.** `port_choice`: under the Markov hypothesis that a private state `M`
+chooses the port `J` and the response `B` depends on `M` only through `J` (`P(m, j, b) = Q(m, j) K(j, b)`
+— the hypothesis of `port_choice`, not its conclusion), `I(M; J, B) = I(M; J)`: the response adds
+nothing about `M` beyond the choice (for each value of an environment `E`, so also conditionally on `E`).
 
 **A fair bit can be uninformative.** `fisher_binary`: a `±1` reading of mean `κ(e)` has Fisher
 information `κ'(e)²/(1 − κ(e)²)` about `e`; at `κ = 0` the reading has one bit of entropy and

@@ -118,6 +118,7 @@ import Guardrails.Obelisk.Readings.Pairing.ValueWindow
 import Guardrails.Obelisk.Readings.PermanentCone
 import Guardrails.Obelisk.Readings.PermanentLevel
 import Guardrails.Obelisk.Readings.ProductChannel
+import Guardrails.Obelisk.Readings.ReadingSpineJoins
 import Guardrails.Obelisk.Readings.ReturnedArrival
 import Guardrails.Obelisk.Readings.RingChains
 import Guardrails.Obelisk.Readings.ScaleCone
@@ -189,6 +190,7 @@ import Guardrails.ObeliskV6.Analysis.Information.HiddenVariation
 import Guardrails.ObeliskV6.Analysis.Information.HilbertDisk
 import Guardrails.ObeliskV6.Analysis.Information.HilbertTriangle
 import Guardrails.ObeliskV6.Analysis.Information.HistoryTelescoping
+import Guardrails.ObeliskV6.Analysis.Information.InformationSpineJoins
 import Guardrails.ObeliskV6.Analysis.Information.LeakRecovery
 import Guardrails.ObeliskV6.Analysis.Information.LiftChain
 import Guardrails.ObeliskV6.Analysis.Information.LoopTrace
@@ -267,6 +269,7 @@ import Guardrails.ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4
 import Guardrails.ObeliskV6.Analysis.Memory.HadamardSylvester
 import Guardrails.ObeliskV6.Analysis.Memory.HadamardToric
 import Guardrails.ObeliskV6.Analysis.Memory.MemoryKinds
+import Guardrails.ObeliskV6.Analysis.Memory.MemorySpineJoins
 import Guardrails.ObeliskV6.Analysis.Memory.NonInvertibleCharge
 import Guardrails.ObeliskV6.Analysis.Memory.OptimalConstruction
 import Guardrails.ObeliskV6.Analysis.Memory.OptimalWitness

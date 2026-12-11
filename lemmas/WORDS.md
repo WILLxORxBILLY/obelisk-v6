@@ -88,10 +88,12 @@ not already have.
 ## Words that are the agents', not the owner's
 These words are used in this repository but did not come from the owner. Each is listed with what
 it names here.
+<!-- vocab: off -->
 - **Meridian**: the half-plane of fixed `θ`. From v5's Lean (`Bridges/Meridian.lean`,
   `MeridianSymmetry`, "each meridian of the cone").
 - **Outer wall**: v5's name for the outer face of a host in a heat-law statement (v5 commit
   `66b2204`, 4 December). Not part of the invariants.
+<!-- vocab: on -->
 - **Flat bottom**: an agent's word from one message on 6 December. Not part of the invariants.
 - **Partner map**, **right angle**, **1:2:3**: an agent's list of what Obelisk "imposes"
   (6 December). Not adopted here.

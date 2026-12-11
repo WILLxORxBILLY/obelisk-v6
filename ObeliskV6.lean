@@ -519,3 +519,5 @@ import ObeliskV6.Analysis.KrylovPBHSix
 import ObeliskV6.Analysis.Information.MemoryBisector
 import ObeliskV6.Analysis.Information.MemoryShift
 import ObeliskV6.Analysis.Information.MemoryExtremal
+import ObeliskV6.Analysis.Information.InformationSpineJoins
+import ObeliskV6.Analysis.Memory.MemorySpineJoins

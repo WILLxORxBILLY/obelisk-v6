@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 10473 theorems, 5475 definitions locked; 76 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 10487 theorems, 5475 definitions locked; 76 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -26,10 +26,10 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 318 |
-| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2320 |
+| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2327 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4313 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2252 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2259 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -21820,6 +21820,63 @@ Definitions locked: `outerPath`, `anchor`.
         Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
           f (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath n a c x)
       else 0
+  ```
+
+### Obelisk.Readings.ReadingSpineJoins
+`core/Obelisk/Readings/ReadingSpineJoins.lean`
+- `Obelisk.ReadingSpineJoins.chart_sqDist_join` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ReadingSpineJoins.chart_sqDist_join {Θ : Type} (p : Obelisk.Pt Rat Θ) :
+    Obelisk.ArchimedesChart.chartSq (1 - p.h) p.r + 2 * (1 - p.h) ^ 2 = Obelisk.sqDistApex p
+  ```
+- `Obelisk.ReadingSpineJoins.chart_boundary_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ReadingSpineJoins.chart_boundary_zero_iff (x y : Rat) : Obelisk.ArchimedesChart.chartSq x y = 0 ↔ y ^ 2 = x ^ 2
+  ```
+- `Obelisk.ReadingSpineJoins.equal_half_foldQ_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ReadingSpineJoins.equal_half_foldQ_eq {n : Nat} (i : Fin (n + 1)) :
+    Obelisk.EqualHalfGrid.q (↑i : Nat) = Obelisk.foldQ i
+  ```
+- `Obelisk.ReadingSpineJoins.pair_fold_diagonal_temp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ReadingSpineJoins.pair_fold_diagonal_temp (m : Nat → Nat → Rat) (i : Nat) :
+    Obelisk.PairFold.temp (Obelisk.PairFold.fold m) i i = 2 * m i i
+  ```
+- `Obelisk.ReadingSpineJoins.mirror_shear_and_strip_switch` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.ReadingSpineJoins.mirror_shear_and_strip_switch (ρ l m r : Rat) (k : Int) (c : Rat × Rat × Rat × Rat) :
+    Obelisk.MirrorCoupling.tau ρ (Obelisk.MirrorCoupling.tau ρ c) = c ∧
+      (l + m) ^ 2 + (m + r) ^ 2 - (l + m + r) ^ 2 - m ^ 2 = -2 * l * r ∧ 4 * (k * k) ≠ 1
+  ```
+- `Obelisk.ReadingSpineJoins.pairing_ratio_and_overlap_join` (axioms: propext)
+
+  ```lean
+  Obelisk.ReadingSpineJoins.pairing_ratio_and_overlap_join :
+    ObeliskPairing.NoGate.NoGate.rho2.p = ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rho2.p ∧
+      ObeliskPairing.NoGate.NoGate.rho2.q = ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rho2.q ∧
+        ¬ObeliskPairing.PairingCounterexamples.PairingCounterexamples.touches
+              ObeliskPairing.PairingCounterexamples.PairingCounterexamples.rho2 2 5 ∧
+          2 * (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.B4).fst =
+              (ObeliskPairing.NoLink.NoLink.ovl 4 ObeliskPairing.NoLink.NoLink.A4 ObeliskPairing.NoLink.NoLink.A4).fst ∧
+            4 * ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LA ObeliskPairing.NoLink.NoLink.LB =
+              ObeliskPairing.NoLink.NoLink.ovlS ObeliskPairing.NoLink.NoLink.LA ObeliskPairing.NoLink.NoLink.LA
+  ```
+- `Obelisk.ReadingSpineJoins.locked_orth_and_chain_no_double_up` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.ReadingSpineJoins.locked_orth_and_chain_no_double_up {C S : Type} [DecidableEq C] (cs : List C) (ss : List S)
+    (ψ : C → S → Int) {σ σ' : C} (hne : σ ≠ σ') {L : Nat} {c : Fin L → Fin L} (hc : ObeliskPairing.Chain.Chain.Legal c)
+    {j : Nat} (hj : j + 1 < L) (h1 : ObeliskPairing.Chain.Chain.cv c j = j + 1)
+    (h2 : ObeliskPairing.Chain.Chain.cv c (j + 1) = j + 2) :
+    ObeliskPairing.Locked.Locked.ip cs ss (ObeliskPairing.Locked.Locked.lk ψ σ) (ObeliskPairing.Locked.Locked.lk ψ σ') =
+        0 ∧
+      False
   ```
 
 ### Obelisk.SquareFoundation
@@ -94550,4 +94607,85 @@ Definitions locked: `Stoch`, `Carries`, `Z`, `C`, `E`.
               ObeliskV6.Analysis.Information.MemoryExtremal.Stoch Q ∧
                 (∀ (j : Fin k), (↑a : ℂ) * S (v j) = (↑(μA j) : ℂ) * ∑ l : Fin k, (↑(P j l) : ℂ) * v l) ∧
                   ∀ (j : Fin k), (↑a : ℂ) * T (v j) = (↑(μB j) : ℂ) * ∑ l : Fin k, (↑(Q j l) : ℂ) * v l
+  ```
+
+### ObeliskV6.Analysis.Information.InformationSpineJoins
+`ObeliskV6/Analysis/Information/InformationSpineJoins.lean`
+- `ObeliskV6.Analysis.Information.InformationSpineJoins.rigidity_cycle_anticommutator_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.InformationSpineJoins.rigidity_cycle_anticommutator_eq.{u_1} {d : Type u_1} [Fintype d]
+    [DecidableEq d] (U : Fin 4 → Matrix d d ℝ) (i j : Fin 4) (V : ℕ → ℚ) (h1 : V 1 * V 1 = 1) (h2 : V 2 * V 2 = 1)
+    (h3 : V 3 * V 3 = 1) :
+    ObeliskV6.Analysis.Information.CycleBit.A U i j = ObeliskV6.Analysis.Games.Rigidity.anti (U i) (U j) ∧
+      (V 1 - V 2 + V 3) * (V 1 - V 2 + V 3) =
+        3 -
+          (ObeliskV6.Forms.SignedCycle.A V 1 2 + ObeliskV6.Forms.SignedCycle.A V 2 3 -
+            ObeliskV6.Forms.SignedCycle.A V 1 3)
+  ```
+- `ObeliskV6.Analysis.Information.InformationSpineJoins.one_bit_purity_and_unread_origin` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.InformationSpineJoins.one_bit_purity_and_unread_origin.{u_1, u_2} {R : Type u_1} [Ring R]
+    [Algebra ℝ R] {P Q ρ : R} (hQ : Q * Q = Q) (hc : P * Q * P = (1 / 2) • P) (hρP : ρ * P = ρ) (hPρ : P * ρ = ρ)
+    {ι : Type u_2} [Fintype ι] [Nonempty ι] (a : ι → ℝ) (x : ℝ) {u : ℚ} (hu0 : u ≠ 0) (hu : u = u⁻¹) :
+    (Q * ρ * Q) ^ 2 = (1 / 2) • (Q * ρ ^ 2 * Q) ∧
+      ObeliskV6.Analysis.Information.UnreadEntropy.F 0 = 0 ∧
+        ObeliskV6.Analysis.Information.UnreadEntropy.G 0 = 0 ∧
+          Real.binEntropy x = Real.binEntropy (max x (1 - x)) ∧
+            0 ≤ ObeliskV6.Analysis.Information.CausalAction.action a ∧
+              (u = 1 ∨ u = -1) ∧
+                u ∈ ObeliskV6.Analysis.Information.OneBitApprox.S {u} ∧
+                  u⁻¹ ∈ ObeliskV6.Analysis.Information.OneBitApprox.S {u}
+  ```
+- `ObeliskV6.Analysis.Information.InformationSpineJoins.loop_trace_ret_real_part` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.InformationSpineJoins.loop_trace_ret_real_part.{u_1} {r : Type u_1} [Fintype r]
+    [DecidableEq r] (A B : Matrix r r ℂ) (hA : A.conjTranspose = A) (hB : B.conjTranspose = B) :
+    ObeliskV6.Analysis.Information.LoopTrace.F A B + (ObeliskV6.Analysis.Information.LoopTrace.F A B).conjTranspose =
+      1 - ObeliskV6.Analysis.Information.LoopTrace.C A B
+  ```
+- `ObeliskV6.Analysis.Information.InformationSpineJoins.ising_barrier_orbit475_three_fixed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.InformationSpineJoins.ising_barrier_orbit475_three_fixed.{u_1} {n : Type u_1} [Fintype n]
+    [DecidableEq n] (d σ : n → ℝ) (hσ : ∀ (i : n), σ i = 1 ∨ σ i = -1) :
+    ObeliskV6.Forms.SpinOrbit475.orbit475P.length = 256 ∧
+      ObeliskV6.Analysis.LogBarrier.barrier 1 0 = 0 ∧
+        deriv (fun (D : ℝ) => deriv (fun (D' : ℝ) => ObeliskV6.Analysis.LogBarrier.barrier D' 0) D) 1 =
+            deriv (fun (r : ℝ) => deriv (fun (r' : ℝ) => ObeliskV6.Analysis.LogBarrier.barrier 1 r') r) 0 ∧
+          σ ⬝ᵥ (Matrix.diagonal d).mulVec σ = ∑ i : n, d i
+  ```
+
+### ObeliskV6.Analysis.Memory.MemorySpineJoins
+`ObeliskV6/Analysis/Memory/MemorySpineJoins.lean`
+- `ObeliskV6.Analysis.Memory.MemorySpineJoins.spiral_vertices_on_unit_circle_and_rows_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.MemorySpineJoins.spiral_vertices_on_unit_circle_and_rows_zero (k : ℕ) [NeZero k] (qp qm θ : ℝ)
+    (j : Fin k) :
+    ObeliskV6.Analysis.Memory.ReflectionMemory.nsq (ObeliskV6.Analysis.Memory.SpiralMemory.vert k (↑j : ℕ)) = 1 ∧
+      ObeliskV6.Analysis.Memory.ReflectionMemory.nsq
+            (ObeliskV6.Analysis.Memory.ReflectionMemory.rot θ (ObeliskV6.Analysis.Memory.SpiralMemory.vert k (↑j : ℕ))) =
+          1 ∧
+        ∑ l : Fin k, ObeliskV6.Analysis.Memory.SpiralMemory.gen k qp qm j l = 0
+  ```
+- `ObeliskV6.Analysis.Memory.MemorySpineJoins.approval_separates_and_bits_lower_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.MemorySpineJoins.approval_separates_and_bits_lower_bound (s t : Fin 2 × Fin 3) (hst : s ≠ t)
+    (n b : ℕ) (f : Fin n → Fin (2 ^ b)) (hf : Function.Injective f) :
+    (∃ w ∈ ObeliskV6.Analysis.Memory.MemoryKinds.tests,
+        ObeliskV6.Analysis.Memory.MemoryKinds.approval.out (ObeliskV6.Analysis.Memory.MemoryKinds.approval.run s w) ≠
+          ObeliskV6.Analysis.Memory.MemoryKinds.approval.out (ObeliskV6.Analysis.Memory.MemoryKinds.approval.run t w)) ∧
+      ¬ObeliskV6.Analysis.Memory.MemoryKinds.approval.Equiv s t ∧ n ≤ 2 ^ b
+  ```
+- `ObeliskV6.Analysis.Memory.MemorySpineJoins.duality_and_port_holonomy_join` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.MemorySpineJoins.duality_and_port_holonomy_join.{u_1, u_2} {m : Type u_1} [Fintype m]
+    [DecidableEq m] (π : m → ℝ) (hπ : ∀ (j : m), π j ≠ 0) {Γ : Type u_2} [Group Γ] (A B : Subgroup Γ) :
+    ObeliskV6.Analysis.Memory.PrepReadoutDuality.dualT π 1 = 1 ∧
+      ObeliskV6.Analysis.Memory.PortHolonomy.hol A B ≤ commutator Γ
   ```

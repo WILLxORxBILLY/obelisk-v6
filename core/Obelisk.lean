@@ -140,6 +140,7 @@ import Obelisk.Readings.Pairing.PairingIsingPathRelations
 import Obelisk.Readings.Pairing.PairingIsingScalar
 import Obelisk.Readings.Pairing.PairingIsingCyclotomic
 import Obelisk.Readings.Pairing.PairingIsingPathCupCoordinates
+import Obelisk.Readings.ReadingSpineJoins
 import Obelisk.SquareFoundation
 import Obelisk.Readings.Dynamics.InterfaceComposition
 import Obelisk.GainHolonomy

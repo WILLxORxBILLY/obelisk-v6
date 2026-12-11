@@ -54,6 +54,7 @@ DRAFT_META_RE = re.compile(
 )
 SANDWICH_LAYERS = {"Sums", "Cocycles", "Forms", "Fusion", "Tables", "Cited"}
 GENERIC_STRUCT_CAP = {"Model": 12, "Datum": 6, "Witness": 6, "Config": 4, "State": 6, "Step": 4}
+CANONICAL_SINGLETON_STRUCTS = {"M2": "ObeliskV6.Forms.HarmonicQuadruple"}
 
 
 def scan(repo=None):
@@ -252,6 +253,13 @@ def check_into(repo, bad):
                    f"draft text ({phrase!r})")
 
     dup_growth = 0
+    for sname, canon_mod in sorted(CANONICAL_SINGLETON_STRUCTS.items()):
+        mods = struct_mods.get(sname, set())
+        extra = sorted(m for m in mods if m != canon_mod)
+        if extra:
+            dup_growth += 1
+            bad.append(f"structure `{sname}` is locked to `{canon_mod}` alone, "
+                       f"but re-declared in {', '.join(extra)}; import `{canon_mod}` or `LocalAlgebra`")
     for sname, mods in sorted(struct_mods.items()):
         if len(mods) < 2:
             continue

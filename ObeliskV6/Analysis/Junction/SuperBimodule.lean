@@ -51,9 +51,11 @@ the twisted bimodules `B₁`, `B_α`, so no invertible bimodule is a square root
   parity `(−1)^r`. `R_faithful`: `R_g = 1` only for `g = 1`. `R_gamma`: `R_g γ_x = ε(g, x) γ_{gx} R_g`,
   so the representation normalises the q-type algebras of the four marks.
 So the comparison group of order 32 acts faithfully on eight dimensions while keeping a q-type
-algebra on every mark, and by `four_marks` and the two states of each mark, eight is the least.
+algebra on every mark; Lean proves at least four marks (`four_marks`) and constructs the faithful
+eight-dimensional action, while "eight is the least" (from four marks times two states per mark) is
+a prose dimension count.
 
-Next: the non-invertible super-bimodule interface itself (balanced composition, harmonic
+Next: the non-invertible super-bimodule seam itself (balanced composition, harmonic
 recoupling, left and right adjunctions); the no-go for the transfer as an even equivalence
 2-cell; the two closure conventions.
 -/
