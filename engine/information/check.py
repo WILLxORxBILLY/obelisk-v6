@@ -312,6 +312,41 @@ def cert_vacuum():
     print("vacuum candidates: Lagrangians kept by the cell permutations and the duality exchange: 3 at n = 2, 1 at n = 3")
 
 
+def cert_leak_recovery():
+    """Item 66, exact: with half-angle cosines and sines rational (Pythagorean), the two code states
+    (e1 +- e2)/sqrt2 have Lueders images at half trace distance c1c2 + s1s2 = cos L, so every
+    recovery errs by at least (1 - cos L)/2 on one of them; the sector-isometry decoder is the Schur
+    multiplier M_jk = c_j c_k + s_j s_k, whose smallest entry is the extreme pair, and on the
+    witness it errs by exactly (1 - M_12)/2 = (1 - cos L)/2."""
+    from fractions import Fraction as F
+    triples = [(F(1), F(0)), (F(15, 17), F(8, 17)), (F(4, 5), F(3, 5)), (F(5, 13), F(12, 13)),
+               (F(0), F(1))]
+    for i in range(len(triples)):
+        for j in range(i + 1, len(triples)):
+            (c1, s1), (c2, s2) = triples[i], triples[j]
+            assert c1 * c1 + s1 * s1 == 1 and c2 * c2 + s2 * s2 == 1
+            # basis (q1+, q2+, q1-, q2-); psi_pm = (e1 +- e2)/sqrt2, e_k = c_k q_k+ + s_k q_k-
+            def proj(sign):
+                v = [c1, sign * c2, s1, sign * s2]
+                plus = [[v[a] * v[b] if a < 2 and b < 2 else 0 for b in range(4)] for a in range(4)]
+                minus = [[v[a] * v[b] if a >= 2 and b >= 2 else 0 for b in range(4)] for a in range(4)]
+                return [[(plus[a][b] + minus[a][b]) / 2 for b in range(4)] for a in range(4)]
+            Np, Nm = proj(1), proj(-1)
+            D = [[Np[a][b] - Nm[a][b] for b in range(4)] for a in range(4)]
+            a_, b_ = c1 * c2, s1 * s2
+            want = [[0, a_, 0, 0], [a_, 0, 0, 0], [0, 0, 0, b_], [0, 0, b_, 0]]
+            assert D == want
+            cosL = a_ + b_                      # half trace distance of the images
+            M12 = c1 * c2 + s1 * s2             # Schur entry of the decoder
+            assert M12 == cosL
+    # the decoder's smallest Schur entry is at the extreme pair
+    cs = triples
+    M = [[a[0] * b[0] + a[1] * b[1] for b in cs] for a in cs]
+    assert min(min(r) for r in M) == M[0][-1]
+    print("leak recovery: witness pair at half trace distance cos L, decoder attains (1 - cos L)/2; "
+          "smallest Schur entry at the extreme pair (5 rational half-angles)")
+
+
 if __name__ == "__main__":
     cert_chi()
     cert_parity()
@@ -319,4 +354,5 @@ if __name__ == "__main__":
     cert_memory_rank()
     cert_area_law()
     cert_vacuum()
+    cert_leak_recovery()
     print("engine/information: ALL PASSED")

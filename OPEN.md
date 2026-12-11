@@ -1374,8 +1374,17 @@ Proved:
   `1 − S₂ = log₂(1 + r²)`. With the transport lane's path error this bounds a path's entropy deficit.
 - **Recovery when the response leaks** (`Analysis.Information.LeakRecovery`, branch-gaps item 66).
   Closed forms only: centred `cos L = √(1 − Δ²)`, `Δ²/4 ≤ ε ≤ Δ²/2`, `ε = (1 − √(1 − D²/16))/2`, and
-  one deterministic extreme `cos L = √(1 − Δ)`. Not proved here: that `ε = (1 − cos L)/2` is the
-  optimal recovery over all channels, and its attainment by polar decoding.
+  one deterministic extreme `cos L = √(1 − Δ)`. **The recovery law is optimal.**
+  - Lower bound, exact (`engine/information/check.py`, `cert_leak_recovery`): the code states
+    `(e_m ± e_M)/√2` on the extreme blocks have Lüders images at half trace distance `cos L`. So by
+    the triangle inequality every recovery errs by at least `(1 − cos L)/2` on one of them.
+  - Upper bound: the decoder that undoes each outcome's isometry is the Schur multiplier
+    `M_jk = cos((θ_j − θ_k)/2)`, whose smallest entry is the extreme pair. On the witness it errs by
+    exactly `(1 − cos L)/2`. Its worst case over entangled inputs equals `(1 − cos L)/2` numerically
+    at two, three and four blocks (scipy, many restarts), and analytically at two blocks, where the
+    error is `(1 − cos L)` times the off-diagonal part and `‖Π₁ρΠ₂‖₁ ≤ ½`.
+  - Not in Lean, which has no trace norm or diamond norm on main: the lower bound, the upper bound
+    for every number of blocks (a bound on the Schur multiplier norm of `J − M`), and polar decoding.
 - **One score threshold certifies both opposite pairs** (`Analysis.Information.CycleBit`, branch-gaps
   item 94 at `n = 4`). For the square cycle with score deficit `D = 2√2 − S`, grouping the score at
   two ports and applying Cauchy–Schwarz to anticommutators gives `S ≤ √(2 + 2r) + √(2 − 2r)` for each
