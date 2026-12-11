@@ -72,9 +72,11 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   `ComplexChange.Port` are each “nonzero, and the bracket with `A · v` vanishes”.
   `class_iff_shared` and `complex_iff_shared`: on a rational matrix and a rational vector
   the three agree.
-* `SharesOne` over `ℚ` and over `GQ`. Candidate: one predicate over a field, with the
-  two existing definitions as instances. Missing: the field-generic statement and the
-  proof that both current definitions match it.
+* `Bridges.SharesOneField`. `SharesOne` over any field `F`: two traceless matrices have a
+  common port, and some port of the first is not fixed by the second. `sharedPort_iff` and
+  `complexChange_iff`: `SharedPort.SharesOne` over `ℚ` and `ComplexChange.SharesOne` over `GQ`
+  are instances. `complex_of_rational`: a rational pair sharing one port over `ℚ` shares one
+  over `ℚ(i)`.
 * The three Lagrangian notions. Candidate: `L` isotropic for `q` and equal to its
   orthogonal, with `Hyperbolic.lagrangians`, `ManyCells.lagrangians` and
   `LagrangianPorts.Lagrangian` as instances. Missing: one definition that specialises
@@ -1210,6 +1212,13 @@ Proved (`Obelisk/Readings/Games/`, core only):
   across all three cells every classical strategy loses exactly one question (`defect_iff_entangled`,
   `counts`); Mermin's game lives on one (`mermin_boundary`). The game value detects the boundary's
   entanglement.
+- `ObeliskV6/Bridges/Games/BoundaryCocycle` (**the classical defect as a class modulo local
+  cochains**): a classical strategy is a local cochain on the words; winning a boundary's game
+  is `β'|_L` being the coboundary of a local cochain. On three cells (`beta3_cocycle`,
+  `product_rule`), `local_split_iff` proves `β'|_L` splits locally exactly when the boundary
+  condenses a single-cell boson (20 of 30). On two cells, `two_cell_local` proves every one of
+  the six gapped boundaries splits `β` locally, so the two-cell obstruction is purely global
+  (`SquareCocycle.sign_product`).
 - **Theorem types for populations of agents, and where each stands.** Six kinds of statement a
   theory of interacting agents on the boundary should have, with the module that gives each:
   - *representation* (every law of a class arises from a boundary): `IsingBoundary.every_pairing`,
@@ -1264,6 +1273,12 @@ side and `1` on the bisector side.
   `𝓘 = 2a²(1 + Re ω) = 2 + 2·Re ρ = 4cos²(πn/k)`. Steps: `pin`, `normSq_pin`, `incidence_rel`,
   `radius_step`, `radii_equal`. The polar of an invariant polygon is invariant
   (`MemoryPolar.polar_invariant`).
+- Proved (the edge and vertex bound on an equal pair in a centred triangle,
+  `Analysis.Memory.CentredPair`): a point at angle `φ` from a vertex on an edge of a centred unit
+  triangle has radius at most `1 / (2 cos(π/3 − φ))` (`radial_factor`); an equal-length pair at
+  angle `θ` on one edge or across one vertex has `r ≤ 1 / (2 cos δ)` with
+  `δ = max(θ/2, π/3 − θ/2)` (`vertex_bound`, `chord_bound`, `threshold_edge`), matching `a_3(m)` at
+  `θ = 2π/m`.
 - next: L2 at the bisector placement (shift 1). Vertex `ℓ`'s two images land on the two edges
   meeting at vertex `c + 1 − ℓ`, and `ℓ ↔ c + 1 − ℓ` is an involution. A at edge `i` and B at edge
   `i + 1` involve the same vertex `v_{c−i}`. With `μ_i = p_{i+1}/p_i` and `λ_j = v_{j+1}/v_j`, each
@@ -2351,8 +2366,13 @@ and `CentralRank` are already made.)
   its barycentric table `(1 + 2 vᵢᵀ M vⱼ)/3`; at a boundary point the triangle with `2θ₀` pointing at
   `(−u, −v)` makes both tables nonnegative, and it dominates every `(a, b)` with `a⁻² + b⁻² ≥ 4`.
   So for `0 < a, b ≤ 1` and `0 ≤ λ ≤ 1/2` a common three-state model holding the diamond exists
-  exactly when `a⁻² + b⁻² ≥ 4` (`common_memory_iff`). Not yet in Lean: FR 28's relaxed witness with
-  the cross term (`Δ² > 16 𝒜 ℬ 𝒞²`, robust to `ε = λ/375`), and that four states always suffice.
+  exactly when `a⁻² + b⁻² ≥ 4` (`common_memory_iff`). **Four states always suffice**
+  (`ObeliskV6.Analysis.Memory.CommonMemoryFour`): the axis diamond `(±1, 0), (0, ±1)` carries both
+  gates at every `0 ≤ a, b ≤ 1` by endpoint mixtures `(1 ± a)/2`, `(1 ± b)/2`, and holds the
+  preparation diamond up to contrast `1`. For `0 < l ≤ 1/2` the least number of states is therefore
+  `3` on the cone and `4` off it (`least_common_memory`, `minimum_off_cone`); at `a = b = 1` this is
+  the undamped pair. One and two states cannot hold the diamond at `l ≠ 0`. Not yet in Lean:
+  FR 28's relaxed witness with the cross term (`Δ² > 16 𝒜 ℬ 𝒞²`, robust to `ε = λ/375`).
 - **Proved in Mathlib (`ObeliskV6.Analysis.Memory.DesignGap`): BM-010's design gap from two named
   certificates.** Monotonicity of `dist` in each gate strength (BM-006's gate contraction: mix the
   gate with a reset to the averaged preparation; `dist_mono_a`, `dist_mono_b`) is proved for
