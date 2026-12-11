@@ -356,6 +356,7 @@ import Guardrails.ObeliskV6.Bridges.Information.VacuumWords
 import Guardrails.ObeliskV6.Bridges.IsingExchange
 import Guardrails.ObeliskV6.Bridges.JunctionPair
 import Guardrails.ObeliskV6.Bridges.KleinBackgrounds
+import Guardrails.ObeliskV6.Bridges.KleinFluxProbes
 import Guardrails.ObeliskV6.Bridges.KramersWannierSeams
 import Guardrails.ObeliskV6.Bridges.KummerAnomaly
 import Guardrails.ObeliskV6.Bridges.Ladder

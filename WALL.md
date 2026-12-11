@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7453 theorems, 4178 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7458 theorems, 4183 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3074 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3079 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 577 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1566 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -47049,6 +47049,52 @@ Definitions locked: `insertFlux`, `cent`, `detects`, `trivial`.
   ```lean
   ObeliskV6.Bridges.MirrorFluxSectors.trivial_iff (g : ObeliskV6.Bridges.MirrorExtension.D) :
     ObeliskV6.Bridges.MirrorFluxSectors.trivial g ↔ ObeliskV6.Bridges.MirrorFluxSectors.detects g = false
+  ```
+
+### ObeliskV6.Bridges.KleinFluxProbes
+`core/ObeliskV6/Bridges/KleinFluxProbes.lean`
+Definitions locked: `Co`, `F`, `probe`, `decode`, `same`.
+- `ObeliskV6.Bridges.KleinFluxProbes.cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KleinFluxProbes.cocycle (g a b c d : ObeliskV6.Cocycles.Z2xZ2.G) :
+    (ObeliskV6.Bridges.KleinFluxProbes.F g b c d -
+                ObeliskV6.Bridges.KleinFluxProbes.F g (ObeliskV6.Cocycles.Z2xZ2.add a b) c d +
+              ObeliskV6.Bridges.KleinFluxProbes.F g a (ObeliskV6.Cocycles.Z2xZ2.add b c) d -
+            ObeliskV6.Bridges.KleinFluxProbes.F g a b (ObeliskV6.Cocycles.Z2xZ2.add c d) +
+          ObeliskV6.Bridges.KleinFluxProbes.F g a b c) %
+        2 =
+      0
+  ```
+- `ObeliskV6.Bridges.KleinFluxProbes.probe_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KleinFluxProbes.probe_invariant {f h : ObeliskV6.Bridges.KleinFluxProbes.Co}
+    (e : ObeliskV6.Bridges.KleinFluxProbes.same f h) (k : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.KleinFluxProbes.probe f k = ObeliskV6.Bridges.KleinFluxProbes.probe h k
+  ```
+- `ObeliskV6.Bridges.KleinFluxProbes.decode_flux` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KleinFluxProbes.decode_flux (g : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.KleinFluxProbes.decode (ObeliskV6.Bridges.KleinFluxProbes.F g) = g
+  ```
+- `ObeliskV6.Bridges.KleinFluxProbes.injective_classes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KleinFluxProbes.injective_classes {g h : ObeliskV6.Cocycles.Z2xZ2.G}
+    (e :
+      ObeliskV6.Bridges.KleinFluxProbes.same (ObeliskV6.Bridges.KleinFluxProbes.F g)
+        (ObeliskV6.Bridges.KleinFluxProbes.F h)) :
+    g = h
+  ```
+- `ObeliskV6.Bridges.KleinFluxProbes.additive` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.KleinFluxProbes.additive (g h : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.KleinFluxProbes.same (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Cocycles.Z2xZ2.add g h))
+      fun (a b c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+      ObeliskV6.Bridges.KleinFluxProbes.F g a b c + ObeliskV6.Bridges.KleinFluxProbes.F h a b c
   ```
 
 ## Analysis
