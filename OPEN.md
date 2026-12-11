@@ -1489,6 +1489,32 @@ Proved:
   (C.20–C.21); `edge_error_compensated`, `compensated_mean_error`: `‖RR̂ᵀ − 1‖ ≤ ‖R − R̂‖` and the
   compensated signed-cycle mean error `≤ 2λ√n ε` (C.25). Not here: Hoeffding, Procrustes and Theorem
   C4 (probabilistic), and (C.14), which the Information lane takes as `UnreadEntropy`.
+- `ObeliskV6/Analysis/HolonomyTemperature` (Mathlib, a reading: a crossed cell's state is the
+  crossing square's holonomy, normalised): **a square fixes a temperature, not an area.** The
+  normalised `diag(x, 1/x)` has odds `x²` (`square_odds`), Bloch length `(x² − 1)/(x² + 1)`
+  (`square_bloch`) and log-odds `2 log x` (`square_logOdds`), the tunnelling rate of
+  `TunnellingHolonomy.square_rapidity`: the square's rapidity is its state's inverse temperature.
+  `bw_iff_cross_ratio`: `β = 2π` exactly at `x = e^π`. `equilibrium_square`, `equilibrium_square_bw`:
+  the equilibrium balance at `β = 2 log x`, Jacobson's at `x = e^π`. **On the area per crossing:** no
+  holonomy fixes it (`CutHolonomy`, closed route), and from the entropy side `u = 4 ln 2 · Għ` per
+  cell is Jacobson's definition of `G` (`CutBits.quarter_iff`), not an output. A prediction needs an
+  independent curvature–energy law in cell units (Regge or Plebański on the graph of cells) giving a
+  second `G` to compare: **Next**, scoped by an exact engine scan first.
+- `ObeliskV6/Analysis/NonlinearEquilibrium` (Mathlib, a reading: the cut's area element scales as
+  `f⁻²` for `g = η/f²`): **entanglement equilibrium to the nonlinear null equation, and exactly at
+  second order.** `area_second_variation`: on a stationary cut `(f⁻²)'' = −2f''/f³`, so
+  `A''/A = −R_kk` (Raychaudhuri at zero expansion and shear, exact in the conformally flat sector;
+  the classical formula `R_kk = 2(k·∂)²f/f` is used, not proved). `nonlinear_null_equation`,
+  `einstein_null`: Jacobson's pointwise Clausius relation `−ηA'' = (2π/ħ)T_kk A` on every null
+  direction gives `f'' = (π/(ħη))T_kk f`, and with `η = 1/(4Għ)`, `f'' = 4πG T_kk f`: the exact
+  null–null Einstein equation for `η/f²`, nothing linearised. `sgen_second_order`: `ΔS_gen = ηΔN +
+  Δ⟨K⟩ − D(σ‖p)` to all orders; `sgen_max_iff`: with the linear balance, the vacuum is a maximum
+  exactly when the second-order area term does not exceed the relative entropy. **Cited, the two
+  continuum steps:** (a) null–null for all `k` to `G_ab + Λg_ab = 8πG T_ab`: the algebraic half is
+  `NullVacuum.null_forces_eta` (proved), the differential half is the contracted Bianchi identity
+  with `∇ᵃT_ab = 0` (Jacobson 1995, 2016); (b) outside the conformally flat sector, loop holonomies
+  converging to the Riemann tensor (Regge 1961; Cheeger–Müller–Schrader 1984) or the Plebański form.
+  Second-order gravity side: canonical energy (Hollands–Wald 2013; Lashkari–Van Raamsdonk 2016).
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.
@@ -2819,6 +2845,15 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **The triangle's quarter turn as an independent source of `G`.** With Regge's action per hinge
+  `Aε/(8πGħ)` set to one bit per crossing cell, `A/(Għ) = 8π ln 2/ε`, while the entropy side gives
+  `4 ln 2` per cell (`CutBits.quarter_iff`). The quarter turn as a deficit `π/2` gives `16 ln 2`
+  (factor 4); the triangle's rotation on the forms, `π` (`PortTransport.triangle_sq`,
+  `SelfDualHolonomy.triangle_on_forms`), gives `8 ln 2` (factor 2). Two triangles per crossing cell
+  (two crossing words, `AreaLawN.area_law_half`) give `ε = 2π` and exactly `4 ln 2`, but that is the
+  conical (Euclidean) form of the same entropy, whose period is Bisognano–Wichmann's `β = 2π`: a
+  consistency with the `2π`, not a second `G`. What is open: an independent curvature–energy law in
+  cell units.
 - **Loop size fixing the area per crossing.** No holonomy of the transport between cells sets the
   unit of area: the square's cross-ratio has degree `0` in every port
   (`Bridges.CutHolonomy.cross_scale`), and every holonomy commutes with the rescaling of a cell's

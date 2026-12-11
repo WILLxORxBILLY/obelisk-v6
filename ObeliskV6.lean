@@ -299,3 +299,5 @@ import ObeliskV6.Analysis.Memory.ExteriorBankProof
 import ObeliskV6.Analysis.Memory.HadamardToric
 import ObeliskV6.Analysis.Memory.HadamardSylvester
 import ObeliskV6.Forms.ContrastComposition
+import ObeliskV6.Analysis.HolonomyTemperature
+import ObeliskV6.Analysis.NonlinearEquilibrium
