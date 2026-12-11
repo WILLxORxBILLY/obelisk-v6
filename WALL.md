@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7157 theorems, 4070 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7167 theorems, 4073 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2956 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2966 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -45817,6 +45817,81 @@ Definitions locked: `Biquad`, `mul`, `sgn`, `act`, `Xb`, `Yb`, `xor2`, `dictiona
 
   ```lean
   ObeliskV6.Bridges.DictionaryForced.rat_not_same : ¬∃ (s : Rat), -1 = 2 * (s * s)
+  ```
+
+### ObeliskV6.Bridges.PortNotions
+`core/ObeliskV6/Bridges/PortNotions.lean`
+Definitions locked: `act`, `toClass`, `toComplex`.
+- `ObeliskV6.Bridges.PortNotions.class_is_bracket` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortNotions.class_is_bracket {F : Type} [Lean.Grind.Field F] (A : ObeliskV6.Forms.SquareClass.T F)
+    (u w : F) :
+    ObeliskV6.Forms.SquareClass.IsPort A u w ↔
+      (u ≠ 0 ∨ w ≠ 0) ∧
+        Obelisk.ExteriorField.bracket { u := u, v := w } { u := (A.app u w).fst, v := (A.app u w).snd } = 0
+  ```
+- `ObeliskV6.Bridges.PortNotions.shared_is_bracket` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortNotions.shared_is_bracket (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    ObeliskV6.Forms.SharedPort.Port A u w ↔
+      (u ≠ 0 ∨ w ≠ 0) ∧
+        Obelisk.ExteriorField.bracket { u := u, v := w } (ObeliskV6.Bridges.PortNotions.act A { u := u, v := w }) = 0
+  ```
+- `ObeliskV6.Bridges.PortNotions.class_iff_shared` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortNotions.class_iff_shared (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    ObeliskV6.Forms.SquareClass.IsPort (ObeliskV6.Bridges.PortNotions.toClass A) u w ↔
+      ObeliskV6.Forms.SharedPort.Port A u w
+  ```
+- `ObeliskV6.Bridges.PortNotions.ofRat_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortNotions.ofRat_zero (q : Rat) : ObeliskV6.Forms.Gauss.GQ.ofRat q = 0 ↔ q = 0
+  ```
+- `ObeliskV6.Bridges.PortNotions.ofRat_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortNotions.ofRat_mul (x y : Rat) :
+    ObeliskV6.Forms.Gauss.GQ.ofRat x * ObeliskV6.Forms.Gauss.GQ.ofRat y = ObeliskV6.Forms.Gauss.GQ.ofRat (x * y)
+  ```
+- `ObeliskV6.Bridges.PortNotions.ofRat_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortNotions.ofRat_sub (x y : Rat) :
+    ObeliskV6.Forms.Gauss.GQ.ofRat x - ObeliskV6.Forms.Gauss.GQ.ofRat y = ObeliskV6.Forms.Gauss.GQ.ofRat (x - y)
+  ```
+- `ObeliskV6.Bridges.PortNotions.ofRat_two` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortNotions.ofRat_two : 2 = ObeliskV6.Forms.Gauss.GQ.ofRat 2
+  ```
+- `ObeliskV6.Bridges.PortNotions.fix_cast` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortNotions.fix_cast (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    (ObeliskV6.Bridges.PortNotions.toComplex A).fixPoly (ObeliskV6.Forms.Gauss.GQ.ofRat u)
+        (ObeliskV6.Forms.Gauss.GQ.ofRat w) =
+      ObeliskV6.Forms.Gauss.GQ.ofRat (A.fixPoly u w)
+  ```
+- `ObeliskV6.Bridges.PortNotions.complex_is_bracket` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortNotions.complex_is_bracket (A : ObeliskV6.Forms.ComplexChange.CT)
+    (u w : ObeliskV6.Forms.Gauss.GQ) :
+    ObeliskV6.Forms.ComplexChange.Port A u w ↔
+      (u ≠ 0 ∨ w ≠ 0) ∧
+        Obelisk.ExteriorField.bracket { u := u, v := w } { u := (A.app u w).fst, v := (A.app u w).snd } = 0
+  ```
+- `ObeliskV6.Bridges.PortNotions.complex_iff_shared` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PortNotions.complex_iff_shared (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    ObeliskV6.Forms.ComplexChange.Port (ObeliskV6.Bridges.PortNotions.toComplex A) (ObeliskV6.Forms.Gauss.GQ.ofRat u)
+        (ObeliskV6.Forms.Gauss.GQ.ofRat w) ↔
+      ObeliskV6.Forms.SharedPort.Port A u w
   ```
 
 ## Analysis

@@ -57,11 +57,11 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   and `dBoth` act on the labels. `dIs` is an automorphism; `dBoth` is that automorphism
   followed by translation by `XZ`. `commutator_sign`: `chiB(X, Z) = 1`, and on every port
   the two orders of the exchanges differ by `opp`.
-* `Traceless.app` on `ExteriorField.Port`. Candidate: `app A p.u p.v` is a map of ports,
-  and `SharedPort.Port`, `SquareClass.IsPort` and `ComplexChange.Port` are the same
-  statement `bracket(v, A v) = 0` for a nonzero `v`. `PortSquareClass.keeps_iff_isPort`
-  is the matrix form of one of these. Missing: the three predicates written as one
-  lemma each, including the Gaussian port.
+* `Bridges.PortNotions`. `Traceless.app` is the map of directions. `class_is_bracket`,
+  `shared_is_bracket`, `complex_is_bracket`: `SquareClass.IsPort`, `SharedPort.Port` and
+  `ComplexChange.Port` are each “nonzero, and the bracket with `A · v` vanishes”.
+  `class_iff_shared` and `complex_iff_shared`: on a rational matrix and a rational vector
+  the three agree.
 * `SharesOne` over `ℚ` and over `GQ`. Candidate: one predicate over a field, with the
   two existing definitions as instances. Missing: the field-generic statement and the
   proof that both current definitions match it.
