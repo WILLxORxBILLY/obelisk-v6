@@ -1,4 +1,4 @@
-exec(open(__file__.replace('boundaries.py','q8xz2.py')).read().split("# chains")[0].replace('print(','(lambda *a,**k:None)('))
+exec(open(__import__('os').path.join(__import__('os').path.dirname(__file__),'q8xz2.py')).read().split("# chains")[0].replace('print(','(lambda *a,**k:None)('))
 from fractions import Fraction as F
 from itertools import product
 cyc=[(-1,0,0,2),(-1,1,0,0),(-1,1,1,2),(1,1,2,1),(-1,1,2,2),(-1,1,3,2),(-1,1,4,2),(-1,1,5,2),(-1,1,6,2),(1,2,1,2),(1,2,3,1)]
