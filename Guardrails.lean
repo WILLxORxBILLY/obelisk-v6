@@ -164,6 +164,7 @@ import Guardrails.ObeliskV6.Analysis.Games.Rigidity
 import Guardrails.ObeliskV6.Analysis.Games.SharedPortKelly
 import Guardrails.ObeliskV6.Analysis.Games.TriangleFlow
 import Guardrails.ObeliskV6.Analysis.Games.TwoPortGluingReal
+import Guardrails.ObeliskV6.Analysis.HermitianHilbert
 import Guardrails.ObeliskV6.Analysis.HolonomyTemperature
 import Guardrails.ObeliskV6.Analysis.Information.ApproxBalance
 import Guardrails.ObeliskV6.Analysis.Information.AreaLawN
@@ -351,6 +352,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
 import Guardrails.ObeliskV6.Analysis.TransportRobustness
 import Guardrails.ObeliskV6.Analysis.Tunnelling
 import Guardrails.ObeliskV6.Analysis.TunnellingComplex
+import Guardrails.ObeliskV6.Analysis.TunnellingHilbert
 import Guardrails.ObeliskV6.Analysis.TunnellingHolonomy
 import Guardrails.ObeliskV6.Bridges.AbelianStokes
 import Guardrails.ObeliskV6.Bridges.AdaptiveMajorana

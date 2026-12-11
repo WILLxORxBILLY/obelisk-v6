@@ -524,3 +524,5 @@ import ObeliskV6.Analysis.Information.InformationSpineJoins
 import ObeliskV6.Analysis.Memory.MemorySpineJoins
 import ObeliskV6.Bridges.MirrorFluxMajoranaJoin
 import ObeliskV6.Bridges.PairingAdaptiveProtocol
+import ObeliskV6.Analysis.TunnellingHilbert
+import ObeliskV6.Analysis.HermitianHilbert
