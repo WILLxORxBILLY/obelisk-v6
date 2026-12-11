@@ -502,10 +502,10 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
 
 \begin{theorem}[The three-state hub threshold with return asymmetry]
   \label{thm:em-hub-threshold}
-  \lean{ObeliskV6.Bridges.HubThreshold.m4_equal, ObeliskV6.Bridges.HubThreshold.m4_kappa_zero, ObeliskV6.Bridges.HubThreshold.hub_threshold, ObeliskV6.Bridges.HubThreshold.m4_room}
+  \lean{ObeliskV6.Bridges.HubThreshold.hub_sq_le_one, ObeliskV6.Bridges.HubThreshold.m4_equal, ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_rat_obstruction, ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_pythagorean, ObeliskV6.Bridges.HubThreshold.m4_kappa_zero_witness, ObeliskV6.Bridges.HubThreshold.hub_threshold, ObeliskV6.Bridges.HubThreshold.m4_room}
   \leanok
   \uses{thm:em-path-trace}
-  In the hub class with escape $s \le 1$ and $\delta < 0$, $\mathcal I \le 1 + T^2/(4|\delta|)$, and $\mathcal I \le 1$ when $\kappa(\kappa + sT) \ge 0$. At $m = 4$ with equal damping $\mathcal I(aS_0, aS_1) = 2a^2$; with $\kappa = 0$ the three-state threshold $2a^2 \le 1$ is exactly $s \le 1$. Hub pairs with $\kappa \ne 0$ reach $9/8$, so the bound at $m = 4$ comes from the preparations.
+  In the hub class with escape $s \le 1$ and $\delta < 0$, $\mathcal I \le 1 + T^2/(4|\delta|)$, and $\mathcal I \le 1$ when $\kappa(\kappa + sT) \ge 0$. At $m = 4$ with equal damping $\mathcal I(aS_0, aS_1) = 2a^2$; over $\mathbb Q$, $s^2 = 2a^2$ forces $a = s = 0$ since $2$ is not a rational square, while for unequal Pythagorean damping $a^2 + b^2 = c^2$ with $\kappa = 0$, the threshold $a^2 + b^2 \le 1$ is equivalent to $s \le 1$ (witnessed at $a = 3/10, b = 4/10, c = 5/10, s = 12/25$). Hub pairs with $\kappa \ne 0$ reach $9/8$, so the bound at $m = 4$ comes from the preparations.
 \end{theorem}
 
 \begin{theorem}[The intrinsic triangle and its capacity]
