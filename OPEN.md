@@ -1801,6 +1801,16 @@ flat connections, removes the 24 with image Q₈).
   `swap_partition.py`: the even order-4 classes 6 → 0); the full kernel of H⁴(Gt) → H⁴(G₊) is not
   computed, so Z = 19 is proved only on the explicit span.
 
+## Held back from the final pass (11 Dec): written, do not build yet
+
+These four modules are pushed on their own branches. They are not in the repository's build, because the
+final pass's land found that they do not compile. Each needs a short repair, then a land.
+- `Analysis.Junction.QuaternionMarks` (branch `sandwich-junction-seams`): a `decide` at line 98 and a `simp`
+  at line 111 fail. It holds the junction's four q-type marks against the four boundaries H_φ of Q₈ × ℤ/2.
+- `Analysis.Projective.CrossRatio`, `Incidence`, `SharedPort` (branch `letta/metric-free-substrate`):
+  CrossRatio has unsolved goals at line 24 and a docstring parse error at line 53; SharedPort has leftover
+  tactics at lines 56 and 58; Incidence imports them.
+
 ## Referee corrections pending
 
 Module headers or commit messages that claim more than the Lean proves. Each is a doc-comment fix;
