@@ -1047,6 +1047,18 @@ Next:
 
 ## Information: what one field can read of the other
 
+**The memory ladder (open, with half proved).** For two damped reflections whose holonomy is a
+rotation by `2π/m`, the classical state count appears to be `min{k ≥ 3 : 𝓘 ≤ 4cos²(π/k)}`, the
+Jones indices of the `A_{k−1}` subfactors (`1, 2, φ², 3, …`). Proved: `k = 3` at `m = 4` exactly
+(`Analysis.Information.MemoryIndex.three_states_iff`, from BM-004), and sufficiency of every rung
+at equal damping (`Analysis.Information.MemoryPolygon`: the regular `k`-gon at angle
+`π/(2m) − π/(2k)` is invariant up to `a = cos(π/k)/cos(π/m)`, where `𝓘 = 4cos²(π/k)`).
+Numerical: necessity at `m = 6, k = 4, 5` and `m = 5, k = 4` (240 local maximisations each, all
+at the index), and with unequal damping `b = 0.8a` at `m = 6, k = 4`. The three-state boundary is
+`𝓘 = 1` at `m = 4, 5, 6` for unequal damping too. At the non-primitive holonomy `4π/5` the
+three-state bound is `𝓘(A, −B) = 3`, not `𝓘(A, B) = 1`. Next: necessity by a dual certificate,
+and the join of the ladder to `su(2)_{k−2}` on the sandwich side.
+
 Proved:
 - `ObeliskV6/Bridges/Information/ChiSquare` (core, ℚ): **the hidden part of the endpoint table is
   information.** The law `1/n² + ε t` keeps the uniform margins exactly when `t` is hidden
@@ -3048,6 +3060,14 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   bit does not bound the worst-case recovery. Witness: `A = P(Q₊ − Q₋)P = diag(1, 0, …, 0)` on a
   code of rank `r` gains `1 − 1/r` bits (`0.9999` at `r = 10⁴`), yet its optimal recovery error stays
   `(1 − 1/√2)/2 ≈ 0.146`. What holds: exact one bit on a faithful state is exact (`P Q± P = ½ P`).
+- **The normal-cone bound of `CommonMemory` at other angles.** The edge-normal argument that gives
+  BM-004's `a⁻² + b⁻² ≥ 4` (normals of a centred triangle in the unit disk avoid two cones of
+  half-angle `arccos(1/(2|p|))` around the held points) does not give the three-state bound at
+  other angles. Witness: reflections at axes `0` and `π/6` (holonomy `R(π/3)`), `a = b`. The cone
+  argument still allows `a` up to `1`, but the true three-state bound is `a = 1/√3`
+  (`𝓘 = 3a² = 1`). At `g = 0` the two cone conditions happen to coincide. What holds: sufficiency
+  at every angle, `Analysis.Information.MemoryPolygon`. Necessity at a general angle needs the
+  inscribed-triangle structure, not only the edge distances.
 - **The classical-memory invariant as the causal action.** BM-012's pencil invariant
   `𝓘(A, B) = tr([A, B]²) / (2 det(B − A))` is not, in general, the causal action
   `L = ½ max(q, 0)` of `Analysis.Information.CausalAction` (`[A, B]² = qI`), nor `q`, nor `2L`.
