@@ -1626,6 +1626,44 @@ Next:
 - Prefix-sign transform = Kramers–Wannier on the seams (`Bridges.KramersWannierSeams` exists): read
   the seam cells through it.
 
+## Gödel lane: square classes, the diagonal, one form
+
+**Proved (on main):**
+- `Forms.Diagonal`, `DiagonalPairs`, `DiagonalBoundary`, `DiagonalDepth`: Lawvere's diagonal on
+  directions (escape iff no port); on agents, the interior fixes exactly the apolar pairs
+  (`interior_fixes_agent_iff`) and the boundary fixes none (`boundary_fixes_no_agent`); depths
+  2, 3, 4, 6 and never 5 over ℚ (`not_depth_five`).
+- `Forms.SquareClass` (`port_iff_square`, `escape_iff_not_square`); `SquareOrder` (order from three
+  square rules, `port_iff_nonneg`, `rat_disagree`); `Incompleteness` (`obstruction_iff_missing_root`,
+  `gauss_still_incomplete`); `GodelBridge` (Lawvere, `int_robinson`, `robinson_defines_Z` with
+  `RobinsonHard` cited); `FieldLanguage` (`Z_definable`); `PortDecide` (`hasPort_iff`, a certified
+  algorithm); `JointPorts` (`joint_iff_norm`, `pair_differs`: (2,7)_ℚ split, (2,3)_ℚ not);
+  `QuaternionSplit` (`split_iff_norm` for every A with A² = d ≠ 0); `CyclotomicCarry`
+  (`chi8_decomposition`, `carry_parity`, `phase_carry`); `LagrangianPorts`
+  (`lagrangian_iff_square`, toric5, aniso3); `Bridges.OneForm` (locked primitives as the sign of
+  det, `nappe_invisible`, `scale_invisible`, `rat_sample_cell`); `Bridges.CycleHolonomy`
+  (`odd_cycle`, `even_cycle`), `Bridges.TriangleSense` (`triangle_sense`).
+- Branch `godel-agents` (for the integration pass): `Bridges.SymmetryDictionary` (`tt_iff_tm1`,
+  `hamilton_iff`, `ordered_no_hamilton`, `f11_two_eq_minus_one`) and `Bridges.DictionaryAnyField`
+  (`two_routes`): the derived dictionary is x ↔ [t] (exchange, port class), y ↔ [−1] (conjugation,
+  J's port class); the Galois Q₈ needs (−1,−1) split (level ≤ 2), never over an ordered field; the
+  spin lift in Cl(0,4) always exists.
+
+**Next** (each precise enough to start cold):
+- Restate `BoundaryTwoCategory`'s `galois` field as y ↔ [−1] citing `SymmetryDictionary` (owner:
+  fusion lane; `QuaternionFieldAnomaly` is correct over 𝔽₁₁(t) since [2] = [−1] there).
+- Memory law for n dualities into Lean: the simplex holds the cross-polytope at full contrast iff a
+  Hadamard matrix of order n+1 exists, n+2 states always suffice (paper proofs and small Lean cases in
+  the Gödel lane's scratch `memlaw/`; see `obelisk-target/general-theory/NOVELTY.md`); needs a finite
+  sum library in core.
+- The abelian-blind product formula Ш^n_τ(K × (ℤ/2)^k) ≅ Ш^n_τ(K) ⊕ ⨁ Ш₂^{n+1−d}(K)^{c_d}
+  (exact computation, NOVELTY.md); the lower bound for Ш³(Q₈ × ℤ/2) is in
+  `Bridges.QuaternionShaThree`, the upper bound only computed.
+- The pair-port decision procedure via Hasse–Minkowski (cited) to complete the decidability ladder
+  above `PortDecide`.
+- Restating `Primitives.lean` over a field with square classes: needs Will's sign-off; `OneForm`
+  shows the three data the form does not give (nappe, unit, order over ℚ).
+
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule
@@ -3392,6 +3430,14 @@ came from are in `research/thinkers-2026-12-10/`.
   - RAF percolation thresholds do not transfer to `3r² ≤ 1`.
   - The cone–cocone diagrams of Fields, Friston and Levin are categorical cones. They share
     Obelisk's word, not its object.
+
+- **[2] is not structural in the dictionary `y ↔ [2]`.** Witness: in 𝔽₁₁, −2 = 3², so [2] = [−1]
+  (`SymmetryDictionary.f11_two_eq_minus_one`); over ℚ, −2 is not a square
+  (`rat_two_ne_minus_one`). The derived character is y ↔ [−1] (conjugation); the tie of y to the
+  quarter turn h² = 2 is a coincidence of 𝔽₁₁. Closed: do not build on y ↔ [2] outside 𝔽₁₁.
+- **"Gödel enters where square classes outnumber signs" is false.** Euclidean fields (two square
+  classes) have an undecidable theory (Ziegler 1982), and so do the constructible reals
+  (Mazur–Rubin–Shlapentokh 2024); ℝ is decidable by real closure. Corrected in `GodelBridge`.
 
 ### Further checkable statements (from a literature pass on causal fermion systems)
 - For `n = 1`, `H = ℂ²`: `F = {x : det x ≤ 0}`; the lightlike class is empty.
