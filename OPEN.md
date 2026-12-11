@@ -1407,12 +1407,13 @@ Proved:
   triangle's holonomy has `H² = −1` and swaps the base cell's ports (`triangle_sq`,
   `triangle_flips`, `triangle_curved`): a fixed quarter turn, the `e^{−iπZ/4}` of `port_loops.py`;
   a square's has trace `−(x + 1/x)` with `x = [a,b][c,d]/([a,d][b,c])` (`square_trace`), a
-  continuous curvature, and is `−1` exactly at the harmonic quadruple (`square_flat`). Games join
-  (`star_triangle_games`): flat star ↔ triple number `0`, curved triangle ↔ `−8[a,b][b,c][c,a]`, so
-  the games cocycle condition is the flat case. Controls: constant loop identity (null), and the
-  Wilczek–Zee constant-projector null control and `ApexReference` run. Done: the self-dual
-  `SL(2, ℂ)` curvature on the forms with its matrix written out (`Bridges.SelfDualHolonomy`, next
-  item). **Next:** the Plebański constraints as a cited hypothesis; vary the cross-ratio of loops crossing a cut in `EntanglementEquilibrium`.
+  continuous curvature, and is `−1` exactly at the harmonic quadruple (`square_flat_iff`). Games
+  join (`star_triangle_games`): on three-cell loops, flat star ↔ triple number `0`, curved triangle
+  ↔ `−8[a,b][b,c][c,a]`; longer loops are not decided by the absence of triangles (squares).
+  Controls: constant loop identity (null), and the Wilczek–Zee constant-projector null control and
+  `ApexReference` run. Done: the self-dual `SL(2, ℂ)` curvature on the forms with its matrix written
+  out (`Bridges.SelfDualHolonomy`, next item). **Next:** the Plebański constraints as a cited
+  hypothesis; vary the cross-ratio of loops crossing a cut in `EntanglementEquilibrium`.
 - `ObeliskV6/Bridges/SelfDualHolonomy` (Lean core, `ℚ(i)`): **the self-dual curvature on the forms.**
   Each transport of complex ports is linear (`transport_lin`) with determinant `1`
   (`det_transport`): in `SL(2, ℂ)`. On the forms `Q ↦ g Q g†` it keeps `det Q`
@@ -1425,6 +1426,34 @@ Proved:
   Krasnov (a self-dual connection with Plebański-constrained curvature is Einstein), Urbantke (the
   metric from self-dual 2-forms, here C16). **Next:** the Plebański constraints as a `Cited`
   hypothesis on a grid of cells; the signed-cycle join on `Forms.SignedCycle` (landed).
+- `ObeliskV6/Bridges/SignedCycleHolonomy` (Lean core): **the saturated signed cycle is a discrete
+  rotation closing with `−1`, and a fair triangle has phase `π/4`.** Joins `Forms.SignedCycle` to
+  `PortTransport`, `FrameHolonomy` and `port_loops.py`. At saturation the tested pairs sit at
+  `±cos(π/4)` (`square_tested`); a sequence with `s xₖ₊₁ = xₖ + xₖ₊₂`, `s² = 2`, has
+  `xₖ₊₄ = −xₖ` (`rotation_closes_square`), and with `xₖ₊₁ = xₖ + xₖ₊₂`, `xₖ₊₃ = −xₖ`
+  (`rotation_closes_triangle`); the saturated square and triangle close with `−1`
+  (`cycle_closes_square`, `cycle_closes_triangle`, `square_recursion`): the sign class and
+  `FrameHolonomy`'s reflection. The ports of `Z` and `X`, `Z`'s opposite, make `PortTransport`'s flat
+  square (`dualities_flat_square`). Item 71 (rank one, qubit): three vectors of `ℚ(i)²` have
+  vanishing Gram determinant (`gram_two`), so a fair triangle (overlaps `½`) has Bargmann product
+  with `4 Re B = n₁n₂n₃` and `2 (Re B)² = |B|²`: phase `±π/4` (`fair_triangle`; `fair_example`,
+  `B = 1 + i`), the phase of `port_loops.py`. Not proved: item 71's realisability law and dimension
+  count.
+- `ObeliskV6/Bridges/CutHolonomy` (Lean core): **the hand-off to entanglement equilibrium.** A cut
+  should vary the holonomy of the loops crossing it: the cross-ratio of its squares is the
+  continuous part, triangles a fixed quantum. The square's cross-ratio is unchanged by rescaling any
+  port (`cross_scale`), and every holonomy commutes with rescaling a cell's forms
+  (`hol_commutes_scale`), while area scales (`CutBits.cutArea_rescale`): no holonomy fixes the area
+  per crossing. Closed route below.
+- `ObeliskV6/Analysis/TransportRobustness` (Mathlib): **the deterministic parts of STOCH-010-R4.**
+  `telescope`: for factors of norm at most `1`, `‖∏R̂ₖ − ∏Rₖ‖ ≤ Σ‖R̂ₖ − Rₖ‖` (C.9), every path at
+  once; `trace_error`, `cos_error`: loop trace error `≤ 3Σε`, `|cos φ̂ − cos φ| ≤ (3/2)Σε`
+  (C.10–C.11); `gauge_path`, `gauge_trace`: frame changes act on a path by its ends and on a loop by
+  conjugation, so the trace is invariant (C.7–C.8); `tv_formula`, `tv_le`, `tv_attained`: the readout
+  total-variation distance is `(λ/2)|a·(r−r')||b·t|`, at most `λ‖t‖`, attained: `sup TV = λ‖t‖`
+  (C.20–C.21); `edge_error_compensated`, `compensated_mean_error`: `‖RR̂ᵀ − 1‖ ≤ ‖R − R̂‖` and the
+  compensated signed-cycle mean error `≤ 2λ√n ε` (C.25). Not here: Hoeffding, Procrustes and Theorem
+  C4 (probabilistic), and (C.14), which the Information lane takes as `UnreadEntropy`.
 - `engine/information/check.py` (in the full gate): exact χ² identity on 45 hidden laws at
   `n = 3, 4, 6`; the parity law of five fair bits (one cell `κ(0,5) = 1` bit, all others 0; cut
   price 1 bit for `m < 5`); the order-parameter tables.
@@ -2658,6 +2687,14 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **Loop size fixing the area per crossing.** No holonomy of the transport between cells sets the
+  unit of area: the square's cross-ratio has degree `0` in every port
+  (`Bridges.CutHolonomy.cross_scale`), and every holonomy commutes with the rescaling of a cell's
+  forms (`Bridges.CutHolonomy.hol_commutes_scale`), while the area of a cut scales with the cell
+  scale squared (`Analysis.Information.CutBits.cutArea_rescale`). So the `2 log 2` Planck areas per
+  crossing word of `EntanglementEquilibrium`'s matching cannot come from holonomy, whatever the loop
+  size. What is open instead: a datum with a scale (the trace normalisation of target (ii), or the
+  `2π` of T3 through the first law).
 - **A mirror object over the Klein datum.** A mirror object over the Klein datum with a `Vect`
   unit, the first item of the target T4, does not exist. The witness is
   `Bridges.MirrorTwoCategory.mirror_moves_pi`: the swap does not preserve `π`, since

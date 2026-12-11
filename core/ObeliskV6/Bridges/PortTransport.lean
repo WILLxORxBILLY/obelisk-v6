@@ -37,16 +37,17 @@ it fixed at `μ = 1`.
   `−(x + 1/x)` (the trace of a map read as `[H e₁, e₂] + [e₁, H e₂]`, `trace2`). So a square carries
   a **continuous** curvature, set by the cross-ratio of its ports, unlike the triangle.
   `square_flat`: when `x = 1` (`[a,b][c,d] = [a,d][b,c]`: the opposite ports `{a, c}` and `{b, d}`
-  separate harmonically, cross-ratio `−1`) the holonomy is `−1`: **the flat square is the harmonic
-  quadruple** of `Forms.HarmonicQuadruple`, the derivation's own four directions. (`x = −1` forces
+  separate harmonically, cross-ratio `−1`) the holonomy is `−1`; `square_flat_iff`: and only then:
+  the holonomy is `−1` exactly when `x = 1`. **The flat square is the harmonic quadruple** of `Forms.HarmonicQuadruple`, the derivation's own four directions. (`x = −1` forces
   `[a,c][b,d] = 0`, two opposite ports equal, by the Plücker relation.)
-* **The games join** (`star_triangle_games`). The same two shapes decide the games cocycle
-  (`Obelisk.Games`, C56): a star of agents has triple number `ω = 0` (`triple_star`) and a triangle
-  has `ω = −8 [a,b][b,c][c,a]` (`triple_triangle`). So for three cells pairwise sharing ports the
-  holonomy is flat exactly when the triple number of the three agents vanishes; a population's game
-  is a gradient (a coboundary, `gradient_iff_cocycle`) exactly when its graph has no triangle
-  (`Obelisk.Games.Population.pop_gradient_iff`), i.e. exactly when every loop of cells is flat in
-  this sense. **The games cocycle condition is the flat case of the transport.**
+* **The games join** (`star_triangle_games`). The same two shapes decide the games cocycle on three
+  agents (`Obelisk.Games`, C56): a star of agents has triple number `ω = 0` (`triple_star`) and a
+  triangle has `ω = −8 [a,b][b,c][c,a]` (`triple_triangle`). So for three cells pairwise sharing
+  ports, the holonomy is flat exactly when the triple number of the three agents vanishes: **on
+  three-cell loops the games cocycle condition is the flat case of the transport.** Longer loops are
+  not decided by the absence of triangles: a square of four distinct ports has trace `−(x + 1/x)`
+  and is flat exactly at the harmonic quadruple (`square_flat_iff`), so a graph of cells with no
+  triangle can still carry curvature on its squares.
 
 **The self-dual version.** Everything above is over any field, so it holds verbatim over `ℚ(i)`
 (`GQ.instField`), for complex ports, the case with `Y`. There the transports have determinant `1` (`transport_bracket`; their matrix is not written out
@@ -239,6 +240,28 @@ theorem square_flat (a b c d : Port α) (hab : bracket a b ≠ 0) (hbc : bracket
   cases a; cases b; cases c; cases d; cases v
   simp only [squareHol, transport, addP, smulP, negP, bracket, Port.mk.injEq] at *
   constructor <;> grind
+
+/-- **A square is `−1` exactly at the harmonic quadruple.** -/
+theorem square_flat_iff (a b c d : Port α) (hab : bracket a b ≠ 0) (hbc : bracket b c ≠ 0)
+    (hcd : bracket c d ≠ 0) (hda : bracket d a ≠ 0) :
+    (∀ v, squareHol a b c d v = negP v) ↔ bracket a b * bracket c d = bracket a d * bracket b c := by
+  constructor
+  · intro h
+    have t := square_trace a b c d hab hbc hcd hda
+    have ht : trace2 (squareHol a b c d) = -2 := by
+      simp only [trace2, h, negP, bracket]; grind
+    rw [ht] at t
+    have : (bracket a b * bracket c d - bracket a d * bracket b c) *
+        (bracket a b * bracket c d - bracket a d * bracket b c) = 0 := by grind
+    have hz : bracket a b * bracket c d - bracket a d * bracket b c = 0 :=
+      Classical.byContradiction fun hz => by
+        have e := Lean.Grind.Field.mul_inv_cancel hz
+        have : (bracket a b * bracket c d - bracket a d * bracket b c) *
+            (bracket a b * bracket c d - bracket a d * bracket b c) *
+            (bracket a b * bracket c d - bracket a d * bracket b c)⁻¹ = 0 := by rw [this]; grind
+        grind
+    grind
+  · intro hx v; exact square_flat a b c d hab hbc hcd hda hx v
 
 /-! ## The games join -/
 
