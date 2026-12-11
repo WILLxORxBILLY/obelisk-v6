@@ -2711,6 +2711,16 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   three simple objects, against one for a TY defect and six untwisted. The other extension
   `Ω + σ ∪ a³` exchanges `⟨n⟩` and `⟨−n⟩` and gives three again (`other_extension`). **Open:**
   the identification of this cochain with Décoppet–Yu's `ξ_s` (§5, not read verbatim).
+- **A 4+1D anomaly of `Q₈ × ℤ/8` that no abelian subgroup sees** (work in progress, not yet
+  compiled: `Bridges.QuaternionFiveClass` on branch `sandwich-fix`, state in its `STATE.md`). The
+  claim, written but not kernel-checked: `ω₅ = (x ∪ x ∪ y)/2 ∪ t₈`, with `t₈` the carry of `ℤ/8`, is a
+  5-cocycle (`om5_cocycle`, cup of cocycles), nonzero (`om5_nonzero`: the Tor cycle `U × [g] + cyc4 × V` with `∂U = 8 cyc4`, closed
+  piece by piece, pairs to `1/2`), and a coboundary on every abelian subset, diagonals included
+  (`om5_abelian_blind`: commuting elements have commuting `Q₈` parts). Integrally it is
+  `4u ⊗ e₈ ≠ 0`. **Next:** the field side (a constant extension of degree 8 gives `ℤ/8` by
+  Frobenius; over `𝔽₁₁`, `√2` is constant, so the compositum is a fibre product over `ℤ/2`, and a
+  disjoint choice is needed); a closed 5-manifold and `Z` for `ω₅` against `0`; uniqueness under a
+  cited Künneth step; the datum `3Vect^{ω₅}`.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
@@ -3115,6 +3125,16 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   factor the 16-element group exactly, so `|H| = 4`, but every subgroup of order 4 contains
   `(−1, 0)` (`Bridges.SwapExtension.order4_contains`, `ty_route_closed`). The witness is `(−1, 0)`.
   What is open instead: the extension with a larger odd sector (`Bridges.SwapExtension`).
+- **A blind 4+1D anomaly on Q₈ × ℤ/2.** No class of `H⁵(Q₈ × ℤ/2; U(1))` is missed by every
+  abelian subgroup. By Künneth, `H⁶(Q₈ × ℤ/2; ℤ) ≅ (ℤ/2)⁶`, and restriction to `⟨u⟩ × ℤ/2` acts
+  componentwise, with every component seen. In particular `ω ∪ a` is zero: it is `4u ⊗ e` in
+  `ℤ/8 ⊗ ℤ/2`. Witness: `4u ⊗ e = 0`. What is being tried instead: `Q₈ × ℤ/8`
+  (branch `sandwich-fix`, not yet compiled).
+- **Galois cohomology of 𝔽_q(t) in degree three.** The field `𝔽_q(t)` has
+  cohomological dimension 2, so its Galois cohomology vanishes in degree ≥ 3 and cannot itself carry
+  the anomaly. The source that works is the cohomology of the finite Galois group: the field supplies
+  the characters and their carries, and the anomaly sits one degree (or two) above, as in
+  `Bridges.KummerAnomaly`.
 - **A mirror object over the Klein datum.** A mirror object over the Klein datum with a `Vect`
   unit, the first item of the target T4, does not exist. The witness is
   `Bridges.MirrorTwoCategory.mirror_moves_pi`: the swap does not preserve `π`, since
@@ -3431,11 +3451,11 @@ came from are in `research/thinkers-2026-12-10/`.
   - The cone–cocone diagrams of Fields, Friston and Levin are categorical cones. They share
     Obelisk's word, not its object.
 
-- **[2] is not structural in the dictionary `y ↔ [2]`.** Witness: in 𝔽₁₁, −2 = 3², so [2] = [−1]
+- **The class of two as structural.** Witness: in 𝔽₁₁, −2 = 3², so [2] = [−1]
   (`SymmetryDictionary.f11_two_eq_minus_one`); over ℚ, −2 is not a square
   (`rat_two_ne_minus_one`). The derived character is y ↔ [−1] (conjugation); the tie of y to the
   quarter turn h² = 2 is a coincidence of 𝔽₁₁. Closed: do not build on y ↔ [2] outside 𝔽₁₁.
-- **"Gödel enters where square classes outnumber signs" is false.** Euclidean fields (two square
+- **Gödel entering where square classes outnumber signs.** Euclidean fields (two square
   classes) have an undecidable theory (Ziegler 1982), and so do the constructible reals
   (Mazur–Rubin–Shlapentokh 2024); ℝ is decidable by real closure. Corrected in `GodelBridge`.
 
