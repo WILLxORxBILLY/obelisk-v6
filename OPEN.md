@@ -2595,6 +2595,14 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   six with the Klein `ψ`, against one for a TY defect. **Open:** the multiplicities in `D □ D`; the
   2-categorical fusion of the simples of `Mod(Vect^ξ_N)` has no verified source here, and `ξ` is not
   computed.
+- **The swap sector is twisted, with three simple objects** (`Bridges.SwapTwist`). The slant of `Ω`
+  along `s` on `N = ⟨−1, nappe⟩`, with the correction `ψ + s*ψ`, is a nonzero class in
+  `H³(N; ℚ/ℤ)` (`xi_cocycle`, `xi_nonzero`, a four-term integral cycle). It vanishes on `1`, `⟨−1⟩`
+  and `⟨n⟩` and not on `⟨−n⟩` (`xi_vanishes`, `xi_nonzero_on`). So under Ostrik the odd sector
+  `Mod(Vect^ξ_N)` has module categories exactly over those three subgroups (`odd_sector_three`):
+  three simple objects, against one for a TY defect and six untwisted. The other extension
+  `Ω + σ ∪ a³` exchanges `⟨n⟩` and `⟨−n⟩` and gives three again (`other_extension`). **Open:**
+  the identification of this cochain with Décoppet–Yu's `ξ_s` (§5, not read verbatim).
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
