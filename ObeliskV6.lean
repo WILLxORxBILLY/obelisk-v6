@@ -371,3 +371,4 @@ import ObeliskV6.Bridges.ChannelMemory
 import ObeliskV6.Bridges.ToricSquare
 import ObeliskV6.Bridges.MemoryHolonomy
 import ObeliskV6.Bridges.LadderThree
+import ObeliskV6.Bridges.Games.CHSHDefect

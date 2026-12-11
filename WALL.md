@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7128 theorems, 4053 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7139 theorems, 4053 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2927 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2938 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -45516,6 +45516,112 @@ Definitions locked: `T6`, `T5`, `d6`, `faces`, `evenFaces`, `vec3`, `jmap`, `omJ
     List.map (fun (p : Nat × Nat) => [0, p.fst, p.snd, p.fst ^^^ p.snd])
         [(1, 2), (1, 4), (2, 4), (3, 5), (1, 6), (2, 5), (3, 4)] =
       [[0, 1, 2, 3], [0, 1, 4, 5], [0, 2, 4, 6], [0, 3, 5, 6], [0, 1, 6, 7], [0, 2, 5, 7], [0, 3, 4, 7]]
+  ```
+
+### ObeliskV6.Bridges.Games.CHSHDefect
+`core/ObeliskV6/Bridges/Games/CHSHDefect.lean`
+- `ObeliskV6.Bridges.Games.CHSHDefect.two_dvd_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSHDefect.two_dvd_sq (a : Int) (h : 2 ∣ a * a) : 2 ∣ a
+  ```
+- `ObeliskV6.Bridges.Games.CHSHDefect.no_sqrt2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSHDefect.no_sqrt2 (a b : Int) (h : a * a = 2 * (b * b)) : b = 0
+  ```
+- `ObeliskV6.Bridges.Games.CHSHDefect.rat_sq_ne_eight` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSHDefect.rat_sq_ne_eight (q : Rat) : q * q ≠ 8
+  ```
+- `ObeliskV6.Bridges.Games.CHSHDefect.optimum_hyp_empty` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSHDefect.optimum_hyp_empty (u0 u1 v0 v1 : Rat × Rat) :
+    (ObeliskV6.Bridges.Games.CHSH.dot u0 (v0.fst + v1.fst, v0.snd + v1.snd) +
+          ObeliskV6.Bridges.Games.CHSH.dot u1 (v0.fst - v1.fst, v0.snd - v1.snd)) *
+        (ObeliskV6.Bridges.Games.CHSH.dot u0 (v0.fst + v1.fst, v0.snd + v1.snd) +
+          ObeliskV6.Bridges.Games.CHSH.dot u1 (v0.fst - v1.fst, v0.snd - v1.snd)) ≠
+      8
+  ```
+- `ObeliskV6.Bridges.Games.CHSHDefect.R_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSHDefect.R_add (u v : Rat × Rat) :
+    ObeliskV6.Bridges.Games.CHSH.add2 (ObeliskV6.Bridges.Games.CHSH.R u) (ObeliskV6.Bridges.Games.CHSH.R v) =
+      ObeliskV6.Bridges.Games.CHSH.R (u.fst + v.fst, u.snd + v.snd)
+  ```
+- `ObeliskV6.Bridges.Games.CHSHDefect.R_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSHDefect.R_sub (u v : Rat × Rat) :
+    ObeliskV6.Bridges.Games.CHSH.sub2 (ObeliskV6.Bridges.Games.CHSH.R u) (ObeliskV6.Bridges.Games.CHSH.R v) =
+      ObeliskV6.Bridges.Games.CHSH.R (u.fst - v.fst, u.snd - v.snd)
+  ```
+- `ObeliskV6.Bridges.Games.CHSHDefect.expect_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSHDefect.expect_add (ψ : Bool × Bool → Rat) (A B : ObeliskV6.Bridges.Games.TwoCells.M4 Rat) :
+    ObeliskV6.Bridges.Games.CHSH.expect ψ (ObeliskV6.Bridges.Games.CHSH.add4 A B) =
+      ObeliskV6.Bridges.Games.CHSH.expect ψ A + ObeliskV6.Bridges.Games.CHSH.expect ψ B
+  ```
+- `ObeliskV6.Bridges.Games.CHSHDefect.chsh_expect` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSHDefect.chsh_expect (u0 u1 v0 v1 : Rat × Rat) :
+    ObeliskV6.Bridges.Games.CHSH.expect ObeliskV6.Bridges.Games.CHSH.phi
+        (ObeliskV6.Bridges.Games.CHSH.C (ObeliskV6.Bridges.Games.CHSH.R u0) (ObeliskV6.Bridges.Games.CHSH.R u1)
+          (ObeliskV6.Bridges.Games.CHSH.R v0) (ObeliskV6.Bridges.Games.CHSH.R v1)) =
+      2 *
+        (ObeliskV6.Bridges.Games.CHSH.dot u0 (v0.fst + v1.fst, v0.snd + v1.snd) +
+          ObeliskV6.Bridges.Games.CHSH.dot u1 (v0.fst - v1.fst, v0.snd - v1.snd))
+  ```
+- `ObeliskV6.Bridges.Games.CHSHDefect.optimum_unnormalised` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSHDefect.optimum_unnormalised (u0 u1 v0 v1 : Rat × Rat)
+    (hu0 : ObeliskV6.Bridges.Games.CHSH.dot u0 u0 = 1) (hu1 : ObeliskV6.Bridges.Games.CHSH.dot u1 u1 = 1)
+    (hv0 : ObeliskV6.Bridges.Games.CHSH.dot v0 v0 = 2) (hv1 : ObeliskV6.Bridges.Games.CHSH.dot v1 v1 = 2)
+    (heq :
+      (ObeliskV6.Bridges.Games.CHSH.dot u0 (v0.fst + v1.fst, v0.snd + v1.snd) +
+            ObeliskV6.Bridges.Games.CHSH.dot u1 (v0.fst - v1.fst, v0.snd - v1.snd)) *
+          (ObeliskV6.Bridges.Games.CHSH.dot u0 (v0.fst + v1.fst, v0.snd + v1.snd) +
+            ObeliskV6.Bridges.Games.CHSH.dot u1 (v0.fst - v1.fst, v0.snd - v1.snd)) =
+        16) :
+    ObeliskV6.Bridges.Games.CHSH.dot v0 v1 = 0 ∧ ObeliskV6.Bridges.Games.CHSH.dot u0 u1 = 0
+  ```
+- `ObeliskV6.Bridges.Games.CHSHDefect.optimum_at_eight` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSHDefect.optimum_at_eight (u0 u1 v0 v1 : Rat × Rat)
+    (hu0 : ObeliskV6.Bridges.Games.CHSH.dot u0 u0 = 1) (hu1 : ObeliskV6.Bridges.Games.CHSH.dot u1 u1 = 1)
+    (hv0 : ObeliskV6.Bridges.Games.CHSH.dot v0 v0 = 2) (hv1 : ObeliskV6.Bridges.Games.CHSH.dot v1 v1 = 2)
+    (hv :
+      ObeliskV6.Bridges.Games.CHSH.expect ObeliskV6.Bridges.Games.CHSH.phi
+            (ObeliskV6.Bridges.Games.CHSH.C (ObeliskV6.Bridges.Games.CHSH.R u0) (ObeliskV6.Bridges.Games.CHSH.R u1)
+              (ObeliskV6.Bridges.Games.CHSH.R v0) (ObeliskV6.Bridges.Games.CHSH.R v1)) =
+          8 ∨
+        ObeliskV6.Bridges.Games.CHSH.expect ObeliskV6.Bridges.Games.CHSH.phi
+            (ObeliskV6.Bridges.Games.CHSH.C (ObeliskV6.Bridges.Games.CHSH.R u0) (ObeliskV6.Bridges.Games.CHSH.R u1)
+              (ObeliskV6.Bridges.Games.CHSH.R v0) (ObeliskV6.Bridges.Games.CHSH.R v1)) =
+          -8) :
+    ObeliskV6.Bridges.Games.CHSH.dot v0 v1 = 0 ∧ ObeliskV6.Bridges.Games.CHSH.dot u0 u1 = 0
+  ```
+- `ObeliskV6.Bridges.Games.CHSHDefect.derivation_attains` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CHSHDefect.derivation_attains :
+    ObeliskV6.Bridges.Games.CHSH.dot (0, 1) (0, 1) = 1 ∧
+      ObeliskV6.Bridges.Games.CHSH.dot (1, 0) (1, 0) = 1 ∧
+        ObeliskV6.Bridges.Games.CHSH.dot (1, 1) (1, 1) = 2 ∧
+          ObeliskV6.Bridges.Games.CHSH.dot (-1, 1) (-1, 1) = 2 ∧
+            ObeliskV6.Bridges.Games.CHSH.expect ObeliskV6.Bridges.Games.CHSH.phi
+                  (ObeliskV6.Bridges.Games.CHSH.C (ObeliskV6.Bridges.Games.CHSH.R (0, 1))
+                    (ObeliskV6.Bridges.Games.CHSH.R (1, 0)) (ObeliskV6.Bridges.Games.CHSH.R (1, 1))
+                    (ObeliskV6.Bridges.Games.CHSH.R (-1, 1))) =
+                8 ∧
+              ObeliskV6.Bridges.Games.CHSH.dot (1, 1) (-1, 1) = 0 ∧ ObeliskV6.Bridges.Games.CHSH.dot (0, 1) (1, 0) = 0
   ```
 
 ## Analysis

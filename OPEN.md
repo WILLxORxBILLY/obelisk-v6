@@ -1052,9 +1052,12 @@ Proved (`Obelisk/Readings/Games/`, core only):
   their commutator is a multiple of `J` (`comm_is_J`). On the real Bell state the normalised
   correlation is `u·v` (`bell_correlation`). `C² = 4 − [A₀, A₁] ⊗ [B₀, B₁]` (`chsh_square`): the
   derivation's commutator is the whole excess over the classical `4`. **Tsirelson for the real
-  slice**: `S² ≤ 8` for every four real settings on the real Bell state (`tsirelson_bell`), and
-  `S² = 8` forces each party's two settings to anticommute (`optimum_anticommute`): up to rotation
-  they are the two dualities `X`, `Z` of a cell, Bob's at `cos² = ½` to Alice's (`bob_half`). At the
+  slice**: `S² ≤ 8` for every four rational unit settings on the real Bell state (`tsirelson_bell`).
+  The equality `S² = 8` has no rational instance (`CHSHDefect.rat_sq_ne_eight`,
+  `optimum_hyp_empty`), so `optimum_anticommute` proves nothing about anticommutation. With Bob's
+  vectors of square `2`, expression `±8` does force both dots to vanish (`optimum_unnormalised`,
+  `optimum_at_eight`), and the derivation's settings attain `8` (`derivation_attains`). `bob_half`
+  is the direct ratio for the vectors `(0, 1)` and `(1, 1)`. At the
   derivation's settings (Alice `X`, `Z`; Bob `X ± Z`, each squaring to `2I`, `sq_XpZ`) the
   expression is `4|Φ⁺|²` (`value_at_derivation`), so the value is `2√2 ∈ ℤ[√2]` (`value_exact`).
   **As a game**: classical value `3/4` (`chsh_game_classical`), quantum value

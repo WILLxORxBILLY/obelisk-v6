@@ -17,8 +17,9 @@ bounds and its frustration counts) to the games of this lane.
   value `(n − 1)/n`, and the frustration `n − 2` of `SignedCycle.frustration` is this defect.**
 * `triangle_value`: the triangle's bound `S₃ ≤ 3/2` (`SignedCycle.triangle_sos`) is the value
   `3/4 = cos²(π/6)` against the classical `2/3`.
-* `square_value`: the square's bound `S₄ ≤ 2√2` (`SignedCycle.square_sos`) is the value with
-  `4P = 2 + √2`: the same element of `ℤ[√2]` as `CHSH.chsh_game_quantum`.
+* `square_value`: reading the square's bound in `ℤ[√2]`, `4P = 2 + √2` is the same element as
+  `CHSH.chsh_game_quantum`. That is an identity in the ring. It is not an instance of
+  `CHSH.optimum_anticommute`: no rational squares to `8` (`CHSHDefect.rat_sq_ne_eight`).
 * **`chsh_is_square`: the CHSH game is the negative square.** Ports `A₀, B₀, A₁, B₁` in cycle order,
   the edge `A₁B₁` (questions `x = y = 1`) negative: for every deterministic strategy the CHSH
   win count equals the cycle game's (`chsh_win_count`).

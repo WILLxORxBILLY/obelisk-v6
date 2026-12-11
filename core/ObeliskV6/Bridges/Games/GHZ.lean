@@ -26,8 +26,9 @@ combinations above; each answers `±1`. The players win when the product of the 
 words above use only `X` and `Z`, are real symmetric, and their joint fixed direction is real. A
 contradiction-type advantage (certain win against at most `3/4`) needs no third generator: the
 3+1 setting is not what a paradox of this kind needs, three cells are. (With two cells the
-corresponding statement fails: two-cell real words give at most CHSH's `2√2`,
-`ObeliskV6.Bridges.Games.CHSH`, not a certain win.)
+corresponding statement fails: `CHSH.tsirelson_bell` gives `S² ≤ 8` for rational unit vectors.
+Equality `S² = 8` has no rational instance, `CHSHDefect.rat_sq_ne_eight`, so two cells do not
+give a certain win.)
 
 **The Lagrangian.** In the bit code of `ManyCells` (a word is `(a₁a₂a₃ | b₁b₂b₃)`, `X` is `a`, `Z` is
 `b`), `ghzL = ⟨XXX, XZZ, ZXZ⟩` has 8 elements (`ghz_card`) on which the symplectic form vanishes

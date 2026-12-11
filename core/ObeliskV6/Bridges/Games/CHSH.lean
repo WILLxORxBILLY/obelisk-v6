@@ -26,11 +26,15 @@ is a multiple of `J` (`comm_is_J`): the derivation's interior element.
   divided by `√2`, `value_exact`: the value is `2√2 ∈ ℤ[√2]` (`√2 · 2√2 = 4`). Bob's directions are
   the harmonic quadruple's distinctions turned by the derivation's 45°.
 
-**2. The optimum is the two dualities.** `optimum_anticommute`: `S² = 8` forces `v₀·v₁ = 0` and
-`u₀·u₁ = 0`: each party's two settings anticommute, as `X` and `Z` do
-(`ObeliskV6.Forms.HarmonicQuadruple.lifts_anticommute`); up to rotation they are the two dualities
-of a cell, and Bob's are at `cos² = ½` to Alice's (`bob_half`), the rank-one angle of
-`ObeliskV6.Bridges.SignedWords.rank_one_angle` at `n = 2`.
+**2. The equality `S² = 8` has no rational instance.** `optimum_anticommute` assumes four rational
+vectors of square `1` with correlation-sum square `8`, and concludes `v₀·v₁ = 0` and `u₀·u₁ = 0`.
+The hypothesis never holds: the correlation sum is rational, and no rational squares to `8`
+(`ObeliskV6.Bridges.Games.CHSHDefect.optimum_hyp_empty`). The unit-length assumptions are not what
+empties it. The bound `tsirelson_bell` is not empty: `S² ≤ 8` holds for every such tuple, and
+equality is simply not reached over `ℚ`. The content, with Bob's vectors of square `2`, is
+`CHSHDefect.optimum_unnormalised`: correlation-sum square `16` (the expression on `Φ⁺` equal to
+`±8`) forces the two dots to vanish. `bob_half` is a direct computation for the vectors `(0, 1)`
+and `(1, 1)`, not a consequence of `optimum_anticommute`.
 
 **3. As a game.** Inputs `x, y` uniform bits, outputs `a, b`; the pair wins when `a ⊕ b = x ∧ y`.
 * `chsh_game_classical`: every deterministic strategy wins at most `3` of the `4` input pairs:
@@ -46,9 +50,10 @@ Exact certificate: `engine/games/chsh.py`.
 
 **Prior work.** The CHSH inequality is Clauser, Horne, Shimony, Holt, Phys. Rev. Lett. 23 (1969)
 880, and the bound `2√2` with `cos²(π/8)` as the game's quantum value is Cirel'son (Tsirelson),
-Lett. Math. Phys. 4 (1980) 93; both are classical. What this module adds is a kernel-checked proof
-over `ℤ[√2]` that the derivation's own settings (`X`, `Z` against `X ± Z`) reach the bound on the
-real slice, and that at the bound each party's settings must be the two anticommuting dualities.
+Lett. Math. Phys. 4 (1980) 93; both are classical. What this module adds is a kernel-checked proof that the derivation's own settings
+(`X`, `Z` against `X ± Z`, Bob unnormalised) give the expression `8` on the real Bell state, and
+that `√2 · 2√2 = 4` in `ℤ[√2]`. It does not show that a rational unit strategy attains `S² = 8`:
+that hypothesis has no instance. The forcing at expression `±8` is `CHSHDefect.optimum_at_eight`.
 -/
 namespace ObeliskV6.Bridges.Games.CHSH
 open ObeliskV6.Bridges.Games.TwoCells

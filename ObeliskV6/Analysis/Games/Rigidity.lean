@@ -21,8 +21,10 @@ value is `S = tr(ρ S_A)/2`.
 * `chsh_rigid`: on the maximally entangled real state of two cells `ℝ^ι ⊗ ℝ^ι`,
   `⟨A ⊗ B⟩ = tr(AB)/|ι|`, which is the sequential correlation on the faithful state `I/|ι|`; so
   every real strategy reaching Tsirelson's `2√2` there has anticommuting settings on each side, the
-  derivation's `X`, `Z`, `(X ± Z)/√2` up to the choice of the pair
-  (`ObeliskV6.Bridges.Games.CHSH.optimum_anticommute` is the two-dimensional case).
+  derivation's `X`, `Z`, `(X ± Z)/√2` up to the choice of the pair. The rational-unit statement
+  `CHSH.optimum_anticommute` is not this case: its hypothesis `S² = 8` has no instance over `ℚ`
+  (`CHSHDefect.optimum_hyp_empty`). With Bob's vectors of square `2`, expression `±8` forces the
+  two dots to vanish (`CHSHDefect.optimum_at_eight`).
 * `triangle_rigid`: likewise the triangle: `S₃ = 3/2` on a faithful state forces `U₂ = U₁ + U₃` and
   `U₁U₃ + U₃U₁ = −1`: the untested pair at `120°`.
 -/

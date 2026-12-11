@@ -20,8 +20,9 @@ chart above. The chart puts the shape in: `h` enters `D` linearly, as the weight
 is the Euclidean length of `(x, z)`. Under that chart the boundary `r = 1 − h` is the rank-one
 locus of the remainder; with another chart (say `t = (1 − h²)/2`) the same strata would be a
 paraboloid and would not match the locked file. The chart is also partial over `ℚ`: a state with
-`x² + z²` not a rational square is read by no point. That the chart is forced is an open target
-(T7 of the general theory).
+`x² + z²` not a rational square is read by no point. `ChartForced.chart_forced` has closed the
+forcing: a reading linear in `(r, d)`, respecting the signature predicates, commuting with the
+swap and reading the axis `r = 0` as a multiple of `ω` is `(t, m) = k (d, r)` for some `k > 0`.
 
 **Proved: under the chart, each invariant of `Obelisk/Primitives.lean` is equivalent to a
 signature condition on `D(p)`.**
