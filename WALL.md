@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6741 theorems, 3860 definitions locked, 43 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6761 theorems, 3867 definitions locked, 43 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2614 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1447 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1467 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -52503,6 +52503,157 @@ Definitions locked: `Balanced`, `means`, `bary`, `CommonModel`.
   ObeliskV6.Analysis.Memory.CommonMemorySuff.common_memory_iff (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (hb : 0 < b)
     (hb1 : b ≤ 1) (hl : 0 ≤ l) (hl1 : l ≤ 1 / 2) :
     ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel a b l ↔ 4 ≤ 1 / a ^ 2 + 1 / b ^ 2
+  ```
+
+### ObeliskV6.Analysis.Memory.CommonMemoryFour
+`ObeliskV6/Analysis/Memory/CommonMemoryFour.lean`
+Definitions locked: `sqW`, `leftMinor`, `sqU`, `sqV`, `FourModel`, `diaX`, `diaZ`.
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.sq_carries_U` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.sq_carries_U (a : ℝ) :
+    ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW * ObeliskV6.Analysis.Memory.CommonMemoryFour.sqU a =
+      ObeliskV6.Analysis.Memory.CommonMemory.gateU a * ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.sq_carries_V` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.sq_carries_V (b : ℝ) :
+    ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW * ObeliskV6.Analysis.Memory.CommonMemoryFour.sqV b =
+      ObeliskV6.Analysis.Memory.CommonMemory.gateV b * ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.sqU_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.sqU_nonneg (a : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (i j : Fin 4) :
+    0 ≤ ObeliskV6.Analysis.Memory.CommonMemoryFour.sqU a i j
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.sqV_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.sqV_nonneg (b : ℝ) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) (i j : Fin 4) :
+    0 ≤ ObeliskV6.Analysis.Memory.CommonMemoryFour.sqV b i j
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.sqU_col` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.sqU_col (a : ℝ) (j : Fin 4) :
+    ∑ i : Fin 4, ObeliskV6.Analysis.Memory.CommonMemoryFour.sqU a i j = 1
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.sqV_col` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.sqV_col (b : ℝ) (j : Fin 4) :
+    ∑ i : Fin 4, ObeliskV6.Analysis.Memory.CommonMemoryFour.sqV b i j = 1
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.sq_minor_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.sq_minor_det :
+    (ObeliskV6.Analysis.Memory.CommonMemoryFour.leftMinor ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW).det = 2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.sq_means` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.sq_means (j : Fin 4) :
+    ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW 0 j = 1 ∧
+      |ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW 1 j| ≤ 1 ∧ |ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW 2 j| ≤ 1
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.diaX_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.diaX_nonneg (l s : ℝ) (hl0 : 0 ≤ l) (hl1 : l ≤ 1) (hs : s = 1 ∨ s = -1)
+    (j : Fin 4) : 0 ≤ ObeliskV6.Analysis.Memory.CommonMemoryFour.diaX l s j
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.diaZ_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.diaZ_nonneg (l s : ℝ) (hl0 : 0 ≤ l) (hl1 : l ≤ 1) (hs : s = 1 ∨ s = -1)
+    (j : Fin 4) : 0 ≤ ObeliskV6.Analysis.Memory.CommonMemoryFour.diaZ l s j
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.diaX_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.diaX_sum (l s : ℝ) :
+    ∑ j : Fin 4, ObeliskV6.Analysis.Memory.CommonMemoryFour.diaX l s j = 1
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.diaZ_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.diaZ_sum (l s : ℝ) :
+    ∑ j : Fin 4, ObeliskV6.Analysis.Memory.CommonMemoryFour.diaZ l s j = 1
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.diaX_mean` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.diaX_mean (l s : ℝ) :
+    ∑ j : Fin 4,
+          ObeliskV6.Analysis.Memory.CommonMemoryFour.diaX l s j * ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW 1 j =
+        s * l ∧
+      ∑ j : Fin 4,
+          ObeliskV6.Analysis.Memory.CommonMemoryFour.diaX l s j * ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW 2 j =
+        0
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.diaZ_mean` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.diaZ_mean (l s : ℝ) :
+    ∑ j : Fin 4,
+          ObeliskV6.Analysis.Memory.CommonMemoryFour.diaZ l s j * ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW 1 j =
+        0 ∧
+      ∑ j : Fin 4,
+          ObeliskV6.Analysis.Memory.CommonMemoryFour.diaZ l s j * ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW 2 j =
+        s * l
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.four_memory_suff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.four_memory_suff (a b l : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b)
+    (hb1 : b ≤ 1) (hl0 : 0 ≤ l) (hl1 : l ≤ 1) : ObeliskV6.Analysis.Memory.CommonMemoryFour.FourModel a b l
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.diamond_not_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.diamond_not_one (l x z : ℝ) (hl : l ≠ 0) :
+    ¬((x = l ∧ z = 0) ∧ (x = -l ∧ z = 0) ∧ x = 0 ∧ z = l)
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.diamond_not_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.diamond_not_two (l : ℝ) (hl : l ≠ 0) (x z : Fin 2 → ℝ) :
+    ¬∀ (p1 p2 : ℝ),
+        (p1 = l ∨ p1 = -l) ∧ p2 = 0 ∨ p1 = 0 ∧ (p2 = l ∨ p2 = -l) →
+          ∃ (w : Fin 2 → ℝ),
+            (∀ (j : Fin 2), 0 ≤ w j) ∧ w 0 + w 1 = 1 ∧ w 0 * x 0 + w 1 * x 1 = p1 ∧ w 0 * z 0 + w 1 * z 1 = p2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.least_common_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.least_common_memory (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (hb : 0 < b)
+    (hb1 : b ≤ 1) (hl : 0 < l) (hl1 : l ≤ 1 / 2) :
+    ObeliskV6.Analysis.Memory.CommonMemoryFour.FourModel a b l ∧
+      (ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel a b l ↔ 4 ≤ 1 / a ^ 2 + 1 / b ^ 2) ∧
+        (∀ (x z : ℝ), ¬((x = l ∧ z = 0) ∧ (x = -l ∧ z = 0) ∧ x = 0 ∧ z = l)) ∧
+          ∀ (x z : Fin 2 → ℝ),
+            ¬∀ (p1 p2 : ℝ),
+                (p1 = l ∨ p1 = -l) ∧ p2 = 0 ∨ p1 = 0 ∧ (p2 = l ∨ p2 = -l) →
+                  ∃ (w : Fin 2 → ℝ),
+                    (∀ (j : Fin 2), 0 ≤ w j) ∧ w 0 + w 1 = 1 ∧ w 0 * x 0 + w 1 * x 1 = p1 ∧ w 0 * z 0 + w 1 * z 1 = p2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.minimum_off_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.minimum_off_cone (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (hb : 0 < b)
+    (hb1 : b ≤ 1) (hl : 0 < l) (hl1 : l ≤ 1 / 2) (h : 1 / a ^ 2 + 1 / b ^ 2 < 4) :
+    ¬ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel a b l ∧
+      ObeliskV6.Analysis.Memory.CommonMemoryFour.FourModel a b l
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemoryFour.full_strength_needs_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemoryFour.full_strength_needs_four (l : ℝ) (hl : 0 < l) (hl1 : l ≤ 1 / 2) :
+    ¬ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel 1 1 l ∧
+      ObeliskV6.Analysis.Memory.CommonMemoryFour.FourModel 1 1 l
   ```
 
 ### ObeliskV6.Analysis.Information.RenyiFactor

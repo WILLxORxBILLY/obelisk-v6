@@ -1948,8 +1948,13 @@ Next:
   its barycentric table `(1 + 2 vᵢᵀ M vⱼ)/3`; at a boundary point the triangle with `2θ₀` pointing at
   `(−u, −v)` makes both tables nonnegative, and it dominates every `(a, b)` with `a⁻² + b⁻² ≥ 4`.
   So for `0 < a, b ≤ 1` and `0 ≤ λ ≤ 1/2` a common three-state model holding the diamond exists
-  exactly when `a⁻² + b⁻² ≥ 4` (`common_memory_iff`). Not yet in Lean: FR 28's relaxed witness with
-  the cross term (`Δ² > 16 𝒜 ℬ 𝒞²`, robust to `ε = λ/375`), and that four states always suffice.
+  exactly when `a⁻² + b⁻² ≥ 4` (`common_memory_iff`). **Four states always suffice**
+  (`ObeliskV6.Analysis.Memory.CommonMemoryFour`): the axis diamond `(±1, 0), (0, ±1)` carries both
+  gates at every `0 ≤ a, b ≤ 1` by endpoint mixtures `(1 ± a)/2`, `(1 ± b)/2`, and holds the
+  preparation diamond up to contrast `1`. For `0 < l ≤ 1/2` the least number of states is therefore
+  `3` on the cone and `4` off it (`least_common_memory`, `minimum_off_cone`); at `a = b = 1` this is
+  the undamped pair. One and two states cannot hold the diamond at `l ≠ 0`. Not yet in Lean:
+  FR 28's relaxed witness with the cross term (`Δ² > 16 𝒜 ℬ 𝒞²`, robust to `ε = λ/375`).
 - **Proved in Mathlib (`ObeliskV6.Analysis.Memory.DesignGap`): BM-010's design gap from two named
   certificates.** Monotonicity of `dist` in each gate strength (BM-006's gate contraction: mix the
   gate with a reset to the averaged preparation; `dist_mono_a`, `dist_mono_b`) is proved for

@@ -44,7 +44,9 @@ is `CommonMemorySuff` (`common_memory_iff`).
 **Source.** The theorem `common classical minimum = 3 iff a⁻² + b⁻² ≥ 4, else 4` for
 `0 < a, b ≤ 1`, `0 < λ ≤ 1/2` is the main result of the boundary-memory checkpoint BM-004 ("The exact
 boundary for a reusable classical memory", 10 December 2026), proved there by hand and self-reviewed
-only. This module and `CommonMemorySuff` are the kernel verification it lacked.
+only. This module and `CommonMemorySuff` are the kernel verification of the three-state boundary.
+`CommonMemoryFour` is the other half: the axis square carries both gates at every strength, so off
+the cone the minimum is four.
 -/
 
 namespace ObeliskV6.Analysis.Memory.CommonMemory
