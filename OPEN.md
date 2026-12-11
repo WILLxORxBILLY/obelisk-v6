@@ -3054,7 +3054,7 @@ came from are in `research/thinkers-2026-12-10/`.
   state at finite nonzero `β` with a non-constant modular Hamiltonian is not flat. What is true: the
   finite sandwich selects a topological wall with `β = 0` (`VacuumWords`). The `2π` has to come from
   the positive generator (`FiniteWedge.bw_iff`, `NullEnergy`).
-- **The `2π` from antilinear or order data.** The antilinear half fixes nothing. `J = swap ∘ K`
+- **The 2π from antilinear or order data.** The antilinear half fixes nothing. `J = swap ∘ K`
   satisfies `J² = 1`, `Jψ_p = ψ_p` and `JΔJ = Δ⁻¹` for every Schmidt odds `p`, so `J` and the
   `iπ` normalisation exist at every temperature. Finster's time-direction functional vanishes at
   `f = 2n`, so at `n = 1` his Lagrangian supplies no orientation either. What is true: the period is
@@ -3066,7 +3066,7 @@ came from are in `research/thinkers-2026-12-10/`.
   arrows also vanish for block-permuting readings and for flows with no circulation. What is true:
   an orientation is a sign datum, `±J₋` (`DualityOrientation`), fixed by positive energy
   (`NullEnergy.one_sign`).
-- **Unsigned frameworks as a source of indivisible memory, orientation or the `Q₈` class.** A
+- **Unsigned frameworks as a source of memory.** No framework built from non-negative or order data yields indivisible memory, a time orientation or the `Q₈` class. A
   process whose steps are row-monomial (each row has at most one nonzero entry: monoid actions,
   Pauli-type steps, chamber walks on a face monoid) has a multiplicative shadow:
   `|(VW)_ij|² = |V_ik|² |W_kj|²` for the single `k` that occurs. So every such process is divisible.
@@ -3082,7 +3082,7 @@ came from are in `research/thinkers-2026-12-10/`.
   `Q₈` class. What is true: those all sit in group layers with a nontrivial extension class. The
   Lean statement (`shadow_mul_of_rowMonomial`) is the first step of Path 5 in the short list. It
   sharpens "A fusion rule forcing memory between operations" above.
-- **Graded or degree-2 data separating `D₄` from `Q₈`.** Neither graded-set (fusion-level) data
+- **Graded or degree-2 data separating D₄ from Q₈.** Neither graded-set (fusion-level) data
   nor Krohn–Rhodes group complexity separates `ℤ/2³`, `D₄` and `Q₈`:
   - graded-set data: Margolis–Saliola–Steinberg, Theorem 2.34;
   - group complexity: three `ℤ/2` factors for both.
@@ -3097,7 +3097,7 @@ came from are in `research/thinkers-2026-12-10/`.
   `n = 3`, and the contextual budget `2|sin 2θ|` is largest only at `n = 4`. Selecting `n = 4` needs
   the two reciprocal dualities as input. The conical boundary sits where the alignment noise is
   greatest.
-- **One CHSH ceiling as a function of `c`.** There are two, and both are correct:
+- **One CHSH ceiling for each level.** There are two, and both are correct:
   - `2√(2 − κ²)` when both parties' settings are tied to a pairing;
   - `2√(1 + √(1 − c²))` when only one party's settings are, with the Bell state.
 
@@ -3113,7 +3113,7 @@ came from are in `research/thinkers-2026-12-10/`.
   stay blind for every number of steps (`flat_blind_iff_ker_R`). The boundary: privacy belongs to
   the pair of sensor and dynamics, not to the state. The claim for every `n` waits on `(S2)` for
   `n ≥ 5`.
-- **Identifications from the research pass that do not hold.** Each is recorded so it is not reused:
+- **Identifications from the research pass.** None of these holds. Each is recorded so it is not reused:
   - "Hopf invariant `2 = d²`": the `2` is `H([ι, ι]) / H(h)`, a property of the Whitehead square,
     not a quantum dimension.
   - "Cordova–Freed–Teleman rationality selects `n ∈ {3, 4, 6}`": their theorem controls a gerbe
