@@ -201,7 +201,9 @@ import Guardrails.ObeliskV6.Analysis.KrylovPBHSmall
 import Guardrails.ObeliskV6.Analysis.LogBarrier
 import Guardrails.ObeliskV6.Analysis.Memory.BoundaryMemory
 import Guardrails.ObeliskV6.Analysis.Memory.BoundaryShadow
+import Guardrails.ObeliskV6.Analysis.Memory.CentredPair
 import Guardrails.ObeliskV6.Analysis.Memory.CommonMemory
+import Guardrails.ObeliskV6.Analysis.Memory.CommonMemoryFour
 import Guardrails.ObeliskV6.Analysis.Memory.CommonMemorySuff
 import Guardrails.ObeliskV6.Analysis.Memory.DesignGap
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorBank1a

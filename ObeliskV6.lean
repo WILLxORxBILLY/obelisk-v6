@@ -390,3 +390,5 @@ import ObeliskV6.Analysis.Memory.HadamardStatesNine
 import ObeliskV6.Bridges.ThreeSums
 import ObeliskV6.Bridges.SharesOneField
 import ObeliskV6.Bridges.Games.BoundaryCocycle
+import ObeliskV6.Analysis.Memory.CommonMemoryFour
+import ObeliskV6.Analysis.Memory.CentredPair
