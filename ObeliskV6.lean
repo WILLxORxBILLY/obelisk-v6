@@ -332,3 +332,4 @@ import ObeliskV6.Bridges.QuaternionShaThree
 import ObeliskV6.Bridges.QuaternionFieldAnomaly
 import ObeliskV6.Analysis.Information.FaithfulOneBit
 import ObeliskV6.Bridges.QuaternionPartitionFunction
+import ObeliskV6.Bridges.SwapExtension
