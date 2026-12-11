@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7681 theorems, 4318 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7713 theorems, 4356 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3186 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3218 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 668 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1591 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -48240,6 +48240,333 @@ Definitions locked: `idx`, `memM`, `isSub`, `subMasks`, `L`, `conjM`, `rep`, `fr
                     (↑(ObeliskV6.Bridges.MirrorFluxSectors.insertFlux g a b c) : Rat) / 2 -
                         ObeliskV6.Bridges.MirrorFlux.cob B a b c =
                       (↑n : Rat)
+  ```
+
+### ObeliskV6.Bridges.LadderSix
+`core/ObeliskV6/Bridges/LadderSix.lean`
+Definitions locked: `K`, `kadd`, `kzero`, `bit`, `term`, `ySum`, `perms`, `yB`, `yI`, `dB`, `d7`, `T7`, `cob6K`, `d7Q`, `faces7`, `kcode`, `kdec`, `key6`, `dec6`, `dec7`, `oddMask`, `ev`, `dAt`, `zKeys`, `zCycle`, `jmap`, `yJ`, `cob6I`, `cob6Q`, `kdot`, `basis`, `kMask`, `gcode`, `key5`, `beta4`, `allK`, `coord`, `phi`.
+- `ObeliskV6.Bridges.LadderSix.bit_add` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.bit_add (i : Fin 3) (x y : ObeliskV6.Bridges.LadderSix.K) :
+    ObeliskV6.Bridges.LadderSix.bit i (ObeliskV6.Bridges.LadderSix.kadd x y) =
+      (ObeliskV6.Bridges.LadderSix.bit i x ^^ ObeliskV6.Bridges.LadderSix.bit i y)
+  ```
+- `ObeliskV6.Bridges.LadderSix.kadd_assoc` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.kadd_assoc (x y w : ObeliskV6.Bridges.LadderSix.K) :
+    ObeliskV6.Bridges.LadderSix.kadd (ObeliskV6.Bridges.LadderSix.kadd x y) w =
+      ObeliskV6.Bridges.LadderSix.kadd x (ObeliskV6.Bridges.LadderSix.kadd y w)
+  ```
+- `ObeliskV6.Bridges.LadderSix.dB_xor` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.dB_xor
+    (F H :
+      ObeliskV6.Bridges.LadderSix.K →
+        ObeliskV6.Bridges.LadderSix.K →
+          ObeliskV6.Bridges.LadderSix.K →
+            ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → Bool)
+    (a b c d e f g : ObeliskV6.Bridges.LadderSix.K) :
+    ObeliskV6.Bridges.LadderSix.dB (fun (a b c d e f : ObeliskV6.Bridges.LadderSix.K) => F a b c d e f ^^ H a b c d e f) a
+        b c d e f g =
+      (ObeliskV6.Bridges.LadderSix.dB F a b c d e f g ^^ ObeliskV6.Bridges.LadderSix.dB H a b c d e f g)
+  ```
+- `ObeliskV6.Bridges.LadderSix.term_cocycle` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.term_cocycle (i j k : Fin 3) (a b c d e f g : ObeliskV6.Bridges.LadderSix.K) :
+    ObeliskV6.Bridges.LadderSix.dB (ObeliskV6.Bridges.LadderSix.term i j k) a b c d e f g = false
+  ```
+- `ObeliskV6.Bridges.LadderSix.ySum_cocycle` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.ySum_cocycle (L : List (Fin 3 × Fin 3 × Fin 3))
+    (a b c d e f g : ObeliskV6.Bridges.LadderSix.K) :
+    ObeliskV6.Bridges.LadderSix.dB (ObeliskV6.Bridges.LadderSix.ySum L) a b c d e f g = false
+  ```
+- `ObeliskV6.Bridges.LadderSix.v_alt` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.v_alt (b1 b2 b3 b4 b5 b6 b7 b8 : Bool) :
+    (ObeliskV6.Cocycles.Z2xZ2.v b1 - ObeliskV6.Cocycles.Z2xZ2.v b2 + ObeliskV6.Cocycles.Z2xZ2.v b3 -
+                  ObeliskV6.Cocycles.Z2xZ2.v b4 +
+                ObeliskV6.Cocycles.Z2xZ2.v b5 -
+              ObeliskV6.Cocycles.Z2xZ2.v b6 +
+            ObeliskV6.Cocycles.Z2xZ2.v b7 -
+          ObeliskV6.Cocycles.Z2xZ2.v b8) %
+        2 =
+      ObeliskV6.Cocycles.Z2xZ2.v (b1 ^^ (b2 ^^ (b3 ^^ (b4 ^^ (b5 ^^ (b6 ^^ (b7 ^^ b8)))))))
+  ```
+- `ObeliskV6.Bridges.LadderSix.cocycle` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.cocycle (a b c d e f g : ObeliskV6.Bridges.LadderSix.K) :
+    ObeliskV6.Bridges.LadderSix.d7 ObeliskV6.Bridges.LadderSix.yI a b c d e f g % 2 = 0
+  ```
+- `ObeliskV6.Bridges.LadderSix.dd_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.dd_zero
+    (β :
+      ObeliskV6.Bridges.LadderSix.K →
+        ObeliskV6.Bridges.LadderSix.K →
+          ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → Rat)
+    (a b c d e f g : ObeliskV6.Bridges.LadderSix.K) :
+    ObeliskV6.Bridges.LadderSix.d7Q (ObeliskV6.Bridges.LadderSix.cob6K β) a b c d e f g = 0
+  ```
+- `ObeliskV6.Bridges.LadderSix.kcode_lt` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.kcode_lt (x : ObeliskV6.Bridges.LadderSix.K) : ObeliskV6.Bridges.LadderSix.kcode x < 8
+  ```
+- `ObeliskV6.Bridges.LadderSix.kdec_kcode` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.kdec_kcode (x : ObeliskV6.Bridges.LadderSix.K) :
+    ObeliskV6.Bridges.LadderSix.kdec (ObeliskV6.Bridges.LadderSix.kcode x) = x
+  ```
+- `ObeliskV6.Bridges.LadderSix.dec6_key6` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.dec6_key6
+    (t :
+      ObeliskV6.Bridges.LadderSix.K ×
+        ObeliskV6.Bridges.LadderSix.K ×
+          ObeliskV6.Bridges.LadderSix.K ×
+            ObeliskV6.Bridges.LadderSix.K × ObeliskV6.Bridges.LadderSix.K × ObeliskV6.Bridges.LadderSix.K) :
+    ObeliskV6.Bridges.LadderSix.dec6 (ObeliskV6.Bridges.LadderSix.key6 t) = t
+  ```
+- `ObeliskV6.Bridges.LadderSix.foldl_testBit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.foldl_testBit (L : List Nat) (acc k : Nat) :
+    (List.foldl (fun (acc n : Nat) => acc ^^^ 2 ^ n) acc L).testBit k = (acc.testBit k ^^ List.count k L % 2 == 1)
+  ```
+- `ObeliskV6.Bridges.LadderSix.count_even_of_oddMask` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.count_even_of_oddMask (L : List Nat) (h : ObeliskV6.Bridges.LadderSix.oddMask L = 0)
+    (k : Nat) : List.count k L % 2 = 0
+  ```
+- `ObeliskV6.Bridges.LadderSix.sum_erase` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.sum_erase (g : Nat → Int) (L : List Nat) (t : Nat) (h : t ∈ L) :
+    (List.map g L).sum = g t + (List.map g (L.erase t)).sum
+  ```
+- `ObeliskV6.Bridges.LadderSix.sum_even` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.sum_even (F : List Nat) (g : Nat → Int) (h : ∀ (t : Nat), t ∈ F → List.count t F % 2 = 0) :
+    (List.map g F).sum % 2 = 0
+  ```
+- `ObeliskV6.Bridges.LadderSix.d7_faces` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.d7_faces
+    (M :
+      ObeliskV6.Bridges.LadderSix.K →
+        ObeliskV6.Bridges.LadderSix.K →
+          ObeliskV6.Bridges.LadderSix.K →
+            ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → Int)
+    (x : ObeliskV6.Bridges.LadderSix.T7) :
+    (ObeliskV6.Bridges.LadderSix.dAt M x -
+          (List.map (ObeliskV6.Bridges.LadderSix.ev M) (ObeliskV6.Bridges.LadderSix.faces7 x)).sum) %
+        2 =
+      0
+  ```
+- `ObeliskV6.Bridges.LadderSix.sum_faces_even` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.sum_faces_even
+    (M :
+      ObeliskV6.Bridges.LadderSix.K →
+        ObeliskV6.Bridges.LadderSix.K →
+          ObeliskV6.Bridges.LadderSix.K →
+            ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → Int)
+    (z : List ObeliskV6.Bridges.LadderSix.T7)
+    (hz :
+      ObeliskV6.Bridges.LadderSix.oddMask
+          (List.map ObeliskV6.Bridges.LadderSix.key6 (List.flatMap ObeliskV6.Bridges.LadderSix.faces7 z)) =
+        0) :
+    (List.map (ObeliskV6.Bridges.LadderSix.dAt M) z).sum % 2 = 0
+  ```
+- `ObeliskV6.Bridges.LadderSix.detector` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.detector
+    (F :
+      ObeliskV6.Bridges.LadderSix.K →
+        ObeliskV6.Bridges.LadderSix.K →
+          ObeliskV6.Bridges.LadderSix.K →
+            ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → Int)
+    (z : List ObeliskV6.Bridges.LadderSix.T7)
+    (hz :
+      ObeliskV6.Bridges.LadderSix.oddMask
+          (List.map ObeliskV6.Bridges.LadderSix.key6 (List.flatMap ObeliskV6.Bridges.LadderSix.faces7 z)) =
+        0)
+    (hs : (List.map (ObeliskV6.Bridges.LadderSix.dAt F) z).sum % 4 = 2) :
+    ¬∃ (β :
+        ObeliskV6.Bridges.LadderSix.K →
+          ObeliskV6.Bridges.LadderSix.K →
+            ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → Rat),
+        ∀ (a b c d e f : ObeliskV6.Bridges.LadderSix.K),
+          ∃ (m : Int), (↑(F a b c d e f) : Rat) / 2 - ObeliskV6.Bridges.LadderSix.cob6K β a b c d e f = (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.LadderSix.zCycle_even` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.zCycle_even :
+    ObeliskV6.Bridges.LadderSix.oddMask
+        (List.map ObeliskV6.Bridges.LadderSix.key6
+          (List.flatMap ObeliskV6.Bridges.LadderSix.faces7 ObeliskV6.Bridges.LadderSix.zCycle)) =
+      0
+  ```
+- `ObeliskV6.Bridges.LadderSix.zCycle_odd` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.zCycle_odd :
+    (List.map (ObeliskV6.Bridges.LadderSix.dAt ObeliskV6.Bridges.LadderSix.yI) ObeliskV6.Bridges.LadderSix.zCycle).sum %
+        4 =
+      2
+  ```
+- `ObeliskV6.Bridges.LadderSix.not_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.not_coboundary :
+    ¬∃ (β :
+        ObeliskV6.Bridges.LadderSix.K →
+          ObeliskV6.Bridges.LadderSix.K →
+            ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → ObeliskV6.Bridges.LadderSix.K → Rat),
+        ∀ (a b c d e f : ObeliskV6.Bridges.LadderSix.K),
+          ∃ (m : Int),
+            (↑(ObeliskV6.Bridges.LadderSix.yI a b c d e f) : Rat) / 2 - ObeliskV6.Bridges.LadderSix.cob6K β a b c d e f =
+              (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.LadderSix.jmap_add` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.jmap_add (u w : ObeliskV6.Bridges.LadderSix.K) (a b : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderSix.jmap u w (ObeliskV6.Cocycles.Z2xZ2.add a b) =
+      ObeliskV6.Bridges.LadderSix.kadd (ObeliskV6.Bridges.LadderSix.jmap u w a) (ObeliskV6.Bridges.LadderSix.jmap u w b)
+  ```
+- `ObeliskV6.Bridges.LadderSix.mem_allK` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.mem_allK (x : ObeliskV6.Bridges.LadderSix.K) : x ∈ ObeliskV6.Bridges.LadderSix.allK
+  ```
+- `ObeliskV6.Bridges.LadderSix.mem_allG` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.mem_allG (x : ObeliskV6.Cocycles.Z2xZ2.G) : x ∈ ObeliskV6.Cocycles.Z2xZ2.allG
+  ```
+- `ObeliskV6.Bridges.LadderSix.basis_check` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.basis_check :
+    (ObeliskV6.Bridges.LadderSix.allK.all fun (l : ObeliskV6.Bridges.LadderSix.K) =>
+        l == ObeliskV6.Bridges.LadderSix.kzero ||
+          ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) =>
+            ObeliskV6.Cocycles.Z2xZ2.allG.all fun (b : ObeliskV6.Cocycles.Z2xZ2.G) =>
+              ObeliskV6.Cocycles.Z2xZ2.allG.all fun (c : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                ObeliskV6.Cocycles.Z2xZ2.allG.all fun (d : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                  ObeliskV6.Cocycles.Z2xZ2.allG.all fun (e : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                    ObeliskV6.Cocycles.Z2xZ2.allG.all fun (f : ObeliskV6.Cocycles.Z2xZ2.G) =>
+                      (2 *
+                              ObeliskV6.Bridges.LadderSix.yJ (ObeliskV6.Bridges.LadderSix.basis l).fst
+                                (ObeliskV6.Bridges.LadderSix.basis l).snd a b c d e f -
+                            ObeliskV6.Bridges.LadderSix.cob6I (ObeliskV6.Bridges.LadderSix.beta4 l) a b c d e f) %
+                          4 ==
+                        0) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderSix.coord_spec_all` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.coord_spec_all :
+    (ObeliskV6.Bridges.LadderSix.allK.all fun (l : ObeliskV6.Bridges.LadderSix.K) =>
+        ObeliskV6.Bridges.LadderSix.allK.all fun (u : ObeliskV6.Bridges.LadderSix.K) =>
+          l == ObeliskV6.Bridges.LadderSix.kzero || ObeliskV6.Bridges.LadderSix.kdot l u ||
+            ObeliskV6.Bridges.LadderSix.jmap (ObeliskV6.Bridges.LadderSix.basis l).fst
+                (ObeliskV6.Bridges.LadderSix.basis l).snd (ObeliskV6.Bridges.LadderSix.coord l u) ==
+              u) =
+      true
+  ```
+- `ObeliskV6.Bridges.LadderSix.coord_spec` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.coord_spec (l u : ObeliskV6.Bridges.LadderSix.K)
+    (hl : l ≠ ObeliskV6.Bridges.LadderSix.kzero) (hu : ObeliskV6.Bridges.LadderSix.kdot l u = false) :
+    ObeliskV6.Bridges.LadderSix.jmap (ObeliskV6.Bridges.LadderSix.basis l).fst (ObeliskV6.Bridges.LadderSix.basis l).snd
+        (ObeliskV6.Bridges.LadderSix.coord l u) =
+      u
+  ```
+- `ObeliskV6.Bridges.LadderSix.phi_add` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.phi_add (x y a b : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderSix.phi x y (ObeliskV6.Cocycles.Z2xZ2.add a b) =
+      ObeliskV6.Cocycles.Z2xZ2.add (ObeliskV6.Bridges.LadderSix.phi x y a) (ObeliskV6.Bridges.LadderSix.phi x y b)
+  ```
+- `ObeliskV6.Bridges.LadderSix.jmap_phi` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.jmap_phi (u0 w0 : ObeliskV6.Bridges.LadderSix.K) (x y a : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderSix.jmap u0 w0 (ObeliskV6.Bridges.LadderSix.phi x y a) =
+      ObeliskV6.Bridges.LadderSix.jmap (ObeliskV6.Bridges.LadderSix.jmap u0 w0 x)
+        (ObeliskV6.Bridges.LadderSix.jmap u0 w0 y) a
+  ```
+- `ObeliskV6.Bridges.LadderSix.pull` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.pull
+    (β :
+      ObeliskV6.Cocycles.Z2xZ2.G →
+        ObeliskV6.Cocycles.Z2xZ2.G →
+          ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Int)
+    (x y a b c d e f : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.LadderSix.cob6I
+        (fun (a b c d e : ObeliskV6.Cocycles.Z2xZ2.G) =>
+          β (ObeliskV6.Bridges.LadderSix.phi x y a) (ObeliskV6.Bridges.LadderSix.phi x y b)
+            (ObeliskV6.Bridges.LadderSix.phi x y c) (ObeliskV6.Bridges.LadderSix.phi x y d)
+            (ObeliskV6.Bridges.LadderSix.phi x y e))
+        a b c d e f =
+      ObeliskV6.Bridges.LadderSix.cob6I β (ObeliskV6.Bridges.LadderSix.phi x y a) (ObeliskV6.Bridges.LadderSix.phi x y b)
+        (ObeliskV6.Bridges.LadderSix.phi x y c) (ObeliskV6.Bridges.LadderSix.phi x y d)
+        (ObeliskV6.Bridges.LadderSix.phi x y e) (ObeliskV6.Bridges.LadderSix.phi x y f)
+  ```
+- `ObeliskV6.Bridges.LadderSix.rat_of_int` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.rat_of_int (Y : Int)
+    (B :
+      ObeliskV6.Cocycles.Z2xZ2.G →
+        ObeliskV6.Cocycles.Z2xZ2.G →
+          ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Int)
+    (a b c d e f : ObeliskV6.Cocycles.Z2xZ2.G) (h : (2 * Y - ObeliskV6.Bridges.LadderSix.cob6I B a b c d e f) % 4 = 0) :
+    ∃ (m : Int),
+      (↑Y : Rat) / 2 -
+          ObeliskV6.Bridges.LadderSix.cob6Q (fun (a b c d e : ObeliskV6.Cocycles.Z2xZ2.G) => (↑(B a b c d e) : Rat) / 4) a
+            b c d e f =
+        (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.LadderSix.vanishes_on_proper` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LadderSix.vanishes_on_proper (l u w : ObeliskV6.Bridges.LadderSix.K)
+    (hl : l ≠ ObeliskV6.Bridges.LadderSix.kzero) (hu : ObeliskV6.Bridges.LadderSix.kdot l u = false)
+    (hw : ObeliskV6.Bridges.LadderSix.kdot l w = false) :
+    ∃ (β :
+      ObeliskV6.Cocycles.Z2xZ2.G →
+        ObeliskV6.Cocycles.Z2xZ2.G →
+          ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G → Rat),
+      ∀ (a b c d e f : ObeliskV6.Cocycles.Z2xZ2.G),
+        ∃ (m : Int),
+          (↑(ObeliskV6.Bridges.LadderSix.yJ u w a b c d e f) : Rat) / 2 -
+              ObeliskV6.Bridges.LadderSix.cob6Q β a b c d e f =
+            (↑m : Rat)
   ```
 
 ## Analysis
