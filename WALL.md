@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 9368 theorems, 5030 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9401 theorems, 5035 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -29,7 +29,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2313 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4183 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 797 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1774 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1807 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -83186,4 +83186,264 @@ Definitions locked: `eta`, `vnEntropy`, `sqrtMat`, `logMat`, `qRelEnt`.
           ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯ =
         Real.log 2 ↔
       P * (2 • Q - 1) * P = 0
+  ```
+
+### ObeliskV6.Analysis.TunnellingComplex
+`ObeliskV6/Analysis/TunnellingComplex.lean`
+Definitions locked: `J`, `portMat`, `PortLin`, `gqToC`, `mcToC`.
+- `ObeliskV6.Analysis.TunnellingComplex.lossless_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.lossless_iff {a b c d : ℂ} (hdet : a * d - b * c = 1) :
+    (starRingEnd ℂ : ℂ → ℂ) a * a - (starRingEnd ℂ : ℂ → ℂ) c * c = 1 ∧
+        (starRingEnd ℂ : ℂ → ℂ) a * b - (starRingEnd ℂ : ℂ → ℂ) c * d = 0 ∧
+          (starRingEnd ℂ : ℂ → ℂ) b * a - (starRingEnd ℂ : ℂ → ℂ) d * c = 0 ∧
+            (starRingEnd ℂ : ℂ → ℂ) b * b - (starRingEnd ℂ : ℂ → ℂ) d * d = -1 ↔
+      d = (starRingEnd ℂ : ℂ → ℂ) a ∧
+        b = (starRingEnd ℂ : ℂ → ℂ) c ∧ (starRingEnd ℂ : ℂ → ℂ) a * a - (starRingEnd ℂ : ℂ → ℂ) c * c = 1
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.J_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.J_det : ObeliskV6.Analysis.TunnellingComplex.J.det = -1
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.lossless_matrix_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.lossless_matrix_iff (W : Matrix (Fin 2) (Fin 2) ℂ) (hdet : W.det = 1) :
+    W.conjTranspose * ObeliskV6.Analysis.TunnellingComplex.J * W = ObeliskV6.Analysis.TunnellingComplex.J ↔
+      W 1 1 = (starRingEnd ℂ : ℂ → ℂ) (W 0 0) ∧
+        W 0 1 = (starRingEnd ℂ : ℂ → ℂ) (W 1 0) ∧
+          (starRingEnd ℂ : ℂ → ℂ) (W 0 0) * W 0 0 - (starRingEnd ℂ : ℂ → ℂ) (W 1 0) * W 1 0 = 1
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.transmission` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.transmission {a c t r : ℂ}
+    (h11 : (Complex.normSq : ℂ → ℝ) a - (Complex.normSq : ℂ → ℝ) c = 1) (ht : 1 = a * t) (hr : r = c * t) :
+    (Complex.normSq : ℂ → ℝ) t * (Complex.normSq : ℂ → ℝ) a = 1 ∧
+      (Complex.normSq : ℂ → ℝ) r + (Complex.normSq : ℂ → ℝ) t = 1
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.inv_trans_cosh` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.inv_trans_cosh {a c : ℂ}
+    (h11 : (Complex.normSq : ℂ → ℝ) a - (Complex.normSq : ℂ → ℝ) c = 1) :
+    (Complex.normSq : ℂ → ℝ) a =
+      (1 +
+          ((Complex.normSq : ℂ → ℝ) a + (Complex.normSq : ℂ → ℝ) ((starRingEnd ℂ : ℂ → ℂ) c) +
+                (Complex.normSq : ℂ → ℝ) c +
+              (Complex.normSq : ℂ → ℝ) ((starRingEnd ℂ : ℂ → ℂ) a)) /
+            2) /
+        2
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.inv_trans_cosh_matrix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.inv_trans_cosh_matrix {a c : ℂ}
+    (h11 : (Complex.normSq : ℂ → ℝ) a - (Complex.normSq : ℂ → ℝ) c = 1) :
+    have W := !![a, (starRingEnd ℂ : ℂ → ℂ) c; c, (starRingEnd ℂ : ℂ → ℂ) a];
+    (↑((Complex.normSq : ℂ → ℝ) a) : ℂ) = (1 + (W * W.conjTranspose).trace / 2) / 2
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.trace_real` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.trace_real (W K : Matrix (Fin 2) (Fin 2) ℂ) (hdet : W.det = 1) (hK : IsUnit K.det)
+    (hkeep : W.conjTranspose * K * W = K) : (starRingEnd ℂ : ℂ → ℂ) W.trace = W.trace
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.lossless_trace_real` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.lossless_trace_real (W : Matrix (Fin 2) (Fin 2) ℂ) (hdet : W.det = 1)
+    (hkeep : W.conjTranspose * ObeliskV6.Analysis.TunnellingComplex.J * W = ObeliskV6.Analysis.TunnellingComplex.J) :
+    (starRingEnd ℂ : ℂ → ℂ) W.trace = W.trace
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.square_trace_real_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.square_trace_real_iff {x : ℂ} (hx : x ≠ 0) :
+    (x + x⁻¹).im = 0 ↔ x.im = 0 ∨ (Complex.normSq : ℂ → ℝ) x = 1
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.square_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.square_unit {x : ℂ} (h : (Complex.normSq : ℂ → ℝ) x = 1) :
+    x + x⁻¹ = 2 * (↑x.re : ℂ) ∧ 0 ≤ 1 - x.re ^ 2
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.portMat_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.portMat_trace (f : Obelisk.ExteriorField.Port ℂ → Obelisk.ExteriorField.Port ℂ) :
+    (ObeliskV6.Analysis.TunnellingComplex.portMat f).trace = ObeliskV6.Bridges.PortTransport.trace2 f
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.transport_portLin` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.transport_portLin (x s y : Obelisk.ExteriorField.Port ℂ) :
+    ObeliskV6.Analysis.TunnellingComplex.PortLin (ObeliskV6.Bridges.PortTransport.transport x s y)
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.portMat_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.portMat_comp {f g : Obelisk.ExteriorField.Port ℂ → Obelisk.ExteriorField.Port ℂ}
+    (hf : ObeliskV6.Analysis.TunnellingComplex.PortLin f) (hg : ObeliskV6.Analysis.TunnellingComplex.PortLin g) :
+    (ObeliskV6.Analysis.TunnellingComplex.portMat fun (v : Obelisk.ExteriorField.Port ℂ) => f (g v)) =
+        ObeliskV6.Analysis.TunnellingComplex.portMat f * ObeliskV6.Analysis.TunnellingComplex.portMat g ∧
+      ObeliskV6.Analysis.TunnellingComplex.PortLin fun (v : Obelisk.ExteriorField.Port ℂ) => f (g v)
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.portMat_transport_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.portMat_transport_det (x s y : Obelisk.ExteriorField.Port ℂ)
+    (hx : Obelisk.ExteriorField.bracket x s ≠ 0) (hy : Obelisk.ExteriorField.bracket y s ≠ 0) :
+    (ObeliskV6.Analysis.TunnellingComplex.portMat (ObeliskV6.Bridges.PortTransport.transport x s y)).det = 1
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.portMat_square_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.portMat_square_det (a b c d : Obelisk.ExteriorField.Port ℂ)
+    (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+    (hcd : Obelisk.ExteriorField.bracket c d ≠ 0) (hda : Obelisk.ExteriorField.bracket d a ≠ 0) :
+    (ObeliskV6.Analysis.TunnellingComplex.portMat (ObeliskV6.Bridges.PortTransport.squareHol a b c d)).det = 1
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.square_lossless_real` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.square_lossless_real (a b c d : Obelisk.ExteriorField.Port ℂ)
+    (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+    (hcd : Obelisk.ExteriorField.bracket c d ≠ 0) (hda : Obelisk.ExteriorField.bracket d a ≠ 0)
+    (K : Matrix (Fin 2) (Fin 2) ℂ) (hK : IsUnit K.det)
+    (hkeep :
+      (ObeliskV6.Analysis.TunnellingComplex.portMat (ObeliskV6.Bridges.PortTransport.squareHol a b c d)).conjTranspose *
+            K *
+          ObeliskV6.Analysis.TunnellingComplex.portMat (ObeliskV6.Bridges.PortTransport.squareHol a b c d) =
+        K) :
+    have x :=
+      Obelisk.ExteriorField.bracket a b * Obelisk.ExteriorField.bracket c d /
+        (Obelisk.ExteriorField.bracket a d * Obelisk.ExteriorField.bracket b c);
+    x.im = 0 ∨ (Complex.normSq : ℂ → ℝ) x = 1
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.triangle_complex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.triangle_complex (a b c : Obelisk.ExteriorField.Port ℂ)
+    (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+    (hca : Obelisk.ExteriorField.bracket c a ≠ 0) :
+    ObeliskV6.Bridges.PortTransport.trace2 (ObeliskV6.Bridges.PortTransport.triangleHol a b c) = 0 ∧
+      (ObeliskV6.Analysis.TunnellingComplex.portMat (ObeliskV6.Bridges.PortTransport.triangleHol a b c)).trace = 0 ∧
+        ObeliskV6.Analysis.TunnellingComplex.portMat (ObeliskV6.Bridges.PortTransport.triangleHol a b c) ^ 2 = -1
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.gqToC_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.gqToC_add (a b : ObeliskV6.Forms.Gauss.GQ) :
+    ObeliskV6.Analysis.TunnellingComplex.gqToC (a + b) =
+      ObeliskV6.Analysis.TunnellingComplex.gqToC a + ObeliskV6.Analysis.TunnellingComplex.gqToC b
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.gqToC_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.gqToC_sub (a b : ObeliskV6.Forms.Gauss.GQ) :
+    ObeliskV6.Analysis.TunnellingComplex.gqToC (a - b) =
+      ObeliskV6.Analysis.TunnellingComplex.gqToC a - ObeliskV6.Analysis.TunnellingComplex.gqToC b
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.gqToC_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.gqToC_neg (a : ObeliskV6.Forms.Gauss.GQ) :
+    ObeliskV6.Analysis.TunnellingComplex.gqToC (-a) = -ObeliskV6.Analysis.TunnellingComplex.gqToC a
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.gqToC_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.gqToC_mul (a b : ObeliskV6.Forms.Gauss.GQ) :
+    ObeliskV6.Analysis.TunnellingComplex.gqToC (a * b) =
+      ObeliskV6.Analysis.TunnellingComplex.gqToC a * ObeliskV6.Analysis.TunnellingComplex.gqToC b
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.gqToC_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.gqToC_one : ObeliskV6.Analysis.TunnellingComplex.gqToC 1 = 1
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.gqToC_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.gqToC_zero : ObeliskV6.Analysis.TunnellingComplex.gqToC 0 = 0
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.gqToC_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.gqToC_conj (a : ObeliskV6.Forms.Gauss.GQ) :
+    ObeliskV6.Analysis.TunnellingComplex.gqToC a.conj =
+      (starRingEnd ℂ : ℂ → ℂ) (ObeliskV6.Analysis.TunnellingComplex.gqToC a)
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.gqToC_normSq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.gqToC_normSq (a : ObeliskV6.Forms.Gauss.GQ) :
+    (Complex.normSq : ℂ → ℝ) (ObeliskV6.Analysis.TunnellingComplex.gqToC a) = (↑a.normSq : ℝ)
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.mcToC_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.mcToC_mul (A B : ObeliskV6.Forms.Hermitian.MC) :
+    ObeliskV6.Analysis.TunnellingComplex.mcToC (ObeliskV6.Forms.HarmonicQuadruple.M2.mul A B) =
+      ObeliskV6.Analysis.TunnellingComplex.mcToC A * ObeliskV6.Analysis.TunnellingComplex.mcToC B
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.mcToC_dagger` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.mcToC_dagger (A : ObeliskV6.Forms.Hermitian.MC) :
+    ObeliskV6.Analysis.TunnellingComplex.mcToC (ObeliskV6.Bridges.LorentzCone.dagger A) =
+      (ObeliskV6.Analysis.TunnellingComplex.mcToC A).conjTranspose
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.mcToC_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.mcToC_det (A : ObeliskV6.Forms.Hermitian.MC) :
+    (ObeliskV6.Analysis.TunnellingComplex.mcToC A).det =
+      ObeliskV6.Analysis.TunnellingComplex.gqToC (ObeliskV6.Forms.Hermitian.detM A)
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.mcToC_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.mcToC_trace (A : ObeliskV6.Forms.Hermitian.MC) :
+    (ObeliskV6.Analysis.TunnellingComplex.mcToC A).trace =
+      ObeliskV6.Analysis.TunnellingComplex.gqToC (ObeliskV6.Bridges.LosslessHolonomy.trM A)
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.mcToC_lorentz` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.mcToC_lorentz (g Q : ObeliskV6.Forms.Hermitian.MC) :
+    ObeliskV6.Analysis.TunnellingComplex.mcToC (ObeliskV6.Bridges.LorentzCone.lorentz g Q) =
+      ObeliskV6.Analysis.TunnellingComplex.mcToC g * ObeliskV6.Analysis.TunnellingComplex.mcToC Q *
+        (ObeliskV6.Analysis.TunnellingComplex.mcToC g).conjTranspose
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.mcToC_Zc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.mcToC_Zc :
+    ObeliskV6.Analysis.TunnellingComplex.mcToC ObeliskV6.Forms.Hermitian.Zc = ObeliskV6.Analysis.TunnellingComplex.J
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.selfDual_transport_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.selfDual_transport_det (x s y : ObeliskV6.Bridges.SelfDualHolonomy.P)
+    (hx : Obelisk.ExteriorField.bracket x s ≠ 0) (hy : Obelisk.ExteriorField.bracket y s ≠ 0) :
+    (ObeliskV6.Analysis.TunnellingComplex.mcToC
+          (ObeliskV6.Bridges.SelfDualHolonomy.mat (ObeliskV6.Bridges.PortTransport.transport x s y))).det =
+      1
+  ```
+- `ObeliskV6.Analysis.TunnellingComplex.selfDual_keeps_Zc_lossless` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.TunnellingComplex.selfDual_keeps_Zc_lossless (W : ObeliskV6.Forms.Hermitian.MC)
+    (hdet : ObeliskV6.Forms.Hermitian.detM W = 1)
+    (hkeep : ObeliskV6.Bridges.LosslessHolonomy.Keeps W ObeliskV6.Forms.Hermitian.Zc) :
+    (ObeliskV6.Analysis.TunnellingComplex.mcToC W).det = 1 ∧
+      (ObeliskV6.Analysis.TunnellingComplex.mcToC W).conjTranspose * ObeliskV6.Analysis.TunnellingComplex.J *
+            ObeliskV6.Analysis.TunnellingComplex.mcToC W =
+          ObeliskV6.Analysis.TunnellingComplex.J ∧
+        (starRingEnd ℂ : ℂ → ℂ) (ObeliskV6.Analysis.TunnellingComplex.mcToC W).trace =
+          (ObeliskV6.Analysis.TunnellingComplex.mcToC W).trace
   ```

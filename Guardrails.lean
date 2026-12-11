@@ -320,6 +320,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.ThreeFixed
 import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
 import Guardrails.ObeliskV6.Analysis.TransportRobustness
 import Guardrails.ObeliskV6.Analysis.Tunnelling
+import Guardrails.ObeliskV6.Analysis.TunnellingComplex
 import Guardrails.ObeliskV6.Analysis.TunnellingHolonomy
 import Guardrails.ObeliskV6.Bridges.AbelianStokes
 import Guardrails.ObeliskV6.Bridges.AdaptiveMajorana
