@@ -13,7 +13,7 @@ boundaries of the abelian sandwich, `ObeliskV6.Bridges`) are the lines `L` with 
 * **`lagrangian_iff_square`: a Lagrangian line exists exactly when `B² − AC` (`= −det`) is a square**
   (`2 ≠ 0`; it is the port problem of `[[−B, −C], [A, B]]`, `SquareClass.port_iff_square`). So the
   boundary data of the sandwich in rank two is the same square class that decides the cone's strata
-  (`OneForm.isotropic_iff`): anisotropic — no gapped boundary (the interior); isotropic — the
+  (`Bridges.OneForm.isotropic_iff`): anisotropic — no gapped boundary (the interior); isotropic — the
   boundaries are the ports.
 * Finite instances, checked by evaluation over `𝔽_p = Fin p`: `toric5`: the toric-code form
   `q = uv` over `𝔽₅` has exactly `8 = 2·(5 − 1)` isotropic nonzero vectors (the lines `e`, `m`);
@@ -22,7 +22,7 @@ boundaries of the abelian sandwich, `ObeliskV6.Bridges`) are the lines `L` with 
 
 **Characteristic two.** The `ℤ/2` toric code itself lives over `𝔽₂`, where `q` is not determined by
 its bilinear form; the extra datum is the quadratic refinement (the spin boundary, C27). The
-hypothesis `2 ≠ 0` of the foundation (`OneForm`) is exactly where that refinement is absent.
+hypothesis `2 ≠ 0` of the foundation (`Bridges.OneForm`) is exactly where that refinement is absent.
 
 That a metric group has a Lagrangian subgroup exactly when its Witt class is trivial, and the
 classification of rank-two metric groups, are classical (Drinfeld–Gelaki–Nikshych–Ostrik, *On
