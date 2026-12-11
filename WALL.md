@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7139 theorems, 4053 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7144 theorems, 4060 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2938 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2943 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -45622,6 +45622,75 @@ Definitions locked: `T6`, `T5`, `d6`, `faces`, `evenFaces`, `vec3`, `jmap`, `omJ
                     (ObeliskV6.Bridges.Games.CHSH.R (-1, 1))) =
                 8 ∧
               ObeliskV6.Bridges.Games.CHSH.dot (1, 1) (-1, 1) = 0 ∧ ObeliskV6.Bridges.Games.CHSH.dot (0, 1) (1, 0) = 0
+  ```
+
+### ObeliskV6.Bridges.DistinctionGroup
+`core/ObeliskV6/Bridges/DistinctionGroup.lean`
+Definitions locked: `Name`, `toG`, `toPort`, `onIs`, `onBoth`, `dIs`, `dBoth`.
+- `ObeliskV6.Bridges.DistinctionGroup.labels` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.DistinctionGroup.labels :
+    ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.is =
+        ObeliskV6.Bridges.RefinementTable.gZ ∧
+      ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.isNot =
+          ObeliskV6.Bridges.RefinementTable.gX ∧
+        ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.both =
+            ObeliskV6.Bridges.RefinementTable.gXZ ∧
+          ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.neither =
+              ObeliskV6.Cocycles.Z2xZ2.zero ∧
+            ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.is ≠
+                ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.isNot ∧
+              ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.is ≠
+                  ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.both ∧
+                ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.is ≠
+                    ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.neither ∧
+                  ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.isNot ≠
+                      ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.both ∧
+                    ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.isNot ≠
+                        ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.neither ∧
+                      ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.both ≠
+                        ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.neither
+  ```
+- `ObeliskV6.Bridges.DistinctionGroup.exchange_matches` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DistinctionGroup.exchange_matches (n : ObeliskV6.Bridges.DistinctionGroup.Name) :
+    Obelisk.ExteriorField.Coincide (Obelisk.Distinctions.exchIs (ObeliskV6.Bridges.DistinctionGroup.toPort n))
+        (ObeliskV6.Bridges.DistinctionGroup.toPort (ObeliskV6.Bridges.DistinctionGroup.onIs n)) ∧
+      ObeliskV6.Bridges.DistinctionGroup.dIs (ObeliskV6.Bridges.DistinctionGroup.toG n) =
+          ObeliskV6.Bridges.DistinctionGroup.toG (ObeliskV6.Bridges.DistinctionGroup.onIs n) ∧
+        Obelisk.ExteriorField.Coincide (Obelisk.Distinctions.exchBoth (ObeliskV6.Bridges.DistinctionGroup.toPort n))
+            (ObeliskV6.Bridges.DistinctionGroup.toPort (ObeliskV6.Bridges.DistinctionGroup.onBoth n)) ∧
+          ObeliskV6.Bridges.DistinctionGroup.dBoth (ObeliskV6.Bridges.DistinctionGroup.toG n) =
+            ObeliskV6.Bridges.DistinctionGroup.toG (ObeliskV6.Bridges.DistinctionGroup.onBoth n)
+  ```
+- `ObeliskV6.Bridges.DistinctionGroup.dIs_hom` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.DistinctionGroup.dIs_hom (a b c d : Bool) :
+    ObeliskV6.Bridges.DistinctionGroup.dIs (ObeliskV6.Cocycles.Z2xZ2.add (a, b) (c, d)) =
+      ObeliskV6.Cocycles.Z2xZ2.add (ObeliskV6.Bridges.DistinctionGroup.dIs (a, b))
+        (ObeliskV6.Bridges.DistinctionGroup.dIs (c, d))
+  ```
+- `ObeliskV6.Bridges.DistinctionGroup.dBoth_affine` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.DistinctionGroup.dBoth_affine (g : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.DistinctionGroup.dBoth g =
+      ObeliskV6.Cocycles.Z2xZ2.add (ObeliskV6.Bridges.DistinctionGroup.dIs g)
+        (ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.both)
+  ```
+- `ObeliskV6.Bridges.DistinctionGroup.commutator_sign` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.DistinctionGroup.commutator_sign (p : Obelisk.ExteriorField.Port Rat) :
+    ObeliskV6.Bridges.RefinementTable.chiB
+          (ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.isNot)
+          (ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.is) =
+        true ∧
+      Obelisk.Distinctions.exchIs (Obelisk.Distinctions.exchBoth p) =
+        Obelisk.Distinctions.opp (Obelisk.Distinctions.exchBoth (Obelisk.Distinctions.exchIs p))
   ```
 
 ## Analysis

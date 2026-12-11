@@ -51,12 +51,12 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   bosonic. Exactly two are, the identity and the swap (`ToricSquare.bosonic_vacua`,
   `FoldedWall.isometries`). The other four graphs are Lagrangian and fermionic.
 
-**Dictionary entries not yet a module.** Each is the next theorem, not a closed route.
-* `Cocycles.Z2xZ2.G` and the four distinctions. Candidate: the four points
-  `is`, `isNot`, `both`, `neither` are the four elements of `G`, the exchanges are
-  translations or automorphisms, and the commutator sign is `RefinementTable.chiB`.
-  Missing: the labelling that sends each distinction to a pair in `Bool × Bool`, stated
-  on the locked primitives without editing `Primitives.lean`.
+**Dictionary.**
+* `Bridges.DistinctionGroup`. The stated choice is `neither = 0`, `is = Z`, `isNot = X`,
+  `both = XZ`. `exchange_matches`: `exchIs` and `exchBoth` act on the four ports as `dIs`
+  and `dBoth` act on the labels. `dIs` is an automorphism; `dBoth` is that automorphism
+  followed by translation by `XZ`. `commutator_sign`: `chiB(X, Z) = 1`, and on every port
+  the two orders of the exchanges differ by `opp`.
 * `Traceless.app` on `ExteriorField.Port`. Candidate: `app A p.u p.v` is a map of ports,
   and `SharedPort.Port`, `SquareClass.IsPort` and `ComplexChange.Port` are the same
   statement `bracket(v, A v) = 0` for a nonzero `v`. `PortSquareClass.keeps_iff_isPort`
