@@ -293,6 +293,7 @@ import Guardrails.ObeliskV6.Bridges.ChartForced
 import Guardrails.ObeliskV6.Bridges.ClassicalCrossing
 import Guardrails.ObeliskV6.Bridges.ConeBoundaryGroup
 import Guardrails.ObeliskV6.Bridges.ConeField
+import Guardrails.ObeliskV6.Bridges.ConeFluxProbes
 import Guardrails.ObeliskV6.Bridges.ConeQuaternionMemory
 import Guardrails.ObeliskV6.Bridges.ConeSign
 import Guardrails.ObeliskV6.Bridges.CrossedJunction

@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7458 theorems, 4183 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7462 theorems, 4184 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3079 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3083 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 577 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1566 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -47095,6 +47095,61 @@ Definitions locked: `Co`, `F`, `probe`, `decode`, `same`.
     ObeliskV6.Bridges.KleinFluxProbes.same (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Cocycles.Z2xZ2.add g h))
       fun (a b c : ObeliskV6.Cocycles.Z2xZ2.G) =>
       ObeliskV6.Bridges.KleinFluxProbes.F g a b c + ObeliskV6.Bridges.KleinFluxProbes.F h a b c
+  ```
+
+### ObeliskV6.Bridges.ConeFluxProbes
+`core/ObeliskV6/Bridges/ConeFluxProbes.lean`
+Definitions locked: `axis`.
+- `ObeliskV6.Bridges.ConeFluxProbes.probe_reorders` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeFluxProbes.probe_reorders (g : ObeliskV6.Cocycles.Z2xZ2.G) (b s t : Bool) :
+    ObeliskV6.Bridges.QuaternionClass.mul (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, g))
+        (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis b)) =
+      ObeliskV6.Bridges.QuaternionClass.mul
+        (ObeliskV6.Bridges.ConeBoundaryGroup.toQ
+          (ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F g)
+                (ObeliskV6.Bridges.ConeFluxProbes.axis b) ==
+              1,
+            false, false))
+        (ObeliskV6.Bridges.QuaternionClass.mul
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis b))
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, g)))
+  ```
+- `ObeliskV6.Bridges.ConeFluxProbes.class_reorders` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeFluxProbes.class_reorders (g : ObeliskV6.Cocycles.Z2xZ2.G)
+    (f : ObeliskV6.Bridges.KleinFluxProbes.Co)
+    (h : ObeliskV6.Bridges.KleinFluxProbes.same f (ObeliskV6.Bridges.KleinFluxProbes.F g)) (b s t : Bool) :
+    ObeliskV6.Bridges.QuaternionClass.mul (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, g))
+        (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis b)) =
+      ObeliskV6.Bridges.QuaternionClass.mul
+        (ObeliskV6.Bridges.ConeBoundaryGroup.toQ
+          (ObeliskV6.Bridges.KleinFluxProbes.probe f (ObeliskV6.Bridges.ConeFluxProbes.axis b) == 1, false, false))
+        (ObeliskV6.Bridges.QuaternionClass.mul
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, ObeliskV6.Bridges.ConeFluxProbes.axis b))
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, g)))
+  ```
+- `ObeliskV6.Bridges.ConeFluxProbes.class_iff_lift` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ConeFluxProbes.class_iff_lift (g h : ObeliskV6.Cocycles.Z2xZ2.G) (s : Bool) :
+    ObeliskV6.Bridges.KleinFluxProbes.same (ObeliskV6.Bridges.KleinFluxProbes.F g)
+        (ObeliskV6.Bridges.KleinFluxProbes.F h) ↔
+      ∃ (t : Bool), ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, g) = ObeliskV6.Bridges.ConeBoundaryGroup.toQ (t, h)
+  ```
+- `ObeliskV6.Bridges.ConeFluxProbes.diagonal_limit` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ConeFluxProbes.diagonal_limit :
+    (∀ (g : ObeliskV6.Cocycles.Z2xZ2.G),
+        ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F g) (true, true) = 0) ∧
+      ObeliskV6.Bridges.QuaternionClass.mul
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, ObeliskV6.Bridges.ConeFluxProbes.axis false))
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, true, true)) ≠
+        ObeliskV6.Bridges.QuaternionClass.mul (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, true, true))
+          (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (false, ObeliskV6.Bridges.ConeFluxProbes.axis false))
   ```
 
 ## Analysis
