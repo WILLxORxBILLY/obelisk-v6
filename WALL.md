@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7167 theorems, 4073 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7295 theorems, 4098 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,8 +25,8 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2966 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2981 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 573 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
@@ -25895,6 +25895,173 @@ Definitions locked: `M3`, `mul3`, `tr3`, `FixesOne`, `quot`, `mul2`, `swapP`, `n
     [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] (r σ ρ : K) (hr : 0 ≤ r) (hr2 : r * r = 3 / 5) (hσ : 0 ≤ σ)
     (hσ2 : σ * σ = 3 / 20) (hρ : 0 ≤ ρ) (hρ2 : ρ * ρ = 3) :
     (1 - r) / 2 * ((1 - r) / 2) + (ρ / 2 - σ) * (ρ / 2 - σ) < 2 * (2 / 5)
+  ```
+
+### ObeliskV6.Forms.AdaptiveProtocol
+`core/ObeliskV6/Forms/AdaptiveProtocol.lean`
+Definitions locked: `Protocol`, `eval`, `terminalState`, `Representation`, `boundaryLaw`, `carrierLaw`, `SamePredictions`.
+- `ObeliskV6.Forms.AdaptiveProtocol.eval_intertwines` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.eval_intertwines.{uS, uT, uA, uO, uE, uW} {Source : Type uS} {Target : Type uT}
+    {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (sourceStep : Action → Outcome → Source → Source) (targetStep : Action → Outcome → Target → Target)
+    (sourceObserve : Effect → Source → Weight) (targetObserve : Effect → Target → Weight) (map : Source → Target)
+    (hstep :
+      ∀ (action : Action) (outcome : Outcome) (state : Source),
+        targetStep action outcome (map state) = map (sourceStep action outcome state))
+    (hobserve : ∀ (effect : Effect) (state : Source), targetObserve effect (map state) = sourceObserve effect state)
+    {n : Nat} (protocol : ObeliskV6.Forms.AdaptiveProtocol.Protocol Action Outcome Effect n) (record : List Outcome)
+    (state : Source) :
+    ObeliskV6.Forms.AdaptiveProtocol.eval targetStep targetObserve protocol record (map state) =
+      ObeliskV6.Forms.AdaptiveProtocol.eval sourceStep sourceObserve protocol record state
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.terminalState_intertwines` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.terminalState_intertwines.{uS, uT, uA, uO, uE} {Source : Type uS} {Target : Type uT}
+    {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} (sourceStep : Action → Outcome → Source → Source)
+    (targetStep : Action → Outcome → Target → Target) (map : Source → Target)
+    (hstep :
+      ∀ (action : Action) (outcome : Outcome) (state : Source),
+        targetStep action outcome (map state) = map (sourceStep action outcome state))
+    {n : Nat} (protocol : ObeliskV6.Forms.AdaptiveProtocol.Protocol Action Outcome Effect n) (record : List Outcome)
+    (state : Source) :
+    ObeliskV6.Forms.AdaptiveProtocol.terminalState targetStep protocol record (map state) =
+      Option.map map (ObeliskV6.Forms.AdaptiveProtocol.terminalState sourceStep protocol record state)
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.embed_terminalState` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.embed_terminalState.{uS, uT, uA, uO, uE, uW} {Boundary : Type uS}
+    {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight) {n : Nat}
+    (protocol : ObeliskV6.Forms.AdaptiveProtocol.Protocol Action Outcome Effect n) (record : List Outcome)
+    (state : Boundary) :
+    ObeliskV6.Forms.AdaptiveProtocol.terminalState R.carrierStep protocol record (R.embed state) =
+      Option.map R.embed (ObeliskV6.Forms.AdaptiveProtocol.terminalState R.boundaryStep protocol record state)
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.retract_terminalState` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.retract_terminalState.{uS, uT, uA, uO, uE, uW} {Boundary : Type uS}
+    {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight) {n : Nat}
+    (protocol : ObeliskV6.Forms.AdaptiveProtocol.Protocol Action Outcome Effect n) (record : List Outcome)
+    (state : Carrier) :
+    Option.map R.retract (ObeliskV6.Forms.AdaptiveProtocol.terminalState R.carrierStep protocol record state) =
+      ObeliskV6.Forms.AdaptiveProtocol.terminalState R.boundaryStep protocol record (R.retract state)
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.embed_law` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.embed_law.{uS, uT, uA, uO, uE, uW} {Boundary : Type uS}
+    {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight) {n : Nat}
+    (protocol : ObeliskV6.Forms.AdaptiveProtocol.Protocol Action Outcome Effect n) (record : List Outcome)
+    (state : Boundary) : R.carrierLaw protocol record (R.embed state) = R.boundaryLaw protocol record state
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.retract_law` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.retract_law.{uS, uT, uA, uO, uE, uW} {Boundary : Type uS}
+    {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight) {n : Nat}
+    (protocol : ObeliskV6.Forms.AdaptiveProtocol.Protocol Action Outcome Effect n) (record : List Outcome)
+    (state : Carrier) : R.carrierLaw protocol record state = R.boundaryLaw protocol record (R.retract state)
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.retract_law_function` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.retract_law_function.{uS, uT, uA, uO, uE, uW} {Boundary : Type uS}
+    {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight) {n : Nat}
+    (protocol : ObeliskV6.Forms.AdaptiveProtocol.Protocol Action Outcome Effect n) (state : Carrier) :
+    (fun (record : List Outcome) => R.carrierLaw protocol record state) = fun (record : List Outcome) =>
+      R.boundaryLaw protocol record (R.retract state)
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.postprocessing_preserved` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.postprocessing_preserved.{uS, uT, uA, uO, uE, uW, uZ}
+    {Boundary : Type uS} {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight) {Result : Type uZ}
+    {n : Nat} (protocol : ObeliskV6.Forms.AdaptiveProtocol.Protocol Action Outcome Effect n) (state : Carrier)
+    (process : (List Outcome → Option Weight) → Result) :
+    (process fun (record : List Outcome) => R.carrierLaw protocol record state) =
+      process fun (record : List Outcome) => R.boundaryLaw protocol record (R.retract state)
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.same_predictions_of_retract_eq` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.same_predictions_of_retract_eq.{uS, uT, uA, uO, uE, uW}
+    {Boundary : Type uS} {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight)
+    {left right : Carrier} (h : R.retract left = R.retract right) : R.SamePredictions left right
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.same_predictions_iff_retract_eq` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.same_predictions_iff_retract_eq.{uS, uT, uA, uO, uE, uW}
+    {Boundary : Type uS} {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight)
+    (separates :
+      ∀ (left right : Boundary),
+        (∀ (effect : Effect), R.boundaryObserve effect left = R.boundaryObserve effect right) → left = right)
+    (left right : Carrier) : R.SamePredictions left right ↔ R.retract left = R.retract right
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.embed_injective` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.embed_injective.{uS, uT, uA, uO, uE, uW} {Boundary : Type uS}
+    {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight)
+    {left right : Boundary} (h : R.embed left = R.embed right) : left = right
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.retract_step_congr` (axioms: none)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.retract_step_congr.{uS, uT, uA, uO, uE, uW} {Boundary : Type uS}
+    {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight) (action : Action)
+    (outcome : Outcome) {left right : Carrier} (h : R.retract left = R.retract right) :
+    R.retract (R.carrierStep action outcome left) = R.retract (R.carrierStep action outcome right)
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.boundary_maps_eq_iff` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.boundary_maps_eq_iff.{uS, uT, uA, uO, uE, uW} {Boundary : Type uS}
+    {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight)
+    (separates :
+      ∀ (left right : Boundary),
+        (∀ (effect : Effect), R.boundaryObserve effect left = R.boundaryObserve effect right) → left = right)
+    (first second : Boundary → Boundary) :
+    first = second ↔
+      ∀ (state : Boundary) (effect : Effect),
+        R.carrierObserve effect (R.embed (first state)) = R.carrierObserve effect (R.embed (second state))
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.image_action_iff_boundary_maps_eq` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.image_action_iff_boundary_maps_eq.{uS, uT, uA, uO, uE, uW}
+    {Boundary : Type uS} {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight)
+    (first second : Boundary → Boundary) (carrierFirst carrierSecond : Carrier → Carrier)
+    (hfirst : ∀ (state : Boundary), carrierFirst (R.embed state) = R.embed (first state))
+    (hsecond : ∀ (state : Boundary), carrierSecond (R.embed state) = R.embed (second state)) :
+    (∀ (state : Boundary), carrierFirst (R.embed state) = carrierSecond (R.embed state)) ↔ first = second
+  ```
+- `ObeliskV6.Forms.AdaptiveProtocol.Representation.observable_action_iff_boundary_maps_eq` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.AdaptiveProtocol.Representation.observable_action_iff_boundary_maps_eq.{uS, uT, uA, uO, uE, uW}
+    {Boundary : Type uS} {Carrier : Type uT} {Action : Type uA} {Outcome : Type uO} {Effect : Type uE} {Weight : Type uW}
+    (R : ObeliskV6.Forms.AdaptiveProtocol.Representation Boundary Carrier Action Outcome Effect Weight)
+    (first second : Boundary → Boundary) (carrierFirst carrierSecond : Carrier → Carrier)
+    (hfirst : ∀ (state : Carrier), R.retract (carrierFirst state) = first (R.retract state))
+    (hsecond : ∀ (state : Carrier), R.retract (carrierSecond state) = second (R.retract state)) :
+    (∀ (state : Carrier), R.retract (carrierFirst state) = R.retract (carrierSecond state)) ↔ first = second
   ```
 
 ## Fusion
@@ -61663,4 +61830,969 @@ Definitions locked: `e0`, `commutator`.
 
   ```lean
   Obelisk.Projective.Generator.realized_boundary_nonzero (n : ℝ) (hn : n ≠ 0) : { a := 0, b := n, c := 0 }.Boundary
+  ```
+
+### ObeliskV6.Analysis.Substrate.OperationalPairing
+`ObeliskV6/Analysis/Substrate/OperationalPairing.lean`
+Definitions locked: `responsePairing`.
+- `Obelisk.Substrate.Operational.reciprocal_linearCombination_eval` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.reciprocal_linearCombination_eval.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {ι : Type u_2} (p : ι → E) (effect : ι → E →ₗ[ℝ] ℝ)
+    (hrec : ∀ (i j : ι), (effect i : E → ℝ) (p j) = (effect j : E → ℝ) (p i)) (a : ι →₀ ℝ) (j : ι) :
+    ((Finsupp.linearCombination ℝ effect : (ι →₀ ℝ) → E →ₗ[ℝ] ℝ) a : E → ℝ) (p j) =
+      (effect j : E → ℝ) ((Finsupp.linearCombination ℝ p : (ι →₀ ℝ) → E) a)
+  ```
+- `Obelisk.Substrate.Operational.reciprocal_ker_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.reciprocal_ker_le.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {ι : Type u_2}
+    (p : ι → E) (effect : ι → E →ₗ[ℝ] ℝ) (hspan : Submodule.span ℝ (Set.range p) = ⊤)
+    (hrec : ∀ (i j : ι), (effect i : E → ℝ) (p j) = (effect j : E → ℝ) (p i)) :
+    (Finsupp.linearCombination ℝ p).ker ≤ (Finsupp.linearCombination ℝ effect).ker
+  ```
+- `Obelisk.Substrate.Operational.responsePairing_linearCombination` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.responsePairing_linearCombination.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {ι : Type u_2} (p : ι → E) (effect : ι → E →ₗ[ℝ] ℝ) (hspan : Submodule.span ℝ (Set.range p) = ⊤)
+    (hrec : ∀ (i j : ι), (effect i : E → ℝ) (p j) = (effect j : E → ℝ) (p i)) (a : ι →₀ ℝ) :
+    (Obelisk.Substrate.Operational.responsePairing p effect hspan hrec : E → E →ₗ[ℝ] ℝ)
+        ((Finsupp.linearCombination ℝ p : (ι →₀ ℝ) → E) a) =
+      (Finsupp.linearCombination ℝ effect : (ι →₀ ℝ) → E →ₗ[ℝ] ℝ) a
+  ```
+- `Obelisk.Substrate.Operational.responsePairing_generator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.responsePairing_generator.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {ι : Type u_2} (p : ι → E) (effect : ι → E →ₗ[ℝ] ℝ) (hspan : Submodule.span ℝ (Set.range p) = ⊤)
+    (hrec : ∀ (i j : ι), (effect i : E → ℝ) (p j) = (effect j : E → ℝ) (p i)) (i : ι) :
+    (Obelisk.Substrate.Operational.responsePairing p effect hspan hrec : E → E →ₗ[ℝ] ℝ) (p i) = effect i
+  ```
+- `Obelisk.Substrate.Operational.responsePairing_symmetric` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.responsePairing_symmetric.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {ι : Type u_2} (p : ι → E) (effect : ι → E →ₗ[ℝ] ℝ) (hspan : Submodule.span ℝ (Set.range p) = ⊤)
+    (hrec : ∀ (i j : ι), (effect i : E → ℝ) (p j) = (effect j : E → ℝ) (p i)) (x y : E) :
+    ((Obelisk.Substrate.Operational.responsePairing p effect hspan hrec : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y =
+      ((Obelisk.Substrate.Operational.responsePairing p effect hspan hrec : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x
+  ```
+- `Obelisk.Substrate.Operational.responsePairing_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.responsePairing_unique.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {ι : Type u_2} (p : ι → E) (effect : ι → E →ₗ[ℝ] ℝ) (hspan : Submodule.span ℝ (Set.range p) = ⊤)
+    (hrec : ∀ (i j : ι), (effect i : E → ℝ) (p j) = (effect j : E → ℝ) (p i)) (B : LinearMap.BilinForm ℝ E)
+    (hB : ∀ (i : ι), (B : E → E →ₗ[ℝ] ℝ) (p i) = effect i) :
+    B = Obelisk.Substrate.Operational.responsePairing p effect hspan hrec
+  ```
+- `Obelisk.Substrate.Operational.reciprocal_iff_symmetric_extension` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.reciprocal_iff_symmetric_extension.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {ι : Type u_2} (p : ι → E) (effect : ι → E →ₗ[ℝ] ℝ) (hspan : Submodule.span ℝ (Set.range p) = ⊤) :
+    (∀ (i j : ι), (effect i : E → ℝ) (p j) = (effect j : E → ℝ) (p i)) ↔
+      ∃ (B : LinearMap.BilinForm ℝ E),
+        (∀ (i : ι), (B : E → E →ₗ[ℝ] ℝ) (p i) = effect i) ∧
+          ∀ (x y : E), ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((B : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x
+  ```
+
+### ObeliskV6.Analysis.Substrate.OperationalReconstruction
+`ObeliskV6/Analysis/Substrate/OperationalReconstruction.lean`
+Definitions locked: `ThickAt`, `SpectralBody`, `tangentForm`.
+- `Obelisk.Substrate.Operational.form_mix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.form_mix.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {B : LinearMap.BilinForm ℝ E}
+    (x y : E) (a b : ℝ) (hs : ((B : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x = ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y) :
+    ((B : E → E →ₗ[ℝ] ℝ) (a • x + b • y) : E → ℝ) (a • x + b • y) =
+      a ^ 2 * ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x + 2 * a * b * ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y +
+        b ^ 2 * ((B : E → E →ₗ[ℝ] ℝ) y : E → ℝ) y
+  ```
+- `Obelisk.Substrate.Operational.form_add_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.form_add_smul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (x v : E) (t : ℝ)
+    (hs : ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) x = ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) v) :
+    ((B : E → E →ₗ[ℝ] ℝ) (x + t • v) : E → ℝ) (x + t • v) =
+      ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x + 2 * t * ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) v +
+        t ^ 2 * ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) v
+  ```
+- `Obelisk.Substrate.Operational.thick_convex_mix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.thick_convex_mix.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {K : Set E}
+    {mass : E →ₗ[ℝ] ℝ} (hK : Convex ℝ K) {x y : E} (hx : Obelisk.Substrate.Operational.ThickAt K mass x) (hy : y ∈ K)
+    {a : ℝ} (ha : 0 < a) (ha1 : a ≤ 1) : Obelisk.Substrate.Operational.ThickAt K mass (a • x + (1 - a) • y)
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.diag_bounds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.diag_bounds.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {x : E} (hx : x ∈ D.state) :
+    1 / 2 ≤ ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x ∧ ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x ≤ 1
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.diag_eq_one_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.diag_eq_one_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {x : E} (hx : x ∈ D.state) :
+    ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x = 1 ↔ x ∈ D.pure
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.midpoint_state` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.midpoint_state.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {p q : E} (hp : p ∈ D.pure)
+    (hq : q ∈ D.pure) : (1 / 2) • p + (1 / 2) • q ∈ D.state
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.midpoint_diag` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.midpoint_diag.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {p q : E} (hp : p ∈ D.pure)
+    (hq : q ∈ D.pure) (hpq : ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) q = 0) :
+    ((B : E → E →ₗ[ℝ] ℝ) ((1 / 2) • p + (1 / 2) • q) : E → ℝ) ((1 / 2) • p + (1 / 2) • q) = 1 / 2
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.transition_one_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.transition_one_eq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {p q : E} (hp : p ∈ D.pure)
+    (hq : q ∈ D.pure) (hpq : ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) q = 1) : p = q
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.minimum_pair_lower` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.minimum_pair_lower.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c x : E} (hc : c ∈ D.state)
+    (hcc : ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) c = 1 / 2) (hx : x ∈ D.state) : 1 / 2 ≤ ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.thick_midpoint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.thick_midpoint.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {x p q : E}
+    (hx : Obelisk.Substrate.Operational.ThickAt D.state D.mass x) (hp : p ∈ D.pure) (hq : q ∈ D.pure) {a : ℝ}
+    (_ha : 0 ≤ a) (_ha1 : a ≤ 1) (heq : x = a • p + (1 - a) • q) :
+    Obelisk.Substrate.Operational.ThickAt D.state D.mass ((1 / 2) • p + (1 / 2) • q)
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.exists_thick_frame_midpoint` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.exists_thick_frame_midpoint.{u_1} {E : Type u_1} [AddCommGroup E]
+    [Module ℝ E] {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) :
+    ∃ p ∈ D.pure,
+      ∃ q ∈ D.pure,
+        ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) q = 0 ∧
+          Obelisk.Substrate.Operational.ThickAt D.state D.mass ((1 / 2) • p + (1 / 2) • q)
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.center_tangent_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.center_tangent_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c : E} (hc : c ∈ D.state)
+    (hcc : ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) c = 1 / 2) (hth : Obelisk.Substrate.Operational.ThickAt D.state D.mass c)
+    {v : E} (hv : (D.mass : E → ℝ) v = 0) : ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) v = 0
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.tangent_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.tangent_nonneg.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c : E} (hc : c ∈ D.state)
+    (hcc : ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) c = 1 / 2) (hth : Obelisk.Substrate.Operational.ThickAt D.state D.mass c)
+    {v : E} (hv : (D.mass : E → ℝ) v = 0) : 0 ≤ ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) v
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.center_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.center_pair.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c : E} (hc : c ∈ D.state)
+    (hcc : ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) c = 1 / 2) (hth : Obelisk.Substrate.Operational.ThickAt D.state D.mass c)
+    (x : E) : ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (D.mass : E → ℝ) x / 2
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.form_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.form_nonneg.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c : E} (hc : c ∈ D.state)
+    (hcc : ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) c = 1 / 2) (hth : Obelisk.Substrate.Operational.ThickAt D.state D.mass c)
+    (x : E) : 0 ≤ ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.null_pair_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.null_pair_zero.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c : E} (hc : c ∈ D.state)
+    (hcc : ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) c = 1 / 2) (hth : Obelisk.Substrate.Operational.ThickAt D.state D.mass c)
+    {z : E} (hz : ((B : E → E →ₗ[ℝ] ℝ) z : E → ℝ) z = 0) (x : E) : ((B : E → E →ₗ[ℝ] ℝ) z : E → ℝ) x = 0
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.midpoint_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.midpoint_pair.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c p q : E} (hc : c ∈ D.state)
+    (hcc : ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) c = 1 / 2) (hth : Obelisk.Substrate.Operational.ThickAt D.state D.mass c)
+    (hp : p ∈ D.pure) (hq : q ∈ D.pure) (hpq : ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) q = 0) (x : E) :
+    ((B : E → E →ₗ[ℝ] ℝ) ((1 / 2) • p + (1 / 2) • q) : E → ℝ) x = (D.mass : E → ℝ) x / 2
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.zero_partner_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.zero_partner_unique.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c p q r : E} (hc : c ∈ D.state)
+    (hcc : ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) c = 1 / 2) (hth : Obelisk.Substrate.Operational.ThickAt D.state D.mass c)
+    (hp : p ∈ D.pure) (hq : q ∈ D.pure) (hr : r ∈ D.pure) (hpq : ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) q = 0)
+    (hpr : ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) r = 0) : q = r
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.biased_spectral` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.biased_spectral.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {y : E} (hy : y ∈ D.state)
+    (hyy : ((B : E → E →ₗ[ℝ] ℝ) y : E → ℝ) y = 5 / 8) :
+    ∃ r ∈ D.pure, ∃ s ∈ D.pure, ((B : E → E →ₗ[ℝ] ℝ) r : E → ℝ) s = 0 ∧ y = (3 / 4) • r + (1 / 4) • s
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.frame_midpoints_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.frame_midpoints_eq.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c p₀ q₀ p q : E} (hp₀ : p₀ ∈ D.pure)
+    (hq₀ : q₀ ∈ D.pure) (hp₀q₀ : ((B : E → E →ₗ[ℝ] ℝ) p₀ : E → ℝ) q₀ = 0) (hcdef : c = (1 / 2) • p₀ + (1 / 2) • q₀)
+    (hth : Obelisk.Substrate.Operational.ThickAt D.state D.mass c) (hp : p ∈ D.pure) (hq : q ∈ D.pure)
+    (hpq : ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) q = 0) : (1 / 2) • p + (1 / 2) • q = c
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.tangent_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.tangent_pos.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c p₀ q₀ : E} (hp₀ : p₀ ∈ D.pure)
+    (hq₀ : q₀ ∈ D.pure) (hp₀q₀ : ((B : E → E →ₗ[ℝ] ℝ) p₀ : E → ℝ) q₀ = 0) (hcdef : c = (1 / 2) • p₀ + (1 / 2) • q₀)
+    (hth : Obelisk.Substrate.Operational.ThickAt D.state D.mass c) {v : E} (hv : (D.mass : E → ℝ) v = 0) (hv0 : v ≠ 0) :
+    0 < ((B : E → E →ₗ[ℝ] ℝ) v : E → ℝ) v
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.form_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.form_pos.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c p₀ q₀ : E} (hp₀ : p₀ ∈ D.pure)
+    (hq₀ : q₀ ∈ D.pure) (hp₀q₀ : ((B : E → E →ₗ[ℝ] ℝ) p₀ : E → ℝ) q₀ = 0) (hcdef : c = (1 / 2) • p₀ + (1 / 2) • q₀)
+    (hth : Obelisk.Substrate.Operational.ThickAt D.state D.mass c) {x : E} (hx : x ≠ 0) :
+    0 < ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.exists_center_positive` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.exists_center_positive.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) :
+    ∃ c ∈ D.state,
+      (D.mass : E → ℝ) c = 1 ∧
+        (∀ (x : E), ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (D.mass : E → ℝ) x / 2) ∧
+          (∀ p ∈ D.pure, ∀ q ∈ D.pure, ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) q = 0 → (1 / 2) • p + (1 / 2) • q = c) ∧
+            ∀ (x : E), x ≠ 0 → 0 < ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.state_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.state_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) (x : E) :
+    x ∈ D.state ↔ (D.mass : E → ℝ) x = 1 ∧ ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x ≤ 1
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.pure_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.pure_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) (x : E) :
+    x ∈ D.pure ↔ (D.mass : E → ℝ) x = 1 ∧ ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x = 1
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.centered_diag` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.centered_diag.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c : E} (hc : (D.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (D.mass : E → ℝ) z / 2) {x : E}
+    (hx : (D.mass : E → ℝ) x = 1) :
+    ((B : E → E →ₗ[ℝ] ℝ) (x - c) : E → ℝ) (x - c) = ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x - 1 / 2
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.centered_state_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.centered_state_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c : E} (hc : (D.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (D.mass : E → ℝ) z / 2) (x : E) :
+    x ∈ D.state ↔ (D.mass : E → ℝ) x = 1 ∧ ((B : E → E →ₗ[ℝ] ℝ) (x - c) : E → ℝ) (x - c) ≤ 1 / 2
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.centered_pure_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.centered_pure_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {c : E} (hc : (D.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (D.mass : E → ℝ) z / 2) (x : E) :
+    x ∈ D.pure ↔ (D.mass : E → ℝ) x = 1 ∧ ((B : E → E →ₗ[ℝ] ℝ) (x - c) : E → ℝ) (x - c) = 1 / 2
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.tests_separate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.tests_separate.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {x y : E} (hx : x ∈ D.state)
+    (hy : y ∈ D.state) (h : ∀ p ∈ D.pure, ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) x = ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) y) : x = y
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.tangentForm_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.tangentForm_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) (v w : ↥D.mass.ker) :
+    ((D.tangentForm : ↥D.mass.ker → ↥D.mass.ker →ₗ[ℝ] ℝ) v : ↥D.mass.ker → ℝ) w =
+      2 * ((B : E → E →ₗ[ℝ] ℝ) (↑v : E) : E → ℝ) (↑w : E)
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.tangentForm_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.tangentForm_symm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) (v w : ↥D.mass.ker) :
+    ((D.tangentForm : ↥D.mass.ker → ↥D.mass.ker →ₗ[ℝ] ℝ) v : ↥D.mass.ker → ℝ) w =
+      ((D.tangentForm : ↥D.mass.ker → ↥D.mass.ker →ₗ[ℝ] ℝ) w : ↥D.mass.ker → ℝ) v
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.tangentForm_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.tangentForm_pos.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) (v : ↥D.mass.ker) (hv : v ≠ 0) :
+    0 < ((D.tangentForm : ↥D.mass.ker → ↥D.mass.ker →ₗ[ℝ] ℝ) v : ↥D.mass.ker → ℝ) v
+  ```
+
+### ObeliskV6.Analysis.Substrate.OperationalInterior
+`ObeliskV6/Analysis/Substrate/OperationalInterior.lean`
+- `Obelisk.Substrate.Operational.mass_eq_sum_repr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.mass_eq_sum_repr.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E] {ι : Type u_2}
+    [Fintype ι] (basis : Module.Basis ι ℝ E) (mass : E →ₗ[ℝ] ℝ)
+    (normalized : ∀ (i : ι), (mass : E → ℝ) ((basis : ι → E) i) = 1) (v : E) :
+    (mass : E → ℝ) v = ∑ i : ι, ((basis.repr : E → ι →₀ ℝ) v : ι → ℝ) i
+  ```
+- `Obelisk.Substrate.Operational.basis_centroid_thick` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.basis_centroid_thick.{u_1, u_2} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {ι : Type u_2} [Fintype ι] [Nonempty ι] (basis : Module.Basis ι ℝ E) (mass : E →ₗ[ℝ] ℝ) {K : Set E}
+    (convex : Convex ℝ K) (inBody : ∀ (i : ι), (basis : ι → E) i ∈ K)
+    (normalized : ∀ (i : ι), (mass : E → ℝ) ((basis : ι → E) i) = 1) :
+    ∃ x ∈ K, Obelisk.Substrate.Operational.ThickAt K mass x
+  ```
+- `Obelisk.Substrate.Operational.exists_thickAt_of_span` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.exists_thickAt_of_span.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    [FiniteDimensional ℝ E] {K P : Set E} (mass : E →ₗ[ℝ] ℝ) (convex : Convex ℝ K) (nonempty : P.Nonempty)
+    (inBody : P ⊆ K) (normalized : ∀ p ∈ P, (mass : E → ℝ) p = 1) (spans : Submodule.span ℝ P = ⊤) :
+    ∃ x ∈ K, Obelisk.Substrate.Operational.ThickAt K mass x
+  ```
+
+### ObeliskV6.Analysis.Substrate.OperationalAffine
+`ObeliskV6/Analysis/Substrate/OperationalAffine.lean`
+Definitions locked: `prepare`, `homogenizeEffect`.
+- `Obelisk.Substrate.Operational.prepare_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.prepare_apply.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (x : V) :
+    (Obelisk.Substrate.Operational.prepare : V → ℝ × V) x = (1, x)
+  ```
+- `Obelisk.Substrate.Operational.prepare_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.prepare_injective.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] :
+    Function.Injective (⇑Obelisk.Substrate.Operational.prepare : V → ℝ × V)
+  ```
+- `Obelisk.Substrate.Operational.homogenizeEffect_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.homogenizeEffect_apply.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (f : V →ᵃ[ℝ] ℝ)
+    (t : ℝ) (v : V) :
+    (Obelisk.Substrate.Operational.homogenizeEffect f : ℝ × V → ℝ) (t, v) = t * (f : V → ℝ) 0 + (f.linear : V → ℝ) v
+  ```
+- `Obelisk.Substrate.Operational.homogenizeEffect_prepare` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.homogenizeEffect_prepare.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    (f : V →ᵃ[ℝ] ℝ) (x : V) :
+    (Obelisk.Substrate.Operational.homogenizeEffect f : ℝ × V → ℝ)
+        ((Obelisk.Substrate.Operational.prepare : V → ℝ × V) x) =
+      (f : V → ℝ) x
+  ```
+- `Obelisk.Substrate.Operational.prepare_combo` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.prepare_combo.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (x y : V) (a b : ℝ)
+    (hab : a + b = 1) :
+    (Obelisk.Substrate.Operational.prepare : V → ℝ × V) (a • x + b • y) =
+      a • (Obelisk.Substrate.Operational.prepare : V → ℝ × V) x +
+        b • (Obelisk.Substrate.Operational.prepare : V → ℝ × V) y
+  ```
+- `Obelisk.Substrate.Operational.prepare_convex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.prepare_convex.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {S : Set V}
+    (hS : Convex ℝ S) : Convex ℝ ((⇑Obelisk.Substrate.Operational.prepare : V → ℝ × V) '' S)
+  ```
+- `Obelisk.Substrate.Operational.affineSpan_le_of_binary_preparations` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.affineSpan_le_of_binary_preparations.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    {K P : Set V} (spectral : ∀ x ∈ K, ∃ p ∈ P, ∃ q ∈ P, ∃ (a : ℝ), x = a • p + (1 - a) • q) :
+    affineSpan ℝ K ≤ affineSpan ℝ P
+  ```
+- `Obelisk.Substrate.Operational.affineSpan_pure_eq_top_of_spectral` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.affineSpan_pure_eq_top_of_spectral.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    {K P : Set V} (spans : affineSpan ℝ K = ⊤)
+    (spectral : ∀ x ∈ K, ∃ p ∈ P, ∃ q ∈ P, ∃ (a : ℝ), x = a • p + (1 - a) • q) : affineSpan ℝ P = ⊤
+  ```
+- `Obelisk.Substrate.Operational.affineSpan_eq_top_iff_homogeneous_span` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.affineSpan_eq_top_iff_homogeneous_span.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    {S : Set V} (hne : S.Nonempty) :
+    affineSpan ℝ S = ⊤ ↔ Submodule.span ℝ ((⇑Obelisk.Substrate.Operational.prepare : V → ℝ × V) '' S) = ⊤
+  ```
+- `Obelisk.Substrate.Operational.homogenizeEffect_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.homogenizeEffect_unique.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (f : V →ᵃ[ℝ] ℝ)
+    (L : ℝ × V →ₗ[ℝ] ℝ)
+    (h : ∀ (x : V), (L : ℝ × V → ℝ) ((Obelisk.Substrate.Operational.prepare : V → ℝ × V) x) = (f : V → ℝ) x) :
+    L = Obelisk.Substrate.Operational.homogenizeEffect f
+  ```
+- `Obelisk.Substrate.Operational.prepare_midpoint_extreme` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.prepare_midpoint_extreme.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {P : Set V}
+    (extreme : ∀ p ∈ P, ∀ q ∈ P, (1 / 2) • p + (1 / 2) • q ∈ P → p = q) (p : ℝ × V) :
+    p ∈ (⇑Obelisk.Substrate.Operational.prepare : V → ℝ × V) '' P →
+      ∀ q ∈ (⇑Obelisk.Substrate.Operational.prepare : V → ℝ × V) '' P,
+        (1 / 2) • p + (1 / 2) • q ∈ (⇑Obelisk.Substrate.Operational.prepare : V → ℝ × V) '' P → p = q
+  ```
+
+### ObeliskV6.Analysis.Substrate.ReciprocalQuadratic
+`ObeliskV6/Analysis/Substrate/ReciprocalQuadratic.lean`
+Definitions locked: `responseLaw`.
+- `Obelisk.Substrate.formLaw_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formLaw_mul.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u) (x y : ℝ × V) :
+    (Obelisk.Substrate.formLaw B hB).mul x y = (x.1 * y.1 + ((B : V → V →ₗ[ℝ] ℝ) x.2 : V → ℝ) y.2, x.1 • y.2 + y.1 • x.2)
+  ```
+- `Obelisk.Substrate.formLaw_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formLaw_unit.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u) :
+    (Obelisk.Substrate.formLaw B hB).e = (1, 0)
+  ```
+- `Obelisk.Substrate.formLaw_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formLaw_trace.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u) (x : ℝ × V) :
+    ((Obelisk.Substrate.formLaw B hB).trace : ℝ × V → ℝ) x = x.1
+  ```
+- `Obelisk.Substrate.formLaw_norm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formLaw_norm.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u) (x : ℝ × V) :
+    (Obelisk.Substrate.formLaw B hB).norm x = x.1 ^ 2 - ((B : V → V →ₗ[ℝ] ℝ) x.2 : V → ℝ) x.2
+  ```
+- `Obelisk.Substrate.formLaw_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formLaw_form.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u) (x y : ℝ × V) :
+    Obelisk.Substrate.form (Obelisk.Substrate.formLaw B hB) x y = ((B : V → V →ₗ[ℝ] ℝ) x.2 : V → ℝ) y.2 - x.1 * y.1
+  ```
+- `Obelisk.Substrate.formLaw_form_horizontal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formLaw_form_horizontal.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u) (u v : V) :
+    Obelisk.Substrate.form (Obelisk.Substrate.formLaw B hB) (0, u) (0, v) = ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v
+  ```
+- `Obelisk.Substrate.formLaw_formallyReal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formLaw_formallyReal.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u)
+    (hpos : ∀ (v : V), v ≠ 0 → 0 < ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) v) :
+    Obelisk.Substrate.FormallyReal (Obelisk.Substrate.formLaw B hB)
+  ```
+- `Obelisk.Substrate.formLaw_pos_of_formallyReal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formLaw_pos_of_formallyReal.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u)
+    (hfr : Obelisk.Substrate.FormallyReal (Obelisk.Substrate.formLaw B hB)) (v : V) (hv : v ≠ 0) :
+    0 < ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) v
+  ```
+- `Obelisk.Substrate.formLaw_formallyReal_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formLaw_formallyReal_iff.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u) :
+    Obelisk.Substrate.FormallyReal (Obelisk.Substrate.formLaw B hB) ↔
+      ∀ (v : V), v ≠ 0 → 0 < ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) v
+  ```
+- `Obelisk.Substrate.formLaw_horizontal_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formLaw_horizontal_square.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u) (v : V) :
+    (Obelisk.Substrate.formLaw B hB).mul (0, v) (0, v) =
+      ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) v • (Obelisk.Substrate.formLaw B hB).e
+  ```
+- `Obelisk.Substrate.formLaw_residual` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.formLaw_residual.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
+    (hB : ∀ (u v : V), ((B : V → V →ₗ[ℝ] ℝ) u : V → ℝ) v = ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) u) (t : ℝ) (v : V) :
+    (Obelisk.Substrate.formLaw B hB).norm (t, v) = t ^ 2 - ((B : V → V →ₗ[ℝ] ℝ) v : V → ℝ) v
+  ```
+- `Obelisk.Substrate.responseLaw_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_unit.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2) :
+    (Obelisk.Substrate.responseLaw C hC τ c hc hcenter).e = c
+  ```
+- `Obelisk.Substrate.responseLaw_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_trace.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2) (x : E) :
+    ((Obelisk.Substrate.responseLaw C hC τ c hc hcenter).trace : E → ℝ) x = (τ : E → ℝ) x
+  ```
+- `Obelisk.Substrate.responseLaw_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_mul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2) (x y : E) :
+    (Obelisk.Substrate.responseLaw C hC τ c hc hcenter).mul x y =
+      (τ : E → ℝ) x • y + (τ : E → ℝ) y • x +
+        (2 * (((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y - (τ : E → ℝ) x * (τ : E → ℝ) y)) • c
+  ```
+- `Obelisk.Substrate.responseLaw_norm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_norm.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2) (x : E) :
+    (Obelisk.Substrate.responseLaw C hC τ c hc hcenter).norm x =
+      2 * (τ : E → ℝ) x ^ 2 - 2 * ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x
+  ```
+- `Obelisk.Substrate.responseLaw_mass_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_mass_mul.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2) (x y : E) :
+    (τ : E → ℝ) ((Obelisk.Substrate.responseLaw C hC τ c hc hcenter).mul x y) = 2 * ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y
+  ```
+- `Obelisk.Substrate.responseLaw_formallyReal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_formallyReal.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2)
+    (hpos : ∀ (x : E), x ≠ 0 → 0 < ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x) :
+    Obelisk.Substrate.FormallyReal (Obelisk.Substrate.responseLaw C hC τ c hc hcenter)
+  ```
+- `Obelisk.Substrate.response_pairing_decompose` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.response_pairing_decompose.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2) (x : E) :
+    ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x =
+      (τ : E → ℝ) x ^ 2 / 2 + ((C : E → E →ₗ[ℝ] ℝ) (x - (τ : E → ℝ) x • c) : E → ℝ) (x - (τ : E → ℝ) x • c)
+  ```
+- `Obelisk.Substrate.response_pairing_pos_of_tangent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.response_pairing_pos_of_tangent.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x)
+    (τ : E →ₗ[ℝ] ℝ) (c : E) (hc : (τ : E → ℝ) c = 1)
+    (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2)
+    (hpos : ∀ (v : E), (τ : E → ℝ) v = 0 → v ≠ 0 → 0 < ((C : E → E →ₗ[ℝ] ℝ) v : E → ℝ) v) (x : E) :
+    x ≠ 0 → 0 < ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x
+  ```
+- `Obelisk.Substrate.responseLaw_formallyReal_of_tangent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_formallyReal_of_tangent.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x)
+    (τ : E →ₗ[ℝ] ℝ) (c : E) (hc : (τ : E → ℝ) c = 1)
+    (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2)
+    (hpos : ∀ (v : E), (τ : E → ℝ) v = 0 → v ≠ 0 → 0 < ((C : E → E →ₗ[ℝ] ℝ) v : E → ℝ) v) :
+    Obelisk.Substrate.FormallyReal (Obelisk.Substrate.responseLaw C hC τ c hc hcenter)
+  ```
+- `Obelisk.Substrate.responseLaw_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_form.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2) (x y : E) :
+    Obelisk.Substrate.form (Obelisk.Substrate.responseLaw C hC τ c hc hcenter) x y =
+      2 * (((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y - (τ : E → ℝ) x * (τ : E → ℝ) y)
+  ```
+- `Obelisk.Substrate.responseLaw_form_tangent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_form_tangent.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2) (x y : E)
+    (hx : (τ : E → ℝ) x = 0) (hy : (τ : E → ℝ) y = 0) :
+    Obelisk.Substrate.form (Obelisk.Substrate.responseLaw C hC τ c hc hcenter) x y = 2 * ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y
+  ```
+- `Obelisk.Substrate.responseLaw_formallyReal_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_formallyReal_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x)
+    (τ : E →ₗ[ℝ] ℝ) (c : E) (hc : (τ : E → ℝ) c = 1)
+    (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2) :
+    Obelisk.Substrate.FormallyReal (Obelisk.Substrate.responseLaw C hC τ c hc hcenter) ↔
+      ∀ (x : E), x ≠ 0 → 0 < ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x
+  ```
+- `Obelisk.Substrate.responseLaw_norm_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_norm_unique.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2)
+    (J : Obelisk.Substrate.QuadraticLaw E) (he : J.e = c) (htrace : ∀ (x : E), (J.trace : E → ℝ) x = (τ : E → ℝ) x)
+    (hmoment : ∀ (x : E), (τ : E → ℝ) (J.mul x x) = 2 * ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x) (x : E) :
+    J.norm x = (Obelisk.Substrate.responseLaw C hC τ c hc hcenter).norm x
+  ```
+- `Obelisk.Substrate.responseLaw_mul_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_mul_unique.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2)
+    (J : Obelisk.Substrate.QuadraticLaw E) (he : J.e = c) (htrace : ∀ (x : E), (J.trace : E → ℝ) x = (τ : E → ℝ) x)
+    (hmoment : ∀ (x : E), (τ : E → ℝ) (J.mul x x) = 2 * ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x) (x y : E) :
+    J.mul x y = (Obelisk.Substrate.responseLaw C hC τ c hc hcenter).mul x y
+  ```
+- `Obelisk.Substrate.responseLaw_unit_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_unit_unique.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (τ : E →ₗ[ℝ] ℝ) (c : E) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2)
+    (hpos : ∀ (x : E), x ≠ 0 → 0 < ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x) (J : Obelisk.Substrate.QuadraticLaw E)
+    (hpair : ∀ (x y : E), (τ : E → ℝ) (J.mul x y) = 2 * ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y) : J.e = c
+  ```
+- `Obelisk.Substrate.responseLaw_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.responseLaw_unique.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] (C : E →ₗ[ℝ] E →ₗ[ℝ] ℝ)
+    (hC : ∀ (x y : E), ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((C : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x) (τ : E →ₗ[ℝ] ℝ) (c : E)
+    (hc : (τ : E → ℝ) c = 1) (hcenter : ∀ (x : E), ((C : E → E →ₗ[ℝ] ℝ) c : E → ℝ) x = (τ : E → ℝ) x / 2)
+    (hpos : ∀ (x : E), x ≠ 0 → 0 < ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x) (J : Obelisk.Substrate.QuadraticLaw E)
+    (htrace : ∀ (x : E), (J.trace : E → ℝ) x = (τ : E → ℝ) x)
+    (hpair : ∀ (x y : E), (τ : E → ℝ) (J.mul x y) = 2 * ((C : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y) :
+    J.e = c ∧
+      (∀ (x y : E), J.mul x y = (Obelisk.Substrate.responseLaw C hC τ c hc hcenter).mul x y) ∧
+        ∀ (x : E), J.norm x = (Obelisk.Substrate.responseLaw C hC τ c hc hcenter).norm x
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.exists_response_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.exists_response_law.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) :
+    ∃ (J : Obelisk.Substrate.QuadraticLaw E),
+      J.e ∈ D.state ∧
+        J.trace = D.mass ∧
+          Obelisk.Substrate.FormallyReal J ∧
+            (∀ (x y : E), (D.mass : E → ℝ) (J.mul x y) = 2 * ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y) ∧
+              (∀ p ∈ D.pure, ∀ q ∈ D.pure, ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) q = 0 → (1 / 2) • p + (1 / 2) • q = J.e) ∧
+                ∀ (x y : E),
+                  Obelisk.Substrate.form J x y =
+                    2 * (((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y - (D.mass : E → ℝ) x * (D.mass : E → ℝ) y)
+  ```
+
+### ObeliskV6.Analysis.Substrate.OperationalModel
+`ObeliskV6/Analysis/Substrate/OperationalModel.lean`
+Definitions locked: `ReciprocalModel`, `pairing`, `spectralBody`, `preparationCone`.
+- `Obelisk.Substrate.Operational.ReciprocalModel.pure_state` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.pure_state.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) : D.pure ⊆ D.state
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.pure_nonempty` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.pure_nonempty.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) : D.pure.Nonempty
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.generators_span` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.generators_span.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) : Submodule.span ℝ (Set.range Subtype.val) = ⊤
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.pairing_generator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.pairing_generator.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) (p : (↑D.pure : Type u_1)) (x : E) :
+    ((D.pairing : E → E →ₗ[ℝ] ℝ) (↑p : E) : E → ℝ) x = (D.effect p : E → ℝ) x
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.pairing_symmetric` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.pairing_symmetric.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) (x y : E) :
+    ((D.pairing : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y = ((D.pairing : E → E →ₗ[ℝ] ℝ) y : E → ℝ) x
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.pairing_pure_diag` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.pairing_pure_diag.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) (p : E) (hp : p ∈ D.pure) :
+    ((D.pairing : E → E →ₗ[ℝ] ℝ) p : E → ℝ) p = 1
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.pairing_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.pairing_nonneg.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) (x : E) (hx : x ∈ D.state) (y : E) (hy : y ∈ D.state) :
+    0 ≤ ((D.pairing : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.pure_midpoint_extreme` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.pure_midpoint_extreme.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) (p : E) (hp : p ∈ D.pure) (q : E) (hq : q ∈ D.pure)
+    (hm : (1 / 2) • p + (1 / 2) • q ∈ D.pure) : p = q
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.pairing_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.pairing_pos.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) [FiniteDimensional ℝ E] (x : E) (hx : x ≠ 0) :
+    0 < ((D.pairing : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.state_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.state_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) [FiniteDimensional ℝ E] (x : E) :
+    x ∈ D.state ↔ (D.mass : E → ℝ) x = 1 ∧ ((D.pairing : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x ≤ 1
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.pure_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.pure_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) [FiniteDimensional ℝ E] (x : E) :
+    x ∈ D.pure ↔ (D.mass : E → ℝ) x = 1 ∧ ((D.pairing : E → E →ₗ[ℝ] ℝ) x : E → ℝ) x = 1
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.preparationCone_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.preparationCone_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) [FiniteDimensional ℝ E] (z : E) :
+    z ∈ D.preparationCone ↔ 0 ≤ (D.mass : E → ℝ) z ∧ ((D.pairing : E → E →ₗ[ℝ] ℝ) z : E → ℝ) z ≤ (D.mass : E → ℝ) z ^ 2
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.effects_separate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.effects_separate.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) [FiniteDimensional ℝ E] {x y : E}
+    (h : ∀ (p : (↑D.pure : Type u_1)), (D.effect p : E → ℝ) x = (D.effect p : E → ℝ) y) : x = y
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.exists_quadraticLaw` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.exists_quadraticLaw.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (D : Obelisk.Substrate.Operational.ReciprocalModel E) [FiniteDimensional ℝ E] :
+    ∃ (J : Obelisk.Substrate.QuadraticLaw E),
+      J.e ∈ D.state ∧
+        J.trace = D.mass ∧
+          Obelisk.Substrate.FormallyReal J ∧
+            (∀ (p : (↑D.pure : Type u_1)) (x : E), (D.mass : E → ℝ) (J.mul (↑p : E) x) = 2 * (D.effect p : E → ℝ) x) ∧
+              (∀ (p q : (↑D.pure : Type u_1)),
+                  (D.effect p : E → ℝ) (↑q : E) = 0 → (1 / 2) • (↑p : E) + (1 / 2) • (↑q : E) = J.e) ∧
+                ∀ (x y : E),
+                  Obelisk.Substrate.form J x y =
+                    2 * (((D.pairing : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y - (D.mass : E → ℝ) x * (D.mass : E → ℝ) y)
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.exists_quadraticLaw_geometry` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.exists_quadraticLaw_geometry.{u_1} {E : Type u_1} [AddCommGroup E]
+    [Module ℝ E] (D : Obelisk.Substrate.Operational.ReciprocalModel E) [FiniteDimensional ℝ E] :
+    ∃ (J : Obelisk.Substrate.QuadraticLaw E),
+      J.e ∈ D.state ∧
+        J.trace = D.mass ∧
+          Obelisk.Substrate.FormallyReal J ∧
+            (∀ (p : (↑D.pure : Type u_1)) (x : E), (D.mass : E → ℝ) (J.mul (↑p : E) x) = 2 * (D.effect p : E → ℝ) x) ∧
+              (∀ (p : (↑D.pure : Type u_1)), (D.effect p : E → ℝ) J.e = 1 / 2) ∧
+                (∀ (x : E), x ∈ D.state ↔ (J.trace : E → ℝ) x = 1 ∧ 0 ≤ J.norm x) ∧
+                  (∀ (x : E), x ∈ D.pure ↔ (J.trace : E → ℝ) x = 1 ∧ J.norm x = 0) ∧
+                    (∀ (x : E), x ∈ D.preparationCone ↔ 0 ≤ (J.trace : E → ℝ) x ∧ 0 ≤ J.norm x) ∧
+                      ∀ (p q : (↑D.pure : Type u_1)),
+                        (D.effect p : E → ℝ) (↑q : E) = 0 → (1 / 2) • (↑p : E) + (1 / 2) • (↑q : E) = J.e
+  ```
+
+### ObeliskV6.Analysis.Substrate.OperationalAffineModel
+`ObeliskV6/Analysis/Substrate/OperationalAffineModel.lean`
+Definitions locked: `AffineReciprocalModel`, `originalPure`, `preparedPure`, `homogeneous`, `preparationCone`.
+- `Obelisk.Substrate.Operational.mem_prepare_image` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.mem_prepare_image.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V] {S : Set V}
+    (z : ℝ × V) : z ∈ (⇑Obelisk.Substrate.Operational.prepare : V → ℝ × V) '' S ↔ z.1 = 1 ∧ z.2 ∈ S
+  ```
+- `Obelisk.Substrate.Operational.prepare_mem_extremePoints_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.prepare_mem_extremePoints_iff.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    {S : Set V} (p : V) :
+    (Obelisk.Substrate.Operational.prepare : V → ℝ × V) p ∈
+        Set.extremePoints ℝ ((⇑Obelisk.Substrate.Operational.prepare : V → ℝ × V) '' S) ↔
+      p ∈ Set.extremePoints ℝ S
+  ```
+- `Obelisk.Substrate.Operational.prepare_extremePoints_image` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.prepare_extremePoints_image.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    (S : Set V) :
+    (⇑Obelisk.Substrate.Operational.prepare : V → ℝ × V) '' Set.extremePoints ℝ S =
+      Set.extremePoints ℝ ((⇑Obelisk.Substrate.Operational.prepare : V → ℝ × V) '' S)
+  ```
+- `Obelisk.Substrate.Operational.AffineReciprocalModel.original_prepared` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.AffineReciprocalModel.original_prepared.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    (D : Obelisk.Substrate.Operational.AffineReciprocalModel V) (p : (↑(Set.extremePoints ℝ D.state) : Type u_1)) :
+    D.originalPure (D.preparedPure p) = p
+  ```
+- `Obelisk.Substrate.Operational.AffineReciprocalModel.prepare_original` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.AffineReciprocalModel.prepare_original.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    (D : Obelisk.Substrate.Operational.AffineReciprocalModel V)
+    (p : (↑((⇑Obelisk.Substrate.Operational.prepare : V → ℝ × V) '' Set.extremePoints ℝ D.state) : Type u_1)) :
+    (Obelisk.Substrate.Operational.prepare : V → ℝ × V) (↑(D.originalPure p) : V) = (↑p : ℝ × V)
+  ```
+- `Obelisk.Substrate.Operational.AffineReciprocalModel.pure_nonempty` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.AffineReciprocalModel.pure_nonempty.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    (D : Obelisk.Substrate.Operational.AffineReciprocalModel V) : (Set.extremePoints ℝ D.state).Nonempty
+  ```
+- `Obelisk.Substrate.Operational.AffineReciprocalModel.pure_spans` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.AffineReciprocalModel.pure_spans.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    (D : Obelisk.Substrate.Operational.AffineReciprocalModel V) : affineSpan ℝ (Set.extremePoints ℝ D.state) = ⊤
+  ```
+- `Obelisk.Substrate.Operational.AffineReciprocalModel.preparationCone_eq_homogeneous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.AffineReciprocalModel.preparationCone_eq_homogeneous.{u_1} {V : Type u_1} [AddCommGroup V]
+    [Module ℝ V] (D : Obelisk.Substrate.Operational.AffineReciprocalModel V) :
+    D.preparationCone = D.homogeneous.preparationCone
+  ```
+- `Obelisk.Substrate.Operational.AffineReciprocalModel.effects_separate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.AffineReciprocalModel.effects_separate.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+    (D : Obelisk.Substrate.Operational.AffineReciprocalModel V) [FiniteDimensional ℝ V] {x y : V}
+    (h : ∀ (p : (↑(Set.extremePoints ℝ D.state) : Type u_1)), (D.effect p : V → ℝ) x = (D.effect p : V → ℝ) y) : x = y
+  ```
+- `Obelisk.Substrate.Operational.AffineReciprocalModel.exists_quadraticLaw` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.AffineReciprocalModel.exists_quadraticLaw.{u_1} {V : Type u_1} [AddCommGroup V]
+    [Module ℝ V] (D : Obelisk.Substrate.Operational.AffineReciprocalModel V) [FiniteDimensional ℝ V] :
+    ∃ (c : V) (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
+      c ∈ D.state ∧
+        J.e = (Obelisk.Substrate.Operational.prepare : V → ℝ × V) c ∧
+          J.trace = LinearMap.fst ℝ ℝ V ∧
+            Obelisk.Substrate.FormallyReal J ∧
+              (∀ (p : (↑(Set.extremePoints ℝ D.state) : Type u_1)) (x : V),
+                  (J.mul ((Obelisk.Substrate.Operational.prepare : V → ℝ × V) (↑p : V))
+                        ((Obelisk.Substrate.Operational.prepare : V → ℝ × V) x)).1 =
+                    2 * (D.effect p : V → ℝ) x) ∧
+                ∀ (p q : (↑(Set.extremePoints ℝ D.state) : Type u_1)),
+                  (D.effect p : V → ℝ) (↑q : V) = 0 → (1 / 2) • (↑p : V) + (1 / 2) • (↑q : V) = c
+  ```
+- `Obelisk.Substrate.Operational.AffineReciprocalModel.exists_quadraticLaw_geometry` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.AffineReciprocalModel.exists_quadraticLaw_geometry.{u_1} {V : Type u_1} [AddCommGroup V]
+    [Module ℝ V] (D : Obelisk.Substrate.Operational.AffineReciprocalModel V) [FiniteDimensional ℝ V] :
+    ∃ (c : V) (J : Obelisk.Substrate.QuadraticLaw (ℝ × V)),
+      c ∈ D.state ∧
+        J.e = (Obelisk.Substrate.Operational.prepare : V → ℝ × V) c ∧
+          J.trace = LinearMap.fst ℝ ℝ V ∧
+            Obelisk.Substrate.FormallyReal J ∧
+              (∀ (p : (↑(Set.extremePoints ℝ D.state) : Type u_1)) (x : V),
+                  (J.mul ((Obelisk.Substrate.Operational.prepare : V → ℝ × V) (↑p : V))
+                        ((Obelisk.Substrate.Operational.prepare : V → ℝ × V) x)).1 =
+                    2 * (D.effect p : V → ℝ) x) ∧
+                (∀ (p : (↑(Set.extremePoints ℝ D.state) : Type u_1)), (D.effect p : V → ℝ) c = 1 / 2) ∧
+                  (∀ (x : V), x ∈ D.state ↔ 0 ≤ J.norm ((Obelisk.Substrate.Operational.prepare : V → ℝ × V) x)) ∧
+                    (∀ (x : V),
+                        x ∈ Set.extremePoints ℝ D.state ↔
+                          J.norm ((Obelisk.Substrate.Operational.prepare : V → ℝ × V) x) = 0) ∧
+                      (∀ (z : ℝ × V), z ∈ D.preparationCone ↔ 0 ≤ z.1 ∧ 0 ≤ J.norm z) ∧
+                        ∀ (p q : (↑(Set.extremePoints ℝ D.state) : Type u_1)),
+                          (D.effect p : V → ℝ) (↑q : V) = 0 → (1 / 2) • (↑p : V) + (1 / 2) • (↑q : V) = c
+  ```
+
+### ObeliskV6.Analysis.Substrate.OperationalWitness
+`ObeliskV6/Analysis/Substrate/OperationalWitness.lean`
+Definitions locked: `segmentEffect`, `segmentModel`.
+- `Obelisk.Substrate.Operational.segment_pure` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.segment_pure {p : ℝ} (hp : p ∈ Set.extremePoints ℝ (Set.Icc (-1) 1)) : p = -1 ∨ p = 1
+  ```
+- `Obelisk.Substrate.Operational.one_pure` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.one_pure : 1 ∈ Set.extremePoints ℝ (Set.Icc (-1) 1)
+  ```
+- `Obelisk.Substrate.Operational.neg_one_pure` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.neg_one_pure : -1 ∈ Set.extremePoints ℝ (Set.Icc (-1) 1)
+  ```
+- `Obelisk.Substrate.Operational.segmentEffect_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.segmentEffect_apply (p x : ℝ) :
+    (Obelisk.Substrate.Operational.segmentEffect p : ℝ → ℝ) x = (1 + p * x) / 2
+  ```
+- `Obelisk.Substrate.Operational.model_exists` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.model_exists : Nonempty (Obelisk.Substrate.Operational.AffineReciprocalModel ℝ)
+  ```
+- `Obelisk.Substrate.Operational.segment_reconstructs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.segment_reconstructs :
+    ∃ (c : ℝ) (J : Obelisk.Substrate.QuadraticLaw (ℝ × ℝ)),
+      c ∈ Obelisk.Substrate.Operational.segmentModel.state ∧ J.e = (Obelisk.Substrate.Operational.prepare : ℝ → ℝ × ℝ) c
   ```

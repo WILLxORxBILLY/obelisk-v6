@@ -356,3 +356,4 @@ import ObeliskV6.Bridges.Games.CHSHDefect
 import ObeliskV6.Bridges.DistinctionGroup
 import ObeliskV6.Bridges.DictionaryForced
 import ObeliskV6.Bridges.PortNotions
+import ObeliskV6.Forms.AdaptiveProtocol
