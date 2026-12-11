@@ -20,7 +20,7 @@ sandwich and aimed at a fusion 2-category.
 ## What is proved (10 December 2026)
 
 The general theory is written out in [`THEORY.md`](THEORY.md): two axiom systems, one main theorem
-and 76 corollaries, each tagged CLASSICAL (known, credited), JOIN (known pieces, new connection),
+and 77 corollaries, each tagged CLASSICAL (known, credited), JOIN (known pieces, new connection),
 NEW (no source found) or CITED (rests on a cited hypothesis). The headline results, with the tag
 THEORY.md gives them (module names are under `ObeliskV6.`):
 
@@ -79,10 +79,11 @@ THEORY.md gives them (module names are under `ObeliskV6.`):
   `𝓘(A, B) = tr([A, B]²)/(2 det(B − A))` is the commutator square over the separation of the gates;
   on two rank-one idempotents it is their transition probability, and its optimum `𝓘 = 1` forces
   `(AB)³ = I`, the standard representation of `S₃` (`Bridges.Information.MemoryInvariant`) [JOIN, C75]. The
-  best two-gate design is reached only at contrast `½` (`Analysis.Memory.DesignGap`) [NEW, given its
-  certificates, C66]. The witness table with retentions `3/4` is at distance exactly `λ(8 − √61)/24` from every
-  three-state model for contrast `0 < λ ≤ ½`, `(8 − √61)/48` at `λ = ½`: an equal-error model attains
-  the lower bound (`Analysis.Memory.OptimalWitness`, `Analysis.Memory.OptimalConstruction`).
+  best two-gate design is reached only at contrast `½` (`Analysis.Memory.DesignGap`) [NEW, given two
+  certificates, C66]. The witness table with both retentions `3/4` is at distance exactly `λ(8 − √61)/24` from every
+  admissible three-state model for contrast `0 < λ ≤ ½`, `(8 − √61)/48` at `λ = ½`; an equal-error model
+  attains the lower bound. For other equal retentions only the lower bound is proved
+  (`Analysis.Memory.OptimalWitness`, `Analysis.Memory.OptimalConstruction`) [NEW, C77].
 - **The parity Wyner value, for every `n`.** Wyner's common information of the noisy parity
   relation on `n` agents has a closed form for every `n` and every noise level, `n − 1` bits at the
   sharp relation (`Analysis.Games.ParityWyner`) [NEW, C68].

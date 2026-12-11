@@ -818,6 +818,24 @@ nonnegative.
 Karpelevič and Dmitriev–Dynkin; a joint bound for two matrices tied by $\mathrm{tr}\,UV$ was not
 found).
 
+**C77. The exact distance of the witness table.** Take the four preparations at contrast $\lambda$,
+the gates $sS_0$, $sS_1$ with equal retention $s$, and the probes $X$, $Z$. Over every admissible
+three-state model (row-stochastic preparations, nonnegative row-stochastic gates, responses in
+$[-1, 1]$; no stationarity, symmetry or divisibility assumed), the least worst-case error is at
+least $\lambda r_s/2$, from the fact that two stochastic $3 \times 3$ gates have quotient Gram form
+with least eigenvalue at most $\tfrac12$. At $s = 3/4$ this is exact:
+$d(3/4, 3/4, \lambda) = \lambda(8 - \sqrt{61})/24$ for $0 < \lambda \le \tfrac12$, which is
+$(8 - \sqrt{61})/48 \approx 0.0039531$ at $\lambda = \tfrac12$. An explicit model over
+$\mathbb{Q}(\sqrt3, r)$, $48r^2 - 64r + 1 = 0$, attains it with all 24 errors $\pm r/4$. For other
+equal retentions only the lower bound is proved, and unequal retentions are not covered; the point
+$3/4$ lies outside C65's region and is not C66's optimum.
+`ObeliskV6.Analysis.Memory.OptimalWitness.gram_stochastic`,
+`ObeliskV6.Analysis.Memory.OptimalWitness.lower_bound`,
+`ObeliskV6.Analysis.Memory.OptimalWitness.witness_lower`,
+`ObeliskV6.Analysis.Memory.OptimalConstruction.witness_admissible`,
+`ObeliskV6.Analysis.Memory.OptimalConstruction.dist_eq`. **NEW** (the nearest source, Cobucci et
+al. 2026, treats preparations only).
+
 **C66. The best two-gate design for three states.** For the four preparations, the gates $aS_0$,
 $bS_1$ and two probes at contrast $\lambda$, let $d(a,b,\lambda)$ be the least worst-case error of a
 common three-state model. Then $d$ is monotone in each gate strength (mix the gate with a reset to the
@@ -831,8 +849,11 @@ $\lambda = 1/2$ on $ab = 1/\sqrt3$.
 `ObeliskV6.Analysis.Memory.BoundaryMemory.dist_scale`, `ObeliskV6.Analysis.Memory.DesignGap.design_gap`,
 `ObeliskV6.Analysis.Memory.DesignGap.designOptimum_of_certificates`,
 `ObeliskV6.Analysis.Memory.BoundaryMemory.optimum_needs_half`. **NEW**, conditional: the monotonicity
-and the scaling are proved outright; the gap and the optimum are proved from the certificates
-`CentralEnvelope`, `ExteriorBank` and the peak value, which are not kernel-checked.
+and the scaling are proved outright. The exterior bank is now proved outright: 575 exact rational
+models are checked in the kernel (`ObeliskV6.Analysis.Memory.ExteriorBankProof.exteriorBank`), so the
+gap and the optimum follow from the central envelope and the peak value
+(`ObeliskV6.Analysis.Memory.ExteriorBankProof.designOptimum_of_peak_and_central`). Those two
+certificates are not kernel-checked, so C66 stays NEW conditional on them.
 
 **C75. The memory invariant is a transition probability.** For every pair of $2 \times 2$ matrices,
 $[A,B]^2 = qI$, and the classical-memory invariant of two gates
@@ -1071,12 +1092,12 @@ the Lean is over $\mathbb{Q}$, where it does not exist.
 | Tag | Number | Corollaries |
 |---|---|---|
 | CLASSICAL | 40 | C1–C13, C15, C18, C20, C21, C23, C24, C25, C32, C34, C36, C39, C40, C41, C42, C43, C45, C46, C51, C56, C57, C59, C60, C62, C69, C70, C71, C73 |
-| NEW | 9 | C22, C47, C49, C52, C53, C63, C65, C66, C68 |
+| NEW | 10 | C22, C47, C49, C52, C53, C63, C65, C66, C68, C77 |
 | JOIN | 22 | C14, C16, C19, C27, C28, C30, C31, C35, C38, C44, C48, C50, C54, C55, C58, C61, C64, C67, C72, C74, C75, C76 |
 | CITED | 5 | C17, C26, C29, C33, C37 |
 
-76 corollaries in all. C62–C76 were added after the first version and sit in their sections, not in
-number order. C66 is NEW only given its certificates. The main theorem itself is a JOIN.
+77 corollaries in all. C62–C77 were added after the first version and sit in their sections, not in
+number order. C66 is NEW only given its two remaining certificates. The main theorem itself is a JOIN.
 
 ---
 
