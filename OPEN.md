@@ -997,6 +997,19 @@ Proved (`Obelisk/Readings/Games/`, core only):
   faithful `I/|ι|` (`bell_is_sequential`), so every real strategy reaching Tsirelson's bound has
   anticommuting settings (`chsh_rigid`); the triangle forces `120°` (`triangle_rigid`). The magic
   square's rigidity (referee C61) is still open.
+- `ObeliskV6/Bridges/Games/LagrangianSquare` (**the magic square is the gapped boundaries of two
+  cells**): with the topological spin `(−1)^q` of `D(ℤ/2) ⊠ D(ℤ/2)`, the six bosonic Lagrangian
+  subgroups (the gapped boundaries) are exactly the square's three rows and three columns
+  (`bosonic_are_lines`); each boson lies on two, no fermion on any (`bosons_twice`); five boundaries
+  carry `+I`, the row through `J ⊗ J` carries `−I` (`boundary_signs`, `negative_boundary`), and the six
+  signs multiply to `−1` (`sign_product`): the classical defect is the product of the boundary signs.
+- `ObeliskV6/Bridges/Games/ThreeCellBoundaries` (**which gapped boundaries of three cells defeat every
+  classical strategy**): the 30 bosonic Lagrangian subgroups of `D(ℤ/2)^{⊠3}` (`valid`), each with a
+  stabilizer state that wins its seven-question game (`quantum_certain`); a perfect classical strategy
+  exists exactly when the boundary condenses a boson on a single cell (20); on the 10 entangled
+  across all three cells every classical strategy loses exactly one question (`defect_iff_entangled`,
+  `counts`); Mermin's game lives on one (`mermin_boundary`). The game value detects the boundary's
+  entanglement.
 - **Theorem types for populations of agents, and where each stands.** Six kinds of statement a
   theory of interacting agents on the boundary should have, with the module that gives each:
   - *representation* (every law of a class arises from a boundary): `IsingBoundary.every_pairing`,

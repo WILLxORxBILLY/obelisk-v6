@@ -398,3 +398,21 @@ This chapter puts in order the games built on the boundary between the two field
   \uses{thm:gm-cycle-game, thm:gm-chsh}
   For real symmetric involutions $U_1,\dots,U_4$ and any state, $L_1^2 + L_2^2 = 8 - \sqrt2\,S_A$ gives the signed square's bound $2\sqrt2$. On a faithful state $\operatorname{tr}(\rho L^2) = 0$ forces $L = 0$, so attaining the bound forces $\sqrt2 U_2 = U_1 + U_3$, $\sqrt2 U_4 = U_3 - U_1$ and $U_1U_3 + U_3U_1 = 0$: the optimal strategy is unique up to the choice of an anticommuting pair. On the maximally entangled real state the two-cell correlation is the sequential one on the faithful state $I/|\iota|$, so every real strategy reaching Tsirelson's bound has anticommuting settings. The triangle likewise forces the untested pair to $120^\circ$.
 \end{theorem}
+
+\section{Games on the gapped boundaries of the sandwich}
+
+\begin{theorem}[The magic square is the gapped boundaries of two cells]
+  \label{thm:gm-lagrangian-square}
+  \lean{ObeliskV6.Bridges.Games.LagrangianSquare.bosonic_are_lines, ObeliskV6.Bridges.Games.LagrangianSquare.bosons_twice, ObeliskV6.Bridges.Games.LagrangianSquare.boundary_signs, ObeliskV6.Bridges.Games.LagrangianSquare.sign_product, ObeliskV6.Bridges.Games.LagrangianSquare.negative_boundary}
+  \leanok
+  \uses{thm:gm-magic-square, thm:em-lagrangians}
+  With the topological spin $(-1)^{q}$ of $D(\mathbb Z/2)\boxtimes D(\mathbb Z/2)$ ($q$ the number of cells carrying $XZ$), the six bosonic Lagrangian subgroups of two cells, the gapped boundaries, are exactly the three rows and three columns of the magic square. Each of the nine bosons is condensed on exactly two of them and no fermion on any; on each boundary the three bosons multiply to $\pm I$, five to $+I$ and the row through $J\otimes J$ to $-I$. The six signs multiply to $-1$: the classical defect of the square ($8/9$) is the product of the signs carried by the gapped boundaries.
+\end{theorem}
+
+\begin{theorem}[Which gapped boundaries of three cells defeat every classical strategy]
+  \label{thm:gm-three-cell-boundaries}
+  \lean{ObeliskV6.Bridges.Games.ThreeCellBoundaries.valid, ObeliskV6.Bridges.Games.ThreeCellBoundaries.quantum_certain, ObeliskV6.Bridges.Games.ThreeCellBoundaries.defect_iff_entangled, ObeliskV6.Bridges.Games.ThreeCellBoundaries.counts, ObeliskV6.Bridges.Games.ThreeCellBoundaries.mermin_boundary}
+  \leanok
+  \uses{thm:gm-lagrangian-square, thm:gm-ghz}
+  Of the 30 gapped boundaries (bosonic Lagrangian subgroups) of $D(\mathbb Z/2)^{\boxtimes 3}$, each gives a game: the referee asks one of its seven words and the players' letters must multiply to the word's value on the boundary's stabilizer state, which wins every question. A perfect classical strategy exists exactly when the boundary condenses a boson on a single cell (20 boundaries); on the 10 entangled across all three cells every classical strategy loses exactly one question (value $6/7$). Mermin's game lives on one of these.
+\end{theorem}
