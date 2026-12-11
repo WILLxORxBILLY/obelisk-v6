@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7314 theorems, 4101 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7319 theorems, 4104 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2981 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 573 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1524 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1529 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -62939,4 +62939,41 @@ Definitions locked: `addAxis`, `pairUp`, `w4`.
   ObeliskV6.Analysis.Memory.HadamardStatesExact.exact_two_mod_four (t : ℕ)
     (H : Matrix (Fin (4 * t + 4)) (Fin (4 * t + 4)) ℝ) (hH : ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H)
     (k : ℕ) : (∃ (V : Fin k → Fin (4 * t + 2) → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) ↔ 4 * t + 4 ≤ k
+  ```
+
+### ObeliskV6.Analysis.Memory.HadamardStatesNine
+`ObeliskV6/Analysis/Memory/HadamardStatesNine.lean`
+Definitions locked: `pts`, `wts`, `target`.
+- `ObeliskV6.Analysis.Memory.HadamardStatesNine.pts_bound` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesNine.pts_bound (j : Fin 11) (m : Fin 9) :
+    -1 ≤ ObeliskV6.Analysis.Memory.HadamardStatesNine.pts j m ∧ ObeliskV6.Analysis.Memory.HadamardStatesNine.pts j m ≤ 1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesNine.wts_nonneg` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesNine.wts_nonneg (r : Fin 18) (j : Fin 11) :
+    0 ≤ ObeliskV6.Analysis.Memory.HadamardStatesNine.wts r j
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesNine.wts_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesNine.wts_sum (r : Fin 18) :
+    ∑ j : Fin 11, ObeliskV6.Analysis.Memory.HadamardStatesNine.wts r j = 8
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesNine.mix_int` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesNine.mix_int (r : Fin 18) (m : Fin 9) :
+    ∑ j : Fin 11,
+        ObeliskV6.Analysis.Memory.HadamardStatesNine.wts r j * ObeliskV6.Analysis.Memory.HadamardStatesNine.pts j m =
+      8 * ObeliskV6.Analysis.Memory.HadamardStatesNine.target r m
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardStatesNine.holdsFull_nine_eleven` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardStatesNine.holdsFull_nine_eleven :
+    ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull fun (j : Fin 11) (m : Fin 9) =>
+      (↑(ObeliskV6.Analysis.Memory.HadamardStatesNine.pts j m) : ℝ)
   ```
