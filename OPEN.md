@@ -2587,6 +2587,14 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   lane, `research/abelian-blind-twist/swap_partition.py`; `19` for every extension in the span it
   tested). **Next:** the odd sector `Mod(Vect^ξ_N)` and its fusion,
   quoting Décoppet–Yu Cor. 5.1.6.
+- **The swap defect's fusion support, and its odd sector** (`Bridges.SwapFusion`). The even part
+  over `H \ G₊ / H = {H, jH}` is covered by odd times odd (`even_cosets`, `odd_odd_even`). The labels
+  `[f]`, `f ∈ sHs⁻¹`, are both cosets (`support_is_conj`), and modulo `N` they map to `[e]` and
+  `[Z]`, the support of the mirror's `D □ D` (`support_to_mirror`). The odd sector `Mod(Vect_N)`
+  has at least five simple objects at `ξ = 0` under Ostrik (`N_subgroups`, `odd_sector_simples`),
+  six with the Klein `ψ`, against one for a TY defect. **Open:** the multiplicities in `D □ D`; the
+  2-categorical fusion of the simples of `Mod(Vect^ξ_N)` has no verified source here, and `ξ` is not
+  computed.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
