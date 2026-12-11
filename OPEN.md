@@ -1660,6 +1660,26 @@ Proved:
   (`Readings.Games.MeasureGuess`, joined to `BaseNorm`).
 
 Next:
+- **Trace-norm layer in Lean** (`ObeliskV6/Analysis/Information/TraceNorm.lean`): `½‖X‖₁` for real
+  symmetric matrices as the largest `tr(ΠX)` over projections `Π` (Helstrom), contraction under the
+  Lüders map, and the triangle inequality. With it, state `LeakRecovery`'s lower bound (the extreme
+  pair `(e_m ± e_M)/√2` at half trace distance `cos L`, so every recovery errs by at least
+  `(1 − cos L)/2`) and the two-block upper bound (`‖Π₁ρΠ₂‖₁ ≤ ½`).
+- **The decoder's upper bound for every number of blocks**: bound the Schur multiplier norm of
+  `J − M`, `M_jk = cos((θ_j − θ_k)/2)`, by `1 − cos L`. It holds numerically at two to four blocks,
+  and no proof route is found yet.
+- **Item 70, von Neumann form**: on a faithful state of a sector, `S(N(ρ)) − S(ρ) = 1` bit exactly
+  when `PVP = 0`. One direction follows from `RenyiFactor` (all moments of `N(ρ)` are those of
+  `½I₂ ⊗ ρ`) together with the fact, not yet formalised, that moments determine the spectrum. The
+  converse needs `ΔS = H(B) − I(R; B)`.
+- **Item 94 for every even `n`**: needs the cycle bound `n cos(π/n)`, which `Forms.SignedCycle`
+  cites. Then the grouping argument of `CycleBit` should give `r² ≤ (n/(2 cos(π/n))) D` for each
+  opposite pair. Also the Gibbs noise rates.
+- **Item 76, von Neumann form** (pinching plus joint convexity), and the four-cycle score version.
+- **Item 65 at non-integer Rényi orders**, the faithful converse in von Neumann form, and the
+  `1 − 1/r` witness.
+- **Remaining branch-gaps Information items not started**: 12–17, 24–26, 32, 39, 44–53, 62, 78
+  and 80 (`/Users/will/Developer/obelisk-target/emergent-cone/branch-gaps.md`).
 - The second-order statement `I(1/n² + εt) = n² Q(t) ε² + O(ε³)` with logarithms.
 - `|M|` in the matrix chart as the fourth name of the fold.
 - Prefix-sign transform = Kramers–Wannier on the seams (`Bridges.KramersWannierSeams` exists): read
