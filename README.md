@@ -17,11 +17,97 @@ sandwich and aimed at a fusion 2-category.
 - The work that moves this forward joins the two descriptions of the one boundary: the invariants on one
   side, the sandwich data on the other. `OPEN.md` lists the joins still to be built.
 
+## What is proved (10 December 2026)
+
+The general theory is written out in [`THEORY.md`](THEORY.md): two axiom systems, one main theorem
+and 76 corollaries, each tagged CLASSICAL (known, credited), JOIN (known pieces, new connection),
+NEW (no source found) or CITED (rests on a cited hypothesis). The headline results, with the tag
+THEORY.md gives them (module names are under `ObeliskV6.`; (landing) marks work on a branch not yet
+on `main`):
+
+- **The cone comes from one quadratic form.** Two anticommuting dualities `X`, `Z`, positivity and
+  one comparison with the state `ω` both dualities keep give the remainder `D = ρ − hω`, with
+  `4 det D = (1 − h)² − x² − z²`. Every invariant of the locked file is a signature stratum of `D`:
+  the interior is `D` positive definite, the boundary `D` of rank one, the exterior `D` indefinite,
+  the point A `D = 0` (`Bridges.FormBoundary`) [JOIN]. The chart itself is forced by mixing: a reading
+  compatible with mixtures that respects the predicates, commutes with the swap and reads the axis
+  as `ω` is the stated chart up to scale (`Bridges.ChartForced`, (landing)). [Main theorem](THEORY.md#3-the-main-theorem)
+- **3+1 and the Lorentz cone.** With `Y = iXZ` the same six biconditionals hold for the Hermitian
+  remainder: the strata are the causal classes of Minkowski space and the boundary is the future
+  light cone, a cone over a sphere (`Bridges.HermitianStrata`, `Bridges.HermitianBoundary`) [JOIN;
+  the causal classes themselves, C12, CLASSICAL]. The light cone is also the null cone of the
+  duality response (`Bridges.DualityResponse`, C14) [JOIN], and positive energy fixes its
+  orientation (C17) [CITED]. [Section 4.2–4.3](THEORY.md#42-three-and-one)
+- **One bit forces the Clifford relations and the round cone.** A port adds exactly one bit of
+  collision entropy to a sector exactly when it compresses to zero there; one bit on every later
+  sector plus the seed's second sector forces every pair of ports to anticommute, so the span is the
+  spin factor with a round positive cone (`Analysis.Information.OneBitClifford`, `Bridges.Information.SeedClifford`)
+  [JOIN, C38 and C72]. Conversely, a fair and private port raises every integer-order Rényi entropy
+  by exactly one bit for every state of the sector (`Analysis.Information.RenyiFactor`). [C38, C72](THEORY.md#46-information)
+- **Temperature is distance from `ω`, and the state is a boost.** A state of Bloch length `r` is the
+  centre boosted by rapidity `artanh r`; its modular Hamiltonian is the boost generator, and its
+  inverse temperature is its Hilbert distance `log((1 + r)/(1 − r))` from `ω`, equal to `2π` exactly
+  at `r = tanh π` (`Analysis.Information.BoostTemperature`, `Analysis.Information.FormTemperature`) [JOIN, C44].
+- **The area law, one bit per crossing cell.** The entropy of a cut of a Lagrangian state is half the
+  number of crossing words, at most one bit per cell, attained for every number of crossing cells;
+  `S = A/4ℓ_p²` fixes the area of a crossing at `4 log 2` Planck areas (`Analysis.Information.AreaLawN`,
+  `Analysis.Information.CutBits`) [CLASSICAL, C23]. The vacuum is stationary across every cut, and the
+  generalised entropy balance is Jacobson's entanglement equilibrium term for term
+  (`Analysis.Information.EntanglementEquilibrium`) [CITED, T3].
+- **Transport between cells, and curvature as holonomy.** Cells sharing a port are joined by a forced
+  transport; a star is flat, every triangle has holonomy a quarter turn, and a square's holonomy is
+  read by the cross-ratio of its ports. Over `ℚ(i)` the transports are Lorentz transformations of
+  the Hermitian forms (`Bridges.PortTransport`, `Bridges.SelfDualHolonomy`) [JOIN, C67].
+- **Tunnelling: the forbidden region is the exterior stratum.** One step of the tight-binding wave
+  equation keeps its own form; band, band edge and gap are its definite, degenerate and indefinite
+  strata. One transmission law covers all three, and the tunnelling exponent is the growth rate of
+  the Hilbert distance from `ω` (`Analysis.Tunnelling`) [JOIN, C74].
+- **A 3+1D twist no abelian probe sees.** On `Q₈ × ℤ/2` the class `(x ∪ x ∪ y ∪ a)/2` is not a
+  coboundary, yet is one on every abelian subgroup; under Décoppet's Morita criterion every abelian
+  sub-sandwich is untwisted and the whole is not (`Bridges.QuaternionFourClass`) [JOIN, C76]. In
+  2+1 the `Q₈` class is invisible to every abelian boundary and to every anyon twist, and seen only
+  by the one boundary that gauges all of `Q₈` (`Bridges.QuaternionSandwich`) [JOIN, under cited
+  facts; see C63].
+- **The sandwich data.** The sign of the two dualities is the 2-cocycle of the sandwich, its cup
+  product is the 4-cocycle of a fusion 2-category datum (C26) [CITED], the degree-5 class is carried
+  only by the pair (C28) [JOIN], and the spin boundary is the interior duality `XZ` (C27) [JOIN].
+  [Section 4.5](THEORY.md#45-the-sandwich)
+- **The sharp three-state memory boundary.** A time-homogeneous three-state model carrying the two
+  damped reflections `aS₀`, `bS₁` exists exactly when `a⁻² + b⁻² ≥ 4`, an exact iff
+  (`Analysis.Memory.CommonMemory`, `Analysis.Memory.CommonMemorySuff`) [NEW, C65]. Without gates, three states hold the
+  four preparations exactly up to contrast `2/3`, the BM-001 threshold (`Analysis.Memory.TriangleDiamond`)
+  [JOIN, C64].
+- **The memory invariant is a commutator square.** The two-gate invariant
+  `𝓘(A, B) = tr([A, B]²)/(2 det(B − A))` is the commutator square over the separation of the gates;
+  on two rank-one idempotents it is their transition probability, and its optimum `𝓘 = 1` forces
+  `(AB)³ = I`, the standard representation of `S₃` (`Bridges.Information.MemoryInvariant`) [JOIN, C75]. The
+  best two-gate design is reached only at contrast `½` (`Analysis.Memory.DesignGap`) [NEW, given its
+  certificates, C66]. The exact distance of the witness table from every three-state model,
+  `δ* = (8 − √61)/48` (item 80): (landing).
+- **The parity Wyner value, for every `n`.** Wyner's common information of the noisy parity
+  relation on `n` agents has a closed form for every `n` and every noise level, `n − 1` bits at the
+  sharp relation (`Analysis.Games.ParityWyner`) [NEW, C68].
+- **The signed cycle as a game.** Frustration is the classical defect, saturation the value, and
+  CHSH is the negative square; the negative cycle, Mermin's game and the magic square share one
+  obstruction (`Forms.SignedCycle`, `Bridges.Games.CycleGame`) [CLASSICAL, C59].
+- **Divisibility is read by the cross-ratio.** A reading sees the flow of a change of directions as
+  divisible when the ports separate its two directions, and as indivisible through a rational
+  collapse when both lie on one side (`Bridges.ReadingShadow`, `Bridges.ReadingDivides`) [NEW, C47].
+- **The diagonal.** A change of directions defeats every self-description exactly when it has no
+  port; the interior duality `J = XZ` does, the boundary and the exterior dualities do not. On pairs
+  of directions none does (`Forms.Diagonal`, `Forms.DiagonalPairs`) [CLASSICAL, C62].
+
 This repository is the Lean 4 formalization. Every statement listed in [`WALL.md`](WALL.md) is checked by
 the Lean kernel with at most the three standard axioms (`propext`, `Classical.choice`,
-`Quot.sound`). What is next to build is in [`OPEN.md`](OPEN.md).
+`Quot.sound`). [`THEORY.md`](THEORY.md) states the theory those statements make up. What is next to
+build is in [`OPEN.md`](OPEN.md).
 
 ## What is here
+
+- [`THEORY.md`](THEORY.md): the general theory, its axioms, its main theorem and its tagged
+  corollaries, each with the Lean names that prove it.
+- [`WALL.md`](WALL.md): every kernel-checked statement; [`OPEN.md`](OPEN.md): what is next and the
+  routes already closed.
 
 ### `core/Obelisk/`: the invariants and theorems about them
 
@@ -175,9 +261,27 @@ The one layer that may import Mathlib and Physlib.
   "only if" direction and the stability theorem take Narang–Perkins Lemma 4.5 as a named
   hypothesis. Scripts and searches for L-gct-086: [`research/l-gct-086/`](research/l-gct-086/).
 - `FoldBit` and `LogBarrier`: readings in a chosen qubit chart and a chosen barrier.
-- `Substrate/` (13 modules: `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
+- `Information/` (36 modules): entropy and the boundary. The one-bit theorems (`OneBitClifford`,
+  `OneBitBarrier`, `RenyiFactor`), the Hilbert distance and the boost temperature (`HilbertDisk`,
+  `BoostTemperature`, `FormTemperature`), the area law and one bit per crossing cell (`AreaLawN`,
+  `StabiliserReduction`, `CutBits`), the first law and entanglement equilibrium (`FirstLaw`,
+  `EntanglementEquilibrium`, `EquilibriumCited`, `FiniteWedge`), the fold as the condensation defect
+  (`FoldChannel`), seam cells and Markov cuts (`SeamShannon`, `MarkovCut`), lumpability as an
+  entropy equality (`LumpEntropy`).
+- `Memory/` (5 modules): the classical memory of the four preparations. `TriangleDiamond` (three
+  states hold the diamond exactly up to `2/3`), `CommonMemory` and `CommonMemorySuff` (three states
+  carry both gates exactly when `a⁻² + b⁻² ≥ 4`), `BoundaryMemory` and `DesignGap` (the best two-gate
+  design, given its computer-assisted certificates in `engine/memory`).
+- `Games/` (17 modules): Kelly betting on shared ports (`PortKelly`, `SharedPortKelly`), the parity
+  Wyner value for every `n` (`ParityWyner`, `ParityWynerTangent`), communication bounds
+  (`Communication`), records of permitted readings (`PortRecords`), the replicator and rigidity.
+- `Tunnelling`: the tight-binding step's own form, its three strata (band, edge, gap), the
+  transmission law across them and the tunnelling exponent as the growth rate of the Hilbert
+  distance from `ω`.
+- `Substrate/` (27 modules; among them `Quadratic`, `Form`, `FormalReality`, `SpinFactor`, `Metric`,
   `Spectral`, `Setpoints`, `Polarity`, `Dual`, `Circular`, `Volumes`, `AutDimension`,
-  `PrimitivesBridge`): metric-free quadratic emergence over `ℝ`. From a formally real quadratic
+  `PrimitivesBridge`, and the pairing-space modules `PairingSpace`, `PairingClifford`,
+  `PairingMirrors`, `Harmonic`): metric-free quadratic emergence over `ℝ`. From a formally real quadratic
   multiplication law `x ∘ x = 2τ(x) x − q(x) e` alone (or from the pure subspace condition
   `x ∘ x ∈ ℝ e + ℝ x` with `e ≠ 0`, `SubspaceQuadraticLaw.toQuadraticLaw`), derives the
   positive-definite trace inner product and operator-trace identity `Tr(L_{x ∘ y}) = dim E · metric`
@@ -214,6 +318,14 @@ results are listed in `archive/PROVED-archive.md`.
 - [`engine/arena/`](engine/arena/): zero-dependency exact `Fraction` and modular Krylov transport,
   product-channel, observability, PBH Schur, and all-`g` certificate suite (`check_certs.py` runs
   inside `scripts/check.sh`), with matched rival and null controls.
+- [`engine/memory/`](engine/memory/): the boundary-memory reports BM-009 and BM-010 (rational dual
+  certificates for the balanced and the global two-gate design optimum, replayed with every pinned
+  hash), the four rational certificates of the `2/3` triangle threshold, and independent checks
+  with null controls. Computer-assisted, not Lean.
+- [`engine/dynamics/`](engine/dynamics/), [`engine/games/`](engine/games/),
+  [`engine/information/`](engine/information/), [`engine/sandwich/`](engine/sandwich/) and
+  `engine/emergence/`: exact `Fraction` certificates for divisibility and shadows, games, the
+  information results, gapped boundaries as codes, and the geometry read off one binary form.
 - [`engine/unitary/`](engine/unitary/) and [`engine/seam/`](engine/seam/): `ApexReference` unitary
   system, Wilczek–Zee holonomy probe, 1+1D Dirac/wave runners, and free-fermion scattering
   scripts.
