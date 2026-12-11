@@ -1909,17 +1909,6 @@ Next:
   (`err_rect`); such a model bounds the distance on the product boundary over
   `[max(a_L, c/b_U), min(a_U, c/b_L)]` (`dist_on_boundary`), and `DesignGap.ExteriorBank` follows from
   any finite list of such models covering the exterior range (`exteriorBank_of_bank`).
-- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.ExteriorBankProof`): BM-010's exterior bank, checked
-  in the kernel.** `DesignGap.ExteriorBank` holds with no hypothesis (`exteriorBank`): BM-006's 575
-  exact rational models in two cover chains (`ExteriorBank1a`–`1c`, `2a`–`2d`, data as BM-006
-  records them) and its endpoint patch model are each checked admissible and within `B` at three
-  corners of their rectangles, and their boundary intervals checked to chain over
-  `[c_hi, 377/500]` and `[383/500, 1]`, by `decide +kernel` on a Boolean check in exact rational
-  arithmetic (`ExteriorCheck.checkEntry`, with soundness `checkEntry_sound`), at most twenty models
-  per evaluation. `DesignOptimum` now follows from the peak value and the central envelope alone
-  (`designOptimum_of_peak_and_central`). Still computer-assisted: the central envelope (BM-010's 60
-  interval slabs at 85-digit precision, on BM-007's reconstruction) and the peak value (BM-009's 228
-  LP certificates).
 - **Proved in Mathlib (`ObeliskV6.Analysis.Memory.ReversibleArchitecture`): BM-011's forced reversible
   architecture, from its gate classification.** BM-011 (computer-assisted on BM-010) classifies
   every minimiser on `b = c/a`, `377/500 ≤ a ≤ 383/500`, `λ = 1/2`: after a common relabelling of
