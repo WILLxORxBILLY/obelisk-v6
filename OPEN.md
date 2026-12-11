@@ -44,6 +44,72 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   the automorphisms that keep one cell's form, and exactly two of the six graphs are
   bosonic. The other four graphs are Lagrangian and not bosonic (`FoldedWall`).
   Next: the memory invariant as `2` plus the trace of the loop's holonomy.
+* `Bridges.MemoryHolonomy`. For two traceless involutions with `g ≠ 1`, the port map of
+  the product `AB` has holonomy matrix `AB`, the loop of the two ports acts as that
+  product, and `𝓘 = 2 + tr(AB)` (`memory_is_holonomy`).
+* A boundary, not a closed route: the six automorphism graphs of one cell are not all
+  bosonic. Exactly two are, the identity and the swap (`ToricSquare.bosonic_vacua`,
+  `FoldedWall.isometries`). The other four graphs are Lagrangian and fermionic.
+
+**Dictionary entries not yet a module.** Each is the next theorem, not a closed route.
+* `Cocycles.Z2xZ2.G` and the four distinctions. Candidate: the four points
+  `is`, `isNot`, `both`, `neither` are the four elements of `G`, the exchanges are
+  translations or automorphisms, and the commutator sign is `RefinementTable.chiB`.
+  Missing: the labelling that sends each distinction to a pair in `Bool × Bool`, stated
+  on the locked primitives without editing `Primitives.lean`.
+* `Traceless.app` on `ExteriorField.Port`. Candidate: `app A p.u p.v` is a map of ports,
+  and `SharedPort.Port`, `SquareClass.IsPort` and `ComplexChange.Port` are the same
+  statement `bracket(v, A v) = 0` for a nonzero `v`. `PortSquareClass.keeps_iff_isPort`
+  is the matrix form of one of these. Missing: the three predicates written as one
+  lemma each, including the Gaussian port.
+* `SharesOne` over `ℚ` and over `GQ`. Candidate: one predicate over a field, with the
+  two existing definitions as instances. Missing: the field-generic statement and the
+  proof that both current definitions match it.
+* The three Lagrangian notions. Candidate: `L` isotropic for `q` and equal to its
+  orthogonal, with `Hyperbolic.lagrangians`, `ManyCells.lagrangians` and
+  `LagrangianPorts.Lagrangian` as instances. Missing: one definition that specialises
+  to all three, checked on the finite lists.
+* `TwoSetpointAdmissible` in sandwich terms. Candidate: admissibility is a condition
+  on the form already named by `FormBoundary.inCone_iff` and `isCell_iff`. Missing:
+  whether that condition is a Lagrangian condition. `FormBoundary` does not yet say so.
+* The three sums. Candidate: `Obelisk.sumTo f n = Sums.S n f` over `ℚ`, and
+  `Fusion.sumTo` cast to `ℚ`. Missing: the two equalities.
+
+**Pairs still missing after the five joins.** Each line is a candidate and what is missing.
+* 1–5. The boundary group `Q₈ × ℤ/2` and a magic-square Lagrangian. Missing: a map from
+  `G` to a Lagrangian of the 16 words.
+* 1–6. A character of `G` and the memory invariant of two dualities. Missing: the pair
+  of dualities named by two elements of `G`.
+* 1–7. The boundary group's commutator and a crossing or a Gram determinant. Missing: a
+  common element or a common polynomial.
+* 1–8. A character of `G` and one bit, or the area law. Missing: the bit read off `ab`.
+* 1–9. The cone's `Q₈` and a holonomy in `SelfDualHolonomy`. `ConeBoundaryGroup` reaches
+  the cone lift, not a port transport. Missing: the holonomy matrix of `i` or `j`.
+* 2–3. A boundary character and a square class. Missing: a matrix whose port count is
+  decided by a character of `G`.
+* 2–5. The Hadamard toric model and a magic-square line. Missing: a theorem that names
+  both `HadamardToric.minimal_model_is_toric` and a `SquareCocycle` Lagrangian.
+* 2–6. A boundary character and `𝓘`. Missing: the dualities whose `g` is a character value.
+* 2–7. A minimal model and a crossing or a Gram value. Missing: a shared loop or a shared `d`.
+* 2–8. A boundary character and one bit. Missing: the bit carried by `ab`.
+* 2–9. A boundary character and a holonomy. Missing: the transport whose trace is read by `ab`.
+* 3–6. A square class and `𝓘`. Missing: `sq` of a traceless duality written as a value of `𝓘`.
+* 3–7. A square class and a Gram factor `d² − 2` or `d² − 1`. Missing: the identification
+  of that factor with `sq` of a named matrix.
+* 3–8. A square class and one bit or a temperature. Missing: the bit or the temperature
+  stated as a square class.
+* 4–10. A traceless word and the toric form. `SpinBoundary` has the words; `ToricSquare`
+  has the form on two cells. Missing: `tX` or `tZ` named as a generator of that form.
+* 5–6. A magic-square line and `𝓘`. Missing: the invariant of two operators on one line.
+* 5–7. A Lagrangian of the square and a crossing or a pairing. Missing: a common word.
+* 6–8. `𝓘` and one bit or an area law. Missing: the bit stated as a value of `𝓘`.
+* 6–10. `𝓘` of two toric anyons. `HadamardToric` has the braiding table. Missing: `𝓘`
+  of a named pair of anyons.
+* 7–8. A Gram value and one bit. Missing: the bit at `d² = 2` or `d² = 1`.
+* 7–9. A Gram degeneracy and a holonomy. Missing: the loop whose trace is `2c`.
+* 7–10. A crossing or a Gram value and a toric anyon. Missing: a common braiding sign.
+* 8–10. One bit and a toric anyon. Missing: the bit carried by `e`, `m` or `f`.
+* 9–10. A holonomy and a toric braiding. Missing: the transport whose matrix is a toric braid.
 
 ## Between the invariants and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion

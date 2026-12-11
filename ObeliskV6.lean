@@ -369,3 +369,4 @@ import ObeliskV6.Bridges.LadderN
 import ObeliskV6.Bridges.PortSquareClass
 import ObeliskV6.Bridges.ChannelMemory
 import ObeliskV6.Bridges.ToricSquare
+import ObeliskV6.Bridges.MemoryHolonomy
