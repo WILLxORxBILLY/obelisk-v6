@@ -212,6 +212,7 @@ import Guardrails.ObeliskV6.Analysis.Information.StabiliserReduction
 import Guardrails.ObeliskV6.Analysis.Information.StabiliserTemperatureSplit
 import Guardrails.ObeliskV6.Analysis.Information.SystemOMultiplicity
 import Guardrails.ObeliskV6.Analysis.Information.UnreadEntropy
+import Guardrails.ObeliskV6.Analysis.Information.VonNeumannOneBit
 import Guardrails.ObeliskV6.Analysis.Junction.CentralRank
 import Guardrails.ObeliskV6.Analysis.Junction.Compensator
 import Guardrails.ObeliskV6.Analysis.Junction.GateCochain

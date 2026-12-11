@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 9354 theorems, 5025 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9368 theorems, 5030 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -29,7 +29,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2313 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4183 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 797 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1760 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1774 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -83057,4 +83057,133 @@ Definitions locked: `pauliZ2`, `pauliX2`, `blockZ`, `blockX`, `multOp`.
     (hu : ∀ (i : ℕ), ObeliskV6.Forms.QubitPortBound.dot (v i) (v i) = 1) (c : ℚ) (hc : c < 1 / 3) :
     ¬∀ (i j : ℕ),
         i ≠ j → -c ≤ ObeliskV6.Forms.QubitPortBound.dot (v i) (v j) ∧ ObeliskV6.Forms.QubitPortBound.dot (v i) (v j) ≤ c
+  ```
+
+### ObeliskV6.Analysis.Information.VonNeumannOneBit
+`ObeliskV6/Analysis/Information/VonNeumannOneBit.lean`
+Definitions locked: `eta`, `vnEntropy`, `sqrtMat`, `logMat`, `qRelEnt`.
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.eta_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.eta_zero : ObeliskV6.Analysis.Information.VonNeumannOneBit.eta 0 = 0
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.eta_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.eta_mul {c x : ℝ} (hc : 0 < c) (hx : 0 ≤ x) :
+    ObeliskV6.Analysis.Information.VonNeumannOneBit.eta (c * x) =
+      c * ObeliskV6.Analysis.Information.VonNeumannOneBit.eta x - c * Real.log c * x
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.sqrtMat_isHermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.sqrtMat_isHermitian.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {A : Matrix d d ℝ} (hA : A.PosSemidef) : (ObeliskV6.Analysis.Information.VonNeumannOneBit.sqrtMat hA).IsHermitian
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.sqrtMat_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.sqrtMat_mul_self.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {A : Matrix d d ℝ} (hA : A.PosSemidef) :
+    ObeliskV6.Analysis.Information.VonNeumannOneBit.sqrtMat hA *
+        ObeliskV6.Analysis.Information.VonNeumannOneBit.sqrtMat hA =
+      A
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy_eq_of_charpoly_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy_eq_of_charpoly_eq.{u_1} {d : Type u_1} [Fintype d]
+    [DecidableEq d] {A B : Matrix d d ℝ} (hA : A.IsHermitian) (hB : B.IsHermitian) (h : A.charpoly = B.charpoly) :
+    ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy hA =
+      ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy hB
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy_mul_transpose_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy_mul_transpose_comm.{u_1} {d : Type u_1} [Fintype d]
+    [DecidableEq d] (B : Matrix d d ℝ) :
+    ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯ =
+      ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy_add_of_mul_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy_add_of_mul_eq_zero.{u_1} {d : Type u_1} [Fintype d]
+    [DecidableEq d] {A B : Matrix d d ℝ} (hA : A.IsHermitian) (hB : B.IsHermitian) (hAB : A * B = 0) :
+    ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯ =
+      ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy hA +
+        ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy hB
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.isHermitian_smul_real` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.isHermitian_smul_real.{u_1} {d : Type u_1} {A : Matrix d d ℝ}
+    (hA : A.IsHermitian) (c : ℝ) : (c • A).IsHermitian
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy_smul.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {A : Matrix d d ℝ} (hA : A.PosSemidef) {c : ℝ} (hc : 0 < c) :
+    ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯ =
+      c * ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯ - c * Real.log c * A.trace
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.trace_mul_logMat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.trace_mul_logMat.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {A B : Matrix d d ℝ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    (A * ObeliskV6.Analysis.Information.VonNeumannOneBit.logMat hB).trace =
+      ∑ i : d,
+        ∑ j : d,
+          hA.eigenvalues i *
+              (star (↑hA.eigenvectorUnitary : Matrix d d ℝ) * (↑hB.eigenvectorUnitary : Matrix d d ℝ)) i j ^ 2 *
+            Real.log (hB.eigenvalues j)
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.klein_nonneg_and_eq_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.klein_nonneg_and_eq_iff.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {A B : Matrix d d ℝ} (hA : A.PosSemidef) (hB : B.PosSemidef) (htr : A.trace = B.trace)
+    (hsupp :
+      ∀ (i j : d),
+        ⋯.eigenvalues j = 0 →
+          ⋯.eigenvalues i *
+              (star (↑⋯.eigenvectorUnitary : Matrix d d ℝ) * (↑⋯.eigenvectorUnitary : Matrix d d ℝ)) i j ^ 2 =
+            0) :
+    0 ≤ ObeliskV6.Analysis.Information.VonNeumannOneBit.qRelEnt ⋯ ⋯ ∧
+      (ObeliskV6.Analysis.Information.VonNeumannOneBit.qRelEnt ⋯ ⋯ = 0 ↔ A = B)
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.luders_isHermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.luders_isHermitian.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {ρ Q : Matrix d d ℝ} (hρ : ρ.IsHermitian) (hQs : Q.IsHermitian) :
+    (ObeliskV6.Analysis.Information.OneBitClifford.luders Q ρ).IsHermitian
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.vonNeumann_one_bit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.vonNeumann_one_bit.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {ρ Q : Matrix d d ℝ} (hρ : ρ.PosSemidef) (htr : ρ.trace = 1) (hQ : Q * Q = Q) (hQs : Q.IsHermitian) :
+    ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯ -
+          ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯ ≤
+        Real.log 2 ∧
+      (ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯ -
+            ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯ =
+          Real.log 2 ↔
+        ObeliskV6.Analysis.Information.VonNeumannOneBit.sqrtMat hρ * Q *
+            ObeliskV6.Analysis.Information.VonNeumannOneBit.sqrtMat hρ =
+          (1 / 2) • ρ)
+  ```
+- `ObeliskV6.Analysis.Information.VonNeumannOneBit.vonNeumann_one_bit_faithful_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.VonNeumannOneBit.vonNeumann_one_bit_faithful_iff.{u_1} {d : Type u_1} [Fintype d]
+    [DecidableEq d] {ρ P Q : Matrix d d ℝ} (hρ : ρ.PosSemidef) (htr : ρ.trace = 1) (hP : P * P = P) (hPs : P.IsHermitian)
+    (hPρ : P * ρ = ρ) (hfaith : ∃ (C : Matrix d d ℝ), P = ρ * C) (hQ : Q * Q = Q) (hQs : Q.IsHermitian) :
+    ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯ -
+          ObeliskV6.Analysis.Information.VonNeumannOneBit.vnEntropy ⋯ =
+        Real.log 2 ↔
+      P * (2 • Q - 1) * P = 0
   ```

@@ -484,3 +484,4 @@ import ObeliskV6.Analysis.Information.PauliAreaLawN
 import ObeliskV6.Analysis.Information.ExpectedCrossingCount
 import ObeliskV6.Analysis.Information.StabiliserTemperatureSplit
 import ObeliskV6.Analysis.Information.SystemOMultiplicity
+import ObeliskV6.Analysis.Information.VonNeumannOneBit
