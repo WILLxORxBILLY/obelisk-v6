@@ -350,6 +350,19 @@ says the same.
   **Next:** the rounding theorem of item 73 (exact ports within `O(√k k²η)` of leaky ones) and
   `2^{⌊n/2⌋} | d` below `2/(n − 1)`.
 
+- **The chart is forced (T7, corrected).** A reading of the invariants as remainders that is
+  compatible with mixtures, respects the predicates, commutes with the swap of the two fields and
+  reads the axis as a multiple of `ω` is the stated chart up to a positive scale
+  (`Bridges.ChartForced.chart_forced`). Each extra condition is needed: without the comparison with
+  `ω` the boosts `(a r + b d, b r + a d)` qualify, and without mixtures the curved reading
+  `(d², r²)/(r + d)` does.
+- **The gate-pencil invariant (BM-012, BM-014).** `𝓘(A, B) = tr([A, B]²)/(2 det(B − A))` is invariant
+  under simultaneous similarity, transposition and the choice of gates on the pencil, and scales by
+  `l²` under lazification; `𝓘 = tr(R₀R₁)` for rank-one endpoint defects; for the reversible
+  three-state path `𝓘 = s²`; `𝓘 ≤ 1` is not universal (`81/25`); the reconstructed zero-holding family
+  has `𝓘 = 1` (`Forms.PencilInvariant`). **Next:** the full constructive recognition; that the global
+  minimisers near composition onset lie in the family is BM-014's certificate result, cited.
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket
@@ -2744,6 +2757,12 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   rates agree, `η_N/N → 2κ` and `−log T_N/N → 2κ` with `cosh κ = |E − V|/2`
   (`gap_distance_rate`, `gap_rate`); the gap is the exterior stratum of the step's own form
   (`stepForm_det`).
+
+- **Predicates, rescaling and the swap forcing the chart.** These three do not force the chart:
+  the curved reading `(t, m) = (d², r²)/(r + d)` rescales toward `A`, commutes with the swap, reads
+  the axis as `ω` and respects every predicate, yet is not the chart
+  (`Bridges.ChartForced.curved_witness`). What holds: adding compatibility with mixtures and the
+  comparison with `ω` forces it (`chart_forced`).
 
 ### Further checkable statements (from a literature pass on causal fermion systems)
 - For `n = 1`, `H = ℂ²`: `F = {x : det x ≤ 0}`; the lightlike class is empty.

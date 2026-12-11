@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5550 theorems, 3173 definitions locked, 32 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5582 theorems, 3207 definitions locked, 32 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2059 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2091 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 834 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23605,6 +23605,364 @@ Definitions locked: `Pair`, `SamePair`, `pairAct`, `ofPorts`, `Zt`, `e0`, `e1`.
           ¬ObeliskV6.Forms.Diagonal.SameDir ObeliskV6.Forms.DiagonalPairs.e0 ObeliskV6.Forms.DiagonalPairs.e1
   ```
 
+### ObeliskV6.Forms.PencilInvariant
+`core/ObeliskV6/Forms/PencilInvariant.lean`
+Definitions locked: `M`, `mul`, `sub`, `tr`, `det`, `comm`, `tp`, `adj`, `smul`, `one`, `add`, `inv`, `conj`, `pen`, `M3`, `mul3`, `sub3`, `tr3`, `delta2`, `T`, `Ucx`, `Dcx`, `Vcx`, `rhoOf`, `pOf`, `qOf`.
+- `ObeliskV6.Forms.PencilInvariant.num_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.num_conj {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (P A B : ObeliskV6.Forms.PencilInvariant.M K) (hP : ObeliskV6.Forms.PencilInvariant.det P ≠ 0) :
+    ObeliskV6.Forms.PencilInvariant.tr
+        (ObeliskV6.Forms.PencilInvariant.mul
+          (ObeliskV6.Forms.PencilInvariant.comm (ObeliskV6.Forms.PencilInvariant.conj P A)
+            (ObeliskV6.Forms.PencilInvariant.conj P B))
+          (ObeliskV6.Forms.PencilInvariant.comm (ObeliskV6.Forms.PencilInvariant.conj P A)
+            (ObeliskV6.Forms.PencilInvariant.conj P B))) =
+      ObeliskV6.Forms.PencilInvariant.tr
+        (ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.PencilInvariant.comm A B)
+          (ObeliskV6.Forms.PencilInvariant.comm A B))
+  ```
+- `ObeliskV6.Forms.PencilInvariant.den_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.den_conj {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (P A B : ObeliskV6.Forms.PencilInvariant.M K) (hP : ObeliskV6.Forms.PencilInvariant.det P ≠ 0) :
+    ObeliskV6.Forms.PencilInvariant.det
+        (ObeliskV6.Forms.PencilInvariant.sub (ObeliskV6.Forms.PencilInvariant.conj P B)
+          (ObeliskV6.Forms.PencilInvariant.conj P A)) =
+      ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.PencilInvariant.sub B A)
+  ```
+- `ObeliskV6.Forms.PencilInvariant.inv_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.inv_conj {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (P A B : ObeliskV6.Forms.PencilInvariant.M K) (hP : ObeliskV6.Forms.PencilInvariant.det P ≠ 0) :
+    ObeliskV6.Forms.PencilInvariant.inv (ObeliskV6.Forms.PencilInvariant.conj P A)
+        (ObeliskV6.Forms.PencilInvariant.conj P B) =
+      ObeliskV6.Forms.PencilInvariant.inv A B
+  ```
+- `ObeliskV6.Forms.PencilInvariant.inv_tp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.inv_tp {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.inv (ObeliskV6.Forms.PencilInvariant.tp A) (ObeliskV6.Forms.PencilInvariant.tp B) =
+      ObeliskV6.Forms.PencilInvariant.inv A B
+  ```
+- `ObeliskV6.Forms.PencilInvariant.tr_sq_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.tr_sq_smul {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0] (k : K)
+    (C : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.tr
+        (ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.PencilInvariant.smul k C)
+          (ObeliskV6.Forms.PencilInvariant.smul k C)) =
+      k * k * ObeliskV6.Forms.PencilInvariant.tr (ObeliskV6.Forms.PencilInvariant.mul C C)
+  ```
+- `ObeliskV6.Forms.PencilInvariant.det_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.det_smul {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0] (k : K)
+    (C : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.PencilInvariant.smul k C) =
+      k * k * ObeliskV6.Forms.PencilInvariant.det C
+  ```
+- `ObeliskV6.Forms.PencilInvariant.two_ne` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.two_ne {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0] : 2 ≠ 0
+  ```
+- `ObeliskV6.Forms.PencilInvariant.ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.ratio {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0] (k N D : K)
+    (hk : k ≠ 0) : k * N / (2 * (k * D)) = N / (2 * D)
+  ```
+- `ObeliskV6.Forms.PencilInvariant.pen_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.pen_comm {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) (s t : K) :
+    ObeliskV6.Forms.PencilInvariant.comm (ObeliskV6.Forms.PencilInvariant.pen A B s)
+        (ObeliskV6.Forms.PencilInvariant.pen A B t) =
+      ObeliskV6.Forms.PencilInvariant.smul (t - s) (ObeliskV6.Forms.PencilInvariant.comm A B)
+  ```
+- `ObeliskV6.Forms.PencilInvariant.pen_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.pen_sub {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) (s t : K) :
+    ObeliskV6.Forms.PencilInvariant.sub (ObeliskV6.Forms.PencilInvariant.pen A B t)
+        (ObeliskV6.Forms.PencilInvariant.pen A B s) =
+      ObeliskV6.Forms.PencilInvariant.smul (t - s) (ObeliskV6.Forms.PencilInvariant.sub B A)
+  ```
+- `ObeliskV6.Forms.PencilInvariant.inv_pencil` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.inv_pencil {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) (s t : K) (hst : s ≠ t) :
+    ObeliskV6.Forms.PencilInvariant.inv (ObeliskV6.Forms.PencilInvariant.pen A B s)
+        (ObeliskV6.Forms.PencilInvariant.pen A B t) =
+      ObeliskV6.Forms.PencilInvariant.inv A B
+  ```
+- `ObeliskV6.Forms.PencilInvariant.inv_lazy` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.inv_lazy {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) (l : K) (hl : l ≠ 0) :
+    ObeliskV6.Forms.PencilInvariant.inv
+        (ObeliskV6.Forms.PencilInvariant.add
+          (ObeliskV6.Forms.PencilInvariant.smul (1 - l) ObeliskV6.Forms.PencilInvariant.one)
+          (ObeliskV6.Forms.PencilInvariant.smul l A))
+        (ObeliskV6.Forms.PencilInvariant.add
+          (ObeliskV6.Forms.PencilInvariant.smul (1 - l) ObeliskV6.Forms.PencilInvariant.one)
+          (ObeliskV6.Forms.PencilInvariant.smul l B)) =
+      l * l * ObeliskV6.Forms.PencilInvariant.inv A B
+  ```
+- `ObeliskV6.Forms.PencilInvariant.tr_comm_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.tr_comm_sq {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.tr
+        (ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.PencilInvariant.comm A B)
+          (ObeliskV6.Forms.PencilInvariant.comm A B)) =
+      -(2 * ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.PencilInvariant.comm A B))
+  ```
+- `ObeliskV6.Forms.PencilInvariant.det_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.det_mul {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.PencilInvariant.mul A B) =
+      ObeliskV6.Forms.PencilInvariant.det A * ObeliskV6.Forms.PencilInvariant.det B
+  ```
+- `ObeliskV6.Forms.PencilInvariant.det_adj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.det_adj {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A : ObeliskV6.Forms.PencilInvariant.M K) :
+    ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.PencilInvariant.adj A) = ObeliskV6.Forms.PencilInvariant.det A
+  ```
+- `ObeliskV6.Forms.PencilInvariant.inv_free` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.inv_free {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (C0 CA CB : ObeliskV6.Forms.PencilInvariant.M K) (h0 : ObeliskV6.Forms.PencilInvariant.det C0 ≠ 0) :
+    ObeliskV6.Forms.PencilInvariant.inv
+        (ObeliskV6.Forms.PencilInvariant.smul (1 / ObeliskV6.Forms.PencilInvariant.det C0)
+          (ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.PencilInvariant.adj C0) CA))
+        (ObeliskV6.Forms.PencilInvariant.smul (1 / ObeliskV6.Forms.PencilInvariant.det C0)
+          (ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.PencilInvariant.adj C0) CB)) =
+      -ObeliskV6.Forms.PencilInvariant.det
+            (ObeliskV6.Forms.PencilInvariant.sub
+              (ObeliskV6.Forms.PencilInvariant.mul
+                (ObeliskV6.Forms.PencilInvariant.mul CA (ObeliskV6.Forms.PencilInvariant.adj C0)) CB)
+              (ObeliskV6.Forms.PencilInvariant.mul
+                (ObeliskV6.Forms.PencilInvariant.mul CB (ObeliskV6.Forms.PencilInvariant.adj C0)) CA)) /
+        (ObeliskV6.Forms.PencilInvariant.det C0 * ObeliskV6.Forms.PencilInvariant.det C0 *
+          ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.PencilInvariant.sub CB CA))
+  ```
+- `ObeliskV6.Forms.PencilInvariant.rank_one_overlap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.rank_one_overlap {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (R0 R1 : ObeliskV6.Forms.PencilInvariant.M K) (h0 : ObeliskV6.Forms.PencilInvariant.det R0 = 0)
+    (h1 : ObeliskV6.Forms.PencilInvariant.det R1 = 0) :
+    ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.PencilInvariant.sub R1 R0) =
+        ObeliskV6.Forms.PencilInvariant.tr (ObeliskV6.Forms.PencilInvariant.mul R0 R1) -
+          ObeliskV6.Forms.PencilInvariant.tr R1 * ObeliskV6.Forms.PencilInvariant.tr R0 ∧
+      ObeliskV6.Forms.PencilInvariant.tr
+          (ObeliskV6.Forms.PencilInvariant.mul (ObeliskV6.Forms.PencilInvariant.comm R0 R1)
+            (ObeliskV6.Forms.PencilInvariant.comm R0 R1)) =
+        2 * ObeliskV6.Forms.PencilInvariant.tr (ObeliskV6.Forms.PencilInvariant.mul R0 R1) *
+          (ObeliskV6.Forms.PencilInvariant.tr (ObeliskV6.Forms.PencilInvariant.mul R0 R1) -
+            ObeliskV6.Forms.PencilInvariant.tr R1 * ObeliskV6.Forms.PencilInvariant.tr R0)
+  ```
+- `ObeliskV6.Forms.PencilInvariant.pencil_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.pencil_comm {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) (t0 t1 : K) :
+    ObeliskV6.Forms.PencilInvariant.comm
+        (ObeliskV6.Forms.PencilInvariant.sub ObeliskV6.Forms.PencilInvariant.one
+          (ObeliskV6.Forms.PencilInvariant.pen A B t0))
+        (ObeliskV6.Forms.PencilInvariant.sub ObeliskV6.Forms.PencilInvariant.one
+          (ObeliskV6.Forms.PencilInvariant.pen A B t1)) =
+      ObeliskV6.Forms.PencilInvariant.smul (t1 - t0) (ObeliskV6.Forms.PencilInvariant.comm A B)
+  ```
+- `ObeliskV6.Forms.PencilInvariant.pencil_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.pencil_det {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) (t0 t1 : K) :
+    ObeliskV6.Forms.PencilInvariant.det
+        (ObeliskV6.Forms.PencilInvariant.sub
+          (ObeliskV6.Forms.PencilInvariant.sub ObeliskV6.Forms.PencilInvariant.one
+            (ObeliskV6.Forms.PencilInvariant.pen A B t1))
+          (ObeliskV6.Forms.PencilInvariant.sub ObeliskV6.Forms.PencilInvariant.one
+            (ObeliskV6.Forms.PencilInvariant.pen A B t0))) =
+      (t1 - t0) * (t1 - t0) * ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.PencilInvariant.sub B A)
+  ```
+- `ObeliskV6.Forms.PencilInvariant.inv_overlap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.inv_overlap {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A B : ObeliskV6.Forms.PencilInvariant.M K) (t0 t1 : K) (ht : t0 ≠ t1)
+    (h0 :
+      ObeliskV6.Forms.PencilInvariant.det
+          (ObeliskV6.Forms.PencilInvariant.sub ObeliskV6.Forms.PencilInvariant.one
+            (ObeliskV6.Forms.PencilInvariant.pen A B t0)) =
+        0)
+    (h1 :
+      ObeliskV6.Forms.PencilInvariant.det
+          (ObeliskV6.Forms.PencilInvariant.sub ObeliskV6.Forms.PencilInvariant.one
+            (ObeliskV6.Forms.PencilInvariant.pen A B t1)) =
+        0)
+    (hk : ObeliskV6.Forms.PencilInvariant.det (ObeliskV6.Forms.PencilInvariant.sub B A) ≠ 0) :
+    ObeliskV6.Forms.PencilInvariant.inv A B =
+      ObeliskV6.Forms.PencilInvariant.tr
+        (ObeliskV6.Forms.PencilInvariant.mul
+          (ObeliskV6.Forms.PencilInvariant.sub ObeliskV6.Forms.PencilInvariant.one
+            (ObeliskV6.Forms.PencilInvariant.pen A B t0))
+          (ObeliskV6.Forms.PencilInvariant.sub ObeliskV6.Forms.PencilInvariant.one
+            (ObeliskV6.Forms.PencilInvariant.pen A B t1)))
+  ```
+- `ObeliskV6.Forms.PencilInvariant.normal_form_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.normal_form_unique {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (β k α x y x' y' : K) (hx : x ≠ 0) (hx' : x' ≠ 0) (hxy : x * y = x' * y') :
+    ObeliskV6.Forms.PencilInvariant.conj { a := 1, b := 0, c := 0, d := x' / x } { a := β, b := 0, c := 0, d := 0 } =
+        { a := β, b := 0, c := 0, d := 0 } ∧
+      ObeliskV6.Forms.PencilInvariant.conj { a := 1, b := 0, c := 0, d := x' / x }
+          { a := k, b := x', c := y', d := α - k } =
+        { a := k, b := x, c := y, d := α - k }
+  ```
+- `ObeliskV6.Forms.PencilInvariant.path_identities` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.path_identities (p q ρ s zA zB : Rat) (hp : p ≠ 0) (hq : q ≠ 0) (hsum : p + q + ρ = 1) :
+    ObeliskV6.Forms.PencilInvariant.delta2
+          (ObeliskV6.Forms.PencilInvariant.sub3 (ObeliskV6.Forms.PencilInvariant.T p q ρ s zB)
+            (ObeliskV6.Forms.PencilInvariant.T p q ρ s zA)) =
+        -(ρ / (p * q)) * ((zA - zB) * (zA - zB)) ∧
+      ObeliskV6.Forms.PencilInvariant.tr3
+          (ObeliskV6.Forms.PencilInvariant.mul3
+            (ObeliskV6.Forms.PencilInvariant.sub3
+              (ObeliskV6.Forms.PencilInvariant.mul3 (ObeliskV6.Forms.PencilInvariant.T p q ρ s zA)
+                (ObeliskV6.Forms.PencilInvariant.T p q ρ s zB))
+              (ObeliskV6.Forms.PencilInvariant.mul3 (ObeliskV6.Forms.PencilInvariant.T p q ρ s zB)
+                (ObeliskV6.Forms.PencilInvariant.T p q ρ s zA)))
+            (ObeliskV6.Forms.PencilInvariant.sub3
+              (ObeliskV6.Forms.PencilInvariant.mul3 (ObeliskV6.Forms.PencilInvariant.T p q ρ s zA)
+                (ObeliskV6.Forms.PencilInvariant.T p q ρ s zB))
+              (ObeliskV6.Forms.PencilInvariant.mul3 (ObeliskV6.Forms.PencilInvariant.T p q ρ s zB)
+                (ObeliskV6.Forms.PencilInvariant.T p q ρ s zA)))) =
+        -2 * (ρ / (p * q)) * (s * s) * ((zA - zB) * (zA - zB))
+  ```
+- `ObeliskV6.Forms.PencilInvariant.path_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.path_invariant (p q ρ s zA zB : Rat) (hp : p ≠ 0) (hq : q ≠ 0) (hρ : ρ ≠ 0)
+    (hsum : p + q + ρ = 1) (hd : zA ≠ zB) :
+    ObeliskV6.Forms.PencilInvariant.tr3
+          (ObeliskV6.Forms.PencilInvariant.mul3
+            (ObeliskV6.Forms.PencilInvariant.sub3
+              (ObeliskV6.Forms.PencilInvariant.mul3 (ObeliskV6.Forms.PencilInvariant.T p q ρ s zA)
+                (ObeliskV6.Forms.PencilInvariant.T p q ρ s zB))
+              (ObeliskV6.Forms.PencilInvariant.mul3 (ObeliskV6.Forms.PencilInvariant.T p q ρ s zB)
+                (ObeliskV6.Forms.PencilInvariant.T p q ρ s zA)))
+            (ObeliskV6.Forms.PencilInvariant.sub3
+              (ObeliskV6.Forms.PencilInvariant.mul3 (ObeliskV6.Forms.PencilInvariant.T p q ρ s zA)
+                (ObeliskV6.Forms.PencilInvariant.T p q ρ s zB))
+              (ObeliskV6.Forms.PencilInvariant.mul3 (ObeliskV6.Forms.PencilInvariant.T p q ρ s zB)
+                (ObeliskV6.Forms.PencilInvariant.T p q ρ s zA)))) /
+        (2 *
+          ObeliskV6.Forms.PencilInvariant.delta2
+            (ObeliskV6.Forms.PencilInvariant.sub3 (ObeliskV6.Forms.PencilInvariant.T p q ρ s zB)
+              (ObeliskV6.Forms.PencilInvariant.T p q ρ s zA))) =
+      s * s
+  ```
+- `ObeliskV6.Forms.PencilInvariant.not_universal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.not_universal :
+    ObeliskV6.Forms.PencilInvariant.tr3
+          (ObeliskV6.Forms.PencilInvariant.mul3
+            (ObeliskV6.Forms.PencilInvariant.sub3
+              (ObeliskV6.Forms.PencilInvariant.mul3 ObeliskV6.Forms.PencilInvariant.Ucx
+                ObeliskV6.Forms.PencilInvariant.Vcx)
+              (ObeliskV6.Forms.PencilInvariant.mul3 ObeliskV6.Forms.PencilInvariant.Vcx
+                ObeliskV6.Forms.PencilInvariant.Ucx))
+            (ObeliskV6.Forms.PencilInvariant.sub3
+              (ObeliskV6.Forms.PencilInvariant.mul3 ObeliskV6.Forms.PencilInvariant.Ucx
+                ObeliskV6.Forms.PencilInvariant.Vcx)
+              (ObeliskV6.Forms.PencilInvariant.mul3 ObeliskV6.Forms.PencilInvariant.Vcx
+                ObeliskV6.Forms.PencilInvariant.Ucx))) /
+        (2 *
+          ObeliskV6.Forms.PencilInvariant.delta2
+            (ObeliskV6.Forms.PencilInvariant.sub3 ObeliskV6.Forms.PencilInvariant.Vcx
+              ObeliskV6.Forms.PencilInvariant.Ucx)) =
+      81 / 25
+  ```
+- `ObeliskV6.Forms.PencilInvariant.inv_pos'` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.inv_pos' (x : Rat) (hx : 0 < x) : 0 < 1 / x
+  ```
+- `ObeliskV6.Forms.PencilInvariant.weights` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.weights (α β : Rat) (ha : 1 < α) (hb : 1 < β) :
+    0 < ObeliskV6.Forms.PencilInvariant.pOf α β ∧
+      0 < ObeliskV6.Forms.PencilInvariant.qOf α β ∧
+        0 < ObeliskV6.Forms.PencilInvariant.rhoOf α β ∧
+          ObeliskV6.Forms.PencilInvariant.pOf α β + ObeliskV6.Forms.PencilInvariant.qOf α β +
+              ObeliskV6.Forms.PencilInvariant.rhoOf α β =
+            1
+  ```
+- `ObeliskV6.Forms.PencilInvariant.family_invariant_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.PencilInvariant.family_invariant_one (α β t0 t1 : Rat) (ha : 1 < α) (hb : 1 < β) (h01 : t0 < t1) :
+    have zA := -t0 / (t1 - t0);
+    have zB := (1 - t0) / (t1 - t0);
+    ObeliskV6.Forms.PencilInvariant.tr3
+          (ObeliskV6.Forms.PencilInvariant.mul3
+            (ObeliskV6.Forms.PencilInvariant.sub3
+              (ObeliskV6.Forms.PencilInvariant.mul3
+                (ObeliskV6.Forms.PencilInvariant.T (ObeliskV6.Forms.PencilInvariant.pOf α β)
+                  (ObeliskV6.Forms.PencilInvariant.qOf α β) (ObeliskV6.Forms.PencilInvariant.rhoOf α β) 1 zA)
+                (ObeliskV6.Forms.PencilInvariant.T (ObeliskV6.Forms.PencilInvariant.pOf α β)
+                  (ObeliskV6.Forms.PencilInvariant.qOf α β) (ObeliskV6.Forms.PencilInvariant.rhoOf α β) 1 zB))
+              (ObeliskV6.Forms.PencilInvariant.mul3
+                (ObeliskV6.Forms.PencilInvariant.T (ObeliskV6.Forms.PencilInvariant.pOf α β)
+                  (ObeliskV6.Forms.PencilInvariant.qOf α β) (ObeliskV6.Forms.PencilInvariant.rhoOf α β) 1 zB)
+                (ObeliskV6.Forms.PencilInvariant.T (ObeliskV6.Forms.PencilInvariant.pOf α β)
+                  (ObeliskV6.Forms.PencilInvariant.qOf α β) (ObeliskV6.Forms.PencilInvariant.rhoOf α β) 1 zA)))
+            (ObeliskV6.Forms.PencilInvariant.sub3
+              (ObeliskV6.Forms.PencilInvariant.mul3
+                (ObeliskV6.Forms.PencilInvariant.T (ObeliskV6.Forms.PencilInvariant.pOf α β)
+                  (ObeliskV6.Forms.PencilInvariant.qOf α β) (ObeliskV6.Forms.PencilInvariant.rhoOf α β) 1 zA)
+                (ObeliskV6.Forms.PencilInvariant.T (ObeliskV6.Forms.PencilInvariant.pOf α β)
+                  (ObeliskV6.Forms.PencilInvariant.qOf α β) (ObeliskV6.Forms.PencilInvariant.rhoOf α β) 1 zB))
+              (ObeliskV6.Forms.PencilInvariant.mul3
+                (ObeliskV6.Forms.PencilInvariant.T (ObeliskV6.Forms.PencilInvariant.pOf α β)
+                  (ObeliskV6.Forms.PencilInvariant.qOf α β) (ObeliskV6.Forms.PencilInvariant.rhoOf α β) 1 zB)
+                (ObeliskV6.Forms.PencilInvariant.T (ObeliskV6.Forms.PencilInvariant.pOf α β)
+                  (ObeliskV6.Forms.PencilInvariant.qOf α β) (ObeliskV6.Forms.PencilInvariant.rhoOf α β) 1 zA)))) /
+        (2 *
+          ObeliskV6.Forms.PencilInvariant.delta2
+            (ObeliskV6.Forms.PencilInvariant.sub3
+              (ObeliskV6.Forms.PencilInvariant.T (ObeliskV6.Forms.PencilInvariant.pOf α β)
+                (ObeliskV6.Forms.PencilInvariant.qOf α β) (ObeliskV6.Forms.PencilInvariant.rhoOf α β) 1 zB)
+              (ObeliskV6.Forms.PencilInvariant.T (ObeliskV6.Forms.PencilInvariant.pOf α β)
+                (ObeliskV6.Forms.PencilInvariant.qOf α β) (ObeliskV6.Forms.PencilInvariant.rhoOf α β) 1 zA))) =
+      1
+  ```
+
 ## Fusion
 
 ### Fusion: the Ising fusion ring (Lemma 3, parts 1–3)
@@ -36742,6 +37100,55 @@ Definitions locked: `ω`, `memQ`, `isSub`, `isAb`, `full`, `inv`, `betaNum`, `ε
               (ε h + ε g - ε (ObeliskV6.Bridges.QuaternionClass.mul h g)) =
             (↑m : Rat)) :
     ∃ (m : Int), ε a = (↑m : Rat)
+  ```
+
+### ObeliskV6.Bridges.ChartForced
+`core/ObeliskV6/Bridges/ChartForced.lean`
+Definitions locked: `Respects`, `Rescales`, `Swaps`, `AxisOmega`, `Linear`, `Chart`, `boosted`, `curved`.
+- `ObeliskV6.Bridges.ChartForced.chart_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChartForced.chart_forced (Φ : Rat → Rat → Rat × Rat) (hL : ObeliskV6.Bridges.ChartForced.Linear Φ)
+    (hR : ObeliskV6.Bridges.ChartForced.Respects Φ) (hS : ObeliskV6.Bridges.ChartForced.Swaps Φ)
+    (hA : ObeliskV6.Bridges.ChartForced.AxisOmega Φ) :
+    ∃ (k : Rat), 0 < k ∧ ∀ (r d : Rat), Φ r d = ObeliskV6.Bridges.ChartForced.Chart k r d
+  ```
+- `ObeliskV6.Bridges.ChartForced.chart_works` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChartForced.chart_works (k : Rat) (hk : 0 < k) :
+    ObeliskV6.Bridges.ChartForced.Linear (ObeliskV6.Bridges.ChartForced.Chart k) ∧
+      ObeliskV6.Bridges.ChartForced.Respects (ObeliskV6.Bridges.ChartForced.Chart k) ∧
+        ObeliskV6.Bridges.ChartForced.Swaps (ObeliskV6.Bridges.ChartForced.Chart k) ∧
+          ObeliskV6.Bridges.ChartForced.AxisOmega (ObeliskV6.Bridges.ChartForced.Chart k) ∧
+            ObeliskV6.Bridges.ChartForced.Rescales (ObeliskV6.Bridges.ChartForced.Chart k)
+  ```
+- `ObeliskV6.Bridges.ChartForced.boost_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChartForced.boost_witness :
+    ObeliskV6.Bridges.ChartForced.Linear ObeliskV6.Bridges.ChartForced.boosted ∧
+      ObeliskV6.Bridges.ChartForced.Respects ObeliskV6.Bridges.ChartForced.boosted ∧
+        ObeliskV6.Bridges.ChartForced.Swaps ObeliskV6.Bridges.ChartForced.boosted ∧
+          ¬ObeliskV6.Bridges.ChartForced.AxisOmega ObeliskV6.Bridges.ChartForced.boosted
+  ```
+- `ObeliskV6.Bridges.ChartForced.sq_lt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChartForced.sq_lt (r d : Rat) (hr : 0 ≤ r) (hd : 0 < d) : r < d ↔ r * r < d * d
+  ```
+- `ObeliskV6.Bridges.ChartForced.curved_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ChartForced.curved_witness :
+    ObeliskV6.Bridges.ChartForced.Rescales ObeliskV6.Bridges.ChartForced.curved ∧
+      ObeliskV6.Bridges.ChartForced.Swaps ObeliskV6.Bridges.ChartForced.curved ∧
+        ObeliskV6.Bridges.ChartForced.AxisOmega ObeliskV6.Bridges.ChartForced.curved ∧
+          ObeliskV6.Bridges.ChartForced.Respects ObeliskV6.Bridges.ChartForced.curved ∧
+            ObeliskV6.Bridges.ChartForced.curved 1 2 ≠ ObeliskV6.Bridges.ChartForced.Chart (2 / 3) 1 2 ∧
+              ∀ (k : Rat),
+                ObeliskV6.Bridges.ChartForced.curved 1 2 = ObeliskV6.Bridges.ChartForced.Chart k 1 2 →
+                  ObeliskV6.Bridges.ChartForced.curved 1 4 ≠ ObeliskV6.Bridges.ChartForced.Chart k 1 4
   ```
 
 ## Analysis

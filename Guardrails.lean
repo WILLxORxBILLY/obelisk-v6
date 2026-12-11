@@ -217,6 +217,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
 import Guardrails.ObeliskV6.Analysis.Tunnelling
 import Guardrails.ObeliskV6.Bridges.CausalCommutator
 import Guardrails.ObeliskV6.Bridges.CellKernel
+import Guardrails.ObeliskV6.Bridges.ChartForced
 import Guardrails.ObeliskV6.Bridges.ClassicalCrossing
 import Guardrails.ObeliskV6.Bridges.ConeField
 import Guardrails.ObeliskV6.Bridges.ConeSign
@@ -349,6 +350,7 @@ import Guardrails.ObeliskV6.Forms.Hyperbolic
 import Guardrails.ObeliskV6.Forms.Mu4
 import Guardrails.ObeliskV6.Forms.NoRationalPort
 import Guardrails.ObeliskV6.Forms.Orthogonal
+import Guardrails.ObeliskV6.Forms.PencilInvariant
 import Guardrails.ObeliskV6.Forms.PortCrossRatio
 import Guardrails.ObeliskV6.Forms.PrimeSquare
 import Guardrails.ObeliskV6.Forms.QubitPortBound

@@ -469,6 +469,21 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   Four Bloch vectors in $\mathbb{Q}^3$ are dependent, while a unit-diagonal $4 \times 4$ Gram matrix with every $|g| < 1/3$ is positive definite; so on one qubit some pair of four ports has $|\{U_i, U_j\}| \ge 2/3$. The regular tetrahedron attains it.
 \end{theorem}
 
+\begin{theorem}[The chart is forced]
+  \label{thm:em-chart-forced}
+  \lean{ObeliskV6.Bridges.ChartForced.chart_forced, ObeliskV6.Bridges.ChartForced.chart_works, ObeliskV6.Bridges.ChartForced.boost_witness, ObeliskV6.Bridges.ChartForced.curved_witness}
+  \leanok
+  \uses{thm:em-invariants}
+  A reading of the invariants as remainders that is linear (compatible with mixtures), respects the predicates, commutes with the swap of the two fields and reads the axis as a multiple of $\omega$ is the stated chart up to a positive scale. Without the comparison with $\omega$ the boosts qualify; without mixtures the curved reading $(d^2, r^2)/(r + d)$ does.
+\end{theorem}
+
+\begin{theorem}[The gate-pencil invariant]
+  \label{thm:em-pencil}
+  \lean{ObeliskV6.Forms.PencilInvariant.inv_conj, ObeliskV6.Forms.PencilInvariant.inv_tp, ObeliskV6.Forms.PencilInvariant.inv_pencil, ObeliskV6.Forms.PencilInvariant.inv_lazy, ObeliskV6.Forms.PencilInvariant.inv_free, ObeliskV6.Forms.PencilInvariant.rank_one_overlap, ObeliskV6.Forms.PencilInvariant.inv_overlap, ObeliskV6.Forms.PencilInvariant.normal_form_unique, ObeliskV6.Forms.PencilInvariant.path_identities, ObeliskV6.Forms.PencilInvariant.path_invariant, ObeliskV6.Forms.PencilInvariant.not_universal, ObeliskV6.Forms.PencilInvariant.weights, ObeliskV6.Forms.PencilInvariant.family_invariant_one}
+  \leanok
+  $\mathcal I(A, B) = \operatorname{tr}([A,B]^2)/(2\det(B - A))$ is invariant under simultaneous similarity, transposition and the choice of gates on the pencil, and scales by $l^2$ under lazification. For rank-one endpoint defects $\mathcal I = \operatorname{tr}(R_0R_1)$. For the reversible three-state path $\mathcal I = s^2$; $\mathcal I \le 1$ is not universal ($81/25$); the reconstructed zero-holding family has $\mathcal I = 1$.
+\end{theorem}
+
 \begin{theorem}[The two fields fold into the cone]
   \label{thm:em-fold}
   \lean{ObeliskV6.Bridges.FoldCone.fold_det, ObeliskV6.Bridges.FoldCone.tensor_split, ObeliskV6.Bridges.FoldCone.real_never_interior, ObeliskV6.Bridges.FoldCone.conj_real, ObeliskV6.Bridges.FoldCone.conj_norm, ObeliskV6.Bridges.FoldCone.real_norm, ObeliskV6.Bridges.FoldCone.conj_interior, ObeliskV6.Bridges.FoldCone.conj_boundary}

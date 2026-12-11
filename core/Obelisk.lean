@@ -278,3 +278,5 @@ import ObeliskV6.Bridges.QuaternionFourClass
 import ObeliskV6.Cited.DijkgraafWitten
 import ObeliskV6.Bridges.QuaternionSandwich
 import ObeliskV6.Forms.DiagonalPairs
+import ObeliskV6.Bridges.ChartForced
+import ObeliskV6.Forms.PencilInvariant
