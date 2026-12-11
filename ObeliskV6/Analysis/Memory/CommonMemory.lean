@@ -39,8 +39,12 @@ at `0`; three normals summing to zero then all vanish (`no_three`), which is imp
 The matrix theorem and the triangle lemma are those of the frontier conversation's turn 28 (FR 28 in
 `branch-gaps.md`, item 79); the transposition coordinates, the contraction `R` and the normal-cone
 argument are its route, written out here and checked by the kernel. Sufficiency at the model level
-(a regular response triangle realising every point with `a⁻² + b⁻² ≥ 4` for `0 < λ ≤ 1/2`) is not
-yet in Lean.
+is `CommonMemorySuff` (`common_memory_iff`).
+
+**Source.** The theorem `common classical minimum = 3 iff a⁻² + b⁻² ≥ 4, else 4` for
+`0 < a, b ≤ 1`, `0 < λ ≤ 1/2` is the main result of the boundary-memory checkpoint BM-004 ("The exact
+boundary for a reusable classical memory", 10 December 2026), proved there by hand and self-reviewed
+only. This module and `CommonMemorySuff` are the kernel verification it lacked.
 -/
 
 namespace ObeliskV6.Analysis.Memory.CommonMemory

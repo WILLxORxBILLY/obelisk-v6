@@ -1688,8 +1688,8 @@ Next:
   cycle (`twoCell_memory`). The first memory threshold is attained: the triangle
   `(−1, −1), (1, −1/3), (−1/3, 1)` holds the diamond of the four preparations `±X, ±Z` at contrast
   `2/3` (`triangle_holds_diamond`). Done: no triangle holds it above `2/3`
-  (`Analysis.Memory.TriangleDiamond`). Not yet proved: two reflections needing arbitrarily many
-  states together. The quarter-turn's three-state bound `3 r² ≤ 1` is now
+  (`Analysis.Memory.TriangleDiamond`). Two reflections needing arbitrarily many states together is proved
+  (`Analysis.Memory.ReflectionMemory`). The quarter-turn's three-state bound `3 r² ≤ 1` is now
   proved (`Dynamics.MemoryCost`).
 - **Proved in Lean core (`Obelisk.Readings.Dynamics.Observed`): a Markov whole with an observed part
   that is not.** The full state `(x, u)`, `x ∈ ℤ/3`, `u ∈ {1, −1}`, step `(x, u) ↦ (x + u, −u)`, is a
@@ -1868,6 +1868,103 @@ Next:
   model in the coarse boxes); the gate-confinement and image-confinement implications; BM-006's
   monotonicity (gate contraction toward the averaged preparation). Open from BM-010: an explicit
   global stability constant.
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.ReflectionMemory`): two reflections that are cheap
+  alone cost the order of their product together (branch-gaps item 77).** If one stochastic table
+  carries a rotation by `θ` with `cos (kθ) ≠ 1` for `0 < k < m`, and some state has a nonzero mean, the
+  model has at least `m` states (`states_ge`): a state of largest norm can only go to states of that
+  norm (strict convexity of the squared norm), so its orbit consists of states. The reflections
+  across the `X` axis and across the axis at `π/m` compose to the rotation by `2π/m`, so one model
+  carrying both has at least `m` states (`two_reflections`). Either reflection alone is a
+  permutation of an inscribed triangle (`one_reflection_three`), and the regular `m`-gon carries both
+  by `j ↦ −j`, `j ↦ 1 − j` (`polygon_carries`, `two_reflections_exact`). Not built: the damped
+  `3 + 3 → 4` example and the robust 16-entry certificate; the continuous-time law is `SpiralMemory`.
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.PairNeedsFour`): every word passes alone, yet the
+  pair needs four states (branch-gaps item 78).** Every word in `A = a·diag(1, −1)` and
+  `B = b·[[0, 1], [1, 0]]` is `aⁱ bʲ` times one of the eight symmetries of the square (`word_type`),
+  and `AB` is the quarter-turn of strength `ab` (`AB_turn`), which alone has a three-state model
+  exactly when `3 (ab)² ≤ 1` (`Dynamics.MemoryCost.three_states_iff`, for rational strength). By the
+  sharp boundary `CommonMemorySuff.common_memory_iff`, no common three-state model exists wherever
+  `a⁻² + b⁻² < 4` (`pair_needs_four`), in particular everywhere on `ab = 1/√3` with `a, b < 1`
+  (`boundary_needs_four`), at `a = b = 3/4` (`three_quarters_needs_four`), and on all of
+  `3/4 ≤ a, b ≤ 1` (`region_needs_four`), which contains BM-003's whole separation region; BM-003's
+  1,246-box exact rational interior certificate is therefore not needed in the kernel. Not built: the three-state models of the other word types (identity,
+  half-turn, reflection) in `ℝ`, and the rank/nonnegative-rank 3 statement for the history-to-future
+  matrix.
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.ExteriorCover`): the exterior bank is a finite
+  corner check.** A fixed model's prediction does not move and each target is affine in `a` or in
+  `b`, so error at most `B` at three corners of a rectangle gives it on the whole rectangle
+  (`err_rect`); such a model bounds the distance on the product boundary over
+  `[max(a_L, c/b_U), min(a_U, c/b_L)]` (`dist_on_boundary`), and `DesignGap.ExteriorBank` follows from
+  any finite list of such models covering the exterior range (`exteriorBank_of_bank`).
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.ExteriorBankProof`): BM-010's exterior bank, checked
+  in the kernel.** `DesignGap.ExteriorBank` holds with no hypothesis (`exteriorBank`): BM-006's 575
+  exact rational models in two cover chains (`ExteriorBank1a`–`1c`, `2a`–`2d`, data as BM-006
+  records them) and its endpoint patch model are each checked admissible and within `B` at three
+  corners of their rectangles, and their boundary intervals checked to chain over
+  `[c_hi, 377/500]` and `[383/500, 1]`, by `decide +kernel` on a Boolean check in exact rational
+  arithmetic (`ExteriorCheck.checkEntry`, with soundness `checkEntry_sound`), at most twenty models
+  per evaluation. `DesignOptimum` now follows from the peak value and the central envelope alone
+  (`designOptimum_of_peak_and_central`). Still computer-assisted: the central envelope (BM-010's 60
+  interval slabs at 85-digit precision, on BM-007's reconstruction) and the peak value (BM-009's 228
+  LP certificates).
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.ReversibleArchitecture`): BM-011's forced reversible
+  architecture, from its gate classification.** BM-011 (computer-assisted on BM-010) classifies
+  every minimiser on `b = c/a`, `377/500 ≤ a ≤ 383/500`, `λ = 1/2`: after a common relabelling of
+  the states its gates are `T(z_U)`, `T(z_V)` of one form with a strictly positive law
+  `(p, q, ρ)` and `z_U ≠ z_V`. That classification is the named certificate `GateClassification`.
+  Proved from it: every `T(z)` satisfies detailed balance for `(p, q, ρ)`
+  (`tgate_detailed_balance`) and keeps it stationary (`tgate_stationary`), two different ones do not
+  commute (`tgate_noncommute`, commutator entry `(ρ/p)(z − w)`), so the two gates of every
+  minimiser share a strictly positive stationary law, are reversible with respect to it, and do not
+  commute (`minimisers_reversible`), although competitors were arbitrary stochastic gates.
+  Computer-assisted and not stated here: BM-011's minimax curve `d(a, c/a, 1/2) = r(a)/4` and its
+  uniform linear stability.
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.SpiralMemory`), from a cited sector inequality: the
+  classical cost of a continuous spiral (BM-002 formula (2), branch-gaps item 77 in continuous
+  time).** For `v(t) = v(0) e^{−γt} R(ωt)`, `γ > 0`, `ω ≠ 0`: the regular `k`-gon with the cycle
+  generator `q₊ (C − I) + q₋ (C⁻¹ − I)` carries the spiral (`polygon_carries`); its rates are
+  nonnegative exactly when `|ω|/γ ≤ cot (π/k)` (`rates_nonneg_iff`, `polygon_generator`); that
+  condition is `k ≥ π / arctan (γ/|ω|)` (`cot_iff`), so the least admissible `k ≥ 3` is
+  `max {3, ⌈π / arctan (γ/|ω|)⌉}` (`least_count`); and a `k`-state generator with eigenvalue
+  `−γ + iω` has `k ≥ π / arctan (γ/|ω|)` (`states_ge_of_sector`). Cited, not proved:
+  `SpiralCited.GeneratorSector` (Davies, arXiv:1001.1693v1, Theorem 9, after Dmitriev–Dynkin). Not
+  built: BM-002's spectral inheritance (an exactly reproduced response exponent is an eigenvalue of
+  the model's generator).
+- **Proved in Mathlib (`ObeliskV6.Analysis.Information.LoopTrace`): loop traces see the spread of the
+  anticommutator, not its sign (branch-gaps item 72, the trace certificate).** For Hermitian involutions
+  `A, B` with triangle returns `L = (1 − iA)/√2`, `F = L_A L_B` and `C = (AB + BA)/2`: the Hermitian
+  part of `F` is `(1 − C)/2` (`re_F`); `tr (F² + (F²)ᴴ) = tr (C² − 2C − 1)` (`trace_F_sq`);
+  `ν = (1 + Re τ(F²))/2 − (Re τ F)² = ¼ (τ(C²) − τ(C)²)` (`nu_eq_var`); `ν = 0` exactly when `C` is a
+  multiple of the identity (`nu_zero_iff`); and `B ↦ −B` flips `C` while leaving `(AB)²` unchanged
+  (`commutator_blind`). Not built: the `U(r)` frame gauge on a wiring graph, the equivalence with the
+  leakage `ℓ`, and the PSD-completion criterion.
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.PrepReadoutDuality`, `GramHalf`): two pieces of
+  branch-gaps item 80.** The preparation/readout duality: for a model with positive stationary law
+  `π`, centred preparations `W`, centred responses `Q` in `[−1, 1]` and stationary row-stochastic
+  gates, `W* = QᵀΠ/λ`, `Q* = λΠ⁻¹Wᵀ`, `T* = Π⁻¹TᵀΠ` is again admissible on the same states
+  (`dualT_stochastic`, `dualW_admissible`, `dualQ_admissible`), its table on a word is the transpose of
+  the original's on the reversed word (`dual_word`), and applying it twice gives the model back
+  (`dualT_dualT`, `dualW_dualQ`, `dualQ_dualW`); any number of states, any word. The general Gram
+  inequality: for coefficient vectors of two gates in the fixed quotient triangle and any twists,
+  no `g > 1/2` has `G ⪰ g I` (`gram_half`), because along the vertex direction where the summed
+  barycentric weights are smallest the Rayleigh quotient is at most `1/2` (`vertex_direction`).
+- **Proved in Mathlib (`ObeliskV6.Analysis.Memory.OptimalWitness`): BM-005's lower bound, the distance
+  of the witness table from every three-state model (branch-gaps item 80).** For `0 < s ≤ 1` and
+  `λ > 0`, every admissible common three-state model (no stationarity, symmetry or ideal relation
+  assumed) misses some entry of the table of `I, sS₀, sS₁` by at least `λ r_s / 2`,
+  `r_s = (4s + 1 − √(4s² + 8s + 7))/6` (`lower_bound`, `dist_ge`); at `s = 3/4` that is
+  `λ (8 − √61)/24`, `(8 − √61)/48` at `λ = 1/2` (`witness_lower`). The route: the contrasts factor
+  through the gate's matrix on zero-sum rows (`contrast_factor`), the Gram form in trace form is the
+  quotient Gram matrix (`gq_expand`, `q2_comb`) and is capped at `1/2` (`gram_stochastic`), the
+  determinant bound (`det_bound`) makes it at least `(s − 2r)²/((1 + r)² + r²)`, and
+  `2(s − 2r)² ≤ (1 + r)² + r²` forces `r ≥ r_s` (`rs_le`). BM-004's robust corollary follows with
+  the sharp constant: at `a = b = 3/4` no three-state model matches all 24 probabilities within
+  `λ/375` (`robust_three_quarters`). The matching construction is
+  `OptimalConstruction`: BM-005's equal-error model, every entry in `ℚ(√3, r_s)` written as
+  `a + b√3 + c r + d√3 r`, misses all 24 probabilities by exactly `r/4` (24 identities reduced by
+  `σ² = 3`, `48 r² − 64 r + 1 = 0`) and is admissible (bilinear corner bounds), so
+  `dist (3/4) (3/4) λ = λ (8 − √61)/24` for `0 < λ ≤ 1/2` (`dist_eq`). Still open from item 80: the
+  general-`s` family, the failure point above `s_c`, and the linear stability rate.
 - **Proved in Mathlib (`ObeliskV6.Analysis.Information.LumpEntropy`): the entropy test for strong
   lumpability.** For a chain with step `K` (rows nonnegative, summing to one), a reduction `q`, and
   any one law of the present state with full support: `H(Z_{t+1} | Z_t) = H(Z_{t+1} | X_t)` exactly

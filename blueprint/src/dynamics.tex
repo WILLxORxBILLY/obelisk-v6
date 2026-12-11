@@ -324,3 +324,81 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
   \uses{thm:dy-switching}
   Frame changes keeping two ports are $t \mapsto \pm t + s$ in the logarithmic chart. A recalibration cannot remove a translation round a loop, two reflections compose to a translation, and a family of loop frames recalibrates to signs alone exactly when its translations and its products of two reflections vanish.
 \end{theorem}
+
+\begin{theorem}[Two cheap reflections cost the order of their product together]
+  \label{thm:dy-reflection-memory}
+  \lean{ObeliskV6.Analysis.Memory.ReflectionMemory.mixture_extreme, ObeliskV6.Analysis.Memory.ReflectionMemory.states_ge, ObeliskV6.Analysis.Memory.ReflectionMemory.refl_refl, ObeliskV6.Analysis.Memory.ReflectionMemory.carries_comp, ObeliskV6.Analysis.Memory.ReflectionMemory.two_reflections, ObeliskV6.Analysis.Memory.ReflectionMemory.one_reflection_three, ObeliskV6.Analysis.Memory.ReflectionMemory.polygon_carries, ObeliskV6.Analysis.Memory.ReflectionMemory.two_reflections_exact}
+  \leanok
+  A stochastic table carrying a rotation of order $m$ on means not all zero needs at least $m$ states. Hence one classical model carrying the reflections across the $X$ axis and across the axis at $\pi/m$ has at least $m$ states; each reflection alone is a permutation of three states, and the regular $m$-gon carries both with exactly $m$.
+\end{theorem}
+
+\begin{theorem}[Every word passes alone, the pair needs four]
+  \label{thm:dy-pair-needs-four}
+  \lean{ObeliskV6.Analysis.Memory.PairNeedsFour.word_type, ObeliskV6.Analysis.Memory.PairNeedsFour.AB_turn, ObeliskV6.Analysis.Memory.PairNeedsFour.pair_needs_four, ObeliskV6.Analysis.Memory.PairNeedsFour.boundary_needs_four, ObeliskV6.Analysis.Memory.PairNeedsFour.three_quarters_needs_four, ObeliskV6.Analysis.Memory.PairNeedsFour.region_needs_four}
+  \leanok
+  Every word in $A = a\,\mathrm{diag}(1,-1)$, $B = b\,\sigma_x$ is $a^i b^j$ times a symmetry of the square, and $AB$ is the quarter-turn of strength $ab$. No common three-state model exists where $a^{-2} + b^{-2} < 4$: everywhere on $ab = 1/\sqrt3$ with $a, b < 1$, and at $a = b = 3/4$.
+\end{theorem}
+
+\begin{theorem}[The exterior bank is a finite corner check]
+  \label{thm:dy-exterior-cover}
+  \lean{ObeliskV6.Analysis.Memory.ExteriorCover.affine_abs, ObeliskV6.Analysis.Memory.ExteriorCover.err_rect, ObeliskV6.Analysis.Memory.ExteriorCover.dist_on_boundary, ObeliskV6.Analysis.Memory.ExteriorCover.exteriorBank_of_bank}
+  \leanok
+  A fixed model whose error is at most $B$ at three corners of a rectangle of designs has error at most $B$ on the whole rectangle, and a finite list of such models covering the exterior of the product boundary gives the exterior bound of the design gap.
+\end{theorem}
+
+\begin{theorem}[Exchanging preparations and readouts]
+  \label{thm:dy-prep-readout-duality}
+  \lean{ObeliskV6.Analysis.Memory.PrepReadoutDuality.dualT_stochastic, ObeliskV6.Analysis.Memory.PrepReadoutDuality.dualW_admissible, ObeliskV6.Analysis.Memory.PrepReadoutDuality.dualQ_admissible, ObeliskV6.Analysis.Memory.PrepReadoutDuality.prod_dualT, ObeliskV6.Analysis.Memory.PrepReadoutDuality.dual_word, ObeliskV6.Analysis.Memory.PrepReadoutDuality.dualT_dualT, ObeliskV6.Analysis.Memory.PrepReadoutDuality.dualW_dualQ, ObeliskV6.Analysis.Memory.PrepReadoutDuality.dualQ_dualW}
+  \leanok
+  With $\Pi = \mathrm{diag}\,\pi$ for a positive stationary law, $W^* = Q^T\Pi/\lambda$, $Q^* = \lambda\Pi^{-1}W^T$, $T^* = \Pi^{-1}T^T\Pi$ is an admissible model on the same states, its table on a word is the transpose of the original's on the reversed word, and the construction is an involution.
+\end{theorem}
+
+\begin{theorem}[The quotient Gram matrix has an eigenvalue at most one half]
+  \label{thm:dy-gram-half}
+  \lean{ObeliskV6.Analysis.Memory.GramHalf.form_nonneg, ObeliskV6.Analysis.Memory.GramHalf.form_trace_det, ObeliskV6.Analysis.Memory.GramHalf.vertex_direction, ObeliskV6.Analysis.Memory.GramHalf.gram_half}
+  \leanok
+  For two gates with quotient coefficient vectors in the fixed triangle and any twists, the quotient Gram matrix $G$ has $\lambda_{\min}(G) \le 1/2$.
+\end{theorem}
+
+
+\begin{theorem}[The witness table is at least $\lambda r_s/2$ from every three-state model]
+  \label{thm:dy-optimal-witness}
+  \lean{ObeliskV6.Analysis.Memory.OptimalWitness.gq_expand, ObeliskV6.Analysis.Memory.OptimalWitness.gram_stochastic, ObeliskV6.Analysis.Memory.OptimalWitness.prod_far, ObeliskV6.Analysis.Memory.OptimalWitness.prod_near, ObeliskV6.Analysis.Memory.OptimalWitness.det_bound, ObeliskV6.Analysis.Memory.OptimalWitness.contrast_factor, ObeliskV6.Analysis.Memory.OptimalWitness.q2_comb, ObeliskV6.Analysis.Memory.OptimalWitness.rs_le, ObeliskV6.Analysis.Memory.OptimalWitness.lower_bound, ObeliskV6.Analysis.Memory.OptimalWitness.dist_ge, ObeliskV6.Analysis.Memory.OptimalWitness.witness_lower, ObeliskV6.Analysis.Memory.OptimalWitness.robust_three_quarters}
+  \leanok
+  \uses{thm:dy-gram-half}
+  For $0 < s \le 1$ and $\lambda > 0$ every common three-state model misses some entry of the table of $I, sS_0, sS_1$ by at least $\lambda r_s/2$, $r_s = (4s + 1 - \sqrt{4s^2 + 8s + 7})/6$; at $s = 3/4$ this is $\lambda(8 - \sqrt{61})/24$.
+\end{theorem}
+
+\begin{theorem}[The exterior bank, checked in the kernel]
+  \label{thm:dy-exterior-bank}
+  \lean{ObeliskV6.Analysis.Memory.ExteriorCheck.pred_cast, ObeliskV6.Analysis.Memory.ExteriorCheck.target_cast, ObeliskV6.Analysis.Memory.ExteriorCheck.checkEntry_sound, ObeliskV6.Analysis.Memory.ExteriorCheck.chain_covers, ObeliskV6.Analysis.Memory.ExteriorCheck.serves_of_interval, ObeliskV6.Analysis.Memory.ExteriorCheck.serves_of_patch, ObeliskV6.Analysis.Memory.ExteriorBankProof.exteriorBank, ObeliskV6.Analysis.Memory.ExteriorBankProof.designOptimum_of_peak_and_central}
+  \leanok
+  \uses{thm:dy-exterior-cover}
+  BM-006's 576 exact rational models, each checked admissible and within $B$ at three corners of its rectangle by kernel evaluation in exact rational arithmetic, cover the exterior of the product boundary, so the exterior hypothesis of the design gap holds outright.
+\end{theorem}
+
+
+\begin{theorem}[The witness distance is exact]
+  \label{thm:dy-optimal-construction}
+  \lean{ObeliskV6.Analysis.Memory.OptimalConstruction.witness, ObeliskV6.Analysis.Memory.OptimalConstruction.witness_admissible, ObeliskV6.Analysis.Memory.OptimalConstruction.witness_err, ObeliskV6.Analysis.Memory.OptimalConstruction.dist_eq}
+  \leanok
+  \uses{thm:dy-optimal-witness}
+  BM-005's equal-error model is admissible and misses each of the 24 probabilities by exactly $r_s/4$ at $s = 3/4$, $\lambda = 1/2$; hence $\operatorname{dist}(3/4, 3/4, \lambda) = \lambda(8 - \sqrt{61})/24$ for $0 < \lambda \le 1/2$.
+\end{theorem}
+
+
+\begin{theorem}[A forced reversible gate architecture]
+  \label{thm:dy-reversible-architecture}
+  \lean{ObeliskV6.Analysis.Memory.ReversibleArchitecture.tgate_detailed_balance, ObeliskV6.Analysis.Memory.ReversibleArchitecture.tgate_stationary, ObeliskV6.Analysis.Memory.ReversibleArchitecture.tgate_noncommute, ObeliskV6.Analysis.Memory.ReversibleArchitecture.minimisers_reversible}
+  \leanok
+  Under BM-011's classification of the minimisers on the central slab, the two gates of every minimiser share a strictly positive stationary law, satisfy detailed balance with respect to it, and do not commute.
+\end{theorem}
+
+
+\begin{theorem}[The classical cost of a continuous spiral]
+  \label{thm:dy-spiral-memory}
+  \lean{ObeliskV6.Analysis.Memory.SpiralMemory.polygon_carries, ObeliskV6.Analysis.Memory.SpiralMemory.polygon_generator, ObeliskV6.Analysis.Memory.SpiralMemory.rates_nonneg_iff, ObeliskV6.Analysis.Memory.SpiralMemory.cot_iff, ObeliskV6.Analysis.Memory.SpiralMemory.least_count, ObeliskV6.Analysis.Memory.SpiralMemory.states_ge_of_sector}
+  \leanok
+  \uses{thm:dy-reflection-memory}
+  The regular $k$-gon cycle generator carries $v(t) = v(0)e^{-\gamma t}R(\omega t)$ with nonnegative rates exactly when $|\omega|/\gamma \le \cot(\pi/k)$, i.e. $k \ge \pi/\arctan(\gamma/|\omega|)$; given the stochastic sector inequality, no $k$-state generator with eigenvalue $-\gamma + i\omega$ has fewer states, so the cost is $\max\{3, \lceil \pi/\arctan(\gamma/|\omega|)\rceil\}$.
+\end{theorem}

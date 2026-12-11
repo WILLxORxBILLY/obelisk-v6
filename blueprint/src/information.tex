@@ -355,3 +355,10 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \uses{thm:inf-hidden}
   With $L = (\arccos m - \arccos M)/2$: for a centred range $L = \arcsin\Delta$, $\cos L = \sqrt{1-\Delta^2}$ and $\Delta^2/4 \le (1 - \cos L)/2 \le \Delta^2/2$; with one deterministic extreme, $\cos L = \sqrt{1-\Delta}$. That $(1-\cos L)/2$ is the optimal recovery error is not proved here.
 \end{theorem}
+
+\begin{theorem}[Loop traces see the spread of the anticommutator, not its sign]
+  \label{thm:inf-loop-trace}
+  \lean{ObeliskV6.Analysis.Information.LoopTrace.re_F, ObeliskV6.Analysis.Information.LoopTrace.trace_F_sq, ObeliskV6.Analysis.Information.LoopTrace.nu_eq_var, ObeliskV6.Analysis.Information.LoopTrace.nu_zero_iff, ObeliskV6.Analysis.Information.LoopTrace.commutator_blind}
+  \leanok
+  For Hermitian involutions $A, B$, $F = L_A L_B$ with $L = (1 - iA)/\sqrt2$ and $C = (AB + BA)/2$: $\nu = (1 + \operatorname{Re}\tau(F^2))/2 - (\operatorname{Re}\tau F)^2 = \tfrac14(\tau(C^2) - \tau(C)^2)$, which vanishes exactly when $C$ is scalar; the commutator $(AB)^2$ is unchanged by $B \mapsto -B$, which flips $C$.
+\end{theorem}
