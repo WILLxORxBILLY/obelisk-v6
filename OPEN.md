@@ -2330,24 +2330,36 @@ and `CentralRank` are already made.)
   * Proved (on main): `Analysis.Memory.HadamardSylvester.rows_closed` (rows of a normalised order-8
     Hadamard matrix close under entrywise product: triple sums in `{−8, 0, 8}`, Parseval) and
     `minimal_model_seven` (`n = 7`: the character table of `(ℤ/2)³`).
-  * Branch `boundary-chars`: `Bridges.BoundaryCharacters` (core, `decide`): `ab = (galois, nappe)` is
+  * Proved (on main): `Bridges.BoundaryCharacters` (core, `decide`): `ab = (galois, nappe)` is
     the abelianization of `G = Q₈ × ⟨nappe⟩` (`ab_hom`, `ab_onto`, `ab_kernel`, `commutator`); the
     characters `G → ℤ/2` are exactly `g ↦ u · ab(g)` (`char_classification`, `chars_from_ab`);
     `twist_misses_charges` (slant of `ω` along the trivial flux is `0`). `Analysis.Memory.BoundaryShadow.
     minimal_model_is_boundary_shadow`: the eight-state model of seven dualities is the table of the
     eight characters of the boundary group on seven fluxes with distinct nonzero abelianized classes,
     and the states biject onto the characters.
+  * Proved (on main): `Analysis.Memory.HadamardStatesZeroMod4` (`zero_mod_four`, `one_mod_four`,
+    `no_hadamard_two_mod_four`) and `Analysis.Memory.HadamardStatesExact` (`holds_mono`,
+    `not_holds_of_le`, `exact_zero_mod_four`, `exact_one_mod_four`, `exact_two_mod_four`,
+    `holds_iff_of_hadamard`): given a Hadamard matrix of the stated order (`4t`, `4t`, `4t + 4`),
+    `k` classical states hold `n` anticommuting dualities at full contrast exactly when `k ≥ n + 2`
+    for `n ≡ 0, 1, 2 (mod 4)`, and exactly when `k ≥ n + 1` if a Hadamard matrix of order `n + 1`
+    exists.
+  * Proved (on main): `Analysis.Memory.HadamardStatesNine` (`holdsFull_nine_eleven`,
+    `no_hadamard_ten`, `ten_states_fail`, `holdsFull_ge`, `eleven_least`): eleven classical states
+    in `{−1, 0, 1}⁹` hold nine anticommuting dualities at full contrast, ten cannot (no order-10
+    Hadamard matrix), and eleven is the least.
   * Numerical (`~/Developer/obelisk-target/general-theory/nlaw/`): `λ_{n+1}(n)` = `2/3, 1, ≈0.6715,
-    3 − 4√3/3 (attained exactly), ≈0.690, 1` for `n = 2…7`; full contrast with `n + 2` states found
-    exactly at `n = 4, 5` (rational certificates in `NLAW.md`), and numerically at `n = 8`; at `n = 9`
-    eleven states reached only `0.9` in 40 restarts.
+    3 − 4√3/3 (attained), ≈0.690, 1` for `n = 2…7`. Open sub-threshold items: whether
+    `3 − 4√3/3` is optimal at `n = 5` with `6` states; whether `λ₅(4) ≈ 0.671532` is the root of
+    its candidate degree-11 polynomial; and whether at the `k = n + 1` optimum every pair of points
+    has equal dot product `−λ`.
   * **Next:** the non-invertible charge. Join `ConeSign.quaternion_lift` (the 2-dim irrep of `Q₈`,
     where `i, j, k` act as three anticommuting dualities) to `minimal_model_is_toric`: the quantum
     dualities are the one 2-dim irrep, their cheapest classical model the four 1-dim irreps
     (`4 · 1² + 2² = 8`). Then state the twisted charge content under `Cited` (Kong–Tian–Zhou, Adv.
     Math. 360 (2020) 106928, the centre of `2Vec^π_G`), with the exact theorem number checked.
     Later: `n = 11` (order-12 Hadamard is unique but no group's character table: where the join to
-    abelian sandwich data stops), and the conjecture `k(n) = n + 2` off Hadamard orders (`n = 9`).
+    abelian sandwich data stops).
 - **Proved in Mathlib (`ObeliskV6.Analysis.Memory.BoundaryMemory`): the simulator model and response
   scaling.** The four preparations, three gate words `I, A, B` and two probes, the target
   `(1 + λ u_i L_g e_c)/2`, the admissible common three-state models (any row-stochastic `P, U, V`,

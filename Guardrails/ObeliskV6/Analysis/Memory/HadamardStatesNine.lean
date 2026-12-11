@@ -105,3 +105,60 @@ info: ObeliskV6.Analysis.Memory.HadamardStatesNine.holdsFull_nine_eleven :
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.Memory.HadamardStatesNine.holdsFull_nine_eleven
+
+/--
+info: 'ObeliskV6.Analysis.Memory.HadamardStatesNine.no_hadamard_ten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Memory.HadamardStatesNine.no_hadamard_ten
+
+/--
+info: ObeliskV6.Analysis.Memory.HadamardStatesNine.no_hadamard_ten (H : Matrix (Fin 10) (Fin 10) ℝ) :
+  ¬ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard H
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Memory.HadamardStatesNine.no_hadamard_ten
+
+/--
+info: 'ObeliskV6.Analysis.Memory.HadamardStatesNine.ten_states_fail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Memory.HadamardStatesNine.ten_states_fail
+
+/--
+info: ObeliskV6.Analysis.Memory.HadamardStatesNine.ten_states_fail (V : Fin 10 → Fin 9 → ℝ) :
+  ¬ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Memory.HadamardStatesNine.ten_states_fail
+
+/--
+info: 'ObeliskV6.Analysis.Memory.HadamardStatesNine.holdsFull_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Memory.HadamardStatesNine.holdsFull_ge
+
+/--
+info: ObeliskV6.Analysis.Memory.HadamardStatesNine.holdsFull_ge {n k : ℕ} (hn : 1 ≤ n) {V : Fin k → Fin n → ℝ}
+  (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) : n + 1 ≤ k
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Memory.HadamardStatesNine.holdsFull_ge
+
+/--
+info: 'ObeliskV6.Analysis.Memory.HadamardStatesNine.eleven_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Memory.HadamardStatesNine.eleven_least
+
+/--
+info: ObeliskV6.Analysis.Memory.HadamardStatesNine.eleven_least :
+  (∃ (V : Fin 11 → Fin 9 → ℝ), ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) ∧
+    ∀ k < 11, ∀ (V : Fin k → Fin 9 → ℝ), ¬ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Memory.HadamardStatesNine.eleven_least
