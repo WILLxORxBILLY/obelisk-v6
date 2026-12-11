@@ -22,8 +22,7 @@ sandwich and aimed at a fusion 2-category.
 The general theory is written out in [`THEORY.md`](THEORY.md): two axiom systems, one main theorem
 and 76 corollaries, each tagged CLASSICAL (known, credited), JOIN (known pieces, new connection),
 NEW (no source found) or CITED (rests on a cited hypothesis). The headline results, with the tag
-THEORY.md gives them (module names are under `ObeliskV6.`; (landing) marks work on a branch not yet
-on `main`):
+THEORY.md gives them (module names are under `ObeliskV6.`):
 
 - **The cone comes from one quadratic form.** Two anticommuting dualities `X`, `Z`, positivity and
   one comparison with the state `ω` both dualities keep give the remainder `D = ρ − hω`, with
@@ -31,7 +30,7 @@ on `main`):
   the interior is `D` positive definite, the boundary `D` of rank one, the exterior `D` indefinite,
   the point A `D = 0` (`Bridges.FormBoundary`) [JOIN]. The chart itself is forced by mixing: a reading
   compatible with mixtures that respects the predicates, commutes with the swap and reads the axis
-  as `ω` is the stated chart up to scale (`Bridges.ChartForced`, (landing)). [Main theorem](THEORY.md#3-the-main-theorem)
+  as `ω` is the stated chart up to scale (`Bridges.ChartForced`). [Main theorem](THEORY.md#3-the-main-theorem)
 - **3+1 and the Lorentz cone.** With `Y = iXZ` the same six biconditionals hold for the Hermitian
   remainder: the strata are the causal classes of Minkowski space and the boundary is the future
   light cone, a cone over a sphere (`Bridges.HermitianStrata`, `Bridges.HermitianBoundary`) [JOIN;
@@ -81,8 +80,9 @@ on `main`):
   on two rank-one idempotents it is their transition probability, and its optimum `𝓘 = 1` forces
   `(AB)³ = I`, the standard representation of `S₃` (`Bridges.Information.MemoryInvariant`) [JOIN, C75]. The
   best two-gate design is reached only at contrast `½` (`Analysis.Memory.DesignGap`) [NEW, given its
-  certificates, C66]. The exact distance of the witness table from every three-state model,
-  `δ* = (8 − √61)/48` (item 80): (landing).
+  certificates, C66]. The witness table with retentions `3/4` is at distance exactly `λ(8 − √61)/24` from every
+  three-state model for contrast `0 < λ ≤ ½`, `(8 − √61)/48` at `λ = ½`: an equal-error model attains
+  the lower bound (`Analysis.Memory.OptimalWitness`, `Analysis.Memory.OptimalConstruction`).
 - **The parity Wyner value, for every `n`.** Wyner's common information of the noisy parity
   relation on `n` agents has a closed form for every `n` and every noise level, `n − 1` bits at the
   sharp relation (`Analysis.Games.ParityWyner`) [NEW, C68].

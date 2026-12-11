@@ -2,8 +2,7 @@
 
 As of 10 December 2026. Corrected over six referee rounds; 22 claims narrowed, 14 tags changed.
 
-Lean names are on `origin/main` at `0dfc3e5`; a name marked (landing) is on a branch that has not
-yet reached `main`. Formulas are short; the statements are the theory's own.
+Lean names are on `origin/main` as of 10 December 2026. Formulas are short; the statements are the theory's own.
 
 ---
 
@@ -1259,7 +1258,7 @@ exchanges the two fields. With the swap's relation (C53), this is the topologica
 Then it is the stated reading $(x, z)$ up to $O(2)$ and a positive scale. This removes P4's chart
 from the list of choices and leaves only the comparison with $\omega$. The 3+1 analogue is C16.
 
-**(landing)** `ObeliskV6.Bridges.ChartForced` corrects the statement: a reading that is compatible
+`ObeliskV6.Bridges.ChartForced.chart_forced` corrects the statement: a reading that is compatible
 with mixtures, respects the predicates, commutes with the swap and reads the axis as $\omega$ is the
 stated chart up to a positive scale. Without $\omega$ the boosts qualify, and without mixtures the
 curved reading $(d^2, r^2)/(r + d)$ does, so the three conditions above do not force it alone.
