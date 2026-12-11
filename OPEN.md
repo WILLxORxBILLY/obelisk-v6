@@ -1963,9 +1963,10 @@ identifying the nappe `t` with `Q₈`'s `−1` collapses `ω`'s pairing on `(S³
 `0` under the quotient `Q₈ × ℤ/2 → Q₈`; other central extensions such as `Q₈ ∘ C₄` are not
 compared there).
 
-- next: land `Bridges.SwapPartition` (branch `claude/fusion-wrapup-final`, unlanded): Z(S¹ × S³/Q₈)
-  for the swap-extended Gt is 52 untwisted, 19 with Ω, 19 on Ω + span{σσσa, σaaa, σc̄}. Heavy
-  `decide +kernel`; compile single-file under the memory rule, split per extension if needed.
+- landed (11 Dec): `Bridges.SwapPartition` with `SwapPartitionCosetsA` / `SwapPartitionCosetsB`:
+  Z(S¹ × S³/Q₈) for the swap-extended Gt is 52 untwisted, 19 with Ω, 19 on Ω + span{σσσa, σaaa, σc̄}.
+  Each sum is split into eight blocks of 26 homomorphisms, one `decide +kernel` per block and
+  extension: peak memory 2.7 GB (one whole-sum `decide +kernel` took 9 GB), about 2 + 4 + 5.5 minutes.
 - next: discharge `Cited.PointedMorita.SpannedBy3` (route A). Cite the comparison theorem (group
   cohomology is independent of the free resolution; Brown, *Cohomology of Groups*, III.1) as a Prop;
   kernel-check the resolution of `research/abelian-blind-twist/resolution/` in blocks of 16–32 rows

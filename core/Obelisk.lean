@@ -377,3 +377,6 @@ import ObeliskV6.Bridges.MemorySquareClass
 import ObeliskV6.Bridges.GramHolonomy
 import ObeliskV6.Bridges.ToricGenerators
 import ObeliskV6.Bridges.SetpointRatio
+import ObeliskV6.Bridges.SwapPartition
+import ObeliskV6.Bridges.SwapPartitionCosetsA
+import ObeliskV6.Bridges.SwapPartitionCosetsB

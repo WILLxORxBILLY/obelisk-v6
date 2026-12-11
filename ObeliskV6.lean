@@ -418,3 +418,6 @@ import ObeliskV6.Analysis.Substrate.CliffordCubeMatrix
 import ObeliskV6.Analysis.Substrate.CliffordCarrierPositive
 import ObeliskV6.Analysis.Substrate.CliffordOperationalAdapter
 import ObeliskV6.Analysis.Substrate.OperationalMatrixRepresentation
+import ObeliskV6.Bridges.SwapPartition
+import ObeliskV6.Bridges.SwapPartitionCosetsA
+import ObeliskV6.Bridges.SwapPartitionCosetsB

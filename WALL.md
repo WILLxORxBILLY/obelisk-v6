@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7672 theorems, 4305 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7759 theorems, 4327 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3177 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3264 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 668 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1591 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -48100,6 +48100,701 @@ Definitions locked: `op`, `SameClass`, `setpointRatio`, `toMat`, `cell2`, `cell7
     1 - (x + y) / (1 + x * y) ≠ 0 ∧
       ObeliskV6.Bridges.SetpointRatio.cylRatio ((x + y) / (1 + x * y)) =
         ObeliskV6.Bridges.SetpointRatio.cylRatio x * ObeliskV6.Bridges.SetpointRatio.cylRatio y
+  ```
+
+### ObeliskV6.Bridges.SwapPartition
+`core/ObeliskV6/Bridges/SwapPartition.lean`
+Definitions locked: `extT`, `isHomT`, `homsT`, `sig`, `crossT`, `pushT`, `par`, `centT`, `zSum`, `thirtytwoZ`, `homs0`, `homs1`, `homs2`, `homs3`, `homs4`, `homs5`, `homs6`, `homs7`, `k1`, `k2`, `k3`, `OmegaPlus`.
+- `ObeliskV6.Bridges.SwapPartition.zSum_append` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.zSum_append
+    (w :
+      ObeliskV6.Bridges.SwapExtension.Gt →
+        ObeliskV6.Bridges.SwapExtension.Gt →
+          ObeliskV6.Bridges.SwapExtension.Gt → ObeliskV6.Bridges.SwapExtension.Gt → Nat)
+    (l l' : List (ObeliskV6.Bridges.SwapExtension.Gt × ObeliskV6.Bridges.SwapExtension.Gt)) :
+    ObeliskV6.Bridges.SwapPartition.zSum w (l ++ l') =
+      ObeliskV6.Bridges.SwapPartition.zSum w l + ObeliskV6.Bridges.SwapPartition.zSum w l'
+  ```
+- `ObeliskV6.Bridges.SwapPartition.homsT_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.homsT_eq :
+    ObeliskV6.Bridges.SwapPartition.homsT =
+      ObeliskV6.Bridges.SwapPartition.homs0 ++ ObeliskV6.Bridges.SwapPartition.homs1 ++
+                  ObeliskV6.Bridges.SwapPartition.homs2 ++
+                ObeliskV6.Bridges.SwapPartition.homs3 ++
+              ObeliskV6.Bridges.SwapPartition.homs4 ++
+            ObeliskV6.Bridges.SwapPartition.homs5 ++
+          ObeliskV6.Bridges.SwapPartition.homs6 ++
+        ObeliskV6.Bridges.SwapPartition.homs7
+  ```
+- `ObeliskV6.Bridges.SwapPartition.homsT_length` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.homsT_length : ObeliskV6.Bridges.SwapPartition.homsT.length = 208
+  ```
+- `ObeliskV6.Bridges.SwapPartition.homsT_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.homsT_odd :
+    (List.filter
+          (fun (p : ObeliskV6.Bridges.SwapExtension.Gt × ObeliskV6.Bridges.SwapExtension.Gt) =>
+            ObeliskV6.Bridges.SwapPartition.sig p.fst == 1 || ObeliskV6.Bridges.SwapPartition.sig p.snd == 1)
+          ObeliskV6.Bridges.SwapPartition.homsT).length =
+      96
+  ```
+- `ObeliskV6.Bridges.SwapPartition.thirtytwoZ_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.thirtytwoZ_split
+    (w :
+      ObeliskV6.Bridges.SwapExtension.Gt →
+        ObeliskV6.Bridges.SwapExtension.Gt →
+          ObeliskV6.Bridges.SwapExtension.Gt → ObeliskV6.Bridges.SwapExtension.Gt → Nat) :
+    ObeliskV6.Bridges.SwapPartition.thirtytwoZ w =
+      ObeliskV6.Bridges.SwapPartition.zSum w ObeliskV6.Bridges.SwapPartition.homs0 +
+                    ObeliskV6.Bridges.SwapPartition.zSum w ObeliskV6.Bridges.SwapPartition.homs1 +
+                  ObeliskV6.Bridges.SwapPartition.zSum w ObeliskV6.Bridges.SwapPartition.homs2 +
+                ObeliskV6.Bridges.SwapPartition.zSum w ObeliskV6.Bridges.SwapPartition.homs3 +
+              ObeliskV6.Bridges.SwapPartition.zSum w ObeliskV6.Bridges.SwapPartition.homs4 +
+            ObeliskV6.Bridges.SwapPartition.zSum w ObeliskV6.Bridges.SwapPartition.homs5 +
+          ObeliskV6.Bridges.SwapPartition.zSum w ObeliskV6.Bridges.SwapPartition.homs6 +
+        ObeliskV6.Bridges.SwapPartition.zSum w ObeliskV6.Bridges.SwapPartition.homs7
+  ```
+- `ObeliskV6.Bridges.SwapPartition.untwisted_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.untwisted_0 :
+    ObeliskV6.Bridges.SwapPartition.zSum (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.SwapExtension.Gt) => 0)
+        ObeliskV6.Bridges.SwapPartition.homs0 =
+      248
+  ```
+- `ObeliskV6.Bridges.SwapPartition.untwisted_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.untwisted_1 :
+    ObeliskV6.Bridges.SwapPartition.zSum (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.SwapExtension.Gt) => 0)
+        ObeliskV6.Bridges.SwapPartition.homs1 =
+      248
+  ```
+- `ObeliskV6.Bridges.SwapPartition.untwisted_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.untwisted_2 :
+    ObeliskV6.Bridges.SwapPartition.zSum (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.SwapExtension.Gt) => 0)
+        ObeliskV6.Bridges.SwapPartition.homs2 =
+      224
+  ```
+- `ObeliskV6.Bridges.SwapPartition.untwisted_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.untwisted_3 :
+    ObeliskV6.Bridges.SwapPartition.zSum (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.SwapExtension.Gt) => 0)
+        ObeliskV6.Bridges.SwapPartition.homs3 =
+      128
+  ```
+- `ObeliskV6.Bridges.SwapPartition.untwisted_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.untwisted_4 :
+    ObeliskV6.Bridges.SwapPartition.zSum (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.SwapExtension.Gt) => 0)
+        ObeliskV6.Bridges.SwapPartition.homs4 =
+      248
+  ```
+- `ObeliskV6.Bridges.SwapPartition.untwisted_5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.untwisted_5 :
+    ObeliskV6.Bridges.SwapPartition.zSum (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.SwapExtension.Gt) => 0)
+        ObeliskV6.Bridges.SwapPartition.homs5 =
+      152
+  ```
+- `ObeliskV6.Bridges.SwapPartition.untwisted_6` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.untwisted_6 :
+    ObeliskV6.Bridges.SwapPartition.zSum (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.SwapExtension.Gt) => 0)
+        ObeliskV6.Bridges.SwapPartition.homs6 =
+      208
+  ```
+- `ObeliskV6.Bridges.SwapPartition.untwisted_7` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.untwisted_7 :
+    ObeliskV6.Bridges.SwapPartition.zSum (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.SwapExtension.Gt) => 0)
+        ObeliskV6.Bridges.SwapPartition.homs7 =
+      208
+  ```
+- `ObeliskV6.Bridges.SwapPartition.omega_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.omega_0 :
+    ObeliskV6.Bridges.SwapPartition.zSum ObeliskV6.Bridges.OmegaExtension.Omega ObeliskV6.Bridges.SwapPartition.homs0 =
+      192
+  ```
+- `ObeliskV6.Bridges.SwapPartition.omega_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.omega_1 :
+    ObeliskV6.Bridges.SwapPartition.zSum ObeliskV6.Bridges.OmegaExtension.Omega ObeliskV6.Bridges.SwapPartition.homs1 = 96
+  ```
+- `ObeliskV6.Bridges.SwapPartition.omega_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.omega_2 :
+    ObeliskV6.Bridges.SwapPartition.zSum ObeliskV6.Bridges.OmegaExtension.Omega ObeliskV6.Bridges.SwapPartition.homs2 = 64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.omega_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.omega_3 :
+    ObeliskV6.Bridges.SwapPartition.zSum ObeliskV6.Bridges.OmegaExtension.Omega ObeliskV6.Bridges.SwapPartition.homs3 = 0
+  ```
+- `ObeliskV6.Bridges.SwapPartition.omega_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.omega_4 :
+    ObeliskV6.Bridges.SwapPartition.zSum ObeliskV6.Bridges.OmegaExtension.Omega ObeliskV6.Bridges.SwapPartition.homs4 = 64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.omega_5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.omega_5 :
+    ObeliskV6.Bridges.SwapPartition.zSum ObeliskV6.Bridges.OmegaExtension.Omega ObeliskV6.Bridges.SwapPartition.homs5 = 48
+  ```
+- `ObeliskV6.Bridges.SwapPartition.omega_6` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.omega_6 :
+    ObeliskV6.Bridges.SwapPartition.zSum ObeliskV6.Bridges.OmegaExtension.Omega ObeliskV6.Bridges.SwapPartition.homs6 = 88
+  ```
+- `ObeliskV6.Bridges.SwapPartition.omega_7` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.omega_7 :
+    ObeliskV6.Bridges.SwapPartition.zSum ObeliskV6.Bridges.OmegaExtension.Omega ObeliskV6.Bridges.SwapPartition.homs7 = 56
+  ```
+- `ObeliskV6.Bridges.SwapPartition.partition_Gt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.partition_Gt :
+    (ObeliskV6.Bridges.SwapPartition.thirtytwoZ fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.SwapExtension.Gt) => 0) = 1664 ∧
+      ObeliskV6.Bridges.SwapPartition.thirtytwoZ ObeliskV6.Bridges.OmegaExtension.Omega = 608
+  ```
+- `ObeliskV6.Bridges.SwapPartition.k_vanish_even` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.k_vanish_even (p q r z : ObeliskV6.Bridges.SwapExtension.Gt) :
+    ObeliskV6.Bridges.SwapPartition.sig p = 0 →
+      ObeliskV6.Bridges.SwapPartition.sig q = 0 →
+        ObeliskV6.Bridges.SwapPartition.sig r = 0 →
+          ObeliskV6.Bridges.SwapPartition.sig z = 0 →
+            ObeliskV6.Bridges.SwapPartition.k1 p q r z = 0 ∧
+              ObeliskV6.Bridges.SwapPartition.k2 p q r z = 0 ∧ ObeliskV6.Bridges.SwapPartition.k3 p q r z = 0
+  ```
+- `ObeliskV6.Bridges.SwapPartition.partition_coset_000` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.partition_coset_000 :
+    ObeliskV6.Bridges.SwapPartition.thirtytwoZ (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 0 0) = 608
+  ```
+
+### ObeliskV6.Bridges.SwapPartitionCosetsA
+`core/ObeliskV6/Bridges/SwapPartitionCosetsA.lean`
+- `ObeliskV6.Bridges.SwapPartition.coset001_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset001_0 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs0 =
+      192
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset001_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset001_1 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs1 =
+      96
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset001_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset001_2 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs2 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset001_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset001_3 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs3 =
+      0
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset001_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset001_4 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs4 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset001_5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset001_5 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs5 =
+      24
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset001_6` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset001_6 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs6 =
+      56
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset001_7` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset001_7 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs7 =
+      112
+  ```
+- `ObeliskV6.Bridges.SwapPartition.partition_coset_001` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.partition_coset_001 :
+    ObeliskV6.Bridges.SwapPartition.thirtytwoZ (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 0 1) = 608
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset010_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset010_0 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs0 =
+      192
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset010_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset010_1 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs1 =
+      96
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset010_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset010_2 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs2 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset010_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset010_3 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs3 =
+      0
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset010_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset010_4 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs4 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset010_5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset010_5 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs5 =
+      48
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset010_6` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset010_6 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs6 =
+      88
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset010_7` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset010_7 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs7 =
+      56
+  ```
+- `ObeliskV6.Bridges.SwapPartition.partition_coset_010` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.partition_coset_010 :
+    ObeliskV6.Bridges.SwapPartition.thirtytwoZ (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 0) = 608
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset011_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset011_0 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs0 =
+      192
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset011_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset011_1 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs1 =
+      96
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset011_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset011_2 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs2 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset011_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset011_3 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs3 =
+      0
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset011_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset011_4 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs4 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset011_5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset011_5 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs5 =
+      24
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset011_6` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset011_6 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs6 =
+      56
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset011_7` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset011_7 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs7 =
+      112
+  ```
+- `ObeliskV6.Bridges.SwapPartition.partition_coset_011` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.partition_coset_011 :
+    ObeliskV6.Bridges.SwapPartition.thirtytwoZ (ObeliskV6.Bridges.SwapPartition.OmegaPlus 0 1 1) = 608
+  ```
+
+### ObeliskV6.Bridges.SwapPartitionCosetsB
+`core/ObeliskV6/Bridges/SwapPartitionCosetsB.lean`
+- `ObeliskV6.Bridges.SwapPartition.coset100_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset100_0 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 0)
+        ObeliskV6.Bridges.SwapPartition.homs0 =
+      192
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset100_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset100_1 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 0)
+        ObeliskV6.Bridges.SwapPartition.homs1 =
+      96
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset100_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset100_2 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 0)
+        ObeliskV6.Bridges.SwapPartition.homs2 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset100_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset100_3 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 0)
+        ObeliskV6.Bridges.SwapPartition.homs3 =
+      0
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset100_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset100_4 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 0)
+        ObeliskV6.Bridges.SwapPartition.homs4 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset100_5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset100_5 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 0)
+        ObeliskV6.Bridges.SwapPartition.homs5 =
+      48
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset100_6` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset100_6 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 0)
+        ObeliskV6.Bridges.SwapPartition.homs6 =
+      88
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset100_7` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset100_7 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 0)
+        ObeliskV6.Bridges.SwapPartition.homs7 =
+      56
+  ```
+- `ObeliskV6.Bridges.SwapPartition.partition_coset_100` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.partition_coset_100 :
+    ObeliskV6.Bridges.SwapPartition.thirtytwoZ (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 0) = 608
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset101_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset101_0 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs0 =
+      192
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset101_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset101_1 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs1 =
+      96
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset101_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset101_2 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs2 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset101_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset101_3 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs3 =
+      0
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset101_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset101_4 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs4 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset101_5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset101_5 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs5 =
+      24
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset101_6` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset101_6 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs6 =
+      56
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset101_7` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset101_7 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 1)
+        ObeliskV6.Bridges.SwapPartition.homs7 =
+      112
+  ```
+- `ObeliskV6.Bridges.SwapPartition.partition_coset_101` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.partition_coset_101 :
+    ObeliskV6.Bridges.SwapPartition.thirtytwoZ (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 0 1) = 608
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset110_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset110_0 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs0 =
+      192
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset110_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset110_1 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs1 =
+      96
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset110_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset110_2 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs2 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset110_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset110_3 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs3 =
+      0
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset110_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset110_4 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs4 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset110_5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset110_5 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs5 =
+      48
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset110_6` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset110_6 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs6 =
+      88
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset110_7` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset110_7 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 0)
+        ObeliskV6.Bridges.SwapPartition.homs7 =
+      56
+  ```
+- `ObeliskV6.Bridges.SwapPartition.partition_coset_110` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.partition_coset_110 :
+    ObeliskV6.Bridges.SwapPartition.thirtytwoZ (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 0) = 608
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset111_0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset111_0 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs0 =
+      192
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset111_1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset111_1 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs1 =
+      96
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset111_2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset111_2 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs2 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset111_3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset111_3 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs3 =
+      0
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset111_4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset111_4 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs4 =
+      64
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset111_5` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset111_5 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs5 =
+      24
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset111_6` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset111_6 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs6 =
+      56
+  ```
+- `ObeliskV6.Bridges.SwapPartition.coset111_7` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.coset111_7 :
+    ObeliskV6.Bridges.SwapPartition.zSum (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 1)
+        ObeliskV6.Bridges.SwapPartition.homs7 =
+      112
+  ```
+- `ObeliskV6.Bridges.SwapPartition.partition_coset_111` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapPartition.partition_coset_111 :
+    ObeliskV6.Bridges.SwapPartition.thirtytwoZ (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 1) = 608
   ```
 
 ## Analysis
