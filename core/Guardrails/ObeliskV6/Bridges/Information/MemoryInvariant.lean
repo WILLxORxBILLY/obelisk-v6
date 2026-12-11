@@ -628,3 +628,313 @@ info: ObeliskV6.Bridges.Information.MemoryInvariant.commuting_witness :
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.Information.MemoryInvariant.commuting_witness
+
+/--
+info: def ObeliskV6.Bridges.Information.MemoryInvariant.pair : Rat × Rat → Rat × Rat → Rat :=
+fun (φ x : Rat × Rat) => φ.fst * x.fst + φ.snd * x.snd
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.MemoryInvariant.pair
+
+/--
+info: def ObeliskV6.Bridges.Information.MemoryInvariant.idem : Rat × Rat →
+  Rat × Rat → ObeliskV6.Forms.HarmonicQuadruple.M2 Rat :=
+fun (u φ : Rat × Rat) => { a := u.fst * φ.fst, b := u.fst * φ.snd, c := u.snd * φ.fst, d := u.snd * φ.snd }
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.MemoryInvariant.idem
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.idem_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.idem_proj
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.idem_proj {u φ : Rat × Rat}
+  (h : ObeliskV6.Bridges.Information.MemoryInvariant.pair φ u = 1) :
+  ObeliskV6.Bridges.Information.MemoryInvariant.IsRankOneProj (ObeliskV6.Bridges.Information.MemoryInvariant.idem u φ)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.idem_proj
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.trace_idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.trace_idem
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.trace_idem (u φ v ψ : Rat × Rat) :
+  ObeliskV6.Bridges.Information.MemoryInvariant.trace
+      ((ObeliskV6.Bridges.Information.MemoryInvariant.idem u φ).mul
+        (ObeliskV6.Bridges.Information.MemoryInvariant.idem v ψ)) =
+    ObeliskV6.Bridges.Information.MemoryInvariant.pair φ v * ObeliskV6.Bridges.Information.MemoryInvariant.pair ψ u
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.trace_idem
+
+/--
+info: def ObeliskV6.Bridges.Information.MemoryInvariant.along : Rat × Rat →
+  Rat × Rat → ObeliskV6.Forms.HarmonicQuadruple.M2 Rat :=
+fun (u k : Rat × Rat) =>
+  ObeliskV6.Bridges.Information.MemoryInvariant.idem u
+    (-k.snd / ObeliskV6.Forms.HarmonicQuadruple.bracket k u, k.fst / ObeliskV6.Forms.HarmonicQuadruple.bracket k u)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.MemoryInvariant.along
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.along_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.along_proj
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.along_proj {u k : Rat × Rat}
+  (h : ObeliskV6.Forms.HarmonicQuadruple.bracket k u ≠ 0) :
+  ObeliskV6.Bridges.Information.MemoryInvariant.IsRankOneProj (ObeliskV6.Bridges.Information.MemoryInvariant.along u k)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.along_proj
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.trace_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.trace_along
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.trace_along {u v k l : Rat × Rat}
+  (hk : ObeliskV6.Forms.HarmonicQuadruple.bracket k u ≠ 0) (hl : ObeliskV6.Forms.HarmonicQuadruple.bracket l v ≠ 0) :
+  ObeliskV6.Bridges.Information.MemoryInvariant.trace
+      ((ObeliskV6.Bridges.Information.MemoryInvariant.along u k).mul
+        (ObeliskV6.Bridges.Information.MemoryInvariant.along v l)) =
+    ObeliskV6.Forms.PortCrossRatio.crossRatio k l v u
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.trace_along
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.inv_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.inv_along
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.inv_along {u v k l : Rat × Rat}
+  (hk : ObeliskV6.Forms.HarmonicQuadruple.bracket k u ≠ 0) (hl : ObeliskV6.Forms.HarmonicQuadruple.bracket l v ≠ 0)
+  (h :
+    ObeliskV6.Forms.HarmonicQuadruple.det
+        (ObeliskV6.Bridges.Information.MemoryInvariant.sub (ObeliskV6.Bridges.Information.MemoryInvariant.along v l)
+          (ObeliskV6.Bridges.Information.MemoryInvariant.along u k)) ≠
+      0) :
+  ObeliskV6.Bridges.Information.MemoryInvariant.inv (ObeliskV6.Bridges.Information.MemoryInvariant.along u k)
+      (ObeliskV6.Bridges.Information.MemoryInvariant.along v l) =
+    ObeliskV6.Forms.PortCrossRatio.crossRatio k l v u
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.inv_along
+
+/--
+info: def ObeliskV6.Bridges.Information.MemoryInvariant.gdot : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat →
+  Rat × Rat → Rat × Rat → Rat :=
+fun (G : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (u v : Rat × Rat) =>
+  u.fst * (G.a * v.fst + G.b * v.snd) + u.snd * (G.c * v.fst + G.d * v.snd)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.MemoryInvariant.gdot
+
+/--
+info: def ObeliskV6.Bridges.Information.MemoryInvariant.gproj : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat →
+  Rat × Rat → ObeliskV6.Forms.HarmonicQuadruple.M2 Rat :=
+fun (G : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (u : Rat × Rat) =>
+  ObeliskV6.Bridges.Information.MemoryInvariant.idem u
+    ((G.a * u.fst + G.c * u.snd) / ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u u,
+      (G.b * u.fst + G.d * u.snd) / ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u u)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.MemoryInvariant.gproj
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.gproj_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.gproj_pair
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.gproj_pair (G : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+  (u x : Rat × Rat) :
+  ObeliskV6.Bridges.Information.MemoryInvariant.pair
+      ((G.a * u.fst + G.c * u.snd) / ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u u,
+        (G.b * u.fst + G.d * u.snd) / ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u u)
+      x =
+    ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u x / ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u u
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.gproj_pair
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.gproj_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.gproj_proj
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.gproj_proj {G : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat} {u : Rat × Rat}
+  (hn : ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u u ≠ 0) :
+  ObeliskV6.Bridges.Information.MemoryInvariant.IsRankOneProj (ObeliskV6.Bridges.Information.MemoryInvariant.gproj G u)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.gproj_proj
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.gproj_selfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.gproj_selfAdjoint
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.gproj_selfAdjoint {G : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+  {u : Rat × Rat} (hG : G.b = G.c) :
+  (G.mul (ObeliskV6.Bridges.Information.MemoryInvariant.gproj G u)).b =
+    (G.mul (ObeliskV6.Bridges.Information.MemoryInvariant.gproj G u)).c
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.gproj_selfAdjoint
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.trace_gproj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.trace_gproj
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.trace_gproj {G : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+  {u v : Rat × Rat} (hG : G.b = G.c) :
+  ObeliskV6.Bridges.Information.MemoryInvariant.trace
+      ((ObeliskV6.Bridges.Information.MemoryInvariant.gproj G u).mul
+        (ObeliskV6.Bridges.Information.MemoryInvariant.gproj G v)) =
+    ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u v *
+        ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u v /
+      (ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u u *
+        ObeliskV6.Bridges.Information.MemoryInvariant.gdot G v v)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.trace_gproj
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.gram_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.gram_gap
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.gram_gap {G : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat} (hG : G.b = G.c)
+  (u v : Rat × Rat) :
+  ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u u * ObeliskV6.Bridges.Information.MemoryInvariant.gdot G v v -
+      ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u v *
+        ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u v =
+    ObeliskV6.Forms.HarmonicQuadruple.det G *
+      (ObeliskV6.Forms.HarmonicQuadruple.bracket u v * ObeliskV6.Forms.HarmonicQuadruple.bracket u v)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.gram_gap
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.inv_gproj' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.inv_gproj
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.inv_gproj {G : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat} {u v : Rat × Rat}
+  (hG : G.b = G.c) (hu : ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u u ≠ 0)
+  (hv : ObeliskV6.Bridges.Information.MemoryInvariant.gdot G v v ≠ 0)
+  (h :
+    ObeliskV6.Forms.HarmonicQuadruple.det
+        (ObeliskV6.Bridges.Information.MemoryInvariant.sub (ObeliskV6.Bridges.Information.MemoryInvariant.gproj G v)
+          (ObeliskV6.Bridges.Information.MemoryInvariant.gproj G u)) ≠
+      0) :
+  ObeliskV6.Bridges.Information.MemoryInvariant.inv (ObeliskV6.Bridges.Information.MemoryInvariant.gproj G u)
+      (ObeliskV6.Bridges.Information.MemoryInvariant.gproj G v) =
+    ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u v *
+        ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u v /
+      (ObeliskV6.Bridges.Information.MemoryInvariant.gdot G u u *
+        ObeliskV6.Bridges.Information.MemoryInvariant.gdot G v v)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.inv_gproj
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.gproj_euclid' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.gproj_euclid
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.gproj_euclid (u v : Rat × Rat) :
+  ObeliskV6.Bridges.Information.MemoryInvariant.gdot ObeliskV6.Forms.HarmonicQuadruple.M2.one u v =
+      u.fst * v.fst + u.snd * v.snd ∧
+    (ObeliskV6.Bridges.Information.MemoryInvariant.gproj ObeliskV6.Forms.HarmonicQuadruple.M2.one u).b =
+      (ObeliskV6.Bridges.Information.MemoryInvariant.gproj ObeliskV6.Forms.HarmonicQuadruple.M2.one u).c
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.gproj_euclid
+
+/--
+info: def ObeliskV6.Bridges.Information.MemoryInvariant.varUniform : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat :=
+{ a := 2 / 9, b := -1 / 9, c := -1 / 9, d := 2 / 9 }
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.Information.MemoryInvariant.varUniform
+
+/--
+info: 'ObeliskV6.Bridges.Information.MemoryInvariant.path_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.Information.MemoryInvariant.path_gates
+
+/--
+info: ObeliskV6.Bridges.Information.MemoryInvariant.path_gates :
+  ObeliskV6.Bridges.Information.MemoryInvariant.pathA.b ≠ ObeliskV6.Bridges.Information.MemoryInvariant.pathA.c ∧
+    (ObeliskV6.Bridges.Information.MemoryInvariant.varUniform.mul
+            ObeliskV6.Bridges.Information.MemoryInvariant.pathA).b =
+        (ObeliskV6.Bridges.Information.MemoryInvariant.varUniform.mul
+            ObeliskV6.Bridges.Information.MemoryInvariant.pathA).c ∧
+      (ObeliskV6.Bridges.Information.MemoryInvariant.varUniform.mul
+              ObeliskV6.Bridges.Information.MemoryInvariant.pathB).b =
+          (ObeliskV6.Bridges.Information.MemoryInvariant.varUniform.mul
+              ObeliskV6.Bridges.Information.MemoryInvariant.pathB).c ∧
+        ObeliskV6.Bridges.Information.MemoryInvariant.sub
+              (ObeliskV6.Bridges.Information.MemoryInvariant.sub ObeliskV6.Forms.HarmonicQuadruple.M2.one
+                ObeliskV6.Bridges.Information.MemoryInvariant.pathA)
+              (ObeliskV6.Bridges.Information.MemoryInvariant.shift (-1) 0
+                (ObeliskV6.Bridges.Information.MemoryInvariant.sub ObeliskV6.Bridges.Information.MemoryInvariant.pathB
+                  ObeliskV6.Bridges.Information.MemoryInvariant.pathA)) =
+            ObeliskV6.Bridges.Information.MemoryInvariant.shift 2 0
+              (ObeliskV6.Bridges.Information.MemoryInvariant.gproj
+                ObeliskV6.Bridges.Information.MemoryInvariant.varUniform (1, 2)) ∧
+          ObeliskV6.Bridges.Information.MemoryInvariant.sub
+                (ObeliskV6.Bridges.Information.MemoryInvariant.sub ObeliskV6.Forms.HarmonicQuadruple.M2.one
+                  ObeliskV6.Bridges.Information.MemoryInvariant.pathA)
+                (ObeliskV6.Bridges.Information.MemoryInvariant.shift 3 0
+                  (ObeliskV6.Bridges.Information.MemoryInvariant.sub ObeliskV6.Bridges.Information.MemoryInvariant.pathB
+                    ObeliskV6.Bridges.Information.MemoryInvariant.pathA)) =
+              ObeliskV6.Bridges.Information.MemoryInvariant.shift 2 0
+                (ObeliskV6.Bridges.Information.MemoryInvariant.gproj
+                  ObeliskV6.Bridges.Information.MemoryInvariant.varUniform (2, 1)) ∧
+            ObeliskV6.Bridges.Information.MemoryInvariant.trace
+                  ((ObeliskV6.Bridges.Information.MemoryInvariant.gproj
+                        ObeliskV6.Bridges.Information.MemoryInvariant.varUniform (1, 2)).mul
+                    (ObeliskV6.Bridges.Information.MemoryInvariant.gproj
+                      ObeliskV6.Bridges.Information.MemoryInvariant.varUniform (2, 1))) =
+                1 / 4 ∧
+              ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.Information.MemoryInvariant.pathA
+                  ObeliskV6.Bridges.Information.MemoryInvariant.pathB =
+                2 * 2 * (1 / 4)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.Information.MemoryInvariant.path_gates

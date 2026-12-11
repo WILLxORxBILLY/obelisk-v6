@@ -123,6 +123,7 @@ import Obelisk.Readings.Dynamics.Switching
 import Obelisk.Readings.Dynamics.ParityProcess
 import Obelisk.Readings.Dynamics.FrameHolonomy
 import Obelisk.Readings.Games.Population
+import Obelisk.Readings.Dynamics.Interface
 -- The core-only layers of ObeliskV6: with them, `import Obelisk` gives the whole core package.
 import ObeliskV6.Sums
 import ObeliskV6.Cocycles.Loop
@@ -283,3 +284,14 @@ import ObeliskV6.Forms.PencilInvariant
 import ObeliskV6.Forms.PathTrace
 import ObeliskV6.Bridges.SignedCycleHolonomy
 import ObeliskV6.Bridges.CutHolonomy
+import ObeliskV6.Bridges.SharedPortMemory
+import ObeliskV6.Bridges.WilsonLift
+import ObeliskV6.Bridges.LiftVariation
+import ObeliskV6.Bridges.KleinBackgrounds
+import ObeliskV6.Bridges.CrossedJunction
+import ObeliskV6.Bridges.Games.LagrangianSquare
+import ObeliskV6.Bridges.Games.ThreeCellBoundaries
+import ObeliskV6.Forms.DiagonalBoundary
+import ObeliskV6.Forms.DiagonalDepth
+import ObeliskV6.Bridges.QuaternionBoundaries
+import ObeliskV6.Bridges.Information.MemoryLadder

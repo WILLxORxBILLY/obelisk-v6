@@ -821,3 +821,110 @@ info: ObeliskV6.Bridges.QuaternionFourClass.invisible_twist
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.QuaternionFourClass.invisible_twist
+
+/--
+info: 'ObeliskV6.Bridges.QuaternionFourClass.centres_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.QuaternionFourClass.centres_differ
+
+/--
+info: ObeliskV6.Bridges.QuaternionFourClass.centres_differ
+  (morita centreEquiv :
+    (ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+      Prop)
+  (hD :
+    ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.univ morita)
+  (hC : ObeliskV6.Cited.PointedMorita.CentreDetectsMorita centreEquiv morita) :
+  ¬centreEquiv (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.QuaternionFourClass.centres_differ
+
+/--
+info: 'ObeliskV6.Bridges.QuaternionFourClass.pair4_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.QuaternionFourClass.pair4_lin
+
+/--
+info: ObeliskV6.Bridges.QuaternionFourClass.pair4_lin
+  (f u v w :
+    ObeliskV6.Bridges.QuaternionFourClass.G →
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+  (a b c : Rat)
+  (P :
+    List
+      (Int ×
+        ObeliskV6.Bridges.QuaternionFourClass.G ×
+          ObeliskV6.Bridges.QuaternionFourClass.G ×
+            ObeliskV6.Bridges.QuaternionFourClass.G × ObeliskV6.Bridges.QuaternionFourClass.G)) :
+  ObeliskV6.Bridges.QuaternionFourClass.pair4
+      (fun (g h k l : Fin 16) => f g h k l - a * u g h k l - b * v g h k l - c * w g h k l) P =
+    ObeliskV6.Bridges.QuaternionFourClass.pair4 f P - a * ObeliskV6.Bridges.QuaternionFourClass.pair4 u P -
+        b * ObeliskV6.Bridges.QuaternionFourClass.pair4 v P -
+      c * ObeliskV6.Bridges.QuaternionFourClass.pair4 w P
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.QuaternionFourClass.pair4_lin
+
+/--
+info: 'ObeliskV6.Bridges.QuaternionFourClass.sub_zero'' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.QuaternionFourClass.sub_zero'
+
+/--
+info: ObeliskV6.Bridges.QuaternionFourClass.sub_zero' (r : Rat) : r - 0 = r
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.QuaternionFourClass.sub_zero'
+
+/--
+info: 'ObeliskV6.Bridges.QuaternionFourClass.half_not_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.QuaternionFourClass.half_not_int
+
+/--
+info: ObeliskV6.Bridges.QuaternionFourClass.half_not_int (M : Int) (h : 1 / 2 = (↑M : Rat)) : False
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.QuaternionFourClass.half_not_int
+
+/--
+info: 'ObeliskV6.Bridges.QuaternionFourClass.only_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.QuaternionFourClass.only_blind
+
+/--
+info: ObeliskV6.Bridges.QuaternionFourClass.only_blind
+  (hK :
+    ObeliskV6.Cited.PointedMorita.SpannedBy3 ObeliskV6.Bridges.QuaternionFourClass.gmul
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.ya3))
+  (f :
+    ObeliskV6.Bridges.QuaternionFourClass.G →
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+  (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f)
+  (hi :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mi f)
+  (hj :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Mj f) :
+  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.univ f ∨
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+      f g h k l - ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om g h k l
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.QuaternionFourClass.only_blind

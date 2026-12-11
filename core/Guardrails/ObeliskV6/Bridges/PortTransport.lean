@@ -307,3 +307,21 @@ info: ObeliskV6.Bridges.PortTransport.star_triangle_games {α : Type} [Lean.Grin
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.PortTransport.star_triangle_games
+
+/--
+info: 'ObeliskV6.Bridges.PortTransport.square_flat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.PortTransport.square_flat_iff
+
+/--
+info: ObeliskV6.Bridges.PortTransport.square_flat_iff {α : Type} [Lean.Grind.Field α] (a b c d : Obelisk.ExteriorField.Port α)
+  (hab : Obelisk.ExteriorField.bracket a b ≠ 0) (hbc : Obelisk.ExteriorField.bracket b c ≠ 0)
+  (hcd : Obelisk.ExteriorField.bracket c d ≠ 0) (hda : Obelisk.ExteriorField.bracket d a ≠ 0) :
+  (∀ (v : Obelisk.ExteriorField.Port α),
+      ObeliskV6.Bridges.PortTransport.squareHol a b c d v = ObeliskV6.Bridges.PortTransport.negP v) ↔
+    Obelisk.ExteriorField.bracket a b * Obelisk.ExteriorField.bracket c d =
+      Obelisk.ExteriorField.bracket a d * Obelisk.ExteriorField.bracket b c
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.PortTransport.square_flat_iff
