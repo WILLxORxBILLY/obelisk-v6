@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7681 theorems, 4318 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7745 theorems, 4350 definitions locked, 88 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3186 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3250 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 668 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1591 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -27534,6 +27534,10 @@ Definitions locked: `TrivialOn`, `IsSubgroup`, `ModuleCategories`, `cgrBeta`.
 `core/ObeliskV6/Cited/QuaternionEmbedding.lean`
 Definitions locked: `residueSign`, `classSign`, `FaddeevSymbols`, `obstruction`, `WittQ8`.
 
+### ObeliskV6.Cited.Comparison
+`core/ObeliskV6/Cited/Comparison.lean`
+Definitions locked: `PChain`, `BChain`, `evalP`, `EqP`, `evalB`, `EqB`, `actP`, `dP`, `sigP`, `bdTail`, `dB`, `actB`, `phiP`, `f4`, `ev4`, `ComparisonH4`.
+
 ## Bridges
 
 ### Bridges: the grade-1 component of the Ising ring sits at the exchange (Lemma 3, part 5)
@@ -48240,6 +48244,721 @@ Definitions locked: `idx`, `memM`, `isSub`, `subMasks`, `L`, `conjM`, `rep`, `fr
                     (↑(ObeliskV6.Bridges.MirrorFluxSectors.insertFlux g a b c) : Rat) / 2 -
                         ObeliskV6.Bridges.MirrorFlux.cob B a b c =
                       (↑n : Rat)
+  ```
+
+### ObeliskV6.Bridges.QuaternionResolution
+`core/ObeliskV6/Bridges/QuaternionResolution.lean`
+Definitions locked: `sB`, `tailSum`, `atEmpty`, `phiOf`, `keyP`, `insP`, `normP`, `r`, `Dtab`, `S0tab`, `S1tab`, `S2tab`, `S3tab`, `D`, `S`, `Φ`.
+- `ObeliskV6.Bridges.QuaternionResolution.evalP_nil` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalP_nil {n : Nat} (F : Fin n → Nat → Rat) :
+    ObeliskV6.Cited.Comparison.evalP F [] = 0
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalP_cons` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalP_cons {n : Nat} (F : Fin n → Nat → Rat) (t : Int × Fin n × Nat)
+    (x : ObeliskV6.Cited.Comparison.PChain n) :
+    ObeliskV6.Cited.Comparison.evalP F (t :: x) =
+      (↑t.fst : Rat) * F t.snd.fst t.snd.snd + ObeliskV6.Cited.Comparison.evalP F x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalP_append` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalP_append {n : Nat} (F : Fin n → Nat → Rat)
+    (x y : ObeliskV6.Cited.Comparison.PChain n) :
+    ObeliskV6.Cited.Comparison.evalP F (x ++ y) =
+      ObeliskV6.Cited.Comparison.evalP F x + ObeliskV6.Cited.Comparison.evalP F y
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalB_nil` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalB_nil {n : Nat} (F : Fin n → List (Fin n) → Rat) :
+    ObeliskV6.Cited.Comparison.evalB F [] = 0
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalB_cons` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalB_cons {n : Nat} (F : Fin n → List (Fin n) → Rat)
+    (t : Int × Fin n × List (Fin n)) (x : ObeliskV6.Cited.Comparison.BChain n) :
+    ObeliskV6.Cited.Comparison.evalB F (t :: x) =
+      (↑t.fst : Rat) * F t.snd.fst t.snd.snd + ObeliskV6.Cited.Comparison.evalB F x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalB_append` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalB_append {n : Nat} (F : Fin n → List (Fin n) → Rat)
+    (x y : ObeliskV6.Cited.Comparison.BChain n) :
+    ObeliskV6.Cited.Comparison.evalB F (x ++ y) =
+      ObeliskV6.Cited.Comparison.evalB F x + ObeliskV6.Cited.Comparison.evalB F y
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalP_congr` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalP_congr {n : Nat} (F F' : Fin n → Nat → Rat)
+    (x : ObeliskV6.Cited.Comparison.PChain n)
+    (h : ∀ (t : Int × Fin n × Nat), t ∈ x → F t.snd.fst t.snd.snd = F' t.snd.fst t.snd.snd) :
+    ObeliskV6.Cited.Comparison.evalP F x = ObeliskV6.Cited.Comparison.evalP F' x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalP_const` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalP_const {n : Nat} (c : Rat) (x : ObeliskV6.Cited.Comparison.PChain n) :
+    ObeliskV6.Cited.Comparison.evalP (fun (x : Fin n) (x_1 : Nat) => c) x =
+      c * ObeliskV6.Cited.Comparison.evalP (fun (x : Fin n) (x_1 : Nat) => 1) x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalB_zero` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalB_zero {n : Nat} (x : ObeliskV6.Cited.Comparison.BChain n) :
+    ObeliskV6.Cited.Comparison.evalB (fun (x : Fin n) (x_1 : List (Fin n)) => 0) x = 0
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalP_actP` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`, `ObeliskV6.Cited.Comparison.actP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalP_actP {n : Nat} (mul : Fin n → Fin n → Fin n) (F : Fin n → Nat → Rat)
+    (c : Int) (g : Fin n) (y : ObeliskV6.Cited.Comparison.PChain n) :
+    ObeliskV6.Cited.Comparison.evalP F (ObeliskV6.Cited.Comparison.actP mul c g y) =
+      (↑c : Rat) * ObeliskV6.Cited.Comparison.evalP (fun (g' : Fin n) (i : Nat) => F (mul g g') i) y
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalP_dP` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`, `ObeliskV6.Cited.Comparison.dP`, `ObeliskV6.Cited.Comparison.evalP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalP_dP {n : Nat} (mul : Fin n → Fin n → Fin n)
+    (D : Nat → Nat → ObeliskV6.Cited.Comparison.PChain n) (k : Nat) (F : Fin n → Nat → Rat)
+    (x : ObeliskV6.Cited.Comparison.PChain n) :
+    ObeliskV6.Cited.Comparison.evalP F (ObeliskV6.Cited.Comparison.dP mul D k x) =
+      ObeliskV6.Cited.Comparison.evalP
+        (fun (g : Fin n) (i : Nat) =>
+          ObeliskV6.Cited.Comparison.evalP (fun (g' : Fin n) (i' : Nat) => F (mul g g') i') (D k i))
+        x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalP_scale` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalP_scale {n : Nat} (F : Fin n → Nat → Rat) (c : Int)
+    (y : ObeliskV6.Cited.Comparison.PChain n) :
+    ObeliskV6.Cited.Comparison.evalP F (List.map (fun (s : Int × Fin n × Nat) => (c * s.fst, s.snd)) y) =
+      (↑c : Rat) * ObeliskV6.Cited.Comparison.evalP F y
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalP_sigP` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`, `ObeliskV6.Cited.Comparison.evalP`, `ObeliskV6.Cited.Comparison.sigP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalP_sigP {n : Nat}
+    (S : Nat → Fin n → Nat → ObeliskV6.Cited.Comparison.PChain n) (k : Nat) (F : Fin n → Nat → Rat)
+    (x : ObeliskV6.Cited.Comparison.PChain n) :
+    ObeliskV6.Cited.Comparison.evalP F (ObeliskV6.Cited.Comparison.sigP S k x) =
+      ObeliskV6.Cited.Comparison.evalP (fun (g : Fin n) (j : Nat) => ObeliskV6.Cited.Comparison.evalP F (S k g j)) x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalB_actB` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`, `ObeliskV6.Cited.Comparison.actB`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalB_actB {n : Nat} (mul : Fin n → Fin n → Fin n)
+    (F : Fin n → List (Fin n) → Rat) (c : Int) (g : Fin n) (y : ObeliskV6.Cited.Comparison.BChain n) :
+    ObeliskV6.Cited.Comparison.evalB F (ObeliskV6.Cited.Comparison.actB mul c g y) =
+      (↑c : Rat) * ObeliskV6.Cited.Comparison.evalB (fun (g' : Fin n) (u : List (Fin n)) => F (mul g g') u) y
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalB_phiP` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`, `ObeliskV6.Cited.Comparison.PChain`, `ObeliskV6.Cited.Comparison.evalB`, `ObeliskV6.Cited.Comparison.phiP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalB_phiP {n : Nat} (mul : Fin n → Fin n → Fin n)
+    (Φk : Nat → ObeliskV6.Cited.Comparison.BChain n) (F : Fin n → List (Fin n) → Rat)
+    (x : ObeliskV6.Cited.Comparison.PChain n) :
+    ObeliskV6.Cited.Comparison.evalB F (ObeliskV6.Cited.Comparison.phiP mul Φk x) =
+      ObeliskV6.Cited.Comparison.evalP
+        (fun (g : Fin n) (i : Nat) =>
+          ObeliskV6.Cited.Comparison.evalB (fun (g' : Fin n) (u : List (Fin n)) => F (mul g g') u) (Φk i))
+        x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalB_sB` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalB_sB {n : Nat} (e : Fin n) (F : Fin n → List (Fin n) → Rat)
+    (x : ObeliskV6.Cited.Comparison.BChain n) :
+    ObeliskV6.Cited.Comparison.evalB F (ObeliskV6.Bridges.QuaternionResolution.sB e x) =
+      ObeliskV6.Cited.Comparison.evalB (fun (g : Fin n) (u : List (Fin n)) => F e (g :: u)) x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalB_faces` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalB_faces {n : Nat} (F : Fin n → List (Fin n) → Rat) (c : Int) (h : Fin n)
+    (L : List (Int × List (Fin n))) :
+    ObeliskV6.Cited.Comparison.evalB F (List.map (fun (s : Int × List (Fin n)) => (c * s.fst, h, s.snd)) L) =
+      (↑c : Rat) * ObeliskV6.Bridges.QuaternionResolution.tailSum (F h) L
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.tailSum_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.tailSum_neg {n : Nat} (w : List (Fin n) → Rat) (a : Fin n)
+    (L : List (Int × List (Fin n))) :
+    ObeliskV6.Bridges.QuaternionResolution.tailSum w (List.map (fun (s : Int × List (Fin n)) => (-s.fst, a :: s.snd)) L) =
+      -ObeliskV6.Bridges.QuaternionResolution.tailSum (fun (u : List (Fin n)) => w (a :: u)) L
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.sB_faces` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.sB_faces {n : Nat} (e : Fin n) (c : Int) (g : Fin n)
+    (L : List (Int × List (Fin n))) :
+    ObeliskV6.Bridges.QuaternionResolution.sB e (List.map (fun (s : Int × List (Fin n)) => (c * s.fst, g, s.snd)) L) =
+      List.map (fun (s : Int × List (Fin n)) => (-c * s.fst, e, s.snd))
+        (List.map (fun (s : Int × List (Fin n)) => (-s.fst, g :: s.snd)) L)
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.dB_append` (axioms: propext; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.dB_append {n : Nat} (mul : Fin n → Fin n → Fin n)
+    (x y : ObeliskV6.Cited.Comparison.BChain n) :
+    ObeliskV6.Cited.Comparison.dB mul (x ++ y) =
+      ObeliskV6.Cited.Comparison.dB mul x ++ ObeliskV6.Cited.Comparison.dB mul y
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.sB_append` (axioms: propext; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.sB_append {n : Nat} (e : Fin n) (x y : ObeliskV6.Cited.Comparison.BChain n) :
+    ObeliskV6.Bridges.QuaternionResolution.sB e (x ++ y) =
+      ObeliskV6.Bridges.QuaternionResolution.sB e x ++ ObeliskV6.Bridges.QuaternionResolution.sB e y
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.dB_sB_one` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.dB`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.dB_sB_one {n : Nat} (mul : Fin n → Fin n → Fin n) (e : Fin n)
+    (he : ∀ (a : Fin n), mul e a = a) (F : Fin n → List (Fin n) → Rat) (c : Int) (g : Fin n) (u : List (Fin n)) :
+    ObeliskV6.Cited.Comparison.evalB F
+          (ObeliskV6.Cited.Comparison.dB mul (ObeliskV6.Bridges.QuaternionResolution.sB e [(c, g, u)])) +
+        ObeliskV6.Cited.Comparison.evalB F
+          (ObeliskV6.Bridges.QuaternionResolution.sB e (ObeliskV6.Cited.Comparison.dB mul [(c, g, u)])) =
+      (↑c : Rat) * F g u - (↑c : Rat) * ObeliskV6.Bridges.QuaternionResolution.atEmpty (F e []) u
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.dB_sB` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`, `ObeliskV6.Cited.Comparison.dB`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.dB_sB {n : Nat} (mul : Fin n → Fin n → Fin n) (e : Fin n)
+    (he : ∀ (a : Fin n), mul e a = a) (F : Fin n → List (Fin n) → Rat) (x : ObeliskV6.Cited.Comparison.BChain n) :
+    ObeliskV6.Cited.Comparison.evalB F
+          (ObeliskV6.Cited.Comparison.dB mul (ObeliskV6.Bridges.QuaternionResolution.sB e x)) +
+        ObeliskV6.Cited.Comparison.evalB F
+          (ObeliskV6.Bridges.QuaternionResolution.sB e (ObeliskV6.Cited.Comparison.dB mul x)) =
+      ObeliskV6.Cited.Comparison.evalB F x -
+        ObeliskV6.Cited.Comparison.evalB
+          (fun (x : Fin n) (u : List (Fin n)) => ObeliskV6.Bridges.QuaternionResolution.atEmpty (F e []) u) x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalB_dB_actB` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`, `ObeliskV6.Cited.Comparison.actB`, `ObeliskV6.Cited.Comparison.dB`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalB_dB_actB {n : Nat} (mul : Fin n → Fin n → Fin n)
+    (hassoc : ∀ (a b c : Fin n), mul (mul a b) c = mul a (mul b c)) (F : Fin n → List (Fin n) → Rat) (c : Int) (g : Fin n)
+    (y : ObeliskV6.Cited.Comparison.BChain n) :
+    ObeliskV6.Cited.Comparison.evalB F (ObeliskV6.Cited.Comparison.dB mul (ObeliskV6.Cited.Comparison.actB mul c g y)) =
+      (↑c : Rat) *
+        ObeliskV6.Cited.Comparison.evalB (fun (g' : Fin n) (u : List (Fin n)) => F (mul g g') u)
+          (ObeliskV6.Cited.Comparison.dB mul y)
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalB_dB_phiP` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`, `ObeliskV6.Cited.Comparison.PChain`, `ObeliskV6.Cited.Comparison.dB`, `ObeliskV6.Cited.Comparison.evalB`, `ObeliskV6.Cited.Comparison.phiP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalB_dB_phiP {n : Nat} (mul : Fin n → Fin n → Fin n)
+    (hassoc : ∀ (a b c : Fin n), mul (mul a b) c = mul a (mul b c)) (Φk : Nat → ObeliskV6.Cited.Comparison.BChain n)
+    (F : Fin n → List (Fin n) → Rat) (x : ObeliskV6.Cited.Comparison.PChain n) :
+    ObeliskV6.Cited.Comparison.evalB F (ObeliskV6.Cited.Comparison.dB mul (ObeliskV6.Cited.Comparison.phiP mul Φk x)) =
+      ObeliskV6.Cited.Comparison.evalP
+        (fun (g : Fin n) (i : Nat) =>
+          ObeliskV6.Cited.Comparison.evalB (fun (g' : Fin n) (u : List (Fin n)) => F (mul g g') u)
+            (ObeliskV6.Cited.Comparison.dB mul (Φk i)))
+        x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.phiOf_length` (axioms: propext, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.phiOf_length {n : Nat} (mul : Fin n → Fin n → Fin n) (e : Fin n)
+    (D : Nat → Nat → ObeliskV6.Cited.Comparison.PChain n) (k j : Nat) (t : Int × Fin n × List (Fin n)) :
+    t ∈ ObeliskV6.Bridges.QuaternionResolution.phiOf mul e D k j → t.snd.snd.length = k
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.phi_chain` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.EqP`, `ObeliskV6.Cited.Comparison.PChain`, `ObeliskV6.Cited.Comparison.dB`, `ObeliskV6.Cited.Comparison.dP`, `ObeliskV6.Cited.Comparison.evalP`, `ObeliskV6.Cited.Comparison.phiP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.phi_chain {n : Nat} (mul : Fin n → Fin n → Fin n) (e : Fin n)
+    (hassoc : ∀ (a b c : Fin n), mul (mul a b) c = mul a (mul b c)) (he : ∀ (a : Fin n), mul e a = a) (r : Nat → Nat)
+    (D : Nat → Nat → ObeliskV6.Cited.Comparison.PChain n)
+    (hidx : ∀ (k j : Nat), j < r (k + 1) → ∀ (t : Int × Fin n × Nat), t ∈ D k j → t.snd.snd < r k)
+    (haug : ∀ (j : Nat), j < r 1 → ObeliskV6.Cited.Comparison.evalP (fun (x : Fin n) (x_1 : Nat) => 1) (D 0 j) = 0)
+    (hdd :
+      ∀ (k j : Nat),
+        j < r (k + 2) → ObeliskV6.Cited.Comparison.EqP (ObeliskV6.Cited.Comparison.dP mul D k (D (k + 1) j)) [])
+    (k j : Nat) :
+    j < r (k + 1) →
+      ObeliskV6.Cited.Comparison.EqB
+        (ObeliskV6.Cited.Comparison.dB mul (ObeliskV6.Bridges.QuaternionResolution.phiOf mul e D (k + 1) j))
+        (ObeliskV6.Cited.Comparison.phiP mul (ObeliskV6.Bridges.QuaternionResolution.phiOf mul e D k) (D k j))
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.ev4_dB_int` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`, `ObeliskV6.Cited.Comparison.dB`, `ObeliskV6.Cited.PointedMorita.CocycleQZ`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.ev4_dB_int {n : Nat} (mul : Fin n → Fin n → Fin n)
+    (f : Fin n → Fin n → Fin n → Fin n → Rat) (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ mul f)
+    (x : ObeliskV6.Cited.Comparison.BChain n) (hx : ∀ (t : Int × Fin n × List (Fin n)), t ∈ x → t.snd.snd.length = 5) :
+    ∃ (m : Int), ObeliskV6.Cited.Comparison.ev4 f (ObeliskV6.Cited.Comparison.dB mul x) = (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalP_insP` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalP_insP {n : Nat} (F : Fin n → Nat → Rat) (t : Int × Fin n × Nat)
+    (l : ObeliskV6.Cited.Comparison.PChain n) :
+    ObeliskV6.Cited.Comparison.evalP F (ObeliskV6.Bridges.QuaternionResolution.insP t l) =
+      ObeliskV6.Cited.Comparison.evalP F (t :: l)
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.evalP_normP` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.evalP_normP {n : Nat} (F : Fin n → Nat → Rat)
+    (x : ObeliskV6.Cited.Comparison.PChain n) :
+    ObeliskV6.Cited.Comparison.evalP F (ObeliskV6.Bridges.QuaternionResolution.normP x) =
+      ObeliskV6.Cited.Comparison.evalP F x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.eqP_of_normP` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.PChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.eqP_of_normP {n : Nat} {x y : ObeliskV6.Cited.Comparison.PChain n}
+    (h : ObeliskV6.Bridges.QuaternionResolution.normP x = ObeliskV6.Bridges.QuaternionResolution.normP y) :
+    ObeliskV6.Cited.Comparison.EqP x y
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.r_zero` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.r_zero : ObeliskV6.Bridges.QuaternionResolution.r 0 = 1
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.r_big` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.r_big (k : Nat) : ObeliskV6.Bridges.QuaternionResolution.r (k + 6) = 0
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.D_index` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.D_index (k j : Nat) :
+    j < ObeliskV6.Bridges.QuaternionResolution.r (k + 1) →
+      ∀ (t : Int × Fin 16 × Nat),
+        t ∈ ObeliskV6.Bridges.QuaternionResolution.D k j → t.snd.snd < ObeliskV6.Bridges.QuaternionResolution.r k
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.S_index` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.S_index (k : Nat) (g : ObeliskV6.Bridges.QuaternionFourClass.G) (j : Nat) :
+    j < ObeliskV6.Bridges.QuaternionResolution.r k →
+      ∀ (t : Int × Fin 16 × Nat),
+        t ∈ ObeliskV6.Bridges.QuaternionResolution.S k g j → t.snd.snd < ObeliskV6.Bridges.QuaternionResolution.r (k + 1)
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.aug_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.aug_zero (j : Nat) :
+    j < ObeliskV6.Bridges.QuaternionResolution.r 1 →
+      ObeliskV6.Cited.Comparison.evalP (fun (x : Fin 16) (x_1 : Nat) => 1)
+          (ObeliskV6.Bridges.QuaternionResolution.D 0 j) =
+        0
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.dd_normal` (axioms: propext, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.dP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.dd_normal (k : Nat) :
+    k < 4 →
+      ∀ (j : Nat),
+        j < ObeliskV6.Bridges.QuaternionResolution.r (k + 2) →
+          ObeliskV6.Bridges.QuaternionResolution.normP
+              (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul
+                ObeliskV6.Bridges.QuaternionResolution.D k (ObeliskV6.Bridges.QuaternionResolution.D (k + 1) j)) =
+            []
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.dd_zero` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.dP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.dd_zero (k j : Nat) :
+    j < ObeliskV6.Bridges.QuaternionResolution.r (k + 2) →
+      ObeliskV6.Cited.Comparison.EqP
+        (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul ObeliskV6.Bridges.QuaternionResolution.D
+          k (ObeliskV6.Bridges.QuaternionResolution.D (k + 1) j))
+        []
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.contract_zero_normal` (axioms: propext, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.dP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.contract_zero_normal (g : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.QuaternionResolution.normP
+        (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul ObeliskV6.Bridges.QuaternionResolution.D
+            0 (ObeliskV6.Bridges.QuaternionResolution.S 0 g 0) ++
+          [(1, 0, 0)]) =
+      ObeliskV6.Bridges.QuaternionResolution.normP [(1, g, 0)]
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.contract_one_normal` (axioms: propext, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.dP`, `ObeliskV6.Cited.Comparison.sigP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.contract_one_normal (g : ObeliskV6.Bridges.QuaternionFourClass.G) (j : Nat) :
+    j < ObeliskV6.Bridges.QuaternionResolution.r 1 →
+      ObeliskV6.Bridges.QuaternionResolution.normP
+          (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul
+              ObeliskV6.Bridges.QuaternionResolution.D 1 (ObeliskV6.Bridges.QuaternionResolution.S 1 g j) ++
+            ObeliskV6.Cited.Comparison.sigP ObeliskV6.Bridges.QuaternionResolution.S 0
+              (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul
+                ObeliskV6.Bridges.QuaternionResolution.D 0 [(1, g, j)])) =
+        ObeliskV6.Bridges.QuaternionResolution.normP [(1, g, j)]
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.contract_two_normal` (axioms: propext, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.dP`, `ObeliskV6.Cited.Comparison.sigP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.contract_two_normal (g : ObeliskV6.Bridges.QuaternionFourClass.G) (j : Nat) :
+    j < ObeliskV6.Bridges.QuaternionResolution.r 2 →
+      ObeliskV6.Bridges.QuaternionResolution.normP
+          (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul
+              ObeliskV6.Bridges.QuaternionResolution.D 2 (ObeliskV6.Bridges.QuaternionResolution.S 2 g j) ++
+            ObeliskV6.Cited.Comparison.sigP ObeliskV6.Bridges.QuaternionResolution.S 1
+              (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul
+                ObeliskV6.Bridges.QuaternionResolution.D 1 [(1, g, j)])) =
+        ObeliskV6.Bridges.QuaternionResolution.normP [(1, g, j)]
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.contract_three_normal` (axioms: propext, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.dP`, `ObeliskV6.Cited.Comparison.sigP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.contract_three_normal (g : ObeliskV6.Bridges.QuaternionFourClass.G) (j : Nat) :
+    j < ObeliskV6.Bridges.QuaternionResolution.r 3 →
+      ObeliskV6.Bridges.QuaternionResolution.normP
+          (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul
+              ObeliskV6.Bridges.QuaternionResolution.D 3 (ObeliskV6.Bridges.QuaternionResolution.S 3 g j) ++
+            ObeliskV6.Cited.Comparison.sigP ObeliskV6.Bridges.QuaternionResolution.S 2
+              (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul
+                ObeliskV6.Bridges.QuaternionResolution.D 2 [(1, g, j)])) =
+        ObeliskV6.Bridges.QuaternionResolution.normP [(1, g, j)]
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.contract_succ` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.dP`, `ObeliskV6.Cited.Comparison.sigP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.contract_succ (k : Nat) (g : ObeliskV6.Bridges.QuaternionFourClass.G) (j : Nat) :
+    k < 3 →
+      j < ObeliskV6.Bridges.QuaternionResolution.r (k + 1) →
+        ObeliskV6.Cited.Comparison.EqP
+          (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul
+              ObeliskV6.Bridges.QuaternionResolution.D (k + 1) (ObeliskV6.Bridges.QuaternionResolution.S (k + 1) g j) ++
+            ObeliskV6.Cited.Comparison.sigP ObeliskV6.Bridges.QuaternionResolution.S k
+              (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul
+                ObeliskV6.Bridges.QuaternionResolution.D k [(1, g, j)]))
+          [(1, g, j)]
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.contract_zero` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.dP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.contract_zero (g : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Cited.Comparison.EqP
+      (ObeliskV6.Cited.Comparison.dP ObeliskV6.Bridges.QuaternionFourClass.gmul ObeliskV6.Bridges.QuaternionResolution.D 0
+          (ObeliskV6.Bridges.QuaternionResolution.S 0 g 0) ++
+        [(1, 0, 0)])
+      [(1, g, 0)]
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.gmul_one` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.gmul_one (a : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.QuaternionFourClass.gmul 0 a = a ∧ ObeliskV6.Bridges.QuaternionFourClass.gmul a 0 = a
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.gmul_inv` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.gmul_inv (a : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ∃ (b : ObeliskV6.Bridges.QuaternionFourClass.G),
+      ObeliskV6.Bridges.QuaternionFourClass.gmul a b = 0 ∧ ObeliskV6.Bridges.QuaternionFourClass.gmul b a = 0
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.Φ_chain` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.dB`, `ObeliskV6.Cited.Comparison.phiP`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.Φ_chain (k j : Nat) :
+    j < ObeliskV6.Bridges.QuaternionResolution.r (k + 1) →
+      ObeliskV6.Cited.Comparison.EqB
+        (ObeliskV6.Cited.Comparison.dB ObeliskV6.Bridges.QuaternionFourClass.gmul
+          (ObeliskV6.Bridges.QuaternionResolution.Φ (k + 1) j))
+        (ObeliskV6.Cited.Comparison.phiP ObeliskV6.Bridges.QuaternionFourClass.gmul
+          (ObeliskV6.Bridges.QuaternionResolution.Φ k) (ObeliskV6.Bridges.QuaternionResolution.D k j))
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.pullbacks` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.pullbacks (j : Nat) :
+    j < 7 →
+      ObeliskV6.Cited.Comparison.ev4
+            (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+            (ObeliskV6.Bridges.QuaternionResolution.Φ 4 j) =
+          [0, 0, 0, 0, 0, 1 / 2, 0].getD j 0 ∧
+        ObeliskV6.Cited.Comparison.ev4
+              (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+              (ObeliskV6.Bridges.QuaternionResolution.Φ 4 j) =
+            [0, 1 / 2, 0, 0, 0, 0, 0].getD j 0 ∧
+          ObeliskV6.Cited.Comparison.ev4
+              (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.ya3)
+              (ObeliskV6.Bridges.QuaternionResolution.Φ 4 j) =
+            [0, 0, 1 / 2, 0, 0, 0, 0].getD j 0
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.x_le` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.x_le (q : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Bridges.QuaternionClass.x q ≤ 1
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.y_le` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.y_le (q : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Bridges.QuaternionClass.y q ≤ 1
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.le_one` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.le_one (m : Nat) (h : m ≤ 1) : m = 0 ∨ m = 1
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.xa3_cocycle` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.xa3_cocycle (g h k l m : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    (ObeliskV6.Bridges.QuaternionFourClass.xa3 h k l m +
+                  ObeliskV6.Bridges.QuaternionFourClass.xa3 (ObeliskV6.Bridges.QuaternionFourClass.gmul g h) k l m +
+                ObeliskV6.Bridges.QuaternionFourClass.xa3 g (ObeliskV6.Bridges.QuaternionFourClass.gmul h k) l m +
+              ObeliskV6.Bridges.QuaternionFourClass.xa3 g h (ObeliskV6.Bridges.QuaternionFourClass.gmul k l) m +
+            ObeliskV6.Bridges.QuaternionFourClass.xa3 g h k (ObeliskV6.Bridges.QuaternionFourClass.gmul l m) +
+          ObeliskV6.Bridges.QuaternionFourClass.xa3 g h k l) %
+        2 =
+      0
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.ya3_cocycle` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.ya3_cocycle (g h k l m : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    (ObeliskV6.Bridges.QuaternionFourClass.ya3 h k l m +
+                  ObeliskV6.Bridges.QuaternionFourClass.ya3 (ObeliskV6.Bridges.QuaternionFourClass.gmul g h) k l m +
+                ObeliskV6.Bridges.QuaternionFourClass.ya3 g (ObeliskV6.Bridges.QuaternionFourClass.gmul h k) l m +
+              ObeliskV6.Bridges.QuaternionFourClass.ya3 g h (ObeliskV6.Bridges.QuaternionFourClass.gmul k l) m +
+            ObeliskV6.Bridges.QuaternionFourClass.ya3 g h k (ObeliskV6.Bridges.QuaternionFourClass.gmul l m) +
+          ObeliskV6.Bridges.QuaternionFourClass.ya3 g h k l) %
+        2 =
+      0
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.cocycleQZ_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.cocycleQZ_half
+    (c :
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Nat)
+    (hc :
+      ∀ (g h k l m : ObeliskV6.Bridges.QuaternionFourClass.G),
+        (c h k l m + c (ObeliskV6.Bridges.QuaternionFourClass.gmul g h) k l m +
+                    c g (ObeliskV6.Bridges.QuaternionFourClass.gmul h k) l m +
+                  c g h (ObeliskV6.Bridges.QuaternionFourClass.gmul k l) m +
+                c g h k (ObeliskV6.Bridges.QuaternionFourClass.gmul l m) +
+              c g h k l) %
+            2 =
+          0) :
+    ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 c)
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.cocycleQZ_comb` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.CocycleQZ`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.cocycleQZ_comb
+    (mul :
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G)
+    (f u v w :
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+    (a b c : Nat) (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ mul f)
+    (hu : ObeliskV6.Cited.PointedMorita.CocycleQZ mul u) (hv : ObeliskV6.Cited.PointedMorita.CocycleQZ mul v)
+    (hw : ObeliskV6.Cited.PointedMorita.CocycleQZ mul w) :
+    ObeliskV6.Cited.PointedMorita.CocycleQZ mul fun (g h k l : Fin 16) =>
+      f g h k l - (↑a : Rat) * u g h k l - (↑b : Rat) * v g h k l - (↑c : Rat) * w g h k l
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.f4_comb` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.f4_comb
+    (f u v w :
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+    (a b c : Rat) (t : List ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Cited.Comparison.f4 (fun (g h k l : Fin 16) => f g h k l - a * u g h k l - b * v g h k l - c * w g h k l)
+        t =
+      ObeliskV6.Cited.Comparison.f4 f t - a * ObeliskV6.Cited.Comparison.f4 u t - b * ObeliskV6.Cited.Comparison.f4 v t -
+        c * ObeliskV6.Cited.Comparison.f4 w t
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.ev4_comb` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.BChain`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.ev4_comb
+    (f u v w :
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+    (a b c : Rat) (x : ObeliskV6.Cited.Comparison.BChain 16) :
+    ObeliskV6.Cited.Comparison.ev4 (fun (g h k l : Fin 16) => f g h k l - a * u g h k l - b * v g h k l - c * w g h k l)
+        x =
+      ObeliskV6.Cited.Comparison.ev4 f x - a * ObeliskV6.Cited.Comparison.ev4 u x -
+          b * ObeliskV6.Cited.Comparison.ev4 v x -
+        c * ObeliskV6.Cited.Comparison.ev4 w x
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.pull_int` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.ev4`, `ObeliskV6.Cited.PointedMorita.CocycleQZ`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.pull_int
+    (f :
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+    (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f) (j : Nat)
+    (hj : j < ObeliskV6.Bridges.QuaternionResolution.r 5) :
+    ∃ (m : Int),
+      ObeliskV6.Cited.Comparison.evalP
+          (fun (x : Fin 16) (i : Nat) => ObeliskV6.Cited.Comparison.ev4 f (ObeliskV6.Bridges.QuaternionResolution.Φ 4 i))
+          (ObeliskV6.Bridges.QuaternionResolution.D 4 j) =
+        (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.parity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.parity (n : Int) (A : Rat) (hA : 2 * A = -(↑n : Rat)) :
+    ∃ (m : Int), A - (↑(n % 2).toNat : Rat) * (1 / 2) = (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.spanned_by_three` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.ComparisonH4`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.spanned_by_three
+    (hC : ObeliskV6.Cited.Comparison.ComparisonH4 ObeliskV6.Bridges.QuaternionFourClass.gmul 0) :
+    ObeliskV6.Cited.PointedMorita.SpannedBy3 ObeliskV6.Bridges.QuaternionFourClass.gmul
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.ya3)
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.only_blind` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.ComparisonH4`, `ObeliskV6.Cited.PointedMorita.CocycleQZ`, `ObeliskV6.Cited.PointedMorita.TrivialOn`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.only_blind
+    (hC : ObeliskV6.Cited.Comparison.ComparisonH4 ObeliskV6.Bridges.QuaternionFourClass.gmul 0)
+    (f :
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+    (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f)
+    (hi :
+      ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.Mi f)
+    (hj :
+      ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.Mj f) :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.univ f ∨
+      ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+        f g h k l - ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om g h k l
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.forced_twist` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.ComparisonH4`, `ObeliskV6.Cited.PointedMorita.CocycleQZ`, `ObeliskV6.Cited.PointedMorita.TrivialOn`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.forced_twist
+    (hC : ObeliskV6.Cited.Comparison.ComparisonH4 ObeliskV6.Bridges.QuaternionFourClass.gmul 0)
+    (f :
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+    (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f)
+    (hi :
+      ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.Mi f)
+    (hj :
+      ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.Mj f)
+    (hs : ∀ (M : Int), ObeliskV6.Bridges.QuaternionDomainWall.sp f ≠ (↑M : Rat)) :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+      f g h k l - ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om g h k l
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.forced_zero` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.ComparisonH4`, `ObeliskV6.Cited.PointedMorita.CocycleQZ`, `ObeliskV6.Cited.PointedMorita.TrivialOn`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.forced_zero
+    (hC : ObeliskV6.Cited.Comparison.ComparisonH4 ObeliskV6.Bridges.QuaternionFourClass.gmul 0)
+    (f :
+      ObeliskV6.Bridges.QuaternionFourClass.G →
+        ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat)
+    (hf : ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f)
+    (hi :
+      ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.Mi f)
+    (hj :
+      ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.Mj f)
+    (hs : ∃ (M : Int), ObeliskV6.Bridges.QuaternionDomainWall.sp f = (↑M : Rat)) :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.univ f
+  ```
+- `ObeliskV6.Bridges.QuaternionResolution.boundary_two_category` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.Comparison.ComparisonH4`, `ObeliskV6.Cited.PointedMorita.CentreDetectsMorita`, `ObeliskV6.Cited.PointedMorita.CocycleQZ`, `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`, `ObeliskV6.Cited.PointedMorita.TrivialOn`, `ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols`, `ObeliskV6.Cited.QuaternionEmbedding.WittQ8`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionResolution.boundary_two_category (isZero : List (Nat × Nat × Nat × Nat) → Prop)
+    (hasQ8 : Prop) (hF : ObeliskV6.Cited.QuaternionEmbedding.FaddeevSymbols isZero)
+    (hW : ObeliskV6.Cited.QuaternionEmbedding.WittQ8 isZero hasQ8)
+    (hC : ObeliskV6.Cited.Comparison.ComparisonH4 ObeliskV6.Bridges.QuaternionFourClass.gmul 0)
+    (morita :
+      (ObeliskV6.Bridges.QuaternionFourClass.G → Bool) →
+        (ObeliskV6.Bridges.QuaternionFourClass.G →
+            ObeliskV6.Bridges.QuaternionFourClass.G →
+              ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+          Prop)
+    (hD :
+      ∀ (A : Fin 16 → Bool),
+        ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion ObeliskV6.Bridges.QuaternionFourClass.gmul A (morita A))
+    (centreEquiv :
+      (ObeliskV6.Bridges.QuaternionFourClass.G →
+          ObeliskV6.Bridges.QuaternionFourClass.G →
+            ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+        Prop)
+    (hCe :
+      ObeliskV6.Cited.PointedMorita.CentreDetectsMorita centreEquiv (morita ObeliskV6.Bridges.QuaternionFourClass.univ)) :
+    hasQ8 ∧
+      (¬morita ObeliskV6.Bridges.QuaternionFourClass.univ ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc ∧
+          ∀ (A : ObeliskV6.Bridges.QuaternionFourClass.G → Bool),
+            (∀ (a b : ObeliskV6.Bridges.QuaternionFourClass.G),
+                A a = true →
+                  A b = true →
+                    ObeliskV6.Bridges.QuaternionFourClass.gmul a b = ObeliskV6.Bridges.QuaternionFourClass.gmul b a) →
+              morita A ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc) ∧
+        ¬centreEquiv ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc ∧
+          (∀
+              (f :
+                ObeliskV6.Bridges.QuaternionFourClass.G →
+                  ObeliskV6.Bridges.QuaternionFourClass.G →
+                    ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat),
+              ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f →
+                ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                    ObeliskV6.Bridges.QuaternionFourClass.Mi f →
+                  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                      ObeliskV6.Bridges.QuaternionFourClass.Mj f →
+                    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                        ObeliskV6.Bridges.QuaternionFourClass.univ f ∨
+                      ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                        ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+                        f g h k l - ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc g h k l) ∧
+            ∀
+              (f :
+                ObeliskV6.Bridges.QuaternionFourClass.G →
+                  ObeliskV6.Bridges.QuaternionFourClass.G →
+                    ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat),
+              ObeliskV6.Cited.PointedMorita.CocycleQZ ObeliskV6.Bridges.QuaternionFourClass.gmul f →
+                ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                    ObeliskV6.Bridges.QuaternionFourClass.Mi f →
+                  ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                      ObeliskV6.Bridges.QuaternionFourClass.Mj f →
+                    (∀ (M : Int), ObeliskV6.Bridges.QuaternionDomainWall.sp f ≠ (↑M : Rat)) →
+                      ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+                        ObeliskV6.Bridges.QuaternionFourClass.univ fun (g h k l : Fin 16) =>
+                        f g h k l - ObeliskV6.Bridges.BoundaryTwoCategory.C.assoc g h k l
   ```
 
 ## Analysis

@@ -1966,12 +1966,17 @@ compared there).
 - next: land `Bridges.SwapPartition` (branch `claude/fusion-wrapup-final`, unlanded): Z(S¹ × S³/Q₈)
   for the swap-extended Gt is 52 untwisted, 19 with Ω, 19 on Ω + span{σσσa, σaaa, σc̄}. Heavy
   `decide +kernel`; compile single-file under the memory rule, split per extension if needed.
-- next: discharge `Cited.PointedMorita.SpannedBy3` (route A). Cite the comparison theorem (group
-  cohomology is independent of the free resolution; Brown, *Cohomology of Groups*, III.1) as a Prop;
-  kernel-check the resolution of `research/abelian-blind-twist/resolution/` in blocks of 16–32 rows
-  (d² = 0, a contracting homotopy ds + sd = id, Smith certificate UAV = D); then a counting lemma
-  (three independent order-2 classes in a group of order 8 span). Computed: H⁵(G; ℤ) = (ℤ/2)³, so
-  H⁴(G; ℚ/ℤ) = (ℤ/2)³.
+- done (route A): `Bridges.QuaternionResolution.spanned_by_three` proves `SpannedBy3` for
+  `Q₈ × ℤ/2` from `Cited.Comparison.ComparisonH4` (Brown I.7 / III.1: a bar 4-cocycle whose pullback
+  along a chain map from a free resolution is a coboundary is one). The resolution (ranks 1, 3, 5, 6,
+  7, 9), `d² = 0`, `εd = 0` and a contracting homotopy through `P₃` are kernel-checked on normal forms;
+  the chain map `φ(e_j) = s(φ(d e_j))` is proved a chain map in every degree with no table; on `P`,
+  `H⁴(ℚ/ℤ)` is `ℤ/2` on three coordinates, hit by `ω, xa3/2, ya3/2`. `only_blind`, `forced_twist`,
+  `forced_zero` and `boundary_two_category` are restated there with `ComparisonH4` in place of
+  Künneth. Data: `research/abelian-blind-twist/comparison/certificate.py`.
+- next: prove `ComparisonH4` (Brown I.7) in the core package: build `ψ : B → P` from `σ` and the
+  homotopy `id ≃ φψ` from the bar contraction, both equivariant, through degree 4; the chain
+  formalism of `Cited.Comparison` (`evalP`, `evalB`, `dB_sB`) is already in place.
 - next: the exact Ш³ of Q₈ × ℤ/2. H³(G; ℚ/ℤ) = H⁴(G; ℤ) = ℤ/8 ⊕ (ℤ/2)³ (computed); the ℤ/8 (the Q₈
   Euler class) is seen by ⟨i⟩; `QuaternionShaThree` gives Ш³ ⊇ (ℤ/2)³. Compute the restrictions to
   ⟨i⟩ × ℤ/2, ⟨j⟩ × ℤ/2, ⟨k⟩ × ℤ/2 through a chain map from the resolution to the bar complex.
