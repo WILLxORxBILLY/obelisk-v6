@@ -1,4 +1,5 @@
 import ObeliskV6.Bridges.QuaternionClass
+import ObeliskV6.Forms.CyclotomicCarry
 
 /-!
 # Join: the Kummer carry of the field is the anomaly that no abelian probe sees
@@ -21,6 +22,10 @@ anomaly `(α ∪ ν)/2`, with `α = x mod 2` and coefficients `ℚ/ℤ_α`, is n
 abelian subgroup (`Twisted.not_coboundary`, `Twisted.abelian_blind`).
 
 **The join.**
+* `toE_mul`, `toE_onto`: the Gödel lane's `Forms.CyclotomicCarry.E`, with
+  `(x, y)(x', y') = (x ± x', y + y')`, is this `E` under `(x, y) ↦ 4y + x`.
+* `carry_matches`: its twisted coboundary `d_b Ĩ = db bE Iz` is the numerator `Wnum` here, so the
+  carry `W` is the Gödel lane's Kummer carry.
 * `carry_is_nu`: `W ≡ ν (mod 2)` at every pair. `W = ν` when the first factor has even
   `C`-exponent, and `W = −ν` when it is odd.
 * `kummer_anomaly`: `(α ∪ W)/2` equals `(α ∪ ν)/2` modulo `ℤ`, pointwise. Hence the class that the
@@ -103,5 +108,26 @@ theorem kummer_abelian_blind (A : E → Bool)
   refine ⟨m1 + m2, ?_⟩
   push_cast at h2 ⊢
   grind
+
+/-! ## The Gödel lane's presentation -/
+
+namespace Galois
+open ObeliskV6.Forms.CyclotomicCarry
+
+/-- `(x, y) ↦ 4y + x`. -/
+def toE (g : ObeliskV6.Forms.CyclotomicCarry.E) : Twisted.E := ⟨4 * g.y.val + g.x.val, by omega⟩
+
+theorem toE_mul : ∀ a b c d : Fin 4,
+    toE (⟨a, b⟩ * ⟨c, d⟩ : ObeliskV6.Forms.CyclotomicCarry.E) = emul (toE ⟨a, b⟩) (toE ⟨c, d⟩) := by
+  decide
+
+theorem toE_onto : ∀ g : Twisted.E, ∃ a b : Fin 4, toE ⟨a, b⟩ = g := by decide
+
+/-- The Gödel lane's twisted coboundary of the Kummer lift is `Wnum`. -/
+theorem carry_matches : ∀ a b c d : Fin 4,
+    db bE Iz ⟨a, b⟩ ⟨c, d⟩ = Wnum (toE ⟨a, b⟩) (toE ⟨c, d⟩) := by
+  decide
+
+end Galois
 
 end ObeliskV6.Bridges.KummerAnomaly

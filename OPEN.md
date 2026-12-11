@@ -2540,7 +2540,15 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   is nonzero in `H³(E; ℚ/ℤ_α)` and a coboundary on every abelian subset
   (`kummer_not_coboundary`, `kummer_abelian_blind`). The quaternion algebra `(2, t)` in
   `Br[2] = H²` and the anomaly share the carry `W`, one twisted Bockstein apart.
-  **Next:** import `Forms.CyclotomicCarry` and identify its `E` and carry with these.
+  The Gödel lane's `Forms.CyclotomicCarry.E` is this `E` (`Galois.toE_mul`, `Galois.toE_onto`),
+  and its twisted coboundary `db bE Iz` is the carry numerator (`Galois.carry_matches`).
+- **Three blind anomalies of `Q₈ × ℤ/2`** (`Bridges.QuaternionShaThree`, for the Gödel lane).
+  `[x x y]/2`, `[x a a]/2` and `[y a a]/2` are independent and nonzero in `H³(Q₈ × ℤ/2; ℚ/ℤ)`
+  (`independent`). Three integral 3-cycles, of four, fifteen and eighteen terms, each pair to `1/2`
+  with exactly one class. Each class is a coboundary on every abelian subset (`blind_xxy`,
+  `blind_xaa`, `blind_yaa`); four of the nine trivializations need quarter values. So the blind
+  part of `H³` contains `(ℤ/2)³`. **Next:** the upper bound, which is the Gödel lane's Smith-form
+  computation.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
