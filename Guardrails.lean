@@ -390,6 +390,7 @@ import Guardrails.ObeliskV6.Bridges.MirrorExtension
 import Guardrails.ObeliskV6.Bridges.MirrorFlux
 import Guardrails.ObeliskV6.Bridges.MirrorFluxSectors
 import Guardrails.ObeliskV6.Bridges.MirrorFusion
+import Guardrails.ObeliskV6.Bridges.MirrorGappedBoundaries
 import Guardrails.ObeliskV6.Bridges.MirrorTwoCategory
 import Guardrails.ObeliskV6.Bridges.ModularCover
 import Guardrails.ObeliskV6.Bridges.NappeChoice
