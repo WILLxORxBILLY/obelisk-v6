@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7102 theorems, 4028 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7108 theorems, 4032 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2901 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2907 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -45171,6 +45171,72 @@ Definitions locked: `tracelessPart`, `Vanishes`.
           (ObeliskV6.Bridges.PairingGram.gram d (ObeliskV6.Bridges.PairingGram.ncPairings 6)) =
         0 ↔
       4 / d ^ 2 = 4 ∨ 4 / d ^ 2 = 2
+  ```
+
+### ObeliskV6.Bridges.ToricSquare
+`core/ObeliskV6/Bridges/ToricSquare.lean`
+Definitions locked: `k1`, `k2`, `pack`, `polar`.
+- `ObeliskV6.Bridges.ToricSquare.cell_bijection` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ToricSquare.cell_bijection (v : Fin 16) :
+    ObeliskV6.Bridges.ToricSquare.pack (ObeliskV6.Bridges.ToricSquare.k1 (↑v : Nat))
+        (ObeliskV6.Bridges.ToricSquare.k2 (↑v : Nat)) =
+      (↑v : Nat)
+  ```
+- `ObeliskV6.Bridges.ToricSquare.pack_split_bool` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ToricSquare.pack_split_bool (a b c d : Bool) :
+    ObeliskV6.Bridges.ToricSquare.k1 (ObeliskV6.Bridges.ToricSquare.pack (a, b) (c, d)) = (a, b) ∧
+      ObeliskV6.Bridges.ToricSquare.k2 (ObeliskV6.Bridges.ToricSquare.pack (a, b) (c, d)) = (c, d)
+  ```
+- `ObeliskV6.Bridges.ToricSquare.pack_split` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ToricSquare.pack_split (x y : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.ToricSquare.k1 (ObeliskV6.Bridges.ToricSquare.pack x y) = x ∧
+      ObeliskV6.Bridges.ToricSquare.k2 (ObeliskV6.Bridges.ToricSquare.pack x y) = y
+  ```
+- `ObeliskV6.Bridges.ToricSquare.spin_is_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ToricSquare.spin_is_sum (v : Fin 16) :
+    ObeliskV6.Bridges.Games.SquareCocycle.beta (↑v : Nat) (↑v : Nat) =
+      ((ObeliskV6.Bridges.ToricDatum.toricDatum.qA (ObeliskV6.Bridges.ToricSquare.k1 (↑v : Nat)) +
+            ObeliskV6.Bridges.ToricDatum.toricDatum.qA (ObeliskV6.Bridges.ToricSquare.k2 (↑v : Nat))) %
+          2 ==
+        1)
+  ```
+- `ObeliskV6.Bridges.ToricSquare.symp_is_sum` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ToricSquare.symp_is_sum (v w : Fin 16) :
+    (ObeliskV6.Bridges.Games.SquareCocycle.beta (↑v : Nat) (↑w : Nat) ^^
+        ObeliskV6.Bridges.Games.SquareCocycle.beta (↑w : Nat) (↑v : Nat)) =
+      (ObeliskV6.Bridges.ToricSquare.polar (ObeliskV6.Bridges.ToricSquare.k1 (↑v : Nat))
+          (ObeliskV6.Bridges.ToricSquare.k1 (↑w : Nat)) ^^
+        ObeliskV6.Bridges.ToricSquare.polar (ObeliskV6.Bridges.ToricSquare.k2 (↑v : Nat))
+          (ObeliskV6.Bridges.ToricSquare.k2 (↑w : Nat)))
+  ```
+- `ObeliskV6.Bridges.ToricSquare.bosonic_vacua` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.ToricSquare.bosonic_vacua :
+    ObeliskV6.Bridges.Games.LagrangianSquare.bosonic.contains
+          (ObeliskV6.Bridges.Information.FoldedWall.graphOf ObeliskV6.Bridges.Information.FoldedWall.idK) =
+        true ∧
+      ObeliskV6.Bridges.Games.LagrangianSquare.bosonic.contains
+            (ObeliskV6.Bridges.Information.FoldedWall.graphOf ObeliskV6.Bridges.Information.FoldedWall.swapK) =
+          true ∧
+        List.filter ObeliskV6.Bridges.Information.FoldedWall.isometry ObeliskV6.Bridges.Information.FoldedWall.auts =
+            [ObeliskV6.Bridges.Information.FoldedWall.idK, ObeliskV6.Bridges.Information.FoldedWall.swapK] ∧
+          (List.filter
+                (fun (f : ObeliskV6.Bridges.Information.FoldedWall.Aut) =>
+                  ObeliskV6.Bridges.Games.LagrangianSquare.bosonic.contains
+                    (ObeliskV6.Bridges.Information.FoldedWall.graphOf f))
+                ObeliskV6.Bridges.Information.FoldedWall.auts).length =
+            2
   ```
 
 ## Analysis

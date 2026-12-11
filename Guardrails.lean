@@ -399,6 +399,7 @@ import Guardrails.ObeliskV6.Bridges.SwapTwist
 import Guardrails.ObeliskV6.Bridges.SymmetryDictionary
 import Guardrails.ObeliskV6.Bridges.ToricAction
 import Guardrails.ObeliskV6.Bridges.ToricDatum
+import Guardrails.ObeliskV6.Bridges.ToricSquare
 import Guardrails.ObeliskV6.Bridges.TriangleSense
 import Guardrails.ObeliskV6.Bridges.TwistDefects
 import Guardrails.ObeliskV6.Bridges.TwistIsing

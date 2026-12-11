@@ -36,6 +36,14 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   `4/d²` is `4` or `2`. The value `2` is the input of `PortCost.cost_four` (a loop of
   order `4`); that order is not restated here.
   Next: the magic square's spin as the orthogonal sum of two toric-code forms.
+* `Bridges.ToricSquare`. A two-cell word `v = a₁ + 2 a₂ + 4 b₁ + 8 b₂` is the pair of
+  cell words `(a₁, b₁)`, `(a₂, b₂)` (`cell_bijection`, `pack_split`). `spin_is_sum`: the
+  diagonal of the word cocycle equals the sum of `toricDatum.qA` on the two cells.
+  `symp_is_sum`: the antisymmetrisation equals the sum of the two polarizations.
+  `bosonic_vacua`: the identity and the swap lie in the square's bosonic list, they are
+  the automorphisms that keep one cell's form, and exactly two of the six graphs are
+  bosonic. The other four graphs are Lagrangian and not bosonic (`FoldedWall`).
+  Next: the memory invariant as `2` plus the trace of the loop's holonomy.
 
 ## Between the invariants and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion
