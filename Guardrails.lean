@@ -460,6 +460,7 @@ import Guardrails.ObeliskV6.Bridges.MirrorBoundaryCount
 import Guardrails.ObeliskV6.Bridges.MirrorConeDefect
 import Guardrails.ObeliskV6.Bridges.MirrorExtension
 import Guardrails.ObeliskV6.Bridges.MirrorFlux
+import Guardrails.ObeliskV6.Bridges.MirrorFluxMajoranaJoin
 import Guardrails.ObeliskV6.Bridges.MirrorFluxSectors
 import Guardrails.ObeliskV6.Bridges.MirrorFusion
 import Guardrails.ObeliskV6.Bridges.MirrorGappedBoundaries
@@ -474,6 +475,7 @@ import Guardrails.ObeliskV6.Bridges.OddSector
 import Guardrails.ObeliskV6.Bridges.OmegaExtension
 import Guardrails.ObeliskV6.Bridges.OneForm
 import Guardrails.ObeliskV6.Bridges.OneFormSandwich
+import Guardrails.ObeliskV6.Bridges.PairingAdaptiveProtocol
 import Guardrails.ObeliskV6.Bridges.PairingCapLoops
 import Guardrails.ObeliskV6.Bridges.PairingCapSurgery
 import Guardrails.ObeliskV6.Bridges.PairingCapWeights

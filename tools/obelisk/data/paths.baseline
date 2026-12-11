@@ -1192,6 +1192,8 @@ core/Guardrails/ObeliskV6/Bridges/MirrorExtension.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/MirrorExtension.lean	core/ObeliskV6/Bridges/MirrorExtension.lean
 core/Guardrails/ObeliskV6/Bridges/MirrorFlux.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/MirrorFlux.lean	core/ObeliskV6/Bridges/MirrorFlux.lean
+core/Guardrails/ObeliskV6/Bridges/MirrorFluxMajoranaJoin.lean	Guardrails.lean
+core/Guardrails/ObeliskV6/Bridges/MirrorFluxMajoranaJoin.lean	core/ObeliskV6/Bridges/MirrorFluxMajoranaJoin.lean
 core/Guardrails/ObeliskV6/Bridges/MirrorFluxSectors.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/MirrorFluxSectors.lean	core/ObeliskV6/Bridges/MirrorFluxSectors.lean
 core/Guardrails/ObeliskV6/Bridges/MirrorFusion.lean	Guardrails.lean
@@ -1219,6 +1221,8 @@ core/Guardrails/ObeliskV6/Bridges/OneForm.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/OneForm.lean	core/ObeliskV6/Bridges/OneForm.lean
 core/Guardrails/ObeliskV6/Bridges/OneFormSandwich.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/OneFormSandwich.lean	core/ObeliskV6/Bridges/OneFormSandwich.lean
+core/Guardrails/ObeliskV6/Bridges/PairingAdaptiveProtocol.lean	Guardrails.lean
+core/Guardrails/ObeliskV6/Bridges/PairingAdaptiveProtocol.lean	core/ObeliskV6/Bridges/PairingAdaptiveProtocol.lean
 core/Guardrails/ObeliskV6/Bridges/PairingCapLoops.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/PairingCapLoops.lean	core/ObeliskV6/Bridges/PairingCapLoops.lean
 core/Guardrails/ObeliskV6/Bridges/PairingCapSurgery.lean	Guardrails.lean
@@ -1703,6 +1707,9 @@ engine/sandwich/four_block_orbits.py	research/code-boundaries/README.md
 engine/sandwich/four_block_orbits.py	research/code-boundaries/replay.py
 engine/seam/README.md	AGENTS.md
 engine/seam/README.md	engine/seam
+engine/seam/tunnelling_controls.py	AGENTS.md
+engine/seam/tunnelling_controls.py	engine/seam
+engine/seam/tunnelling_controls.py	engine/seam/seam_fermion.py
 engine/unitary/README.md	engine/unitary
 lakefile.toml	Guardrails.lean
 lakefile.toml	Guardrails/Smoke/Wick.lean
@@ -1868,6 +1875,7 @@ tools/obelisk/config.py	scripts/layers.py
 tools/obelisk/config.py	scripts/primitives.sha256
 tools/obelisk/config.py	tools/obelisk/data/bridges_choice.baseline
 tools/obelisk/config.py	tools/obelisk/data/bridges_grounding.baseline
+tools/obelisk/config.py	tools/obelisk/data/dup_helpers.baseline
 tools/obelisk/config.py	tools/obelisk/data/dup_structs.baseline
 tools/obelisk/config.py	tools/obelisk/data/islands.baseline
 tools/obelisk/config.py	tools/obelisk/data/open_prop_bridges.baseline

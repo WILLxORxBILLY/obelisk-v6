@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 10487 theorems, 5475 definitions locked; 76 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 10519 theorems, 5507 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 318 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2327 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4313 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4345 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2259 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -63522,6 +63522,527 @@ Definitions locked: `words`, `yc`, `cnt`, `ev`, `od`, `rel`.
   ```lean
   ObeliskV6.Bridges.RelationalCoordinateN.relational_grows (n : Nat) :
     n + 1 ≤ ObeliskV6.Bridges.RelationalCoordinateN.rel (n + 2)
+  ```
+
+### ObeliskV6.Bridges.MirrorFluxMajoranaJoin
+`core/ObeliskV6/Bridges/MirrorFluxMajoranaJoin.lean`
+Definitions locked: `fromG`, `mirrorSwapK`.
+- `ObeliskV6.Bridges.MirrorFluxMajoranaJoin.distinction_klein_bijection` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxMajoranaJoin.distinction_klein_bijection :
+    (∀ (n : ObeliskV6.Bridges.DistinctionGroup.Name),
+        ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG (ObeliskV6.Bridges.DistinctionGroup.toG n) = n) ∧
+      (∀ (g : ObeliskV6.Cocycles.Z2xZ2.G),
+          ObeliskV6.Bridges.DistinctionGroup.toG (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG g) = g) ∧
+        (∀ (n : ObeliskV6.Bridges.DistinctionGroup.Name),
+            ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG
+                (ObeliskV6.Bridges.KleinFluxProbes.decode
+                  (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Bridges.DistinctionGroup.toG n))) =
+              n) ∧
+          (∀ (n : ObeliskV6.Bridges.DistinctionGroup.Name) (f : ObeliskV6.Bridges.KleinFluxProbes.Co),
+              ObeliskV6.Bridges.KleinFluxProbes.same f
+                  (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Bridges.DistinctionGroup.toG n)) →
+                ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG (ObeliskV6.Bridges.KleinFluxProbes.decode f) = n) ∧
+            ObeliskV6.Bridges.DistinctionGroup.toPort (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG (false, false)) =
+                Obelisk.Distinctions.neither ∧
+              ObeliskV6.Bridges.DistinctionGroup.toPort (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG (true, false)) =
+                  Obelisk.Distinctions.is ∧
+                ObeliskV6.Bridges.DistinctionGroup.toPort (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG (false, true)) =
+                    Obelisk.Distinctions.isNot ∧
+                  ObeliskV6.Bridges.DistinctionGroup.toPort
+                      (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG (true, true)) =
+                    Obelisk.Distinctions.both
+  ```
+- `ObeliskV6.Bridges.MirrorFluxMajoranaJoin.d8_mirror_conj_iota` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxMajoranaJoin.d8_mirror_conj_iota (g : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.MirrorTwoCategory.conj (ObeliskV6.Cocycles.Z2xZ2.zero, true)
+        (ObeliskV6.Bridges.MirrorExtension.iota g) =
+      ObeliskV6.Bridges.MirrorExtension.iota (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirrorSwapK g)
+  ```
+- `ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirror_swap_matches_distinction_exchIs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirror_swap_matches_distinction_exchIs
+    (n : ObeliskV6.Bridges.DistinctionGroup.Name) :
+    ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirrorSwapK (ObeliskV6.Bridges.DistinctionGroup.toG n) =
+        ObeliskV6.Bridges.DistinctionGroup.dIs (ObeliskV6.Bridges.DistinctionGroup.toG n) ∧
+      ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG
+            (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirrorSwapK (ObeliskV6.Bridges.DistinctionGroup.toG n)) =
+          ObeliskV6.Bridges.DistinctionGroup.onIs n ∧
+        Obelisk.ExteriorField.Coincide (Obelisk.Distinctions.exchIs (ObeliskV6.Bridges.DistinctionGroup.toPort n))
+          (ObeliskV6.Bridges.DistinctionGroup.toPort
+            (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG
+              (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirrorSwapK (ObeliskV6.Bridges.DistinctionGroup.toG n))))
+  ```
+- `ObeliskV6.Bridges.MirrorFluxMajoranaJoin.byproduct_add_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxMajoranaJoin.byproduct_add_boundary (g₁ g₂ : ObeliskV6.Cocycles.Z2xZ2.G) (o₁ o₂ : Bool)
+    (b : ObeliskV6.Bridges.AdaptiveMajorana.Boundary4) :
+    ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4 (ObeliskV6.Bridges.AdaptiveMajorana.Action4.byproduct g₁.fst g₁.snd)
+        o₁
+        (ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4
+          (ObeliskV6.Bridges.AdaptiveMajorana.Action4.byproduct g₂.fst g₂.snd) o₂ b) =
+      ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4
+        (ObeliskV6.Bridges.AdaptiveMajorana.Action4.byproduct (ObeliskV6.Cocycles.Z2xZ2.add g₁ g₂).fst
+          (ObeliskV6.Cocycles.Z2xZ2.add g₁ g₂).snd)
+        false b
+  ```
+- `ObeliskV6.Bridges.MirrorFluxMajoranaJoin.byproduct_add_carrier` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxMajoranaJoin.byproduct_add_carrier (g₁ g₂ : ObeliskV6.Cocycles.Z2xZ2.G)
+    (ψ : ObeliskV6.Bridges.AdaptiveMajorana.Carrier4) :
+    ObeliskV6.Bridges.AdaptiveMajorana.byproductConj g₁.fst g₁.snd
+        (ObeliskV6.Bridges.AdaptiveMajorana.byproductConj g₂.fst g₂.snd ψ) =
+      ObeliskV6.Bridges.AdaptiveMajorana.byproductConj (ObeliskV6.Cocycles.Z2xZ2.add g₁ g₂).fst
+        (ObeliskV6.Cocycles.Z2xZ2.add g₁ g₂).snd ψ
+  ```
+- `ObeliskV6.Bridges.MirrorFluxMajoranaJoin.klein_probes_read_byproduct_signs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxMajoranaJoin.klein_probes_read_byproduct_signs (g : ObeliskV6.Cocycles.Z2xZ2.G) :
+    have kX := (true, false);
+    have kZ := (false, true);
+    ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4 (ObeliskV6.Bridges.AdaptiveMajorana.Action4.byproduct g.fst g.snd)
+          false (1, 1, 1) =
+        (1, 1 - 2 * ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F g) kX,
+          1 - 2 * ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F g) kZ) ∧
+      ObeliskV6.Bridges.KleinFluxProbes.decode (ObeliskV6.Bridges.KleinFluxProbes.F g) = g
+  ```
+- `ObeliskV6.Bridges.MirrorFluxMajoranaJoin.braid_intertwines_mirror_conj_boundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxMajoranaJoin.braid_intertwines_mirror_conj_boundary (g : ObeliskV6.Cocycles.Z2xZ2.G)
+    (b : ObeliskV6.Bridges.AdaptiveMajorana.Boundary4) :
+    ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4
+        (ObeliskV6.Bridges.AdaptiveMajorana.Action4.byproduct (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirrorSwapK g).fst
+          (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirrorSwapK g).snd)
+        false
+        (ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4 ObeliskV6.Bridges.AdaptiveMajorana.Action4.braidSwap false b) =
+      ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4 ObeliskV6.Bridges.AdaptiveMajorana.Action4.braidSwap false
+        (ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4
+          (ObeliskV6.Bridges.AdaptiveMajorana.Action4.byproduct g.fst g.snd) false b)
+  ```
+- `ObeliskV6.Bridges.MirrorFluxMajoranaJoin.braid_intertwines_mirror_conj_carrier` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxMajoranaJoin.braid_intertwines_mirror_conj_carrier (g : ObeliskV6.Cocycles.Z2xZ2.G)
+    (ψ : ObeliskV6.Bridges.AdaptiveMajorana.Carrier4) :
+    ObeliskV6.Bridges.AdaptiveMajorana.byproductConj (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirrorSwapK g).fst
+        (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirrorSwapK g).snd (ObeliskV6.Bridges.AdaptiveMajorana.braidConj ψ) =
+      ObeliskV6.Bridges.AdaptiveMajorana.braidConj (ObeliskV6.Bridges.AdaptiveMajorana.byproductConj g.fst g.snd ψ)
+  ```
+- `ObeliskV6.Bridges.MirrorFluxMajoranaJoin.single_pairings_condense_full_klein_obstructed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxMajoranaJoin.single_pairings_condense_full_klein_obstructed :
+    (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirrorSwapK (true, true) = (true, true) ∧
+        ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F (true, true)) (true, false) = 1 ∧
+          ObeliskV6.Bridges.KleinFluxProbes.probe (ObeliskV6.Bridges.KleinFluxProbes.F (true, true)) (false, true) = 1 ∧
+            ObeliskV6.Bridges.SpinBoundary.tX.matrix.mul ObeliskV6.Bridges.SpinBoundary.tZ.matrix =
+                ObeliskV6.Bridges.SpinBoundary.tXZ.matrix ∧
+              ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.SpinBoundary.tX.matrix
+                  ObeliskV6.Bridges.SpinBoundary.tZ.matrix =
+                2) ∧
+      ObeliskV6.Bridges.MirrorGappedBoundaries.rep 5 = 3 ∧
+        ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks.contains 3 = true ∧
+          ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks.contains 5 = true ∧
+            ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks.contains 9 = true ∧
+              ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks.contains 15 = false ∧
+                ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks.contains
+                      (ObeliskV6.Bridges.SwapGappedBoundaries.preD 3) =
+                    true ∧
+                  ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks.contains
+                        (ObeliskV6.Bridges.SwapGappedBoundaries.preD 5) =
+                      true ∧
+                    ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks.contains
+                          (ObeliskV6.Bridges.SwapGappedBoundaries.preD 9) =
+                        true ∧
+                      ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks.contains
+                          (ObeliskV6.Bridges.SwapGappedBoundaries.preD 15) =
+                        false
+  ```
+- `ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirror_boundary_count_and_defect_join` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Bridges.MirrorBoundaryCount.MinimalBoundaryClassification`)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirror_boundary_count_and_defect_join :
+    (ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv 3 (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (3, [1])) 3
+          (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (3, [0])) ∧
+        ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv 5 (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (5, [0])) 3
+            (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (3, [0])) ∧
+          ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv 5 (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (5, [1])) 3
+              (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (3, [0])) ∧
+            ¬ObeliskV6.Bridges.MirrorBoundaryCount.PairEquiv 9 (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (9, [0])) 9
+                  (ObeliskV6.Bridges.MirrorBoundaryCount.psiQ (9, [1])) ∧
+              ∀ (Bd : Type),
+                ObeliskV6.Bridges.MirrorBoundaryCount.MinimalBoundaryClassification Bd →
+                  ∃ (l : List Bd), l.length = 14 ∧ l.Nodup ∧ ∀ (b : Bd), b ∈ l) ∧
+      (∀ (n : ObeliskV6.Bridges.DistinctionGroup.Name) (f : ObeliskV6.Bridges.KleinFluxProbes.Co),
+          ObeliskV6.Bridges.KleinFluxProbes.same f
+              (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Bridges.DistinctionGroup.toG n)) →
+            ObeliskV6.Bridges.KleinFluxProbes.probe
+                  (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Bridges.DistinctionGroup.toG n))
+                  (ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.both) =
+                0 ∧
+              ObeliskV6.Bridges.MirrorConeDefect.diagProbe f =
+                ObeliskV6.Bridges.LadderSurface.chi (ObeliskV6.Bridges.DistinctionGroup.toG n)
+                  (ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.both)) ∧
+        ∀ (g h : ObeliskV6.Cocycles.Z2xZ2.G),
+          (ObeliskV6.Bridges.MirrorTwoCategory.Hset.any fun (h1 : ObeliskV6.Bridges.MirrorExtension.D) =>
+              ObeliskV6.Bridges.MirrorTwoCategory.Hset.any fun (h2 : ObeliskV6.Bridges.MirrorExtension.D) =>
+                ObeliskV6.Bridges.MirrorExtension.mul
+                    (ObeliskV6.Bridges.MirrorExtension.mul h1 (ObeliskV6.Bridges.MirrorExtension.iota g)) h2 ==
+                  ObeliskV6.Bridges.MirrorExtension.iota h) =
+            ((ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4
+                    (ObeliskV6.Bridges.AdaptiveMajorana.Action4.byproduct g.fst g.snd) false (1, 1, 1)).snd.fst ==
+              (ObeliskV6.Bridges.AdaptiveMajorana.boundaryStep4
+                    (ObeliskV6.Bridges.AdaptiveMajorana.Action4.byproduct h.fst h.snd) false (1, 1, 1)).snd.fst)
+  ```
+- `ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirror_flux_majorana_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirror_flux_majorana_witness :
+    List.map
+          (fun (n : ObeliskV6.Bridges.DistinctionGroup.Name) =>
+            ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG
+              (ObeliskV6.Bridges.KleinFluxProbes.decode
+                (ObeliskV6.Bridges.KleinFluxProbes.F (ObeliskV6.Bridges.DistinctionGroup.toG n))))
+          [ObeliskV6.Bridges.DistinctionGroup.Name.neither, ObeliskV6.Bridges.DistinctionGroup.Name.is,
+            ObeliskV6.Bridges.DistinctionGroup.Name.isNot, ObeliskV6.Bridges.DistinctionGroup.Name.both] =
+        [ObeliskV6.Bridges.DistinctionGroup.Name.neither, ObeliskV6.Bridges.DistinctionGroup.Name.is,
+          ObeliskV6.Bridges.DistinctionGroup.Name.isNot, ObeliskV6.Bridges.DistinctionGroup.Name.both] ∧
+      List.map
+            (fun (n : ObeliskV6.Bridges.DistinctionGroup.Name) =>
+              ObeliskV6.Bridges.MirrorFluxMajoranaJoin.fromG
+                (ObeliskV6.Bridges.MirrorFluxMajoranaJoin.mirrorSwapK (ObeliskV6.Bridges.DistinctionGroup.toG n)))
+            [ObeliskV6.Bridges.DistinctionGroup.Name.neither, ObeliskV6.Bridges.DistinctionGroup.Name.is,
+              ObeliskV6.Bridges.DistinctionGroup.Name.isNot, ObeliskV6.Bridges.DistinctionGroup.Name.both] =
+          [ObeliskV6.Bridges.DistinctionGroup.Name.neither, ObeliskV6.Bridges.DistinctionGroup.Name.isNot,
+            ObeliskV6.Bridges.DistinctionGroup.Name.is, ObeliskV6.Bridges.DistinctionGroup.Name.both] ∧
+        ObeliskV6.Bridges.AdaptiveMajorana.carrierStep4 ObeliskV6.Bridges.AdaptiveMajorana.Action4.braidSwap false
+              (ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ObeliskPairing.Majorana.Majorana.A4) =
+            ObeliskV6.Bridges.AdaptiveMajorana.scaleC 2
+              (ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ObeliskPairing.Majorana.Majorana.C4) ∧
+          (ObeliskV6.Bridges.MirrorBoundaryCount.classReps.length = 14 ∧
+              (List.filter (fun (p : Nat × List Nat) => ObeliskV6.Bridges.MirrorGappedBoundaries.rep p.fst == 3)
+                      ObeliskV6.Bridges.MirrorBoundaryCount.reps).length =
+                  4 ∧
+                (List.filter (fun (p : Nat × List Nat) => ObeliskV6.Bridges.MirrorGappedBoundaries.rep p.fst == 3)
+                      ObeliskV6.Bridges.MirrorBoundaryCount.classReps).length =
+                  1) ∧
+            ObeliskV6.Bridges.MirrorConeDefect.diagProbe
+                  (ObeliskV6.Bridges.KleinFluxProbes.F
+                    (ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.neither)) =
+                0 ∧
+              ObeliskV6.Bridges.MirrorConeDefect.diagProbe
+                    (ObeliskV6.Bridges.KleinFluxProbes.F
+                      (ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.is)) =
+                  1 ∧
+                ObeliskV6.Bridges.MirrorConeDefect.diagProbe
+                      (ObeliskV6.Bridges.KleinFluxProbes.F
+                        (ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.isNot)) =
+                    1 ∧
+                  ObeliskV6.Bridges.MirrorConeDefect.diagProbe
+                      (ObeliskV6.Bridges.KleinFluxProbes.F
+                        (ObeliskV6.Bridges.DistinctionGroup.toG ObeliskV6.Bridges.DistinctionGroup.Name.both)) =
+                    0
+  ```
+
+### ObeliskV6.Bridges.PairingAdaptiveProtocol
+`core/ObeliskV6/Bridges/PairingAdaptiveProtocol.lean`
+Definitions locked: `IsingAction`, `IsingEffect`, `BoundaryC`, `SectorCarrierC`, `vecStepC`, `toVacuumVecC`, `ofVacuumVecC`, `embedSectorC`, `retractSectorC`, `boundaryStepC`, `sectorStepC`, `cubeSumC`, `formC`, `matchingBoundaryC`, `boundaryObserveC`, `sectorObserveC`, `isingRep`, `DiagramCombC`, `diagramStepC`, `realizeCombVecC`, `realizeCombC`, `combToSectorC`, `diagramObserveC`, `DiagramSamePredictions`, `matchingTerm`, `ofFormalSum`, `mP1`, `mP2`, `braidP1ToP2`, `braidP2ToP1`.
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC_zero (n : Nat)
+    (act : ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingAction n) (o : Bool)
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC n act o ObeliskV6.Bridges.PairingCyclotomicAction.zeroC =
+      ObeliskV6.Bridges.PairingCyclotomicAction.zeroC
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC_add (n : Nat)
+    (act : ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingAction n) (o : Bool)
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f g : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (2 * (n + 1)) s t) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC n act o (ObeliskV6.Bridges.PairingCyclotomicAction.addC f g) =
+      ObeliskV6.Bridges.PairingCyclotomicAction.addC (ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC n act o f)
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC n act o g)
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC_scale (n : Nat)
+    (act : ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingAction n) (o : Bool)
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (z : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Coeff)
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (2 * (n + 1)) s t) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC n act o (ObeliskV6.Bridges.PairingCyclotomicAction.scaleC z f) =
+      ObeliskV6.Bridges.PairingCyclotomicAction.scaleC z (ObeliskV6.Bridges.PairingAdaptiveProtocol.vecStepC n act o f)
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.ofVacuumVecC_toVacuumVecC` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.ofVacuumVecC_toVacuumVecC (n : Nat)
+    (b : ObeliskV6.Bridges.PairingAdaptiveProtocol.BoundaryC n) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.ofVacuumVecC n
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.toVacuumVecC n b) =
+      b
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.toVacuumVecC_ofVacuumVecC` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.toVacuumVecC_ofVacuumVecC (n : Nat)
+    (f :
+      ObeliskV6.Bridges.PairingCyclotomicAction.VecC (2 * (n + 1))
+        Obelisk.Readings.Pairing.PairingIsing.Charges.Charge.one
+        Obelisk.Readings.Pairing.PairingIsing.Charges.Charge.one) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.toVacuumVecC n
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofVacuumVecC n f) =
+      f
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.retractSectorC_embedSectorC` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.retractSectorC_embedSectorC (n : Nat)
+    (b : ObeliskV6.Bridges.PairingAdaptiveProtocol.BoundaryC n) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.retractSectorC n
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.embedSectorC n b) =
+      b
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.embedSectorC_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.embedSectorC_step (n : Nat)
+    (act : ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingAction n) (o : Bool)
+    (b : ObeliskV6.Bridges.PairingAdaptiveProtocol.BoundaryC n) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.sectorStepC n act o
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.embedSectorC n b) =
+      ObeliskV6.Bridges.PairingAdaptiveProtocol.embedSectorC n
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.boundaryStepC n act o b)
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.retractSectorC_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.retractSectorC_step (n : Nat)
+    (act : ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingAction n) (o : Bool)
+    (Ψ : ObeliskV6.Bridges.PairingAdaptiveProtocol.SectorCarrierC n) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.retractSectorC n
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.sectorStepC n act o Ψ) =
+      ObeliskV6.Bridges.PairingAdaptiveProtocol.boundaryStepC n act o
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.retractSectorC n Ψ)
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.boundaryObserveC_separates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.boundaryObserveC_separates (n : Nat)
+    (left right : ObeliskV6.Bridges.PairingAdaptiveProtocol.BoundaryC n)
+    (h :
+      ∀ (eff : ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect n),
+        ObeliskV6.Bridges.PairingAdaptiveProtocol.boundaryObserveC n eff left =
+          ObeliskV6.Bridges.PairingAdaptiveProtocol.boundaryObserveC n eff right) :
+    left = right
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.loopObserveC_separates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.loopObserveC_separates (n : Nat)
+    (left right : ObeliskV6.Bridges.PairingAdaptiveProtocol.BoundaryC n)
+    (h :
+      ∀ (q : ObeliskV6.Bridges.PairingIsingLinear.Matching n),
+        ObeliskV6.Bridges.PairingAdaptiveProtocol.boundaryObserveC n
+            (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect.loop q) left =
+          ObeliskV6.Bridges.PairingAdaptiveProtocol.boundaryObserveC n
+            (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect.loop q) right) :
+    left = right
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.ising_sector_samePredictions_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.ising_sector_samePredictions_iff (n : Nat)
+    (Ψ Φ : ObeliskV6.Bridges.PairingAdaptiveProtocol.SectorCarrierC n) :
+    (ObeliskV6.Bridges.PairingAdaptiveProtocol.isingRep n).SamePredictions Ψ Φ ↔
+      ObeliskV6.Bridges.PairingAdaptiveProtocol.retractSectorC n Ψ =
+        ObeliskV6.Bridges.PairingAdaptiveProtocol.retractSectorC n Φ
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.realizeCombC_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.realizeCombC_step (n : Nat)
+    (act : ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingAction n) (o : Bool)
+    (c : ObeliskV6.Bridges.PairingAdaptiveProtocol.DiagramCombC n) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.realizeCombC n
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramStepC n act o c) =
+      ObeliskV6.Bridges.PairingAdaptiveProtocol.boundaryStepC n act o
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.realizeCombC n c)
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.combToSectorC_step` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.combToSectorC_step (n : Nat)
+    (act : ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingAction n) (o : Bool)
+    (c : ObeliskV6.Bridges.PairingAdaptiveProtocol.DiagramCombC n) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.combToSectorC n
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramStepC n act o c) =
+      ObeliskV6.Bridges.PairingAdaptiveProtocol.sectorStepC n act o
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.combToSectorC n c)
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramEval_intertwines` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramEval_intertwines {n d : Nat}
+    (protocol :
+      ObeliskV6.Forms.AdaptiveProtocol.Protocol (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingAction n) Bool
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect n) d)
+    (record : List Bool) (c : ObeliskV6.Bridges.PairingAdaptiveProtocol.DiagramCombC n) :
+    ObeliskV6.Forms.AdaptiveProtocol.eval (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramStepC n)
+          (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC n) protocol record c =
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.isingRep n).carrierLaw protocol record
+          (ObeliskV6.Bridges.PairingAdaptiveProtocol.combToSectorC n c) ∧
+      ObeliskV6.Forms.AdaptiveProtocol.eval (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramStepC n)
+          (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC n) protocol record c =
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.isingRep n).boundaryLaw protocol record
+          (ObeliskV6.Bridges.PairingAdaptiveProtocol.realizeCombC n c)
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramComb_samePredictions_iff_realize_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramComb_samePredictions_iff_realize_eq (n : Nat)
+    (c₁ c₂ : ObeliskV6.Bridges.PairingAdaptiveProtocol.DiagramCombC n) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.DiagramSamePredictions n c₁ c₂ ↔
+      ObeliskV6.Bridges.PairingAdaptiveProtocol.realizeCombC n c₁ =
+        ObeliskV6.Bridges.PairingAdaptiveProtocol.realizeCombC n c₂
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramComb_samePredictions_iff_loops_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramComb_samePredictions_iff_loops_eq (n : Nat)
+    (c₁ c₂ : ObeliskV6.Bridges.PairingAdaptiveProtocol.DiagramCombC n) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.DiagramSamePredictions n c₁ c₂ ↔
+      ∀ (q : ObeliskV6.Bridges.PairingIsingLinear.Matching n),
+        ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC n
+            (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect.loop q) c₁ =
+          ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC n
+            (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect.loop q) c₂
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.realizeCombC_ofFormalSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.realizeCombC_ofFormalSum (n : Nat)
+    (s : ObeliskV6.Bridges.PairingIsingLinear.FormalSum n) (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.realizeCombC n (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum n s)
+        x =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar (ObeliskV6.Bridges.PairingIsingLinear.realize n s x)
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC_loop_ofFormalSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC_loop_ofFormalSum (n : Nat)
+    (s : ObeliskV6.Bridges.PairingIsingLinear.FormalSum n) (q : ObeliskV6.Bridges.PairingIsingLinear.Matching n) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC n
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect.loop q)
+        (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum n s) =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar (ObeliskV6.Bridges.PairingIsingLinear.loopEval n s q)
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.formalSum_samePredictions_iff_realize_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.formalSum_samePredictions_iff_realize_eq (n : Nat)
+    (s₁ s₂ : ObeliskV6.Bridges.PairingIsingLinear.FormalSum n) :
+    (ObeliskV6.Bridges.PairingAdaptiveProtocol.DiagramSamePredictions n
+          (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum n s₁)
+          (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum n s₂) ↔
+        ObeliskV6.Bridges.PairingIsingLinear.realize n s₁ = ObeliskV6.Bridges.PairingIsingLinear.realize n s₂) ∧
+      (ObeliskV6.Bridges.PairingAdaptiveProtocol.DiagramSamePredictions n
+          (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum n s₁)
+          (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum n s₂) ↔
+        ObeliskV6.Bridges.PairingIsingRank.GramEquivalent n s₁ s₂)
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.planarTerm_samePredictions_iff_eqMod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.planarTerm_samePredictions_iff_eqMod (n : Nat)
+    (t₁ t₂ : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 (2 * (n + 1))) :
+    ObeliskV6.Bridges.PairingAdaptiveProtocol.DiagramSamePredictions n [(1, t₁)] [(1, t₂)] ↔
+      ObeliskV6.Bridges.PairingPlanarIdeal.EqMod t₁ t₂
+  ```
+- `ObeliskV6.Bridges.PairingAdaptiveProtocol.pairing_adaptive_two_cell_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingAdaptiveProtocol.pairing_adaptive_two_cell_witness :
+    (ObeliskV6.Forms.AdaptiveProtocol.eval (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramStepC 1)
+            (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC 1)
+            (ObeliskV6.Bridges.PairingAdaptiveProtocol.braidP1ToP2
+              (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect.coord (false, ())))
+            [true, true]
+            (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum 1
+              [(1, ObeliskV6.Bridges.PairingAdaptiveProtocol.mP1)]) =
+          some
+            (Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar
+              Obelisk.Readings.Pairing.PairingIsing.Scalar.delta) ∧
+        ObeliskV6.Forms.AdaptiveProtocol.eval (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramStepC 1)
+              (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC 1)
+              (ObeliskV6.Bridges.PairingAdaptiveProtocol.braidP1ToP2
+                (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect.coord (true, ())))
+              [true, true]
+              (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum 1
+                [(1, ObeliskV6.Bridges.PairingAdaptiveProtocol.mP1)]) =
+            some
+              (Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar
+                Obelisk.Readings.Pairing.PairingIsing.Scalar.delta) ∧
+          ObeliskV6.Forms.AdaptiveProtocol.eval (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramStepC 1)
+                (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC 1)
+                (ObeliskV6.Bridges.PairingAdaptiveProtocol.braidP1ToP2
+                  (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect.loop
+                    ObeliskV6.Bridges.PairingAdaptiveProtocol.mP1))
+                [true, true]
+                (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum 1
+                  [(1, ObeliskV6.Bridges.PairingAdaptiveProtocol.mP1)]) =
+              some
+                (Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar
+                  Obelisk.Readings.Pairing.PairingIsing.Scalar.delta) ∧
+            ObeliskV6.Forms.AdaptiveProtocol.eval (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramStepC 1)
+                (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC 1)
+                (ObeliskV6.Bridges.PairingAdaptiveProtocol.braidP1ToP2
+                  (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect.loop
+                    ObeliskV6.Bridges.PairingAdaptiveProtocol.mP2))
+                [true, true]
+                (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum 1
+                  [(1, ObeliskV6.Bridges.PairingAdaptiveProtocol.mP1)]) =
+              some 2) ∧
+      (ObeliskV6.Forms.AdaptiveProtocol.eval (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramStepC 1)
+              (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC 1)
+              (ObeliskV6.Bridges.PairingAdaptiveProtocol.braidP2ToP1
+                (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect.coord (false, ())))
+              [true, true]
+              (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum 1
+                [(1, ObeliskV6.Bridges.PairingAdaptiveProtocol.mP2)]) =
+            some 2 ∧
+          ObeliskV6.Forms.AdaptiveProtocol.eval (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramStepC 1)
+              (ObeliskV6.Bridges.PairingAdaptiveProtocol.diagramObserveC 1)
+              (ObeliskV6.Bridges.PairingAdaptiveProtocol.braidP2ToP1
+                (ObeliskV6.Bridges.PairingAdaptiveProtocol.IsingEffect.coord (true, ())))
+              [true, true]
+              (ObeliskV6.Bridges.PairingAdaptiveProtocol.ofFormalSum 1
+                [(1, ObeliskV6.Bridges.PairingAdaptiveProtocol.mP2)]) =
+            some 0) ∧
+        (↑(ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4
+                      ObeliskPairing.Majorana.Majorana.C4).fst :
+                Rat) /
+              (↑(ObeliskPairing.Majorana.Majorana.ovl 4 ObeliskPairing.Majorana.Majorana.A4
+                      ObeliskPairing.Majorana.Majorana.A4).fst :
+                Rat) =
+            1 / 2 ∧
+          ObeliskV6.Bridges.AdaptiveMajorana.carrierStep4 ObeliskV6.Bridges.AdaptiveMajorana.Action4.braidSwap false
+              (ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ObeliskPairing.Majorana.Majorana.A4) =
+            ObeliskV6.Bridges.AdaptiveMajorana.scaleC 2
+              (ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ObeliskPairing.Majorana.Majorana.C4)
   ```
 
 ## Analysis

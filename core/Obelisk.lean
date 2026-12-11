@@ -457,3 +457,5 @@ import ObeliskV6.Bridges.MirrorLabellingForced
 import ObeliskV6.Bridges.RemainingAuditForced
 import ObeliskV6.Bridges.KramersWannierSeamsN
 import ObeliskV6.Bridges.RelationalCoordinateN
+import ObeliskV6.Bridges.MirrorFluxMajoranaJoin
+import ObeliskV6.Bridges.PairingAdaptiveProtocol
