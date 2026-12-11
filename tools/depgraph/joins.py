@@ -16,11 +16,14 @@ Definitions (deterministic):
                 outside Obelisk.Readings) and the sandwich side (ObeliskV6.Sums, .Cocycles,
                 .Forms, .Fusion, .Tables).
 Usage:
-  python3 joins.py decls.jsonl [--json out.json]
-  python3 joins.py decls.jsonl --full-coverage [--json out.json]
+  python3 joins.py [decls.jsonl] [--json out.json]
+  python3 joins.py [decls.jsonl] --full-coverage [--json out.json]
   python3 joins.py --check-coverage [repo_root] [--json out.json]
 """
-import json, pathlib, sys
+import collections, json, pathlib, re, sys
+
+DEFAULT_DECLS = pathlib.Path(__file__).resolve().parent.parent.parent / '.lake' / 'depgraph' / 'decls.jsonl'
+IMPORT_RE = re.compile(r'^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.«»]+)', re.M)
 
 AREAS = [
  ('Sandwich boundary (Q8 x Z/2, 2-category, swap)', ['ObeliskV6.Bridges.Quaternion', 'ObeliskV6.Bridges.BoundaryTwoCategory', 'ObeliskV6.Bridges.Swap', 'ObeliskV6.Bridges.OmegaExtension', 'ObeliskV6.Bridges.KummerAnomaly']),
@@ -83,22 +86,23 @@ def full_area_of(m):
                     best.append(j)
     return best
 
-def _live_modules(repo_root=None):
+def _live_module_map(repo_root=None):
     root = pathlib.Path(__file__).resolve().parent.parent.parent
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
     from tools.obelisk import config
+    from tools.obelisk.source import strip
     repo = pathlib.Path(repo_root).resolve() if repo_root else config.REPO
     core = repo / config.CORE_DIR
     rel = lambda f: f.relative_to(repo).as_posix()
-    mods = []
+    mod_files = {}
     base_dir = core / config.BASE_LIB
     if base_dir.is_dir():
         for f in sorted(base_dir.rglob('*.lean')):
             if f.is_file():
                 m = config.module_of(rel(f))
                 if m != config.BASE_LIB and config.source_of(m) == rel(f):
-                    mods.append(m)
+                    mod_files[m] = f
     for folder in (core / config.LAYERED_LIB, repo / config.LAYERED_LIB):
         if not folder.is_dir():
             continue
@@ -106,8 +110,16 @@ def _live_modules(repo_root=None):
             if f.is_file():
                 m = config.module_of(rel(f))
                 if config.area_of(m) is not None and config.source_of(m) == rel(f):
-                    mods.append(m)
-    return mods
+                    mod_files[m] = f
+    all_mods = set(mod_files)
+    imports = {}
+    for m, f in sorted(mod_files.items()):
+        cleaned = strip(f.read_text(encoding='utf-8'))
+        imports[m] = sorted({imp for imp in IMPORT_RE.findall(cleaned) if imp in all_mods and imp != m})
+    return imports
+
+def _live_modules(repo_root=None):
+    return sorted(_live_module_map(repo_root))
 
 def check_coverage(repo_root=None, json_out=None):
     mods = _live_modules(repo_root)
@@ -148,9 +160,72 @@ def main():
     full_cov = '--full-coverage' in args
     if full_cov:
         args = [a for a in args if a != '--full-coverage']
-    src = args[0]
+    src = pathlib.Path(args[0]) if args else DEFAULT_DECLS
     areas = FULL_AREAS if full_cov else AREAS
     mapper = full_area_of if full_cov else area_of
+    k = len(areas)
+    total = k * (k - 1) // 2
+
+    live_imp_info = None
+    if full_cov:
+        mod_imports = _live_module_map()
+        live_area_mods = [set() for _ in range(k)]
+        live_uncat = []
+        mod_own = {}
+        for m in sorted(mod_imports):
+            js = mapper(m)
+            mod_own[m] = js
+            if not js:
+                live_uncat.append(m)
+            for j in js:
+                live_area_mods[j].add(m)
+        memo = {}
+        def anc(m):
+            if m in memo:
+                return memo[m]
+            vis = {m}
+            memo[m] = vis
+            for imp in mod_imports[m]:
+                vis |= anc(imp)
+            return vis
+        direct_cross_imports = 0
+        imp_reach = {}
+        for m, imps in sorted(mod_imports.items()):
+            am = set(mod_own[m])
+            for imp in imps:
+                if set(mod_own[imp]) - am:
+                    direct_cross_imports += 1
+            mask = 0
+            for x in anc(m):
+                for j in mod_own[x]:
+                    mask |= 1 << j
+            imp_reach[m] = mask
+        imp_wit = {}
+        for m, r in sorted(imp_reach.items()):
+            js = [j for j in range(k) if r >> j & 1]
+            for a in js:
+                for b in js:
+                    if a < b and ((a, b) not in imp_wit or bin(r).count('1') < bin(imp_reach[imp_wit[(a, b)]]).count('1')):
+                        imp_wit[(a, b)] = m
+        pct = (100.0 * (len(mod_imports) - len(live_uncat)) / len(mod_imports)) if mod_imports else 100.0
+        print(f'live modules {len(mod_imports)}, categorized {len(mod_imports) - len(live_uncat)} ({pct:.1f}%), uncategorized {len(live_uncat)}')
+        for j, (name, _) in enumerate(areas):
+            print(f'  [{j+1:2d}] {name}: {len(live_area_mods[j])} modules')
+        for m in live_uncat:
+            print(f'  UNCATEGORIZED {m}')
+        print(f'cross-area direct module imports {direct_cross_imports}; import-closure area pairs joined {len(imp_wit)} of {total}; missing {total - len(imp_wit)}')
+        live_imp_info = (mod_imports, live_area_mods, live_uncat, direct_cross_imports, imp_wit)
+        if not src.is_file():
+            if json_out:
+                json.dump({
+                    'live_modules': len(mod_imports),
+                    'uncategorized': live_uncat,
+                    'area_modules': {areas[j][0]: len(live_area_mods[j]) for j in range(k)},
+                    'cross_area_direct_imports': direct_cross_imports,
+                    'import_joined': {f'{a+1}-{b+1}': imp_wit[(a, b)] for (a, b) in sorted(imp_wit)},
+                }, open(json_out, 'w'), indent=1)
+            sys.exit(2 if live_uncat else 0)
+
     D = [json.loads(l) for l in open(src)]
     idx = {d['n']: i for i, d in enumerate(D)}
     n = len(D)
@@ -166,7 +241,6 @@ def main():
             if x is None: stack.pop(); st[u] = 2; order.append(u)
             elif st[x] == 0: st[x] = 1; stack.append((x, iter(ty[x] + pf[x])))
             elif st[x] == 1: sys.exit('cycle at ' + D[x]['n'])
-    k = len(areas)
     own = [mapper(d['m']) for d in D]
     reach = [0] * n                              # bitmask of areas each declaration depends on
     SIDE = {'invariants': 1, 'sandwich': 2}
@@ -192,18 +266,6 @@ def main():
             for b in js:
                 if a < b and ((a, b) not in wit or bin(r).count('1') < bin(reach[wit[(a, b)]]).count('1')):
                     wit[(a, b)] = u
-    total = k * (k - 1) // 2
-    if full_cov:
-        area_mods = [set() for _ in range(k)]
-        uncategorized = set()
-        for d, js in zip(D, own):
-            if not js:
-                uncategorized.add(d['m'])
-            for j in js:
-                area_mods[j].add(d['m'])
-        print(f'uncategorized {len(uncategorized)}')
-        for j, (name, _) in enumerate(areas):
-            print(f'  [{j+1:2d}] {name}: {len(area_mods[j])} modules')
     print(f'declarations {n}, theorems {sum(x == "theorem" for x in kind)}, formal joins {joins}')
     print(f'area pairs joined {len(wit)} of {total}; missing {total - len(wit)}')
     for a in range(k):
@@ -215,9 +277,15 @@ def main():
     if json_out:
         payload = {'declarations': n, 'formal_joins': joins, 'joined': {f'{a+1}-{b+1}': D[u]['n'] for (a, b), u in wit.items()},
                    'missing': [f'{a+1}-{b+1}' for a in range(k) for b in range(a + 1, k) if (a, b) not in wit]}
-        if full_cov:
-            payload['uncategorized'] = sorted(uncategorized)
-            payload['area_modules'] = {areas[j][0]: len(area_mods[j]) for j in range(k)}
+        if full_cov and live_imp_info is not None:
+            mod_imports, live_area_mods, live_uncat, direct_cross_imports, imp_wit = live_imp_info
+            payload['live_modules'] = len(mod_imports)
+            payload['uncategorized'] = live_uncat
+            payload['area_modules'] = {areas[j][0]: len(live_area_mods[j]) for j in range(k)}
+            payload['cross_area_direct_imports'] = direct_cross_imports
+            payload['import_joined'] = {f'{a+1}-{b+1}': imp_wit[(a, b)] for (a, b) in sorted(imp_wit)}
         json.dump(payload, open(json_out, 'w'), indent=1)
+    if full_cov and live_imp_info is not None and live_imp_info[2]:
+        sys.exit(2)
 
 main()

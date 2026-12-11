@@ -477,6 +477,7 @@ Guardrails/ObeliskV6/Analysis/TunnellingHolonomy.lean	Guardrails.lean
 Guardrails/ObeliskV6/Analysis/TunnellingHolonomy.lean	ObeliskV6/Analysis/TunnellingHolonomy.lean
 Guardrails/Smoke/Wick.lean	Guardrails.lean
 OPEN.md	AGENTS.md
+OPEN.md	Guardrails/ObeliskV6/Analysis
 OPEN.md	README.md
 OPEN.md	WALL.md
 OPEN.md	archive/ObeliskArchive/V1
@@ -1311,6 +1312,8 @@ core/Guardrails/ObeliskV6/Bridges/QuaternionDomainWall.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/QuaternionDomainWall.lean	core/ObeliskV6/Bridges/QuaternionDomainWall.lean
 core/Guardrails/ObeliskV6/Bridges/QuaternionFieldAnomaly.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/QuaternionFieldAnomaly.lean	core/ObeliskV6/Bridges/QuaternionFieldAnomaly.lean
+core/Guardrails/ObeliskV6/Bridges/QuaternionFieldDictionaryJoin.lean	Guardrails.lean
+core/Guardrails/ObeliskV6/Bridges/QuaternionFieldDictionaryJoin.lean	core/ObeliskV6/Bridges/QuaternionFieldDictionaryJoin.lean
 core/Guardrails/ObeliskV6/Bridges/QuaternionFiveClass.lean	Guardrails.lean
 core/Guardrails/ObeliskV6/Bridges/QuaternionFiveClass.lean	core/ObeliskV6/Bridges/QuaternionFiveClass.lean
 core/Guardrails/ObeliskV6/Bridges/QuaternionFourClass.lean	Guardrails.lean

@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 10519 theorems, 5507 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 10547 theorems, 5510 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 318 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2327 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4345 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4373 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2259 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -46394,6 +46394,221 @@ Definitions locked: `s`, `sym`, `sy`.
                 ObeliskV6.Bridges.QuaternionClass.δ2 ObeliskV6.Bridges.QuaternionClass.mul
                   ObeliskV6.Bridges.QuaternionClass.one η g h k =
               (↑m : Rat)
+  ```
+
+### ObeliskV6.Bridges.QuaternionFieldDictionaryJoin
+`core/ObeliskV6/Bridges/QuaternionFieldDictionaryJoin.lean`
+Definitions locked: `SameSq`, `embedForced`, `unembedForced`.
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.f11_four_ne_zero` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.f11_four_ne_zero : 4 ≠ 0
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.f11_neg_one_eq_two_four_sq` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.f11_neg_one_eq_two_four_sq : -1 = 2 * 4 * 4
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.f11_two_eq_neg_one_eight_sq` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.f11_two_eq_neg_one_eight_sq : 2 = -1 * 8 * 8
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.f11_same_auto_roots` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.f11_same_auto_roots :
+    List.filter (fun (s : Fin 11) => -1 == 2 * (s * s)) (List.finRange 11) = [4, 7]
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.f11_dictionary_witness` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.f11_dictionary_witness :
+    4 ≠ 0 ∧
+      -1 = 2 * 4 * 4 ∧
+        2 = -1 * 8 * 8 ∧
+          ObeliskV6.Cited.QuaternionEmbedding.classSign ObeliskV6.Cited.QuaternionEmbedding.obstruction = 1 ∧
+            ∀ (g h k : ObeliskV6.Bridges.QuaternionClass.Q),
+              (ObeliskV6.Bridges.QuaternionClass.c3 g h k + ObeliskV6.Bridges.QuaternionFieldAnomaly.sym g h k +
+                          ObeliskV6.Bridges.QuaternionFieldAnomaly.sy h k +
+                        ObeliskV6.Bridges.QuaternionFieldAnomaly.sy (ObeliskV6.Bridges.QuaternionClass.mul g h) k +
+                      ObeliskV6.Bridges.QuaternionFieldAnomaly.sy g (ObeliskV6.Bridges.QuaternionClass.mul h k) +
+                    ObeliskV6.Bridges.QuaternionFieldAnomaly.sy g h) %
+                  2 =
+                0
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.sameSq_refl` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.sameSq_refl {F : Type} [Lean.Grind.Field F] {a : F} (ha : a ≠ 0) :
+    ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq a a
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.sameSq_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.sameSq_symm {F : Type} [Lean.Grind.Field F] {a b : F}
+    (h : ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq a b) :
+    ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq b a
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.sameSq_trans` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.sameSq_trans {F : Type} [Lean.Grind.Field F] {a b c : F}
+    (h1 : ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq a b)
+    (h2 : ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq b c) :
+    ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq a c
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.sameSq_iff_mul_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.sameSq_iff_mul_square {F : Type} [Lean.Grind.Field F] {a b : F}
+    (ha : a ≠ 0) (hb : b ≠ 0) :
+    ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq a b ↔ ObeliskV6.Forms.SquareClass.IsSquare (a * b)
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.ofNat_expand` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.ofNat_expand {F : Type} [Lean.Grind.Field F] :
+    2 = 1 + 1 ∧ 3 = 2 + 1 ∧ 4 = 3 + 1 ∧ 8 = 4 + 4 ∧ 11 = 8 + 3
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_four_mul_three_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_four_mul_three_one {F : Type} [Lean.Grind.Field F]
+    (h11 : 11 = 0) : 4 * (3 * 1) = 1
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_four_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_four_ne_zero {F : Type} [Lean.Grind.Field F] (h11 : 11 = 0) :
+    4 ≠ 0
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_three_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_three_ne_zero {F : Type} [Lean.Grind.Field F] (h11 : 11 = 0) :
+    3 ≠ 0
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_two_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_two_ne_zero {F : Type} [Lean.Grind.Field F] (h11 : 11 = 0) :
+    2 ≠ 0
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_eight_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_eight_ne_zero {F : Type} [Lean.Grind.Field F] (h11 : 11 = 0) :
+    8 ≠ 0
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_neg_one_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_neg_one_ne_zero {F : Type} [Lean.Grind.Field F] : -1 ≠ 0
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_neg_one_eq_two_four_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_neg_one_eq_two_four_sq {F : Type} [Lean.Grind.Field F]
+    (h11 : 11 = 0) : -1 = 2 * 4 * 4
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_neg_one_eq_two_mul_four_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_neg_one_eq_two_mul_four_sq {F : Type} [Lean.Grind.Field F]
+    (h11 : 11 = 0) : -1 = 2 * (4 * 4)
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_two_eq_neg_one_mul_eight_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_two_eq_neg_one_mul_eight_sq {F : Type} [Lean.Grind.Field F]
+    (h11 : 11 = 0) : 2 = -1 * (8 * 8)
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_same_auto_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_same_auto_four {F : Type} [Lean.Grind.Field F] (h11 : 11 = 0) :
+    ObeliskV6.Bridges.DictionaryForced.mul2 (0, 4) (0, 4) = (-1, 0) ∧
+      ObeliskV6.Bridges.DictionaryForced.flip2 (0, 4) = (0, -4)
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_two_sameSq_neg_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_two_sameSq_neg_one {F : Type} [Lean.Grind.Field F]
+    (h11 : 11 = 0) :
+    ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq (-1) 2 ∧
+      ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq 2 (-1)
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_embedForced_left_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_embedForced_left_inv {F : Type} [Lean.Grind.Field F]
+    (h11 : 11 = 0) (v : ObeliskV6.Bridges.DictionaryForced.Biquad F) :
+    ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.unembedForced
+        (ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced v) =
+      v
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_embedForced_right_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_embedForced_right_inv {F : Type} [Lean.Grind.Field F]
+    (h11 : 11 = 0) (v : ObeliskV6.Bridges.DictionaryForced.Biquad F) :
+    ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced
+        (ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.unembedForced v) =
+      v
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_embedForced_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_embedForced_mul {F : Type} [Lean.Grind.Field F] (h11 : 11 = 0)
+    (p : F) (x y : ObeliskV6.Bridges.DictionaryForced.Biquad F) :
+    ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced (ObeliskV6.Bridges.DictionaryForced.mul p (-1) x y) =
+      ObeliskV6.Bridges.DictionaryForced.mul p 2 (ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced x)
+        (ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced y)
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_embedForced_act` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_embedForced_act {F : Type} [Lean.Grind.Field F] (ε δ : Bool)
+    (v : ObeliskV6.Bridges.DictionaryForced.Biquad F) :
+    ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced (ObeliskV6.Bridges.DictionaryForced.act ε δ v) =
+      ObeliskV6.Bridges.DictionaryForced.act ε δ (ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced v)
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_dictionary_coincides` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.char11_dictionary_coincides {F : Type} [Lean.Grind.Field F]
+    (h11 : 11 = 0) (t : F) :
+    4 ≠ 0 ∧
+      -1 = 2 * 4 * 4 ∧
+        ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq 2 (-1) ∧
+          ObeliskV6.Bridges.DictionaryForced.mul2 (0, 4) (0, 4) = (-1, 0) ∧
+            ObeliskV6.Bridges.DictionaryForced.flip2 (0, 4) = (0, -4) ∧
+              (∀ (x y : ObeliskV6.Bridges.DictionaryForced.Biquad F),
+                  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced
+                      (ObeliskV6.Bridges.DictionaryForced.mul t (-1) x y) =
+                    ObeliskV6.Bridges.DictionaryForced.mul t 2
+                      (ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced x)
+                      (ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced y)) ∧
+                (∀ (ε δ : Bool) (v : ObeliskV6.Bridges.DictionaryForced.Biquad F),
+                    ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced
+                        (ObeliskV6.Bridges.DictionaryForced.act ε δ v) =
+                      ObeliskV6.Bridges.DictionaryForced.act ε δ
+                        (ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.embedForced v)) ∧
+                  ObeliskV6.Cited.QuaternionEmbedding.classSign ObeliskV6.Cited.QuaternionEmbedding.obstruction = 1
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.rat_not_sameSq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.rat_not_sameSq :
+    ¬ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq (-1) 2 ∧
+      ¬ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.SameSq 2 (-1)
+  ```
+- `ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.rat_no_mul2_neg_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFieldDictionaryJoin.rat_no_mul2_neg_one :
+    ¬∃ (s : Rat), ObeliskV6.Bridges.DictionaryForced.mul2 (0, s) (0, s) = (-1, 0)
   ```
 
 ### ObeliskV6.Bridges.QuaternionPartitionFunction

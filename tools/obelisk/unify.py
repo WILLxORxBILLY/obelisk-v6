@@ -288,7 +288,8 @@ def check_into(repo, bad):
     new_dup_helpers = [m for m in dup_helpers if m not in hbase]
     for m in new_dup_helpers:
         bad.append(f"{m} ({config.source_of(m)}): Bridges module defines file-local `def det` or "
-                   f"`def tr`; import a shared helper instead")
+                   f"`def tr` (not in dup_helpers.baseline); import `Forms.HarmonicQuadruple` / "
+                   f"`Forms.Traceless` / `Forms.LocalAlgebra` instead")
 
     return (f"unify: {len(main_comp)}/{len(all_mods)} modules on the main spine "
             f"({len(islands)} legacy islands, {len(new_islands)} new; "

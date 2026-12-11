@@ -521,6 +521,7 @@ import Guardrails.ObeliskV6.Bridges.QuaternionBoundaries
 import Guardrails.ObeliskV6.Bridges.QuaternionClass
 import Guardrails.ObeliskV6.Bridges.QuaternionDomainWall
 import Guardrails.ObeliskV6.Bridges.QuaternionFieldAnomaly
+import Guardrails.ObeliskV6.Bridges.QuaternionFieldDictionaryJoin
 import Guardrails.ObeliskV6.Bridges.QuaternionFiveClass
 import Guardrails.ObeliskV6.Bridges.QuaternionFourClass
 import Guardrails.ObeliskV6.Bridges.QuaternionPartitionFunction

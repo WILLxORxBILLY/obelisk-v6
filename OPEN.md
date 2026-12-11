@@ -158,11 +158,14 @@ the forced-or-chosen audit** are proved (`DictionaryForced`, `Games.CHSHDefect`,
 `MirrorLabellingForced`, `RemainingAuditForced`).
 
 ## Between the invariants and the cited mathematics
-- No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion
-  ring) with an object of `Obelisk/` without a declared choice. In `ObeliskV6.Bridges`, under
-  `core/ObeliskV6/Bridges/`, the modules that import both an invariants module
-  (`Obelisk.*`) and a sandwich module (`ObeliskV6.*` outside `Bridges`) form the two-side joins;
-  every module under `ObeliskV6.Bridges` now states its choice or forcing in its header. The joins work under
+- Across the two live packages (`667+` live modules on the single connected spine of
+  `Obelisk.Primitives`, with `0` disconnected islands), no theorem identifies an object of
+  `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion ring) with an object of `Obelisk/`
+  without a declared choice. In `ObeliskV6.Bridges`, under `core/ObeliskV6/Bridges/` (`226+`
+  modules, every one stating its choice or forcing in its header), `28` modules directly import
+  both an invariants module (`Obelisk.*`) and a sandwich module (`ObeliskV6.*` outside `Bridges`),
+  and `159+` modules transitively join `Obelisk.*` to the sandwich layers (`Sums` through `Cited`).
+  The joins work under
   stated choices or cited hypotheses, for example `Bridges.Meridian` (a grid of levels on one
   meridian), `Bridges.CellKernel` (missing squares on that grid), `Bridges.Exchange` (a labelling of
   grid points by `ℤ/n ⊕ ℤ/n`), `Bridges.IsingExchange` (taking `Cited.ENO.GradeOneClass`), and
@@ -2040,11 +2043,11 @@ compared there).
   `swap_partition.py`: the even order-4 classes 6 → 0); the full kernel of H⁴(Gt) → H⁴(G₊) is not
   computed, so Z = 19 is proved only on the explicit span.
 
-## Held back from the final pass (11 Dec): fixed on branch `repair4`, not landed
+## Repaired and landed from branch `repair4` (11 Dec): guarded on `main`
 
-`Analysis.Junction.QuaternionMarks` and `Analysis.Projective.{CrossRatio, Incidence, SharedPort}` each
-compile on their own on branch `repair4`, using only the three standard axioms. **Next:** land the four
-with `python3 -m tools.obelisk land`, then push.
+`Analysis.Junction.QuaternionMarks` and `Analysis.Projective.{CrossRatio, Incidence, SharedPort}` are
+now landed and guarded on `main` (`Guardrails/ObeliskV6/Analysis/`), kernel-checked using only the
+three standard axioms.
 - QuaternionMarks: the old lemma `involutions` ("p is the only involution of the junction group") was
   false; `decide` refutes it. The junction group has seven involutions. The replacement
   `q8_central_involution` is a kernel check over all 32³ triples: a copy of Q₈ in the junction group has no
