@@ -54,14 +54,18 @@ Restatements, not results: with `√R = tanh(η/2)`, `T = sech²(η/2)` and `R/T
 pure all along, like `OneBitBarrier.coherent_path`. Its angle `θ = arcsin(tanh(η/2))` (the
 Gudermannian of `η/2`) has `cos² θ = T` (`coherent_angle`).
 
-**Prior work.** That lossless transfer matrices form `SU(1,1) ≅ SO(2,1)`, with transmission and
-reflection the parameters of a Lorentz transformation: Monzón, Sánchez-Soto et al., "Lossless
-multilayers and Lorentz transformations: more than an analogy", Opt. Commun. (1999). The trace
-criterion sorting transfer matrices into elliptic, parabolic and hyperbolic, with the action on the
-unit disk: Sánchez-Soto, Monzón, Barriuso, Cariñena, "The transfer matrix: a geometrical
-perspective", Phys. Rep. (2012). The Chebyshev law for `N` periods is Abelès's. Added here: the
-trace criterion as the signature stratum of the step's own form, the band edge as the cone of
-`ρ − hω`, and the decay rate as the growth rate of the Hilbert distance from `ω`.
+**What is known and what is added.** This module is a join: classical scattering mathematics,
+read in the invariants' terms. Known: lossless transfer matrices form `SU(1,1) ≅ SO(2,1)`, with
+transmission and reflection the parameters of a Lorentz transformation, and they act on the unit
+disk (Monzón, Sánchez-Soto et al., "Lossless multilayers and Lorentz transformations: more than an
+analogy", Opt. Commun. (1999)). The trace criterion sorting them into elliptic, parabolic and
+hyperbolic (Sánchez-Soto, Monzón, Barriuso, Cariñena, "The transfer matrix: a geometrical
+perspective", Phys. Rep. (2012)). The `N`-period law through Chebyshev polynomials (Abelès, 1950;
+Griffiths and Steinke, "Waves in locally periodic media", Am. J. Phys. 69 (2001)). The decay rate
+`2κ` per site in a gap is classical. Added here, the reading: the trace criterion as the signature
+stratum of the step's own form `Q_M = ω(·, M·)`; the barrier form as a positive multiple of a
+remainder `ρ − hω`, with the band edge on the cone `r = 1 − h`; and `η_N`, the Hilbert distance
+from `ω` of the `√R` state, as the quantity whose growth rate is the tunnelling exponent.
 -/
 
 namespace ObeliskV6.Analysis.Tunnelling
