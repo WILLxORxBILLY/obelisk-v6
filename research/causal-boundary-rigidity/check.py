@@ -1,5 +1,6 @@
 """Exact finite controls for the proofs in README.md. Run with python3 check.py."""
 from itertools import product
+from petersen import verify as check_petersen
 from sympy import I, Matrix, Rational, eye, zeros, kronecker_product, sqrt
 
 
@@ -105,3 +106,4 @@ if __name__ == '__main__':
     check_logical_subspaces()
     check_decoder()
     check_square()
+    check_petersen()
