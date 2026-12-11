@@ -62,9 +62,11 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   `ComplexChange.Port` are each “nonzero, and the bracket with `A · v` vanishes”.
   `class_iff_shared` and `complex_iff_shared`: on a rational matrix and a rational vector
   the three agree.
-* `SharesOne` over `ℚ` and over `GQ`. Candidate: one predicate over a field, with the
-  two existing definitions as instances. Missing: the field-generic statement and the
-  proof that both current definitions match it.
+* `Bridges.SharesOneField`. `SharesOne` over any field `F`: two traceless matrices have a
+  common port, and some port of the first is not fixed by the second. `sharedPort_iff` and
+  `complexChange_iff`: `SharedPort.SharesOne` over `ℚ` and `ComplexChange.SharesOne` over `GQ`
+  are instances. `complex_of_rational`: a rational pair sharing one port over `ℚ` shares one
+  over `ℚ(i)`.
 * The three Lagrangian notions. Candidate: `L` isotropic for `q` and equal to its
   orthogonal, with `Hyperbolic.lagrangians`, `ManyCells.lagrangians` and
   `LagrangianPorts.Lagrangian` as instances. Missing: one definition that specialises
@@ -1206,6 +1208,13 @@ Proved (`Obelisk/Readings/Games/`, core only):
   across all three cells every classical strategy loses exactly one question (`defect_iff_entangled`,
   `counts`); Mermin's game lives on one (`mermin_boundary`). The game value detects the boundary's
   entanglement.
+- `ObeliskV6/Bridges/Games/BoundaryCocycle` (**the classical defect as a class modulo local
+  cochains**): a classical strategy is a local cochain on the words; winning a boundary's game
+  is `β'|_L` being the coboundary of a local cochain. On three cells (`beta3_cocycle`,
+  `product_rule`), `local_split_iff` proves `β'|_L` splits locally exactly when the boundary
+  condenses a single-cell boson (20 of 30). On two cells, `two_cell_local` proves every one of
+  the six gapped boundaries splits `β` locally, so the two-cell obstruction is purely global
+  (`SquareCocycle.sign_product`).
 - **Theorem types for populations of agents, and where each stands.** Six kinds of statement a
   theory of interacting agents on the boundary should have, with the module that gives each:
   - *representation* (every law of a class arises from a boundary): `IsingBoundary.every_pairing`,

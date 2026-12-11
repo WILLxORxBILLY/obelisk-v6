@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7325 theorems, 4104 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7332 theorems, 4116 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2987 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2994 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 573 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1529 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -46110,6 +46110,87 @@ Definitions locked: `act`, `toClass`, `toComplex`.
   ```lean
   ObeliskV6.Bridges.ThreeSums.convolution_S_eq {α : Type} [Lean.Grind.CommRing α] (n : Nat) (f : Nat → α) :
     ObeliskV6.Fusion.Convolution.S n f = ObeliskV6.Sums.S n f
+  ```
+
+### ObeliskV6.Bridges.SharesOneField
+`core/ObeliskV6/Bridges/SharesOneField.lean`
+Definitions locked: `SharesOne`, `ofCT`.
+- `ObeliskV6.Bridges.SharesOneField.sharedPort_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SharesOneField.sharedPort_iff (A B : ObeliskV6.Forms.Traceless.Traceless) :
+    ObeliskV6.Forms.SharedPort.SharesOne A B ↔
+      ObeliskV6.Bridges.SharesOneField.SharesOne (ObeliskV6.Bridges.PortNotions.toClass A)
+        (ObeliskV6.Bridges.PortNotions.toClass B)
+  ```
+- `ObeliskV6.Bridges.SharesOneField.complexChange_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SharesOneField.complexChange_iff (A B : ObeliskV6.Forms.ComplexChange.CT) :
+    ObeliskV6.Forms.ComplexChange.SharesOne A B ↔
+      ObeliskV6.Bridges.SharesOneField.SharesOne (ObeliskV6.Bridges.SharesOneField.ofCT A)
+        (ObeliskV6.Bridges.SharesOneField.ofCT B)
+  ```
+- `ObeliskV6.Bridges.SharesOneField.complex_of_rational` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SharesOneField.complex_of_rational (A B : ObeliskV6.Forms.Traceless.Traceless)
+    (h : ObeliskV6.Forms.SharedPort.SharesOne A B) :
+    ObeliskV6.Forms.ComplexChange.SharesOne (ObeliskV6.Bridges.PortNotions.toComplex A)
+      (ObeliskV6.Bridges.PortNotions.toComplex B)
+  ```
+
+### ObeliskV6.Bridges.Games.BoundaryCocycle
+`core/ObeliskV6/Bridges/Games/BoundaryCocycle.lean`
+Definitions locked: `beta3`, `jParity`, `betaY`, `loc`, `splitsBy`, `ans2`, `letter2`, `loc2`, `nJ2`, `betaY2`.
+- `ObeliskV6.Bridges.Games.BoundaryCocycle.beta3_cocycle` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.BoundaryCocycle.beta3_cocycle :
+    ((List.range 64).all fun (v : Nat) =>
+        (List.range 64).all fun (w : Nat) =>
+          (List.range 64).all fun (u : Nat) =>
+            !(ObeliskV6.Bridges.Games.BoundaryCocycle.beta3 w u ^^
+                  ObeliskV6.Bridges.Games.BoundaryCocycle.beta3 (v ^^^ w) u ^^
+                (ObeliskV6.Bridges.Games.BoundaryCocycle.beta3 v (w ^^^ u) ^^
+                  ObeliskV6.Bridges.Games.BoundaryCocycle.beta3 v w))) =
+      true
+  ```
+- `ObeliskV6.Bridges.Games.BoundaryCocycle.product_rule` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.BoundaryCocycle.product_rule :
+    (ObeliskV6.Bridges.Games.ThreeCellBoundaries.boundaries.all fun (B : List Nat × List Int × List Int) =>
+        B.fst.all fun (v : Nat) =>
+          B.fst.all fun (w : Nat) =>
+            ObeliskV6.Bridges.ManyCells.mmul (ObeliskV6.Bridges.Games.ThreeCellBoundaries.W3 v)
+                (ObeliskV6.Bridges.Games.ThreeCellBoundaries.W3 w) ==
+              ObeliskV6.Bridges.ManyCells.smulM
+                (if ObeliskV6.Bridges.Games.BoundaryCocycle.beta3 v w = true then -1 else 1)
+                (ObeliskV6.Bridges.Games.ThreeCellBoundaries.W3 (v ^^^ w))) =
+      true
+  ```
+- `ObeliskV6.Bridges.Games.BoundaryCocycle.local_split_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.BoundaryCocycle.local_split_iff :
+    (ObeliskV6.Bridges.Games.ThreeCellBoundaries.boundaries.all fun (B : List Nat × List Int × List Int) =>
+        (List.range 512).any (ObeliskV6.Bridges.Games.BoundaryCocycle.splitsBy B.fst) ==
+          !ObeliskV6.Bridges.Games.ThreeCellBoundaries.entangled3 B.fst) =
+      true
+  ```
+- `ObeliskV6.Bridges.Games.BoundaryCocycle.two_cell_local` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.BoundaryCocycle.two_cell_local :
+    (ObeliskV6.Bridges.Games.LagrangianSquare.bosonic.all fun (L : List Nat) =>
+        (List.range 64).any fun (s : Nat) =>
+          L.all fun (v : Nat) =>
+            L.all fun (w : Nat) =>
+              ObeliskV6.Bridges.Games.BoundaryCocycle.betaY2 v w ==
+                (ObeliskV6.Bridges.Games.BoundaryCocycle.loc2 s v ^^ ObeliskV6.Bridges.Games.BoundaryCocycle.loc2 s w ^^
+                  ObeliskV6.Bridges.Games.BoundaryCocycle.loc2 s (v ^^^ w))) =
+      true
   ```
 
 ## Analysis
