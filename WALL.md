@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5371 theorems, 3081 definitions locked, 27 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5531 theorems, 3166 definitions locked, 32 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 1941 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2040 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 773 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 834 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -23348,6 +23348,122 @@ Definitions locked: `Valid`, `mul4`, `kron`, `Zm`, `Xm`, `Im`, `anti4`, `all4`.
             ObeliskV6.Forms.GramCompletion.kron ObeliskV6.Forms.GramCompletion.Im ObeliskV6.Forms.GramCompletion.Zm 1 1
   ```
 
+### ObeliskV6.Forms.QubitPortBound
+`core/ObeliskV6/Forms/QubitPortBound.lean`
+Definitions locked: `Q4`, `dot`, `det3`, `cross`.
+- `ObeliskV6.Forms.QubitPortBound.sq_nn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.sq_nn (x : Rat) : 0 ≤ x * x
+  ```
+- `ObeliskV6.Forms.QubitPortBound.pair_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.pair_bound (g c x y : Rat) (h1 : -c ≤ g) (h2 : g ≤ c) :
+    -(c * (x * x + y * y)) ≤ 2 * g * x * y
+  ```
+- `ObeliskV6.Forms.QubitPortBound.dominance` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.dominance (g : Nat → Nat → Rat) (c : Rat) (x : Nat → Rat)
+    (hg : ∀ (i j : Nat), -c ≤ g i j ∧ g i j ≤ c) :
+    (1 - 3 * c) * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + x 3 * x 3) ≤ ObeliskV6.Forms.QubitPortBound.Q4 g x
+  ```
+- `ObeliskV6.Forms.QubitPortBound.posdef` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.posdef (g : Nat → Nat → Rat) (c : Rat) (hc : c < 1 / 3)
+    (hg : ∀ (i j : Nat), -c ≤ g i j ∧ g i j ≤ c) (x : Nat → Rat) (hx : x 0 ≠ 0 ∨ x 1 ≠ 0 ∨ x 2 ≠ 0 ∨ x 3 ≠ 0) :
+    0 < ObeliskV6.Forms.QubitPortBound.Q4 g x
+  ```
+- `ObeliskV6.Forms.QubitPortBound.tetrahedron` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.tetrahedron (x : Nat → Rat) :
+    ObeliskV6.Forms.QubitPortBound.Q4 (fun (x x_1 : Nat) => -1 / 3) x =
+        4 / 3 * (x 0 * x 0 + x 1 * x 1 + x 2 * x 2 + x 3 * x 3) -
+          1 / 3 * ((x 0 + x 1 + x 2 + x 3) * (x 0 + x 1 + x 2 + x 3)) ∧
+      (ObeliskV6.Forms.QubitPortBound.Q4 (fun (x x_1 : Nat) => -1 / 3) fun (x : Nat) => 1) = 0
+  ```
+- `ObeliskV6.Forms.QubitPortBound.tetrahedron_psd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.tetrahedron_psd (x : Nat → Rat) :
+    0 ≤ ObeliskV6.Forms.QubitPortBound.Q4 (fun (x x_1 : Nat) => -1 / 3) x
+  ```
+- `ObeliskV6.Forms.QubitPortBound.gram_is_norm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.gram_is_norm (v : Nat → Nat → Rat)
+    (hu : ∀ (i : Nat), ObeliskV6.Forms.QubitPortBound.dot (v i) (v i) = 1) (x : Nat → Rat) :
+    ObeliskV6.Forms.QubitPortBound.Q4 (fun (i j : Nat) => ObeliskV6.Forms.QubitPortBound.dot (v i) (v j)) x =
+      ObeliskV6.Forms.QubitPortBound.dot (fun (k : Nat) => x 0 * v 0 k + x 1 * v 1 k + x 2 * v 2 k + x 3 * v 3 k)
+        fun (k : Nat) => x 0 * v 0 k + x 1 * v 1 k + x 2 * v 2 k + x 3 * v 3 k
+  ```
+- `ObeliskV6.Forms.QubitPortBound.cofactor_relation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.cofactor_relation (v : Nat → Nat → Rat) (k : Nat) (hk : k < 3) :
+    ObeliskV6.Forms.QubitPortBound.det3 (v 1) (v 2) (v 3) * v 0 k -
+            ObeliskV6.Forms.QubitPortBound.det3 (v 0) (v 2) (v 3) * v 1 k +
+          ObeliskV6.Forms.QubitPortBound.det3 (v 0) (v 1) (v 3) * v 2 k -
+        ObeliskV6.Forms.QubitPortBound.det3 (v 0) (v 1) (v 2) * v 3 k =
+      0
+  ```
+- `ObeliskV6.Forms.QubitPortBound.expand` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.expand (u v w : Nat → Rat) (k : Nat) (hk : k < 3) :
+    ObeliskV6.Forms.QubitPortBound.dot (ObeliskV6.Forms.QubitPortBound.cross u v)
+          (ObeliskV6.Forms.QubitPortBound.cross u v) *
+        w k =
+      ObeliskV6.Forms.QubitPortBound.dot (ObeliskV6.Forms.QubitPortBound.cross w v)
+              (ObeliskV6.Forms.QubitPortBound.cross u v) *
+            u k +
+          ObeliskV6.Forms.QubitPortBound.dot (ObeliskV6.Forms.QubitPortBound.cross u w)
+              (ObeliskV6.Forms.QubitPortBound.cross u v) *
+            v k +
+        ObeliskV6.Forms.QubitPortBound.dot w (ObeliskV6.Forms.QubitPortBound.cross u v) *
+          ObeliskV6.Forms.QubitPortBound.cross u v k
+  ```
+- `ObeliskV6.Forms.QubitPortBound.bac_cab` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.bac_cab (u v : Nat → Rat) (k : Nat) (hk : k < 3) :
+    ObeliskV6.Forms.QubitPortBound.cross u (ObeliskV6.Forms.QubitPortBound.cross v u) k =
+      ObeliskV6.Forms.QubitPortBound.dot u u * v k - ObeliskV6.Forms.QubitPortBound.dot u v * u k
+  ```
+- `ObeliskV6.Forms.QubitPortBound.det_is_dot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.det_is_dot (u v w : Nat → Rat) :
+    ObeliskV6.Forms.QubitPortBound.det3 u v w =
+      ObeliskV6.Forms.QubitPortBound.dot w (ObeliskV6.Forms.QubitPortBound.cross u v)
+  ```
+- `ObeliskV6.Forms.QubitPortBound.norm_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.norm_zero (u : Nat → Rat) (h : ObeliskV6.Forms.QubitPortBound.dot u u = 0) (k : Nat)
+    (hk : k < 3) : u k = 0
+  ```
+- `ObeliskV6.Forms.QubitPortBound.four_dependent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.four_dependent (v : Nat → Nat → Rat)
+    (hu : ∀ (i : Nat), ObeliskV6.Forms.QubitPortBound.dot (v i) (v i) = 1) :
+    ∃ (x : Nat → Rat),
+      (x 0 ≠ 0 ∨ x 1 ≠ 0 ∨ x 2 ≠ 0 ∨ x 3 ≠ 0) ∧
+        ∀ (k : Nat), k < 3 → x 0 * v 0 k + x 1 * v 1 k + x 2 * v 2 k + x 3 * v 3 k = 0
+  ```
+- `ObeliskV6.Forms.QubitPortBound.one_qubit_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.QubitPortBound.one_qubit_bound (v : Nat → Nat → Rat)
+    (hu : ∀ (i : Nat), ObeliskV6.Forms.QubitPortBound.dot (v i) (v i) = 1) (c : Rat) (hc : c < 1 / 3) :
+    ¬∀ (i j : Nat),
+        i ≠ j → -c ≤ ObeliskV6.Forms.QubitPortBound.dot (v i) (v j) ∧ ObeliskV6.Forms.QubitPortBound.dot (v i) (v j) ≤ c
+  ```
+
 ## Fusion
 
 ### Fusion: the Ising fusion ring (Lemma 3, parts 1–3)
@@ -24737,6 +24853,14 @@ Definitions locked: `TYGroupData`, `Hl`, `conj`, `conjH`, `evens`, `odds`, `clos
 ### ObeliskV6.Cited.CausalFermion
 `core/ObeliskV6/Cited/CausalFermion.lean`
 Definitions locked: `lagrangian`, `Spacelike`, `Timelike`, `Lightlike`.
+
+### ObeliskV6.Cited.PointedMorita
+`core/ObeliskV6/Cited/PointedMorita.lean`
+Definitions locked: `cob3`, `TrivialOn`, `PointedMoritaCriterion`.
+
+### ObeliskV6.Cited.DijkgraafWitten
+`core/ObeliskV6/Cited/DijkgraafWitten.lean`
+Definitions locked: `TrivialOn`, `IsSubgroup`, `ModuleCategories`, `cgrBeta`.
 
 ## Bridges
 
@@ -34711,7 +34835,7 @@ Definitions locked: `isum`, `nsum`, `sgn`, `wt`.
 
 ### ObeliskV6.Bridges.Games.TwoPortGluing
 `core/ObeliskV6/Bridges/Games/TwoPortGluing.lean`
-Definitions locked: `rank`, `sg`, `law`, `oplus`, `dual`, `opRatio`, `specRatio`.
+Definitions locked: `rank`, `sg`, `law`, `oplus`, `dual`, `holo0`, `holoL`, `dualTriv`, `dualSign`.
 - `ObeliskV6.Bridges.Games.TwoPortGluing.glue_rank` (axioms: propext, Quot.sound)
 
   ```lean
@@ -34800,30 +34924,40 @@ Definitions locked: `rank`, `sg`, `law`, `oplus`, `dual`, `opRatio`, `specRatio`
     ObeliskV6.Bridges.Games.TwoPortGluing.dual (ObeliskV6.Bridges.Games.TwoPortGluing.oplus a b) =
       ObeliskV6.Bridges.Games.TwoPortGluing.dual a * ObeliskV6.Bridges.Games.TwoPortGluing.dual b
   ```
-- `ObeliskV6.Bridges.Games.TwoPortGluing.dual_selfdual_iff` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.Games.TwoPortGluing.holo_total` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.Games.TwoPortGluing.dual_selfdual_iff (c : Rat) (h : 0 < 1 + c) :
-    ObeliskV6.Bridges.Games.TwoPortGluing.dual c = c ↔ c * c + 2 * c = 1
+  ObeliskV6.Bridges.Games.TwoPortGluing.holo_total (cx cy : Rat) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy + ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy = 1
   ```
-- `ObeliskV6.Bridges.Games.TwoPortGluing.spec_from_op` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.Games.TwoPortGluing.holo_diff` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.Games.TwoPortGluing.spec_from_op (c : Rat) :
-    1 / ObeliskV6.Bridges.Games.TwoPortGluing.specRatio c = ObeliskV6.Bridges.Games.TwoPortGluing.opRatio c / 2
+  ObeliskV6.Bridges.Games.TwoPortGluing.holo_diff (cx cy : Rat) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy - ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy = cx * cy
   ```
-- `ObeliskV6.Bridges.Games.TwoPortGluing.split` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.Games.TwoPortGluing.dual_orthogonality` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.Games.TwoPortGluing.split (c : Rat) (h : 0 < 1 + c) :
-    ObeliskV6.Bridges.Games.TwoPortGluing.opRatio c * ObeliskV6.Bridges.Games.TwoPortGluing.specRatio c = 2
+  ObeliskV6.Bridges.Games.TwoPortGluing.dual_orthogonality (cx cy : Rat) (h : 0 < 1 + cx * cy) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.dualTriv cx cy =
+      (ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy + ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy) /
+        (2 * ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy)
   ```
-- `ObeliskV6.Bridges.Games.TwoPortGluing.balanced_iff` (axioms: propext, Classical.choice, Quot.sound)
+- `ObeliskV6.Bridges.Games.TwoPortGluing.maxima` (axioms: propext, Classical.choice, Quot.sound)
 
   ```lean
-  ObeliskV6.Bridges.Games.TwoPortGluing.balanced_iff (c : Rat) (h : 0 < 1 + c) :
-    ObeliskV6.Bridges.Games.TwoPortGluing.opRatio c = ObeliskV6.Bridges.Games.TwoPortGluing.specRatio c ↔
-      (1 + c) * (1 + c) = 2
+  ObeliskV6.Bridges.Games.TwoPortGluing.maxima (cx cy : Rat) (h0 : 0 ≤ cx * cy) (h1 : cx * cy ≤ 1) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.holoL cx cy ≤ ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy ∧
+      ObeliskV6.Bridges.Games.TwoPortGluing.dualSign cx cy ≤ ObeliskV6.Bridges.Games.TwoPortGluing.dualTriv cx cy
+  ```
+- `ObeliskV6.Bridges.Games.TwoPortGluing.one_bit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.TwoPortGluing.one_bit (cx cy : Rat) (h0 : 0 ≤ cx * cy) :
+    ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy * ObeliskV6.Bridges.Games.TwoPortGluing.dualTriv cx cy = 1 / 2 ∧
+      ObeliskV6.Bridges.Games.TwoPortGluing.holo0 cx cy = (1 + cx * cy) / 2 ∧
+        ObeliskV6.Bridges.Games.TwoPortGluing.dualTriv cx cy = 1 / (1 + cx * cy)
   ```
 
 ### ObeliskV6.Bridges.PortTransport
@@ -35653,6 +35787,820 @@ Definitions locked: `onPorts`.
         Obelisk.ExteriorField.bracket Obelisk.Distinctions.isPair.p Obelisk.Distinctions.isPair.q *
           Obelisk.ExteriorField.bracket Obelisk.Distinctions.bothPair.p Obelisk.Distinctions.bothPair.q ∧
       Obelisk.SharedPorts.Linked Obelisk.Distinctions.isPair Obelisk.Distinctions.bothPair
+  ```
+
+### ObeliskV6.Bridges.Information.MemoryInvariant
+`core/ObeliskV6/Bridges/Information/MemoryInvariant.lean`
+Definitions locked: `sub`, `add`, `neg`, `trace`, `shift`, `comm`, `sqc`, `inv`, `g`, `IsDuality`, `IsRankOneProj`, `t23`, `t13`, `pathA`, `pathB`.
+- `ObeliskV6.Bridges.Information.MemoryInvariant.comm_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.comm_sq (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    (ObeliskV6.Bridges.Information.MemoryInvariant.comm A B).mul
+        (ObeliskV6.Bridges.Information.MemoryInvariant.comm A B) =
+      { a := ObeliskV6.Bridges.Information.MemoryInvariant.sqc A B, b := 0, c := 0,
+        d := ObeliskV6.Bridges.Information.MemoryInvariant.sqc A B }
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.trace_comm_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.trace_comm_sq (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.trace
+        ((ObeliskV6.Bridges.Information.MemoryInvariant.comm A B).mul
+          (ObeliskV6.Bridges.Information.MemoryInvariant.comm A B)) =
+      2 * ObeliskV6.Bridges.Information.MemoryInvariant.sqc A B
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.inv_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.inv_eq (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.inv A B =
+      ObeliskV6.Bridges.Information.MemoryInvariant.sqc A B /
+        ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Bridges.Information.MemoryInvariant.sub B A)
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.sqc_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.sqc_eq (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (h : ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Bridges.Information.MemoryInvariant.sub B A) ≠ 0) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.sqc A B =
+      ObeliskV6.Bridges.Information.MemoryInvariant.inv A B *
+        ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Bridges.Information.MemoryInvariant.sub B A)
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.inv_shift` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.inv_shift (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (l m : Rat)
+    (hl : l ≠ 0) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.inv (ObeliskV6.Bridges.Information.MemoryInvariant.shift l m A)
+        (ObeliskV6.Bridges.Information.MemoryInvariant.shift l m B) =
+      l * l * ObeliskV6.Bridges.Information.MemoryInvariant.inv A B
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.duality_det_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.duality_det_sub {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hA : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality A)
+    (hB : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality B) :
+    ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Bridges.Information.MemoryInvariant.sub B A) =
+      2 * (ObeliskV6.Bridges.Information.MemoryInvariant.g A B - 1)
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.duality_sqc_g` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.duality_sqc_g {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hA : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality A)
+    (hB : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality B) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.sqc A B =
+      4 * (ObeliskV6.Bridges.Information.MemoryInvariant.g A B * ObeliskV6.Bridges.Information.MemoryInvariant.g A B - 1)
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.duality_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.duality_inv {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hA : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality A)
+    (hB : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality B)
+    (h : ObeliskV6.Bridges.Information.MemoryInvariant.g A B ≠ 1) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.inv A B = 2 * (1 + ObeliskV6.Bridges.Information.MemoryInvariant.g A B)
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.duality_inv_det_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.duality_inv_det_add {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hA : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality A)
+    (hB : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality B)
+    (h : ObeliskV6.Bridges.Information.MemoryInvariant.g A B ≠ 1) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.inv A B =
+      -ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Bridges.Information.MemoryInvariant.add A B)
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.duality_sqc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.duality_sqc {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hA : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality A)
+    (hB : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality B)
+    (h : ObeliskV6.Bridges.Information.MemoryInvariant.g A B ≠ 1) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.sqc A B =
+      ObeliskV6.Bridges.Information.MemoryInvariant.inv A B * (ObeliskV6.Bridges.Information.MemoryInvariant.inv A B - 4)
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.neg_duality` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.neg_duality {B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hB : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality B) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality (ObeliskV6.Bridges.Information.MemoryInvariant.neg B)
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.g_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.g_neg (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.g A (ObeliskV6.Bridges.Information.MemoryInvariant.neg B) =
+      -ObeliskV6.Bridges.Information.MemoryInvariant.g A B
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.duality_inv_add_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.duality_inv_add_neg {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hA : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality A)
+    (hB : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality B)
+    (h : ObeliskV6.Bridges.Information.MemoryInvariant.g A B ≠ 1)
+    (h' : ObeliskV6.Bridges.Information.MemoryInvariant.g A B ≠ -1) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.inv A B +
+        ObeliskV6.Bridges.Information.MemoryInvariant.inv A (ObeliskV6.Bridges.Information.MemoryInvariant.neg B) =
+      4
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.duality_inv_mul_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.duality_inv_mul_neg {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hA : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality A)
+    (hB : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality B)
+    (h : ObeliskV6.Bridges.Information.MemoryInvariant.g A B ≠ 1)
+    (h' : ObeliskV6.Bridges.Information.MemoryInvariant.g A B ≠ -1) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.inv A B *
+        ObeliskV6.Bridges.Information.MemoryInvariant.inv A (ObeliskV6.Bridges.Information.MemoryInvariant.neg B) =
+      -ObeliskV6.Bridges.Information.MemoryInvariant.sqc A B
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.duality_elliptic_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.duality_elliptic_iff {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hA : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality A)
+    (hB : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality B)
+    (h : ObeliskV6.Bridges.Information.MemoryInvariant.g A B ≠ 1) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.sqc A B ≤ 0 ↔
+      0 ≤ ObeliskV6.Bridges.Information.MemoryInvariant.inv A B ∧
+        ObeliskV6.Bridges.Information.MemoryInvariant.inv A B ≤ 4
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.proj_entry` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.proj_entry {P : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hP : ObeliskV6.Bridges.Information.MemoryInvariant.IsRankOneProj P) : P.a * P.a + P.b * P.c = P.a
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.proj_duality` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.proj_duality {P : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hP : ObeliskV6.Bridges.Information.MemoryInvariant.IsRankOneProj P) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality (ObeliskV6.Bridges.Information.MemoryInvariant.shift 2 (-1) P)
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.proj_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.proj_trace {P Q : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hP : ObeliskV6.Bridges.Information.MemoryInvariant.IsRankOneProj P)
+    (hQ : ObeliskV6.Bridges.Information.MemoryInvariant.IsRankOneProj Q) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.g (ObeliskV6.Bridges.Information.MemoryInvariant.shift 2 (-1) P)
+        (ObeliskV6.Bridges.Information.MemoryInvariant.shift 2 (-1) Q) =
+      2 * ObeliskV6.Bridges.Information.MemoryInvariant.trace (P.mul Q) - 1
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.proj_shift_back` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.proj_shift_back (P : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.shift (1 / 2) (1 / 2)
+        (ObeliskV6.Bridges.Information.MemoryInvariant.shift 2 (-1) P) =
+      P
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.proj_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.proj_inv {P Q : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hP : ObeliskV6.Bridges.Information.MemoryInvariant.IsRankOneProj P)
+    (hQ : ObeliskV6.Bridges.Information.MemoryInvariant.IsRankOneProj Q)
+    (h : ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Bridges.Information.MemoryInvariant.sub Q P) ≠ 0) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.inv P Q = ObeliskV6.Bridges.Information.MemoryInvariant.trace (P.mul Q)
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.proj_sqc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.proj_sqc {P Q : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hP : ObeliskV6.Bridges.Information.MemoryInvariant.IsRankOneProj P)
+    (hQ : ObeliskV6.Bridges.Information.MemoryInvariant.IsRankOneProj Q)
+    (h : ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Bridges.Information.MemoryInvariant.sub Q P) ≠ 0) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.sqc P Q =
+      -(ObeliskV6.Bridges.Information.MemoryInvariant.trace (P.mul Q) *
+          (1 - ObeliskV6.Bridges.Information.MemoryInvariant.trace (P.mul Q)))
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.duality_order_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.duality_order_three {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat}
+    (hA : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality A)
+    (hB : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality B)
+    (h : ObeliskV6.Bridges.Information.MemoryInvariant.g A B ≠ 1)
+    (h1 : ObeliskV6.Bridges.Information.MemoryInvariant.inv A B = 1) :
+    ((A.mul B).mul (A.mul B)).mul (A.mul B) = ObeliskV6.Forms.HarmonicQuadruple.M2.one
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.transpositions_dualities` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.transpositions_dualities :
+    ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality ObeliskV6.Bridges.Information.MemoryInvariant.t23 ∧
+      ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality ObeliskV6.Bridges.Information.MemoryInvariant.t13
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.transpositions_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.transpositions_inv :
+    ObeliskV6.Bridges.Information.MemoryInvariant.g ObeliskV6.Bridges.Information.MemoryInvariant.t23
+          ObeliskV6.Bridges.Information.MemoryInvariant.t13 =
+        -1 / 2 ∧
+      ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.Information.MemoryInvariant.t23
+          ObeliskV6.Bridges.Information.MemoryInvariant.t13 =
+        1
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.transpositions_order_three` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.transpositions_order_three :
+    ObeliskV6.Bridges.Information.MemoryInvariant.t23.mul ObeliskV6.Bridges.Information.MemoryInvariant.t13 ≠
+        ObeliskV6.Forms.HarmonicQuadruple.M2.one ∧
+      ((ObeliskV6.Bridges.Information.MemoryInvariant.t23.mul ObeliskV6.Bridges.Information.MemoryInvariant.t13).mul
+              (ObeliskV6.Bridges.Information.MemoryInvariant.t23.mul
+                ObeliskV6.Bridges.Information.MemoryInvariant.t13)).mul
+          (ObeliskV6.Bridges.Information.MemoryInvariant.t23.mul ObeliskV6.Bridges.Information.MemoryInvariant.t13) =
+        ObeliskV6.Forms.HarmonicQuadruple.M2.one
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.regime_elliptic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.regime_elliptic (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat)
+    (hd : ObeliskV6.Forms.HarmonicQuadruple.det (ObeliskV6.Bridges.Information.MemoryInvariant.sub B A) < 0)
+    (hI : 0 < ObeliskV6.Bridges.Information.MemoryInvariant.inv A B) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.sqc A B < 0
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.path_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.path_witness :
+    ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.Information.MemoryInvariant.pathA
+          ObeliskV6.Bridges.Information.MemoryInvariant.pathB =
+        1 ∧
+      ObeliskV6.Bridges.Information.MemoryInvariant.sqc ObeliskV6.Bridges.Information.MemoryInvariant.pathA
+            ObeliskV6.Bridges.Information.MemoryInvariant.pathB =
+          -3 / 16 ∧
+        ObeliskV6.Forms.HarmonicQuadruple.det
+            (ObeliskV6.Bridges.Information.MemoryInvariant.sub ObeliskV6.Bridges.Information.MemoryInvariant.pathB
+              ObeliskV6.Bridges.Information.MemoryInvariant.pathA) =
+          -3 / 16
+  ```
+- `ObeliskV6.Bridges.Information.MemoryInvariant.commuting_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Information.MemoryInvariant.commuting_witness :
+    ObeliskV6.Bridges.Information.MemoryInvariant.inv { a := 2, b := 1, c := 0, d := 3 }
+          { a := 5, b := 5, c := 0, d := 10 } =
+        0 ∧
+      ObeliskV6.Bridges.Information.MemoryInvariant.sqc { a := 2, b := 1, c := 0, d := 3 }
+          { a := 5, b := 5, c := 0, d := 10 } =
+        0
+  ```
+
+### ObeliskV6.Bridges.Games.CycleGame
+`core/ObeliskV6/Bridges/Games/CycleGame.lean`
+Definitions locked: `term`, `wins`, `chshWins`, `enc`, `sg`.
+- `ObeliskV6.Bridges.Games.CycleGame.sgnAt_pm` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.sgnAt_pm (b i : Nat) :
+    ObeliskV6.Forms.SignedCycle.sgnAt b i = 1 ∨ ObeliskV6.Forms.SignedCycle.sgnAt b i = -1
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.term_pm` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.term_pm (n e a i : Nat) :
+    ObeliskV6.Bridges.Games.CycleGame.term n e a i = 1 ∨ ObeliskV6.Bridges.Games.CycleGame.term n e a i = -1
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.sum_pm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.sum_pm (l : List Nat) (f : Nat → Int) (hf : ∀ (i : Nat), f i = 1 ∨ f i = -1) :
+    (List.map f l).sum = 2 * (↑(List.filter (fun (i : Nat) => f i == 1) l).length : Int) - (↑l.length : Int)
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.cycleSum_wins` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.cycleSum_wins (n e a : Nat) :
+    ObeliskV6.Forms.SignedCycle.cycleSum n e a = 2 * (↑(ObeliskV6.Bridges.Games.CycleGame.wins n e a) : Int) - (↑n : Int)
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.classical_value` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.classical_value :
+    ([3, 4, 5, 6].all fun (n : Nat) =>
+        (List.range (2 ^ n)).all fun (e : Nat) =>
+          if (ObeliskV6.Forms.SignedCycle.signClass n e == 1) = true then
+            (List.range (2 ^ n)).any fun (a : Nat) => ObeliskV6.Bridges.Games.CycleGame.wins n e a == n
+          else
+            ((List.range (2 ^ n)).all fun (a : Nat) => decide (ObeliskV6.Bridges.Games.CycleGame.wins n e a ≤ n - 1)) &&
+              (List.range (2 ^ n)).any fun (a : Nat) => ObeliskV6.Bridges.Games.CycleGame.wins n e a == n - 1) =
+      true
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.value_of_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.value_of_sum (n : Nat) (hn : 0 < n) (S : Rat) :
+    ((↑n : Rat) + S) / (2 * (↑n : Rat)) = 1 / 2 + S / (2 * (↑n : Rat))
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.triangle_value` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.triangle_value : (3 + 3 / 2) / (2 * 3) = 3 / 4 ∧ (3 + 1) / (2 * 3) = 2 / 3
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.square_value` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.square_value :
+    { a := 4, b := 0 }.add { a := 0, b := 2 } = { a := 2, b := 0 }.mul { a := 2, b := 1 } ∧
+      { a := 2, b := 1 } = { a := 2, b := 0 }.add { a := 0, b := 1 }
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.chsh_is_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.chsh_is_square :
+    ObeliskV6.Forms.SignedCycle.signClass 4 4 = -1 ∧
+      ∀ (a0 a1 b0 b1 : Bool),
+        ObeliskV6.Bridges.Games.CycleGame.chshWins a0 a1 b0 b1 =
+          ObeliskV6.Bridges.Games.CycleGame.wins 4 4 (ObeliskV6.Bridges.Games.CycleGame.enc a0 b0 a1 b1)
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.chsh_win_count` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.chsh_win_count (a0 a1 b0 b1 : Bool) :
+    ObeliskV6.Bridges.Games.CycleGame.chshWins a0 a1 b0 b1 ≤ 3
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.cycle_frustrated` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.cycle_frustrated (a1 a2 a3 : Bool) :
+    ObeliskV6.Bridges.Games.CycleGame.sg a1 * ObeliskV6.Bridges.Games.CycleGame.sg a2 *
+            (ObeliskV6.Bridges.Games.CycleGame.sg a2 * ObeliskV6.Bridges.Games.CycleGame.sg a3) *
+          (ObeliskV6.Bridges.Games.CycleGame.sg a3 * ObeliskV6.Bridges.Games.CycleGame.sg a1) =
+        1 ∧
+      ¬(ObeliskV6.Bridges.Games.CycleGame.sg a1 * ObeliskV6.Bridges.Games.CycleGame.sg a2 = 1 ∧
+          ObeliskV6.Bridges.Games.CycleGame.sg a2 * ObeliskV6.Bridges.Games.CycleGame.sg a3 = 1 ∧
+            ObeliskV6.Bridges.Games.CycleGame.sg a3 * ObeliskV6.Bridges.Games.CycleGame.sg a1 = -1)
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.mermin_frustrated` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.mermin_frustrated (x1 z1 x2 z2 x3 z3 : Bool) :
+    ObeliskV6.Bridges.Games.CycleGame.sg x1 * ObeliskV6.Bridges.Games.CycleGame.sg x2 *
+                ObeliskV6.Bridges.Games.CycleGame.sg x3 *
+              (ObeliskV6.Bridges.Games.CycleGame.sg x1 * ObeliskV6.Bridges.Games.CycleGame.sg z2 *
+                ObeliskV6.Bridges.Games.CycleGame.sg z3) *
+            (ObeliskV6.Bridges.Games.CycleGame.sg z1 * ObeliskV6.Bridges.Games.CycleGame.sg x2 *
+              ObeliskV6.Bridges.Games.CycleGame.sg z3) *
+          (ObeliskV6.Bridges.Games.CycleGame.sg z1 * ObeliskV6.Bridges.Games.CycleGame.sg z2 *
+            ObeliskV6.Bridges.Games.CycleGame.sg x3) =
+        1 ∧
+      1 * -1 * -1 * -1 = -1
+  ```
+- `ObeliskV6.Bridges.Games.CycleGame.square_frustrated` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.Games.CycleGame.square_frustrated (m0 m1 m2 m3 m4 m5 m6 m7 m8 : Bool) :
+    ObeliskV6.Bridges.Games.CycleGame.sg m0 * ObeliskV6.Bridges.Games.CycleGame.sg m1 *
+                ObeliskV6.Bridges.Games.CycleGame.sg m2 *
+              (ObeliskV6.Bridges.Games.CycleGame.sg m3 * ObeliskV6.Bridges.Games.CycleGame.sg m4 *
+                ObeliskV6.Bridges.Games.CycleGame.sg m5) *
+            (ObeliskV6.Bridges.Games.CycleGame.sg m6 * ObeliskV6.Bridges.Games.CycleGame.sg m7 *
+              ObeliskV6.Bridges.Games.CycleGame.sg m8) *
+          (ObeliskV6.Bridges.Games.CycleGame.sg m0 * ObeliskV6.Bridges.Games.CycleGame.sg m3 *
+                ObeliskV6.Bridges.Games.CycleGame.sg m6 *
+              (ObeliskV6.Bridges.Games.CycleGame.sg m1 * ObeliskV6.Bridges.Games.CycleGame.sg m4 *
+                ObeliskV6.Bridges.Games.CycleGame.sg m7) *
+            (ObeliskV6.Bridges.Games.CycleGame.sg m2 * ObeliskV6.Bridges.Games.CycleGame.sg m5 *
+              ObeliskV6.Bridges.Games.CycleGame.sg m8)) =
+        1 ∧
+      1 * 1 * -1 * (1 * 1 * 1) = -1
+  ```
+
+### ObeliskV6.Bridges.QuaternionFourClass
+`core/ObeliskV6/Bridges/QuaternionFourClass.lean`
+Definitions locked: `pair4`, `bd4`, `negc3`, `posPart3`, `Closed4`, `SupportedIn`, `half4`, `halfTriv`, `G`, `pq`, `aa`, `gmul`, `om`, `ι`, `tt`, `cross`, `C4`, `univ`, `Mi`, `Mj`, `Mk`, `ek`, `xa3`, `ya3`, `L3`, `crossL`, `Pi`, `Pj`.
+- `ObeliskV6.Bridges.QuaternionFourClass.pair_delta4` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.cob3`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.pair_delta4 {n : Nat} (mul : Fin n → Fin n → Fin n)
+    (η : Fin n → Fin n → Fin n → Rat) (c : List (Int × Fin n × Fin n × Fin n × Fin n)) :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4 (ObeliskV6.Cited.PointedMorita.cob3 mul η) c =
+      ObeliskV6.Bridges.QuaternionClass.pair3 η (ObeliskV6.Bridges.QuaternionFourClass.bd4 mul c)
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.pair3_perm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.pair3_perm {n : Nat} (η : Fin n → Fin n → Fin n → Rat)
+    {d e : List (Int × Fin n × Fin n × Fin n)} (h : d.Perm e) :
+    ObeliskV6.Bridges.QuaternionClass.pair3 η d = ObeliskV6.Bridges.QuaternionClass.pair3 η e
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.pair3_cancel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.pair3_cancel {n : Nat} (η : Fin n → Fin n → Fin n → Rat)
+    (L : List (Int × Fin n × Fin n × Fin n)) :
+    ObeliskV6.Bridges.QuaternionClass.pair3 η (L ++ List.map ObeliskV6.Bridges.QuaternionFourClass.negc3 L) = 0
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.pair4_int_on` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.pair4_int_on {n : Nat} (A : Fin n → Bool)
+    (f g : Fin n → Fin n → Fin n → Fin n → Rat) (c : List (Int × Fin n × Fin n × Fin n × Fin n))
+    (hc : ObeliskV6.Bridges.QuaternionFourClass.SupportedIn A c)
+    (h :
+      ∀ (a b d e : Fin n),
+        A a = true → A b = true → A d = true → A e = true → ∃ (m : Int), f a b d e - g a b d e = (↑m : Rat)) :
+    ∃ (M : Int),
+      ObeliskV6.Bridges.QuaternionFourClass.pair4 f c - ObeliskV6.Bridges.QuaternionFourClass.pair4 g c = (↑M : Rat)
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.pair_integral` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.TrivialOn`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.pair_integral {n : Nat} (mul : Fin n → Fin n → Fin n) (A : Fin n → Bool)
+    (f : Fin n → Fin n → Fin n → Fin n → Rat) (c : List (Int × Fin n × Fin n × Fin n × Fin n))
+    (hcl : ObeliskV6.Bridges.QuaternionFourClass.Closed4 mul c)
+    (hs : ObeliskV6.Bridges.QuaternionFourClass.SupportedIn A c) (ht : ObeliskV6.Cited.PointedMorita.TrivialOn mul A f) :
+    ∃ (M : Int), ObeliskV6.Bridges.QuaternionFourClass.pair4 f c = (↑M : Rat)
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.not_trivial_of` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.not_trivial_of {n : Nat} (mul : Fin n → Fin n → Fin n) (A : Fin n → Bool)
+    (f : Fin n → Fin n → Fin n → Fin n → Rat) (c : List (Int × Fin n × Fin n × Fin n × Fin n))
+    (hcl : ObeliskV6.Bridges.QuaternionFourClass.Closed4 mul c)
+    (hs : ObeliskV6.Bridges.QuaternionFourClass.SupportedIn A c)
+    (hodd : ∀ (M : Int), ObeliskV6.Bridges.QuaternionFourClass.pair4 f c ≠ (↑M : Rat)) :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn mul A f
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.lift_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.lift_half (c e1 e2 e3 e4 e5 : Nat) (h : (c + e1 + e2 + e3 + e4 + e5) % 2 = 0) :
+    ∃ (m : Int),
+      (↑c : Rat) / 2 - ((↑e1 : Rat) / 2 - (↑e2 : Rat) / 2 + (↑e3 : Rat) / 2 - (↑e4 : Rat) / 2 + (↑e5 : Rat) / 2) =
+        (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.trivial_of_halfTriv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.trivial_of_halfTriv {n : Nat} (mul : Fin n → Fin n → Fin n)
+    (c : Fin n → Fin n → Fin n → Fin n → Nat) (M A : Fin n → Bool) (e : Fin n → Fin n → Fin n → Nat)
+    (hA : ∀ (a : Fin n), A a = true → M a = true) (ht : ObeliskV6.Bridges.QuaternionFourClass.halfTriv mul c M e = true) :
+    ObeliskV6.Cited.PointedMorita.TrivialOn mul A (ObeliskV6.Bridges.QuaternionFourClass.half4 c)
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.gmul_assoc` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.gmul_assoc (a b c : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.QuaternionFourClass.gmul (ObeliskV6.Bridges.QuaternionFourClass.gmul a b) c =
+      ObeliskV6.Bridges.QuaternionFourClass.gmul a (ObeliskV6.Bridges.QuaternionFourClass.gmul b c)
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.pq_hom` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.pq_hom (g h : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.QuaternionFourClass.pq (ObeliskV6.Bridges.QuaternionFourClass.gmul g h) =
+      ObeliskV6.Bridges.QuaternionClass.mul (ObeliskV6.Bridges.QuaternionFourClass.pq g)
+        (ObeliskV6.Bridges.QuaternionFourClass.pq h)
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.aa_hom` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.aa_hom (g h : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.QuaternionFourClass.aa (ObeliskV6.Bridges.QuaternionFourClass.gmul g h) =
+      (ObeliskV6.Bridges.QuaternionFourClass.aa g + ObeliskV6.Bridges.QuaternionFourClass.aa h) % 2
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.aa_le` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.aa_le (g : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.QuaternionFourClass.aa g ≤ 1
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.om_cocycle` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.om_cocycle (g h k l m : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    (ObeliskV6.Bridges.QuaternionFourClass.om h k l m +
+                  ObeliskV6.Bridges.QuaternionFourClass.om (ObeliskV6.Bridges.QuaternionFourClass.gmul g h) k l m +
+                ObeliskV6.Bridges.QuaternionFourClass.om g (ObeliskV6.Bridges.QuaternionFourClass.gmul h k) l m +
+              ObeliskV6.Bridges.QuaternionFourClass.om g h (ObeliskV6.Bridges.QuaternionFourClass.gmul k l) m +
+            ObeliskV6.Bridges.QuaternionFourClass.om g h k (ObeliskV6.Bridges.QuaternionFourClass.gmul l m) +
+          ObeliskV6.Bridges.QuaternionFourClass.om g h k l) %
+        2 =
+      0
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.C4_length` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.C4_length : ObeliskV6.Bridges.QuaternionFourClass.C4.length = 44
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.C4_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.C4_closed :
+    ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.C4
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.C4_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.C4_pairing :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+        ObeliskV6.Bridges.QuaternionFourClass.C4 =
+      -3 / 2
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.not_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.not_coboundary :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.univ
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.commuting_triples` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.commuting_triples (g h k : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.QuaternionFourClass.gmul g h = ObeliskV6.Bridges.QuaternionFourClass.gmul h g →
+      ObeliskV6.Bridges.QuaternionFourClass.gmul h k = ObeliskV6.Bridges.QuaternionFourClass.gmul k h →
+        ObeliskV6.Bridges.QuaternionFourClass.gmul g k = ObeliskV6.Bridges.QuaternionFourClass.gmul k g →
+          (ObeliskV6.Bridges.QuaternionFourClass.Mi g && ObeliskV6.Bridges.QuaternionFourClass.Mi h &&
+                ObeliskV6.Bridges.QuaternionFourClass.Mi k) =
+              true ∨
+            (ObeliskV6.Bridges.QuaternionFourClass.Mj g && ObeliskV6.Bridges.QuaternionFourClass.Mj h &&
+                  ObeliskV6.Bridges.QuaternionFourClass.Mj k) =
+                true ∨
+              (ObeliskV6.Bridges.QuaternionFourClass.Mk g && ObeliskV6.Bridges.QuaternionFourClass.Mk h &&
+                  ObeliskV6.Bridges.QuaternionFourClass.Mk k) =
+                true
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.restrict_i` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.restrict_i :
+    (ObeliskV6.Bridges.QuaternionFourClass.halfTriv ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.om ObeliskV6.Bridges.QuaternionFourClass.Mi fun (x x_1 x_2 : Fin 16) => 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.restrict_j` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.restrict_j :
+    (ObeliskV6.Bridges.QuaternionFourClass.halfTriv ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.om ObeliskV6.Bridges.QuaternionFourClass.Mj fun (x x_1 x_2 : Fin 16) => 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.restrict_k` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.restrict_k :
+    ObeliskV6.Bridges.QuaternionFourClass.halfTriv ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.om ObeliskV6.Bridges.QuaternionFourClass.Mk
+        ObeliskV6.Bridges.QuaternionFourClass.ek =
+      true
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.abelian_blind` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.abelian_blind (A : ObeliskV6.Bridges.QuaternionFourClass.G → Bool)
+    (hA :
+      ∀ (a b : ObeliskV6.Bridges.QuaternionFourClass.G),
+        A a = true →
+          A b = true → ObeliskV6.Bridges.QuaternionFourClass.gmul a b = ObeliskV6.Bridges.QuaternionFourClass.gmul b a) :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul A
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.Pi_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.Pi_closed :
+    ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Pi
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.Pj_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.Pj_closed :
+    ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.QuaternionFourClass.gmul
+      ObeliskV6.Bridges.QuaternionFourClass.Pj
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.Pi_supported` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.Pi_supported :
+    ObeliskV6.Bridges.QuaternionFourClass.SupportedIn ObeliskV6.Bridges.QuaternionFourClass.Mi
+      ObeliskV6.Bridges.QuaternionFourClass.Pi
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.Pj_supported` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.Pj_supported :
+    ObeliskV6.Bridges.QuaternionFourClass.SupportedIn ObeliskV6.Bridges.QuaternionFourClass.Mj
+      ObeliskV6.Bridges.QuaternionFourClass.Pj
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.pairing_matrix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.pairing_matrix :
+    (ObeliskV6.Bridges.QuaternionFourClass.pair4
+            (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+            ObeliskV6.Bridges.QuaternionFourClass.C4,
+          ObeliskV6.Bridges.QuaternionFourClass.pair4
+            (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+            ObeliskV6.Bridges.QuaternionFourClass.Pi,
+          ObeliskV6.Bridges.QuaternionFourClass.pair4
+            (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+            ObeliskV6.Bridges.QuaternionFourClass.Pj) =
+        (-3 / 2, 0, 0) ∧
+      (ObeliskV6.Bridges.QuaternionFourClass.pair4
+              (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+              ObeliskV6.Bridges.QuaternionFourClass.C4,
+            ObeliskV6.Bridges.QuaternionFourClass.pair4
+              (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+              ObeliskV6.Bridges.QuaternionFourClass.Pi,
+            ObeliskV6.Bridges.QuaternionFourClass.pair4
+              (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+              ObeliskV6.Bridges.QuaternionFourClass.Pj) =
+          (0, 1 / 2, 0) ∧
+        (ObeliskV6.Bridges.QuaternionFourClass.pair4
+              (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.ya3)
+              ObeliskV6.Bridges.QuaternionFourClass.C4,
+            ObeliskV6.Bridges.QuaternionFourClass.pair4
+              (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.ya3)
+              ObeliskV6.Bridges.QuaternionFourClass.Pi,
+            ObeliskV6.Bridges.QuaternionFourClass.pair4
+              (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.ya3)
+              ObeliskV6.Bridges.QuaternionFourClass.Pj) =
+          (0, 0, 1 / 2)
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.control_detected` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.control_detected :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
+        ObeliskV6.Bridges.QuaternionFourClass.Mi
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.xa3)
+  ```
+- `ObeliskV6.Bridges.QuaternionFourClass.invisible_twist` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionFourClass.invisible_twist
+    (morita :
+      (ObeliskV6.Bridges.QuaternionFourClass.G → Bool) →
+        (ObeliskV6.Bridges.QuaternionFourClass.G →
+            ObeliskV6.Bridges.QuaternionFourClass.G →
+              ObeliskV6.Bridges.QuaternionFourClass.G → ObeliskV6.Bridges.QuaternionFourClass.G → Rat) →
+          Prop)
+    (hD :
+      ∀ (A : Fin 16 → Bool),
+        ObeliskV6.Cited.PointedMorita.PointedMoritaCriterion ObeliskV6.Bridges.QuaternionFourClass.gmul A (morita A)) :
+    ¬morita ObeliskV6.Bridges.QuaternionFourClass.univ
+          (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om) ∧
+      ∀ (A : ObeliskV6.Bridges.QuaternionFourClass.G → Bool),
+        (∀ (a b : ObeliskV6.Bridges.QuaternionFourClass.G),
+            A a = true →
+              A b = true →
+                ObeliskV6.Bridges.QuaternionFourClass.gmul a b = ObeliskV6.Bridges.QuaternionFourClass.gmul b a) →
+          morita A (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+  ```
+
+### ObeliskV6.Bridges.QuaternionSandwich
+`core/ObeliskV6/Bridges/QuaternionSandwich.lean`
+Definitions locked: `ω`, `memQ`, `isSub`, `isAb`, `full`, `inv`, `betaNum`, `εnum`.
+- `ObeliskV6.Bridges.QuaternionSandwich.proper_abelian` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.proper_abelian (s : Fin 256) :
+    ObeliskV6.Bridges.QuaternionSandwich.isSub s = true →
+      s ≠ ObeliskV6.Bridges.QuaternionSandwich.full → ObeliskV6.Bridges.QuaternionSandwich.isAb s = true
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.full_all` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.full_all (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Bridges.QuaternionSandwich.memQ ObeliskV6.Bridges.QuaternionSandwich.full g = true
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.isSub_iff` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.isSub_iff (s : Fin 256) :
+    ObeliskV6.Cited.DijkgraafWitten.IsSubgroup ⋯ ObeliskV6.Bridges.QuaternionClass.mul
+        (ObeliskV6.Bridges.QuaternionSandwich.memQ s) ↔
+      ObeliskV6.Bridges.QuaternionSandwich.isSub s = true
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.δ2_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.δ2_one
+    (η : ObeliskV6.Bridges.QuaternionClass.Q → ObeliskV6.Bridges.QuaternionClass.Q → Rat)
+    (g h k : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Bridges.QuaternionClass.δ2 ObeliskV6.Bridges.QuaternionClass.mul ObeliskV6.Bridges.QuaternionClass.one η g h
+        k =
+      η h k - η (ObeliskV6.Bridges.QuaternionClass.mul g h) k + η g (ObeliskV6.Bridges.QuaternionClass.mul h k) - η g h
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.trivialOn_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.trivialOn_iff (s : Fin 256)
+    (hs : ObeliskV6.Bridges.QuaternionSandwich.isSub s = true) :
+    ObeliskV6.Cited.DijkgraafWitten.TrivialOn ObeliskV6.Bridges.QuaternionClass.mul ObeliskV6.Bridges.QuaternionSandwich.ω
+        (ObeliskV6.Bridges.QuaternionSandwich.memQ s) ↔
+      s ≠ ObeliskV6.Bridges.QuaternionSandwich.full
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.untwisted_trivialOn` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.untwisted_trivialOn (H : ObeliskV6.Bridges.QuaternionClass.Q → Bool) :
+    ObeliskV6.Cited.DijkgraafWitten.TrivialOn ObeliskV6.Bridges.QuaternionClass.mul (fun (x x_1 x_2 : Fin 8) => 0) H
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.boundaries` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.ModuleCategories`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.boundaries (hasT hasU : (ObeliskV6.Bridges.QuaternionClass.Q → Bool) → Prop)
+    (hT :
+      ObeliskV6.Cited.DijkgraafWitten.ModuleCategories ⋯ ObeliskV6.Bridges.QuaternionClass.mul
+        ObeliskV6.Bridges.QuaternionSandwich.ω hasT)
+    (hU :
+      ObeliskV6.Cited.DijkgraafWitten.ModuleCategories ⋯ ObeliskV6.Bridges.QuaternionClass.mul
+        (fun (x x_1 x_2 : Fin 8) => 0) hasU) :
+    (∀ (s : Fin 256),
+        ObeliskV6.Bridges.QuaternionSandwich.isSub s = true →
+          ObeliskV6.Bridges.QuaternionSandwich.isAb s = true →
+            hasT (ObeliskV6.Bridges.QuaternionSandwich.memQ s) ∧ hasU (ObeliskV6.Bridges.QuaternionSandwich.memQ s)) ∧
+      hasU (ObeliskV6.Bridges.QuaternionSandwich.memQ ObeliskV6.Bridges.QuaternionSandwich.full) ∧
+        ¬hasT (ObeliskV6.Bridges.QuaternionSandwich.memQ ObeliskV6.Bridges.QuaternionSandwich.full)
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.inv_spec` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.inv_spec (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Bridges.QuaternionClass.mul g (ObeliskV6.Bridges.QuaternionSandwich.inv g) = 0 ∧
+      ObeliskV6.Bridges.QuaternionClass.mul (ObeliskV6.Bridges.QuaternionSandwich.inv g) g = 0
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.εnum_check` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.εnum_check (a h g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Bridges.QuaternionClass.mul h a = ObeliskV6.Bridges.QuaternionClass.mul a h →
+      ObeliskV6.Bridges.QuaternionClass.mul g a = ObeliskV6.Bridges.QuaternionClass.mul a g →
+        (ObeliskV6.Bridges.QuaternionSandwich.betaNum a h g + ObeliskV6.Bridges.QuaternionSandwich.εnum a h +
+                ObeliskV6.Bridges.QuaternionSandwich.εnum a g +
+              ObeliskV6.Bridges.QuaternionSandwich.εnum a (ObeliskV6.Bridges.QuaternionClass.mul h g)) %
+            2 =
+          0
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.εnum_self` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.εnum_self (a : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Bridges.QuaternionSandwich.εnum a a = 0
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.lift_beta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.lift_beta (x y z e1 e2 e3 : Nat) (h : (x + y + z + e1 + e2 + e3) % 2 = 0) :
+    ∃ (m : Int),
+      (↑x : Rat) / 2 - (↑y : Rat) / 2 + (↑z : Rat) / 2 - ((↑e1 : Rat) / 2 + (↑e2 : Rat) / 2 - (↑e3 : Rat) / 2) =
+        (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.beta_trivial` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.beta_trivial (a : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ∃ (ε : ObeliskV6.Bridges.QuaternionClass.Q → Rat),
+      ε a = 0 ∧
+        ∀ (h g : ObeliskV6.Bridges.QuaternionClass.Q),
+          ObeliskV6.Bridges.QuaternionClass.mul h a = ObeliskV6.Bridges.QuaternionClass.mul a h →
+            ObeliskV6.Bridges.QuaternionClass.mul g a = ObeliskV6.Bridges.QuaternionClass.mul a g →
+              ∃ (m : Int),
+                ObeliskV6.Cited.DijkgraafWitten.cgrBeta ObeliskV6.Bridges.QuaternionClass.mul
+                      ObeliskV6.Bridges.QuaternionSandwich.inv ObeliskV6.Bridges.QuaternionSandwich.ω a h g -
+                    (ε h + ε g - ε (ObeliskV6.Bridges.QuaternionClass.mul h g)) =
+                  (↑m : Rat)
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.beta_central_zero` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.beta_central_zero (h g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Bridges.QuaternionSandwich.betaNum 0 h g % 2 = 0 ∧
+      ObeliskV6.Bridges.QuaternionSandwich.betaNum 4 h g % 2 = 0
+  ```
+- `ObeliskV6.Bridges.QuaternionSandwich.central_rigid` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.DijkgraafWitten.cgrBeta`)
+
+  ```lean
+  ObeliskV6.Bridges.QuaternionSandwich.central_rigid (a : ObeliskV6.Bridges.QuaternionClass.Q) (ha : a = 0 ∨ a = 4)
+    (ε : ObeliskV6.Bridges.QuaternionClass.Q → Rat)
+    (hε :
+      ∀ (h g : ObeliskV6.Bridges.QuaternionClass.Q),
+        ∃ (m : Int),
+          ObeliskV6.Cited.DijkgraafWitten.cgrBeta ObeliskV6.Bridges.QuaternionClass.mul
+                ObeliskV6.Bridges.QuaternionSandwich.inv ObeliskV6.Bridges.QuaternionSandwich.ω a h g -
+              (ε h + ε g - ε (ObeliskV6.Bridges.QuaternionClass.mul h g)) =
+            (↑m : Rat)) :
+    ∃ (m : Int), ε a = (↑m : Rat)
   ```
 
 ## Analysis
@@ -45429,4 +46377,498 @@ Definitions locked: `A`, `Q`, `H`, `r`, `a1`, `Dfun`, `tangentPt`, `kappa`.
   ObeliskV6.Analysis.Games.ParityWyner.kappa_div_tendsto :
     Filter.Tendsto (fun (n : ℕ) => ObeliskV6.Analysis.Games.ParityWyner.kappa n / (↑n : ℝ)) Filter.atTop
       (nhds (Real.log 2))
+  ```
+
+### ObeliskV6.Analysis.Memory.CommonMemorySuff
+`ObeliskV6/Analysis/Memory/CommonMemorySuff.lean`
+Definitions locked: `Balanced`, `means`, `bary`, `CommonModel`.
+- `ObeliskV6.Analysis.Memory.CommonMemorySuff.bary_carries` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemorySuff.bary_carries (x z : Fin 3 → ℝ)
+    (hB : ObeliskV6.Analysis.Memory.CommonMemorySuff.Balanced x z) (p q r s : ℝ) :
+    ObeliskV6.Analysis.Memory.CommonMemorySuff.means x z * ObeliskV6.Analysis.Memory.CommonMemorySuff.bary x z p q r s =
+      !![1, 0, 0; 0, p, q; 0, r, s] * ObeliskV6.Analysis.Memory.CommonMemorySuff.means x z
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemorySuff.bary_col` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemorySuff.bary_col (x z : Fin 3 → ℝ)
+    (hB : ObeliskV6.Analysis.Memory.CommonMemorySuff.Balanced x z) (p q r s : ℝ) (j : Fin 3) :
+    ObeliskV6.Analysis.Memory.CommonMemorySuff.bary x z p q r s 0 j +
+          ObeliskV6.Analysis.Memory.CommonMemorySuff.bary x z p q r s 1 j +
+        ObeliskV6.Analysis.Memory.CommonMemorySuff.bary x z p q r s 2 j =
+      1
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemorySuff.means_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemorySuff.means_det (x z : Fin 3 → ℝ)
+    (hB : ObeliskV6.Analysis.Memory.CommonMemorySuff.Balanced x z) :
+    (ObeliskV6.Analysis.Memory.CommonMemorySuff.means x z).det ≠ 0
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemorySuff.holds_point` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemorySuff.holds_point (x z : Fin 3 → ℝ)
+    (hB : ObeliskV6.Analysis.Memory.CommonMemorySuff.Balanced x z) (p1 p2 : ℝ)
+    (h : ∀ (i : Fin 3), -1 / 2 ≤ x i * p1 + z i * p2) :
+    ∃ (w : Fin 3 → ℝ),
+      (∀ (j : Fin 3), 0 ≤ w j) ∧
+        w 0 + w 1 + w 2 = 1 ∧ w 0 * x 0 + w 1 * x 1 + w 2 * x 2 = p1 ∧ w 0 * z 0 + w 1 * z 1 + w 2 * z 2 = p2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemorySuff.boundary_triangle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemorySuff.boundary_triangle (u v : ℝ) (hu : 1 / 2 ≤ u) (hv : 1 / 2 ≤ v)
+    (huv : u ^ 2 + v ^ 2 = 1) :
+    ∃ (xs : Fin 3 → ℝ) (zs : Fin 3 → ℝ),
+      ObeliskV6.Analysis.Memory.CommonMemorySuff.Balanced xs zs ∧
+        (∀ (i : Fin 3), xs i ^ 2 + zs i ^ 2 = 1) ∧
+          (∀ (i j : Fin 3), xs i * xs j - zs i * zs j ≥ -u) ∧ ∀ (i j : Fin 3), xs i * zs j + zs i * xs j ≥ -v
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemorySuff.common_memory_suff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemorySuff.common_memory_suff (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (hb : 0 < b)
+    (hb1 : b ≤ 1) (hl : 0 ≤ l) (hl1 : l ≤ 1 / 2) (h4 : 4 ≤ 1 / a ^ 2 + 1 / b ^ 2) :
+    ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel a b l
+  ```
+- `ObeliskV6.Analysis.Memory.CommonMemorySuff.common_memory_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonMemorySuff.common_memory_iff (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (hb : 0 < b)
+    (hb1 : b ≤ 1) (hl : 0 ≤ l) (hl1 : l ≤ 1 / 2) :
+    ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel a b l ↔ 4 ≤ 1 / a ^ 2 + 1 / b ^ 2
+  ```
+
+### ObeliskV6.Analysis.Information.RenyiFactor
+`ObeliskV6/Analysis/Information/RenyiFactor.lean`
+Definitions locked: `luders`, `renyi`.
+- `ObeliskV6.Analysis.Information.RenyiFactor.corner_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.RenyiFactor.corner_pow.{u_1} {R : Type u_1} [Ring R] [Algebra ℝ R] {P Q ρ : R}
+    (hQ : Q * Q = Q) (hc : P * Q * P = (1 / 2) • P) (hρP : ρ * P = ρ) (hPρ : P * ρ = ρ) (k : ℕ) :
+    (Q * ρ * Q) ^ (k + 1) = (1 / 2) ^ k • (Q * ρ ^ (k + 1) * Q)
+  ```
+- `ObeliskV6.Analysis.Information.RenyiFactor.compl_half` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.RenyiFactor.compl_half.{u_1} {R : Type u_1} [Ring R] [Algebra ℝ R] {P Q : R}
+    (hP : P * P = P) (hc : P * Q * P = (1 / 2) • P) : P * (1 - Q) * P = (1 / 2) • P
+  ```
+- `ObeliskV6.Analysis.Information.RenyiFactor.orth_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.RenyiFactor.orth_pow.{u_1} {R : Type u_1} [Ring R] [Algebra ℝ R] {A B : R}
+    (hAB : A * B = 0) (hBA : B * A = 0) (n : ℕ) : (A + B) ^ (n + 1) = A ^ (n + 1) + B ^ (n + 1)
+  ```
+- `ObeliskV6.Analysis.Information.RenyiFactor.trace_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.RenyiFactor.trace_pow.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {P Q ρ : Matrix d d ℝ} (hP : P * P = P) (hQ : Q * Q = Q) (hc : P * Q * P = (1 / 2) • P) (hρP : ρ * P = ρ)
+    (hPρ : P * ρ = ρ) (k : ℕ) :
+    (ObeliskV6.Analysis.Information.RenyiFactor.luders Q ρ ^ (k + 1)).trace = (1 / 2) ^ k * (ρ ^ (k + 1)).trace
+  ```
+- `ObeliskV6.Analysis.Information.RenyiFactor.renyi_gain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.RenyiFactor.renyi_gain.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {P Q ρ : Matrix d d ℝ} (hP : P * P = P) (hQ : Q * Q = Q) (hc : P * Q * P = (1 / 2) • P) (hρP : ρ * P = ρ)
+    (hPρ : P * ρ = ρ) (k : ℕ) (hk : 1 ≤ k) (hpos : 0 < (ρ ^ (k + 1)).trace) :
+    ObeliskV6.Analysis.Information.RenyiFactor.renyi (k + 1) (ObeliskV6.Analysis.Information.RenyiFactor.luders Q ρ) =
+      Real.log 2 + ObeliskV6.Analysis.Information.RenyiFactor.renyi (k + 1) ρ
+  ```
+- `ObeliskV6.Analysis.Information.RenyiFactor.tsallis_affine` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.RenyiFactor.tsallis_affine.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {P Q ρ : Matrix d d ℝ} (hP : P * P = P) (hQ : Q * Q = Q) (hc : P * Q * P = (1 / 2) • P) (hρP : ρ * P = ρ)
+    (hPρ : P * ρ = ρ) (k : ℕ) :
+    1 - (ObeliskV6.Analysis.Information.RenyiFactor.luders Q ρ ^ (k + 1)).trace =
+      1 - (1 / 2) ^ k * (1 - (1 - (ρ ^ (k + 1)).trace))
+  ```
+
+### ObeliskV6.Analysis.Tunnelling
+`ObeliskV6/Analysis/Tunnelling.lean`
+Definitions locked: `stepForm`, `remainder`, `cheb`, `trans`.
+- `ObeliskV6.Analysis.Tunnelling.stepForm_val` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.stepForm_val (a b c d u v : ℝ) :
+    (ObeliskV6.Analysis.Tunnelling.stepForm a b c d).val u v = u * (c * u + d * v) - v * (a * u + b * v)
+  ```
+- `ObeliskV6.Analysis.Tunnelling.stepForm_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.stepForm_invariant {a b c d : ℝ} (h : a * d - b * c = 1) (u v : ℝ) :
+    (ObeliskV6.Analysis.Tunnelling.stepForm a b c d).val (a * u + b * v) (c * u + d * v) =
+      (ObeliskV6.Analysis.Tunnelling.stepForm a b c d).val u v
+  ```
+- `ObeliskV6.Analysis.Tunnelling.stepForm_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.stepForm_det {a b c d : ℝ} (h : a * d - b * c = 1) :
+    (ObeliskV6.Analysis.Tunnelling.stepForm a b c d).det = 1 - ((a + d) / 2) ^ 2
+  ```
+- `ObeliskV6.Analysis.Tunnelling.remainder_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.remainder_det (x z h : ℝ) :
+    (ObeliskV6.Analysis.Tunnelling.remainder x z h).det = ((1 - h) ^ 2 - (x ^ 2 + z ^ 2)) / 4
+  ```
+- `ObeliskV6.Analysis.Tunnelling.barrierForm_remainder` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.barrierForm_remainder {e h : ℝ} (hh : h < 1) :
+    have Q := ObeliskV6.Analysis.Tunnelling.stepForm e (-1) 1 0;
+    have P := ObeliskV6.Analysis.Tunnelling.remainder (-(1 - h) * e / 2) 0 h;
+    Q.t = 2 / (1 - h) * P.t ∧ Q.x = 2 / (1 - h) * P.x ∧ Q.z = 2 / (1 - h) * P.z ∧ Q.det = (2 / (1 - h)) ^ 2 * P.det
+  ```
+- `ObeliskV6.Analysis.Tunnelling.cheb_succ_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.cheb_succ_succ (x : ℝ) (n : ℕ) :
+    ObeliskV6.Analysis.Tunnelling.cheb x (n + 2) =
+      2 * x * ObeliskV6.Analysis.Tunnelling.cheb x (n + 1) - ObeliskV6.Analysis.Tunnelling.cheb x n
+  ```
+- `ObeliskV6.Analysis.Tunnelling.cassini` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.cassini (x : ℝ) (n : ℕ) :
+    ObeliskV6.Analysis.Tunnelling.cheb x (n + 1) ^ 2 -
+          2 * x * ObeliskV6.Analysis.Tunnelling.cheb x (n + 1) * ObeliskV6.Analysis.Tunnelling.cheb x n +
+        ObeliskV6.Analysis.Tunnelling.cheb x n ^ 2 =
+      1
+  ```
+- `ObeliskV6.Analysis.Tunnelling.step_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.step_pow (e : ℝ) (n : ℕ) :
+    !![e, -1; 1, 0] ^ (n + 1) =
+      !![ObeliskV6.Analysis.Tunnelling.cheb (e / 2) (n + 2), -ObeliskV6.Analysis.Tunnelling.cheb (e / 2) (n + 1);
+        ObeliskV6.Analysis.Tunnelling.cheb (e / 2) (n + 1), -ObeliskV6.Analysis.Tunnelling.cheb (e / 2) n]
+  ```
+- `ObeliskV6.Analysis.Tunnelling.cheb_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.cheb_pair {x : ℝ} {P : ℕ → ℝ → Prop} (h0 : P 0 (ObeliskV6.Analysis.Tunnelling.cheb x 0))
+    (h1 : P 1 (ObeliskV6.Analysis.Tunnelling.cheb x 1))
+    (hs :
+      ∀ (n : ℕ),
+        P n (ObeliskV6.Analysis.Tunnelling.cheb x n) →
+          P (n + 1) (ObeliskV6.Analysis.Tunnelling.cheb x (n + 1)) →
+            P (n + 2) (2 * x * ObeliskV6.Analysis.Tunnelling.cheb x (n + 1) - ObeliskV6.Analysis.Tunnelling.cheb x n))
+    (n : ℕ) : P n (ObeliskV6.Analysis.Tunnelling.cheb x n)
+  ```
+- `ObeliskV6.Analysis.Tunnelling.cheb_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.cheb_one (n : ℕ) : ObeliskV6.Analysis.Tunnelling.cheb 1 n = (↑n : ℝ)
+  ```
+- `ObeliskV6.Analysis.Tunnelling.cheb_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.cheb_neg (x : ℝ) (n : ℕ) :
+    ObeliskV6.Analysis.Tunnelling.cheb (-x) n = (-1) ^ (n + 1) * ObeliskV6.Analysis.Tunnelling.cheb x n
+  ```
+- `ObeliskV6.Analysis.Tunnelling.cheb_cosh` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.cheb_cosh (κ : ℝ) (n : ℕ) :
+    ObeliskV6.Analysis.Tunnelling.cheb (Real.cosh κ) n * Real.sinh κ = Real.sinh ((↑n : ℝ) * κ)
+  ```
+- `ObeliskV6.Analysis.Tunnelling.cheb_cos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.cheb_cos (θ : ℝ) (n : ℕ) :
+    ObeliskV6.Analysis.Tunnelling.cheb (Real.cos θ) n * Real.sin θ = Real.sin ((↑n : ℝ) * θ)
+  ```
+- `ObeliskV6.Analysis.Tunnelling.matching` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.matching {c s p11 p12 p21 p22 : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) {r τ : ℂ}
+    (e1 :
+      (↑p11 : ℂ) * ((↑c : ℂ) + (↑s : ℂ) * Complex.I + r * ((↑c : ℂ) - (↑s : ℂ) * Complex.I)) + (↑p12 : ℂ) * (1 + r) =
+        τ * ((↑c : ℂ) + (↑s : ℂ) * Complex.I))
+    (e2 :
+      (↑p21 : ℂ) * ((↑c : ℂ) + (↑s : ℂ) * Complex.I + r * ((↑c : ℂ) - (↑s : ℂ) * Complex.I)) + (↑p22 : ℂ) * (1 + r) = τ) :
+    τ *
+        ((↑s : ℂ) * ((↑p11 : ℂ) + (↑p22 : ℂ)) +
+          Complex.I * ((↑c : ℂ) * ((↑p11 : ℂ) - (↑p22 : ℂ)) + (↑p12 : ℂ) - (↑p21 : ℂ))) =
+      2 * (↑s : ℂ) * ((↑p11 : ℂ) * (↑p22 : ℂ) - (↑p12 : ℂ) * (↑p21 : ℂ))
+  ```
+- `ObeliskV6.Analysis.Tunnelling.transmission` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.transmission {c s V : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) (hs : s ≠ 0) (n : ℕ) {r τ : ℂ}
+    (e1 :
+      (↑(ObeliskV6.Analysis.Tunnelling.cheb ((2 * c - V) / 2) (n + 2)) : ℂ) *
+            ((↑c : ℂ) + (↑s : ℂ) * Complex.I + r * ((↑c : ℂ) - (↑s : ℂ) * Complex.I)) +
+          (↑(-ObeliskV6.Analysis.Tunnelling.cheb ((2 * c - V) / 2) (n + 1)) : ℂ) * (1 + r) =
+        τ * ((↑c : ℂ) + (↑s : ℂ) * Complex.I))
+    (e2 :
+      (↑(ObeliskV6.Analysis.Tunnelling.cheb ((2 * c - V) / 2) (n + 1)) : ℂ) *
+            ((↑c : ℂ) + (↑s : ℂ) * Complex.I + r * ((↑c : ℂ) - (↑s : ℂ) * Complex.I)) +
+          (↑(-ObeliskV6.Analysis.Tunnelling.cheb ((2 * c - V) / 2) n) : ℂ) * (1 + r) =
+        τ) :
+    (Complex.normSq : ℂ → ℝ) τ =
+      ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb ((2 * c - V) / 2) (n + 1))
+  ```
+- `ObeliskV6.Analysis.Tunnelling.trans_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.trans_pos {s V u : ℝ} (hs : s ≠ 0) : 0 < ObeliskV6.Analysis.Tunnelling.trans s V u
+  ```
+- `ObeliskV6.Analysis.Tunnelling.trans_le_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.trans_le_one {s V u : ℝ} (hs : s ≠ 0) : ObeliskV6.Analysis.Tunnelling.trans s V u ≤ 1
+  ```
+- `ObeliskV6.Analysis.Tunnelling.refl_ratio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.refl_ratio {s V u : ℝ} (hs : s ≠ 0) :
+    (1 - ObeliskV6.Analysis.Tunnelling.trans s V u) / ObeliskV6.Analysis.Tunnelling.trans s V u =
+      V ^ 2 * u ^ 2 / (4 * s ^ 2)
+  ```
+- `ObeliskV6.Analysis.Tunnelling.no_barrier` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.no_barrier {s : ℝ} (hs : s ≠ 0) (u : ℝ) : ObeliskV6.Analysis.Tunnelling.trans s 0 u = 1
+  ```
+- `ObeliskV6.Analysis.Tunnelling.gap_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.gap_law {s V κ x : ℝ} (hs : s ≠ 0) (hκ : κ ≠ 0) (hx : x = Real.cosh κ ∨ x = -Real.cosh κ)
+    (N : ℕ) :
+    (1 - ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N)) /
+        ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N) =
+      V ^ 2 * Real.sinh ((↑N : ℝ) * κ) ^ 2 / (4 * s ^ 2 * Real.sinh κ ^ 2)
+  ```
+- `ObeliskV6.Analysis.Tunnelling.edge_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.edge_law {s V x : ℝ} (hs : s ≠ 0) (hx : x = 1 ∨ x = -1) (N : ℕ) :
+    (1 - ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N)) /
+        ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N) =
+      V ^ 2 * (↑N : ℝ) ^ 2 / (4 * s ^ 2)
+  ```
+- `ObeliskV6.Analysis.Tunnelling.interior_bounded` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.interior_bounded {s V θ : ℝ} (hs : s ≠ 0) (hθ : Real.sin θ ≠ 0) (N : ℕ) :
+    (1 - ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb (Real.cos θ) N)) /
+          ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb (Real.cos θ) N) =
+        V ^ 2 * Real.sin ((↑N : ℝ) * θ) ^ 2 / (4 * s ^ 2 * Real.sin θ ^ 2) ∧
+      (1 - ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb (Real.cos θ) N)) /
+          ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb (Real.cos θ) N) ≤
+        V ^ 2 / (4 * s ^ 2 * Real.sin θ ^ 2)
+  ```
+- `ObeliskV6.Analysis.Tunnelling.rapidity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.rapidity {T : ℝ} (hT0 : 0 < T) (hT1 : T ≤ 1) :
+    have η := ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds √(1 - T);
+    T * Real.cosh (η / 2) ^ 2 = 1 ∧ 1 - T = T * Real.sinh (η / 2) ^ 2
+  ```
+- `ObeliskV6.Analysis.Tunnelling.rapidity_is_distance` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.rapidity_is_distance {T : ℝ} (hT0 : 0 < T) :
+    ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds √(1 - T) =
+      ObeliskV6.Analysis.Information.HilbertDisk.hilbert (ObeliskV6.Analysis.Information.HilbertDisk.state (√(1 - T)) 0)
+        ObeliskV6.Analysis.Information.HilbertDisk.omega
+  ```
+- `ObeliskV6.Analysis.Tunnelling.fermi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.fermi {T : ℝ} (hT0 : 0 < T) (hT1 : T ≤ 1) :
+    have η := ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds √(1 - T);
+    T = 4 * (Real.exp η / (Real.exp η + 1)) * (1 - Real.exp η / (Real.exp η + 1))
+  ```
+- `ObeliskV6.Analysis.Tunnelling.neg_log_bounds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.neg_log_bounds {T : ℝ} (hT0 : 0 < T) (hT1 : T < 1) :
+    have η := ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds √(1 - T);
+    -Real.log T = 2 * Real.log (Real.cosh (η / 2)) ∧ η - 2 * Real.log 2 < -Real.log T ∧ -Real.log T < η
+  ```
+- `ObeliskV6.Analysis.Tunnelling.gap_rapidity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.gap_rapidity {s V κ x : ℝ} (hs : s ≠ 0) (hκ : κ ≠ 0)
+    (hx : x = Real.cosh κ ∨ x = -Real.cosh κ) (N : ℕ) :
+    have T := ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N);
+    have η := ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds √(1 - T);
+    Real.sinh (η / 2) ^ 2 * (4 * s ^ 2 * Real.sinh κ ^ 2) = V ^ 2 * Real.sinh ((↑N : ℝ) * κ) ^ 2
+  ```
+- `ObeliskV6.Analysis.Tunnelling.gap_decay_bounds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.gap_decay_bounds {s V κ x : ℝ} (hs : s ≠ 0) (hV : V ≠ 0) (hκ : 0 < κ)
+    (hx : x = Real.cosh κ ∨ x = -Real.cosh κ) {N : ℕ} (hN : 1 ≤ N) :
+    have A2 := V ^ 2 / (4 * s ^ 2 * Real.sinh κ ^ 2);
+    2 * (↑N : ℝ) * κ + Real.log (A2 * (1 - Real.exp (-2 * κ)) ^ 2 / 4) ≤
+        -Real.log (ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N)) ∧
+      -Real.log (ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N)) ≤
+        2 * (↑N : ℝ) * κ + Real.log (1 + A2)
+  ```
+- `ObeliskV6.Analysis.Tunnelling.gap_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.gap_rate {s V κ x : ℝ} (hs : s ≠ 0) (hV : V ≠ 0) (hκ : 0 < κ)
+    (hx : x = Real.cosh κ ∨ x = -Real.cosh κ) :
+    Filter.Tendsto
+      (fun (N : ℕ) =>
+        -Real.log (ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N)) / (↑N : ℝ))
+      Filter.atTop (nhds (2 * κ))
+  ```
+- `ObeliskV6.Analysis.Tunnelling.coherent_angle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.coherent_angle {T : ℝ} (hT0 : 0 < T) (hT1 : T ≤ 1) :
+    have η := ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds √(1 - T);
+    Real.cos (Real.arcsin (Real.tanh (η / 2))) ^ 2 = T
+  ```
+- `ObeliskV6.Analysis.Tunnelling.trans_lt_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.trans_lt_one {s V κ x : ℝ} (hs : s ≠ 0) (hV : V ≠ 0) (hκ : 0 < κ)
+    (hx : x = Real.cosh κ ∨ x = -Real.cosh κ) {N : ℕ} (hN : 1 ≤ N) :
+    ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N) < 1
+  ```
+- `ObeliskV6.Analysis.Tunnelling.gap_distance_rate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Tunnelling.gap_distance_rate {s V κ x : ℝ} (hs : s ≠ 0) (hV : V ≠ 0) (hκ : 0 < κ)
+    (hx : x = Real.cosh κ ∨ x = -Real.cosh κ) :
+    Filter.Tendsto
+      (fun (N : ℕ) =>
+        ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds
+            √(1 - ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N)) /
+          (↑N : ℝ))
+      Filter.atTop (nhds (2 * κ))
+  ```
+
+### ObeliskV6.Analysis.Games.TwoPortGluingReal
+`ObeliskV6/Analysis/Games/TwoPortGluingReal.lean`
+Definitions locked: `dualR`.
+- `ObeliskV6.Analysis.Games.TwoPortGluingReal.sq_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.TwoPortGluingReal.sq_iff {c : ℝ} (h : -1 < c) : (1 + c) * (1 + c) = 2 ↔ c = √2 - 1
+  ```
+- `ObeliskV6.Analysis.Games.TwoPortGluingReal.selfdual_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.TwoPortGluingReal.selfdual_iff {c : ℝ} (h : -1 < c) :
+    ObeliskV6.Analysis.Games.TwoPortGluingReal.dualR c = c ↔ c = √2 - 1
+  ```
+- `ObeliskV6.Analysis.Games.TwoPortGluingReal.balanced_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.TwoPortGluingReal.balanced_iff {c : ℝ} (h : -1 < c) : 2 / (1 + c) = 1 + c ↔ c = √2 - 1
+  ```
+- `ObeliskV6.Analysis.Games.TwoPortGluingReal.half_bit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.TwoPortGluingReal.half_bit :
+    Real.logb 2 (1 + (√2 - 1)) = 1 / 2 ∧ Real.logb 2 (2 / (1 + (√2 - 1))) = 1 / 2
+  ```
+
+### ObeliskV6.Analysis.Games.Rigidity
+`ObeliskV6/Analysis/Games/Rigidity.lean`
+Definitions locked: `anti`, `SA`, `L1`, `L2`, `S3`.
+- `ObeliskV6.Analysis.Games.Rigidity.trace_sq_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.trace_sq_nonneg.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {ρ : Matrix ι ι ℝ}
+    (hρ : ρ.PosSemidef) {L : Matrix ι ι ℝ} (hL : L.transpose = L) : 0 ≤ (ρ * (L * L)).trace
+  ```
+- `ObeliskV6.Analysis.Games.Rigidity.zero_of_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.zero_of_trace.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {ρ : Matrix ι ι ℝ}
+    (hρ : ρ.PosDef) {L : Matrix ι ι ℝ} (hL : L.transpose = L) (h : (ρ * (L * L)).trace = 0) : L = 0
+  ```
+- `ObeliskV6.Analysis.Games.Rigidity.sqrt2_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.sqrt2_sq : √2 * √2 = 2
+  ```
+- `ObeliskV6.Analysis.Games.Rigidity.square_sos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.square_sos.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    {U₁ U₂ U₃ U₄ : Matrix ι ι ℝ} (h1 : U₁ * U₁ = 1) (h2 : U₂ * U₂ = 1) (h3 : U₃ * U₃ = 1) (h4 : U₄ * U₄ = 1) :
+    ObeliskV6.Analysis.Games.Rigidity.L1 U₁ U₂ U₃ * ObeliskV6.Analysis.Games.Rigidity.L1 U₁ U₂ U₃ +
+        ObeliskV6.Analysis.Games.Rigidity.L2 U₁ U₃ U₄ * ObeliskV6.Analysis.Games.Rigidity.L2 U₁ U₃ U₄ =
+      8 • 1 - √2 • ObeliskV6.Analysis.Games.Rigidity.SA U₁ U₂ U₃ U₄
+  ```
+- `ObeliskV6.Analysis.Games.Rigidity.symm_L1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.symm_L1.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {U₁ U₂ U₃ : Matrix ι ι ℝ}
+    (s1 : U₁.transpose = U₁) (s2 : U₂.transpose = U₂) (s3 : U₃.transpose = U₃) :
+    (ObeliskV6.Analysis.Games.Rigidity.L1 U₁ U₂ U₃).transpose = ObeliskV6.Analysis.Games.Rigidity.L1 U₁ U₂ U₃
+  ```
+- `ObeliskV6.Analysis.Games.Rigidity.symm_L2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.symm_L2.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] {U₁ U₃ U₄ : Matrix ι ι ℝ}
+    (s1 : U₁.transpose = U₁) (s3 : U₃.transpose = U₃) (s4 : U₄.transpose = U₄) :
+    (ObeliskV6.Analysis.Games.Rigidity.L2 U₁ U₃ U₄).transpose = ObeliskV6.Analysis.Games.Rigidity.L2 U₁ U₃ U₄
+  ```
+- `ObeliskV6.Analysis.Games.Rigidity.trace_identity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.trace_identity.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    {U₁ U₂ U₃ U₄ ρ : Matrix ι ι ℝ} (h1 : U₁ * U₁ = 1) (h2 : U₂ * U₂ = 1) (h3 : U₃ * U₃ = 1) (h4 : U₄ * U₄ = 1) :
+    (ρ * (ObeliskV6.Analysis.Games.Rigidity.L1 U₁ U₂ U₃ * ObeliskV6.Analysis.Games.Rigidity.L1 U₁ U₂ U₃)).trace +
+        (ρ * (ObeliskV6.Analysis.Games.Rigidity.L2 U₁ U₃ U₄ * ObeliskV6.Analysis.Games.Rigidity.L2 U₁ U₃ U₄)).trace =
+      8 * ρ.trace - √2 * (ρ * ObeliskV6.Analysis.Games.Rigidity.SA U₁ U₂ U₃ U₄).trace
+  ```
+- `ObeliskV6.Analysis.Games.Rigidity.square_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.square_bound.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    {U₁ U₂ U₃ U₄ ρ : Matrix ι ι ℝ} (hρ : ρ.PosSemidef) (htr : ρ.trace = 1) (s1 : U₁.transpose = U₁)
+    (s2 : U₂.transpose = U₂) (s3 : U₃.transpose = U₃) (s4 : U₄.transpose = U₄) (h1 : U₁ * U₁ = 1) (h2 : U₂ * U₂ = 1)
+    (h3 : U₃ * U₃ = 1) (h4 : U₄ * U₄ = 1) : √2 * (ρ * ObeliskV6.Analysis.Games.Rigidity.SA U₁ U₂ U₃ U₄).trace ≤ 8
+  ```
+- `ObeliskV6.Analysis.Games.Rigidity.square_rigid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.square_rigid.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    {U₁ U₂ U₃ U₄ ρ : Matrix ι ι ℝ} (hρ : ρ.PosDef) (htr : ρ.trace = 1) (s1 : U₁.transpose = U₁) (s2 : U₂.transpose = U₂)
+    (s3 : U₃.transpose = U₃) (s4 : U₄.transpose = U₄) (h1 : U₁ * U₁ = 1) (h2 : U₂ * U₂ = 1) (h3 : U₃ * U₃ = 1)
+    (h4 : U₄ * U₄ = 1) (hopt : √2 * (ρ * ObeliskV6.Analysis.Games.Rigidity.SA U₁ U₂ U₃ U₄).trace = 8) :
+    √2 • U₂ = U₁ + U₃ ∧ √2 • U₄ = U₃ - U₁ ∧ U₁ * U₃ + U₃ * U₁ = 0
+  ```
+- `ObeliskV6.Analysis.Games.Rigidity.triangle_rigid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.triangle_rigid.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    {U₁ U₂ U₃ ρ : Matrix ι ι ℝ} (hρ : ρ.PosDef) (htr : ρ.trace = 1) (s1 : U₁.transpose = U₁) (s2 : U₂.transpose = U₂)
+    (s3 : U₃.transpose = U₃) (h1 : U₁ * U₁ = 1) (h2 : U₂ * U₂ = 1) (h3 : U₃ * U₃ = 1)
+    (hopt : (ρ * ObeliskV6.Analysis.Games.Rigidity.S3).trace = 3) : U₂ = U₁ + U₃ ∧ U₁ * U₃ + U₃ * U₁ = -1
+  ```
+- `ObeliskV6.Analysis.Games.Rigidity.bell_is_sequential` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.bell_is_sequential.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (A B : Matrix ι ι ℝ) (sB : B.transpose = B) :
+    ∑ i : ι, ∑ j : ι, A i j * B i j = (A * B).trace ∧ (B * A).trace = (A * B).trace
+  ```
+- `ObeliskV6.Analysis.Games.Rigidity.chsh_rigid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.Rigidity.chsh_rigid.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (A₀ B₀ A₁ B₁ : Matrix ι ι ℝ) (s1 : A₀.transpose = A₀) (s2 : B₀.transpose = B₀) (s3 : A₁.transpose = A₁)
+    (s4 : B₁.transpose = B₁) (h1 : A₀ * A₀ = 1) (h2 : B₀ * B₀ = 1) (h3 : A₁ * A₁ = 1) (h4 : B₁ * B₁ = 1)
+    (hopt : √2 * ((↑(Fintype.card ι) : ℝ)⁻¹ • 1 * ObeliskV6.Analysis.Games.Rigidity.SA A₀ B₀ A₁ B₁).trace = 8) :
+    A₀ * A₁ + A₁ * A₀ = 0 ∧ √2 • B₀ = A₀ + A₁ ∧ √2 • B₁ = A₁ - A₀
   ```

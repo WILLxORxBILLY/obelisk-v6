@@ -483,3 +483,36 @@ info: ObeliskV6.Analysis.Tunnelling.coherent_angle {T : ℝ} (hT0 : 0 < T) (hT1 
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.Tunnelling.coherent_angle
+
+/--
+info: 'ObeliskV6.Analysis.Tunnelling.trans_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Tunnelling.trans_lt_one
+
+/--
+info: ObeliskV6.Analysis.Tunnelling.trans_lt_one {s V κ x : ℝ} (hs : s ≠ 0) (hV : V ≠ 0) (hκ : 0 < κ)
+  (hx : x = Real.cosh κ ∨ x = -Real.cosh κ) {N : ℕ} (hN : 1 ≤ N) :
+  ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N) < 1
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Tunnelling.trans_lt_one
+
+/--
+info: 'ObeliskV6.Analysis.Tunnelling.gap_distance_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Analysis.Tunnelling.gap_distance_rate
+
+/--
+info: ObeliskV6.Analysis.Tunnelling.gap_distance_rate {s V κ x : ℝ} (hs : s ≠ 0) (hV : V ≠ 0) (hκ : 0 < κ)
+  (hx : x = Real.cosh κ ∨ x = -Real.cosh κ) :
+  Filter.Tendsto
+    (fun (N : ℕ) =>
+      ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds
+          √(1 - ObeliskV6.Analysis.Tunnelling.trans s V (ObeliskV6.Analysis.Tunnelling.cheb x N)) /
+        (↑N : ℝ))
+    Filter.atTop (nhds (2 * κ))
+-/
+#guard_msgs in
+#check ObeliskV6.Analysis.Tunnelling.gap_distance_rate
