@@ -34,6 +34,19 @@ and are read in `ℚ/ℤ ≅ U(1)` (coboundary up to integers).
 * `PointedMoritaCriterion mul A morita`: `morita π ↔ TrivialOn mul A π`, where `morita π` is the
   (uninterpreted) statement "`2Vect^{π|A}_A` is Morita equivalent to `2Vect_A`". Lean has no
   fusion 2-categories here.
+* `CentreDetectsMorita centreEquiv morita`: Décoppet's conjecture (Rem. 5.3.5) that the Drinfeld
+  centre determines the Morita class modulo the Witt group `W`, read for `2Vect^π_G` against
+  `2Vect_G`: equal centres (`centreEquiv π`) give a Morita equivalence after a factor `Mod(B)`,
+  and the proof of Prop. 5.3.9 removes that factor. A conjecture, cited as a hypothesis.
+* `SpannedBy3 mul u v w`: every `ℚ/ℤ`-valued 4-cocycle is, up to a coboundary, a `{0,1}`
+  combination of `u, v, w`. For `G = Q₈ × ℤ/2` this is the Künneth formula for integral
+  cohomology (Hatcher, *Algebraic Topology*, §3.B), with `H*(Q₈; ℤ) = ℤ, 0, (ℤ/2)², 0, ℤ/8, …`
+  (Cartan–Eilenberg, *Homological Algebra*, XII.7, periodicity of period `4`) and
+  `H*(ℤ/2; ℤ) = ℤ, 0, ℤ/2, 0, ℤ/2, …`: `H⁴(G; U(1)) ≅ H⁵(G; ℤ) ≅ Tor(ℤ/8, ℤ/2) ⊕ Tor((ℤ/2)², ℤ/2)
+  ≅ (ℤ/2)³`, so three independent classes of order `2` generate it.
+
+The coboundary of a 4-cochain is `cob4`; `CocycleQZ` says a rational 4-cochain is a cocycle
+modulo integers.
 -/
 namespace ObeliskV6.Cited.PointedMorita
 
@@ -55,5 +68,30 @@ equivalent to `2Vect_A` (`morita π`) exactly when `π|A` is a coboundary. -/
 def PointedMoritaCriterion (mul : Fin n → Fin n → Fin n) (A : Fin n → Bool)
     (morita : (Fin n → Fin n → Fin n → Fin n → Rat) → Prop) : Prop :=
   ∀ π : Fin n → Fin n → Fin n → Fin n → Rat, morita π ↔ TrivialOn mul A π
+
+/-- The coboundary of a 4-cochain, trivial action. -/
+def cob4 (mul : Fin n → Fin n → Fin n) (f : Fin n → Fin n → Fin n → Fin n → Rat)
+    (g h k l m : Fin n) : Rat :=
+  f h k l m - f (mul g h) k l m + f g (mul h k) l m - f g h (mul k l) m + f g h k (mul l m) -
+    f g h k l
+
+/-- A rational 4-cochain that is a cocycle modulo integers: a class in `H⁴(G; ℚ/ℤ)`. -/
+def CocycleQZ (mul : Fin n → Fin n → Fin n) (f : Fin n → Fin n → Fin n → Fin n → Rat) : Prop :=
+  ∀ g h k l m : Fin n, ∃ z : Int, cob4 mul f g h k l m = z
+
+/-- Décoppet, arXiv:2211.04917, Rem. 5.3.5 (a conjecture), with the proof of Prop. 5.3.9: if the
+Drinfeld centres of `2Vect^π_G` and `2Vect_G` are equivalent (`centreEquiv π`), then `2Vect^π_G`
+is Morita equivalent to `2Vect_G` (`morita π`). -/
+def CentreDetectsMorita (centreEquiv morita : (Fin n → Fin n → Fin n → Fin n → Rat) → Prop) :
+    Prop :=
+  ∀ π, centreEquiv π → morita π
+
+/-- Künneth (with the cohomology of the factors): every class of `H⁴(G; ℚ/ℤ)` is a `{0,1}`
+combination of `u, v, w` up to a coboundary. -/
+def SpannedBy3 (mul : Fin n → Fin n → Fin n) (u v w : Fin n → Fin n → Fin n → Fin n → Rat) :
+    Prop :=
+  ∀ f, CocycleQZ mul f → ∃ a b c : Nat, a < 2 ∧ b < 2 ∧ c < 2 ∧
+    TrivialOn mul (fun _ => true)
+      (fun g h k l => f g h k l - a * u g h k l - b * v g h k l - c * w g h k l)
 
 end ObeliskV6.Cited.PointedMorita
