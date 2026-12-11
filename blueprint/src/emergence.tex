@@ -508,6 +508,22 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   In the hub class with escape $s \le 1$ and $\delta < 0$, $\mathcal I \le 1 + T^2/(4|\delta|)$, and $\mathcal I \le 1$ when $\kappa(\kappa + sT) \ge 0$. At $m = 4$ with equal damping $\mathcal I(aS_0, aS_1) = 2a^2$; with $\kappa = 0$ the three-state threshold $2a^2 \le 1$ is exactly $s \le 1$. Hub pairs with $\kappa \ne 0$ reach $9/8$, so the bound at $m = 4$ comes from the preparations.
 \end{theorem}
 
+\begin{theorem}[The intrinsic triangle and its capacity]
+  \label{thm:em-triangle-capacity}
+  \lean{ObeliskV6.Forms.TriangleCapacity.sq_rows, ObeliskV6.Forms.TriangleCapacity.anticomm_rows, ObeliskV6.Forms.TriangleCapacity.eigenrows, ObeliskV6.Forms.TriangleCapacity.vertex_action, ObeliskV6.Forms.TriangleCapacity.barycentric, ObeliskV6.Forms.TriangleCapacity.scale_invariant, ObeliskV6.Forms.TriangleCapacity.sign_swaps, ObeliskV6.Forms.TriangleCapacity.sheared_same, ObeliskV6.Forms.TriangleCapacity.sheared_capacity, ObeliskV6.Forms.TriangleCapacity.orientation_range, ObeliskV6.Forms.TriangleCapacity.orientation_ends}
+  \leanok
+  \uses{thm:em-pencil}
+  At the Gram floor with $\mathcal I = 1$: the path $T(c_g)$ acts on the intrinsic triangle as $L_g$; barycentric preparations make $q(L_A), q(L_B) \le 1$ and $\Xi \le 1$ sufficient; $\Xi$ is scale and sign invariant; a sheared pair with the same Gram, $\mathcal I$ and spectra has $\Xi = (1 + 2\sqrt3)/4 > 1$; at symmetric saturation $d_{\max} \in [1, 8 - 4\sqrt3]$, both ends attained.
+\end{theorem}
+
+\begin{theorem}[Saturation forces the common path]
+  \label{thm:em-saturation-face}
+  \lean{ObeliskV6.Forms.SaturationFace.pencil_min, ObeliskV6.Forms.SaturationFace.det_le, ObeliskV6.Forms.SaturationFace.tangent_cancel, ObeliskV6.Forms.SaturationFace.saturation}
+  \leanok
+  \uses{thm:em-triangle-capacity}
+  On a common face, $\mathcal I$ is four times the pencil minimum of $q$; cancelling the tangent gives $\mathcal I \le 1$, and $\mathcal I = 1$ forces zero off-face mass: the path support with zero hub holding.
+\end{theorem}
+
 \begin{theorem}[The two fields fold into the cone]
   \label{thm:em-fold}
   \lean{ObeliskV6.Bridges.FoldCone.fold_det, ObeliskV6.Bridges.FoldCone.tensor_split, ObeliskV6.Bridges.FoldCone.real_never_interior, ObeliskV6.Bridges.FoldCone.conj_real, ObeliskV6.Bridges.FoldCone.conj_norm, ObeliskV6.Bridges.FoldCone.real_norm, ObeliskV6.Bridges.FoldCone.conj_interior, ObeliskV6.Bridges.FoldCone.conj_boundary}

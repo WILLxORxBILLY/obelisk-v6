@@ -386,6 +386,18 @@ says the same.
   from the gate algebra (`Bridges.HubThreshold`). **Next:** the `k`-state analogue against
   `MemoryPolygon`'s `a_k(m)` (a trace law for `k`-state hub models).
 
+- **The intrinsic triangle and its capacity (BM-017).** For two traceless gates at the Gram floor
+  with `𝓘 = 1`: Cayley–Hamilton gives `D² = hI`, `L₀² = I/4`, `L₀D + DL₀ = 0`, and the path `T(c_g)`,
+  `c_g = ½ + k_g/√3`, acts on the triangle `w, −w/2 ± (√3/2)v` exactly as `L_g`; barycentric weights
+  give the preparations, so `q(L_A), q(L_B) ≤ 1` and `Ξ = A*B* ≤ 1` suffice; `Ξ` is scale and sign
+  invariant; a sheared pair keeps `G = ½I`, `𝓘 = 1` and the spectra yet has `Ξ = (1 + 2√3)/4 > 1`; at
+  symmetric saturation `d_max = 2/(1 + max{2|x|, |x| + √3|y|}) ∈ [1, 8 − 4√3]`, both ends attained
+  (`Forms.TriangleCapacity`). **Saturation forces the common path** (`Forms.SaturationFace`): on a
+  common face, `𝓘` is four times the pencil minimum of `q`, cancelling the tangent gives `𝓘 ≤ 1`, and
+  `𝓘 = 1` forces zero off-face mass (path support, zero hub holding). **Next:** the common face and
+  opposite tangents (BM-008's quantitative common-face theorem, the Rayleigh exclusion), which make the
+  triangle criterion an exact equivalence; the memory lane's `k`-gon saturation lemma.
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket
