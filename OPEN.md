@@ -1553,6 +1553,26 @@ Proved:
   with `4 Re B = n₁n₂n₃` and `2 (Re B)² = |B|²`: phase `±π/4` (`fair_triangle`; `fair_example`,
   `B = 1 + i`), the phase of `port_loops.py`. Not proved: item 71's realisability law and dimension
   count.
+- `ObeliskV6/Bridges/AbelianStokes` (Lean core): **the two-port transport's curvature is exactly a
+  boost along the cell's ports, and it adds.** `boost a b c` scales `a` by `c` and `b` by `1/c`
+  (`boost_ports`), a one-parameter group (`boost_one`, `boost_mul`); the holonomy is linear
+  (`holN_linear`); every even cycle's holonomy is exactly `boost a b c` with `c` the alternating
+  bracket product (`even_cycle_is_boost`): holonomy is the exponential of the curvature `log c` with
+  no remainder; even cycles at one cell compose by multiplying their weights (`curvature_adds`).
+  What this gives: curvature whose principal null directions are the cell's ports, the algebraic
+  form of the Petrov type D class (Schwarzschild, Kerr); `Bridges.PortStabiliser` gives the
+  classification by port count (boundary below). **Next:**
+  - the port quartic (`Bridges.PortQuartic`, core): a cell's traceless element has a binary
+    quadratic whose roots are its ports; one cell squared, `A²`, is type D; two cells, `A·B`, give
+    type I with their four ports as principal null directions and their cross-ratio as the Petrov
+    invariant; the derivation's own `Z·X = ξη(ξ² − η²)` has `I = 1/4`, `J = 0`: type I on the
+    harmonic (`J = 0`) locus; invariants `I`, `J`, discriminant `I³ − 27J²` and the multiplicity
+    table (I, II, D, III, N);
+  - the second-order plaquette identity: for link transports `Rᵢ = 1 + hAᵢ + h²Bᵢ`,
+    `H = 1 + h²F + h³E` exactly (Mathlib, noncommutative ring), then convergence of plaquette
+    holonomy to the curvature on `Cone3D(n)` (`‖H − exp(h²F)‖ = O(h³)`; Cheeger–Müller–Schrader);
+  - the discrete spin-2 equation (the vacuum Bianchi identity `∇^{AA'}Ψ_ABCD = 0` on the cell
+    graph) and whether a product of cell forms solves it (the transport law is not it).
 - `ObeliskV6/Bridges/CutHolonomy` (Lean core): **the hand-off to entanglement equilibrium.** A cut
   should vary the holonomy of the loops crossing it: the cross-ratio of its squares is the
   continuous part, triangles a fixed quantum. The square's cross-ratio is unchanged by rescaling any
@@ -3004,6 +3024,17 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **Generic Riemann curvature from port-to-port transport.** Any transport carrying the ports of one
+  cell onto the ports of the next has holonomies that keep the base cell's port set
+  (`Bridges.PortStabiliser.compose_keeps`), so what it produces is decided by the port count.
+  **What it gives**, positively: exactly the algebraically special Petrov types, with the cells' ports
+  as principal null directions. Two ports: type D (`PortStabiliser.two_fixed_diagonal`;
+  `Bridges.AbelianStokes.even_cycle_is_boost`, `Bridges.CycleHolonomy.even_cycle`, `odd_cycle`);
+  one port: a shear, types II, III, N (`PortStabiliser.one_fixed_parabolic`); three or more ports:
+  flat up to a finite twist (`three_fixed_scalar`, `cycle_three_scalar`, `swap_three_scalar`). The
+  shape is that of Goldberg–Sachs (the ports as the shear-free null congruence). Frame transport with
+  fixed cell frames is flat outright (it telescopes, `Analysis.TransportRobustness.gauge_path`).
+  What it rules out: generic type I curvature from any port-to-port transport.
 - **The triangle's quarter turn fixing Newton's constant.** With Regge's action per hinge
   `Aε/(8πGħ)` set to one bit per crossing cell, `A/(Għ) = 8π ln 2/ε`, while the entropy side gives
   `4 ln 2` per cell (`CutBits.quarter_iff`). The quarter turn as a deficit `π/2` gives `16 ln 2`
