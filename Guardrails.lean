@@ -198,6 +198,7 @@ import Guardrails.ObeliskV6.Analysis.KrylovPBH
 import Guardrails.ObeliskV6.Analysis.KrylovPBHSmall
 import Guardrails.ObeliskV6.Analysis.LogBarrier
 import Guardrails.ObeliskV6.Analysis.Memory.BoundaryMemory
+import Guardrails.ObeliskV6.Analysis.Memory.BoundaryShadow
 import Guardrails.ObeliskV6.Analysis.Memory.CommonMemory
 import Guardrails.ObeliskV6.Analysis.Memory.CommonMemorySuff
 import Guardrails.ObeliskV6.Analysis.Memory.DesignGap
@@ -258,6 +259,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
 import Guardrails.ObeliskV6.Analysis.TransportRobustness
 import Guardrails.ObeliskV6.Analysis.Tunnelling
 import Guardrails.ObeliskV6.Analysis.TunnellingHolonomy
+import Guardrails.ObeliskV6.Bridges.BoundaryCharacters
 import Guardrails.ObeliskV6.Bridges.BoundaryTwoCategory
 import Guardrails.ObeliskV6.Bridges.BranchCharacters
 import Guardrails.ObeliskV6.Bridges.CausalCommutator
