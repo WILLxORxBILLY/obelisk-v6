@@ -320,6 +320,7 @@ import Guardrails.ObeliskV6.Bridges.AdaptiveMajorana
 import Guardrails.ObeliskV6.Bridges.BoundaryCharacters
 import Guardrails.ObeliskV6.Bridges.BoundaryTwoCategory
 import Guardrails.ObeliskV6.Bridges.BranchCharacters
+import Guardrails.ObeliskV6.Bridges.CalibratedHolonomy
 import Guardrails.ObeliskV6.Bridges.CausalCommutator
 import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.ChannelMemory
@@ -413,6 +414,7 @@ import Guardrails.ObeliskV6.Bridges.LorentzCone
 import Guardrails.ObeliskV6.Bridges.LosslessHolonomy
 import Guardrails.ObeliskV6.Bridges.Majority
 import Guardrails.ObeliskV6.Bridges.ManyCells
+import Guardrails.ObeliskV6.Bridges.MemoryContrastFrontier
 import Guardrails.ObeliskV6.Bridges.MemoryHolonomy
 import Guardrails.ObeliskV6.Bridges.MemorySquareClass
 import Guardrails.ObeliskV6.Bridges.Meridian
@@ -424,6 +426,7 @@ import Guardrails.ObeliskV6.Bridges.MirrorGappedBoundaries
 import Guardrails.ObeliskV6.Bridges.MirrorTwoCategory
 import Guardrails.ObeliskV6.Bridges.ModularCover
 import Guardrails.ObeliskV6.Bridges.NappeChoice
+import Guardrails.ObeliskV6.Bridges.NappeSpinLift
 import Guardrails.ObeliskV6.Bridges.NullEnergy
 import Guardrails.ObeliskV6.Bridges.NullVacuum
 import Guardrails.ObeliskV6.Bridges.OddSector

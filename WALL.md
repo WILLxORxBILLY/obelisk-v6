@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 9178 theorems, 4954 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9218 theorems, 4979 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2312 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4116 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4156 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 797 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1691 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -60776,6 +60776,414 @@ Definitions locked: `tab`, `tm`, `masks`, `isSubM`, `walk`, `nxtTab`, `nxt`, `ce
   ObeliskV6.Bridges.SwapGappedBoundaries.six_classes :
     (List.map ObeliskV6.Bridges.MirrorGappedBoundaries.rep ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks).eraseDups =
       [1, 3, 9, 17, 105, 153]
+  ```
+
+### ObeliskV6.Bridges.CalibratedHolonomy
+`core/ObeliskV6/Bridges/CalibratedHolonomy.lean`
+Definitions locked: `Mat2`, `I2`, `negI2`, `det2`, `mul2`, `act2`, `D`, `R`, `powRat`, `pow2`.
+- `ObeliskV6.Bridges.CalibratedHolonomy.det2_D` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.det2_D {α : Type} [Lean.Grind.Field α] (t : α) (ht : t ≠ 0) :
+    ObeliskV6.Bridges.CalibratedHolonomy.det2 (ObeliskV6.Bridges.CalibratedHolonomy.D t) = 1
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.det2_R` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.det2_R {α : Type} [Lean.Grind.Field α] (t : α) (ht : t ≠ 0) :
+    ObeliskV6.Bridges.CalibratedHolonomy.det2 (ObeliskV6.Bridges.CalibratedHolonomy.R t) = 1
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.D_mul_D` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.D_mul_D {α : Type} [Lean.Grind.Field α] (a b : α) (ha : a ≠ 0) (hb : b ≠ 0) :
+    ObeliskV6.Bridges.CalibratedHolonomy.mul2 (ObeliskV6.Bridges.CalibratedHolonomy.D a)
+        (ObeliskV6.Bridges.CalibratedHolonomy.D b) =
+      ObeliskV6.Bridges.CalibratedHolonomy.D (a * b)
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.D_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.D_inv {α : Type} [Lean.Grind.Field α] (t : α) (ht : t ≠ 0) :
+    ObeliskV6.Bridges.CalibratedHolonomy.mul2 (ObeliskV6.Bridges.CalibratedHolonomy.D t)
+        (ObeliskV6.Bridges.CalibratedHolonomy.D t⁻¹) =
+      ObeliskV6.Bridges.CalibratedHolonomy.I2
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.R_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.R_sq {α : Type} [Lean.Grind.Field α] (t : α) (ht : t ≠ 0) :
+    ObeliskV6.Bridges.CalibratedHolonomy.mul2 (ObeliskV6.Bridges.CalibratedHolonomy.R t)
+        (ObeliskV6.Bridges.CalibratedHolonomy.R t) =
+      ObeliskV6.Bridges.CalibratedHolonomy.negI2
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.R_mul_R` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.R_mul_R {α : Type} [Lean.Grind.Field α] (a b : α) (ha : a ≠ 0) (hb : b ≠ 0) :
+    ObeliskV6.Bridges.CalibratedHolonomy.mul2 (ObeliskV6.Bridges.CalibratedHolonomy.R a)
+        (ObeliskV6.Bridges.CalibratedHolonomy.R b) =
+      ObeliskV6.Bridges.CalibratedHolonomy.D (-b / a)
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.gauge_conj_R` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.gauge_conj_R {α : Type} [Lean.Grind.Field α] (g t : α) (hg : g ≠ 0) (ht : t ≠ 0) :
+    ObeliskV6.Bridges.CalibratedHolonomy.mul2
+        (ObeliskV6.Bridges.CalibratedHolonomy.mul2 (ObeliskV6.Bridges.CalibratedHolonomy.D g)
+          (ObeliskV6.Bridges.CalibratedHolonomy.R t))
+        (ObeliskV6.Bridges.CalibratedHolonomy.D g⁻¹) =
+      ObeliskV6.Bridges.CalibratedHolonomy.R (t / (g * g))
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.normalizer_classification` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.normalizer_classification {α : Type} [Lean.Grind.Field α]
+    (M : ObeliskV6.Bridges.CalibratedHolonomy.Mat2 α) (hdet : ObeliskV6.Bridges.CalibratedHolonomy.det2 M = 1)
+    (hnorm : M.snd.fst = 0 ∧ M.fst.snd = 0 ∨ M.fst.fst = 0 ∧ M.snd.snd = 0) :
+    ∃ (t : α), t ≠ 0 ∧ (M = ObeliskV6.Bridges.CalibratedHolonomy.D t ∨ M = ObeliskV6.Bridges.CalibratedHolonomy.R t)
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.powRat_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.powRat_ne_zero (t : Rat) (ht : t ≠ 0) (k : Nat) :
+    ObeliskV6.Bridges.CalibratedHolonomy.powRat t k ≠ 0
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.pow2_D` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.pow2_D (t : Rat) (ht : t ≠ 0) (k : Nat) :
+    ObeliskV6.Bridges.CalibratedHolonomy.pow2 (ObeliskV6.Bridges.CalibratedHolonomy.D t) k =
+      ObeliskV6.Bridges.CalibratedHolonomy.D (ObeliskV6.Bridges.CalibratedHolonomy.powRat t k)
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.nat_pow_gt_one` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.nat_pow_gt_one (a : Nat) (ha : 1 < a) (n : Nat) : 0 < n → 1 < a ^ n
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.nat_eq_of_pow_eq` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.nat_eq_of_pow_eq (a b n : Nat) (hn : 0 < n) (h : a ^ n = b ^ n) : a = b
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.powRat_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.powRat_pos (t : Rat) (h0 : 0 < t) (n : Nat) :
+    0 < ObeliskV6.Bridges.CalibratedHolonomy.powRat t n
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.powRat_abs_ge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.powRat_abs_ge (t : Rat) (ht : 1 < t) (n : Nat) :
+    0 < n → 1 < ObeliskV6.Bridges.CalibratedHolonomy.powRat t n
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.powRat_lt_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.powRat_lt_one (t : Rat) (h0 : 0 < t) (ht : t < 1) (n : Nat) :
+    0 < n → ObeliskV6.Bridges.CalibratedHolonomy.powRat t n < 1
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.powRat_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.powRat_neg (t : Rat) (n : Nat) :
+    ObeliskV6.Bridges.CalibratedHolonomy.powRat (-t) n =
+      (if n % 2 = 0 then 1 else -1) * ObeliskV6.Bridges.CalibratedHolonomy.powRat t n
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.rat_root_of_unity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.rat_root_of_unity (t : Rat) (n : Nat) (hn : 0 < n)
+    (h : ObeliskV6.Bridges.CalibratedHolonomy.powRat t n = 1) : t = 1 ∨ t = -1
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.powRat_two_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.powRat_two_pos (k : Nat) : 0 < ObeliskV6.Bridges.CalibratedHolonomy.powRat 2 k
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.powRat_two_strictMono` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.powRat_two_strictMono (j k : Nat) :
+    j < k → ObeliskV6.Bridges.CalibratedHolonomy.powRat 2 j < ObeliskV6.Bridges.CalibratedHolonomy.powRat 2 k
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.odd_loops_infinite_orbit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.odd_loops_infinite_orbit :
+    ObeliskV6.Bridges.CalibratedHolonomy.mul2 (ObeliskV6.Bridges.CalibratedHolonomy.R 1)
+          (ObeliskV6.Bridges.CalibratedHolonomy.R 2) =
+        ObeliskV6.Bridges.CalibratedHolonomy.D (-2) ∧
+      (∀ (j k : Nat),
+          j < k →
+            ObeliskV6.Bridges.CalibratedHolonomy.act2
+                (ObeliskV6.Bridges.CalibratedHolonomy.pow2 (ObeliskV6.Bridges.CalibratedHolonomy.D (-2)) j)
+                { u := 1, v := 1 } ≠
+              ObeliskV6.Bridges.CalibratedHolonomy.act2
+                (ObeliskV6.Bridges.CalibratedHolonomy.pow2 (ObeliskV6.Bridges.CalibratedHolonomy.D (-2)) k)
+                { u := 1, v := 1 }) ∧
+        ∀ (j k : Nat),
+          j < k →
+            Obelisk.ExteriorField.bracket
+                (ObeliskV6.Bridges.CalibratedHolonomy.act2
+                  (ObeliskV6.Bridges.CalibratedHolonomy.pow2 (ObeliskV6.Bridges.CalibratedHolonomy.D (-2)) j)
+                  { u := 1, v := 1 })
+                (ObeliskV6.Bridges.CalibratedHolonomy.act2
+                  (ObeliskV6.Bridges.CalibratedHolonomy.pow2 (ObeliskV6.Bridges.CalibratedHolonomy.D (-2)) k)
+                  { u := 1, v := 1 }) ≠
+              0
+  ```
+- `ObeliskV6.Bridges.CalibratedHolonomy.two_L_plus_one_counterexample` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.CalibratedHolonomy.two_L_plus_one_counterexample :
+    have A := ((-1, 0), 0, 1);
+    have B := ((-1, 1), 0, 1);
+    have e1 := { u := 1, v := 0 };
+    have v := { u := 0, v := 1 };
+    ObeliskV6.Bridges.CalibratedHolonomy.act2 A e1 = { u := -1, v := 0 } ∧
+      ObeliskV6.Bridges.CalibratedHolonomy.act2 B e1 = { u := -1, v := 0 } ∧
+        (∀ (u : Obelisk.ExteriorField.Port Rat),
+            Obelisk.ExteriorField.bracket (ObeliskV6.Bridges.CalibratedHolonomy.act2 A u) u = 0 →
+              Obelisk.ExteriorField.bracket (ObeliskV6.Bridges.CalibratedHolonomy.act2 B u) u = 0 → u.v = 0) ∧
+          Obelisk.ExteriorField.bracket e1 v ≠ 0 ∧
+            ObeliskV6.Bridges.CalibratedHolonomy.act2 A v = v ∧
+              ObeliskV6.Bridges.CalibratedHolonomy.act2 B v = { u := 1, v := 1 } ∧
+                ObeliskV6.Bridges.CalibratedHolonomy.act2 B v ≠ v
+  ```
+
+### ObeliskV6.Bridges.MemoryContrastFrontier
+`core/ObeliskV6/Bridges/MemoryContrastFrontier.lean`
+Definitions locked: `Pt2`, `inSquare`, `inTri`, `containsDiamond`, `gateS0`, `gateS1`, `T1`, `T2`, `T3`.
+- `ObeliskV6.Bridges.MemoryContrastFrontier.golden_bound_axis_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MemoryContrastFrontier.golden_bound_axis_pair (u v w lam : Rat) (hu : -1 ≤ u ∧ u ≤ 1)
+    (hv : -1 ≤ v ∧ v ≤ 1) (hw : -1 ≤ w ∧ w ≤ 1) (hlam : 0 < lam)
+    (hD : ObeliskV6.Bridges.MemoryContrastFrontier.containsDiamond lam (u, 0) (v, w) (v, -w)) : lam * lam + lam ≤ 1
+  ```
+- `ObeliskV6.Bridges.MemoryContrastFrontier.reflection_triangle_golden_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MemoryContrastFrontier.reflection_triangle_golden_bound
+    (A B C : ObeliskV6.Bridges.MemoryContrastFrontier.Pt2) (lam : Rat)
+    (hA : ObeliskV6.Bridges.MemoryContrastFrontier.inSquare A) (hB : ObeliskV6.Bridges.MemoryContrastFrontier.inSquare B)
+    (hC : ObeliskV6.Bridges.MemoryContrastFrontier.inSquare C) (hlam : 0 < lam)
+    (hS0 :
+      ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 A = A ∧ ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 B = C ∨
+        ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 B = B ∧
+            ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 A = C ∨
+          ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 C = C ∧
+              ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 A = B ∨
+            ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 A = A ∧
+              ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 B = B ∧
+                ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 C = C)
+    (hD : ObeliskV6.Bridges.MemoryContrastFrontier.containsDiamond lam A B C) : lam * lam + lam ≤ 1
+  ```
+- `ObeliskV6.Bridges.MemoryContrastFrontier.refute_damping_iff_at_two_thirds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MemoryContrastFrontier.refute_damping_iff_at_two_thirds :
+    have a := 1;
+    have b := 1 / 2;
+    have lam := 2 / 3;
+    1 / (a * a) + 1 / (b * b) ≥ 4 ∧
+      lam ≤ 2 / 3 ∧
+        ¬∃ (A : ObeliskV6.Bridges.MemoryContrastFrontier.Pt2),
+            ∃ (B : ObeliskV6.Bridges.MemoryContrastFrontier.Pt2),
+              ∃ (C : ObeliskV6.Bridges.MemoryContrastFrontier.Pt2),
+                ObeliskV6.Bridges.MemoryContrastFrontier.inSquare A ∧
+                  ObeliskV6.Bridges.MemoryContrastFrontier.inSquare B ∧
+                    ObeliskV6.Bridges.MemoryContrastFrontier.inSquare C ∧
+                      (ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 A = A ∧
+                            ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 B = C ∨
+                          ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 B = B ∧
+                              ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 A = C ∨
+                            ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 C = C ∧
+                                ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 A = B ∨
+                              ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 A = A ∧
+                                ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 B = B ∧
+                                  ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 1 C = C) ∧
+                        ObeliskV6.Bridges.MemoryContrastFrontier.containsDiamond lam A B C
+  ```
+- `ObeliskV6.Bridges.MemoryContrastFrontier.T_in_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MemoryContrastFrontier.T_in_square :
+    ObeliskV6.Bridges.MemoryContrastFrontier.inSquare ObeliskV6.Bridges.MemoryContrastFrontier.T1 ∧
+      ObeliskV6.Bridges.MemoryContrastFrontier.inSquare ObeliskV6.Bridges.MemoryContrastFrontier.T2 ∧
+        ObeliskV6.Bridges.MemoryContrastFrontier.inSquare ObeliskV6.Bridges.MemoryContrastFrontier.T3
+  ```
+- `ObeliskV6.Bridges.MemoryContrastFrontier.diamond_in_T` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MemoryContrastFrontier.diamond_in_T :
+    ObeliskV6.Bridges.MemoryContrastFrontier.containsDiamond (2 / 3) ObeliskV6.Bridges.MemoryContrastFrontier.T1
+      ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+  ```
+- `ObeliskV6.Bridges.MemoryContrastFrontier.T_invariant_aS0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MemoryContrastFrontier.T_invariant_aS0 (a : Rat) (ha0 : 0 ≤ a) (ha1 : a ≤ 1 / 2) :
+    ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+        ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+        (ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 a ObeliskV6.Bridges.MemoryContrastFrontier.T1) ∧
+      ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+          ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+          (ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 a ObeliskV6.Bridges.MemoryContrastFrontier.T2) ∧
+        ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+          ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+          (ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 a ObeliskV6.Bridges.MemoryContrastFrontier.T3)
+  ```
+- `ObeliskV6.Bridges.MemoryContrastFrontier.T_invariant_bS1` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MemoryContrastFrontier.T_invariant_bS1 (b : Rat) (hb0 : 0 ≤ b) (hb1 : b ≤ 1) :
+    ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+        ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+        (ObeliskV6.Bridges.MemoryContrastFrontier.gateS1 b ObeliskV6.Bridges.MemoryContrastFrontier.T1) ∧
+      ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+          ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+          (ObeliskV6.Bridges.MemoryContrastFrontier.gateS1 b ObeliskV6.Bridges.MemoryContrastFrontier.T2) ∧
+        ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+          ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+          (ObeliskV6.Bridges.MemoryContrastFrontier.gateS1 b ObeliskV6.Bridges.MemoryContrastFrontier.T3)
+  ```
+- `ObeliskV6.Bridges.MemoryContrastFrontier.sufficient_two_thirds_region` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MemoryContrastFrontier.sufficient_two_thirds_region :
+    ObeliskV6.Bridges.MemoryContrastFrontier.inSquare ObeliskV6.Bridges.MemoryContrastFrontier.T1 ∧
+      ObeliskV6.Bridges.MemoryContrastFrontier.inSquare ObeliskV6.Bridges.MemoryContrastFrontier.T2 ∧
+        ObeliskV6.Bridges.MemoryContrastFrontier.inSquare ObeliskV6.Bridges.MemoryContrastFrontier.T3 ∧
+          ObeliskV6.Bridges.MemoryContrastFrontier.containsDiamond (2 / 3) ObeliskV6.Bridges.MemoryContrastFrontier.T1
+              ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3 ∧
+            (∀ (a : Rat),
+                0 ≤ a →
+                  a ≤ 1 / 2 →
+                    ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+                        ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+                        (ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 a ObeliskV6.Bridges.MemoryContrastFrontier.T1) ∧
+                      ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+                          ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+                          (ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 a
+                            ObeliskV6.Bridges.MemoryContrastFrontier.T2) ∧
+                        ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+                          ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+                          (ObeliskV6.Bridges.MemoryContrastFrontier.gateS0 a
+                            ObeliskV6.Bridges.MemoryContrastFrontier.T3)) ∧
+              ∀ (b : Rat),
+                0 ≤ b →
+                  b ≤ 1 →
+                    ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+                        ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+                        (ObeliskV6.Bridges.MemoryContrastFrontier.gateS1 b ObeliskV6.Bridges.MemoryContrastFrontier.T1) ∧
+                      ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+                          ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+                          (ObeliskV6.Bridges.MemoryContrastFrontier.gateS1 b
+                            ObeliskV6.Bridges.MemoryContrastFrontier.T2) ∧
+                        ObeliskV6.Bridges.MemoryContrastFrontier.inTri ObeliskV6.Bridges.MemoryContrastFrontier.T1
+                          ObeliskV6.Bridges.MemoryContrastFrontier.T2 ObeliskV6.Bridges.MemoryContrastFrontier.T3
+                          (ObeliskV6.Bridges.MemoryContrastFrontier.gateS1 b ObeliskV6.Bridges.MemoryContrastFrontier.T3)
+  ```
+
+### ObeliskV6.Bridges.NappeSpinLift
+`core/ObeliskV6/Bridges/NappeSpinLift.lean`
+Definitions locked: `bneg`, `omegaBlade`, `tangentMasks`, `q8Lift`, `liftMap`, `conjTangentSign`.
+- `ObeliskV6.Bridges.NappeSpinLift.bsign_assoc` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeSpinLift.bsign_assoc (m1 m2 m3 : Fin 16) :
+    ObeliskV6.Bridges.ConeSign.bsign (↑m1 : Nat) (↑m2 : Nat) *
+        ObeliskV6.Bridges.ConeSign.bsign ((↑m1 : Nat) ^^^ (↑m2 : Nat)) (↑m3 : Nat) =
+      ObeliskV6.Bridges.ConeSign.bsign (↑m2 : Nat) (↑m3 : Nat) *
+        ObeliskV6.Bridges.ConeSign.bsign (↑m1 : Nat) ((↑m2 : Nat) ^^^ (↑m3 : Nat))
+  ```
+- `ObeliskV6.Bridges.NappeSpinLift.bmul_assoc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeSpinLift.bmul_assoc (s1 s2 s3 : Int) (m1 m2 m3 : Fin 16) :
+    ObeliskV6.Bridges.ConeSign.bmul (ObeliskV6.Bridges.ConeSign.bmul (s1, (↑m1 : Nat)) (s2, (↑m2 : Nat)))
+        (s3, (↑m3 : Nat)) =
+      ObeliskV6.Bridges.ConeSign.bmul (s1, (↑m1 : Nat))
+        (ObeliskV6.Bridges.ConeSign.bmul (s2, (↑m2 : Nat)) (s3, (↑m3 : Nat)))
+  ```
+- `ObeliskV6.Bridges.NappeSpinLift.omega_sq` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeSpinLift.omega_sq :
+    ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.NappeSpinLift.omegaBlade
+        ObeliskV6.Bridges.NappeSpinLift.omegaBlade =
+      (1, 0)
+  ```
+- `ObeliskV6.Bridges.NappeSpinLift.omega_commutes` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeSpinLift.omega_commutes :
+    ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.NappeSpinLift.omegaBlade ObeliskV6.Bridges.ConeSign.Fhat =
+        ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.Fhat ObeliskV6.Bridges.NappeSpinLift.omegaBlade ∧
+      ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.NappeSpinLift.omegaBlade ObeliskV6.Bridges.ConeSign.chat =
+        ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.chat ObeliskV6.Bridges.NappeSpinLift.omegaBlade
+  ```
+- `ObeliskV6.Bridges.NappeSpinLift.omega_conjugates_tangent` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeSpinLift.omega_conjugates_tangent (m : Nat) :
+    m ∈ ObeliskV6.Bridges.NappeSpinLift.tangentMasks →
+      ObeliskV6.Bridges.ConeSign.bmul (ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.NappeSpinLift.omegaBlade (1, m))
+          ObeliskV6.Bridges.NappeSpinLift.omegaBlade =
+        (-1, m)
+  ```
+- `ObeliskV6.Bridges.NappeSpinLift.minus_one_fixes_tangent` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeSpinLift.minus_one_fixes_tangent (m : Nat) :
+    m ∈ ObeliskV6.Bridges.NappeSpinLift.tangentMasks →
+      ObeliskV6.Bridges.ConeSign.bmul (ObeliskV6.Bridges.ConeSign.bmul (-1, 0) (1, m)) (-1, 0) = (1, m)
+  ```
+- `ObeliskV6.Bridges.NappeSpinLift.q8Lift_bit0_false` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeSpinLift.q8Lift_bit0_false (q : ObeliskV6.Bridges.QuaternionClass.Q) :
+    (ObeliskV6.Bridges.NappeSpinLift.q8Lift q).snd.testBit 0 = false
+  ```
+- `ObeliskV6.Bridges.NappeSpinLift.omega_not_in_Q8` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeSpinLift.omega_not_in_Q8 (q : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Bridges.NappeSpinLift.q8Lift q ≠ ObeliskV6.Bridges.NappeSpinLift.omegaBlade
+  ```
+- `ObeliskV6.Bridges.NappeSpinLift.liftMap_hom` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.NappeSpinLift.liftMap_hom (g h : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.NappeSpinLift.liftMap (ObeliskV6.Bridges.QuaternionFourClass.gmul g h) =
+      ObeliskV6.Bridges.ConeSign.bmul (ObeliskV6.Bridges.NappeSpinLift.liftMap g)
+        (ObeliskV6.Bridges.NappeSpinLift.liftMap h)
+  ```
+- `ObeliskV6.Bridges.NappeSpinLift.liftMap_injective` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeSpinLift.liftMap_injective (g h : ObeliskV6.Bridges.QuaternionFourClass.G) :
+    ObeliskV6.Bridges.NappeSpinLift.liftMap g = ObeliskV6.Bridges.NappeSpinLift.liftMap h → g = h
+  ```
+- `ObeliskV6.Bridges.NappeSpinLift.conjugation_matches_nappe` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.NappeSpinLift.conjugation_matches_nappe :
+    List.map (ObeliskV6.Bridges.NappeSpinLift.conjTangentSign ObeliskV6.Bridges.ConeSign.Fhat)
+          ObeliskV6.Bridges.NappeSpinLift.tangentMasks =
+        [1, 1, -1, -1] ∧
+      List.map (ObeliskV6.Bridges.NappeSpinLift.conjTangentSign ObeliskV6.Bridges.ConeSign.chat)
+            ObeliskV6.Bridges.NappeSpinLift.tangentMasks =
+          [1, -1, 1, -1] ∧
+        List.map (ObeliskV6.Bridges.NappeSpinLift.conjTangentSign ObeliskV6.Bridges.NappeSpinLift.omegaBlade)
+              ObeliskV6.Bridges.NappeSpinLift.tangentMasks =
+            [-1, -1, -1, -1] ∧
+          List.map (ObeliskV6.Bridges.NappeSpinLift.conjTangentSign (-1, 0))
+              ObeliskV6.Bridges.NappeSpinLift.tangentMasks =
+            [1, 1, 1, 1]
   ```
 
 ## Analysis
