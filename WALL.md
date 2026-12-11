@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7450 theorems, 4174 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7453 theorems, 4178 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3071 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3074 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 577 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1566 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -47023,6 +47023,32 @@ Definitions locked: `TwoCellRow`, `setpoint`, `Carrier4`, `Boundary4`, `ofMSt`, 
       some
         (ObeliskV6.Bridges.AdaptiveMajorana.scaleC 2
           (ObeliskV6.Bridges.AdaptiveMajorana.ofMSt ObeliskPairing.Majorana.Majorana.C4))
+  ```
+
+### ObeliskV6.Bridges.MirrorFluxSectors
+`core/ObeliskV6/Bridges/MirrorFluxSectors.lean`
+Definitions locked: `insertFlux`, `cent`, `detects`, `trivial`.
+- `ObeliskV6.Bridges.MirrorFluxSectors.cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxSectors.cocycle (g a b c d : ObeliskV6.Bridges.MirrorExtension.D)
+    (ha : a ∈ ObeliskV6.Bridges.MirrorFluxSectors.cent g) (hb : b ∈ ObeliskV6.Bridges.MirrorFluxSectors.cent g)
+    (hc : c ∈ ObeliskV6.Bridges.MirrorFluxSectors.cent g) (hd : d ∈ ObeliskV6.Bridges.MirrorFluxSectors.cent g) :
+    ObeliskV6.Bridges.MirrorExtension.d4 (ObeliskV6.Bridges.MirrorFluxSectors.insertFlux g) a b c d % 2 = 0
+  ```
+- `ObeliskV6.Bridges.MirrorFluxSectors.zero_cochain` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxSectors.zero_cochain (g : ObeliskV6.Bridges.MirrorExtension.D)
+    (hg : ObeliskV6.Bridges.MirrorFluxSectors.detects g = false) (a b c : ObeliskV6.Bridges.MirrorExtension.D)
+    (ha : a ∈ ObeliskV6.Bridges.MirrorFluxSectors.cent g) (hb : b ∈ ObeliskV6.Bridges.MirrorFluxSectors.cent g)
+    (hc : c ∈ ObeliskV6.Bridges.MirrorFluxSectors.cent g) : ObeliskV6.Bridges.MirrorFluxSectors.insertFlux g a b c = 0
+  ```
+- `ObeliskV6.Bridges.MirrorFluxSectors.trivial_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFluxSectors.trivial_iff (g : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorFluxSectors.trivial g ↔ ObeliskV6.Bridges.MirrorFluxSectors.detects g = false
   ```
 
 ## Analysis

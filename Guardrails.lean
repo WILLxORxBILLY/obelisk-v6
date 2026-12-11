@@ -375,6 +375,7 @@ import Guardrails.ObeliskV6.Bridges.MemoryHolonomy
 import Guardrails.ObeliskV6.Bridges.Meridian
 import Guardrails.ObeliskV6.Bridges.MirrorExtension
 import Guardrails.ObeliskV6.Bridges.MirrorFlux
+import Guardrails.ObeliskV6.Bridges.MirrorFluxSectors
 import Guardrails.ObeliskV6.Bridges.MirrorFusion
 import Guardrails.ObeliskV6.Bridges.MirrorTwoCategory
 import Guardrails.ObeliskV6.Bridges.ModularCover
