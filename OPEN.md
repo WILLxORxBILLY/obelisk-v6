@@ -2912,7 +2912,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
-- **The triangle's quarter turn as an independent source of `G`.** With Regge's action per hinge
+- **The triangle's quarter turn fixing Newton's constant.** With Regge's action per hinge
   `Aε/(8πGħ)` set to one bit per crossing cell, `A/(Għ) = 8π ln 2/ε`, while the entropy side gives
   `4 ln 2` per cell (`CutBits.quarter_iff`). The quarter turn as a deficit `π/2` gives `16 ln 2`
   (factor 4); the triangle's rotation on the forms, `π` (`PortTransport.triangle_sq`,
@@ -3115,7 +3115,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   bit does not bound the worst-case recovery. Witness: `A = P(Q₊ − Q₋)P = diag(1, 0, …, 0)` on a
   code of rank `r` gains `1 − 1/r` bits (`0.9999` at `r = 10⁴`), yet its optimal recovery error stays
   `(1 − 1/√2)/2 ≈ 0.146`. What holds: exact one bit on a faithful state is exact (`P Q± P = ½ P`).
-- **The normal-cone bound of `CommonMemory` at other angles.** The edge-normal argument that gives
+- **The common-memory normal-cone bound at other angles.** The edge-normal argument that gives
   BM-004's `a⁻² + b⁻² ≥ 4` (normals of a centred triangle in the unit disk avoid two cones of
   half-angle `arccos(1/(2|p|))` around the held points) does not give the three-state bound at
   other angles. Witness: reflections at axes `0` and `π/6` (holonomy `R(π/3)`), `a = b`. The cone

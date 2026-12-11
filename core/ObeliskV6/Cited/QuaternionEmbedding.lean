@@ -6,13 +6,21 @@ Lean core only. Rules of the layer as in `Cited.ENO`: a cited fact is a `def …
 
 ## The facts
 
-**Witt's criterion for `Q₈`** (E. Witt, *Konstruktion von galoisschen Körpern der Charakteristik
-p zu vorgegebener Gruppe der Ordnung pᶠ*, J. reine angew. Math. 174 (1936) 237–245; see Jensen,
-Ledet, Yui, *Generic Polynomials*, Cambridge 2002, §6.1). For a field `k` of characteristic not `2`
-and `a, b` independent in `k×/k×²`, the biquadratic extension `k(√a, √b)` embeds in a Galois
-extension with group `Q₈` (lifting `Gal(k(√a,√b)/k) = ℤ/2 × ℤ/2` along `Q₈ → ℤ/2 × ℤ/2`) exactly
-when `(a, b) + (a, a) + (b, b) = 0` in `Br(k)[2]`. The obstruction is the image of the class
+**Witt's criterion for `Q₈`.** Quoted from Gaudet–Wong, *Counting biquadratic number fields with
+quaternionic and dihedral extensions*, arXiv:2506.21522 (v1, read 2026-12-10), Theorem 2, attributed
+there to Witt (E. Witt, J. reine angew. Math. 174 (1936)) and to Jensen–Ledet–Yui, *Generic
+Polynomials*, Cambridge 2002, §6.1: "Let k be a field of characteristic ≠ 2, and let
+K = k(√a, √b) be a biquadratic extension of k with a, b ∈ k. Then K is contained in a
+Q₈-extension of k if and only if the quadratic forms aX² + bY² + abZ² and U² + V² + W² are
+equivalent over k." The two ternary forms have the same determinant mod squares; ternary forms
+of equal determinant are isometric exactly when their Hasse invariants agree (Lam, *Introduction to
+Quadratic Forms over Fields*, AMS 2005, Ch. V), and the Hasse invariant of `⟨a, b, ab⟩` is
+`(a,b)(a,ab)(b,ab) = (a,b)(a,a)(b,b)`, that of `⟨1,1,1⟩` is trivial (the same reduction as in
+Gaudet–Wong's proof of their Lemma 1, eq. (10)). So the criterion reads
+`(a, b) + (a, a) + (b, b) = 0` in `Br(k)[2]`. The obstruction is the image of the class
 `w = x² + xy + y²` of the extension `1 → ℤ/2 → Q₈ → ℤ/2 × ℤ/2 → 1` (`Bridges.ConeSign.w2_tangent`).
+Over `𝔽₁₁` neither `−1` nor `2` is a square and they are the same class, so `(t, t) = (t, −1) =
+(t, 2)` is not zero; the vanishing of the sum is checked from residues below, not assumed.
 
 **Faddeev's exact sequence** (Gille–Szamuely, *Central Simple Algebras and Galois Cohomology*,
 Cambridge 2006, Cor. 6.4.6): for a perfect field `κ`,
