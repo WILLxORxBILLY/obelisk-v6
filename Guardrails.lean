@@ -258,6 +258,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.Volumes
 import Guardrails.ObeliskV6.Analysis.TransportRobustness
 import Guardrails.ObeliskV6.Analysis.Tunnelling
 import Guardrails.ObeliskV6.Analysis.TunnellingHolonomy
+import Guardrails.ObeliskV6.Bridges.BoundaryTwoCategory
 import Guardrails.ObeliskV6.Bridges.BranchCharacters
 import Guardrails.ObeliskV6.Bridges.CausalCommutator
 import Guardrails.ObeliskV6.Bridges.CellKernel
@@ -336,6 +337,7 @@ import Guardrails.ObeliskV6.Bridges.MirrorTwoCategory
 import Guardrails.ObeliskV6.Bridges.ModularCover
 import Guardrails.ObeliskV6.Bridges.NullEnergy
 import Guardrails.ObeliskV6.Bridges.NullVacuum
+import Guardrails.ObeliskV6.Bridges.OmegaExtension
 import Guardrails.ObeliskV6.Bridges.OneForm
 import Guardrails.ObeliskV6.Bridges.OneFormSandwich
 import Guardrails.ObeliskV6.Bridges.PermanentBridge
