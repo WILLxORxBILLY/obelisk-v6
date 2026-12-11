@@ -448,3 +448,6 @@ import ObeliskV6.Bridges.CharacterWordMap
 import ObeliskV6.Bridges.InformationJoins
 import ObeliskV6.Analysis.Memory.ToricSquareHadamard
 import ObeliskV6.Analysis.Substrate.InertValuationSignature
+import ObeliskV6.Analysis.Substrate.CliffordSignLaw
+import ObeliskV6.Analysis.Substrate.CliffordSignProjections
+import ObeliskV6.Analysis.Substrate.CliffordChoiSignLaw

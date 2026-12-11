@@ -264,9 +264,12 @@ import Guardrails.ObeliskV6.Analysis.Substrate.BoundarySymmetryAverage
 import Guardrails.ObeliskV6.Analysis.Substrate.Circular
 import Guardrails.ObeliskV6.Analysis.Substrate.CliffordCarrier
 import Guardrails.ObeliskV6.Analysis.Substrate.CliffordCarrierPositive
+import Guardrails.ObeliskV6.Analysis.Substrate.CliffordChoiSignLaw
 import Guardrails.ObeliskV6.Analysis.Substrate.CliffordCubeMatrix
 import Guardrails.ObeliskV6.Analysis.Substrate.CliffordOperationalAdapter
 import Guardrails.ObeliskV6.Analysis.Substrate.CliffordSharpProtocol
+import Guardrails.ObeliskV6.Analysis.Substrate.CliffordSignLaw
+import Guardrails.ObeliskV6.Analysis.Substrate.CliffordSignProjections
 import Guardrails.ObeliskV6.Analysis.Substrate.Dual
 import Guardrails.ObeliskV6.Analysis.Substrate.Form
 import Guardrails.ObeliskV6.Analysis.Substrate.FormalReality
