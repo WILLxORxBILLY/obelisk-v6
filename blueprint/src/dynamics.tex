@@ -409,3 +409,11 @@ The shadow of a matrix squares its entries and normalises its columns: a chance 
   \leanok
   If $p T^n w = \lambda z^n$ for every $n$ with $\lambda \ne 0$, then $z$ is a root of the characteristic polynomial of $T$, so an eigenvalue of $T$.
 \end{theorem}
+
+\begin{theorem}[Contracted $k$-gon necessity, $k(9) = 11$, and compositional port-contract memory]
+  \label{thm:dy-kgon-hadamard-comp}
+  \lean{ObeliskV6.Analysis.Memory.ContractedPolygon.triangle_pair, ObeliskV6.Analysis.Memory.ContractedPolygon.gram_triangle_bound, ObeliskV6.Analysis.Memory.ContractedKGon.kgon_cap_pair_disjunction, ObeliskV6.Analysis.Memory.ContractedKGon.kgon_angular_bound, ObeliskV6.Analysis.Memory.ContractedKGon.kgon_necessity_bound, ObeliskV6.Analysis.Memory.ContractedKGon.convex_kgon_contains_mgon_bound, ObeliskV6.Analysis.Memory.HadamardStatesExact.holds_iff_of_hadamard, ObeliskV6.Analysis.Memory.HadamardStatesNine.no_hadamard_ten, ObeliskV6.Analysis.Memory.HadamardStatesNine.ten_states_fail, ObeliskV6.Analysis.Memory.HadamardStatesNine.holdsFull_nine_eleven, ObeliskV6.Analysis.Memory.HadamardStatesNine.eleven_least, Obelisk.Readings.Dynamics.InterfaceComposition.moore_network_quotient_sound, Obelisk.Readings.Dynamics.InterfaceComposition.extension_valid_iff, Obelisk.Readings.Dynamics.InterfaceComposition.heisenberg_mod3_holonomy_sharp, Obelisk.Readings.Dynamics.InterfaceComposition.deterministic_stochastic_lower_bound, Obelisk.Readings.Dynamics.InterfaceComposition.approval_six_states_rank_five}
+  \leanok
+  \uses{thm:dy-reflection-memory}
+  For $k \ge 3$, separated unit-circle vertex caps force $a \cos(\max(\pi/m, \pi/k - \pi/m)) \le \cos(\pi/k)$ at step $2\pi/m$, and any unit-circle $k$-gon containing a radius-$a$ regular $m$-gon satisfies $a \cos(\pi/m) \le \cos(\pi/k)$. At nine full-contrast dualities, $10$ states fail and an explicit rational $11$-state model succeeds ($k(9) = 11$). Delayed Moore simulations compose without forming product spaces, deterministic contracts admit no classical stochastic compression, and the $6$-state approval contract has infinite Hankel rank at most $5$.
+\end{theorem}

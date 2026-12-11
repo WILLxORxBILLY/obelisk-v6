@@ -152,7 +152,10 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
 
 **All `45` pairs of the ten work areas are now joined** (`ConeQuaternionMemory`, `MemorySquareClass`,
 `GramHolonomy`, `ToricGenerators`, `ToricAnyonMemory`, `CharacterWordMap`, `InformationJoins`,
-`ToricSquareHadamard`, together with the earlier Phase 1 joins).
+`ToricSquareHadamard`, together with the earlier Phase 1 joins), and **all `34` derivable rows of
+the forced-or-chosen audit** are proved (`DictionaryForced`, `Games.CHSHDefect`, `TransportScale`,
+`ShadowFunction`, `WilsonChoice`, `ConeFieldTranspose`, `HubThreshold`, `ToricLabellingForced`,
+`MirrorLabellingForced`, `RemainingAuditForced`).
 
 ## Between the invariants and the cited mathematics
 - No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion
@@ -1323,6 +1326,14 @@ side and `1` on the bisector side.
   `φ < π/2` forces `r ≤ 1 / cos φ` (`equal_pair_edge`, bounded above by `CentredPair.threshold φ` on
   `[0, π/3]`, `equal_pair_le_threshold`); and orthogonal vectors of norms `a, b > 0` inside a common
   polar wedge force `1 ≤ 1/(4a²) + 1/(4b²)` (`orthogonal_disj`, `orthogonal_disj_four_le`).
+- Proved (all-`k` corner-cap angular bound and global Fejes Tóth `m`-gon containment necessity,
+  `Analysis.Memory.ContractedKGon`): for every `k ≥ 3` (`c = cos(π/k)`, `s = sin(π/k)`), two points
+  of norms `a, b ∈ (c, 1]` in unit-circle vertex caps separated across `disk(c)` satisfy the
+  all-`k` chord/corner disjunction (`kgon_cap_pair_disjunction`) and angular bound
+  `α + β ≤ max(φ, 2π/k − φ)` (`kgon_angular_bound`), forcing
+  `a cos(max(π/m, π/k − π/m)) ≤ cos(π/k)` at `a = b`, `φ = 2π/m` (`kgon_necessity_bound`); and any
+  regular or irregular unit-circle `k`-gon whose supporting chords contain a radius-`a` regular
+  `m`-gon satisfies `a cos(π/m) ≤ cos(π/k)` (`convex_kgon_contains_mgon_bound`).
 - next: L2 at the bisector placement (shift 1). Vertex `ℓ`'s two images land on the two edges
   meeting at vertex `c + 1 − ℓ`, and `ℓ ↔ c + 1 − ℓ` is an involution. A at edge `i` and B at edge
   `i + 1` involve the same vertex `v_{c−i}`. With `μ_i = p_{i+1}/p_i` and `λ_j = v_{j+1}/v_j`, each

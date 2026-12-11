@@ -209,3 +209,11 @@ This chapter puts in order the sandwich-side mathematics built on the boundary b
   \uses{thm:sw-twist}
   On $K = (\mathbb{Z}/2)^3$, the explicit $6$-cochain $\tilde y / 2$ built from $y = \det[x; x^2; x^3] \pmod 2$ is a $\mathbb{Q}/\mathbb{Z}$ $6$-cocycle, is not a coboundary (witnessed by a $351$-tuple mod-$2$ $7$-cycle), and restricts to a coboundary on every proper subgroup of $K$.
 \end{theorem}
+
+\begin{theorem}[Swap-extended partition sum, $4+1\mathrm{D}$ abelian-blind twist, and forced sandwich labellings]
+  \label{thm:sw-swap-and-forced}
+  \lean{ObeliskV6.Bridges.SwapPartition.thirtytwoZ_split, ObeliskV6.Bridges.SwapPartition.partition_Gt, ObeliskV6.Bridges.SwapGappedBoundaries.classification, ObeliskV6.Bridges.SwapGappedBoundaries.six_classes, ObeliskV6.Bridges.QuaternionFiveClass.om5_nonzero, ObeliskV6.Bridges.QuaternionFiveClass.om5_abelian_blind, ObeliskV6.Bridges.DictionaryForced.dictionary_forced, ObeliskV6.Bridges.ToricLabellingForced.oneForm_aut_eq_id_or_swap, ObeliskV6.Bridges.ToricLabellingForced.over_forced_up_to_em, ObeliskV6.Bridges.MirrorLabellingForced.gaugedMirror_bosons_forced, ObeliskV6.Bridges.MirrorLabellingForced.twistIsing_hom_forced_up_to_em, ObeliskV6.Bridges.RemainingAuditForced.mirrorTwoCategory_x_and_H_forced, ObeliskV6.Bridges.RemainingAuditForced.swapExtension_H_forced, ObeliskV6.Bridges.RemainingAuditForced.twoPortGluing_dual_forced, ObeliskV6.Bridges.RemainingAuditForced.sharedSeed_four_joint_states_forced}
+  \leanok
+  \uses{thm:sw-comparison-q8}
+  On $G_t = (Q_8 \times \mathbb{Z}/2) \rtimes \langle s\rangle$, the closed-manifold partition sum on $(S^3/Q_8 \# S^3/Q_8) \times S^1$ drops from $52$ untwisted to $19$ across all eight extensions of $\omega$, with $37$ unobstructed and $17$ obstructed subgroups among all $54$. On $Q_8 \times \mathbb{Z}/8$, $\omega_5$ pairs to $1/2$ on the $\mathrm{Tor}_1$ $5$-cycle while vanishing on every abelian subgroup. Every finite surface, defect, quandle, series--parallel Kramers--Wannier, and shared-seed join labelling in the audit is uniquely forced up to its stated finite symmetry.
+\end{theorem}

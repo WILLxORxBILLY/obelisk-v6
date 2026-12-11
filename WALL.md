@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 10093 theorems, 5349 definitions locked; 70 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 10126 theorems, 5409 definitions locked; 70 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -26,10 +26,10 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 301 |
-| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2313 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4251 |
+| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2320 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4273 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1958 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1962 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -22083,6 +22083,122 @@ Definitions locked: `IsSquare`, `disc`, `meridianForm`, `HasMeridianPort`, `OnNu
         Obelisk.SquareFoundation.OnNullLocus (Obelisk.radialSetpoint Obelisk.SquareFoundation.ziAxisPt) ∧
           Obelisk.SquareFoundation.disc Obelisk.SquareFoundation.ziAxisPt = -1 ∧
             Obelisk.SquareFoundation.HasMeridianPort Obelisk.SquareFoundation.ziAxisPt
+  ```
+
+### Obelisk.Readings.Dynamics.InterfaceComposition
+`core/Obelisk/Readings/Dynamics/InterfaceComposition.lean`
+Definitions locked: `MooreComp`, `MooreSim`, `runNetwork`, `runTwoPorts`, `h3Encode`, `h3Mul`, `h3GenA`, `h3GenB`, `h3ActA`, `h3ActB`, `h3SingleOrbitSize`, `h3JointReach`, `approvalStep`, `approvalObs`, `approvalRun`, `approvalTestsFull`, `approvalHankelFull`, `approvalKernelCoeff`.
+- `Obelisk.Readings.Dynamics.InterfaceComposition.moore_network_quotient_sound` (axioms: Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.InterfaceComposition.moore_network_quotient_sound {ι Ext Out : Type} {S S' : ι → Type}
+    (C : (k : ι) → Obelisk.Readings.Dynamics.InterfaceComposition.MooreComp (S k) (Ext × (ι → Out)) Out)
+    (C' : (k : ι) → Obelisk.Readings.Dynamics.InterfaceComposition.MooreComp (S' k) (Ext × (ι → Out)) Out)
+    (h : (k : ι) → S k → S' k)
+    (hsim : ∀ (k : ι), Obelisk.Readings.Dynamics.InterfaceComposition.MooreSim (C k) (C' k) (h k)) (es : List Ext) :
+    (∀ (k : ι),
+        h k (Obelisk.Readings.Dynamics.InterfaceComposition.runNetwork C (fun (j : ι) => (C j).init) es k) =
+          Obelisk.Readings.Dynamics.InterfaceComposition.runNetwork C' (fun (j : ι) => (C' j).init) es k) ∧
+      ∀ (k : ι),
+        (C' k).obs (Obelisk.Readings.Dynamics.InterfaceComposition.runNetwork C' (fun (j : ι) => (C' j).init) es k) =
+          (C k).obs (Obelisk.Readings.Dynamics.InterfaceComposition.runNetwork C (fun (j : ι) => (C j).init) es k)
+  ```
+- `Obelisk.Readings.Dynamics.InterfaceComposition.extension_valid_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.InterfaceComposition.extension_valid_iff (N : Nat) (q act' obs' : Nat → Nat)
+    (hact : ∀ (j : Nat), j < N → act' j < N) :
+    (∀ (i j : Nat), i < N → j < N → q i = q j → obs' i = obs' j ∧ q (act' i) = q (act' j)) ↔
+      (∀ (i j : Nat), i < N → j < N → q i = q j → obs' i = obs' j) ∧
+        Obelisk.Readings.Dynamics.Lumpable N q (Obelisk.Readings.Dynamics.Observed.detT N act')
+  ```
+- `Obelisk.Readings.Dynamics.InterfaceComposition.commuting_steps_swap` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Dynamics.InterfaceComposition.commuting_steps_swap {S : Type} (actA actB : S → S)
+    (hcomm : ∀ (s : S), actA (actB s) = actB (actA s)) (k : Nat) (s : S) :
+    actA (Nat.repeat actB k s) = Nat.repeat actB k (actA s)
+  ```
+- `Obelisk.Readings.Dynamics.InterfaceComposition.commuting_ports_orbit_bound` (axioms: propext)
+
+  ```lean
+  Obelisk.Readings.Dynamics.InterfaceComposition.commuting_ports_orbit_bound {S : Type} (actA actB : S → S)
+    (hcomm : ∀ (s : S), actA (actB s) = actB (actA s)) (w : List Bool) (s : S) :
+    ∃ (ka : Nat),
+      ∃ (kb : Nat),
+        Obelisk.Readings.Dynamics.InterfaceComposition.runTwoPorts actA actB w s =
+          Nat.repeat actB kb (Nat.repeat actA ka s)
+  ```
+- `Obelisk.Readings.Dynamics.InterfaceComposition.heisenberg_mod3_holonomy_sharp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.InterfaceComposition.heisenberg_mod3_holonomy_sharp :
+    ((List.finRange 27).all fun (a : Fin 27) =>
+          (List.finRange 27).all fun (b : Fin 27) =>
+            (List.finRange 27).all fun (c : Fin 27) =>
+              Obelisk.Readings.Dynamics.InterfaceComposition.h3Mul
+                  (Obelisk.Readings.Dynamics.InterfaceComposition.h3Mul a b) c ==
+                Obelisk.Readings.Dynamics.InterfaceComposition.h3Mul a
+                  (Obelisk.Readings.Dynamics.InterfaceComposition.h3Mul b c)) =
+        true ∧
+      ((List.finRange 27).all fun (g : Fin 27) =>
+            Obelisk.Readings.Dynamics.InterfaceComposition.h3Mul
+                (Obelisk.Readings.Dynamics.InterfaceComposition.h3Mul g g) g ==
+              ⟨0, ⋯⟩) =
+          true ∧
+        Obelisk.Readings.Dynamics.InterfaceComposition.h3SingleOrbitSize
+              Obelisk.Readings.Dynamics.InterfaceComposition.h3GenA =
+            3 ∧
+          Obelisk.Readings.Dynamics.InterfaceComposition.h3SingleOrbitSize
+                Obelisk.Readings.Dynamics.InterfaceComposition.h3GenB =
+              3 ∧
+            ((List.finRange 27).all fun (g : Fin 27) =>
+                  decide (Obelisk.Readings.Dynamics.InterfaceComposition.h3SingleOrbitSize g ≤ 3)) =
+                true ∧
+              ((List.finRange 27).all fun (s : Fin 27) =>
+                    Obelisk.Readings.Dynamics.InterfaceComposition.h3JointReach.contains s) =
+                  true ∧
+                Obelisk.Readings.Dynamics.InterfaceComposition.h3JointReach.length = 27
+  ```
+- `Obelisk.Readings.Dynamics.InterfaceComposition.deterministic_stochastic_lower_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.InterfaceComposition.deterministic_stochastic_lower_bound (n K : Nat)
+    (supportWitness : Nat → Nat) (hsupp_lt : ∀ (i : Nat), i < n → supportWitness i < K) (inSupport : Nat → Nat → Prop)
+    (hwit : ∀ (i : Nat), i < n → inSupport i (supportWitness i))
+    (hsep :
+      ∀ (i j : Nat),
+        i < j →
+          j < n →
+            ∃ (q : Nat → Rat),
+              ((∀ (k : Nat), k < K → inSupport i k → q k = 1) ∧ ∀ (k : Nat), k < K → inSupport j k → q k = 0) ∨
+                (∀ (k : Nat), k < K → inSupport i k → q k = 0) ∧ ∀ (k : Nat), k < K → inSupport j k → q k = 1) :
+    n ≤ K
+  ```
+- `Obelisk.Readings.Dynamics.InterfaceComposition.approval_six_states_rank_five` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Dynamics.InterfaceComposition.approval_six_states_rank_five :
+    ((List.range 6).all fun (s₁ : Nat) =>
+          (List.range 6).all fun (s₂ : Nat) =>
+            s₁ == s₂ ||
+              (List.range 6).any fun (j : Nat) =>
+                Obelisk.Readings.Dynamics.InterfaceComposition.approvalHankelFull s₁ j !=
+                  Obelisk.Readings.Dynamics.InterfaceComposition.approvalHankelFull s₂ j) =
+        true ∧
+      ((List.range 6).all fun (target : Nat) =>
+            [[], [2], [1, 2, 0], [1], [2, 1], [1, 2]].any fun (w : List Nat) =>
+              Obelisk.Readings.Dynamics.InterfaceComposition.approvalRun 0 w == target) =
+          true ∧
+        Obelisk.Readings.Dynamics.InterfaceComposition.approvalKernelCoeff 0 ≠ 0 ∧
+          ∀ (w : List Nat),
+            (List.map
+                  (fun (s : Nat) =>
+                    Obelisk.Readings.Dynamics.InterfaceComposition.approvalKernelCoeff s *
+                      Obelisk.Readings.Dynamics.InterfaceComposition.approvalObs
+                        (Obelisk.Readings.Dynamics.InterfaceComposition.approvalRun s w))
+                  (List.range 6)).sum =
+              0
   ```
 
 ## Sums
@@ -62533,6 +62649,396 @@ Definitions locked: `coneGt`, `diagProbe`.
                 (ObeliskV6.Bridges.ConeBoundaryGroup.toQ (s, ObeliskV6.Bridges.ConeFluxProbes.axis true)))
   ```
 
+### ObeliskV6.Bridges.ToricLabellingForced
+`core/ObeliskV6/Bridges/ToricLabellingForced.lean`
+Definitions locked: `allMapsG`, `isQfAut`, `eqMapG`, `swapG`, `allMaps4G`, `validOver`, `eqMap4G`, `perms4`, `exchIsIdx`, `exchBothIdx`, `railOfIdx`, `applyPermRail`, `quandleOfIdx`, `applyPermQuandle`, `swapWordXZ`, `candWordToSym`, `allCandWordHoms`, `isWordIso`.
+- `ObeliskV6.Bridges.ToricLabellingForced.oneForm_aut_eq_id_or_swap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ToricLabellingForced.oneForm_aut_eq_id_or_swap :
+    (List.filter ObeliskV6.Bridges.ToricLabellingForced.isQfAut ObeliskV6.Bridges.ToricLabellingForced.allMapsG).length =
+        2 ∧
+      (ObeliskV6.Bridges.ToricLabellingForced.allMapsG.all
+            fun (φ : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G) =>
+            !ObeliskV6.Bridges.ToricLabellingForced.isQfAut φ ||
+              (ObeliskV6.Bridges.ToricLabellingForced.eqMapG φ id ||
+                ObeliskV6.Bridges.ToricLabellingForced.eqMapG φ ObeliskV6.Bridges.ToricLabellingForced.swapG)) =
+          true ∧
+        (ObeliskV6.Bridges.ToricLabellingForced.allMapsG.all
+            fun (φ : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G) =>
+            !ObeliskV6.Bridges.ToricLabellingForced.isQfAut φ ||
+              φ ObeliskV6.Bridges.LadderBoundaries.gXZ == ObeliskV6.Bridges.LadderBoundaries.gXZ) =
+          true
+  ```
+- `ObeliskV6.Bridges.ToricLabellingForced.over_forced_up_to_em` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ToricLabellingForced.over_forced_up_to_em :
+    (List.filter ObeliskV6.Bridges.ToricLabellingForced.validOver
+            ObeliskV6.Bridges.ToricLabellingForced.allMaps4G).length =
+        2 ∧
+      (ObeliskV6.Bridges.ToricLabellingForced.allMaps4G.all fun (f : Nat → ObeliskV6.Cocycles.Z2xZ2.G) =>
+          !ObeliskV6.Bridges.ToricLabellingForced.validOver f ||
+            (ObeliskV6.Bridges.ToricLabellingForced.eqMap4G f ObeliskV6.Bridges.ToricDatum.over ||
+              ObeliskV6.Bridges.ToricLabellingForced.eqMap4G f fun (x : Nat) =>
+                ObeliskV6.Bridges.ToricLabellingForced.swapG (ObeliskV6.Bridges.ToricDatum.over x))) =
+        true
+  ```
+- `ObeliskV6.Bridges.ToricLabellingForced.toric_action_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.ToricLabellingForced.toric_action_forced :
+    (ObeliskV6.Bridges.ToricLabellingForced.allMapsG.all
+          fun (ρ_sy : ObeliskV6.Cocycles.Z2xZ2.G → ObeliskV6.Cocycles.Z2xZ2.G) =>
+          !(ObeliskV6.Bridges.ToricLabellingForced.isQfAut ρ_sy &&
+                ObeliskV6.Cocycles.Z2xZ2.allG.all fun (a : ObeliskV6.Cocycles.Z2xZ2.G) => ρ_sy (ρ_sy a) == a) ||
+            (ObeliskV6.Bridges.ToricLabellingForced.eqMapG ρ_sy (ObeliskV6.Bridges.ToricAction.rho (false, true)) ||
+              ObeliskV6.Bridges.ToricLabellingForced.eqMapG ρ_sy id)) =
+        true ∧
+      (!decide
+            (ObeliskV6.Bridges.ToricLabellingForced.eqMapG (ObeliskV6.Bridges.ToricAction.rho (false, true)) id = true)) =
+        true
+  ```
+- `ObeliskV6.Bridges.ToricLabellingForced.fourStates_rail_and_quandle_forced` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ToricLabellingForced.fourStates_rail_and_quandle_forced :
+    ObeliskV6.Bridges.ToricLabellingForced.perms4.length = 24 ∧
+      (List.filter
+              (fun (π : Nat × Nat × Nat × Nat) =>
+                [0, 1, 2, 3].all fun (k : Nat) =>
+                  ObeliskV6.Bridges.ToricLabellingForced.applyPermRail π
+                        (ObeliskV6.Bridges.ToricLabellingForced.exchIsIdx k) ==
+                      ObeliskV6.Bridges.FourStates.d1 (ObeliskV6.Bridges.ToricLabellingForced.applyPermRail π k) &&
+                    ObeliskV6.Bridges.ToricLabellingForced.applyPermRail π
+                        (ObeliskV6.Bridges.ToricLabellingForced.exchBothIdx k) ==
+                      ObeliskV6.Bridges.FourStates.d2 (ObeliskV6.Bridges.ToricLabellingForced.applyPermRail π k))
+              ObeliskV6.Bridges.ToricLabellingForced.perms4).length =
+          4 ∧
+        (List.filter
+                (fun (π : Nat × Nat × Nat × Nat) =>
+                  [0, 1, 2, 3].all fun (k : Nat) =>
+                    ObeliskV6.Bridges.ToricLabellingForced.applyPermQuandle π
+                          (ObeliskV6.Bridges.ToricLabellingForced.exchIsIdx k) ==
+                        ObeliskV6.Bridges.FourStates.q1 (ObeliskV6.Bridges.ToricLabellingForced.applyPermQuandle π k) &&
+                      ObeliskV6.Bridges.ToricLabellingForced.applyPermQuandle π
+                          (ObeliskV6.Bridges.ToricLabellingForced.exchBothIdx k) ==
+                        ObeliskV6.Bridges.FourStates.q2 (ObeliskV6.Bridges.ToricLabellingForced.applyPermQuandle π k))
+                ObeliskV6.Bridges.ToricLabellingForced.perms4).length =
+            4 ∧
+          (ObeliskV6.Bridges.ToricLabellingForced.perms4.all fun (π : Nat × Nat × Nat × Nat) =>
+              (![0, 1, 2, 3].all fun (k : Nat) =>
+                    ObeliskV6.Bridges.ToricLabellingForced.applyPermQuandle π
+                          (ObeliskV6.Bridges.ToricLabellingForced.exchIsIdx k) ==
+                        ObeliskV6.Bridges.FourStates.q1 (ObeliskV6.Bridges.ToricLabellingForced.applyPermQuandle π k) &&
+                      ObeliskV6.Bridges.ToricLabellingForced.applyPermQuandle π
+                          (ObeliskV6.Bridges.ToricLabellingForced.exchBothIdx k) ==
+                        ObeliskV6.Bridges.FourStates.q2 (ObeliskV6.Bridges.ToricLabellingForced.applyPermQuandle π k)) ||
+                ObeliskV6.Bridges.FourStates.pairs4.all fun (p : Nat × Nat) =>
+                  have φ := fun (u : Nat) =>
+                    ObeliskV6.Bridges.ToricLabellingForced.applyPermQuandle π
+                      (ObeliskV6.Bridges.ToricLabellingForced.quandleOfIdx u);
+                  ObeliskV6.Bridges.FourStates.Bq (φ p.fst, φ p.snd) ==
+                    (φ (ObeliskV6.Bridges.FourStates.Bq p).fst, φ (ObeliskV6.Bridges.FourStates.Bq p).snd)) =
+            true
+  ```
+- `ObeliskV6.Bridges.ToricLabellingForced.signedWords_sym_forced_up_to_swap` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.ToricLabellingForced.signedWords_sym_forced_up_to_swap :
+    (ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (u : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+          ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (v : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+            ObeliskV6.Bridges.ToricLabellingForced.swapWordXZ (u.mul v) ==
+              (ObeliskV6.Bridges.ToricLabellingForced.swapWordXZ u).mul
+                (ObeliskV6.Bridges.ToricLabellingForced.swapWordXZ v)) =
+        true ∧
+      (List.filter ObeliskV6.Bridges.ToricLabellingForced.isWordIso
+              ObeliskV6.Bridges.ToricLabellingForced.allCandWordHoms).length =
+          2 ∧
+        (ObeliskV6.Bridges.ToricLabellingForced.allCandWordHoms.all
+            fun (t : Obelisk.MeridianSymmetry.Sym × Obelisk.MeridianSymmetry.Sym × Obelisk.MeridianSymmetry.Sym) =>
+            !ObeliskV6.Bridges.ToricLabellingForced.isWordIso t ||
+              ((ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (w : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+                  ObeliskV6.Bridges.ToricLabellingForced.candWordToSym t.fst t.snd.fst t.snd.snd w ==
+                    ObeliskV6.Bridges.SignedWords.toSym w) ||
+                ObeliskV6.Forms.HarmonicQuadruple.allWords.all fun (w : ObeliskV6.Forms.HarmonicQuadruple.Word) =>
+                  ObeliskV6.Bridges.ToricLabellingForced.candWordToSym t.fst t.snd.fst t.snd.snd w ==
+                    ObeliskV6.Bridges.SignedWords.toSym (ObeliskV6.Bridges.ToricLabellingForced.swapWordXZ w))) =
+          true
+  ```
+
+### ObeliskV6.Bridges.MirrorLabellingForced
+`core/ObeliskV6/Bridges/MirrorLabellingForced.lean`
+Definitions locked: `allMaps6to3`, `isTwistIsingHom`, `swapEM6`, `perms5`, `isTyKleinAut`, `distPort`, `perms4List`, `crossingVal`, `allCommutatorsCJ`, `Jt`, `pauliTriple`, `anticommutesT`.
+- `ObeliskV6.Bridges.MirrorLabellingForced.gaugedMirror_bosons_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorLabellingForced.gaugedMirror_bosons_forced :
+    List.filter
+          (fun (p : ObeliskV6.Bridges.GaugedMirror.I3 × ObeliskV6.Bridges.GaugedMirror.I3) =>
+            p != (0, 0) && ObeliskV6.Bridges.GaugedMirror.nsig p == 0 && ObeliskV6.Bridges.GaugedMirror.tw p == 0)
+          ObeliskV6.Bridges.GaugedMirror.all9 =
+        [ObeliskV6.Bridges.GaugedMirror.gaugeCharge] ∧
+      List.filter
+            (fun (p : ObeliskV6.Bridges.GaugedMirror.P) =>
+              ObeliskV6.Bridges.GaugedMirror.nsig p != 0 && ObeliskV6.Bridges.GaugedMirror.tw p == 0)
+            ObeliskV6.Bridges.GaugedMirror.all9 =
+          [(2, 2)] ∧
+        List.filter
+            (fun (p : ObeliskV6.Bridges.GaugedMirror.P) =>
+              ObeliskV6.Bridges.GaugedMirror.unconfined p && ObeliskV6.Bridges.GaugedMirror.tw p == 8)
+            ObeliskV6.Bridges.GaugedMirror.all9 =
+          [(0, 1), (1, 0)]
+  ```
+- `ObeliskV6.Bridges.MirrorLabellingForced.twistIsing_hom_forced_up_to_em` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorLabellingForced.twistIsing_hom_forced_up_to_em :
+    (List.filter ObeliskV6.Bridges.MirrorLabellingForced.isTwistIsingHom
+            ObeliskV6.Bridges.MirrorLabellingForced.allMaps6to3).length =
+        2 ∧
+      (ObeliskV6.Bridges.MirrorLabellingForced.allMaps6to3.all fun (q : Nat → Nat) =>
+          !ObeliskV6.Bridges.MirrorLabellingForced.isTwistIsingHom q ||
+            (((List.range 6).all fun (x : Nat) => q x == ObeliskV6.Bridges.TwistIsing.p x) ||
+              (List.range 6).all fun (x : Nat) =>
+                q x == ObeliskV6.Bridges.TwistIsing.p (ObeliskV6.Bridges.MirrorLabellingForced.swapEM6 x))) =
+        true
+  ```
+- `ObeliskV6.Bridges.MirrorLabellingForced.tyKlein_aut_orbit` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorLabellingForced.tyKlein_aut_orbit :
+    ObeliskV6.Bridges.MirrorLabellingForced.perms5.length = 120 ∧
+      (List.filter ObeliskV6.Bridges.MirrorLabellingForced.isTyKleinAut
+              ObeliskV6.Bridges.MirrorLabellingForced.perms5).length =
+          6 ∧
+        (ObeliskV6.Bridges.MirrorLabellingForced.perms5.all fun (π : List Nat) =>
+              !ObeliskV6.Bridges.MirrorLabellingForced.isTyKleinAut π || π.getD 0 9 == 0 && π.getD 4 9 == 4) =
+            true ∧
+          List.filter (fun (π : List Nat) => ObeliskV6.Bridges.MirrorLabellingForced.isTyKleinAut π && π.getD 2 9 == 2)
+              ObeliskV6.Bridges.MirrorLabellingForced.perms5 =
+            [[0, 1, 2, 3, 4], [0, 3, 2, 1, 4]]
+  ```
+- `ObeliskV6.Bridges.MirrorLabellingForced.crossing_alternation_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorLabellingForced.crossing_alternation_forced :
+    ObeliskV6.Bridges.MirrorLabellingForced.perms4List.length = 24 ∧
+      (List.filter
+              (fun (π : List Nat) =>
+                ObeliskV6.Bridges.MirrorLabellingForced.crossingVal π == 2 ||
+                  ObeliskV6.Bridges.MirrorLabellingForced.crossingVal π == -2)
+              ObeliskV6.Bridges.MirrorLabellingForced.perms4List).length =
+          8 ∧
+        (List.filter
+                (fun (π : List Nat) =>
+                  ObeliskV6.Bridges.MirrorLabellingForced.crossingVal π == 1 ||
+                    ObeliskV6.Bridges.MirrorLabellingForced.crossingVal π == -1)
+                ObeliskV6.Bridges.MirrorLabellingForced.perms4List).length =
+            16 ∧
+          (ObeliskV6.Bridges.MirrorLabellingForced.perms4List.all fun (π : List Nat) =>
+              (ObeliskV6.Bridges.MirrorLabellingForced.crossingVal π == 2 ||
+                  ObeliskV6.Bridges.MirrorLabellingForced.crossingVal π == -2) ==
+                (π.getD 0 0 % 2 == π.getD 2 0 % 2 && π.getD 0 0 % 2 != π.getD 1 0 % 2)) =
+            true
+  ```
+- `ObeliskV6.Bridges.MirrorLabellingForced.crossedJunction_derived_eq_A4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorLabellingForced.crossedJunction_derived_eq_A4 :
+    ObeliskV6.Bridges.MirrorLabellingForced.allCommutatorsCJ.length = 4 ∧
+      ((List.finRange 32).all fun (g : Fin 32) =>
+            ObeliskV6.Bridges.MirrorLabellingForced.allCommutatorsCJ.contains g ==
+              ObeliskV6.Bridges.CrossedJunction.inA4 g) =
+          true ∧
+        List.filter
+            (fun (g : ObeliskV6.Bridges.CrossedJunction.G) =>
+              ObeliskV6.Bridges.CrossedJunction.inA4 g && g != ObeliskV6.Bridges.CrossedJunction.one &&
+                ObeliskV6.Bridges.CrossedJunction.gmul g g == ObeliskV6.Bridges.CrossedJunction.one)
+            (List.finRange 32) =
+          [ObeliskV6.Bridges.CrossedJunction.P]
+  ```
+- `ObeliskV6.Bridges.MirrorLabellingForced.junctionPair_pauli_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorLabellingForced.junctionPair_pauli_forced :
+    List.flatMap
+        (fun (A : ObeliskV6.Forms.Traceless.Traceless) =>
+          List.filterMap
+            (fun (B : ObeliskV6.Forms.Traceless.Traceless) =>
+              if (decide (0 < A.sq ∧ 0 < B.sq) && ObeliskV6.Bridges.MirrorLabellingForced.anticommutesT A B) = true then
+                some (A, B)
+              else none)
+            ObeliskV6.Bridges.MirrorLabellingForced.pauliTriple)
+        ObeliskV6.Bridges.MirrorLabellingForced.pauliTriple =
+      [(ObeliskV6.Forms.PortCrossRatio.Xt, ObeliskV6.Forms.PortCrossRatio.Zt),
+        (ObeliskV6.Forms.PortCrossRatio.Zt, ObeliskV6.Forms.PortCrossRatio.Xt)]
+  ```
+
+### ObeliskV6.Bridges.RemainingAuditForced
+`core/ObeliskV6/Bridges/RemainingAuditForced.lean`
+Definitions locked: `d8BitFn`, `isValidXChar`, `lineSatisfiesTY`, `maxAbelian3`, `embedSubGt`, `meetsInN`, `e01F2`, `hqPort`, `perms4HQ`, `isFlatSquarePerm`.
+- `ObeliskV6.Bridges.RemainingAuditForced.mirrorTwoCategory_x_and_H_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RemainingAuditForced.mirrorTwoCategory_x_and_H_forced :
+    (List.filter ObeliskV6.Bridges.RemainingAuditForced.isValidXChar (List.range 256)).length = 2 ∧
+      List.filter ObeliskV6.Bridges.RemainingAuditForced.lineSatisfiesTY ObeliskV6.Bridges.MirrorTwoCategory.lines =
+        [(true, false), (false, true)]
+  ```
+- `ObeliskV6.Bridges.RemainingAuditForced.swapExtension_H_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RemainingAuditForced.swapExtension_H_forced :
+    ObeliskV6.Bridges.RemainingAuditForced.meetsInN ObeliskV6.Bridges.QuaternionFourClass.Mi = true ∧
+      ObeliskV6.Bridges.RemainingAuditForced.meetsInN ObeliskV6.Bridges.QuaternionFourClass.Mj = true ∧
+        ObeliskV6.Bridges.RemainingAuditForced.meetsInN ObeliskV6.Bridges.QuaternionFourClass.Mk = false
+  ```
+- `ObeliskV6.Bridges.RemainingAuditForced.spinorTwoForms_eigenvalues_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RemainingAuditForced.spinorTwoForms_eigenvalues_forced (c : ObeliskV6.Forms.Gauss.GQ) :
+    ((∀ (F : ObeliskV6.Bridges.LorentzCone.F2),
+          ObeliskV6.Bridges.SpinorTwoForms.phiPlus (ObeliskV6.Bridges.LorentzCone.applyJ F) =
+            ObeliskV6.Forms.Hermitian.smulM c (ObeliskV6.Bridges.SpinorTwoForms.phiPlus F)) ↔
+        c = ObeliskV6.Forms.Gauss.GQ.I) ∧
+      ((∀ (F : ObeliskV6.Bridges.LorentzCone.F2),
+          ObeliskV6.Bridges.SpinorTwoForms.phiMinus (ObeliskV6.Bridges.LorentzCone.applyJ F) =
+            ObeliskV6.Forms.Hermitian.smulM c (ObeliskV6.Bridges.SpinorTwoForms.phiMinus F)) ↔
+        c = -ObeliskV6.Forms.Gauss.GQ.I)
+  ```
+- `ObeliskV6.Bridges.RemainingAuditForced.selfDualHolonomy_sign_invisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RemainingAuditForced.selfDualHolonomy_sign_invisible (k : ObeliskV6.Forms.Gauss.GQ)
+    (x s y : ObeliskV6.Bridges.SelfDualHolonomy.P) (hx : Obelisk.ExteriorField.bracket x s ≠ 0)
+    (hy : Obelisk.ExteriorField.bracket y s ≠ 0) :
+    (ObeliskV6.Forms.Hermitian.detM
+            (ObeliskV6.Forms.Hermitian.smulM k
+              (ObeliskV6.Bridges.SelfDualHolonomy.mat (ObeliskV6.Bridges.PortTransport.transport x s y))) =
+          1 ↔
+        k = 1 ∨ k = -1) ∧
+      ∀ (Q : ObeliskV6.Forms.Hermitian.MC),
+        ObeliskV6.Bridges.LorentzCone.lorentz
+            (ObeliskV6.Bridges.LorentzCone.negM
+              (ObeliskV6.Bridges.SelfDualHolonomy.mat (ObeliskV6.Bridges.PortTransport.transport x s y)))
+            Q =
+          ObeliskV6.Bridges.LorentzCone.lorentz
+            (ObeliskV6.Bridges.SelfDualHolonomy.mat (ObeliskV6.Bridges.PortTransport.transport x s y)) Q
+  ```
+- `ObeliskV6.Bridges.RemainingAuditForced.signedCycle_flat_squares_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RemainingAuditForced.signedCycle_flat_squares_forced :
+    ObeliskV6.Bridges.RemainingAuditForced.perms4HQ.length = 24 ∧
+      (List.filter ObeliskV6.Bridges.RemainingAuditForced.isFlatSquarePerm
+              ObeliskV6.Bridges.RemainingAuditForced.perms4HQ).length =
+          8 ∧
+        (ObeliskV6.Bridges.RemainingAuditForced.perms4HQ.all fun (π : List Nat) =>
+            ObeliskV6.Bridges.RemainingAuditForced.isFlatSquarePerm π ==
+              (π.getD 0 0 % 2 == π.getD 2 0 % 2 && π.getD 0 0 % 2 != π.getD 1 0 % 2)) =
+          true
+  ```
+- `ObeliskV6.Bridges.RemainingAuditForced.nullEnergy_root_sign_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RemainingAuditForced.nullEnergy_root_sign_forced (l : Rat) (hl : l = 1 ∨ l = -1) :
+    (∀ (F : ObeliskV6.Bridges.EnergyOrientation.F6), 0 ≤ l * ObeliskV6.Bridges.NullEnergy.Pplus F) ↔ l = 1
+  ```
+- `ObeliskV6.Bridges.RemainingAuditForced.complexPorts_tau_dihedral_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RemainingAuditForced.complexPorts_tau_dihedral_forced :
+    ObeliskV6.Bridges.Games.ComplexPorts.crossNumC ObeliskV6.Forms.ComplexChange.pZero ObeliskV6.Forms.ComplexChange.pInf
+          ObeliskV6.Forms.ComplexChange.pOne ObeliskV6.Forms.ComplexChange.pMinus ≠
+        ObeliskV6.Bridges.Games.ComplexPorts.crossNumC ObeliskV6.Forms.ComplexChange.pInf
+          ObeliskV6.Forms.ComplexChange.pZero ObeliskV6.Forms.ComplexChange.pOne ObeliskV6.Forms.ComplexChange.pMinus ∧
+      ∀ (a b c d : ObeliskV6.Bridges.Games.ComplexPorts.PC),
+        ObeliskV6.Bridges.Games.ComplexPorts.tauNum b a c d = ObeliskV6.Bridges.Games.ComplexPorts.tauNum a b c d ∧
+          ObeliskV6.Bridges.Games.ComplexPorts.tauDen b a c d = ObeliskV6.Bridges.Games.ComplexPorts.tauDen a b c d ∧
+            ObeliskV6.Bridges.Games.ComplexPorts.tauNum a b d c = ObeliskV6.Bridges.Games.ComplexPorts.tauNum a b c d ∧
+              ObeliskV6.Bridges.Games.ComplexPorts.tauDen a b d c = ObeliskV6.Bridges.Games.ComplexPorts.tauDen a b c d ∧
+                ObeliskV6.Bridges.Games.ComplexPorts.tauNum c d a b =
+                    ObeliskV6.Bridges.Games.ComplexPorts.tauNum a b c d ∧
+                  ObeliskV6.Bridges.Games.ComplexPorts.tauDen c d a b =
+                    ObeliskV6.Bridges.Games.ComplexPorts.tauDen a b c d
+  ```
+- `ObeliskV6.Bridges.RemainingAuditForced.twoPortGluing_dual_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RemainingAuditForced.twoPortGluing_dual_forced (a₀ a₁ β : Rat) (hf0 : (a₀ + a₁ * 0) / (1 + β * 0) = 1)
+    (hf1 : (a₀ + a₁ * 1) / (1 + β * 1) = 0) (hden1 : 1 + β ≠ 0) (hden2 : 1 + β * (1 / 2) ≠ 0)
+    (hden4 : 1 + β * (1 / 4) ≠ 0)
+    (hden_op : 1 + (a₀ + a₁ * (1 / 2)) / (1 + β * (1 / 2)) * ((a₀ + a₁ * (1 / 2)) / (1 + β * (1 / 2))) ≠ 0)
+    (hsp :
+      (a₀ + a₁ * (1 / 4)) / (1 + β * (1 / 4)) =
+        ObeliskV6.Bridges.Games.TwoPortGluing.oplus ((a₀ + a₁ * (1 / 2)) / (1 + β * (1 / 2)))
+          ((a₀ + a₁ * (1 / 2)) / (1 + β * (1 / 2)))) :
+    a₀ = 1 ∧
+      a₁ = -1 ∧
+        β = 1 ∧
+          1 - 1 / 4 ≠ ObeliskV6.Bridges.Games.TwoPortGluing.oplus (1 - 1 / 2) (1 - 1 / 2) ∧
+            ∀ (c : Rat), (a₀ + a₁ * c) / (1 + β * c) = ObeliskV6.Bridges.Games.TwoPortGluing.dual c
+  ```
+- `ObeliskV6.Bridges.RemainingAuditForced.entropicOrder_dims_unique` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RemainingAuditForced.entropicOrder_dims_unique :
+    (∀ (d₀ d₁ d₂ : Rat),
+        0 < d₂ →
+          (∀ (a b : Nat),
+              a < 3 →
+                b < 3 →
+                  have d := fun (i : Nat) => if i = 0 then d₀ else if i = 1 then d₁ else d₂;
+                  d a * d b =
+                    (↑(ObeliskV6.Fusion.ising.N a b 0) : Rat) * d 0 + (↑(ObeliskV6.Fusion.ising.N a b 1) : Rat) * d 1 +
+                      (↑(ObeliskV6.Fusion.ising.N a b 2) : Rat) * d 2) →
+            d₀ = 1 ∧ d₁ = 1 ∧ d₂ * d₂ = 2) ∧
+      ∀ (d₀ d₁ d₂ : Rat),
+        0 < d₂ →
+          (∀ (a b : Nat),
+              a < 3 →
+                b < 3 →
+                  have d := fun (i : Nat) => if i = 0 then d₀ else if i = 1 then d₁ else d₂;
+                  d a * d b =
+                    (↑(ObeliskV6.Fusion.repS3.N a b 0) : Rat) * d 0 + (↑(ObeliskV6.Fusion.repS3.N a b 1) : Rat) * d 1 +
+                      (↑(ObeliskV6.Fusion.repS3.N a b 2) : Rat) * d 2) →
+            d₀ = 1 ∧ d₁ = 1 ∧ d₂ = 2
+  ```
+- `ObeliskV6.Bridges.RemainingAuditForced.sharedSeed_four_joint_states_forced` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RemainingAuditForced.sharedSeed_four_joint_states_forced (msgF ansF : Bool → Bool → Bool → Bool)
+    (hexact :
+      ∀ (b s p o : Bool),
+        ((if ansF (msgF b s false) false p = o then 1 else 0) + if ansF (msgF b s true) true p = o then 1 else 0) =
+          ObeliskV6.Bridges.Information.SharedSeed.tableHalves b s p o)
+    (k m : Bool) : ∃ (s : Bool), (k, msgF false s k) = (k, m)
+  ```
+- `ObeliskV6.Bridges.RemainingAuditForced.vacuumWords_klein_symplectic` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.RemainingAuditForced.vacuumWords_klein_symplectic :
+    ((List.range 16).all fun (v : Nat) =>
+          ObeliskV6.Bridges.Information.VacuumWords.swapV (ObeliskV6.Bridges.Information.VacuumWords.swapV v) == v &&
+              ObeliskV6.Bridges.Information.VacuumWords.exchV (ObeliskV6.Bridges.Information.VacuumWords.exchV v) == v &&
+            ObeliskV6.Bridges.Information.VacuumWords.swapV (ObeliskV6.Bridges.Information.VacuumWords.exchV v) ==
+              ObeliskV6.Bridges.Information.VacuumWords.exchV (ObeliskV6.Bridges.Information.VacuumWords.swapV v)) =
+        true ∧
+      ((List.range 16).all fun (u : Nat) =>
+            (List.range 16).all fun (v : Nat) =>
+              ObeliskV6.Bridges.ManyCells.sympN (ObeliskV6.Bridges.Information.VacuumWords.swapV u)
+                    (ObeliskV6.Bridges.Information.VacuumWords.swapV v) ==
+                  ObeliskV6.Bridges.ManyCells.sympN u v &&
+                ObeliskV6.Bridges.ManyCells.sympN (ObeliskV6.Bridges.Information.VacuumWords.exchV u)
+                    (ObeliskV6.Bridges.Information.VacuumWords.exchV v) ==
+                  ObeliskV6.Bridges.ManyCells.sympN u v) =
+          true ∧
+        (List.map (fun (s : List Nat × Bool × Bool) => s.fst)
+              ObeliskV6.Bridges.Information.VacuumWords.invStates).eraseDups =
+          [[0, 6, 9, 15], [0, 3, 12, 15]]
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -89818,4 +90324,75 @@ Definitions locked: `CMat`, `pairing`, `pairingSet`, `nuclearNorm`, `rotate`, `c
                         Obelisk.Substrate.CliffordCarrier.Mat (Obelisk.Substrate.CliffordCarrier.Cube.Index 2))
                     Obelisk.Substrate.CliffordSign.W₁₂) =
             1)
+  ```
+
+### ObeliskV6.Analysis.Memory.ContractedKGon
+`ObeliskV6/Analysis/Memory/ContractedKGon.lean`
+Definitions locked: `kgonCornerUpper`, `InVertexCap`.
+- `ObeliskV6.Analysis.Memory.ContractedKGon.kgon_cap_pair_disjunction` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.ContractedKGon.kgon_cap_pair_disjunction (c s a b u v : ℝ)
+    (p q : ObeliskV6.Analysis.Memory.ContractedPolygon.V) (hc : 0 < c) (hs : 0 ≤ s) (hc2 : c ^ 2 + s ^ 2 = 1) (ha : 0 < a)
+    (hb : 0 < b) (ha1 : a ≤ 1) (hb1 : b ≤ 1) (hu : 0 ≤ u) (hv : 0 ≤ v) (hu2 : c ^ 2 + u ^ 2 = a ^ 2)
+    (hv2 : c ^ 2 + v ^ 2 = b ^ 2) (hp : ObeliskV6.Analysis.Memory.ContractedPolygon.normSq p = a ^ 2)
+    (hq : ObeliskV6.Analysis.Memory.ContractedPolygon.normSq q = b ^ 2)
+    (hcases :
+      (∃ (t : ℝ),
+          0 < t ∧
+            t < 1 ∧
+              ObeliskV6.Analysis.Memory.ContractedPolygon.normSq (ObeliskV6.Analysis.Memory.ContractedPolygon.mix t p q) ≤
+                c ^ 2) ∨
+        ∃ (z : ObeliskV6.Analysis.Memory.ContractedPolygon.V),
+          ObeliskV6.Analysis.Memory.ContractedKGon.InVertexCap c z p ∧
+            ObeliskV6.Analysis.Memory.ContractedKGon.InVertexCap c z q) :
+    ObeliskV6.Analysis.Memory.ContractedPolygon.dot p q ≤ c ^ 2 - u * v ∨
+      ObeliskV6.Analysis.Memory.ContractedKGon.kgonCornerUpper c s u v ≤
+        ObeliskV6.Analysis.Memory.ContractedPolygon.dot p q
+  ```
+- `ObeliskV6.Analysis.Memory.ContractedKGon.kgon_angular_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.ContractedKGon.kgon_angular_bound (k : ℕ) (hk : 3 ≤ k) (a b u v α β φ : ℝ) (ha : 0 < a)
+    (hb : 0 < b) (_hα : 0 ≤ α) (hα' : α ≤ Real.pi / (↑k : ℝ)) (_hβ : 0 ≤ β) (hβ' : β ≤ Real.pi / (↑k : ℝ)) (hφ : 0 ≤ φ)
+    (hφ' : φ ≤ 2 * Real.pi / (↑k : ℝ)) (hca : a * Real.cos α = Real.cos (Real.pi / (↑k : ℝ)))
+    (hcb : b * Real.cos β = Real.cos (Real.pi / (↑k : ℝ))) (hsa : a * Real.sin α = u) (hsb : b * Real.sin β = v)
+    (hdisj :
+      a * b * Real.cos φ ≤ Real.cos (Real.pi / (↑k : ℝ)) ^ 2 - u * v ∨
+        ObeliskV6.Analysis.Memory.ContractedKGon.kgonCornerUpper (Real.cos (Real.pi / (↑k : ℝ)))
+            (Real.sin (Real.pi / (↑k : ℝ))) u v ≤
+          a * b * Real.cos φ) :
+    α + β ≤ max φ (2 * Real.pi / (↑k : ℝ) - φ)
+  ```
+- `ObeliskV6.Analysis.Memory.ContractedKGon.kgon_necessity_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.ContractedKGon.kgon_necessity_bound (k m : ℕ) (hk : 3 ≤ k) (hmk : k ≤ m) (a u α : ℝ)
+    (ha : 0 < a) (hα : 0 ≤ α) (hα' : α ≤ Real.pi / (↑k : ℝ)) (hca : a * Real.cos α = Real.cos (Real.pi / (↑k : ℝ)))
+    (hsa : a * Real.sin α = u)
+    (hdisj :
+      a * a * Real.cos (2 * Real.pi / (↑m : ℝ)) ≤ Real.cos (Real.pi / (↑k : ℝ)) ^ 2 - u * u ∨
+        ObeliskV6.Analysis.Memory.ContractedKGon.kgonCornerUpper (Real.cos (Real.pi / (↑k : ℝ)))
+            (Real.sin (Real.pi / (↑k : ℝ))) u u ≤
+          a * a * Real.cos (2 * Real.pi / (↑m : ℝ))) :
+    a * Real.cos (max (Real.pi / (↑m : ℝ)) (Real.pi / (↑k : ℝ) - Real.pi / (↑m : ℝ))) ≤ Real.cos (Real.pi / (↑k : ℝ))
+  ```
+- `ObeliskV6.Analysis.Memory.ContractedKGon.convex_kgon_contains_mgon_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.ContractedKGon.convex_kgon_contains_mgon_bound (k m : ℕ) (hk : 3 ≤ k) (hm : 3 ≤ m) (θ : ℕ → ℝ)
+    (hwrap : θ k = θ 0 + 2 * Real.pi) (_hmono : ∀ i < k, θ i ≤ θ (i + 1)) (hgap_le : ∀ i < k, θ (i + 1) - θ i ≤ Real.pi)
+    (a φ₀ : ℝ) (ha : 0 ≤ a)
+    (hsupp :
+      ∀ i < k,
+        ∀ j < m,
+          have mid := (θ i + θ (i + 1)) / 2;
+          have qj :=
+            (a * Real.cos (φ₀ + 2 * Real.pi * (↑j : ℝ) / (↑m : ℝ)),
+              a * Real.sin (φ₀ + 2 * Real.pi * (↑j : ℝ) / (↑m : ℝ)));
+          ObeliskV6.Analysis.Memory.ContractedPolygon.dot qj (Real.cos mid, Real.sin mid) ≤
+            Real.cos ((θ (i + 1) - θ i) / 2)) :
+    a * Real.cos (Real.pi / (↑m : ℝ)) ≤ Real.cos (Real.pi / (↑k : ℝ)) ∧
+      (k ≤ m →
+        a * Real.cos (max (Real.pi / (↑m : ℝ)) (Real.pi / (↑k : ℝ) - Real.pi / (↑m : ℝ))) ≤ Real.cos (Real.pi / (↑k : ℝ)))
   ```
