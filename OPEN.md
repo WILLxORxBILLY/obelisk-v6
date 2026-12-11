@@ -3031,6 +3031,102 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   (`Bridges.ChartForced.curved_witness`). What holds: adding compatibility with mixtures and the
   comparison with `ω` forces it (`chart_forced`).
 
+The entries below come from the research pass of 10 December over seventeen programs (Finster,
+Mannheim, Barandes, Maudlin, Friston, Hoffman, Fields, Levin, Deacon, Bach, Chaitin, Wolfram,
+B. Steinberg, Woit, Freed, Schreiber, Lahav). The short list of paths and the three syntheses it
+came from are in `research/thinkers-2026-12-10/`.
+
+- **A pointed Lagrangian overlap at the harmonic angle.** No pair of transverse Lagrangians of a
+  metric group realizes `d² = 2`. For `L ∩ L′ = 0` in `A`, the stabiliser states satisfy
+  `|⟨ψ_L | ψ_L′⟩| = 1/√|A|` and `|A| = |L|²`. So the loop weight they realize is `d = |L|`, an
+  integer, and `c = 2/d² − 1` lies in `{1, −1/2, −7/9, …}`, never `0`. This is Freed's perfect-square
+  test (Freed–Moore–Teleman arXiv:2209.07471, Examples 5.27 and 5.30). The boundary it draws: the
+  harmonic angle of the boundary lives on the non-invertible `TY(ℤ/2)` line, or on the space before
+  doubling. Any statement that the vacuum's angle is a Lagrangian overlap must say which of the two
+  it is on.
+- **A perfect Lagrangian on four cells.** No Lagrangian of `(ℤ/2 × ℤ/2)⁴` is maximally entangled
+  across every 2|2 cut. There are `3 · 5 · 9 · 17 = 2295` Lagrangians, and none of them qualifies,
+  because no four-qubit state is absolutely maximally entangled (Higuchi–Sudbery 2000). What is
+  true: a perfect Lagrangian exists on six cells (the hexacode). So "one bit per crossing cell"
+  saturates on every cut only from six cells.
+- **A finite Lagrangian as the Bisognano–Wichmann vacuum.** No stabiliser state is the thermal
+  vacuum at `β = 2π`. Every reduced state of a stabiliser state is flat on its support. A thermal
+  state at finite nonzero `β` with a non-constant modular Hamiltonian is not flat. What is true: the
+  finite sandwich selects a topological wall with `β = 0` (`VacuumWords`). The `2π` has to come from
+  the positive generator (`FiniteWedge.bw_iff`, `NullEnergy`).
+- **The `2π` from antilinear or order data.** The antilinear half fixes nothing. `J = swap ∘ K`
+  satisfies `J² = 1`, `Jψ_p = ψ_p` and `JΔJ = Δ⁻¹` for every Schmidt odds `p`, so `J` and the
+  `iπ` normalisation exist at every temperature. Finster's time-direction functional vanishes at
+  `f = 2n`, so at `n = 1` his Lagrangian supplies no orientation either. What is true: the period is
+  fixed only by positivity of the null generator (half-plane holomorphy; Borchers, CMP 143 (1992) 315).
+- **An entropic arrow orienting time.** Coarse entropy does not orient the generator. Take a
+  permutation `T` and a start `P` that is flat on each block of the reading. Then for every integer
+  `k`, positive or negative, `S_coarse(T^k P) ≥ S_fine(T^k P) = S_fine(P) = S_coarse(P)`. So the
+  coarse arrow points away from the preparation time in both directions. Wolfram's and Friston's
+  arrows also vanish for block-permuting readings and for flows with no circulation. What is true:
+  an orientation is a sign datum, `±J₋` (`DualityOrientation`), fixed by positive energy
+  (`NullEnergy.one_sign`).
+- **Unsigned frameworks as a source of indivisible memory, orientation or the `Q₈` class.** A
+  process whose steps are row-monomial (each row has at most one nonzero entry: monoid actions,
+  Pauli-type steps, chamber walks on a face monoid) has a multiplicative shadow:
+  `|(VW)_ij|² = |V_ik|² |W_kj|²` for the single `k` that occurs. So every such process is divisible.
+  By Krohn–Rhodes, the reset layers of any finite dynamics are of this kind. The frameworks built
+  only from non-negative or order data all live there:
+  - Hoffman's Markov kernels;
+  - Gabora–Bach autocatalytic closure;
+  - Deacon's constraint counts;
+  - Chaitin's Kraft weights;
+  - Steinberg's face monoid of the meridian.
+
+  None of them can represent indivisible memory, a time orientation, the commutator sign `ω` or the
+  `Q₈` class. What is true: those all sit in group layers with a nontrivial extension class. The
+  Lean statement (`shadow_mul_of_rowMonomial`) is the first step of Path 5 in the short list. It
+  sharpens "A fusion rule forcing memory between operations" above.
+- **Graded or degree-2 data separating `D₄` from `Q₈`.** Neither graded-set (fusion-level) data
+  nor Krohn–Rhodes group complexity separates `ℤ/2³`, `D₄` and `Q₈`:
+  - graded-set data: Margolis–Saliola–Steinberg, Theorem 2.34;
+  - group complexity: three `ℤ/2` factors for both.
+
+  Zhang twists (Hazrat–Mesyan–Steinberg) are degree-2 data and cannot realize `π = ω ⌣ σ`, which
+  has degree 4. What is true: the class shows only in the multiplication, the spins and the
+  associators, so the Drinfeld-centre route has to compute spins.
+- **Free-energy minimisation alone selecting the Ising line.** Minimising free energy drives the
+  two duality signs to align, `κ → 1`. That is `n = 3`, where the response noise `1 − 1/d²` is
+  zero, not `n = 4`. The duality requirement, Tsirelson saturation and the rank-one response sit at
+  `κ = 0`. What is true: `{3, 4}` is the pair of extremes of one parameter. Noise is least only at
+  `n = 3`, and the contextual budget `2|sin 2θ|` is largest only at `n = 4`. Selecting `n = 4` needs
+  the two reciprocal dualities as input. The conical boundary sits where the alignment noise is
+  greatest.
+- **One CHSH ceiling as a function of `c`.** There are two, and both are correct:
+  - `2√(2 − κ²)` when both parties' settings are tied to a pairing;
+  - `2√(1 + √(1 − c²))` when only one party's settings are, with the Bell state.
+
+  They agree only at `c ∈ {0, ±1}`. Witness at `c = −1/3`: `2.7487` against `2.7877`. Every
+  statement of the CHSH value at level `n` must say which parties are constrained.
+- **Fisher length as the distance to the boundary.** Fisher length along a cell, `arcsin m`,
+  reaches the boundary at the finite value `π/2`. The Hilbert length `2 artanh m` diverges there
+  (`HilbertDisk.hilbert_eq_dmax`). So a Laplace or Gaussian treatment of a Markov blanket puts the
+  boundary at a finite distance and loses the horizon. Rapidity is the length to use.
+- **Privacy as "only apparent" in general.** Lahav's claim that frame-relative privacy is only
+  apparent holds on `Cone3D(n)`. There the blind space is `0` and the privacy depth of a plaquette
+  is its order-distance to the seal, plus one. It fails on `FlatMeridian(n)`, where `n²` dimensions
+  stay blind for every number of steps (`flat_blind_iff_ker_R`). The boundary: privacy belongs to
+  the pair of sensor and dynamics, not to the state. The claim for every `n` waits on `(S2)` for
+  `n ≥ 5`.
+- **Identifications from the research pass that do not hold.** Each is recorded so it is not reused:
+  - "Hopf invariant `2 = d²`": the `2` is `H([ι, ι]) / H(h)`, a property of the Whitehead square,
+    not a quantum dimension.
+  - "Cordova–Freed–Teleman rationality selects `n ∈ {3, 4, 6}`": their theorem controls a gerbe
+    class, not whether the two mirrors generate a finite group (that is `PairingInfinite`).
+  - Finster's two `τ`'s, the flip `τ = 4` and the radius `τ = d`, are different quantities.
+  - Wolfram's `45° = 1/√2 = 1/d` is the same identity as Finster's `sin α = 1/τ` at `τ = d`. Being
+    an angle, it belongs in a reading.
+  - Schreiber's level 2 does not select the Obelisk sign; level 1 already reduces to `D₈`.
+  - Fields' web weights are not Gram weights.
+  - RAF percolation thresholds do not transfer to `3r² ≤ 1`.
+  - The cone–cocone diagrams of Fields, Friston and Levin are categorical cones. They share
+    Obelisk's word, not its object.
+
 ### Further checkable statements (from a literature pass on causal fermion systems)
 - For `n = 1`, `H = ℂ²`: `F = {x : det x ≤ 0}`; the lightlike class is empty.
 - **Proved** (`Bridges.CausalCommutator`, definitions quoted from Finster–Kleiner in
