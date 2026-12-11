@@ -1677,7 +1677,7 @@ Proved (`Analysis.Substrate.QueryBudget`, not yet landed):
 - `memory_lower`: a memory that answers every future compatibility query correctly has at least
   `2ⁿ` states.
 
-Begun (`Bridges.SetpointRatio`): `op` (the operation `J D(p)`), `op_sq` (square
+Begun, not landed (`Bridges.SetpointRatio` on branch `claude/native-joint-ports`, with `research/native-joint-ports/STATE.md`): `op` (the operation `J D(p)`), `op_sq` (square
 `(r² − (1 − h)²)/4`), `SameClass`.
 
 Next: `setpoint_class` in `Bridges.SetpointRatio`, taking `s = (r − (1 − h))/2`: the square is the
