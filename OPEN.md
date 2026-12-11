@@ -2770,6 +2770,13 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   gauging of `2Vect^{π̃}_{D₈}`, so its centre is the `D₈` Dijkgraaf–Witten theory, not the `K`
   one; find which gapped boundaries of it are the three Lagrangians `⟨X⟩, ⟨Z⟩, ⟨XZ⟩`, and whether
   `D □ D^♯` sums the three condensation objects there (here it has two summands, `e` and `Z`).
+  Two facts bound that search (`pt_on_XZ`, `XZ_central`): `π̃` vanishes as a cochain on `⟨XZ⟩`
+  (and `H⁴(ℤ/2; ℚ/ℤ) = 0` in any case), so no 4-class obstructs `⟨XZ⟩`; and `⟨XZ⟩` is normal in
+  `D₈` while every odd element conjugates `X` to `Z` (`conj_odd`). If the gapped boundaries of the
+  `D₈` theory are labelled by subgroups up to conjugacy with a trivialising 3-cochain (the
+  group-theoretical ones; that classification is not cited here), then `⟨X⟩` and `⟨Z⟩` are one
+  boundary of the `D₈` centre and `⟨XZ⟩` another: two, not three. The three-line count is a
+  statement about the `K` theory, and the join must say which centre it is about.
 - **The signed words as a ℤ/2 1-form symmetry's sandwich** (`Bridges.OneFormSandwich`,
   `Cited.OneFormDefects`). Under the stated choice (words = surfaces of the `4+1`d Symmetry TFT, `X`
   electric, `Z` magnetic), `ω` gives the linking `χ` and the quadratic refinement `q(a) = ω(a,a)`

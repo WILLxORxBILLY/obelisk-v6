@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7167 theorems, 4073 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7169 theorems, 4073 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2966 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2968 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -36150,6 +36150,31 @@ Definitions locked: `piMove`, `piS`, `x`, `d5`, `xx`, `pt`, `BsSupport`, `Bs`, `
               (k.snd == k'.snd)) =
         true ∧
       (List.map (fun (k : ObeliskV6.Cocycles.Z2xZ2.G) => k.snd) ObeliskV6.Cocycles.Z2xZ2.allG).eraseDups.length = 2
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.pt_on_XZ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.pt_on_XZ :
+    ([ObeliskV6.Bridges.MirrorExtension.one, ObeliskV6.Bridges.MirrorExtension.iota (true, true)].all
+        fun (a : ObeliskV6.Bridges.MirrorExtension.D) =>
+        [ObeliskV6.Bridges.MirrorExtension.one, ObeliskV6.Bridges.MirrorExtension.iota (true, true)].all
+          fun (b : ObeliskV6.Bridges.MirrorExtension.D) =>
+          [ObeliskV6.Bridges.MirrorExtension.one, ObeliskV6.Bridges.MirrorExtension.iota (true, true)].all
+            fun (c : ObeliskV6.Bridges.MirrorExtension.D) =>
+            [ObeliskV6.Bridges.MirrorExtension.one, ObeliskV6.Bridges.MirrorExtension.iota (true, true)].all
+              fun (d : ObeliskV6.Bridges.MirrorExtension.D) => ObeliskV6.Bridges.MirrorTwoCategory.pt a b c d == 0) =
+      true
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.XZ_central` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.XZ_central :
+    (ObeliskV6.Bridges.MirrorExtension.allD.all fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+        ObeliskV6.Bridges.MirrorExtension.mul
+            (ObeliskV6.Bridges.MirrorExtension.mul g (ObeliskV6.Bridges.MirrorExtension.iota (true, true)))
+            (ObeliskV6.Bridges.MirrorExtension.inv g) ==
+          ObeliskV6.Bridges.MirrorExtension.iota (true, true)) =
+      true
   ```
 
 ### ObeliskV6.Bridges.ConeField

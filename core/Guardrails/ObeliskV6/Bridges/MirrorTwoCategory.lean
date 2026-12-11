@@ -651,3 +651,42 @@ info: ObeliskV6.Bridges.MirrorTwoCategory.even_components :
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.MirrorTwoCategory.even_components
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.pt_on_XZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.pt_on_XZ
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.pt_on_XZ :
+  ([ObeliskV6.Bridges.MirrorExtension.one, ObeliskV6.Bridges.MirrorExtension.iota (true, true)].all
+      fun (a : ObeliskV6.Bridges.MirrorExtension.D) =>
+      [ObeliskV6.Bridges.MirrorExtension.one, ObeliskV6.Bridges.MirrorExtension.iota (true, true)].all
+        fun (b : ObeliskV6.Bridges.MirrorExtension.D) =>
+        [ObeliskV6.Bridges.MirrorExtension.one, ObeliskV6.Bridges.MirrorExtension.iota (true, true)].all
+          fun (c : ObeliskV6.Bridges.MirrorExtension.D) =>
+          [ObeliskV6.Bridges.MirrorExtension.one, ObeliskV6.Bridges.MirrorExtension.iota (true, true)].all
+            fun (d : ObeliskV6.Bridges.MirrorExtension.D) => ObeliskV6.Bridges.MirrorTwoCategory.pt a b c d == 0) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.pt_on_XZ
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.XZ_central' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.XZ_central
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.XZ_central :
+  (ObeliskV6.Bridges.MirrorExtension.allD.all fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+      ObeliskV6.Bridges.MirrorExtension.mul
+          (ObeliskV6.Bridges.MirrorExtension.mul g (ObeliskV6.Bridges.MirrorExtension.iota (true, true)))
+          (ObeliskV6.Bridges.MirrorExtension.inv g) ==
+        ObeliskV6.Bridges.MirrorExtension.iota (true, true)) =
+    true
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.XZ_central
