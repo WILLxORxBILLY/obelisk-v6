@@ -1705,7 +1705,7 @@ nappe-wall reduction β), `QuaternionFieldAnomaly` (β = ((2,t) + (2,2)) ∪ [2]
 `twisted_ne_untwisted`), `QuaternionStateSpace` (`kept_iff_abelian`: ω keeps exactly the 16 abelian
 flat connections, removes the 24 with image Q₈).
 
-- next: land `Bridges.SwapPartition` (branch `claude/fusion-wrapup`, unlanded): Z(S¹ × S³/Q₈)
+- next: land `Bridges.SwapPartition` (branch `claude/fusion-wrapup-final`, unlanded): Z(S¹ × S³/Q₈)
   for the swap-extended Gt is 52 untwisted, 19 with Ω, 19 on Ω + span{σσσa, σaaa, σc̄}. Heavy
   `decide +kernel`; compile single-file under the memory rule, split per extension if needed.
 - next: discharge `Cited.PointedMorita.SpannedBy3` (route A). Cite the comparison theorem (group
