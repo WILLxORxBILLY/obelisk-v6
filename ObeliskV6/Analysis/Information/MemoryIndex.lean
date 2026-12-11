@@ -17,8 +17,10 @@ Proved:
 **Join target (not stated here).** On undamped dualities `𝓘 = 2(1 + g) = 4cos²(π/m)` when `AB` is
 a rotation by `2π/m`: the values `4cos²(π/m)` are the Jones indices of the `A_{m−1}` subfactors and
 the squared quantum dimension of the generating object of `su(2)_{m−2}`. The threshold `𝓘 = 1` is
-`m = 3`, the floor of three states; whether the `k`-state thresholds of damped pairs are the
-indices `4cos²(π/k)` is the open target.
+`m = 3`, the floor of three states. The `k`-state thresholds of damped pairs at equal damping are
+the indices `4cos²(π/k)` only in the window `k ≤ m ≤ 2k` (`Analysis.Information.MemoryPolygon`);
+for `m > 2k` they are higher, and at `m = 7` three states carry the pair up to `𝓘 = 1.189`. So
+`three_states_iff` is an angle-specific theorem, not a law for every angle.
 -/
 
 namespace ObeliskV6.Analysis.Information.MemoryIndex
