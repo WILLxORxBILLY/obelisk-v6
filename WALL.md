@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 9127 theorems, 4922 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9178 theorems, 4954 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2312 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4065 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4116 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 797 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1691 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -60307,6 +60307,475 @@ Definitions locked: `eTerm`, `e`.
     (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 2) a b) :
     ObeliskV6.Bridges.PairingTemperleyLieb.e i (ObeliskV6.Bridges.PairingTemperleyLieb.e j f) =
       ObeliskV6.Bridges.PairingTemperleyLieb.e j (ObeliskV6.Bridges.PairingTemperleyLieb.e i f)
+  ```
+
+### ObeliskV6.Bridges.SwapGappedBoundaries
+`core/ObeliskV6/Bridges/SwapGappedBoundaries.lean`
+Definitions locked: `tab`, `tm`, `masks`, `isSubM`, `walk`, `nxtTab`, `nxt`, `certs`, `cert`, `cnt`, `stepOK`, `freeMasks`, `obsMasks`, `tmChunk`, `tmFast`, `cbarChunk`, `cbarFast`, `omFast`, `eRow`, `eOf`, `maxData`, `contTab`, `wit0`, `wit1`, `wit2`, `wit3`, `wit4`, `wit5`, `wit6`, `wit7`, `imgD`, `preD`.
+- `ObeliskV6.Bridges.SwapGappedBoundaries.tm_eq` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.tm_eq (a b : ObeliskV6.Bridges.SwapExtension.Gt) :
+    ObeliskV6.Bridges.SwapGappedBoundaries.tm (↑a : Nat) (↑b : Nat) = (↑(ObeliskV6.Bridges.SwapExtension.tmul a b) : Nat)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.listed_subgroups` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.listed_subgroups :
+    ObeliskV6.Bridges.SwapGappedBoundaries.masks.all ObeliskV6.Bridges.SwapGappedBoundaries.isSubM = true ∧
+      ObeliskV6.Bridges.SwapGappedBoundaries.masks.Nodup ∧ ObeliskV6.Bridges.SwapGappedBoundaries.masks.length = 54
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.walk_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.walk_sub (H : ObeliskV6.Bridges.SwapExtension.Gt → Bool)
+    (hH :
+      ∀ (a b : ObeliskV6.Bridges.SwapExtension.Gt),
+        H a = true → H b = true → H (ObeliskV6.Bridges.SwapExtension.tmul a b) = true)
+    (f k c k' : Nat) :
+    ObeliskV6.Bridges.SwapGappedBoundaries.walk f k c = some k' →
+      (∀ (u : ObeliskV6.Bridges.SwapExtension.Gt), k.testBit (↑u : Nat) = true → H u = true) →
+        ∀ (u : ObeliskV6.Bridges.SwapExtension.Gt), k'.testBit (↑u : Nat) = true → H u = true
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.step_ok` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.step_ok :
+    ((List.range 54).all fun (i : Nat) =>
+        (List.finRange 32).all fun (g : Fin 32) => ObeliskV6.Bridges.SwapGappedBoundaries.stepOK i g) =
+      true
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.first_trivial` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.first_trivial : ObeliskV6.Bridges.SwapGappedBoundaries.masks.getD 0 0 = 1
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.subgroups_complete` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.subgroups_complete (H : ObeliskV6.Bridges.SwapExtension.Gt → Bool)
+    (h0 : H 0 = true)
+    (hH :
+      ∀ (a b : ObeliskV6.Bridges.SwapExtension.Gt),
+        H a = true → H b = true → H (ObeliskV6.Bridges.SwapExtension.tmul a b) = true) :
+    ∃ (i : Nat),
+      i < 54 ∧
+        ∀ (u : ObeliskV6.Bridges.SwapExtension.Gt),
+          H u = (ObeliskV6.Bridges.SwapGappedBoundaries.masks.getD i 0).testBit (↑u : Nat)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.partition` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.partition :
+    List.filter ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks.contains ObeliskV6.Bridges.SwapGappedBoundaries.masks =
+        ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks ∧
+      List.filter (fun (m : Nat) => !ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks.contains m)
+            ObeliskV6.Bridges.SwapGappedBoundaries.masks =
+          ObeliskV6.Bridges.SwapGappedBoundaries.obsMasks ∧
+        ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks.length = 37 ∧
+          ObeliskV6.Bridges.SwapGappedBoundaries.obsMasks.length = 17
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.tmFast_eq` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.tmFast_eq :
+    ObeliskV6.Bridges.SwapGappedBoundaries.tmFast = ObeliskV6.Bridges.SwapExtension.tmul
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.cbarFast_eq` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.cbarFast_eq (g h k : ObeliskV6.Bridges.OmegaExtension.Γ) :
+    ObeliskV6.Bridges.SwapGappedBoundaries.cbarFast g h k = ObeliskV6.Bridges.OmegaExtension.cbar g h k
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.omFast_eq` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.omFast_eq :
+    ObeliskV6.Bridges.SwapGappedBoundaries.omFast = ObeliskV6.Bridges.OmegaExtension.Omega
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.max_trivial_fast` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.max_trivial_fast :
+    (ObeliskV6.Bridges.SwapGappedBoundaries.maxData.all fun (p : Nat × Nat) =>
+        ObeliskV6.Bridges.QuaternionFourClass.halfTriv ObeliskV6.Bridges.SwapGappedBoundaries.tmFast
+          ObeliskV6.Bridges.SwapGappedBoundaries.omFast (fun (u : Fin 32) => p.fst.testBit (↑u : Nat))
+          (ObeliskV6.Bridges.SwapGappedBoundaries.eOf p.snd)) =
+      true
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.max_trivial` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.max_trivial :
+    (ObeliskV6.Bridges.SwapGappedBoundaries.maxData.all fun (p : Nat × Nat) =>
+        ObeliskV6.Bridges.QuaternionFourClass.halfTriv ObeliskV6.Bridges.SwapExtension.tmul
+          ObeliskV6.Bridges.OmegaExtension.Omega (fun (u : Fin 32) => p.fst.testBit (↑u : Nat))
+          (ObeliskV6.Bridges.SwapGappedBoundaries.eOf p.snd)) =
+      true
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.cont_ok` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.cont_ok :
+    List.map Prod.fst ObeliskV6.Bridges.SwapGappedBoundaries.contTab = ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks ∧
+      (ObeliskV6.Bridges.SwapGappedBoundaries.contTab.all fun (p : Nat × Nat) =>
+          decide (p.snd < 11) &&
+            p.fst &&& (ObeliskV6.Bridges.SwapGappedBoundaries.maxData.getD p.snd (0, 0)).fst == p.fst) =
+        true
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.maxData_length` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.maxData_length : ObeliskV6.Bridges.SwapGappedBoundaries.maxData.length = 11
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.testBit_of_and` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.testBit_of_and {m M : Nat} (h : m &&& M = m) (x : Nat)
+    (hx : m.testBit x = true) : M.testBit x = true
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.getD_mem` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.getD_mem {α : Type} (l : List α) (i : Nat) (d : α) (h : i < l.length) :
+    l.getD i d ∈ l
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.free_trivial` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.free_trivial (m : Nat)
+    (hm : m ∈ ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks) :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+      (fun (u : Fin 32) => m.testBit (↑u : Nat))
+      (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.half_odd_ne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.half_odd_ne (v M : Int) (hv : v % 2 = 1) : (↑v : Rat) / 2 ≠ (↑M : Rat)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.obstructed_of` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.obstructed_of (W : Nat)
+    (c :
+      List
+        (Int ×
+          ObeliskV6.Bridges.SwapExtension.Gt ×
+            ObeliskV6.Bridges.SwapExtension.Gt × ObeliskV6.Bridges.SwapExtension.Gt × ObeliskV6.Bridges.SwapExtension.Gt))
+    (hcl : ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.SwapExtension.tmul c)
+    (hs :
+      (c.all
+          fun
+            (t :
+              Int ×
+                ObeliskV6.Bridges.SwapExtension.Gt ×
+                  ObeliskV6.Bridges.SwapExtension.Gt ×
+                    ObeliskV6.Bridges.SwapExtension.Gt × ObeliskV6.Bridges.SwapExtension.Gt) =>
+          W.testBit (↑t.snd.fst : Nat) && W.testBit (↑t.snd.snd.fst : Nat) && W.testBit (↑t.snd.snd.snd.fst : Nat) &&
+            W.testBit (↑t.snd.snd.snd.snd : Nat)) =
+        true)
+    (v : Int) (hv : v % 2 = 1)
+    (hp :
+      ObeliskV6.Bridges.QuaternionFourClass.pair4
+          (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega) c =
+        (↑v : Rat) / 2)
+    (m : Nat) (hm : W &&& m = W) :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+        (fun (u : Fin 32) => m.testBit (↑u : Nat))
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit0_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit0_closed :
+    ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.SwapExtension.tmul
+      ObeliskV6.Bridges.SwapGappedBoundaries.wit0
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit0_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit0_pairing :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+        ObeliskV6.Bridges.SwapGappedBoundaries.wit0 =
+      (↑1 : Rat) / 2
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit0_obstructs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit0_obstructs (m : Nat) (hm : 285212689 &&& m = 285212689) :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+        (fun (u : Fin 32) => m.testBit (↑u : Nat))
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit1_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit1_closed :
+    ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.SwapExtension.tmul
+      ObeliskV6.Bridges.SwapGappedBoundaries.wit1
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit1_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit1_pairing :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+        ObeliskV6.Bridges.SwapGappedBoundaries.wit1 =
+      (↑1 : Rat) / 2
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit1_obstructs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit1_obstructs (m : Nat) (hm : 2148012033 &&& m = 2148012033) :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+        (fun (u : Fin 32) => m.testBit (↑u : Nat))
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit2_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit2_closed :
+    ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.SwapExtension.tmul
+      ObeliskV6.Bridges.SwapGappedBoundaries.wit2
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit2_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit2_pairing :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+        ObeliskV6.Bridges.SwapGappedBoundaries.wit2 =
+      (↑(-1) : Rat) / 2
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit2_obstructs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit2_obstructs (m : Nat) (hm : 2281701393 &&& m = 2281701393) :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+        (fun (u : Fin 32) => m.testBit (↑u : Nat))
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit3_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit3_closed :
+    ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.SwapExtension.tmul
+      ObeliskV6.Bridges.SwapGappedBoundaries.wit3
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit3_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit3_pairing :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+        ObeliskV6.Bridges.SwapGappedBoundaries.wit3 =
+      (↑(-1) : Rat) / 2
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit3_obstructs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit3_obstructs (m : Nat) (hm : 142610433 &&& m = 142610433) :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+        (fun (u : Fin 32) => m.testBit (↑u : Nat))
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit4_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit4_closed :
+    ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.SwapExtension.tmul
+      ObeliskV6.Bridges.SwapGappedBoundaries.wit4
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit4_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit4_pairing :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+        ObeliskV6.Bridges.SwapGappedBoundaries.wit4 =
+      (↑(-1) : Rat) / 2
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit4_obstructs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit4_obstructs (m : Nat) (hm : 268505089 &&& m = 268505089) :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+        (fun (u : Fin 32) => m.testBit (↑u : Nat))
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit5_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit5_closed :
+    ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.SwapExtension.tmul
+      ObeliskV6.Bridges.SwapGappedBoundaries.wit5
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit5_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit5_pairing :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+        ObeliskV6.Bridges.SwapGappedBoundaries.wit5 =
+      (↑1 : Rat) / 2
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit5_obstructs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit5_obstructs (m : Nat) (hm : 17829889 &&& m = 17829889) :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+        (fun (u : Fin 32) => m.testBit (↑u : Nat))
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit6_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit6_closed :
+    ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.SwapExtension.tmul
+      ObeliskV6.Bridges.SwapGappedBoundaries.wit6
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit6_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit6_pairing :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+        ObeliskV6.Bridges.SwapGappedBoundaries.wit6 =
+      (↑(-5) : Rat) / 2
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit6_obstructs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit6_obstructs (m : Nat) (hm : 1718000025 &&& m = 1718000025) :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+        (fun (u : Fin 32) => m.testBit (↑u : Nat))
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit7_closed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit7_closed :
+    ObeliskV6.Bridges.QuaternionFourClass.Closed4 ObeliskV6.Bridges.SwapExtension.tmul
+      ObeliskV6.Bridges.SwapGappedBoundaries.wit7
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit7_pairing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit7_pairing :
+    ObeliskV6.Bridges.QuaternionFourClass.pair4
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+        ObeliskV6.Bridges.SwapGappedBoundaries.wit7 =
+      (↑1 : Rat) / 2
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.wit7_obstructs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.wit7_obstructs (m : Nat) (hm : 65535 &&& m = 65535) :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+        (fun (u : Fin 32) => m.testBit (↑u : Nat))
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.obs_cover` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.obs_cover :
+    (ObeliskV6.Bridges.SwapGappedBoundaries.obsMasks.all fun (m : Nat) =>
+        285212689 &&& m == 285212689 || 2148012033 &&& m == 2148012033 || 2281701393 &&& m == 2281701393 ||
+                  142610433 &&& m == 142610433 ||
+                268505089 &&& m == 268505089 ||
+              17829889 &&& m == 17829889 ||
+            1718000025 &&& m == 1718000025 ||
+          65535 &&& m == 65535) =
+      true
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.obstructed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.obstructed (m : Nat) (hm : m ∈ ObeliskV6.Bridges.SwapGappedBoundaries.obsMasks) :
+    ¬ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+        (fun (u : Fin 32) => m.testBit (↑u : Nat))
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega)
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.classification` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.classification (m : Nat)
+    (hm : m ∈ ObeliskV6.Bridges.SwapGappedBoundaries.masks) :
+    ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.SwapExtension.tmul
+        (fun (u : Fin 32) => m.testBit (↑u : Nat))
+        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.Omega) ↔
+      m ∈ ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.N_mask` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.N_mask (u : ObeliskV6.Bridges.SwapExtension.Gt) :
+    Nat.testBit 4369 (↑u : Nat) = ObeliskV6.Bridges.SwapExtension.inN u
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.lift_table` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.lift_table :
+    List.map (fun (m : Nat) => (m, ObeliskV6.Bridges.SwapGappedBoundaries.imgD m, m &&& 4369))
+        ObeliskV6.Bridges.SwapGappedBoundaries.masks =
+      have y :=
+        have y :=
+          have y :=
+            [(16711935, 255, 17), (1718000025, 105, 4369), (1721329305, 255, 17), (2573624985, 255, 17),
+              (2576980377, 153, 4369), (4278190335, 255, 17), (4294967295, 255, 4369)];
+          (286331153, 17, 4369) ::
+            (294160401, 153, 17) ::
+              (1711276185, 105, 17) ::
+                (2282850321, 153, 17) :: (2290618641, 129, 4369) :: (2566914201, 153, 17) :: (65535, 15, 4369) :: y;
+        have y :=
+          (21845, 3, 4369) ::
+            (26265, 15, 17) ::
+              (39321, 9, 4369) :: (43605, 15, 17) :: (52275, 15, 17) :: (6684825, 105, 17) :: (10027161, 153, 17) :: y;
+        (285212689, 17, 17) ::
+          (2148012033, 129, 4097) ::
+            (2155872513, 129, 257) :: (2281701393, 129, 17) :: (255, 15, 17) :: (13107, 5, 4369) :: y;
+      have y :=
+        have y :=
+          (8912913, 129, 17) ::
+            (16843009, 17, 257) ::
+              (17829889, 17, 4097) ::
+                (134742273, 129, 257) :: (142610433, 129, 4097) :: (268505089, 17, 4097) :: (269484289, 17, 257) :: y;
+        (85, 3, 17) ::
+          (153, 9, 17) :: (4369, 1, 4369) :: (8721, 5, 17) :: (17425, 3, 17) :: (34833, 9, 17) :: (1114129, 17, 17) :: y;
+      have y :=
+        (1048577, 17, 1) ::
+          (8388609, 129, 1) ::
+            (16777217, 17, 1) :: (134217729, 129, 1) :: (268435457, 17, 1) :: (2147483649, 129, 1) :: (51, 5, 17) :: y;
+      (1, 1, 1) :: (17, 1, 17) :: (257, 1, 257) :: (4097, 1, 4097) :: (65537, 17, 1) :: (524289, 129, 1) :: y
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.preimage_status` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.preimage_status :
+    List.map
+        (fun (d : Nat) =>
+          (d, ObeliskV6.Bridges.SwapGappedBoundaries.preD d,
+            ObeliskV6.Bridges.SwapGappedBoundaries.freeMasks.contains (ObeliskV6.Bridges.SwapGappedBoundaries.preD d)))
+        ObeliskV6.Bridges.MirrorGappedBoundaries.subMasks =
+      [(1, 4369, true), (3, 21845, true), (5, 13107, true), (9, 39321, true), (15, 65535, false), (17, 286331153, false),
+        (105, 1718000025, false), (129, 2290618641, false), (153, 2576980377, false), (255, 4294967295, false)]
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.preimages_listed` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.preimages_listed :
+    (ObeliskV6.Bridges.MirrorGappedBoundaries.subMasks.all fun (d : Nat) =>
+        ObeliskV6.Bridges.SwapGappedBoundaries.masks.contains (ObeliskV6.Bridges.SwapGappedBoundaries.preD d)) =
+      true
+  ```
+- `ObeliskV6.Bridges.SwapGappedBoundaries.six_classes` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.SwapGappedBoundaries.six_classes :
+    (List.map ObeliskV6.Bridges.MirrorGappedBoundaries.rep ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks).eraseDups =
+      [1, 3, 9, 17, 105, 153]
   ```
 
 ## Analysis

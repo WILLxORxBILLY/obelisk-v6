@@ -504,6 +504,7 @@ import Guardrails.ObeliskV6.Bridges.SpinorTwoForms
 import Guardrails.ObeliskV6.Bridges.StarConformal
 import Guardrails.ObeliskV6.Bridges.SwapExtension
 import Guardrails.ObeliskV6.Bridges.SwapFusion
+import Guardrails.ObeliskV6.Bridges.SwapGappedBoundaries
 import Guardrails.ObeliskV6.Bridges.SwapPartition
 import Guardrails.ObeliskV6.Bridges.SwapPartitionCosetsA
 import Guardrails.ObeliskV6.Bridges.SwapPartitionCosetsB

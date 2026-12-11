@@ -2937,6 +2937,14 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   (`trivialised_Q`), and obstructed exactly on `K` and `D₈` (`K_obstructed`, `D8_obstructed`); on
   every anomaly-free subgroup every flux slant on its centraliser there is a coboundary
   (`boundary_fluxes_vanish`), so the detection of `MirrorFluxSectors` is bulk-only.
+  The eight anomaly-free subgroups form six `D₈`-conjugacy classes (`SwapGappedBoundaries.six_classes`).
+  **Proved** (`Bridges.SwapGappedBoundaries`): lifted to the swap-extended `(Gt, Ω)`, `Gt` has 54
+  subgroups (`subgroups_complete`); `Ω/2` is trivial over `ℚ/ℤ` on exactly 37 (explicit 3-cochains,
+  `free_trivial`) and obstructed on 17 (eight closed integral 4-cycles pairing to an odd multiple of
+  `1/2`, `obstructed`; `classification`). Of the full preimages of the ten `D₈` subgroups only those of
+  `{e}, ⟨X⟩, ⟨Z⟩, ⟨XZ⟩` survive (`preimage_status`); every mirror-containing one is obstructed, and the
+  mirror boundaries survive only on lifts meeting `N` in a proper subgroup (`lift_table`). Six
+  obstructed subgroups have order 4 and are abelian.
   **Next:** the step from subgroup classes to gapped boundaries, which needs the
   classification of boundaries of the `D₈` theory by `(H, ψ)` up to conjugacy as a `Cited`
   hypothesis; then the choices of `ψ` on each line (`H³(ℤ/2; ℚ/ℤ) = ℤ/2`, so possibly two on

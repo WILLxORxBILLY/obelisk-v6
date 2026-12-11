@@ -34,7 +34,7 @@ only in the bulk: every boundary that can be condensed sees zero flux slant.
 **Not proved here.** That the gapped boundaries of the `D₈` Dijkgraaf–Witten theory are labelled
 by pairs `(L, trivialisation)` up to conjugacy is the standard group-theoretical classification; it
 is not cited in this repository, and nothing here depends on it. Under it, the eight anomaly-free
-subgroups give seven conjugacy classes of boundary supports, with `H²`-torsor choices not counted.
+subgroups give six conjugacy classes of boundary supports (`SwapGappedBoundaries.six_classes`), with `H²`-torsor choices not counted.
 -/
 namespace ObeliskV6.Bridges.MirrorGappedBoundaries
 

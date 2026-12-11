@@ -439,3 +439,4 @@ import ObeliskV6.Bridges.PairingPlanarIdeal
 import ObeliskV6.Bridges.PairingPlanarUniversal
 import ObeliskV6.Bridges.PairingTemperleyLieb
 import ObeliskV6.Cited.JonesIndex
+import ObeliskV6.Bridges.SwapGappedBoundaries
