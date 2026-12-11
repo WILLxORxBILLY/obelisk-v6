@@ -2408,11 +2408,22 @@ and `CentralRank` are already made.)
     `3 − 4√3/3` is optimal at `n = 5` with `6` states; whether `λ₅(4) ≈ 0.671532` is the root of
     its candidate degree-11 polynomial; and whether at the `k = n + 1` optimum every pair of points
     has equal dot product `−λ`.
-  * **Next:** the non-invertible charge. Join `ConeSign.quaternion_lift` (the 2-dim irrep of `Q₈`,
-    where `i, j, k` act as three anticommuting dualities) to `minimal_model_is_toric`: the quantum
-    dualities are the one 2-dim irrep, their cheapest classical model the four 1-dim irreps
-    (`4 · 1² + 2² = 8`). Then state the twisted charge content under `Cited` (Kong–Tian–Zhou, Adv.
-    Math. 360 (2020) 106928, the centre of `2Vec^π_G`), with the exact theorem number checked.
+  * Proved (on main): `Analysis.Memory.NonInvertibleCharge` joins `ConeSign.quaternion_lift` to
+    `minimal_model_is_toric`. `ρ` (`rho_hom`, `rho_faithful`, `rho_minus`) is the 2-dim irrep of
+    `Q₈` over `ℤ[√−1]`; `√−1 · ρ(i, j, k)` are three anticommuting traceless involutions
+    (`quantum_dualities`); `ρ` read through the blades of the quaternion lift is a faithful
+    representation of the cone's extension (`blades_are_units`, `cone_rep`, `cone_rep_faithful`).
+    The four maps `χₐ(g) = M(a, unit of g)` (`M` the toric braiding) are all the homomorphisms
+    `Q₈ → {±1}` (`one_dim_classification`), and are the characters of `G = Q₈ × ⟨nappe⟩` that
+    ignore the nappe (`lin_is_boundary_char`). Fusion on characters: `ρ ⊗ ρ = χ₁ + χₑ + χₘ + χ_f`
+    (`rho_rho`), `χₐ ⊗ ρ = ρ` (`lin_rho`), orthonormality and `4 · 1² + 2² = 8`
+    (`orthogonality`, `dimensions`). `minimal_model_is_one_dim_irreps`, `charge_join`: the four
+    states of every four-state model of three dualities at full contrast biject onto the four
+    1-dim irreps, with `Vⱼₖ εₖ = χ_{ℓ j}(uₖ)`, and `χ_ρ(g)² = Σⱼ χ_{ℓ j}(g)`: the cheapest
+    classical model is the set of fusion channels of the non-invertible charge with itself.
+  * **Next:** state the twisted charge content under `Cited` (Kong–Tian–Zhou, Adv. Math. 360
+    (2020) 106928, the centre of `2Vec^π_G`), with the exact theorem number checked, and read
+    `ρ` as the non-invertible charge of that centre.
     Later: `n = 11` (order-12 Hadamard is unique but no group's character table: where the join to
     abelian sandwich data stops).
 - **Proved in Mathlib (`ObeliskV6.Analysis.Memory.BoundaryMemory`): the simulator model and response

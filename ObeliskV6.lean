@@ -411,3 +411,4 @@ import ObeliskV6.Bridges.GramHolonomy
 import ObeliskV6.Bridges.ToricGenerators
 import ObeliskV6.Analysis.Memory.ToricAnyonMemory
 import ObeliskV6.Bridges.SetpointRatio
+import ObeliskV6.Analysis.Memory.NonInvertibleCharge

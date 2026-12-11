@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7559 theorems, 4241 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7581 theorems, 4262 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3177 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 577 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1569 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1591 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -65429,4 +65429,258 @@ Definitions locked: `bosonDuality`.
         (↑(ObeliskV6.Bridges.Information.MemoryInvariant.inv (ObeliskV6.Analysis.Memory.ToricAnyonMemory.bosonDuality 0)
               (ObeliskV6.Analysis.Memory.ToricAnyonMemory.bosonDuality 1)) :
           ℝ)
+  ```
+
+### ObeliskV6.Analysis.Memory.NonInvertibleCharge
+`ObeliskV6/Analysis/Memory/NonInvertibleCharge.lean`
+Definitions locked: `GI`, `gmul`, `gadd`, `gneg`, `gI`, `Mat`, `mm`, `mneg`, `mI`, `trace`, `one`, `unitMat`, `rho`, `D`, `unitOf`, `lin`, `IsLin`, `uOf`, `rhoChar`, `inner8`, `unitQ`.
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho_hom` (axioms: none)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho_hom (a b : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho (ObeliskV6.Bridges.QuaternionClass.mul a b) =
+      ObeliskV6.Analysis.Memory.NonInvertibleCharge.mm (ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho a)
+        (ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho b)
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho_faithful` (axioms: none)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho_faithful (a b : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho a = ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho b → a = b
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho_minus` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho_minus :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho 4 =
+        ObeliskV6.Analysis.Memory.NonInvertibleCharge.mneg ObeliskV6.Analysis.Memory.NonInvertibleCharge.one ∧
+      ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho 0 = ObeliskV6.Analysis.Memory.NonInvertibleCharge.one
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.quantum_dualities` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.quantum_dualities :
+    (∀ (k : Fin 3),
+        ObeliskV6.Analysis.Memory.NonInvertibleCharge.mm (ObeliskV6.Analysis.Memory.NonInvertibleCharge.D k)
+            (ObeliskV6.Analysis.Memory.NonInvertibleCharge.D k) =
+          ObeliskV6.Analysis.Memory.NonInvertibleCharge.one) ∧
+      (∀ (k : Fin 3),
+          ObeliskV6.Analysis.Memory.NonInvertibleCharge.trace (ObeliskV6.Analysis.Memory.NonInvertibleCharge.D k) =
+            (0, 0)) ∧
+        ∀ (k l : Fin 3),
+          k ≠ l →
+            ObeliskV6.Analysis.Memory.NonInvertibleCharge.mm (ObeliskV6.Analysis.Memory.NonInvertibleCharge.D k)
+                (ObeliskV6.Analysis.Memory.NonInvertibleCharge.D l) =
+              ObeliskV6.Analysis.Memory.NonInvertibleCharge.mneg
+                (ObeliskV6.Analysis.Memory.NonInvertibleCharge.mm (ObeliskV6.Analysis.Memory.NonInvertibleCharge.D l)
+                  (ObeliskV6.Analysis.Memory.NonInvertibleCharge.D k))
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.blades_are_units` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.blades_are_units :
+    ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade ObeliskV6.Bridges.ConeSign.Fhat = 1 ∧
+      ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade ObeliskV6.Bridges.ConeSign.chat = 2 ∧
+        ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade
+            (ObeliskV6.Bridges.ConeSign.bmul ObeliskV6.Bridges.ConeSign.Fhat ObeliskV6.Bridges.ConeSign.chat) =
+          3
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.cone_rep` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.cone_rep (x y : Bool × ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho
+        (ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade
+          (ObeliskV6.Bridges.RefinementTable.coneLift
+            (ObeliskV6.Bridges.RefinementTable.emul (ObeliskV6.Bridges.RefinementTable.beta (true, true)) x y))) =
+      ObeliskV6.Analysis.Memory.NonInvertibleCharge.mm
+        (ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho
+          (ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade (ObeliskV6.Bridges.RefinementTable.coneLift x)))
+        (ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho
+          (ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade (ObeliskV6.Bridges.RefinementTable.coneLift y)))
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.cone_rep_faithful` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.cone_rep_faithful (s a1 a2 t b1 b2 : Bool) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho
+          (ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade (ObeliskV6.Bridges.RefinementTable.coneLift (s, a1, a2))) =
+        ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho
+          (ObeliskV6.Bridges.ConeBoundaryGroup.ofBlade (ObeliskV6.Bridges.RefinementTable.coneLift (t, b1, b2))) →
+      s = t ∧ a1 = b1 ∧ a2 = b2
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_hom` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_hom (a : Option (Fin 3)) (g h : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a (ObeliskV6.Bridges.QuaternionClass.mul g h) =
+      ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a g * ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a h
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_minus` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_minus (a : Option (Fin 3)) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a 4 = 1
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_injective (a b : Option (Fin 3)) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a = ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin b → a = b
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_isLin` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_isLin (a : Option (Fin 3)) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.IsLin (ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a)
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.one_dim_classification` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.one_dim_classification (χ : ObeliskV6.Bridges.QuaternionClass.Q → ℤ)
+    (hχ : ObeliskV6.Analysis.Memory.NonInvertibleCharge.IsLin χ) :
+    ∃! a : Option (Fin 3), χ = ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_is_boundary_char` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_is_boundary_char (a : Option (Fin 3))
+    (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a g =
+      if
+          ObeliskV6.Bridges.BoundaryCharacters.dot3 (ObeliskV6.Analysis.Memory.NonInvertibleCharge.uOf a)
+              (ObeliskV6.Bridges.BoundaryCharacters.ab (ObeliskV6.Bridges.QuaternionFourClass.ι g)) =
+            true then
+        -1
+      else 1
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.trace_real` (axioms: none)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.trace_real (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    (ObeliskV6.Analysis.Memory.NonInvertibleCharge.trace (ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho g)).2 = 0
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho_rho` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho_rho (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g * ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g =
+      ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin none g +
+            ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (some 0) g +
+          ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (some 1) g +
+        ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (some 2) g
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_rho` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_rho (a : Option (Fin 3)) (g : ObeliskV6.Bridges.QuaternionClass.Q) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a g * ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g =
+      ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.orthogonality` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.orthogonality :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.inner8 ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar
+          ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar =
+        8 ∧
+      (∀ (a : Option (Fin 3)),
+          ObeliskV6.Analysis.Memory.NonInvertibleCharge.inner8 (ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a)
+              ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar =
+            0) ∧
+        ∀ (a b : Option (Fin 3)),
+          ObeliskV6.Analysis.Memory.NonInvertibleCharge.inner8 (ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a)
+              (ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin b) =
+            if a = b then 8 else 0
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.dimensions` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.dimensions :
+    (∀ (a : Option (Fin 3)), ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a 0 = 1) ∧
+      ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar 0 = 2 ∧
+        ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin none 0 ^ 2 +
+                  ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (some 0) 0 ^ 2 +
+                ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (some 1) 0 ^ 2 +
+              ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (some 2) 0 ^ 2 +
+            ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar 0 ^ 2 =
+          8
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitOf_unitQ` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitOf_unitQ (k : Fin 3) :
+    ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitOf (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ k) = some k
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_unit_braid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin_unit_braid (a : Option (Fin 3)) (k : Fin 3) :
+    (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin a (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ k)) : ℝ) =
+      ObeliskV6.Analysis.Memory.HadamardToric.braid (ObeliskV6.Analysis.Memory.HadamardToric.anyon a)
+        (ObeliskV6.Analysis.Memory.HadamardToric.anyon (some k))
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.minimal_model_is_one_dim_irreps` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.minimal_model_is_one_dim_irreps {V : Fin 4 → Fin 3 → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) :
+    ∃ (ℓ : Fin 4 → Option (Fin 3)),
+      Function.Bijective ℓ ∧
+        ℓ 0 = none ∧
+          (∀ (j : Fin 4) (k : Fin 3),
+              V j k * V 0 k =
+                (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (ℓ j)
+                      (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ k)) :
+                  ℝ)) ∧
+            (∀ (j : Fin 4),
+                ObeliskV6.Analysis.Memory.NonInvertibleCharge.IsLin
+                  (ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (ℓ j))) ∧
+              ∀ (χ : ObeliskV6.Bridges.QuaternionClass.Q → ℤ),
+                ObeliskV6.Analysis.Memory.NonInvertibleCharge.IsLin χ →
+                  ∃! j : Fin 4, χ = ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (ℓ j)
+  ```
+- `ObeliskV6.Analysis.Memory.NonInvertibleCharge.charge_join` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.NonInvertibleCharge.charge_join {V : Fin 4 → Fin 3 → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V) :
+    ∃ (ℓ : Fin 4 → Option (Fin 3)),
+      Function.Bijective ℓ ∧
+        ℓ 0 = none ∧
+          (∀ (j : Fin 4) (k : Fin 3),
+              V j k * V 0 k =
+                (↑(ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (ℓ j)
+                      (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ k)) :
+                  ℝ)) ∧
+            (∀ (k : Fin 3),
+                ObeliskV6.Analysis.Memory.NonInvertibleCharge.mm
+                    (ObeliskV6.Analysis.Memory.NonInvertibleCharge.mI
+                      (ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho
+                        (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ k)))
+                    (ObeliskV6.Analysis.Memory.NonInvertibleCharge.mI
+                      (ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho
+                        (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ k))) =
+                  ObeliskV6.Analysis.Memory.NonInvertibleCharge.one) ∧
+              (∀ (k l : Fin 3),
+                  k ≠ l →
+                    ObeliskV6.Analysis.Memory.NonInvertibleCharge.mm
+                        (ObeliskV6.Analysis.Memory.NonInvertibleCharge.mI
+                          (ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho
+                            (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ k)))
+                        (ObeliskV6.Analysis.Memory.NonInvertibleCharge.mI
+                          (ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho
+                            (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ l))) =
+                      ObeliskV6.Analysis.Memory.NonInvertibleCharge.mneg
+                        (ObeliskV6.Analysis.Memory.NonInvertibleCharge.mm
+                          (ObeliskV6.Analysis.Memory.NonInvertibleCharge.mI
+                            (ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho
+                              (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ l)))
+                          (ObeliskV6.Analysis.Memory.NonInvertibleCharge.mI
+                            (ObeliskV6.Analysis.Memory.NonInvertibleCharge.rho
+                              (ObeliskV6.Analysis.Memory.NonInvertibleCharge.unitQ k))))) ∧
+                ∀ (g : ObeliskV6.Bridges.QuaternionClass.Q),
+                  ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g *
+                      ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g =
+                    ∑ j : Fin 4, ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (ℓ j) g
   ```

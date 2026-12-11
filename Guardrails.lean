@@ -224,6 +224,7 @@ import Guardrails.ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4
 import Guardrails.ObeliskV6.Analysis.Memory.HadamardSylvester
 import Guardrails.ObeliskV6.Analysis.Memory.HadamardToric
 import Guardrails.ObeliskV6.Analysis.Memory.MemoryKinds
+import Guardrails.ObeliskV6.Analysis.Memory.NonInvertibleCharge
 import Guardrails.ObeliskV6.Analysis.Memory.OptimalConstruction
 import Guardrails.ObeliskV6.Analysis.Memory.OptimalWitness
 import Guardrails.ObeliskV6.Analysis.Memory.PairNeedsFour
@@ -294,8 +295,8 @@ import Guardrails.ObeliskV6.Bridges.ChartForced
 import Guardrails.ObeliskV6.Bridges.ClassicalCrossing
 import Guardrails.ObeliskV6.Bridges.ConeBoundaryGroup
 import Guardrails.ObeliskV6.Bridges.ConeField
-import Guardrails.ObeliskV6.Bridges.ConeFluxProbes
 import Guardrails.ObeliskV6.Bridges.ConeFieldTranspose
+import Guardrails.ObeliskV6.Bridges.ConeFluxProbes
 import Guardrails.ObeliskV6.Bridges.ConeQuaternionMemory
 import Guardrails.ObeliskV6.Bridges.ConeSign
 import Guardrails.ObeliskV6.Bridges.CrossedJunction
