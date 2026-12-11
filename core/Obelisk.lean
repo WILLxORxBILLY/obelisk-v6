@@ -299,6 +299,7 @@ import ObeliskV6.Forms.ContrastComposition
 import ObeliskV6.Bridges.QuaternionSETBoundaries
 import ObeliskV6.Cited.QuaternionEmbedding
 import ObeliskV6.Bridges.QuaternionDomainWall
+import ObeliskV6.Bridges.NappeChoice
 import ObeliskV6.Forms.SquareClass
 import ObeliskV6.Forms.SquareOrder
 import ObeliskV6.Forms.Incompleteness

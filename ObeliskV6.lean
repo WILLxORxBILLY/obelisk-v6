@@ -304,6 +304,7 @@ import ObeliskV6.Analysis.NonlinearEquilibrium
 import ObeliskV6.Bridges.QuaternionSETBoundaries
 import ObeliskV6.Cited.QuaternionEmbedding
 import ObeliskV6.Bridges.QuaternionDomainWall
+import ObeliskV6.Bridges.NappeChoice
 import ObeliskV6.Analysis.Information.MemoryPolygon
 import ObeliskV6.Analysis.Information.MemoryPolar
 import ObeliskV6.Forms.SquareClass
