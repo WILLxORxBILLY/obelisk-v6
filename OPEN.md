@@ -1047,17 +1047,21 @@ Next:
 
 ## Information: what one field can read of the other
 
-**The memory ladder (open, with half proved).** For two damped reflections whose holonomy is a
-rotation by `2π/m`, the classical state count appears to be `min{k ≥ 3 : 𝓘 ≤ 4cos²(π/k)}`, the
-Jones indices of the `A_{k−1}` subfactors (`1, 2, φ², 3, …`). Proved: `k = 3` at `m = 4` exactly
-(`Analysis.Information.MemoryIndex.three_states_iff`, from BM-004), and sufficiency of every rung
-at equal damping (`Analysis.Information.MemoryPolygon`: the regular `k`-gon at angle
-`π/(2m) − π/(2k)` is invariant up to `a = cos(π/k)/cos(π/m)`, where `𝓘 = 4cos²(π/k)`).
-Numerical: necessity at `m = 6, k = 4, 5` and `m = 5, k = 4` (240 local maximisations each, all
-at the index), and with unequal damping `b = 0.8a` at `m = 6, k = 4`. The three-state boundary is
-`𝓘 = 1` at `m = 4, 5, 6` for unequal damping too. At the non-primitive holonomy `4π/5` the
-three-state bound is `𝓘(A, −B) = 3`, not `𝓘(A, B) = 1`. Next: necessity by a dual certificate,
-and the join of the ladder to `su(2)_{k−2}` on the sandwich side.
+**The memory ladder (open, with half proved).** Two damped reflections with equal damping `a` whose
+holonomy is a rotation by `2π/m` are carried by a regular `k`-gon up to
+`a_k(m) = cos(π/k)/cos(max(π/m, π/k − π/m))` (`Analysis.Information.MemoryPolygon`: the index
+placement turns the polygon by `π/k − π/m`, the bisector placement by `π/m`). In the window
+`k ≤ m ≤ 2k` this is `𝓘 = 4cos²(π/k)`, the Jones index of `A_{k−1}`; beyond it the threshold is
+higher, so the index ladder is not the state count for `m > 2k`. Witness: at `m = 7` three states
+carry the pair up to `𝓘 = 1.189 > 1`. Proved: `k = 3` at `m = 4` exactly
+(`Analysis.Information.MemoryIndex.three_states_iff`, from BM-004), and sufficiency of `a_k(m)` for
+every `k ≤ m`. Numerical: every local maximisation found (`m = 4, 5, 6, 8, 10, 12`, `k = 3, 4, 5`,
+160–240 starts each) reaches exactly `a_k(m)`. With unequal damping the three-state boundary is
+`𝓘 = 1` at `m = 4, 5, 6`, and the four-state boundary is `𝓘 = 2` at `m = 6`, `b = 0.8a`.
+Three-state necessity at every angle reduces to a finite statement: CommonMemory's reduction gives
+`P, Q` in the regular triangle with `Gram(P, Q) − Gram(ae₁, be₂)` positive semidefinite, and this
+condition reproduces `a_3(m)` wherever it was tested. Geometric reading: `𝓘 = 4·dist(0, line(ae₁,
+be₂))²`. Next: prove that reduction is sharp, then `k ≥ 4`.
 
 Proved:
 - `ObeliskV6/Bridges/Information/ChiSquare` (core, ℚ): **the hidden part of the endpoint table is
