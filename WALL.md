@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6626 theorems, 3755 definitions locked, 39 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6643 theorems, 3760 definitions locked, 39 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2503 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2520 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1443 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -41351,6 +41351,117 @@ Definitions locked: `mv`, `JointOrbit`.
                                 (u, w) ≠
                               ObeliskV6.Bridges.SharedPortMemory.iter (ObeliskV6.Bridges.SharedPortMemory.sq2 A B) k
                                 (u, w))
+  ```
+
+### ObeliskV6.Bridges.OneForm
+`core/ObeliskV6/Bridges/OneForm.lean`
+Definitions locked: `val`, `det`, `Isotropic`, `assoc`, `mdet`.
+- `ObeliskV6.Bridges.OneForm.assoc_fix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.assoc_fix {F : Type} [Lean.Grind.Field F] (t x z u v : F) :
+    (ObeliskV6.Bridges.OneForm.assoc t x z).fixPoly u v = ObeliskV6.Bridges.OneForm.val t x z u v
+  ```
+- `ObeliskV6.Bridges.OneForm.assoc_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.assoc_sq {F : Type} [Lean.Grind.Field F] (t x z : F) :
+    (ObeliskV6.Bridges.OneForm.assoc t x z).sq = -ObeliskV6.Bridges.OneForm.det t x z
+  ```
+- `ObeliskV6.Bridges.OneForm.isotropic_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.isotropic_iff {F : Type} [Lean.Grind.Field F] (h2 : 2 ≠ 0) (t x z : F) :
+    ObeliskV6.Bridges.OneForm.Isotropic t x z ↔
+      ObeliskV6.Forms.SquareClass.IsSquare (-ObeliskV6.Bridges.OneForm.det t x z)
+  ```
+- `ObeliskV6.Bridges.OneForm.nappe_invisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.nappe_invisible {F : Type} [Lean.Grind.Field F] (t x z : F) :
+    ObeliskV6.Bridges.OneForm.det (-t) (-x) (-z) = ObeliskV6.Bridges.OneForm.det t x z ∧
+      (ObeliskV6.Bridges.OneForm.Isotropic (-t) (-x) (-z) ↔ ObeliskV6.Bridges.OneForm.Isotropic t x z)
+  ```
+- `ObeliskV6.Bridges.OneForm.scale_invisible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.scale_invisible {F : Type} [Lean.Grind.Field F] (k t x z : F) (hk : k ≠ 0) :
+    ObeliskV6.Bridges.OneForm.Isotropic (k * t) (k * x) (k * z) ↔ ObeliskV6.Bridges.OneForm.Isotropic t x z
+  ```
+- `ObeliskV6.Bridges.OneForm.euclid_interior_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.euclid_interior_iff {F : Type} [Lean.Grind.Field F]
+    (R : ObeliskV6.Forms.SquareOrder.SquareRules F) (t x z : F) :
+    ¬ObeliskV6.Bridges.OneForm.Isotropic t x z ↔ ObeliskV6.Forms.SquareOrder.Lt 0 (ObeliskV6.Bridges.OneForm.det t x z)
+  ```
+- `ObeliskV6.Bridges.OneForm.mdet_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.mdet_eq (r h : Rat) : 4 * ObeliskV6.Bridges.OneForm.mdet r h = (1 - h) * (1 - h) - r * r
+  ```
+- `ObeliskV6.Bridges.OneForm.sq_lt_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.sq_lt_iff (r s : Rat) (hr : 0 ≤ r) (hs : 0 < s) : r < s ↔ r * r < s * s
+  ```
+- `ObeliskV6.Bridges.OneForm.sq_eq_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.sq_eq_iff (r s : Rat) (hr : 0 ≤ r) (hs : 0 < s) : r = s ↔ r * r = s * s
+  ```
+- `ObeliskV6.Bridges.OneForm.rat_interior_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.rat_interior_iff {Θ : Type} (r h : Rat) (θ : Θ) :
+    Obelisk.InInterior { r := r, θ := θ, h := h } ↔ 0 ≤ h ∧ h < 1 ∧ 0 ≤ r ∧ 0 < ObeliskV6.Bridges.OneForm.mdet r h
+  ```
+- `ObeliskV6.Bridges.OneForm.rat_interface_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.rat_interface_iff {Θ : Type} (r h : Rat) (θ : Θ) (hr : 0 ≤ r) :
+    Obelisk.OnLateralInterface { r := r, θ := θ, h := h } ↔ 0 ≤ h ∧ h < 1 ∧ ObeliskV6.Bridges.OneForm.mdet r h = 0
+  ```
+- `ObeliskV6.Bridges.OneForm.rat_exterior_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.rat_exterior_iff {Θ : Type} (r h : Rat) (θ : Θ) (hr : 0 ≤ r) :
+    Obelisk.IsExteriorSite { r := r, θ := θ, h := h } ↔ 0 ≤ h ∧ h < 1 ∧ ObeliskV6.Bridges.OneForm.mdet r h ≤ 0
+  ```
+- `ObeliskV6.Bridges.OneForm.radial_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.radial_form {Θ : Type} (r h : Rat) (θ : Θ) :
+    (Obelisk.radialSetpoint { r := r, θ := θ, h := h }).r / 2 = (1 - h) / 2 ∧
+      (Obelisk.radialSetpoint { r := r, θ := θ, h := h }).h = h
+  ```
+- `ObeliskV6.Bridges.OneForm.vertical_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.vertical_form {Θ : Type} (r h : Rat) (θ : Θ) :
+    (1 - (Obelisk.verticalSetpoint { r := r, θ := θ, h := h }).h) / 2 = r / 2 ∧
+      (Obelisk.verticalSetpoint { r := r, θ := θ, h := h }).r = r
+  ```
+- `ObeliskV6.Bridges.OneForm.rat_isCell_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.rat_isCell_iff {Θ : Type} (r h : Rat) (θ : Θ) :
+    Obelisk.IsCell { r := r, θ := θ, h := h } ↔
+      Obelisk.IsExteriorSite { r := r, θ := θ, h := h } ∧
+        (0 ≤ (1 - h) / 2 ∧ (1 - h) / 2 ≤ 1 / 2) ∧ 0 ≤ r / 2 ∧ r / 2 ≤ 1 / 2
+  ```
+- `ObeliskV6.Bridges.OneForm.apex_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.apex_zero : (1 - 1) / 2 = 0 ∧ 0 / 2 = 0
+  ```
+- `ObeliskV6.Bridges.OneForm.rat_sample_cell` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.OneForm.rat_sample_cell :
+    Obelisk.IsCell { r := 3 / 4, θ := (), h := 1 / 2 } ∧
+      ObeliskV6.Bridges.OneForm.mdet (3 / 4) (1 / 2) < 0 ∧
+        ¬ObeliskV6.Bridges.OneForm.Isotropic ((1 - 1 / 2) / 2) (3 / 4 / 2) 0
   ```
 
 ## Analysis

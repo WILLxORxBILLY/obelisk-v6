@@ -327,3 +327,4 @@ import ObeliskV6.Bridges.KummerAnomaly
 import ObeliskV6.Analysis.Information.CycleBit
 import ObeliskV6.Bridges.Information.PortCost
 import ObeliskV6.Analysis.Memory.PortCostWindow
+import ObeliskV6.Bridges.OneForm
