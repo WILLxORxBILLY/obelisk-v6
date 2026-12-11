@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7759 theorems, 4327 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7768 theorems, 4340 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3264 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3273 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 668 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1591 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -48795,6 +48795,146 @@ Definitions locked: `extT`, `isHomT`, `homsT`, `sig`, `crossT`, `pushT`, `par`, 
   ```lean
   ObeliskV6.Bridges.SwapPartition.partition_coset_111 :
     ObeliskV6.Bridges.SwapPartition.thirtytwoZ (ObeliskV6.Bridges.SwapPartition.OmegaPlus 1 1 1) = 608
+  ```
+
+### ObeliskV6.Bridges.MirrorGappedBoundaries
+`core/ObeliskV6/Bridges/MirrorGappedBoundaries.lean`
+Definitions locked: `idx`, `memM`, `isSub`, `subMasks`, `L`, `conjM`, `rep`, `freeMasks`, `C4support`, `beta`, `cob4Q`, `centL`, `eta`.
+- `ObeliskV6.Bridges.MirrorGappedBoundaries.subgroups_complete` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorGappedBoundaries.subgroups_complete :
+    List.filter ObeliskV6.Bridges.MirrorGappedBoundaries.isSub (List.range 256) =
+      ObeliskV6.Bridges.MirrorGappedBoundaries.subMasks
+  ```
+- `ObeliskV6.Bridges.MirrorGappedBoundaries.conjugacy_classes` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorGappedBoundaries.conjugacy_classes :
+    (List.map ObeliskV6.Bridges.MirrorGappedBoundaries.rep ObeliskV6.Bridges.MirrorGappedBoundaries.subMasks).eraseDups =
+        [1, 3, 9, 15, 17, 105, 153, 255] ∧
+      ObeliskV6.Bridges.MirrorGappedBoundaries.rep 5 = 3 ∧ ObeliskV6.Bridges.MirrorGappedBoundaries.rep 129 = 17
+  ```
+- `ObeliskV6.Bridges.MirrorGappedBoundaries.free_and_obstructed` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorGappedBoundaries.free_and_obstructed :
+    List.filter (fun (m : Nat) => !ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks.contains m)
+          ObeliskV6.Bridges.MirrorGappedBoundaries.subMasks =
+        [15, 255] ∧
+      ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks.all ObeliskV6.Bridges.MirrorGappedBoundaries.subMasks.contains =
+        true
+  ```
+- `ObeliskV6.Bridges.MirrorGappedBoundaries.trivialised` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorGappedBoundaries.trivialised (m : Nat) :
+    m ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks →
+      ∀ (a : ObeliskV6.Bridges.MirrorExtension.D),
+        a ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+          ∀ (b : ObeliskV6.Bridges.MirrorExtension.D),
+            b ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+              ∀ (c : ObeliskV6.Bridges.MirrorExtension.D),
+                c ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+                  ∀ (d : ObeliskV6.Bridges.MirrorExtension.D),
+                    d ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+                      (ObeliskV6.Bridges.MirrorTwoCategory.pt a b c d -
+                            ObeliskV6.Bridges.MirrorExtension.d4 (ObeliskV6.Bridges.MirrorGappedBoundaries.beta m) a b c
+                              d) %
+                          2 =
+                        0
+  ```
+- `ObeliskV6.Bridges.MirrorGappedBoundaries.trivialised_Q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorGappedBoundaries.trivialised_Q (m : Nat)
+    (hm : m ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks) :
+    ∃ (B :
+      ObeliskV6.Bridges.MirrorExtension.D →
+        ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat),
+      ∀ (a : ObeliskV6.Bridges.MirrorExtension.D),
+        a ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+          ∀ (b : ObeliskV6.Bridges.MirrorExtension.D),
+            b ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+              ∀ (c : ObeliskV6.Bridges.MirrorExtension.D),
+                c ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+                  ∀ (d : ObeliskV6.Bridges.MirrorExtension.D),
+                    d ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+                      ∃ (n : Int),
+                        (↑(ObeliskV6.Bridges.MirrorTwoCategory.pt a b c d) : Rat) / 2 -
+                            ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q B a b c d =
+                          (↑n : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorGappedBoundaries.K_obstructed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorGappedBoundaries.K_obstructed :
+    ¬∃ (B :
+        ObeliskV6.Bridges.MirrorExtension.D →
+          ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat),
+        ∀ (a b c d : ObeliskV6.Bridges.MirrorExtension.D),
+          ObeliskV6.Bridges.MirrorGappedBoundaries.memM 15 a = true →
+            ObeliskV6.Bridges.MirrorGappedBoundaries.memM 15 b = true →
+              ObeliskV6.Bridges.MirrorGappedBoundaries.memM 15 c = true →
+                ObeliskV6.Bridges.MirrorGappedBoundaries.memM 15 d = true →
+                  ∃ (n : Int),
+                    (↑(ObeliskV6.Bridges.MirrorTwoCategory.pt a b c d) : Rat) / 2 -
+                        ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q B a b c d =
+                      (↑n : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorGappedBoundaries.D8_obstructed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorGappedBoundaries.D8_obstructed :
+    ¬∃ (B :
+        ObeliskV6.Bridges.MirrorExtension.D →
+          ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat),
+        ∀ (a b c d : ObeliskV6.Bridges.MirrorExtension.D),
+          ObeliskV6.Bridges.MirrorGappedBoundaries.memM 255 a = true →
+            ObeliskV6.Bridges.MirrorGappedBoundaries.memM 255 b = true →
+              ObeliskV6.Bridges.MirrorGappedBoundaries.memM 255 c = true →
+                ObeliskV6.Bridges.MirrorGappedBoundaries.memM 255 d = true →
+                  ∃ (n : Int),
+                    (↑(ObeliskV6.Bridges.MirrorTwoCategory.pt a b c d) : Rat) / 2 -
+                        ObeliskV6.Bridges.MirrorGappedBoundaries.cob4Q B a b c d =
+                      (↑n : Rat)
+  ```
+- `ObeliskV6.Bridges.MirrorGappedBoundaries.flux_mod2` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorGappedBoundaries.flux_mod2 (m : Nat) :
+    m ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks →
+      ∀ (g : ObeliskV6.Bridges.MirrorExtension.D),
+        g ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m →
+          ∀ (a : ObeliskV6.Bridges.MirrorExtension.D),
+            a ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.centL m g →
+              ∀ (b : ObeliskV6.Bridges.MirrorExtension.D),
+                b ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.centL m g →
+                  ∀ (c : ObeliskV6.Bridges.MirrorExtension.D),
+                    c ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.centL m g →
+                      (ObeliskV6.Bridges.MirrorFluxSectors.insertFlux g a b c -
+                            ObeliskV6.Bridges.MirrorExtension.d3 (ObeliskV6.Bridges.MirrorGappedBoundaries.eta m g) a b
+                              c) %
+                          2 =
+                        0
+  ```
+- `ObeliskV6.Bridges.MirrorGappedBoundaries.boundary_fluxes_vanish` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorGappedBoundaries.boundary_fluxes_vanish (m : Nat)
+    (hm : m ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.freeMasks) (g : ObeliskV6.Bridges.MirrorExtension.D)
+    (hg : g ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.L m) :
+    ∃ (B : ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat),
+      ∀ (a : ObeliskV6.Bridges.MirrorExtension.D),
+        a ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.centL m g →
+          ∀ (b : ObeliskV6.Bridges.MirrorExtension.D),
+            b ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.centL m g →
+              ∀ (c : ObeliskV6.Bridges.MirrorExtension.D),
+                c ∈ ObeliskV6.Bridges.MirrorGappedBoundaries.centL m g →
+                  ∃ (n : Int),
+                    (↑(ObeliskV6.Bridges.MirrorFluxSectors.insertFlux g a b c) : Rat) / 2 -
+                        ObeliskV6.Bridges.MirrorFlux.cob B a b c =
+                      (↑n : Rat)
   ```
 
 ## Analysis
