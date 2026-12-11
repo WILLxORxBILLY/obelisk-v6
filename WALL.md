@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7410 theorems, 4141 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7420 theorems, 4145 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3043 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3053 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 573 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1558 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -36008,7 +36008,7 @@ Definitions locked: `D`, `sw`, `mul`, `one`, `inv`, `iota`, `mirror`, `allD`, `b
 
 ### ObeliskV6.Bridges.MirrorTwoCategory
 `core/ObeliskV6/Bridges/MirrorTwoCategory.lean`
-Definitions locked: `piMove`, `piS`, `x`, `d5`, `xx`, `pt`, `BsSupport`, `Bs`, `conj`, `Hset`, `odd`, `tyData`, `d8X`.
+Definitions locked: `piMove`, `piS`, `x`, `d5`, `xx`, `pt`, `BsSupport`, `Bs`, `conj`, `Hset`, `odd`, `tyData`, `d8X`, `cyc`, `ConjD`, `ConjK`, `lines`.
 - `ObeliskV6.Bridges.MirrorTwoCategory.piS_swap` (axioms: propext, Quot.sound)
 
   ```lean
@@ -36342,6 +36342,124 @@ Definitions locked: `piMove`, `piS`, `x`, `d5`, `xx`, `pt`, `BsSupport`, `Bs`, `
             (ObeliskV6.Bridges.MirrorExtension.inv g) ==
           ObeliskV6.Bridges.MirrorExtension.iota (true, true)) =
       true
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.conj_one` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.conj_one (g : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorTwoCategory.conj g ObeliskV6.Bridges.MirrorExtension.one =
+      ObeliskV6.Bridges.MirrorExtension.one
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.conj_inj` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.conj_inj (g y y' : ObeliskV6.Bridges.MirrorExtension.D)
+    (h : ObeliskV6.Bridges.MirrorTwoCategory.conj g y = ObeliskV6.Bridges.MirrorTwoCategory.conj g y') : y = y'
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.conj_XZ` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.conj_XZ (g : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorTwoCategory.conj g (ObeliskV6.Bridges.MirrorExtension.iota (true, true)) =
+      ObeliskV6.Bridges.MirrorExtension.iota (true, true)
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.cyc_conj_iff` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.cyc_conj_iff (g a b : ObeliskV6.Bridges.MirrorExtension.D)
+    (ha : a ≠ ObeliskV6.Bridges.MirrorExtension.one) :
+    (∀ (y : ObeliskV6.Bridges.MirrorExtension.D),
+        ObeliskV6.Bridges.MirrorTwoCategory.cyc a y ↔
+          ObeliskV6.Bridges.MirrorTwoCategory.cyc b (ObeliskV6.Bridges.MirrorTwoCategory.conj g y)) ↔
+      ObeliskV6.Bridges.MirrorTwoCategory.conj g a = b
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.X_conj_Z` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.X_conj_Z :
+    ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+      (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, false)))
+      (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (false, true)))
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.XZ_self_conj` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.XZ_self_conj (A : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+        (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, true)))
+        (ObeliskV6.Bridges.MirrorTwoCategory.cyc A) ↔
+      A = ObeliskV6.Bridges.MirrorExtension.iota (true, true)
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.XZ_not_conj_X` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.XZ_not_conj_X :
+    ¬ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+        (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, true)))
+        (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, false)))
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.conjK_iff` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.conjK_iff (a b : ObeliskV6.Cocycles.Z2xZ2.G)
+    (ha : a ≠ ObeliskV6.Cocycles.Z2xZ2.zero) :
+    ObeliskV6.Bridges.MirrorTwoCategory.ConjK
+        (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota a))
+        (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota b)) ↔
+      a = b
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.lines_count` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.lines_count :
+    (∀ (a : ObeliskV6.Cocycles.Z2xZ2.G),
+        a ∈ ObeliskV6.Bridges.MirrorTwoCategory.lines →
+          ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+              (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, false)))
+              (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota a)) ∨
+            ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+              (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, true)))
+              (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota a))) ∧
+      ¬ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+            (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, true)))
+            (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, false))) ∧
+        ∀ (a : ObeliskV6.Cocycles.Z2xZ2.G),
+          a ∈ ObeliskV6.Bridges.MirrorTwoCategory.lines →
+            ∀ (b : ObeliskV6.Cocycles.Z2xZ2.G),
+              b ∈ ObeliskV6.Bridges.MirrorTwoCategory.lines →
+                (ObeliskV6.Bridges.MirrorTwoCategory.ConjK
+                    (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota a))
+                    (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota b)) ↔
+                  a = b)
+  ```
+- `ObeliskV6.Bridges.MirrorTwoCategory.involution_classes` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorTwoCategory.involution_classes :
+    (List.filter
+            (fun (y : ObeliskV6.Bridges.MirrorExtension.D) =>
+              y != ObeliskV6.Bridges.MirrorExtension.one &&
+                ObeliskV6.Bridges.MirrorExtension.mul y y == ObeliskV6.Bridges.MirrorExtension.one)
+            ObeliskV6.Bridges.MirrorExtension.allD).length =
+        5 ∧
+      ((List.filter
+                (fun (y : ObeliskV6.Bridges.MirrorExtension.D) =>
+                  y != ObeliskV6.Bridges.MirrorExtension.one &&
+                    ObeliskV6.Bridges.MirrorExtension.mul y y == ObeliskV6.Bridges.MirrorExtension.one)
+                ObeliskV6.Bridges.MirrorExtension.allD).all
+            fun (y : ObeliskV6.Bridges.MirrorExtension.D) =>
+            (ObeliskV6.Bridges.MirrorExtension.allD.any fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+                  ObeliskV6.Bridges.MirrorTwoCategory.conj g y == ObeliskV6.Bridges.MirrorExtension.iota (true, false)) ||
+                y == ObeliskV6.Bridges.MirrorExtension.iota (true, true) ||
+              ObeliskV6.Bridges.MirrorExtension.allD.any fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+                ObeliskV6.Bridges.MirrorTwoCategory.conj g y == ObeliskV6.Bridges.MirrorExtension.mirror) =
+          true ∧
+        (ObeliskV6.Bridges.MirrorExtension.allD.all fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+            ObeliskV6.Bridges.MirrorTwoCategory.conj g ObeliskV6.Bridges.MirrorExtension.mirror !=
+                ObeliskV6.Bridges.MirrorExtension.iota (true, false) &&
+              ObeliskV6.Bridges.MirrorTwoCategory.conj g ObeliskV6.Bridges.MirrorExtension.mirror !=
+                ObeliskV6.Bridges.MirrorExtension.iota (true, true)) =
+          true
   ```
 
 ### ObeliskV6.Bridges.ConeField

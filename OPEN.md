@@ -2819,11 +2819,15 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   `D □ D^♯` sums the three condensation objects there (here it has two summands, `e` and `Z`).
   Two facts bound that search (`pt_on_XZ`, `XZ_central`): `π̃` vanishes as a cochain on `⟨XZ⟩`
   (and `H⁴(ℤ/2; ℚ/ℤ) = 0` in any case), so no 4-class obstructs `⟨XZ⟩`; and `⟨XZ⟩` is normal in
-  `D₈` while every odd element conjugates `X` to `Z` (`conj_odd`). If the gapped boundaries of the
-  `D₈` theory are labelled by subgroups up to conjugacy with a trivialising 3-cochain (the
-  group-theoretical ones; that classification is not cited here), then `⟨X⟩` and `⟨Z⟩` are one
-  boundary of the `D₈` centre and `⟨XZ⟩` another: two, not three. The three-line count is a
-  statement about the `K` theory, and the join must say which centre it is about.
+  `D₈` while every odd element conjugates `X` to `Z` (`conj_odd`). **Proved:** up to conjugacy in
+  `D₈` the three lines of `K` are exactly two classes, `{⟨X⟩, ⟨Z⟩}` and `{⟨XZ⟩}`, and up to
+  conjugacy in `K` they are three (`lines_count`; `X_conj_Z`, `XZ_self_conj`, `conjK_iff`); `D₈`
+  has five involutions in three classes, the third `{m, m·XZ}` outside `K`
+  (`involution_classes`). The count of three is the `K` theory's, the count of two the `D₈`
+  theory's. **Next:** the step from subgroup classes to gapped boundaries, which needs the
+  classification of boundaries of the `D₈` theory by `(H, ψ)` up to conjugacy as a `Cited`
+  hypothesis; then the choices of `ψ` on each line (`H³(ℤ/2; ℚ/ℤ) = ℤ/2`, so possibly two on
+  each).
 - **The signed words as a ℤ/2 1-form symmetry's sandwich** (`Bridges.OneFormSandwich`,
   `Cited.OneFormDefects`). Under the stated choice (words = surfaces of the `4+1`d Symmetry TFT, `X`
   electric, `Z` magnetic), `ω` gives the linking `χ` and the quadratic refinement `q(a) = ω(a,a)`

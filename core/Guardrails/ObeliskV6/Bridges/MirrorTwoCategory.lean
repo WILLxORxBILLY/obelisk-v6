@@ -690,3 +690,227 @@ info: ObeliskV6.Bridges.MirrorTwoCategory.XZ_central :
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.MirrorTwoCategory.XZ_central
+
+/--
+info: def ObeliskV6.Bridges.MirrorTwoCategory.cyc : ObeliskV6.Bridges.MirrorExtension.D →
+  ObeliskV6.Bridges.MirrorExtension.D → Prop :=
+fun (a y : ObeliskV6.Bridges.MirrorExtension.D) => y = ObeliskV6.Bridges.MirrorExtension.one ∨ y = a
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.MirrorTwoCategory.cyc
+
+/--
+info: def ObeliskV6.Bridges.MirrorTwoCategory.ConjD : (ObeliskV6.Bridges.MirrorExtension.D → Prop) →
+  (ObeliskV6.Bridges.MirrorExtension.D → Prop) → Prop :=
+fun (A B : ObeliskV6.Bridges.MirrorExtension.D → Prop) =>
+  ∃ (g : ObeliskV6.Bridges.MirrorExtension.D),
+    ∀ (y : ObeliskV6.Bridges.MirrorExtension.D), A y ↔ B (ObeliskV6.Bridges.MirrorTwoCategory.conj g y)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+
+/--
+info: def ObeliskV6.Bridges.MirrorTwoCategory.ConjK : (ObeliskV6.Bridges.MirrorExtension.D → Prop) →
+  (ObeliskV6.Bridges.MirrorExtension.D → Prop) → Prop :=
+fun (A B : ObeliskV6.Bridges.MirrorExtension.D → Prop) =>
+  ∃ (k : ObeliskV6.Cocycles.Z2xZ2.G),
+    ∀ (y : ObeliskV6.Bridges.MirrorExtension.D),
+      A y ↔ B (ObeliskV6.Bridges.MirrorTwoCategory.conj (ObeliskV6.Bridges.MirrorExtension.iota k) y)
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.MirrorTwoCategory.ConjK
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.conj_one' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.conj_one
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.conj_one (g : ObeliskV6.Bridges.MirrorExtension.D) :
+  ObeliskV6.Bridges.MirrorTwoCategory.conj g ObeliskV6.Bridges.MirrorExtension.one =
+    ObeliskV6.Bridges.MirrorExtension.one
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.conj_one
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.conj_inj' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.conj_inj
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.conj_inj (g y y' : ObeliskV6.Bridges.MirrorExtension.D)
+  (h : ObeliskV6.Bridges.MirrorTwoCategory.conj g y = ObeliskV6.Bridges.MirrorTwoCategory.conj g y') : y = y'
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.conj_inj
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.conj_XZ' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.conj_XZ
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.conj_XZ (g : ObeliskV6.Bridges.MirrorExtension.D) :
+  ObeliskV6.Bridges.MirrorTwoCategory.conj g (ObeliskV6.Bridges.MirrorExtension.iota (true, true)) =
+    ObeliskV6.Bridges.MirrorExtension.iota (true, true)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.conj_XZ
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.cyc_conj_iff' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.cyc_conj_iff
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.cyc_conj_iff (g a b : ObeliskV6.Bridges.MirrorExtension.D)
+  (ha : a ≠ ObeliskV6.Bridges.MirrorExtension.one) :
+  (∀ (y : ObeliskV6.Bridges.MirrorExtension.D),
+      ObeliskV6.Bridges.MirrorTwoCategory.cyc a y ↔
+        ObeliskV6.Bridges.MirrorTwoCategory.cyc b (ObeliskV6.Bridges.MirrorTwoCategory.conj g y)) ↔
+    ObeliskV6.Bridges.MirrorTwoCategory.conj g a = b
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.cyc_conj_iff
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.X_conj_Z' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.X_conj_Z
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.X_conj_Z :
+  ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+    (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, false)))
+    (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (false, true)))
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.X_conj_Z
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.XZ_self_conj' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.XZ_self_conj
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.XZ_self_conj (A : ObeliskV6.Bridges.MirrorExtension.D) :
+  ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+      (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, true)))
+      (ObeliskV6.Bridges.MirrorTwoCategory.cyc A) ↔
+    A = ObeliskV6.Bridges.MirrorExtension.iota (true, true)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.XZ_self_conj
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.XZ_not_conj_X' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.XZ_not_conj_X
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.XZ_not_conj_X :
+  ¬ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+      (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, true)))
+      (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, false)))
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.XZ_not_conj_X
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.conjK_iff' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.conjK_iff
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.conjK_iff (a b : ObeliskV6.Cocycles.Z2xZ2.G)
+  (ha : a ≠ ObeliskV6.Cocycles.Z2xZ2.zero) :
+  ObeliskV6.Bridges.MirrorTwoCategory.ConjK
+      (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota a))
+      (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota b)) ↔
+    a = b
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.conjK_iff
+
+/--
+info: def ObeliskV6.Bridges.MirrorTwoCategory.lines : List ObeliskV6.Cocycles.Z2xZ2.G :=
+[(true, false), (false, true), (true, true)]
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.MirrorTwoCategory.lines
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.lines_count' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.lines_count
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.lines_count :
+  (∀ (a : ObeliskV6.Cocycles.Z2xZ2.G),
+      a ∈ ObeliskV6.Bridges.MirrorTwoCategory.lines →
+        ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+            (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, false)))
+            (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota a)) ∨
+          ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+            (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, true)))
+            (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota a))) ∧
+    ¬ObeliskV6.Bridges.MirrorTwoCategory.ConjD
+          (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, true)))
+          (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota (true, false))) ∧
+      ∀ (a : ObeliskV6.Cocycles.Z2xZ2.G),
+        a ∈ ObeliskV6.Bridges.MirrorTwoCategory.lines →
+          ∀ (b : ObeliskV6.Cocycles.Z2xZ2.G),
+            b ∈ ObeliskV6.Bridges.MirrorTwoCategory.lines →
+              (ObeliskV6.Bridges.MirrorTwoCategory.ConjK
+                  (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota a))
+                  (ObeliskV6.Bridges.MirrorTwoCategory.cyc (ObeliskV6.Bridges.MirrorExtension.iota b)) ↔
+                a = b)
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.lines_count
+
+/--
+info: 'ObeliskV6.Bridges.MirrorTwoCategory.involution_classes' does not depend on any axioms
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.MirrorTwoCategory.involution_classes
+
+/--
+info: ObeliskV6.Bridges.MirrorTwoCategory.involution_classes :
+  (List.filter
+          (fun (y : ObeliskV6.Bridges.MirrorExtension.D) =>
+            y != ObeliskV6.Bridges.MirrorExtension.one &&
+              ObeliskV6.Bridges.MirrorExtension.mul y y == ObeliskV6.Bridges.MirrorExtension.one)
+          ObeliskV6.Bridges.MirrorExtension.allD).length =
+      5 ∧
+    ((List.filter
+              (fun (y : ObeliskV6.Bridges.MirrorExtension.D) =>
+                y != ObeliskV6.Bridges.MirrorExtension.one &&
+                  ObeliskV6.Bridges.MirrorExtension.mul y y == ObeliskV6.Bridges.MirrorExtension.one)
+              ObeliskV6.Bridges.MirrorExtension.allD).all
+          fun (y : ObeliskV6.Bridges.MirrorExtension.D) =>
+          (ObeliskV6.Bridges.MirrorExtension.allD.any fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+                ObeliskV6.Bridges.MirrorTwoCategory.conj g y == ObeliskV6.Bridges.MirrorExtension.iota (true, false)) ||
+              y == ObeliskV6.Bridges.MirrorExtension.iota (true, true) ||
+            ObeliskV6.Bridges.MirrorExtension.allD.any fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+              ObeliskV6.Bridges.MirrorTwoCategory.conj g y == ObeliskV6.Bridges.MirrorExtension.mirror) =
+        true ∧
+      (ObeliskV6.Bridges.MirrorExtension.allD.all fun (g : ObeliskV6.Bridges.MirrorExtension.D) =>
+          ObeliskV6.Bridges.MirrorTwoCategory.conj g ObeliskV6.Bridges.MirrorExtension.mirror !=
+              ObeliskV6.Bridges.MirrorExtension.iota (true, false) &&
+            ObeliskV6.Bridges.MirrorTwoCategory.conj g ObeliskV6.Bridges.MirrorExtension.mirror !=
+              ObeliskV6.Bridges.MirrorExtension.iota (true, true)) =
+        true
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.MirrorTwoCategory.involution_classes
