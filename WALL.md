@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6718 theorems, 3839 definitions locked, 40 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6719 theorems, 3839 definitions locked, 40 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2591 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2592 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1447 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -42322,6 +42322,18 @@ Definitions locked: `PointedDatum`, `C`.
         ObeliskV6.Cited.PointedMorita.TrivialOn ObeliskV6.Bridges.QuaternionFourClass.gmul
           ObeliskV6.Bridges.QuaternionFourClass.univ
           (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.OmegaExtension.OmegaMinus)
+  ```
+- `ObeliskV6.Bridges.BoundaryTwoCategory.theories_differ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.BoundaryTwoCategory.theories_differ :
+    ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZ ObeliskV6.Bridges.QuaternionFourClass.om
+          ObeliskV6.Bridges.QuaternionClass.cyc ObeliskV6.Bridges.QuaternionPartitionFunction.homsG =
+        256 ∧
+      ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZ
+          (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.QuaternionFourClass.G) => 0) ObeliskV6.Bridges.QuaternionClass.cyc
+          ObeliskV6.Bridges.QuaternionPartitionFunction.homsG =
+        640
   ```
 
 ### ObeliskV6.Bridges.QuaternionStateSpace

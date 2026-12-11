@@ -277,3 +277,22 @@ info: ObeliskV6.Bridges.BoundaryTwoCategory.swap_extends :
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.BoundaryTwoCategory.swap_extends
+
+/--
+info: 'ObeliskV6.Bridges.BoundaryTwoCategory.theories_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.BoundaryTwoCategory.theories_differ
+
+/--
+info: ObeliskV6.Bridges.BoundaryTwoCategory.theories_differ :
+  ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZ ObeliskV6.Bridges.QuaternionFourClass.om
+        ObeliskV6.Bridges.QuaternionClass.cyc ObeliskV6.Bridges.QuaternionPartitionFunction.homsG =
+      256 ∧
+    ObeliskV6.Bridges.QuaternionPartitionFunction.sixteenZ
+        (fun (x x_1 x_2 x_3 : ObeliskV6.Bridges.QuaternionFourClass.G) => 0) ObeliskV6.Bridges.QuaternionClass.cyc
+        ObeliskV6.Bridges.QuaternionPartitionFunction.homsG =
+      640
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.BoundaryTwoCategory.theories_differ
