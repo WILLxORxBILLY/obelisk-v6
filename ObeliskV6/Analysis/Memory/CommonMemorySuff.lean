@@ -2,7 +2,7 @@ import Mathlib
 import ObeliskV6.Analysis.Memory.CommonMemory
 
 /-!
-# The sharp three-state boundary for two gates is attained: three states exactly when `a⁻² + b⁻² ≥ 4`
+# The sharp three-state boundary for two gates (`0 ≤ l ≤ 1/2`): three states iff `a⁻² + b⁻² ≥ 4`
 
 Mathlib, over `ℝ`. Completes `ObeliskV6.Analysis.Memory.CommonMemory`, which proves necessity, with
 the construction. The model (`CommonModel`): response means in the square, the rows `1, x, z` of

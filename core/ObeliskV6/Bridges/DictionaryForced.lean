@@ -28,7 +28,15 @@ chain's second name `q = 2` is the same automorphism precisely when `−1` is tw
   so `y ↔ [2]` and `y ↔ [−1]` are the same automorphism.
 * `rat_not_same`: over `ℚ` there is no such `s`. The `[2]` name is not the forced one there.
 
-Not built here: a proof that every algebra automorphism, not only the sign ones, is a sign map.
+Not built here:
+* a proof that every algebra automorphism of `Biquad F`, not only the sign ones, is a sign map;
+* a derivation of the four generator-action hypotheses (`hExB..hCC`) from Obelisk's geometry alone
+  (`dictionary_forced` proves uniqueness of the homomorphism *given* those prescribed generator
+  actions, where `dictionary` is the identity on `Bool × Bool`);
+* descent from the formal 4-dimensional algebra `Biquad F` to an actual biquadratic field
+  extension `F(√p, √q)/F`, which additionally requires quadratic independence `[p], [q], [pq] ≠ [1]`
+  (for `p = q = −1` over `ℚ`, `Biquad ℚ` admits independent sign flips while the field `ℚ(i)` has
+  only one nontrivial automorphism).
 -/
 namespace ObeliskV6.Bridges.DictionaryForced
 

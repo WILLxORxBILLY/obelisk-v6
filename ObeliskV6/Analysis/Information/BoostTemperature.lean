@@ -28,19 +28,23 @@ state of Bloch length `r` along `N` is `ω` boosted by rapidity `artanh r = ℓ/
 `modular_any_direction`: its modular Hamiltonian in the eigenbasis `(I ± N)/2` is
 `c·I − (ℓ/2)·N`, i.e. `β = ℓ` against `H = −N/2`.
 
-**Where the thermal state comes from.** `ρ` here is any qubit state: in the applications it is
-one cell's reduced state of a non-stabiliser pair, the `ψ_p` family of `FiniteWedge`. It is not the
-Lagrangian vacuum on the cells: a pure stabiliser state has a flat entanglement spectrum, so its
-cell has `r = 0` and `β = 0` (`CutBits`, `Bridges.Information.AreaLaw.cell_purity`).
+**Where the thermal state comes from.** `ρ` here is any interior qubit state (`0 ≤ r < 1`): in the
+applications it is one cell's reduced state of a non-stabiliser pair, the `ψ_p` family of
+`FiniteWedge`. It is not the Lagrangian vacuum on the cells: a pure stabiliser state has a flat
+entanglement spectrum *on its support* (`CutBits`, `Bridges.Information.AreaLaw.cell_purity`), which
+splits into two distinct cases — the 6 entangled subgroups give maximally mixed single-cell
+reductions (`r = 0`, `β = 0`), while the 9 product subgroups (such as `|00⟩`) give pure single-cell
+reductions (`r = 1`, sitting on the boundary `h = 0` with `β(r) → +∞`, outside `0 ≤ r < 1`).
 
 **The temperature is free.** The inverse temperature of the boost is `β = ℓ(r)`, which is the
 Hilbert distance from the centre, `log((2 − h_max)/h_max)` (`beta_is_distance`,
 `HilbertDisk.hilbert_state_omega`). It is fixed by the state (by `h_max`), not by the boost: every
 `β ≥ 0` occurs (`beta_onto`). In Unruh's setting `β = 2π` is fixed by the vacuum of a field
-restricted to a wedge (Bisognano–Wichmann), a property of that state, not of the boost. The flat
-reduced states of the area law have `r = 0`, so `β = 0`: infinite temperature, constant `K`. What
-is missing for `δQ = T dS`: a state that fixes `β` (the analogue of the vacuum), and a heat `Q`
-carried by the boost.
+restricted to a wedge (Bisognano–Wichmann), a property of that state, not of the boost. The
+maximally mixed single-cell reductions of entangled stabiliser states have `r = 0`, so `β = 0`
+(infinite temperature, constant `K`), whereas product stabiliser states have `r = 1` (pure
+boundary). What is missing for `δQ = T dS`: a state that fixes `β` (the analogue of the vacuum),
+and a heat `Q` carried by the boost.
 
 **Prior work.** The ingredients are in Berthier and Provenzi's colour-perception papers (Proc. R.
 Soc. A 2022, arXiv:2504.12304; SIAM J. Imaging Sci. 2022, arXiv:2504.10491): the Klein distance
@@ -175,17 +179,30 @@ theorem state_any_direction (nx nz η : ℝ) :
   · rw [show 1 / (2 * cosh η) * cosh η = 1 / 2 by field_simp]
   · congr 1; field_simp
 
-/-- **The modular Hamiltonian along any direction:** with `p± = (1 ± r)/2` and spectral
-projections `(I ± N)/2`, `K = −log p₊ (I + N)/2 − log p₋ (I − N)/2 = c I − (ℓ/2) N`. -/
-theorem modular_any_direction {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (nx nz : ℝ) :
-    (-log ((1 + r) / 2)) • ((1 / 2 : ℝ) • (1 + Nmat nx nz)) +
-        (-log ((1 - r) / 2)) • ((1 / 2 : ℝ) • (1 - Nmat nx nz)) =
-      (-(log ((1 + r) / 2) + log ((1 - r) / 2)) / 2) • (1 : Matrix (Fin 2) (Fin 2) ℝ) -
-        (CrossRatioInfo.logOdds r / 2) • Nmat nx nz := by
+/-- **The modular Hamiltonian along any unit direction:** for `nx² + nz² = 1`, the operators
+`P± = (I ± N)/2` are orthogonal spectral projections (`P₊² = P₊`, `P₋² = P₋`, `P₊ P₋ = 0`,
+`P₊ + P₋ = I`) diagonalising `ρ = ½(I + r N)`, and `K = −log p₊ P₊ − log p₋ P₋ = c I − (ℓ/2) N`. -/
+theorem modular_any_direction {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) {nx nz : ℝ}
+    (hn : nx ^ 2 + nz ^ 2 = 1) :
+    let Pp : Matrix (Fin 2) (Fin 2) ℝ := (1 / 2 : ℝ) • (1 + Nmat nx nz)
+    let Pm : Matrix (Fin 2) (Fin 2) ℝ := (1 / 2 : ℝ) • (1 - Nmat nx nz)
+    Pp * Pp = Pp ∧ Pm * Pm = Pm ∧ Pp * Pm = 0 ∧
+      ((1 + r) / 2) • Pp + ((1 - r) / 2) • Pm = (1 / 2 : ℝ) • (1 + r • Nmat nx nz) ∧
+      (-log ((1 + r) / 2)) • Pp + (-log ((1 - r) / 2)) • Pm =
+        (-(log ((1 + r) / 2) + log ((1 - r) / 2)) / 2) • (1 : Matrix (Fin 2) (Fin 2) ℝ) -
+          (CrossRatioInfo.logOdds r / 2) • Nmat nx nz := by
+  have hN := N_sq hn
   have hm := modular_is_boost h0 h1
   have hl : CrossRatioInfo.logOdds r = log ((1 + r) / 2) - log ((1 - r) / 2) := by linarith
-  rw [hl]
-  module
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.add_mul, Matrix.mul_add, Matrix.mul_one,
+      Matrix.one_mul, hN, smul_add, smul_smul]; module
+  · simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_one,
+      Matrix.one_mul, hN, smul_sub, smul_smul]; module
+  · simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.add_mul, Matrix.mul_sub, Matrix.mul_one,
+      Matrix.one_mul, hN, smul_sub, smul_add, smul_smul]; module
+  · simp only [smul_add, smul_sub, smul_smul]; module
+  · rw [hl]; module
 
 end
 

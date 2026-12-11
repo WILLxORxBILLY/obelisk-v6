@@ -1,7 +1,7 @@
 import ObeliskV6.Bridges.QuaternionDomainWall
 
 /-!
-# Join: the boundary anomaly `β` on `Q₈` is the field's quaternion symbol cupped with `[2]`
+# Join: the finite-group anomaly `β` on `Q₈` expressed through the `[2], [t]` dictionary
 
 Lean core only. Joins the field side (`Cited.QuaternionEmbedding`: over `𝔽₁₁(t)` the obstruction
 `(2,t) + (2,2) + (t,t)` vanishes, so `k(√2, √t)` lies in a Galois extension `L/k` with group `Q₈`)
@@ -25,11 +25,21 @@ cochain lift, nonzero exactly because no such lift is a homomorphism. With `w2_d
 equals `x ∪ y + y ∪ y` on `Q₈`: the extension class of `Q₈ → (ℤ/2)²` read along the characters.
 This is the untwisted twin of `Bridges.KummerAnomaly`'s `α ∪ W` (the Kummer carry cupped with a
 character).
-* `symbol_class_nonzero`: `((x ∪ y + y ∪ y) ∪ y)/2` is not a coboundary over `ℚ/ℤ` (it pairs to a
-  non-integer with `QuaternionClass.cyc`, the fundamental class of `S³/Q₈`).
+* `symbol_class_nonzero`: `((x ∪ y + y ∪ y) ∪ y)/2` is not a coboundary over `ℚ/ℤ` on the
+  **finite group** `Q₈` (it pairs to a non-integer with the explicit closed group-homology 3-cycle
+  `QuaternionClass.cyc`; identifying `cyc` with the geometric fundamental class of `S³/Q₈` is
+  standard topology, not formalised here).
 
-So, with the field, `β` follows: from `Q₈` (Witt, from the vanishing of the obstruction) and the
-symbols `(2, t)`, `[2]`. With `QuaternionDomainWall.forced_twist`, `ω` on `Q₈ × ⟨nappe⟩` follows
+**Cohomology caveat (`H³(Q₈)` vs `H³(𝔽₁₁(t))`).** The nonzero class `β` lives in the
+**finite-group cohomology** `H³(Q₈, ℚ/ℤ)`. Over the global function field `k = 𝔽₁₁(t)`, the
+2-cohomological dimension is `cd₂(k) = 2`, so `H³(k, ℤ/2) = 0`: the inflation map
+`q* : H³(Q₈, ℤ/2) → H³(k, ℤ/2)` along `G_k ↠ Q₈` sends `β` to `0` (and similarly the quaternion
+symbol `(2, 2)` splits over `k` even though `y ∪ y ≠ 0` in `H²(Q₈, ℤ/2)`). Thus `β` is a
+nontrivial finite-group class on the Galois quotient `Q₈`, **not** a nonzero degree-3 arithmetic
+symbol in `H³(k, ℤ/2)`.
+
+So, with the field's `Q₈`-extension (Witt, from the vanishing of the obstruction), `β` lives on
+the finite quotient `Q₈` with the dictionary `x ↔ [t]`, `y ↔ [2]`. With `QuaternionDomainWall.forced_twist`, `ω` on `Q₈ × ⟨nappe⟩` follows
 from `β`. The choices left are naming the nappe as a group factor (`Bridges.NappeChoice`) and the
 dictionary `x ↔ [t]`, `y ↔ [2]`. Exchanging the dictionary is the automorphism `i ↔ j` of `Q₈`; by
 `Bridges.DictionaryForced`, the forced sign homomorphism on `k[√(−det), √(−1)]` is `y ↔ [−1]`, and

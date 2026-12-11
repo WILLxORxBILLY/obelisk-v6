@@ -77,13 +77,19 @@ namespace ObeliskV6.Analysis.Information.EquilibriumCited
 
 /-- Jacobson, PRL 116 (2016) 201101, eq. (14): "`ρ = Z⁻¹ exp(−K/T)`, `T = ℏ/2π`", `K` the boost
 generator; with Brunetti–Guido–Longo, CMP 156 (1993), Theorem 2.3 (ii), "`Δ^{it}_O = U_O(t)`", the
-boost at rapidity `2πt`. At one cut, `ℏ = 1`: the vacuum's reduced law is `e^{−2πH}/Z`. -/
+boost at rapidity `2πt`. At one cut, `ℏ = 1`: the vacuum's reduced law is the normalised Gibbs law
+`e^{−2πH}/Z` (`∑ p = 1`, so `Z = ∑ e^{−2πH}`). -/
 def ModularAtTwoPi {ι : Type*} [Fintype ι] (p H : ι → ℝ) : Prop :=
-  ∃ Z : ℝ, 0 < Z ∧ ∀ i, p i = Real.exp (-(2 * Real.pi) * H i) / Z
+  ∃ Z : ℝ, 0 < Z ∧ (∑ i, p i = 1) ∧ ∀ i, p i = Real.exp (-(2 * Real.pi) * H i) / Z
 
 /-- Jacobson, PRL 116 (2016) 201101: "the entanglement entropy in a small geodesic ball is maximal
 at fixed volume"; "the total entropy variation (13) is zero at first order". -/
 def MaxVacuumEntanglement (Sgen : ℝ → ℝ) : Prop :=
   HasDerivAt Sgen 0 0
+
+/-- Jacobson, PRL 75 (1995) 1260: pointwise Clausius relation along a stationary null generator,
+`−η A'' = (2π/ħ) T_kk A`. Cited hypothesis used by `Analysis.NonlinearEquilibrium`. -/
+def PointwiseClausius (A0 A2 η ħ T : ℝ) : Prop :=
+  -η * A2 = 2 * Real.pi / ħ * T * A0
 
 end ObeliskV6.Analysis.Information.EquilibriumCited

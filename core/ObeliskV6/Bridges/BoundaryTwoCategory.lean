@@ -26,10 +26,14 @@ identifications this join chooses. The properties of `C` are proved, or cited as
 2. **The field gives `Q₈`.** Over `𝔽₁₁(t)` the obstruction `(2, t) + (2, 2) + (t, t)` vanishes
    (`QuaternionDomainWall.obstruction_residues`, with Faddeev cited). By Witt's criterion (cited,
    `Cited.QuaternionEmbedding`), `k(√2, √t)` lies in a `Q₈`-extension (`field_gives_Q8`).
-3. **The field gives `β`.** With `x ↔ [t]` and `y ↔ [2]`, the obstruction dies on `Q₈`
-   (`QuaternionFieldAnomaly.w2_dies`). Then `β = [x ∪ x ∪ y / 2] = ((2, t) + (2, 2)) ∪ [2]`
-   (`beta_symbols`), and it is not zero (`symbol_class_nonzero`). Its twisted twin on
-   `E = Gal(𝔽₁₁⁴(t^{1/4})/𝔽₁₁(t))` is the Kummer carry cupped with exchange
+3. **The finite-group class `β` on `Q₈`.** On the finite group `Q₈` (with `x ↔ [t]` and `y ↔ [2]`
+   identifying its mod-2 characters with the biquadratic square classes), the obstruction dies in
+   `H²(Q₈, ℤ/2)` (`QuaternionFieldAnomaly.w2_dies`), leaving the nonzero **finite-group** class
+   `β = [x ∪ x ∪ y / 2] ∈ H³(Q₈, ℚ/ℤ)` (`symbol_class_nonzero`). **Cohomology caveat:** over the
+   global function field `k = 𝔽₁₁(t)`, `H³(k, ℤ/2) = 0` (`cd₂(k) = 2`), so inflation along
+   `G_k ↠ Q₈` sends `β` to `0` (and `(2, 2)` splits over `k` even though `y² ≠ 0` on `Q₈`); `β`
+   lives on the finite quotient `Q₈`, not as a nonzero degree-3 arithmetic symbol over `k`. Its
+   twisted twin on `E = Gal(𝔽₁₁⁴(t^{1/4})/𝔽₁₁(t))` is the Kummer carry cupped with exchange
    (`KummerAnomaly.kummer_not_coboundary`).
 4. **`ω` is forced on the nappe's wall.** A class that every abelian subgroup misses, and whose
    reduction to the nappe's wall pairs to a non-integer, is `ω = β ∪ a`
@@ -67,9 +71,12 @@ identifications this join chooses. The properties of `C` are proved, or cited as
     and under `ω` the nappe glues them (`slant_om`, `twisted_pairings`);
   * with braided data, `QuaternionSETBoundaries`: `ω` hides `η` on `S³/Q₈`, and the connected sum
     separates it (`pairing_connected_sum`).
-* **The `1+1`-dimensional shadow:** in the `Q₈` sector the associator restricts to `β`.
-  `QuaternionSandwich` gives its boundaries under Ostrik: they agree on every abelian probe and
-  differ at the boundary that gauges all of `Q₈`.
+* **The `1+1`-dimensional reduction (slant product, not restriction):** under the standard
+  inclusion `ι : Q₈ ↪ Q₈ × ℤ/2` (`q ↦ (q, 0)`), ordinary restriction kills `ω` (`ι* ω = 0`, since
+  `ι* a = 0`). The nonzero 3-class `β` is obtained instead by the **slant product** along the
+  central nappe element `t` (compactification with nontrivial nappe holonomy): `ι*(i_t ω) = β`
+  (`QuaternionBoundaries.slant_om`). `QuaternionSandwich` gives its boundaries under Ostrik: they
+  agree on every abelian probe and differ at the boundary that gauges all of `Q₈`.
 
 **The swap** (`Bridges.SwapExtension`, `Bridges.OmegaExtension`). The exchange of the two fields
 is an outer automorphism `σ` of `G` that preserves `ω`. `ω` extends to `Gt = G ⋊ ⟨σ⟩`, giving

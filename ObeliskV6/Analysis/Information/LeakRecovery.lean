@@ -3,12 +3,11 @@ import Mathlib
 /-!
 # Recovery when the boundary response leaks: the closed forms of the error
 
-Mathlib. Branch-gaps item 66, the closed forms only. When the compressed response
-`A = P(Q₊ − Q₋)P` of the next port on a sector has spectrum in `[m, M]`, the conversation's recovery
-law gives the best recovery error, in half diamond norm, as `ε = (1 − cos L)/2` with
-`L = (arccos m − arccos M)/2`. That law is **not proved here**: neither its optimality over all
-channels nor its attainment by polar decoding. This module proves what it says in terms of the
-spread `Δ = (M − m)/2` and the parallelogram defect `D = 4Δ`.
+Mathlib. Closed-form trigonometric identities only. Given the recovery-error expression
+`ε = (1 − cos L)/2` with `L = (arccos m − arccos M)/2` (intended for a compressed response
+`A = P(Q₊ − Q₋)P` with spectrum in `[m, M]`), neither quantum channels, diamond norm, optimality,
+nor attainment by polar decoding are formalised here. This module proves the algebraic/trigonometric
+simplifications of `ε` in terms of the spread `Δ = (M − m)/2` and `D = 4Δ`.
 
 * `centred_angle`: for a centred range `m = −Δ`, `M = Δ`, `L = arcsin Δ` and `cos L = √(1 − Δ²)`.
 * `centred_error`: so `ε = (1 − √(1 − Δ²))/2`, and `centred_bounds`:

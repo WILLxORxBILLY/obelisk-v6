@@ -27,7 +27,9 @@ centres is not stated here.
 Take `B₁ = B₂ = Vect` and `π₂ = 0`. Then `f*π₂ = 0` for every `f`, so the criterion reads:
 `2Vect^π_G` is Morita equivalent to `2Vect_G` exactly when `π` is a coboundary. The group is a
 subset `A` of a finite carrier `Fin n` closed under a product `mul`. Cochains take values in `ℚ`
-and are read in `ℚ/ℤ ≅ U(1)` (coboundary up to integers).
+and are read in `ℚ/ℤ` (the torsion subgroup of `U(1) ≅ ℝ/ℤ`; for a finite group `G`, the inclusion
+`ℚ/ℤ ↪ ℝ/ℤ` induces `H^n(G; ℚ/ℤ) ≅ H^n(G; ℝ/ℤ)` for every `n > 0` because `H^n(G; ℝ/ℚ) = 0` by
+averaging; coboundary is up to integers).
 
 * `cob3 mul η`: the coboundary of a 3-cochain, trivial action.
 * `TrivialOn mul A π`: `π` restricted to `A` is `δη` up to integers, for some rational `η`.

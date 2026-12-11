@@ -13,16 +13,18 @@ with cross-ratio `x > 0` has `tr H/2 = −cosh(log x)`, `square_rapidity`: a boo
 `2|log x|`, the tunnelling rate per loop) to `Information.FormTemperature` (distance from the centre,
 boost rapidity and inverse temperature are one quantity, the log-odds `ℓ`).
 
-**1. A square is a cell state with odds `x²`.** In its eigenbasis the holonomy is `−diag(x, 1/x)`
-(trace `−(x + 1/x)`, `PortTransport.square_trace`); `diag(x, 1/x)`, normalised, has eigenvalues
-`p = x²/(1 + x²)` and `1 − p` (`square_state`), so odds `p/(1 − p) = x²` (`square_odds`) and
-log-odds `ℓ = 2 log x` (`square_logOdds`): **the square's tunnelling rate is its state's inverse
-temperature** against the boost generator `−Z/2`, and its Bloch length is `r = (x² − 1)/(x² + 1)`
-(`square_bloch`).
+**1. A square is a cell state with odds `x²` (declared reading).** In its eigenbasis the square
+holonomy is `−diag(x, 1/x)` (trace `−(x + 1/x)`, `PortTransport.square_trace`). Dropping the
+overall sign `−1` to obtain the positive operator `diag(x, 1/x)` is part of the declared reading;
+normalised, `diag(x, 1/x)` has eigenvalues `p = x²/(1 + x²)` and `1 − p` (`square_state`), so odds
+`p/(1 − p) = x²` (`square_odds`) and log-odds `ℓ = 2 log x` (`square_logOdds`): **the square's
+tunnelling rate is this positive reading's inverse temperature** against the boost generator
+`−Z/2`, and its Bloch length is `r = (x² − 1)/(x² + 1)` (`square_bloch`).
 
 **2. The `2π` as a cross-ratio.** `bw_iff_cross_ratio`: for `x ≥ 1`, `ℓ = 2π` exactly when
-`x = e^π`, equivalently `r = tanh π` (`FormTemperature.at_two_pi`). Bisognano–Wichmann's inverse
-temperature, read through a crossing square, is the cross-ratio `e^π` of its four ports.
+`x = e^π` (equivalently `r = tanh π`, `FormTemperature.at_two_pi`), i.e. the algebraic equivalence
+`2 log x = 2π ↔ x = e^π` in this reading. Bisognano–Wichmann's inverse temperature is not derived
+here; matching `ℓ = 2π` picks the cross-ratio `e^π`.
 
 **3. Equilibrium at the square's temperature.** `equilibrium_square`: with the reduced law the
 Gibbs law at `β = 2 log x` (`EntanglementEquilibrium.equilibrium_iff`), the generalised entropy of

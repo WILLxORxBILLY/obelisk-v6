@@ -39,10 +39,13 @@ that `G`, `𝓘` and the spectra do not.
 `d_max = 2/(1 + m)` lies in `[1, 8 − 4√3]`. `orientation_ends`: both ends are attained, at
 `(u, v) = (½, 0)` and `(√3/4, ¼)`.
 
-**Not proved here.** *Necessity* (every native triangle is `±rT*`) rests on BM-016's common-face
-theorem (saturation forces a common path support with zero hub holding, then uniform stationarity);
-that theorem is not on main and is not formalised, so the criterion is proved here in the sufficient
-direction. The exclusion of BM-016's relaxed contrast point (appendices C and D) is
+**Not proved here.** This module proves the algebraic pieces (`vertex_action`, `barycentric`,
+`scale_invariant`, `sheared_same`, `sheared_capacity`, `orientation_range`); defining `A*, B*, Ξ`
+explicitly and proving the full conditional native-realisation sufficiency theorem (existence of a
+scale `r` with all state/preparation bounds and nonnegative stochastic gates) is a separate target.
+*Necessity* (every native triangle is `±rT*`) rests on BM-016's common-face theorem (saturation
+forces a common path support with zero hub holding, then uniform stationarity), which is not
+formalised. The exclusion of BM-016's relaxed contrast point (appendices C and D) is
 computer-assisted and stated only by the package. The word contrasts `C_AB = C_A C₀⁻¹ C_B` are the
 Dynamics lane's `Forms.ContrastComposition`.
 

@@ -14,13 +14,14 @@ value is `S = tr(ρ S_A)/2`.
 * `square_bound`: `tr(ρ S_A) ≤ 4√2`, i.e. **`S ≤ 2√2`** for every state.
 * `zero_of_trace`: if `ρ` is positive definite (faithful) and `tr(ρ L²) = 0` for symmetric `L`, then
   `L = 0`.
-* **`square_rigid`**: if a faithful state attains `S = 2√2`, then `√2 U₂ = U₁ + U₃`,
-  `√2 U₄ = U₃ − U₁`, and `U₁U₃ + U₃U₁ = 0`: **the optimal strategy is unique up to the choice of an
-  anticommuting pair** `Γ₀ = U₁`, `Γ₁ = U₃`, with the other two ports at `±45°` between them. No angle,
-  anticommutation or qubit structure is assumed: they are forced by optimality.
-* `chsh_rigid`: on the maximally entangled real state of two cells `ℝ^ι ⊗ ℝ^ι`,
-  `⟨A ⊗ B⟩ = tr(AB)/|ι|`, which is the sequential correlation on the faithful state `I/|ι|`; so
-  every real strategy reaching Tsirelson's `2√2` there has anticommuting settings on each side, the
+* **`square_rigid`**: if a **faithful** (`ρ.PosDef`, hence strictly mixed — excluding all pure
+  states) state attains `S = 2√2`, then `√2 U₂ = U₁ + U₃`, `√2 U₄ = U₃ − U₁`, and
+  `U₁U₃ + U₃U₁ = 0`: the optimal observables on the full space are forced up to the choice of an
+  anticommuting pair `Γ₀ = U₁`, `Γ₁ = U₃`, with the other two ports at `±45°` between them.
+* `chsh_rigid`: **given** the maximally entangled real state of two cells `ℝ^ι ⊗ ℝ^ι` (fixed in
+  advance — this does not self-test the state itself from CHSH statistics), `⟨A ⊗ B⟩ = tr(AB)/|ι|`,
+  which is the sequential correlation on the faithful state `I/|ι|`; so every real strategy
+  reaching Tsirelson's `2√2` on that state has anticommuting settings on each side, the
   derivation's `X`, `Z`, `(X ± Z)/√2` up to the choice of the pair. The rational-unit statement
   `CHSH.optimum_anticommute` is not this case: its hypothesis `S² = 8` has no instance over `ℚ`
   (`CHSHDefect.optimum_hyp_empty`). With Bob's vectors of square `2`, expression `±8` forces the

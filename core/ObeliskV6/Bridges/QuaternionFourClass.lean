@@ -20,9 +20,11 @@ projection to `ℤ/2`.
 `QuaternionClass.c3_cocycle` and `a` a homomorphism).
 
 **It is not zero** (`not_coboundary`). `C4 = cross cyc` is the shuffle product of the `3`-cycle
-`QuaternionClass.cyc` with the circle `[t]` of the `ℤ/2` factor: a closed integral `4`-cycle of
-`44` terms (`C4_closed`), on which `ω` pairs to `−3/2` (`C4_pairing`). It is the fundamental class
-of `(S³/Q₈) × S¹` with holonomy `t` around `S¹`, so the Dijkgraaf–Witten weight there is `−1`.
+`QuaternionClass.cyc` with the circle `[t]` of the `ℤ/2` factor: an explicit closed integral
+`4`-cycle of `44` terms in group homology (`C4_closed`), on which `ω` pairs to `−3/2`
+(`C4_pairing`), proving `[ω] ≠ 0` in `H⁴(G; ℚ/ℤ)`. (Identifying `C4` with the geometric fundamental
+class of `(S³/Q₈) × S¹` with holonomy `t` around `S¹`, and reading the Dijkgraaf–Witten weight as
+`−1`, is standard topology, not formalised here.)
 
 **Every abelian probe misses it** (`abelian_blind`). Every pairwise-commuting triple lies in
 `⟨i⟩ × ℤ/2`, `⟨j⟩ × ℤ/2` or `⟨k⟩ × ℤ/2` (`commuting_triples`), so every abelian subset lies in one of

@@ -56,10 +56,13 @@ null rays of the 4-space, and with them the cone, are read off the 2-form data.
   `pairM (adj P) (adj Q) = dualPair P Q`: space inversion exchanges the two halves. Which half is
   matched with `g`-conjugation is the one discrete choice the data leaves; replacing `J₋` by `−J₋`
   (the opposite orientation of the 4-space) makes the other choice.
-The wedge pairing alone fixes a map of 4-vectors only up to sign (`lambda_two_id`), and the
-centraliser of `X`, `Z` is the scalars, acting by a positive scale (`center`, `lorentz_scalar`). That
-the remaining freedom is exactly Lorentz × positive scale × orientation is the classical stabiliser
-of the Hodge star, not proved here.
+Fixing the **entire exterior-square action** `Λ² L = I` (every bivector `L v ∧ L w = v ∧ w`)
+fixes a map of 4-vectors up to sign (`lambda_two_id`); merely preserving the wedge pairing
+`(Λ² L F) ∧ (Λ² L G) = F ∧ G` does **not** force `L = ±I` (every `L ∈ SL(4, ℚ)`, such as
+`diag(2, 1/2, 1, 1)`, preserves the wedge pairing). The centraliser of `X`, `Z` is the scalars,
+acting by a positive scale (`center`, `lorentz_scalar`). That the remaining freedom is exactly
+Lorentz × positive scale × orientation is the classical stabiliser of the Hodge star, not proved
+here.
 
 **Prior work.** The correspondence of the two halves of the 2-forms with the two spinor
 representations is classical (Penrose–Rindler, *Spinors and Space-Time*, vol. 1 (Cambridge University Press, 1984), ch. 3; Plebański's self-dual formalism). This module adds the

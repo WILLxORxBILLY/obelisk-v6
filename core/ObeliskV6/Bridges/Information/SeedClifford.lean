@@ -26,7 +26,8 @@ bit on the `+` sector alone (`P W P = 0`) also has `Q W Q = 0`. Proof: `W² = 1`
 
 **3. The theorem.** `one_bit_clifford`: for ports `U 0, …, U (n − 1)`, `n ≥ 2`, with finite `−`
 corners, the `n(n − 1)/2 + 1` equalities `P i · U j · P i = 0` (`i < j`) and `Q 0 · U 1 · Q 0 = 0`
-force `U i U j + U j U i = 0` for every `i < j`; `all_balanced`: every port is balanced. No angle,
+force `U i U j + U j U i = 0` for every `i < j`; `all_balanced`: every port is balanced
+(`U 1 · P 0 · U 1 = Q 0` at index `0`, and `U 0 · P i · U 0 = Q i` for `i > 0`). No angle,
 orthogonal pair or cone equation is among the premises.
 
 **4. The round cone.** `square_law`: for pairwise anticommuting involutions with central

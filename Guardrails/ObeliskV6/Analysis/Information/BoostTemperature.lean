@@ -221,12 +221,19 @@ info: 'ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction' de
 #print axioms ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction
 
 /--
-info: ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) (nx nz : ℝ) :
-  -Real.log ((1 + r) / 2) • (1 / 2) • (1 + ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) +
-      -Real.log ((1 - r) / 2) • (1 / 2) • (1 - ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) =
-    (-(Real.log ((1 + r) / 2) + Real.log ((1 - r) / 2)) / 2) • 1 -
-      (ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r / 2) •
-        ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz
+info: ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction {r : ℝ} (h0 : 0 ≤ r) (h1 : r < 1) {nx nz : ℝ}
+  (hn : nx ^ 2 + nz ^ 2 = 1) :
+  have Pp := (1 / 2) • (1 + ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz);
+  have Pm := (1 / 2) • (1 - ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz);
+  Pp * Pp = Pp ∧
+    Pm * Pm = Pm ∧
+      Pp * Pm = 0 ∧
+        ((1 + r) / 2) • Pp + ((1 - r) / 2) • Pm =
+            (1 / 2) • (1 + r • ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz) ∧
+          -Real.log ((1 + r) / 2) • Pp + -Real.log ((1 - r) / 2) • Pm =
+            (-(Real.log ((1 + r) / 2) + Real.log ((1 - r) / 2)) / 2) • 1 -
+              (ObeliskV6.Analysis.Information.CrossRatioInfo.logOdds r / 2) •
+                ObeliskV6.Analysis.Information.BoostTemperature.Nmat nx nz
 -/
 #guard_msgs in
 #check ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction

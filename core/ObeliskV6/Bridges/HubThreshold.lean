@@ -1,4 +1,5 @@
 import ObeliskV6.Forms.PathTrace
+import ObeliskV6.Forms.GodelBridge
 import ObeliskV6.Bridges.Information.MemoryLadder
 
 /-!
@@ -16,11 +17,15 @@ escape `s`, `𝓘 = s² + κ(κ + sT)/δ`, `κ` the return asymmetry) to `Bridge
 threshold, a hub pair with escape `s ≤ 1` and `δ < 0` has `𝓘 ≤ 1 + T²/(4|δ|)`, and `𝓘 ≤ 1` whenever
 `κ(κ + sT) ≥ 0`; with `κ = 0` this is `𝓘 = s² ≤ 1`.
 
-**2. At `m = 4`, equal damping.** `m4_equal`: `𝓘(aS₀, aS₁) = 2a²` (`AB` is the quarter-turn of
-strength `a²`). So `three_states_iff` reads: a common three-state model exists exactly when
-`2a² ≤ 1`, i.e. `a ≤ 1/√2`, which is `a₃(4) = cos(π/3)/cos(π/4)` of the polygon thresholds
-(`MemoryPolygon`). `m4_kappa_zero`: in the hub class with `κ = 0` the realised pair has `s² = 2a²`,
-and the three-state threshold `2a² ≤ 1` is exactly `s ≤ 1`: the hub escape is a probability.
+**2. At `m = 4`, equal damping and rational hub thresholds.** `m4_equal`: `𝓘(aS₀, aS₁) = 2a²`
+(`AB` is the quarter-turn of strength `a²`). So `three_states_iff` reads: a common three-state model
+exists exactly when `2a² ≤ 1`, i.e. `a ≤ 1/√2`, which is `a₃(4) = cos(π/3)/cos(π/4)` of the polygon
+thresholds (`MemoryPolygon`). Over `ℚ`, `s² = 2a²` has **no** nonzero solution because `√2 ∉ ℚ`
+(`m4_kappa_zero_rat_obstruction`), so equal damping cannot be matched by a rational `κ = 0` hub
+escape `s`. For any nonnegative `s`, `hub_sq_le_one` gives `s² ≤ 1 ↔ s ≤ 1`, and for unequal
+damping on a Pythagorean pair `a² + b² = c²` (`m4_kappa_zero_pythagorean`, witnessed at
+`a = 3/10, b = 4/10, c = 5/10, s = 12/25`), the `κ = 0` hub class realises `s² = 𝓘(aS₀, bS₁)`
+rationally with `𝓘 ≤ 1 ↔ s ≤ 1`.
 
 **3. What carries the bound.** `PathTrace.witnesses`: hub pairs with zero hub holding (`s = 1`)
 and `κ ≠ 0` reach `𝓘 = 809/800 > 1`, and the ceiling `9/8`. So the gate algebra of the hub class
@@ -39,11 +44,8 @@ theorem m4_equal (a : Rat) (ha : a ≠ 0) : inv (shift a 0 S0) (shift a 0 S1) = 
   have : a * a ≠ 0 := by intro z; apply ha; rcases Rat.mul_eq_zero.mp z with e | e <;> exact e
   grind
 
-/-- **With `κ = 0` the three-state threshold is `s ≤ 1`.** If the hub pair realises `aS₀, aS₁` with
-`κ = 0` (so `s² = 𝓘 = 2a²`) and `s ≥ 0`, then `2a² ≤ 1 ↔ s ≤ 1`. -/
-theorem m4_kappa_zero (a s : Rat) (hs : 0 ≤ s) (h : s * s = 2 * (a * a)) :
-    2 * (a * a) ≤ 1 ↔ s ≤ 1 := by
-  rw [← h]
+/-- **Nonnegative rational square threshold:** for `s ≥ 0`, `s² ≤ 1 ↔ s ≤ 1`. -/
+theorem hub_sq_le_one (s : Rat) (hs : 0 ≤ s) : s * s ≤ 1 ↔ s ≤ 1 := by
   constructor
   · intro h1
     refine Classical.byContradiction fun hn => ?_
@@ -54,6 +56,54 @@ theorem m4_kappa_zero (a s : Rat) (hs : 0 ≤ s) (h : s * s = 2 * (a * a)) :
     have h0 := Rat.mul_nonneg hs (show 0 ≤ 1 - s by grind)
     have e : s * (1 - s) = s - s * s := by grind
     grind
+
+/-- **Rational obstruction at equal damping (`κ = 0`):** over `ℚ`, `s² = 2a²` forces `a = 0` and
+`s = 0`, because `√2 ∉ ℚ`. -/
+theorem m4_kappa_zero_rat_obstruction (a s : Rat) (h : s * s = 2 * (a * a)) : a = 0 ∧ s = 0 := by
+  have ha : a = 0 := Classical.byContradiction fun hne => by
+    have haa : a * a ≠ 0 := fun z => by rcases Rat.mul_eq_zero.mp z with e | e <;> exact hne e
+    have hq : (s / a) * (s / a) = (1 : Rat) * 2 := by grind
+    exact ObeliskV6.Forms.GodelBridge.rat_classes.1 ⟨s / a, hq.symm⟩
+  refine ⟨ha, ?_⟩
+  rw [ha] at h
+  have : s * s = 0 := by grind
+  rcases Rat.mul_eq_zero.mp this with e | e <;> exact e
+
+/-- **With `κ = 0` on any positive Pythagorean pair `a² + b² = c²`, the hub escape `s = 2ab/c` is
+rational, satisfies `s² = 𝓘(aS₀, bS₁)`, and the three-state threshold `𝓘 ≤ 1` is `s ≤ 1`.** -/
+theorem m4_kappa_zero_pythagorean (a b c : Rat) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (hpy : a * a + b * b = c * c) :
+    let s := 2 * a * b / c
+    0 ≤ s ∧ s * s = inv (shift a 0 S0) (shift b 0 S1) ∧
+      (inv (shift a 0 S0) (shift b 0 S1) ≤ 1 ↔ s ≤ 1) := by
+  intro s
+  have hc0 : c ≠ 0 := by grind
+  have hcc : c * c ≠ 0 := fun z => by rcases Rat.mul_eq_zero.mp z with e | e <;> exact hc0 e
+  have hs0 : 0 ≤ s := by
+    have hnum : 0 ≤ 2 * a * b := by
+      have h2a : 0 ≤ 2 * a := by grind
+      exact Rat.mul_nonneg h2a (Rat.le_of_lt hb)
+    have hinv : 0 ≤ 1 / c := by
+      refine Classical.byContradiction fun hn => ?_
+      have hneg : 0 < -(1 / c) := by grind
+      have hpos := Rat.mul_pos hc hneg
+      have : c * -(1 / c) = -1 := by grind
+      grind
+    have he : s = (2 * a * b) * (1 / c) := by grind
+    rw [he]
+    exact Rat.mul_nonneg hnum hinv
+  have hsq : s * s = inv (shift a 0 S0) (shift b 0 S1) := by
+    rw [bm004_inv, hpy]
+    grind
+  exact ⟨hs0, hsq, by rw [← hsq]; exact hub_sq_le_one s hs0⟩
+
+/-- Nonzero rational witness for `m4_kappa_zero_pythagorean`: `a = 3/10, b = 4/10, c = 5/10, s = 12/25`. -/
+theorem m4_kappa_zero_witness :
+    (3 / 10 : Rat) * (3 / 10) + (4 / 10) * (4 / 10) = (5 / 10) * (5 / 10) ∧
+      (12 / 25 : Rat) * (12 / 25) = inv (shift (3 / 10) 0 S0) (shift (4 / 10) 0 S1) ∧
+      inv (shift (3 / 10) 0 S0) (shift (4 / 10) 0 S1) ≤ 1 := by
+  rw [bm004_inv]
+  grind
 
 /-- **The `k = 3` threshold with return asymmetry.** For `δ < 0` and `s ≤ 1` (with `s ≥ 0`),
 `𝓘 = s² + κ(κ + sT)/δ ≤ 1 + T²/(4|δ|)`; and if `κ(κ + sT) ≥ 0` (in particular `κ = 0`), `𝓘 ≤ 1`. -/

@@ -24,9 +24,11 @@ cone, and the point `A` is the origin.
 * `timelike_iff_posDef`: `Q` is positive definite exactly when `t > 0` and `det Q > 0` (future
   timelike).
 * `spacelike_iff`: `Q` takes both signs exactly when `det Q < 0` (spacelike).
-* `null_is_square` (`Hermitian.rank_one_outer`, `outer_rank_one`): future null forms are `w w†`
-  for a spinor `w`; `spinor_unique`: `w w† = w' w'†` with `w ≠ 0` gives `w' = λ w` with `|λ| = 1`:
-  the spinor is unique up to a phase.
+* `null_is_square` (`Hermitian.rank_one_outer`, `outer_rank_one`): over `ℚ(i)`, every future null
+  form is a positive rational multiple `c · w w†` of a spinor outer product (not always unscaled
+  `w w†`, since e.g. `diag(1/3, 0)` cannot equal `w w†` over `ℚ(i)` as `a² + b² = 1/3` has no
+  rational solution; over `ℝ`/`ℂ` the factor `√c` absorbs into `w`); `spinor_unique`:
+  `w w† = w' w'†` with `w ≠ 0` gives `w' = λ w` with `|λ| = 1`: the spinor is unique up to a phase.
 
 **3. The self-dual 2-forms and the traceless matrices.** On the 2-forms of a four-dimensional space
 in `DualityResponse`'s basis `e₀₁, e₀₂, e₀₃, e₂₃, e₃₁, e₁₂`, the star `J₋` (`DualityResponse.jMinus`) has

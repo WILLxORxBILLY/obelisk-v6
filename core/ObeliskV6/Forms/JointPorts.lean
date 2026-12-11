@@ -27,8 +27,13 @@ with `A² = d` has a port exactly when `d` is a square. Here two operations are 
   with `0, 1, ∞` named, recover addition and multiplication (von Staudt's construction).
 
 The mathematics is classical; what is added is the core-Lean statement and its place in the
-invariants: one operation is settled by a square class, a pair by a norm (a quaternion class), and
-the second is not a function of the first two square classes.
+invariants: one operation is settled by its square class `[d] ∈ F×/(F×)²`, and an anticommuting
+pair by the norm / quaternion class `(d, e) ∈ Br(F)[2]`. Note that `(d, e)` **is** determined by
+the pair of full square classes `([d], [e])` (rescaling `d ↦ a² d`, `e ↦ b² e` preserves
+`e = u² − d v²` via `(b u, b v / a)`). What `pair_differs` (`(2, 7)` vs `(2, 3)`) proves is that
+joint realisability is **not** determined by the two individual binary square/non-square indicators
+(whether each operation separately admits a rational port), since `3` and `7` are both non-squares
+yet lie in distinct square classes of `ℚ×/(ℚ×)²`.
 -/
 namespace ObeliskV6.Forms.JointPorts
 

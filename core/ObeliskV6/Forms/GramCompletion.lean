@@ -13,9 +13,11 @@ Suppose only some pairs are certified (here `c₁₂ = a`, `c₂₃ = b`) and th
 `√((1 − a²)(1 − b²))`. `unique_iff`: the completion is unique exactly when
 `(1 − a²)(1 − b²) = 0`; otherwise `ab` and `ab + (1 − a²)(1 − b²)` are both valid.
 
-**2. A unique completion forces the untested pair.** `forced_scalar`: if `a² = 1` (a certified
-pair at the edge), then in a ring with no nonzero square-zero element `U₁ = aU₂`, and
-`U₁U₃ + U₃U₁ = 2ab`: the untested anticommutator is the scalar the completion gives.
+**2. A unique completion forces the untested pair.** `forced_scalar`: if `a² = 1` (first certified
+pair at the edge, central `a`), then in a ring with no nonzero square-zero element `U₁ = aU₂`, and
+`U₁U₃ + U₃U₁ = 2ab`: the untested anticommutator is the scalar the completion gives. (The symmetric
+edge `b² = 1` gives `U₃ = bU₂` and `U₁U₃ + U₃U₁ = 2ab`; e.g. `X, Z, Z` sits in the `b² = 1` branch,
+not `U₁ = aU₂`.)
 
 **3. A non-unique completion leaves it free.** `fair_not_enough`: `U₁ = Z ⊗ I`, `U₂ = X ⊗ I`,
 `U₃ = Z ⊗ Z` have `C₁₂ = C₂₃ = 0` (fair relations, `D = 1`), but `U₁U₃ + U₃U₁ = 2(I ⊗ Z)`, not a

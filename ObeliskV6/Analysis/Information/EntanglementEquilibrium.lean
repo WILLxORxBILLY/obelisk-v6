@@ -15,21 +15,28 @@ Bisognano–Wichmann and Jacobson's entanglement-equilibrium hypothesis as cited
 (`EquilibriumCited`). This is `DRAFT.md` T3(iii): stationarity of the entropy under variations
 gives a field equation.
 
-**1. The vacuum is stationary across every cut** (`vacuum_stationary`). For a Lagrangian `L` of the
-`n`-cell words and any cut `A`, with `k = |A| − dim L_A`: `2k` is the number of independent words of
-`L` crossing the cut (`AreaLawN.area_law_half`); the flat law on `2^k` directions, the reduced state
-of `L`'s joint fixed direction (the standard stabiliser reduction, as in `AreaLawN`, not
-formalised), has entropy `k log 2`; and its first variation vanishes under every perturbation of
-total `0`. This holds in particular for the duality-symmetric vacua of `VacuumWords`.
+**1. The vacuum is stationary on its support across every cut** (`vacuum_stationary`). For a
+Lagrangian `L` of the `n`-cell words and any cut `A`, with `k = |A| − dim L_A`: `2k` is the number
+of independent words of `L` crossing the cut (`AreaLawN.area_law_half`); the flat law on `2^k`
+directions — the reduced state of `L`'s joint fixed direction on its support (the standard
+stabiliser reduction, as in `AreaLawN`, not formalised) — has entropy `k log 2`; and its first
+variation vanishes under every **support-preserving** perturbation of total `0`. (Perturbations that
+move weight off the support of a pure reduced state, e.g. `|00⟩` with `k = 0` perturbed to
+`diag(1 − ε, ε)`, have `dS/dε → +∞` as `ε ↓ 0` and are not stationary; see `FirstLaw`.) This holds
+in particular for the duality-symmetric vacua of `VacuumWords`.
 
 **2. The first law against a generator.** `gibbs_modH`: for `p = e^{−βH}/Z` the modular
 Hamiltonian is `K = βH + log Z`; `first_law_gibbs`: so `δS = β δ⟨H⟩` to first order, with
 `δ⟨H⟩ = Σ q H` the change of the charge of `H`.
 
 **3. Equilibrium (the declared structure).** A *variation of a cut's crossing content* is a
-one-parameter family `ε ↦ (N ε, p + ε q)`: `N ε` the crossing count of the varied cut, with
-derivative `δN` at `0`, and `p + ε q` its reduced law, at a fixed number of cells (the volume, held
-fixed as in Jacobson's argument). The generalised entropy is `S_gen = η N + S(p + ε q)`, with `η`
+one-parameter family `ε ↦ (N ε, p + ε q)`: `N : ℝ → ℝ` is a declared real-valued smooth crossing
+measure with derivative `δN` at `0`, and `p + ε q` is the reduced law, at a fixed number of cells
+(the volume, held fixed as in Jacobson's argument). **Discrete-to-smooth caveat:** an actual
+integer-valued crossing count `N(ε) ∈ ℤ` on a finite cut that is differentiable at `0` is locally
+constant there and therefore has `δN = 0`; bridging the integer count of `AreaLawN` to a
+real-valued differentiable `N` (via coarse-graining, an expectation over cuts, or a continuum limit)
+is open and not proved here. The generalised entropy is `S_gen = η N + S(p + ε q)`, with `η`
 the entropy per crossing word. `sgen_deriv`: its first variation is `η δN + β δ⟨H⟩`;
 `equilibrium_iff`: it is stationary exactly when **`η δN = −β δ⟨H⟩`**.
 * `equilibrium_relation`: under `EquilibriumCited.ModularAtTwoPi` (Bisognano–Wichmann) and
@@ -47,9 +54,12 @@ the entropy per crossing word. `sgen_deriv`: its first variation is `η δN + β
   cut. The `2π` is what lets the cut's shape respond.
 
 **Where the thermal state at `β = 2π` comes from.** Not from the Lagrangian vacuum. A Lagrangian
-(stabiliser) state has a flat entanglement spectrum across every cut (§1), so its inverse
-temperature against any generator is `0` (`flat_rigid`; `FiniteWedge.half_flat`), and no `2π` can
-be read off it. The state of §3 is a separate one: a reduced law `p` that is Gibbs at `2π` against
+(stabiliser) state has a flat entanglement spectrum *on its support* across every cut (§1): for an
+entangled cut (`k ≥ 1`) its inverse temperature on its support against any generator is `0`
+(`flat_rigid`; `FiniteWedge.half_flat`), while for a product cut (`k = 0`, such as `|00⟩`) the
+reduced state is pure (Bloch radius `r = 1`, sitting on the boundary with `β → ∞`); in neither case
+can `β = 2π` be read off it. The state of §3 is a separate one: a reduced law `p` that is Gibbs at
+`2π` against
 the boost generator, which is the hypothesis `EquilibriumCited.ModularAtTwoPi` (Bisognano–Wichmann,
 a continuum statement, cited). On finitely many cells the matching state is the `FiniteWedge` family
 `ψ_p` at `p = e^{2π}/(1 + e^{2π})` (`FiniteWedge.bw_iff`), which is not a stabiliser state
@@ -173,7 +183,7 @@ theorem equilibrium_relation {p H q : ι → ℝ} {η δN : ℝ} {N : ℝ → �
     (hbw : ModularAtTwoPi p H) (hq : ∑ i, q i = 0) (hN : HasDerivAt N δN 0)
     (hmax : MaxVacuumEntanglement (sgen η N p q)) :
     η * δN = -(2 * Real.pi * ∑ i, q i * H i) := by
-  obtain ⟨Z, hZ, hp⟩ := hbw
+  obtain ⟨Z, hZ, _hsum, hp⟩ := hbw
   exact (equilibrium_iff (β := 2 * Real.pi) hZ hp hq hN).1 hmax
 
 /-- With one bit per two crossing words (`η = ½ log 2`): `½ log 2 · δN = −2π δ⟨H⟩`. -/

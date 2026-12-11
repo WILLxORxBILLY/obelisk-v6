@@ -14,6 +14,11 @@ A pair of equal length `r` at angle `θ` obeys
 once it is known to lie on one edge or on the two edges of one vertex. One edge is the chord,
 `r cos(θ/2) ≤ 1/2`. A vertex is no better than the symmetric placement `θ/2`. For holonomy angle
 `θ = 2π/m` this constant is the three-state threshold `a₃(m)` of `MemoryPolygon`.
+
+*Scope note:* the Lean theorems below prove the trigonometric/radial factor inequalities directly
+from the angle parameters `α, φ, θ` and `δ ≤ min(1/2, cos α)`; the geometric reduction from an
+actual centred triangle in the closed unit disk to those angle bounds is prose, not formalised in
+this module.
 -/
 
 namespace ObeliskV6.Analysis.Memory.CentredPair

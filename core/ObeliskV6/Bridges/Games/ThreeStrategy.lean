@@ -14,11 +14,14 @@ the point `x` by the quadratic map `Q_A(x) = x ∘ A x` (`quad`), read modulo `x
 line `x₁ + x₂ + x₃ = 0`, where the mean payoff's normalisation fails.
 * `rest_iff`: at a mix (`Σ x = 1`) the replicator field `x ∘ Ax − (xᵀAx) x` vanishes exactly when
   `x × Q_A(x) = 0` (`Rest`): **the rest points are the fixed points of the quadratic map `Q_A`**,
-  as an agent's ports are the fixed points of a linear one. A quadratic map of the plane has
-  `1 + 2 + 4 = 7` fixed points: the three corners (`corner_rest`), one on each edge (`edge_cubic`:
-  on the edge `x₃ = 0` the condition is the edge game's cubic of `Obelisk.Readings.Games.Cubic`),
-  and one inside (`interior_rest`: `A x` a multiple of `(1, 1, 1)`). For `n = 2` the same count is
-  `1 + 2 = 3`: two ports and one rest point.
+  as an agent's ports are the fixed points of a linear one. Generically over `ℂP²` (Bézout count),
+  a quadratic map of the projective plane has `1 + 2 + 4 = 7` isolated fixed points: the three
+  corners (`corner_rest`), generically one on each edge (`edge_cubic`: on the edge `x₃ = 0` the
+  condition is the edge game's cubic of `Obelisk.Readings.Games.Cubic`), and generically one
+  interior point (`interior_rest`: `A x` a multiple of `(1, 1, 1)`). This is a generic algebraic
+  count, not a universal real-simplex count (e.g. a row-constant game `[[2,2,2],[1,1,1],[0,0,0]]`
+  has only the three pure vertices on the simplex, and the zero game has every state resting). For
+  `n = 2` the generic projective count is `1 + 2 = 3`: two ports and one rest point.
 * `shift_rest`: adding a constant to a column of `A` (`A + 1 cᵀ`) changes no rest point and no
   motion, so every game has a zero-diagonal form.
 

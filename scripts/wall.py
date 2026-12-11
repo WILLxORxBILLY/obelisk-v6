@@ -30,7 +30,58 @@ BLOCK = re.compile(r"/--\ninfo: (.*?)\n-/\n#guard_msgs in\n(#\w+(?: \w+)?) (\S+)
 # Two header forms exist in the guard files: `## Title — `path`` and the older `## `path``.
 SECTION = re.compile(r"/-! ## (?:(.*?) — `(.*?)`|`(.*?)`) -/\n")
 STANDARD = ["propext", "Classical.choice", "Quot.sound"]
-CITED = re.compile(r"ObeliskV6\.(?:Cited\.[\w.]+|Analysis\.Bethe\.NarangPerkins45)")
+# Registry of genuine external assumptions appearing in theorem binders.
+# Plain formal definitions that happen to live under `ObeliskV6.Cited.*` are excluded via
+# `FORMAL_DEFS_IN_CITED` so `WALL.md` never miscounts a definition as an external theorem.
+FORMAL_DEFS_IN_CITED = {
+    "ObeliskV6.Cited.CausalFermion.Lightlike",
+    "ObeliskV6.Cited.CausalFermion.Timelike",
+    "ObeliskV6.Cited.CausalFermion.lagrangian",
+    "ObeliskV6.Cited.DijkgraafWitten.IsSubgroup",
+    "ObeliskV6.Cited.DijkgraafWitten.TrivialOn",
+    "ObeliskV6.Cited.DijkgraafWitten.cgrBeta",
+    "ObeliskV6.Cited.FusionExtensions.IsCocycle",
+    "ObeliskV6.Cited.FusionExtensions.TYGroupData",
+    "ObeliskV6.Cited.FusionTwo.klein",
+    "ObeliskV6.Cited.FusionTwo.klein.Nontrivial",
+    "ObeliskV6.Cited.OkadaTachikawa.LocalAction",
+    "ObeliskV6.Cited.OkadaTachikawa.Zop",
+    "ObeliskV6.Cited.PointedMorita.CocycleQZ",
+    "ObeliskV6.Cited.PointedMorita.TrivialOn",
+    "ObeliskV6.Cited.PointedMorita.cob3",
+    "ObeliskV6.Cited.PointedMorita.cob4",
+    "ObeliskV6.Cited.QuaternionEmbedding.classSign",
+    "ObeliskV6.Cited.QuaternionEmbedding.obstruction",
+    "ObeliskV6.Cited.QuaternionEmbedding.residueSign",
+}
+
+EXTERNAL_KIND = {
+    # External conjectures (unproved in the literature)
+    "ObeliskV6.Cited.PointedMorita.CentreDetectsMorita": "conjecture",
+    # External computer-assisted numerical certificates (not kernel-checked)
+    "ObeliskV6.Analysis.Memory.DesignGap.CentralEnvelope": "certificate",
+    "ObeliskV6.Analysis.Memory.DesignGap.ExteriorBank": "certificate",
+    "ObeliskV6.Analysis.Memory.ReversibleArchitecture.GateClassification": "certificate",
+    # External literature facts / hypotheses outside `core/ObeliskV6/Cited/`
+    "ObeliskV6.Analysis.Bethe.NarangPerkins45": "cited",
+    "ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement": "cited",
+    "ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi": "cited",
+    "ObeliskV6.Analysis.Information.EquilibriumCited.PointwiseClausius": "cited",
+    "ObeliskV6.Analysis.Memory.SpiralCited.GeneratorSector": "cited",
+    "ObeliskV6.Forms.GodelBridge.RobinsonHard": "cited",
+}
+
+EXTERNAL_PAT = re.compile(
+    r"ObeliskV6\.(?:"
+    r"Cited\.[\w.]+"
+    r"|Analysis\.Bethe\.NarangPerkins45"
+    r"|Analysis\.Information\.EquilibriumCited\.[\w.]+"
+    r"|Analysis\.Memory\.SpiralCited\.[\w.]+"
+    r"|Analysis\.Memory\.DesignGap\.(?:CentralEnvelope|ExteriorBank)"
+    r"|Analysis\.Memory\.ReversibleArchitecture\.GateClassification"
+    r"|Forms\.GodelBridge\.RobinsonHard"
+    r")"
+)
 
 
 def root_order(lib: str):
@@ -82,14 +133,35 @@ def read_file(f: pathlib.Path, layer: str):
     return out
 
 
-def cited_hypotheses(statement: str):
-    """Cited facts inside a binder (bracket depth > 0): hypotheses, not the conclusion."""
+def external_hypotheses(statement: str):
+    """External assumptions inside a binder (bracket depth > 0), split by kind:
+    `(cited, conjectures, certificates)`. Plain formal definitions under `Cited.*` are ignored."""
     depth, at = 0, {}
     for i, ch in enumerate(statement):
         at[i] = depth
         depth += ch in "([{"
         depth -= ch in ")]}"
-    return sorted({m.group(0) for m in CITED.finditer(statement) if at[m.start()] > 0})
+    cited, conj, cert = set(), set(), set()
+    for m in EXTERNAL_PAT.finditer(statement):
+        if at[m.start()] <= 0:
+            continue
+        sym = m.group(0)
+        if sym in FORMAL_DEFS_IN_CITED:
+            continue
+        kind = EXTERNAL_KIND.get(sym, "cited")
+        if kind == "conjecture":
+            conj.add(sym)
+        elif kind == "certificate":
+            cert.add(sym)
+        else:
+            cited.add(sym)
+    return sorted(cited), sorted(conj), sorted(cert)
+
+
+def cited_hypotheses(statement: str):
+    """Backwards-compatible helper: all external binder hypotheses (cited, conjectures, certificates)."""
+    c, j, k = external_hypotheses(statement)
+    return sorted(set(c) | set(j) | set(k))
 
 
 PARTS = [
@@ -116,8 +188,8 @@ def part(layer: str, path: str, name: str) -> int:
 def listing(groups, part_of, cited_layer=None):
     """The body and the counts for a run of guard files. `groups` is [(heading, sections)];
     `part_of(heading, path, name)` gives the index a theorem is counted under.
-    Returns (body, n_def, n_thm, n_cond, {index: count}, bad, repeats)."""
-    body, n_def, n_thm, n_cond, bad = [], 0, 0, 0, []
+    Returns (body, n_def, n_thm, (n_cited, n_conj, n_cert), {index: count}, bad, repeats)."""
+    body, n_def, n_thm, n_cited, n_conj, n_cert, bad = [], 0, 0, 0, 0, 0, []
     by_part = {}
     # Some modules are guarded twice (an older block and a later whole-module block). Every block
     # is checked by the build, but a name is listed and counted here once, at its first entry.
@@ -153,13 +225,20 @@ def listing(groups, part_of, cited_layer=None):
                 extra = [a for a in axioms if a not in STANDARD]
                 if extra:
                     bad.append(f"{name}: axiom outside the standard three: {extra}")
-                cited = cited_hypotheses(statement)
+                cited, conj, cert = external_hypotheses(statement)
                 note = "axioms: " + (", ".join(axioms) if axioms else "none")
-                if cited and layer != cited_layer:
-                    n_cond += 1
-                    note += "; **takes a cited hypothesis**: " + ", ".join(f"`{c}`" for c in cited)
+                if layer != cited_layer:
+                    if cited:
+                        n_cited += 1
+                        note += "; **takes a cited hypothesis**: " + ", ".join(f"`{c}`" for c in cited)
+                    if conj:
+                        n_conj += 1
+                        note += "; **takes an external conjecture**: " + ", ".join(f"`{c}`" for c in conj)
+                    if cert:
+                        n_cert += 1
+                        note += "; **takes an external certificate**: " + ", ".join(f"`{c}`" for c in cert)
                 body.append(f"- `{name}` ({note})\n\n  ```lean\n  " + statement.replace("\n", "\n  ") + "\n  ```\n")
-    return body, n_def, n_thm, n_cond, by_part, bad, repeats
+    return body, n_def, n_thm, (n_cited, n_conj, n_cert), by_part, bad, repeats
 
 
 def render_archive():
@@ -189,7 +268,7 @@ def render_archive():
 
 def render():
     groups = [(layer, read(layer)) for layer in [PRIM] + [name for name, _ in LAYERS]]
-    body, n_def, n_thm, n_cond, by_part, bad, repeats = listing(groups, part, cited_layer="Cited")
+    body, n_def, n_thm, (n_cited, n_conj, n_cert), by_part, bad, repeats = listing(groups, part, cited_layer="Cited")
     archive_text, archive_by_part, archive_bad, archive_repeats = render_archive()
     bad, repeats = bad + archive_bad, repeats + archive_repeats
     n_archive = sum(archive_by_part.values())
@@ -202,12 +281,15 @@ def render():
         f"`{config.LOCKED_FILE}`. The parts after it build the sandwich side, the emergent cone",
         "and the joins between them. `Obelisk` and the layers before `Analysis` are the core",
         f"package (`{config.CORE_DIR}/`), which builds with Lean core alone.",
-        "A theorem marked **takes a cited hypothesis** is proved from a fact taken",
-        f"from a paper (`{config.layer_paths('Cited')[1]}/`); that fact is in its statement and is not proved here.",
+        "Theorems taking external assumptions in their binders are tagged by kind: **cited hypothesis**",
+        f"(a literature fact declared as a `Prop`, never an axiom), **external conjecture**, or",
+        "**external certificate** (a computer-assisted bound not checked in the Lean kernel).",
+        "Plain formal definitions living under `Cited/` are excluded from those counts.",
         "What is next to build is in `OPEN.md`, not here. The dependency smoke test",
         "(`test/Smoke/`) is not a result and is not listed.\n",
-        f"Totals: {n_thm} theorems, {n_def} definitions locked, {n_cond} theorem(s) that take a cited "
-        "hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.\n",
+        f"Totals: {n_thm} theorems, {n_def} definitions locked; {n_cited} theorem(s) take a cited "
+        f"hypothesis, {n_conj} take an external conjecture, and {n_cert} take an external numerical "
+        "certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.\n",
         f"The Lean of earlier versions is kept checked as an archive in `{config.ARCHIVE_DIR}/`, its "
         "own Lake package,",
         "checked separately from the live build (weekly, and when it changes). Its "

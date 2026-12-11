@@ -4,17 +4,22 @@ import Mathlib
 # The causal action is a collision-entropy deficit, and at spin dimension one it reads the
 # commutator of two dualities
 
-Mathlib. A reading: it takes Finster's causal Lagrangian as given data on eigenvalue moduli,
-`L = Σ |λᵢ|² − (Σ |λᵢ|)² / N` over `N = 2n` eigenvalues of a product `xy` (spin dimension `n`),
-with spectral weight `W = Σ |λᵢ|` (F. Finster, *The Continuum Limit of Causal Fermion Systems*,
-Fundam. Theor. Phys. 186, Springer 2016, §1.1). Here the moduli are a vector `a : ι → ℝ`, `a ≥ 0`,
-with `N = card ι`.
+Mathlib. A reading: it takes the spectral-variance functional proportional to Finster's causal
+Lagrangian on eigenvalue moduli, `L = Σ |λᵢ|² − (Σ |λᵢ|)² / N` over `N = 2n` eigenvalues of a
+product `xy` (spin dimension `n`), with spectral weight `W = Σ |λᵢ|` (F. Finster, *The Continuum
+Limit of Causal Fermion Systems*, Fundam. Theor. Phys. 186, Springer 2016, §1.1; Finster's own
+normalisation carries a conventional prefactor `1/(4n)` = `1/(2N)` relative to `L` here). Here the
+moduli are a vector `a : ι → ℝ`, `a ≥ 0`, with `N = card ι`. (In the two-duality section below,
+`A, B` are general real `2×2` traceless involutions `A² = B² = I`, which need not be symmetric.)
 
 **The action is a collision deficit, at every `N`.**
-* `action_div`: with `p = a / W` the spectral weights, `L / W² = Σ pᵢ² − 1/N`, and
-  `Σ pᵢ² = 2^{−H₂(p)}` (`collision_eq`), so `L / W² = 2^{−H₂(p)} − 1/N`.
-* `two_mul_action`: `2N·L = Σᵢ Σⱼ (aᵢ − aⱼ)²`; hence `action_nonneg` and `action_eq_zero_iff`:
-  `L = 0` exactly when all moduli are equal, i.e. `H₂(p) = log₂ N`. At `N = 2` (`n = 1`): one bit.
+* `action_div`: for `a ≥ 0` with `W > 0`, letting `p = a / W` be the normalised spectral weights,
+  `L / W² = Σ pᵢ² − 1/N`, and `Σ pᵢ² = 2^{−H₂(p)}` (`collision_eq`), so
+  `L / W² = 2^{−H₂(p)} − 1/N`. (When all moduli vanish, `W = 0` and there is no normalised spectral
+  probability law.)
+* `two_mul_action`: `2N·L = Σᵢ Σⱼ (aᵢ − aⱼ)²`; hence for nonempty `ι`, `action_nonneg` and
+  `action_eq_zero_iff`: `L = 0` exactly when all moduli are equal, i.e. `H₂(p) = log₂ N` when
+  `W > 0`. At `N = 2` (`n = 1`): one bit.
 
 **Two moduli.** `action_two`: `L = (a − b)²/2`; `action_two_div`: `L/W² = C − ½` with
 `C = p₊² + p₋²`. So at spin dimension one, `L > 0` exactly when the collision entropy of the
@@ -33,7 +38,8 @@ dualities are such, `Forms.HarmonicQuadruple`), `g = tr(AB)/2`.
   action is `0`.
 So `L(A, B) = ½ max(q, 0)` with `[A, B]² = q I`: the causal action is positive exactly when the
 commutator of the two dualities squares to a positive multiple of `I` (two real distinct eigenlines
-of `AB`), and zero when it squares to zero (a shared port, `Forms.SharedPort`) or to a negative.
+of `AB`), and zero when `q ≤ 0` (which includes commuting pairs `[A, B] = 0`, non-commuting pairs
+sharing a single port `Forms.SharedPort`, and elliptic pairs `q < 0`).
 * `odds_hyperbolic`: the spectral law of `AB` has odds `|λ₊|/|λ₋| = λ₊²`, the multiplier of the
   composite on the line; with `λ₊ = e^{d}` (`cosh d = |g|`), `L/W² = ½ tanh² d`.
 -/

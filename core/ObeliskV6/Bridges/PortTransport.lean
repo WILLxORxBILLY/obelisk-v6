@@ -15,10 +15,14 @@ map `transport x s y` that
 * keeps the bracket, `[g v, g w] = [v, w]`, so it has determinant `1` (`transport_bracket`).
 `transport_forced`: these three conditions fix the multiple, `g x = ([x, s]/[y, s]) y`, so they fix
 the map. **The stated choice** is the first condition: the shared port is kept as a *vector*, not
-only as a line. Keeping only the line leaves one scale per link, `s ↦ μ s`, `x ↦ ([x,s]/(μ[y,s])) y`:
-the calibration `s` of `Obelisk.Readings.Dynamics.FrameHolonomy` (`t ↦ t + log μ²` in its
-logarithmic chart). That freedom is a gauge choice per link; the holonomies below are computed with
-it fixed at `μ = 1`.
+only as a projective line. Keeping only the projective line leaves one scale `μ` per link,
+`s ↦ μ s`, `x ↦ ([x,s]/(μ[y,s])) y` (related to the calibration `s` of
+`Obelisk.Readings.Dynamics.FrameHolonomy`). **Important caveat:** independent per-link scales `μᵢ`
+are **not** in general a gauge transformation — around a star sharing `s`, scaling the links by
+`μ₁, …, μₖ` multiplies `s` by `∏ μᵢ` (e.g. `μ₁ = 2, μ₂ = μ₃ = 1` gives `H s = 2 s`, breaking
+`star_flat`), and similarly shifts even-cycle traces. The holonomies below are computed with the
+vector-preserving choice `μ = 1` on every link (whereas odd-cycle `H² = −1` survives arbitrary
+nonzero link scales; see `Bridges.TransportScale`).
 
 **Curvature as holonomy.** Around a loop of cells, the holonomy is the composite of the transports.
 * `transport_trans`, `transport_self`: along cells that all share one port `s`, transports compose,

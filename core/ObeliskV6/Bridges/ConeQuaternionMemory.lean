@@ -11,8 +11,12 @@ the cone's `Q₈` are the word matrices `tX`, `tZ`, `tXZ`) to `Bridges.MemoryHol
 `Bridges.ChannelMemory` (`𝓘 = 4/d²` for two channel signs, and the three-cell Gram
 determinant).
 
-**The stated choice:** the pair of dualities named by `i` and `j` of the boundary group `G` is
-the pair of their word matrices `tX` and `tZ` (`ConeBoundaryGroup.reflections_are_words`).
+**The stated choice (projective correspondence through `K`, not a `Q₈ → D₈` group homomorphism):**
+the pair of involutive dualities associated to the Klein classes of `i` and `j` of the boundary
+group `G` is the pair of word matrices `tX` and `tZ` (`ConeBoundaryGroup.reflections_are_words`).
+Because `tX² = tZ² = +I` (generating `D₈`) while `i² = j² = −1` in `Q₈`, this is a projective
+correspondence agreeing on commutators (`−I` vs `−1`) and the Klein quotient `K`, not a group
+homomorphism carrying generator squares or group cohomology across the two extensions.
 
 **Proved.**
 * `loop_is_k`: `tX · tZ = tXZ`, and `i j = k` in `G`: the holonomy of the loop of the two

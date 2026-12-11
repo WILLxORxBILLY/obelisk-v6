@@ -11,13 +11,21 @@ Lean core only. Uses plus, minus, times and order; no distance, angle or measure
 of length, measured from `A`. Rescaling about `A` is `contract c` (`Obelisk/Contraction.lean`):
 depth and radius both multiplied by `c`. What follows is proved.
 
-**1. A boundary that no rescaling toward `A` can tell apart from itself is conical.**
-A boundary in one meridian is given as radius `φ d` at depth `d` below `A`.
-* `contraction_invariant_is_cone`: if `contract c` maps the boundary into itself for every
-  `0 < c ≤ 1`, then `φ d = φ 1 · d` for every depth `0 < d ≤ 1`. A straight ray from `A`.
+**1. A single-meridian boundary invariant under common dilation about `A` is a straight ray.**
+A boundary in one meridian is given as a single-valued radius `φ d` at depth `d` below a
+distinguished point `A`.
+* `contraction_invariant_is_cone`: if `contract c` (common scalar dilation of radius and depth
+  about `A`) maps the meridian into itself for every `0 < c ≤ 1`, then `φ d = φ 1 · d` for every
+  depth `0 < d ≤ 1`: a straight ray from `A` in that meridian.
 * `contraction_invariant_at_A`: at `d = 0` (the point `A` itself) the rescalings fix nothing
   unless some `0 < c < 1` exists; when one does, `φ 0 = 0`.
 * `cone_is_contraction_invariant`: conversely, every ray `φ d = m · d` is invariant.
+
+*Scope note:* this theorem establishes a homogeneous meridional profile (`φ_θ(d) = m(θ) · d`)
+under four explicit inputs (a single-valued radial graph, a distinguished point `A`, a common
+scalar dilation of radius and depth, and exact invariance under it). It does **not** force `m(θ)`
+to be constant across meridians `θ`, nor does it derive a circular 3D cone from the bare existence
+of two fields and a boundary alone (`Primitives.lean` already fixes `r = 1 − h`).
 
 **2. The slope is a choice of unit.** Change the unit of radius by `k` (`m · k = 1`):
 * `unitChange_cell`: the cells of the slope-`m` boundary are exactly the cells of the locked file

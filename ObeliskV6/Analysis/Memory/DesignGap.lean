@@ -18,9 +18,11 @@ of BM-010 is proved here, with only two computer-assisted inputs taken as named 
   `ε* − dist(a, c/a, 1/2) ≥ (a − a*)²/50000`, from the central envelope near `a*` and the exterior
   bank elsewhere, with the comparison `ε*_lo − Bext > max{(a*_hi − 0.57735)², (1 − a*_lo)²}/50000`
   checked by `norm_num` (margin about `2.15 × 10⁻⁷`, as `engine/memory/check.py` also finds).
-* `design_gap`: **inequality (1)** for every design in the domain: the boundary points
-  `(L, c/L)` and `(U, c/U)`, `L = max(a, c)`, `U = min(1, c/b)`, dominate `(a, b)`; monotonicity and
-  response scaling (`BoundaryMemory.dist_scale`) move the slice bound to `(a, b, λ)`.
+* `design_gap`: **inequality (1)** for every design in the restricted domain `ab ≤ 1/√3`,
+  `0 < λ ≤ 1/2`: the boundary points `(L, c/L)` and `(U, c/U)`, `L = max(a, c)`, `U = min(1, c/b)`,
+  dominate `(a, b)`; monotonicity and response scaling (`BoundaryMemory.dist_scale`) move the slice
+  bound to `(a, b, λ)`. (Unrestricted optimisation over all `0 < a, b ≤ 1` is false: at
+  `(a, b, λ) = (1, 1, 1/2)`, `d ≥ (5 − √19)/24 ≈ 0.0267 > ε* ≈ 0.00486`.)
 * `designOptimum_of_certificates`: `BoundaryMemory.DesignOptimum` follows from the peak value
   `dist(a*, b*, 1/2) = ε*`, the two envelopes and the isolating intervals.
 

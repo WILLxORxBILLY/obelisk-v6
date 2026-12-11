@@ -10,19 +10,25 @@ element of a cut to scale as `f⁻²`. With that, entanglement equilibrium along
 gives the **nonlinear** null–null Einstein equation in this sector, and the generalised entropy is
 known exactly at second order.
 
-**1. Raychaudhuri for a conformal factor** (`area_second_variation`). Along a null line, with
-`A(λ) = f(λ)⁻²` and a stationary cut (`f'(0) = 0`, zero expansion): `A''(0) = −2 f''(0)/f(0)³`, so
-`A''/A = −2 f''/f = −R_kk` with `R_kk = 2 (k·∂)² f / f` for `g = η/f²` (`NullVacuum`'s header; that
-formula for the Ricci tensor of a conformally flat metric is classical and used, not proved, here).
-This is the Raychaudhuri equation at zero expansion and shear, exact (not linearised) in this sector.
+**1. Second variation of a conformal area factor** (`area_second_variation`). Along a null line
+parameterised by the **flat** coordinate `λ` of `η`, with `A(λ) = f(λ)⁻²` and a stationary point
+(`f'(0) = 0`): `A''(0) = −2 f''(0)/f(0)³`, so `A''(0)/A(0) = −2 f''(0)/f(0)`. In four dimensions,
+for `g = η/f²` (`f = e^{−ω}`), the classical conformal Ricci formula gives
+`R_ab k^a k^b = 2 (k·∂)² f / f` (used, not proved, here; see `NullVacuum`'s header). Note on
+parameterisation: `λ` is the flat parameter of `η`, **not** an affine parameter `s` of `g = f⁻² η`
+(which satisfies `ds/dλ = f⁻²`, so `d/ds = f² d/dλ`); at a stationary point `f'(0) = 0`, the second
+derivatives agree up to the constant factor `f(0)⁴`, i.e. `d²A/ds² = f(0)⁴ d²A/dλ²`, while
+`T_ab (dx^a/ds)(dx^b/ds) = f(0)⁴ T_ab k^a k^b`, so the factor `f(0)⁴` cancels on both sides of the
+pointwise Clausius relation below.
 
 **2. Equilibrium on every null direction gives the nonlinear null equation**
-(`nonlinear_null_equation`). Jacobson's Clausius relation along a null generator, in its pointwise
-form `−η A'' = (2π/ħ) T_kk A` (`EquilibriumCited`-style hypothesis `clausius`: the entropy change
-`η δA` balances the boost energy flux `2π/ħ · T_kk` at `β = 2π`; Jacobson, Phys. Rev. Lett. 75 (1995)
-1260), turns with §1 into `f'' = (π/(ħη)) T_kk f`. With `η = 1/(4Għ)` this is **`f'' = 4πG T_kk f`**,
-`NullVacuum`'s equation, which is the exact null–null Einstein equation `R_kk = 8πG T_kk` for
-`g = η/f²`. Nothing is linearised: `f` enters exactly.
+(`nonlinear_null_equation`). Jacobson's pointwise Clausius relation along a stationary null
+generator (`EquilibriumCited.PointwiseClausius`: `−η A'' = (2π/ħ) T_kk A`, Jacobson, Phys. Rev.
+Lett. 75 (1995) 1260, taken as a cited hypothesis), turns with §1 into `f'' = (π/(ħη)) T_kk f`.
+With `η = 1/(4Għ)` (`einstein_null`, algebraic substitution of `η`), this is
+**`f'' = 4πG T_kk f`**, matching `NullVacuum`'s equation (`R_kk = 8πG T_kk` for `g = η/f²`). Nothing
+is linearised in `f`, though the geometric identifications (conformal Ricci formula and Clausius
+relation) are cited rather than derived inside Lean.
 
 **3. From null–null to the tensor equation.** `NullVacuum.null_forces_eta` proves the algebraic half:
 a symmetric form vanishing on the null cone is a multiple of `η`, so `R_ab − 8πG T_ab = Φ g_ab` at
@@ -78,11 +84,12 @@ theorem area_second_variation {f f' : ℝ → ℝ} {f2 : ℝ} (hpos : ∀ t, 0 <
 /-! ## 2. Equilibrium on every null direction gives the nonlinear null equation -/
 
 /-- **The nonlinear null equation.** From `A = f⁻²`, `A''(0) = −2 f''(0)/f(0)³` and Jacobson's
-pointwise Clausius relation `−η A'' = (2π/ħ) T A`: `f'' = (π/(ħη)) T f`. -/
+pointwise Clausius relation (`EquilibriumCited.PointwiseClausius`): `f'' = (π/(ħη)) T f`. -/
 theorem nonlinear_null_equation {f0 f2 A0 A2 η ħ T : ℝ} (hf0 : 0 < f0) (hη : η ≠ 0) (hħ : ħ ≠ 0)
     (hA0 : A0 = (f0⁻¹) ^ 2) (hA2 : A2 = -2 * f2 / f0 ^ 3)
-    (clausius : -η * A2 = 2 * π / ħ * T * A0) :
+    (clausius : ObeliskV6.Analysis.Information.EquilibriumCited.PointwiseClausius A0 A2 η ħ T) :
     f2 = π / (ħ * η) * T * f0 := by
+  unfold ObeliskV6.Analysis.Information.EquilibriumCited.PointwiseClausius at clausius
   rw [hA0, hA2] at clausius
   have hf : f0 ≠ 0 := hf0.ne'
   field_simp at clausius ⊢
@@ -97,20 +104,26 @@ theorem einstein_null {f0 f2 G ħ T : ℝ} (hG : G ≠ 0) (hħ : ħ ≠ 0)
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The generalised entropy to all orders:** `ΔS_gen = η ΔN + Δ⟨K⟩ − D(σ ‖ p)`. -/
+/-- **The generalised entropy to all orders:** for any perturbed law `σ` of the same total
+(`∑ σ = ∑ p`), `ΔS_gen = η ΔN + Δ⟨K⟩ − D(σ ‖ p)` with `D(σ ‖ p) ≥ 0`. -/
 theorem sgen_second_order {p σ : ι → ℝ} (hp : ∀ i, 0 < p i) (hσ : ∀ i, 0 ≤ σ i)
-    (η N0 N1 : ℝ) :
+    (htot : ∑ i, σ i = ∑ i, p i) (η N0 N1 : ℝ) :
     (η * N1 + ent σ) - (η * N0 + ent p) =
-      η * (N1 - N0) + (energy p σ - energy p p) - relEnt σ p := by
+      η * (N1 - N0) + (energy p σ - energy p p) - relEnt σ p ∧
+      0 ≤ relEnt σ p := by
   have h := first_law_exact hp hσ
-  linarith
+  have hnn := relEnt_nonneg hσ (fun i => (hp i).le) (fun i _ => hp i) htot
+  exact ⟨by linarith, hnn⟩
 
 /-- **When the linear balance holds, the vacuum is a maximum exactly when the second-order area
-term does not exceed the relative entropy.** -/
+term does not exceed the (nonnegative) relative entropy.** -/
 theorem sgen_max_iff {p σ : ι → ℝ} (hp : ∀ i, 0 < p i) (hσ : ∀ i, 0 ≤ σ i)
-    (η N0 N1 N2 : ℝ) (hbal : η * (N1 - N0 - N2) + (energy p σ - energy p p) = 0) :
-    (η * N1 + ent σ) - (η * N0 + ent p) ≤ 0 ↔ η * N2 ≤ relEnt σ p := by
-  rw [sgen_second_order hp hσ]
+    (htot : ∑ i, σ i = ∑ i, p i) (η N0 N1 N2 : ℝ)
+    (hbal : η * (N1 - N0 - N2) + (energy p σ - energy p p) = 0) :
+    ((η * N1 + ent σ) - (η * N0 + ent p) ≤ 0 ↔ η * N2 ≤ relEnt σ p) ∧ 0 ≤ relEnt σ p := by
+  obtain ⟨heq, hnn⟩ := sgen_second_order hp hσ htot η N0 N1
+  refine ⟨?_, hnn⟩
+  rw [heq]
   constructor <;> intro h <;> linarith
 
 end ObeliskV6.Analysis.NonlinearEquilibrium

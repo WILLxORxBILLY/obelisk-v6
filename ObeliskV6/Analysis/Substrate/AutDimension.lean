@@ -14,6 +14,9 @@ Main theorems proved here (Mathlib-enabled in `ObeliskV6/Analysis/`, standard 3 
 2. `finrank_traceKer_eq_two_of_autOne_nontrivial_abelian` and
    `finrank_eq_three_of_autOne_nontrivial_abelian`: if `E` is finite-dimensional, `FormallyReal J`,
    and `Aut₁(J)` is nontrivial and abelian, then `dim(ker τ) = 2` and `dim E = 3`.
+   *Scope note:* assuming `Aut₁(J)` is **abelian** selects `SO(2)` (the 2D real rebit disk,
+   `dim E = 3`, jointly witnessed in `OperationalWitness.disk_reconstructs_with_autOne`) and
+   excludes the 3D complex qubit Bloch ball (`dim(ker τ) = 3`, `dim E = 4`, non-abelian `SO(3)`).
 3. `trace_leftMul`: for finite-dimensional `E`, `LinearMap.trace ℝ E (leftMul J x) = dim E · τ(x)`.
 4. `SubspaceQuadraticLaw.toQuadraticLaw` and `SubspaceQuadraticLaw.trace_eq_normalized_leftMul_trace`:
    from the pure subspace condition `∀ x, ∃ a b : ℝ, x² = a • x + b • e` with `e ≠ 0` alone (no

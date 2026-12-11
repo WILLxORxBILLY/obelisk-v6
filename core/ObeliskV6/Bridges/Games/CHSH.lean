@@ -151,7 +151,10 @@ theorem tsirelson_bell (u0 u1 v0 v1 : Rat × Rat) (hu0 : dot u0 u0 = 1) (hu1 : d
   rw [hu0] at cs1; rw [hu1] at cs2
   grind
 
-/-- **The optimum is two anticommuting pairs.** -/
+/-- **The optimum is two anticommuting pairs (vacuous over `ℚ`).** Note: the hypothesis `S² = 8`
+has no solution in `ℚ` (`CHSHDefect.optimum_hyp_empty`), because `√8 ∉ ℚ`; see
+`CHSHDefect.optimum_at_eight` (rational optimum with Bob's vectors of square `2`) and
+`Analysis.Games.Rigidity.square_rigid` / `chsh_rigid` (over `ℝ`). -/
 theorem optimum_anticommute (u0 u1 v0 v1 : Rat × Rat) (hu0 : dot u0 u0 = 1) (hu1 : dot u1 u1 = 1)
     (hv0 : dot v0 v0 = 1) (hv1 : dot v1 v1 = 1)
     (heq : (dot u0 (v0.1 + v1.1, v0.2 + v1.2) + dot u1 (v0.1 - v1.1, v0.2 - v1.2)) *

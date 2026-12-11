@@ -10,12 +10,14 @@ lines. **Exchange** `F` swaps the two points. **Conjugation** `c` conjugates bot
 commute and generate `K = ℤ/2 × ℤ/2`. Where the two points coincide (the diagonal) the
 configuration meets the cone.
 
-**1. The ordering sign.** On a pair `(u, v)` with `u ≠ v`, conjugation either fixes the ordered
-pair (both points real: `real_pair_fixed`) or exchanges it (a conjugate pair `(u, ū)`:
-`conj_pair_swapped`; conversely `fixed_iff_real`, `swapped_iff_conj`). Which one happens is read off the discriminant of the monic quadratic with
-those roots: positive for a distinct real pair (`real_pair_disc`), negative for a non-real
-conjugate pair (`conj_pair_disc`). So the exterior of the cone is the real-pair side and the
-interior is the conjugate-pair side.
+**1. The ordering sign.** On a conjugation-invariant unordered pair `{u, v}` with `u ≠ v` (the
+roots of a real quadratic), conjugation either fixes the ordered pair (both points real:
+`real_pair_fixed`) or exchanges it (a conjugate pair `(u, ū)`: `conj_pair_swapped`; conversely
+`fixed_iff_real`, `swapped_iff_conj`). (On an arbitrary ordered complex pair, conjugation need do
+neither, e.g. `(i, 2i) ↦ (−i, −2i)`.) Which one happens is read off the discriminant of the monic
+quadratic with those roots: positive for a distinct real pair (`real_pair_disc`), negative for a
+non-real conjugate pair (`conj_pair_disc`). So the exterior of the cone is the real-pair side and
+the interior is the conjugate-pair side.
 The ordering line is the sign line of the ordered double cover, on which `F` acts by `−1`. On it,
 conjugation acts at a point it fixes by the character of the element of `K` that fixes the ordered
 pair: `c` outside and `cF` inside. A character `χ` of `K` with `χ(F) = −1` is fixed up to

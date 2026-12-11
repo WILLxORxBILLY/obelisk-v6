@@ -22,10 +22,17 @@ the encoding of `QuaternionClass.Q`, where `i` is `1`, `j` is `2` and `k = ij` i
 * `cone_q8_hom`: the same map, read through `ι` and `gmul`, is a homomorphism into `G`.
 * `cone_lift_reads`, `lift_compatible`: `toQ` is the reading of `RefinementTable.coneLift` as a
   quaternion, and that reading preserves the product.
-* `reflections_are_words`: the lifts of `X`, `Z`, `XZ` are `i`, `j`, `k`, and the integer
+* `reflections_are_words`: the lifts of `X`, `Z`, `XZ` in `Q₈` are `i`, `j`, `k`, and the integer
   matrices of those words are the traceless elements `tX`, `tZ`, `tXZ`.
 * `characters_on_reflections`: the abelianization of those three lifts is `(1,0,0)`, `(0,1,0)`,
   `(1,1,0)`, and the squares of the three traceless words are `+1`, `+1`, `−1`.
+* **Group-law distinction (`Q₈` vs `D₈`):** the traceless word matrices `tX, tZ` satisfy
+  `tX² = tZ² = +I` and generate the dihedral group `D₈`, whereas `i, j ∈ Q₈` satisfy
+  `i² = j² = −1`. Thus `Q₈` and `D₈` are inequivalent central extensions of the Klein four-group
+  `K`: the correspondence `(i, j, k) ↔ (tX, tZ, tXZ)` matches their **commutators** (`−1` / `−I`)
+  and their projective images in `K`, and is **not** a group homomorphism `Q₈ → D₈`. (Multiplying
+  by `√(−1)` yields anti-Hermitian `iX, iZ` with `(iX)² = (iZ)² = −I`, which are no longer
+  self-adjoint involutions.)
 * `q8_invariant_characters`: the four characters of `G` that ignore the nappe, read on a cone
   element `(s, a)`, are the bits `p a₂ + q a₁`.
 

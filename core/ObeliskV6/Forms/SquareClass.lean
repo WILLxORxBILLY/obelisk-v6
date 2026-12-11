@@ -15,8 +15,10 @@ with **no order**: only the field operations and the distinction *square / not a
   argument: at a port, `sq A` is the square of `(c u − a w)/w`.
 * **`port_iff_square`: `A` has a port exactly when `sq A` is a square in `F`.** Interior (no port)
   is *not a square*; boundary is *zero*; exterior with ports is *a nonzero square*.
-* `J_port_iff`: the quarter turn `J` (`J² = −1`) has a port exactly when `−1` is a square in `F`.
-  So "there is an interior" is the field-intrinsic condition "`−1` is not a square".
+* `J_port_iff`: the specific quarter turn `J` (`J² = −1`) has a port exactly when `−1` is a square
+  in `F`. More generally, a port-free traceless element exists in `F` iff `F×/(F×)² ≠ {1}` (not
+  only when `−1` is a non-square: e.g. over `ℚ(i)`, `−1 = i²` is a square, yet `A = [[0, i], [1, 0]]`
+  has `A² = i I` and no port because `i` is not a square in `ℚ(i)`; see `Forms.NoRationalPort`).
 * **`escape_iff_not_square`: the diagonal argument of `Diagonal` holds over `F`**: `A` defeats every
   self-description of directions exactly when `sq A` is not a square.
 * **Order is the special case** (`rat_negative_not_square`, `rat_instance`): in `ℚ` a negative

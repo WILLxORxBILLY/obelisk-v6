@@ -27,10 +27,13 @@ rapidity `ℓ/2` carrying `ω` to `ρ`; and `β` is measured against `H = −Z/2
 The equality is a matching of these standard conventions, not an extra fact. Along any direction
 the same holds (`BoostTemperature.state_any_direction`, `modular_any_direction`).
 
-**Where the thermal state comes from.** `ρ` here is any qubit state: in the applications it is
-one cell's reduced state of a non-stabiliser pair, the `ψ_p` family of `FiniteWedge`. It is not the
-Lagrangian vacuum on the cells: a pure stabiliser state has a flat entanglement spectrum, so its
-cell has `r = 0` and `β = 0` (`CutBits`, `Bridges.Information.AreaLaw.cell_purity`).
+**Where the thermal state comes from.** `ρ` here is any interior qubit state (`0 ≤ r < 1`): in the
+applications it is one cell's reduced state of a non-stabiliser pair, the `ψ_p` family of
+`FiniteWedge`. It is not the Lagrangian vacuum on the cells: a pure stabiliser state has a flat
+entanglement spectrum *on its support* (`CutBits`, `Bridges.Information.AreaLaw.cell_purity`),
+splitting into two cases — the 6 entangled subgroups give maximally mixed single-cell reductions
+(`r = 0`, `β = 0`), while the 9 product subgroups (such as `|00⟩`) give pure single-cell
+reductions (`r = 1`, sitting on the boundary `det = 0`, outside `0 ≤ r < 1`, with `β → +∞`).
 
 **Finite exactly inside.**
 * `to_boundary`: as `r → 1` from below, the common quantity tends to `+∞`.
