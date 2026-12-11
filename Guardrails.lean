@@ -196,7 +196,6 @@ import Guardrails.ObeliskV6.Analysis.Memory.BoundaryMemory
 import Guardrails.ObeliskV6.Analysis.Memory.CommonMemory
 import Guardrails.ObeliskV6.Analysis.Memory.CommonMemorySuff
 import Guardrails.ObeliskV6.Analysis.Memory.DesignGap
-import Guardrails.ObeliskV6.Analysis.Memory.HadamardStates
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorBank1a
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorBank1b
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorBank1c
@@ -204,9 +203,11 @@ import Guardrails.ObeliskV6.Analysis.Memory.ExteriorBank2a
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorBank2b
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorBank2c
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorBank2d
+import Guardrails.ObeliskV6.Analysis.Memory.ExteriorBankProof
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorCheck
 import Guardrails.ObeliskV6.Analysis.Memory.ExteriorCover
 import Guardrails.ObeliskV6.Analysis.Memory.GramHalf
+import Guardrails.ObeliskV6.Analysis.Memory.HadamardStates
 import Guardrails.ObeliskV6.Analysis.Memory.MemoryKinds
 import Guardrails.ObeliskV6.Analysis.Memory.OptimalConstruction
 import Guardrails.ObeliskV6.Analysis.Memory.OptimalWitness

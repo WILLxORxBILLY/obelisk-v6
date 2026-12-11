@@ -295,3 +295,4 @@ import ObeliskV6.Bridges.QuaternionBoundaries
 import ObeliskV6.Analysis.TunnellingHolonomy
 import ObeliskV6.Bridges.Information.MemoryLadder
 import ObeliskV6.Analysis.Information.MemoryIndex
+import ObeliskV6.Analysis.Memory.ExteriorBankProof
