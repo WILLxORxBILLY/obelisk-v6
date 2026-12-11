@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6674 theorems, 3790 definitions locked, 39 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 6678 theorems, 3790 definitions locked, 39 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2551 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1443 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1447 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -56994,4 +56994,43 @@ Definitions locked: `invD`, `rot`.
                   ObeliskV6.Analysis.Information.MemoryPolygon.v
                     (α + Real.pi / (↑k : ℝ) + 2 * Real.pi * (↑l : ℝ) / (↑k : ℝ));
                 n.1 * (a * x.1) + n.2 * (a * x.2) ≤ Real.cos (Real.pi / (↑k : ℝ))
+  ```
+
+### ObeliskV6.Analysis.Information.FaithfulOneBit
+`ObeliskV6/Analysis/Information/FaithfulOneBit.lean`
+- `ObeliskV6.Analysis.Information.FaithfulOneBit.collision_split_V` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FaithfulOneBit.collision_split_V.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {Q ρ : Matrix d d ℝ} (hQ : Q * Q = Q) :
+    (ObeliskV6.Analysis.Information.OneBitClifford.luders Q ρ *
+          ObeliskV6.Analysis.Information.OneBitClifford.luders Q ρ).trace =
+      1 / 2 * (ρ * ρ).trace + 1 / 2 * ((2 • Q - 1) * ρ * (2 • Q - 1) * ρ).trace
+  ```
+- `ObeliskV6.Analysis.Information.FaithfulOneBit.gram_term` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FaithfulOneBit.gram_term.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    (B V : Matrix d d ℝ) :
+    (V * (B.transpose * B) * V * (B.transpose * B)).trace = (B * V * B.transpose * (B * V * B.transpose)).trace
+  ```
+- `ObeliskV6.Analysis.Information.FaithfulOneBit.collision_ge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FaithfulOneBit.collision_ge.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {Q B : Matrix d d ℝ} (hQ : Q * Q = Q) (hQs : Q.transpose = Q) :
+    1 / 2 * (B.transpose * B * (B.transpose * B)).trace ≤
+      (ObeliskV6.Analysis.Information.OneBitClifford.luders Q (B.transpose * B) *
+          ObeliskV6.Analysis.Information.OneBitClifford.luders Q (B.transpose * B)).trace
+  ```
+- `ObeliskV6.Analysis.Information.FaithfulOneBit.one_bit_faithful` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.FaithfulOneBit.one_bit_faithful.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d]
+    {P Q B C : Matrix d d ℝ} (hQ : Q * Q = Q) (hQs : Q.transpose = Q) (hBP : B * P = B) (hfaith : P = B.transpose * C)
+    (hPs : P.transpose = P) :
+    (ObeliskV6.Analysis.Information.OneBitClifford.luders Q (B.transpose * B) *
+            ObeliskV6.Analysis.Information.OneBitClifford.luders Q (B.transpose * B)).trace =
+        1 / 2 * (B.transpose * B * (B.transpose * B)).trace ↔
+      P * (2 • Q - 1) * P = 0
   ```

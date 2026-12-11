@@ -158,6 +158,7 @@ import Guardrails.ObeliskV6.Analysis.Information.CycleBit
 import Guardrails.ObeliskV6.Analysis.Information.EntanglementEquilibrium
 import Guardrails.ObeliskV6.Analysis.Information.EntropicOrder
 import Guardrails.ObeliskV6.Analysis.Information.EquilibriumCited
+import Guardrails.ObeliskV6.Analysis.Information.FaithfulOneBit
 import Guardrails.ObeliskV6.Analysis.Information.FiniteWedge
 import Guardrails.ObeliskV6.Analysis.Information.FirstLaw
 import Guardrails.ObeliskV6.Analysis.Information.FoldChannel
