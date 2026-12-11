@@ -237,7 +237,7 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \lean{ObeliskV6.Analysis.Information.FirstLaw.first_law_exact, ObeliskV6.Analysis.Information.FirstLaw.first_law_le, ObeliskV6.Analysis.Information.FirstLaw.first_law, ObeliskV6.Analysis.Information.FirstLaw.flat_stationary}
   \leanok
   \uses{thm:inf-shannon, thm:inf-stabiliser}
-  With the modular Hamiltonian $K = -\log p$: $\Delta S - \Delta\langle K\rangle = -D(\sigma\,\|\,p)$ exactly, so $\Delta S \le \Delta\langle K\rangle$, and to first order $\delta S = \delta\langle K\rangle$. On a flat state $K$ is constant, so both sides are zero: the entropy is stationary.
+  With the modular Hamiltonian $K = -\log p$: $\Delta S - \Delta\langle K\rangle = -D(\sigma\,\|\,p)$ exactly, so $\Delta S \le \Delta\langle K\rangle$, and to first order $\delta S = \delta\langle K\rangle$ for support-preserving perturbations. On a flat state $K$ is constant, so both sides are zero: the entropy is stationary under support-preserving perturbations.
 \end{theorem}
 
 \begin{theorem}[The temperature against a boost is set by the state]
@@ -245,7 +245,7 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \lean{ObeliskV6.Analysis.Information.BoostTemperature.rapidity_half, ObeliskV6.Analysis.Information.BoostTemperature.N_sq, ObeliskV6.Analysis.Information.BoostTemperature.boost_centre, ObeliskV6.Analysis.Information.BoostTemperature.state_any_direction, ObeliskV6.Analysis.Information.BoostTemperature.modular_any_direction, ObeliskV6.Analysis.Information.BoostTemperature.boost_t, ObeliskV6.Analysis.Information.BoostTemperature.boost_z, ObeliskV6.Analysis.Information.BoostTemperature.boost_det, ObeliskV6.Analysis.Information.BoostTemperature.state_is_boost, ObeliskV6.Analysis.Information.BoostTemperature.modular_is_boost, ObeliskV6.Analysis.Information.BoostTemperature.beta_is_distance, ObeliskV6.Analysis.Information.BoostTemperature.beta_onto}
   \leanok
   \uses{thm:em-lorentz, thm:em-causal, thm:inf-hilbert, thm:inf-first-law}
-  A boost of rapidity $\eta$ multiplies $t \pm z$ by $e^{\pm\eta}$ and keeps the determinant. A qubit state of Bloch length $r$ is proportional to the boost element $g_\ell$, $\ell = \log\frac{1+r}{1-r}$, so it is the centre carried by the boost of rapidity $\ell/2 = \operatorname{artanh} r$, along any direction; its modular Hamiltonian is $-\ell$ times the boost generator, and $\ell$ is the Hilbert distance from the centre. Every $\beta \ge 0$ occurs, at $r = \tanh(\beta/2)$, so the temperature is set by the state and not by the boost; flat states have $\beta = 0$. Unruh's $2\pi$ would need a vacuum condition, which is not yet built.
+  A boost of rapidity $\eta$ multiplies $t \pm z$ by $e^{\pm\eta}$ and keeps the determinant. A qubit state of Bloch length $0 \le r < 1$ is proportional to the boost element $g_\ell$, $\ell = \log\frac{1+r}{1-r}$, so it is the centre carried by the boost of rapidity $\ell/2 = \operatorname{artanh} r$, along any unit direction $n_x^2 + n_z^2 = 1$; its modular Hamiltonian is $-\ell$ times the boost generator, and $\ell$ is the Hilbert distance from the centre. Every $\beta \ge 0$ occurs, at $r = \tanh(\beta/2)$, so the temperature is set by the state and not by the boost; maximally mixed ($r = 0$) states have $\beta = 0$, whereas pure product stabiliser states have $r = 1$ ($\beta \to +\infty$). Unruh's $2\pi$ would need a vacuum condition, which is not yet built.
 \end{theorem}
 
 \begin{theorem}[The vacuum the derivation's symmetries select]

@@ -216,7 +216,7 @@ This chapter puts in order the games built on the boundary between the two field
   \lean{ObeliskV6.Bridges.Games.ThreeStrategy.rest_iff, ObeliskV6.Bridges.Games.ThreeStrategy.corner_rest, ObeliskV6.Bridges.Games.ThreeStrategy.edge_cubic, ObeliskV6.Bridges.Games.ThreeStrategy.interior_rest, ObeliskV6.Bridges.Games.ThreeStrategy.shift_rest, ObeliskV6.Bridges.Games.ThreeStrategy.reconstruct}
   \leanok
   \uses{thm:gm-cubic, thm:em-three}
-  The rest points of a three-strategy game are the fixed points of the quadratic map $x \mapsto x \circ Ax$: three corners, one on each edge (that edge's cubic) and one inside. The pole is the line $x_1 + x_2 + x_3 = 0$. The three edge cross-ratios and the two coordinates of the interior rest point fix the game up to scale.
+  The rest points of a three-strategy game are the fixed points of the quadratic map $x \mapsto x \circ Ax$: three corners, one on each edge (that edge's cubic) and one inside. The pole is the line $x_1 + x_2 + x_3 = 0$. When the interior rest point is non-degenerate ($a_i \ne 0$), the three edge cross-ratios and the two coordinates of the interior rest point fix the game up to scale.
 \end{theorem}
 
 \begin{theorem}[Rock--paper--scissors in the $n = 3$ invariants]
@@ -298,7 +298,7 @@ This chapter puts in order the games built on the boundary between the two field
   \lean{ObeliskV6.Bridges.Games.CHSH.anticomm_iff, ObeliskV6.Bridges.Games.CHSH.comm_is_J, ObeliskV6.Bridges.Games.CHSH.bell_correlation, ObeliskV6.Bridges.Games.CHSH.chsh_square, ObeliskV6.Bridges.Games.CHSH.tsirelson_bell, ObeliskV6.Bridges.Games.CHSH.optimum_anticommute, ObeliskV6.Bridges.Games.CHSH.value_at_derivation, ObeliskV6.Bridges.Games.CHSH.value_exact, ObeliskV6.Bridges.Games.CHSH.chsh_game_classical, ObeliskV6.Bridges.Games.CHSH.chsh_game_quantum, ObeliskV6.Bridges.Games.CHSH.bell_lagrangian}
   \leanok
   \uses{thm:gm-two-cells, thm:em-sign, thm:em-angle, thm:em-lagrangians}
-  $C^2 = 4 - [A_0, A_1] \otimes [B_0, B_1]$: the commutator carries the whole excess. On the real Bell state every four real settings give $S^2 \le 8$, and equality forces each party's settings to anticommute: they are the two dualities of a cell up to rotation, Bob's at $\cos^2 = \tfrac12$ to Alice's. At Alice $X, Z$ and Bob $(X \pm Z)/\sqrt2$ the value is $2\sqrt2$, and the CHSH game is won with probability $(2 + \sqrt2)/4 = \cos^2(\pi/8)$ against the classical $3/4$; the optimal state lies in the entangled Lagrangian $\langle XX, ZZ\rangle$.
+  $C^2 = 4 - [A_0, A_1] \otimes [B_0, B_1]$: the commutator carries the whole excess. On the real Bell state every four real settings give $S^2 \le 8$, and equality forces each party's settings to anticommute: they are the two dualities of a cell up to rotation, Bob's at $\cos^2 = \tfrac12$ to Alice's. Over $\mathbb{R}$, at Alice $X, Z$ and Bob $(X \pm Z)/\sqrt2$ the value is $2\sqrt2$ (in the rational formalisation \texttt{CHSH.lean}, $S^2 = 8$ is verified symbolically via the squared bound while rational settings approach it), and the CHSH game is won with probability $(2 + \sqrt2)/4 = \cos^2(\pi/8)$ against the classical $3/4$; the optimal state lies in the entangled Lagrangian $\langle XX, ZZ\rangle$.
 \end{theorem}
 
 \begin{theorem}[A game with no classical strategy, in the real slice]

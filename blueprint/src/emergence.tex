@@ -345,7 +345,7 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \lean{ObeliskV6.Bridges.LorentzCone.future_causal_iff, ObeliskV6.Bridges.LorentzCone.timelike_iff_posDef, ObeliskV6.Bridges.LorentzCone.spacelike_iff, ObeliskV6.Bridges.LorentzCone.null_is_square, ObeliskV6.Bridges.LorentzCone.spinor_unique}
   \leanok
   \uses{thm:em-lorentz}
-  The interior is the future timelike cone ($t > 0$, $\det > 0$, positive definite), the exterior is the spacelike region ($\det < 0$), the boundary is the future light cone and the point $A$ is the origin. A future null form is $w w^\dagger$, and the spinor $w$ is unique up to a phase.
+  The interior is the future timelike cone ($t > 0$, $\det > 0$, positive definite), the exterior is the spacelike region ($\det < 0$), the boundary is the future light cone and the point $A$ is the origin. A future null form is $c\,w w^\dagger$ for a positive scalar $c$ (required over $\mathbb{Q}(i)$, where e.g.\ $1/3$ is not a sum of two rational squares), and the spinor $w$ is unique up to scale and phase.
 \end{theorem}
 
 \begin{theorem}[The derivation's cone is the duality response's light cone]
@@ -369,7 +369,7 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   \lean{ObeliskV6.Bridges.SpinorTwoForms.phiPlus_anticomm, ObeliskV6.Bridges.SpinorTwoForms.nilpotent_null, ObeliskV6.Bridges.SpinorTwoForms.lambda_two_id, ObeliskV6.Bridges.SpinorTwoForms.center, ObeliskV6.Bridges.SpinorTwoForms.lorentz_scalar, ObeliskV6.Bridges.SpinorTwoForms.parity_herm, ObeliskV6.Bridges.SpinorTwoForms.parity_swaps}
   \leanok
   \uses{thm:em-spinor-forms}
-  The square of the traceless matrices is $B(F, G) = -(F \wedge J_- G) - i (F \wedge G)$, built from the wedge and $J_-$ alone; its null elements are the nilpotent matrices $A$, and $A A^\dagger$ is a future null form. A linear map with $L v \wedge L w = v \wedge w$ for all $v, w$ is $\pm 1$; a matrix commuting with $X$ and $Z$ is scalar and acts as a positive scale; space inversion $\mathrm{adj}$ exchanges the two halves. The wedge pairing alone fixes a map of 4-vectors only up to sign, and the centraliser of $X$, $Z$ is the scalars, acting by a positive scale. That the remaining freedom is exactly Lorentz $\times$ positive scale $\times$ orientation is the classical stabiliser of the Hodge star, not proved here.
+  The square of the traceless matrices is $B(F, G) = -(F \wedge J_- G) - i (F \wedge G)$, built from the wedge and $J_-$ alone; its null elements are the nilpotent matrices $A$, and $A A^\dagger$ is a future null form. A linear map with $L v \wedge L w = v \wedge w$ for all $v, w$ (i.e.\ $\Lambda^2 L = I$) is $\pm 1$; a matrix commuting with $X$ and $Z$ is scalar and acts as a positive scale; space inversion $\mathrm{adj}$ exchanges the two halves. Fixing the induced exterior-square action $\Lambda^2 L = I$ (not merely preserving the wedge pairing, which every $L \in \mathrm{SL}(4)$ preserves) fixes a map of 4-vectors up to sign, and the centraliser of $X$, $Z$ is the scalars, acting by a positive scale. That the remaining freedom is exactly Lorentz $\times$ positive scale $\times$ orientation is the classical stabiliser of the Hodge star, not proved here.
 \end{theorem}
 
 \begin{theorem}[Neither handedness fixes the orientation]

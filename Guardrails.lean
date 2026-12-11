@@ -313,6 +313,7 @@ import Guardrails.ObeliskV6.Bridges.CellKernel
 import Guardrails.ObeliskV6.Bridges.ChannelMemory
 import Guardrails.ObeliskV6.Bridges.ChartForced
 import Guardrails.ObeliskV6.Bridges.ClassicalCrossing
+import Guardrails.ObeliskV6.Bridges.ComparisonTheorem
 import Guardrails.ObeliskV6.Bridges.ConeBoundaryGroup
 import Guardrails.ObeliskV6.Bridges.ConeField
 import Guardrails.ObeliskV6.Bridges.ConeFieldTranspose
@@ -388,6 +389,7 @@ import Guardrails.ObeliskV6.Bridges.Ladder
 import Guardrails.ObeliskV6.Bridges.LadderBoundaries
 import Guardrails.ObeliskV6.Bridges.LadderFive
 import Guardrails.ObeliskV6.Bridges.LadderN
+import Guardrails.ObeliskV6.Bridges.LadderSix
 import Guardrails.ObeliskV6.Bridges.LadderSurface
 import Guardrails.ObeliskV6.Bridges.LadderThree
 import Guardrails.ObeliskV6.Bridges.LagrangianNotions
@@ -442,8 +444,10 @@ import Guardrails.ObeliskV6.Bridges.QuaternionDomainWall
 import Guardrails.ObeliskV6.Bridges.QuaternionFieldAnomaly
 import Guardrails.ObeliskV6.Bridges.QuaternionFourClass
 import Guardrails.ObeliskV6.Bridges.QuaternionPartitionFunction
+import Guardrails.ObeliskV6.Bridges.QuaternionResolution
 import Guardrails.ObeliskV6.Bridges.QuaternionSETBoundaries
 import Guardrails.ObeliskV6.Bridges.QuaternionSandwich
+import Guardrails.ObeliskV6.Bridges.QuaternionShaExact
 import Guardrails.ObeliskV6.Bridges.QuaternionShaThree
 import Guardrails.ObeliskV6.Bridges.QuaternionStateSpace
 import Guardrails.ObeliskV6.Bridges.ReadingDivides
@@ -487,10 +491,6 @@ import Guardrails.ObeliskV6.Bridges.WilsonChoice
 import Guardrails.ObeliskV6.Bridges.WilsonLift
 import Guardrails.ObeliskV6.Bridges.WindingCondensate
 import Guardrails.ObeliskV6.Bridges.WindingReversal
-import Guardrails.ObeliskV6.Bridges.QuaternionResolution
-import Guardrails.ObeliskV6.Bridges.ComparisonTheorem
-import Guardrails.ObeliskV6.Bridges.QuaternionShaExact
-import Guardrails.ObeliskV6.Bridges.LadderSix
 import Guardrails.ObeliskV6.Cited.CausalFermion
 import Guardrails.ObeliskV6.Cited.Comparison
 import Guardrails.ObeliskV6.Cited.DijkgraafWitten
