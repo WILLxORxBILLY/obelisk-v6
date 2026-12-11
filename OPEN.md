@@ -2555,6 +2555,18 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   `blind_xaa`, `blind_yaa`); four of the nine trivializations need quarter values. So the blind
   part of `H³` contains `(ℤ/2)³`. **Next:** the upper bound, which is the Gödel lane's Smith-form
   computation.
+- **The swap extends the boundary 2-category and lifts the mirror** (`Bridges.SwapExtension`).
+  * `σ = (i ↔ j)` is an outer automorphism of `Q₈ × ℤ/2` of order 2 covering the field exchange
+    `x ↔ y` (`sigma_aut`, `sigma_outer`, `sigma_covers_swap`). It preserves `ω`:
+    `σ*ω + ω = δ(θ ∪ a)` mod 2 (`sigma_preserves_omega`).
+  * `Gt = (Q₈ × ℤ/2) ⋊ ⟨s⟩` has order 32 (`Gt_group`). With `H = ⟨i⟩ × ℤ/2`, `H\Gt₋/H` is one
+    double coset, `sHs⁻¹ = ⟨j⟩ × ℤ/2`, and `H ∩ sHs⁻¹ = N = ⟨−1, nappe⟩`. `ω` is trivial on `H`
+    (`omega_trivial_on_H`), because `H` is abelian.
+  * Modulo `N` the data are `MirrorTwoCategory`'s `(D₈, ⟨X⟩)`: the quotient is a homomorphism with
+    kernel `N`, sends `s` to the mirror and `sHs⁻¹` onto the fusion support `[e, Z]` of `D □ D`
+    (`to_mirror`). The mirror defect is the image of the swap sector of `C`.
+  **Next:** the extension of `ω` from `Q₈ × ℤ/2` to `Gt` (σ-invariance is the necessary condition);
+  the odd sector `Mod(Vect^ξ_N)` and its fusion, with the Décoppet–Yu formula quoted.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
@@ -2943,6 +2955,11 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   crossing word of `EntanglementEquilibrium`'s matching cannot come from holonomy, whatever the loop
   size. What is open instead: a datum with a scale (the trace normalisation of target (ii), or the
   `2π` of T3 through the first law).
+- **A Tambara–Yamagami swap defect over `Q₈ × ℤ/2`.** No defect whose odd sector is `2Vect`
+  extends `C = 2Vect^ω_{Q₈×ℤ/2}` by the swap. Décoppet–Yu's Prop. 5.3.4 needs `H` and `gHg⁻¹` to
+  factor the 16-element group exactly, so `|H| = 4`, but every subgroup of order 4 contains
+  `(−1, 0)` (`Bridges.SwapExtension.order4_contains`, `ty_route_closed`). The witness is `(−1, 0)`.
+  What is open instead: the extension with a larger odd sector (`Bridges.SwapExtension`).
 - **A mirror object over the Klein datum.** A mirror object over the Klein datum with a `Vect`
   unit, the first item of the target T4, does not exist. The witness is
   `Bridges.MirrorTwoCategory.mirror_moves_pi`: the swap does not preserve `π`, since
