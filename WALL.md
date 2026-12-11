@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 5531 theorems, 3166 definitions locked, 32 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 5550 theorems, 3173 definitions locked, 32 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1951 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2040 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2059 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 444 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 834 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -23462,6 +23462,147 @@ Definitions locked: `Q4`, `dot`, `det3`, `cross`.
     (hu : ∀ (i : Nat), ObeliskV6.Forms.QubitPortBound.dot (v i) (v i) = 1) (c : Rat) (hc : c < 1 / 3) :
     ¬∀ (i j : Nat),
         i ≠ j → -c ≤ ObeliskV6.Forms.QubitPortBound.dot (v i) (v j) ∧ ObeliskV6.Forms.QubitPortBound.dot (v i) (v j) ≤ c
+  ```
+
+### ObeliskV6.Forms.DiagonalPairs
+`core/ObeliskV6/Forms/DiagonalPairs.lean`
+Definitions locked: `Pair`, `SamePair`, `pairAct`, `ofPorts`, `Zt`, `e0`, `e1`.
+- `ObeliskV6.Forms.DiagonalPairs.app_app` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.app_app (A : ObeliskV6.Forms.Traceless.Traceless) (u w : Rat) :
+    A.app (A.app u w).fst (A.app u w).snd = (A.sq * u, A.sq * w)
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.app_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.app_ne_zero (A : ObeliskV6.Forms.Traceless.Traceless) (hs : A.sq ≠ 0)
+    (d : ObeliskV6.Forms.Diagonal.Dir) : A.app d.u d.w ≠ (0, 0)
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.act_coords` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.act_coords (A : ObeliskV6.Forms.Traceless.Traceless) (hs : A.sq ≠ 0)
+    (d : ObeliskV6.Forms.Diagonal.Dir) :
+    (ObeliskV6.Forms.Diagonal.act A d).u = (A.app d.u d.w).fst ∧
+      (ObeliskV6.Forms.Diagonal.act A d).w = (A.app d.u d.w).snd
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.sameDir_refl` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.sameDir_refl (d : ObeliskV6.Forms.Diagonal.Dir) : ObeliskV6.Forms.Diagonal.SameDir d d
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.sameDir_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.sameDir_symm {d e : ObeliskV6.Forms.Diagonal.Dir}
+    (h : ObeliskV6.Forms.Diagonal.SameDir d e) : ObeliskV6.Forms.Diagonal.SameDir e d
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.act_act_same` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.act_act_same (A : ObeliskV6.Forms.Traceless.Traceless) (hs : A.sq ≠ 0)
+    (d : ObeliskV6.Forms.Diagonal.Dir) :
+    ObeliskV6.Forms.Diagonal.SameDir (ObeliskV6.Forms.Diagonal.act A (ObeliskV6.Forms.Diagonal.act A d)) d
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.swap_pair_fixed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.swap_pair_fixed (A : ObeliskV6.Forms.Traceless.Traceless) (hs : A.sq ≠ 0)
+    (d : ObeliskV6.Forms.Diagonal.Dir) :
+    ObeliskV6.Forms.DiagonalPairs.SamePair (ObeliskV6.Forms.DiagonalPairs.pairAct A (d, ObeliskV6.Forms.Diagonal.act A d))
+      (d, ObeliskV6.Forms.Diagonal.act A d)
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.swap_pair_distinct` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.swap_pair_distinct (A : ObeliskV6.Forms.Traceless.Traceless)
+    (d : ObeliskV6.Forms.Diagonal.Dir) :
+    ¬ObeliskV6.Forms.Diagonal.SameDir d (ObeliskV6.Forms.Diagonal.act A d) ↔ A.fixPoly d.u d.w ≠ 0
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.exists_non_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.exists_non_port (A : ObeliskV6.Forms.Traceless.Traceless) (hs : A.sq ≠ 0) :
+    ∃ (d : ObeliskV6.Forms.Diagonal.Dir), A.fixPoly d.u d.w ≠ 0
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.exists_fixed_agent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.exists_fixed_agent (A : ObeliskV6.Forms.Traceless.Traceless) (hs : A.sq ≠ 0) :
+    ∃ (p : ObeliskV6.Forms.DiagonalPairs.Pair),
+      ¬ObeliskV6.Forms.Diagonal.SameDir p.fst p.snd ∧
+        ObeliskV6.Forms.DiagonalPairs.SamePair (ObeliskV6.Forms.DiagonalPairs.pairAct A p) p
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.pair_not_escape` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.pair_not_escape (A : ObeliskV6.Forms.Traceless.Traceless) (hs : A.sq ≠ 0) :
+    ¬ObeliskV6.Forms.Diagonal.Escape ObeliskV6.Forms.DiagonalPairs.SamePair (ObeliskV6.Forms.DiagonalPairs.pairAct A)
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.J_directions_not_agents` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.J_directions_not_agents :
+    ObeliskV6.Forms.Diagonal.EscapeT ObeliskV6.Forms.Diagonal.J ∧
+      ¬ObeliskV6.Forms.Diagonal.Escape ObeliskV6.Forms.DiagonalPairs.SamePair
+          (ObeliskV6.Forms.DiagonalPairs.pairAct ObeliskV6.Forms.Diagonal.J)
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.ofPorts_ports` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.ofPorts_ports (p q : ObeliskV6.Forms.Diagonal.Dir) :
+    (ObeliskV6.Forms.DiagonalPairs.ofPorts p q).fixPoly p.u p.w = 0 ∧
+      (ObeliskV6.Forms.DiagonalPairs.ofPorts p q).fixPoly q.u q.w = 0
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.ofPorts_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.ofPorts_comm (p q : ObeliskV6.Forms.Diagonal.Dir) :
+    ObeliskV6.Forms.DiagonalPairs.ofPorts q p = ObeliskV6.Forms.DiagonalPairs.ofPorts p q
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.wedge_app` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.wedge_app (A : ObeliskV6.Forms.Traceless.Traceless) (p q : ObeliskV6.Forms.Diagonal.Dir) :
+    (A.app p.u p.w).fst * q.w - (A.app p.u p.w).snd * q.u = (ObeliskV6.Forms.DiagonalPairs.ofPorts p q).trMul A
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.swap_iff_trMul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.swap_iff_trMul (A : ObeliskV6.Forms.Traceless.Traceless) (hs : A.sq ≠ 0)
+    (p q : ObeliskV6.Forms.Diagonal.Dir) :
+    ObeliskV6.Forms.Diagonal.SameDir (ObeliskV6.Forms.Diagonal.act A p) q ∧
+        ObeliskV6.Forms.Diagonal.SameDir (ObeliskV6.Forms.Diagonal.act A q) p ↔
+      (ObeliskV6.Forms.DiagonalPairs.ofPorts p q).trMul A = 0
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.interior_fixes_agent_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.interior_fixes_agent_iff (A : ObeliskV6.Forms.Traceless.Traceless) (h : A.sq < 0)
+    (p : ObeliskV6.Forms.DiagonalPairs.Pair) :
+    ObeliskV6.Forms.DiagonalPairs.SamePair (ObeliskV6.Forms.DiagonalPairs.pairAct A p) p ↔
+      (ObeliskV6.Forms.DiagonalPairs.ofPorts p.fst p.snd).trMul A = 0
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.J_fixes_agent_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.J_fixes_agent_iff (p : ObeliskV6.Forms.DiagonalPairs.Pair) :
+    ObeliskV6.Forms.DiagonalPairs.SamePair (ObeliskV6.Forms.DiagonalPairs.pairAct ObeliskV6.Forms.Diagonal.J p) p ↔
+      p.fst.u * p.snd.u + p.fst.w * p.snd.w = 0
+  ```
+- `ObeliskV6.Forms.DiagonalPairs.J_fixes_Z_agent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Forms.DiagonalPairs.J_fixes_Z_agent :
+    ObeliskV6.Forms.DiagonalPairs.ofPorts ObeliskV6.Forms.DiagonalPairs.e0 ObeliskV6.Forms.DiagonalPairs.e1 =
+        ObeliskV6.Forms.Traceless.Traceless.smul (1 / 2) ObeliskV6.Forms.DiagonalPairs.Zt ∧
+      ObeliskV6.Forms.DiagonalPairs.Zt.trMul ObeliskV6.Forms.Diagonal.J = 0 ∧
+        ObeliskV6.Forms.DiagonalPairs.SamePair
+            (ObeliskV6.Forms.DiagonalPairs.pairAct ObeliskV6.Forms.Diagonal.J
+              (ObeliskV6.Forms.DiagonalPairs.e0, ObeliskV6.Forms.DiagonalPairs.e1))
+            (ObeliskV6.Forms.DiagonalPairs.e0, ObeliskV6.Forms.DiagonalPairs.e1) ∧
+          ¬ObeliskV6.Forms.Diagonal.SameDir ObeliskV6.Forms.DiagonalPairs.e0 ObeliskV6.Forms.DiagonalPairs.e1
   ```
 
 ## Fusion

@@ -246,3 +246,4 @@ import ObeliskV6.Cited.PointedMorita
 import ObeliskV6.Bridges.QuaternionFourClass
 import ObeliskV6.Cited.DijkgraafWitten
 import ObeliskV6.Bridges.QuaternionSandwich
+import ObeliskV6.Forms.DiagonalPairs
