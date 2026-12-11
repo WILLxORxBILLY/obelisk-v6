@@ -412,3 +412,9 @@ import ObeliskV6.Bridges.ToricGenerators
 import ObeliskV6.Analysis.Memory.ToricAnyonMemory
 import ObeliskV6.Bridges.SetpointRatio
 import ObeliskV6.Analysis.Memory.NonInvertibleCharge
+import ObeliskV6.Analysis.Substrate.CliffordCarrier
+import ObeliskV6.Analysis.Substrate.CliffordSharpProtocol
+import ObeliskV6.Analysis.Substrate.CliffordCubeMatrix
+import ObeliskV6.Analysis.Substrate.CliffordCarrierPositive
+import ObeliskV6.Analysis.Substrate.CliffordOperationalAdapter
+import ObeliskV6.Analysis.Substrate.OperationalMatrixRepresentation

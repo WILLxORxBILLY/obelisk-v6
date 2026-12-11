@@ -246,6 +246,11 @@ import Guardrails.ObeliskV6.Analysis.Substrate.AutDimension
 import Guardrails.ObeliskV6.Analysis.Substrate.BoundarySymmetry
 import Guardrails.ObeliskV6.Analysis.Substrate.BoundarySymmetryAverage
 import Guardrails.ObeliskV6.Analysis.Substrate.Circular
+import Guardrails.ObeliskV6.Analysis.Substrate.CliffordCarrier
+import Guardrails.ObeliskV6.Analysis.Substrate.CliffordCarrierPositive
+import Guardrails.ObeliskV6.Analysis.Substrate.CliffordCubeMatrix
+import Guardrails.ObeliskV6.Analysis.Substrate.CliffordOperationalAdapter
+import Guardrails.ObeliskV6.Analysis.Substrate.CliffordSharpProtocol
 import Guardrails.ObeliskV6.Analysis.Substrate.Dual
 import Guardrails.ObeliskV6.Analysis.Substrate.Form
 import Guardrails.ObeliskV6.Analysis.Substrate.FormalReality
@@ -257,6 +262,7 @@ import Guardrails.ObeliskV6.Analysis.Substrate.OperationalAffine
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalAffineModel
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalChart
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalInterior
+import Guardrails.ObeliskV6.Analysis.Substrate.OperationalMatrixRepresentation
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalModel
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalPairing
 import Guardrails.ObeliskV6.Analysis.Substrate.OperationalReconstruction

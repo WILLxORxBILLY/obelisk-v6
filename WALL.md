@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7581 theorems, 4262 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7672 theorems, 4305 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -26,7 +26,7 @@ one result is often many entries.
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3177 |
-| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 577 |
+| The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 668 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1591 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
@@ -65683,4 +65683,753 @@ Definitions locked: `GI`, `gmul`, `gadd`, `gneg`, `gI`, `Mat`, `mm`, `mneg`, `mI
                   ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g *
                       ObeliskV6.Analysis.Memory.NonInvertibleCharge.rhoChar g =
                     ∑ j : Fin 4, ObeliskV6.Analysis.Memory.NonInvertibleCharge.lin (ℓ j) g
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordCarrier
+`ObeliskV6/Analysis/Substrate/CliffordCarrier.lean`
+Definitions locked: `Contrast`, `Boundary`, `Mat`, `dot`, `axis`, `BalancedData`, `tr`, `Phi`, `moment`, `q`, `momentLinear`, `boundaryObserve`, `effectMatrix`, `carrierObserve`.
+- `Obelisk.Substrate.CliffordCarrier.dot_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_comm {d : ℕ} (x y : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.dot x y = Obelisk.Substrate.CliffordCarrier.dot y x
+  ```
+- `Obelisk.Substrate.CliffordCarrier.dot_zero_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_zero_left {d : ℕ} (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.dot 0 x = 0
+  ```
+- `Obelisk.Substrate.CliffordCarrier.dot_zero_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_zero_right {d : ℕ} (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.dot x 0 = 0
+  ```
+- `Obelisk.Substrate.CliffordCarrier.dot_add_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_add_left {d : ℕ} (x y z : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.dot (x + y) z =
+      Obelisk.Substrate.CliffordCarrier.dot x z + Obelisk.Substrate.CliffordCarrier.dot y z
+  ```
+- `Obelisk.Substrate.CliffordCarrier.dot_add_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_add_right {d : ℕ} (x y z : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.dot x (y + z) =
+      Obelisk.Substrate.CliffordCarrier.dot x y + Obelisk.Substrate.CliffordCarrier.dot x z
+  ```
+- `Obelisk.Substrate.CliffordCarrier.dot_smul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_smul_left {d : ℕ} (s : ℝ) (x y : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.dot (s • x) y = s * Obelisk.Substrate.CliffordCarrier.dot x y
+  ```
+- `Obelisk.Substrate.CliffordCarrier.dot_smul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_smul_right {d : ℕ} (s : ℝ) (x y : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.dot x (s • y) = s * Obelisk.Substrate.CliffordCarrier.dot x y
+  ```
+- `Obelisk.Substrate.CliffordCarrier.dot_axis_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_axis_right {d : ℕ} (x : Obelisk.Substrate.CliffordCarrier.Contrast d)
+    (i : Fin d) : Obelisk.Substrate.CliffordCarrier.dot x (Obelisk.Substrate.CliffordCarrier.axis i) = x i
+  ```
+- `Obelisk.Substrate.CliffordCarrier.dot_axis_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_axis_left {d : ℕ} (x : Obelisk.Substrate.CliffordCarrier.Contrast d) (i : Fin d) :
+    Obelisk.Substrate.CliffordCarrier.dot (Obelisk.Substrate.CliffordCarrier.axis i) x = x i
+  ```
+- `Obelisk.Substrate.CliffordCarrier.sum_axes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.sum_axes {d : ℕ} (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    ∑ i : Fin d, x i • Obelisk.Substrate.CliffordCarrier.axis i = x
+  ```
+- `Obelisk.Substrate.CliffordCarrier.dot_self_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_self_nonneg {d : ℕ} (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    0 ≤ Obelisk.Substrate.CliffordCarrier.dot x x
+  ```
+- `Obelisk.Substrate.CliffordCarrier.dot_self_eq_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_self_eq_zero {d : ℕ} {x : Obelisk.Substrate.CliffordCarrier.Contrast d}
+    (h : Obelisk.Substrate.CliffordCarrier.dot x x = 0) : x = 0
+  ```
+- `Obelisk.Substrate.CliffordCarrier.dot_neg_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.dot_neg_neg {d : ℕ} (x y : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.dot (-x) (-y) = Obelisk.Substrate.CliffordCarrier.dot x y
+  ```
+- `Obelisk.Substrate.CliffordCarrier.tr_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.tr_add.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (A B : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    Obelisk.Substrate.CliffordCarrier.tr (A + B) =
+      Obelisk.Substrate.CliffordCarrier.tr A + Obelisk.Substrate.CliffordCarrier.tr B
+  ```
+- `Obelisk.Substrate.CliffordCarrier.tr_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.tr_sub.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (A B : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    Obelisk.Substrate.CliffordCarrier.tr (A - B) =
+      Obelisk.Substrate.CliffordCarrier.tr A - Obelisk.Substrate.CliffordCarrier.tr B
+  ```
+- `Obelisk.Substrate.CliffordCarrier.tr_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.tr_smul.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] (a : ℝ)
+    (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    Obelisk.Substrate.CliffordCarrier.tr (a • A) = a * Obelisk.Substrate.CliffordCarrier.tr A
+  ```
+- `Obelisk.Substrate.CliffordCarrier.tr_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.tr_one.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] :
+    Obelisk.Substrate.CliffordCarrier.tr 1 = (↑(Fintype.card ι) : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.tr_mul_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.tr_mul_comm.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (A B : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    Obelisk.Substrate.CliffordCarrier.tr (A * B) = Obelisk.Substrate.CliffordCarrier.tr (B * A)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.tr_mul_cycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.tr_mul_cycle.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (A B C : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    Obelisk.Substrate.CliffordCarrier.tr (A * B * C) = Obelisk.Substrate.CliffordCarrier.tr (C * A * B)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.tr_gamma` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.tr_gamma.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.tr
+        ((D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x) =
+      0
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.anticomm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.anticomm.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (x y : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x *
+          (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) y +
+        (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) y *
+          (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x =
+      (2 * Obelisk.Substrate.CliffordCarrier.dot x y) • 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.trace_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.trace_pair.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (x y : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.tr
+        ((D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x *
+          (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) y) =
+      (↑(Fintype.card ι) : ℝ) * Obelisk.Substrate.CliffordCarrier.dot x y
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.moment_eq_dot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.moment_eq_dot.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (A : Obelisk.Substrate.CliffordCarrier.Mat ι)
+    (v : Obelisk.Substrate.CliffordCarrier.Contrast d) : D.moment A v = Obelisk.Substrate.CliffordCarrier.dot (D.q A).2 v
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.card_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.card_pos.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι] [Nonempty ι] :
+    0 < (↑(Fintype.card ι) : ℝ)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.tr_Phi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.tr_Phi.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (z : Obelisk.Substrate.CliffordCarrier.Boundary d) : Obelisk.Substrate.CliffordCarrier.tr (D.Phi z) = z.1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.moment_Phi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.moment_Phi.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (z : Obelisk.Substrate.CliffordCarrier.Boundary d) (v : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    D.moment (D.Phi z) v = Obelisk.Substrate.CliffordCarrier.dot z.2 v
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.q_Phi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.q_Phi.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (z : Obelisk.Substrate.CliffordCarrier.Boundary d) : D.q (D.Phi z) = z
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.Phi_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.Phi_injective.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι] : Function.Injective D.Phi
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.observe_q` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.observe_q.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (e : Obelisk.Substrate.CliffordCarrier.Boundary d) (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    D.carrierObserve e A = Obelisk.Substrate.CliffordCarrier.BalancedData.boundaryObserve e (D.q A)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.observe_Phi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.observe_Phi.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (e z : Obelisk.Substrate.CliffordCarrier.Boundary d) :
+    D.carrierObserve e (D.Phi z) = Obelisk.Substrate.CliffordCarrier.BalancedData.boundaryObserve e z
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordSharpProtocol
+`ObeliskV6/Analysis/Substrate/CliffordSharpProtocol.lean`
+Definitions locked: `UnitAxis`, `signedAxis`, `weight`, `T`, `proj`, `luders`, `representation`.
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.proj_hermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.proj_hermitian.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (v : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Matrix.conjTranspose (D.proj v) = D.proj v
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.proj_idempotent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.proj_idempotent.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (v : Obelisk.Substrate.CliffordCarrier.Contrast d)
+    (hv : Obelisk.Substrate.CliffordCarrier.dot v v = 1) : D.proj v * D.proj v = D.proj v
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.compress` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.compress.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (v x : Obelisk.Substrate.CliffordCarrier.Contrast d)
+    (hv : Obelisk.Substrate.CliffordCarrier.dot v v = 1) :
+    D.proj v * (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x *
+        D.proj v =
+      Obelisk.Substrate.CliffordCarrier.dot x v • D.proj v
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.tr_A_proj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.tr_A_proj.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (v : Obelisk.Substrate.CliffordCarrier.Contrast d)
+    (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    Obelisk.Substrate.CliffordCarrier.tr (A * D.proj v) = Obelisk.Substrate.CliffordCarrier.weight v (D.q A)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.tr_luders` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.tr_luders.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (v : Obelisk.Substrate.CliffordCarrier.Contrast d)
+    (hv : Obelisk.Substrate.CliffordCarrier.dot v v = 1) (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    Obelisk.Substrate.CliffordCarrier.tr (D.luders v A) = Obelisk.Substrate.CliffordCarrier.weight v (D.q A)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.moment_luders` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.moment_luders.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (v x : Obelisk.Substrate.CliffordCarrier.Contrast d)
+    (hv : Obelisk.Substrate.CliffordCarrier.dot v v = 1) (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    D.moment (D.luders v A) x =
+      Obelisk.Substrate.CliffordCarrier.weight v (D.q A) * Obelisk.Substrate.CliffordCarrier.dot x v
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.q_luders` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.q_luders.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (v : Obelisk.Substrate.CliffordCarrier.Contrast d)
+    (hv : Obelisk.Substrate.CliffordCarrier.dot v v = 1) (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    D.q (D.luders v A) = Obelisk.Substrate.CliffordCarrier.T v (D.q A)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.luders_Phi` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.luders_Phi.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (v : Obelisk.Substrate.CliffordCarrier.Contrast d) (hv : Obelisk.Substrate.CliffordCarrier.dot v v = 1)
+    (z : Obelisk.Substrate.CliffordCarrier.Boundary d) :
+    D.luders v (D.Phi z) = D.Phi (Obelisk.Substrate.CliffordCarrier.T v z)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.adaptive_record_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.adaptive_record_law.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι]
+    [DecidableEq ι] (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι] {k : ℕ}
+    (p :
+      ObeliskV6.Forms.AdaptiveProtocol.Protocol (Obelisk.Substrate.CliffordCarrier.UnitAxis d) Bool
+        (Obelisk.Substrate.CliffordCarrier.Boundary d) k)
+    (record : List Bool) (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    D.representation.carrierLaw p record A = D.representation.boundaryLaw p record (D.q A)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.adaptive_embedded_law` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.adaptive_embedded_law.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι]
+    [DecidableEq ι] (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι] {k : ℕ}
+    (p :
+      ObeliskV6.Forms.AdaptiveProtocol.Protocol (Obelisk.Substrate.CliffordCarrier.UnitAxis d) Bool
+        (Obelisk.Substrate.CliffordCarrier.Boundary d) k)
+    (record : List Bool) (z : Obelisk.Substrate.CliffordCarrier.Boundary d) :
+    D.representation.carrierLaw p record (D.Phi z) = D.representation.boundaryLaw p record z
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordCubeMatrix
+`ObeliskV6/Analysis/Substrate/CliffordCubeMatrix.lean`
+Definitions locked: `Index`, `cube`, `realMatrix`, `complexify`, `complexMatrix`, `balancedCube`, `wordEquiv`.
+- `Obelisk.Substrate.CliffordCarrier.Cube.index_card` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.index_card (n : ℕ) :
+    Fintype.card (Obelisk.Substrate.CliffordCarrier.Cube.Index n) = 2 ^ n
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.cube_add` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.cube_add.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (x y : Fin n → R) :
+    Obelisk.Substrate.CliffordCarrier.Cube.cube n (x + y) =
+      Obelisk.Substrate.CliffordCarrier.Cube.cube n x + Obelisk.Substrate.CliffordCarrier.Cube.cube n y
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.cube_smul` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.cube_smul.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (a : R) (x : Fin n → R) :
+    Obelisk.Substrate.CliffordCarrier.Cube.cube n (a • x) = a • Obelisk.Substrate.CliffordCarrier.Cube.cube n x
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.cube_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.cube_square.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (x : Fin n → R) :
+    Obelisk.Substrate.CliffordCarrier.Cube.cube n x * Obelisk.Substrate.CliffordCarrier.Cube.cube n x =
+      (∑ i : Fin n, x i * x i) • 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.cube_transpose` (axioms: propext, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.cube_transpose.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (x : Fin n → R) :
+    (Obelisk.Substrate.CliffordCarrier.Cube.cube n x).transpose = Obelisk.Substrate.CliffordCarrier.Cube.cube n x
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.cube_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.cube_trace.{u_1} {R : Type u_1} [CommRing R] (n : ℕ) (x : Fin n → R) :
+    (Obelisk.Substrate.CliffordCarrier.Cube.cube n x).trace = 0
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_eq_cube` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_eq_cube (n : ℕ)
+    (x : Obelisk.Substrate.CliffordCarrier.Contrast n) :
+    Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix n x =
+      Obelisk.Substrate.CliffordCarrier.Cube.cube n fun (i : Fin n) => (↑(x i) : ℂ)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_add (n : ℕ) (x y : Obelisk.Substrate.CliffordCarrier.Contrast n) :
+    Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix n (x + y) =
+      Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix n x + Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix n y
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_smul (n : ℕ) (a : ℝ)
+    (x : Obelisk.Substrate.CliffordCarrier.Contrast n) :
+    Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix n (a • x) =
+      a • Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix n x
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_hermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_hermitian (n : ℕ)
+    (x : Obelisk.Substrate.CliffordCarrier.Contrast n) :
+    Matrix.conjTranspose (Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix n x) =
+      Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix n x
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_square (n : ℕ) (x : Obelisk.Substrate.CliffordCarrier.Contrast n) :
+    Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix n x * Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix n x =
+      Obelisk.Substrate.CliffordCarrier.dot x x • 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix_trace (n : ℕ) (x : Obelisk.Substrate.CliffordCarrier.Contrast n) :
+    Matrix.trace (Obelisk.Substrate.CliffordCarrier.Cube.complexMatrix n x) = 0
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.wordEquiv_false` (axioms: Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.wordEquiv_false (n : ℕ) (w : Obelisk.CliffordCube.Word n) :
+    (Obelisk.Substrate.CliffordCarrier.Cube.wordEquiv (n + 1) :
+          Obelisk.CliffordCube.Word (n + 1) → Obelisk.Substrate.CliffordCarrier.Cube.Index (n + 1))
+        (false, w) =
+      Sum.inl
+        ((Obelisk.Substrate.CliffordCarrier.Cube.wordEquiv n :
+            Obelisk.CliffordCube.Word n → Obelisk.Substrate.CliffordCarrier.Cube.Index n)
+          w)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.wordEquiv_true` (axioms: Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.wordEquiv_true (n : ℕ) (w : Obelisk.CliffordCube.Word n) :
+    (Obelisk.Substrate.CliffordCarrier.Cube.wordEquiv (n + 1) :
+          Obelisk.CliffordCube.Word (n + 1) → Obelisk.Substrate.CliffordCarrier.Cube.Index (n + 1))
+        (true, w) =
+      Sum.inr
+        ((Obelisk.Substrate.CliffordCarrier.Cube.wordEquiv n :
+            Obelisk.CliffordCube.Word n → Obelisk.Substrate.CliffordCarrier.Cube.Index n)
+          w)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.Cube.action_bridge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.Cube.action_bridge (v : List ℝ) (f : Obelisk.CliffordCube.State ℝ v.length)
+    (w : Obelisk.CliffordCube.Word v.length) :
+    (Obelisk.Substrate.CliffordCarrier.Cube.realMatrix v.length fun (i : Fin v.length) => v.get i).mulVec
+        (fun (j : Obelisk.Substrate.CliffordCarrier.Cube.Index v.length) =>
+          f
+            (((Obelisk.Substrate.CliffordCarrier.Cube.wordEquiv v.length).symm :
+                Obelisk.Substrate.CliffordCarrier.Cube.Index v.length → Obelisk.CliffordCube.Word v.length)
+              j))
+        ((Obelisk.Substrate.CliffordCarrier.Cube.wordEquiv v.length :
+            Obelisk.CliffordCube.Word v.length → Obelisk.Substrate.CliffordCarrier.Cube.Index v.length)
+          w) =
+      Obelisk.CliffordCube.action v f w
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordCarrierPositive
+`ObeliskV6/Analysis/Substrate/CliffordCarrierPositive.lean`
+Definitions locked: `Cone`, `ValidEffect`, `unnorm`.
+- `Obelisk.Substrate.CliffordCarrier.tr_nonneg_of_psd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.tr_nonneg_of_psd.{u_1} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    {A : Obelisk.Substrate.CliffordCarrier.Mat ι} (hA : Matrix.PosSemidef A) : 0 ≤ Obelisk.Substrate.CliffordCarrier.tr A
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.unnorm_hermitian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.unnorm_hermitian.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (t : ℝ) (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Matrix.conjTranspose (D.unnorm t x) = D.unnorm t x
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.unnorm_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.unnorm_square.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (t : ℝ) (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    D.unnorm t x * D.unnorm t x =
+      (t ^ 2 + Obelisk.Substrate.CliffordCarrier.dot x x) • 1 +
+        (2 * t) • (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.positive_certificate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.positive_certificate.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι]
+    [DecidableEq ι] (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (t : ℝ)
+    (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    (2 * t) • D.unnorm t x =
+      Matrix.conjTranspose (D.unnorm t x) * D.unnorm t x + (t ^ 2 - Obelisk.Substrate.CliffordCarrier.dot x x) • 1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.unnorm_psd_of_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.unnorm_psd_of_cone.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι]
+    [DecidableEq ι] (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (t : ℝ)
+    (x : Obelisk.Substrate.CliffordCarrier.Contrast d) (ht : 0 ≤ t)
+    (hx : Obelisk.Substrate.CliffordCarrier.dot x x ≤ t ^ 2) : Matrix.PosSemidef (D.unnorm t x)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.minus_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.minus_square.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (s : ℝ) (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    (s • 1 - (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x) *
+        (s • 1 - (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x) =
+      (s ^ 2 + Obelisk.Substrate.CliffordCarrier.dot x x) • 1 -
+        (2 * s) • (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.congruence_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.congruence_trace.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (A : Obelisk.Substrate.CliffordCarrier.Mat ι) (s : ℝ)
+    (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Obelisk.Substrate.CliffordCarrier.tr
+        ((s • 1 - (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x) *
+            A *
+          (s • 1 -
+            (D.gamma : Obelisk.Substrate.CliffordCarrier.Contrast d → Obelisk.Substrate.CliffordCarrier.Mat ι) x)) =
+      (s ^ 2 + Obelisk.Substrate.CliffordCarrier.dot x x) * Obelisk.Substrate.CliffordCarrier.tr A - 2 * s * D.moment A x
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.q_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.q_cone.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) {A : Obelisk.Substrate.CliffordCarrier.Mat ι}
+    (hA : Matrix.PosSemidef A) : Obelisk.Substrate.CliffordCarrier.Cone (D.q A)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.Phi_psd_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.Phi_psd_iff.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (z : Obelisk.Substrate.CliffordCarrier.Boundary d) :
+    Matrix.PosSemidef (D.Phi z) ↔ Obelisk.Substrate.CliffordCarrier.Cone z
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.unnorm_psd_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.unnorm_psd_iff.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι] (t : ℝ)
+    (x : Obelisk.Substrate.CliffordCarrier.Contrast d) :
+    Matrix.PosSemidef (D.unnorm t x) ↔ Obelisk.Substrate.CliffordCarrier.Cone (t, x)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.validEffect_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.validEffect_iff.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (e : Obelisk.Substrate.CliffordCarrier.Boundary d) :
+    Obelisk.Substrate.CliffordCarrier.ValidEffect e ↔
+      Matrix.PosSemidef (D.effectMatrix e) ∧ Matrix.PosSemidef (1 - D.effectMatrix e)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.luders_psd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.luders_psd.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (v : Obelisk.Substrate.CliffordCarrier.Contrast d) {A : Obelisk.Substrate.CliffordCarrier.Mat ι}
+    (hA : Matrix.PosSemidef A) : Matrix.PosSemidef (D.luders v A)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.T_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.T_cone.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (v : Obelisk.Substrate.CliffordCarrier.Contrast d) (hv : Obelisk.Substrate.CliffordCarrier.dot v v = 1)
+    (z : Obelisk.Substrate.CliffordCarrier.Boundary d) (hz : Obelisk.Substrate.CliffordCarrier.Cone z) :
+    Obelisk.Substrate.CliffordCarrier.Cone (Obelisk.Substrate.CliffordCarrier.T v z)
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.weight_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.weight_nonneg.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) [Nonempty ι]
+    (v : Obelisk.Substrate.CliffordCarrier.Contrast d) (hv : Obelisk.Substrate.CliffordCarrier.dot v v = 1)
+    (z : Obelisk.Substrate.CliffordCarrier.Boundary d) (hz : Obelisk.Substrate.CliffordCarrier.Cone z) :
+    0 ≤ Obelisk.Substrate.CliffordCarrier.weight v z
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.binary_weight_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.binary_weight_sum {d : ℕ}
+    (v : Obelisk.Substrate.CliffordCarrier.Contrast d) (z : Obelisk.Substrate.CliffordCarrier.Boundary d) :
+    Obelisk.Substrate.CliffordCarrier.weight v z + Obelisk.Substrate.CliffordCarrier.weight (-v) z = z.1
+  ```
+- `Obelisk.Substrate.CliffordCarrier.valid_effects_separate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.valid_effects_separate {d : ℕ} (z w : Obelisk.Substrate.CliffordCarrier.Boundary d)
+    (h :
+      ∀ (e : Obelisk.Substrate.CliffordCarrier.Boundary d),
+        Obelisk.Substrate.CliffordCarrier.ValidEffect e →
+          Obelisk.Substrate.CliffordCarrier.BalancedData.boundaryObserve e z =
+            Obelisk.Substrate.CliffordCarrier.BalancedData.boundaryObserve e w) :
+    z = w
+  ```
+
+### ObeliskV6.Analysis.Substrate.CliffordOperationalAdapter
+`ObeliskV6/Analysis/Substrate/CliffordOperationalAdapter.lean`
+Definitions locked: `Tangent`, `centered`, `Coordinates`, `L`, `LInv`, `encode`, `decode`.
+- `Obelisk.Substrate.Operational.SpectralBody.exists_coordinates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.exists_coordinates.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) [FiniteDimensional ℝ E] :
+    Nonempty (D.Coordinates (Module.finrank ℝ ↥D.Tangent))
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.LInv_L` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.LInv_L.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {d : ℕ} (C : D.Coordinates d) (c : E)
+    (hc : (D.mass : E → ℝ) c = 1) (z : E) : D.LInv C c (D.L C c hc z) = z
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.L_LInv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.L_LInv.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {d : ℕ} (C : D.Coordinates d) (c : E)
+    (hc : (D.mass : E → ℝ) c = 1) (z : Obelisk.Substrate.CliffordCarrier.Boundary d) : D.L C c hc (D.LInv C c z) = z
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.coordinate_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.coordinate_pair.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) [FiniteDimensional ℝ E] {d : ℕ}
+    (C : D.Coordinates d) (c : E) (hc : (D.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (D.mass : E → ℝ) z / 2) (x y : E) :
+    Obelisk.Substrate.CliffordCarrier.dot (D.L C c hc x).2 (D.L C c hc y).2 =
+      2 * ((B : E → E →ₗ[ℝ] ℝ) x : E → ℝ) y - (D.mass : E → ℝ) x * (D.mass : E → ℝ) y
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.coordinate_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.coordinate_cone.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) [FiniteDimensional ℝ E] {d : ℕ}
+    (C : D.Coordinates d) (c : E) (hc : (D.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (D.mass : E → ℝ) z / 2) (z : E) :
+    Obelisk.Substrate.CliffordCarrier.Cone (D.L C c hc z) ↔
+      0 ≤ (D.mass : E → ℝ) z ∧ ((B : E → E →ₗ[ℝ] ℝ) z : E → ℝ) z ≤ (D.mass : E → ℝ) z ^ 2
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.coordinate_state` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.coordinate_state.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) [FiniteDimensional ℝ E] {d : ℕ}
+    (C : D.Coordinates d) (c : E) (hc : (D.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (D.mass : E → ℝ) z / 2) (z : E) :
+    z ∈ D.state ↔ (D.L C c hc z).1 = 1 ∧ Obelisk.Substrate.CliffordCarrier.dot (D.L C c hc z).2 (D.L C c hc z).2 ≤ 1
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.pure_unit_axis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.pure_unit_axis.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) [FiniteDimensional ℝ E] {d : ℕ}
+    (C : D.Coordinates d) (c : E) (hc : (D.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (D.mass : E → ℝ) z / 2) (p : E) (hp : p ∈ D.pure) :
+    Obelisk.Substrate.CliffordCarrier.dot (D.L C c hc p).2 (D.L C c hc p).2 = 1
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.assigned_response` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.assigned_response.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) [FiniteDimensional ℝ E] {d : ℕ}
+    (C : D.Coordinates d) (c : E) (hc : (D.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (D.mass : E → ℝ) z / 2) (p z : E) (hp : p ∈ D.pure) :
+    ((B : E → E →ₗ[ℝ] ℝ) p : E → ℝ) z = Obelisk.Substrate.CliffordCarrier.weight (D.L C c hc p).2 (D.L C c hc z)
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.coordinate_dim_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.coordinate_dim_pos.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) [FiniteDimensional ℝ E] {d : ℕ}
+    (C : D.Coordinates d) (c : E) (hc : (D.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (D.mass : E → ℝ) z / 2) (h : D.state.Nonempty) : 0 < d
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.decode_encode` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.decode_encode.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) [FiniteDimensional ℝ E] {d : ℕ}
+    (C : D.Coordinates d) (c : E) (hc : (D.mass : E → ℝ) c = 1) (z : E) : D.decode C c (D.encode C c hc z) = z
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.encode_positive` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.encode_positive.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) [FiniteDimensional ℝ E] {d : ℕ}
+    (C : D.Coordinates d) (c : E) (hc : (D.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((B : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (D.mass : E → ℝ) z / 2) (z : E) :
+    Matrix.PosSemidef (D.encode C c hc z) ↔
+      0 ≤ (D.mass : E → ℝ) z ∧ ((B : E → E →ₗ[ℝ] ℝ) z : E → ℝ) z ≤ (D.mass : E → ℝ) z ^ 2
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.exists_carrier_chart` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.exists_carrier_chart.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (M : Obelisk.Substrate.Operational.ReciprocalModel E) [FiniteDimensional ℝ E] :
+    ∃ c ∈ M.state,
+      (M.mass : E → ℝ) c = 1 ∧
+        (∀ (z : E), ((M.pairing : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (M.mass : E → ℝ) z / 2) ∧
+          Nonempty (M.spectralBody.Coordinates (Module.finrank ℝ ↥M.mass.ker))
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.carrier_preparation_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.carrier_preparation_iff.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (M : Obelisk.Substrate.Operational.ReciprocalModel E) [FiniteDimensional ℝ E] {d : ℕ}
+    (C : M.spectralBody.Coordinates d) (c : E) (hc : (M.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((M.pairing : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (M.mass : E → ℝ) z / 2) (z : E) :
+    Matrix.PosSemidef (M.spectralBody.encode C c hc z) ↔ z ∈ M.preparationCone
+  ```
+- `Obelisk.Substrate.Operational.ReciprocalModel.carrier_assigned_effect` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.ReciprocalModel.carrier_assigned_effect.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    (M : Obelisk.Substrate.Operational.ReciprocalModel E) [FiniteDimensional ℝ E] {d : ℕ}
+    (C : M.spectralBody.Coordinates d) (c : E) (hc : (M.mass : E → ℝ) c = 1)
+    (hcenter : ∀ (z : E), ((M.pairing : E → E →ₗ[ℝ] ℝ) c : E → ℝ) z = (M.mass : E → ℝ) z / 2) (p : (↑M.pure : Type u_1))
+    (z : E) :
+    (M.effect p : E → ℝ) z =
+      Obelisk.Substrate.CliffordCarrier.weight (M.spectralBody.L C c hc (↑p : E)).2 (M.spectralBody.L C c hc z)
+  ```
+
+### ObeliskV6.Analysis.Substrate.OperationalMatrixRepresentation
+`ObeliskV6/Analysis/Substrate/OperationalMatrixRepresentation.lean`
+Definitions locked: `phiLinear`, `qLinear`, `chartLinearEquiv`, `pullbackCubeRepresentation`, `OperationalMatrixData`.
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.phiLinear_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.phiLinear_apply.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (z : Obelisk.Substrate.CliffordCarrier.Boundary d) :
+    (D.phiLinear : Obelisk.Substrate.CliffordCarrier.Boundary d → Obelisk.Substrate.CliffordCarrier.Mat ι) z = D.Phi z
+  ```
+- `Obelisk.Substrate.CliffordCarrier.BalancedData.qLinear_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.CliffordCarrier.BalancedData.qLinear_apply.{u_1} {d : ℕ} {ι : Type u_1} [Fintype ι] [DecidableEq ι]
+    (D : Obelisk.Substrate.CliffordCarrier.BalancedData d ι) (A : Obelisk.Substrate.CliffordCarrier.Mat ι) :
+    (D.qLinear : Obelisk.Substrate.CliffordCarrier.Mat ι → Obelisk.Substrate.CliffordCarrier.Boundary d) A = D.q A
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.chartLinearEquiv_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.chartLinearEquiv_apply.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E]
+    {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {d : ℕ} (C : D.Coordinates d) (c : E)
+    (hc : (D.mass : E → ℝ) c = 1) (z : E) :
+    (D.chartLinearEquiv C c hc : E → Obelisk.Substrate.CliffordCarrier.Boundary d) z = D.L C c hc z
+  ```
+- `Obelisk.Substrate.Operational.SpectralBody.chartLinearEquiv_symm_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.SpectralBody.chartLinearEquiv_symm_apply.{u_1} {E : Type u_1} [AddCommGroup E]
+    [Module ℝ E] {B : LinearMap.BilinForm ℝ E} (D : Obelisk.Substrate.Operational.SpectralBody B) {d : ℕ}
+    (C : D.Coordinates d) (c : E) (hc : (D.mass : E → ℝ) c = 1) (z : Obelisk.Substrate.CliffordCarrier.Boundary d) :
+    ((D.chartLinearEquiv C c hc).symm : Obelisk.Substrate.CliffordCarrier.Boundary d → E) z = D.LInv C c z
+  ```
+- `Obelisk.Substrate.Operational.AffineReciprocalModel.capstone_prepare_mem_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.AffineReciprocalModel.capstone_prepare_mem_cone.{u_1} {V : Type u_1} [AddCommGroup V]
+    [Module ℝ V] (M : Obelisk.Substrate.Operational.AffineReciprocalModel V) (x : V) :
+    (Obelisk.Substrate.Operational.prepare : V → ℝ × V) x ∈ M.preparationCone ↔ x ∈ M.state
+  ```
+- `Obelisk.Substrate.Operational.AffineReciprocalModel.exists_operationalMatrixRepresentation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Substrate.Operational.AffineReciprocalModel.exists_operationalMatrixRepresentation.{u_1} {V : Type u_1}
+    [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] (M : Obelisk.Substrate.Operational.AffineReciprocalModel V) :
+    ∃ (d : ℕ), Nonempty (M.OperationalMatrixData d)
   ```
