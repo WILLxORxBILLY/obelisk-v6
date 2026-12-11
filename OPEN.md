@@ -473,6 +473,23 @@ says the same.
   inverse bracket, Penrose's binor calculus) so the classical closures are computed from ports;
   the Ising braids form a finite group and the Fibonacci ones do not (the method of
   `PairingInfinite`); more strands, and a knot as a closed chain of excitations.
+- **Proved** (`Fusion.CrossingPowers`, core only): the crossing satisfies the Hecke relation
+  `(σ − A)(σ + B³) = 0` (eigenvalues `A`, `−B³`, ratio `q = −B⁴`); `σᵏ = Aᵏ + cₖ e` with
+  `−d cₖ = Aᵏ − (−B³)ᵏ` for every `k`; `(d − 2e)² = d²`, so `1 − 2e/d` is a reflection. At the
+  Ising level (`B⁸ = −1`) `d σ² = A² (d − 2e)` and `σ⁴ = A⁴`; on three strands `σ₁²`, `σ₂²` are
+  `A²` times the reflections `1 − 2eᵢ/d`. At the Fibonacci level (`B²⁰ = 1`) `d σ⁵ = A⁵ (d − 2e)`.
+  *Reading:* on the pairing space the reflection is the channel sign of a pairing, so the two
+  pairing mirrors are powers of the two braids. **Next:** land
+  `Analysis.Substrate.PairingBraid` (written; its last compile had seven errors, all fixed, not
+  re-compiled; branch `core/pairing-braid`, `STATE.md`): the turn-backs on the pairing space satisfy
+  the three-strand relations; the braid relation there; at the Fibonacci level the fifth powers of
+  the two crossings are the two pairing mirrors, so `σ₂⁵ σ₁⁵` has no power that is a scalar (from
+  `PairingInfinite.pairRotation_iterate_ne_id` at `n = 5`), with `A = e^{πi/10}` shown to exist; at
+  the Ising level the squares are the mirrors and `σ₂² σ₁²` acts as the half-turn. Then: the whole
+  Ising braid image finite (quarter-turns about two perpendicular axes generate the octahedral
+  group; or Coxeter's theorem on `B₃` modulo fourth powers as a `Cited` hypothesis); the crossing
+  as a rotation of the four-dimensional law of Hermitian operators about its channel axis by the
+  angle of `q`.
 - **Proved** (`Readings.IntervalCochains`): the boundary's intervals form a cochain complex. Cells
   are arrows between cut points (1-cochains); flat is coboundary with no antisymmetry assumed
   (`gradient_iff_triangles`, `flat_iff_coboundary`), for bits too (`bit_flat_iff_coboundary`),
