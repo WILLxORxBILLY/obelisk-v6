@@ -27,7 +27,7 @@ Why: on 9 December 2026 a commit built with `git reset --soft origin/main` was p
 had moved. Its tree came from the older state, so it silently removed three files another session had
 just landed. Check 2 alone would not have caught that (the commit was a descendant); check 3 does.
 """
-import os, pathlib, subprocess, sys, time
+import os, pathlib, shutil, subprocess, sys, time
 
 from . import config
 
@@ -48,6 +48,39 @@ def tracked(rev):
 
 GENERATED = {"WALL.md", "archive/PROVED-archive.md"}
 STALE = 45 * 60
+
+
+def refresh_base_donor(head):
+    """When pushing from a linked worktree, fast-forward the clean base checkout on `main` and
+    refresh its `.lake/build` donor cache so newly created worktrees start warm."""
+    try:
+        common = pathlib.Path(git("rev-parse", "--path-format=absolute", "--git-common-dir"))
+        base = common.parent
+        if base.resolve() == REPO.resolve() or not (base / ".git").is_dir():
+            return
+        br = subprocess.run(["git", "symbolic-ref", "-q", "--short", "HEAD"],
+                            cwd=base, capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain"],
+                               cwd=base, capture_output=True, text=True).stdout.strip()
+        if br != "main" or dirty:
+            return
+        ff = subprocess.run(["git", "merge", "--ff-only", head],
+                            cwd=base, capture_output=True, text=True)
+        if ff.returncode != 0:
+            return
+        src_build = REPO / ".lake" / "build"
+        dst_lake = base / ".lake"
+        if sys.platform == "darwin" and src_build.is_dir() and dst_lake.is_dir():
+            tmp = dst_lake / "build.refresh"
+            dst = dst_lake / "build"
+            shutil.rmtree(tmp, ignore_errors=True)
+            if subprocess.run(["cp", "-Rpc", str(src_build), str(tmp)]).returncode == 0:
+                shutil.rmtree(dst, ignore_errors=True)
+                tmp.rename(dst)
+                if STAMP.is_file():
+                    shutil.copy2(STAMP, dst_lake / "obelisk-check-passed")
+    except Exception:
+        pass
 
 
 def lock_dir():
@@ -207,6 +240,7 @@ def attempt(argv):
     for retry in range(3):
         r = subprocess.run(["git", "push", "origin", "HEAD:main"], cwd=REPO)
         if r.returncode == 0:
+            refresh_base_donor(head)
             print(f"push: pushed {n} commit(s); main is {head[:7]}")
             return 0
         if retry == 2:

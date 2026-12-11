@@ -138,6 +138,8 @@ import Obelisk.Readings.Pairing.PairingIsingPathCoordinates
 import Obelisk.Readings.Pairing.PairingIsingPathMaps
 import Obelisk.Readings.Pairing.PairingIsingPathRelations
 import Obelisk.Readings.Pairing.PairingIsingScalar
+import Obelisk.Readings.Pairing.PairingIsingCyclotomic
+import Obelisk.Readings.Pairing.PairingIsingPathCupCoordinates
 -- The core-only layers of ObeliskV6: with them, `import Obelisk` gives the whole core package.
 import ObeliskV6.Sums
 import ObeliskV6.Cocycles.Loop
@@ -418,3 +420,22 @@ import ObeliskV6.Bridges.SwapPartitionCosetsB
 import ObeliskV6.Bridges.QuaternionFiveClass
 import ObeliskV6.Bridges.CharacterWordMap
 import ObeliskV6.Bridges.InformationJoins
+import ObeliskV6.Bridges.PairingChannelMemory
+import ObeliskV6.Bridges.PairingCupInsertion
+import ObeliskV6.Bridges.PairingCyclotomicAction
+import ObeliskV6.Bridges.PairingDiagramBending
+import ObeliskV6.Bridges.PairingDiagramLinear
+import ObeliskV6.Bridges.PairingDiagramNormalForm
+import ObeliskV6.Bridges.PairingDiagramShift
+import ObeliskV6.Bridges.PairingDiagramState
+import ObeliskV6.Bridges.PairingDiagramVacuum
+import ObeliskV6.Bridges.PairingIntervalReduction
+import ObeliskV6.Bridges.PairingIsingBraid
+import ObeliskV6.Bridges.PairingIsingPositivity
+import ObeliskV6.Bridges.PairingJonesMemory
+import ObeliskV6.Bridges.PairingJonesWenzl
+import ObeliskV6.Bridges.PairingPlanarCompleteness
+import ObeliskV6.Bridges.PairingPlanarIdeal
+import ObeliskV6.Bridges.PairingPlanarUniversal
+import ObeliskV6.Bridges.PairingTemperleyLieb
+import ObeliskV6.Cited.JonesIndex

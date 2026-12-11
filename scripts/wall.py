@@ -59,6 +59,8 @@ FORMAL_DEFS_IN_CITED = {
     "ObeliskV6.Cited.FusionExtensions.TYGroupData",
     "ObeliskV6.Cited.FusionTwo.klein",
     "ObeliskV6.Cited.FusionTwo.klein.Nontrivial",
+    "ObeliskV6.Cited.JonesIndex.AllowedIndex",
+    "ObeliskV6.Cited.JonesIndex.CosineSquares",
     "ObeliskV6.Cited.OkadaTachikawa.LocalAction",
     "ObeliskV6.Cited.OkadaTachikawa.Zop",
     "ObeliskV6.Cited.PointedMorita.CocycleQZ",

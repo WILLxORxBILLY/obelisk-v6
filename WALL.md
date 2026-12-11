@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 8709 theorems, 4766 definitions locked; 48 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9127 theorems, 4922 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -26,10 +26,10 @@ one result is often many entries.
 | Part | Theorems |
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
-| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2250 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3794 |
+| Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2312 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4065 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 797 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1606 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1691 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -21372,6 +21372,481 @@ Definitions locked: `Scalar`, `npowRec`, `ofRat`, `delta`, `invDelta`, `metricWe
       c * Obelisk.Readings.Pairing.PairingIsing.Scalar.sum (List.map f xs)
   ```
 
+### Obelisk.Readings.Pairing.PairingIsingCyclotomic
+`core/Obelisk/Readings/Pairing/PairingIsingCyclotomic.lean`
+Definitions locked: `Quadratic`, `npowRec`, `embed`, `Complex`, `imagUnit`, `zeta8`, `zeta8Inv`, `bracketSquare`, `bracketSquareInv`, `Coeff`, `ofComplex`, `ofScalar`, `a`, `aInv`.
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.add_re` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.add_re {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x y : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) : (x + y).re = x.re + y.re
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.add_im` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.add_im {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x y : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) : (x + y).im = x.im + y.im
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.mul_re` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.mul_re {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x y : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) : (x * y).re = x.re * y.re + d * x.im * y.im
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.mul_im` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.mul_im {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x y : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) : (x * y).im = x.re * y.im + x.im * y.re
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.neg_re` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.neg_re {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) : (-x).re = -x.re
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.neg_im` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.neg_im {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) : (-x).im = -x.im
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.sub_re` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.sub_re {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x y : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) : (x - y).re = x.re - y.re
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.sub_im` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.sub_im {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x y : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) : (x - y).im = x.im - y.im
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.ofNat_re` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.ofNat_re {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (n : Nat) : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.re (OfNat.ofNat n) = OfNat.ofNat n
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.ofNat_im` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.ofNat_im {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (n : Nat) : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.im (OfNat.ofNat n) = 0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.zero_re` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.zero_re {R : Type} [Lean.Grind.CommRing R] {d : R} :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.re 0 = 0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.zero_im` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.zero_im {R : Type} [Lean.Grind.CommRing R] {d : R} :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.im 0 = 0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.one_re` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.one_re {R : Type} [Lean.Grind.CommRing R] {d : R} :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.re 1 = 1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.one_im` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.one_im {R : Type} [Lean.Grind.CommRing R] {d : R} :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.im 1 = 0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.natCast_re` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.natCast_re {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (n : Nat) : (↑n : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d).re = (↑n : R)
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.natCast_im` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.natCast_im {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (n : Nat) : (↑n : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d).im = 0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.intCast_re` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.intCast_re {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (n : Int) : (↑n : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d).re = (↑n : R)
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.intCast_im` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.intCast_im {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (n : Int) : (↑n : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d).im = 0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_re` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_re {R : Type} [Lean.Grind.CommRing R] {d : R} (x : R) :
+    (Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed x).re = x
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_im` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_im {R : Type} [Lean.Grind.CommRing R] {d : R} (x : R) :
+    (Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed x).im = 0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_zero` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_zero {R : Type} [Lean.Grind.CommRing R] {d : R} :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed 0 = 0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_one` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_one {R : Type} [Lean.Grind.CommRing R] {d : R} :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed 1 = 1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_add {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x y : R) :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed (x + y) =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed x +
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed y
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_mul {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x y : R) :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed (x * y) =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed x *
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed y
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_neg {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x : R) :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed (-x) =
+      -Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed x
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_sub {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x y : R) :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed (x - y) =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed x -
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed y
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_injective` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed_injective {R : Type} [Lean.Grind.CommRing R] {d : R} :
+    Function.Injective Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.pow_zero` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.pow_zero {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) : x ^ 0 = 1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.pow_succ` (axioms: none)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.pow_succ {R : Type} [Lean.Grind.CommRing R] {d : R}
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) (n : Nat) : x ^ (n + 1) = x ^ n * x
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.imagUnit_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.imagUnit_sq :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.imagUnit *
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.imagUnit =
+      -1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8_sq :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8 * Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8 =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.imagUnit
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8_fourth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8_fourth :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8 ^ 4 = -1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8_mul_inv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8_mul_inv :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8 * Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8Inv = 1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8_inv_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8_inv_mul :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8Inv * Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8 = 1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8_trace :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8 + Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8Inv =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed Obelisk.Readings.Pairing.PairingIsing.Scalar.delta
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquare_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquare_eq :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquare =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.zeta8 ^ 3
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquare_inverse` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquare_inverse :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquare *
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquareInv =
+      1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquare_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquare_sum :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquare +
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquareInv =
+      -Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed Obelisk.Readings.Pairing.PairingIsing.Scalar.delta
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_zero :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar 0 = 0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_one :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar 1 = 1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_add (x y : Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar (x + y) =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar x +
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar y
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_mul (x y : Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar (x * y) =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar x *
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar y
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_neg (x : Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar (-x) =
+      -Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar x
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_sub (x y : Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar (x - y) =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar x -
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar y
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofComplex_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofComplex_injective :
+    Function.Injective Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofComplex
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar_injective :
+    Function.Injective Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a_sq :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a * Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofComplex
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquare
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv_sq :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv * Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofComplex
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracketSquareInv
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a_mul_aInv` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a_mul_aInv :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a * Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv = 1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv_mul_a` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv_mul_a :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv * Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a = 1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a_eighth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a_eighth : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a ^ 8 = -1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a_sixteenth` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a_sixteenth :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a ^ 16 = 1
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracket_relation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracket_relation :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a * Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a +
+          Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv * Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv +
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar Obelisk.Readings.Pairing.PairingIsing.Scalar.delta =
+      0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracket_delta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.bracket_delta :
+    -(Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a * Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.a) -
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv * Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.aInv =
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar Obelisk.Readings.Pairing.PairingIsing.Scalar.delta
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.delta_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.delta_sq :
+    Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar Obelisk.Readings.Pairing.PairingIsing.Scalar.delta =
+      2
+  ```
+
+### Obelisk.Readings.Pairing.PairingIsingPathCupCoordinates
+`core/Obelisk/Readings/Pairing/PairingIsingPathCupCoordinates.lean`
+Definitions locked: `outerPath`, `anchor`.
+- `Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath_prepend` (axioms: propext)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath_prepend (n : Nat) (a b c : Bool)
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath (n + 1) a c
+        (Obelisk.Readings.Pairing.PairingIsing.Endpoint.prepend b x) =
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Path.cons ⋯
+        (Obelisk.Readings.Pairing.PairingIsing.Charges.Path.cons ⋯
+          (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath n b c x))
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath_head` (axioms: propext)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath_head (n : Nat) (a c : Bool)
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath n a c x =
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Path.cons ⋯
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.evenTail n c
+          (Obelisk.Readings.Pairing.PairingIsing.Basis.ofCube n x))
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.cup_even_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.cup_even_zero (n : Nat) (a b c : Bool)
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cube n)
+    (f :
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (2 * (n + 1))
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.outer a)
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.outer c)) :
+    Obelisk.Readings.Pairing.PairingIsing.PathMaps.cup 0 f
+        (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath (n + 1) a c
+          (Obelisk.Readings.Pairing.PairingIsing.Endpoint.prepend b x)) =
+      if b = a then
+        Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
+          f (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath n a c x)
+      else 0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.cup_odd_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.cup_odd_zero (n : Nat) (a b c : Bool)
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cube n)
+    (f :
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (2 * (n + 1))
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.outer a)
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.outer c)) :
+    Obelisk.Readings.Pairing.PairingIsing.PathMaps.cup ⟨1, ⋯⟩ f
+        (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath (n + 1) a c
+          (Obelisk.Readings.Pairing.PairingIsing.Endpoint.prepend b x)) =
+      f (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath n a c x)
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.cup_odd_insert` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.cup_odd_insert (n : Nat) (a c : Bool) (i : Fin (n + 1))
+    (b : Bool) (x : Obelisk.Readings.Pairing.PairingIsing.Cube n)
+    (f :
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (2 * (n + 1))
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.outer a)
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.outer c)) :
+    Obelisk.Readings.Pairing.PairingIsing.PathMaps.cup ⟨2 * (↑i : Nat) + 1, ⋯⟩ f
+        (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath (n + 1) a c
+          (Obelisk.Readings.Pairing.PairingIsing.Coordinates.insert i b x)) =
+      f (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath n a c x)
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.cup_even_insert` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.cup_even_insert (n : Nat) (a c : Bool) (i : Fin (n + 1))
+    (b : Bool) (x : Obelisk.Readings.Pairing.PairingIsing.Cube n)
+    (f :
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (2 * (n + 1))
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.outer a)
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.outer c)) :
+    Obelisk.Readings.Pairing.PairingIsing.PathMaps.cup ⟨2 * (↑i : Nat), ⋯⟩ f
+        (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath (n + 1) a c
+          (Obelisk.Readings.Pairing.PairingIsing.Coordinates.insert i b x)) =
+      if b = Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.anchor a x i then
+        Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
+          f (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath n a c x)
+      else 0
+  ```
+- `Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.cup_last_insert` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.cup_last_insert (n : Nat) (a b c : Bool)
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cube n)
+    (f :
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (2 * (n + 1))
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.outer a)
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.outer c)) :
+    Obelisk.Readings.Pairing.PairingIsing.PathMaps.cup ⟨2 * (n + 1), ⋯⟩ f
+        (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath (n + 1) a c
+          (Obelisk.Readings.Pairing.PairingIsing.Coordinates.insert ⟨n, ⋯⟩ b x)) =
+      if b = c then
+        Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
+          f (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath n a c x)
+      else 0
+  ```
+
 ## Sums
 
 ### Sums
@@ -30122,6 +30597,10 @@ Definitions locked: `residueSign`, `classSign`, `FaddeevSymbols`, `obstruction`,
 ### ObeliskV6.Cited.Comparison
 `core/ObeliskV6/Cited/Comparison.lean`
 Definitions locked: `PChain`, `BChain`, `evalP`, `EqP`, `evalB`, `EqB`, `actP`, `dP`, `sigP`, `bdTail`, `dB`, `actB`, `phiP`, `f4`, `ev4`, `ComparisonH4`.
+
+### ObeliskV6.Cited.JonesIndex
+`core/ObeliskV6/Cited/JonesIndex.lean`
+Definitions locked: `CosineSquares`, `AllowedIndex`, `PositivityRestriction`.
 
 ## Bridges
 
@@ -57167,6 +57646,2669 @@ Definitions locked: `twoPointW`, `twoPointLaw`, `nappeLagrangian`, `bitProbe`.
                         true
   ```
 
+### ObeliskV6.Bridges.PairingChannelMemory
+`core/ObeliskV6/Bridges/PairingChannelMemory.lean`
+Definitions locked: `sub`, `add`, `det`, `trace`, `comm`, `invariant`, `overlap`, `Duality`.
+- `ObeliskV6.Bridges.PairingChannelMemory.duality_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.duality_square {K : Type} [Lean.Grind.Field K]
+    {A : ObeliskV6.Forms.HarmonicQuadruple.M2 K} (hA : ObeliskV6.Bridges.PairingChannelMemory.Duality A) :
+    A.mul A = ObeliskV6.Forms.HarmonicQuadruple.M2.one
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.trace_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.trace_comm {K : Type} [Lean.Grind.Field K]
+    (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 K) :
+    ObeliskV6.Bridges.PairingChannelMemory.trace (A.mul B) = ObeliskV6.Bridges.PairingChannelMemory.trace (B.mul A)
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.comm_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.comm_square {K : Type} [Lean.Grind.Field K]
+    (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 K) :
+    (ObeliskV6.Bridges.PairingChannelMemory.comm A B).mul (ObeliskV6.Bridges.PairingChannelMemory.comm A B) =
+      { a := -ObeliskV6.Bridges.PairingChannelMemory.det (ObeliskV6.Bridges.PairingChannelMemory.comm A B), b := 0,
+        c := 0, d := -ObeliskV6.Bridges.PairingChannelMemory.det (ObeliskV6.Bridges.PairingChannelMemory.comm A B) }
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.invariant_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.invariant_eq {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 K) :
+    ObeliskV6.Bridges.PairingChannelMemory.invariant A B =
+      -ObeliskV6.Bridges.PairingChannelMemory.det (ObeliskV6.Bridges.PairingChannelMemory.comm A B) /
+        ObeliskV6.Bridges.PairingChannelMemory.det (ObeliskV6.Bridges.PairingChannelMemory.sub B A)
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.duality_det_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.duality_det_sub {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 K} (hA : ObeliskV6.Bridges.PairingChannelMemory.Duality A)
+    (hB : ObeliskV6.Bridges.PairingChannelMemory.Duality B) :
+    ObeliskV6.Bridges.PairingChannelMemory.det (ObeliskV6.Bridges.PairingChannelMemory.sub B A) =
+      2 * (ObeliskV6.Bridges.PairingChannelMemory.overlap A B - 1)
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.duality_comm_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.duality_comm_det {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 K} (hA : ObeliskV6.Bridges.PairingChannelMemory.Duality A)
+    (hB : ObeliskV6.Bridges.PairingChannelMemory.Duality B) :
+    -ObeliskV6.Bridges.PairingChannelMemory.det (ObeliskV6.Bridges.PairingChannelMemory.comm A B) =
+      4 * (ObeliskV6.Bridges.PairingChannelMemory.overlap A B * ObeliskV6.Bridges.PairingChannelMemory.overlap A B - 1)
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.duality_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.duality_invariant {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    {A B : ObeliskV6.Forms.HarmonicQuadruple.M2 K} (hA : ObeliskV6.Bridges.PairingChannelMemory.Duality A)
+    (hB : ObeliskV6.Bridges.PairingChannelMemory.Duality B) (h : ObeliskV6.Bridges.PairingChannelMemory.overlap A B ≠ 1) :
+    ObeliskV6.Bridges.PairingChannelMemory.invariant A B = 2 * (1 + ObeliskV6.Bridges.PairingChannelMemory.overlap A B)
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.anticomm_overlap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.anticomm_overlap {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0]
+    (X Z : ObeliskV6.Forms.HarmonicQuadruple.M2 K) (c : K)
+    (h : ObeliskV6.Bridges.PairingChannelMemory.add (X.mul Z) (Z.mul X) = { a := 2 * c, b := 0, c := 0, d := 2 * c }) :
+    ObeliskV6.Bridges.PairingChannelMemory.overlap X Z = c
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.channel_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.channel_memory {K : Type} [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0] (d : K)
+    (hd : d ≠ 0) (X Z : ObeliskV6.Forms.HarmonicQuadruple.M2 K) (hX : ObeliskV6.Bridges.PairingChannelMemory.Duality X)
+    (hZ : ObeliskV6.Bridges.PairingChannelMemory.Duality Z)
+    (hanti :
+      ObeliskV6.Bridges.PairingChannelMemory.add (X.mul Z) (Z.mul X) =
+        { a := 2 * (2 / (d * d) - 1), b := 0, c := 0, d := 2 * (2 / (d * d) - 1) })
+    (hnd : d * d ≠ 1) :
+    ObeliskV6.Bridges.PairingChannelMemory.overlap X Z = 2 / (d * d) - 1 ∧
+      ObeliskV6.Bridges.PairingChannelMemory.invariant X Z = 4 / (d * d)
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.rat_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.rat_sub (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.PairingChannelMemory.sub A B = ObeliskV6.Bridges.Information.MemoryInvariant.sub A B
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.rat_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.rat_add (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.PairingChannelMemory.add A B = ObeliskV6.Bridges.Information.MemoryInvariant.add A B
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.rat_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.rat_det (A : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.PairingChannelMemory.det A = ObeliskV6.Forms.HarmonicQuadruple.det A
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.rat_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.rat_trace (A : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.PairingChannelMemory.trace A = ObeliskV6.Bridges.Information.MemoryInvariant.trace A
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.rat_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.rat_comm (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.PairingChannelMemory.comm A B = ObeliskV6.Bridges.Information.MemoryInvariant.comm A B
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.rat_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.rat_invariant (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.PairingChannelMemory.invariant A B = ObeliskV6.Bridges.Information.MemoryInvariant.inv A B
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.rat_overlap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.rat_overlap (A B : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.PairingChannelMemory.overlap A B = ObeliskV6.Bridges.Information.MemoryInvariant.g A B
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.rat_duality` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.rat_duality (A : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) :
+    ObeliskV6.Bridges.PairingChannelMemory.Duality A ↔ ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality A
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.channel_memory_rat` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.channel_memory_rat (d : Rat) (hd : d ≠ 0)
+    (X Z : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (hX : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality X)
+    (hZ : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality Z)
+    (hanti :
+      ObeliskV6.Bridges.Information.MemoryInvariant.add (X.mul Z) (Z.mul X) =
+        { a := 2 * ObeliskV6.Bridges.PairingGram.gramC d, b := 0, c := 0,
+          d := 2 * ObeliskV6.Bridges.PairingGram.gramC d })
+    (hnd : d * d ≠ 1) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.g X Z = ObeliskV6.Bridges.PairingGram.gramC d ∧
+      ObeliskV6.Bridges.Information.MemoryInvariant.inv X Z = 4 / d ^ 2
+  ```
+- `ObeliskV6.Bridges.PairingChannelMemory.original_channel_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingChannelMemory.original_channel_memory (d : Rat) (hd : d ≠ 0)
+    (X Z : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (hX : ObeliskV6.Bridges.PairingChannelMemory.Duality X)
+    (hZ : ObeliskV6.Bridges.PairingChannelMemory.Duality Z)
+    (hanti :
+      ObeliskV6.Bridges.PairingChannelMemory.add (X.mul Z) (Z.mul X) =
+        { a := 2 * ObeliskV6.Bridges.PairingGram.gramC d, b := 0, c := 0,
+          d := 2 * ObeliskV6.Bridges.PairingGram.gramC d })
+    (hg : ObeliskV6.Bridges.PairingChannelMemory.overlap X Z ≠ 1) :
+    ObeliskV6.Bridges.PairingChannelMemory.overlap X Z = ObeliskV6.Bridges.PairingGram.gramC d ∧
+      ObeliskV6.Bridges.PairingChannelMemory.invariant X Z = 4 / d ^ 2
+  ```
+
+### ObeliskV6.Bridges.PairingCupInsertion
+`core/ObeliskV6/Bridges/PairingCupInsertion.lean`
+- `ObeliskV6.Bridges.PairingCupInsertion.insertCup_cap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCupInsertion.insertCup_cap (p : ObeliskV6.Bridges.PairingGram.Pairing)
+    (hp : ObeliskV6.Bridges.PairingGram.isPairing p = true) (r : Nat) (hr : r + 1 < List.length p)
+    (hcup : ObeliskV6.Bridges.PairingGram.partner p r = r + 1) :
+    ObeliskV6.Bridges.PairingIntervalLists.insertCup (ObeliskV6.Bridges.PairingCapSurgery.cap p r) r = p
+  ```
+- `ObeliskV6.Bridges.PairingCupInsertion.skip_insert_comm` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCupInsertion.skip_insert_comm (i j k : Nat) (hij : i ≤ j) :
+    ObeliskV6.Bridges.PairingCapSurgery.skip i (ObeliskV6.Bridges.PairingCapSurgery.skip j k) =
+      ObeliskV6.Bridges.PairingCapSurgery.skip (j + 2) (ObeliskV6.Bridges.PairingCapSurgery.skip i k)
+  ```
+- `ObeliskV6.Bridges.PairingCupInsertion.insertCup_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCupInsertion.insertCup_comm (p : ObeliskV6.Bridges.PairingGram.Pairing) (i j : Nat)
+    (hij : i ≤ j) (hj : j ≤ List.length p) :
+    ObeliskV6.Bridges.PairingIntervalLists.insertCup (ObeliskV6.Bridges.PairingIntervalLists.insertCup p j) i =
+      ObeliskV6.Bridges.PairingIntervalLists.insertCup (ObeliskV6.Bridges.PairingIntervalLists.insertCup p i) (j + 2)
+  ```
+- `ObeliskV6.Bridges.PairingCupInsertion.cup_insertCup_cases` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCupInsertion.cup_insertCup_cases (p : ObeliskV6.Bridges.PairingGram.Pairing)
+    (hp : ObeliskV6.Bridges.PairingGram.isPairing p = true) (s : Nat) (hs : s ≤ List.length p) (r : Nat)
+    (hr : r + 1 < List.length (ObeliskV6.Bridges.PairingIntervalLists.insertCup p s))
+    (hcup : ObeliskV6.Bridges.PairingGram.partner (ObeliskV6.Bridges.PairingIntervalLists.insertCup p s) r = r + 1) :
+    r = s ∨
+      r + 1 < s ∧ ObeliskV6.Bridges.PairingGram.partner p r = r + 1 ∨
+        s + 1 < r ∧ ObeliskV6.Bridges.PairingGram.partner p (r - 2) = r - 1
+  ```
+
+### ObeliskV6.Bridges.PairingCyclotomicAction
+`core/ObeliskV6/Bridges/PairingCyclotomicAction.lean`
+Definitions locked: `liftQuadratic`, `VecC`, `addC`, `scaleC`, `zeroC`, `embedVec`, `evalComplex`, `evalC`.
+- `ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_congr` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_congr {R : Type} {d : R} {α β : Type} {T U : (α → R) → β → R}
+    (h : ∀ (f : α → R), T f = U f) (f : α → Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic T f =
+      ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic U f
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_comp` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_comp {R : Type} {d : R} {α β γ : Type} (T : (β → R) → γ → R)
+    (U : (α → R) → β → R) (f : α → Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic (fun (x : α → R) => T (U x)) f =
+      ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic T
+        (ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic U f)
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_add` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_add {R : Type} [Lean.Grind.CommRing R] {d : R} {α β : Type}
+    (T : (α → R) → β → R) (hadd : ∀ (f g : α → R), (T fun (p : α) => f p + g p) = fun (p : β) => T f p + T g p)
+    (f g : α → Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) :
+    (ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic T fun (p : α) => f p + g p) = fun (p : β) =>
+      ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic T f p +
+        ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic T g p
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_scale` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_scale {R : Type} [Lean.Grind.CommRing R] {d : R} {α β : Type}
+    (T : (α → R) → β → R) (hadd : ∀ (f g : α → R), (T fun (p : α) => f p + g p) = fun (p : β) => T f p + T g p)
+    (hscale : ∀ (z : R) (f : α → R), (T fun (p : α) => z * f p) = fun (p : β) => z * T f p)
+    (z : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d)
+    (f : α → Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) :
+    (ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic T fun (p : α) => z * f p) = fun (p : β) =>
+      z * ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic T f p
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_scale_operator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_scale_operator {R : Type} [Lean.Grind.CommRing R] {d : R}
+    {α β : Type} (z : R) (T : (α → R) → β → R) (f : α → Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic R d) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic (fun (v : α → R) (p : β) => z * T v p) f = fun (p : β) =>
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed z *
+        ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic T f p
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_zero` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_zero {R : Type} [Lean.Grind.CommRing R] {d : R} {α β : Type}
+    (T : (α → R) → β → R) (hz : (T fun (x : α) => 0) = fun (x : β) => 0) :
+    (ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic T fun (x : α) => 0) = fun (x : β) => 0
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_embed` (axioms: Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic_embed {R : Type} [Lean.Grind.CommRing R] {d : R} {α β : Type}
+    (T : (α → R) → β → R) (hz : (T fun (x : α) => 0) = fun (x : β) => 0) (f : α → R) :
+    (ObeliskV6.Bridges.PairingCyclotomicAction.liftQuadratic T fun (p : α) =>
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed (f p)) =
+      fun (p : β) => Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed (T f p)
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex_add {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f g :
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Path n a b →
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Complex) :
+    (ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex d
+        fun (p : Obelisk.Readings.Pairing.PairingIsing.Charges.Path n a b) => f p + g p) =
+      fun (p : Obelisk.Readings.Pairing.PairingIsing.Charges.Path m a b) =>
+      ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex d f p +
+        ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex d g p
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex_scale {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (z : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Complex)
+    (f :
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Path n a b →
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Complex) :
+    (ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex d
+        fun (p : Obelisk.Readings.Pairing.PairingIsing.Charges.Path n a b) => z * f p) =
+      fun (p : Obelisk.Readings.Pairing.PairingIsing.Charges.Path m a b) =>
+      z * ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex d f p
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalC_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalC_add {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f g : ObeliskV6.Bridges.PairingCyclotomicAction.VecC n a b) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC d (ObeliskV6.Bridges.PairingCyclotomicAction.addC f g) =
+      ObeliskV6.Bridges.PairingCyclotomicAction.addC (ObeliskV6.Bridges.PairingCyclotomicAction.evalC d f)
+        (ObeliskV6.Bridges.PairingCyclotomicAction.evalC d g)
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalC_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalC_scale {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (z : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Coeff)
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC n a b) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC d (ObeliskV6.Bridges.PairingCyclotomicAction.scaleC z f) =
+      ObeliskV6.Bridges.PairingCyclotomicAction.scaleC z (ObeliskV6.Bridges.PairingCyclotomicAction.evalC d f)
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex_zero {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} :
+    (ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex d
+        fun (x : Obelisk.Readings.Pairing.PairingIsing.Charges.Path n a b) => 0) =
+      fun (x : Obelisk.Readings.Pairing.PairingIsing.Charges.Path m a b) => 0
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalC_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalC_zero {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC d ObeliskV6.Bridges.PairingCyclotomicAction.zeroC =
+      ObeliskV6.Bridges.PairingCyclotomicAction.zeroC
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalC_comp` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalC_comp {n m k : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term m k)
+    (e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC n a b) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC (d.comp e) f =
+      ObeliskV6.Bridges.PairingCyclotomicAction.evalC d (ObeliskV6.Bridges.PairingCyclotomicAction.evalC e f)
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalC_identity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalC_identity {n : Nat}
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC n a b) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.identity n) f = f
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalC_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalC_congr {n m : Nat}
+    {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m}
+    (h :
+      ∀ (a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge)
+        (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec n a b),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d f = Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval e f)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC n a b) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC d f = ObeliskV6.Bridges.PairingCyclotomicAction.evalC e f
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalC_related` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalC_related {n m : Nat}
+    {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m}
+    (h : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related d e)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC n a b) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC d f = ObeliskV6.Bridges.PairingCyclotomicAction.evalC e f
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex_scale_term` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex_scale_term {n m : Nat}
+    (z : Obelisk.Readings.Pairing.PairingIsing.Scalar) (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f :
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Path n a b →
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Complex) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale z d)
+        f =
+      fun (p : Obelisk.Readings.Pairing.PairingIsing.Charges.Path m a b) =>
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed z *
+        ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex d f p
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalC_scale_term` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalC_scale_term {n m : Nat}
+    (z : Obelisk.Readings.Pairing.PairingIsing.Scalar) (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC n a b) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale z d) f =
+      ObeliskV6.Bridges.PairingCyclotomicAction.scaleC (Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar z)
+        (ObeliskV6.Bridges.PairingCyclotomicAction.evalC d f)
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex_embed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex_embed {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec n a b) :
+    (ObeliskV6.Bridges.PairingCyclotomicAction.evalComplex d
+        fun (p : Obelisk.Readings.Pairing.PairingIsing.Charges.Path n a b) =>
+        Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed (f p)) =
+      fun (p : Obelisk.Readings.Pairing.PairingIsing.Charges.Path m a b) =>
+      Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Quadratic.embed
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d f p)
+  ```
+- `ObeliskV6.Bridges.PairingCyclotomicAction.evalC_embed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingCyclotomicAction.evalC_embed {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec n a b) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC d (ObeliskV6.Bridges.PairingCyclotomicAction.embedVec f) =
+      ObeliskV6.Bridges.PairingCyclotomicAction.embedVec (Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d f)
+  ```
+
+### ObeliskV6.Bridges.PairingDiagramBending
+`core/ObeliskV6/Bridges/PairingDiagramBending.lean`
+Definitions locked: `bendOne`, `unbendOne`, `ActsZero`.
+- `ObeliskV6.Bridges.PairingDiagramBending.cup_natural` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.cup_natural {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      ((ObeliskV6.Bridges.PairingDiagramShift.shift (ObeliskV6.Bridges.PairingDiagramShift.shift d)).comp
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.cup n 0))
+      ((Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.cup m 0).comp d)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.cap_natural` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.cap_natural {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      ((Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.cap m 0).comp
+        (ObeliskV6.Bridges.PairingDiagramShift.shift (ObeliskV6.Bridges.PairingDiagramShift.shift d)))
+      (d.comp (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.cap n 0))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.unbendOne_bendOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.unbendOne_bendOne {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term (n + 1) m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingDiagramBending.unbendOne (ObeliskV6.Bridges.PairingDiagramBending.bendOne d)) d
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.bendOne_unbendOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.bendOne_unbendOne {n m : Nat}
+    (u : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n (m + 1)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingDiagramBending.bendOne (ObeliskV6.Bridges.PairingDiagramBending.unbendOne u)) u
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.bendOne_related` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.bendOne_related {n m : Nat}
+    {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term (n + 1) m}
+    (h : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related d e) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramBending.bendOne d)
+      (ObeliskV6.Bridges.PairingDiagramBending.bendOne e)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.unbendOne_related` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.unbendOne_related {n m : Nat}
+    {u v : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n (m + 1)}
+    (h : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related u v) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramBending.unbendOne u)
+      (ObeliskV6.Bridges.PairingDiagramBending.unbendOne v)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.bendOne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.bendOne_zero (n m : Nat) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingDiagramBending.bendOne
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero (n + 1) m))
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero n (m + 1))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.unbendOne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.unbendOne_zero (n m : Nat) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingDiagramBending.unbendOne
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero n (m + 1)))
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero (n + 1) m)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.bendOne_EqMod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.bendOne_EqMod {n m : Nat}
+    {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term (n + 1) m}
+    (h : ObeliskV6.Bridges.PairingPlanarIdeal.EqMod d e) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.EqMod (ObeliskV6.Bridges.PairingDiagramBending.bendOne d)
+      (ObeliskV6.Bridges.PairingDiagramBending.bendOne e)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.unbendOne_EqMod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.unbendOne_EqMod {n m : Nat}
+    {u v : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n (m + 1)}
+    (h : ObeliskV6.Bridges.PairingPlanarIdeal.EqMod u v) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.EqMod (ObeliskV6.Bridges.PairingDiagramBending.unbendOne u)
+      (ObeliskV6.Bridges.PairingDiagramBending.unbendOne v)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.bendOne_inIdeal_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.bendOne_inIdeal_iff {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term (n + 1) m) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal (ObeliskV6.Bridges.PairingDiagramBending.bendOne d) ↔
+      ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal d
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.actsZero_shift` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.actsZero_shift {n m : Nat}
+    {d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m}
+    (h : ObeliskV6.Bridges.PairingDiagramBending.ActsZero d) :
+    ObeliskV6.Bridges.PairingDiagramBending.ActsZero (ObeliskV6.Bridges.PairingDiagramShift.shift d)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.actsZero_bendOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.actsZero_bendOne {n m : Nat}
+    {d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term (n + 1) m}
+    (h : ObeliskV6.Bridges.PairingDiagramBending.ActsZero d) :
+    ObeliskV6.Bridges.PairingDiagramBending.ActsZero (ObeliskV6.Bridges.PairingDiagramBending.bendOne d)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.actsZero_unbendOne` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.actsZero_unbendOne {n m : Nat}
+    {u : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n (m + 1)}
+    (h : ObeliskV6.Bridges.PairingDiagramBending.ActsZero u) :
+    ObeliskV6.Bridges.PairingDiagramBending.ActsZero (ObeliskV6.Bridges.PairingDiagramBending.unbendOne u)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.actsZero_bendOne_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.actsZero_bendOne_iff {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term (n + 1) m) :
+    ObeliskV6.Bridges.PairingDiagramBending.ActsZero (ObeliskV6.Bridges.PairingDiagramBending.bendOne d) ↔
+      ObeliskV6.Bridges.PairingDiagramBending.ActsZero d
+  ```
+- `ObeliskV6.Bridges.PairingDiagramBending.kernel_from_vacuum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramBending.kernel_from_vacuum
+    (hvacuum :
+      ∀ (m : Nat) (t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 m),
+        ObeliskV6.Bridges.PairingDiagramBending.ActsZero t → ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal t)
+    {n m : Nat} (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    (hzero : ObeliskV6.Bridges.PairingDiagramBending.ActsZero d) : ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal d
+  ```
+
+### ObeliskV6.Bridges.PairingDiagramLinear
+`core/ObeliskV6/Bridges/PairingDiagramLinear.lean`
+Definitions locked: `termSum`, `weightedSum`, `CupCombination`, `sumTerms`, `scaleCombination`, `bindCombination`.
+- `ObeliskV6.Bridges.PairingDiagramLinear.add_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.add_zero {n m : Nat}
+    (t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (t.add (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero n m)) t
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.termSum_append` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.termSum_append {n m : Nat}
+    (xs ys : List (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramLinear.termSum (xs ++ ys))
+      ((ObeliskV6.Bridges.PairingDiagramLinear.termSum xs).add (ObeliskV6.Bridges.PairingDiagramLinear.termSum ys))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.termSum_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.termSum_congr {n m : Nat} {α : Type} (xs : List α)
+    (f g : α → Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    (h : ∀ (x : α), x ∈ xs → Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (f x) (g x)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingDiagramLinear.termSum (List.map f xs))
+      (ObeliskV6.Bridges.PairingDiagramLinear.termSum (List.map g xs))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.scale_termSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.scale_termSum {n m : Nat} (a : Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    (xs : List (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale a (ObeliskV6.Bridges.PairingDiagramLinear.termSum xs))
+      (ObeliskV6.Bridges.PairingDiagramLinear.termSum
+        (List.map (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale a) xs))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.comp_termSum_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.comp_termSum_right {n m k : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term m k)
+    (xs : List (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (d.comp (ObeliskV6.Bridges.PairingDiagramLinear.termSum xs))
+      (ObeliskV6.Bridges.PairingDiagramLinear.termSum (List.map d.comp xs))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.comp_termSum_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.comp_termSum_left {n m k : Nat}
+    (xs : List (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term m k))
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related ((ObeliskV6.Bridges.PairingDiagramLinear.termSum xs).comp d)
+      (ObeliskV6.Bridges.PairingDiagramLinear.termSum
+        (List.map (fun (t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term m k) => t.comp d) xs))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.weightedSum_append` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.weightedSum_append {n m : Nat} {α : Type}
+    (f : α → Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    (xs ys : List (Obelisk.Readings.Pairing.PairingIsing.Scalar × α)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingDiagramLinear.weightedSum f (xs ++ ys))
+      ((ObeliskV6.Bridges.PairingDiagramLinear.weightedSum f xs).add
+        (ObeliskV6.Bridges.PairingDiagramLinear.weightedSum f ys))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.weightedSum_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.weightedSum_scale {n m : Nat} {α : Type}
+    (f : α → Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) (a : Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    (xs : List (Obelisk.Readings.Pairing.PairingIsing.Scalar × α)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale a
+        (ObeliskV6.Bridges.PairingDiagramLinear.weightedSum f xs))
+      (ObeliskV6.Bridges.PairingDiagramLinear.weightedSum f
+        (ObeliskV6.Bridges.PairingDiagramLinear.scaleCombination a xs))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.weightedSum_congr` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.weightedSum_congr {n m : Nat} {α : Type}
+    (xs : List (Obelisk.Readings.Pairing.PairingIsing.Scalar × α))
+    (f g : α → Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    (h : ∀ (x : α), Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (f x) (g x)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramLinear.weightedSum f xs)
+      (ObeliskV6.Bridges.PairingDiagramLinear.weightedSum g xs)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.comp_weightedSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.comp_weightedSum {n m k : Nat} {α : Type}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term m k)
+    (f : α → Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    (xs : List (Obelisk.Readings.Pairing.PairingIsing.Scalar × α)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (d.comp (ObeliskV6.Bridges.PairingDiagramLinear.weightedSum f xs))
+      (ObeliskV6.Bridges.PairingDiagramLinear.weightedSum (fun (x : α) => d.comp (f x)) xs)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.weightedSum_bind` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.weightedSum_bind {n m : Nat} {α β : Type}
+    (f : β → Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    (xs : List (Obelisk.Readings.Pairing.PairingIsing.Scalar × α))
+    (g : α → List (Obelisk.Readings.Pairing.PairingIsing.Scalar × β)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingDiagramLinear.weightedSum
+        (fun (x : α) => ObeliskV6.Bridges.PairingDiagramLinear.weightedSum f (g x)) xs)
+      (ObeliskV6.Bridges.PairingDiagramLinear.weightedSum f (ObeliskV6.Bridges.PairingDiagramLinear.bindCombination xs g))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.weightedSum_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.weightedSum_single {n m : Nat} {α : Type}
+    (f : α → Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) (a : Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    (x : α) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramLinear.weightedSum f [(a, x)])
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale a (f x))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.sumTerms_append` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.sumTerms_append {m : Nat}
+    (c d : ObeliskV6.Bridges.PairingDiagramLinear.CupCombination m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms (c ++ d))
+      ((ObeliskV6.Bridges.PairingDiagramLinear.sumTerms c).add (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms d))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.sumTerms_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.sumTerms_scale {m : Nat} (a : Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    (c : ObeliskV6.Bridges.PairingDiagramLinear.CupCombination m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale a (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms c))
+      (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms (ObeliskV6.Bridges.PairingDiagramLinear.scaleCombination a c))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.sumTerms_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.sumTerms_single {m : Nat} (a : Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms [(a, w)])
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale a (ObeliskV6.Bridges.PairingDiagramNormalForm.term w))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramLinear.term_sumTerms_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramLinear.term_sumTerms_single {m : Nat}
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramNormalForm.term w)
+      (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms [(1, w)])
+  ```
+
+### ObeliskV6.Bridges.PairingDiagramNormalForm
+`core/ObeliskV6/Bridges/PairingDiagramNormalForm.lean`
+Definitions locked: `CupWord`, `decode`, `term`, `encodeData`, `encode`.
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.decode_empty` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.decode_empty :
+    ObeliskV6.Bridges.PairingDiagramNormalForm.decode ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.empty = []
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.decode_insert` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.decode_insert {m : Nat} (i : Fin (2 * m + 1))
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    ObeliskV6.Bridges.PairingDiagramNormalForm.decode (ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.insert i w) =
+      ObeliskV6.Bridges.PairingIntervalLists.insertCup (ObeliskV6.Bridges.PairingDiagramNormalForm.decode w) (↑i : Nat)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.term_empty` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.term_empty :
+    ObeliskV6.Bridges.PairingDiagramNormalForm.term ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.empty =
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.identity 0
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.term_insert` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.term_insert {m : Nat} (i : Fin (2 * m + 1))
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    ObeliskV6.Bridges.PairingDiagramNormalForm.term (ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.insert i w) =
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.cup (2 * m) i).comp
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.term w)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.decode_length` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.decode_length {m : Nat}
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    List.length (ObeliskV6.Bridges.PairingDiagramNormalForm.decode w) = 2 * m
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.decode_valid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.decode_valid {m : Nat}
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    ObeliskV6.Bridges.PairingGram.isPairing (ObeliskV6.Bridges.PairingDiagramNormalForm.decode w) = true
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.decode_nonCrossing` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.decode_nonCrossing {m : Nat}
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    ObeliskV6.Bridges.PairingGram.nonCrossing (ObeliskV6.Bridges.PairingDiagramNormalForm.decode w) = true
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.insert_related_comm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.insert_related_comm {m : Nat} (i j : Fin (2 * m + 1))
+    (hij : (↑i : Nat) ≤ (↑j : Nat)) (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingDiagramNormalForm.term
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.insert
+          (Obelisk.Readings.Pairing.PairingIsing.Diagrams.keepIndex i)
+          (ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.insert j w)))
+      (ObeliskV6.Bridges.PairingDiagramNormalForm.term
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.insert
+          (Obelisk.Readings.Pairing.PairingIsing.Diagrams.shiftIndex j)
+          (ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.insert i w)))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.extract_cup` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.extract_cup (m : Nat)
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord (m + 1)) (r : Fin (2 * m + 1))
+    (hcup :
+      ObeliskV6.Bridges.PairingGram.partner (ObeliskV6.Bridges.PairingDiagramNormalForm.decode w) (↑r : Nat) =
+        (↑r : Nat) + 1) :
+    ∃ (v : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m),
+      ObeliskV6.Bridges.PairingDiagramNormalForm.decode w =
+          ObeliskV6.Bridges.PairingIntervalLists.insertCup (ObeliskV6.Bridges.PairingDiagramNormalForm.decode v)
+            (↑r : Nat) ∧
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramNormalForm.term w)
+          (ObeliskV6.Bridges.PairingDiagramNormalForm.term
+            (ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.insert r v))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.same_decode_related` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.same_decode_related {m : Nat}
+    (w v : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m)
+    (h : ObeliskV6.Bridges.PairingDiagramNormalForm.decode w = ObeliskV6.Bridges.PairingDiagramNormalForm.decode v) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramNormalForm.term w)
+      (ObeliskV6.Bridges.PairingDiagramNormalForm.term v)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.decode_encode` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.decode_encode (m : Nat) (p : ObeliskV6.Bridges.PairingGram.Pairing)
+    (hp : ObeliskV6.Bridges.PairingGram.isPairing p = true) (hnc : ObeliskV6.Bridges.PairingGram.nonCrossing p = true)
+    (hlen : List.length p = 2 * m) :
+    ObeliskV6.Bridges.PairingDiagramNormalForm.decode
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.encode m p hp hnc hlen) =
+      p
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.encode_decode_related` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.encode_decode_related {m : Nat}
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingDiagramNormalForm.term
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.encode m (ObeliskV6.Bridges.PairingDiagramNormalForm.decode w) ⋯ ⋯ ⋯))
+      (ObeliskV6.Bridges.PairingDiagramNormalForm.term w)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramNormalForm.raw_pairing_normal_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramNormalForm.raw_pairing_normal_form (m : Nat) (p : ObeliskV6.Bridges.PairingGram.Pairing)
+    (hp : ObeliskV6.Bridges.PairingGram.isPairing p = true) (hnc : ObeliskV6.Bridges.PairingGram.nonCrossing p = true)
+    (hlen : List.length p = 2 * m) :
+    ∃ (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m),
+      ObeliskV6.Bridges.PairingDiagramNormalForm.decode w = p ∧
+        ∀ (v : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m),
+          ObeliskV6.Bridges.PairingDiagramNormalForm.decode v = p →
+            Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramNormalForm.term v)
+              (ObeliskV6.Bridges.PairingDiagramNormalForm.term w)
+  ```
+
+### ObeliskV6.Bridges.PairingDiagramShift
+`core/ObeliskV6/Bridges/PairingDiagramShift.lean`
+Definitions locked: `shift`, `rightShift`.
+- `ObeliskV6.Bridges.PairingDiagramShift.shift_related` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramShift.shift_related {n m : Nat}
+    {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m}
+    (h : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related d e) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramShift.shift d)
+      (ObeliskV6.Bridges.PairingDiagramShift.shift e)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramShift.rightShift_related` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramShift.rightShift_related {n m : Nat}
+    {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m}
+    (h : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related d e) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingDiagramShift.rightShift d)
+      (ObeliskV6.Bridges.PairingDiagramShift.rightShift e)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramShift.shift_eval_cons` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramShift.shift_eval_cons {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    {a b c : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 1) a c)
+    (h : Obelisk.Readings.Pairing.PairingIsing.Charges.Edge a b)
+    (p : Obelisk.Readings.Pairing.PairingIsing.Charges.Path m b c) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingDiagramShift.shift d) f
+        (Obelisk.Readings.Pairing.PairingIsing.Charges.Path.cons h p) =
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d
+        (fun (q : Obelisk.Readings.Pairing.PairingIsing.Charges.Path n b c) =>
+          f (Obelisk.Readings.Pairing.PairingIsing.Charges.Path.cons h q))
+        p
+  ```
+- `ObeliskV6.Bridges.PairingDiagramShift.shift_eval_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramShift.shift_eval_zero {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    (h :
+      ∀ (a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge)
+        (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec n a b),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d f = Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 1) a b) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingDiagramShift.shift d) f =
+      Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec
+  ```
+
+### ObeliskV6.Bridges.PairingDiagramState
+`core/ObeliskV6/Bridges/PairingDiagramState.lean`
+Definitions locked: `initialState`, `cupWordState`, `pairingPathState`.
+- `ObeliskV6.Bridges.PairingDiagramState.anchor_vacuum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramState.anchor_vacuum (n : Nat) (x : Obelisk.Readings.Pairing.PairingIsing.Cube n)
+    (i : Fin (n + 1)) :
+    Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.anchor false x i =
+      ObeliskV6.Bridges.PairingPathEvaluation.evenBit (n + 1) x (↑i : Nat)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramState.pairingState_shared_odd` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramState.pairingState_shared_odd (n : Nat) (p : ObeliskV6.Bridges.PairingGram.Pairing)
+    (hp : ObeliskV6.Bridges.PairingGram.isPairing p = true) (i : Fin (n + 1)) (hr : 2 * (↑i : Nat) + 2 < List.length p)
+    (hcup : ObeliskV6.Bridges.PairingGram.partner p (2 * (↑i : Nat) + 1) = 2 * (↑i : Nat) + 2) (b : Bool)
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    ObeliskV6.Bridges.PairingOperationalJoin.pairingState (n + 2) p
+        (Obelisk.Readings.Pairing.PairingIsing.Coordinates.insert i b x) =
+      ObeliskV6.Bridges.PairingOperationalJoin.pairingState (n + 1)
+        (ObeliskV6.Bridges.PairingCapSurgery.cap p (2 * (↑i : Nat) + 1)) x
+  ```
+- `ObeliskV6.Bridges.PairingDiagramState.pairingState_shared_even` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramState.pairingState_shared_even (n : Nat) (p : ObeliskV6.Bridges.PairingGram.Pairing)
+    (hp : ObeliskV6.Bridges.PairingGram.isPairing p = true) (i : Fin (n + 1)) (hr : 2 * (↑i : Nat) + 1 < List.length p)
+    (hcup : ObeliskV6.Bridges.PairingGram.partner p (2 * (↑i : Nat)) = 2 * (↑i : Nat) + 1) (b : Bool)
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    ObeliskV6.Bridges.PairingOperationalJoin.pairingState (n + 2) p
+        (Obelisk.Readings.Pairing.PairingIsing.Coordinates.insert i b x) =
+      if b = ObeliskV6.Bridges.PairingPathEvaluation.evenBit (n + 1) x (↑i : Nat) then
+        Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
+          ObeliskV6.Bridges.PairingOperationalJoin.pairingState (n + 1)
+            (ObeliskV6.Bridges.PairingCapSurgery.cap p (2 * (↑i : Nat))) x
+      else 0
+  ```
+- `ObeliskV6.Bridges.PairingDiagramState.pairingState_shared_last` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramState.pairingState_shared_last (n : Nat) (p : ObeliskV6.Bridges.PairingGram.Pairing)
+    (hp : ObeliskV6.Bridges.PairingGram.isPairing p = true) (hr : 2 * (n + 1) + 1 < List.length p)
+    (hcup : ObeliskV6.Bridges.PairingGram.partner p (2 * (n + 1)) = 2 * (n + 1) + 1) (b : Bool)
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    ObeliskV6.Bridges.PairingOperationalJoin.pairingState (n + 2) p
+        (Obelisk.Readings.Pairing.PairingIsing.Coordinates.insert ⟨n, ⋯⟩ b x) =
+      if b = false then
+        Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
+          ObeliskV6.Bridges.PairingOperationalJoin.pairingState (n + 1)
+            (ObeliskV6.Bridges.PairingCapSurgery.cap p (2 * (n + 1))) x
+      else 0
+  ```
+- `ObeliskV6.Bridges.PairingDiagramState.cup_insert_state` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramState.cup_insert_state (n : Nat) (p : ObeliskV6.Bridges.PairingGram.Pairing)
+    (hp : ObeliskV6.Bridges.PairingGram.isPairing p = true) (hlen : List.length p = 2 * (n + 1))
+    (r : Fin (2 * (n + 1) + 1))
+    (f :
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (2 * (n + 1))
+        Obelisk.Readings.Pairing.PairingIsing.Charges.Charge.one Obelisk.Readings.Pairing.PairingIsing.Charges.Charge.one)
+    (hf :
+      ∀ (x : Obelisk.Readings.Pairing.PairingIsing.Cube n),
+        f (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.vacuumPath n x) =
+          ObeliskV6.Bridges.PairingOperationalJoin.pairingState (n + 1) p x)
+    (y : Obelisk.Readings.Pairing.PairingIsing.Cube (n + 1)) :
+    Obelisk.Readings.Pairing.PairingIsing.PathMaps.cup r f
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.vacuumPath (n + 1) y) =
+      ObeliskV6.Bridges.PairingOperationalJoin.pairingState (n + 2)
+        (ObeliskV6.Bridges.PairingIntervalLists.insertCup p (↑r : Nat)) y
+  ```
+- `ObeliskV6.Bridges.PairingDiagramState.cupWordState_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramState.cupWordState_eq {m : Nat}
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    ObeliskV6.Bridges.PairingDiagramState.cupWordState w =
+      ObeliskV6.Bridges.PairingDiagramState.pairingPathState m (ObeliskV6.Bridges.PairingDiagramNormalForm.decode w)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramState.cupWord_pairingState` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramState.cupWord_pairingState (n : Nat)
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord (n + 1)) (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingDiagramNormalForm.term w)
+        ObeliskV6.Bridges.PairingDiagramState.initialState
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.vacuumPath n x) =
+      ObeliskV6.Bridges.PairingOperationalJoin.pairingState (n + 1) (ObeliskV6.Bridges.PairingDiagramNormalForm.decode w)
+        x
+  ```
+- `ObeliskV6.Bridges.PairingDiagramState.eval_encode_pairingState` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramState.eval_encode_pairingState (n : Nat) (p : ObeliskV6.Bridges.PairingGram.Pairing)
+    (hp : ObeliskV6.Bridges.PairingGram.isPairing p = true) (hnc : ObeliskV6.Bridges.PairingGram.nonCrossing p = true)
+    (hlen : List.length p = 2 * (n + 1)) (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.term
+          (ObeliskV6.Bridges.PairingDiagramNormalForm.encode (n + 1) p hp hnc hlen))
+        ObeliskV6.Bridges.PairingDiagramState.initialState
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.vacuumPath n x) =
+      ObeliskV6.Bridges.PairingOperationalJoin.pairingState (n + 1) p x
+  ```
+- `ObeliskV6.Bridges.PairingDiagramState.cupWord_vacuum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramState.cupWord_vacuum :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.term ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.empty)
+        ObeliskV6.Bridges.PairingDiagramState.initialState
+        (Obelisk.Readings.Pairing.PairingIsing.Charges.Path.nil
+          Obelisk.Readings.Pairing.PairingIsing.Charges.Charge.one) =
+      ObeliskV6.Bridges.PairingOperationalJoin.pairingState 0 [] fun (i : Fin (0 - 1)) => i.elim0
+  ```
+
+### ObeliskV6.Bridges.PairingDiagramVacuum
+`core/ObeliskV6/Bridges/PairingDiagramVacuum.lean`
+Definitions locked: `castTarget`, `IsCupSum`.
+- `ObeliskV6.Bridges.PairingDiagramVacuum.cap_insert_same` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.cap_insert_same {m : Nat} (i : Fin (2 * m + 1))
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      ((Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.cap (2 * m) i).comp
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.term (ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.insert i w)))
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale Obelisk.Readings.Pairing.PairingIsing.Scalar.delta
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.term w))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.cap_word` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.cap_word (m : Nat) (i : Fin (2 * m + 1))
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord (m + 1)) :
+    ∃ (a : Obelisk.Readings.Pairing.PairingIsing.Scalar),
+      ∃ (v : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+          ((Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.cap (2 * m) i).comp
+            (ObeliskV6.Bridges.PairingDiagramNormalForm.term w))
+          (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale a
+            (ObeliskV6.Bridges.PairingDiagramNormalForm.term v))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.cup_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.cup_sum (m : Nat) (i : Fin (2 * m + 1))
+    (c : ObeliskV6.Bridges.PairingDiagramLinear.CupCombination m) :
+    ∃ (d : ObeliskV6.Bridges.PairingDiagramLinear.CupCombination (m + 1)),
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+        ((Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.cup (2 * m) i).comp
+          (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms c))
+        (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms d)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.cap_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.cap_sum (m : Nat) (i : Fin (2 * m + 1))
+    (c : ObeliskV6.Bridges.PairingDiagramLinear.CupCombination (m + 1)) :
+    ∃ (d : ObeliskV6.Bridges.PairingDiagramLinear.CupCombination m),
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+        ((Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.cap (2 * m) i).comp
+          (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms c))
+        (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms d)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_related` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_related {n : Nat}
+    {t s : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 n}
+    (ht : ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum t)
+    (h : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related s t) : ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum s
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_sum {m : Nat}
+    (c : ObeliskV6.Bridges.PairingDiagramLinear.CupCombination m) :
+    ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms c)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_add {n : Nat}
+    {t s : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 n}
+    (ht : ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum t) (hs : ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum s) :
+    ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum (t.add s)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_scale {n : Nat} (a : Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    {t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 n}
+    (ht : ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum t) :
+    ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale a t)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_cup` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_cup (n : Nat) (i : Fin (n + 1))
+    {t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 n}
+    (ht : ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum t) :
+    ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum ((Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.cup n i).comp t)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_cap` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.isCupSum_cap (n : Nat) (i : Fin (n + 1))
+    {t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 (n + 2)}
+    (ht : ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum t) :
+    ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum ((Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.cap n i).comp t)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.applyTerm_normalize` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.applyTerm_normalize {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m)
+    (u : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 n)
+    (hu : ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum u) : ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum (d.comp u)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.term_normalize` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.term_normalize {n : Nat}
+    (t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 n) : ObeliskV6.Bridges.PairingDiagramVacuum.IsCupSum t
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.vacuum_normalize` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.vacuum_normalize (m : Nat)
+    (t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 (2 * m)) :
+    ∃ (c : ObeliskV6.Bridges.PairingDiagramLinear.CupCombination m),
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related t (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms c)
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.vacuum_odd_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.vacuum_odd_zero (m : Nat)
+    (t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 (2 * m + 1)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related t
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero 0 (2 * m + 1))
+  ```
+- `ObeliskV6.Bridges.PairingDiagramVacuum.applyCupWord_normalize` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingDiagramVacuum.applyCupWord_normalize (m k : Nat)
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term (2 * m) (2 * k))
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord m) :
+    ∃ (c : ObeliskV6.Bridges.PairingDiagramLinear.CupCombination k),
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (d.comp (ObeliskV6.Bridges.PairingDiagramNormalForm.term w))
+        (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms c)
+  ```
+
+### ObeliskV6.Bridges.PairingIntervalReduction
+`core/ObeliskV6/Bridges/PairingIntervalReduction.lean`
+Definitions locked: `intervalWord`, `IntervalCombination`, `intervalSum`, `prefixCombination`, `scaleCombination`, `prefixCup`, `obstructionCombination`, `splitCombination`.
+- `ObeliskV6.Bridges.PairingIntervalReduction.decode_intervalWord` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.decode_intervalWord (n : Nat)
+    (s : Obelisk.Readings.Pairing.PairingIsing.Basis.BitWord n) :
+    ObeliskV6.Bridges.PairingDiagramNormalForm.decode (ObeliskV6.Bridges.PairingIntervalReduction.intervalWord n s) =
+      ObeliskV6.Bridges.PairingIntervalLists.intervalPairing n s
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.intervalWord_state` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.intervalWord_state (n : Nat)
+    (s : Obelisk.Readings.Pairing.PairingIsing.Basis.BitWord n) (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.term (ObeliskV6.Bridges.PairingIntervalReduction.intervalWord n s))
+        ObeliskV6.Bridges.PairingDiagramState.initialState
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.vacuumPath n x) =
+      Obelisk.Readings.Pairing.PairingIsing.Basis.state n s (Obelisk.Readings.Pairing.PairingIsing.Basis.ofCube n x)
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.term_intervalWord_succ` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.term_intervalWord_succ (n : Nat) (b : Bool)
+    (s : Obelisk.Readings.Pairing.PairingIsing.Basis.BitWord n) :
+    ObeliskV6.Bridges.PairingDiagramNormalForm.term
+        (ObeliskV6.Bridges.PairingIntervalReduction.intervalWord (n + 1) (b, s)) =
+      (ObeliskV6.Bridges.PairingIntervalReduction.prefixCup n b).comp
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.term (ObeliskV6.Bridges.PairingIntervalReduction.intervalWord n s))
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_single` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_single (n : Nat)
+    (s : Obelisk.Readings.Pairing.PairingIsing.Basis.BitWord n) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingDiagramNormalForm.term (ObeliskV6.Bridges.PairingIntervalReduction.intervalWord n s))
+      (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n [(1, s)])
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_prefix` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_prefix (n : Nat) (b : Bool)
+    (xs : ObeliskV6.Bridges.PairingIntervalReduction.IntervalCombination n) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      ((ObeliskV6.Bridges.PairingIntervalReduction.prefixCup n b).comp
+        (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n xs))
+      (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum (n + 1)
+        (ObeliskV6.Bridges.PairingIntervalReduction.prefixCombination b xs))
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_append` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_append (n : Nat)
+    (xs ys : ObeliskV6.Bridges.PairingIntervalReduction.IntervalCombination n) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n (xs ++ ys))
+      ((ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n xs).add
+        (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n ys))
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_scale (n : Nat)
+    (a : Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    (xs : ObeliskV6.Bridges.PairingIntervalReduction.IntervalCombination n) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale a
+        (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n xs))
+      (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n
+        (ObeliskV6.Bridges.PairingIntervalReduction.scaleCombination a xs))
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_eq_sumTerms` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_eq_sumTerms (n : Nat)
+    (xs : ObeliskV6.Bridges.PairingIntervalReduction.IntervalCombination n) :
+    ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n xs =
+      ObeliskV6.Bridges.PairingDiagramLinear.sumTerms
+        (List.map
+          (fun
+              (x :
+                Obelisk.Readings.Pairing.PairingIsing.Scalar × Obelisk.Readings.Pairing.PairingIsing.Basis.BitWord n) =>
+            match x with
+            | (a, s) => (a, ObeliskV6.Bridges.PairingIntervalReduction.intervalWord n s))
+          xs)
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.interval_insert_commute` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.interval_insert_commute (n : Nat) (b : Bool)
+    (s : Obelisk.Readings.Pairing.PairingIsing.Basis.BitWord n) (i : Fin (2 * (n + 2) + 1))
+    (hi : (if b = true then 0 else 1) + 2 ≤ (↑i : Nat)) :
+    ∃ (j : Fin (2 * (n + 1) + 1)),
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.term
+          (ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.insert i
+            (ObeliskV6.Bridges.PairingIntervalReduction.intervalWord (n + 1) (b, s))))
+        ((ObeliskV6.Bridges.PairingIntervalReduction.prefixCup (n + 1) b).comp
+          (ObeliskV6.Bridges.PairingDiagramNormalForm.term
+            (ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.insert j
+              (ObeliskV6.Bridges.PairingIntervalReduction.intervalWord n s))))
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_split (n : Nat)
+    (xs : ObeliskV6.Bridges.PairingIntervalReduction.IntervalCombination (n + 1)) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum (n + 1) xs)
+      (((ObeliskV6.Bridges.PairingIntervalReduction.prefixCup n false).comp
+            (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n
+              (ObeliskV6.Bridges.PairingIntervalReduction.splitCombination false xs))).add
+        ((ObeliskV6.Bridges.PairingIntervalReduction.prefixCup n true).comp
+          (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n
+            (ObeliskV6.Bridges.PairingIntervalReduction.splitCombination true xs))))
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.eval_prefix_false` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.eval_prefix_false (n : Nat)
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 (2 * (n + 1))) (b : Bool)
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval
+        ((ObeliskV6.Bridges.PairingIntervalReduction.prefixCup n false).comp d)
+        ObeliskV6.Bridges.PairingDiagramState.initialState
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.vacuumPath (n + 1)
+          (Obelisk.Readings.Pairing.PairingIsing.Endpoint.prepend b x)) =
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d ObeliskV6.Bridges.PairingDiagramState.initialState
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.vacuumPath n x)
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.eval_prefix_true` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.eval_prefix_true (n : Nat)
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 (2 * (n + 1))) (b : Bool)
+    (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval
+        ((ObeliskV6.Bridges.PairingIntervalReduction.prefixCup n true).comp d)
+        ObeliskV6.Bridges.PairingDiagramState.initialState
+        (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.vacuumPath (n + 1)
+          (Obelisk.Readings.Pairing.PairingIsing.Endpoint.prepend b x)) =
+      if b = false then
+        Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
+          Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d ObeliskV6.Bridges.PairingDiagramState.initialState
+            (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.vacuumPath n x)
+      else 0
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_zero_of_coordinates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.intervalSum_zero_of_coordinates (n : Nat)
+    (xs : ObeliskV6.Bridges.PairingIntervalReduction.IntervalCombination n)
+    (hz :
+      ∀ (x : Obelisk.Readings.Pairing.PairingIsing.Cube n),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n xs)
+            ObeliskV6.Bridges.PairingDiagramState.initialState
+            (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.vacuumPath n x) =
+          0) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n xs)
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero 0 (2 * (n + 1)))
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.insert_interval_reduce` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.insert_interval_reduce (n : Nat) (i : Fin (2 * (n + 1) + 1))
+    (s : Obelisk.Readings.Pairing.PairingIsing.Basis.BitWord n) :
+    ∃ (xs : ObeliskV6.Bridges.PairingIntervalReduction.IntervalCombination (n + 1)),
+      ObeliskV6.Bridges.PairingPlanarIdeal.EqMod
+        (ObeliskV6.Bridges.PairingDiagramNormalForm.term
+          (ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord.insert i
+            (ObeliskV6.Bridges.PairingIntervalReduction.intervalWord n s)))
+        (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum (n + 1) xs)
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.cupWord_interval_reduce` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.cupWord_interval_reduce (n : Nat)
+    (w : ObeliskV6.Bridges.PairingDiagramNormalForm.CupWord (n + 1)) :
+    ∃ (xs : ObeliskV6.Bridges.PairingIntervalReduction.IntervalCombination n),
+      ObeliskV6.Bridges.PairingPlanarIdeal.EqMod (ObeliskV6.Bridges.PairingDiagramNormalForm.term w)
+        (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n xs)
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.cupCombination_interval_reduce` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.cupCombination_interval_reduce (n : Nat)
+    (c : ObeliskV6.Bridges.PairingDiagramLinear.CupCombination (n + 1)) :
+    ∃ (xs : ObeliskV6.Bridges.PairingIntervalReduction.IntervalCombination n),
+      ObeliskV6.Bridges.PairingPlanarIdeal.EqMod (ObeliskV6.Bridges.PairingDiagramLinear.sumTerms c)
+        (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n xs)
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.vacuum_interval_reduce` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.vacuum_interval_reduce (n : Nat)
+    (t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 (2 * (n + 1))) :
+    ∃ (xs : ObeliskV6.Bridges.PairingIntervalReduction.IntervalCombination n),
+      ObeliskV6.Bridges.PairingPlanarIdeal.EqMod t (ObeliskV6.Bridges.PairingIntervalReduction.intervalSum n xs)
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.vacuum_kernel_coordinates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.vacuum_kernel_coordinates (n : Nat)
+    (t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 (2 * (n + 1))) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal t ↔
+      ∀ (x : Obelisk.Readings.Pairing.PairingIsing.Cube n),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval t ObeliskV6.Bridges.PairingDiagramState.initialState
+            (Obelisk.Readings.Pairing.PairingIsing.PathCoordinates.vacuumPath n x) =
+          0
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.vacuum_zero_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.vacuum_zero_kernel
+    (t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 0)
+    (hz :
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval t ObeliskV6.Bridges.PairingDiagramState.initialState =
+        Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related t
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero 0 0)
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.vacuum_even_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.vacuum_even_kernel (m : Nat)
+    (t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 (2 * m)) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal t ↔
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval t ObeliskV6.Bridges.PairingDiagramState.initialState =
+        Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec
+  ```
+- `ObeliskV6.Bridges.PairingIntervalReduction.vacuum_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIntervalReduction.vacuum_kernel (m : Nat)
+    (t : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term 0 m) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal t ↔
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval t ObeliskV6.Bridges.PairingDiagramState.initialState =
+        Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec
+  ```
+
+### ObeliskV6.Bridges.PairingIsingBraid
+`core/ObeliskV6/Bridges/PairingIsingBraid.lean`
+Definitions locked: `eC`, `crossing`, `R`, `Rinv`.
+- `ObeliskV6.Bridges.PairingIsingBraid.evalC_EqMod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.evalC_EqMod {n m : Nat}
+    {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m} (h : ObeliskV6.Bridges.PairingPlanarIdeal.EqMod d e)
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC n s t) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC d f = ObeliskV6.Bridges.PairingCyclotomicAction.evalC e f
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.evalC_ideal_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.evalC_ideal_zero {n m : Nat}
+    {d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m} (h : ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal d)
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC n s t) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC d f = ObeliskV6.Bridges.PairingCyclotomicAction.zeroC
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.local_f3_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.local_f3_zero (n : Nat) (i : Fin (n + 1))
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 3) s t) :
+    ObeliskV6.Bridges.PairingCyclotomicAction.evalC (ObeliskV6.Bridges.PairingPlanarIdeal.localF3 n i) f =
+      ObeliskV6.Bridges.PairingCyclotomicAction.zeroC
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.eC_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.eC_add {n : Nat} {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (i : Fin (n + 1)) (f g : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 2) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.eC i (ObeliskV6.Bridges.PairingCyclotomicAction.addC f g) =
+      ObeliskV6.Bridges.PairingCyclotomicAction.addC (ObeliskV6.Bridges.PairingIsingBraid.eC i f)
+        (ObeliskV6.Bridges.PairingIsingBraid.eC i g)
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.eC_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.eC_scale {n : Nat} {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (i : Fin (n + 1)) (z : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Coeff)
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 2) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.eC i (ObeliskV6.Bridges.PairingCyclotomicAction.scaleC z f) =
+      ObeliskV6.Bridges.PairingCyclotomicAction.scaleC z (ObeliskV6.Bridges.PairingIsingBraid.eC i f)
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.eC_embed` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.eC_embed {n : Nat} {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (i : Fin (n + 1)) (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 2) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.eC i (ObeliskV6.Bridges.PairingCyclotomicAction.embedVec f) =
+      ObeliskV6.Bridges.PairingCyclotomicAction.embedVec (ObeliskV6.Bridges.PairingTemperleyLieb.e i f)
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.eC_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.eC_square {n : Nat} {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (i : Fin (n + 1)) (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 2) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.eC i (ObeliskV6.Bridges.PairingIsingBraid.eC i f) =
+      ObeliskV6.Bridges.PairingCyclotomicAction.scaleC
+        (Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar Obelisk.Readings.Pairing.PairingIsing.Scalar.delta)
+        (ObeliskV6.Bridges.PairingIsingBraid.eC i f)
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.eC_adjacent_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.eC_adjacent_left {n : Nat}
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (i : Fin (n + 1))
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 3) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.eC i.castSucc
+        (ObeliskV6.Bridges.PairingIsingBraid.eC i.succ (ObeliskV6.Bridges.PairingIsingBraid.eC i.castSucc f)) =
+      ObeliskV6.Bridges.PairingIsingBraid.eC i.castSucc f
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.eC_adjacent_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.eC_adjacent_right {n : Nat}
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (i : Fin (n + 1))
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 3) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.eC i.succ
+        (ObeliskV6.Bridges.PairingIsingBraid.eC i.castSucc (ObeliskV6.Bridges.PairingIsingBraid.eC i.succ f)) =
+      ObeliskV6.Bridges.PairingIsingBraid.eC i.succ f
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.eC_distant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.eC_distant {n : Nat} {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (i j : Fin (n + 1)) (hij : (↑i : Nat) + 2 ≤ (↑j : Nat))
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 2) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.eC i (ObeliskV6.Bridges.PairingIsingBraid.eC j f) =
+      ObeliskV6.Bridges.PairingIsingBraid.eC j (ObeliskV6.Bridges.PairingIsingBraid.eC i f)
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.crossing_inverse` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.crossing_inverse {n : Nat}
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (u v : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Coeff) (huv : u * v = 1)
+    (hloop :
+      u * u + v * v +
+          Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar Obelisk.Readings.Pairing.PairingIsing.Scalar.delta =
+        0)
+    (i : Fin (n + 1)) (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 2) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.crossing u v i (ObeliskV6.Bridges.PairingIsingBraid.crossing v u i f) = f
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.crossing_distant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.crossing_distant {n : Nat}
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (u v x y : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Coeff) (i j : Fin (n + 1))
+    (hij : (↑i : Nat) + 2 ≤ (↑j : Nat)) (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 2) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.crossing u v i (ObeliskV6.Bridges.PairingIsingBraid.crossing x y j f) =
+      ObeliskV6.Bridges.PairingIsingBraid.crossing x y j (ObeliskV6.Bridges.PairingIsingBraid.crossing u v i f)
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.crossing_braid` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.crossing_braid {n : Nat}
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (u v : Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.Coeff) (huv : u * v = 1)
+    (hloop :
+      u * u + v * v +
+          Obelisk.Readings.Pairing.PairingIsing.Cyclotomic.ofScalar Obelisk.Readings.Pairing.PairingIsing.Scalar.delta =
+        0)
+    (i : Fin (n + 1)) (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 3) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.crossing u v i.castSucc
+        (ObeliskV6.Bridges.PairingIsingBraid.crossing u v i.succ
+          (ObeliskV6.Bridges.PairingIsingBraid.crossing u v i.castSucc f)) =
+      ObeliskV6.Bridges.PairingIsingBraid.crossing u v i.succ
+        (ObeliskV6.Bridges.PairingIsingBraid.crossing u v i.castSucc
+          (ObeliskV6.Bridges.PairingIsingBraid.crossing u v i.succ f))
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.reidemeisterII` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.reidemeisterII {n : Nat}
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (i : Fin (n + 1))
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 2) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.R i (ObeliskV6.Bridges.PairingIsingBraid.Rinv i f) = f
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.reidemeisterII_reverse` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.reidemeisterII_reverse {n : Nat}
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (i : Fin (n + 1))
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 2) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.Rinv i (ObeliskV6.Bridges.PairingIsingBraid.R i f) = f
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.distant_braid_commutation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.distant_braid_commutation {n : Nat}
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (i j : Fin (n + 1)) (hij : (↑i : Nat) + 2 ≤ (↑j : Nat))
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 2) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.R i (ObeliskV6.Bridges.PairingIsingBraid.R j f) =
+      ObeliskV6.Bridges.PairingIsingBraid.R j (ObeliskV6.Bridges.PairingIsingBraid.R i f)
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.distant_braid_commutation_of_separated` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.distant_braid_commutation_of_separated {n : Nat}
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (i j : Fin (n + 1))
+    (hij : (↑i : Nat) + 2 ≤ (↑j : Nat) ∨ (↑j : Nat) + 2 ≤ (↑i : Nat))
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 2) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.R i (ObeliskV6.Bridges.PairingIsingBraid.R j f) =
+      ObeliskV6.Bridges.PairingIsingBraid.R j (ObeliskV6.Bridges.PairingIsingBraid.R i f)
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.reidemeisterIII` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.reidemeisterIII {n : Nat}
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (i : Fin (n + 1))
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 3) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.R i.castSucc
+        (ObeliskV6.Bridges.PairingIsingBraid.R i.succ (ObeliskV6.Bridges.PairingIsingBraid.R i.castSucc f)) =
+      ObeliskV6.Bridges.PairingIsingBraid.R i.succ
+        (ObeliskV6.Bridges.PairingIsingBraid.R i.castSucc (ObeliskV6.Bridges.PairingIsingBraid.R i.succ f))
+  ```
+- `ObeliskV6.Bridges.PairingIsingBraid.reidemeisterIII_inverse` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingBraid.reidemeisterIII_inverse {n : Nat}
+    {s t : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (i : Fin (n + 1))
+    (f : ObeliskV6.Bridges.PairingCyclotomicAction.VecC (n + 3) s t) :
+    ObeliskV6.Bridges.PairingIsingBraid.Rinv i.castSucc
+        (ObeliskV6.Bridges.PairingIsingBraid.Rinv i.succ (ObeliskV6.Bridges.PairingIsingBraid.Rinv i.castSucc f)) =
+      ObeliskV6.Bridges.PairingIsingBraid.Rinv i.succ
+        (ObeliskV6.Bridges.PairingIsingBraid.Rinv i.castSucc (ObeliskV6.Bridges.PairingIsingBraid.Rinv i.succ f))
+  ```
+
+### ObeliskV6.Bridges.PairingIsingPositivity
+`core/ObeliskV6/Bridges/PairingIsingPositivity.lean`
+Definitions locked: `PositiveCone`, `ScalarMap`, `cubeSumK`, `Matching`, `stateK`, `formK`, `FormalSumK`, `realizeK`, `loopEvalK`, `loopGramK`, `loopEvalAt`, `loopGramAt`, `AllSizePositive`, `scalarIdentity`, `rootMap`.
+- `ObeliskV6.Bridges.PairingIsingPositivity.cone_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.cone_zero : ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone 0
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.cone_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.cone_one : ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone 1
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.cone_invDelta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.cone_invDelta :
+    ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone Obelisk.Readings.Pairing.PairingIsing.Scalar.invDelta
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.cone_metricWeight` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.cone_metricWeight (m : Nat) :
+    ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone (Obelisk.Readings.Pairing.PairingIsing.Scalar.metricWeight m)
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.cone_cubeSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.cone_cubeSum (n : Nat)
+    (f : Obelisk.Readings.Pairing.PairingIsing.Cube n → Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    (hf :
+      ∀ (x : Obelisk.Readings.Pairing.PairingIsing.Cube n), ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone (f x)) :
+    ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone (Obelisk.Readings.Pairing.PairingIsing.Endpoint.cubeSum n f)
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.loopGram_in_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.loopGram_in_cone (n : Nat)
+    (c : ObeliskV6.Bridges.PairingIsingLinear.FormalSum n) :
+    ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone (ObeliskV6.Bridges.PairingIsingLinear.loopGram n c c)
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.map_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.map_two.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) : F.toFun 2 = 2
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.map_pow` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.map_pow.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (x : Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    (n : Nat) : F.toFun (x ^ n) = F.toFun x ^ n
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.map_delta_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.map_delta_square.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) :
+    F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
+        F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta =
+      2
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK_zero.{u} {K : Type u} [Lean.Grind.CommRing K] (n : Nat) :
+    (ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK n fun (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) => 0) = 0
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK_add.{u} {K : Type u} [Lean.Grind.CommRing K] (n : Nat)
+    (f g : Obelisk.Readings.Pairing.PairingIsing.Cube n → K) :
+    (ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK n fun (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) =>
+        f x + g x) =
+      ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK n f + ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK n g
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK_smul.{u} {K : Type u} [Lean.Grind.CommRing K] (n : Nat) (a : K)
+    (f : Obelisk.Readings.Pairing.PairingIsing.Cube n → K) :
+    (ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK n fun (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) =>
+        a * f x) =
+      a * ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK n f
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.map_cubeSum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.map_cubeSum.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (n : Nat)
+    (f : Obelisk.Readings.Pairing.PairingIsing.Cube n → Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    F.toFun (Obelisk.Readings.Pairing.PairingIsing.Endpoint.cubeSum n f) =
+      ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK n fun (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) =>
+        F.toFun (f x)
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.formK_zero_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.formK_zero_right.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat)
+    (u : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1) → K) :
+    (ObeliskV6.Bridges.PairingIsingPositivity.formK F m u fun (x : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1)) =>
+        0) =
+      0
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.formK_symm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.formK_symm.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat)
+    (u v : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1) → K) :
+    ObeliskV6.Bridges.PairingIsingPositivity.formK F m u v = ObeliskV6.Bridges.PairingIsingPositivity.formK F m v u
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.formK_zero_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.formK_zero_left.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat)
+    (u : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1) → K) :
+    ObeliskV6.Bridges.PairingIsingPositivity.formK F m (fun (x : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1)) => 0)
+        u =
+      0
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.formK_add_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.formK_add_right.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat)
+    (u v w : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1) → K) :
+    (ObeliskV6.Bridges.PairingIsingPositivity.formK F m u fun (x : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1)) =>
+        v x + w x) =
+      ObeliskV6.Bridges.PairingIsingPositivity.formK F m u v + ObeliskV6.Bridges.PairingIsingPositivity.formK F m u w
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.formK_add_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.formK_add_left.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat)
+    (u v w : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1) → K) :
+    ObeliskV6.Bridges.PairingIsingPositivity.formK F m
+        (fun (x : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1)) => u x + v x) w =
+      ObeliskV6.Bridges.PairingIsingPositivity.formK F m u w + ObeliskV6.Bridges.PairingIsingPositivity.formK F m v w
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.formK_smul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.formK_smul_right.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat) (a : K)
+    (u v : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1) → K) :
+    (ObeliskV6.Bridges.PairingIsingPositivity.formK F m u fun (x : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1)) =>
+        a * v x) =
+      a * ObeliskV6.Bridges.PairingIsingPositivity.formK F m u v
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.formK_smul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.formK_smul_left.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat) (a : K)
+    (u v : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1) → K) :
+    ObeliskV6.Bridges.PairingIsingPositivity.formK F m
+        (fun (x : Obelisk.Readings.Pairing.PairingIsing.Cube (m - 1)) => a * u x) v =
+      a * ObeliskV6.Bridges.PairingIsingPositivity.formK F m u v
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.stateK_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.stateK_form.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat)
+    (p q : ObeliskV6.Bridges.PairingIsingPositivity.Matching m) :
+    ObeliskV6.Bridges.PairingIsingPositivity.formK F m (ObeliskV6.Bridges.PairingIsingPositivity.stateK F m p)
+        (ObeliskV6.Bridges.PairingIsingPositivity.stateK F m q) =
+      F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta ^ ObeliskV6.Bridges.PairingGram.loops p.raw q.raw
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.loopEvalK_eq_at` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.loopEvalK_eq_at.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat)
+    (c : ObeliskV6.Bridges.PairingIsingPositivity.FormalSumK K m)
+    (q : ObeliskV6.Bridges.PairingIsingPositivity.Matching m) :
+    ObeliskV6.Bridges.PairingIsingPositivity.loopEvalK F m c q =
+      ObeliskV6.Bridges.PairingIsingPositivity.loopEvalAt (F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta) m c
+        q
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.loopGramK_eq_at` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.loopGramK_eq_at.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat)
+    (c e : ObeliskV6.Bridges.PairingIsingPositivity.FormalSumK K m) :
+    ObeliskV6.Bridges.PairingIsingPositivity.loopGramK F m c e =
+      ObeliskV6.Bridges.PairingIsingPositivity.loopGramAt (F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta) m c
+        e
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.loopEvalK_eq_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.loopEvalK_eq_form.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat)
+    (c : ObeliskV6.Bridges.PairingIsingPositivity.FormalSumK K m)
+    (q : ObeliskV6.Bridges.PairingIsingPositivity.Matching m) :
+    ObeliskV6.Bridges.PairingIsingPositivity.loopEvalK F m c q =
+      ObeliskV6.Bridges.PairingIsingPositivity.formK F m (ObeliskV6.Bridges.PairingIsingPositivity.realizeK F m c)
+        (ObeliskV6.Bridges.PairingIsingPositivity.stateK F m q)
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.loopGramK_eq_form` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.loopGramK_eq_form.{u} {K : Type u} [Lean.Grind.CommRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) (m : Nat)
+    (c d : ObeliskV6.Bridges.PairingIsingPositivity.FormalSumK K m) :
+    ObeliskV6.Bridges.PairingIsingPositivity.loopGramK F m c d =
+      ObeliskV6.Bridges.PairingIsingPositivity.formK F m (ObeliskV6.Bridges.PairingIsingPositivity.realizeK F m c)
+        (ObeliskV6.Bridges.PairingIsingPositivity.realizeK F m d)
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.cone_cubeSumK` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.cone_cubeSumK (n : Nat)
+    (f : Obelisk.Readings.Pairing.PairingIsing.Cube n → Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    (hf :
+      ∀ (x : Obelisk.Readings.Pairing.PairingIsing.Cube n), ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone (f x)) :
+    ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone (ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK n f)
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.loopGramAt_in_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.loopGramAt_in_cone (m : Nat)
+    (c : ObeliskV6.Bridges.PairingIsingPositivity.FormalSumK Obelisk.Readings.Pairing.PairingIsing.Scalar m) :
+    ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone
+      (ObeliskV6.Bridges.PairingIsingPositivity.loopGramAt Obelisk.Readings.Pairing.PairingIsing.Scalar.delta m c c)
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.rootMap_delta` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.rootMap_delta.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] (d : K) (hd : d * d = 2) :
+    (ObeliskV6.Bridges.PairingIsingPositivity.rootMap d hd).toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta = d
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.square_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.square_nonneg.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] (x : K) : 0 ≤ x * x
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.cone_sound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.cone_sound.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K)
+    (hdelta : 0 < F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta)
+    {x : Obelisk.Readings.Pairing.PairingIsing.Scalar} (hx : ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone x) :
+    0 ≤ F.toFun x
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.map_invDelta_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.map_invDelta_pos.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K)
+    (hdelta : 0 < F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta) :
+    0 < F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.invDelta
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.map_metricWeight_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.map_metricWeight_pos.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K)
+    (hdelta : 0 < F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta) (m : Nat) :
+    0 < F.toFun (Obelisk.Readings.Pairing.PairingIsing.Scalar.metricWeight m)
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK_nonneg.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] (n : Nat)
+    (f : Obelisk.Readings.Pairing.PairingIsing.Cube n → K)
+    (hf : ∀ (x : Obelisk.Readings.Pairing.PairingIsing.Cube n), 0 ≤ f x) :
+    0 ≤ ObeliskV6.Bridges.PairingIsingPositivity.cubeSumK n f
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.loopGramK_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.loopGramK_nonneg.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K)
+    (hdelta : 0 < F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta) (m : Nat)
+    (c : ObeliskV6.Bridges.PairingIsingPositivity.FormalSumK K m) :
+    0 ≤ ObeliskV6.Bridges.PairingIsingPositivity.loopGramK F m c c
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.ising_allSizePositive` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.ising_allSizePositive.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K)
+    (hdelta : 0 < F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta) :
+    ObeliskV6.Bridges.PairingIsingPositivity.AllSizePositive (F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta)
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.ising_allSizePositive_root` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.ising_allSizePositive_root.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] (d : K) (hpos : 0 < d) (hsq : d * d = 2) :
+    ObeliskV6.Bridges.PairingIsingPositivity.AllSizePositive d
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.two_channel_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.two_channel_det.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) :
+    F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta ^
+            ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₁ ObeliskV6.Bridges.PairingGram.p₁ *
+          F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta ^
+            ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₂ ObeliskV6.Bridges.PairingGram.p₂ -
+        F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta ^
+            ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₁ ObeliskV6.Bridges.PairingGram.p₂ *
+          F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta ^
+            ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₁ ObeliskV6.Bridges.PairingGram.p₂ =
+      2
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.two_channel_nondegenerate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.two_channel_nondegenerate.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) :
+    F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
+        F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta ≠
+      1
+  ```
+- `ObeliskV6.Bridges.PairingIsingPositivity.ising_memory_value` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingIsingPositivity.ising_memory_value.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (F : ObeliskV6.Bridges.PairingIsingPositivity.ScalarMap K) :
+    4 /
+        (F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
+          F.toFun Obelisk.Readings.Pairing.PairingIsing.Scalar.delta) =
+      2
+  ```
+
+### ObeliskV6.Bridges.PairingJonesMemory
+`core/ObeliskV6/Bridges/PairingJonesMemory.lean`
+Definitions locked: `memoryValue`, `secSquared`, `twoChannelDet`, `MemorySpectrum`, `ConsistentTwoChannel`, `isingX`, `isingZ`, `pauliX`, `pauliZ`.
+- `ObeliskV6.Bridges.PairingJonesMemory.twoChannelDet_eq_loop_gram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.twoChannelDet_eq_loop_gram.{u} {K : Type u} [Lean.Grind.Field K] (d : K) :
+    ObeliskV6.Bridges.PairingJonesMemory.twoChannelDet d =
+      d ^ ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₁ ObeliskV6.Bridges.PairingGram.p₁ *
+          d ^ ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₂ ObeliskV6.Bridges.PairingGram.p₂ -
+        d ^ ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₁ ObeliskV6.Bridges.PairingGram.p₂ *
+          d ^ ObeliskV6.Bridges.PairingGram.loops ObeliskV6.Bridges.PairingGram.p₁ ObeliskV6.Bridges.PairingGram.p₂
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.twoChannelDet_ne_zero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.twoChannelDet_ne_zero_iff.{u} {K : Type u} [Lean.Grind.Field K] (d : K)
+    (hd : d ≠ 0) : ObeliskV6.Bridges.PairingJonesMemory.twoChannelDet d ≠ 0 ↔ d * d ≠ 1
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.memoryValue_ising` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.memoryValue_ising.{u} {K : Type u} [Lean.Grind.Field K] (d : K) (h : d * d = 2) :
+    ObeliskV6.Bridges.PairingJonesMemory.memoryValue d = 2
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.secSquared_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.secSquared_four.{u} {K : Type u} [Lean.Grind.Field K]
+    (cosSq : ObeliskV6.Cited.JonesIndex.CosineSquares K) : ObeliskV6.Bridges.PairingJonesMemory.secSquared cosSq 4 = 2
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.memoryValue_continuous` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.memoryValue_continuous.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] (d : K) (h : 4 ≤ d * d) :
+    0 < ObeliskV6.Bridges.PairingJonesMemory.memoryValue d ∧ ObeliskV6.Bridges.PairingJonesMemory.memoryValue d ≤ 1
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.memorySpectrum_of_index` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.memorySpectrum_of_index.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (cosSq : ObeliskV6.Cited.JonesIndex.CosineSquares K) (d : K) (hd : 0 < d) (hnd : d * d ≠ 1)
+    (hindex : ObeliskV6.Cited.JonesIndex.AllowedIndex cosSq (d * d)) :
+    ObeliskV6.Bridges.PairingJonesMemory.MemorySpectrum cosSq (ObeliskV6.Bridges.PairingJonesMemory.memoryValue d)
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.memory_quantization` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.JonesIndex.PositivityRestriction`)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.memory_quantization.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (cosSq : ObeliskV6.Cited.JonesIndex.CosineSquares K)
+    (hJones :
+      ObeliskV6.Cited.JonesIndex.PositivityRestriction ObeliskV6.Bridges.PairingIsingPositivity.AllSizePositive cosSq)
+    (d : K) (h : ObeliskV6.Bridges.PairingJonesMemory.ConsistentTwoChannel d) :
+    ObeliskV6.Bridges.PairingJonesMemory.MemorySpectrum cosSq (ObeliskV6.Bridges.PairingJonesMemory.memoryValue d)
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.ising_consistent` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.ising_consistent.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K] (d : K) (hd : 0 < d) (hsq : d * d = 2) :
+    ObeliskV6.Bridges.PairingJonesMemory.ConsistentTwoChannel d
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.ising_fourth_level` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.ising_fourth_level.{u} {K : Type u} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (cosSq : ObeliskV6.Cited.JonesIndex.CosineSquares K) (d : K) (hd : 0 < d) (hsq : d * d = 2) :
+    ObeliskV6.Bridges.PairingJonesMemory.ConsistentTwoChannel d ∧
+      ObeliskV6.Bridges.PairingJonesMemory.memoryValue d = 2 ∧
+        ObeliskV6.Bridges.PairingJonesMemory.memoryValue d = ObeliskV6.Bridges.PairingJonesMemory.secSquared cosSq 4
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.rational_channel_memory_quantization` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.JonesIndex.PositivityRestriction`)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.rational_channel_memory_quantization
+    (cosSq : ObeliskV6.Cited.JonesIndex.CosineSquares Rat)
+    (hJones :
+      ObeliskV6.Cited.JonesIndex.PositivityRestriction ObeliskV6.Bridges.PairingIsingPositivity.AllSizePositive cosSq)
+    (d : Rat) (h : ObeliskV6.Bridges.PairingJonesMemory.ConsistentTwoChannel d)
+    (X Z : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (hX : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality X)
+    (hZ : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality Z)
+    (hanti :
+      ObeliskV6.Bridges.Information.MemoryInvariant.add (X.mul Z) (Z.mul X) =
+        { a := 2 * ObeliskV6.Bridges.PairingGram.gramC d, b := 0, c := 0,
+          d := 2 * ObeliskV6.Bridges.PairingGram.gramC d }) :
+    ObeliskV6.Bridges.PairingJonesMemory.MemorySpectrum cosSq (ObeliskV6.Bridges.Information.MemoryInvariant.inv X Z)
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.channel_memory_squared` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.channel_memory_squared (index : Rat) (h0 : index ≠ 0) (h1 : index ≠ 1)
+    (X Z : ObeliskV6.Forms.HarmonicQuadruple.M2 Rat) (hX : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality X)
+    (hZ : ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality Z)
+    (hanti :
+      ObeliskV6.Bridges.Information.MemoryInvariant.add (X.mul Z) (Z.mul X) =
+        { a := 2 * (2 / index - 1), b := 0, c := 0, d := 2 * (2 / index - 1) }) :
+    ObeliskV6.Bridges.Information.MemoryInvariant.inv X Z = 4 / index
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.isingX_duality` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.isingX_duality :
+    ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality ObeliskV6.Bridges.PairingJonesMemory.isingX
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.isingZ_duality` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.isingZ_duality :
+    ObeliskV6.Bridges.Information.MemoryInvariant.IsDuality ObeliskV6.Bridges.PairingJonesMemory.isingZ
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.ising_anticommutator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.ising_anticommutator :
+    ObeliskV6.Bridges.Information.MemoryInvariant.add
+        (ObeliskV6.Bridges.PairingJonesMemory.isingX.mul ObeliskV6.Bridges.PairingJonesMemory.isingZ)
+        (ObeliskV6.Bridges.PairingJonesMemory.isingZ.mul ObeliskV6.Bridges.PairingJonesMemory.isingX) =
+      { a := 0, b := 0, c := 0, d := 0 }
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.ising_channel_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.ising_channel_memory :
+    ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.PairingJonesMemory.isingX
+        ObeliskV6.Bridges.PairingJonesMemory.isingZ =
+      2
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.ising_channel_nondegenerate` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.ising_channel_nondegenerate :
+    ObeliskV6.Forms.HarmonicQuadruple.det
+        (ObeliskV6.Bridges.Information.MemoryInvariant.sub ObeliskV6.Bridges.PairingJonesMemory.isingZ
+          ObeliskV6.Bridges.PairingJonesMemory.isingX) =
+      -2
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.channel_memory_quantization` (axioms: propext, Classical.choice, Quot.sound; **takes a cited hypothesis**: `ObeliskV6.Cited.JonesIndex.PositivityRestriction`)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.channel_memory_quantization {K : Type} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (cosSq : ObeliskV6.Cited.JonesIndex.CosineSquares K)
+    (hJones :
+      ObeliskV6.Cited.JonesIndex.PositivityRestriction ObeliskV6.Bridges.PairingIsingPositivity.AllSizePositive cosSq)
+    (d : K) (h : ObeliskV6.Bridges.PairingJonesMemory.ConsistentTwoChannel d)
+    (X Z : ObeliskV6.Forms.HarmonicQuadruple.M2 K) (hX : ObeliskV6.Bridges.PairingChannelMemory.Duality X)
+    (hZ : ObeliskV6.Bridges.PairingChannelMemory.Duality Z)
+    (hanti :
+      ObeliskV6.Bridges.PairingChannelMemory.add (X.mul Z) (Z.mul X) =
+        { a := 2 * (2 / (d * d) - 1), b := 0, c := 0, d := 2 * (2 / (d * d) - 1) }) :
+    ObeliskV6.Bridges.PairingJonesMemory.MemorySpectrum cosSq (ObeliskV6.Bridges.PairingChannelMemory.invariant X Z)
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.pauliX_duality` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.pauliX_duality (K : Type) [Lean.Grind.Field K] :
+    ObeliskV6.Bridges.PairingChannelMemory.Duality (ObeliskV6.Bridges.PairingJonesMemory.pauliX K)
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.pauliZ_duality` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.pauliZ_duality (K : Type) [Lean.Grind.Field K] :
+    ObeliskV6.Bridges.PairingChannelMemory.Duality (ObeliskV6.Bridges.PairingJonesMemory.pauliZ K)
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.pauli_anticommutator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.pauli_anticommutator (K : Type) [Lean.Grind.Field K] :
+    ObeliskV6.Bridges.PairingChannelMemory.add
+        ((ObeliskV6.Bridges.PairingJonesMemory.pauliX K).mul (ObeliskV6.Bridges.PairingJonesMemory.pauliZ K))
+        ((ObeliskV6.Bridges.PairingJonesMemory.pauliZ K).mul (ObeliskV6.Bridges.PairingJonesMemory.pauliX K)) =
+      { a := 0, b := 0, c := 0, d := 0 }
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.pauli_separation` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.pauli_separation (K : Type) [Lean.Grind.Field K] :
+    ObeliskV6.Bridges.PairingChannelMemory.det
+        (ObeliskV6.Bridges.PairingChannelMemory.sub (ObeliskV6.Bridges.PairingJonesMemory.pauliZ K)
+          (ObeliskV6.Bridges.PairingJonesMemory.pauliX K)) =
+      -2
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.pauli_pairing_anticommutator` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.pauli_pairing_anticommutator (K : Type) [Lean.Grind.Field K]
+    [Lean.Grind.IsCharP K 0] (d : K) (hsq : d * d = 2) :
+    ObeliskV6.Bridges.PairingChannelMemory.add
+        ((ObeliskV6.Bridges.PairingJonesMemory.pauliX K).mul (ObeliskV6.Bridges.PairingJonesMemory.pauliZ K))
+        ((ObeliskV6.Bridges.PairingJonesMemory.pauliZ K).mul (ObeliskV6.Bridges.PairingJonesMemory.pauliX K)) =
+      { a := 2 * (2 / (d * d) - 1), b := 0, c := 0, d := 2 * (2 / (d * d) - 1) }
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.pauli_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.pauli_memory (K : Type) [Lean.Grind.Field K] [Lean.Grind.IsCharP K 0] :
+    ObeliskV6.Bridges.PairingChannelMemory.invariant (ObeliskV6.Bridges.PairingJonesMemory.pauliX K)
+        (ObeliskV6.Bridges.PairingJonesMemory.pauliZ K) =
+      2
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.ising_exact_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.ising_exact_witness :
+    (∀ (m : Nat) (c : ObeliskV6.Bridges.PairingIsingPositivity.FormalSumK Obelisk.Readings.Pairing.PairingIsing.Scalar m),
+        ObeliskV6.Bridges.PairingIsingPositivity.PositiveCone
+          (ObeliskV6.Bridges.PairingIsingPositivity.loopGramAt Obelisk.Readings.Pairing.PairingIsing.Scalar.delta m c
+            c)) ∧
+      ObeliskV6.Bridges.Information.MemoryInvariant.inv ObeliskV6.Bridges.PairingJonesMemory.isingX
+            ObeliskV6.Bridges.PairingJonesMemory.isingZ =
+          2 ∧
+        ObeliskV6.Forms.HarmonicQuadruple.det
+            (ObeliskV6.Bridges.Information.MemoryInvariant.sub ObeliskV6.Bridges.PairingJonesMemory.isingZ
+              ObeliskV6.Bridges.PairingJonesMemory.isingX) =
+          -2
+  ```
+- `ObeliskV6.Bridges.PairingJonesMemory.ising_all_size_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesMemory.ising_all_size_memory {K : Type} [Lean.Grind.Field K] [LE K] [LT K]
+    [Std.LawfulOrderLT K] [Std.IsLinearOrder K] [Lean.Grind.OrderedRing K]
+    (cosSq : ObeliskV6.Cited.JonesIndex.CosineSquares K) (d : K) (hd : 0 < d) (hsq : d * d = 2) :
+    ObeliskV6.Bridges.PairingJonesMemory.ConsistentTwoChannel d ∧
+      ObeliskV6.Bridges.PairingChannelMemory.add
+            ((ObeliskV6.Bridges.PairingJonesMemory.pauliX K).mul (ObeliskV6.Bridges.PairingJonesMemory.pauliZ K))
+            ((ObeliskV6.Bridges.PairingJonesMemory.pauliZ K).mul (ObeliskV6.Bridges.PairingJonesMemory.pauliX K)) =
+          { a := 2 * (2 / (d * d) - 1), b := 0, c := 0, d := 2 * (2 / (d * d) - 1) } ∧
+        ObeliskV6.Bridges.PairingChannelMemory.invariant (ObeliskV6.Bridges.PairingJonesMemory.pauliX K)
+              (ObeliskV6.Bridges.PairingJonesMemory.pauliZ K) =
+            ObeliskV6.Bridges.PairingJonesMemory.memoryValue d ∧
+          ObeliskV6.Bridges.PairingChannelMemory.invariant (ObeliskV6.Bridges.PairingJonesMemory.pauliX K)
+              (ObeliskV6.Bridges.PairingJonesMemory.pauliZ K) =
+            ObeliskV6.Bridges.PairingJonesMemory.secSquared cosSq 4
+  ```
+
+### ObeliskV6.Bridges.PairingJonesWenzl
+`core/ObeliskV6/Bridges/PairingJonesWenzl.lean`
+Definitions locked: `e1Term`, `e2Term`, `f3Term`, `f3Diagram`, `Coefficients`, `kernelCoefficients`, `combinationTerm`, `combinationDiagram`, `firstPath`, `secondPath`, `firstProbe`, `secondProbe`.
+- `ObeliskV6.Bridges.PairingJonesWenzl.eval_f3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.eval_f3 {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec 3 a b) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval ObeliskV6.Bridges.PairingJonesWenzl.f3Term f =
+      Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec
+  ```
+- `ObeliskV6.Bridges.PairingJonesWenzl.act_f3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.act_f3 {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec 3 a b) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.act ObeliskV6.Bridges.PairingJonesWenzl.f3Diagram f =
+      Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec
+  ```
+- `ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients_related` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients_related (t : Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (ObeliskV6.Bridges.PairingJonesWenzl.combinationTerm (ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients t))
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale t ObeliskV6.Bridges.PairingJonesWenzl.f3Term)
+  ```
+- `ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients_diagram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients_diagram (t : Obelisk.Readings.Pairing.PairingIsing.Scalar) :
+    ObeliskV6.Bridges.PairingJonesWenzl.combinationDiagram (ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients t) =
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.scaleDiagram t ObeliskV6.Bridges.PairingJonesWenzl.f3Diagram
+  ```
+- `ObeliskV6.Bridges.PairingJonesWenzl.eval_kernelCoefficients` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.eval_kernelCoefficients {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (t : Obelisk.Readings.Pairing.PairingIsing.Scalar) (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec 3 a b) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval
+        (ObeliskV6.Bridges.PairingJonesWenzl.combinationTerm (ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients t))
+        f =
+      Obelisk.Readings.Pairing.PairingIsing.PathMaps.scaleVec t
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval ObeliskV6.Bridges.PairingJonesWenzl.f3Term f)
+  ```
+- `ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients_vanish` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients_vanish
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (t : Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec 3 a b) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval
+        (ObeliskV6.Bridges.PairingJonesWenzl.combinationTerm (ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients t))
+        f =
+      Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec
+  ```
+- `ObeliskV6.Bridges.PairingJonesWenzl.combination_firstPath` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.combination_firstPath (c : ObeliskV6.Bridges.PairingJonesWenzl.Coefficients)
+    (f :
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Vec 3 Obelisk.Readings.Pairing.PairingIsing.Charges.Charge.one
+        Obelisk.Readings.Pairing.PairingIsing.Charges.Charge.sigma) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingJonesWenzl.combinationTerm c) f
+        ObeliskV6.Bridges.PairingJonesWenzl.firstPath =
+      (c.unitCoeff + Obelisk.Readings.Pairing.PairingIsing.Scalar.delta * c.first +
+                Obelisk.Readings.Pairing.PairingIsing.Scalar.invDelta * c.second +
+              c.forward +
+            c.backward) *
+          f ObeliskV6.Bridges.PairingJonesWenzl.firstPath +
+        (Obelisk.Readings.Pairing.PairingIsing.Scalar.invDelta * c.second + c.forward) *
+          f ObeliskV6.Bridges.PairingJonesWenzl.secondPath
+  ```
+- `ObeliskV6.Bridges.PairingJonesWenzl.combination_secondPath` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.combination_secondPath (c : ObeliskV6.Bridges.PairingJonesWenzl.Coefficients)
+    (f :
+      Obelisk.Readings.Pairing.PairingIsing.Charges.Vec 3 Obelisk.Readings.Pairing.PairingIsing.Charges.Charge.one
+        Obelisk.Readings.Pairing.PairingIsing.Charges.Charge.sigma) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingJonesWenzl.combinationTerm c) f
+        ObeliskV6.Bridges.PairingJonesWenzl.secondPath =
+      (Obelisk.Readings.Pairing.PairingIsing.Scalar.invDelta * c.second + c.backward) *
+          f ObeliskV6.Bridges.PairingJonesWenzl.firstPath +
+        (c.unitCoeff + Obelisk.Readings.Pairing.PairingIsing.Scalar.invDelta * c.second) *
+          f ObeliskV6.Bridges.PairingJonesWenzl.secondPath
+  ```
+- `ObeliskV6.Bridges.PairingJonesWenzl.one_sigma_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.one_sigma_kernel (c : ObeliskV6.Bridges.PairingJonesWenzl.Coefficients) :
+    (∀
+        (f :
+          Obelisk.Readings.Pairing.PairingIsing.Charges.Vec 3 Obelisk.Readings.Pairing.PairingIsing.Charges.Charge.one
+            Obelisk.Readings.Pairing.PairingIsing.Charges.Charge.sigma),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingJonesWenzl.combinationTerm c) f =
+          Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec) ↔
+      c = ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients c.unitCoeff
+  ```
+- `ObeliskV6.Bridges.PairingJonesWenzl.exact_local_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.exact_local_kernel (c : ObeliskV6.Bridges.PairingJonesWenzl.Coefficients) :
+    (∀ (a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge)
+        (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec 3 a b),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingJonesWenzl.combinationTerm c) f =
+          Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec) ↔
+      c = ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients c.unitCoeff
+  ```
+- `ObeliskV6.Bridges.PairingJonesWenzl.exact_local_kernel_exists` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.exact_local_kernel_exists (c : ObeliskV6.Bridges.PairingJonesWenzl.Coefficients) :
+    (∀ (a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge)
+        (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec 3 a b),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingJonesWenzl.combinationTerm c) f =
+          Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec) ↔
+      ∃ (t : Obelisk.Readings.Pairing.PairingIsing.Scalar), c = ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients t
+  ```
+- `ObeliskV6.Bridges.PairingJonesWenzl.exact_local_diagram_kernel` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingJonesWenzl.exact_local_diagram_kernel (c : ObeliskV6.Bridges.PairingJonesWenzl.Coefficients) :
+    (∀ (a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge)
+        (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec 3 a b),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.act (ObeliskV6.Bridges.PairingJonesWenzl.combinationDiagram c) f =
+          Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec) ↔
+      c = ObeliskV6.Bridges.PairingJonesWenzl.kernelCoefficients c.unitCoeff
+  ```
+
+### ObeliskV6.Bridges.PairingPlanarCompleteness
+`core/ObeliskV6/Bridges/PairingPlanarCompleteness.lean`
+Definitions locked: `differenceTerm`, `DiagramInIdeal`, `differenceDiagram`.
+- `ObeliskV6.Bridges.PairingPlanarCompleteness.kernel_iff_planar_ideal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarCompleteness.kernel_iff_planar_ideal {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    ObeliskV6.Bridges.PairingDiagramBending.ActsZero d ↔ ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal d
+  ```
+- `ObeliskV6.Bridges.PairingPlanarCompleteness.difference_actsZero_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarCompleteness.difference_actsZero_iff {n m : Nat}
+    (d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    ObeliskV6.Bridges.PairingDiagramBending.ActsZero (ObeliskV6.Bridges.PairingPlanarCompleteness.differenceTerm d e) ↔
+      ∀ (a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge)
+        (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec n a b),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d f = Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval e f
+  ```
+- `ObeliskV6.Bridges.PairingPlanarCompleteness.eval_eq_iff_EqMod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarCompleteness.eval_eq_iff_EqMod {n m : Nat}
+    (d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    (∀ (a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge)
+        (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec n a b),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d f =
+          Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval e f) ↔
+      ObeliskV6.Bridges.PairingPlanarIdeal.EqMod d e
+  ```
+- `ObeliskV6.Bridges.PairingPlanarCompleteness.term_planar_completeness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarCompleteness.term_planar_completeness {n m : Nat}
+    (d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    (∀ (a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge)
+        (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec n a b),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d f =
+          Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval e f) ↔
+      ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal (ObeliskV6.Bridges.PairingPlanarCompleteness.differenceTerm d e)
+  ```
+- `ObeliskV6.Bridges.PairingPlanarCompleteness.diagramInIdeal_ofTerm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarCompleteness.diagramInIdeal_ofTerm {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    ObeliskV6.Bridges.PairingPlanarCompleteness.DiagramInIdeal (Obelisk.Readings.Pairing.PairingIsing.Diagrams.ofTerm d) ↔
+      ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal d
+  ```
+- `ObeliskV6.Bridges.PairingPlanarCompleteness.differenceDiagram_ofTerm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarCompleteness.differenceDiagram_ofTerm {n m : Nat}
+    (d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    ObeliskV6.Bridges.PairingPlanarCompleteness.differenceDiagram
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.ofTerm d)
+        (Obelisk.Readings.Pairing.PairingIsing.Diagrams.ofTerm e) =
+      Obelisk.Readings.Pairing.PairingIsing.Diagrams.ofTerm
+        (ObeliskV6.Bridges.PairingPlanarCompleteness.differenceTerm d e)
+  ```
+- `ObeliskV6.Bridges.PairingPlanarCompleteness.planar_completeness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarCompleteness.planar_completeness {n m : Nat}
+    (d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Diagram n m) :
+    (∀ (a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge)
+        (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec n a b),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.act d f = Obelisk.Readings.Pairing.PairingIsing.Diagrams.act e f) ↔
+      ObeliskV6.Bridges.PairingPlanarCompleteness.DiagramInIdeal
+        (ObeliskV6.Bridges.PairingPlanarCompleteness.differenceDiagram d e)
+  ```
+- `ObeliskV6.Bridges.PairingPlanarCompleteness.diagram_kernel_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarCompleteness.diagram_kernel_iff {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Diagram n m) :
+    (∀ (a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge)
+        (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec n a b),
+        Obelisk.Readings.Pairing.PairingIsing.Diagrams.act d f = Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec) ↔
+      ObeliskV6.Bridges.PairingPlanarCompleteness.DiagramInIdeal d
+  ```
+- `ObeliskV6.Bridges.PairingPlanarCompleteness.identity_zero_not_inIdeal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarCompleteness.identity_zero_not_inIdeal :
+    ¬ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.identity 0)
+  ```
+
+### ObeliskV6.Bridges.PairingPlanarIdeal
+`core/ObeliskV6/Bridges/PairingPlanarIdeal.lean`
+Definitions locked: `localE`, `localF3`, `EqMod`, `InIdeal`, `bentPair`.
+- `ObeliskV6.Bridges.PairingPlanarIdeal.localF3_zero` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.localF3_zero :
+    ObeliskV6.Bridges.PairingPlanarIdeal.localF3 0 0 = ObeliskV6.Bridges.PairingJonesWenzl.f3Term
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.eval_localF3_head` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.eval_localF3_head (n : Nat)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 3) a b) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingPlanarIdeal.localF3 n 0) f =
+      Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.eval_localF3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.eval_localF3 (n : Nat) (i : Fin (n + 1))
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 3) a b) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingPlanarIdeal.localF3 n i) f =
+      Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.shift_localF3` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.shift_localF3 (n : Nat) (i : Fin (n + 1)) :
+    ObeliskV6.Bridges.PairingDiagramShift.shift (ObeliskV6.Bridges.PairingPlanarIdeal.localF3 n i) =
+      ObeliskV6.Bridges.PairingPlanarIdeal.localF3 (n + 1) i.succ
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.rightShift_localF3` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.rightShift_localF3 (n : Nat) (i : Fin (n + 1)) :
+    ObeliskV6.Bridges.PairingDiagramShift.rightShift (ObeliskV6.Bridges.PairingPlanarIdeal.localF3 n i) =
+      ObeliskV6.Bridges.PairingPlanarIdeal.localF3 (n + 1) i.castSucc
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.shift_EqMod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.shift_EqMod {n m : Nat}
+    {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m} (h : ObeliskV6.Bridges.PairingPlanarIdeal.EqMod d e) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.EqMod (ObeliskV6.Bridges.PairingDiagramShift.shift d)
+      (ObeliskV6.Bridges.PairingDiagramShift.shift e)
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.rightShift_EqMod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.rightShift_EqMod {n m : Nat}
+    {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m} (h : ObeliskV6.Bridges.PairingPlanarIdeal.EqMod d e) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.EqMod (ObeliskV6.Bridges.PairingDiagramShift.rightShift d)
+      (ObeliskV6.Bridges.PairingDiagramShift.rightShift e)
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.eval_eq_of_EqMod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.eval_eq_of_EqMod {n m : Nat}
+    {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m} (h : ObeliskV6.Bridges.PairingPlanarIdeal.EqMod d e)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec n a b) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d f = Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval e f
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.ideal_acts_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.ideal_acts_zero {n m : Nat}
+    {d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m} (h : ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal d)
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec n a b) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval d f = Obelisk.Readings.Pairing.PairingIsing.PathMaps.zeroVec
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.related_add_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.related_add_neg {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      (d.add (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale (-1) d))
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero n m)
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.related_sub_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.related_sub_add {n m : Nat}
+    (d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.Related
+      ((d.add (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale (-1) e)).add e) d
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.eqMod_iff_difference_ideal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.eqMod_iff_difference_ideal {n m : Nat}
+    (d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.EqMod d e ↔
+      ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal
+        (d.add (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale (-1) e))
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.ideal_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.ideal_add {n m : Nat}
+    {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m} (hd : ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal d)
+    (he : ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal e) : ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal (d.add e)
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.ideal_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.ideal_scale {n m : Nat} (z : Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    {d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m} (hd : ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal d) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale z d)
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.ideal_comp_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.ideal_comp_left {n m k : Nat}
+    {d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m} (hd : ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal d)
+    (above : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term m k) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal (above.comp d)
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.ideal_comp_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.ideal_comp_right {n m k : Nat}
+    {d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term m k} (hd : ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal d)
+    (below : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal (d.comp below)
+  ```
+- `ObeliskV6.Bridges.PairingPlanarIdeal.bent_f3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarIdeal.bent_f3 (n : Nat) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.EqMod (ObeliskV6.Bridges.PairingPlanarIdeal.bentPair n 2 1)
+      ((Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale Obelisk.Readings.Pairing.PairingIsing.Scalar.delta
+            (ObeliskV6.Bridges.PairingPlanarIdeal.bentPair n 1 1)).add
+        ((Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale (-1)
+              (ObeliskV6.Bridges.PairingPlanarIdeal.bentPair n 0 1)).add
+          ((Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale (-1)
+                (ObeliskV6.Bridges.PairingPlanarIdeal.bentPair n 1 0)).add
+            (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.scale Obelisk.Readings.Pairing.PairingIsing.Scalar.delta
+              (ObeliskV6.Bridges.PairingPlanarIdeal.bentPair n 0 0)))))
+  ```
+
+### ObeliskV6.Bridges.PairingPlanarUniversal
+`core/ObeliskV6/Bridges/PairingPlanarUniversal.lean`
+Definitions locked: `PlanarCongruence`, `generatedCongruence`.
+- `ObeliskV6.Bridges.PairingPlanarUniversal.contains_localF3` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarUniversal.contains_localF3
+    (R : ObeliskV6.Bridges.PairingPlanarUniversal.PlanarCongruence) (n : Nat) (i : Fin (n + 1)) :
+    R.rel (ObeliskV6.Bridges.PairingPlanarIdeal.localF3 n i)
+      (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero (n + 3) (n + 3))
+  ```
+- `ObeliskV6.Bridges.PairingPlanarUniversal.eqMod_minimal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarUniversal.eqMod_minimal (R : ObeliskV6.Bridges.PairingPlanarUniversal.PlanarCongruence)
+    {n m : Nat} {d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m}
+    (h : ObeliskV6.Bridges.PairingPlanarIdeal.EqMod d e) : R.rel d e
+  ```
+- `ObeliskV6.Bridges.PairingPlanarUniversal.eqMod_iff_every_planar_congruence` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarUniversal.eqMod_iff_every_planar_congruence {n m : Nat}
+    (d e : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.EqMod d e ↔
+      ∀ (R : ObeliskV6.Bridges.PairingPlanarUniversal.PlanarCongruence), R.rel d e
+  ```
+- `ObeliskV6.Bridges.PairingPlanarUniversal.ideal_iff_every_planar_congruence` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingPlanarUniversal.ideal_iff_every_planar_congruence {n m : Nat}
+    (d : Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term n m) :
+    ObeliskV6.Bridges.PairingPlanarIdeal.InIdeal d ↔
+      ∀ (R : ObeliskV6.Bridges.PairingPlanarUniversal.PlanarCongruence),
+        R.rel d (Obelisk.Readings.Pairing.PairingIsing.Diagrams.Term.zero n m)
+  ```
+
+### ObeliskV6.Bridges.PairingTemperleyLieb
+`core/ObeliskV6/Bridges/PairingTemperleyLieb.lean`
+Definitions locked: `eTerm`, `e`.
+- `ObeliskV6.Bridges.PairingTemperleyLieb.eval_eTerm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingTemperleyLieb.eval_eTerm (n : Nat) (i : Fin (n + 1))
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 2) a b) :
+    Obelisk.Readings.Pairing.PairingIsing.Diagrams.eval (ObeliskV6.Bridges.PairingTemperleyLieb.eTerm n i) f =
+      ObeliskV6.Bridges.PairingTemperleyLieb.e i f
+  ```
+- `ObeliskV6.Bridges.PairingTemperleyLieb.e_add` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingTemperleyLieb.e_add {n : Nat} {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (i : Fin (n + 1)) (f g : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 2) a b) :
+    ObeliskV6.Bridges.PairingTemperleyLieb.e i (Obelisk.Readings.Pairing.PairingIsing.PathMaps.addVec f g) =
+      Obelisk.Readings.Pairing.PairingIsing.PathMaps.addVec (ObeliskV6.Bridges.PairingTemperleyLieb.e i f)
+        (ObeliskV6.Bridges.PairingTemperleyLieb.e i g)
+  ```
+- `ObeliskV6.Bridges.PairingTemperleyLieb.e_scale` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingTemperleyLieb.e_scale {n : Nat} {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (i : Fin (n + 1)) (z : Obelisk.Readings.Pairing.PairingIsing.Scalar)
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 2) a b) :
+    ObeliskV6.Bridges.PairingTemperleyLieb.e i (Obelisk.Readings.Pairing.PairingIsing.PathMaps.scaleVec z f) =
+      Obelisk.Readings.Pairing.PairingIsing.PathMaps.scaleVec z (ObeliskV6.Bridges.PairingTemperleyLieb.e i f)
+  ```
+- `ObeliskV6.Bridges.PairingTemperleyLieb.e_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingTemperleyLieb.e_square {n : Nat} {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (i : Fin (n + 1)) (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 2) a b) :
+    ObeliskV6.Bridges.PairingTemperleyLieb.e i (ObeliskV6.Bridges.PairingTemperleyLieb.e i f) =
+      Obelisk.Readings.Pairing.PairingIsing.PathMaps.scaleVec Obelisk.Readings.Pairing.PairingIsing.Scalar.delta
+        (ObeliskV6.Bridges.PairingTemperleyLieb.e i f)
+  ```
+- `ObeliskV6.Bridges.PairingTemperleyLieb.e_adjacent_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingTemperleyLieb.e_adjacent_left {n : Nat}
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (i : Fin (n + 1))
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 3) a b) :
+    ObeliskV6.Bridges.PairingTemperleyLieb.e i.castSucc
+        (ObeliskV6.Bridges.PairingTemperleyLieb.e i.succ (ObeliskV6.Bridges.PairingTemperleyLieb.e i.castSucc f)) =
+      ObeliskV6.Bridges.PairingTemperleyLieb.e i.castSucc f
+  ```
+- `ObeliskV6.Bridges.PairingTemperleyLieb.e_adjacent_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingTemperleyLieb.e_adjacent_right {n : Nat}
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (i : Fin (n + 1))
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 3) a b) :
+    ObeliskV6.Bridges.PairingTemperleyLieb.e i.succ
+        (ObeliskV6.Bridges.PairingTemperleyLieb.e i.castSucc (ObeliskV6.Bridges.PairingTemperleyLieb.e i.succ f)) =
+      ObeliskV6.Bridges.PairingTemperleyLieb.e i.succ f
+  ```
+- `ObeliskV6.Bridges.PairingTemperleyLieb.e_distant_chart` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingTemperleyLieb.e_distant_chart {n : Nat}
+    {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge} (i j : Fin (n + 1)) (hij : i ≤ j)
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 4) a b) :
+    ObeliskV6.Bridges.PairingTemperleyLieb.e (Fin.castAdd 2 i) (ObeliskV6.Bridges.PairingTemperleyLieb.e j.succ.succ f) =
+      ObeliskV6.Bridges.PairingTemperleyLieb.e j.succ.succ (ObeliskV6.Bridges.PairingTemperleyLieb.e (Fin.castAdd 2 i) f)
+  ```
+- `ObeliskV6.Bridges.PairingTemperleyLieb.e_distant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.PairingTemperleyLieb.e_distant {n : Nat} {a b : Obelisk.Readings.Pairing.PairingIsing.Charges.Charge}
+    (i j : Fin (n + 1)) (hij : (↑i : Nat) + 2 ≤ (↑j : Nat))
+    (f : Obelisk.Readings.Pairing.PairingIsing.Charges.Vec (n + 2) a b) :
+    ObeliskV6.Bridges.PairingTemperleyLieb.e i (ObeliskV6.Bridges.PairingTemperleyLieb.e j f) =
+      ObeliskV6.Bridges.PairingTemperleyLieb.e j (ObeliskV6.Bridges.PairingTemperleyLieb.e i f)
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -76875,4 +80017,884 @@ Definitions locked: `ChannelMap`, `TracePreserving`, `amplify`, `CompletelyPosit
       ∀ (a : Obelisk.Substrate.CliffordSign.Mask d),
         k < Obelisk.Substrate.CliffordSign.degree a → Obelisk.Substrate.CliffordSign.transfer D F L a = 0) :
     Obelisk.Substrate.CliffordSign.RetentionFeasible d k p
+  ```
+
+### ObeliskV6.Analysis.Memory.CommonFaceGram
+`ObeliskV6/Analysis/Memory/CommonFaceGram.lean`
+Definitions locked: `Q2`, `tr2`, `trMul`, `qform`, `Xa`, `Xb`, `Xc`, `Et`, `Jq`, `x1`, `x2`, `zc`, `swap02`, `swap12`, `leakA`, `leakB`, `leakC`, `Stochastic`.
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.quot_Xa` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.quot_Xa :
+    ObeliskV6.Forms.CommonFace.Coord.quot ObeliskV6.Forms.CommonFace.Coord.swapP =
+      ObeliskV6.Analysis.Memory.CommonFaceGram.Xa
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.quot_Xb` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.quot_Xb :
+    ObeliskV6.Forms.CommonFace.Coord.quot ObeliskV6.Analysis.Memory.CommonFaceGram.swap02 =
+      ObeliskV6.Analysis.Memory.CommonFaceGram.Xb
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.quot_Xc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.quot_Xc :
+    ObeliskV6.Forms.CommonFace.Coord.quot ObeliskV6.Analysis.Memory.CommonFaceGram.swap12 =
+      ObeliskV6.Analysis.Memory.CommonFaceGram.Xc
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.Xs_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.Xs_sum :
+    (ObeliskV6.Analysis.Memory.CommonFaceGram.Xa.1 + ObeliskV6.Analysis.Memory.CommonFaceGram.Xb.1 +
+          ObeliskV6.Analysis.Memory.CommonFaceGram.Xc.1,
+        ObeliskV6.Analysis.Memory.CommonFaceGram.Xa.2.1 + ObeliskV6.Analysis.Memory.CommonFaceGram.Xb.2.1 +
+          ObeliskV6.Analysis.Memory.CommonFaceGram.Xc.2.1,
+        ObeliskV6.Analysis.Memory.CommonFaceGram.Xa.2.2.1 + ObeliskV6.Analysis.Memory.CommonFaceGram.Xb.2.2.1 +
+          ObeliskV6.Analysis.Memory.CommonFaceGram.Xc.2.2.1,
+        ObeliskV6.Analysis.Memory.CommonFaceGram.Xa.2.2.2 + ObeliskV6.Analysis.Memory.CommonFaceGram.Xb.2.2.2 +
+          ObeliskV6.Analysis.Memory.CommonFaceGram.Xc.2.2.2) =
+      (0, 0, 0, 0)
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.Xs_unit` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.Xs_unit :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform ObeliskV6.Analysis.Memory.CommonFaceGram.Xa
+          ObeliskV6.Analysis.Memory.CommonFaceGram.Xa =
+        1 ∧
+      ObeliskV6.Analysis.Memory.CommonFaceGram.qform ObeliskV6.Analysis.Memory.CommonFaceGram.Xb
+            ObeliskV6.Analysis.Memory.CommonFaceGram.Xb =
+          1 ∧
+        ObeliskV6.Analysis.Memory.CommonFaceGram.qform ObeliskV6.Analysis.Memory.CommonFaceGram.Xc
+            ObeliskV6.Analysis.Memory.CommonFaceGram.Xc =
+          1
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.Xs_pair` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.Xs_pair :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform ObeliskV6.Analysis.Memory.CommonFaceGram.Xa
+          ObeliskV6.Analysis.Memory.CommonFaceGram.Xb =
+        -1 / 2 ∧
+      ObeliskV6.Analysis.Memory.CommonFaceGram.qform ObeliskV6.Analysis.Memory.CommonFaceGram.Xa
+            ObeliskV6.Analysis.Memory.CommonFaceGram.Xc =
+          -1 / 2 ∧
+        ObeliskV6.Analysis.Memory.CommonFaceGram.qform ObeliskV6.Analysis.Memory.CommonFaceGram.Xb
+            ObeliskV6.Analysis.Memory.CommonFaceGram.Xc =
+          -1 / 2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.Et_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.Et_eq {ρ : ℝ} (hρ : ρ ≠ 0) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.Et ρ =
+      ((ObeliskV6.Analysis.Memory.CommonFaceGram.Xb.1 - ObeliskV6.Analysis.Memory.CommonFaceGram.Xc.1) / ρ,
+        (ObeliskV6.Analysis.Memory.CommonFaceGram.Xb.2.1 - ObeliskV6.Analysis.Memory.CommonFaceGram.Xc.2.1) / ρ,
+        (ObeliskV6.Analysis.Memory.CommonFaceGram.Xb.2.2.1 - ObeliskV6.Analysis.Memory.CommonFaceGram.Xc.2.2.1) / ρ,
+        (ObeliskV6.Analysis.Memory.CommonFaceGram.Xb.2.2.2 - ObeliskV6.Analysis.Memory.CommonFaceGram.Xc.2.2.2) / ρ)
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.frame_orthonormal` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.frame_orthonormal {ρ : ℝ} (hρ : ρ ≠ 0) (hρ3 : ρ * ρ = 3) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform ObeliskV6.Analysis.Memory.CommonFaceGram.Xa
+          ObeliskV6.Analysis.Memory.CommonFaceGram.Xa =
+        1 ∧
+      ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Analysis.Memory.CommonFaceGram.Et ρ)
+            (ObeliskV6.Analysis.Memory.CommonFaceGram.Et ρ) =
+          1 ∧
+        ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Analysis.Memory.CommonFaceGram.Jq ρ)
+              (ObeliskV6.Analysis.Memory.CommonFaceGram.Jq ρ) =
+            -1 ∧
+          ObeliskV6.Analysis.Memory.CommonFaceGram.qform ObeliskV6.Analysis.Memory.CommonFaceGram.Xa
+                (ObeliskV6.Analysis.Memory.CommonFaceGram.Et ρ) =
+              0 ∧
+            ObeliskV6.Analysis.Memory.CommonFaceGram.qform ObeliskV6.Analysis.Memory.CommonFaceGram.Xa
+                  (ObeliskV6.Analysis.Memory.CommonFaceGram.Jq ρ) =
+                0 ∧
+              ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Analysis.Memory.CommonFaceGram.Et ρ)
+                  (ObeliskV6.Analysis.Memory.CommonFaceGram.Jq ρ) =
+                0
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.decompose` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.decompose {ρ : ℝ} (hρ : ρ ≠ 0) (hρ3 : ρ * ρ = 3)
+    (L : ObeliskV6.Analysis.Memory.CommonFaceGram.Q2) :
+    L.1 - ObeliskV6.Analysis.Memory.CommonFaceGram.tr2 L / 2 =
+        ObeliskV6.Analysis.Memory.CommonFaceGram.x1 L * ObeliskV6.Analysis.Memory.CommonFaceGram.Xa.1 +
+            ObeliskV6.Analysis.Memory.CommonFaceGram.x2 ρ L * (ObeliskV6.Analysis.Memory.CommonFaceGram.Et ρ).1 +
+          ObeliskV6.Analysis.Memory.CommonFaceGram.zc ρ L * (ObeliskV6.Analysis.Memory.CommonFaceGram.Jq ρ).1 ∧
+      L.2.1 =
+          ObeliskV6.Analysis.Memory.CommonFaceGram.x1 L * ObeliskV6.Analysis.Memory.CommonFaceGram.Xa.2.1 +
+              ObeliskV6.Analysis.Memory.CommonFaceGram.x2 ρ L * (ObeliskV6.Analysis.Memory.CommonFaceGram.Et ρ).2.1 +
+            ObeliskV6.Analysis.Memory.CommonFaceGram.zc ρ L * (ObeliskV6.Analysis.Memory.CommonFaceGram.Jq ρ).2.1 ∧
+        L.2.2.1 =
+            ObeliskV6.Analysis.Memory.CommonFaceGram.x1 L * ObeliskV6.Analysis.Memory.CommonFaceGram.Xa.2.2.1 +
+                ObeliskV6.Analysis.Memory.CommonFaceGram.x2 ρ L * (ObeliskV6.Analysis.Memory.CommonFaceGram.Et ρ).2.2.1 +
+              ObeliskV6.Analysis.Memory.CommonFaceGram.zc ρ L * (ObeliskV6.Analysis.Memory.CommonFaceGram.Jq ρ).2.2.1 ∧
+          L.2.2.2 - ObeliskV6.Analysis.Memory.CommonFaceGram.tr2 L / 2 =
+            ObeliskV6.Analysis.Memory.CommonFaceGram.x1 L * ObeliskV6.Analysis.Memory.CommonFaceGram.Xa.2.2.2 +
+                ObeliskV6.Analysis.Memory.CommonFaceGram.x2 ρ L * (ObeliskV6.Analysis.Memory.CommonFaceGram.Et ρ).2.2.2 +
+              ObeliskV6.Analysis.Memory.CommonFaceGram.zc ρ L * (ObeliskV6.Analysis.Memory.CommonFaceGram.Jq ρ).2.2.2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.gram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.gram {ρ : ℝ} (hρ : ρ ≠ 0) (hρ3 : ρ * ρ = 3)
+    (A B : ObeliskV6.Analysis.Memory.CommonFaceGram.Q2) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform A B =
+      ObeliskV6.Analysis.Memory.CommonFaceGram.x1 A * ObeliskV6.Analysis.Memory.CommonFaceGram.x1 B +
+          ObeliskV6.Analysis.Memory.CommonFaceGram.x2 ρ A * ObeliskV6.Analysis.Memory.CommonFaceGram.x2 ρ B -
+        ObeliskV6.Analysis.Memory.CommonFaceGram.zc ρ A * ObeliskV6.Analysis.Memory.CommonFaceGram.zc ρ B
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.qform_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.qform_self (L : ObeliskV6.Analysis.Memory.CommonFaceGram.Q2) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform L L =
+      (L.1 - (L.1 + L.2.2.2) / 2) * (L.1 - (L.1 + L.2.2.2) / 2) + L.2.1 * L.2.2.1
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.normal_Xa` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.normal_Xa {ρ : ℝ} (L : ObeliskV6.Analysis.Memory.CommonFaceGram.Q2) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform L ObeliskV6.Analysis.Memory.CommonFaceGram.Xa =
+      1 * ObeliskV6.Analysis.Memory.CommonFaceGram.x1 L + 0 * ObeliskV6.Analysis.Memory.CommonFaceGram.x2 ρ L
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.normal_Xb` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.normal_Xb {ρ : ℝ} (hρ : ρ ≠ 0) (hρ3 : ρ * ρ = 3)
+    (L : ObeliskV6.Analysis.Memory.CommonFaceGram.Q2) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform L ObeliskV6.Analysis.Memory.CommonFaceGram.Xb =
+      -1 / 2 * ObeliskV6.Analysis.Memory.CommonFaceGram.x1 L + ρ / 2 * ObeliskV6.Analysis.Memory.CommonFaceGram.x2 ρ L
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.normal_Xc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.normal_Xc {ρ : ℝ} (hρ : ρ ≠ 0) (hρ3 : ρ * ρ = 3)
+    (L : ObeliskV6.Analysis.Memory.CommonFaceGram.Q2) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform L ObeliskV6.Analysis.Memory.CommonFaceGram.Xc =
+      -1 / 2 * ObeliskV6.Analysis.Memory.CommonFaceGram.x1 L - ρ / 2 * ObeliskV6.Analysis.Memory.CommonFaceGram.x2 ρ L
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.nrm_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.nrm_eq (L : ObeliskV6.Analysis.Memory.CommonFaceGram.Q2) :
+    ObeliskV6.Forms.CommonFace.Coord.nrm L = ObeliskV6.Analysis.Memory.CommonFaceGram.x1 L
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.leak_Xa` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.leak_Xa (U : ObeliskV6.Forms.CommonFace.Coord.M3 ℝ)
+    (h : ObeliskV6.Forms.CommonFace.Coord.FixesOne U) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Forms.CommonFace.Coord.quot U)
+        ObeliskV6.Analysis.Memory.CommonFaceGram.Xa =
+      -1 / 2 + ObeliskV6.Analysis.Memory.CommonFaceGram.leakA U / 2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.leak_Xb` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.leak_Xb (U : ObeliskV6.Forms.CommonFace.Coord.M3 ℝ)
+    (h : ObeliskV6.Forms.CommonFace.Coord.FixesOne U) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Forms.CommonFace.Coord.quot U)
+        ObeliskV6.Analysis.Memory.CommonFaceGram.Xb =
+      -1 / 2 + ObeliskV6.Analysis.Memory.CommonFaceGram.leakB U / 2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.leak_Xc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.leak_Xc (U : ObeliskV6.Forms.CommonFace.Coord.M3 ℝ)
+    (h : ObeliskV6.Forms.CommonFace.Coord.FixesOne U) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Forms.CommonFace.Coord.quot U)
+        ObeliskV6.Analysis.Memory.CommonFaceGram.Xc =
+      -1 / 2 + ObeliskV6.Analysis.Memory.CommonFaceGram.leakC U / 2
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.weight_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.weight_nonneg {ρ : ℝ} (hρ : ρ ≠ 0) (hρ3 : ρ * ρ = 3)
+    (U : ObeliskV6.Forms.CommonFace.Coord.M3 ℝ) (hU : ObeliskV6.Analysis.Memory.CommonFaceGram.Stochastic U) (i : ℕ) :
+    i < 3 →
+      0 ≤
+        1 +
+          2 *
+            ((if i = 0 then -1 / 2 else if i = 1 then -1 / 2 else 1) *
+                ObeliskV6.Analysis.Memory.CommonFaceGram.x1 (ObeliskV6.Forms.CommonFace.Coord.quot U) +
+              (if i = 0 then ρ / 2 else if i = 1 then -(ρ / 2) else 0) *
+                ObeliskV6.Analysis.Memory.CommonFaceGram.x2 ρ (ObeliskV6.Forms.CommonFace.Coord.quot U))
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.psd_lift` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.psd_lift (g p11 p12 p22 z1 z2 : ℝ) (hA : 0 ≤ p11 - z1 * z1 - g)
+    (hD : 0 ≤ p22 - z2 * z2 - g)
+    (hdet : 0 ≤ (p11 - z1 * z1 - g) * (p22 - z2 * z2 - g) - (p12 - z1 * z2) * (p12 - z1 * z2)) :
+    0 ≤ p11 - g ∧ 0 ≤ p22 - g ∧ 0 ≤ (p11 - g) * (p22 - g) - p12 * p12
+  ```
+- `ObeliskV6.Analysis.Memory.CommonFaceGram.common_face_of_gram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.CommonFaceGram.common_face_of_gram (ρ g r : ℝ) (hρ : 0 < ρ) (hρ3 : ρ * ρ = 3) (hr : 0 ≤ r)
+    (hr2 : r * r = 4 * g - 1) (hthr : (1 - r) * (1 - r) / 2 < g) (UA UB : ObeliskV6.Forms.CommonFace.Coord.M3 ℝ)
+    (hA : ObeliskV6.Analysis.Memory.CommonFaceGram.Stochastic UA)
+    (hB : ObeliskV6.Analysis.Memory.CommonFaceGram.Stochastic UB)
+    (h11 :
+      0 ≤
+        ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Forms.CommonFace.Coord.quot UA)
+            (ObeliskV6.Forms.CommonFace.Coord.quot UA) -
+          g)
+    (h22 :
+      0 ≤
+        ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Forms.CommonFace.Coord.quot UB)
+            (ObeliskV6.Forms.CommonFace.Coord.quot UB) -
+          g)
+    (hdet :
+      0 ≤
+        (ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Forms.CommonFace.Coord.quot UA)
+                (ObeliskV6.Forms.CommonFace.Coord.quot UA) -
+              g) *
+            (ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Forms.CommonFace.Coord.quot UB)
+                (ObeliskV6.Forms.CommonFace.Coord.quot UB) -
+              g) -
+          ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Forms.CommonFace.Coord.quot UA)
+              (ObeliskV6.Forms.CommonFace.Coord.quot UB) *
+            ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Forms.CommonFace.Coord.quot UA)
+              (ObeliskV6.Forms.CommonFace.Coord.quot UB)) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.leakA UA + ObeliskV6.Analysis.Memory.CommonFaceGram.leakA UB ≤ 1 - r ∨
+      ObeliskV6.Analysis.Memory.CommonFaceGram.leakB UA + ObeliskV6.Analysis.Memory.CommonFaceGram.leakB UB ≤ 1 - r ∨
+        ObeliskV6.Analysis.Memory.CommonFaceGram.leakC UA + ObeliskV6.Analysis.Memory.CommonFaceGram.leakC UB ≤ 1 - r
+  ```
+
+### ObeliskV6.Analysis.Memory.FourStateOperationalBound
+`ObeliskV6/Analysis/Memory/FourStateOperationalBound.lean`
+Definitions locked: `RealizesN`, `InvariantPolygonN`, `pairGate`, `diamond`, `diaP`, `gword`, `diamondMat`, `squareModel`, `lift`, `onFun`, `reflQ`.
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.realizesN_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.realizesN_four.{u_1} (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ)
+    {ι : Type u_1} (p : ι → Fin 3 → ℝ) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN 4 G p ↔
+      ObeliskV6.Analysis.Memory.FourStatePolygon.Realizes4 G p
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.realizesN_iff_polygonN` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.realizesN_iff_polygonN.{u_1} (n : ℕ)
+    (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) {ι : Type u_1} (p : ι → Fin 3 → ℝ) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN n G p ↔
+      ObeliskV6.Analysis.Memory.FourStateOperationalBound.InvariantPolygonN n G p
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.spans_of_holds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.spans_of_holds {n : ℕ} (l : ℝ) (hl : l ≠ 0)
+    (W : Matrix (Fin 3) (Fin n) ℝ)
+    (hp : ∀ (i : Fin 4), ∃ (μ : Fin n → ℝ), W.mulVec μ = ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l i)
+    (y : Fin 3 → ℝ) (hy : Matrix.vecMul y W = 0) : y = 0
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.three_le_of_holds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.three_le_of_holds {n : ℕ} (l : ℝ) (hl : l ≠ 0)
+    (W : Matrix (Fin 3) (Fin n) ℝ)
+    (hp :
+      ∀ (i : Fin 4), ∃ (μ : Fin n → ℝ), W.mulVec μ = ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l i) :
+    3 ≤ n
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.det_ne_zero_of_holds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.det_ne_zero_of_holds (l : ℝ) (hl : l ≠ 0)
+    (W : Matrix (Fin 3) (Fin 3) ℝ)
+    (hp :
+      ∀ (i : Fin 4), ∃ (μ : Fin 3 → ℝ), W.mulVec μ = ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l i) :
+    W.det ≠ 0
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.three_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.three_bound (a b l : ℝ) (ha : 0 < a) (hb : 0 < b) (hl : l ≠ 0)
+    (h :
+      ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN 3
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b)
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l)) :
+    4 ≤ 1 / a ^ 2 + 1 / b ^ 2
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.not_realizes_le_two` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.not_realizes_le_two (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (l : ℝ)
+    (hl : l ≠ 0) (n : ℕ) (hn : n ≤ 2) :
+    ¬ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN n G
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.realizes_of_common` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.realizes_of_common (a b l : ℝ)
+    (h : ObeliskV6.Analysis.Memory.CommonMemorySuff.CommonModel a b l) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN 3
+      (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b)
+      (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.sq_holds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.sq_holds (l : ℝ) (i : Fin 4) :
+    (ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW.mulVec fun (j : Fin 4) =>
+        ObeliskV6.Analysis.Memory.FourStateOperationalBound.diaP l j i) =
+      ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l i
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.four_realizes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.four_realizes (a b l : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) (hb0 : 0 ≤ b)
+    (hb1 : b ≤ 1) (hl0 : 0 ≤ l) (hl1 : l ≤ 1) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN 4
+      (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b)
+      (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.least_hidden_states` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.least_hidden_states (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1)
+    (hb : 0 < b) (hb1 : b ≤ 1) (hl : 0 < l) (hl1 : l ≤ 1 / 2) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN 4
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b)
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l) ∧
+      (ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN 3
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b)
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l) ↔
+          4 ≤ 1 / a ^ 2 + 1 / b ^ 2) ∧
+        ∀ n ≤ 2,
+          ¬ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN n
+              (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b)
+              (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.minimum_off_cone_unrestricted` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.minimum_off_cone_unrestricted (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1)
+    (hb : 0 < b) (hb1 : b ≤ 1) (hl : 0 < l) (hl1 : l ≤ 1 / 2) (h : 1 / a ^ 2 + 1 / b ^ 2 < 4) :
+    (∀ (n : ℕ),
+        ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN n
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b)
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l) →
+          4 ≤ n) ∧
+      ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN 4
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b)
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.no_invariant_triangle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.no_invariant_triangle (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1)
+    (hb : 0 < b) (hb1 : b ≤ 1) (hl : 0 < l) (hl1 : l ≤ 1 / 2) (h : 1 / a ^ 2 + 1 / b ^ 2 < 4) :
+    ¬ObeliskV6.Analysis.Memory.FourStateOperationalBound.InvariantPolygonN 3
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b)
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.invariant_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.invariant_square (a b l : ℝ) (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
+    (hb0 : 0 ≤ b) (hb1 : b ≤ 1) (hl0 : 0 ≤ l) (hl1 : l ≤ 1) :
+    ObeliskV6.Analysis.Memory.FourStatePolygon.InvariantPolygon4
+      (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b)
+      (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.pair_needs_four_unrestricted` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.pair_needs_four_unrestricted (a b l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1)
+    (hb : 0 < b) (hb1 : b ≤ 1) (hl : 0 < l) (hl1 : l ≤ 1 / 2) (h : 1 / a ^ 2 + 1 / b ^ 2 < 4) (n : ℕ) (hn : n ≤ 3) :
+    ¬ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN n
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b)
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.intertwine_word` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.intertwine_word (W : Matrix (Fin 3) (Fin 4) ℝ)
+    (T : Fin 2 → Matrix (Fin 4) (Fin 4) ℝ) (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (hWT : ∀ (a : Fin 2), W * T a = G a * W)
+    (w : List (Fin 2)) :
+    W * ObeliskV6.Analysis.Memory.FourStatePolygon.word T w =
+      ObeliskV6.Analysis.Memory.FourStateOperationalBound.gword G w * W
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.record_eq_gates` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.record_eq_gates
+    (M : ObeliskV6.Analysis.Memory.FourStatePolygon.Model) (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ)
+    (hWT : ∀ (a : Fin 2), M.W * M.T a = G a * M.W) (w : List (Fin 2)) :
+    M.record w = ObeliskV6.Analysis.Memory.FourStateOperationalBound.gword G w * (M.W * M.P)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.record_determined` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.record_determined
+    (M M' : ObeliskV6.Analysis.Memory.FourStatePolygon.Model) (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ)
+    (hWT : ∀ (a : Fin 2), M.W * M.T a = G a * M.W) (hWT' : ∀ (a : Fin 2), M'.W * M'.T a = G a * M'.W)
+    (hprep : M.W * M.P = M'.W * M'.P) (w : List (Fin 2)) : M.record w = M'.record w
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.square_prep` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.square_prep (l : ℝ) :
+    ObeliskV6.Analysis.Memory.CommonMemoryFour.sqW * ObeliskV6.Analysis.Memory.FourStateOperationalBound.diaP l =
+      ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamondMat l
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.diaP_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.diaP_eq (l : ℝ) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBound.diaP l =
+      !![(1 + l) / 2, (1 - l) / 2, 0, 0;
+        0, 0, (1 + l) / 2, (1 - l) / 2;
+        (1 - l) / 2, (1 + l) / 2, 0, 0;
+        0, 0, (1 - l) / 2, (1 + l) / 2]
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.diaP_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.diaP_det (l : ℝ) :
+    (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diaP l).det = -l ^ 2
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamondMat_rank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamondMat_rank (l : ℝ) (hl : l ≠ 0) :
+    (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamondMat l).rank = 3
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.square_carries` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.square_carries (a b : ℝ) (c : Fin 2) :
+    (ObeliskV6.Analysis.Memory.FourStateOperationalBound.squareModel a b 0).W *
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.squareModel a b 0).T c =
+      ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b c *
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.squareModel a b 0).W
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.square_closure` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.square_closure (a b l : ℝ) (hl : l ≠ 0)
+    (M' : ObeliskV6.Analysis.Memory.FourStatePolygon.Model) (hP' : IsUnit M'.P.det)
+    (hagree :
+      ∀ (w : List (Fin 2)),
+        w.length ≤ 2 → (ObeliskV6.Analysis.Memory.FourStateOperationalBound.squareModel a b l).record w = M'.record w)
+    (w : List (Fin 2)) : (ObeliskV6.Analysis.Memory.FourStateOperationalBound.squareModel a b l).record w = M'.record w
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.square_record_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.square_record_all (a b l : ℝ) (hl : l ≠ 0)
+    (M' : ObeliskV6.Analysis.Memory.FourStatePolygon.Model) (hP' : IsUnit M'.P.det)
+    (hagree :
+      ∀ (w : List (Fin 2)),
+        w.length ≤ 2 → (ObeliskV6.Analysis.Memory.FourStateOperationalBound.squareModel a b l).record w = M'.record w)
+    (w : List (Fin 2)) :
+    M'.record w =
+      ObeliskV6.Analysis.Memory.FourStateOperationalBound.gword
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a b) w *
+        ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamondMat l
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.quot_onFun` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.quot_onFun (U : Matrix (Fin 3) (Fin 3) ℝ) :
+    ObeliskV6.Forms.CommonFace.Coord.quot (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun U) =
+      (U 0 0 - U 0 2, U 1 0 - U 1 2, U 0 1 - U 0 2, U 1 1 - U 1 2)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.stochastic_onFun` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.stochastic_onFun (U : Matrix (Fin 3) (Fin 3) ℝ)
+    (h0 : ∀ (i j : Fin 3), 0 ≤ U i j) (h1 : ∀ (j : Fin 3), ∑ i : Fin 3, U i j = 1) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.Stochastic (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun U)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.qform_onFun` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.qform_onFun (U V : Matrix (Fin 3) (Fin 3) ℝ)
+    (hU : ∀ (j : Fin 3), ∑ i : Fin 3, U i j = 1) (hV : ∀ (j : Fin 3), ∑ i : Fin 3, V i j = 1) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform
+        (ObeliskV6.Forms.CommonFace.Coord.quot (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun U))
+        (ObeliskV6.Forms.CommonFace.Coord.quot (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun V)) =
+      ((U * V).trace - 1 - (U.trace - 1) * (V.trace - 1) / 2) / 2
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.trace_lift` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.trace_lift (L : ObeliskV6.Analysis.Memory.CommonFaceGram.Q2) :
+    (ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift L).trace =
+      1 + ObeliskV6.Analysis.Memory.CommonFaceGram.tr2 L
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.trace_lift_mul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.trace_lift_mul (L M : ObeliskV6.Analysis.Memory.CommonFaceGram.Q2) :
+    (ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift L *
+          ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift M).trace =
+      1 + ObeliskV6.Analysis.Memory.CommonFaceGram.trMul L M
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.conj_of_intertwine` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.conj_of_intertwine (W U G : Matrix (Fin 3) (Fin 3) ℝ)
+    (hW : W.det ≠ 0) (h : W * U = G * W) : U = W⁻¹ * G * W
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.gram_of_model` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.gram_of_model (W U V : Matrix (Fin 3) (Fin 3) ℝ)
+    (L M : ObeliskV6.Analysis.Memory.CommonFaceGram.Q2) (hW : W.det ≠ 0)
+    (hUL : W * U = ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift L * W)
+    (hVM : W * V = ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift M * W)
+    (hU : ∀ (j : Fin 3), ∑ i : Fin 3, U i j = 1) (hV : ∀ (j : Fin 3), ∑ i : Fin 3, V i j = 1) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform
+        (ObeliskV6.Forms.CommonFace.Coord.quot (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun U))
+        (ObeliskV6.Forms.CommonFace.Coord.quot (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun V)) =
+      ObeliskV6.Analysis.Memory.CommonFaceGram.qform L M
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ_apply` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ_apply (a : ℝ) (ω v : ℂ) :
+    (↑a : ℂ) * ω * (starRingEnd ℂ : ℂ → ℂ) v =
+      {
+        re :=
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω).1 * v.re +
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω).2.1 * v.im,
+        im :=
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω).2.2.1 * v.re +
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω).2.2.2 * v.im }
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.gateU_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.gateU_eq (a : ℝ) :
+    ObeliskV6.Analysis.Memory.CommonMemory.gateU a =
+      ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.gateV_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.gateV_eq (b : ℝ) :
+    ObeliskV6.Analysis.Memory.CommonMemory.gateV b =
+      ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ b Complex.I)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.pair_gram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.pair_gram (a : ℝ) (ω : ℂ) (hω : (Complex.normSq : ℂ → ℝ) ω = 1) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1)
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1) =
+        a ^ 2 ∧
+      ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω)
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω) =
+          a ^ 2 ∧
+        ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1)
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω) =
+          a ^ 2 * ω.re
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.invariant_eq_gram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.invariant_eq_gram (a : ℝ) (ω : ℂ)
+    (hω : (Complex.normSq : ℂ → ℝ) ω = 1) :
+    2 * a ^ 2 * (1 + ω.re) =
+        ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1)
+              (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1) +
+            2 *
+              ObeliskV6.Analysis.Memory.CommonFaceGram.qform
+                (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1)
+                (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω) +
+          ObeliskV6.Analysis.Memory.CommonFaceGram.qform (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω)
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω) ∧
+      2 * a ^ 2 * (1 + ω.re) =
+        ObeliskV6.Analysis.Memory.CommonFaceGram.qform
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1 +
+            ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω)
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1 +
+            ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.model_invariant_eq_gram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.model_invariant_eq_gram (a : ℝ) (ω : ℂ)
+    (hω : (Complex.normSq : ℂ → ℝ) ω = 1) (W U V : Matrix (Fin 3) (Fin 3) ℝ) (hW : W.det ≠ 0)
+    (hU :
+      W * U =
+        ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1) *
+          W)
+    (hV :
+      W * V =
+        ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω) *
+          W)
+    (hU1 : ∀ (j : Fin 3), ∑ i : Fin 3, U i j = 1) (hV1 : ∀ (j : Fin 3), ∑ i : Fin 3, V i j = 1) :
+    2 * a ^ 2 * (1 + ω.re) =
+      ObeliskV6.Analysis.Memory.CommonFaceGram.qform
+            (ObeliskV6.Forms.CommonFace.Coord.quot (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun U))
+            (ObeliskV6.Forms.CommonFace.Coord.quot (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun U)) +
+          2 *
+            ObeliskV6.Analysis.Memory.CommonFaceGram.qform
+              (ObeliskV6.Forms.CommonFace.Coord.quot (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun U))
+              (ObeliskV6.Forms.CommonFace.Coord.quot (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun V)) +
+        ObeliskV6.Analysis.Memory.CommonFaceGram.qform
+          (ObeliskV6.Forms.CommonFace.Coord.quot (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun V))
+          (ObeliskV6.Forms.CommonFace.Coord.quot (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun V))
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.contact_gram` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.contact_gram {k : ℕ} [NeZero k] {v p : ZMod k → ℂ} {c : ZMod k}
+    {a : ℝ} {ω : ℂ} (h : ObeliskV6.Analysis.Information.MemoryContact.IndexContact v p c a ω) (ha : 0 < a)
+    (hω : (Complex.normSq : ℂ → ℝ) ω = 1) (hωi : ω.im ≠ 0)
+    (ccw : ∀ (i : ZMod k), 0 < ((starRingEnd ℂ : ℂ → ℂ) (v i) * v (i + 1)).im) :
+    ∃ (ρ : ℂ),
+      (∀ (i : ZMod k), v (i + 1) = ρ * v i) ∧
+        ρ ^ k = 1 ∧
+          (Complex.normSq : ℂ → ℝ) ρ = 1 ∧
+            ObeliskV6.Analysis.Memory.CommonFaceGram.qform
+                (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1 +
+                  ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω)
+                (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1 +
+                  ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω) =
+              2 + 2 * ρ.re
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.model_common_face` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.model_common_face (ρ g r a : ℝ) (ω : ℂ) (hρ : 0 < ρ)
+    (hρ3 : ρ * ρ = 3) (hr : 0 ≤ r) (hr2 : r * r = 4 * g - 1) (hthr : (1 - r) * (1 - r) / 2 < g)
+    (hω : (Complex.normSq : ℂ → ℝ) ω = 1) (hg : a ^ 2 * |ω.re| ≤ a ^ 2 - g) (W U V : Matrix (Fin 3) (Fin 3) ℝ)
+    (hW : W.det ≠ 0)
+    (hU :
+      W * U =
+        ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1) *
+          W)
+    (hV :
+      W * V =
+        ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a ω) *
+          W)
+    (hU0 : ∀ (i j : Fin 3), 0 ≤ U i j) (hV0 : ∀ (i j : Fin 3), 0 ≤ V i j) (hU1 : ∀ (j : Fin 3), ∑ i : Fin 3, U i j = 1)
+    (hV1 : ∀ (j : Fin 3), ∑ i : Fin 3, V i j = 1) :
+    ObeliskV6.Analysis.Memory.CommonFaceGram.leakA (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun U) +
+          ObeliskV6.Analysis.Memory.CommonFaceGram.leakA (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun V) ≤
+        1 - r ∨
+      ObeliskV6.Analysis.Memory.CommonFaceGram.leakB (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun U) +
+            ObeliskV6.Analysis.Memory.CommonFaceGram.leakB (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun V) ≤
+          1 - r ∨
+        ObeliskV6.Analysis.Memory.CommonFaceGram.leakC (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun U) +
+            ObeliskV6.Analysis.Memory.CommonFaceGram.leakC (ObeliskV6.Analysis.Memory.FourStateOperationalBound.onFun V) ≤
+          1 - r
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBound.symmetric_ladder` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBound.symmetric_ladder (a l : ℝ) (ha : 0 < a) (ha1 : a ≤ 1) (hl : 0 < l)
+    (hl1 : l ≤ 1 / 2) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a a =
+        ![ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a 1),
+          ObeliskV6.Analysis.Memory.FourStateOperationalBound.lift
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.reflQ a Complex.I)] ∧
+      2 * a ^ 2 * (1 + Complex.I.re) = 2 * a ^ 2 ∧
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN 3
+              (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a a)
+              (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l) ↔
+            2 * a ^ 2 ≤ 4 * Real.cos (Real.pi / 3) ^ 2) ∧
+          ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN 4
+              (ObeliskV6.Analysis.Memory.FourStateOperationalBound.pairGate a a)
+              (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l) ∧
+            2 * a ^ 2 ≤ 4 * Real.cos (Real.pi / 4) ^ 2
+  ```
+
+### ObeliskV6.Analysis.Memory.FourStatePolygon
+`ObeliskV6/Analysis/Memory/FourStatePolygon.lean`
+Definitions locked: `Model`, `word`, `record`, `shortWords`, `perp`, `Realizes4`, `InvariantPolygon4`.
+- `ObeliskV6.Analysis.Memory.FourStatePolygon.word_nil` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStatePolygon.word_nil (T : Fin 2 → Matrix (Fin 4) (Fin 4) ℝ) :
+    ObeliskV6.Analysis.Memory.FourStatePolygon.word T [] = 1
+  ```
+- `ObeliskV6.Analysis.Memory.FourStatePolygon.word_cons` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStatePolygon.word_cons (T : Fin 2 → Matrix (Fin 4) (Fin 4) ℝ) (a : Fin 2)
+    (w : List (Fin 2)) :
+    ObeliskV6.Analysis.Memory.FourStatePolygon.word T (a :: w) = T a * ObeliskV6.Analysis.Memory.FourStatePolygon.word T w
+  ```
+- `ObeliskV6.Analysis.Memory.FourStatePolygon.mem_shortWords` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStatePolygon.mem_shortWords {w : List (Fin 2)} :
+    w ∈ ObeliskV6.Analysis.Memory.FourStatePolygon.shortWords ↔ w.length ≤ 2
+  ```
+- `ObeliskV6.Analysis.Memory.FourStatePolygon.record_count` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStatePolygon.record_count :
+    ObeliskV6.Analysis.Memory.FourStatePolygon.shortWords.length * 4 * 2 = 56
+  ```
+- `ObeliskV6.Analysis.Memory.FourStatePolygon.closure_core` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStatePolygon.closure_core (W W' : Matrix (Fin 3) (Fin 4) ℝ)
+    (T T' : Fin 2 → Matrix (Fin 4) (Fin 4) ℝ) (hrank : W.rank = 3)
+    (hagree :
+      ∀ (w : List (Fin 2)),
+        w.length ≤ 2 →
+          W * ObeliskV6.Analysis.Memory.FourStatePolygon.word T w =
+            W' * ObeliskV6.Analysis.Memory.FourStatePolygon.word T' w)
+    (w : List (Fin 2)) :
+    W * ObeliskV6.Analysis.Memory.FourStatePolygon.word T w = W' * ObeliskV6.Analysis.Memory.FourStatePolygon.word T' w
+  ```
+- `ObeliskV6.Analysis.Memory.FourStatePolygon.word_conj` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStatePolygon.word_conj (T : Fin 2 → Matrix (Fin 4) (Fin 4) ℝ)
+    (P : Matrix (Fin 4) (Fin 4) ℝ) (hP : IsUnit P.det) (w : List (Fin 2)) :
+    ObeliskV6.Analysis.Memory.FourStatePolygon.word T w * P =
+      P * ObeliskV6.Analysis.Memory.FourStatePolygon.word (fun (a : Fin 2) => P⁻¹ * T a * P) w
+  ```
+- `ObeliskV6.Analysis.Memory.FourStatePolygon.closure` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStatePolygon.closure (M M' : ObeliskV6.Analysis.Memory.FourStatePolygon.Model)
+    (hP : IsUnit M.P.det) (hP' : IsUnit M'.P.det) (hrank : (M.W * M.P).rank = 3)
+    (hagree : ∀ (w : List (Fin 2)), w.length ≤ 2 → M.record w = M'.record w) (w : List (Fin 2)) : M.record w = M'.record w
+  ```
+- `ObeliskV6.Analysis.Memory.FourStatePolygon.mem_hull_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStatePolygon.mem_hull_iff.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι]
+    [AddCommGroup E] [Module ℝ E] (v : ι → E) (x : E) :
+    x ∈ (convexHull ℝ : Set E → Set E) (Set.range v) ↔
+      ∃ (w : ι → ℝ), (∀ (i : ι), 0 ≤ w i) ∧ ∑ i : ι, w i = 1 ∧ ∑ i : ι, w i • v i = x
+  ```
+- `ObeliskV6.Analysis.Memory.FourStatePolygon.realizes_iff_polygon` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStatePolygon.realizes_iff_polygon.{u_1} (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ)
+    {ι : Type u_1} (p : ι → Fin 3 → ℝ) :
+    ObeliskV6.Analysis.Memory.FourStatePolygon.Realizes4 G p ↔
+      ObeliskV6.Analysis.Memory.FourStatePolygon.InvariantPolygon4 G p
+  ```
+- `ObeliskV6.Analysis.Memory.FourStatePolygon.vertices_subset` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStatePolygon.vertices_subset (v : Fin 4 → Fin 3 → ℝ) :
+    Set.extremePoints ℝ ((convexHull ℝ : Set (Fin 3 → ℝ) → Set (Fin 3 → ℝ)) (Set.range v)) ⊆ Set.range v
+  ```
+- `ObeliskV6.Analysis.Memory.FourStatePolygon.vertices_le_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStatePolygon.vertices_le_four (v : Fin 4 → Fin 3 → ℝ) :
+    (Set.extremePoints ℝ ((convexHull ℝ : Set (Fin 3 → ℝ) → Set (Fin 3 → ℝ)) (Set.range v))).ncard ≤ 4
+  ```
+
+### ObeliskV6.Analysis.Memory.HadamardRounding
+`ObeliskV6/Analysis/Memory/HadamardRounding.lean`
+Definitions locked: `HoldsAt`, `signMatrix`, `HullBetween`, `sg`.
+- `ObeliskV6.Analysis.Memory.HadamardRounding.holdsAt_one_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.holdsAt_one_iff {n k : ℕ} (V : Fin k → Fin n → ℝ) :
+    ObeliskV6.Analysis.Memory.HadamardRounding.HoldsAt 1 V ↔ ObeliskV6.Analysis.Memory.HadamardStates.HoldsFull V
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardRounding.mem_hull_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.mem_hull_iff.{u_1, u_2} {ι : Type u_1} {E : Type u_2} [Fintype ι]
+    [AddCommGroup E] [Module ℝ E] (v : ι → E) (x : E) :
+    x ∈ (convexHull ℝ : Set E → Set E) (Set.range v) ↔
+      ∃ (w : ι → ℝ), (∀ (i : ι), 0 ≤ w i) ∧ ∑ i : ι, w i = 1 ∧ ∑ i : ι, w i • v i = x
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardRounding.holdsAt_of_hull` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.holdsAt_of_hull {n k : ℕ} {l : ℝ} (hl : 0 ≤ l) {V : Fin k → Fin n → ℝ}
+    (h : ObeliskV6.Analysis.Memory.HadamardRounding.HullBetween l V) :
+    ObeliskV6.Analysis.Memory.HadamardRounding.HoldsAt l V
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardRounding.int_sum_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.int_sum_zero {m : ℕ} (n l ε : ℝ) (α r : Fin m → ℝ) (c : Fin m → ℤ)
+    (hl : 0 < l) (hn : 0 ≤ n) (hα : ∀ (j : Fin m), (n + l) * α j = l + r j) (hr : ∀ (j : Fin m), 0 ≤ r j)
+    (hrs : ∑ j : Fin m, r j ≤ ε) (hc : ∀ (j : Fin m), |c j| ≤ 1) (hE : |∑ j : Fin m, α j * (↑(c j) : ℝ)| ≤ ε)
+    (hε : (n + l + 1) * ε < l) : ∑ j : Fin m, c j = 0
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardRounding.sign_eq_sg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.sign_eq_sg {x : ℝ} (hx : x ≠ 0) :
+    x.sign = (↑(ObeliskV6.Analysis.Memory.HadamardRounding.sg x) : ℝ)
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardRounding.sg_abs` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.sg_abs (x : ℝ) : |ObeliskV6.Analysis.Memory.HadamardRounding.sg x| ≤ 1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardRounding.sg_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.sg_sq (x : ℝ) :
+    (↑(ObeliskV6.Analysis.Memory.HadamardRounding.sg x) : ℝ) * (↑(ObeliskV6.Analysis.Memory.HadamardRounding.sg x) : ℝ) =
+      1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardRounding.sg_mul_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.sg_mul_self {x : ℝ} (hx : x ≠ 0) :
+    (↑(ObeliskV6.Analysis.Memory.HadamardRounding.sg x) : ℝ) * x = |x|
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardRounding.rounding` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.rounding {n : ℕ} (hn : 1 ≤ n) {l : ℝ} (hl : 1 - 1 / ((↑n : ℝ) + 1) ^ 2 ≤ l)
+    {V : Fin (n + 1) → Fin n → ℝ} (hV : ObeliskV6.Analysis.Memory.HadamardRounding.HoldsAt l V) :
+    (∀ (j : Fin (n + 1)) (k : Fin n), V j k ≠ 0) ∧
+      (ObeliskV6.Analysis.Memory.HadamardRounding.signMatrix V).transpose *
+          ObeliskV6.Analysis.Memory.HadamardRounding.signMatrix V =
+        (↑(n + 1) : ℝ) • 1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardRounding.rounding_isHadamard` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.rounding_isHadamard {n : ℕ} (hn : 1 ≤ n) {l : ℝ}
+    (hl : 1 - 1 / ((↑n : ℝ) + 1) ^ 2 ≤ l) {V : Fin (n + 1) → Fin n → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardRounding.HoldsAt l V) :
+    ObeliskV6.Analysis.Memory.HadamardStates.IsHadamard (ObeliskV6.Analysis.Memory.HadamardRounding.signMatrix V)
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardRounding.rounding_hull` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.rounding_hull {n : ℕ} (hn : 1 ≤ n) {l : ℝ}
+    (hl : 1 - 1 / ((↑n : ℝ) + 1) ^ 2 ≤ l) {V : Fin (n + 1) → Fin n → ℝ}
+    (hV : ObeliskV6.Analysis.Memory.HadamardRounding.HullBetween l V) :
+    (∀ (j : Fin (n + 1)) (k : Fin n), V j k ≠ 0) ∧
+      (ObeliskV6.Analysis.Memory.HadamardRounding.signMatrix V).transpose *
+          ObeliskV6.Analysis.Memory.HadamardRounding.signMatrix V =
+        (↑(n + 1) : ℝ) • 1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardRounding.no_odd_near_full` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardRounding.no_odd_near_full (t : ℕ) (ht : 1 ≤ t) {l : ℝ}
+    (hl : 1 - 1 / ((↑(2 * t) : ℝ) + 1) ^ 2 ≤ l) (V : Fin (2 * t + 1) → Fin (2 * t) → ℝ) :
+    ¬ObeliskV6.Analysis.Memory.HadamardRounding.HoldsAt l V
   ```
