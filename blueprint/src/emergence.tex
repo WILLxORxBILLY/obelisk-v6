@@ -500,6 +500,14 @@ Square zero of a generator is not by itself a non-invertible symmetry (its flow 
   For two gates with a common hub of escape $s$: $\tfrac12\operatorname{tr}[U,V]^2 = s^2\delta + \kappa(\kappa + sT)$, $\kappa$ the return asymmetry. So $\mathcal I = s^2 + \kappa(\kappa + sT)/\delta$, equal to $s^2$ exactly when $\kappa = 0$ or $\kappa = -sT$; common stationarity gives $\kappa = 0$, not conversely; for $\delta < 0$, $\mathcal I \le s^2(1 + T^2/(4|\delta|))$, attained.
 \end{theorem}
 
+\begin{theorem}[The three-state hub threshold with return asymmetry]
+  \label{thm:em-hub-threshold}
+  \lean{ObeliskV6.Bridges.HubThreshold.m4_equal, ObeliskV6.Bridges.HubThreshold.m4_kappa_zero, ObeliskV6.Bridges.HubThreshold.hub_threshold, ObeliskV6.Bridges.HubThreshold.m4_room}
+  \leanok
+  \uses{thm:em-path-trace}
+  In the hub class with escape $s \le 1$ and $\delta < 0$, $\mathcal I \le 1 + T^2/(4|\delta|)$, and $\mathcal I \le 1$ when $\kappa(\kappa + sT) \ge 0$. At $m = 4$ with equal damping $\mathcal I(aS_0, aS_1) = 2a^2$; with $\kappa = 0$ the three-state threshold $2a^2 \le 1$ is exactly $s \le 1$. Hub pairs with $\kappa \ne 0$ reach $9/8$, so the bound at $m = 4$ comes from the preparations.
+\end{theorem}
+
 \begin{theorem}[The two fields fold into the cone]
   \label{thm:em-fold}
   \lean{ObeliskV6.Bridges.FoldCone.fold_det, ObeliskV6.Bridges.FoldCone.tensor_split, ObeliskV6.Bridges.FoldCone.real_never_interior, ObeliskV6.Bridges.FoldCone.conj_real, ObeliskV6.Bridges.FoldCone.conj_norm, ObeliskV6.Bridges.FoldCone.real_norm, ObeliskV6.Bridges.FoldCone.conj_interior, ObeliskV6.Bridges.FoldCone.conj_boundary}

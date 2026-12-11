@@ -378,6 +378,14 @@ says the same.
   attained (`9/8`) (`Forms.PathTrace`). The locally optimal model breaking common stationarity is the
   package's computer-assisted result, cited.
 
+- **The three-state hub threshold with return asymmetry, against the `m = 4` ladder.** In the hub
+  class `𝓘 = s² + κ(κ + sT)/δ`: with `s ≤ 1` and `δ < 0`, `𝓘 ≤ 1 + T²/(4|δ|)`, and `𝓘 ≤ 1` when
+  `κ(κ + sT) ≥ 0`. At `m = 4` with equal damping `𝓘(aS₀, aS₁) = 2a²`, so `three_states_iff` reads
+  `a ≤ 1/√2 = a₃(4)`; with `κ = 0` (`s² = 2a²`) that threshold is exactly `s ≤ 1`. Hub pairs with
+  `κ ≠ 0` reach `𝓘 = 9/8`, so at `m = 4` the bound `𝓘 ≤ 1` comes from the preparation diamond, not
+  from the gate algebra (`Bridges.HubThreshold`). **Next:** the `k`-state analogue against
+  `MemoryPolygon`'s `a_k(m)` (a trace law for `k`-state hub models).
+
 ## About the invariants
 - **Proved** (`Obelisk.ExteriorField`, `Obelisk.Distinctions`, core only): the exterior field
   given by ports. A port is a pair of ring elements, two ports have a bracket
