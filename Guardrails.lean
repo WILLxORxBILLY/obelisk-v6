@@ -487,7 +487,12 @@ import Guardrails.ObeliskV6.Bridges.WilsonChoice
 import Guardrails.ObeliskV6.Bridges.WilsonLift
 import Guardrails.ObeliskV6.Bridges.WindingCondensate
 import Guardrails.ObeliskV6.Bridges.WindingReversal
+import Guardrails.ObeliskV6.Bridges.QuaternionResolution
+import Guardrails.ObeliskV6.Bridges.ComparisonTheorem
+import Guardrails.ObeliskV6.Bridges.QuaternionShaExact
+import Guardrails.ObeliskV6.Bridges.LadderSix
 import Guardrails.ObeliskV6.Cited.CausalFermion
+import Guardrails.ObeliskV6.Cited.Comparison
 import Guardrails.ObeliskV6.Cited.DijkgraafWitten
 import Guardrails.ObeliskV6.Cited.ENO
 import Guardrails.ObeliskV6.Cited.EnergySign

@@ -1910,7 +1910,7 @@ Next:
   sum library in core.
 - The abelian-blind product formula Ш^n_τ(K × (ℤ/2)^k) ≅ Ш^n_τ(K) ⊕ ⨁ Ш₂^{n+1−d}(K)^{c_d}
   (exact computation, NOVELTY.md); the lower bound for Ш³(Q₈ × ℤ/2) is in
-  `Bridges.QuaternionShaThree`, the upper bound only computed.
+  `Bridges.QuaternionShaThree`, the upper bound in `Bridges.QuaternionShaExact`.
 - The pair-port decision procedure via Hasse–Minkowski (cited) to complete the decidability ladder
   above `PortDecide`.
 - Restating `Primitives.lean` over a field with square classes: needs Will's sign-off; `OneForm`
@@ -1966,15 +1966,27 @@ compared there).
 - next: land `Bridges.SwapPartition` (branch `claude/fusion-wrapup-final`, unlanded): Z(S¹ × S³/Q₈)
   for the swap-extended Gt is 52 untwisted, 19 with Ω, 19 on Ω + span{σσσa, σaaa, σc̄}. Heavy
   `decide +kernel`; compile single-file under the memory rule, split per extension if needed.
-- next: discharge `Cited.PointedMorita.SpannedBy3` (route A). Cite the comparison theorem (group
-  cohomology is independent of the free resolution; Brown, *Cohomology of Groups*, III.1) as a Prop;
-  kernel-check the resolution of `research/abelian-blind-twist/resolution/` in blocks of 16–32 rows
-  (d² = 0, a contracting homotopy ds + sd = id, Smith certificate UAV = D); then a counting lemma
-  (three independent order-2 classes in a group of order 8 span). Computed: H⁵(G; ℤ) = (ℤ/2)³, so
-  H⁴(G; ℚ/ℤ) = (ℤ/2)³.
-- next: the exact Ш³ of Q₈ × ℤ/2. H³(G; ℚ/ℤ) = H⁴(G; ℤ) = ℤ/8 ⊕ (ℤ/2)³ (computed); the ℤ/8 (the Q₈
-  Euler class) is seen by ⟨i⟩; `QuaternionShaThree` gives Ш³ ⊇ (ℤ/2)³. Compute the restrictions to
-  ⟨i⟩ × ℤ/2, ⟨j⟩ × ℤ/2, ⟨k⟩ × ℤ/2 through a chain map from the resolution to the bar complex.
+- done (route A): `Bridges.QuaternionResolution.spanned_by_three` proves `SpannedBy3` for
+  `Q₈ × ℤ/2` from `Cited.Comparison.ComparisonH4` (Brown I.7 / III.1: a bar 4-cocycle whose pullback
+  along a chain map from a free resolution is a coboundary is one). The resolution (ranks 1, 3, 5, 6,
+  7, 9), `d² = 0`, `εd = 0` and a contracting homotopy through `P₃` are kernel-checked on normal forms;
+  the chain map `φ(e_j) = s(φ(d e_j))` is proved a chain map in every degree with no table; on `P`,
+  `H⁴(ℚ/ℤ)` is `ℤ/2` on three coordinates, hit by `ω, xa3/2, ya3/2`. `only_blind`, `forced_twist`,
+  `forced_zero` and `boundary_two_category` are restated there with `ComparisonH4` in place of
+  Künneth. Data: `research/abelian-blind-twist/comparison/certificate.py`.
+- done: `Bridges.ComparisonTheorem.comparisonH4` proves `Cited.Comparison.ComparisonH4` for every
+  finite group (Brown I.7 in degree 4, coefficients ℚ/ℤ): `∂∂ = 0` on the bar resolution from the bar
+  contraction; `ψ[u] = σψ∂[u]` a chain map through degree 4; `h[u] = s([u] − φψ[u] − h∂[u])` with
+  `∂h + h∂ = id − φψ` through degree 4; then `f = δβ` mod ℤ with `β[u] = η(ψ[u]) + f(h[u])`.
+  `spanned_by_three`, `only_blind`, `forced_twist`, `forced_zero` and `boundary_two_category` are
+  restated there with no comparison hypothesis.
+- proved (`Bridges.QuaternionShaExact`, no hypothesis): Ш³(Q₈ × ℤ/2) = (ℤ/2)³ exactly. The
+  degree-3 comparison is proved there from `ComparisonTheorem`'s ψ and h (`comparison_three`). On the
+  resolution of `QuaternionResolution`, H³(P; ℚ/ℤ) = (ℤ/2)³ ⊕ ℤ/8 is hit by [aaa]/2, [xaa]/2,
+  [yaa]/2 and U, the Q₈ Euler class (a table of eighths, pullback ⅛e₅), with [xxy]/2 = 4U.
+  `sha_three_exact`: a 3-cocycle is a coboundary on every abelian subgroup iff on ⟨i⟩ × ℤ/2 alone iff
+  it is e₁[xxy]/2 + e₂[xaa]/2 + e₃[yaa]/2; U pairs to 3/4 with Σ[i|iᵖ|i] and [aaa]/2 to 1/2 with
+  [a|a|a] + [a|1|a].
 - next: the swap makes Ω visible to abelian probes containing an odd element (research script
   `swap_partition.py`: the even order-4 classes 6 → 0); the full kernel of H⁴(Gt) → H⁴(G₊) is not
   computed, so Z = 19 is proved only on the explicit span.
@@ -2820,10 +2832,16 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   over `ℚ/ℤ` vanishing on every proper subgroup first occurs in degree `2ⁿ − 2`, once (degree 2 at
   `n = 2`, 6 at `n = 3`, 14 at `n = 4`); in degree 5 only `n = 2` has one, `LadderFive`'s `c₁/2`.
   So the sandwich side, in the degree of 3+1D anomalies, selects the pair, while the tomography
-  count of T1 (`LocalTomography`) selects `n = 3`. **Next:** the general bound in Lean, with the
-  polynomial ring `H*((ℤ/2)ⁿ; 𝔽₂) = 𝔽₂[x₁ … xₙ]` and the Bockstein description of `H*(−; ℤ)` as a
-  `Cited` hypothesis (Quillen; Mùi) and the divisibility by the product of all linear forms proved;
-  then the degree-6 class at `n = 3` as an explicit cocycle.
+  count of T1 (`LocalTomography`) selects `n = 3`. The degree-6 class at `n = 3` is written out
+  (`Bridges.LadderSix`): `ỹ/2` with `y = det[x; x²; x³] = Σ_σ x_{σ1} x_{σ2}² x_{σ3}³` mod 2, a
+  cocycle (`cocycle`), not a coboundary over `ℚ/ℤ` (`not_coboundary`, a 351-tuple mod-2 7-cycle,
+  the shuffle product of `[γ₁]`, `[γ₂|γ₂]`, `[γ₃|γ₃|γ₃|γ₃]` closed up), and zero on every proper
+  subgroup (`vanishes_on_proper`). On six of the seven Klein subgroups `ỹ` is zero as a cochain;
+  on the even words `ker(x₁ + x₂ + x₃)` it is `δ((c₁ + 2κ)/4)`, the Bockstein of `LadderFive`'s
+  `c₁`. **Next:** the general bound in Lean, with the polynomial ring
+  `H*((ℤ/2)ⁿ; 𝔽₂) = 𝔽₂[x₁ … xₙ]` and the Bockstein description of `H*(−; ℤ)` as a `Cited`
+  hypothesis (Quillen; Mùi) and the divisibility by the product of all linear forms proved; the
+  same determinant `det[x; x²; …; x^{2ⁿ⁻²}; x^{2ⁿ⁻¹−1}]` is the candidate cocycle for every `n ≥ 3`.
 - **The boundary's own degree-5 class** (`Bridges.LadderBoundaries`). `c₁/2` is carried only by
   the pair of dualities: nonzero on `ℤ/2 × ℤ/2`, zero on each of `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩`
   (`carried_by_pair`), each trivialised by the zero cochain, with no relative degree-4 datum
