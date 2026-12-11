@@ -2218,6 +2218,23 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   anticommuting pair `(S₀ ± P_A)/√2` (`harmonic_is_S0`). **Next:** the gauge law of markings on a
   graph (`z ↦ z + δg`, holonomies invariant, `|E| = (|V| − c) + b₁`) joined to
   `Bridges.ToricAction`.
+- **The q-type seam: no square root of parity, the pivotal one, four marks, and the group of
+  order 32 on eight dimensions** (`Analysis.Junction.SuperBimodule`, branch-gaps item 92, FB 49).
+  On `Cl₁`, no even automorphism and no conjugate-linear grading-preserving map squares to parity
+  (`no_square_root_of_parity`, `grConj_sq_ne_parity`), while the super anti-automorphisms
+  `γ ↦ ±iγ` square to parity (`gr_superAnti_iff`, `superAnti_sq`) and their conjugate-linear
+  versions square to the identity (`grConj_superAnti_sq`); the odd identification
+  `j(x) = α(x)γ` has `j² = −1` (`odd_iso_sq`). With `Q₈` acting on marks and a sign character
+  with `s(−1) = −1` on each stabiliser, every stabiliser is the centre (`stabilizer_central`) and
+  every orbit has at least four marks (`four_marks`). The group `G` of order 32 (`ℤ/4 ⊕ ℤ/4` with
+  `t(x, y)t⁻¹ = (−y, −x)`, `t² = p`) has the quaternion relations (`quaternion_relations`), a
+  sign cocycle on the four cosets of `⟨ê, p⟩` (`sign_cocycle`), and a faithful signed-permutation
+  representation on eight dimensions (`R_mul`, `R_faithful`) in which `p` is parity (`R_p`) and
+  every mark keeps its q-type algebra (`R_gamma`). **Next:** the non-invertible super-bimodule
+  interface (balanced composition, harmonic recoupling, both adjunctions); the no-go for the
+  transfer as an even equivalence 2-cell; the two closure conventions; the even Picard group of
+  `Cl₁` (cited, not formalised). The identification of the four marks with the four normal rays
+  is not made.
   **Next:** the Pin⁺ 3-manifold with `w₁ = α` whose fundamental class is the twisted cycle; cite
   `H⁴(Q₈; ℤ) ≅ ℤ/8`; the order-4 class `ξ` with `2ξ` this class; the `3+1`-dimensional analogue in
   `H⁴(G; U(1))` as a fusion 2-category datum.
