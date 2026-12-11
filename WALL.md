@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7396 theorems, 4139 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7399 theorems, 4141 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3029 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3032 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 573 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1558 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -46544,6 +46544,35 @@ Definitions locked: `HasLagrangianLine`, `farPt`.
       ObeliskV6.Bridges.TwoSetpointForm.HasLagrangianLine
           (ObeliskV6.Bridges.FormBoundary.remainderAt ObeliskV6.Bridges.TwoSetpointForm.farPt (5 / 4) 0) ∧
         ¬Obelisk.TwoSetpointAdmissible ObeliskV6.Bridges.TwoSetpointForm.farPt
+  ```
+
+### ObeliskV6.Bridges.MirrorFlux
+`core/ObeliskV6/Bridges/MirrorFlux.lean`
+Definitions locked: `flux`, `cob`.
+- `ObeliskV6.Bridges.MirrorFlux.flux_formula` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFlux.flux_formula (a b c : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorFlux.flux a b c % 2 =
+      (ObeliskV6.Bridges.MirrorTwoCategory.x a + ObeliskV6.Bridges.MirrorExtension.bv a.snd) *
+            ObeliskV6.Bridges.MirrorTwoCategory.x b *
+          ObeliskV6.Bridges.MirrorTwoCategory.x c %
+        2
+  ```
+- `ObeliskV6.Bridges.MirrorFlux.flux_cocycle` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFlux.flux_cocycle (a b c d : ObeliskV6.Bridges.MirrorExtension.D) :
+    ObeliskV6.Bridges.MirrorExtension.d4 ObeliskV6.Bridges.MirrorFlux.flux a b c d % 2 = 0
+  ```
+- `ObeliskV6.Bridges.MirrorFlux.flux_not_coboundary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.MirrorFlux.flux_not_coboundary :
+    ¬∃ (B : ObeliskV6.Bridges.MirrorExtension.D → ObeliskV6.Bridges.MirrorExtension.D → Rat),
+        ∀ (a b c : ObeliskV6.Bridges.MirrorExtension.D),
+          ∃ (n : Int),
+            (↑(ObeliskV6.Bridges.MirrorFlux.flux a b c) : Rat) / 2 - ObeliskV6.Bridges.MirrorFlux.cob B a b c = (↑n : Rat)
   ```
 
 ## Analysis

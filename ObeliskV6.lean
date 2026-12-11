@@ -395,3 +395,4 @@ import ObeliskV6.Analysis.Memory.CentredPair
 import ObeliskV6.Bridges.NappeChoice
 import ObeliskV6.Bridges.LagrangianNotions
 import ObeliskV6.Bridges.TwoSetpointForm
+import ObeliskV6.Bridges.MirrorFlux
