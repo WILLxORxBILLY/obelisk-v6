@@ -67,13 +67,16 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   `complexChange_iff`: `SharedPort.SharesOne` over `ℚ` and `ComplexChange.SharesOne` over `GQ`
   are instances. `complex_of_rational`: a rational pair sharing one port over `ℚ` shares one
   over `ℚ(i)`.
-* The three Lagrangian notions. Candidate: `L` isotropic for `q` and equal to its
-  orthogonal, with `Hyperbolic.lagrangians`, `ManyCells.lagrangians` and
-  `LagrangianPorts.Lagrangian` as instances. Missing: one definition that specialises
-  to all three, checked on the finite lists.
-* `TwoSetpointAdmissible` in sandwich terms. Candidate: admissibility is a condition
-  on the form already named by `FormBoundary.inCone_iff` and `isCell_iff`. Missing:
-  whether that condition is a Lagrangian condition. `FormBoundary` does not yet say so.
+* `Bridges.LagrangianNotions`. `IsLagrangian q b L` (`q` vanishes on `L` and `L = L^⊥`, with
+  finite boolean form `isLagrangianOn`) unifies `Forms.LagrangianPorts.Lagrangian` over any field
+  (`lagrangianPorts_iff`), `Forms.Hyperbolic.lagrangians` on `ℤ/n ⊕ ℤ/n` (`hyperbolic_satisfies`,
+  `hyperbolic_from_all_subsets`, `hyperbolic_from_choose`), and `Bridges.ManyCells.lagrangians` /
+  `LagrangianSquare.bosonic` on `(ℤ/2)⁴` (`manyCells_characterised`, `bosonic_characterised`).
+* `Bridges.TwoSetpointForm`. Under `FormBoundary.Reads p x z`, `TwoSetpointAdmissible p` is
+  `0 ≤ p.h ∧ p.h ≤ 1 ∧ StateOK x z` (`twoSetpointAdmissible_iff`), and the vertical setpoint's
+  remainder form has `det = 0` (`vertical_setpoint_det_zero`). Neither direction holds between
+  `TwoSetpointAdmissible p` and `D(p)` admitting a Lagrangian line (`admissible_not_lagrangian` at
+  `(1/2, 1/4)`, `lagrangian_not_admissible` at `(5/4, 1/4)`).
 * `Bridges.ThreeSums`. `pairs_sumTo_eq`: `Obelisk.sumTo n f = Sums.S n f` over `ℚ`.
   `fusion_sumTo_cast` and `fusion_sumTo_cast_int`: `Fusion.sumTo`, cast to `ℚ` or `ℤ`, is
   `Sums.S` of the cast. `convolution_S_eq`: `Convolution.S` is `Sums.S` over any commutative ring.
@@ -3527,6 +3530,14 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - Three rings and Berry curvature: windings `0, +1, −1`; needs a declared orientation.
 
 ### Obstructions already found (recorded so they are not rerun)
+- **Two-setpoint admissibility as a Lagrangian condition.** Under
+  `FormBoundary.Reads p x z`, `TwoSetpointAdmissible p` is the positivity pair `0 ≤ h ≤ 1 ∧ StateOK x z`
+  (`Bridges.TwoSetpointForm.twoSetpointAdmissible_iff`), not `D(p)` admitting a Lagrangian line:
+  `(r, h) = (1/2, 1/4)` is admissible with `4 det D = 5/16 > 0` and no Lagrangian line
+  (`admissible_not_lagrangian`), while `(r, h) = (5/4, 1/4)` has `4 det D = −1` and rational
+  Lagrangian lines yet fails `StateOK` (`lagrangian_not_admissible`). What holds instead: each of
+  the two projected setpoints has `det = 0` (rank-1 boundary form), and admissibility requires both
+  projected setpoint forms to be positive semidefinite (`InCone`).
 - **Generic Riemann curvature from port-to-port transport.** Any transport carrying the ports of one
   cell onto the ports of the next has holonomies that keep the base cell's port set
   (`Bridges.PortStabiliser.compose_keeps`), so what it produces is decided by the port count.

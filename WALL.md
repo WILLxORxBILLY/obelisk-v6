@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 7380 theorems, 4131 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7396 theorems, 4139 definitions locked, 45 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,7 +25,7 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 262 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3013 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 3029 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 573 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1558 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -46392,6 +46392,158 @@ Definitions locked: `V`, `v0`, `qMinus`, `gMinus`, `crossAt`, `collapse`, `centr
   ```lean
   ObeliskV6.Bridges.NappeChoice.three_central_involutions :
     ObeliskV6.Bridges.NappeChoice.centralInvolutions = [0, 4, 8, 12]
+  ```
+
+### ObeliskV6.Bridges.LagrangianNotions
+`core/ObeliskV6/Bridges/LagrangianNotions.lean`
+Definitions locked: `IsLagrangian`, `isLagrangianOn`, `lineOf`, `hypOrth`, `cellOrth`, `cellSpinZero`.
+- `ObeliskV6.Bridges.LagrangianNotions.lagrangianPorts_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.LagrangianNotions.lagrangianPorts_iff {F : Type} [Lean.Grind.Field F] (A B C u v : F)
+    (hp : u ≠ 0 ∨ v ≠ 0) :
+    ObeliskV6.Forms.LagrangianPorts.Lagrangian A B C u v ↔
+      ObeliskV6.Bridges.LagrangianNotions.IsLagrangian
+        (fun (p : F × F) => ObeliskV6.Forms.LagrangianPorts.bil A B C p.fst p.snd p.fst p.snd = 0)
+        (fun (p p' : F × F) => ObeliskV6.Forms.LagrangianPorts.bil A B C p.fst p.snd p'.fst p'.snd = 0)
+        (ObeliskV6.Bridges.LagrangianNotions.lineOf u v)
+  ```
+- `ObeliskV6.Bridges.LagrangianNotions.hyperbolic_satisfies` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LagrangianNotions.hyperbolic_satisfies :
+    ([1, 2, 3, 4, 5, 6, 7].all fun (n : Nat) =>
+        (ObeliskV6.Forms.Hyperbolic.lagrangians n).all
+          (ObeliskV6.Bridges.LagrangianNotions.isLagrangianOn (ObeliskV6.Forms.allPairs n) (ObeliskV6.Forms.isoQ n)
+            (ObeliskV6.Bridges.LagrangianNotions.hypOrth n))) =
+      true
+  ```
+- `ObeliskV6.Bridges.LagrangianNotions.hyperbolic_from_all_subsets` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LagrangianNotions.hyperbolic_from_all_subsets :
+    ([1, 2, 3].all fun (n : Nat) =>
+        List.filter
+            (ObeliskV6.Bridges.LagrangianNotions.isLagrangianOn (ObeliskV6.Forms.allPairs n) (ObeliskV6.Forms.isoQ n)
+              (ObeliskV6.Bridges.LagrangianNotions.hypOrth n))
+            (ObeliskV6.Forms.subs (ObeliskV6.Forms.allPairs n)) ==
+          ObeliskV6.Forms.Hyperbolic.lagrangians n) =
+      true
+  ```
+- `ObeliskV6.Bridges.LagrangianNotions.hyperbolic_from_choose` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.LagrangianNotions.hyperbolic_from_choose :
+    ([1, 2, 3, 4, 5].all fun (n : Nat) =>
+        List.filter
+            (ObeliskV6.Bridges.LagrangianNotions.isLagrangianOn (ObeliskV6.Forms.allPairs n) (ObeliskV6.Forms.isoQ n)
+              (ObeliskV6.Bridges.LagrangianNotions.hypOrth n))
+            (ObeliskV6.Forms.choose n (ObeliskV6.Forms.allPairs n)) ==
+          ObeliskV6.Forms.Hyperbolic.lagrangians n) =
+      true
+  ```
+- `ObeliskV6.Bridges.LagrangianNotions.manyCells_satisfies` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LagrangianNotions.manyCells_satisfies :
+    ObeliskV6.Bridges.ManyCells.lagrangians.all
+        (ObeliskV6.Bridges.LagrangianNotions.isLagrangianOn (List.range 16) (fun (x : Nat) => true)
+          ObeliskV6.Bridges.LagrangianNotions.cellOrth) =
+      true
+  ```
+- `ObeliskV6.Bridges.LagrangianNotions.manyCells_characterised` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LagrangianNotions.manyCells_characterised :
+    (List.filter
+            (ObeliskV6.Bridges.LagrangianNotions.isLagrangianOn (List.range 16) (fun (x : Nat) => true)
+              ObeliskV6.Bridges.LagrangianNotions.cellOrth)
+            (ObeliskV6.Forms.choose 4 (List.range 16))).isPerm
+        ObeliskV6.Bridges.ManyCells.lagrangians =
+      true
+  ```
+- `ObeliskV6.Bridges.LagrangianNotions.bosonic_satisfies` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LagrangianNotions.bosonic_satisfies :
+    ObeliskV6.Bridges.Games.LagrangianSquare.bosonic.all
+        (ObeliskV6.Bridges.LagrangianNotions.isLagrangianOn (List.range 16)
+          ObeliskV6.Bridges.LagrangianNotions.cellSpinZero ObeliskV6.Bridges.LagrangianNotions.cellOrth) =
+      true
+  ```
+- `ObeliskV6.Bridges.LagrangianNotions.bosonic_characterised` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.LagrangianNotions.bosonic_characterised :
+    (List.filter
+            (ObeliskV6.Bridges.LagrangianNotions.isLagrangianOn (List.range 16)
+              ObeliskV6.Bridges.LagrangianNotions.cellSpinZero ObeliskV6.Bridges.LagrangianNotions.cellOrth)
+            (ObeliskV6.Forms.choose 4 (List.range 16))).isPerm
+        ObeliskV6.Bridges.Games.LagrangianSquare.bosonic =
+      true
+  ```
+
+### ObeliskV6.Bridges.TwoSetpointForm
+`core/ObeliskV6/Bridges/TwoSetpointForm.lean`
+Definitions locked: `HasLagrangianLine`, `farPt`.
+- `ObeliskV6.Bridges.TwoSetpointForm.radialAdmissible_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.TwoSetpointForm.radialAdmissible_iff {Θ : Type} (p : Obelisk.Pt Rat Θ) :
+    Obelisk.InCone (Obelisk.radialSetpoint p) ↔ 0 ≤ p.h ∧ p.h ≤ 1
+  ```
+- `ObeliskV6.Bridges.TwoSetpointForm.radialAdmissible_trace_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.TwoSetpointForm.radialAdmissible_trace_iff {Θ : Type} (p : Obelisk.Pt Rat Θ) (x z : Rat) :
+    Obelisk.InCone (Obelisk.radialSetpoint p) ↔
+      0 ≤ (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).t ∧
+        (ObeliskV6.Bridges.FormBoundary.remainderAt p x z).t ≤ 1 / 2
+  ```
+- `ObeliskV6.Bridges.TwoSetpointForm.verticalAdmissible_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.TwoSetpointForm.verticalAdmissible_iff {Θ : Type} (p : Obelisk.Pt Rat Θ) (x z : Rat)
+    (hv : ObeliskV6.Bridges.FormBoundary.Reads p x z) :
+    Obelisk.InCone (Obelisk.verticalSetpoint p) ↔ ObeliskV6.Bridges.FormBoundary.StateOK x z
+  ```
+- `ObeliskV6.Bridges.TwoSetpointForm.twoSetpointAdmissible_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.TwoSetpointForm.twoSetpointAdmissible_iff {Θ : Type} (p : Obelisk.Pt Rat Θ) (x z : Rat)
+    (hv : ObeliskV6.Bridges.FormBoundary.Reads p x z) :
+    Obelisk.TwoSetpointAdmissible p ↔ 0 ≤ p.h ∧ p.h ≤ 1 ∧ ObeliskV6.Bridges.FormBoundary.StateOK x z
+  ```
+- `ObeliskV6.Bridges.TwoSetpointForm.vertical_setpoint_det_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.TwoSetpointForm.vertical_setpoint_det_zero {Θ : Type} (p : Obelisk.Pt Rat Θ) (x z : Rat)
+    (hv : ObeliskV6.Bridges.FormBoundary.Reads p x z) :
+    (ObeliskV6.Bridges.FormBoundary.remainderAt (Obelisk.verticalSetpoint p) x z).det = 0
+  ```
+- `ObeliskV6.Bridges.TwoSetpointForm.not_hasLagrangianLine_of_det_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.TwoSetpointForm.not_hasLagrangianLine_of_det_pos (Q : ObeliskV6.Forms.BinaryForm.Form)
+    (hdet : 0 < Q.det) : ¬ObeliskV6.Bridges.TwoSetpointForm.HasLagrangianLine Q
+  ```
+- `ObeliskV6.Bridges.TwoSetpointForm.admissible_not_lagrangian` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.TwoSetpointForm.admissible_not_lagrangian :
+    ObeliskV6.Bridges.FormBoundary.Reads Obelisk.sampleInteriorPt (1 / 2) 0 ∧
+      Obelisk.TwoSetpointAdmissible Obelisk.sampleInteriorPt ∧
+        ¬ObeliskV6.Bridges.TwoSetpointForm.HasLagrangianLine
+            (ObeliskV6.Bridges.FormBoundary.remainderAt Obelisk.sampleInteriorPt (1 / 2) 0)
+  ```
+- `ObeliskV6.Bridges.TwoSetpointForm.lagrangian_not_admissible` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.TwoSetpointForm.lagrangian_not_admissible :
+    ObeliskV6.Bridges.FormBoundary.Reads ObeliskV6.Bridges.TwoSetpointForm.farPt (5 / 4) 0 ∧
+      ObeliskV6.Bridges.TwoSetpointForm.HasLagrangianLine
+          (ObeliskV6.Bridges.FormBoundary.remainderAt ObeliskV6.Bridges.TwoSetpointForm.farPt (5 / 4) 0) ∧
+        ¬Obelisk.TwoSetpointAdmissible ObeliskV6.Bridges.TwoSetpointForm.farPt
   ```
 
 ## Analysis

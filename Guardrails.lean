@@ -361,6 +361,7 @@ import Guardrails.ObeliskV6.Bridges.LadderFive
 import Guardrails.ObeliskV6.Bridges.LadderN
 import Guardrails.ObeliskV6.Bridges.LadderSurface
 import Guardrails.ObeliskV6.Bridges.LadderThree
+import Guardrails.ObeliskV6.Bridges.LagrangianNotions
 import Guardrails.ObeliskV6.Bridges.LiftVariation
 import Guardrails.ObeliskV6.Bridges.LocalTomography
 import Guardrails.ObeliskV6.Bridges.LorentzCone
@@ -428,6 +429,7 @@ import Guardrails.ObeliskV6.Bridges.TwistDefects
 import Guardrails.ObeliskV6.Bridges.TwistIsing
 import Guardrails.ObeliskV6.Bridges.TwoCategory
 import Guardrails.ObeliskV6.Bridges.TwoCategoryDatum
+import Guardrails.ObeliskV6.Bridges.TwoSetpointForm
 import Guardrails.ObeliskV6.Bridges.UnitaryShadow
 import Guardrails.ObeliskV6.Bridges.WilsonLift
 import Guardrails.ObeliskV6.Bridges.WindingCondensate
