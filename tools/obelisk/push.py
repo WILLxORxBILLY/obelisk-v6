@@ -67,14 +67,28 @@ def take_lock():
                 owner = (d / "owner").read_text().strip()
             except OSError:
                 continue
-            if age > STALE:
-                print(f"push: removing a lock older than {STALE // 60} minutes ({owner})")
+            pid = owner.split(" ", 1)[0]
+            alive = pid.isdigit() and _alive(int(pid))
+            # A holder is stale when its process is gone, not when it is old: a live push can wait
+            # a long time for the build lock, and taking its lock would let two pushes race.
+            if not alive and age > 60:
+                print(f"push: removing the lock of a process that has ended ({owner})")
                 release(d)
                 continue
             if not said:
                 print(f"push: another landing holds the lock ({owner}); waiting")
                 said = True
             time.sleep(10)
+
+
+def _alive(pid):
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
 
 
 def release(d):
@@ -109,7 +123,8 @@ def catch_up():
     if git("status", "--porcelain"):
         git("commit", "-q", "-a", "--amend", "--no-edit")
     print("push: main had moved; rebased, running the full check on the result")
-    c = subprocess.run(["bash", "scripts/check.sh"], cwd=REPO, capture_output=True, text=True)
+    c = subprocess.run(["bash", "scripts/check.sh"], cwd=REPO, capture_output=True, text=True,
+                       env=dict(os.environ, OBELISK_PUSHING="1"))
     if c.returncode != 0 or "check: ALL PASSED" not in c.stdout:
         return "the full check fails after the rebase onto origin/main:\n" + "\n".join(c.stdout.splitlines()[-15:])
     return ""
@@ -165,7 +180,8 @@ def attempt(argv):
         # landing needs one full check (this one) rather than one before the push and another after
         # the catch-up rebase.
         print(f"push: no full check has passed on {head[:7]}; running it now")
-        c = subprocess.run(["bash", "scripts/check.sh"], cwd=REPO, capture_output=True, text=True)
+        c = subprocess.run(["bash", "scripts/check.sh"], cwd=REPO, capture_output=True, text=True,
+                           env=dict(os.environ, OBELISK_PUSHING="1"))
         if c.returncode != 0 or "check: ALL PASSED" not in c.stdout:
             print("push: REFUSED\n  - the full check fails on this commit:\n" +
                   "\n".join(c.stdout.splitlines()[-15:]))

@@ -27,7 +27,22 @@ export PATH="$HOME/.elan/bin:$PATH"
 if [ "${OBELISK_CHECK_LOCK_HELD:-0}" != 1 ]; then
   CHECK_LOCK="$(git rev-parse --path-format=absolute --git-common-dir)/obelisk-check.lock"
   said=0
-  until mkdir "$CHECK_LOCK" 2>/dev/null; do
+  PUSH_LOCK="$(dirname "$CHECK_LOCK")/obelisk-push.lock"
+  while :; do
+    # A push waiting for the build lock goes first (see tools/obelisk/machinelock.py).
+    if [ "${OBELISK_PUSHING:-0}" != 1 ] && [ -f "$PUSH_LOCK/owner" ]; then
+      ppid_="$(cut -d' ' -f1 "$PUSH_LOCK/owner" 2>/dev/null || true)"
+      mine=0; a=$$
+      while [ -n "$a" ] && [ "$a" -gt 1 ]; do
+        [ "$a" = "$ppid_" ] && { mine=1; break; }
+        a="$(ps -o ppid= -p "$a" 2>/dev/null | tr -d ' ')"
+      done
+      if [ "$mine" = 0 ] && [ -n "$ppid_" ] && kill -0 "$ppid_" 2>/dev/null; then
+        if [ "$said" = 0 ]; then echo "check: a push is waiting for the build lock; letting it go first"; said=1; fi
+        sleep 15; continue
+      fi
+    fi
+    mkdir "$CHECK_LOCK" 2>/dev/null && break
     owner="$(cat "$CHECK_LOCK/owner" 2>/dev/null || true)"
     pid="${owner%% *}"
     if [ -n "$pid" ] && ! kill -0 "$pid" 2>/dev/null; then rm -rf "$CHECK_LOCK"; continue; fi

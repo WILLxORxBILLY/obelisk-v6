@@ -31,6 +31,27 @@ def _alive(pid):
     return True
 
 
+def _push_waiting(push_lock):
+    try:
+        with open(os.path.join(push_lock, "owner")) as f:
+            pid = f.read().split(" ", 1)[0]
+    except OSError:
+        return False
+    if not pid.isdigit() or not _alive(int(pid)):
+        return False
+    # The push's own descendants (its check, a landing it runs) never wait on it.
+    a = os.getpid()
+    while a > 1:
+        if a == int(pid):
+            return False
+        r = subprocess.run(["ps", "-o", "ppid=", "-p", str(a)], capture_output=True, text=True)
+        try:
+            a = int(r.stdout.strip())
+        except ValueError:
+            break
+    return True
+
+
 @contextlib.contextmanager
 def held(what):
     if os.environ.get("OBELISK_CHECK_LOCK_HELD") == "1":
@@ -38,7 +59,16 @@ def held(what):
         return
     lock = _lock_dir()
     said = False
+    push_lock = os.path.join(os.path.dirname(lock), "obelisk-push.lock")
     while True:
+        # A push that is waiting for the build lock goes first: landings and other checks yield
+        # to it, so a queue of landings cannot starve the one step that reaches main.
+        if os.environ.get("OBELISK_PUSHING") != "1" and _push_waiting(push_lock):
+            if not said:
+                print(f"{what}: a push is waiting for the build lock; letting it go first", flush=True)
+                said = True
+            time.sleep(15)
+            continue
         try:
             os.mkdir(lock)
             break
