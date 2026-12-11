@@ -374,6 +374,7 @@ import Guardrails.ObeliskV6.Bridges.Ladder
 import Guardrails.ObeliskV6.Bridges.LadderBoundaries
 import Guardrails.ObeliskV6.Bridges.LadderFive
 import Guardrails.ObeliskV6.Bridges.LadderN
+import Guardrails.ObeliskV6.Bridges.LadderSix
 import Guardrails.ObeliskV6.Bridges.LadderSurface
 import Guardrails.ObeliskV6.Bridges.LadderThree
 import Guardrails.ObeliskV6.Bridges.LagrangianNotions

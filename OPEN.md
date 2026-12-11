@@ -2820,10 +2820,16 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   over `ℚ/ℤ` vanishing on every proper subgroup first occurs in degree `2ⁿ − 2`, once (degree 2 at
   `n = 2`, 6 at `n = 3`, 14 at `n = 4`); in degree 5 only `n = 2` has one, `LadderFive`'s `c₁/2`.
   So the sandwich side, in the degree of 3+1D anomalies, selects the pair, while the tomography
-  count of T1 (`LocalTomography`) selects `n = 3`. **Next:** the general bound in Lean, with the
-  polynomial ring `H*((ℤ/2)ⁿ; 𝔽₂) = 𝔽₂[x₁ … xₙ]` and the Bockstein description of `H*(−; ℤ)` as a
-  `Cited` hypothesis (Quillen; Mùi) and the divisibility by the product of all linear forms proved;
-  then the degree-6 class at `n = 3` as an explicit cocycle.
+  count of T1 (`LocalTomography`) selects `n = 3`. The degree-6 class at `n = 3` is written out
+  (`Bridges.LadderSix`): `ỹ/2` with `y = det[x; x²; x³] = Σ_σ x_{σ1} x_{σ2}² x_{σ3}³` mod 2, a
+  cocycle (`cocycle`), not a coboundary over `ℚ/ℤ` (`not_coboundary`, a 351-tuple mod-2 7-cycle,
+  the shuffle product of `[γ₁]`, `[γ₂|γ₂]`, `[γ₃|γ₃|γ₃|γ₃]` closed up), and zero on every proper
+  subgroup (`vanishes_on_proper`). On six of the seven Klein subgroups `ỹ` is zero as a cochain;
+  on the even words `ker(x₁ + x₂ + x₃)` it is `δ((c₁ + 2κ)/4)`, the Bockstein of `LadderFive`'s
+  `c₁`. **Next:** the general bound in Lean, with the polynomial ring
+  `H*((ℤ/2)ⁿ; 𝔽₂) = 𝔽₂[x₁ … xₙ]` and the Bockstein description of `H*(−; ℤ)` as a `Cited`
+  hypothesis (Quillen; Mùi) and the divisibility by the product of all linear forms proved; the
+  same determinant `det[x; x²; …; x^{2ⁿ⁻²}; x^{2ⁿ⁻¹−1}]` is the candidate cocycle for every `n ≥ 3`.
 - **The boundary's own degree-5 class** (`Bridges.LadderBoundaries`). `c₁/2` is carried only by
   the pair of dualities: nonzero on `ℤ/2 × ℤ/2`, zero on each of `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩`
   (`carried_by_pair`), each trivialised by the zero cochain, with no relative degree-4 datum
