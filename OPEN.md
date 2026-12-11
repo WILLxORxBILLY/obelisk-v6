@@ -1303,6 +1303,13 @@ carry the pair up to `𝓘 = 1.189 > 1`. Proved: `k = 3` at `m = 4` exactly
 every `k ≤ m`. Numerical: every local maximisation found (`m = 4, 5, 6, 8, 10, 12`, `k = 3, 4, 5`,
 160–240 starts each) reaches exactly `a_k(m)`. With unequal damping the three-state boundary is
 `𝓘 = 1` at `m = 4, 5, 6`, and the four-state boundary is `𝓘 = 2` at `m = 6`, `b = 0.8a`.
+**Exact bounded four-state case at `m = 6`.** At preparation contrast `1/2` and equal damping
+`a ≥ 0`, the seven short words and all finite words each admit a device with at most four states
+exactly when `3a² ≤ 2` (`Analysis.Memory.FourStateSixty.short_records_iff`, `all_records_iff`).
+The [proof and tables](research/record-cutoffs/four_state_sixty.md) cover singular preparations
+and arbitrary response polygons. Both rotation directions bound the angle to a supporting normal.
+Multiplying the reflection tests in reverse cyclic order gives the bound without a contact assumption.
+
 Three-state necessity at every angle reduces to a finite statement: CommonMemory's reduction gives
 `P, Q` in the regular triangle with `Gram(P, Q) − Gram(ae₁, be₂)` positive semidefinite, and this
 condition reproduces `a_3(m)` wherever it was tested. Geometric reading: `𝓘 = 4·dist(0, line(ae₁,
@@ -2468,6 +2475,13 @@ Décoppet's conjecture).
     `3 − 4√3/3` is optimal at `n = 5` with `6` states; whether `λ₅(4) ≈ 0.671532` is the root of
     its candidate degree-11 polynomial; and whether at the `k = n + 1` optimum every pair of points
     has equal dot product `−λ`.
+  * For five coordinates `Analysis.Memory.HadamardSix.holdsAt` verifies the
+    [exact six-state table](research/record-cutoffs/six_simplex.json) at `3 − 4√3/3`.
+    The [unrestricted upper bound](research/record-cutoffs/six_universal.md) is `c < 147/200`.
+    The lower value is sharp for [cyclic simplexes](research/record-cutoffs/six_simplex.md)
+    and for [weights proportional to (1,1,1,1,1,c)](research/record-cutoffs/six_weights.md).
+    The table is [locally rigid](research/record-cutoffs/six_local.md) under arbitrary perturbations.
+    These bounds and local rigidity are paper arguments with separate exact arithmetic checks.
   * Proved (on main): `Analysis.Memory.NonInvertibleCharge` joins `ConeSign.quaternion_lift` to
     `minimal_model_is_toric`. `ρ` (`rho_hom`, `rho_faithful`, `rho_minus`) is the 2-dim irrep of
     `Q₈` over `ℤ[√−1]`; `√−1 · ρ(i, j, k)` are three anticommuting traceless involutions

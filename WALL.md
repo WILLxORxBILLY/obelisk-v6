@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 10665 theorems, 5550 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 10731 theorems, 5577 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -29,7 +29,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2327 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4436 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2314 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2380 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -96524,4 +96524,638 @@ Definitions locked: `HForm`, `det`, `Interior`, `sub`, `lor`, `disc`, `lamLo`, `
         1 ∧
       (1 < (Complex.normSq : ℂ → ℝ) x →
         0 < (Complex.normSq : ℂ → ℝ) (ObeliskV6.Analysis.HermitianHilbert.HForm.halmosDilation x 2 0))
+  ```
+
+### ObeliskV6.Analysis.Memory.FourStateOperationalBridge
+`ObeliskV6/Analysis/Memory/FourStateOperationalBridge.lean`
+Definitions locked: `matWord`, `krylov`, `Simplex4`, `SimplexSection`, `edgePt`, `sectionIdx`, `sectionPt`, `BoundedReadout`, `ColStoch`, `BoundedOperational4`, `BoundedRealizesN`, `BoundedPolygonN`.
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_nil` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_nil.{u_1} {α : Type u_1} {n : ℕ}
+    (T : α → Matrix (Fin n) (Fin n) ℝ) : ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord T [] = 1
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_cons` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_cons.{u_1} {α : Type u_1} {n : ℕ}
+    (T : α → Matrix (Fin n) (Fin n) ℝ) (a : α) (w : List α) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord T (a :: w) =
+      T a * ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord T w
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_eq_word` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_eq_word (T : Fin 2 → Matrix (Fin 4) (Fin 4) ℝ)
+    (w : List (Fin 2)) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord T w = ObeliskV6.Analysis.Memory.FourStatePolygon.word T w
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_eq_gword` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_eq_gword (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ)
+    (w : List (Fin 2)) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord G w =
+      ObeliskV6.Analysis.Memory.FourStateOperationalBound.gword G w
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_mono` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_mono.{u_1, u_2} {α : Type u_1} {σ : Type u_2} {h : ℕ}
+    (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ) (k : ℕ) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p k ≤
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p (k + 1)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_zero_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_zero_le.{u_1, u_2} {α : Type u_1} {σ : Type u_2} {h : ℕ}
+    (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ) (k : ℕ) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p 0 ≤
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p k
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_le_of_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_le_of_le.{u_1, u_2} {α : Type u_1} {σ : Type u_2} {h : ℕ}
+    (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ) {j k : ℕ} (hjk : j ≤ k) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p j ≤
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p k
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_step_mem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_step_mem.{u_1, u_2} {α : Type u_1} {σ : Type u_2} {h : ℕ}
+    (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ) (k : ℕ) (a : α) {x : Fin h → ℝ}
+    (hx : x ∈ ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p k) :
+    (T a).mulVec x ∈ ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p (k + 1)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_mem_krylov` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_mem_krylov.{u_1, u_2} {α : Type u_1} {σ : Type u_2} {h : ℕ}
+    (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ) (w : List α) {k : ℕ} :
+    w.length ≤ k →
+      ∀ (s : σ),
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord T w).mulVec (p s) ∈
+          ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p k
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_le_span_words` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_le_span_words.{u_1, u_2} {α : Type u_1} {σ : Type u_2}
+    {h : ℕ} (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ) (k : ℕ) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p k ≤
+      Submodule.span ℝ
+        {x : Fin h → ℝ |
+          ∃ (w : List α) (s : σ),
+            w.length ≤ k ∧ (ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord T w).mulVec (p s) = x}
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_eq_of_eq_succ` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_eq_of_eq_succ.{u_1, u_2} {α : Type u_1} {σ : Type u_2}
+    {h : ℕ} (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ) {j : ℕ}
+    (hj :
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p j =
+        ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p (j + 1))
+    (m : ℕ) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p (j + m) =
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p j
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_stabilizes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_stabilizes.{u_1, u_2} {α : Type u_1} {σ : Type u_2} {h : ℕ}
+    (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ) :
+    have r := Module.finrank ℝ ↥(ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p 0);
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p (h - r) =
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p (h - r + 1)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_invariant` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_invariant.{u_1, u_2} {α : Type u_1} {σ : Type u_2} {h : ℕ}
+    (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ) (a : α) {x : Fin h → ℝ}
+    (hx :
+      x ∈
+        ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p
+          (h - Module.finrank ℝ ↥(ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p 0))) :
+    (T a).mulVec x ∈
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p
+        (h - Module.finrank ℝ ↥(ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p 0))
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_invariant_of_ge` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_invariant_of_ge.{u_1, u_2} {α : Type u_1} {σ : Type u_2}
+    {h : ℕ} (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ) {k : ℕ}
+    (hk : h - Module.finrank ℝ ↥(ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p 0) ≤ k) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p k =
+        ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p
+          (h - Module.finrank ℝ ↥(ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p 0)) ∧
+      ∀ (a : α),
+        ∀ x ∈ ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p k,
+          (T a).mulVec x ∈ ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p k
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_mem_krylov_stable` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord_mem_krylov_stable.{u_1, u_2} {α : Type u_1} {σ : Type u_2}
+    {h : ℕ} (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ) (w : List α) (s : σ) :
+    (ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord T w).mulVec (p s) ∈
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p
+        (h - Module.finrank ℝ ↥(ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p 0))
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_intertwines` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov_intertwines.{u_1, u_2} {α : Type u_1} {σ : Type u_2}
+    {d h : ℕ} (W : Matrix (Fin d) (Fin h) ℝ) (T : α → Matrix (Fin h) (Fin h) ℝ) (G : α → Matrix (Fin d) (Fin d) ℝ)
+    (p : σ → Fin h → ℝ) (p_vis : σ → Fin d → ℝ) (k : ℕ)
+    (hagree :
+      ∀ (w : List α),
+        w.length ≤ k + 1 →
+          ∀ (s : σ),
+            W.mulVec ((ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord T w).mulVec (p s)) =
+              (ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord G w).mulVec (p_vis s))
+    (a : α) {x : Fin h → ℝ} (hx : x ∈ ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p k) :
+    W.mulVec ((T a).mulVec x) = (G a).mulVec (W.mulVec x)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.all_words_of_short_words` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.all_words_of_short_words.{u_1, u_2} {α : Type u_1} {σ : Type u_2}
+    {d h : ℕ} (W : Matrix (Fin d) (Fin h) ℝ) (T : α → Matrix (Fin h) (Fin h) ℝ) (G : α → Matrix (Fin d) (Fin d) ℝ)
+    (p : σ → Fin h → ℝ) (p_vis : σ → Fin d → ℝ) {k : ℕ}
+    (hk : h - Module.finrank ℝ ↥(ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p 0) ≤ k)
+    (hagree :
+      ∀ (w : List α),
+        w.length ≤ k + 1 →
+          ∀ (s : σ),
+            W.mulVec ((ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord T w).mulVec (p s)) =
+              (ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord G w).mulVec (p_vis s))
+    (w : List α) (s : σ) :
+    W.mulVec ((ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord T w).mulVec (p s)) =
+      (ObeliskV6.Analysis.Memory.FourStateOperationalBridge.matWord G w).mulVec (p_vis s)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.finrank_span_vis_le_krylov_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.finrank_span_vis_le_krylov_zero.{u_1, u_2} {α : Type u_1}
+    {σ : Type u_2} {d h : ℕ} (W : Matrix (Fin d) (Fin h) ℝ) (T : α → Matrix (Fin h) (Fin h) ℝ) (p : σ → Fin h → ℝ)
+    (p_vis : σ → Fin d → ℝ) (hvis : ∀ (s : σ), W.mulVec (p s) = p_vis s) :
+    Module.finrank ℝ ↥(Submodule.span ℝ (Set.range p_vis)) ≤
+      Module.finrank ℝ ↥(ObeliskV6.Analysis.Memory.FourStateOperationalBridge.krylov T p 0)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.part_four_bound` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.part_four_bound {z p n : ℕ} (h : z + p + n ≤ 4) : z + p * n ≤ 4
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.sectionIdx_card_le_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.sectionIdx_card_le_four (α : Fin 4 → ℝ) :
+    (ObeliskV6.Analysis.Memory.FourStateOperationalBridge.sectionIdx α).card ≤ 4
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.sectionPt_mem` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.sectionPt_mem (α : Fin 4 → ℝ) {u : Fin 4 ⊕ Fin 4 × Fin 4}
+    (hu : u ∈ ObeliskV6.Analysis.Memory.FourStateOperationalBridge.sectionIdx α) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.sectionPt α u ∈
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.SimplexSection α
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.simplexSection_subset_hull_idx` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.simplexSection_subset_hull_idx (α : Fin 4 → ℝ) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.SimplexSection α ⊆
+      (convexHull ℝ : Set (Fin 4 → ℝ) → Set (Fin 4 → ℝ))
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBridge.sectionPt α ''
+          (↑(ObeliskV6.Analysis.Memory.FourStateOperationalBridge.sectionIdx α) : Set (Fin 4 ⊕ Fin 4 × Fin 4)))
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.simplexSection_eq_hull_four` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.simplexSection_eq_hull_four (α : Fin 4 → ℝ)
+    (hne : (ObeliskV6.Analysis.Memory.FourStateOperationalBridge.SimplexSection α).Nonempty) :
+    ∃ (q : Fin 4 → Fin 4 → ℝ),
+      (∀ (m : Fin 4), q m ∈ ObeliskV6.Analysis.Memory.FourStateOperationalBridge.SimplexSection α) ∧
+        (convexHull ℝ : Set (Fin 4 → ℝ) → Set (Fin 4 → ℝ)) (Set.range q) =
+          ObeliskV6.Analysis.Memory.FourStateOperationalBridge.SimplexSection α
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.submodule_eq_ker_dot` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.submodule_eq_ker_dot (R : Submodule ℝ (Fin 4 → ℝ))
+    (hR : 3 ≤ Module.finrank ℝ ↥R) : ∃ (α : Fin 4 → ℝ), ∀ (x : Fin 4 → ℝ), x ∈ R ↔ α ⬝ᵥ x = 0
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.colStoch_mulVec` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.colStoch_mulVec {n : ℕ} {T : Matrix (Fin n) (Fin n) ℝ}
+    (hT : ObeliskV6.Analysis.Memory.FourStateOperationalBridge.ColStoch T) {x : Fin n → ℝ} (hx0 : ∀ (j : Fin n), 0 ≤ x j)
+    (hx1 : ∑ j : Fin n, x j = 1) : (∀ (i : Fin n), 0 ≤ T.mulVec x i) ∧ ∑ i : Fin n, T.mulVec x i = 1
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.boundedRealizesN_to_realizesN` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.boundedRealizesN_to_realizesN.{u_1} {n : ℕ}
+    {G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ} {ι : Type u_1} {p : ι → Fin 3 → ℝ}
+    (h : ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedRealizesN n G p) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBound.RealizesN n G p
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.boundedRealizesN_iff_boundedPolygonN` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.boundedRealizesN_iff_boundedPolygonN.{u_1} (n : ℕ)
+    (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) {ι : Type u_1} (p : ι → Fin 3 → ℝ) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedRealizesN n G p ↔
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedPolygonN n G p
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.bounded_operational_all_words` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.bounded_operational_all_words
+    (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (P_vis : Matrix (Fin 3) (Fin 4) ℝ) (hrank : P_vis.rank = 3)
+    (M : ObeliskV6.Analysis.Memory.FourStatePolygon.Model)
+    (hshort :
+      ∀ (w : List (Fin 2)),
+        w.length ≤ 2 → M.record w = ObeliskV6.Analysis.Memory.FourStateOperationalBound.gword G w * P_vis)
+    (w : List (Fin 2)) : M.record w = ObeliskV6.Analysis.Memory.FourStateOperationalBound.gword G w * P_vis
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.bounded_operational_to_polygon` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.bounded_operational_to_polygon
+    (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (P_vis : Matrix (Fin 3) (Fin 4) ℝ) (hrank : P_vis.rank = 3)
+    (M : ObeliskV6.Analysis.Memory.FourStatePolygon.Model)
+    (hM : ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedOperational4 G P_vis M) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedPolygonN 4 G fun (s : Fin 4) (r : Fin 3) => P_vis r s
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.bounded_operational_replacement` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.bounded_operational_replacement
+    (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (P_vis : Matrix (Fin 3) (Fin 4) ℝ) (hrank : P_vis.rank = 3)
+    (M : ObeliskV6.Analysis.Memory.FourStatePolygon.Model)
+    (hM : ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedOperational4 G P_vis M) :
+    ∃ (M' : ObeliskV6.Analysis.Memory.FourStatePolygon.Model),
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedReadout M'.W ∧
+        (∀ (a : Fin 2), ObeliskV6.Analysis.Memory.FourStateOperationalBridge.ColStoch (M'.T a)) ∧
+          ObeliskV6.Analysis.Memory.FourStateOperationalBridge.ColStoch M'.P ∧
+            (∀ (a : Fin 2), M'.W * M'.T a = G a * M'.W) ∧
+              M'.W * M'.P = P_vis ∧
+                ∀ (w : List (Fin 2)),
+                  M'.record w = M.record w ∧
+                    M'.record w = ObeliskV6.Analysis.Memory.FourStateOperationalBound.gword G w * P_vis
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.exists_bounded_operational_iff_polygon` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.exists_bounded_operational_iff_polygon
+    (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (P_vis : Matrix (Fin 3) (Fin 4) ℝ) (hrank : P_vis.rank = 3) :
+    (∃ (M : ObeliskV6.Analysis.Memory.FourStatePolygon.Model),
+        ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedOperational4 G P_vis M) ↔
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedPolygonN 4 G fun (s : Fin 4) (r : Fin 3) => P_vis r s
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateOperationalBridge.diamond_operational_iff_polygon` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateOperationalBridge.diamond_operational_iff_polygon
+    (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (l : ℝ) (hl : l ≠ 0) :
+    ((∃ (M : ObeliskV6.Analysis.Memory.FourStatePolygon.Model),
+          ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedOperational4 G
+            (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamondMat l) M) ↔
+        ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedRealizesN 4 G
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l)) ∧
+      (ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedRealizesN 4 G
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l) ↔
+        ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedPolygonN 4 G
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l))
+  ```
+
+### ObeliskV6.Analysis.Memory.FourStateRecords
+`ObeliskV6/Analysis/Memory/FourStateRecords.lean`
+Definitions locked: `Device`, `Valid`, `prob`, `targetProb`, `ShortRecords`, `AllRecords`.
+- `ObeliskV6.Analysis.Memory.FourStateRecords.pad` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateRecords.pad {n m : ℕ} (hn : n ≤ m)
+    (D : ObeliskV6.Analysis.Memory.FourStateRecords.Device n) (hD : D.Valid) :
+    ∃ (D' : ObeliskV6.Analysis.Memory.FourStateRecords.Device m),
+      D'.Valid ∧ ∀ (w : List (Fin 2)) (i : Fin 2) (s : Fin 4), D'.prob w i s = D.prob w i s
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateRecords.Device.prob_mem_Icc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateRecords.Device.prob_mem_Icc {n : ℕ}
+    (D : ObeliskV6.Analysis.Memory.FourStateRecords.Device n) (hD : D.Valid) (w : List (Fin 2)) (i : Fin 2) (s : Fin 4) :
+    D.prob w i s ∈ Set.Icc 0 1
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateRecords.Device.all_of_short` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateRecords.Device.all_of_short {n : ℕ}
+    (D : ObeliskV6.Analysis.Memory.FourStateRecords.Device n) (hn : n ≤ 4) (hD : D.Valid)
+    (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (l : ℝ) (hG : ∀ (a : Fin 2) (j : Fin 3), G a 0 j = if j = 0 then 1 else 0)
+    (hl : l ≠ 0)
+    (he :
+      ∀ w ∈ ObeliskV6.Analysis.Memory.FourStatePolygon.shortWords,
+        ∀ (i : Fin 2) (s : Fin 4), D.prob w i s = ObeliskV6.Analysis.Memory.FourStateRecords.targetProb G l w i s)
+    (w : List (Fin 2)) (i : Fin 2) (s : Fin 4) :
+    D.prob w i s = ObeliskV6.Analysis.Memory.FourStateRecords.targetProb G l w i s
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateRecords.shortRecords_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateRecords.shortRecords_iff (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (l : ℝ)
+    (hG : ∀ (a : Fin 2) (j : Fin 3), G a 0 j = if j = 0 then 1 else 0) :
+    ObeliskV6.Analysis.Memory.FourStateRecords.ShortRecords G l ↔
+      ∃ (M : ObeliskV6.Analysis.Memory.FourStatePolygon.Model),
+        ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedOperational4 G
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamondMat l) M
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateRecords.shortRecords_iff_polygon` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateRecords.shortRecords_iff_polygon (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (l : ℝ)
+    (hG : ∀ (a : Fin 2) (j : Fin 3), G a 0 j = if j = 0 then 1 else 0) (hl : l ≠ 0) :
+    ObeliskV6.Analysis.Memory.FourStateRecords.ShortRecords G l ↔
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedPolygonN 4 G
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond l)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateRecords.allRecords_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateRecords.allRecords_iff (G : Fin 2 → Matrix (Fin 3) (Fin 3) ℝ) (l : ℝ)
+    (hG : ∀ (a : Fin 2) (j : Fin 3), G a 0 j = if j = 0 then 1 else 0) (hl : l ≠ 0) :
+    ObeliskV6.Analysis.Memory.FourStateRecords.AllRecords G l ↔
+      ∃ (M : ObeliskV6.Analysis.Memory.FourStatePolygon.Model),
+        ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedOperational4 G
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamondMat l) M
+  ```
+
+### ObeliskV6.Analysis.Memory.FourStateSquareSixty
+`ObeliskV6/Analysis/Memory/FourStateSquareSixty.lean`
+Definitions locked: `gates`, `readout`, `table`, `mix`.
+- `ObeliskV6.Analysis.Memory.FourStateSquareSixty.sixty_suffices` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateSquareSixty.sixty_suffices (a : ℝ) (ha : 0 ≤ a) (h : 3 * a ^ 2 ≤ 2) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedRealizesN 4
+      (ObeliskV6.Analysis.Memory.FourStateSquareSixty.gates a)
+      (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond (1 / 2))
+  ```
+
+### ObeliskV6.Analysis.Memory.FourStateSupport
+`ObeliskV6/Analysis/Memory/FourStateSupport.lean`
+- `ObeliskV6.Analysis.Memory.FourStateSupport.polar_data` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateSupport.polar_data (a : ℝ) (ha : 2 ≤ 3 * a ^ 2)
+    (h :
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedRealizesN 4
+        (ObeliskV6.Analysis.Memory.FourStateSquareSixty.gates a)
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond (1 / 2))) :
+    ∃ (r : Fin 4 → ℝ) (θ : Fin 4 → ℝ),
+      (∀ (i : Fin 4), 0 ≤ r i) ∧
+        (∀ (i : Fin 4), 0 ≤ θ i ∧ θ i < 2 * Real.pi) ∧
+          (∀ (u : ℝ), ∃ (i : Fin 4), 0 < r i * Real.cos (u - θ i)) ∧
+            (∀ (u : ℝ) (i j : Fin 4),
+                (∀ (k : Fin 4), r k * Real.cos (u - θ k) ≤ r i * Real.cos (u - θ i)) →
+                  a * r j * Real.cos (u + θ j) ≤ r i * Real.cos (u - θ i) ∧
+                    a * r j * Real.cos (u + θ j - Real.pi / 3) ≤ r i * Real.cos (u - θ i)) ∧
+              ∀ (u : ℝ) (i : Fin 4),
+                (∀ (k : Fin 4), r k * Real.cos (u - θ k) ≤ r i * Real.cos (u - θ i)) →
+                  ∃ (z : ℤ), |u - (θ i + (↑z : ℝ) * (2 * Real.pi))| ≤ 5 * Real.pi / 18
+  ```
+
+### ObeliskV6.Analysis.Memory.FourStateAngular
+`ObeliskV6/Analysis/Memory/FourStateAngular.lean`
+Definitions locked: `gain`.
+- `ObeliskV6.Analysis.Memory.FourStateAngular.matching` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateAngular.matching (θ φ : ℤ → ℝ) (ht : ∀ (i : ℤ), θ (i + 4) = θ i + 2 * Real.pi)
+    (hp : ∀ (i : ℤ), φ (i + 4) = φ i + 2 * Real.pi) (htg : ∀ (i : ℤ), θ (i + 1) - θ i ≤ 5 * Real.pi / 9)
+    (hpg : ∀ (i : ℤ), φ (i + 1) - φ i ≤ 5 * Real.pi / 9) :
+    ∃ (k : ℤ),
+      have e := fun (i : Fin 4) => θ (↑(↑i : ℕ) : ℤ) + φ (k - (↑(↑i : ℕ) : ℤ)) - Real.pi / 6;
+      |∑ i : Fin 4, e i| ≤ Real.pi ∧ ∀ (i j : Fin 4), e i - e j ≤ 2 * Real.pi / 9
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateAngular.eight_cosines` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateAngular.eight_cosines (x y : Fin 4 → ℝ) (hx : ∀ (i : Fin 4), |x i| ≤ Real.pi / 2)
+    (hy : ∀ (i : Fin 4), |y i| ≤ Real.pi / 2) (hsum : ∑ i : Fin 4, (x i + y i) = 2 * Real.pi) :
+    ∏ i : Fin 4, Real.cos (x i) * Real.cos (y i) ≤ 1 / 16
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateAngular.incidence_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateAngular.incidence_bound (r p x y : Fin 4 → ℝ) (σ : Equiv.Perm (Fin 4))
+    (hr : ∀ (i : Fin 4), 0 ≤ r i) (hp : ∀ (i : Fin 4), 0 ≤ p i) (hx : ∀ (i : Fin 4), |x i| ≤ Real.pi / 2)
+    (hy : ∀ (i : Fin 4), |y i| ≤ Real.pi / 2) (hsum : ∑ i : Fin 4, (x i + y i) = 2 * Real.pi)
+    (h₁ : ∀ (i : Fin 4), r i * p i * Real.cos (x i) = 1)
+    (h₂ : ∀ (i : Fin 4), r ((σ : Fin 4 → Fin 4) i) * p i * Real.cos (y i) = 1) : 4 ≤ ∏ i : Fin 4, r i * p i
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateAngular.gain_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateAngular.gain_neg (x : ℝ) :
+    ObeliskV6.Analysis.Memory.FourStateAngular.gain (-x) = ObeliskV6.Analysis.Memory.FourStateAngular.gain x
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateAngular.angular_product` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateAngular.angular_product (e : Fin 4 → ℝ) (hs : |∑ i : Fin 4, e i| ≤ Real.pi)
+    (hd : ∀ (i j : Fin 4), e i - e j ≤ 2 * Real.pi / 9) :
+    (∀ (i : Fin 4), 0 ≤ ObeliskV6.Analysis.Memory.FourStateAngular.gain (e i)) ∧
+      9 / 16 ≤ ∏ i : Fin 4, ObeliskV6.Analysis.Memory.FourStateAngular.gain (e i)
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateAngular.matched_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateAngular.matched_bound {a : ℝ} (ha : 0 ≤ a) (w e : Fin 4 → ℝ)
+    (hw : ∀ (i : Fin 4), 0 ≤ w i) (hprod : 4 ≤ ∏ i : Fin 4, w i) (hs : |∑ i : Fin 4, e i| ≤ Real.pi)
+    (hd : ∀ (i j : Fin 4), e i - e j ≤ 2 * Real.pi / 9)
+    (htest : ∀ (i : Fin 4), a * w i * ObeliskV6.Analysis.Memory.FourStateAngular.gain (e i) ≤ 1) : 3 * a ^ 2 ≤ 2
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateAngular.angular_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateAngular.angular_bound {a : ℝ} (ha : 0 ≤ a) (θ φ : ℤ → ℝ) (r p x y : Fin 4 → ℝ)
+    (σ : Equiv.Perm (Fin 4)) (ht : ∀ (i : ℤ), θ (i + 4) = θ i + 2 * Real.pi)
+    (hp : ∀ (i : ℤ), φ (i + 4) = φ i + 2 * Real.pi) (hθ : ∀ (i : ℤ), θ (i + 1) - θ i ≤ 5 * Real.pi / 9)
+    (hφ : ∀ (i : ℤ), φ (i + 1) - φ i ≤ 5 * Real.pi / 9) (hr : ∀ (i : Fin 4), 0 ≤ r i) (hp₀ : ∀ (i : Fin 4), 0 ≤ p i)
+    (hx : ∀ (i : Fin 4), |x i| ≤ Real.pi / 2) (hy : ∀ (i : Fin 4), |y i| ≤ Real.pi / 2)
+    (hsum : ∑ i : Fin 4, (x i + y i) = 2 * Real.pi) (h₁ : ∀ (i : Fin 4), r i * p i * Real.cos (x i) = 1)
+    (h₂ : ∀ (i : Fin 4), r ((σ : Fin 4 → Fin 4) i) * p i * Real.cos (y i) = 1)
+    (tests :
+      ∀ (i : Fin 4) (j : ℤ),
+        have s := θ (↑(↑i : ℕ) : ℤ) + φ j;
+        have b := a * (r i * p (↑j : Fin 4));
+        b * Real.cos s ≤ 1 ∧ b * Real.cos (s - Real.pi / 3) ≤ 1) :
+    3 * a ^ 2 ≤ 2
+  ```
+
+### ObeliskV6.Analysis.Memory.FourStateAngles
+`ObeliskV6/Analysis/Memory/FourStateAngles.lean`
+- `ObeliskV6.Analysis.Memory.FourStateAngles.of_polar_data` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateAngles.of_polar_data (a : ℝ) (ha : 0 ≤ a) (r θ : Fin 4 → ℝ)
+    (hr : ∀ (i : Fin 4), 0 ≤ r i) (hθ : ∀ (i : Fin 4), 0 ≤ θ i ∧ θ i < 2 * Real.pi)
+    (hpos : ∀ (u : ℝ), ∃ (i : Fin 4), 0 < r i * Real.cos (u - θ i))
+    (ht :
+      ∀ (u : ℝ) (i j : Fin 4),
+        (∀ (k : Fin 4), r k * Real.cos (u - θ k) ≤ r i * Real.cos (u - θ i)) →
+          a * r j * Real.cos (u + θ j) ≤ r i * Real.cos (u - θ i) ∧
+            a * r j * Real.cos (u + θ j - Real.pi / 3) ≤ r i * Real.cos (u - θ i))
+    (hn :
+      ∀ (u : ℝ) (i : Fin 4),
+        (∀ (k : Fin 4), r k * Real.cos (u - θ k) ≤ r i * Real.cos (u - θ i)) →
+          ∃ (z : ℤ), |u - (θ i + (↑z : ℝ) * (2 * Real.pi))| ≤ 5 * Real.pi / 18) :
+    3 * a ^ 2 ≤ 2
+  ```
+
+### ObeliskV6.Analysis.Memory.FourStateSixty
+`ObeliskV6/Analysis/Memory/FourStateSixty.lean`
+- `ObeliskV6.Analysis.Memory.FourStateSixty.sixty_necessary` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateSixty.sixty_necessary (a : ℝ) (ha : 0 ≤ a)
+    (h :
+      ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedRealizesN 4
+        (ObeliskV6.Analysis.Memory.FourStateSquareSixty.gates a)
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond (1 / 2))) :
+    3 * a ^ 2 ≤ 2
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateSixty.polygon_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateSixty.polygon_iff (a : ℝ) (ha : 0 ≤ a) :
+    ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedPolygonN 4
+        (ObeliskV6.Analysis.Memory.FourStateSquareSixty.gates a)
+        (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamond (1 / 2)) ↔
+      3 * a ^ 2 ≤ 2
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateSixty.operational_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateSixty.operational_iff (a : ℝ) (ha : 0 ≤ a) :
+    (∃ (M : ObeliskV6.Analysis.Memory.FourStatePolygon.Model),
+        ObeliskV6.Analysis.Memory.FourStateOperationalBridge.BoundedOperational4
+          (ObeliskV6.Analysis.Memory.FourStateSquareSixty.gates a)
+          (ObeliskV6.Analysis.Memory.FourStateOperationalBound.diamondMat (1 / 2)) M) ↔
+      3 * a ^ 2 ≤ 2
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateSixty.short_records_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateSixty.short_records_iff (a : ℝ) (ha : 0 ≤ a) :
+    ObeliskV6.Analysis.Memory.FourStateRecords.ShortRecords (ObeliskV6.Analysis.Memory.FourStateSquareSixty.gates a)
+        (1 / 2) ↔
+      3 * a ^ 2 ≤ 2
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateSixty.all_records_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateSixty.all_records_iff (a : ℝ) (ha : 0 ≤ a) :
+    ObeliskV6.Analysis.Memory.FourStateRecords.AllRecords (ObeliskV6.Analysis.Memory.FourStateSquareSixty.gates a)
+        (1 / 2) ↔
+      3 * a ^ 2 ≤ 2
+  ```
+- `ObeliskV6.Analysis.Memory.FourStateSixty.five_le_of_short_records` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.FourStateSixty.five_le_of_short_records (a : ℝ) (ha : 0 ≤ a) (h : 2 < 3 * a ^ 2) {n : ℕ}
+    (D : ObeliskV6.Analysis.Memory.FourStateRecords.Device n) (hD : D.Valid)
+    (he :
+      ∀ w ∈ ObeliskV6.Analysis.Memory.FourStatePolygon.shortWords,
+        ∀ (i : Fin 2) (s : Fin 4),
+          D.prob w i s =
+            ObeliskV6.Analysis.Memory.FourStateRecords.targetProb (ObeliskV6.Analysis.Memory.FourStateSquareSixty.gates a)
+              (1 / 2) w i s) :
+    5 ≤ n
+  ```
+
+### ObeliskV6.Analysis.Memory.HadamardSix
+`ObeliskV6/Analysis/Memory/HadamardSix.lean`
+Definitions locked: `contrast`, `V`, `weight`, `mixture`.
+- `ObeliskV6.Analysis.Memory.HadamardSix.contrast_bounds` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.contrast_bounds :
+    69 / 100 < ObeliskV6.Analysis.Memory.HadamardSix.contrast ∧ ObeliskV6.Analysis.Memory.HadamardSix.contrast < 7 / 10
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSix.contrast_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.contrast_pos : 0 < ObeliskV6.Analysis.Memory.HadamardSix.contrast
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSix.contrast_polynomial` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.contrast_polynomial :
+    3 * ObeliskV6.Analysis.Memory.HadamardSix.contrast ^ 2 - 18 * ObeliskV6.Analysis.Memory.HadamardSix.contrast + 11 = 0
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSix.response_bound` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.response_bound (j : Fin 6) (i : Fin 5) :
+    |ObeliskV6.Analysis.Memory.HadamardSix.V j i| ≤ 1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSix.weight_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.weight_pos (j : Fin 6) : 0 < ObeliskV6.Analysis.Memory.HadamardSix.weight j
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSix.weight_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.weight_sum : ∑ j : Fin 6, ObeliskV6.Analysis.Memory.HadamardSix.weight j = 1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSix.mean_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.mean_zero (i : Fin 5) :
+    ∑ j : Fin 6, ObeliskV6.Analysis.Memory.HadamardSix.weight j * ObeliskV6.Analysis.Memory.HadamardSix.V j i = 0
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSix.covariance` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.covariance (i m : Fin 5) :
+    ∑ j : Fin 6,
+        ObeliskV6.Analysis.Memory.HadamardSix.weight j * ObeliskV6.Analysis.Memory.HadamardSix.V j i *
+          ObeliskV6.Analysis.Memory.HadamardSix.V j m =
+      if m = i then ObeliskV6.Analysis.Memory.HadamardSix.contrast else 0
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSix.mixture_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.mixture_nonneg (i : Fin 5) {s : ℝ} (hs : s = 1 ∨ s = -1) (j : Fin 6) :
+    0 ≤ ObeliskV6.Analysis.Memory.HadamardSix.mixture i s j
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSix.mixture_sum` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.mixture_sum (i : Fin 5) (s : ℝ) :
+    ∑ j : Fin 6, ObeliskV6.Analysis.Memory.HadamardSix.mixture i s j = 1
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSix.mixture_mean` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.mixture_mean (i : Fin 5) (s : ℝ) (m : Fin 5) :
+    ∑ j : Fin 6, ObeliskV6.Analysis.Memory.HadamardSix.mixture i s j * ObeliskV6.Analysis.Memory.HadamardSix.V j m =
+      if m = i then s * ObeliskV6.Analysis.Memory.HadamardSix.contrast else 0
+  ```
+- `ObeliskV6.Analysis.Memory.HadamardSix.holdsAt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.HadamardSix.holdsAt :
+    ObeliskV6.Analysis.Memory.HadamardRounding.HoldsAt (3 - 4 * √3 / 3) ObeliskV6.Analysis.Memory.HadamardSix.V
   ```
