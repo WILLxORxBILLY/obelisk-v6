@@ -2036,6 +2036,37 @@ valuation readout reaches it too.
   quarter turn and a cyclic relabelling make it the lowest-leftmost; four exact rational certificates
   write `λ (2/3 − λ)` as a nonnegative combination of products of the hypotheses (`ring` checks
   each; `engine/memory/check.py` re-expands them exactly, null control `λ (3/4 − λ)`).
+- **The Hadamard lane: classical states for `n` anticommuting dualities at full contrast.** The
+  `2n` preparations `±eᵢ` held as mixtures of `k` points of the cube `[−1, 1]ⁿ`.
+  * Proved (on main): `Analysis.Memory.HadamardStates.states_iff_hadamard`: `n + 1` states suffice
+    exactly when a Hadamard matrix of order `n + 1` exists; `no_hadamard_odd`, `even_needs_more`
+    (`n + 1` never suffice for even `n ≥ 2`; `n = 2` is `TriangleDiamond` at contrast `1`).
+  * Proved (on main): `Analysis.Memory.HadamardToric.holds_structure` (every `n`: the `(n+1)`-state
+    model is forced, `±1` responses, rows with dot product `−1`, mixtures `(1 + s Vⱼᵢ)/(n+1)`);
+    `minimal_model_is_toric` (`n = 3`: the toric code's double-braid table on `1, e, m, f`);
+    `lagrangian_supports` (the `e` and `m` preparations are supported on the two Lagrangian
+    subgroups of `Forms.Hyperbolic`, `f` on `{1, f}`, not Lagrangian); `anyon_fourStates`.
+  * Proved (on main): `Analysis.Memory.HadamardSylvester.rows_closed` (rows of a normalised order-8
+    Hadamard matrix close under entrywise product: triple sums in `{−8, 0, 8}`, Parseval) and
+    `minimal_model_seven` (`n = 7`: the character table of `(ℤ/2)³`).
+  * Branch `boundary-chars`: `Bridges.BoundaryCharacters` (core, `decide`): `ab = (galois, nappe)` is
+    the abelianization of `G = Q₈ × ⟨nappe⟩` (`ab_hom`, `ab_onto`, `ab_kernel`, `commutator`); the
+    characters `G → ℤ/2` are exactly `g ↦ u · ab(g)` (`char_classification`, `chars_from_ab`);
+    `twist_misses_charges` (slant of `ω` along the trivial flux is `0`). `Analysis.Memory.BoundaryShadow.
+    minimal_model_is_boundary_shadow`: the eight-state model of seven dualities is the table of the
+    eight characters of the boundary group on seven fluxes with distinct nonzero abelianized classes,
+    and the states biject onto the characters.
+  * Numerical (`~/Developer/obelisk-target/general-theory/nlaw/`): `λ_{n+1}(n)` = `2/3, 1, ≈0.6715,
+    3 − 4√3/3 (attained exactly), ≈0.690, 1` for `n = 2…7`; full contrast with `n + 2` states found
+    exactly at `n = 4, 5` (rational certificates in `NLAW.md`), and numerically at `n = 8`; at `n = 9`
+    eleven states reached only `0.9` in 40 restarts.
+  * **Next:** the non-invertible charge. Join `ConeSign.quaternion_lift` (the 2-dim irrep of `Q₈`,
+    where `i, j, k` act as three anticommuting dualities) to `minimal_model_is_toric`: the quantum
+    dualities are the one 2-dim irrep, their cheapest classical model the four 1-dim irreps
+    (`4 · 1² + 2² = 8`). Then state the twisted charge content under `Cited` (Kong–Tian–Zhou, Adv.
+    Math. 360 (2020) 106928, the centre of `2Vec^π_G`), with the exact theorem number checked.
+    Later: `n = 11` (order-12 Hadamard is unique but no group's character table: where the join to
+    abelian sandwich data stops), and the conjecture `k(n) = n + 2` off Hadamard orders (`n = 9`).
 - **Proved in Mathlib (`ObeliskV6.Analysis.Memory.BoundaryMemory`): the simulator model and response
   scaling.** The four preparations, three gate words `I, A, B` and two probes, the target
   `(1 + λ u_i L_g e_c)/2`, the admissible common three-state models (any row-stochastic `P, U, V`,
