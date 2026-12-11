@@ -1031,6 +1031,16 @@ Proved (`Obelisk/Readings/Games/`, core only):
   (`bosonic_are_lines`); each boson lies on two, no fermion on any (`bosons_twice`); five boundaries
   carry `+I`, the row through `J ⊗ J` carries `−I` (`boundary_signs`, `negative_boundary`), and the six
   signs multiply to `−1` (`sign_product`): the classical defect is the product of the boundary signs.
+- `ObeliskV6/Bridges/Games/SquareCocycle` (**the square's defect is a cohomology class, counted by
+  discrete torsion**): the word cocycle `β(v, w) = b₁(v)a₁(w) + b₂(v)a₂(w)` on `(ℤ/2)⁴`
+  (`beta_cocycle`; antisymmetrisation the symplectic form, diagonal the spin; `[β] ≠ 0`) splits exactly
+  on the gapped boundaries (`split_on_bosonic`, `fermionic_not_split`). A boundary carries
+  `(−1)^{β(v, w)}` (`sign_is_beta`); the six boundaries form a 2-cycle mod 2 (`cycle`), so the defect
+  is the pairing `⟨[β], z⟩ = −1`, unchanged by every re-signing of the words (`gauge_invariant`). The
+  six realise Ostrik's six pairs `(H, ψ)` of `D(ℤ/2 × ℤ/2)` (`ostrik_labels`, with
+  `Cited.DijkgraafWitten`), and a boundary carries `−I` exactly when `ψ` is the nontrivial class of
+  `H²(ℤ/2 × ℤ/2, U(1))` (`torsion_class`, `defect_is_torsion`): the classical defect counts the gapped
+  boundaries with discrete torsion, and exactly one has it.
 - `ObeliskV6/Bridges/Games/ThreeCellBoundaries` (**which gapped boundaries of three cells defeat every
   classical strategy**): the 30 bosonic Lagrangian subgroups of `D(ℤ/2)^{⊠3}` (`valid`), each with a
   stabilizer state that wins its seven-question game (`quantum_certain`); a perfect classical strategy
