@@ -478,3 +478,4 @@ import ObeliskV6.Bridges.SwapGappedBoundaries
 import ObeliskV6.Bridges.CalibratedHolonomy
 import ObeliskV6.Bridges.MemoryContrastFrontier
 import ObeliskV6.Bridges.NappeSpinLift
+import ObeliskV6.Bridges.SquareFoundationJoin

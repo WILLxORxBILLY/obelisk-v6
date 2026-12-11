@@ -134,6 +134,7 @@ import Guardrails.Obelisk.ScaleGauge
 import Guardrails.Obelisk.SharedPorts
 import Guardrails.Obelisk.SlopeFamily
 import Guardrails.Obelisk.SlopeOne
+import Guardrails.Obelisk.SquareFoundation
 import Guardrails.Obelisk.SwapFields
 import Guardrails.Obelisk.Symmetry
 import Guardrails.Obelisk.ThreeOrders
@@ -504,6 +505,7 @@ import Guardrails.ObeliskV6.Bridges.SignedWords
 import Guardrails.ObeliskV6.Bridges.SpinBoundary
 import Guardrails.ObeliskV6.Bridges.SpinFactor
 import Guardrails.ObeliskV6.Bridges.SpinorTwoForms
+import Guardrails.ObeliskV6.Bridges.SquareFoundationJoin
 import Guardrails.ObeliskV6.Bridges.StarConformal
 import Guardrails.ObeliskV6.Bridges.SwapExtension
 import Guardrails.ObeliskV6.Bridges.SwapFusion

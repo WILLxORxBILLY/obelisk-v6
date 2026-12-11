@@ -1929,8 +1929,16 @@ Next:
   `Bridges.QuaternionShaThree`, the upper bound in `Bridges.QuaternionShaExact`.
 - The pair-port decision procedure via Hasse–Minkowski (cited) to complete the decidability ladder
   above `PortDecide`.
-- Restating `Primitives.lean` over a field with square classes: needs Will's sign-off; `OneForm`
-  shows the three data the form does not give (nappe, unit, order over ℚ).
+- Two-rung square stratification around `Obelisk/Primitives.lean` (proved without editing
+  `Primitives.lean` in `Obelisk.SquareFoundation` and `Bridges.SquareFoundationJoin`): Rung 0 over
+  any `[CommRing α]` / `[Field F]` (`hasMeridianPort_iff_isSquare` in every characteristic,
+  `nappe_invisible_rung0`, `GradedPt` `ℤ/2` nappe tag), Rung 1 `[OrderedRing α]` recovery of the
+  ordered predicates (`inInterior_iff_disc_neg`, `onLateralInterface_iff_disc_zero`,
+  `isExteriorSite_iff_disc_nonneg`, `isCell_iff_disc_nonneg`, `order_separates_nappes`,
+  `no_order_when_neg_one_square`), three-regime witnesses (`rat_cell_port_split` on `ℚ`,
+  `euclidean_cell_has_port`, `zi_rung0_witness` on `ℤ[i]`, `gauss_axis_and_incomplete_pts` on
+  `ℚ(i)`), and joins to `Forms.SquareClass`, `Bridges.OneForm`, `Bridges.SetpointRatio`, and
+  `Bridges.NappeChoice`.
 
 ### Native joint-port computation (branch `claude/native-joint-ports`; plan in `research/native-joint-ports/STATE.md`)
 Goal: show that the cells and their joint ports give an observation or representation that a rival

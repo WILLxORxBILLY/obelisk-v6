@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 9218 theorems, 4979 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 9269 theorems, 4996 definitions locked; 51 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -25,9 +25,9 @@ one result is often many entries.
 
 | Part | Theorems |
 |---|---:|
-| The primitives and theorems about them (`core/Obelisk/`) | 262 |
+| The primitives and theorems about them (`core/Obelisk/`) | 301 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2312 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4156 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4168 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 797 |
 | Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1691 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
@@ -21845,6 +21845,269 @@ Definitions locked: `outerPath`, `anchor`.
         Obelisk.Readings.Pairing.PairingIsing.Scalar.delta *
           f (Obelisk.Readings.Pairing.PairingIsing.PathCupCoordinates.outerPath n a c x)
       else 0
+  ```
+
+### Obelisk.SquareFoundation
+`core/Obelisk/SquareFoundation.lean`
+Definitions locked: `IsSquare`, `disc`, `meridianForm`, `HasMeridianPort`, `OnNullLocus`, `flipNappe`, `GradedPt`, `flipGraded`, `pythagoreanCell`, `RingZi`, `iUnit`, `powZi`, `ziAxisPt`.
+- `Obelisk.SquareFoundation.disc_factor` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.disc_factor {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.SquareFoundation.disc p =
+      (Obelisk.ThreeOrders.y p - Obelisk.ThreeOrders.x p) * (Obelisk.ThreeOrders.y p + Obelisk.ThreeOrders.x p)
+  ```
+- `Obelisk.SquareFoundation.disc_eq_coords` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.disc_eq_coords {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.SquareFoundation.disc p = p.r * p.r - (1 - p.h) * (1 - p.h)
+  ```
+- `Obelisk.SquareFoundation.disc_apex` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.disc_apex {α Θ : Type} [Lean.Grind.CommRing α] (θ : Θ) :
+    Obelisk.ThreeOrders.x (Obelisk.apex θ) = 0 ∧
+      Obelisk.ThreeOrders.y (Obelisk.apex θ) = 0 ∧ Obelisk.SquareFoundation.disc (Obelisk.apex θ) = 0
+  ```
+- `Obelisk.SquareFoundation.setpoints_on_nullLocus` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.setpoints_on_nullLocus {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.SquareFoundation.OnNullLocus (Obelisk.radialSetpoint p) ∧
+      Obelisk.SquareFoundation.OnNullLocus (Obelisk.verticalSetpoint p)
+  ```
+- `Obelisk.SquareFoundation.disc_contract` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.disc_contract {α Θ : Type} [Lean.Grind.CommRing α] (c : α) (p : Obelisk.Pt α Θ) :
+    Obelisk.SquareFoundation.disc (Obelisk.contract c p) = c * c * Obelisk.SquareFoundation.disc p ∧
+      (Obelisk.SquareFoundation.IsSquare (Obelisk.SquareFoundation.disc p) →
+        Obelisk.SquareFoundation.IsSquare (Obelisk.SquareFoundation.disc (Obelisk.contract c p)))
+  ```
+- `Obelisk.SquareFoundation.flipNappe_arms` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.flipNappe_arms {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.ThreeOrders.x (Obelisk.SquareFoundation.flipNappe p) = -Obelisk.ThreeOrders.x p ∧
+      Obelisk.ThreeOrders.y (Obelisk.SquareFoundation.flipNappe p) = -Obelisk.ThreeOrders.y p ∧
+        Obelisk.SquareFoundation.flipNappe (Obelisk.SquareFoundation.flipNappe p) = p
+  ```
+- `Obelisk.SquareFoundation.nappe_invisible_rung0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.nappe_invisible_rung0 {α Θ : Type} [Lean.Grind.CommRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.SquareFoundation.disc (Obelisk.SquareFoundation.flipNappe p) = Obelisk.SquareFoundation.disc p ∧
+      (∀ (w : Obelisk.ExteriorField.Port α),
+          Obelisk.SquareFoundation.meridianForm (Obelisk.SquareFoundation.flipNappe p) w =
+            -Obelisk.SquareFoundation.meridianForm p w) ∧
+        (Obelisk.SquareFoundation.HasMeridianPort (Obelisk.SquareFoundation.flipNappe p) ↔
+            Obelisk.SquareFoundation.HasMeridianPort p) ∧
+          ∀ (b : Bool), Obelisk.SquareFoundation.flipGraded (p, b) ≠ (p, b)
+  ```
+- `Obelisk.SquareFoundation.hasMeridianPort_iff_isSquare` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.hasMeridianPort_iff_isSquare {F Θ : Type} [Lean.Grind.Field F] (p : Obelisk.Pt F Θ) :
+    Obelisk.SquareFoundation.HasMeridianPort p ↔ Obelisk.SquareFoundation.IsSquare (Obelisk.SquareFoundation.disc p)
+  ```
+- `Obelisk.SquareFoundation.squares_sub_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.squares_sub_nonneg {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (a : α) (ha : Obelisk.SquareFoundation.IsSquare a) : 0 ≤ a
+  ```
+- `Obelisk.SquareFoundation.inInterior_iff_disc_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.inInterior_iff_disc_neg {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.InInterior p ↔
+      0 < Obelisk.ThreeOrders.x p ∧
+        Obelisk.ThreeOrders.x p ≤ 1 ∧ 0 ≤ Obelisk.ThreeOrders.y p ∧ Obelisk.SquareFoundation.disc p < 0
+  ```
+- `Obelisk.SquareFoundation.onLateralInterface_iff_disc_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.onLateralInterface_iff_disc_zero {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.OnLateralInterface p ↔
+      0 < Obelisk.ThreeOrders.x p ∧
+        Obelisk.ThreeOrders.x p ≤ 1 ∧ 0 ≤ Obelisk.ThreeOrders.y p ∧ Obelisk.SquareFoundation.disc p = 0
+  ```
+- `Obelisk.SquareFoundation.isExteriorSite_iff_disc_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.isExteriorSite_iff_disc_nonneg {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.IsExteriorSite p ↔
+      0 < Obelisk.ThreeOrders.x p ∧
+        Obelisk.ThreeOrders.x p ≤ 1 ∧ 0 ≤ Obelisk.ThreeOrders.y p ∧ 0 ≤ Obelisk.SquareFoundation.disc p
+  ```
+- `Obelisk.SquareFoundation.isCell_iff_disc_nonneg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.isCell_iff_disc_nonneg {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) :
+    Obelisk.IsCell p ↔
+      0 < Obelisk.ThreeOrders.x p ∧
+        0 ≤ Obelisk.ThreeOrders.y p ∧ Obelisk.ThreeOrders.y p ≤ 1 ∧ 0 ≤ Obelisk.SquareFoundation.disc p
+  ```
+- `Obelisk.SquareFoundation.interior_not_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.interior_not_square {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) (hi : Obelisk.InInterior p) :
+    ¬Obelisk.SquareFoundation.IsSquare (Obelisk.SquareFoundation.disc p)
+  ```
+- `Obelisk.SquareFoundation.order_separates_nappes` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.order_separates_nappes {α Θ : Type} [Lean.Grind.CommRing α] [LE α] [LT α] [Std.IsLinearOrder α]
+    [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (p : Obelisk.Pt α Θ) (hc : Obelisk.InCone p)
+    (hne : p ≠ Obelisk.apex p.θ) : ¬Obelisk.InCone (Obelisk.SquareFoundation.flipNappe p)
+  ```
+- `Obelisk.SquareFoundation.no_order_when_neg_one_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.no_order_when_neg_one_square {α : Type} [Lean.Grind.CommRing α] [LE α] [LT α]
+    [Std.IsLinearOrder α] [Std.LawfulOrderLT α] [Lean.Grind.OrderedRing α] (h10 : 1 ≠ 0)
+    (hm1 : Obelisk.SquareFoundation.IsSquare (-1)) : False
+  ```
+- `Obelisk.SquareFoundation.interior_no_meridianPort` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.interior_no_meridianPort {F Θ : Type} [Lean.Grind.Field F] [LE F] [LT F] [Std.IsLinearOrder F]
+    [Std.LawfulOrderLT F] [Lean.Grind.OrderedRing F] (p : Obelisk.Pt F Θ) (hi : Obelisk.InInterior p) :
+    ¬Obelisk.SquareFoundation.HasMeridianPort p
+  ```
+- `Obelisk.SquareFoundation.euclidean_cell_has_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.euclidean_cell_has_port {F Θ : Type} [Lean.Grind.Field F] [LE F] [LT F] [Std.IsLinearOrder F]
+    [Std.LawfulOrderLT F] [Lean.Grind.OrderedRing F] (hE : ∀ (a : F), 0 ≤ a → Obelisk.SquareFoundation.IsSquare a)
+    (p : Obelisk.Pt F Θ) (hc : Obelisk.IsCell p) : Obelisk.SquareFoundation.HasMeridianPort p
+  ```
+- `Obelisk.SquareFoundation.euclidean_exterior_iff_port` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.euclidean_exterior_iff_port {F Θ : Type} [Lean.Grind.Field F] [LE F] [LT F]
+    [Std.IsLinearOrder F] [Std.LawfulOrderLT F] [Lean.Grind.OrderedRing F]
+    (hE : ∀ (a : F), 0 ≤ a → Obelisk.SquareFoundation.IsSquare a) (p : Obelisk.Pt F Θ) :
+    Obelisk.IsExteriorSite p ↔
+      0 < Obelisk.ThreeOrders.x p ∧
+        Obelisk.ThreeOrders.x p ≤ 1 ∧ 0 ≤ Obelisk.ThreeOrders.y p ∧ Obelisk.SquareFoundation.HasMeridianPort p
+  ```
+- `Obelisk.SquareFoundation.rat_cell_port_split` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.rat_cell_port_split :
+    Obelisk.IsCell Obelisk.sampleCell ∧
+      0 < Obelisk.SquareFoundation.disc Obelisk.sampleCell ∧
+        ¬Obelisk.SquareFoundation.HasMeridianPort Obelisk.sampleCell ∧
+          Obelisk.IsCell Obelisk.SquareFoundation.pythagoreanCell ∧
+            0 < Obelisk.SquareFoundation.disc Obelisk.SquareFoundation.pythagoreanCell ∧
+              Obelisk.SquareFoundation.HasMeridianPort Obelisk.SquareFoundation.pythagoreanCell
+  ```
+- `Obelisk.SquareFoundation.RingZi.add_re` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.add_re (a b : Obelisk.SquareFoundation.RingZi) : (a + b).re = a.re + b.re
+  ```
+- `Obelisk.SquareFoundation.RingZi.add_im` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.add_im (a b : Obelisk.SquareFoundation.RingZi) : (a + b).im = a.im + b.im
+  ```
+- `Obelisk.SquareFoundation.RingZi.sub_re` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.sub_re (a b : Obelisk.SquareFoundation.RingZi) : (a - b).re = a.re - b.re
+  ```
+- `Obelisk.SquareFoundation.RingZi.sub_im` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.sub_im (a b : Obelisk.SquareFoundation.RingZi) : (a - b).im = a.im - b.im
+  ```
+- `Obelisk.SquareFoundation.RingZi.neg_re` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.neg_re (a : Obelisk.SquareFoundation.RingZi) : (-a).re = -a.re
+  ```
+- `Obelisk.SquareFoundation.RingZi.neg_im` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.neg_im (a : Obelisk.SquareFoundation.RingZi) : (-a).im = -a.im
+  ```
+- `Obelisk.SquareFoundation.RingZi.mul_re` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.mul_re (a b : Obelisk.SquareFoundation.RingZi) : (a * b).re = a.re * b.re - a.im * b.im
+  ```
+- `Obelisk.SquareFoundation.RingZi.mul_im` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.mul_im (a b : Obelisk.SquareFoundation.RingZi) : (a * b).im = a.re * b.im + a.im * b.re
+  ```
+- `Obelisk.SquareFoundation.RingZi.ofNat_re` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.ofNat_re (n : Nat) : Obelisk.SquareFoundation.RingZi.re (OfNat.ofNat n) = (↑n : Int)
+  ```
+- `Obelisk.SquareFoundation.RingZi.ofNat_im` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.ofNat_im (n : Nat) : Obelisk.SquareFoundation.RingZi.im (OfNat.ofNat n) = 0
+  ```
+- `Obelisk.SquareFoundation.RingZi.zero_re` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.zero_re : Obelisk.SquareFoundation.RingZi.re 0 = 0
+  ```
+- `Obelisk.SquareFoundation.RingZi.zero_im` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.zero_im : Obelisk.SquareFoundation.RingZi.im 0 = 0
+  ```
+- `Obelisk.SquareFoundation.RingZi.one_re` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.one_re : Obelisk.SquareFoundation.RingZi.re 1 = 1
+  ```
+- `Obelisk.SquareFoundation.RingZi.one_im` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.one_im : Obelisk.SquareFoundation.RingZi.im 1 = 0
+  ```
+- `Obelisk.SquareFoundation.RingZi.natCast_re` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.natCast_re (n : Nat) : (↑n : Obelisk.SquareFoundation.RingZi).re = (↑n : Int)
+  ```
+- `Obelisk.SquareFoundation.RingZi.natCast_im` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.natCast_im (n : Nat) : (↑n : Obelisk.SquareFoundation.RingZi).im = 0
+  ```
+- `Obelisk.SquareFoundation.RingZi.intCast_re` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.intCast_re (z : Int) : (↑z : Obelisk.SquareFoundation.RingZi).re = z
+  ```
+- `Obelisk.SquareFoundation.RingZi.intCast_im` (axioms: none)
+
+  ```lean
+  Obelisk.SquareFoundation.RingZi.intCast_im (z : Int) : (↑z : Obelisk.SquareFoundation.RingZi).im = 0
+  ```
+- `Obelisk.SquareFoundation.zi_rung0_witness` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.SquareFoundation.zi_rung0_witness :
+    Obelisk.SquareFoundation.IsSquare (-1) ∧
+      1 ≠ 0 ∧
+        Obelisk.SquareFoundation.OnNullLocus (Obelisk.radialSetpoint Obelisk.SquareFoundation.ziAxisPt) ∧
+          Obelisk.SquareFoundation.disc Obelisk.SquareFoundation.ziAxisPt = -1 ∧
+            Obelisk.SquareFoundation.HasMeridianPort Obelisk.SquareFoundation.ziAxisPt
   ```
 
 ## Sums
@@ -61184,6 +61447,123 @@ Definitions locked: `bneg`, `omegaBlade`, `tangentMasks`, `q8Lift`, `liftMap`, `
           List.map (ObeliskV6.Bridges.NappeSpinLift.conjTangentSign (-1, 0))
               ObeliskV6.Bridges.NappeSpinLift.tangentMasks =
             [1, 1, 1, 1]
+  ```
+
+### ObeliskV6.Bridges.SquareFoundationJoin
+`core/ObeliskV6/Bridges/SquareFoundationJoin.lean`
+Definitions locked: `meridianTraceless`, `gaussAxisPt`, `gaussIncompletePt`, `gradedAction`.
+- `ObeliskV6.Bridges.SquareFoundationJoin.squareClass_isSquare_iff` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.squareClass_isSquare_iff {F : Type} [Lean.Grind.Field F] (a : F) :
+    ObeliskV6.Forms.SquareClass.IsSquare a ↔ Obelisk.SquareFoundation.IsSquare a
+  ```
+- `ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless_sq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless_sq {F Θ : Type} [Lean.Grind.Field F] (p : Obelisk.Pt F Θ) :
+    (ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless p).sq = Obelisk.SquareFoundation.disc p
+  ```
+- `ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless_fixPoly` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless_fixPoly {F Θ : Type} [Lean.Grind.Field F] (p : Obelisk.Pt F Θ)
+    (w : Obelisk.ExteriorField.Port F) :
+    (ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless p).fixPoly w.u w.v =
+      Obelisk.SquareFoundation.meridianForm p w
+  ```
+- `ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless_port_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless_port_iff {F Θ : Type} [Lean.Grind.Field F]
+    (p : Obelisk.Pt F Θ) :
+    (∃ (u : F),
+        ∃ (v : F), ObeliskV6.Forms.SquareClass.IsPort (ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless p) u v) ↔
+      Obelisk.SquareFoundation.HasMeridianPort p
+  ```
+- `ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless_escape_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless_escape_iff {F Θ : Type} [Lean.Grind.Field F] (h2 : 2 ≠ 0)
+    (p : Obelisk.Pt F Θ) :
+    ObeliskV6.Forms.Diagonal.Escape ObeliskV6.Forms.SquareClass.SameDir
+        (ObeliskV6.Forms.SquareClass.act (ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless p)) ↔
+      ¬Obelisk.SquareFoundation.HasMeridianPort p
+  ```
+- `ObeliskV6.Bridges.SquareFoundationJoin.gauss_axis_and_incomplete_pts` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.gauss_axis_and_incomplete_pts :
+    Obelisk.SquareFoundation.disc ObeliskV6.Bridges.SquareFoundationJoin.gaussAxisPt = -1 ∧
+      Obelisk.SquareFoundation.HasMeridianPort ObeliskV6.Bridges.SquareFoundationJoin.gaussAxisPt ∧
+        Obelisk.SquareFoundation.disc ObeliskV6.Bridges.SquareFoundationJoin.gaussIncompletePt =
+            ObeliskV6.Forms.Gauss.GQ.I ∧
+          ¬Obelisk.SquareFoundation.HasMeridianPort ObeliskV6.Bridges.SquareFoundationJoin.gaussIncompletePt ∧
+            ObeliskV6.Forms.Diagonal.Escape ObeliskV6.Forms.SquareClass.SameDir
+              (ObeliskV6.Forms.SquareClass.act
+                (ObeliskV6.Bridges.SquareFoundationJoin.meridianTraceless
+                  ObeliskV6.Bridges.SquareFoundationJoin.gaussIncompletePt))
+  ```
+- `ObeliskV6.Bridges.SquareFoundationJoin.oneForm_mdet_eq_neg_quarter_disc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.oneForm_mdet_eq_neg_quarter_disc {Θ : Type} (r h : Rat) (θ : Θ) :
+    4 * ObeliskV6.Bridges.OneForm.mdet r h = -Obelisk.SquareFoundation.disc { r := r, θ := θ, h := h }
+  ```
+- `ObeliskV6.Bridges.SquareFoundationJoin.oneForm_isotropic_iff_meridianPort` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.oneForm_isotropic_iff_meridianPort {Θ : Type} (r h : Rat) (θ : Θ) :
+    ObeliskV6.Bridges.OneForm.Isotropic ((1 - h) / 2) (r / 2) 0 ↔
+      Obelisk.SquareFoundation.HasMeridianPort { r := r, θ := θ, h := h }
+  ```
+- `ObeliskV6.Bridges.SquareFoundationJoin.op_sq_eq_quarter_disc` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.op_sq_eq_quarter_disc {Θ : Type} (p : Obelisk.Pt Rat Θ) (x₀ z₀ : Rat)
+    (hv : ObeliskV6.Bridges.FormBoundary.Reads p x₀ z₀) :
+    4 * (ObeliskV6.Bridges.SetpointRatio.op p x₀ z₀).sq = Obelisk.SquareFoundation.disc p
+  ```
+- `ObeliskV6.Bridges.SquareFoundationJoin.disc_sameClass_setpointRatio` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.disc_sameClass_setpointRatio {Θ : Type} (p : Obelisk.Pt Rat Θ)
+    (hne : p.r - (1 - p.h) ≠ 0) :
+    ObeliskV6.Bridges.SetpointRatio.SameClass (Obelisk.SquareFoundation.disc p)
+      (ObeliskV6.Bridges.SetpointRatio.setpointRatio p)
+  ```
+- `ObeliskV6.Bridges.SquareFoundationJoin.meridianPort_iff_setpointRatio_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.meridianPort_iff_setpointRatio_square {Θ : Type} (p : Obelisk.Pt Rat Θ)
+    (hne : p.r - (1 - p.h) ≠ 0) :
+    Obelisk.SquareFoundation.HasMeridianPort p ↔
+      Obelisk.SquareFoundation.IsSquare (ObeliskV6.Bridges.SetpointRatio.setpointRatio p)
+  ```
+- `ObeliskV6.Bridges.SquareFoundationJoin.nappe_grading_matches_factor` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Bridges.SquareFoundationJoin.nappe_grading_matches_factor {α Θ : Type} [Lean.Grind.CommRing α]
+    (p : Obelisk.Pt α Θ) (b : Bool) :
+    Obelisk.SquareFoundation.disc (Obelisk.SquareFoundation.flipNappe p) = Obelisk.SquareFoundation.disc p ∧
+      (Obelisk.SquareFoundation.HasMeridianPort (Obelisk.SquareFoundation.flipNappe p) ↔
+          Obelisk.SquareFoundation.HasMeridianPort p) ∧
+        ObeliskV6.Bridges.SquareFoundationJoin.gradedAction true
+              (ObeliskV6.Bridges.SquareFoundationJoin.gradedAction true (p, b)) =
+            (p, b) ∧
+          (ObeliskV6.Bridges.SquareFoundationJoin.gradedAction true (p, b)).snd = !b ∧
+            ObeliskV6.Bridges.SquareFoundationJoin.gradedAction true (p, b) ≠ (p, b) ∧
+              ObeliskV6.Bridges.QuaternionFourClass.aa ObeliskV6.Bridges.QuaternionFourClass.tt = 1 ∧
+                ObeliskV6.Bridges.QuaternionFourClass.aa ObeliskV6.Bridges.NappeChoice.gMinus = 0 ∧
+                  ObeliskV6.Bridges.QuaternionFourClass.pair4
+                        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+                        ObeliskV6.Bridges.QuaternionFourClass.C4 =
+                      -3 / 2 ∧
+                    ObeliskV6.Bridges.QuaternionFourClass.pair4
+                        (ObeliskV6.Bridges.QuaternionFourClass.half4 ObeliskV6.Bridges.QuaternionFourClass.om)
+                        (ObeliskV6.Bridges.NappeChoice.crossAt ObeliskV6.Bridges.NappeChoice.gMinus
+                          ObeliskV6.Bridges.QuaternionClass.cyc) =
+                      0
   ```
 
 ## Analysis
