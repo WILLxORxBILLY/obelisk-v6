@@ -133,3 +133,55 @@ info: ObeliskV6.Bridges.KummerAnomaly.kummer_abelian_blind (A : ObeliskV6.Bridge
 -/
 #guard_msgs in
 #check ObeliskV6.Bridges.KummerAnomaly.kummer_abelian_blind
+
+/--
+info: def ObeliskV6.Bridges.KummerAnomaly.Galois.toE : ObeliskV6.Forms.CyclotomicCarry.E →
+  ObeliskV6.Bridges.QuaternionClass.Twisted.E :=
+fun (g : ObeliskV6.Forms.CyclotomicCarry.E) => ⟨4 * (↑g.y : Nat) + (↑g.x : Nat), ⋯⟩
+-/
+#guard_msgs in
+#print ObeliskV6.Bridges.KummerAnomaly.Galois.toE
+
+/--
+info: 'ObeliskV6.Bridges.KummerAnomaly.Galois.toE_mul' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KummerAnomaly.Galois.toE_mul
+
+/--
+info: ObeliskV6.Bridges.KummerAnomaly.Galois.toE_mul (a b c d : Fin 4) :
+  ObeliskV6.Bridges.KummerAnomaly.Galois.toE ({ x := a, y := b } * { x := c, y := d }) =
+    ObeliskV6.Bridges.QuaternionClass.Twisted.emul (ObeliskV6.Bridges.KummerAnomaly.Galois.toE { x := a, y := b })
+      (ObeliskV6.Bridges.KummerAnomaly.Galois.toE { x := c, y := d })
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KummerAnomaly.Galois.toE_mul
+
+/--
+info: 'ObeliskV6.Bridges.KummerAnomaly.Galois.toE_onto' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KummerAnomaly.Galois.toE_onto
+
+/--
+info: ObeliskV6.Bridges.KummerAnomaly.Galois.toE_onto (g : ObeliskV6.Bridges.QuaternionClass.Twisted.E) :
+  ∃ (a : Fin 4), ∃ (b : Fin 4), ObeliskV6.Bridges.KummerAnomaly.Galois.toE { x := a, y := b } = g
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KummerAnomaly.Galois.toE_onto
+
+/--
+info: 'ObeliskV6.Bridges.KummerAnomaly.Galois.carry_matches' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms ObeliskV6.Bridges.KummerAnomaly.Galois.carry_matches
+
+/--
+info: ObeliskV6.Bridges.KummerAnomaly.Galois.carry_matches (a b c d : Fin 4) :
+  ObeliskV6.Forms.CyclotomicCarry.db ObeliskV6.Forms.CyclotomicCarry.bE ObeliskV6.Forms.CyclotomicCarry.Iz
+      { x := a, y := b } { x := c, y := d } =
+    ObeliskV6.Bridges.KummerAnomaly.Wnum (ObeliskV6.Bridges.KummerAnomaly.Galois.toE { x := a, y := b })
+      (ObeliskV6.Bridges.KummerAnomaly.Galois.toE { x := c, y := d })
+-/
+#guard_msgs in
+#check ObeliskV6.Bridges.KummerAnomaly.Galois.carry_matches
