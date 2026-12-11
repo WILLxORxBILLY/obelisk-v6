@@ -1694,6 +1694,33 @@ algebra). After it, the rest of `STATE.md`, in this order:
 Expected outcome for the rival: a tie. `n` is optimal for every yes/no observation, and classical
 valuation readout reaches it too.
 
+## Fusion 2-category lane: next (wrap-up, 11 Dec)
+
+Proved on main: `QuaternionFourClass` (ω = β ∪ a on Q₈ × ℤ/2, nonzero, blind on every abelian
+subgroup; `only_blind` under `SpannedBy3`), `QuaternionBoundaries` / `QuaternionSETBoundaries`
+(boundary pairs no abelian probe separates; ω glues the (H, ψ) pair, not the toric-code pair, which
+S³/Q₈ # S³/Q₈ separates), `QuaternionDomainWall` (`forced_twist`, `forced_zero`: ω is forced by its
+nappe-wall reduction β), `QuaternionFieldAnomaly` (β = ((2,t) + (2,2)) ∪ [2] over 𝔽₁₁(t)),
+`QuaternionPartitionFunction` (Z(S¹ × S³/Q₈) = 16 with ω against 40 untwisted:
+`twisted_ne_untwisted`), `QuaternionStateSpace` (`kept_iff_abelian`: ω keeps exactly the 16 abelian
+flat connections, removes the 24 with image Q₈).
+
+- next: land `Bridges.SwapPartition` (branch `claude/fusion-wrapup`, unlanded): Z(S¹ × S³/Q₈)
+  for the swap-extended Gt is 52 untwisted, 19 with Ω, 19 on Ω + span{σσσa, σaaa, σc̄}. Heavy
+  `decide +kernel`; compile single-file under the memory rule, split per extension if needed.
+- next: discharge `Cited.PointedMorita.SpannedBy3` (route A). Cite the comparison theorem (group
+  cohomology is independent of the free resolution; Brown, *Cohomology of Groups*, III.1) as a Prop;
+  kernel-check the resolution of `research/abelian-blind-twist/resolution/` in blocks of 16–32 rows
+  (d² = 0, a contracting homotopy ds + sd = id, Smith certificate UAV = D); then a counting lemma
+  (three independent order-2 classes in a group of order 8 span). Computed: H⁵(G; ℤ) = (ℤ/2)³, so
+  H⁴(G; ℚ/ℤ) = (ℤ/2)³.
+- next: the exact Ш³ of Q₈ × ℤ/2. H³(G; ℚ/ℤ) = H⁴(G; ℤ) = ℤ/8 ⊕ (ℤ/2)³ (computed); the ℤ/8 (the Q₈
+  Euler class) is seen by ⟨i⟩; `QuaternionShaThree` gives Ш³ ⊇ (ℤ/2)³. Compute the restrictions to
+  ⟨i⟩ × ℤ/2, ⟨j⟩ × ℤ/2, ⟨k⟩ × ℤ/2 through a chain map from the resolution to the bar complex.
+- next: the swap makes Ω visible to abelian probes containing an odd element (research script
+  `swap_partition.py`: the even order-4 classes 6 → 0); the full kernel of H⁴(Gt) → H⁴(G₊) is not
+  computed, so Z = 19 is proved only on the explicit span.
+
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule
