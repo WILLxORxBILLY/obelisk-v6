@@ -297,3 +297,5 @@ import ObeliskV6.Bridges.QuaternionBoundaries
 import ObeliskV6.Bridges.Information.MemoryLadder
 import ObeliskV6.Forms.ContrastComposition
 import ObeliskV6.Bridges.QuaternionSETBoundaries
+import ObeliskV6.Cited.QuaternionEmbedding
+import ObeliskV6.Bridges.QuaternionDomainWall
