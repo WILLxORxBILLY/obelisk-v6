@@ -47,6 +47,16 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
 * `Bridges.MemoryHolonomy`. For two traceless involutions with `g ≠ 1`, the port map of
   the product `AB` has holonomy matrix `AB`, the loop of the two ports acts as that
   product, and `𝓘 = 2 + tr(AB)` (`memory_is_holonomy`).
+  Next: that holonomy at the lifts of the cone's `i` and `j`.
+* `Bridges.ConeQuaternionMemory`. The pair of dualities named by `i` and `j` of `G` is their
+  word pair `tX`, `tZ`. `loop_is_k`: `tX · tZ = tXZ` and `i j = k` in `G`, so the holonomy of the
+  loop of the two ports is the word of `k`. `q8_holonomy`: `memory_is_holonomy` there gives
+  `𝓘 = 2 + tr(tXZ) = 2`. `q8_memory`: `g = 0` and `𝓘 = 2` for `(i, j)`, `(j, i)` and `(i, −j)`.
+  `commutator_is_anticommutation`: the commutator `−1` of `i` and `j` in `G` is
+  `tX tZ = −(tZ tX)`, an anticommutator `2c I` with `c = 0`. `channel_constant`: for `d ≠ 0` that
+  is `ChannelMemory`'s anticommutator exactly when `4/d² = 𝓘(tX, tZ) = 2`, i.e. `d² = 2`, the
+  Ising value. `q8_gram`: for `d > 0` the three-cell Gram vanishes exactly when `4/d²` is `4` or
+  `𝓘(tX, tZ)`.
 * A boundary, not a closed route: the six automorphism graphs of one cell are not all
   bosonic. Exactly two are, the identity and the swap (`ToricSquare.bosonic_vacua`,
   `FoldedWall.isometries`). The other four graphs are Lagrangian and fermionic.
@@ -76,16 +86,10 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   `fusion_sumTo_cast` and `fusion_sumTo_cast_int`: `Fusion.sumTo`, cast to `ℚ` or `ℤ`, is
   `Sums.S` of the cast. `convolution_S_eq`: `Convolution.S` is `Sums.S` over any commutative ring.
 
-**Pairs still missing after the five joins.** Each line is a candidate and what is missing.
+**Pairs still missing after the six joins.** Each line is a candidate and what is missing.
 * 1–5. The boundary group `Q₈ × ℤ/2` and a magic-square Lagrangian. Missing: a map from
   `G` to a Lagrangian of the 16 words.
-* 1–6. A character of `G` and the memory invariant of two dualities. Missing: the pair
-  of dualities named by two elements of `G`.
-* 1–7. The boundary group's commutator and a crossing or a Gram determinant. Missing: a
-  common element or a common polynomial.
 * 1–8. A character of `G` and one bit, or the area law. Missing: the bit read off `ab`.
-* 1–9. The cone's `Q₈` and a holonomy in `SelfDualHolonomy`. `ConeBoundaryGroup` reaches
-  the cone lift, not a port transport. Missing: the holonomy matrix of `i` or `j`.
 * 2–3. A boundary character and a square class. Missing: a matrix whose port count is
   decided by a character of `G`.
 * 2–5. The Hadamard toric model and a magic-square line. Missing: a theorem that names
