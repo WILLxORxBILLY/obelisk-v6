@@ -370,11 +370,3 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \uses{thm:inf-unread}
   For four real symmetric involutions and a state, with signed score $S$ and deficit $D = 2\sqrt2 - S$: each opposite pair has $r^2 \le 2\sqrt2\,D$, and its unread readout is within $2\sqrt2\,D$ of one bit of von Neumann entropy.
 \end{theorem}
-
-\begin{theorem}[One bit on any faithful state forces the compression]
-  \label{thm:inf-faithful-one-bit}
-  \lean{ObeliskV6.Analysis.Information.FaithfulOneBit.collision_split_V, ObeliskV6.Analysis.Information.FaithfulOneBit.gram_term, ObeliskV6.Analysis.Information.FaithfulOneBit.collision_ge, ObeliskV6.Analysis.Information.FaithfulOneBit.one_bit_faithful}
-  \leanok
-  \uses{thm:inf-one-bit-clifford}
-  $\operatorname{tr} N(\rho)^2 = \tfrac12\operatorname{tr}\rho^2 + \tfrac12\operatorname{tr}(V\rho V\rho)$, and for $\rho = B^\top B$ the last term is $\tfrac12\operatorname{tr}(BVB^\top)^2 \ge 0$. For $\rho$ on the sector and faithful there, one bit of collision entropy is exactly $PVP = 0$.
-\end{theorem}

@@ -1383,12 +1383,6 @@ Proved:
   from one deficit, with no union factor. With `UnreadEntropy.vn_deficit_le`, each pair's unread
   readout is within `2√2 D = nD/(2 cos(π/n))` of one bit. Still open: general even `n` and the
   Gibbs noise rates.
-- **One bit on any faithful state** (`Analysis.Information.FaithfulOneBit`, item 70 for general
-  faithful states, collision form). `tr N(ρ)² = ½ tr ρ² + ½ tr (VρVρ)` for any `ρ`. For `ρ = BᵀB`
-  the extra term is `½ tr (BVBᵀ)² ≥ 0`, so at most one bit is gained on every state. If `ρ` is on
-  the sector (`BP = B`) and faithful there (`P = BᵀC`), exactly one bit means exactly `PVP = 0`. So
-  the Clifford relations follow from one bit on any faithful state of each sector, not only the
-  maximally mixed one. Still open: the von Neumann form of the converse.
 - **What this gives of a Jacobson-type step, and what is missing.** In hand: entropy proportional to
   area, exactly and on every number of cells (half the crossing words); the first law `δS = δ⟨K⟩`
   with `K` the modular Hamiltonian; a light cone from the interior generator
