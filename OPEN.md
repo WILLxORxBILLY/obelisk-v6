@@ -1664,6 +1664,36 @@ Next:
 - Restating `Primitives.lean` over a field with square classes: needs Will's sign-off; `OneForm`
   shows the three data the form does not give (nappe, unit, order over ℚ).
 
+### Native joint-port computation (branch `claude/native-joint-ports`; plan in `research/native-joint-ports/STATE.md`)
+Goal: show that the cells and their joint ports give an observation or representation that a rival
+with the same access to the input cannot match at the same cost; an exact impossibility counts.
+
+Proved (`Analysis.Substrate.QueryBudget`, not yet landed):
+- `card_le_two_pow`: any yes/no observation model needs `|C| ≤ 2^depth`, so `n` queries for `n`
+  bits (`any_lower`).
+- `equality_card_le`, `equality_lower`: the compatibility-only oracle needs `2ⁿ − 1` in the worst
+  case. `equality_upper` and `coord_upper` show both bounds are met; `separation` states the four
+  together.
+- `memory_lower`: a memory that answers every future compatibility query correctly has at least
+  `2ⁿ` states.
+
+Begun (`Bridges.SetpointRatio`): `op` (the operation `J D(p)`), `op_sq` (square
+`(r² − (1 − h)²)/4`), `SameClass`.
+
+Next: `setpoint_class` in `Bridges.SetpointRatio`, taking `s = (r − (1 − h))/2`: the square is the
+setpoint ratio `(r + 1 − h)/(r − 1 + h)` times `s²` (the scratch lemma `test` there is the
+algebra). After it, the rest of `STATE.md`, in this order:
+- the witness cells at depths `7/9`, `27/29`, `1/2`, and the class-3 exclusion via
+  `QuaternionSplit.split_iff_norm` and `JointPorts.no_norm_2_3`;
+- composition (fold by `N = uX + vZ`, multiply, normalize, unfold; the result is
+  `(x + y)/(1 + xy)`);
+- the valuation descent for inert primes, with the XOR rule;
+- the coordinate observation against a partner cell of prime ratio `qᵢ`;
+- the semialgebraic no-go.
+
+Expected outcome for the rival: a tie. `n` is optimal for every yes/no observation, and classical
+valuation readout reaches it too.
+
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
   Ising fusion category, its ℤ/2 grading, and the grade-1 component as an invertible bimodule
