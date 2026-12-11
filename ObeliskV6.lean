@@ -359,3 +359,7 @@ import ObeliskV6.Analysis.Information.MemoryContact
 import ObeliskV6.Bridges.LosslessHolonomy
 import ObeliskV6.Bridges.HilbertCross
 import ObeliskV6.Bridges.ShadowReturn
+import ObeliskV6.Analysis.Junction.QuaternionMarks
+import ObeliskV6.Analysis.Projective.CrossRatio
+import ObeliskV6.Analysis.Projective.Incidence
+import ObeliskV6.Analysis.Projective.SharedPort

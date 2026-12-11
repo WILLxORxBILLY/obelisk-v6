@@ -194,6 +194,7 @@ import Guardrails.ObeliskV6.Analysis.Information.UnreadEntropy
 import Guardrails.ObeliskV6.Analysis.Junction.CentralRank
 import Guardrails.ObeliskV6.Analysis.Junction.Compensator
 import Guardrails.ObeliskV6.Analysis.Junction.GateCochain
+import Guardrails.ObeliskV6.Analysis.Junction.QuaternionMarks
 import Guardrails.ObeliskV6.Analysis.Junction.SuperBimodule
 import Guardrails.ObeliskV6.Analysis.KrylovPBH
 import Guardrails.ObeliskV6.Analysis.KrylovPBHSmall
@@ -231,6 +232,9 @@ import Guardrails.ObeliskV6.Analysis.Memory.SpiralCited
 import Guardrails.ObeliskV6.Analysis.Memory.SpiralMemory
 import Guardrails.ObeliskV6.Analysis.Memory.TriangleDiamond
 import Guardrails.ObeliskV6.Analysis.NonlinearEquilibrium
+import Guardrails.ObeliskV6.Analysis.Projective.CrossRatio
+import Guardrails.ObeliskV6.Analysis.Projective.Incidence
+import Guardrails.ObeliskV6.Analysis.Projective.SharedPort
 import Guardrails.ObeliskV6.Analysis.Substrate.AutDimension
 import Guardrails.ObeliskV6.Analysis.Substrate.BoundarySymmetry
 import Guardrails.ObeliskV6.Analysis.Substrate.BoundarySymmetryAverage

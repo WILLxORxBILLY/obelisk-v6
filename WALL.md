@@ -12,7 +12,7 @@ from a paper (`core/ObeliskV6/Cited/`); that fact is in its statement and is not
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 6992 theorems, 3980 definitions locked, 43 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 7036 theorems, 4003 definitions locked, 43 theorem(s) that take a cited hypothesis. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,7 +27,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 1974 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 2835 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 460 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1461 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 1505 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -60057,4 +60057,315 @@ Definitions locked: `IndexContact`.
     ∃ (ρ : ℂ),
       (∀ (i : ZMod k), v (i + 1) = ρ * v i) ∧
         ρ ^ k = 1 ∧ (Complex.normSq : ℂ → ℝ) ρ = 1 ∧ 2 * a ^ 2 * (1 + ω.re) = 2 + 2 * ρ.re
+  ```
+
+### ObeliskV6.Analysis.Junction.QuaternionMarks
+`ObeliskV6/Analysis/Junction/QuaternionMarks.lean`
+Definitions locked: `toG`, `chr`, `vchar`, `sgn`, `oddTrace`, `els`, `qcond`.
+- `Obelisk.Junction.QuaternionMarks.toG_gens` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.toG_gens :
+    Obelisk.Junction.QuaternionMarks.toG 1 = Obelisk.Junction.Seam.gu ∧
+      Obelisk.Junction.QuaternionMarks.toG 2 = Obelisk.Junction.Seam.gt ∧
+        Obelisk.Junction.QuaternionMarks.toG 4 = Obelisk.Junction.Seam.gp
+  ```
+- `Obelisk.Junction.QuaternionMarks.toG_hom` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.toG_hom (a b : ObeliskV6.Bridges.QuaternionClass.Q) :
+    Obelisk.Junction.QuaternionMarks.toG (ObeliskV6.Bridges.QuaternionClass.mul a b) =
+      Obelisk.Junction.Seam.gmul (Obelisk.Junction.QuaternionMarks.toG a) (Obelisk.Junction.QuaternionMarks.toG b)
+  ```
+- `Obelisk.Junction.QuaternionMarks.toG_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.toG_injective (a b : ObeliskV6.Bridges.QuaternionClass.Q) :
+    Obelisk.Junction.QuaternionMarks.toG a = Obelisk.Junction.QuaternionMarks.toG b → a = b
+  ```
+- `Obelisk.Junction.QuaternionMarks.orientation_is_y` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.orientation_is_y (q : ObeliskV6.Bridges.QuaternionClass.Q) :
+    (Obelisk.Junction.QuaternionMarks.toG q).2.2 = (↑(ObeliskV6.Bridges.QuaternionClass.y q) : ZMod 2)
+  ```
+- `Obelisk.Junction.QuaternionMarks.character_states` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.character_states (c : ZMod 2 × ZMod 2) (q : ObeliskV6.Bridges.QuaternionClass.Q)
+    (m : Obelisk.Junction.Seam.Mark) :
+    (Obelisk.Junction.Seam.R (Obelisk.Junction.QuaternionMarks.toG q) (m, 0)).1 = 1 ∧
+      Obelisk.Junction.QuaternionMarks.vchar c (Obelisk.Junction.Seam.act (Obelisk.Junction.QuaternionMarks.toG q) m) =
+        Obelisk.Junction.QuaternionMarks.sgn (Obelisk.Junction.QuaternionMarks.chr c q) *
+          Obelisk.Junction.QuaternionMarks.vchar c m
+  ```
+- `Obelisk.Junction.QuaternionMarks.vchar_injective` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.vchar_injective (c d : ZMod 2 × ZMod 2) :
+    (∀ (m : Obelisk.Junction.Seam.Mark),
+        Obelisk.Junction.QuaternionMarks.vchar c m = Obelisk.Junction.QuaternionMarks.vchar d m) →
+      c = d
+  ```
+- `Obelisk.Junction.QuaternionMarks.odd_trace` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.odd_trace (q : ObeliskV6.Bridges.QuaternionClass.Q) :
+    Obelisk.Junction.QuaternionMarks.oddTrace q = if q = 0 then 4 else if q = 4 then -4 else 0
+  ```
+- `Obelisk.Junction.QuaternionMarks.involutions` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.involutions (g : Obelisk.Junction.Seam.G) :
+    Obelisk.Junction.Seam.gmul g g = Obelisk.Junction.Seam.gone ↔
+      g ∈ [Obelisk.Junction.Seam.gone, (0, 2, 0), (0, 2, 1), (1, 3, 1), (2, 0, 0), (2, 0, 1), (2, 2, 0), (3, 1, 1)]
+  ```
+- `Obelisk.Junction.QuaternionMarks.mem_els` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.mem_els (g : Obelisk.Junction.Seam.G) : g ∈ Obelisk.Junction.QuaternionMarks.els
+  ```
+- `Obelisk.Junction.QuaternionMarks.q8_check` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.q8_check :
+    (Obelisk.Junction.QuaternionMarks.els.all fun (a : Obelisk.Junction.Seam.G) =>
+        Obelisk.Junction.QuaternionMarks.els.all fun (b : Obelisk.Junction.Seam.G) =>
+          Obelisk.Junction.QuaternionMarks.els.all fun (c : Obelisk.Junction.Seam.G) =>
+            !Obelisk.Junction.QuaternionMarks.qcond a b c ||
+              (Obelisk.Junction.Seam.gmul a a == Obelisk.Junction.Seam.gone || c == Obelisk.Junction.Seam.gone ||
+                c == Obelisk.Junction.Seam.gmul a a)) =
+      true
+  ```
+- `Obelisk.Junction.QuaternionMarks.q8_central_involution` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.q8_central_involution (a b c : Obelisk.Junction.Seam.G)
+    (h1 : Obelisk.Junction.Seam.gmul a a = Obelisk.Junction.Seam.gmul b b)
+    (h2 : Obelisk.Junction.Seam.gmul a a ≠ Obelisk.Junction.Seam.gone)
+    (h3 :
+      Obelisk.Junction.Seam.gmul (Obelisk.Junction.Seam.gmul a a) (Obelisk.Junction.Seam.gmul a a) =
+        Obelisk.Junction.Seam.gone)
+    (h4 :
+      Obelisk.Junction.Seam.gmul b a =
+        Obelisk.Junction.Seam.gmul (Obelisk.Junction.Seam.gmul a a) (Obelisk.Junction.Seam.gmul a b))
+    (h5 : Obelisk.Junction.Seam.gmul c a = Obelisk.Junction.Seam.gmul a c)
+    (h6 : Obelisk.Junction.Seam.gmul c b = Obelisk.Junction.Seam.gmul b c)
+    (h7 : Obelisk.Junction.Seam.gmul c c = Obelisk.Junction.Seam.gone) :
+    c = Obelisk.Junction.Seam.gone ∨ c = Obelisk.Junction.Seam.gmul a a
+  ```
+- `Obelisk.Junction.QuaternionMarks.no_embedding` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.no_embedding (f : ObeliskV6.Bridges.QuaternionFourClass.G → Obelisk.Junction.Seam.G)
+    (hf :
+      ∀ (a b : ObeliskV6.Bridges.QuaternionFourClass.G),
+        f (ObeliskV6.Bridges.QuaternionFourClass.gmul a b) = Obelisk.Junction.Seam.gmul (f a) (f b)) :
+    ¬Function.Injective f
+  ```
+- `Obelisk.Junction.QuaternionMarks.centraliser_of_Q8` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.centraliser_of_Q8 (g : Obelisk.Junction.Seam.G) :
+    Obelisk.Junction.Seam.gmul g Obelisk.Junction.Seam.gu = Obelisk.Junction.Seam.gmul Obelisk.Junction.Seam.gu g ∧
+        Obelisk.Junction.Seam.gmul g Obelisk.Junction.Seam.gt = Obelisk.Junction.Seam.gmul Obelisk.Junction.Seam.gt g ↔
+      g = (0, 0, 0) ∨ g = (1, 3, 0) ∨ g = (2, 2, 0) ∨ g = (3, 1, 0)
+  ```
+- `Obelisk.Junction.QuaternionMarks.centre_square` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.centre_square :
+    Obelisk.Junction.Seam.gmul (1, 3, 0) (1, 3, 0) = Obelisk.Junction.Seam.gp
+  ```
+- `Obelisk.Junction.QuaternionMarks.t_not_central` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Junction.QuaternionMarks.t_not_central :
+    Obelisk.Junction.Seam.gmul Obelisk.Junction.Seam.gt Obelisk.Junction.Seam.gu ≠
+      Obelisk.Junction.Seam.gmul Obelisk.Junction.Seam.gu Obelisk.Junction.Seam.gt
+  ```
+
+### ObeliskV6.Analysis.Projective.CrossRatio
+`ObeliskV6/Analysis/Projective/CrossRatio.lean`
+Definitions locked: `crossRatio`, `moebius`, `twoPortInvariant`.
+- `Obelisk.Projective.moebius_sub` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.moebius_sub (α β γ δ x y : ℝ) (hx : γ * x + δ ≠ 0) (hy : γ * y + δ ≠ 0) :
+    Obelisk.Projective.moebius α β γ δ x - Obelisk.Projective.moebius α β γ δ y =
+      (α * δ - β * γ) * (x - y) / ((γ * x + δ) * (γ * y + δ))
+  ```
+- `Obelisk.Projective.crossRatio_moebius` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.crossRatio_moebius (α β γ δ a b c d : ℝ) (hdet : α * δ - β * γ ≠ 0)
+    (hden : ∀ x ∈ {a, b, c, d}, γ * x + δ ≠ 0) (hcr : (a - d) * (b - c) ≠ 0) :
+    Obelisk.Projective.crossRatio (Obelisk.Projective.moebius α β γ δ a) (Obelisk.Projective.moebius α β γ δ b)
+        (Obelisk.Projective.moebius α β γ δ c) (Obelisk.Projective.moebius α β γ δ d) =
+      Obelisk.Projective.crossRatio a b c d
+  ```
+- `Obelisk.Projective.crossRatio_swap_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.crossRatio_swap_left (a b c d : ℝ) (h1 : (a - d) * (b - c) ≠ 0) (h2 : (b - d) * (a - c) ≠ 0) :
+    Obelisk.Projective.crossRatio b a c d = (Obelisk.Projective.crossRatio a b c d)⁻¹
+  ```
+- `Obelisk.Projective.twoPortInvariant_swap_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.twoPortInvariant_swap_left (a b c d : ℝ) (h1 : (a - d) * (b - c) ≠ 0) (h2 : (b - d) * (a - c) ≠ 0) :
+    Obelisk.Projective.twoPortInvariant b a c d = Obelisk.Projective.twoPortInvariant a b c d
+  ```
+- `Obelisk.Projective.twoPortInvariant_moebius` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.twoPortInvariant_moebius (α β γ δ a b c d : ℝ) (hdet : α * δ - β * γ ≠ 0)
+    (hden : ∀ x ∈ {a, b, c, d}, γ * x + δ ≠ 0) (hcr : (a - d) * (b - c) ≠ 0) :
+    Obelisk.Projective.twoPortInvariant (Obelisk.Projective.moebius α β γ δ a) (Obelisk.Projective.moebius α β γ δ b)
+        (Obelisk.Projective.moebius α β γ δ c) (Obelisk.Projective.moebius α β γ δ d) =
+      Obelisk.Projective.twoPortInvariant a b c d
+  ```
+
+### ObeliskV6.Analysis.Projective.Incidence
+`ObeliskV6/Analysis/Projective/Incidence.lean`
+Definitions locked: `Vec`, `Generator`, `act`, `discr`, `wedge`, `Incidence`, `killing`, `Exterior`, `Boundary`, `Interior`, `Apex`.
+- `Obelisk.Projective.Generator.zero_a` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.zero_a : Obelisk.Projective.Generator.a 0 = 0
+  ```
+- `Obelisk.Projective.Generator.zero_b` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.zero_b : Obelisk.Projective.Generator.b 0 = 0
+  ```
+- `Obelisk.Projective.Generator.zero_c` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.zero_c : Obelisk.Projective.Generator.c 0 = 0
+  ```
+- `Obelisk.Projective.Generator.act_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.act_smul (A : Obelisk.Projective.Generator) (r : ℝ) (v : Obelisk.Projective.Vec) :
+    A.act (r • v) = r • A.act v
+  ```
+- `Obelisk.Projective.Generator.wedge_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.wedge_self (v : Obelisk.Projective.Vec) : Obelisk.Projective.Generator.wedge v v = 0
+  ```
+- `Obelisk.Projective.Generator.wedge_smul_left` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.wedge_smul_left (r : ℝ) (v w : Obelisk.Projective.Vec) :
+    Obelisk.Projective.Generator.wedge (r • v) w = r * Obelisk.Projective.Generator.wedge v w
+  ```
+- `Obelisk.Projective.Generator.wedge_smul_right` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.wedge_smul_right (r : ℝ) (v w : Obelisk.Projective.Vec) :
+    Obelisk.Projective.Generator.wedge v (r • w) = r * Obelisk.Projective.Generator.wedge v w
+  ```
+- `Obelisk.Projective.Generator.incidence_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.incidence_iff (A : Obelisk.Projective.Generator) (u w : ℝ) :
+    A.Incidence (u, w) ↔ A.c * u ^ 2 - 2 * A.a * u * w - A.b * w ^ 2 = 0
+  ```
+- `Obelisk.Projective.Generator.incidence_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.incidence_smul (A : Obelisk.Projective.Generator) (r : ℝ) (v : Obelisk.Projective.Vec) :
+    A.Incidence (r • v) ↔ r ^ 2 = 0 ∨ A.Incidence v
+  ```
+- `Obelisk.Projective.Generator.discr_conical` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.discr_conical (x z t : ℝ) :
+    { a := x, b := z - t, c := z + t }.discr = x ^ 2 + z ^ 2 - t ^ 2
+  ```
+- `Obelisk.Projective.Generator.discr_eq_zero_iff_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.discr_eq_zero_iff_cone (x z t : ℝ) :
+    { a := x, b := z - t, c := z + t }.discr = 0 ↔ x ^ 2 + z ^ 2 = t ^ 2
+  ```
+- `Obelisk.Projective.Generator.killing_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.killing_self (A : Obelisk.Projective.Generator) : A.killing A = 8 * A.discr
+  ```
+- `Obelisk.Projective.Generator.killing_conical` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.killing_conical (x z t : ℝ) :
+    { a := x, b := z - t, c := z + t }.killing { a := x, b := z - t, c := z + t } = 8 * (x ^ 2 + z ^ 2 - t ^ 2)
+  ```
+- `Obelisk.Projective.Generator.boundary_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.boundary_ne_zero (A : Obelisk.Projective.Generator) : A.Boundary → A ≠ 0
+  ```
+- `Obelisk.Projective.Generator.apex_fixes_all` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.apex_fixes_all (A : Obelisk.Projective.Generator) (h : A.Apex)
+    (v : Obelisk.Projective.Vec) : A.Incidence v
+  ```
+- `Obelisk.Projective.Generator.act_act_eq_discr_smul` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.act_act_eq_discr_smul (A : Obelisk.Projective.Generator) (v : Obelisk.Projective.Vec) :
+    A.act (A.act v) = A.discr • v
+  ```
+- `Obelisk.Projective.Generator.nilpotent_of_discr_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.nilpotent_of_discr_zero (A : Obelisk.Projective.Generator) {v : Obelisk.Projective.Vec}
+    (h : A.discr = 0) : A.act (A.act v) = 0
+  ```
+
+### ObeliskV6.Analysis.Projective.SharedPort
+`ObeliskV6/Analysis/Projective/SharedPort.lean`
+Definitions locked: `e0`, `commutator`.
+- `Obelisk.Projective.Generator.e0_ne_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.e0_ne_zero : Obelisk.Projective.Generator.e0 ≠ 0
+  ```
+- `Obelisk.Projective.Generator.preserves_e0_of_c_zero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.preserves_e0_of_c_zero (A : Obelisk.Projective.Generator) (h : A.c = 0) :
+    A.act Obelisk.Projective.Generator.e0 = A.a • Obelisk.Projective.Generator.e0
+  ```
+- `Obelisk.Projective.Generator.commutator_nilpotent_of_preserves` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.commutator_nilpotent_of_preserves (A B : Obelisk.Projective.Generator) (hc : A.c = 0)
+    (hf : B.c = 0) : (A.commutator B).discr = 0
+  ```
+- `Obelisk.Projective.Generator.commutator_kernel_e0` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.commutator_kernel_e0 (A B : Obelisk.Projective.Generator) (hc : A.c = 0) (hf : B.c = 0) :
+    (A.commutator B).act Obelisk.Projective.Generator.e0 = 0
+  ```
+- `Obelisk.Projective.Generator.boundary_realized` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.boundary_realized (n : ℝ) :
+    { a := 1, b := 0, c := 0 }.commutator { a := 1, b := n / 2, c := 0 } = { a := 0, b := n, c := 0 }
+  ```
+- `Obelisk.Projective.Generator.realized_exterior` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.realized_exterior (n : ℝ) :
+    { a := 1, b := 0, c := 0 }.discr = 1 ∧ { a := 1, b := n / 2, c := 0 }.discr = 1
+  ```
+- `Obelisk.Projective.Generator.realized_boundary_nonzero` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  Obelisk.Projective.Generator.realized_boundary_nonzero (n : ℝ) (hn : n ≠ 0) : { a := 0, b := n, c := 0 }.Boundary
   ```
