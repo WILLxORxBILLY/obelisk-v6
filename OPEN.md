@@ -2510,6 +2510,22 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
     (`mapping_torus`), and its boundary Klein bottles are `K_H`, `K_J` (`boundary_klein`).
   **Next:** the 32-dimensional operator model (the turns give no matrices, and the fusion-qubit
   part of `Θ` must square to `+1`); a cellular model of the bundle for `p_!𝔬₄ = sℓ`.
+- **The branch characters and the kernel of `i_!`** (`Bridges.BranchCharacters`, item 81).
+  `Hom(E, U(1)) ≅ ℤ/2 ⊕ ℤ/4`: the homomorphisms `E → ℤ/8` are exactly `α λ_F + k λ_C`
+  (`chars_classified`, `hom_determined`). With the Thom–Gysin inputs `i_! λ_F = 0` and
+  `i_! λ_C = 2ξ + γ_C` (not formalized), the kernel is `⟨λ_F⟩` and the image `⟨Λ⟩ ≅ ℤ/4`
+  (`gysin_kernel`, `Lambda_order`). The detectors read `λ_F(F) = −1` on the open mapping torus
+  (`open_detector`) and `λ_C(C) = i` on the `C`-mapping torus (`torus_detector`).
+  **Next:** cite the Thom isomorphism and the Gysin sequence, and make `i_!` a theorem.
+- **Kramers seams on a relational graph** (`Bridges.SeamClasses`, item 90), for every finite graph.
+  * The edge parity `d = z₀ + z₁` is gauge-invariant (`d_invariant`), and `T` acts by
+    `([z₀], d) ↦ ([z₀ + d], d)` (`T_action`).
+  * A compensated reversal with `δg = d` fixes every label (`compensated_fixes`).
+  * On an even graph every coboundary has an even number of nonzero edges (`handshake`,
+    `eulerian_even`), so odd total parity obstructs it (`odd_parity_obstructs`).
+  * The transgressed family `z₀ = z₁ = θ` has `d = 0` (`realisation`).
+  **Next:** the transgression `z_Φ = Φ*ε₃ / [Σ, ∂Σ]` with fibre integration cited, and the
+  Stokes identity for the gate field.
 - The fold as a condensation defect: `C² = |G| C` in the group ring is already
   `Fusion.Convolution.C_sq` (for `ℤ/2`, `C² = 2C`), and `D·D = (1 + η)T` is
   `Fusion.KramersWannier.square_three/four`, so the fold `1 + η` is the square of the duality
