@@ -15,6 +15,10 @@ Proved:
 * `carries_le_one`: if `S`, `T` keep length and some preparation is not `0`, then `a ≤ 1`.
 * `exists_extremal`: if some damping is carried, there is a **largest carried damping `a*`, attained
   by a model**: the extremal invariant `k`-state carrier of the memory ladder's L1 exists.
+* `push_up`, `extremal_contact`: **the first step of saturation.** If `0` is a mixture of the
+  states and every image lies in one shrunken hull `λ·conv(v)`, `λ < 1`, the same states carry
+  `a/λ`; so at the extremal damping some image touches the hull (`shrink_row`: an image in
+  `μ·conv(v)`, `μ ≤ λ`, is in `λ·conv(v)` by mixing its row with the mixture for `0`).
 * `memory_pair`: the same for the memory pair `S v = v̄`, `T v = ω·v̄`, `|ω| = 1`.
 -/
 
@@ -156,5 +160,70 @@ theorem memory_pair (K : Set ℂ) (hK : IsCompact K) (d : Fin n → ℂ) (ω : �
           b ≤ a :=
   exists_extremal K hK d _ _ continuous_conj (continuous_const.mul continuous_conj)
     (fun z => by simp) i₀ hd a₀ ha₀ h₀
+
+/-- Mixing a stochastic row with another keeps it stochastic. -/
+theorem stoch_mix {ι : Type*} (P R : ι → Fin k → ℝ) (hP : Stoch P) (hR : Stoch R) (t : ι → ℝ)
+    (ht0 : ∀ j, 0 ≤ t j) (ht1 : ∀ j, t j ≤ 1) :
+    Stoch (fun j l => t j * P j l + (1 - t j) * R j l) := by
+  intro j
+  refine ⟨fun l => add_nonneg (mul_nonneg (ht0 j) ((hP j).1 l))
+    (mul_nonneg (sub_nonneg.mpr (ht1 j)) ((hR j).1 l)), ?_⟩
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, (hP j).2, (hR j).2]; ring
+
+/-- **Uniform slack can be spent.** Suppose at damping `a` every
+image `a·S(vⱼ)`, `a·T(vⱼ)` lies in the shrunken hull `λ·conv(v)` for one `0 < λ < 1`. Then the
+same states carry the larger damping `a/λ`. So at the extremal damping no `λ < 1` works: some
+image of some state touches the boundary of the hull (`extremal_contact`). -/
+theorem push_up (K : Set ℂ) (d : Fin n → ℂ) (S T : ℂ → ℂ) (a lam : ℝ) (hl0 : 0 < lam)
+    (v : Fin k → ℂ) (hv : ∀ j, v j ∈ K)
+    (hd : ∃ W : Fin n → Fin k → ℝ, Stoch W ∧ ∀ i, d i = ∑ j, (W i j : ℂ) * v j)
+    (P Q : Fin k → Fin k → ℝ) (hP : Stoch P) (hQ : Stoch Q)
+    (hA : ∀ j, (a : ℂ) * S (v j) = lam * ∑ l, (P j l : ℂ) * v l)
+    (hB : ∀ j, (a : ℂ) * T (v j) = lam * ∑ l, (Q j l : ℂ) * v l) :
+    Carries (k := k) K d S T (a / lam) := by
+  have hl : (lam : ℂ) ≠ 0 := ofReal_ne_zero.mpr hl0.ne'
+  refine ⟨v, hv, hd, ⟨P, hP, fun j => ?_⟩, ⟨Q, hQ, fun j => ?_⟩⟩
+  · rw [ofReal_div, div_mul_eq_mul_div, hA j]; field_simp
+  · rw [ofReal_div, div_mul_eq_mul_div, hB j]; field_simp
+
+/-- **Shrunken hulls are reached by mixing with `0`.** If `x = μ·Σ Pₗvₗ` with `0 ≤ μ ≤ λ`, `λ > 0`,
+and `0 = Σ w0ₗvₗ`, then `x = λ·Σ P′ₗvₗ` for the stochastic row `P′ = (μ/λ)P + (1 − μ/λ)w0`. -/
+theorem shrink_row (v : Fin k → ℂ) (w0 : Fin k → ℝ) (h0 : ∑ l, (w0 l : ℂ) * v l = 0)
+    (Prow : Fin k → ℝ) (μ lam : ℝ) (hl : 0 < lam) :
+    (μ : ℂ) * ∑ l, (Prow l : ℂ) * v l =
+      lam * ∑ l, (((μ / lam) * Prow l + (1 - μ / lam) * w0 l : ℝ) : ℂ) * v l := by
+  have hl' : (lam : ℂ) ≠ 0 := ofReal_ne_zero.mpr hl.ne'
+  simp only [ofReal_add, ofReal_mul, ofReal_div, ofReal_sub, ofReal_one, add_mul,
+    Finset.sum_add_distrib, mul_assoc, ← Finset.mul_sum, h0, mul_zero, add_zero]
+  field_simp
+
+/-- **Contact at the extremal damping.** Let `a > 0` be the largest damping the states can carry
+(as in `exists_extremal`), with `0` a mixture of the states. Then there is no uniform slack: for no
+`λ ∈ (0, 1)` does every image `a·S(vⱼ)`, `a·T(vⱼ)` lie in a hull `μ·conv(v)` with `0 ≤ μ ≤ λ`. So
+some image of some state touches the boundary of the hull. -/
+theorem extremal_contact (K : Set ℂ) (d : Fin n → ℂ) (S T : ℂ → ℂ) (a : ℝ) (ha : 0 < a)
+    (hmax : ∀ b, 0 ≤ b → Carries (k := k) K d S T b → b ≤ a)
+    (v : Fin k → ℂ) (hv : ∀ j, v j ∈ K)
+    (hd : ∃ W : Fin n → Fin k → ℝ, Stoch W ∧ ∀ i, d i = ∑ j, (W i j : ℂ) * v j)
+    (w0 : Fin k → ℝ) (hw0 : (∀ l, 0 ≤ w0 l) ∧ ∑ l, w0 l = 1) (h0 : ∑ l, (w0 l : ℂ) * v l = 0)
+    (lam : ℝ) (hl0 : 0 < lam) (hl1 : lam < 1) :
+    ¬ ∃ (μA μB : Fin k → ℝ) (P Q : Fin k → Fin k → ℝ),
+        (∀ j, 0 ≤ μA j ∧ μA j ≤ lam) ∧ (∀ j, 0 ≤ μB j ∧ μB j ≤ lam) ∧ Stoch P ∧ Stoch Q ∧
+        (∀ j, (a : ℂ) * S (v j) = μA j * ∑ l, (P j l : ℂ) * v l) ∧
+        (∀ j, (a : ℂ) * T (v j) = μB j * ∑ l, (Q j l : ℂ) * v l) := by
+  rintro ⟨μA, μB, P, Q, hμA, hμB, hP, hQ, hA, hB⟩
+  have hW0 : Stoch (fun (_ : Fin k) l => w0 l) := fun _ => hw0
+  have tA0 : ∀ j, 0 ≤ μA j / lam := fun j => div_nonneg (hμA j).1 hl0.le
+  have tA1 : ∀ j, μA j / lam ≤ 1 := fun j => (div_le_one hl0).mpr (hμA j).2
+  have tB0 : ∀ j, 0 ≤ μB j / lam := fun j => div_nonneg (hμB j).1 hl0.le
+  have tB1 : ∀ j, μB j / lam ≤ 1 := fun j => (div_le_one hl0).mpr (hμB j).2
+  have hc := push_up K d S T a lam hl0 v hv hd _ _
+    (stoch_mix P _ hP hW0 (fun j => μA j / lam) tA0 tA1)
+    (stoch_mix Q _ hQ hW0 (fun j => μB j / lam) tB0 tB1)
+    (fun j => by rw [hA j, shrink_row v w0 h0 (P j) (μA j) lam hl0])
+    (fun j => by rw [hB j, shrink_row v w0 h0 (Q j) (μB j) lam hl0])
+  have := hmax (a / lam) (div_nonneg ha.le hl0.le) hc
+  rw [div_le_iff₀ hl0] at this
+  nlinarith
 
 end ObeliskV6.Analysis.Information.MemoryExtremal
