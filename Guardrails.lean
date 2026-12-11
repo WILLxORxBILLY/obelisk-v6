@@ -412,6 +412,7 @@ import Guardrails.ObeliskV6.Bridges.QuaternionDomainWall
 import Guardrails.ObeliskV6.Bridges.QuaternionFieldAnomaly
 import Guardrails.ObeliskV6.Bridges.QuaternionFourClass
 import Guardrails.ObeliskV6.Bridges.QuaternionPartitionFunction
+import Guardrails.ObeliskV6.Bridges.QuaternionResolution
 import Guardrails.ObeliskV6.Bridges.QuaternionSETBoundaries
 import Guardrails.ObeliskV6.Bridges.QuaternionSandwich
 import Guardrails.ObeliskV6.Bridges.QuaternionShaThree
@@ -458,6 +459,7 @@ import Guardrails.ObeliskV6.Bridges.WilsonLift
 import Guardrails.ObeliskV6.Bridges.WindingCondensate
 import Guardrails.ObeliskV6.Bridges.WindingReversal
 import Guardrails.ObeliskV6.Cited.CausalFermion
+import Guardrails.ObeliskV6.Cited.Comparison
 import Guardrails.ObeliskV6.Cited.DijkgraafWitten
 import Guardrails.ObeliskV6.Cited.ENO
 import Guardrails.ObeliskV6.Cited.EnergySign
