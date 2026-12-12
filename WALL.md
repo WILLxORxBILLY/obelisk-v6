@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 10923 theorems, 5672 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 10934 theorems, 5675 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -29,7 +29,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2327 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4470 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2538 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2549 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -99230,4 +99230,85 @@ Definitions locked: `PrimalDualMoments`.
   ObeliskV6.Analysis.Memory.HadamardPrimalDual.hadamardSix_diag_dot (j : Fin 6) :
     ObeliskV6.Analysis.Memory.HadamardSix.weight j * ∑ i : Fin 5, ObeliskV6.Analysis.Memory.HadamardSix.V j i ^ 2 =
       ObeliskV6.Analysis.Memory.HadamardSix.contrast * (1 - ObeliskV6.Analysis.Memory.HadamardSix.weight j)
+  ```
+
+### ObeliskV6.Analysis.HermitianDualLift
+`ObeliskV6/Analysis/HermitianDualLift.lean`
+Definitions locked: `Mat`, `C`, `pair`.
+- `ObeliskV6.Analysis.HermitianDualLift.det_C` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.HermitianDualLift.det_C (U : ObeliskV6.Analysis.HermitianDualLift.Mat) :
+    Matrix.det (ObeliskV6.Analysis.HermitianDualLift.C U) = (Matrix.det U)⁻¹
+  ```
+- `ObeliskV6.Analysis.HermitianDualLift.involution` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.HermitianDualLift.involution (U : ObeliskV6.Analysis.HermitianDualLift.Mat) (h : Matrix.det U ≠ 0) :
+    ObeliskV6.Analysis.HermitianDualLift.C (ObeliskV6.Analysis.HermitianDualLift.C U) = U
+  ```
+- `ObeliskV6.Analysis.HermitianDualLift.multiplicative` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.HermitianDualLift.multiplicative (U V : ObeliskV6.Analysis.HermitianDualLift.Mat) :
+    ObeliskV6.Analysis.HermitianDualLift.C (U * V) =
+      ObeliskV6.Analysis.HermitianDualLift.C U * ObeliskV6.Analysis.HermitianDualLift.C V
+  ```
+- `ObeliskV6.Analysis.HermitianDualLift.fixed_of_det_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.HermitianDualLift.fixed_of_det_one (U : ObeliskV6.Analysis.HermitianDualLift.Mat)
+    (h : Matrix.det U = 1) : ObeliskV6.Analysis.HermitianDualLift.C U = U
+  ```
+- `ObeliskV6.Analysis.HermitianDualLift.same_action` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.HermitianDualLift.same_action (U H : ObeliskV6.Analysis.HermitianDualLift.Mat)
+    (h : ‖Matrix.det U‖ = 1) :
+    ObeliskV6.Analysis.HermitianDualLift.C U * H * Matrix.conjTranspose (ObeliskV6.Analysis.HermitianDualLift.C U) =
+      U * H * Matrix.conjTranspose U
+  ```
+- `ObeliskV6.Analysis.HermitianDualLift.pair_action` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.HermitianDualLift.pair_action (U : ObeliskV6.Analysis.HermitianDualLift.Mat) :
+    U * ObeliskV6.Analysis.HermitianDualLift.pair * Matrix.transpose U =
+      Matrix.det U • ObeliskV6.Analysis.HermitianDualLift.pair
+  ```
+- `ObeliskV6.Analysis.HermitianDualLift.dual_pair_action` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.HermitianDualLift.dual_pair_action (U : ObeliskV6.Analysis.HermitianDualLift.Mat) :
+    ObeliskV6.Analysis.HermitianDualLift.C U * ObeliskV6.Analysis.HermitianDualLift.pair *
+        Matrix.transpose (ObeliskV6.Analysis.HermitianDualLift.C U) =
+      (Matrix.det U)⁻¹ • ObeliskV6.Analysis.HermitianDualLift.pair
+  ```
+- `ObeliskV6.Analysis.HermitianDualLift.act_C` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.HermitianDualLift.act_C (U : ObeliskV6.Analysis.HermitianDualLift.Mat)
+    (Q : ObeliskV6.Analysis.HermitianHilbert.HForm) (h : ‖Matrix.det U‖ = 1) :
+    ObeliskV6.Analysis.HermitianHilbert.HForm.act (ObeliskV6.Analysis.HermitianDualLift.C U) Q =
+      ObeliskV6.Analysis.HermitianHilbert.HForm.act U Q
+  ```
+- `ObeliskV6.Analysis.HermitianDualLift.act_det` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.HermitianDualLift.act_det (U : ObeliskV6.Analysis.HermitianDualLift.Mat)
+    (Q : ObeliskV6.Analysis.HermitianHilbert.HForm) (h : ‖Matrix.det U‖ = 1) :
+    (ObeliskV6.Analysis.HermitianHilbert.HForm.act U Q).det = Q.det
+  ```
+- `ObeliskV6.Analysis.HermitianDualLift.invariant_pair_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.HermitianDualLift.invariant_pair_iff (P : ObeliskV6.Analysis.HermitianDualLift.Mat) :
+    (∀ (U : ObeliskV6.Analysis.HermitianDualLift.Mat), Matrix.det U = 1 → U * P * Matrix.transpose U = P) ↔
+      ∃ (z : ℂ), P = z • ObeliskV6.Analysis.HermitianDualLift.pair
+  ```
+- `ObeliskV6.Analysis.HermitianDualLift.kernel_iff` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.HermitianDualLift.kernel_iff (U : ObeliskV6.Analysis.HermitianDualLift.Mat) :
+    (∀ (Q : ObeliskV6.Analysis.HermitianHilbert.HForm), ObeliskV6.Analysis.HermitianHilbert.HForm.act U Q = Q) ↔
+      ∃ (z : ℂ), ‖z‖ = 1 ∧ U = z • 1
   ```

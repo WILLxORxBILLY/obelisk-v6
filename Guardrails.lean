@@ -166,6 +166,7 @@ import Guardrails.ObeliskV6.Analysis.Games.Rigidity
 import Guardrails.ObeliskV6.Analysis.Games.SharedPortKelly
 import Guardrails.ObeliskV6.Analysis.Games.TriangleFlow
 import Guardrails.ObeliskV6.Analysis.Games.TwoPortGluingReal
+import Guardrails.ObeliskV6.Analysis.HermitianDualLift
 import Guardrails.ObeliskV6.Analysis.HermitianHilbert
 import Guardrails.ObeliskV6.Analysis.HolonomyTemperature
 import Guardrails.ObeliskV6.Analysis.Information.ApproxBalance
