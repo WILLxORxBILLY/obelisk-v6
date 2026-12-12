@@ -34,11 +34,13 @@ one-parameter family `ε ↦ (N ε, p + ε q)`: `N : ℝ → ℝ` is a declared 
 measure with derivative `δN` at `0`, and `p + ε q` is the reduced law, at a fixed number of cells
 (the volume, held fixed as in Jacobson's argument). **Discrete-to-smooth caveat:** an actual
 integer-valued crossing count `N(ε) ∈ ℤ` on a finite cut that is differentiable at `0` is locally
-constant there and therefore has `δN = 0`; bridging the integer count of `AreaLawN` to a
-real-valued differentiable `N` (via coarse-graining, an expectation over cuts, or a continuum limit)
-is open and not proved here. The generalised entropy is `S_gen = η N + S(p + ε q)`, with `η`
-the entropy per crossing word. `sgen_deriv`: its first variation is `η δN + β δ⟨H⟩`;
-`equilibrium_iff`: it is stationary exactly when **`η δN = −β δ⟨H⟩`**.
+constant there and therefore has `δN = 0`; joining the integer count of `AreaLawN` to a
+real-valued differentiable `N` (via coarse-graining, an expectation over cuts as in
+`ExpectedCrossingCount`, or a continuum limit) is separate from this module. The generalised
+entropy is `S_gen = η N + S(p + ε q)`, with `η` the entropy per crossing word. `sgen_deriv`: its
+first variation is `η δN + β δ⟨H⟩`; `equilibrium_iff`: it is stationary (`0`) **if and only if**
+`η δN = −β δ⟨H⟩` (so `EquilibriumCited.MaxVacuumEntanglement` is equivalent to the balance
+conclusion through `equilibrium_iff`).
 * `equilibrium_relation`: under `EquilibriumCited.ModularAtTwoPi` (Bisognano–Wichmann) and
   `EquilibriumCited.MaxVacuumEntanglement` (Jacobson 2016), `η δN = −2π δ⟨H⟩`.
 * `equilibrium_bits`: with `η = ½ log 2` per crossing word (one bit per two crossing words,

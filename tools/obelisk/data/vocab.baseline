@@ -1,13 +1,10 @@
 # Written by `python3 -m tools.obelisk vocab --write`. Shrinking baseline: do not raise counts.
 # <path><tab><retired-word hits allowed>
-OPEN.md	41
 ObeliskV6/Analysis/Bethe.lean	1
 ObeliskV6/Analysis/BetheCited.lean	1
 ObeliskV6/Analysis/FoldBit.lean	1
-ObeliskV6/Analysis/Information/EntanglementEquilibrium.lean	1
 ObeliskV6/Analysis/Information/HiddenVariation.lean	1
 ObeliskV6/Analysis/Junction/Compensator.lean	2
-ObeliskV6/Analysis/Junction/SuperBimodule.lean	1
 ObeliskV6/Analysis/LogBarrier.lean	2
 ObeliskV6/Analysis/Memory/CommonMemory.lean	2
 ObeliskV6/Analysis/Memory/CommonMemoryFour.lean	5
@@ -26,7 +23,6 @@ ObeliskV6/Analysis/Substrate/Quadratic.lean	1
 ObeliskV6/Analysis/Substrate/RevolutionVolumes.lean	2
 ObeliskV6/Analysis/Substrate/Spectral.lean	1
 ObeliskV6/Analysis/Tunnelling.lean	2
-README.md	1
 core/Obelisk/BaseNorm.lean	1
 core/Obelisk/ExteriorField.lean	1
 core/Obelisk/Readings/CellTouching.lean	2
@@ -100,9 +96,5 @@ core/ObeliskV6/Forms/AdaptiveProtocol.lean	4
 core/ObeliskV6/Forms/CyclotomicCarry.lean	2
 core/ObeliskV6/Forms/GodelBridge.lean	1
 core/ObeliskV6/Forms/LagrangianPorts.lean	2
-core/ObeliskV6/Forms/SignedCycle.lean	1
 core/ObeliskV6/Forms/Traceless.lean	2
 core/ObeliskV6/Fusion/Rings.lean	2
-lemmas/DEFINITIONS.md	11
-lemmas/README.md	1
-lemmas/WORDS.md	2

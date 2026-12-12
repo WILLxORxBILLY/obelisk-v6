@@ -3,8 +3,8 @@ import ObeliskV6.Bridges.RelationalCoordinate
 /-!
 # Join: the even-`Y` count on `n` cells
 
-Lean core only. This carries `Bridges.RelationalCoordinate`'s count `strings_9_10` from two cells
-to every number of cells.
+Lean core only. Choice-free `n`-cell extension carrying `Bridges.RelationalCoordinate`'s count
+`strings_9_10` from two cells to every number of cells (in its stated four-letter Pauli code).
 
 **Setting.** A string on `n` cells is a list of `n` letters in the code of
 `RelationalCoordinate` (`0 = I, 1 = X, 2 = Z, 3 = Y`). The local real observables are the strings

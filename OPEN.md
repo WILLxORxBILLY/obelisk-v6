@@ -10,7 +10,7 @@ says the same.
 
 Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pairs.
 
-* `Bridges.ConeBoundaryGroup`. The cone's extension (`emul (beta (true, true))`) is sent to the
+* `Bridges.ConeBoundaryGroup`. The boundary reflection extension (`emul (beta (true, true))`) is sent to the
   nappe-zero factor of the boundary group `Q₈ × ℤ/2` by `toQ`, `(s, a) ↦ (−1)^s i^{a₂} j^{a₁}`.
   `toQ_hom` and `cone_q8_hom` are the homomorphism, `toQ_injective` and `q8_factor` the bijection
   onto `{g | aa g = 0}`, `cone_lift_reads` and `lift_compatible` the same map read off
@@ -47,7 +47,7 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
 * `Bridges.MemoryHolonomy`. For two traceless involutions with `g ≠ 1`, the port map of
   the product `AB` has holonomy matrix `AB`, the loop of the two ports acts as that
   product, and `𝓘 = 2 + tr(AB)` (`memory_is_holonomy`).
-  Next: that holonomy at the lifts of the cone's `i` and `j`.
+  Next: that holonomy at the lifts of `i` and `j` on the boundary.
 * `Bridges.ConeQuaternionMemory`. The pair of dualities named by `i` and `j` of `G` is their
   word pair `tX`, `tZ`. `loop_is_k`: `tX · tZ = tXZ` and `i j = k` in `G`, so the holonomy of the
   loop of the two ports is the word of `k`. `q8_holonomy`: `memory_is_holonomy` there gives
@@ -152,14 +152,20 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
 
 **All `45` pairs of the ten work areas are now joined** (`ConeQuaternionMemory`, `MemorySquareClass`,
 `GramHolonomy`, `ToricGenerators`, `ToricAnyonMemory`, `CharacterWordMap`, `InformationJoins`,
-`ToricSquareHadamard`, together with the earlier Phase 1 joins).
+`ToricSquareHadamard`, together with the earlier Phase 1 joins), and **all `34` derivable rows of
+the forced-or-chosen audit** are proved (`DictionaryForced`, `Games.CHSHDefect`, `TransportScale`,
+`ShadowFunction`, `WilsonChoice`, `ConeFieldTranspose`, `HubThreshold`, `ToricLabellingForced`,
+`MirrorLabellingForced`, `RemainingAuditForced`).
 
 ## Between the invariants and the cited mathematics
-- No theorem identifies an object of `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion
-  ring) with an object of `Obelisk/` without a declared choice. There are 87 Bridges modules, under
-  `core/ObeliskV6/Bridges/` and `ObeliskV6/Bridges/`; 19 of them import both an invariants module
-  (`Obelisk.*`) and a sandwich module (`ObeliskV6.*` outside Bridges). So the join layer is thinner
-  than its size suggests: most Bridges modules are sandwich-side mathematics. The joins work under
+- Across the two live packages (`667+` live modules on the single connected spine of
+  `Obelisk.Primitives`, with `0` disconnected islands), no theorem identifies an object of
+  `ObeliskV6/` (a cocycle, a Lagrangian subgroup, a fusion ring) with an object of `Obelisk/`
+  without a declared choice. In `ObeliskV6.Bridges`, under `core/ObeliskV6/Bridges/` (`226+`
+  modules, every one stating its choice or forcing in its header), `28` modules directly import
+  both an invariants module (`Obelisk.*`) and a sandwich module (`ObeliskV6.*` outside `Bridges`),
+  and `159+` modules transitively join `Obelisk.*` to the sandwich layers (`Sums` through `Cited`).
+  The joins work under
   stated choices or cited hypotheses, for example `Bridges.Meridian` (a grid of levels on one
   meridian), `Bridges.CellKernel` (missing squares on that grid), `Bridges.Exchange` (a labelling of
   grid points by `ℤ/n ⊕ ℤ/n`), `Bridges.IsingExchange` (taking `Cited.ENO.GradeOneClass`), and
@@ -303,11 +309,11 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   mirrors is `x ↦ 2 τ(x) e − x` on the law, and an element times its image is `q(x) e`
   (`pairRotation_ising_eq_conj`, `mul_pairRotation_ising`). It exchanges the projectors onto the
   two fusion channels `1` and `ψ` (`pairRotation_ising_chanOne`, `pairRotation_ising_chanPsi`).
-  On the points of the primitives it is the relabelling of `θ` that sends each meridian to the
+  On the points of the invariants it is the relabelling of `θ` that sends each meridian to the
   opposite one (`pairRotation_ising_relabel`; `θ ↦ θ + π` on the circle,
   `pairRotation_ising_circle`), and it fixes exactly the points with `r = 0`
   (`pairRotation_ising_fixed_meridianField`). So the recoupling of the Ising line supplies a
-  relabelling of meridians, which the primitives alone do not single out (`Obelisk.Symmetry`).
+  relabelling of meridians, which the invariants alone do not single out (`Obelisk.Symmetry`).
   Compared in the module header, not in a theorem: on one meridian it is `(x, y) ↦ (x, −y)`, the
   formula of `sy` in `Readings.MeridianSymmetry`, whose subgroup is not normal there.
   **Next:** a class on the sandwich side for this two-element group going once round the axis;
@@ -471,7 +477,7 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   kernels at `−9/10` violate it); checking `Aᵢ` and `Aᵢ ± Aⱼ` for two spectral values (`m²`
   directions) makes the span a spin factor, and the differences are needed; without sufficiency
   the parallelogram defect is `4Δ` and vanishes exactly under sufficiency
-  (`Forms.ResponseSufficiency`). The two fields fold into the cone: `det(uvᵀ + vuᵀ) = −[u v]²`,
+  (`Forms.ResponseSufficiency`). The two fields fold into the closed region `C`: `det(uvᵀ + vuᵀ) = −[u v]²`,
   real pairs to the exterior, conjugate pairs to the interior, coincident pairs to the boundary
   (`Bridges.FoldCone`). Done: the information reading of `Δ`
   (`Analysis.Information.HiddenVariation`). **Next:** the rest of the sweep's items in order.
@@ -782,7 +788,7 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
   Boundary symmetry (`Analysis.Substrate.BoundarySymmetry`): `gauge_eq_const_mul_norm` and
   `exists_quadraticLaw_of_transitive_isometries`. Let `N` be a gauge on a real inner product
   space `V` and let linear maps that preserve the norm act transitively on `{N = 1}`, the
-  boundary rays of the cone `{a ≥ N(u)}` in `ℝ × V`. Then `N` is a constant multiple of the
+  boundary rays of the epigraph `{a ≥ N(u)}` in `ℝ × V`. Then `N` is a constant multiple of the
   norm, and the planewise square map `(a, u) ↦ (a² + N(u)², 2a u)` is the square of a
   `QuadraticLaw`. That file takes two added hypotheses, neither from
   `Obelisk/Primitives.lean`: the symmetry, and that it preserves an inner product.
@@ -805,7 +811,7 @@ Measured at `3849148`: 11,015 declarations, 111 formal joins, 14 of 45 area pair
 
 - **Tunnelling and transport: transmits or tunnels is the stratum of the holonomy.** Proved:
   `Analysis.Tunnelling` (`stepForm_det`: band, band edge and gap are the definite, degenerate and
-  indefinite strata of the step's own form; `barrierForm_remainder`: the band edge is the cone of
+  indefinite strata of the step's own form; `barrierForm_remainder`: the band edge is the null locus of
   `ρ − hω`; `transmission`, `refl_ratio`, `gap_law`, `edge_law`, `interior_bounded`: one Chebyshev
   law `R/T = V²U_{N−1}(tr M/2)²/(4s²)`; `gap_distance_rate`, `gap_rate`: `η_N/N → 2κ`;
   `neg_log_bounds`: `η − 2 log 2 < −log T < η`); `Analysis.TunnellingHolonomy`
@@ -1297,6 +1303,13 @@ carry the pair up to `𝓘 = 1.189 > 1`. Proved: `k = 3` at `m = 4` exactly
 every `k ≤ m`. Numerical: every local maximisation found (`m = 4, 5, 6, 8, 10, 12`, `k = 3, 4, 5`,
 160–240 starts each) reaches exactly `a_k(m)`. With unequal damping the three-state boundary is
 `𝓘 = 1` at `m = 4, 5, 6`, and the four-state boundary is `𝓘 = 2` at `m = 6`, `b = 0.8a`.
+**Exact bounded four-state case at `m = 6`.** At preparation contrast `1/2` and equal damping
+`a ≥ 0`, the seven short words and all finite words each admit a device with at most four states
+exactly when `3a² ≤ 2` (`Analysis.Memory.FourStateSixty.short_records_iff`, `all_records_iff`).
+The [proof and tables](research/record-cutoffs/four_state_sixty.md) cover singular preparations
+and arbitrary response polygons. Both rotation directions bound the angle to a supporting normal.
+Multiplying the reflection tests in reverse cyclic order gives the bound without a contact assumption.
+
 Three-state necessity at every angle reduces to a finite statement: CommonMemory's reduction gives
 `P, Q` in the regular triangle with `Gram(P, Q) − Gram(ae₁, be₂)` positive semidefinite, and this
 condition reproduces `a_3(m)` wherever it was tested. Geometric reading: `𝓘 = 4·dist(0, line(ae₁,
@@ -1323,6 +1336,14 @@ side and `1` on the bisector side.
   `φ < π/2` forces `r ≤ 1 / cos φ` (`equal_pair_edge`, bounded above by `CentredPair.threshold φ` on
   `[0, π/3]`, `equal_pair_le_threshold`); and orthogonal vectors of norms `a, b > 0` inside a common
   polar wedge force `1 ≤ 1/(4a²) + 1/(4b²)` (`orthogonal_disj`, `orthogonal_disj_four_le`).
+- Proved (all-`k` corner-cap angular bound and global Fejes Tóth `m`-gon containment necessity,
+  `Analysis.Memory.ContractedKGon`): for every `k ≥ 3` (`c = cos(π/k)`, `s = sin(π/k)`), two points
+  of norms `a, b ∈ (c, 1]` in unit-circle vertex caps separated across `disk(c)` satisfy the
+  all-`k` chord/corner disjunction (`kgon_cap_pair_disjunction`) and angular bound
+  `α + β ≤ max(φ, 2π/k − φ)` (`kgon_angular_bound`), forcing
+  `a cos(max(π/m, π/k − π/m)) ≤ cos(π/k)` at `a = b`, `φ = 2π/m` (`kgon_necessity_bound`); and any
+  regular or irregular unit-circle `k`-gon whose supporting chords contain a radius-`a` regular
+  `m`-gon satisfies `a cos(π/m) ≤ cos(π/k)` (`convex_kgon_contains_mgon_bound`).
 - next: L2 at the bisector placement (shift 1). Vertex `ℓ`'s two images land on the two edges
   meeting at vertex `c + 1 − ℓ`, and `ℓ ↔ c + 1 − ℓ` is an involution. A at edge `i` and B at edge
   `i + 1` involve the same vertex `v_{c−i}`. With `μ_i = p_{i+1}/p_i` and `λ_j = v_{j+1}/v_j`, each
@@ -1699,7 +1720,7 @@ Proved:
   `eta_rescale`, rescaling it by `c` divides `η` by `c²`, and `eta_onto`, every `η > 0` occurs.
   `η = ¼` exactly when one cell has area `4 log 2` Planck areas (`quarter_iff`); this is a comparison,
   not a selection. The first law at `β = 2π` turns a declared `η` into `G`, but does not fix it.
-  What would force `η` is a count fixing how many crossing cells one face of the cone field
+  What would force `η` is a count fixing how many crossing cells one face of the boundary field
   carries in units of the null vacuum's scale, which nothing on main supplies;
   (ii) a link from the crossing count of a cut to the area of a cut of the light cone (a volume or
   clock normalisation that sets the trace); (iii) an entropy whose stationarity under variations of
@@ -1729,7 +1750,7 @@ Proved:
   the null second difference is the Hessian on `k` (`second_diff`); a symmetric form vanishing on
   nine rational null vectors is `c · det` (`null_forces_eta`); so the quadratic solutions are
   exactly `a + b·v + (c/2) det v` (`vacuum_iff`, `quadratic_vacua`; `minkowski_vacuum`,
-  `desitter_vacuum`): six parameters, whose one invariant under the cone's conformal symmetries is
+  `desitter_vacuum`): six parameters, whose one invariant under the null boundary's conformal symmetries is
   the curvature, a multiple of `2ac − η(b, b)`, left free: `Λ`. Classical (Brinkmann 1925). The step
   from Jacobson's `δQ = T dS` to `(k·∂)² f = 4πG T_kk f` for `g = η / f²` is prose, with no
   `Cited` hypothesis. This is the classical vacuum `T_ab = 0`, not T3's quantum vacuum. `focusing`,
@@ -1908,7 +1929,7 @@ Next:
   algorithm); `JointPorts` (`joint_iff_norm`, `pair_differs`: (2,7)_ℚ split, (2,3)_ℚ not);
   `QuaternionSplit` (`split_iff_norm` for every A with A² = d ≠ 0); `CyclotomicCarry`
   (`chi8_decomposition`, `carry_parity`, `phase_carry`); `LagrangianPorts`
-  (`lagrangian_iff_square`, toric5, aniso3); `Bridges.OneForm` (locked primitives as the sign of
+  (`lagrangian_iff_square`, toric5, aniso3); `Bridges.OneForm` (locked invariants as the sign of
   det, `nappe_invisible`, `scale_invisible`, `rat_sample_cell`); `Bridges.CycleHolonomy`
   (`odd_cycle`, `even_cycle`), `Bridges.TriangleSense` (`triangle_sense`).
 - Branch `godel-agents` (for the integration pass): `Bridges.SymmetryDictionary` (`tt_iff_tm1`,
@@ -1990,7 +2011,7 @@ Proved on main: `QuaternionFourClass` (ω = β ∪ a on Q₈ × ℤ/2, nonzero, 
 subgroup; `only_blind` under `SpannedBy3`), `QuaternionBoundaries` / `QuaternionSETBoundaries`
 (boundary pairs no abelian probe separates; ω glues the (H, ψ) pair, not the toric-code pair, which
 S³/Q₈ # S³/Q₈ separates), `QuaternionDomainWall` (`forced_twist`, `forced_zero`: ω is forced by its
-nappe-wall reduction β), `QuaternionFieldAnomaly` (β = ((2,t) + (2,2)) ∪ [2] over 𝔽₁₁(t)),
+nappe-boundary reduction β), `QuaternionFieldAnomaly` (β = ((2,t) + (2,2)) ∪ [2] over 𝔽₁₁(t)),
 `QuaternionPartitionFunction` (Z(S¹ × S³/Q₈) = 16 with ω against 40 untwisted:
 `twisted_ne_untwisted`), `QuaternionStateSpace` (`kept_iff_abelian`: ω keeps exactly the 16 abelian
 flat connections, removes the 24 with image Q₈), `NappeChoice` (`nappe_is_factor`,
@@ -2029,11 +2050,11 @@ compared there).
   `swap_partition.py`: the even order-4 classes 6 → 0); the full kernel of H⁴(Gt) → H⁴(G₊) is not
   computed, so Z = 19 is proved only on the explicit span.
 
-## Held back from the final pass (11 Dec): fixed on branch `repair4`, not landed
+## Repaired and landed from branch `repair4` (11 Dec): guarded on `main`
 
-`Analysis.Junction.QuaternionMarks` and `Analysis.Projective.{CrossRatio, Incidence, SharedPort}` each
-compile on their own on branch `repair4`, using only the three standard axioms. **Next:** land the four
-with `python3 -m tools.obelisk land`, then push.
+`Analysis.Junction.QuaternionMarks` and `Analysis.Projective.{CrossRatio, Incidence, SharedPort}` are
+now landed and guarded on `main` (`Guardrails/ObeliskV6/Analysis/`), kernel-checked using only the
+three standard axioms.
 - QuaternionMarks: the old lemma `involutions` ("p is the only involution of the junction group") was
   false; `decide` refutes it. The junction group has seven involutions. The replacement
   `q8_central_involution` is a kernel check over all 32³ triples: a copy of Q₈ in the junction group has no
@@ -2042,30 +2063,20 @@ with `python3 -m tools.obelisk land`, then push.
   steps that were already finished are trimmed, and `moebius_sub` uses `div_sub_div`.
 - SharedPort: proof steps that were already finished are trimmed.
 
-## Referee corrections pending
+## Referee corrections applied
 
-Module headers or commit messages that claim more than the Lean proves. Each is a doc-comment fix;
-the theorems stand. (The corrections to `ExteriorCover`, `BranchCharacters`, `TunnellingHolonomy`
-and `CentralRank` are already made.)
-- `TwoPortGluing`: "gluing along two ports creates exactly one bit" holds by definition (`opRatio`
-  and `specRatio` are defined, not derived), and `dual_selfdual_iff`, `balanced_iff` are empty over
-  ℚ. Say "gluing at `m` vertices adds `m − 1` cycles"; state the iffs over ℝ with `c = √2 − 1`, or
-  drop them.
-- `PortTransport` header: a loop of cells is flat iff the triple number vanishes for three cells
-  only; longer loops carry curvature (`square_trace`, `square_flat_iff`).
-- `QuaternionClass` header: uniqueness, "no untwisted class" and "the cycle is the fundamental class
-  of `S³/Q₈`" are computed outside Lean; mark them so.
-- `PortRecords`: "for every fixed run", not "adaptive settings"; "only channel" is the hypothesis of
-  `port_choice`, not its conclusion.
-- `SignedCycle`: credit Fritz 2010 (temporal CHSH) and Budroni–Emary 2014 (Leggett–Garg `3/2`) for
-  the sequential reading.
-- `EntanglementEquilibrium`: `N` is a continuous variation; `MaxVacuumEntanglement` is equivalent
-  to the conclusion through `equilibrium_iff`.
-- `RenyiFactor`: the entropy statement is for integer orders `α ≥ 2`.
-- `SuperBimodule`: Lean proves at least four marks; "eight is the least" is prose.
-- `Incompleteness`, `GodelBridge`: not an incompleteness theorem; Robinson's converse is cited.
-- `QuaternionFourClass`: "not Morita equivalent to `2Vect_G`"; `centres_differ` is under
-  Décoppet's conjecture.
+Module-header clarifications completed across `ExteriorCover`, `BranchCharacters`,
+`TunnellingHolonomy`, `CentralRank`, `TwoPortGluing` (`glue_rank` adds `m − 1` cycles and defined
+holonomy ratios split `log 2`, with `c = √2 − 1` over `ℝ` in `TwoPortGluingReal`), `PortTransport`
+(three-cell flatness vs continuous square curvature `square_trace`), `QuaternionClass` (external
+uniqueness and `S³/Q₈` fundamental-class notes marked), `PortRecords` (fixed runs vs adaptive
+protocols, and Markov hypothesis of `port_choice`), `SignedCycle` (Fritz 2010 and Budroni–Emary
+2014 credited for the sequential reading), `EntanglementEquilibrium` (smooth variation `N` and
+equivalence of `MaxVacuumEntanglement` through `equilibrium_iff`), `RenyiFactor` (integer Rényi
+orders `α ≥ 2`), `SuperBimodule` (`four_marks` in Lean vs prose eight-dimension minimality),
+`Incompleteness` and `GodelBridge` (field diagonal theorem vs Gödel, and `RobinsonHard` cited), and
+`QuaternionFourClass` (`2Vect^ω_G` not Morita equivalent to `2Vect_G`, and `centres_differ` under
+Décoppet's conjecture).
 
 ## Cited, taken as a hypothesis
 - `Bridges.IsingExchange.N_sits_at_exchange` takes `Cited.ENO.GradeOneClass`. Not in Lean: the
@@ -2164,7 +2175,7 @@ and `CentralRank` are already made.)
   `certs/divider.json`). Rivals: `Cone3DExactArea` and `MatchedCylinder` are indivisible for both
   readings, `OrderedTableHalfDiagonal` divisible for both, `WeightedTable` indivisible pooled and
   divisible folded. So the indivisibility separates the flat host from the curved and two-rate
-  hosts, not the cone from the cylinder. The fold's fibre `(0,1)` partners escape at rates `4` and
+  hosts, not the grid host from the cylinder. The fold's fibre `(0,1)` partners escape at rates `4` and
   `3` on `Cone3D(n)` for `n = 3..8` (`3` and `5/3` at `n = 2`); every fibre's rates agree on
   `FlatMeridian`.
 - **Proved in Lean core (`Obelisk.Readings.Dynamics.FoldMemory`).** On `Cone3D(n)`, every `n ≥ 3`,
@@ -2453,16 +2464,32 @@ and `CentralRank` are already made.)
     `no_hadamard_ten`, `ten_states_fail`, `holdsFull_ge`, `eleven_least`): eleven classical states
     in `{−1, 0, 1}⁹` hold nine anticommuting dualities at full contrast, ten cannot (no order-10
     Hadamard matrix), and eleven is the least.
-  * Numerical (`~/Developer/obelisk-target/general-theory/nlaw/`): `λ_{n+1}(n)` = `2/3, 1, ≈0.6715,
-    3 − 4√3/3 (attained), ≈0.690, 1` for `n = 2…7`. Open sub-threshold items: whether
-    `3 − 4√3/3` is optimal at `n = 5` with `6` states; whether `λ₅(4) ≈ 0.671532` is the root of
-    its candidate degree-11 polynomial; and whether at the `k = n + 1` optimum every pair of points
-    has equal dot product `−λ`.
+  * Proved (on main): `Analysis.Memory.HadamardRounding`, `Analysis.Memory.FourStatePolygon`,
+    `Analysis.Memory.CommonFaceGram`, `Analysis.Memory.FourStateOperationalBound`: entrywise sign
+    rounding of an `m`-state simplex at contrast `λ ≥ 1 − 1/m²` yields an exact Hadamard matrix;
+    four-state operational word agreement closes at length two (56 entries) and reduces to an
+    invariant ≤4-gon; three hidden states fail outside the disc while four suffice; and quotient
+    orthonormal coordinates satisfy `Gram_q = SᵀS − zzᵀ`.
+  * For five coordinates the sharp six-state contrast is `3 − 4√3/3`.
+    `Analysis.Memory.HadamardSix.holdsAt` verifies the
+    [attaining table](research/record-cutoffs/six_simplex.json) in Lean.
+    The [unrestricted upper bound and equality classification](research/record-cutoffs/six_sharp.md)
+    are a mathematical proof with a [separate exact checker](research/record-cutoffs/six_sharp.py).
+    It covers arbitrary bounded response vectors and all ten preparations. At equality the table
+    is unique up to relabeling states and signed coordinate permutations. Primal and dual rows
+    coincide and distinct vertices have inner product `−λ`. The upper proof is outside the Lean
+    inventory. Earlier arguments cover [cyclic simplexes](research/record-cutoffs/six_simplex.md),
+    [specified weights](research/record-cutoffs/six_weights.md) and
+    [local rigidity](research/record-cutoffs/six_local.md).
+  * Numerical (`~/Developer/obelisk-target/general-theory/nlaw/`) estimates include
+    `λ₅(4) ≈ 0.671532` and `λ₇(6) ≈ 0.690`. Open sub-threshold items include whether
+    `λ₅(4)` is the root of its candidate degree-11 polynomial and whether at the `k = n + 1`
+    optimum every pair of distinct points has equal dot product `−λ` in general.
   * Proved (on main): `Analysis.Memory.NonInvertibleCharge` joins `ConeSign.quaternion_lift` to
     `minimal_model_is_toric`. `ρ` (`rho_hom`, `rho_faithful`, `rho_minus`) is the 2-dim irrep of
     `Q₈` over `ℤ[√−1]`; `√−1 · ρ(i, j, k)` are three anticommuting traceless involutions
     (`quantum_dualities`); `ρ` read through the blades of the quaternion lift is a faithful
-    representation of the cone's extension (`blades_are_units`, `cone_rep`, `cone_rep_faithful`).
+    representation of the reflection extension (`blades_are_units`, `cone_rep`, `cone_rep_faithful`).
     The four maps `χₐ(g) = M(a, unit of g)` (`M` the toric braiding) are all the homomorphisms
     `Q₈ → {±1}` (`one_dim_classification`), and are the characters of `G = Q₈ × ⟨nappe⟩` that
     ignore the nappe (`lin_is_boundary_char`). Fusion on characters: `ρ ⊗ ρ = χ₁ + χₑ + χₘ + χ_f`
@@ -2501,7 +2528,7 @@ and `CentralRank` are already made.)
   (`ObeliskV6.Analysis.Memory.CommonMemoryFour`): the axis diamond `(±1, 0), (0, ±1)` carries both
   gates at every `0 ≤ a, b ≤ 1` by endpoint mixtures `(1 ± a)/2`, `(1 ± b)/2`, and holds the
   preparation diamond up to contrast `1`. For `0 < l ≤ 1/2` the least number of states is therefore
-  `3` on the cone and `4` off it (`least_common_memory`, `minimum_off_cone`); at `a = b = 1` this is
+  `3` on the boundary locus and `4` off it (`least_common_memory`, `minimum_off_cone`); at `a = b = 1` this is
   the undamped pair. One and two states cannot hold the diamond at `l ≠ 0`. Not yet in Lean:
   FR 28's relaxed witness with the cross term (`Δ² > 16 𝒜 ℬ 𝒞²`, robust to `ε = λ/375`).
 - **Proved in Mathlib (`ObeliskV6.Analysis.Memory.DesignGap`): BM-010's design gap from two named
@@ -2657,7 +2684,7 @@ and `CentralRank` are already made.)
   `Analysis`. The continuous-time divider of
   `e^{tL}` (not rational): an interval-certified bound.
 
-## Checked forgetting: what a component must remember for an interface, and what ports cost together
+## Checked forgetting: what a component must remember for a boundary contract, and what ports cost together
 
 Lane: the Obelisk language note (`~/Developer/obelisk-target/language/lang.pdf`; write-up
 `EXPLORATION.md` and exact checks `checks.py` beside it). The checker and the
@@ -2668,10 +2695,10 @@ in `checks.py` §1 and in `MemoryKinds`.
   actions may be refused, seen through `view` (output and permissions). `Equiv` is the coarsest
   relation constant on the view and closed under actions (`equiv_coarsest`), with quotient
   `quotient` (`quotient_represents`). `compose_valid`: a faithful replacement is valid in every
-  environment that uses only the interface; `network_valid`: replacing every component of a network
+  environment that uses only the boundary contract; `network_valid`: replacing every component of a network
   with Moore reads (a delay on every cycle) keeps every view; `instant_loop_unsound`: without the
   delay it fails. `bits_mul`, `bits_prod`: bits add. `extension_iff`: the exact break criterion for
-  an extended interface; `shortest_replay`, `stable`: a least separating word, and refinement stops
+  an extended boundary contract; `shortest_replay`, `stable`: a least separating word, and refinement stops
   at the first level that splits nothing. All classical (Myhill–Nerode, bisimulation congruence,
   compositional minimisation, circular assume–guarantee).
 - **Proved** (`ObeliskV6.Bridges.SharedPortMemory`, core): two involutive port transports `A`, `B`
@@ -2876,10 +2903,15 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   the shuffle product of `[γ₁]`, `[γ₂|γ₂]`, `[γ₃|γ₃|γ₃|γ₃]` closed up), and zero on every proper
   subgroup (`vanishes_on_proper`). On six of the seven Klein subgroups `ỹ` is zero as a cochain;
   on the even words `ker(x₁ + x₂ + x₃)` it is `δ((c₁ + 2κ)/4)`, the Bockstein of `LadderFive`'s
-  `c₁`. **Next:** the general bound in Lean, with the polynomial ring
-  `H*((ℤ/2)ⁿ; 𝔽₂) = 𝔽₂[x₁ … xₙ]` and the Bockstein description of `H*(−; ℤ)` as a `Cited`
-  hypothesis (Quillen; Mùi) and the divisibility by the product of all linear forms proved; the
-  same determinant `det[x; x²; …; x^{2ⁿ⁻²}; x^{2ⁿ⁻¹−1}]` is the candidate cocycle for every `n ≥ 3`.
+  `c₁`. **Proved** (`Analysis.LadderBound`, `Analysis.LadderBoundDischarge`): under cited
+  `QuillenPolynomial` (with the rational half `H^{>0}((ℤ/2)ⁿ; ℚ) = 0` proved by averaging in
+  `rational_exact` and `BocksteinExponentTwo ↔ IntegralExponentTwo` in `bocksteinExponentTwo_iff`),
+  every nonzero `ℚ/ℤ` class on `(ℤ/2)ⁿ` vanishing on every proper subgroup has degree `≥ 2ⁿ − 2`
+  (`ladder_bound`, `ladder_bound_bock`), its Bockstein in degree `2ⁿ − 1` is the product `L`
+  of all nonzero linear forms (`ladder_reading`, `Sq¹ det[x; x²; x³] = L` at `n = 3`), and two
+  such classes differ by a coboundary (`ladder_unique`). **Next:** prove
+  `Sq¹ det[x; x²; …; x^{2ⁿ⁻²}; x^{2ⁿ⁻¹−1}] = L` for every `n ≥ 3` and discharge
+  `IntegralExponentTwo` for `m ≥ 2`.
 - **The boundary's own degree-5 class** (`Bridges.LadderBoundaries`). `c₁/2` is carried only by
   the pair of dualities: nonzero on `ℤ/2 × ℤ/2`, zero on each of `⟨X⟩`, `⟨Z⟩`, `⟨XZ⟩`
   (`carried_by_pair`), each trivialised by the zero cochain, with no relative degree-4 datum
@@ -2953,10 +2985,16 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   `{e}, ⟨X⟩, ⟨Z⟩, ⟨XZ⟩` survive (`preimage_status`); every mirror-containing one is obstructed, and the
   mirror boundaries survive only on lifts meeting `N` in a proper subgroup (`lift_table`). Six
   obstructed subgroups have order 4 and are abelian.
-  **Next:** the step from subgroup classes to gapped boundaries, which needs the
-  classification of boundaries of the `D₈` theory by `(H, ψ)` up to conjugacy as a `Cited`
-  hypothesis; then the choices of `ψ` on each line (`H³(ℤ/2; ℚ/ℤ) = ℤ/2`, so possibly two on
-  each).
+  **Proved** (`Bridges.MirrorBoundaryCount`, `Bridges.MirrorConeDefect`): under Décoppet–Yu
+  Lemmas 3.1.4 and 3.4.3 (`MinimalBoundaryClassification`), the `D₈` theory with `π̃` has
+  **14** minimal gapped boundaries `(H, ψ)` across the six anomaly-free subgroup classes
+  (`boundary_count`: `{e}` 1, `⟨X⟩ ~ ⟨Z⟩` 1, `⟨XZ⟩` 2, `⟨m⟩ ~ ⟨XZ·m⟩` 2, `C₄` 2, `⟨XZ, m⟩` 6;
+  23 trivialisations complete via integral `H³` certificates, 9 gluings, loop-sum separation,
+  and `dΩ_g = π − Ad*_g π` mod 1). On the quaternion lift (`Bridges.MirrorConeDefect`), `LadderSurface.chi`
+  equals the `Q₈` commutator sign of `ConeBoundaryGroup.toQ` (`chi_eq_cone_comm`), every odd swap
+  element `u ∈ Gt` conjugates `{±toQ(g)}` to `{±toQ(sw g)}` (`odd_conj_cone_lift`, exchanging the
+  two ordered `π̃` probes while fixing their mod-2 sum on `XZ`), and condensing `H = ⟨X⟩`
+  separates `D □ D = V_[e] ⊞ V_[Z]` by the `X`-commutator sign (`X_boundary_identifies_iff_comm_sign`).
 - **The signed words as a ℤ/2 1-form symmetry's sandwich** (`Bridges.OneFormSandwich`,
   `Cited.OneFormDefects`). Under the stated choice (words = surfaces of the `4+1`d Symmetry TFT, `X`
   electric, `Z` magnetic), `ω` gives the linking `χ` and the quadratic refinement `q(a) = ω(a,a)`
@@ -2993,7 +3031,7 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   four dimensions is conformally invariant, so flat space and a de Sitter patch give the same
   response; scale and curvature are not determined. **Next:** the general wedge-self-adjoint
   `J` with `J² = −1` (the cited reconstruction, in Lean for a family); the response selected by
-  the substrate, not only admitted. On the `SL(2, ℝ)` action: Arbalestrier–Argurio–Galati–Paznokas
+  emergence, not only admitted. On the `SL(2, ℝ)` action: Arbalestrier–Argurio–Galati–Paznokas
   (arXiv:2510.19551 §5.1.1, quoted in `Cited.PointedBraided`) state it on the Symmetry TFT's two bulk
   2-forms; its action on the boundary doublet `(F, H)` used here remains this repository's
   definition (no source found stating it there).
@@ -3049,8 +3087,8 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
 
   **Next:** cite the existence of the diagonal Lagrangian algebra, and the `κ_σ = −1` side
   (`SU(2)₂`).
-- **The coherence sign on the cone** (`Bridges.ConeSign`). On a pair of root lines, conjugation
-  fixes the ordered pair outside the cone (positive discriminant) and exchanges it inside (negative
+- **The coherence sign across the boundary** (`Bridges.ConeSign`). On a pair of root lines, conjugation
+  fixes the ordered pair outside the boundary (positive discriminant) and exchanges it inside (negative
   discriminant). On the ordering line, the sign line of the ordered cover, the inside eigenvalue
   over the outside one is `−1` for both extensions (`ordering_ratio`). At a real diagonal point the
   spin lifts of exchange and conjugation are `e₃e₄`, `e₂e₄`: quaternionic (`quaternion_lift`), with
@@ -3062,7 +3100,7 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   **Next:** cite the Thom isomorphism and the self-intersection formula. With them, the module's
   §5 derivation becomes a theorem: `H³(𝒴, 𝒰; U(1)) ≅ ℤ/2`, the Gysin image of the sign character is
   `(−1)^{a³}`, and the cubic response equals the sign holonomy `(−1)^{∫_Z a}` along the curve where
-  a configuration meets the cone. Then build a finite check of `ℝP³` with a cubic of `−1`.
+  a configuration meets the boundary. Then build a finite check of `ℝP³` with a cubic of `−1`.
 - **The central winding condenses in the mirror double** (`Bridges.WindingCondensate`). On `ℤ/4`,
   each odd `k` gives a form `q = k x²/8` refining the linking form, and the central winding `2` is a
   fermion in each (`central_fermion_all`). In the field and its mirror, `(2, 2)` is a boson
@@ -3082,7 +3120,7 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   `pair_delta`). Quarter-valued tables trivialize the class on subsets (`blind_of_sub`). If every
   commuting triple lies in one of three subgroups, then every abelian subgroup does
   (`in_one_of_three`).
-  * On `Q₈`, the spin lift of the cone's two reflections: `x ∪ x ∪ y / 2` is nonzero in
+  * On `Q₈`, the spin lift of the two meridian reflections: `x ∪ x ∪ y / 2` is nonzero in
     `H³(Q₈; ℚ/ℤ)`, through an eleven-term cycle, and is a coboundary on `⟨i⟩`, `⟨j⟩` and `⟨k⟩`
     (`abelian_blind`, `torus_blind`).
   * On `E = ℤ/4 ⋊ ℤ/4`, which maps onto `Q₈` (`Twisted.toQ_hom`), with the elements of odd
@@ -3097,7 +3135,7 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   (`Analysis.Junction.Compensator`, branch-gaps item 87, FB 44). On the four-junction return space
   `Hom(I_e, D̄ D D̄ D)` (dimension 2), the two endpoint absorptions anticommute
   (`absorb_anticomm`), and no rescaling removes the sign (`absorb_rephase`). The two boundary charge
-  groups together are blind to the channel (`both_boundaries_blind`). The 45° rotation
+  groups together are blind to the channel (`both_boundaries_blind`). The quarter-turn rotation
   `Q = (1 + XZ)/√2` has `Q² = f`, `H Q H = −Q f` (the compensating law `q ↦ q f`), and `X Q X = Q⁻¹`
   (dihedral of order 8). `X Q = H`, and `±H` is the only exchange-invariant symmetric involution
   with channel value 1 (`invariant_detector_unique`). One q-type endpoint cannot carry `T² = P`
@@ -3150,7 +3188,7 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   sign cocycle on the four cosets of `⟨ê, p⟩` (`sign_cocycle`), and a faithful signed-permutation
   representation on eight dimensions (`R_mul`, `R_faithful`) in which `p` is parity (`R_p`) and
   every mark keeps its q-type algebra (`R_gamma`). **Next:** the non-invertible super-bimodule
-  interface (balanced composition, harmonic recoupling, both adjunctions); the no-go for the
+  junction (balanced composition, harmonic recoupling, both adjunctions); the no-go for the
   transfer as an even equivalence 2-cell; the two closure conventions; the even Picard group of
   `Cl₁` (cited, not formalised). The identification of the four marks with the four normal rays
   is not made.
@@ -3262,7 +3300,7 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   cites `QuaternionFieldAnomaly`. `boundary_two_category`, under Faddeev, Witt, Künneth
   (`SpannedBy3`), Décoppet 5.3.9 and his Rem. 5.3.5: the `Q₈`-extension exists; `C` is not Morita
   trivial while every abelian sub-2-category is; the centres differ; `ω` is the unique blind twist
-  and is forced by the nappe-wall reduction. `swap_extends`: the swap preserves `ω` and `ω` extends.
+  and is forced by the nappe-boundary reduction. `swap_extends`: the swap preserves `ω` and `ω` extends.
   `theories_differ`: `Z(S¹ × S³/Q₈)` is `16` with `ω` and `40` without (`QuaternionPartitionFunction`),
   so the theories differ unconditionally; Rem. 5.3.5 is kept only for inequivalence of the centres.
 - **The twist extends over the swap** (`Bridges.OmegaExtension`). `Gt = (Q₈ ⋊ ⟨s⟩) × ⟨nappe⟩`
@@ -3306,7 +3344,7 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   defect up to translation. **Next:** the (d, q) rule for half gauging (Shao, arXiv:2308.00747
   eq. 6.8) as a cited statement; `Bridges.Exchange` joined to the planar code (Φ with Hadamard is
   e–m duality), as an exact certificate at `L = 3`.
-- **Proved** (`Fusion.Rings`): one interface for fusion rings (unit, duality, based, associative,
+- **Proved** (`Fusion.Rings`): one specification for fusion rings (unit, duality, based, associative,
   Frobenius reciprocity, each a Boolean check closed by `decide`), with the shared test rings
   `Vec(ℤ/n)` (`n ≤ 5`), Ising, Fibonacci, `Rep(S₃)`, `TY(ℤ/n)` (`n ≤ 5`) and `TY(ℤ/2 × ℤ/2) =
   Rep(D₄)`. Ising's encodings in `Fusion.Ising` and `Readings.NonInvertibility` are one ring
@@ -3316,10 +3354,21 @@ requests. Nothing here is proved in this repository unless a module is named. Ta
   for every `n` (not case by case); the quantum dimensions as a character of each ring.
 - Bulk from boundary through the enriched centre (arXiv:2606.19137), and the question whether two
   histories with the same boundary shape that a later probe tells apart are the same state.
-- What `Readings.CliffordCube` is for. Its source branch is named `codex/clifford-cone`, but the
-  file states no link to the boundary. It proves that weighted Huang matrices on the n-cube are
-  linear, symmetric, and square to `|v|²·I` (Huang 2019, with all weights 1). A reading on cells
-  is not stated.
+- `Readings.CliffordCube` now carries the explicit operational representation and physical
+  composition hierarchy (`Analysis.Substrate.CliffordCubeMatrix`,
+  `OperationalMatrixRepresentation`, `CliffordSignLaw`, `CliffordSignProjections`,
+  `CliffordChoiSignLaw`, `CliffordWords`, `CliffordMultiplierChannel`, `CliffordQ8FusionJoin`,
+  `CliffordRetentionHierarchy`, `CliffordRetentionRoots`, `CliffordForgettingDefect`,
+  `CliffordForgettingSVD`, `CliffordMemoryBound`, `CliffordNativeOperations`): every
+  finite-dimensional affine reciprocal model embeds into the `D = 2^d` balanced Clifford cube
+  carrier preserving its state cone, valid effects, and all finite adaptive sharp-test histories;
+  first-order-forgetting CPTP transformations `x ↦ Mx` exist iff `‖M‖_* ≤ 1` (with measure-and-prepare
+  attainment in any SVD frame pair and isotropic ceiling `1/d`); degree-`k` uniform retention `p_{d,k}`
+  is attained at `k`-root grid polynomials (`p_{d,1} = 1/d`, `p_{d,2} = (a+b)/(d+ab)`,
+  `p_{d,d-1} = 1 − 1/d`); the physical forgetting defect is `½(((2m+1)C(2m,m))/4^m − 1)`
+  (`m = ⌊d/2⌋`); factorisation through an `m`-dimensional quantum memory forces
+  `log₂ m ≥ (d/2)(1 − h₂((1+p)/2))`; and at `d = 2` the doubled sign projections match the four
+  `Q₈` fusion channels of `ρ̄ ⊗ ρ`, making the fermion word `Y = iXZ` necessary whenever `p > 1/2`.
 - Whether the setpoint matchings of `Readings.SetpointPairing` and the fusion channels of
   `Readings.NonInvertibility` can live in one model. A hand argument says not with depths as
   labels: `P` needs `ℓ c = dual (ℓ a)`, `Q` needs `ℓ d = dual (ℓ a)`, and `c ≠ d`. With one label
@@ -3428,7 +3477,7 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
   Gauss–Radau, *cited*): one reciprocal port with a zero atom is reproduced by a positive chain
   of `⌈k/2⌉ + 1` nodes (equal heat reads) or `k + 1` (any `k` linear reads). Lean core:
   `Readings.Ceiling`. A block chain (block Lanczos, hand proof) also covers different send and
-  read sites, so those separate the cone host only from a restricted rival class.
+  read sites, so those separate the grid host only from a restricted rival class.
 - Two-site cell (*computed*): drive one setpoint, read the other; some cells have non-real
   transfer zeros on every connected host (`−4.382 ± 0.519i`, `−1.019 ± 0.303i` on `Cone3D(4)`,
   pads 1→2). Positive chains and trees with point pads have only real zeros. Flat sheets share
@@ -3456,11 +3505,11 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
 - Did not survive in v5: `α` as a cone effect; the counts 19/71/271 as a fingerprint; the
   scan-line kernel as an effect of the point `A`; the sealed cylinder as a rival.
 - Write, reset, return (*exact at stated size*): the unwritten cells 12 and 34 read opposite
-  preferences on the cone host; held-out prediction of a fifteenth write; the native bulk cap (0 against
+  preferences on the grid host; held-out prediction of a fifteenth write; the native bulk cap (0 against
   ≥ 1/3888) is erased by every instantaneous endpoint-port host. The four-bin opposite signs
   vanish at 8, 16, 32 bins.
 - v3's one sealed matched-rival memory test (`hysteretic_relation`) failed: Kalman and echo-state
-  rivals won 5 of 5. v3's `gradient_budget_probe` predicts exponent 1 on the cone host, 0 on the
+  rivals won 5 of 5. v3's `gradient_budget_probe` predicts exponent 1 on the grid host, 0 on the
   cylinder: not pre-registered.
 - v5's decision menu (items 1–23: contact, clock, isotropy, `A`, top face, body, direction on Γ,
   continuation past `A`, zero weight, measures, instruments, the comparison rule, nonlinear or
@@ -3469,9 +3518,9 @@ v5's: *proved on paper*, *computed* (arena hosts or continuum, replays in obelis
 - Unmerged v5 branches (results pending ratification in v5; all on GitHub in obelisk-v5):
   - `codex/return-identification`: a four-pad rival matches every isolated two-pad sweep but
     moves the joint current contrast from −1/3 to −2/5 (the missing reading is a mutual
-    conductance); a signed four-bin pairing contrast on the boundary, strictly positive on the cone host under
+    conductance); a signed four-bin pairing contrast on the boundary, strictly positive on the grid host under
     the homogeneous normal-dipole law and zero at leading order for flat sheets and cylinders with
-    remote grounded outer faces; the opening of the cone host from two pads on the boundary; one empty-pad calibration fixes
+    remote grounded outer faces; the opening of the grid host from two pads on the boundary; one empty-pad calibration fixes
     a uniform contact stiffness. The blind trial's coarse-to-fine forecasts failed.
   - `codex/capacity-blind-run`: blinded capacity dry run at four bins; settling qualification
     caught both slow-ballast controls; both cone hosts exceeded the connected interval.
@@ -3625,7 +3674,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   Gaussian conditioning (46 checks, largest gap `5.4e−10`).
 - Oxford battery inverse (`lab/battery_inverse`): six voltage readings, five unseen cells, 150
   discharges. Field ensemble RMSE 9.71 mAh against 13.82 conventional; cell-level sign-flip
-  `p = 0.19`. The gain follows the charge-based representation; removing the cone overlap term
+  `p = 0.19`. The gain follows the charge-based representation; removing the cell-overlap term
   moved 9.71 to 10.28, and a conventional solver given the same constraints reproduced the field.
 - IANA time-zone replay (`lab/alpha_research`): v2's cone-certificate procedure tied an
   ordinary interval reconciler (6,589 range calls each). The remaining headroom over a simple
@@ -3657,7 +3706,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   `(r² − D²)/4` is its mirror partner's determinant.
 - The one-bit setpoint ledger: returned + lost + mixedness = 1 bit (rests on the chart).
 - The native lobe profile (two peaks at the two setpoints); it fills only `r ≤ 2(1 − h)`.
-- The square-root bridge `B = Q√G` for contact and clock (v3 `PolarBridge.lean`).
+- The square-root join `B = Q√G` for contact and clock (v3 `PolarBridge.lean`).
 - The extension at `A` with one real parameter `α`: no bounded internal term changes `α`;
   rescaling toward `A` acts as `α ↦ α/c`. Every interior and boundary point carries the same family, so
   `A` is not special in having it, and a finite `α` is not a heat law in the declared volume.
@@ -3912,7 +3961,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
   `t ≥ √(x² + y² + (|z| + |w|)²)` (`engine/emergence/check.py`, `cert_shared_ports`). What holds
   instead is item 70 of the sweep: one bit on every pair, with the seed's two sectors, forces all
   pairs to anticommute (Information lane).
-- **Winding as a property of the substrate.** The integer winding and the infinite
+- **Winding from the invariants alone.** The integer winding and the infinite
   deformation module found on the real projective space of traceless matrices come from
   projectivisation, which identifies `A` with `−A` at `t = 0`; the cylinder of positive amplitudes
   keeps them apart, and on positive rays the winding and the module disappear. Witness: the
@@ -3925,7 +3974,7 @@ were found in Codex's session memory (obelisk-v5 `archive/mac-agent-folders-2026
 - **The common-memory normal-cone bound at other angles.** The edge-normal argument that gives
   BM-004's `a⁻² + b⁻² ≥ 4` (normals of a centred triangle in the unit disk avoid two cones of
   half-angle `arccos(1/(2|p|))` around the held points) does not give the three-state bound at
-  other angles. Witness: reflections at axes `0` and `π/6` (holonomy `R(π/3)`), `a = b`. The cone
+  other angles. Witness: reflections at axes `0` and `π/6` (holonomy `R(π/3)`), `a = b`. The sector
   argument still allows `a` up to `1`, but the true three-state bound is `a = 1/√3`
   (`𝓘 = 3a² = 1`). At `g = 0` the two cone conditions happen to coincide. What holds: sufficiency
   at every angle, `Analysis.Information.MemoryPolygon`. Necessity at a general angle needs the
@@ -3977,7 +4026,7 @@ came from are in `research/thinkers-2026-12-10/`.
 - **A finite Lagrangian as the Bisognano–Wichmann vacuum.** No stabiliser state is the thermal
   vacuum at `β = 2π`. Every reduced state of a stabiliser state is flat on its support. A thermal
   state at finite nonzero `β` with a non-constant modular Hamiltonian is not flat. What is true: the
-  finite sandwich selects a topological wall with `β = 0` (`VacuumWords`). The `2π` has to come from
+  finite sandwich selects a gapped boundary condition with `β = 0` (`VacuumWords`). The `2π` has to come from
   the positive generator (`FiniteWedge.bw_iff`, `NullEnergy`).
 - **The 2π from antilinear or order data.** The antilinear half fixes nothing. `J = swap ∘ K`
   satisfies `J² = 1`, `Jψ_p = ψ_p` and `JΔJ = Δ⁻¹` for every Schmidt odds `p`, so `J` and the
@@ -4049,7 +4098,7 @@ came from are in `research/thinkers-2026-12-10/`.
   - Schreiber's level 2 does not select the Obelisk sign; level 1 already reduces to `D₈`.
   - Fields' web weights are not Gram weights.
   - RAF percolation thresholds do not transfer to `3r² ≤ 1`.
-  - The cone–cocone diagrams of Fields, Friston and Levin are categorical cones. They share
+  - Categorical cone–cocone diagrams of Fields, Friston and Levin are limit diagrams. They share
     Obelisk's word, not its object.
 
 - **The class of two as structural.** Witness: in 𝔽₁₁, −2 = 3², so [2] = [−1]
@@ -4071,7 +4120,7 @@ came from are in `research/thinkers-2026-12-10/`.
   `32`, exactly at the harmonic quadruple. **How the two notions differ:** Finster's causal classes
   are relations between two points and there are no lightlike pairs here; the border between his
   timelike and spacelike separation is `q([A, B]) = 0`, the derivation's shared-port relation, not
-  the cone's boundary (`det X = 0`), whose forms are points of `F`. **Next:** the causal action
+  the null boundary (`det X = 0`), whose forms are points of `F`. **Next:** the causal action
   principle itself (minimising over measures) on finitely many ports; the `n = 1` complex case.
 - Divisibility of 2×2 symmetric stochastic maps (now proved, `Dynamics.Divisible.sym2_divides_iff`);
   for a non-invertible fold, decide divisibility by linear programming,
@@ -4126,7 +4175,18 @@ came from are in `research/thinkers-2026-12-10/`.
   (`loops_table`), the normalised overlap squared is `1/d²` (`overlapSq_eq`), and the constant
   of the channel-sign law is `2/d² − 1` (`gramC_eq`), the same `twoChanC` of
   `PairingClifford` (`Analysis.Substrate.PairingGramJoin`, `twoChan_anticomm_loops`). On three
-  cells the Gram determinant is `d⁵(d − 1)⁴(d + 1)⁴(d² − 2)` (`gram_three_det`). What the two
+  cells the Gram determinant is `d⁵(d − 1)⁴(d + 1)⁴(d² − 2)` (`gram_three_det`).
+  **Proved at all sizes (`d = √2`)** (`Readings.Pairing.PairingIsing*`,
+  `Bridges.PairingIsingGram`, `PairingIsingRank`, `PairingIsingSectorJoin`,
+  `PairingPlanarCompleteness`, `PairingIsingBraid`, `PairingJonesMemory`,
+  `Analysis.Substrate.PairingIsingRealJoin`, `PairingBraid`): the `A₃` path vectors satisfy
+  `⟨E_m(p), E_m(q)⟩ = δ^{loops(p,q)}` (`δ² = 2`) for every valid non-crossing pair on `2m`
+  endpoints, making the real `√2` loop Gram matrix positive semidefinite of exact rank `2^(m−1)`
+  with radical `ker E_m`; the three charge sectors `1, σ, ψ` compose across all planar cup-cap
+  diagrams with kernel generated by the three-strand Jones–Wenzl projector `f₃`; Kauffman
+  bracket crossings satisfy the braid and `8`-th root relations over `ℚ[ζ₁₆]`; and under
+  `Cited.JonesIndex` all-size loop-Gram positivity restricts `I = 4/d²` to
+  `(0, 1] ∪ {sec²(π/k) : k ≥ 4}` (`I = 2` at Ising). What the two
   readings still say differently: on the first, pairing information needs no non-invertible
   label (`Readings.Counterexamples`, `Readings.SetpointPairing`); on the second, it needs one
   (`Readings.NonInvertibility`).
@@ -4142,3 +4202,20 @@ came from are in `research/thinkers-2026-12-10/`.
   measure: geometry, or totals?
 - Boundary roughness; an interior that is topological and an exterior with emergent dynamics: no
   statement here.
+
+## Post-drain reconciliation (11 Dec 2026)
+
+**Landed on `main` since the unified audit (guarded and checked under standard axioms):**
+- **All-size Ising pairing & operational joins:** `PairingIsingGram`, `PairingIsingRank`, `PairingPlanarCompleteness`, `PairingIsingBraid`, `PairingSelection` ($1 < d < \varphi$ vs $d = 3/2$), `PairingIsingRealJoin`, `PairingAdaptiveProtocol`.
+- **Gapped boundaries, dictionary & ladder tower:** `MirrorGappedBoundaries`, `MirrorBoundaryCount`, `MirrorFluxMajoranaJoin`, `QuaternionFieldDictionaryJoin` ($\mathbb{F}_{11}(t)$), `LadderExponentTwo`, `LadderQuillen`, `LadderSqOne` ($2^n - 2$ cocycle existence and uniqueness).
+- **Information, Clifford forgetting & multi-region records:** `VonNeumannOneBit`, `PauliAreaLawN`, `OperationalMatrixRepresentation`, `CliffordChoiSignLaw`, `CliffordForgettingSVD`, `CliffordMemoryBound`, `CliffordForgettingDefect`, `EightEndpointJointRecord` ($29 + 35 = 64$), `QuantumMemoryCutCoherence`, `HistoryTelescoping`, plus `research/causal-boundary-rigidity/` (4-qubit carrier bounds, qutrit separation, Petersen obstruction).
+- **Tunnelling, memory ladder & Krylov PBH:** `TunnellingComplex`, `TunnellingHilbert`, `HermitianHilbert` ($\mathbb{H}^3$ isometry, loxodromic screw, $U(4)$ Halmos dilation), `MemoryBisector`, `MemoryShift`, `MemoryExtremal`, `KrylovPBHFive`, `KrylovPBHSix`.
+- **Tooling & engines:** `scripts/wall.py` structural hypothesis/certificate tracking (including inline `BM010PeakValue` and `--audit-external`), `SatBridges`, `dup_helpers.baseline`, `joins --full-coverage`, `gapped_boundaries.py`, `ising_pairing_gram.py`, `four_state_hadamard.py`, `clifford_retention.py`, and `tunnelling_controls.py`.
+
+**Open audit & compositional targets (handed to MacBook Claude Cloud & Codex):**
+1. **General System O normal form:** prove $\forall U, V,\ UV = -VU \implies (U, V) \simeq (Z \otimes I_m, X \otimes I_m)$ and full commutant beyond `SystemOMultiplicity`.
+2. **All-size Pauli spectral entropy:** connect `PauliAreaLawN.lagrangian_cut_entropy_bits` to $S(\operatorname{tr}_B\rho) = (|A| - \dim L_A)\log 2$ with actual partial trace.
+3. **Clifford composition `§§6–7`:** `CliffordChoiEntropy` and `CliffordApproxMemoryBound` scoped explicitly to the constructed multiplier channel $\Lambda_\mu$ (retaining the $U_\pm = (I \pm \Gamma_1\Gamma_2)/\sqrt{2}$ composition counterexample) and full transfer operator.
+4. **Clifford-to-$Q_8$ multiplicity & braiding:** retain the multiplicity-$4$ factor $(\rho \otimes \rho) \otimes I_4$ on the 16D doubled cube and separate character matching from braided topological spin.
+5. **Calibrated holonomy memory quotient:** join infinite orbits to observable distinguishability and enforce $t_i/t_j = \pm 1$ across odd generators $R(t_i)$.
+6. **All-rank Ladder Dickson (`LadderDickson.lean`)** & **Ising horizontal gluing (`PairingHorizontalGluing.lean`)**, plus the **observable-algebra lattice (`CliffordWordAlgebra` → `WiringInformation`)** and **21-module Compositional Descent Track**.

@@ -1,6 +1,6 @@
 # Definitions ledger for the Obelisk v6 lemmas (6 Dec 2026)
 
-**Scope.** The literature terms used in the lemmas. This ledger was compiled by an AI agent on 6 Dec 2026; "I" below is that compiler. "Lemma N" follows the numbering of `lemmas/README.md`, which maps each lemma to its module under `ObeliskV6/`; line numbers such as "Lemma 2:31" refer to the lemma files as they were on 6 Dec, before they moved. Words of the primitives (two fields, boundary, interior, exterior) are defined in `core/Obelisk/Primitives.lean` and are not in this ledger. The terms come from the top-level `README.md`, `lemmas/README.md`, the comment and docstring text of `lemmas/Lemma0.lean`–`Lemma11.lean`, a keyword grep across those files, and the list in the commission.
+**Scope.** The literature terms used in the lemmas. This ledger was compiled by an AI agent on 6 Dec 2026; "I" below is that compiler. "Lemma N" follows the numbering of `lemmas/README.md`, which maps each lemma to its module under `ObeliskV6/`; line numbers such as "Lemma 2:31" refer to the lemma files as they were on 6 Dec, before they moved. Words of the invariants (two fields, boundary, interior, exterior) are defined in `core/Obelisk/Primitives.lean` and are not in this ledger. The terms come from the top-level `README.md`, `lemmas/README.md`, the comment and docstring text of `lemmas/Lemma0.lean`–`Lemma11.lean`, a keyword grep across those files, and the list in the commission.
 
 **Opened, not recalled.** I opened every source quoted below in this session. Quotes are verbatim from the text I extracted. PDF extraction loses typesetting, so subscripts, superscripts and arrows have been put back into plain notation. Where the extraction lost a symbol and I had to reconstruct it, the entry says so.
 
@@ -18,7 +18,9 @@
 | DMNO | Davydov, Müger, Nikshych, Ostrik, "The Witt group of non-degenerate braided fusion categories", arXiv:1009.2117 | v2 (6 Sep 2011, PDF header) | PDF text |
 | ENO | Etingof, Nikshych, Ostrik (appendix by Meir), "Fusion categories and homotopy theory", arXiv:0909.3140 | latest is v2 (API); the ar5iv render was not version-checked | ar5iv |
 | KS | Kapustin, Saulina, "Topological boundary conditions in abelian Chern-Simons theory", arXiv:1008.0654 | v2 (21 Sep 2010, PDF header) | PDF text |
+<!-- vocab: off -->
 | KK | Kitaev, Kong, "Models for gapped boundaries and domain walls", arXiv:1104.5047 | latest is v4 (API); render not checked | ar5iv |
+<!-- vocab: on -->
 | GK | Gaiotto, Kapustin, "Spin TQFTs and fermionic phases of matter", arXiv:1505.05856 | latest is v2 (API); render not checked | ar5iv |
 | GKSW | Gaiotto, Kapustin, Seiberg, Willett, "Generalized Global Symmetries", arXiv:1412.5148 | latest is v2 (API); render not checked | ar5iv |
 | RSS | Roumpedakis, Seifnashri, Shao, "Higher Gauging and Non-invertible Condensation Defects", arXiv:2204.02407 | latest is v3 (API); render not checked | ar5iv |
@@ -88,12 +90,14 @@
 **E. Field theory**
 39. boundary condition of a TQFT; topological / gapped boundary
 40. boundary associator, boundary (Wilson) line
+<!-- vocab: off -->
 41. domain wall
 42. topological defect (line, surface); q-form symmetry
 43. one-form symmetry
 44. 't Hooft anomaly
 45. condensation defect; higher gauging
 46. duality defect / interface
+<!-- vocab: on -->
 47. symmetry TFT (SymTFT)
 48. symmetry boundary vs physical boundary
 49. Dirichlet / Neumann boundary
@@ -478,8 +482,10 @@ KS abstract.
 
 KS §5.3, quoted in Lemma 0 and checked in an earlier review, gives the formula. The constituent definition ("we define a boundary Wilson line W_a with charge a = a₁v₁ + … + a_n v_n as the ordered product of boundary Wilson lines") is KS p. 20.
 
+<!-- vocab: off -->
 ### 41. Domain wall — PARTIAL
 > "We also consider domain walls (or defect lines) between different bulk phases. A domain wall is transparent to bulk excitations if the corresponding unitary tensor categories are Morita equivalent."
+<!-- vocab: on -->
 
 KK abstract.
 
@@ -518,6 +524,7 @@ RSS abstract.
 
 KOZ §5.2, after eq. (5.13). This is the use cited in Lemmas 7 and 11.
 
+<!-- vocab: off -->
 ### 46. Duality defect / interface — PARTIAL
 > "Such defects have been realized physically by half-space gauging in theories with one-form symmetries A[1] for an abelian group A"
 
@@ -528,6 +535,7 @@ BDSY abstract, of "self-duality defects".
 KOZ §5.2.
 
 KOZ §5.1, "Duality interfaces from half-space gauging", is the constructive definition. I read its equations (5.5)–(5.6) earlier this session but did not quote a one-sentence definition.
+<!-- vocab: on -->
 
 ### 47. Symmetry TFT (SymTFT) — SOURCED
 > "Given any symmetry acting on a d-dimensional quantum field theory, there is an associated (d+1)-dimensional topological field theory known as the Symmetry TFT (SymTFT)."
@@ -620,7 +628,9 @@ GKu §3.
 GKu, later section. The authors say the general definition is not yet developed.
 
 ### 57. 3+1D Lagrangian algebra; string condensation — SOURCED (usage)
+<!-- vocab: off -->
 > "We present three Lagrangian algebras in the modular 2-category associated to the 3+1D Z₂ topological order and discuss their physical interpretations, connecting algebras with gapped boundary conditions, and interestingly, maps (braided autoequivalences) exchanging algebras with bulk domain walls."
+<!-- vocab: on -->
 
 ZLZHKT abstract. A formal definition in the body was not quoted.
 

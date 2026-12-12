@@ -140,7 +140,10 @@ import Obelisk.Readings.Pairing.PairingIsingPathRelations
 import Obelisk.Readings.Pairing.PairingIsingScalar
 import Obelisk.Readings.Pairing.PairingIsingCyclotomic
 import Obelisk.Readings.Pairing.PairingIsingPathCupCoordinates
+import Obelisk.Readings.ReadingSpineJoins
 import Obelisk.SquareFoundation
+import Obelisk.Readings.Dynamics.InterfaceComposition
+import Obelisk.GainHolonomy
 -- The core-only layers of ObeliskV6: with them, `import Obelisk` gives the whole core package.
 import ObeliskV6.Sums
 import ObeliskV6.Cocycles.Loop
@@ -339,6 +342,7 @@ import ObeliskV6.Bridges.Information.PortCost
 import ObeliskV6.Bridges.OneForm
 import ObeliskV6.Bridges.QuaternionShaThree
 import ObeliskV6.Bridges.QuaternionFieldAnomaly
+import ObeliskV6.Bridges.QuaternionFieldDictionaryJoin
 import ObeliskV6.Bridges.QuaternionPartitionFunction
 import ObeliskV6.Bridges.SwapExtension
 import ObeliskV6.Bridges.OmegaExtension
@@ -447,3 +451,14 @@ import ObeliskV6.Bridges.NappeSpinLift
 import ObeliskV6.Bridges.SquareFoundationJoin
 import ObeliskV6.Forms.TriangleCapacityRealisation
 import ObeliskV6.Bridges.PairingSelection
+import ObeliskV6.Bridges.MirrorBoundaryCount
+import ObeliskV6.Bridges.MirrorConeDefect
+import ObeliskV6.Bridges.ToricLabellingForced
+import ObeliskV6.Bridges.MirrorLabellingForced
+import ObeliskV6.Bridges.RemainingAuditForced
+import ObeliskV6.Bridges.KramersWannierSeamsN
+import ObeliskV6.Bridges.RelationalCoordinateN
+import ObeliskV6.Bridges.MirrorFluxMajoranaJoin
+import ObeliskV6.Bridges.PairingAdaptiveProtocol
+import ObeliskV6.Bridges.PairingHorizontalGluing
+import ObeliskV6.Bridges.SwapConeBoundaries

@@ -348,6 +348,7 @@ def cert_leak_recovery():
 
 
 if __name__ == "__main__":
+    from clifford_retention import cert_clifford_retention
     cert_chi()
     cert_parity()
     cert_order()
@@ -355,4 +356,5 @@ if __name__ == "__main__":
     cert_area_law()
     cert_vacuum()
     cert_leak_recovery()
+    cert_clifford_retention()
     print("engine/information: ALL PASSED")

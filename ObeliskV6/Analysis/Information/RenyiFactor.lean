@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# One bit at every Rényi order: a fair and private port doubles every state of the sector
+# One bit at every integer Rényi order `α ≥ 2`: a fair and private port doubles every state of the sector
 
 Mathlib. Branch-gaps item 65, at every integer order, and the von Neumann piece of item 70.
 A sector of a port `U` is a projection `P`; the next port `V` has outcome projections `Q`,

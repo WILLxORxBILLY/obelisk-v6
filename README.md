@@ -24,11 +24,11 @@ sandwich and aimed at a fusion 2-category.
 ## What is proved (11 December 2026)
 
 The general theory is written out in [`THEORY.md`](THEORY.md): two axiom systems, one main theorem
-and 90 corollaries, each tagged CLASSICAL (known, credited), JOIN (known pieces, new connection),
+and 102 corollaries, each tagged CLASSICAL (known, credited), JOIN (known pieces, new connection),
 NEW (no source found) or CITED (rests on a cited hypothesis). The headline results, with the tag
 THEORY.md gives them (module names are under `ObeliskV6.`):
 
-- **The cone comes from one quadratic form.** Two anticommuting dualities `X`, `Z`, positivity and
+- **The closed region comes from one quadratic form.** Two anticommuting dualities `X`, `Z`, positivity and
   one comparison with the state `ω` both dualities keep give the remainder `D = ρ − hω`, with
   `4 det D = (1 − h)² − x² − z²`. Every invariant of the locked file is a signature stratum of `D`:
   for `0 ≤ h ≤ 1`, the interior is `D` positive definite, the boundary `D` of rank one, the
@@ -217,7 +217,7 @@ Lean core only, no Mathlib.
     spectator theorems (`NonInvertibility`, `Spectator`); level sets of the permanent near `J`
     (`PermanentLevel`); walk parity for cube and mirror edges (`EdgeParity`, from v5 branch
     `codex/edge-parity`); the first returned arrival (`ReturnedArrival`, from the 5–6 December 2026
-    research folder `obelisk-2031-research-2026-12-05`); weighted Huang matrices on the n-cube (`CliffordCube`, from an uncommitted
+    research folder `obelisk-2031-research-2026-12-05` (literal original folder name)); weighted Huang matrices on the n-cube (`CliffordCube`, from an uncommitted
     Codex worktree `codex/clifford-cone`; no join to the invariants is claimed). v5's vocabulary (`wall`, `sealed`, `45°`) stays in those files as v5's.
   - **New in v6:** the setpoint counterexample in general form (`SetpointPairing`): two admissible
     preparations with the same endpoint record and different pairings, and no label. A concrete
@@ -250,8 +250,8 @@ the data of the sandwich: cocycles that are not coboundaries, Lagrangian subgrou
 groups, the Ising fusion ring, the hexagon equations, and others, each traced to its source. [`lemmas/README.md`](lemmas/README.md) indexes them by lemma number and
 [`lemmas/DEFINITIONS.md`](lemmas/DEFINITIONS.md) quotes a source for each technical term.
 
-**Where the two sides are joined.** The modules under `core/ObeliskV6/Bridges/` (168 modules
-as of `7b6c106`; exact live totals in `WALL.md`) join these layers to the invariants, each by a choice or hypothesis it states, and `ObeliskV6/Analysis/Substrate/` joins them
+**Where the two sides are joined.** The modules under `core/ObeliskV6/Bridges/` (230 modules;
+exact live totals in `WALL.md`) join these layers to the invariants, each by a choice or hypothesis it states, and `ObeliskV6/Analysis/Substrate/` joins them
 to the emergent boundary: the law of the boundary is the operators on the pairing space of the Ising
 line (`PairingSpace`), with the fusion rules and the change of pairing inside it, and the same for
 any line with two fusion channels is under way (`PairingMirrors`). More joins are the main work
@@ -368,7 +368,7 @@ results are listed in `archive/PROVED-archive.md`.
 ```
 [[require]]
 name = "obelisk"
-git = "<the URL of this repository>"
+git = "https://github.com/WILLxORxBILLY/obelisk-v6.git"
 rev = "<a commit>"
 subDir = "core"
 ```
@@ -381,7 +381,7 @@ do not say which package a module is in: `ObeliskV6.Forms.BinaryForm` is `core/O
 
 ```
 export PATH=$HOME/.elan/bin:$PATH
-lake exe cache get      # prebuilt Mathlib, used by ObeliskV6/Analysis/ (162 modules) and the smoke test
+lake exe cache get      # prebuilt Mathlib, used by ObeliskV6/Analysis/ (213 modules) and the smoke test
 (cd core && lake build) # the core package alone: no Mathlib needed
 bash scripts/check.sh   # hash lock, layer order, build of both packages with their guard files, source audit
 ```

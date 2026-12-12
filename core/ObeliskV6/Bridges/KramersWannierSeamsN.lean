@@ -1,13 +1,14 @@
 import ObeliskV6.Bridges.KramersWannierSeams
 
 /-!
-# Join: the Kramers–Wannier defect carries a seam flip to a domain wall on every chain
+# Join: the Kramers–Wannier defect carries a seam flip to a seam-parity flip on every chain
 
-Lean core only. `Bridges.KramersWannierSeams` proves `X_j D = D Z_j Z_{j+1}` on the periodic
-chains of 3 and 4 sites by `decide`. Here it is proved for every number of sites `N`, with the
-same matrices (`Fusion.KramersWannier.D`, `KramersWannierSeams.Xop`, `KramersWannierSeams.ZZop`).
+Lean core only. Choice-free extension of `Bridges.KramersWannierSeams`, which proves
+`X_j D = D Z_j Z_{j+1}` on the periodic chains of 3 and 4 sites by `decide`. Here it is proved for
+every number of sites `N`, with the same matrices (`Fusion.KramersWannier.D`,
+`KramersWannierSeams.Xop`, `KramersWannierSeams.ZZop`).
 
-* `D_flip`: flipping bit `j` of the left state multiplies `D(s', s)` by the domain-wall sign
+* `D_flip`: flipping bit `j` of the left state multiplies `D(s', s)` by the adjacent-pair parity sign
   `(−1)^{s_j ⊕ s_{j+1}}` of the right state. This is the whole content: the exponent
   `Σ_i s'_i (s_i ⊕ s_{i+1})` moves by exactly the `j`-th term.
 * `Xop_mul`, `mul_ZZop`: the two matrix products, entry by entry, on the `2^N` states.

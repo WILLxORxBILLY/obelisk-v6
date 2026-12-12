@@ -378,3 +378,11 @@ Lean core where a statement is a count; Mathlib where it needs logarithms (the \
   \uses{thm:inf-one-bit-clifford}
   $\operatorname{tr} N(\rho)^2 = \tfrac12\operatorname{tr}\rho^2 + \tfrac12\operatorname{tr}(V\rho V\rho)$, and for $\rho = B^\top B$ the last term is $\tfrac12\operatorname{tr}(BVB^\top)^2 \ge 0$. For $\rho$ on the sector and faithful there, one bit of collision entropy is exactly $PVP = 0$.
 \end{theorem}
+
+\begin{theorem}[Real von Neumann one-bit, Pauli stabilizer reduction, Clifford SVD forgetting, and cut coherence]
+  \label{thm:inf-vn-clifford-coherence}
+  \lean{ObeliskV6.Analysis.Information.VonNeumannOneBit.vonNeumann_one_bit, ObeliskV6.Analysis.Information.VonNeumannOneBit.vonNeumann_one_bit_faithful_iff, ObeliskV6.Analysis.Information.PauliAreaLawN.lagrangian_cut_entropy_bits, Obelisk.Substrate.Operational.AffineReciprocalModel.capstone_prepare_mem_cone, Obelisk.Substrate.CliffordSign.rawChoi_eq_amplify, Obelisk.Substrate.CliffordSign.forgetting_defect_traceNorm, Obelisk.Substrate.CliffordSign.quantum_memory_bound_opNorm, ObeliskV6.Analysis.Information.QuantumMemoryCutCoherence.physical_memory_dim_ge_sum_blocks, ObeliskV6.Analysis.Information.HistoryTelescoping.same_summary_trace_dist_le}
+  \leanok
+  \uses{thm:inf-faithful-one-bit}
+  Over real matrices, Lüders update at $\eta = \tfrac12$ achieves one bit of von Neumann entropy on faithful sector states iff $PVP = 0$. All-size signed Pauli stabilizers satisfy `lagrangian_cut_entropy_bits`. Balanced operational data yield matrix carriers whose Clifford CPTP transfers obey the sign-cube law, SVD trace-norm forgetting bounds, and memory lower bounds, while eight-endpoint records ($29 + 35 = 64$), cut-coherence block dimension bounds, and finite-history telescoping govern multi-region records.
+\end{theorem}

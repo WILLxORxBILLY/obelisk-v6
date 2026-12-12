@@ -44,6 +44,9 @@ from `β`. The choices left are naming the nappe as a group factor (`Bridges.Nap
 dictionary `x ↔ [t]`, `y ↔ [2]`. Exchanging the dictionary is the automorphism `i ↔ j` of `Q₈`; by
 `Bridges.DictionaryForced`, the forced sign homomorphism on `k[√(−det), √(−1)]` is `y ↔ [−1]`, and
 the name `y ↔ [2]` is that same homomorphism only when `−1 = 2 s²` (which does not occur over `ℚ`).
+Over `𝔽₁₁` and every characteristic-`11` field extension including `k = 𝔽₁₁(t)`, `−1 = 2 · 4²`, so
+`[2] = [−1]` mod squares and `y ↔ [2]` coincides identically with `Bridges.DictionaryForced`'s
+forced `y ↔ [−1]` (`Bridges.QuaternionFieldDictionaryJoin`).
 -/
 namespace ObeliskV6.Bridges.QuaternionFieldAnomaly
 

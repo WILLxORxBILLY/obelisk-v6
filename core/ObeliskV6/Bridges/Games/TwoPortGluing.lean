@@ -1,7 +1,7 @@
 import ObeliskV6.Bridges.Information.CrossRatioOdds
 
 /-!
-# Games — gluing along two ports creates one bit, split between two increments
+# Games — gluing at `m` shared ports adds `m − 1` cycles, and two-port holonomy splits `log 2`
 
 Lean core only. Rational arithmetic.
 
@@ -34,10 +34,11 @@ agree, `ℓ` otherwise) has the law `Q(0) = (1 + c)/2`, `Q(ℓ) = (1 − c)/2`, 
 gluing law (`holo_total`, `holo_diff`). Its Fourier dual on `L = ℤ/2` gives the trivial character
 `P(L⊥) = Q(L)/(2 Q(0)) = 1/(1 + c)` (`dual_orthogonality`). For `0 ≤ c ≤ 1` these are the largest
 weights (`maxima`), so the min-entropies are `H∞(Q) = −log Q(0)` and `H∞(P) = −log P(L⊥)`, and
-* `one_bit`: `Q(0) · P(L⊥) = 1/2`: **`H∞(Q) + H∞(P) = log 2`, one bit, split between the operational
-  increment `log(2/(1 + c))` and the spectral increment `log(1 + c)`.**
-The point where the two increments are equal, `c = √2 − 1` (the self-dual point of `D`), is irrational:
-it is stated over `ℝ` in `ObeliskV6.Analysis.Games.TwoPortGluingReal`.
+* `one_bit`: `Q(0) · P(L⊥) = 1/2`: **`H∞(Q) + H∞(P) = log 2`, split between the defined operational
+  ratio `1/Q(0) = 2/(1 + c)` and spectral ratio `1/P(L⊥) = 1 + c`, whose product is `2` by
+  definition of `holo0` and `dualTriv`.**
+The balance point where the two increments are equal, `c = √2 − 1` (the self-dual point of `D`),
+has no solution over `ℚ` and is stated over `ℝ` in `ObeliskV6.Analysis.Games.TwoPortGluingReal`.
 -/
 
 namespace ObeliskV6.Bridges.Games.TwoPortGluing

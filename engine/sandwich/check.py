@@ -34,4 +34,40 @@ with open(os.path.join(here, "..", "..", "research", "code-boundaries", "four_bl
         cat_ranks[r] = cat_ranks.get(r, 0) + 1
 ok5 = (orb["group_order"] == 6144 and orb["orbits"] == 935 and orb["orbits_by_rank"] == cat_ranks)
 print("engine/sandwich: four-block orbit certificate (stored)", "OK" if ok5 else "FAILED")
-sys.exit(0 if ok and ok4 and ok5 else 1)
+
+from gapped_boundaries import run as run_gb
+stored_gb = json.load(open(os.path.join(here, "certs", "gapped_boundaries.json")))
+fresh_gb = json.loads(json.dumps(run_gb(), sort_keys=True))
+ok_gb = (
+    fresh_gb == stored_gb
+    and fresh_gb["d8"]["subgroups"] == 10
+    and fresh_gb["d8"]["conjugacy_classes"] == 8
+    and fresh_gb["d8"]["anomaly_free_subgroups"] == 8
+    and fresh_gb["d8"]["obstructed_subgroups"] == 2
+    and fresh_gb["d8"]["anomaly_free_conjugacy_classes"] == 6
+    and fresh_gb["d8"]["minimal_boundaries"] == 14
+    and fresh_gb["d8"]["gauge_control"]["minimal_boundaries"] == 14
+    and fresh_gb["d8"]["null_control_pi_zero"]["anomaly_free_subgroups"] == 10
+    and fresh_gb["gt"]["subgroups"] == 54
+    and fresh_gb["gt"]["unobstructed_subgroups"] == 37
+    and fresh_gb["gt"]["obstructed_subgroups"] == 17
+    and fresh_gb["gt"]["null_control_omega_zero_unobstructed"] == 54
+)
+print("engine/sandwich: gapped-boundaries certificate", "OK" if ok_gb else "FAILED")
+
+from ising_pairing_gram import run as run_ipg
+stored_ipg = json.load(open(os.path.join(here, "certs", "ising_pairing_gram.json")))
+fresh_ipg = json.loads(json.dumps(run_ipg(), sort_keys=True))
+ok_ipg = (
+    fresh_ipg == stored_ipg
+    and [fresh_ipg["gram_ising"][str(m)]["rank"] for m in range(1, 6)] == [1, 2, 4, 8, 16]
+    and fresh_ipg["jw3_in_ker_G3"] is True
+    and fresh_ipg["three_halves_witness"]["witness_value"] == "-2475/16"
+    and fresh_ipg["rival_controls"]["d_2"]["rank"] == 14
+    and fresh_ipg["rival_controls"]["d_1"]["rank"] == 1
+    and fresh_ipg["majorana_even8"]["total_basis_rank"] == 64
+    and fresh_ipg["majorana_even8"]["pair_parities_vanish"] is True
+)
+print("engine/sandwich: ising-pairing-gram certificate", "OK" if ok_ipg else "FAILED")
+
+sys.exit(0 if ok and ok4 and ok5 and ok_gb and ok_ipg else 1)

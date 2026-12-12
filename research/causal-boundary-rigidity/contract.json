@@ -1,0 +1,44 @@
+{
+  "claim_id": "CBR-copy-and-diamond",
+  "mathematics": {
+    "assertion_tested": "Enumerate the full-code Pauli frontier and check the small-carrier criterion on all 67 logical spaces for the 2+2 split, check all qutrit decoder matrix units, and reconstruct the diamond state and singleton partial transpose spectra. Enumerate all saturated edge forms on the root-normalized Petersen graph, check all odd cuts, a K3,3 positive control and the augmented routing witness.",
+    "coefficient_domain": "binary symplectic labels, exact rationals and Q(i sqrt(3))",
+    "conventions": "X coordinates occupy the two low bits of each local nibble",
+    "inputs": [
+      "XXXX and ZZZZ code",
+      "eight qutrit Weyl unitaries",
+      "four-qubit normalized code projector"
+    ],
+    "bounds": {
+      "local_Pauli_subspaces": 67,
+      "logical_matrix_units": 64,
+      "diamond_copies": 1,
+      "logical_subspaces": 67,
+      "edge_form_dimension": 6,
+      "Petersen_vertices": 10,
+      "Petersen_edges": 15
+    },
+    "non_claims": [
+      "No enumeration of arbitrary CPTP channels or global minimality across codes"
+    ]
+  },
+  "execution_artifacts": [
+    "research/causal-boundary-rigidity/check.py",
+    "research/causal-boundary-rigidity/petersen.py"
+  ],
+  "software": [
+    {
+      "name": "Python",
+      "version": "3.9.6"
+    },
+    {
+      "name": "SymPy",
+      "version": "1.14.0"
+    }
+  ],
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  }
+}

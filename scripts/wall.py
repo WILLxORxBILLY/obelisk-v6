@@ -84,7 +84,13 @@ EXTERNAL_KIND = {
     "ObeliskV6.Analysis.Information.EquilibriumCited.MaxVacuumEntanglement": "cited",
     "ObeliskV6.Analysis.Information.EquilibriumCited.ModularAtTwoPi": "cited",
     "ObeliskV6.Analysis.Information.EquilibriumCited.PointwiseClausius": "cited",
+    "ObeliskV6.Analysis.LadderBound.BocksteinExponentTwo": "cited",
+    "ObeliskV6.Analysis.LadderBound.QuillenPolynomial": "cited",
+    "ObeliskV6.Analysis.LadderBound.SqOneImage": "cited",
+    "ObeliskV6.Analysis.LadderBoundDischarge.IntegralExponentTwo": "cited",
+    "ObeliskV6.Analysis.LadderBoundDischarge.BocksteinExponentTwoAt": "cited",
     "ObeliskV6.Analysis.Memory.SpiralCited.GeneratorSector": "cited",
+    "ObeliskV6.Bridges.MirrorBoundaryCount.MinimalBoundaryClassification": "cited",
     "ObeliskV6.Forms.GodelBridge.RobinsonHard": "cited",
 }
 
@@ -93,12 +99,24 @@ EXTERNAL_PAT = re.compile(
     r"Cited\.[\w.]+"
     r"|Analysis\.Bethe\.NarangPerkins45"
     r"|Analysis\.Information\.EquilibriumCited\.[\w.]+"
+    r"|Analysis\.LadderBound\.(?:BocksteinExponentTwo|QuillenPolynomial|SqOneImage)"
+    r"|Analysis\.LadderBoundDischarge\.(?:IntegralExponentTwo|BocksteinExponentTwoAt)"
     r"|Analysis\.Memory\.SpiralCited\.[\w.]+"
     r"|Analysis\.Memory\.DesignGap\.(?:CentralEnvelope|ExteriorBank)"
     r"|Analysis\.Memory\.ReversibleArchitecture\.GateClassification"
+    r"|Bridges\.MirrorBoundaryCount\.MinimalBoundaryClassification"
     r"|Forms\.GodelBridge\.RobinsonHard"
     r")"
 )
+
+# Unnamed inline certificate hypotheses (e.g. BM-010's peak-value equality `hpeak`).
+INLINE_CERT_PATS = [
+    (
+        re.compile(r"ObeliskV6\.Analysis\.Memory\.BoundaryMemory\.dist\s+\S+\s+\S+\s+\(1\s*/\s*2\)\s*="),
+        "ObeliskV6.Analysis.Memory.DesignGap.BM010PeakValue (inline hpeak)",
+        "certificate",
+    ),
+]
 
 
 def root_order(lib: str):
@@ -150,18 +168,75 @@ def read_file(f: pathlib.Path, layer: str):
     return out
 
 
-def external_hypotheses(statement: str):
-    """External assumptions inside a binder (bracket depth > 0), split by kind:
-    `(cited, conjectures, certificates)`. Plain formal definitions under `Cited.*` are ignored."""
-    depth, at = 0, {}
-    for i, ch in enumerate(statement):
-        at[i] = depth
-        depth += ch in "([{"
-        depth -= ch in ")]}"
-    cited, conj, cert = set(), set(), set()
-    for m in EXTERNAL_PAT.finditer(statement):
-        if at[m.start()] <= 0:
+def _split_top_level(expr: str, sep: str):
+    """Split `expr` on `sep` at bracket depth 0 (skipping `:=` when `sep == ':'`)."""
+    depth, parts, start, i = 0, [], 0, 0
+    while i < len(expr):
+        ch = expr[i]
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth = max(0, depth - 1)
+        elif depth == 0 and expr.startswith(sep, i):
+            if sep == ":" and i + 1 < len(expr) and expr[i + 1] == "=":
+                i += 1
+                continue
+            parts.append(expr[start:i])
+            start = i + len(sep)
+            i = start
             continue
+        i += 1
+    parts.append(expr[start:])
+    return parts
+
+
+def _arrow_antecedents(expr: str):
+    """Collect every antecedent segment to the left of `→` (including inside balanced parens)."""
+    out = []
+    parts = _split_top_level(expr, "→")
+    for p in parts[:-1]:
+        out.append(p)
+    # Recurse into balanced parenthesized subexpressions of the final conclusion only if needed
+    # for nested implications, e.g. `(H → ...)` inside quantifiers.
+    tail = parts[-1]
+    i = 0
+    while i < len(tail):
+        if tail[i] in "([{":
+            open_ch = tail[i]
+            close_ch = {"(": ")", "[": "]", "{": "}"}[open_ch]
+            depth, j = 1, i + 1
+            while j < len(tail) and depth > 0:
+                if tail[j] == open_ch:
+                    depth += 1
+                elif tail[j] == close_ch:
+                    depth -= 1
+                j += 1
+            inner = tail[i + 1 : j - 1]
+            if "→" in inner:
+                out.extend(_arrow_antecedents(inner))
+            i = j
+        else:
+            i += 1
+    return out
+
+
+def hypothesis_segments(statement: str) -> str:
+    """Return the structural hypothesis text (binders before top-level `:` plus `→` antecedents)."""
+    colon_parts = _split_top_level(statement, ":")
+    if len(colon_parts) < 2:
+        return statement
+    binders = colon_parts[0]
+    ret = ":".join(colon_parts[1:])
+    segs = [binders] + _arrow_antecedents(ret)
+    return "\n".join(segs)
+
+
+def external_hypotheses(statement: str):
+    """External assumptions structurally in hypothesis binders/antecedents, split by kind:
+    `(cited, conjectures, certificates)`. Plain formal definitions under `Cited.*` are ignored."""
+    hyps = hypothesis_segments(statement)
+    cited, conj, cert = set(), set(), set()
+    for m in EXTERNAL_PAT.finditer(hyps):
         sym = m.group(0)
         if sym in FORMAL_DEFS_IN_CITED:
             continue
@@ -172,6 +247,14 @@ def external_hypotheses(statement: str):
             cert.add(sym)
         else:
             cited.add(sym)
+    for pat, label, kind in INLINE_CERT_PATS:
+        if pat.search(hyps):
+            if kind == "conjecture":
+                conj.add(label)
+            elif kind == "certificate":
+                cert.add(label)
+            else:
+                cited.add(label)
     return sorted(cited), sorted(conj), sorted(cert)
 
 
@@ -329,7 +412,58 @@ def render():
     return "\n".join(head) + "".join(body), archive_text, bool(bad)
 
 
+def audit_external():
+    """Diagnostic scan for `def <Name> ... : Prop` in external-assumption modules missing from
+    `FORMAL_DEFS_IN_CITED` or `EXTERNAL_KIND`."""
+    candidates = []
+    for folder in (REPO / "core" / "ObeliskV6" / "Cited",):
+        if folder.is_dir():
+            candidates.extend(sorted(folder.glob("*.lean")))
+    for pat in ("*Cited*.lean", "LadderBound*.lean", "DesignGap.lean",
+                "ReversibleArchitecture.lean", "MirrorBoundaryCount.lean", "GodelBridge.lean"):
+        candidates.extend(sorted((REPO / "core").rglob(pat)))
+        candidates.extend(sorted((REPO / "ObeliskV6").rglob(pat)))
+    seen = set()
+    known = set(FORMAL_DEFS_IN_CITED) | set(EXTERNAL_KIND)
+    missing = []
+    for f in candidates:
+        if f in seen or not f.is_file():
+            continue
+        seen.add(f)
+        rel = f.relative_to(REPO)
+        # derive module prefix from path
+        parts = list(rel.parts)
+        if parts[0] == "core":
+            parts = parts[1:]
+        mod = ".".join(parts[:-1] + [rel.stem])
+        txt = f.read_text()
+        ns_stack = []
+        for line in txt.splitlines():
+            m_ns = re.match(r"^\s*namespace\s+(\S+)", line)
+            if m_ns:
+                ns_stack.append(m_ns.group(1))
+                continue
+            m_end = re.match(r"^\s*end\s+(\S+)", line)
+            if m_end and ns_stack:
+                ns_stack.pop()
+                continue
+            m_def = re.match(r"^\s*(?:noncomputable\s+)?def\s+([A-Za-z0-9_']+).*:\s*Prop\b", line)
+            if m_def:
+                name = m_def.group(1)
+                fq = f"{ns_stack[-1]}.{name}" if ns_stack else f"{mod}.{name}"
+                if not fq.startswith("Obelisk"):
+                    fq = f"{mod}.{name}"
+                if fq not in known:
+                    missing.append((str(rel), fq))
+    print(f"wall --audit-external: scanned {len(seen)} file(s), {len(missing)} unregistered Prop def(s)")
+    for rel, fq in missing:
+        print(f"  {rel}: {fq}")
+    return 0
+
+
 if __name__ == "__main__":
+    if "--audit-external" in sys.argv:
+        sys.exit(audit_external())
     text, archive_text, bad = render()
     files = [(REPO / "WALL.md", text), (REPO / config.ARCHIVE_WALL, archive_text)]
     if "--check" in sys.argv:

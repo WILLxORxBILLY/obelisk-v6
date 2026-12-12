@@ -34,6 +34,7 @@ from .source import strip
 IMPORT = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w.«»]+)", re.M)
 DOCBLOCK = re.compile(r"/-!(.*?)-/", re.S)
 STRUCT_DECL = re.compile(r"^(?:@\[[^\]]*\]\s*)*(?:(?:protected|noncomputable)\s+)*structure\s+([A-Za-z0-9_']+)", re.M)
+HELPER_DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial)\s+)*def\s+(det|tr)\b", re.M)
 CHOICE_RE = re.compile(
     r"\b(stated choices?|choices?|chosen|no choices?|without (?:a )?choice|choice-free|"
     r"forced|forces|forcing|dictionary|settles|recovers?|canonical|identifying|bijects?)\b",
@@ -54,6 +55,7 @@ DRAFT_META_RE = re.compile(
 )
 SANDWICH_LAYERS = {"Sums", "Cocycles", "Forms", "Fusion", "Tables", "Cited"}
 GENERIC_STRUCT_CAP = {"Model": 12, "Datum": 6, "Witness": 6, "Config": 4, "State": 6, "Step": 4}
+CANONICAL_SINGLETON_STRUCTS = {"M2": "ObeliskV6.Forms.HarmonicQuadruple"}
 
 
 def scan(repo=None):
@@ -84,6 +86,7 @@ def scan(repo=None):
     unlabelled_readings = set()
     draft_meta_hits = []
     struct_mods = collections.defaultdict(set)
+    dup_helpers = set()
 
     for m, f in sorted(mod_files.items()):
         raw = f.read_text(encoding="utf-8")
@@ -108,6 +111,8 @@ def scan(repo=None):
             draft_meta_hits.append((m, hit.group(0)))
         for sname in STRUCT_DECL.findall(cleaned):
             struct_mods[sname].add(m)
+        if m.startswith(f"{config.LAYERED_LIB}.Bridges.") and HELPER_DECL.search(cleaned):
+            dup_helpers.add(m)
 
     memo = {}
     def anc(m):
@@ -144,7 +149,7 @@ def scan(repo=None):
     islands = sorted(all_mods - main_comp)
     return (all_mods, main_comp, islands, sorted(ungrounded_bridges),
             sorted(unlabelled_bridges), struct_mods, memo,
-            sorted(unlabelled_readings), draft_meta_hits)
+            sorted(unlabelled_readings), draft_meta_hits, sorted(dup_helpers))
 
 
 def _read_set(path):
@@ -168,7 +173,7 @@ def _read_counts(path):
 
 def write(repo=None):
     repo = pathlib.Path(repo) if repo else config.REPO
-    all_mods, main_comp, islands, ungrounded, unlabelled, struct_mods, _, _, _ = scan(repo)
+    all_mods, main_comp, islands, ungrounded, unlabelled, struct_mods, _, _, _, dup_helpers = scan(repo)
 
     ib = repo / config.ISLANDS_BASELINE
     ib.parent.mkdir(parents=True, exist_ok=True)
@@ -204,9 +209,18 @@ def write(repo=None):
         encoding="utf-8",
     )
 
+    hb = repo / config.DUP_HELPERS_BASELINE
+    hb.write_text(
+        "# Written by `python3 -m tools.obelisk unify --write`. Shrinking baseline: do not add rows.\n"
+        "# Legacy Bridges modules defining file-local `def det` or `def tr` helpers.\n"
+        + "".join(f"{m}\n" for m in dup_helpers),
+        encoding="utf-8",
+    )
+
     print(f"unify: wrote baselines ({len(main_comp)}/{len(all_mods)} on spine, "
           f"{len(islands)} islands, {len(ungrounded)} single-layer Bridges, "
-          f"{len(unlabelled)} unlabelled Bridges, {len(dups)} multi-module structure names)")
+          f"{len(unlabelled)} unlabelled Bridges, {len(dups)} multi-module structure names, "
+          f"{len(dup_helpers)} local det/tr Bridges)")
     return 0
 
 
@@ -214,13 +228,14 @@ def check_into(repo, bad):
     """Append any violations to `bad`; return summary line."""
     repo = pathlib.Path(repo) if repo else config.REPO
     (all_mods, main_comp, islands, ungrounded, unlabelled,
-     struct_mods, scan_anc, unlabelled_readings, draft_meta_hits) = scan(repo)
+     struct_mods, scan_anc, unlabelled_readings, draft_meta_hits, dup_helpers) = scan(repo)
 
     ibase = _read_set(repo / config.ISLANDS_BASELINE)
     gbase = _read_set(repo / config.BRIDGES_GROUNDING_BASELINE)
     bbase = _read_set(repo / config.BRIDGES_CHOICE_BASELINE)
     dbase = _read_counts(repo / config.DUP_STRUCTS_BASELINE)
-    if ibase is None or gbase is None or bbase is None or dbase is None:
+    hbase = _read_set(repo / config.DUP_HELPERS_BASELINE)
+    if ibase is None or gbase is None or bbase is None or dbase is None or hbase is None:
         bad.append("unify baselines missing under tools/obelisk/data/; "
                    "run `python3 -m tools.obelisk unify --write`")
         return f"unify: {len(main_comp)}/{len(all_mods)} modules on the main spine (baselines missing)"
@@ -252,6 +267,13 @@ def check_into(repo, bad):
                    f"draft text ({phrase!r})")
 
     dup_growth = 0
+    for sname, canon_mod in sorted(CANONICAL_SINGLETON_STRUCTS.items()):
+        mods = struct_mods.get(sname, set())
+        extra = sorted(m for m in mods if m != canon_mod)
+        if extra:
+            dup_growth += 1
+            bad.append(f"structure `{sname}` is locked to `{canon_mod}` alone, "
+                       f"but re-declared in {', '.join(extra)}; import `{canon_mod}` or `LocalAlgebra`")
     for sname, mods in sorted(struct_mods.items()):
         if len(mods) < 2:
             continue
@@ -263,11 +285,18 @@ def check_into(repo, bad):
                        f"{sample}): import the canonical structure or use `abbrev` instead of "
                        f"copying a new nominal `structure`")
 
+    new_dup_helpers = [m for m in dup_helpers if m not in hbase]
+    for m in new_dup_helpers:
+        bad.append(f"{m} ({config.source_of(m)}): Bridges module defines file-local `def det` or "
+                   f"`def tr` (not in dup_helpers.baseline); import `Forms.HarmonicQuadruple` / "
+                   f"`Forms.Traceless` / `Forms.LocalAlgebra` instead")
+
     return (f"unify: {len(main_comp)}/{len(all_mods)} modules on the main spine "
             f"({len(islands)} legacy islands, {len(new_islands)} new; "
             f"{len(new_ungrounded)} single-layer new Bridges; "
             f"{len(new_unlabelled)} unlabelled new Bridges; "
-            f"{dup_growth} duplicate-structure regressions)")
+            f"{dup_growth} duplicate-structure regressions; "
+            f"{len(new_dup_helpers)} new local det/tr Bridges)")
 
 
 def check(repo=None):

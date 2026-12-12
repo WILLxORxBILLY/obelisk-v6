@@ -1,0 +1,99 @@
+{
+ "d8": {
+  "anomaly_free_conjugacy_classes": 6,
+  "anomaly_free_masks": [
+   1,
+   3,
+   5,
+   9,
+   17,
+   105,
+   129,
+   153
+  ],
+  "anomaly_free_subgroups": 8,
+  "conjugacy_classes": 8,
+  "gauge_control": {
+   "anomaly_free_subgroups": 8,
+   "loop_sum_J": "1/2",
+   "minimal_boundaries": 14,
+   "obstructed_subgroups": 2
+  },
+  "loop_sum_J": "1/2",
+  "minimal_boundaries": 14,
+  "null_control_pi_zero": {
+   "anomaly_free_conjugacy_classes": 8,
+   "anomaly_free_subgroups": 10,
+   "loop_sum_J": "0",
+   "minimal_boundaries_on_free_masks": 17
+  },
+  "obstructed_masks": [
+   15,
+   255
+  ],
+  "obstructed_subgroups": 2,
+  "subgroup_masks": [
+   1,
+   3,
+   5,
+   9,
+   15,
+   17,
+   105,
+   129,
+   153,
+   255
+  ],
+  "subgroups": 10,
+  "trivialisation_pairs": 23
+ },
+ "gt": {
+  "minimal_witnesses": [
+   {
+    "mask": 285212689,
+    "pairing": "1/2",
+    "terms": 8
+   },
+   {
+    "mask": 2148012033,
+    "pairing": "1/2",
+    "terms": 8
+   },
+   {
+    "mask": 2281701393,
+    "pairing": "-1/2",
+    "terms": 8
+   },
+   {
+    "mask": 142610433,
+    "pairing": "-1/2",
+    "terms": 8
+   },
+   {
+    "mask": 268505089,
+    "pairing": "-1/2",
+    "terms": 8
+   },
+   {
+    "mask": 17829889,
+    "pairing": "1/2",
+    "terms": 8
+   },
+   {
+    "mask": 1718000025,
+    "pairing": "-5/2",
+    "terms": 32
+   },
+   {
+    "mask": 65535,
+    "pairing": "1/2",
+    "terms": 44
+   }
+  ],
+  "null_control_omega_zero_obstructed": 0,
+  "null_control_omega_zero_unobstructed": 54,
+  "obstructed_subgroups": 17,
+  "subgroups": 54,
+  "unobstructed_subgroups": 37
+ }
+}

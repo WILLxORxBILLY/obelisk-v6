@@ -1,0 +1,8 @@
+# Written by `python3 -m tools.obelisk unify --write`. Shrinking baseline: do not add rows.
+# Legacy Bridges modules defining file-local `def det` or `def tr` helpers.
+ObeliskV6.Bridges.CausalCommutator
+ObeliskV6.Bridges.FlowShadow
+ObeliskV6.Bridges.Ladder
+ObeliskV6.Bridges.OneForm
+ObeliskV6.Bridges.PairingChannelMemory
+ObeliskV6.Bridges.PairingGram

@@ -68,6 +68,7 @@ python3 engine/sandwich/check.py
 python3 engine/information/check.py
 python3 engine/emergence/check.py
 (cd core && lake build)
+python3 -m tools.obelisk sat --bridges --check
 lake build
 python3 scripts/audit.py
 python3 scripts/lean_decls.py

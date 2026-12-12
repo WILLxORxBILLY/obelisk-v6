@@ -1,7 +1,7 @@
 import ObeliskV6.Forms.ResponseSufficiency
 
 /-!
-# A signed cycle of ports derives the angle and the round cone
+# A signed cycle of ports derives the angle and the round quadratic law
 
 Lean core only, in any ring (not necessarily commutative). Ports are involutions `U i`
 (`U i · U i = 1`); `A i j = U i U j + U j U i` is twice the sequential correlation `C_ij = E[ab | i → j]`
@@ -31,8 +31,10 @@ the source conversation and not proved here; the identities above are the finite
 
 **Prior work.** The `n = 4` sum of squares is the operator form of Tsirelson's bound (the spatial
 case is `Bridges.Games.CHSH.tsirelson_bell`); chained Bell inequalities give `n cos(π/n)`
-(Braunstein–Caves). This module adds the sequential (one-system) reading, the saturation algebra in
-any ring, and the frustration counts by sign class.
+(Braunstein–Caves). For the sequential (one-system) reading, see T. Fritz, *New J. Phys.* 12 (2010)
+083055 (temporal CHSH), and C. Budroni and C. Emary, *Phys. Rev. Lett.* 113 (2014) 050401
+(Leggett–Garg bound `3/2`). This module formalises the saturation algebra in any ring and the
+frustration counts by sign class.
 -/
 namespace ObeliskV6.Forms.SignedCycle
 
