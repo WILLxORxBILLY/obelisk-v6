@@ -1,0 +1,46 @@
+{
+  "controls": {
+    "above_cutoff_3a2_9_4_stochastic": false,
+    "null_control_a_zero_passes": true
+  },
+  "hadamard_six_state": {
+    "all_10_endpoints_prepared": true,
+    "c0_approx": 0.690598923241,
+    "coordinates": 5,
+    "minimal_polynomial": "3*c^2 - 18*c + 11",
+    "off_diagonal_dot_equals_neg_c0": true,
+    "states": 6
+  },
+  "rotated_square_cutoff": {
+    "all_words_checked_up_to_len4": 31,
+    "attained": true,
+    "short_word_probabilities": 56,
+    "slack_at_threshold": "0",
+    "threshold_3a2": "2"
+  },
+  "rotated_triangle_cutoff": {
+    "attained": true,
+    "fails_at_four_state_cutoff_3a2_2": true,
+    "threshold_3a2": "1"
+  },
+  "singular_operational_bridge": {
+    "globally_intertwining_after_replacement": true,
+    "globally_intertwining_before_replacement": false,
+    "hyperplane_section_damping_a": "2/5",
+    "prep_left_nullvec": [
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "short_word_probabilities_matched": 56,
+    "simplex_section_vertices": 4,
+    "threshold_prep_right_nullvec": [
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "threshold_singular_prep_3a2": "2"
+  }
+}

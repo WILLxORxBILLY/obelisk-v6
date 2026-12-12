@@ -540,3 +540,5 @@ import ObeliskV6.Analysis.Games.MixedFluxMultiplicity
 import ObeliskV6.Bridges.EmergentTriality
 import ObeliskV6.Analysis.Games.EmergentTwoCellTriality
 import ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory
+import ObeliskV6.Analysis.Memory.FourStateSixtyCutoff
+import ObeliskV6.Analysis.Memory.HadamardPrimalDual

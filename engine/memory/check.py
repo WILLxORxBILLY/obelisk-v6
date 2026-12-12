@@ -203,6 +203,26 @@ def four_state_hadamard_checks():
     return fresh
 
 
+def four_state_sixty_checks():
+    sys.path.insert(0, str(HERE))
+    from four_state_sixty import run as run_fss
+    stored = json.loads((HERE / "certs" / "four_state_sixty.json").read_text())
+    fresh = json.loads(json.dumps(run_fss(), sort_keys=True))
+    assert fresh == stored
+    assert fresh["rotated_triangle_cutoff"]["attained"] is True
+    assert fresh["rotated_triangle_cutoff"]["fails_at_four_state_cutoff_3a2_2"] is True
+    assert fresh["rotated_square_cutoff"]["attained"] is True
+    assert fresh["rotated_square_cutoff"]["short_word_probabilities"] == 56
+    assert fresh["singular_operational_bridge"]["globally_intertwining_before_replacement"] is False
+    assert fresh["singular_operational_bridge"]["globally_intertwining_after_replacement"] is True
+    assert fresh["singular_operational_bridge"]["simplex_section_vertices"] == 4
+    assert fresh["controls"]["null_control_a_zero_passes"] is True
+    assert fresh["controls"]["above_cutoff_3a2_9_4_stochastic"] is False
+    assert fresh["hadamard_six_state"]["all_10_endpoints_prepared"] is True
+    assert fresh["hadamard_six_state"]["off_diagonal_dot_equals_neg_c0"] is True
+    return fresh
+
+
 def main():
     r9 = replay("bm009")
     assert r9["status"].startswith("PASS")
@@ -214,9 +234,11 @@ def main():
     d = design_checks("bm010")
     t = triangle_checks()
     fsh = four_state_hadamard_checks()
+    fss = four_state_sixty_checks()
     print(f"engine/memory: OK (BM-009 and BM-010 replayed; objective, scaling, design-gap margin "
           f"{d['margin_float']:.3e}, balanced rival; triangle certificates {t}; "
-          f"four-state closure {fsh['four_state']['closure_entries']} & Hadamard m=2,4,8,12)")
+          f"four-state closure {fsh['four_state']['closure_entries']}, 60-deg cutoff "
+          f"3a^2<={fss['rotated_square_cutoff']['threshold_3a2']} & Hadamard m=2,4,8,12 + 6-state)")
 
 
 if __name__ == "__main__":

@@ -1309,6 +1309,11 @@ exactly when `3a² ≤ 2` (`Analysis.Memory.FourStateSixty.short_records_iff`, `
 The [proof and tables](research/record-cutoffs/four_state_sixty.md) cover singular preparations
 and arbitrary response polygons. Both rotation directions bound the angle to a supporting normal.
 Multiplying the reflection tests in reverse cyclic order gives the bound without a contact assumption.
+`Analysis.Memory.FourStateSixtyCutoff` (`four_state_sixty_polygon_bound`,
+`four_state_sixty_cutoff_iff`, `three_state_sixty_iff`, `sixty_index_ladder`) removes the readout
+box from four-state necessity for every `l ≠ 0`, extends unit-circle rotated-square attainment up to
+`2l² ≤ 1`, and proves the companion three-state cutoff `3a² ≤ 1` (`BoundedRealizesN 3 ↔ RealizesN 3`)
+with exact `ℚ(ζ₄₈)` checks in `engine/memory/four_state_sixty.py`.
 
 Three-state necessity at every angle reduces to a finite statement: CommonMemory's reduction gives
 `P, Q` in the regular triangle with `Gram(P, Q) − Gram(ae₁, be₂)` positive semidefinite, and this
@@ -2472,7 +2477,10 @@ Décoppet's conjecture).
     orthonormal coordinates satisfy `Gram_q = SᵀS − zzᵀ`.
   * For five coordinates the sharp six-state contrast is `3 − 4√3/3`.
     `Analysis.Memory.HadamardSix.holdsAt` verifies the
-    [attaining table](research/record-cutoffs/six_simplex.json) in Lean.
+    [attaining table](research/record-cutoffs/six_simplex.json) in Lean, and
+    `Analysis.Memory.HadamardPrimalDual` (`holdsAt_iff_hullBetween`, `primal_dual_cross_dot`,
+    `hadamardSix_hullBetween`, `hadamardSix_cross_dot`) proves the cross-polytope hull equivalence
+    `l B₁ⁿ ⊆ conv(V) ⊆ B_∞ⁿ` and the general `(n + 1)`-state identity `q_j · v_k = −c` (`j ≠ k`).
     The [unrestricted upper bound and equality classification](research/record-cutoffs/six_sharp.md)
     are a mathematical proof with a [separate exact checker](research/record-cutoffs/six_sharp.py).
     It covers arbitrary bounded response vectors and all ten preparations. At equality the table
