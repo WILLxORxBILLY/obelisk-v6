@@ -2470,18 +2470,21 @@ Décoppet's conjecture).
     four-state operational word agreement closes at length two (56 entries) and reduces to an
     invariant ≤4-gon; three hidden states fail outside the disc while four suffice; and quotient
     orthonormal coordinates satisfy `Gram_q = SᵀS − zzᵀ`.
-  * Numerical (`~/Developer/obelisk-target/general-theory/nlaw/`): `λ_{n+1}(n)` = `2/3, 1, ≈0.6715,
-    3 − 4√3/3 (attained), ≈0.690, 1` for `n = 2…7`. Open sub-threshold items: whether
-    `3 − 4√3/3` is optimal at `n = 5` with `6` states; whether `λ₅(4) ≈ 0.671532` is the root of
-    its candidate degree-11 polynomial; and whether at the `k = n + 1` optimum every pair of points
-    has equal dot product `−λ`.
-  * For five coordinates `Analysis.Memory.HadamardSix.holdsAt` verifies the
-    [exact six-state table](research/record-cutoffs/six_simplex.json) at `3 − 4√3/3`.
-    The [unrestricted upper bound](research/record-cutoffs/six_universal.md) is `c < 147/200`.
-    The lower value is sharp for [cyclic simplexes](research/record-cutoffs/six_simplex.md)
-    and for [weights proportional to (1,1,1,1,1,c)](research/record-cutoffs/six_weights.md).
-    The table is [locally rigid](research/record-cutoffs/six_local.md) under arbitrary perturbations.
-    These bounds and local rigidity are paper arguments with separate exact arithmetic checks.
+  * For five coordinates the sharp six-state contrast is `3 − 4√3/3`.
+    `Analysis.Memory.HadamardSix.holdsAt` verifies the
+    [attaining table](research/record-cutoffs/six_simplex.json) in Lean.
+    The [unrestricted upper bound and equality classification](research/record-cutoffs/six_sharp.md)
+    are a mathematical proof with a [separate exact checker](research/record-cutoffs/six_sharp.py).
+    It covers arbitrary bounded response vectors and all ten preparations. At equality the table
+    is unique up to relabeling states and signed coordinate permutations. Primal and dual rows
+    coincide and distinct vertices have inner product `−λ`. The upper proof is outside the Lean
+    inventory. Earlier arguments cover [cyclic simplexes](research/record-cutoffs/six_simplex.md),
+    [specified weights](research/record-cutoffs/six_weights.md) and
+    [local rigidity](research/record-cutoffs/six_local.md).
+  * Numerical (`~/Developer/obelisk-target/general-theory/nlaw/`) estimates include
+    `λ₅(4) ≈ 0.671532` and `λ₇(6) ≈ 0.690`. Open sub-threshold items include whether
+    `λ₅(4)` is the root of its candidate degree-11 polynomial and whether at the `k = n + 1`
+    optimum every pair of distinct points has equal dot product `−λ` in general.
   * Proved (on main): `Analysis.Memory.NonInvertibleCharge` joins `ConeSign.quaternion_lift` to
     `minimal_model_is_toric`. `ρ` (`rho_hom`, `rho_faithful`, `rho_minus`) is the 2-dim irrep of
     `Q₈` over `ℤ[√−1]`; `√−1 · ρ(i, j, k)` are three anticommuting traceless involutions

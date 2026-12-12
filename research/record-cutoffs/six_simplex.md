@@ -2,7 +2,7 @@
 
 ## Claim
 
-Let \(a=3-4\sqrt 3/3\). Among six-state simplexes invariant under a five-cycle of the response coordinates, the largest attainable contrast is exactly \(a\). The lower construction works without a symmetry assumption. The upper bound below is restricted to cyclic simplexes. Global necessity for arbitrary simplexes is still unresolved here.
+Let \(a=3-4\sqrt 3/3\). Among six-state simplexes invariant under a five-cycle of the response coordinates, the largest attainable contrast is exactly \(a\). The lower construction works without a symmetry assumption. The upper bound below is restricted to cyclic simplexes. The [general proof](six_sharp.md) also determines all equality cases.
 
 ## Attainment and verification
 
@@ -74,4 +74,4 @@ The allowed root has \(x=3-2\sqrt3\) and \(y=2\sqrt3/3-1\). Both powers equal \(
 
 [The exact table](six_simplex.json) lists the ten preparations. The [unrestricted upper bound](six_universal.md) gives `c < 0.735`, using [a finite sign classification](six_signs.py). Two further arguments give [sharpness at the witness weights](six_weights.md) and [local rigidity against arbitrary perturbations](six_local.md). Run `python3 six_signs.py` and `python3 six_local.py` alongside the table checker. The three scripts use only the standard library.
 
-The unrestricted sharp threshold still requires an argument covering distant, noncyclic competitors with different weights. Averaging a simplex over permutations can increase its number of vertices.
+The [sharp six-state proof](six_sharp.md) covers distant, noncyclic competitors with arbitrary weights. It works with all sign patterns and keeps the original six-state budget throughout.

@@ -4,7 +4,7 @@ For any six cube points containing \(c B_1^5\) in their convex hull,
 \[
              c < 147/200 = 0.735 .
 \]
-The lower construction in `six_simplex.md` gives \(c\ge3-4\sqrt3/3\) for the optimum. The bound below uses no symmetry or self-duality. It does not close the gap.
+The lower construction in `six_simplex.md` gives \(c\ge3-4\sqrt3/3\) for the optimum. The bound below uses no symmetry or self-duality. The [sharp proof](six_sharp.md) uses the pair bound below and classifies all equality cases.
 
 ## Positive weights and sign deficits
 
@@ -170,4 +170,4 @@ If \(U\ge1-c\), then \(\rho\ge1-c^2\) by monotonicity of \(2U-U^2\) up to one an
  5(5-6c-c^2)\ge \frac{5c^2(1-c^2)}{4+c^2}
  \quad\Longrightarrow\quad 3c^3+12c\le10.
 \]
-But \(3C^3+12C>10\), a contradiction. This excludes \(c\ge .735\) without assuming cyclic symmetry of the actual simplex. The unrestricted optimum between the construction and this upper bound remains unresolved.
+But \(3C^3+12C>10\), a contradiction. This excludes \(c\ge .735\) without assuming cyclic symmetry of the actual simplex. The later [sharp proof](six_sharp.md) improves this bound to the attained value.

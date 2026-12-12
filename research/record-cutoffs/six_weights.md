@@ -45,4 +45,4 @@ Here the square bound still holds if \(D+h>1\), by the trivial bound of two. In 
 
 All cases give the claimed strict inequality. But summing over the five columns gives precisely \(-5c\), since the cross identity on each of the five adjacent pairs of ordinary rows is \(-c\). This contradiction proves the bound.
 
-This argument does not prove that an optimal arbitrary simplex must have these weights.
+The [global classification](six_sharp.md) derives these weights for every optimal simplex.

@@ -4,8 +4,8 @@ Let \(a=3-4\sqrt3/3\) and \(V=(v_0,\ldots,v_5)\) be the labeled
 [six-state table](six_simplex.json). There is a neighborhood of \(V\)
 in the space of all 30 real response entries in which **only \(V\)**
 lies in the cube and contains \(aB_1^5\) in its hull. In particular no
-small asymmetric change of this table can improve contrast. A different
-simplex farther away could still do better.
+small asymmetric change of this table can improve contrast. The [global classification](six_sharp.md)
+also excludes improvements by distant simplexes.
 
 ## First-order conditions without a symmetry assumption
 
