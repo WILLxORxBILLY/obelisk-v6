@@ -535,6 +535,20 @@ theorem not_one_edge [Fintype ι] [NeZero k] (σ : ι → ℂ →ₗ[ℝ] ℂ)
   rw [hu u] at this
   exact lt_irrefl 0 this
 
+/-- **The homothety identity at a vertex.** Scaling the polygon about vertex `i` (a translation by
+`−v i` up to the null scaling): with `h_l(x) = cr(e_l, x − v l)` the height over edge `l`,
+`Σ_c λ_c (h_l(v i) − h_l(a·σ_g(v i))) = 0`. On edges through `v i` the term is `−G ≤ 0`; on a
+triangle the opposite edge has `v i` as its unique farthest point, so its terms are positive. -/
+theorem homothety [Fintype ι] [NeZero k] (σ : ι → ℂ →ₗ[ℝ] ℂ) (v : ZMod k → ℂ) (a : ℝ)
+    (lam : Contact k ι → ℝ) (hu : ∀ u, ∑ c, lam c * DG σ v a c u 0 = 0) (i : ZMod k) :
+    ∑ c, lam c * (cr (v (c.2.2 + 1) - v c.2.2) (v i - v c.2.2) - G σ v a (c.1, i, c.2.2)) = 0 := by
+  have := translate σ v a lam hu (v i)
+  rw [← neg_eq_zero, ← Finset.sum_neg_distrib] at this
+  rw [← this]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  simp only [G, cr, sub_re, sub_im]
+  ring
+
 end
 
 end ObeliskV6.Analysis.Information.MemoryDuality
