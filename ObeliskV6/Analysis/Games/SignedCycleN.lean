@@ -19,6 +19,12 @@ twice the signed sum of sequential correlations `C₀₁ + C₁₂ + ⋯ + C_{m,
 * `cycle_bound_matrix`: the same for real symmetric involutions and any state `ρ`.
 * `cycle_attained`: with `X Z` anticommuting involutions and `x_j = cos(jπ/n) X + sin(jπ/n) Z`,
   `cyc = 2n cos(π/n)`: the bound is the maximum, reached with the step `π/n` between neighbours.
+* **Saturation** (`saturated_form`, `saturated_rigid`, `saturated_pairs`, `saturated_pairs_matrix`):
+  if a faithful functional (`φ(v²) = 0 ⇒ v = 0` on `S`; for matrices a positive definite state)
+  attains the bound, every square of the sum of squares vanishes, so the ports lie on one circle,
+  `x_j = sin((j+½)π/n) P + cos((j+½)π/n) Q`; for involutions and `n ≥ 3`, `P, Q` are anticommuting
+  involutions, and every pair of ports, tested or not, has `x_j x_k + x_k x_j = 2cos((j − k)π/n)`.
+  The step `π/n` and the round cone are forced; none is among the premises.
 
 How it goes. With `θ = π/n` and `s_j = sin((j + ½)θ) > 0` (so `s_{j−1} + s_{j+1} = 2cos θ s_j`,
 `s_{n−1} = s_0`, `s_n = −s_0`), put `z_j = x_j/s_j`, `d_j = z_j − z_{j+1}`, `D = Σ d_j = z_0 − z_{n−1}`.
@@ -332,5 +338,196 @@ theorem cycle_attained (m : ℕ) (X Z : R) (hX : X * X = 1) (hZ : Z * Z = 1)
       2 * ((m : ℝ) + 2) * Real.cos (π / (m + 2)) := by
     unfold θ; push_cast; ring
   rw [e3]
+
+/-! ## Saturation on a faithful state forces the step `π/n` -/
+
+/-- `s_0²/(s_j s_{j+1}) = κ (cot a_j − cot a_{j+1})` with `κ = s_0²/sin θ`. -/
+theorem weight_cot (m j : ℕ) (hj : j < m + 1) :
+    s m 0 ^ 2 / (s m j * s m (j + 1)) = s m 0 ^ 2 / Real.sin (θ m) *
+      (Real.cos (ang m j) / s m j - Real.cos (ang m (j + 1)) / s m (j + 1)) := by
+  have hθ : 0 < Real.sin (θ m) := Real.sin_pos_of_pos_of_lt_pi (θ_pos m) (θ_lt_pi m)
+  have h1 := s_pos m j (by omega); have h2 := s_pos m (j + 1) (by omega)
+  have e : Real.sin (θ m) = s m (j + 1) * Real.cos (ang m j) - Real.cos (ang m (j + 1)) * s m j := by
+    unfold s
+    have : θ m = ang m (j + 1) - ang m j := by unfold ang; push_cast; ring
+    rw [this, Real.sin_sub]
+  field_simp
+  rw [e]; ring
+
+/-- At the bound, on a faithful functional, every square of the sum of squares vanishes:
+`d_j = c_j D`. -/
+theorem saturated_d (m : ℕ) (hx : ∀ j, x j ∈ S) (hpos : ∀ v ∈ S, 0 ≤ φ (v * v))
+    (hfaith : ∀ v ∈ S, φ (v * v) = 0 → v = 0)
+    (heq : φ (cyc m x) = 2 * Real.cos (π / (m + 2)) * ∑ j ∈ range (m + 2), φ (x j * x j)) :
+    ∀ j < m + 1, d x m j = (s m 0 ^ 2 / (s m j * s m (j + 1))) • D x m := by
+  have hz : ∀ j, z x m j ∈ S := fun j => S.smul_mem _ (hx j)
+  have hd : ∀ j, d x m j ∈ S := fun j => S.sub_mem (hz j) (hz (j + 1))
+  have hD : D x m ∈ S := S.sub_mem (hz 0) (hz (m + 1))
+  have hzero : ∑ j ∈ range (m + 1), s m j * s m (j + 1) *
+        φ ((d x m j - (s m 0 ^ 2 / (s m j * s m (j + 1))) • D x m) *
+          (d x m j - (s m 0 ^ 2 / (s m j * s m (j + 1))) • D x m)) = 0 := by
+    rw [gap_sos, ← gap_eq]
+    have : θ m = π / (m + 2) := rfl
+    rw [this, heq]; ring
+  intro j hj
+  have hnn : ∀ i ∈ range (m + 1), 0 ≤ s m i * s m (i + 1) *
+        φ ((d x m i - (s m 0 ^ 2 / (s m i * s m (i + 1))) • D x m) *
+          (d x m i - (s m 0 ^ 2 / (s m i * s m (i + 1))) • D x m)) := by
+    intro i hi
+    have hi' := mem_range.1 hi
+    have h1 := s_pos m i (by omega); have h2 := s_pos m (i + 1) (by omega)
+    exact mul_nonneg (by positivity) (hpos _ (S.sub_mem (hd i) (S.smul_mem _ hD)))
+  have h0 := (sum_eq_zero_iff_of_nonneg hnn).1 hzero j (mem_range.2 hj)
+  have h1 := s_pos m j (by omega); have h2 := s_pos m (j + 1) (by omega)
+  have hw : s m j * s m (j + 1) ≠ 0 := by positivity
+  rcases mul_eq_zero.1 h0 with h | h
+  · exact absurd h hw
+  · exact sub_eq_zero.1 (hfaith _ (S.sub_mem (hd j) (S.smul_mem _ hD)) h)
+
+/-- **The saturated form**: at the bound, on a faithful functional, the ports lie on one circle:
+`x_j = sin((j+½)θ) P + cos((j+½)θ) Q` for two fixed elements `P, Q`. -/
+theorem saturated_form (m : ℕ) (hx : ∀ j, x j ∈ S) (hpos : ∀ v ∈ S, 0 ≤ φ (v * v))
+    (hfaith : ∀ v ∈ S, φ (v * v) = 0 → v = 0)
+    (heq : φ (cyc m x) = 2 * Real.cos (π / (m + 2)) * ∑ j ∈ range (m + 2), φ (x j * x j)) :
+    ∃ P Q : R, ∀ j ≤ m + 1, x j = Real.sin (ang m j) • P + Real.cos (ang m j) • Q := by
+  have hdj := saturated_d m hx hpos hfaith heq
+  set κ := s m 0 ^ 2 / Real.sin (θ m)
+  set u : ℕ → ℝ := fun j => Real.cos (ang m j) / s m j
+  have hzj : ∀ j ≤ m + 1, z x m j = z x m 0 - (κ * (u 0 - u j)) • D x m := by
+    intro j
+    induction j with
+    | zero => intro _; simp
+    | succ j ih =>
+      intro hj
+      have e := hdj j (by omega)
+      rw [weight_cot m j (by omega)] at e
+      unfold d at e
+      have : z x m (j + 1) = z x m j - (κ * (u j - u (j + 1))) • D x m := by
+        rw [← e]; abel
+      rw [this, ih (by omega), sub_sub, ← add_smul]
+      congr 2; ring
+  refine ⟨z x m 0 - (κ * u 0) • D x m, κ • D x m, fun j hj => ?_⟩
+  have hs := (s_pos m j (by omega)).ne'
+  have hxz : x j = s m j • z x m j := by
+    unfold z; rw [smul_smul, mul_inv_cancel₀ hs, one_smul]
+  rw [hxz, hzj j hj]
+  have : s m j * u j = Real.cos (ang m j) := by
+    simp only [u]; field_simp
+  unfold s at this ⊢
+  rw [smul_sub, smul_smul, smul_sub, smul_smul, smul_smul,
+    show Real.sin (ang m j) * (κ * (u 0 - u j)) = Real.sin (ang m j) * (κ * u 0)
+      - Real.cos (ang m j) * κ by rw [← this]; ring, sub_smul]
+  abel
+
+/-- **Rigidity**: for involutions, `n ≥ 3`, a faithful functional attaining `n cos(π/n)` forces two
+anticommuting involutions `P, Q` with `x_j = sin((j+½)π/n) P + cos((j+½)π/n) Q`. -/
+theorem saturated_rigid (m : ℕ) (hm : 1 ≤ m) (hx : ∀ j, x j ∈ S)
+    (hpos : ∀ v ∈ S, 0 ≤ φ (v * v)) (hfaith : ∀ v ∈ S, φ (v * v) = 0 → v = 0)
+    (hU : ∀ j, x j * x j = 1)
+    (heq : φ (cyc m x) = 2 * Real.cos (π / (m + 2)) * ∑ j ∈ range (m + 2), φ (x j * x j)) :
+    ∃ P Q : R, P * P = 1 ∧ Q * Q = 1 ∧ P * Q + Q * P = 0 ∧
+      ∀ j ≤ m + 1, x j = Real.sin (ang m j) • P + Real.cos (ang m j) • Q := by
+  obtain ⟨P, Q, hPQ⟩ := saturated_form m hx hpos hfaith heq
+  refine ⟨P, Q, ?_, ?_, ?_, hPQ⟩ <;>
+  · have sq : ∀ j ≤ m + 1, (Real.sin (ang m j) ^ 2) • (P * P - 1) + (Real.cos (ang m j) ^ 2) •
+        (Q * Q - 1) + (Real.sin (ang m j) * Real.cos (ang m j)) • (P * Q + Q * P) = 0 := by
+      intro j hj
+      have h := hU j
+      rw [hPQ j hj] at h
+      have hsc := Real.sin_sq_add_cos_sq (ang m j)
+      simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, smul_smul] at h
+      linear_combination (norm := module) h - hsc • (1 : R)
+    have e0 := sq 0 (by omega)
+    have el := sq (m + 1) le_rfl
+    have e1 := sq 1 (by omega)
+    have sl : Real.sin (ang m (m + 1)) = Real.sin (ang m 0) := s_last m
+    have cl : Real.cos (ang m (m + 1)) = -Real.cos (ang m 0) := cos_last m
+    rw [sl, cl] at el
+    have hs0 := s_pos m 0 (by omega)
+    have hc0 : 0 < Real.cos (ang m 0) := by
+      apply Real.cos_pos_of_mem_Ioo
+      constructor
+      · have := θ_pos m; unfold ang; nlinarith [Real.pi_pos]
+      · unfold ang
+        have h := θ_mul m; have := θ_pos m
+        have : (m : ℝ) + 2 ≥ 3 := by have : (1 : ℝ) ≤ m := by exact_mod_cast hm
+                                     linarith
+        nlinarith
+    unfold s at hs0
+    have hC : P * Q + Q * P = 0 := by
+      have : (2 * (Real.sin (ang m 0) * Real.cos (ang m 0))) • (P * Q + Q * P) = 0 := by
+        linear_combination (norm := module) e0 - el
+      rcases smul_eq_zero.1 this with h | h
+      · exfalso; have : 0 < Real.sin (ang m 0) * Real.cos (ang m 0) := mul_pos hs0 hc0; linarith
+      · exact h
+    rw [hC, smul_zero, add_zero] at e0 e1
+    have hdet : Real.sin (ang m 0) ^ 2 * Real.cos (ang m 1) ^ 2
+        - Real.sin (ang m 1) ^ 2 * Real.cos (ang m 0) ^ 2 ≠ 0 := by
+      have e : Real.sin (ang m 0) ^ 2 * Real.cos (ang m 1) ^ 2
+          - Real.sin (ang m 1) ^ 2 * Real.cos (ang m 0) ^ 2 =
+          Real.sin (ang m 0 - ang m 1) * Real.sin (ang m 0 + ang m 1) := by
+        rw [Real.sin_sub, Real.sin_add]; ring
+      have a1 : ang m 0 - ang m 1 = -θ m := by unfold ang; push_cast; ring
+      have a2 : ang m 0 + ang m 1 = 2 * θ m := by unfold ang; push_cast; ring
+      rw [e, a1, a2, Real.sin_neg]
+      have hθ : 0 < Real.sin (θ m) := Real.sin_pos_of_pos_of_lt_pi (θ_pos m) (θ_lt_pi m)
+      have h2 : 0 < Real.sin (2 * θ m) := by
+        apply Real.sin_pos_of_pos_of_lt_pi
+        · have := θ_pos m; linarith
+        · have h := θ_mul m; have := θ_pos m
+          have : (m : ℝ) + 2 ≥ 3 := by have : (1 : ℝ) ≤ m := by exact_mod_cast hm
+                                       linarith
+          nlinarith
+      have := mul_pos hθ h2
+      intro h; linarith
+    have hA : P * P - 1 = 0 := by
+      have : (Real.sin (ang m 0) ^ 2 * Real.cos (ang m 1) ^ 2
+          - Real.sin (ang m 1) ^ 2 * Real.cos (ang m 0) ^ 2) • (P * P - 1) = 0 := by
+        linear_combination (norm := module) (Real.cos (ang m 1) ^ 2) • e0
+          - (Real.cos (ang m 0) ^ 2) • e1
+      exact (smul_eq_zero.1 this).resolve_left hdet
+    have hB : Q * Q - 1 = 0 := by
+      have : (Real.sin (ang m 0) ^ 2 * Real.cos (ang m 1) ^ 2
+          - Real.sin (ang m 1) ^ 2 * Real.cos (ang m 0) ^ 2) • (Q * Q - 1) = 0 := by
+        linear_combination (norm := module) (Real.sin (ang m 0) ^ 2) • e1
+          - (Real.sin (ang m 1) ^ 2) • e0
+      exact (smul_eq_zero.1 this).resolve_left hdet
+    first
+      | exact sub_eq_zero.1 hA
+      | exact sub_eq_zero.1 hB
+      | exact hC
+
+/-- **The untested pairs**: at the bound on a faithful functional (`n ≥ 3`, involutions), every
+pair of ports, tested or not, has `x_j x_k + x_k x_j = 2cos((j − k)π/n)`. -/
+theorem saturated_pairs (m : ℕ) (hm : 1 ≤ m) (hx : ∀ j, x j ∈ S)
+    (hpos : ∀ v ∈ S, 0 ≤ φ (v * v)) (hfaith : ∀ v ∈ S, φ (v * v) = 0 → v = 0)
+    (hU : ∀ j, x j * x j = 1)
+    (heq : φ (cyc m x) = 2 * Real.cos (π / (m + 2)) * ∑ j ∈ range (m + 2), φ (x j * x j))
+    (j k : ℕ) (hj : j ≤ m + 1) (hk : k ≤ m + 1) :
+    x j * x k + x k * x j = (2 * Real.cos (((j : ℝ) - k) * (π / (m + 2)))) • (1 : R) := by
+  obtain ⟨P, Q, hP, hQ, hPQ, hx'⟩ := saturated_rigid m hm hx hpos hfaith hU heq
+  rw [hx' j hj, hx' k hk, pair P Q hP hQ hPQ]
+  congr 2
+  rw [show Real.sin (ang m j) * Real.sin (ang m k) + Real.cos (ang m j) * Real.cos (ang m k)
+      = Real.cos (ang m j - ang m k) by rw [Real.cos_sub]; ring]
+  congr 1
+  unfold ang θ; ring
+
+/-- **Matrices**: for real symmetric involutions and a faithful (positive definite) state attaining
+`n cos(π/n)` (`n ≥ 3`), every pair of ports has `U_j U_k + U_k U_j = 2cos((j − k)π/n)`. -/
+theorem saturated_pairs_matrix {ι : Type*} [Fintype ι] [DecidableEq ι] (m : ℕ) (hm : 1 ≤ m)
+    {ρ : Matrix ι ι ℝ} (hρ : ρ.PosDef) (htr : ρ.trace = 1) (U : ℕ → Matrix ι ι ℝ)
+    (hs : ∀ j, (U j)ᵀ = U j) (hU : ∀ j, U j * U j = 1)
+    (heq : (ρ * cyc m U).trace / 2 = ((m : ℝ) + 2) * Real.cos (π / (m + 2)))
+    (j k : ℕ) (hj : j ≤ m + 1) (hk : k ≤ m + 1) :
+    U j * U k + U k * U j = (2 * Real.cos (((j : ℝ) - k) * (π / (m + 2)))) • (1 : Matrix ι ι ℝ) := by
+  refine saturated_pairs (φ := (Matrix.traceLinearMap ι ℝ ℝ).comp (LinearMap.mulLeft ℝ ρ))
+    (S := symm ι) m hm hs
+    (fun v hv => ObeliskV6.Analysis.Games.Rigidity.trace_sq_nonneg hρ.posSemidef hv)
+    (fun v hv h => ObeliskV6.Analysis.Games.Rigidity.zero_of_trace hρ hv h) hU ?_ j k hj hk
+  simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply, Matrix.traceLinearMap_apply, hU,
+    Matrix.mul_one, htr, sum_const, card_range, nsmul_eq_mul, mul_one]
+  push_cast
+  linarith
 
 end ObeliskV6.Analysis.Games.SignedCycleN
