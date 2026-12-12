@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 10990 theorems, 5703 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 11004 theorems, 5708 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -29,7 +29,7 @@ one result is often many entries.
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2327 |
 | The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4526 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2549 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2563 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -99825,4 +99825,162 @@ Definitions locked: `Mat`, `C`, `pair`.
   ObeliskV6.Analysis.HermitianDualLift.kernel_iff (U : ObeliskV6.Analysis.HermitianDualLift.Mat) :
     (∀ (Q : ObeliskV6.Analysis.HermitianHilbert.HForm), ObeliskV6.Analysis.HermitianHilbert.HForm.act U Q = Q) ↔
       ∃ (z : ℂ), ‖z‖ = 1 ∧ U = z • 1
+  ```
+
+### ObeliskV6.Analysis.Information.MemoryBisectorCone
+`ObeliskV6/Analysis/Information/MemoryBisectorCone.lean`
+Definitions locked: `defR`, `defI`, `ConeStep`, `OnEdges`, `EdgeCone`.
+- `ObeliskV6.Analysis.Information.MemoryBisectorCone.defR_rev` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorCone.defR_rev {k : ℕ} (v : ZMod k → ℂ) (c i : ZMod k) :
+    ObeliskV6.Analysis.Information.MemoryBisectorCone.defR v c (c + 1 - i) =
+      -ObeliskV6.Analysis.Information.MemoryBisectorCone.defR v c i
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorCone.defI_rev` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorCone.defI_rev {k : ℕ} (v : ZMod k → ℂ) (c : ZMod k) (η : ℂ) (i : ZMod k) :
+    ObeliskV6.Analysis.Information.MemoryBisectorCone.defI v c η (c + 1 - i) =
+      ObeliskV6.Analysis.Information.MemoryBisectorCone.defI v c η i
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorCone.reach` (axioms: propext, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorCone.reach {k : ℕ} [NeZero k] (j i : ZMod k) :
+    ∃ (n : ℕ), i = j + ((↑n : ZMod k) + 1)
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorCone.exists_mirror_of_cone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorCone.exists_mirror_of_cone {k : ℕ} [NeZero k] {v : ZMod k → ℂ} {c : ZMod k}
+    {η : ℂ} (h : ObeliskV6.Analysis.Information.MemoryBisectorCone.ConeStep v c η) :
+    ∃ (j : ZMod k), v (c + 1 - j) = η * (starRingEnd ℂ : ℂ → ℂ) (v j)
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorCone.coneStep_of_edgeCone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorCone.coneStep_of_edgeCone {k : ℕ} {v : ZMod k → ℂ} {c : ZMod k} {a : ℝ}
+    {η : ℂ} (he : ObeliskV6.Analysis.Information.MemoryBisectorCone.EdgeCone a η)
+    (hon : ObeliskV6.Analysis.Information.MemoryBisectorCone.OnEdges v c a (η ^ 2))
+    (ccw : ∀ (i : ZMod k), 0 < ((starRingEnd ℂ : ℂ → ℂ) (v i) * v (i + 1)).im) :
+    ObeliskV6.Analysis.Information.MemoryBisectorCone.ConeStep v c η
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorCone.bisector_regular_of_edgeCone` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorCone.bisector_regular_of_edgeCone {k : ℕ} [NeZero k] {v p : ZMod k → ℂ}
+    {c : ZMod k} {a : ℝ} {η : ℂ} (h : ObeliskV6.Analysis.Information.MemoryBisector.BisectorContact v p c a (η ^ 2))
+    (hon : ObeliskV6.Analysis.Information.MemoryBisectorCone.OnEdges v c a (η ^ 2))
+    (he : ObeliskV6.Analysis.Information.MemoryBisectorCone.EdgeCone a η) (ha : a ≠ 0)
+    (hη : (Complex.normSq : ℂ → ℝ) η = 1) (hηi : η.im ≠ 0)
+    (ccw : ∀ (i : ZMod k), 0 < ((starRingEnd ℂ : ℂ → ℂ) (v i) * v (i + 1)).im) :
+    ∃ (ρ : ℂ),
+      (∀ (i : ZMod k), v (i + 1) = ρ * v i) ∧
+        ρ ^ k = 1 ∧ (Complex.normSq : ℂ → ℝ) ρ = 1 ∧ a ^ 2 * (1 + (ρ * (starRingEnd ℂ : ℂ → ℂ) (η ^ 2)).re) = 1 + ρ.re
+  ```
+
+### ObeliskV6.Analysis.Information.MemoryBisectorEdge
+`ObeliskV6/Analysis/Information/MemoryBisectorEdge.lean`
+- `ObeliskV6.Analysis.Information.MemoryBisectorEdge.coreNeg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorEdge.coreNeg {c s a p0 q0 κ gK g1 gM g2 p1 q1 : ℝ}
+    (hcs : c ^ 2 + s ^ 2 = 1) (hc : 0 < c) (hs : 0 < s) (ha : 0 < a) (hac : a ≤ c)
+    (hp1 : p1 = p0 * (c ^ 2 - s ^ 2) + 2 * c * s * q0) (hq1 : q1 = q0 * (c ^ 2 - s ^ 2) - 2 * c * s * p0) (hq0 : 0 < q0)
+    (hq1n : q1 < 0) (hκ : 0 < κ) (L1 : q0 * gK = κ - p0) (L2 : a ^ 2 * q0 * g2 = κ - a ^ 2 * p0) (L3 : q1 * gM = κ - p1)
+    (L4 : a ^ 2 * q1 * g1 = κ - a ^ 2 * p1) (seg3 : p0 * gK - q0 ≤ a ^ 2 * (p1 * g1 - q1)) (hgK : g1 ≤ gK)
+    (h1 : 0 ≤ c * (gK - g1) - s * (1 + gK * g1)) (h2 : 0 ≤ 1 + gK ^ 2 - a ^ 2 * (1 + g1 ^ 2)) (hJ : q0 * c - p0 * s ≤ 0) :
+    1 = a * (c - s * g1) ∧ gK = a * (s + c * g1)
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorEdge.corePos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorEdge.corePos {c s a p0 q0 κ gK g1 gM g2 p1 q1 : ℝ}
+    (hcs : c ^ 2 + s ^ 2 = 1) (hc : 0 < c) (hs : 0 < s) (ha : 0 < a) (hac : a ≤ c)
+    (hp1 : p1 = p0 * (c ^ 2 - s ^ 2) + 2 * c * s * q0) (hq1 : q1 = q0 * (c ^ 2 - s ^ 2) - 2 * c * s * p0) (hq0 : 0 < q0)
+    (hq1n : q1 < 0) (hκ : 0 < κ) (L1 : q0 * gK = κ - p0) (L2 : a ^ 2 * q0 * g2 = κ - a ^ 2 * p0) (L3 : q1 * gM = κ - p1)
+    (L4 : a ^ 2 * q1 * g1 = κ - a ^ 2 * p1) (seg3 : p0 * gK - q0 ≤ a ^ 2 * (p1 * g1 - q1)) (hgK : g1 ≤ gK)
+    (h1 : 0 ≤ c * (gK - g1) - s * (1 + gK * g1)) (h2 : 0 ≤ 1 + gK ^ 2 - a ^ 2 * (1 + g1 ^ 2)) (hJ : 0 < q0 * c - p0 * s) :
+    0 < s * (1 + gM * g2) + c * (gM - g2) ∧ 0 < 1 + gM ^ 2 - a ^ 2 * (1 + g2 ^ 2)
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorEdge.core` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorEdge.core {c s a p0 q0 κ gK g1 gM g2 p1 q1 : ℝ} (hcs : c ^ 2 + s ^ 2 = 1)
+    (hc : 0 < c) (hs : 0 < s) (ha : 0 < a) (hac : a ≤ c) (hp1 : p1 = p0 * (c ^ 2 - s ^ 2) + 2 * c * s * q0)
+    (hq1 : q1 = q0 * (c ^ 2 - s ^ 2) - 2 * c * s * p0) (hq0 : 0 < q0) (hq1n : q1 < 0) (hκ : 0 < κ) (L1 : q0 * gK = κ - p0)
+    (L2 : a ^ 2 * q0 * g2 = κ - a ^ 2 * p0) (L3 : q1 * gM = κ - p1) (L4 : a ^ 2 * q1 * g1 = κ - a ^ 2 * p1)
+    (seg3 : p0 * gK - q0 ≤ a ^ 2 * (p1 * g1 - q1)) (hgK : g1 ≤ gK) (h1 : 0 ≤ c * (gK - g1) - s * (1 + gK * g1))
+    (h2 : 0 ≤ 1 + gK ^ 2 - a ^ 2 * (1 + g1 ^ 2)) :
+    0 < s * (1 + gM * g2) + c * (gM - g2) ∧ 0 < 1 + gM ^ 2 - a ^ 2 * (1 + g2 ^ 2) ∨
+      1 = a * (c - s * g1) ∧ gK = a * (s + c * g1)
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorEdge.frame` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorEdge.frame {c s a g1 g2 gK gM t1 s1 s2 t2 : ℝ} (hcs : c ^ 2 + s ^ 2 = 1)
+    (hc : 0 < c) (hs : 0 < s) (ha : 0 < a) (hac : a ≤ c) (hg : g1 < g2) (ht1 : 0 ≤ t1) (ht1' : t1 ≤ 1) (hs1 : 0 ≤ s1)
+    (hs2 : s2 ≤ 1) (egK : gK = g1 + t1 * (g2 - g1)) (egM : gM = g1 + s1 * (g2 - g1))
+    (hκ : 0 < 2 * c * s + (c ^ 2 - s ^ 2) * gM - gK * (c ^ 2 - s ^ 2 - 2 * c * s * gM))
+    (E1 : a ^ 2 = c ^ 2 - s ^ 2 - 2 * c * s * gM + t2 * (1 - (c ^ 2 - s ^ 2 - 2 * c * s * gM)))
+    (E2 : a ^ 2 * g2 = 2 * c * s + (c ^ 2 - s ^ 2) * gM + t2 * (gK - (2 * c * s + (c ^ 2 - s ^ 2) * gM)))
+    (E3 :
+      a ^ 2 * (c ^ 2 - s ^ 2 - 2 * c * s * g1) =
+        c ^ 2 - s ^ 2 - 2 * c * s * gM + s2 * (1 - (c ^ 2 - s ^ 2 - 2 * c * s * gM)))
+    (E4 :
+      a ^ 2 * (2 * c * s + (c ^ 2 - s ^ 2) * g1) =
+        2 * c * s + (c ^ 2 - s ^ 2) * gM + s2 * (gK - (2 * c * s + (c ^ 2 - s ^ 2) * gM)))
+    (h1 : 0 ≤ c * (gK - g1) - s * (1 + gK * g1)) (h2 : 0 ≤ 1 + gK ^ 2 - a ^ 2 * (1 + g1 ^ 2)) :
+    0 < s * (1 + gM * g2) + c * (gM - g2) ∧ 0 < 1 + gM ^ 2 - a ^ 2 * (1 + g2 ^ 2) ∨
+      1 = a * (c - s * g1) ∧ gK = a * (s + c * g1)
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorEdge.edgeCone_pos` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorEdge.edgeCone_pos {a : ℝ} {η : ℂ} (ha : 0 < a)
+    (hη1 : (Complex.normSq : ℂ → ℝ) η = 1) (hηs : 0 < η.im) (hac : a ≤ η.re) {x x' y y' : ℂ}
+    (C1 : ∃ (s : ℝ), 0 ≤ s ∧ s ≤ 1 ∧ (↑a : ℂ) * (starRingEnd ℂ : ℂ → ℂ) y' = x + (↑s : ℂ) * (x' - x))
+    (C2 : ∃ (t : ℝ), 0 ≤ t ∧ t ≤ 1 ∧ (↑a : ℂ) * η ^ 2 * (starRingEnd ℂ : ℂ → ℂ) y = x + (↑t : ℂ) * (x' - x))
+    (C3 : ∃ (s : ℝ), 0 ≤ s ∧ s ≤ 1 ∧ (↑a : ℂ) * (starRingEnd ℂ : ℂ → ℂ) x = y' + (↑s : ℂ) * (y - y'))
+    (C4 : ∃ (t : ℝ), 0 ≤ t ∧ t ≤ 1 ∧ (↑a : ℂ) * η ^ 2 * (starRingEnd ℂ : ℂ → ℂ) x' = y' + (↑t : ℂ) * (y - y'))
+    (hx : 0 < ((starRingEnd ℂ : ℂ → ℂ) x * x').im) (hy : 0 < ((starRingEnd ℂ : ℂ → ℂ) y' * y).im)
+    (hne : y ≠ η * (starRingEnd ℂ : ℂ → ℂ) x) (h2 : 0 ≤ (Complex.normSq : ℂ → ℝ) y - (Complex.normSq : ℂ → ℝ) x)
+    (h1 : 0 ≤ (η * (starRingEnd ℂ : ℂ → ℂ) y * (starRingEnd ℂ : ℂ → ℂ) x).im) :
+    0 < (Complex.normSq : ℂ → ℝ) y' - (Complex.normSq : ℂ → ℝ) x' ∧
+      0 < (η * (starRingEnd ℂ : ℂ → ℂ) y' * (starRingEnd ℂ : ℂ → ℂ) x').im
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorEdge.edgeCone_neg` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorEdge.edgeCone_neg {a : ℝ} {η : ℂ} (ha : 0 < a)
+    (hη1 : (Complex.normSq : ℂ → ℝ) η = 1) (hηs : 0 < η.im) (hac : a ≤ η.re) {x x' y y' : ℂ}
+    (C1 : ∃ (s : ℝ), 0 ≤ s ∧ s ≤ 1 ∧ (↑a : ℂ) * (starRingEnd ℂ : ℂ → ℂ) y' = x + (↑s : ℂ) * (x' - x))
+    (C2 : ∃ (t : ℝ), 0 ≤ t ∧ t ≤ 1 ∧ (↑a : ℂ) * η ^ 2 * (starRingEnd ℂ : ℂ → ℂ) y = x + (↑t : ℂ) * (x' - x))
+    (C3 : ∃ (s : ℝ), 0 ≤ s ∧ s ≤ 1 ∧ (↑a : ℂ) * (starRingEnd ℂ : ℂ → ℂ) x = y' + (↑s : ℂ) * (y - y'))
+    (C4 : ∃ (t : ℝ), 0 ≤ t ∧ t ≤ 1 ∧ (↑a : ℂ) * η ^ 2 * (starRingEnd ℂ : ℂ → ℂ) x' = y' + (↑t : ℂ) * (y - y'))
+    (hx : 0 < ((starRingEnd ℂ : ℂ → ℂ) x * x').im) (hy : 0 < ((starRingEnd ℂ : ℂ → ℂ) y' * y).im)
+    (hne : y ≠ η * (starRingEnd ℂ : ℂ → ℂ) x) (h2 : (Complex.normSq : ℂ → ℝ) y - (Complex.normSq : ℂ → ℝ) x ≤ 0)
+    (h1 : (η * (starRingEnd ℂ : ℂ → ℂ) y * (starRingEnd ℂ : ℂ → ℂ) x).im ≤ 0) :
+    (Complex.normSq : ℂ → ℝ) y' - (Complex.normSq : ℂ → ℝ) x' < 0 ∧
+      (η * (starRingEnd ℂ : ℂ → ℂ) y' * (starRingEnd ℂ : ℂ → ℂ) x').im < 0
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorEdge.edgeCone_of_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorEdge.edgeCone_of_le {a : ℝ} {η : ℂ} (ha : 0 < a)
+    (hη1 : (Complex.normSq : ℂ → ℝ) η = 1) (hηs : 0 < η.im) (hac : a ≤ η.re) :
+    ObeliskV6.Analysis.Information.MemoryBisectorCone.EdgeCone a η
+  ```
+- `ObeliskV6.Analysis.Information.MemoryBisectorEdge.bisector_regular_of_le` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Information.MemoryBisectorEdge.bisector_regular_of_le {k : ℕ} [NeZero k] {v p : ZMod k → ℂ}
+    {c : ZMod k} {a : ℝ} {η : ℂ} (h : ObeliskV6.Analysis.Information.MemoryBisector.BisectorContact v p c a (η ^ 2))
+    (hon : ObeliskV6.Analysis.Information.MemoryBisectorCone.OnEdges v c a (η ^ 2)) (ha : 0 < a)
+    (hη : (Complex.normSq : ℂ → ℝ) η = 1) (hηs : 0 < η.im) (hac : a ≤ η.re)
+    (ccw : ∀ (i : ZMod k), 0 < ((starRingEnd ℂ : ℂ → ℂ) (v i) * v (i + 1)).im) :
+    ∃ (ρ : ℂ),
+      (∀ (i : ZMod k), v (i + 1) = ρ * v i) ∧
+        ρ ^ k = 1 ∧ (Complex.normSq : ℂ → ℝ) ρ = 1 ∧ a ^ 2 * (1 + (ρ * (starRingEnd ℂ : ℂ → ℂ) (η ^ 2)).re) = 1 + ρ.re
   ```

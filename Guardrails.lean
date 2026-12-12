@@ -201,6 +201,8 @@ import Guardrails.ObeliskV6.Analysis.Information.LoopTrace
 import Guardrails.ObeliskV6.Analysis.Information.LumpEntropy
 import Guardrails.ObeliskV6.Analysis.Information.MarkovCut
 import Guardrails.ObeliskV6.Analysis.Information.MemoryBisector
+import Guardrails.ObeliskV6.Analysis.Information.MemoryBisectorCone
+import Guardrails.ObeliskV6.Analysis.Information.MemoryBisectorEdge
 import Guardrails.ObeliskV6.Analysis.Information.MemoryContact
 import Guardrails.ObeliskV6.Analysis.Information.MemoryExtremal
 import Guardrails.ObeliskV6.Analysis.Information.MemoryIndex
