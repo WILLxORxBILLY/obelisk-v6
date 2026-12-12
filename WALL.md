@@ -14,7 +14,7 @@ Plain formal definitions living under `Cited/` are excluded from those counts.
 What is next to build is in `OPEN.md`, not here. The dependency smoke test
 (`test/Smoke/`) is not a result and is not listed.
 
-Totals: 10815 theorems, 5603 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
+Totals: 10881 theorems, 5659 definitions locked; 77 theorem(s) take a cited hypothesis, 4 take an external conjecture, and 5 take an external numerical certificate. Allowed axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
 The Lean of earlier versions is kept checked as an archive in `archive/`, its own Lake package,
 checked separately from the live build (weekly, and when it changes). Its 6751 theorems are
@@ -27,9 +27,9 @@ one result is often many entries.
 |---|---:|
 | The primitives and theorems about them (`core/Obelisk/`) | 318 |
 | Readings: each adds one law, measure or chart and says so (`core/Obelisk/Readings/`) | 2327 |
-| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4436 |
+| The sandwich side (`Sums`, `Cocycles`, `Forms`, `Fusion`, `Tables`, `Cited`, `Bridges`) | 4470 |
 | The emergent cone and its joins to the sandwich side (`Analysis/Substrate/`) | 1270 |
-| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2464 |
+| Other analysis on Mathlib: the Bethe permanent, `FoldBit`, `LogBarrier` | 2496 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk v1 (`archive/ObeliskArchive/V1/`) | 5812 |
 | Archive, in `archive/`, checked separately: the Lean of obelisk-v3 (`archive/ObeliskArchive/V3/`) | 939 |
 
@@ -64917,6 +64917,287 @@ Definitions locked: `q8Mask`, `countInD8Class`, `hasMirror`.
           4
   ```
 
+### ObeliskV6.Bridges.EmergentTriality
+`core/ObeliskV6/Bridges/EmergentTriality.lean`
+Definitions locked: `G1`, `add1`, `omegaCellB`, `omega1`, `d4B1`, `alpha1`, `gamma1`, `comm1`, `sQuad1`, `nappe1`, `W2`, `G2`, `addW2`, `zeroW2`, `J2`, `P2`, `Q2`, `R2`, `e1W2`, `f1W2`, `lagE`, `lagF`, `bP`, `bQ`, `add2`, `omega2`, `d4B2`.
+- `ObeliskV6.Bridges.EmergentTriality.cup_cocycle` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.cup_cocycle {α : Type} (addA : α → α → α) (b : α → α → Bool)
+    (hbL : ∀ (x y z : α), b (addA x y) z = (b x z ^^ b y z)) (hbR : ∀ (x y z : α), b x (addA y z) = (b x y ^^ b x z))
+    (a₁ b₁ c₁ d₁ : Bool) (a₂ b₂ c₂ d₂ : α) :
+    have f := fun (x y z : Bool × α) => x.fst && b y.snd z.snd;
+    have addP := fun (x y : Bool × α) => (x.fst ^^ y.fst, addA x.snd y.snd);
+    (f (b₁, b₂) (c₁, c₂) (d₁, d₂) ^^ f (addP (a₁, a₂) (b₁, b₂)) (c₁, c₂) (d₁, d₂) ^^
+            f (a₁, a₂) (addP (b₁, b₂) (c₁, c₂)) (d₁, d₂) ^^
+          f (a₁, a₂) (b₁, b₂) (addP (c₁, c₂) (d₁, d₂)) ^^
+        f (a₁, a₂) (b₁, b₂) (c₁, c₂)) =
+      false
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.omegaCellB_eq_signedWords` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.omegaCellB_eq_signedWords (a b : ObeliskV6.Cocycles.Z2xZ2.G) :
+    (if ObeliskV6.Bridges.EmergentTriality.omegaCellB a b = true then 1 else 0) = ObeliskV6.Bridges.SignedWords.omega a b
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.omegaCellB_add_left` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.omegaCellB_add_left (x y z : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.EmergentTriality.omegaCellB (ObeliskV6.Cocycles.Z2xZ2.add x y) z =
+      (ObeliskV6.Bridges.EmergentTriality.omegaCellB x z ^^ ObeliskV6.Bridges.EmergentTriality.omegaCellB y z)
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.omegaCellB_add_right` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.omegaCellB_add_right (x y z : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.EmergentTriality.omegaCellB x (ObeliskV6.Cocycles.Z2xZ2.add y z) =
+      (ObeliskV6.Bridges.EmergentTriality.omegaCellB x y ^^ ObeliskV6.Bridges.EmergentTriality.omegaCellB x z)
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.omega1_cocycle` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.omega1_cocycle (a b c d : ObeliskV6.Bridges.EmergentTriality.G1) :
+    ObeliskV6.Bridges.EmergentTriality.d4B1 ObeliskV6.Bridges.EmergentTriality.omega1 a b c d = false
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.alpha1_nappe_eq_cell` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.alpha1_nappe_eq_cell (x y : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.EmergentTriality.alpha1 ObeliskV6.Bridges.EmergentTriality.nappe1 (false, x) (false, y) =
+      ObeliskV6.Bridges.EmergentTriality.omegaCellB x y
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.comm1_nappe_eq_chiB` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.comm1_nappe_eq_chiB (x y : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.EmergentTriality.comm1 ObeliskV6.Bridges.EmergentTriality.nappe1 (false, x) (false, y) =
+      ObeliskV6.Bridges.RefinementTable.chiB x y
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.sQuad1_nappe_eq_words_refinement` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.sQuad1_nappe_eq_words_refinement (x : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.EmergentTriality.sQuad1 ObeliskV6.Bridges.EmergentTriality.nappe1 (false, x) =
+      ObeliskV6.Bridges.RefinementTable.refine (false, false) x
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.sQuad1_nappe_isRefinement` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.sQuad1_nappe_isRefinement :
+    (ObeliskV6.Bridges.RefinementTable.isRefinement fun (x : ObeliskV6.Cocycles.Z2xZ2.G) =>
+        ObeliskV6.Bridges.EmergentTriality.sQuad1 ObeliskV6.Bridges.EmergentTriality.nappe1 (false, x)) =
+      true
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.magic_square_parity_frustration` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.magic_square_parity_frustration :
+    (ObeliskV6.Bridges.EmergentTriality.sQuad1 ObeliskV6.Bridges.EmergentTriality.nappe1
+              (false, ObeliskV6.Bridges.RefinementTable.gX) ^^
+            ObeliskV6.Bridges.EmergentTriality.sQuad1 ObeliskV6.Bridges.EmergentTriality.nappe1
+              (false, ObeliskV6.Bridges.RefinementTable.gZ) ^^
+          ObeliskV6.Bridges.EmergentTriality.sQuad1 ObeliskV6.Bridges.EmergentTriality.nappe1
+            (false, ObeliskV6.Bridges.RefinementTable.gXZ)) =
+        true ∧
+      ObeliskV6.Bridges.EmergentTriality.comm1 ObeliskV6.Bridges.EmergentTriality.nappe1
+            (false, ObeliskV6.Bridges.RefinementTable.gX) (false, ObeliskV6.Bridges.RefinementTable.gZ) =
+          true ∧
+        ObeliskV6.Bridges.EmergentTriality.sQuad1 ObeliskV6.Bridges.EmergentTriality.nappe1
+              (false, ObeliskV6.Bridges.RefinementTable.gX) =
+            false ∧
+          ObeliskV6.Bridges.EmergentTriality.sQuad1 ObeliskV6.Bridges.EmergentTriality.nappe1
+                (false, ObeliskV6.Bridges.RefinementTable.gZ) =
+              false ∧
+            ObeliskV6.Bridges.EmergentTriality.sQuad1 ObeliskV6.Bridges.EmergentTriality.nappe1
+                (false, ObeliskV6.Bridges.RefinementTable.gXZ) =
+              true
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.magic_square_classical_gap_witness` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.magic_square_classical_gap_witness :
+    (ObeliskV6.Bridges.EmergentTriality.sQuad1 ObeliskV6.Bridges.EmergentTriality.nappe1
+              (false, ObeliskV6.Bridges.RefinementTable.gX) ^^
+            ObeliskV6.Bridges.EmergentTriality.sQuad1 ObeliskV6.Bridges.EmergentTriality.nappe1
+              (false, ObeliskV6.Bridges.RefinementTable.gZ) ^^
+          ObeliskV6.Bridges.EmergentTriality.sQuad1 ObeliskV6.Bridges.EmergentTriality.nappe1
+            (false, ObeliskV6.Bridges.RefinementTable.gXZ)) =
+        true ∧
+      ObeliskV6.Bridges.Games.MagicSquare.winsCount 0 0 = 8
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.dIs_add` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.dIs_add (x y : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.DistinctionGroup.dIs (ObeliskV6.Cocycles.Z2xZ2.add x y) =
+      ObeliskV6.Cocycles.Z2xZ2.add (ObeliskV6.Bridges.DistinctionGroup.dIs x) (ObeliskV6.Bridges.DistinctionGroup.dIs y)
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.dIs_twice` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.dIs_twice (x : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Bridges.DistinctionGroup.dIs (ObeliskV6.Bridges.DistinctionGroup.dIs x) = x
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.add_self_G` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.add_self_G (x : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Cocycles.Z2xZ2.add x x = ObeliskV6.Cocycles.Z2xZ2.zero
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.add_assoc_G` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.add_assoc_G (x y z : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Cocycles.Z2xZ2.add (ObeliskV6.Cocycles.Z2xZ2.add x y) z =
+      ObeliskV6.Cocycles.Z2xZ2.add x (ObeliskV6.Cocycles.Z2xZ2.add y z)
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.add_zero_G` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.add_zero_G (x : ObeliskV6.Cocycles.Z2xZ2.G) :
+    ObeliskV6.Cocycles.Z2xZ2.add x ObeliskV6.Cocycles.Z2xZ2.zero = x
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.J2_linear` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.J2_linear (u v : ObeliskV6.Bridges.EmergentTriality.W2) :
+    ObeliskV6.Bridges.EmergentTriality.J2 (ObeliskV6.Bridges.EmergentTriality.addW2 u v) =
+      ObeliskV6.Bridges.EmergentTriality.addW2 (ObeliskV6.Bridges.EmergentTriality.J2 u)
+        (ObeliskV6.Bridges.EmergentTriality.J2 v)
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.J2_triality` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.J2_triality (w : ObeliskV6.Bridges.EmergentTriality.W2) :
+    ObeliskV6.Bridges.EmergentTriality.addW2
+        (ObeliskV6.Bridges.EmergentTriality.addW2
+          (ObeliskV6.Bridges.EmergentTriality.J2 (ObeliskV6.Bridges.EmergentTriality.J2 w))
+          (ObeliskV6.Bridges.EmergentTriality.J2 w))
+        w =
+      ObeliskV6.Bridges.EmergentTriality.zeroW2
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.J2_cube` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.J2_cube (w : ObeliskV6.Bridges.EmergentTriality.W2) :
+    ObeliskV6.Bridges.EmergentTriality.J2
+        (ObeliskV6.Bridges.EmergentTriality.J2 (ObeliskV6.Bridges.EmergentTriality.J2 w)) =
+      w
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.P2_eq_manyCells_symp` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.P2_eq_manyCells_symp (u v : ObeliskV6.Bridges.EmergentTriality.W2) :
+    ObeliskV6.Bridges.EmergentTriality.P2 u v =
+      ObeliskV6.Bridges.ManyCells.symp [u.fst.fst, u.snd.fst] [u.fst.snd, u.snd.snd] [v.fst.fst, v.snd.fst]
+        [v.fst.snd, v.snd.snd]
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.J2_selfAdjoint` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.J2_selfAdjoint (u v : ObeliskV6.Bridges.EmergentTriality.W2) :
+    ObeliskV6.Bridges.EmergentTriality.P2 (ObeliskV6.Bridges.EmergentTriality.J2 u) v =
+      ObeliskV6.Bridges.EmergentTriality.P2 u (ObeliskV6.Bridges.EmergentTriality.J2 v)
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.P2_nondegenerate` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.P2_nondegenerate (u : ObeliskV6.Bridges.EmergentTriality.W2)
+    (hu : u ≠ ObeliskV6.Bridges.EmergentTriality.zeroW2) :
+    ∃ (v : ObeliskV6.Bridges.EmergentTriality.W2), ObeliskV6.Bridges.EmergentTriality.P2 u v = true
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.Q2_nondegenerate` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.Q2_nondegenerate (u : ObeliskV6.Bridges.EmergentTriality.W2)
+    (hu : u ≠ ObeliskV6.Bridges.EmergentTriality.zeroW2) :
+    ∃ (v : ObeliskV6.Bridges.EmergentTriality.W2), ObeliskV6.Bridges.EmergentTriality.Q2 u v = true
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.R2_nondegenerate` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.R2_nondegenerate (u : ObeliskV6.Bridges.EmergentTriality.W2)
+    (hu : u ≠ ObeliskV6.Bridges.EmergentTriality.zeroW2) :
+    ∃ (v : ObeliskV6.Bridges.EmergentTriality.W2), ObeliskV6.Bridges.EmergentTriality.R2 u v = true
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.lagE_isotropic_all_three` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.lagE_isotropic_all_three :
+    (ObeliskV6.Bridges.EmergentTriality.lagE.all fun (u : ObeliskV6.Bridges.EmergentTriality.W2) =>
+        ObeliskV6.Bridges.EmergentTriality.lagE.all fun (v : ObeliskV6.Bridges.EmergentTriality.W2) =>
+          !ObeliskV6.Bridges.EmergentTriality.P2 u v && !ObeliskV6.Bridges.EmergentTriality.Q2 u v &&
+            !ObeliskV6.Bridges.EmergentTriality.R2 u v) =
+      true
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.lagF_isotropic_all_three` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.lagF_isotropic_all_three :
+    (ObeliskV6.Bridges.EmergentTriality.lagF.all fun (u : ObeliskV6.Bridges.EmergentTriality.W2) =>
+        ObeliskV6.Bridges.EmergentTriality.lagF.all fun (v : ObeliskV6.Bridges.EmergentTriality.W2) =>
+          !ObeliskV6.Bridges.EmergentTriality.P2 u v && !ObeliskV6.Bridges.EmergentTriality.Q2 u v &&
+            !ObeliskV6.Bridges.EmergentTriality.R2 u v) =
+      true
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.bP_eq_manyCells_wordSign` (axioms: propext)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.bP_eq_manyCells_wordSign (u v : ObeliskV6.Bridges.EmergentTriality.W2) :
+    ObeliskV6.Bridges.EmergentTriality.bP u v =
+      ObeliskV6.Bridges.ManyCells.wordSign [u.fst.snd, u.snd.snd] [u.fst.fst, u.snd.fst] [v.fst.snd, v.snd.snd]
+        [v.fst.fst, v.snd.fst]
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.bP_comm_eq_P2` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.bP_comm_eq_P2 (u v : ObeliskV6.Bridges.EmergentTriality.W2) :
+    (ObeliskV6.Bridges.EmergentTriality.bP u v ^^ ObeliskV6.Bridges.EmergentTriality.bP v u) =
+      ObeliskV6.Bridges.EmergentTriality.P2 u v
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.bQ_comm_eq_Q2` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.bQ_comm_eq_Q2 (u v : ObeliskV6.Bridges.EmergentTriality.W2) :
+    (ObeliskV6.Bridges.EmergentTriality.bQ u v ^^ ObeliskV6.Bridges.EmergentTriality.bQ v u) =
+      ObeliskV6.Bridges.EmergentTriality.Q2 u v
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.bP_add_left` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.bP_add_left (x y z : ObeliskV6.Bridges.EmergentTriality.W2) :
+    ObeliskV6.Bridges.EmergentTriality.bP (ObeliskV6.Bridges.EmergentTriality.addW2 x y) z =
+      (ObeliskV6.Bridges.EmergentTriality.bP x z ^^ ObeliskV6.Bridges.EmergentTriality.bP y z)
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.bP_add_right` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.bP_add_right (x y z : ObeliskV6.Bridges.EmergentTriality.W2) :
+    ObeliskV6.Bridges.EmergentTriality.bP x (ObeliskV6.Bridges.EmergentTriality.addW2 y z) =
+      (ObeliskV6.Bridges.EmergentTriality.bP x y ^^ ObeliskV6.Bridges.EmergentTriality.bP x z)
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.bQ_add_left` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.bQ_add_left (x y z : ObeliskV6.Bridges.EmergentTriality.W2) :
+    ObeliskV6.Bridges.EmergentTriality.bQ (ObeliskV6.Bridges.EmergentTriality.addW2 x y) z =
+      (ObeliskV6.Bridges.EmergentTriality.bQ x z ^^ ObeliskV6.Bridges.EmergentTriality.bQ y z)
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.bQ_add_right` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.bQ_add_right (x y z : ObeliskV6.Bridges.EmergentTriality.W2) :
+    ObeliskV6.Bridges.EmergentTriality.bQ x (ObeliskV6.Bridges.EmergentTriality.addW2 y z) =
+      (ObeliskV6.Bridges.EmergentTriality.bQ x y ^^ ObeliskV6.Bridges.EmergentTriality.bQ x z)
+  ```
+- `ObeliskV6.Bridges.EmergentTriality.omega2_cocycle` (axioms: none)
+
+  ```lean
+  ObeliskV6.Bridges.EmergentTriality.omega2_cocycle (a b c d : ObeliskV6.Bridges.EmergentTriality.G2) :
+    ObeliskV6.Bridges.EmergentTriality.d4B2 ObeliskV6.Bridges.EmergentTriality.omega2 a b c d = false
+  ```
+
 ## Analysis
 
 ### Bethe permanent of 2×2 blocks, and the block angle
@@ -98074,4 +98355,515 @@ Definitions locked: `ElemAb2`, `NormalizedCocycle3`, `alpha`, `gamma`, `B`, `rad
   ```lean
   ObeliskV6.Analysis.Games.MixedFluxMultiplicity.conditional_stability_fifteen_primitives (ε : ℝ) (hε : 0 ≤ ε)
     (hlt : ε < 1 / 135) : 8 / 9 < 1 - 15 * ε
+  ```
+
+### ObeliskV6.Analysis.Games.EmergentTwoCellTriality
+`ObeliskV6/Analysis/Games/EmergentTwoCellTriality.lean`
+Definitions locked: `linearEquiv_of_ker_bot`, `bilinMap`, `quotientBilin`, `emergentOmega2Cocycle`.
+- `ObeliskV6.Analysis.Games.EmergentTwoCellTriality.zmod2_symm_alt` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.EmergentTwoCellTriality.zmod2_symm_alt.{u_1} {W : Type u_1} [AddCommGroup W]
+    [Module (ZMod 2) W] (ω : W →ₗ[ZMod 2] W →ₗ[ZMod 2] ZMod 2)
+    (halt : ∀ (x : W), ((ω : W → W →ₗ[ZMod 2] ZMod 2) x : W → ZMod 2) x = 0) (x y : W) :
+    ((ω : W → W →ₗ[ZMod 2] ZMod 2) x : W → ZMod 2) y = ((ω : W → W →ₗ[ZMod 2] ZMod 2) y : W → ZMod 2) x
+  ```
+- `ObeliskV6.Analysis.Games.EmergentTwoCellTriality.radT_le_of_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.EmergentTwoCellTriality.radT_le_of_eq
+    {T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear 6}
+    {g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6}
+    (hsum : T.rankHalf g + T.rankHalf h + T.rankHalf (g + h) + Module.finrank (ZMod 2) ↥(T.radT g ⊓ T.radT h) = 8) :
+    T.rankHalf g = 2 ∧ T.rankHalf h = 2 ∧ T.rankHalf (g + h) = 2 ∧ Module.finrank (ZMod 2) ↥(T.radT g ⊓ T.radT h) = 2
+  ```
+- `ObeliskV6.Analysis.Games.EmergentTwoCellTriality.maximal_multiplicity_forces_quotient_pencil` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.EmergentTwoCellTriality.maximal_multiplicity_forces_quotient_pencil
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear 6)
+    (g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6)
+    (hsum : T.rankHalf g + T.rankHalf h + T.rankHalf (g + h) + Module.finrank (ZMod 2) ↥(T.radT g ⊓ T.radT h) = 8) :
+    have S := T.radT g ⊓ T.radT h;
+    T.rankHalf g = 2 ∧
+      T.rankHalf h = 2 ∧
+        T.rankHalf (g + h) = 2 ∧
+          Module.finrank (ZMod 2) ↥S = 2 ∧
+            T.radT g = S ∧ T.radT h = S ∧ T.radT (g + h) = S ∧ g ≠ 0 ∧ h ≠ 0 ∧ g ≠ h ∧ S = Submodule.span (ZMod 2) {g, h}
+  ```
+- `ObeliskV6.Analysis.Games.EmergentTwoCellTriality.forced_triality_of_symplectic_pencil` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.EmergentTwoCellTriality.forced_triality_of_symplectic_pencil.{u_1} {W : Type u_1}
+    [AddCommGroup W] [Module (ZMod 2) W] (hdim : Module.finrank (ZMod 2) W = 4) (ωg ωh : W →ₗ[ZMod 2] W →ₗ[ZMod 2] ZMod 2)
+    (haltg : ∀ (x : W), ((ωg : W → W →ₗ[ZMod 2] ZMod 2) x : W → ZMod 2) x = 0)
+    (halth : ∀ (x : W), ((ωh : W → W →ₗ[ZMod 2] ZMod 2) x : W → ZMod 2) x = 0) (hkerg : ωg.ker = ⊥) (hkerh : ωh.ker = ⊥)
+    (hkergh : (ωg + ωh).ker = ⊥) :
+    ∃ (J : W →ₗ[ZMod 2] W),
+      (∀ (x y : W),
+          ((ωg : W → W →ₗ[ZMod 2] ZMod 2) ((J : W → W) x) : W → ZMod 2) y =
+            ((ωh : W → W →ₗ[ZMod 2] ZMod 2) x : W → ZMod 2) y) ∧
+        (∀ (x y : W),
+            ((ωg : W → W →ₗ[ZMod 2] ZMod 2) x : W → ZMod 2) ((J : W → W) y) =
+              ((ωg : W → W →ₗ[ZMod 2] ZMod 2) ((J : W → W) x) : W → ZMod 2) y) ∧
+          J.ker = ⊥ ∧
+            (LinearMap.id + J).ker = ⊥ ∧
+              (∀ (x : W), (J : W → W) ((J : W → W) x) + (J : W → W) x + x = 0) ∧
+                ∀ (x : W), (J : W → W) ((J : W → W) ((J : W → W) x)) = x
+  ```
+- `ObeliskV6.Analysis.Games.EmergentTwoCellTriality.exists_canonical_two_cell_basis` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.EmergentTwoCellTriality.exists_canonical_two_cell_basis.{u_1} {W : Type u_1} [AddCommGroup W]
+    [Module (ZMod 2) W] (hdim : Module.finrank (ZMod 2) W = 4) (ωg ωh : W →ₗ[ZMod 2] W →ₗ[ZMod 2] ZMod 2)
+    (haltg : ∀ (x : W), ((ωg : W → W →ₗ[ZMod 2] ZMod 2) x : W → ZMod 2) x = 0)
+    (halth : ∀ (x : W), ((ωh : W → W →ₗ[ZMod 2] ZMod 2) x : W → ZMod 2) x = 0) (hkerg : ωg.ker = ⊥) (hkerh : ωh.ker = ⊥)
+    (hkergh : (ωg + ωh).ker = ⊥) :
+    ∃ (J : W →ₗ[ZMod 2] W) (e₁ : W) (f₁ : W) (e₂ : W) (f₂ : W),
+      e₂ = (J : W → W) e₁ ∧
+        f₂ = (J : W → W) f₁ ∧
+          (J : W → W) e₂ = e₁ + e₂ ∧
+            (J : W → W) f₂ = f₁ + f₂ ∧
+              LinearIndependent (ZMod 2) ![e₁, f₁, e₂, f₂] ∧
+                ((ωg : W → W →ₗ[ZMod 2] ZMod 2) e₁ : W → ZMod 2) f₁ = 1 ∧
+                  ((ωg : W → W →ₗ[ZMod 2] ZMod 2) e₂ : W → ZMod 2) f₂ = 1 ∧
+                    ((ωg : W → W →ₗ[ZMod 2] ZMod 2) e₁ : W → ZMod 2) e₂ = 0 ∧
+                      ((ωg : W → W →ₗ[ZMod 2] ZMod 2) e₁ : W → ZMod 2) f₂ = 0 ∧
+                        ((ωg : W → W →ₗ[ZMod 2] ZMod 2) f₁ : W → ZMod 2) e₂ = 0 ∧
+                          ((ωg : W → W →ₗ[ZMod 2] ZMod 2) f₁ : W → ZMod 2) f₂ = 0 ∧
+                            (∀ u ∈ Submodule.span (ZMod 2) {e₁, e₂},
+                                ∀ v ∈ Submodule.span (ZMod 2) {e₁, e₂},
+                                  ((ωg : W → W →ₗ[ZMod 2] ZMod 2) u : W → ZMod 2) v = 0 ∧
+                                    ((ωh : W → W →ₗ[ZMod 2] ZMod 2) u : W → ZMod 2) v = 0 ∧
+                                      ((ωg + ωh : W → W →ₗ[ZMod 2] ZMod 2) u : W → ZMod 2) v = 0) ∧
+                              ∀ u ∈ Submodule.span (ZMod 2) {f₁, f₂},
+                                ∀ v ∈ Submodule.span (ZMod 2) {f₁, f₂},
+                                  ((ωg : W → W →ₗ[ZMod 2] ZMod 2) u : W → ZMod 2) v = 0 ∧
+                                    ((ωh : W → W →ₗ[ZMod 2] ZMod 2) u : W → ZMod 2) v = 0 ∧
+                                      ((ωg + ωh : W → W →ₗ[ZMod 2] ZMod 2) u : W → ZMod 2) v = 0
+  ```
+- `ObeliskV6.Analysis.Games.EmergentTwoCellTriality.maximal_n6_forces_two_cell_triality` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.EmergentTwoCellTriality.maximal_n6_forces_two_cell_triality
+    (T : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.AltTrilinear 6)
+    (g h : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6)
+    (hsum : T.rankHalf g + T.rankHalf h + T.rankHalf (g + h) + Module.finrank (ZMod 2) ↥(T.radT g ⊓ T.radT h) = 8) :
+    have S := T.radT g ⊓ T.radT h;
+    ∃ (J :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S →ₗ[ZMod 2]
+        ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S)
+      (e₁ : ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S) (f₁ :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S) (e₂ :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S) (f₂ :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S),
+      e₂ =
+          (J :
+              ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S →
+                ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S)
+            e₁ ∧
+        f₂ =
+            (J :
+                ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S →
+                  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S)
+              f₁ ∧
+          (J :
+                  ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S →
+                    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S)
+                e₂ =
+              e₁ + e₂ ∧
+            (J :
+                    ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S →
+                      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ElemAb2 6 ⧸ S)
+                  f₂ =
+                f₁ + f₂ ∧
+              LinearIndependent (ZMod 2) ![e₁, f₁, e₂, f₂]
+  ```
+- `ObeliskV6.Analysis.Games.EmergentTwoCellTriality.emergent_omega2_realizes_m4` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Games.EmergentTwoCellTriality.emergent_omega2_realizes_m4 {ιa ιb : Type} [Fintype ιa]
+    [DecidableEq ιa] [Nonempty ιa] [Fintype ιb] [DecidableEq ιb] [Nonempty ιb]
+    (a :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep
+        ObeliskV6.Analysis.Games.EmergentTwoCellTriality.emergentOmega2Cocycle (Pi.single 0 1) ιa)
+    (b :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.ProjRep
+        ObeliskV6.Analysis.Games.EmergentTwoCellTriality.emergentOmega2Cocycle (Pi.single 1 1) ιb)
+    (ha :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible
+        ObeliskV6.Analysis.Games.EmergentTwoCellTriality.emergentOmega2Cocycle a)
+    (hb :
+      ObeliskV6.Analysis.Games.MixedFluxMultiplicity.IsIrreducible
+        ObeliskV6.Analysis.Games.EmergentTwoCellTriality.emergentOmega2Cocycle b) :
+    Fintype.card ιa = 4 ∧
+      Fintype.card ιb = 4 ∧
+        Module.finrank ℂ
+            ↥(ObeliskV6.Analysis.Games.MixedFluxMultiplicity.EndSpace
+                ObeliskV6.Analysis.Games.EmergentTwoCellTriality.emergentOmega2Cocycle
+                (ObeliskV6.Analysis.Games.MixedFluxMultiplicity.tensorRep
+                  ObeliskV6.Analysis.Games.EmergentTwoCellTriality.emergentOmega2Cocycle a b)) =
+          16
+  ```
+
+### ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory
+`ObeliskV6/Analysis/Memory/IntrinsicBoundaryMemory.lean`
+Definitions locked: `isingIncidence`, `chainPort`, `flipExcitation`, `xSpace`, `zSpace`, `checkRank`, `wordSpace`, `xSpaceEquiv`, `pauliSymp`, `sympRad`, `incMap`, `zToXMap`, `incRank`, `minQubits`, `minClassicalBits`, `minCarrierDim`, `internalChecks`, `evenSub`, `restrictLeftE`, `restrictRightE`, `restrictLeftF`, `restrictRightF`, `restrictWord`, `restrictWordLinear`, `projWordSpace`.
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.isingIncidence_eq_one_iff_wired` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.isingIncidence_eq_one_iff_wired {n : ℕ} (k : Fin (n + 1))
+    (j : Fin n) :
+    ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.isingIncidence n k j = 1 ↔
+      Obelisk.ExteriorField.Wired (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.flipExcitation j)
+        (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.chainPort (↑k : ℕ))
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.isingIncidence_eq_one_iff_anticomm` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.isingIncidence_eq_one_iff_anticomm {n : ℕ} (k : Fin (n + 1))
+    (j : Fin n) (x : Obelisk.Readings.Pairing.PairingIsing.Cube n) :
+    (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.isingIncidence n k j = 1 →
+        Obelisk.Readings.Pairing.PairingIsing.bondSign k (Obelisk.Readings.Pairing.PairingIsing.flip j x) =
+          -Obelisk.Readings.Pairing.PairingIsing.bondSign k x) ∧
+      (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.isingIncidence n k j = 0 →
+        Obelisk.Readings.Pairing.PairingIsing.bondSign k (Obelisk.Readings.Pairing.PairingIsing.flip j x) =
+          Obelisk.Readings.Pairing.PairingIsing.bondSign k x)
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.xSpace_finrank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.xSpace_finrank (n : ℕ) (F : Finset (Fin n)) :
+    Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.xSpace n F) = F.card
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace_finrank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace_finrank (n : ℕ) (E : Finset (Fin (n + 1)))
+    (F : Finset (Fin n)) :
+    Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace n E F) =
+      F.card + ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.checkRank n E
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.rank_zToXMap_eq_incRank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.rank_zToXMap_eq_incRank (n : ℕ) (E : Finset (Fin (n + 1)))
+    (F : Finset (Fin n)) :
+    Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.zToXMap n E F).range =
+      ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank n E F
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.sympRad_eq_prod` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.sympRad_eq_prod (n : ℕ) (E : Finset (Fin (n + 1)))
+    (F : Finset (Fin n)) :
+    Module.finrank (ZMod 2)
+        ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.sympRad
+            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace n E F)) =
+      Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incMap n E F).ker +
+        Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.zToXMap n E F).ker
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank_le_card` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank_le_card (n : ℕ) (E : Finset (Fin (n + 1)))
+    (F : Finset (Fin n)) : ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank n E F ≤ F.card
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank_le_checkRank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank_le_checkRank (n : ℕ) (E : Finset (Fin (n + 1)))
+    (F : Finset (Fin n)) :
+    ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank n E F ≤
+      ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.checkRank n E
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace_rad_finrank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace_rad_finrank (n : ℕ) (E : Finset (Fin (n + 1)))
+    (F : Finset (Fin n)) :
+    Module.finrank (ZMod 2)
+        ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.sympRad
+            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace n E F)) =
+      ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits n E F
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace_symp_rank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace_symp_rank (n : ℕ) (E : Finset (Fin (n + 1)))
+    (F : Finset (Fin n)) :
+    Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace n E F) -
+        Module.finrank (ZMod 2)
+          ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.sympRad
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace n E F)) =
+      2 * ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits n E F
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim_eq` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim_eq (n : ℕ) (E : Finset (Fin (n + 1)))
+    (F : Finset (Fin n)) :
+    ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim n E F =
+      2 ^ ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits n E F *
+        2 ^ ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits n E F
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.zmod2_add_self` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.zmod2_add_self (x : ZMod 2) : x + x = 0
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.zmod2_eq_zero_or_one` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.zmod2_eq_zero_or_one (x : ZMod 2) : x = 0 ∨ x = 1
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.evenSub_finrank` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.evenSub_finrank {k : ℕ} (hk : 1 ≤ k) :
+    Module.finrank (ZMod 2) ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.evenSub k) = k - 1
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.zSpace_internalChecks_eq_even` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.zSpace_internalChecks_eq_even (k : ℕ) :
+    ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.zSpace k
+        (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) =
+      ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.evenSub k
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.anchored_interval_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.anchored_interval_memory {k : ℕ} (hk : 1 ≤ k)
+    (E : Finset (Fin (k + 1))) (F : Finset (Fin k))
+    (hInt : ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k ⊆ E) (hAnch : ⟨0, ⋯⟩ ∈ E ∨ ⟨k, ⋯⟩ ∈ E) :
+    ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.zSpace k E = ⊤ ∧
+      ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.checkRank k E = k ∧
+        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank k E F = F.card ∧
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits k E F = F.card ∧
+            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits k E F = k - F.card ∧
+              ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim k E F = 2 ^ k
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.unanchored_interval_ker_const` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.unanchored_interval_ker_const {k : ℕ} (hk : 1 ≤ k)
+    (F : Finset (Fin k)) (u : ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.xSpace k F))
+    (hu :
+      u ∈
+        (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incMap k
+            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) F).ker)
+    (j : Fin k) : (↑u : Fin k → ZMod 2) j = (↑u : Fin k → ZMod 2) ⟨0, hk⟩
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.unanchored_full_flips_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.unanchored_full_flips_memory {k : ℕ} (hk : 1 ≤ k) :
+    ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.checkRank k
+          (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) =
+        k - 1 ∧
+      ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank k
+            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) Finset.univ =
+          k - 1 ∧
+        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits k
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) Finset.univ =
+            k - 1 ∧
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits k
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) Finset.univ =
+              1 ∧
+            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim k
+                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) Finset.univ =
+                2 ^ k ∧
+              ∃ (c : ↥(ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.xSpace k Finset.univ)),
+                ((↑c : Fin k → ZMod 2) = fun (x : Fin k) => 1) ∧
+                  c ∈
+                      (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incMap k
+                          (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) Finset.univ).ker ∧
+                    ∀
+                      u ∈
+                        (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incMap k
+                            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) Finset.univ).ker,
+                      u = 0 ∨ u = c
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.unanchored_partial_flips_memory` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.unanchored_partial_flips_memory {k : ℕ} (hk : 1 ≤ k)
+    (F : Finset (Fin k)) (hF : F ≠ Finset.univ) :
+    ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.checkRank k
+          (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) =
+        k - 1 ∧
+      ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank k
+            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) F =
+          F.card ∧
+        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits k
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) F =
+            F.card ∧
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits k
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) F =
+              k - F.card - 1 ∧
+            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim k
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks k) F =
+              2 ^ (k - 1)
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.card_split_F` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.card_split_F {n m : ℕ} (hm : m ≤ n) (F : Finset (Fin n)) :
+    F.card =
+      (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftF hm F).card +
+        (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightF hm F).card
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.split_additivity` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.split_additivity {n m : ℕ} (hm1 : 1 ≤ m) (hm2 : m < n)
+    (E : Finset (Fin (n + 1))) (F : Finset (Fin n)) (hcut : ⟨m, ⋯⟩ ∉ E) :
+    have hm := ⋯;
+    ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.checkRank n E =
+        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.checkRank m
+            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftE hm E) +
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.checkRank (n - m)
+            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightE hm E) ∧
+      ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank n E F =
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank m
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftE hm E)
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftF hm F) +
+            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.incRank (n - m)
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightE hm E)
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightF hm F) ∧
+        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits n E F =
+            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits m
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftE hm E)
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftF hm F) +
+              ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits (n - m)
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightE hm E)
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightF hm F) ∧
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits n E F =
+              ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits m
+                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftE hm E)
+                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftF hm F) +
+                ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits (n - m)
+                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightE hm E)
+                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightF hm F) ∧
+            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim n E F =
+              ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim m
+                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftE hm E)
+                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictLeftF hm F) *
+                ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim (n - m)
+                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightE hm E)
+                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.restrictRightF hm F)
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.boundary_anchoring_transition` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.boundary_anchoring_transition {n : ℕ} (hn : 1 ≤ n) :
+    (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits n
+            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks n) Finset.univ =
+          n - 1 ∧
+        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits n
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks n) Finset.univ =
+            1 ∧
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim n
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks n) Finset.univ =
+            2 ^ n) ∧
+      ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits n
+            (insert ⟨0, ⋯⟩ (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks n)) Finset.univ =
+          n ∧
+        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits n
+              (insert ⟨0, ⋯⟩ (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks n)) Finset.univ =
+            0 ∧
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim n
+              (insert ⟨0, ⋯⟩ (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks n)) Finset.univ =
+            2 ^ n
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace_le_split_children` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace_le_split_children {n : ℕ} (E : Finset (Fin (n + 1)))
+    (F SL SR : Finset (Fin n)) (hdisj : Disjoint SL SR) (hcov : SL ∪ SR = Finset.univ)
+    (w : (Fin n → ZMod 2) × (Fin n → ZMod 2)) :
+    w ∈ ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace n E F →
+      ∃
+        wL ∈
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.projWordSpace SL
+            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace n E F),
+        ∃
+          wR ∈
+            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.projWordSpace SR
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.wordSpace n E F),
+          w = wL + wR
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.eight_majorana_table` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.eight_majorana_table :
+    (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits 3 ∅ ∅ = 0 ∧
+        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits 3 ∅ ∅ = 0 ∧
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim 3 ∅ ∅ = 1) ∧
+      (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits 3 {1} ∅ = 0 ∧
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits 3 {1} ∅ = 1 ∧
+            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim 3 {1} ∅ = 2) ∧
+        (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits 3
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3) ∅ =
+              0 ∧
+            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits 3
+                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3) ∅ =
+                2 ∧
+              ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim 3
+                  (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3) ∅ =
+                4) ∧
+          (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits 3 ∅ Finset.univ = 0 ∧
+              ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits 3 ∅ Finset.univ = 3 ∧
+                ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim 3 ∅ Finset.univ = 8) ∧
+            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits 3
+                    (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3) Finset.univ =
+                  2 ∧
+                ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits 3
+                      (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3) Finset.univ =
+                    1 ∧
+                  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim 3
+                      (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3) Finset.univ =
+                    8) ∧
+              ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits 3
+                    (insert 0 (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3)) Finset.univ =
+                  3 ∧
+                ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits 3
+                      (insert 0 (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3)) Finset.univ =
+                    0 ∧
+                  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim 3
+                      (insert 0 (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3)) Finset.univ =
+                    8
+  ```
+- `ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.eight_majorana_tree` (axioms: propext, Classical.choice, Quot.sound)
+
+  ```lean
+  ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.eight_majorana_tree :
+    (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits 1
+            (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 1) Finset.univ =
+          0 ∧
+        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits 1
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 1) Finset.univ =
+            1 ∧
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim 1
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 1) Finset.univ =
+            2) ∧
+      (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits 2
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 2) Finset.univ =
+            1 ∧
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits 2
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 2) Finset.univ =
+              1 ∧
+            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim 2
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 2) Finset.univ =
+              4) ∧
+        ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minQubits 3
+              (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3) Finset.univ =
+            2 ∧
+          ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minClassicalBits 3
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3) Finset.univ =
+              1 ∧
+            ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.minCarrierDim 3
+                (ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory.internalChecks 3) Finset.univ =
+              8
   ```

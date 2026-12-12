@@ -151,6 +151,7 @@ import Guardrails.ObeliskV6.Analysis.Games.Communication
 import Guardrails.ObeliskV6.Analysis.Games.CouplingValue
 import Guardrails.ObeliskV6.Analysis.Games.Credit
 import Guardrails.ObeliskV6.Analysis.Games.CubicEntropy
+import Guardrails.ObeliskV6.Analysis.Games.EmergentTwoCellTriality
 import Guardrails.ObeliskV6.Analysis.Games.IsingBoundary
 import Guardrails.ObeliskV6.Analysis.Games.Kelly
 import Guardrails.ObeliskV6.Analysis.Games.MajorityKelly
@@ -278,6 +279,7 @@ import Guardrails.ObeliskV6.Analysis.Memory.HadamardStatesNine
 import Guardrails.ObeliskV6.Analysis.Memory.HadamardStatesZeroMod4
 import Guardrails.ObeliskV6.Analysis.Memory.HadamardSylvester
 import Guardrails.ObeliskV6.Analysis.Memory.HadamardToric
+import Guardrails.ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory
 import Guardrails.ObeliskV6.Analysis.Memory.MemoryKinds
 import Guardrails.ObeliskV6.Analysis.Memory.MemorySpineJoins
 import Guardrails.ObeliskV6.Analysis.Memory.NonInvertibleCharge
@@ -392,6 +394,7 @@ import Guardrails.ObeliskV6.Bridges.DictionaryForced
 import Guardrails.ObeliskV6.Bridges.DistinctionGroup
 import Guardrails.ObeliskV6.Bridges.DualityOrientation
 import Guardrails.ObeliskV6.Bridges.DualityResponse
+import Guardrails.ObeliskV6.Bridges.EmergentTriality
 import Guardrails.ObeliskV6.Bridges.EnergyOrientation
 import Guardrails.ObeliskV6.Bridges.Exchange
 import Guardrails.ObeliskV6.Bridges.ExcitationJoin

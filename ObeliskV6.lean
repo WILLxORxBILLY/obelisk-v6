@@ -537,3 +537,6 @@ import ObeliskV6.Analysis.Memory.FourStateAngles
 import ObeliskV6.Analysis.Memory.FourStateSixty
 import ObeliskV6.Analysis.Memory.HadamardSix
 import ObeliskV6.Analysis.Games.MixedFluxMultiplicity
+import ObeliskV6.Bridges.EmergentTriality
+import ObeliskV6.Analysis.Games.EmergentTwoCellTriality
+import ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory
