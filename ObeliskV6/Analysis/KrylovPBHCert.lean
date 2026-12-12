@@ -67,6 +67,15 @@ def isZero : IPoly → Bool
   | [] => true
   | a :: l => a == 0 && isZero l
 
+/-- A polynomial of `len` coefficients packed into one natural number, `B` bits each: the low
+bit of each field is the sign, the rest the absolute value. Used to keep the certificate data
+small. -/
+def unpack (B : ℕ) : ℕ → ℕ → IPoly
+  | 0, _ => []
+  | len + 1, m =>
+    let r := m % 2 ^ B
+    (if r % 2 = 0 then ((r / 2 : ℕ) : ℤ) else -((r / 2 : ℕ) : ℤ)) :: unpack B len (m / 2 ^ B)
+
 @[simp] theorem ev_nil (z : ℂ) : ev [] z = 0 := rfl
 
 @[simp] theorem ev_cons (a : ℤ) (l : IPoly) (z : ℂ) : ev (a :: l) z = (a : ℂ) + z * ev l z := rfl
