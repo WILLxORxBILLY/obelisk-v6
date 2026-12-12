@@ -39,6 +39,10 @@ Proved:
 `EdgeCone a η` is the remaining statement. On exact sampling of the one-edge configuration space
 (`ω = η² = e^{2πi/m}`, `m = 6, 7, 9, 12`) it holds for `a` up to `cos(π/m)` and fails just above
 it; the bisector threshold `cos(π/k)/cos(π/k − π/m)` is at most `cos(π/m)` for every `k ≤ m`.
+At `a = cos(π/m)` the regular solution of the contact system is the regular `m`-gon, so the cone
+holds up to the end of the window `k ≤ m`. Above `cos(π/m)` every sampled failure has an edge
+turning by less than `2π/m` (`arg(x'/x) < 2π/m`); on edges turning by at least `2π/m` no failure
+was found for `a` up to `0.99`.
 -/
 
 namespace ObeliskV6.Analysis.Information.MemoryBisectorCone
