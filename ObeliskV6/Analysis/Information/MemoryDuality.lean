@@ -465,6 +465,76 @@ theorem closed_support [Fintype ι] [NeZero k] (σ : ι → ℂ →ₗ[ℝ] ℂ)
     · exact hc h'
     · linarith
 
+/-! ## Two more test moves -/
+
+theorem cr_eq_im (z w : ℂ) : cr z w = (starRingEnd ℂ z * w).im := by
+  simp [cr, mul_im]; ring
+
+theorem abs_cr_le (z w : ℂ) : |cr z w| ≤ ‖z‖ * ‖w‖ := by
+  rw [cr_eq_im]
+  calc |(starRingEnd ℂ z * w).im| ≤ ‖starRingEnd ℂ z * w‖ := abs_im_le_norm _
+    _ = ‖z‖ * ‖w‖ := by rw [norm_mul, RCLike.norm_conj]
+
+/-- **The translation identity.** Translating every vertex by `w` moves each image by `a·σ w`:
+`Σ_c λ_c · cr(e_l, a·σ_g w − w) = 0` for every `w`. -/
+theorem translate [Fintype ι] [NeZero k] (σ : ι → ℂ →ₗ[ℝ] ℂ) (v : ZMod k → ℂ) (a : ℝ)
+    (lam : Contact k ι → ℝ) (hu : ∀ u, ∑ c, lam c * DG σ v a c u 0 = 0) (w : ℂ) :
+    ∑ c, lam c * cr (v (c.2.2 + 1) - v c.2.2) (a • σ c.1 w - w) = 0 := by
+  rw [← hu fun _ => w]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  simp [DG, cr]
+
+/-- **The support is not on one edge.** With length-keeping gates and `0 ≤ a < 1`, the supported
+contacts of a dual certificate do not all lie on one edge `l₀`: translating that edge outward along
+its normal frees every contact on it, the image moving by at most `a` times as much. -/
+theorem not_one_edge [Fintype ι] [NeZero k] (σ : ι → ℂ →ₗ[ℝ] ℂ)
+    (hiso : ∀ g z, ‖σ g z‖ = ‖z‖) (v : ZMod k → ℂ) (a : ℝ) (ha0 : 0 ≤ a) (ha1 : a < 1)
+    (lam : Contact k ι → ℝ) (hlam0 : ∀ c, 0 ≤ lam c) (hpos : 0 < ∑ c, lam c)
+    (hu : ∀ u, ∑ c, lam c * DG σ v a c u 0 = 0) (l₀ : ZMod k) (he : v (l₀ + 1) ≠ v l₀)
+    (hone : ∀ c, lam c ≠ 0 → c.2.2 = l₀) : False := by
+  classical
+  set e := v (l₀ + 1) - v l₀ with he_def
+  have he0 : 0 < ‖e‖ := norm_pos_iff.mpr (sub_ne_zero.mpr he)
+  set n : ℂ := e * (-Complex.I) with hn
+  have hnorm : ‖n‖ = ‖e‖ := by simp [hn]
+  have hcrn : cr e n = -‖e‖ ^ 2 := by
+    rw [Complex.sq_norm, Complex.normSq_apply]
+    simp [cr, hn]; ring
+  set u : ZMod k → ℂ := fun i => if i = l₀ ∨ i = l₀ + 1 then n else 0 with hu_def
+  have hterm : ∀ c, 0 ≤ lam c * DG σ v a c u 0 ∧ (lam c ≠ 0 → 0 < lam c * DG σ v a c u 0) := by
+    intro c
+    by_cases h0 : lam c = 0
+    · simp [h0]
+    have hl := hone c h0
+    obtain ⟨g, j, l⟩ := c
+    simp only at hl
+    subst hl
+    have hu1 : u (l + 1) - u l = 0 := by simp [hu_def]
+    have hy : ‖u j‖ ≤ ‖e‖ := by
+      simp only [hu_def]; split_ifs <;> simp [hnorm]
+    have hDG : DG σ v a (g, j, l) u 0 = a * cr e (σ g (u j)) + ‖e‖ ^ 2 := by
+      simp only [DG, hu1, zero_smul, zero_add]
+      have : u l = n := by simp [hu_def]
+      rw [this]
+      simp only [cr, he_def, sub_re, sub_im, smul_re, smul_im, smul_eq_mul, zero_re, zero_im] at hcrn ⊢
+      linarith
+    have hb : |cr e (σ g (u j))| ≤ ‖e‖ ^ 2 := by
+      calc |cr e (σ g (u j))| ≤ ‖e‖ * ‖σ g (u j)‖ := abs_cr_le _ _
+        _ ≤ ‖e‖ * ‖e‖ := by rw [hiso]; exact mul_le_mul_of_nonneg_left hy (norm_nonneg _)
+        _ = ‖e‖ ^ 2 := by ring
+    have hpos' : 0 < DG σ v a (g, j, l) u 0 := by
+      rw [hDG]
+      have := neg_abs_le (cr e (σ g (u j)))
+      nlinarith [sq_pos_of_pos he0]
+    have hl0 := lt_of_le_of_ne (hlam0 (g, j, l)) (Ne.symm h0)
+    exact ⟨(mul_pos hl0 hpos').le, fun _ => mul_pos hl0 hpos'⟩
+  obtain ⟨c₀, -, hc₀⟩ : ∃ c ∈ Finset.univ, lam c ≠ 0 := by
+    by_contra h; push Not at h; simp [Finset.sum_eq_zero fun c hc => h c hc] at hpos
+  have : 0 < ∑ c, lam c * DG σ v a c u 0 :=
+    Finset.sum_pos' (fun c _ => (hterm c).1) ⟨c₀, Finset.mem_univ _, (hterm c₀).2 hc₀⟩
+  rw [hu u] at this
+  exact lt_irrefl 0 this
+
 end
 
 end ObeliskV6.Analysis.Information.MemoryDuality
