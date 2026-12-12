@@ -543,3 +543,4 @@ import ObeliskV6.Analysis.Memory.IntrinsicBoundaryMemory
 import ObeliskV6.Analysis.Memory.FourStateSixtyCutoff
 import ObeliskV6.Analysis.Memory.HadamardPrimalDual
 import ObeliskV6.Analysis.HermitianDualLift
+import ObeliskV6.Bridges.ConstitutiveDistinctions

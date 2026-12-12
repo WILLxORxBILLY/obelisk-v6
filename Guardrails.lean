@@ -387,6 +387,7 @@ import Guardrails.ObeliskV6.Bridges.ConeFieldTranspose
 import Guardrails.ObeliskV6.Bridges.ConeFluxProbes
 import Guardrails.ObeliskV6.Bridges.ConeQuaternionMemory
 import Guardrails.ObeliskV6.Bridges.ConeSign
+import Guardrails.ObeliskV6.Bridges.ConstitutiveDistinctions
 import Guardrails.ObeliskV6.Bridges.CrossedJunction
 import Guardrails.ObeliskV6.Bridges.CutHolonomy
 import Guardrails.ObeliskV6.Bridges.CycleHolonomy
