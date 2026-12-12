@@ -41,6 +41,15 @@ Proved:
   multiplier, then no supported contact on edge `i` sits off its far end and no supported
   contact on edge `i − 1` sits off its near end: every supported contact interior to an edge has
   both ends of that edge among the vertices with supported images (`closed_support`).
+* `translate`, `homothety`: the tests by a common translation of the vertices and by scaling
+  about one vertex. `not_one_edge`: with length-keeping gates and `a < 1` the support of the
+  multipliers is not on one edge.
+* `triangle_no_free_vertex`: **on a triangle no vertex is free.** With length-keeping involutive
+  gates (the memory pair) and `0 ≤ a < 1`, every dual certificate on a feasible strictly convex
+  triangle gives every vertex a supported image. A free vertex `i` would put the support on the
+  closed opposite edge, with at most one end contact (`a·σ(v (i+2)) = v (i+1)` or its mirror); the
+  gate then carries `v (i+1)` to `a²·v (i+2)`, strictly inside edge `i`, and the translation by
+  `v i − μ·v (i+1)` (`μ` large) makes every supported test negative.
 
 Numerically (`m = 4, 5` with `k = 3`; `m = 6, 10` with `k = 4`; `m = 7` with `k = 5`) the optimum has
 exactly the `2k` contacts of the order-reversing pairing active and the multipliers of `kkt` are
@@ -548,6 +557,231 @@ theorem homothety [Fintype ι] [NeZero k] (σ : ι → ℂ →ₗ[ℝ] ℂ) (v :
   refine Finset.sum_congr rfl fun c _ => ?_
   simp only [G, cr, sub_re, sub_im]
   ring
+
+/-! ## No free vertex on a triangle -/
+
+theorem pt_far (e w X : ℂ) (h1 : cr e X = 0) (h2 : cr w X = cr w e) (hd : cr w e ≠ 0) : X = e := by
+  simp only [cr] at h1 h2 hd
+  apply Complex.ext
+  · apply mul_left_cancel₀ hd
+    linear_combination e.re * h2 - w.re * h1
+  · apply mul_left_cancel₀ hd
+    linear_combination e.im * h2 - w.im * h1
+
+theorem pt_zero (e w X : ℂ) (h1 : cr e X = 0) (h2 : cr w X = 0) (hd : cr w e ≠ 0) : X = 0 := by
+  simp only [cr] at h1 h2 hd
+  apply Complex.ext
+  · apply mul_left_cancel₀ hd
+    simp only [zero_re, mul_zero]
+    linear_combination e.re * h2 - w.re * h1
+  · apply mul_left_cancel₀ hd
+    simp only [zero_im, mul_zero]
+    linear_combination e.im * h2 - w.im * h1
+
+/-- The test value of a translation by `v m − μ·v n` on a contact against edge `l`. -/
+theorem split_translate (σ : ι → ℂ →ₗ[ℝ] ℂ) (v : ZMod k → ℂ) (a μ : ℝ) (g : ι) (l m n : ZMod k) :
+    cr (v (l + 1) - v l) (a • σ g (v m - μ • v n) - (v m - μ • v n)) =
+      (G σ v a (g, m, l) - cr (v (l + 1) - v l) (v m - v l)) -
+        μ * (G σ v a (g, n, l) - cr (v (l + 1) - v l) (v n - v l)) := by
+  simp only [G, cr, map_sub, map_smul, sub_re, sub_im, smul_re, smul_im, smul_eq_mul]
+  ring
+
+/-- **No free vertex on a triangle.** On a feasible strictly convex counter-clockwise triangle,
+with length-keeping involutive gates (the memory pair `v ↦ v̄`, `v ↦ ω·v̄`) and `0 ≤ a < 1`, every
+dual certificate of `kkt` gives every vertex a supported image.
+
+If vertex `i` sent none, `no_source` would put every supported contact on the closed opposite edge,
+the ones on the two edges through `v i` at its ends: an image of `v (i+2)` at `v (i+1)` on edge `i`,
+or an image of `v (i+1)` at `v (i+2)` on edge `i + 2`, never both (`|v (i+1)| = a²|v (i+1)|`).
+In the first case the gate carries `v (i+1)` to `a²·v (i+2)`, strictly inside edge `i`; scaling
+about `v i − μ·v (i+1)` with `μ` large then frees every supported contact (on the opposite edge
+because `v i` is the unique farthest point of the triangle from it), contradicting `translate`.
+The second case is the mirror, about `v i − μ·v (i+2)`. -/
+theorem triangle_no_free_vertex [Fintype ι] (σ : ι → ℂ →ₗ[ℝ] ℂ)
+    (hiso : ∀ g z, ‖σ g z‖ = ‖z‖) (hinv : ∀ g z, σ g (σ g z) = z)
+    (v : ZMod 3 → ℂ) (a : ℝ) (ha0 : 0 ≤ a) (ha1 : a < 1) (hF : Feasible σ v a)
+    (hv : StrictCcw v) (lam : Contact 3 ι → ℝ) (hlam0 : ∀ c, 0 ≤ lam c)
+    (hsupp : ∀ c, lam c ≠ 0 → G σ v a c = 0) (hpos : 0 < ∑ c, lam c)
+    (hu : ∀ u, ∑ c, lam c * DG σ v a c u 0 = 0) (i : ZMod 3) :
+    ∃ c : Contact 3 ι, c.2.1 = i ∧ lam c ≠ 0 := by
+  classical
+  by_contra hne
+  push Not at hne
+  have e21 : i + 2 + 1 = i := by
+    rw [add_assoc]; have : (2 : ZMod 3) + 1 = 0 := by decide
+    rw [this, add_zero]
+  have e11 : i + 1 + 1 = i + 2 := by rw [add_assoc]; norm_num
+  have cases3 : ∀ l : ZMod 3, l = i ∨ l = i + 1 ∨ l = i + 2 :=
+    fun l => (by decide : ∀ l i : ZMod 3, l = i ∨ l = i + 1 ∨ l = i + 2) l i
+  have hC : ∀ l, 0 < cr (v l) (v (l + 1)) := hv.ccw
+  have hvnz : ∀ l, v l ≠ 0 := fun l h => by
+    have := hC l; rw [h] at this; simp [cr] at this
+  have hfix : ∀ g z, a • σ g z = z → z = 0 := by
+    intro g z h
+    have h' := congrArg norm h
+    rw [norm_smul, hiso, Real.norm_of_nonneg ha0] at h'
+    by_contra hz
+    have := norm_pos_iff.mpr hz
+    nlinarith
+  have hsq : ∀ g z, a • σ g (a • σ g z) = (a * a) • z := by
+    intro g z; rw [map_smul, hinv, smul_smul]
+  -- supported contacts on the edges through `v i` sit at the far ends
+  have hE0 : ∀ c : Contact 3 ι, lam c ≠ 0 → c.2.2 = i →
+      c.2.1 = i + 2 ∧ a • σ c.1 (v (i + 2)) = v (i + 1) := by
+    intro c hc hl
+    have hns := (no_source σ v a hF hv lam hlam0 hsupp hu i hne c).1 hl
+    have hs : cr (v c.2.2) (a • σ c.1 (v c.2.1) - v c.2.2) = cr (v c.2.2) (v (c.2.2 + 1)) := by
+      rcases mul_eq_zero.mp hns with h | h
+      · exact absurd h hc
+      · linarith
+    have hX := pt_far _ (v c.2.2) _ (hsupp c hc)
+      (by rw [hs]; simp only [cr, sub_re, sub_im]; ring)
+      (by have := hC c.2.2; simp only [cr, sub_re, sub_im] at this ⊢; nlinarith)
+    have hx : a • σ c.1 (v c.2.1) = v (i + 1) := by
+      rw [← hl]; linear_combination hX
+    rcases cases3 c.2.1 with hj | hj | hj
+    · exact absurd (hne c hj) hc
+    · rw [hj] at hx; exact absurd (hfix _ _ hx) (hvnz _)
+    · rw [hj] at hx; exact ⟨hj, hx⟩
+  have hE2 : ∀ c : Contact 3 ι, lam c ≠ 0 → c.2.2 = i + 2 →
+      c.2.1 = i + 1 ∧ a • σ c.1 (v (i + 1)) = v (i + 2) := by
+    intro c hc hl
+    have hns := (no_source σ v a hF hv lam hlam0 hsupp hu i hne c).2 (by rw [hl, e21])
+    have hs : cr (v c.2.2) (a • σ c.1 (v c.2.1) - v c.2.2) = 0 := by
+      rcases mul_eq_zero.mp hns with h | h
+      · exact absurd h hc
+      · exact h
+    have hX := pt_zero _ (v c.2.2) _ (hsupp c hc) hs
+      (by have := hC c.2.2; simp only [cr, sub_re, sub_im] at this ⊢; nlinarith)
+    have hx : a • σ c.1 (v c.2.1) = v (i + 2) := by
+      rw [← hl]; linear_combination hX
+    rcases cases3 c.2.1 with hj | hj | hj
+    · exact absurd (hne c hj) hc
+    · rw [hj] at hx; exact ⟨hj, hx⟩
+    · rw [hj] at hx; exact absurd (hfix _ _ hx) (hvnz _)
+  have hexcl : ¬ ((∃ c : Contact 3 ι, lam c ≠ 0 ∧ c.2.2 = i) ∧
+      (∃ c : Contact 3 ι, lam c ≠ 0 ∧ c.2.2 = i + 2)) := by
+    rintro ⟨⟨c, hc, hl⟩, ⟨c', hc', hl'⟩⟩
+    have h1 := congrArg norm (hE0 c hc hl).2
+    have h2 := congrArg norm (hE2 c' hc' hl').2
+    rw [norm_smul, hiso, Real.norm_of_nonneg ha0] at h1 h2
+    have hp := norm_pos_iff.mpr (hvnz (i + 1))
+    have : ‖v (i + 1)‖ = a * a * ‖v (i + 1)‖ := by rw [mul_assoc, h2, h1]
+    nlinarith [mul_le_mul_of_nonneg_left ha1.le ha0]
+  -- the opposite vertex is the unique farthest point from edge `i + 1`
+  have hfar : ∀ g, G σ v a (g, i, i + 1) <
+      cr (v (i + 1 + 1) - v (i + 1)) (v i - v (i + 1)) := by
+    intro g
+    have h0 := hF (g, i, i)
+    have h2 := hF (g, i, i + 2)
+    simp only [G, e21, e11] at h0 h2 ⊢
+    set x := a • σ g (v i)
+    have hsum : cr (v (i + 1) - v i) (x - v i) + cr (v (i + 2) - v (i + 1)) (x - v (i + 1)) +
+        cr (v i - v (i + 2)) (x - v (i + 2)) = cr (v (i + 2) - v (i + 1)) (v i - v (i + 1)) := by
+      simp only [cr, sub_re, sub_im]; ring
+    by_contra hge
+    push Not at hge
+    have hz0 : cr (v (i + 1) - v i) (x - v i) = 0 := by linarith
+    have hz2 : cr (v i - v (i + 2)) (x - v i) = 0 := by
+      have : cr (v i - v (i + 2)) (x - v i) = cr (v i - v (i + 2)) (x - v (i + 2)) := by
+        simp only [cr, sub_re, sub_im]; ring
+      linarith
+    have hturn := hv.turn (i + 2)
+    rw [e21] at hturn
+    have hX := pt_zero _ _ _ hz0 hz2 hturn.ne'
+    exact hvnz i (hfix g _ (by linear_combination hX))
+  -- the areas
+  have hH1 : 0 < cr (v (i + 1) - v i) ((a * a) • v (i + 2) - v i) := by
+    have h0 := hC i; have h1 := hC (i + 1); have h2 := hC (i + 2)
+    rw [e11] at h1; rw [e21] at h2
+    have : cr (v (i + 1) - v i) ((a * a) • v (i + 2) - v i) =
+        cr (v i) (v (i + 1)) + (a * a) * (cr (v (i + 1)) (v (i + 2)) + cr (v (i + 2)) (v i)) := by
+      simp only [cr, sub_re, sub_im, smul_re, smul_im, smul_eq_mul]; ring
+    rw [this]; positivity
+  have hH2 : 0 < cr (v i - v (i + 2)) ((a * a) • v (i + 1) - v (i + 2)) := by
+    have h0 := hC i; have h1 := hC (i + 1); have h2 := hC (i + 2)
+    rw [e11] at h1; rw [e21] at h2
+    have : cr (v i - v (i + 2)) ((a * a) • v (i + 1) - v (i + 2)) =
+        cr (v (i + 2)) (v i) + (a * a) * (cr (v i) (v (i + 1)) + cr (v (i + 1)) (v (i + 2))) := by
+      simp only [cr, sub_re, sub_im, smul_re, smul_im, smul_eq_mul]; ring
+    rw [this]; positivity
+  set M := ∑ c, G σ v a c with hM
+  have hGM : ∀ c, G σ v a c ≤ M := fun c =>
+    Finset.single_le_sum (fun c _ => hF c) (Finset.mem_univ c)
+  have hM0 : 0 ≤ M := Finset.sum_nonneg fun c _ => hF c
+  obtain ⟨c₀, -, hc₀⟩ : ∃ c ∈ Finset.univ, lam c ≠ 0 := by
+    by_contra h; push Not at h; simp [Finset.sum_eq_zero fun c hc => h c hc] at hpos
+  -- the contradiction from one translation `p`, all of whose supported tests are negative
+  have finish : ∀ p : ℂ, (∀ c, lam c ≠ 0 →
+      cr (v (c.2.2 + 1) - v c.2.2) (a • σ c.1 p - p) < 0) → False := by
+    intro p hneg
+    have htr := translate σ v a lam hu p
+    have hle : ∀ c ∈ Finset.univ, lam c * cr (v (c.2.2 + 1) - v c.2.2) (a • σ c.1 p - p) ≤ 0 := by
+      intro c _
+      by_cases h : lam c = 0
+      · simp [h]
+      · exact mul_nonpos_of_nonneg_of_nonpos (hlam0 c) (hneg c h).le
+    have hlt : lam c₀ * cr (v (c₀.2.2 + 1) - v c₀.2.2) (a • σ c₀.1 p - p) < 0 :=
+      mul_neg_of_pos_of_neg (lt_of_le_of_ne (hlam0 c₀) (Ne.symm hc₀)) (hneg c₀ hc₀)
+    have hs : ∑ c, lam c * cr (v (c.2.2 + 1) - v c.2.2) (a • σ c.1 p - p) < 0 := by
+      have := Finset.sum_lt_sum hle ⟨c₀, Finset.mem_univ _, hlt⟩
+      simpa using this
+    linarith
+  by_cases hB : ∃ c : Contact 3 ι, lam c ≠ 0 ∧ c.2.2 = i + 2
+  · -- mirror case: scale about `v i − μ·v (i+2)`
+    have hA : ¬ ∃ c : Contact 3 ι, lam c ≠ 0 ∧ c.2.2 = i := fun h => hexcl ⟨h, hB⟩
+    set H := cr (v i - v (i + 2)) ((a * a) • v (i + 1) - v (i + 2))
+    set μ := M / H + 1 with hμ
+    have hμ0 : 0 ≤ μ := by positivity
+    have hμH : μ * H = M + H := by rw [hμ, add_mul, div_mul_cancel₀ _ hH2.ne', one_mul]
+    refine finish (v i - μ • v (i + 2)) fun c hc => ?_
+    obtain ⟨g, j, l⟩ := c
+    rw [split_translate]
+    rcases cases3 l with hl | hl | hl
+    · exact absurd ⟨(g, j, l), hc, hl⟩ hA
+    · subst hl
+      have h1 := hfar g
+      have h2 := hF (g, i + 2, i + 1)
+      have hz : cr (v (i + 1 + 1) - v (i + 1)) (v (i + 2) - v (i + 1)) = 0 := by
+        rw [e11]; simp [cr]; ring
+      rw [hz, sub_zero]
+      nlinarith
+    · subst hl
+      obtain ⟨-, hx⟩ := hE2 (g, j, i + 2) hc rfl
+      have hG2 : G σ v a (g, i + 2, i + 2) = H := by
+        simp only [G, H, e21]; rw [← hx, hsq]
+      have hz1 : cr (v (i + 2 + 1) - v (i + 2)) (v (i + 2) - v (i + 2)) = 0 := by simp [cr]
+      rw [hG2, hz1, sub_zero]
+      have := hGM (g, i, i + 2)
+      have hz0 : cr (v (i + 2 + 1) - v (i + 2)) (v i - v (i + 2)) = 0 := by
+        rw [e21]; simp only [cr]; ring
+      rw [hz0, sub_zero]
+      nlinarith
+  · -- main case: scale about `v i − μ·v (i+1)`
+    set H := cr (v (i + 1) - v i) ((a * a) • v (i + 2) - v i)
+    set μ := M / H + 1 with hμ
+    have hμ0 : 0 ≤ μ := by positivity
+    have hμH : μ * H = M + H := by rw [hμ, add_mul, div_mul_cancel₀ _ hH1.ne', one_mul]
+    refine finish (v i - μ • v (i + 1)) fun c hc => ?_
+    obtain ⟨g, j, l⟩ := c
+    rw [split_translate]
+    rcases cases3 l with hl | hl | hl
+    · subst hl
+      obtain ⟨-, hx⟩ := hE0 (g, j, l) hc rfl
+      have hG1 : G σ v a (g, l + 1, l) = H := by
+        simp only [G, H]; rw [← hx, hsq]
+      have hz1 : cr (v (l + 1) - v l) (v (l + 1) - v l) = 0 := by simp [cr]; ring
+      have hz0 : cr (v (l + 1) - v l) (v l - v l) = 0 := by simp [cr]
+      rw [hG1, hz1, hz0, sub_zero, sub_zero]
+      have := hGM (g, l, l)
+      nlinarith
+    · subst hl
+      have h1 := hfar g
+      have h2 := hF (g, i + 1, i + 1)
+      have hz : cr (v (i + 1 + 1) - v (i + 1)) (v (i + 1) - v (i + 1)) = 0 := by simp [cr]
+      rw [hz, sub_zero]
+      nlinarith
+    · exact absurd ⟨(g, j, l), hc, hl⟩ hB
 
 end
 
