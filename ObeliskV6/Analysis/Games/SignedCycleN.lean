@@ -25,6 +25,8 @@ twice the signed sum of sequential correlations `C₀₁ + C₁₂ + ⋯ + C_{m,
   `x_j = sin((j+½)π/n) P + cos((j+½)π/n) Q`; for involutions and `n ≥ 3`, `P, Q` are anticommuting
   involutions, and every pair of ports, tested or not, has `x_j x_k + x_k x_j = 2cos((j − k)π/n)`.
   The step `π/n` and the round cone are forced; none is among the premises.
+* **Near the bound** (`deficit_eq`, `deficit_term_le`): the deficit `Δ = n cos(π/n) − φ(cyc)/2`
+  is half the sum of squares, so each square is at most `2Δ/(s_j s_{j+1})`.
 
 How it goes. With `θ = π/n` and `s_j = sin((j + ½)θ) > 0` (so `s_{j−1} + s_{j+1} = 2cos θ s_j`,
 `s_{n−1} = s_0`, `s_n = −s_0`), put `z_j = x_j/s_j`, `d_j = z_j − z_{j+1}`, `D = Σ d_j = z_0 − z_{n−1}`.
@@ -338,6 +340,44 @@ theorem cycle_attained (m : ℕ) (X Z : R) (hX : X * X = 1) (hZ : Z * Z = 1)
       2 * ((m : ℝ) + 2) * Real.cos (π / (m + 2)) := by
     unfold θ; push_cast; ring
   rw [e3]
+
+/-! ## Near the bound: the deficit controls every square -/
+
+/-- **The deficit is the sum of squares**: for involutions and `φ 1 = 1`, with
+`Δ = n cos(π/n) − φ(cyc)/2`, `Σ_j s_j s_{j+1} φ((d_j − c_j D)²) = 2Δ`. -/
+theorem deficit_eq (m : ℕ) (hU : ∀ j, x j * x j = 1) (h1 : φ 1 = 1) :
+    ∑ j ∈ range (m + 1), s m j * s m (j + 1) *
+        φ ((d x m j - (s m 0 ^ 2 / (s m j * s m (j + 1))) • D x m) *
+          (d x m j - (s m 0 ^ 2 / (s m j * s m (j + 1))) • D x m)) =
+      2 * (((m : ℝ) + 2) * Real.cos (π / (m + 2)) - φ (cyc m x) / 2) := by
+  rw [gap_sos, ← gap_eq]
+  simp only [hU, h1, sum_const, card_range, nsmul_eq_mul, mul_one]
+  have : θ m = π / (m + 2) := rfl
+  rw [this]; push_cast; ring
+
+/-- **Robustness**: each square is at most `2Δ/(s_j s_{j+1})`: a small deficit puts every
+port near the circle of the saturated form. -/
+theorem deficit_term_le (m : ℕ) (hx : ∀ j, x j ∈ S) (hpos : ∀ v ∈ S, 0 ≤ φ (v * v))
+    (hU : ∀ j, x j * x j = 1) (h1 : φ 1 = 1) (j : ℕ) (hj : j < m + 1) :
+    φ ((d x m j - (s m 0 ^ 2 / (s m j * s m (j + 1))) • D x m) *
+        (d x m j - (s m 0 ^ 2 / (s m j * s m (j + 1))) • D x m)) ≤
+      2 * (((m : ℝ) + 2) * Real.cos (π / (m + 2)) - φ (cyc m x) / 2) /
+        (s m j * s m (j + 1)) := by
+  have hz : ∀ j, z x m j ∈ S := fun j => S.smul_mem _ (hx j)
+  have hd : ∀ j, d x m j ∈ S := fun j => S.sub_mem (hz j) (hz (j + 1))
+  have hD : D x m ∈ S := S.sub_mem (hz 0) (hz (m + 1))
+  have hnn : ∀ i ∈ range (m + 1), 0 ≤ s m i * s m (i + 1) *
+        φ ((d x m i - (s m 0 ^ 2 / (s m i * s m (i + 1))) • D x m) *
+          (d x m i - (s m 0 ^ 2 / (s m i * s m (i + 1))) • D x m)) := by
+    intro i hi
+    have hi' := mem_range.1 hi
+    have h1 := s_pos m i (by omega); have h2 := s_pos m (i + 1) (by omega)
+    exact mul_nonneg (by positivity) (hpos _ (S.sub_mem (hd i) (S.smul_mem _ hD)))
+  have hle := single_le_sum hnn (mem_range.2 hj)
+  rw [deficit_eq m hU h1] at hle
+  have h1 := s_pos m j (by omega); have h2 := s_pos m (j + 1) (by omega)
+  rw [le_div_iff₀ (by positivity)]
+  linarith
 
 /-! ## Saturation on a faithful state forces the step `π/n` -/
 
